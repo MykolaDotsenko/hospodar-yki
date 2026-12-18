@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { openConditions } from "./helpers.ts";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -58,6 +59,7 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
 test("EXAM practice timer is labelled unofficial and visible; LEARN progress is untouched by the rehearsal", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openConditions(page);
   await page.getByRole("radio", { name: "15 хв" }).check();
   await page.getByRole("button", { name: /Aloita/ }).click();
   await expect(page.locator(".pill", { hasText: /Harjoitusaika 1[45]:/ })).toBeVisible();
@@ -149,6 +151,7 @@ test("E07: unfinished IME composition cannot finish writing; exact Finnish Unico
 test("TZ-EXAM-03/04: three exam profiles with honest availability, six separate fidelity statuses, profile shown on every exam screen", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openConditions(page);
   await expect(page.getByRole("radio", { name: /Тренувальний/ })).toBeChecked();
   await expect(page.getByRole("radio", { name: /За спостереженням демо OPH/ })).toBeDisabled();
   await expect(page.getByRole("radio", { name: /Підтверджений іспит 2027/ })).toBeDisabled();

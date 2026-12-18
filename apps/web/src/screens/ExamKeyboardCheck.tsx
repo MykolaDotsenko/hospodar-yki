@@ -19,8 +19,9 @@ export function ExamKeyboardCheck({ skills }: { skills: ExamSkill[] | null }) {
   const s = skills ?? ["reading", "listening", "writing", "speaking"];
   if (!s.includes("writing") && !s.includes("speaking")) return null;
   return (
-    <fieldset className="choices-set keyboard-check" data-testid="keyboard-check">
-      <legend>Клавіатура: ä і ö (за бажанням)</legend>
+    // Optional, so collapsed: one line on the set-up screen until the learner wants to try it.
+    <details className="keyboard-check exam-conditions" data-testid="keyboard-check">
+      <summary>Клавіатура: ä і ö <span className="muted">(за бажанням — перевірити)</span></summary>
       <p>На цифровому іспиті відповіді друкуються. Набери речення нижче так, як бачиш, щоб перевірити клавіатуру. Нічого не зберігається й не оцінюється.</p>
       <p className="prompt" lang="fi">{KEYBOARD_SAMPLE_FI}</p>
       <label className="field" htmlFor="keyboard-typed">Набери це речення</label>
@@ -42,6 +43,6 @@ export function ExamKeyboardCheck({ skills }: { skills: ExamSkill[] | null }) {
         </ul>
         <p className="muted">Як виглядає редактор на справжньому цифровому іспиті 2027 року (чи є там кнопки спеціальних літер), не перевірено.</p>
       </details>
-    </fieldset>
+    </details>
   );
 }

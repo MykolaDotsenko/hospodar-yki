@@ -488,6 +488,9 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 /* The rules of this attempt with their status (EXAM-06): a closed system notice, no colour, no decoration (exam skin). */
 .exam-rules { margin: var(--space-sm) 0; border-top: 1px solid var(--stroke); padding-top: var(--space-xs); color: var(--muted); }
 .exam-rules summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.exam-conditions { margin: var(--space-base) 0; padding: var(--space-xs) 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); }
+.exam-conditions > summary { cursor: pointer; min-height: 44px; padding: var(--space-xs) 0; font-weight: 700; }
+.exam-conditions > summary [data-testid="exam-conditions-now"] { font-weight: 400; }
 .exam-rules ul { margin: var(--space-xs) 0 0; padding-left: var(--space-md); }
 .exam-rules li { margin-bottom: var(--space-xs); color: var(--ink); }
 

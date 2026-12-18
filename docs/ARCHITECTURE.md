@@ -909,3 +909,4 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Disabled secondary buttons looked active** (`.btn.secondary` overrode `.btn:disabled`).
 - **Sentences glued together** where JSX dropped a line break («вийти».Чернетка); a static test (`src/ui/jsxSpacing.test.ts`) scans every screen.
 - A script-focused heading no longer shows a focus ring; «Відкинути чернетку» is hidden while there is nothing to discard; the learner's pending turn says «твоя черга — нижче».
+- **Exam set-up was ~5 phone screens before «Aloita».** Set and skills come first; the practice conditions (profile, timer, practice rules, part times) sit in a collapsed «Умови репетиції» whose summary line always shows the current choice; the optional keyboard check is collapsed too. The F1–F6 fidelity strip and the device check stay in view. «Aloita» is now at about 2.6 screens on a 390×844 phone (E2E guard: within three).

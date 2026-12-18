@@ -295,17 +295,6 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
       {plan && !plan.due && plan.retestOn && !plan.noneLeft && <p className="muted" data-testid="exam-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів після останньої репетиції.</p>}
       {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна репетиція покаже знайомі завдання; нові набори з'являться разом із банком завдань, перевіреним S2-викладачами.</p>}
       <fieldset className="choices-set">
-        <legend>Режим точності</legend>
-        {examProfiles.map(p => {
-          const a = profileAvailability(p, examProfileFile, now);
-          return <label key={p.id} className="radio"><input type="radio" name="profile" disabled={!a.selectable} checked={profileId === p.id}
-            onChange={() => setProfileId(p.id)} />
-            <span>{p.title_uk} <span lang="fi" className="muted">· {p.title_fi}</span>
-              {a.reason_uk && <small className="muted radio-note">{a.reason_uk}</small>}</span></label>;
-        })}
-      </fieldset>
-      <ExamFidelity profile={profile} />
-      <fieldset className="choices-set">
         <legend>Набір завдань</legend>
         {examBlueprints.map(b => {
           const st = statuses.find(x => x.blueprintId === b.id);
@@ -323,39 +312,56 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
         ))}
         {partial && <p className="muted">Це тренувальний субтест, не «офіційний частковий YKI» (такий можливий лише для підтверджених OPH днів).</p>}
       </fieldset>
-      <fieldset className="choices-set">
-        <legend>Тренувальний таймер (не офіційний)</legend>
-        {PRACTICE_LIMITS_MINUTES.map(m => <label key={m} className="radio"><input type="radio" name="tm" checked={minutes === m} onChange={() => setMinutes(m)} /> {m === 0 ? "Без таймера" : `${m} хв`}</label>)}
-      </fieldset>
-      {profile.kind === "PRACTICE" && (
-        <fieldset className="choices-set" data-testid="practice-choices">
-          <legend>Тренувальні правила (обираєш ти; про справжній іспит нічого не стверджують)</legend>
-          <fieldset className="choices-set">
-            <legend>Скільки разів можна слухати запис</legend>
-            {PRACTICE_PLAY_OPTIONS.map(o => <label key={String(o)} className="radio"><input type="radio" name="plays" checked={choices.plays === o}
-              onChange={() => setChoices(c => ({ ...c, plays: o }))} /> {o === "unlimited" ? "Без обмеження" : o === 1 ? "1 раз" : `${o} рази`}</label>)}
-          </fieldset>
-          <label className="radio"><input type="checkbox" checked={choices.backAllowed} onChange={e => setChoices(c => ({ ...c, backAllowed: e.target.checked }))} /> Можна повертатися до попередніх завдань</label>
-          <label className="radio"><input type="checkbox" checked={choices.reviewScreen} onChange={e => setChoices(c => ({ ...c, reviewScreen: e.target.checked }))} /> Перед завершенням — екран огляду всіх відповідей</label>
-          <label className="radio"><input type="checkbox" checked={choices.sectionLock === true} onChange={e => setChoices(c => ({ ...c, sectionLock: e.target.checked }))} /> Завершену частину закрито: після переходу до наступної частини до неї не повернутися</label>
-          <fieldset className="choices-set part-minutes" data-testid="part-minutes">
-            <legend>Окремий час на частину (тренувальний; коли він спливає, частина закривається й починається наступна)</legend>
-            {skills.map(k => (
-              <label key={k} className="field">{SKILL_UK[k]}{" "}
-                <select value={choices.partMinutes?.[k] ?? 0} onChange={e => setChoices(c => {
-                  const v = Number(e.target.value), next = { ...(c.partMinutes ?? {}) };
-                  if (v) next[k] = v; else delete next[k];
-                  const { partMinutes: _old, ...rest } = c;
-                  return Object.keys(next).length ? { ...rest, partMinutes: next } : rest;
-                })}>
-                  <option value={0}>без окремого часу</option>
-                  {PART_MINUTES_OPTIONS.map(m => <option key={m} value={m}>{m} хв</option>)}
-                </select>
-              </label>
-            ))}
-          </fieldset>
+      <details className="exam-conditions" data-testid="exam-conditions">
+        {/* The usual practice conditions need no decision: the learner opens this only to change them (start stays near). */}
+        <summary>Умови репетиції: <span data-testid="exam-conditions-now">{[profile.title_uk, minutes ? `таймер ${minutes} хв` : "без таймера",
+          ...(profile.kind === "PRACTICE" ? [choices.plays === "unlimited" ? "запис без обмеження" : choices.plays === 1 ? "запис 1 раз" : `запис ${choices.plays} рази`,
+            choices.backAllowed ? "можна повертатися" : "без повернення"] : [])].join(" · ")}</span> <span className="muted">(змінити)</span></summary>
+        <fieldset className="choices-set">
+          <legend>Режим точності</legend>
+          {examProfiles.map(p => {
+            const a = profileAvailability(p, examProfileFile, now);
+            return <label key={p.id} className="radio"><input type="radio" name="profile" disabled={!a.selectable} checked={profileId === p.id}
+              onChange={() => setProfileId(p.id)} />
+              <span>{p.title_uk} <span lang="fi" className="muted">· {p.title_fi}</span>
+                {a.reason_uk && <small className="muted radio-note">{a.reason_uk}</small>}</span></label>;
+          })}
         </fieldset>
-      )}
+        <fieldset className="choices-set">
+          <legend>Тренувальний таймер (не офіційний)</legend>
+          {PRACTICE_LIMITS_MINUTES.map(m => <label key={m} className="radio"><input type="radio" name="tm" checked={minutes === m} onChange={() => setMinutes(m)} /> {m === 0 ? "Без таймера" : `${m} хв`}</label>)}
+        </fieldset>
+        {profile.kind === "PRACTICE" && (
+          <fieldset className="choices-set" data-testid="practice-choices">
+            <legend>Тренувальні правила (обираєш ти; про справжній іспит нічого не стверджують)</legend>
+            <fieldset className="choices-set">
+              <legend>Скільки разів можна слухати запис</legend>
+              {PRACTICE_PLAY_OPTIONS.map(o => <label key={String(o)} className="radio"><input type="radio" name="plays" checked={choices.plays === o}
+                onChange={() => setChoices(c => ({ ...c, plays: o }))} /> {o === "unlimited" ? "Без обмеження" : o === 1 ? "1 раз" : `${o} рази`}</label>)}
+            </fieldset>
+            <label className="radio"><input type="checkbox" checked={choices.backAllowed} onChange={e => setChoices(c => ({ ...c, backAllowed: e.target.checked }))} /> Можна повертатися до попередніх завдань</label>
+            <label className="radio"><input type="checkbox" checked={choices.reviewScreen} onChange={e => setChoices(c => ({ ...c, reviewScreen: e.target.checked }))} /> Перед завершенням — екран огляду всіх відповідей</label>
+            <label className="radio"><input type="checkbox" checked={choices.sectionLock === true} onChange={e => setChoices(c => ({ ...c, sectionLock: e.target.checked }))} /> Завершену частину закрито: після переходу до наступної частини до неї не повернутися</label>
+            <fieldset className="choices-set part-minutes" data-testid="part-minutes">
+              <legend>Окремий час на частину (тренувальний; коли він спливає, частина закривається й починається наступна)</legend>
+              {skills.map(k => (
+                <label key={k} className="field">{SKILL_UK[k]}{" "}
+                  <select value={choices.partMinutes?.[k] ?? 0} onChange={e => setChoices(c => {
+                    const v = Number(e.target.value), next = { ...(c.partMinutes ?? {}) };
+                    if (v) next[k] = v; else delete next[k];
+                    const { partMinutes: _old, ...rest } = c;
+                    return Object.keys(next).length ? { ...rest, partMinutes: next } : rest;
+                  })}>
+                    <option value={0}>без окремого часу</option>
+                    {PART_MINUTES_OPTIONS.map(m => <option key={m} value={m}>{m} хв</option>)}
+                  </select>
+                </label>
+              ))}
+            </fieldset>
+          </fieldset>
+        )}
+      </details>
+      <ExamFidelity profile={profile} />
       {skills.length > 0 && <ExamDeviceCheck skills={partial ? skills : null} results={devices} onResults={setDevices} />}
       {skills.length > 0 && <ExamKeyboardCheck skills={partial ? skills : null} />}
       {pending.length > 0 && <p className="muted" data-testid="device-pending">Ще не підтверджено: {pending.map(d => d === "headphones" ? "навушники" : "мікрофон").join(", ")}. Почати можна й так, але перевірка вбереже від технічної проблеми посеред завдання.</p>}

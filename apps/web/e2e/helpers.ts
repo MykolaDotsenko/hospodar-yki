@@ -15,3 +15,9 @@ export async function openReviewer(page: Page) {
   await page.getByRole("button", { name: "Я рецензент(ка) — відкрити" }).click();
   await expect(page.getByRole("heading", { name: "Робоче місце рецензента S2" })).toBeVisible();
 }
+
+/** Exam set-up: the practice conditions (profile, timer, practice rules) sit in a collapsed «Умови репетиції»; open it once. */
+export async function openConditions(page: Page) {
+  const d = page.getByTestId("exam-conditions");
+  if (!(await d.evaluate(e => (e as HTMLDetailsElement).open))) await d.locator("summary").click();
+}
