@@ -26,7 +26,7 @@ async function openChecks(page: Page) {
   await expect(page.getByRole("heading", { name: "Відкладені перевірки за навичками" })).toBeVisible();
 }
 
-test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable", async ({ page }) => {
+test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable; alone on the screen; a wrong answer names the key as «ключ»", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await page.goto("./");
   await paraphraseCard(page);
@@ -39,8 +39,13 @@ test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys 
   // Untried skills (listening, speaking here) share one line, not one identical line each.
   await expect(page.getByTestId("skill-checks-untried")).toContainText("Аудіювання, говоріння");
   await expect(page.getByText(/Почнеться через 7 днів|почнеться через 7 днів/)).toHaveCount(1);
+  // Nothing is due in grammar: its empty note sits below the due skill checks, not above them.
+  const order = await page.evaluate(() => { const hs = [...document.querySelectorAll("main h2")].map(h => h.textContent); return [hs.indexOf("Відкладені перевірки за навичками"), hs.indexOf("Граматика в новій ситуації")]; });
+  expect(order[0]).toBeGreaterThanOrEqual(0);
+  expect(order[0]).toBeLessThan(order[1]!);
   await page.getByRole("button", { name: "Пройти перевірку дня 7" }).first().click();
   await expect(page.getByText("Korjaustyö ja kulku porraskäytävässä")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Граматика в новій ситуації" })).toHaveCount(0);   // one task on the screen
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);
   await page.getByLabel("Pääovesta").check();                                             // wrong on purpose
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -56,6 +61,7 @@ test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys 
   await expect(page.getByText("Перевірку збережено на цьому пристрої.")).toBeVisible();
   await expect(page.getByText("Ще не так").first()).toBeVisible();
   await expect(page.getByText("Sisäpihan ovesta")).toBeVisible();
+  await expect(page.locator(".skill-lines li").first()).toContainText(/Твоя відповідь: Pääovesta\s*Ще не так · ключ: Sisäpihan ovesta/);  // the key is named as the key
   await page.getByRole("button", { name: "Готово" }).click();
   await page.reload();
   await page.getByRole("button", { name: "Пройти" }).click();

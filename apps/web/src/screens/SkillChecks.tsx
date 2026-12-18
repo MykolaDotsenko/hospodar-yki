@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { recordSkillCheck, skillCheckReducer, skillCheckReveal, skillCheckView, skillRetentionQueue, startSkillCheck, NORMAL_RATE, SKILL_CHECK_MAX_CHARS, SUPPORT_RATE,
   type LearnerState, type Skill, type SkillCheckEvent, type SkillCheckItem, type SkillCheckSession, type SkillRetentionStatus } from "@hospodar/domain";
 import { listeningMediaFor, skillRetentionBank } from "../content/skillRetention.ts";
@@ -15,9 +15,12 @@ const SKILL_UK: Record<Skill, string> = { reading: "Читання", listening: 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 /** GL-03: one delayed 7/14/30 check per skill, on a NEW withheld item; saved before anything is revealed. */
-export function SkillChecks({ repository, snapshot, onSaved }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void }) {
+export function SkillChecks({ repository, snapshot, onSaved, onRunning }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void;
+  /** A check is open: the screen around it hides what is not this check (one task per screen). */
+  onRunning?: (running: boolean) => void }) {
   const queue = skillRetentionQueue(snapshot.state, skillRetentionBank);
   const [open, setOpen] = useState<{ skill: Skill; day: 7 | 14 | 30; check: SkillCheckItem } | null>(null);
+  useEffect(() => { onRunning?.(open !== null); }, [open, onRunning]);
   if (open) return <SkillCheckRun key={`${open.skill}-${open.day}`} {...open} repository={repository} snapshot={snapshot} onSaved={onSaved} onClose={() => setOpen(null)} />;
   return (
     <section aria-labelledby="sk-title">
@@ -177,7 +180,10 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
               {skill === "listening" && <AudioNotesBack notes={notes} />}
               <ol className="skill-lines">{reveal.results.map(r => (
                 <li key={r.n}><span lang="fi">{r.prompt_fi}</span><br /><strong>Твоя відповідь:</strong> <span lang="fi">{r.answer}</span><br />
-                  {r.correct === null ? <><strong>Приклад:</strong> <span lang="fi">{r.key_fi}</span></> : <><strong>{r.correct ? "Правильно з першої спроби" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span></>}
+                  {/* the own answer is on the line above: a right one needs no repeat, a wrong one names the key as the key */}
+                  {r.correct === null ? <><strong>Приклад:</strong> <span lang="fi">{r.key_fi}</span></>
+                    : r.correct ? <strong>Правильно з першої спроби</strong>
+                    : <><strong>Ще не так</strong> · ключ: <span lang="fi">{r.key_fi}</span></>}
                   {r.why_uk && <><br /><span className="muted"><UkWithFi text={r.why_uk} /></span></>}</li>
               ))}</ol>
               {skill === "listening" && media?.transcript && <details><summary>Текст запису</summary><div className="prompt transcript" lang="fi">{media.transcript}</div></details>}

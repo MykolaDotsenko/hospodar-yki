@@ -691,6 +691,10 @@
         {
           "file": "apps/web/e2e/home.spec.ts",
           "contains": "UIO-01 home: one recommended next step with its reason; four skills with constant colour, icon, Ukrainian and Finnish name"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "not repeatable; alone on the screen; a wrong answer names the key as «ключ»"
         }
       ]
     },
@@ -13330,6 +13334,10 @@
         {
           "file": "packages/domain/test/skill-retention.test.ts",
           "contains": "evicted delayed answers never establish a skill start date"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "not repeatable; alone on the screen; a wrong answer names the key as «ключ»"
         }
       ],
       "gap": "One starting diagnostic (reading + writing + speaking; listening not probed: its baseline item has no recording). The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a separate S2-authored held-out diagnostic bank with equated forms, and re-checks beyond day 30 (only 3 withheld items per skill exist) — both need human-authored content. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed."

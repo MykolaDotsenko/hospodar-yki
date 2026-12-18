@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
 import { completedTransferReflection, delayedTransferQueue, recordDelayedTransfer,
   type DelayedTransferReflection, type LearnerState } from "@hospodar/domain";
 import { transferBank } from "../content/transfer.ts";
@@ -6,6 +6,7 @@ import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { SkillChecks } from "./SkillChecks.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
+import { countUk } from "../ui/formatUk.ts";
 
 /**
  * LE-10 / IV-REQ-03: independent 7/14/30-day retrieval, then optional
@@ -28,6 +29,9 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
   const [reflection, setReflection] = useState<DelayedTransferReflection | null>(null);
   const [savedTag, setSavedTag] = useState<string | null>(null);
   const submitting = useRef(false);
+  // While a skill check runs, the grammar part (not this task) is hidden; with nothing due it goes below the skill checks.
+  const [skillRun, setSkillRun] = useState(false);
+  const onRunning = useCallback((on: boolean) => setSkillRun(on), []);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -66,10 +70,9 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
     setText("");
     setStatus("idle");
   }
-  return (
-    <section className="panel" data-accent="grammar" aria-labelledby="ret-title">
-      <Eyebrow accent="grammar">Навчання · відкладена перевірка</Eyebrow>
-      <h1 id="ret-title">Через 7 / 14 / 30 днів</h1>
+  const grammarFirst = Boolean(due) || status !== "idle";
+  const grammar = (
+    <>
       <h2>Граматика в новій ситуації</h2>
       <p>Нова ситуація без підказки на ту саму тему, що й твоя місія. Відповідь зберігається, але <strong>автоматично не оцінюється</strong>.</p>
       <p className="muted">Навчальні завдання — чернетки, ще не схвалені викладачем фінської як другої мови (S2). Це не іспит YKI.</p>
@@ -115,10 +118,17 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
           </div>
         </form>
       ) : status !== "saved" && (
-        <p role="status">{next ? `Наступна перевірка: через ${next.days} дн.` : "Відкладені перевірки з'являться через 7 днів після першої місії на цю тему."}</p>
+        <p role="status">{next ? `Наступна перевірка: через ${countUk(next.days, ["день", "дні", "днів"])}.` : "Відкладені перевірки з'являться через 7 днів після першої місії на цю тему."}</p>
       )}
-
-      <SkillChecks repository={repository} snapshot={snapshot} onSaved={onSaved} />
+    </>
+  );
+  return (
+    <section className="panel" data-accent="grammar" aria-labelledby="ret-title">
+      <Eyebrow accent="grammar">Навчання · відкладена перевірка</Eyebrow>
+      <h1 id="ret-title">Через 7 / 14 / 30 днів</h1>
+      {!skillRun && grammarFirst && grammar}
+      <SkillChecks repository={repository} snapshot={snapshot} onSaved={onSaved} onRunning={onRunning} />
+      {!skillRun && !grammarFirst && grammar}
 
       <div className="actions">
         <button type="button" className="btn secondary" disabled={status === "saving"} onClick={onHome}>На головну</button>
