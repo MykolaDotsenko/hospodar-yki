@@ -190,6 +190,12 @@ export function externalRecallsDue(missions: readonly ExternalMission[], state: 
     .sort((a, b) => a.opens.localeCompare(b.opens) || a.mission.id.localeCompare(b.mission.id));
 }
 
+/** The nearest day a not-yet-open recall opens, and how many open that day (for «Наступне повторення»); null when none. */
+export function nextExternalRecallDay(missions: readonly ExternalMission[], state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, today: LocalDate = localDate()) {
+  const days = missions.flatMap(m => { const r = externalRecall(m, state, today); return r.state === "upcoming" ? [r.opens] : []; }).sort();
+  return days.length ? { day: days[0]!, count: days.filter(d => d === days[0]).length } : null;
+}
+
 /** «Kirjoita …» is written; every other later task (kerro, kysy, muodosta, tee dialogi…) is said and typed — as the transfer. */
 export const laterRecallSkill = (m: Pick<ExternalMission, "later_fi">): Extract<Skill, "writing" | "speaking"> =>
   word("kirjoita").test(m.later_fi ?? "") ? "writing" : "speaking";

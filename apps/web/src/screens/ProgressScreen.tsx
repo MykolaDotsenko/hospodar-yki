@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { calibrationSummary, delayedTransferQueue, dueCards, independentCheckTimeline, isSpacedKind, localDate, nextReviewDay, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
+import { calibrationSummary, delayedTransferQueue, dueCards, externalRecallsDue, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextReviewDay, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { exercises } from "../content/cloze.ts";
 import { practiceCards } from "../content/practice.ts";
 import { transferBank } from "../content/transfer.ts";
+import { externalMissions } from "../content/externalMissions.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import { ExamHistoryList } from "./ExamHistoryList.tsx";
 import { YkiMap } from "./YkiMap.tsx";
@@ -39,7 +40,7 @@ function pointText(p: TimelinePoint, objective: boolean): string {
 }
 
 /** UX-05 / UIO-08 / IV-REQ-09: separate signals per skill, actionable next steps, no %, no level. */
-export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace }: { state: LearnerState; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void }) {
+export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace, onExternal = () => {} }: { state: LearnerState; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void; onExternal?: () => void }) {
   const [tab, setTab] = useState<"learn" | "exam">("learn");
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   useEffect(() => { examRepository.history().then(setHistory, () => setHistory([])); }, [examRepository]);
@@ -56,12 +57,17 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const reviews = dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length;
   const practiceReviews = practiceDue(state, practiceCards).length;
   const today = localDate();
-  const next = nextReviewDay(state, id => exercises.some(e => e.id === id) || practiceCards.some(c => c.id === id && isSpacedKind(c)), today);
+  const recallsDue = externalRecallsDue(externalMissions, state, today).length;
+  // The nearest scheduled day of any kind: a card review or an external mission's own recall (same day → counted together).
+  const next = [nextReviewDay(state, id => exercises.some(e => e.id === id) || practiceCards.some(c => c.id === id && isSpacedKind(c)), today),
+    nextExternalRecallDay(externalMissions, state, today)].filter((x): x is { day: string; count: number } => x !== null)
+    .reduce<{ day: string; count: number } | null>((m, x) => !m || x.day < m.day ? x : x.day === m.day ? { day: m.day, count: m.count + x.count } : m, null);
   const actions = [
     ...(reviews ? [{ text: `Повторити ${reviews} заплановане(-их) завдання`, go: onLearn }] : []),
     ...(practiceReviews ? [{ text: `Повторити практику: ${practiceReviews} (фрази, форми, час)`, go: onPractice }] : []),
     ...(retDue ? [{ text: "Пройти відкладену перевірку (нова ситуація)", go: onRetention }] : []),
-  ].slice(0, 3);
+    ...(recallsDue ? [{ text: `Відповісти з пам'яті: ${countUk(recallsDue, ["місія", "місії", "місій"])} із зовнішнім джерелом`, go: onExternal }] : []),
+  ].slice(0, 4);
   return (
     <section className="panel" aria-labelledby="prog-title">
       <p className="eyebrow">Мій прогрес</p>

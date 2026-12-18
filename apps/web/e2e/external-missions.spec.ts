@@ -143,11 +143,15 @@ test("external recall (spaced retrieval, MEM-01): on the day the task names, the
   await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toContainText("уже пройдено · без зразка — через 3 дні (04.12.2026)");
   await page.goto("./");
   await expect(page.getByRole("button", { name: "Відповісти з пам'яті" })).toHaveCount(0);           // nothing before the day
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.getByTestId("next-review")).toContainText("Наступне повторення — через 3 дні (04.12.2026): 1 завдання.");
 
   await page.clock.setFixedTime(new Date("2026-12-04T09:00:00"));
   await page.goto("./");
   await expect(page.locator(".today-title")).toContainText("Відповідай з пам'яті, без джерела й зразка: 1 місія із зовнішнім джерелом.");
-  await page.getByRole("button", { name: "Відповісти з пам'яті" }).click();
+  await page.getByRole("button", { name: "Мій прогрес" }).click();                                 // progress no longer says «nothing today»
+  await expect(page.getByTestId("next-review")).toHaveCount(0);
+  await page.getByRole("button", { name: "Відповісти з пам'яті: 1 місія із зовнішнім джерелом" }).click();
   await page.getByTestId("ext-recalls-due").getByRole("button", { name: /Kurssivaraus/ }).click();
   await expect(page.getByTestId("ext-recall-when")).toContainText("Місію пройдено 01.12.2026 — 3 дні тому.");
   await expect(page.locator(".prompt[lang=fi]")).toHaveText("Muodosta kolmen päivän päästä uusi ilmoittautumiskysymys ilman mallia.");

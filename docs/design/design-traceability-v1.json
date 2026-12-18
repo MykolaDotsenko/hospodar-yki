@@ -839,6 +839,10 @@
         {
           "file": "packages/domain/test/check-timeline.test.ts",
           "contains": "an upcoming check names the day its window opens"
+        },
+        {
+          "file": "packages/domain/test/external-recall.test.ts",
+          "contains": "external recall: the nearest day a recall opens is named with how many open then; an open or answered one is not «next»"
         }
       ]
     },

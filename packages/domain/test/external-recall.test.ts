@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { addDiagnostic, blankState, externalEarlierTransfer, externalEvidence, externalRecall, externalRecallEvidence, externalRecallsDue,
-  externalReducer, laterRecallDays, laterRecallSkill, startExternal, toExternalMission, todayPlan,
+  externalReducer, laterRecallDays, nextExternalRecallDay, laterRecallSkill, startExternal, toExternalMission, todayPlan,
   type ExternalMission, type ExternalSourceItem, type LearnerState } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
@@ -76,6 +76,17 @@ describe("external-source missions come back for the later own recall on the day
     expect(todayPlan({ ...base, recallsDue: 2 }).map(x => [x.kind, x.reason, x.count]))
       .toEqual([["grammar_review", "scheduled_today", 1], ["own_recall", "named_day", 2], ["skill_practice", "least_practised", 1]]);
     expect(todayPlan(base).some(x => x.kind === "own_recall")).toBe(false);
+  });
+
+  it("external recall: the nearest day a recall opens is named with how many open then; an open or answered one is not «next»", () => {
+    const a = named(1), b = named(3), c = all.filter(m => m.laterDays === 3)[1]!;
+    let s = finish(blankState(), a, "2026-12-01");
+    s = finish(s, b, "2026-12-01");
+    s = finish(s, c, "2026-12-01");
+    expect(nextExternalRecallDay(all, s, "2026-12-01")).toEqual({ day: "2026-12-02", count: 1 });
+    expect(nextExternalRecallDay(all, s, "2026-12-02")).toEqual({ day: "2026-12-04", count: 2 });  // a is open now, not next
+    expect(nextExternalRecallDay(all, s, "2026-12-04")).toBeNull();
+    expect(nextExternalRecallDay(all, blankState(), "2026-12-04")).toBeNull();
   });
 
   it("external recall: «Kirjoita …» is writing, every other later task is said and typed; the earlier text is offered only for comparing and without the app's tag", () => {
