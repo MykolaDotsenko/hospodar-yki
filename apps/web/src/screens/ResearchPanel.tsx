@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { buildResearchExport, CONSENT_ITEMS, enroll, normaliseStudyCode, ResearchError, studyTimeTotals, STUDY_AREAS, type LearnerState, type ResearchEnrollment, type ResearchExport, type StudyArea } from "@hospodar/domain";
 import { clearResearch, onResearchChanged, readEnrollment, readStudyTime, writeEnrollment } from "../storage/research.ts";
 import { Icon } from "../ui/icons.tsx";
+import { countUk } from "../ui/formatUk.ts";
 
 /**
  * «Участь у дослідженні» (R01 readiness, docs/29 stage 6): opt-in, with a researcher's study code and three consent
@@ -68,7 +69,7 @@ export function ResearchPanel({ readState }: { readState: () => Promise<LearnerS
           <label className="field" htmlFor="research-code">Код учасника від дослідника</label>
           <input id="research-code" className="answer" autoComplete="off" spellCheck={false} maxLength={21} aria-describedby="research-code-help"
             value={code} onChange={e => setCode(e.target.value)} />
-          <p className="muted" id="research-code-help">Лише код, який дав дослідник: латинські літери A–Z і цифри (обов'язково і ті, й інші), можна один дефіс. Не пиши ім'я, телефон чи e-mail.</p>
+          <p className="muted" id="research-code-help">Лише код, який дав дослідник: латинські літери A–Z і цифри (обов'язково і ті, й інші), можна один дефіс. Не пиши ім'я, телефон чи адресу електронної пошти.</p>
           <fieldset className="choices-set">
             <legend>Згода</legend>
             {CONSENT_ITEMS.map(c => (
@@ -92,8 +93,10 @@ export function ResearchPanel({ readState }: { readState: () => Promise<LearnerS
           <p>У файлі: код учасника, номери завдань і навичка, чи правильна перша відповідь (лише там, де є ключ), відкладені перевірки, дні від початку участі й хвилини за розділами.
             Немає: твоїх текстів, нотаток і зачіпок, голосу, імені, дат календаря, відповідей пробних іспитів.</p>
           <div className="actions"><button type="button" className="btn" onClick={() => void download()}>Завантажити файл для дослідника (JSON)</button></div>
-          {made && <p className="feedback" role="status" data-testid="research-made"><Icon name="ok" /> Файл створено: перших відповідей {made.first_attempts.length}, місій граматики {made.grammar_missions.length},
-            відкладених перевірок {made.delayed_checks.length}, записів часу {made.study_time.length}. Передай його досліднику сам(а), якщо захочеш.</p>}
+          {made && <p className="feedback" role="status" data-testid="research-made"><Icon name="ok" /> Файл створено: {countUk(made.first_attempts.length, ["перша відповідь", "перші відповіді", "перших відповідей"])},{" "}
+            {countUk(made.grammar_missions.length, ["місія граматики", "місії граматики", "місій граматики"])},{" "}
+            {countUk(made.delayed_checks.length, ["відкладена перевірка", "відкладені перевірки", "відкладених перевірок"])},{" "}
+            {countUk(made.study_time.length, ["запис часу", "записи часу", "записів часу"])}. Передай його досліднику сам(а), якщо захочеш.</p>}
           {error && <p className="feedback error" role="alert">{error}</p>}
           {!leaving
             ? <div className="actions"><button type="button" className="btn secondary" onClick={() => setLeaving(true)}>Вийти з дослідження</button></div>

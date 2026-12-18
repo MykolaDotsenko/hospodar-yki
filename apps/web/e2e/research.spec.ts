@@ -74,6 +74,7 @@ test("research mode (R01 readiness): opt-in with a study code and consent; activ
     x.skill === "writing" && !x.scored && x.before_enrollment === true && x.day_index === 0)).toBe(true);
   expect(data.history).toMatchObject({ may_be_trimmed: false });
   await expect(page.getByTestId("research-made")).toContainText("Передай його досліднику сам(а)");
+  await expect(page.getByTestId("research-made")).toContainText(/Файл створено: \d+ перш(а|і|их) відповід(ь|і|ей), /);   // count first, agreeing noun
 
   await panel.getByRole("button", { name: "Вийти з дослідження" }).click();
   await panel.getByRole("button", { name: "Так, вийти й видалити облік" }).click();
@@ -82,7 +83,7 @@ test("research mode (R01 readiness): opt-in with a study code and consent; activ
   await page.reload();
   await openData(page);
   await expect(panel.getByRole("button", { name: "Почати участь" })).toBeVisible();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("місій");   // learning progress is untouched
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText(/Навчання: \d/);   // learning progress is untouched
 });
 
 test("research mode: erasing LEARN data also removes the enrolment and the time log", async ({ page }) => {

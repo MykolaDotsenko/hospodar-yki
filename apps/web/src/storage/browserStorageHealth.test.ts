@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  LOW_HEADROOM_BYTES, formatStorageMiB, inspectBrowserStorage, isQuotaFailure,
+  LOW_HEADROOM_BYTES, inspectBrowserStorage, isQuotaFailure,
   requestPersistentStorage, writeFailureAdvice, type StorageHost,
 } from "./browserStorageHealth.ts";
 
@@ -29,8 +29,6 @@ describe("read-only browser storage inspection", () => {
       headroomBytes: 128 * mib, lowHeadroom: false });
     expect(persist).not.toHaveBeenCalled();
     expect(persisted).toHaveBeenCalledTimes(1);
-    expect(formatStorageMiB(report.usageBytes)).toContain("128");
-    expect(formatStorageMiB(null)).toBeNull();
     expect(LOW_HEADROOM_BYTES).toBe(64 * mib);
   });
   it("flags only a known low-headroom estimate, not unknown, impossible or negative numbers", async () => {

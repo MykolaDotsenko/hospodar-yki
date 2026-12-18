@@ -93,5 +93,5 @@ test("quota abort after queued learner write leaves no partial import or receipt
   await page.getByRole("button", { name: "На головну" }).click();
   await expect(page.getByText("Виконано місій:")).toContainText("2");
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("записів про перенесення з попередньої версії 1");
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("1 запис про перенесення з попередньої версії");
 });

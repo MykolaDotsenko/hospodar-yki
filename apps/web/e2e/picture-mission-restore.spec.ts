@@ -83,7 +83,7 @@ test("Picture v8: unpublished unfinished text is excluded from export, counted a
   await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill(PRIVATE);
   await saveExit(page);
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("незавершених фото-місій 1");
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("Незавершене в навчанні: 1 фото-місія");
   await expect(page.getByText(/не експортуються незавершені чернетки/)).toBeVisible();
   const [dl] = await Promise.all([
     page.waitForEvent("download"), page.getByRole("button", { name: "Завантажити мої дані (JSON)" }).click(),

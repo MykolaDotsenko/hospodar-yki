@@ -76,10 +76,6 @@ export async function requestPersistentStorage(host: StorageHost | null = defaul
   } catch { return "error"; }
 }
 
-export function formatStorageMiB(bytes: number | null): string | null {
-  if (bytes === null || !Number.isFinite(bytes) || bytes < 0) return null;
-  return (bytes / MIB).toLocaleString("uk-UA", { maximumFractionDigits: 1 }) + " МіБ";
-}
 
 /**
  * Quota errors can be wrapped by Dexie (inner/cause) or reported by Firefox with

@@ -94,8 +94,8 @@ test("Diagnostic v9: private unfinished text stays outside portable JSON and is 
   await page.getByLabel(/Твій текст фінською/).fill(PRIVATE);
   await exit(page);
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("незавершених діагностик 1");
-  await expect(page.getByText(/не експортуються незавершені чернетки місій LEARN/)).toContainText("діагностик");
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("Незавершене в навчанні: 1 діагностика");
+  await expect(page.getByText(/не експортуються незавершені чернетки місій навчання/)).toContainText("діагностик");
   const [dl] = await Promise.all([
     page.waitForEvent("download"), page.getByRole("button", { name: "Завантажити мої дані (JSON)" }).click(),
   ]);

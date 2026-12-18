@@ -433,7 +433,7 @@ test("pause and resume (COG-11): an unfinished card survives a reload at the sam
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.goto("./");
   await page.getByRole("button", { name: /Мої дані: копія й видалення/ }).click();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("незавершених практичних карток 1");
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("Незавершене в навчанні: 1 практична картка");
   await page.getByLabel(/Увесь прогрес навчання/).check();
   await page.getByLabel(/Щоб підтвердити/).fill("ВИДАЛИТИ");
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();

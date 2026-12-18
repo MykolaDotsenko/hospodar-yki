@@ -17,8 +17,8 @@ test("best-effort storage is disclosed; persistence is requested only on an expl
     } });
   });
   await openData(page);
-  await expect(page.getByText(/Режим best-effort/)).toBeVisible();
-  await expect(page.getByText(/Орієнтовно використано/)).toContainText("12 МіБ");
+  await expect(page.getByText(/Звичайний режим: браузер може очистити/)).toBeVisible();
+  await expect(page.getByText(/Орієнтовно використано/)).toContainText("12 МБ");
   expect(await page.evaluate(() => (window as unknown as { __storageProbe: { calls: number } }).__storageProbe.calls)).toBe(0);
   await page.getByRole("button", { name: "Оновити стан сховища" }).click();
   expect(await page.evaluate(() => (window as unknown as { __storageProbe: { calls: number } }).__storageProbe.calls)).toBe(0);
@@ -29,7 +29,7 @@ test("best-effort storage is disclosed; persistence is requested only on an expl
   await page.reload();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
   // The mock resets on a page load: never claim persistence based on the previous request.
-  await expect(page.getByText(/Режим best-effort/)).toBeVisible();
+  await expect(page.getByText(/Звичайний режим: браузер може очистити/)).toBeVisible();
 });
 
 test("denied persistence is not silently presented as granted, and LEARN remains usable", async ({ page }) => {
@@ -44,7 +44,7 @@ test("denied persistence is not silently presented as granted, and LEARN remains
   await openData(page);
   await page.getByRole("button", { name: "Попросити постійне зберігання" }).click();
   await expect(page.getByText(/Браузер не підтвердив постійне зберігання/)).toBeVisible();
-  await expect(page.getByText(/Режим best-effort/)).toBeVisible();
+  await expect(page.getByText(/Звичайний режим: браузер може очистити/)).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { __storageProbe: { called: number } }).__storageProbe.called)).toBe(1);
   await page.getByRole("button", { name: "На головну" }).click();
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
@@ -55,7 +55,7 @@ test("low estimated quota and absent browser storage are communicated without ch
     persisted: async () => false, estimate: async () => ({ usage: 80 * 1024 * 1024, quota: 100 * 1024 * 1024 }),
   } }));
   await openData(page);
-  await expect(page.getByText(/За оцінкою браузера залишилося менше 64 МіБ/)).toBeVisible();
+  await expect(page.getByText(/За оцінкою браузера залишилося менше 64 МБ/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Попросити постійне зберігання" })).toHaveCount(0);
   await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("Навчання");
 });

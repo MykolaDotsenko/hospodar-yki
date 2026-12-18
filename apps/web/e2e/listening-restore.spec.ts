@@ -133,8 +133,8 @@ test("LEARN Listening: data inventory and typed LEARN erase account for paused a
   await page.getByLabel(/Твій прогноз/).fill(PREDICTION);
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.getByText(/незавершених вправ аудіювання 1/)).toBeVisible();
-  await expect(page.getByText(/не експортуються незавершені чернетки місій LEARN/)).toBeVisible();
+  await expect(page.getByTestId("stored-drafts").getByText(/1 вправа аудіювання/)).toBeVisible();
+  await expect(page.getByText(/не експортуються незавершені чернетки місій навчання/)).toBeVisible();
   await page.getByLabel("Увесь прогрес навчання").check();
   await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("ВИДАЛИТИ");
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();

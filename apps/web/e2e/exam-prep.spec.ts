@@ -25,7 +25,7 @@ async function finishEmpty(page: Page) {
 test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await openExam(page);
-  await expect(setLabel(page, /Mini-rehearsal A/)).toContainText("ще не бачив(ла)");
+  await expect(setLabel(page, /Міні-репетиція A/)).toContainText("ще не бачив(ла)");
   await expect(page.getByTestId("exam-retest")).toHaveCount(0);
   await finishEmpty(page);
 
@@ -37,10 +37,10 @@ test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to 
   expect(await serious(page)).toEqual([]);
 
   await page.getByRole("button", { name: "Нова репетиція" }).click();
-  await expect(setLabel(page, /Mini-rehearsal B/).locator("input")).toBeChecked();          // unseen set by default
-  await expect(setLabel(page, /Mini-rehearsal A/)).toContainText("уже бачив(ла): Читання, Аудіювання, Письмо, Говоріння");
+  await expect(setLabel(page, /Міні-репетиція B/).locator("input")).toBeChecked();          // unseen set by default
+  await expect(setLabel(page, /Міні-репетиція A/)).toContainText("уже бачив(ла): Читання, Аудіювання, Письмо, Говоріння");
   await expect(page.getByTestId("exam-retest")).toContainText("з 17.11.2026");
-  await setLabel(page, /Mini-rehearsal A/).locator("input").check();
+  await setLabel(page, /Міні-репетиція A/).locator("input").check();
   await expect(page.getByText(/ти вже бачив\(ла\)\. Результат покаже повторення знайомого/)).toBeVisible();
   await finishEmpty(page);
   await page.getByRole("button", { name: "Нова репетиція" }).click();
@@ -50,7 +50,7 @@ test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to 
   await page.clock.setFixedTime(DAY14);
   await openExam(page);
   await expect(page.getByTestId("exam-retest")).toContainText("Сьогодні — повторна перевірка");
-  await expect(page.getByTestId("exam-retest")).toContainText("Mini-rehearsal B");
+  await expect(page.getByTestId("exam-retest")).toContainText("Міні-репетиція B");
 });
 
 test("results lead into LEARN on other material; an interrupted rehearsal continues with a Finnish notice (EXAM-10)", async ({ page }) => {
