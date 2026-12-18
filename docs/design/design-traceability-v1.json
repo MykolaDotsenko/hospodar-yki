@@ -13858,9 +13858,21 @@
         {
           "file": "apps/web/e2e/reading.spec.ts",
           "contains": "IV-REQ-05 reading: answer first; keys + exact evidence span with label only after; EXAM texts excluded; saved honestly"
+        },
+        {
+          "file": "packages/domain/test/examPrep.test.ts",
+          "contains": "exposure is per set AND skill: a speaking-only subtest exposes only speaking of that set"
+        },
+        {
+          "file": "packages/domain/test/examPrep.test.ts",
+          "contains": "the default set is the first one still unseen for the chosen skills; none left → null (never recycled silently)"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check"
         }
       ],
-      "gap": "EXAM items are excluded from LEARN pools (reading, practice); no versioned exposure control or calibration."
+      "gap": "EXAM items are excluded from LEARN pools (reading, practice). Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, keeps the last unseen set for the day-14 re-check and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and S2-authored parallel forms; the practice sets are not equated, so results across sets are never compared as a trend."
     },
     {
       "id": "learner-concept-map",
