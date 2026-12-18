@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, fluencyEvidence, fluencySecondsLeft, FLUENCY_ROUNDS_SECONDS, type FluencyFeel, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
   type LearnerState, type PracticeCard, type PracticeEvent, type PracticeJudgement, type PracticeKind, type PracticeLine, type PracticeSession } from "@hospodar/domain";
-import { PRACTICE_KINDS, groupLabel, practiceCards } from "../content/practice.ts";
+import { PRACTICE_KINDS, groupLabel, groupName, groupNote, practiceCards } from "../content/practice.ts";
 import { illustrations } from "../content/media.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -207,7 +207,9 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
   return (
     <section className="panel" data-accent={card.attemptSkill} aria-labelledby="pr-run">
       <Eyebrow accent={card.attemptSkill}>Практика без підказки · {meta.title}</Eyebrow>
-      <h1 id="pr-run"{...(card.kind === "rektio" ? { lang: "fi" } : {})}>{groupLabel(card.group)}</h1>
+      <h1 id="pr-run">{card.kind === "rektio" || card.kind === "form"            // a Finnish case term, with a Ukrainian note beside it when it has one
+        ? <><span lang="fi">{groupName(card.group)}</span>{groupNote(card.group) && ` (${groupNote(card.group)})`}</>
+        : groupLabel(card.group)}</h1>
       <ThresholdRoute steps={routeSteps} current={routeIndex} accent={card.attemptSkill} />
       <TrustNote />
       {kept && !saved && <p className="feedback" role="status" data-testid="practice-restored">Незавершену картку відновлено з цього пристрою{kept.session.phase !== "attempt" ? " — твоя перша відповідь лишилася такою, як була" : ""}.</p>}

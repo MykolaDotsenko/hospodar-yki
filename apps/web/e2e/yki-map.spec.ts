@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { brokenWords } from "./helpers.ts";
 
 /** yki-constructive-alignment: the 9 YKI themes × 4 skills map, counts only; listening lessons now live in their places. */

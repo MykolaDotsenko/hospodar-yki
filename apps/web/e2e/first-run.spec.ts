@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 /** «Перший запуск» (docs/29 stage 3, code queue 8; MOT-02, MOT-11; R08-MOT §3). A truly new learner: nothing stored. */
 test.use({ storageState: { cookies: [], origins: [] } });

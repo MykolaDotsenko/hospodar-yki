@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /** Reports the failing element too, so a browser-specific violation is diagnosable from the CI log alone. */

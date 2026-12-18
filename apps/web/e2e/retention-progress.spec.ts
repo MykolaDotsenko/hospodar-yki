@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00");

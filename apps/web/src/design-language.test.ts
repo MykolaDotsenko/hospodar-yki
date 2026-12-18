@@ -66,6 +66,9 @@ describe("form language: a ruled ledger, not a dashboard (DESIGN-11)", () => {
     expect(css).toMatch(/\.reading-text \{[^}]*line-height: 1\.75; max-width: 31em; \}/);        // about 65–70 characters per line
     expect(css).toMatch(/\.prompt\.reading-text\[lang="fi"\] \{ font-weight: 400; \}/);
     expect(css).toMatch(/:root\[data-font="system"\], :root\[data-font="system"\] \[lang="fi"\] \{ font-family: system-ui/);
+    // Ukrainian inside a Finnish line (a label, a note) keeps its own face: Finlandica has no Cyrillic (WCAG 3.1.2, R10-01)
+    expect(css).toMatch(/\[lang="fi"\] \[lang="uk"\] \{ font-family: "Arsenal"/);
+    expect(css).toMatch(/:root\[data-font="system"\] \[lang="fi"\] \[lang="uk"\] \{ font-family: system-ui/);
     expect(css).toMatch(/body \{[^}]*font-size: 1\.0625rem; line-height: 1\.5; \}/);              // rem: the browser's own text size still wins
   });
   it("a ruled row still looks clickable: every row that opens something carries the same chevron", () => {

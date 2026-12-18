@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 /**
  * Release build (docs/29 stage 1, code queue 2; QL-01): learners get only S2-published content. Nothing is published yet,

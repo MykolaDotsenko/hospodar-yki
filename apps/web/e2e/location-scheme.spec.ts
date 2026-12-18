@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { brokenWords, openLearn } from "./helpers.ts";
 
 /** UIO-06: one meaningful picture of a place (in / out of / into), on request after the first attempt, with a static table. */

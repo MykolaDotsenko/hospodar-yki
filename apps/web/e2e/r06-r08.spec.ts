@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { openLearn, openReviewer } from "./helpers.ts";
 
 /** Workspace → R08 bank → the draft → walk it as a learner (the unit page itself shows keys, the walk must not). */
@@ -83,4 +83,14 @@ test("R08 unknown wrong form is 'unclassified', never guessed", async ({ page })
   await page.getByLabel(/Впиши форму слова/).fill("kaupassax");
   await page.getByRole("button", { name: "Перевірити" }).click();
   await expect(page.getByText(/не класифіковано/)).toBeVisible();
+});
+
+test("R08 drafts: a field named Finnish that holds Ukrainian is shown to the S2 reviewer as such, never marked lang=fi", async ({ page }) => {
+  await openReviewer(page);
+  await page.getByRole("button", { name: "Значення → форма (R08, чернетки)" }).click();
+  await page.getByRole("button", { name: /Olen ___ \(kauppa\)/ }).click();
+  const note = page.getByTestId("review-uk-in-fi");
+  await expect(note).toHaveCount(1);                                                  // transfer_prompt_fi of this draft asks in Ukrainian
+  await expect(note).toContainText("поле фінське, а текст український");
+  expect(await note.evaluate(e => e.closest("dd")!.hasAttribute("lang"))).toBe(false);
 });

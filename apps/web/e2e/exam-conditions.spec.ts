@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 /**
  * Exam conditions (EXAM-PILLAR-04, EXAM-05, TZ-EXAM-09/12, EXV-14): inside an attempt the interface is Finnish and

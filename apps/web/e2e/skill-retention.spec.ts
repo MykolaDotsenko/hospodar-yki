@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00");
 const DAY7 = new Date("2026-11-10T09:00:00+02:00");

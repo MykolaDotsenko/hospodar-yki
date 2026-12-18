@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { openConditions } from "./helpers.ts";
 
 /** docs/29 stage 4: the exam runs by rules from its pinned profile, each with its status on screen; focused mode. */

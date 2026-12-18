@@ -20,6 +20,10 @@
 /* Finnish — the language being learned — always speaks in its own typeface, wherever it appears. Finlandica tells
    capital I, lowercase l and 1 apart ("Illalla", "Ilta"), which most system fonts do not. */
 [lang="fi"] { font-family: "Finlandica", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+/* …and Ukrainian keeps its own face even inside a Finnish line (a label, a gloss): Finlandica has no Cyrillic, so without
+   this the words fell to whatever fallback the device has (WCAG 3.1.2 marks the language; this keeps the look). */
+[lang="fi"] [lang="uk"] { font-family: "Arsenal", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+:root[data-font="system"] [lang="fi"] [lang="uk"] { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
 /* The learner's own choice (UIO-07): the device's familiar font for both languages. Readers differ in which face they
    read best, and no typeface is claimed to improve learning. */
 :root[data-font="system"], :root[data-font="system"] [lang="fi"] { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
@@ -192,7 +196,7 @@ main [lang="fi"] { hyphens: auto; -webkit-hyphens: auto; }
 .panel[data-accent="speaking"] .prompt[lang="fi"] { border-top-color: var(--skill-speaking); }
 textarea.answer[lang="fi"], input.answer[lang="fi"] { font-size: 1.2rem; line-height: 1.55; }
 .radio > [lang="fi"]:not(.muted), .choices-set legend [lang="fi"], legend[lang="fi"] { font-size: 1.1rem; }   /* Finnish answers, not secondary Finnish names */
-.dialogue .line p[lang="fi"] { font-size: 1.1rem; }
+.dialogue .line p[lang="fi"], .dialogue .line p > [lang="fi"] { font-size: 1.1rem; }
 .field { color: var(--ink); }
 .panel[data-accent] .field { font-weight: 700; font-size: .95rem; }
 .skill-lines dt { font-size: .9rem; font-weight: 700; color: var(--muted); }

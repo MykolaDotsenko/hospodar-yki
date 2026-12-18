@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -290,6 +290,11 @@ test("task-based: before the first own word the learner sees who they are, whom 
   await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Onko tämä kielikahvila?");
   await page.getByRole("button", { name: "Сказати" }).click();
   await expect(page.getByText(A1)).toBeVisible();
+  // the label is Ukrainian in the Ukrainian face; the scenario line beside it is Finnish in the Finnish one
+  const label = page.locator(".dialogue .script > .muted").first();
+  await expect(label).toHaveText(/У сценарії:/);
+  expect(await label.evaluate(e => [e.closest("[lang]")!.getAttribute("lang"), getComputedStyle(e).fontFamily])).toEqual(["uk", expect.stringMatching(/^"?Arsenal/)]);
+  expect(await page.getByText(A1).evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"?Finlandica/);
   await expect(page.getByTestId("dialogue-goal")).toHaveCount(0);                    // after the own reply: the script line instead
   await expect(page.getByTestId("dialogue-situation")).toBeVisible();
   await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();

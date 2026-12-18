@@ -255,14 +255,14 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           {v.lines.map(l => (
             <li key={l.index} className={`line ${l.mine ? "mine" : "npc"}${l.evidence ? " evidence" : ""}`}>
               <span className="who">{l.mine ? "Ти" : "Співрозмовник"}</span>
-              {l.mine && l.reply !== null && <p lang="fi">{l.reply || <span className="muted">(пропущено)</span>}</p>}
+              {l.mine && l.reply !== null && (l.reply ? <p lang="fi">{l.reply}</p> : <p className="muted">(пропущено)</p>)}
               {l.mine && l.reply === null && l.text_fi === null && <p className="muted">твоя черга — нижче</p>}
               {l.clarification_fi && <p className="npc-aside"><span className="who">Співрозмовник не зрозумів: </span><span lang="fi">{l.clarification_fi}</span></p>}
-              {l.repair && <p lang="fi"><span className="muted" lang="uk">Ти іншими словами: </span>{l.repair}</p>}
+              {l.repair && <p><span className="muted">Ти іншими словами: </span><span lang="fi">{l.repair}</span></p>}
               {l.text_fi !== null && (
-                <p lang="fi" className={l.mine ? "script" : undefined}>
+                <p className={l.mine ? "script" : undefined}>
                   {l.mine && <span className="muted">У сценарії: </span>}
-                  {l.evidence ? <span className="learning-cue">{l.text_fi}</span> : l.text_fi}
+                  <span lang="fi">{l.evidence ? <span className="learning-cue">{l.text_fi}</span> : l.text_fi}</span>
                   {l.evidence && <span className="cue-label"> ← тут це сказано</span>}
                 </p>
               )}

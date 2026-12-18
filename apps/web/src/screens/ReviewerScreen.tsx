@@ -252,13 +252,17 @@ function ItemFields({ value }: { value: Record<string, unknown> }) {
     </>
   );
 }
+/** A field named Finnish that holds Ukrainian is a content slip the reviewer should see, not read aloud as Finnish. */
+const CYRILLIC = /[\u0400-\u04FF]/;
 function FieldList({ value }: { value: Record<string, unknown> }) {
   return (
     <dl className="review-fields">
       {Object.entries(value).map(([k, v]) => (
         <div key={k} className={KEY_FIELD.test(k) ? "review-key" : undefined}>
           <dt>{k}{KEY_FIELD.test(k) && <span className="draft-note">ключ / зразок</span>}</dt>
-          <dd lang={/_fi$|^fi$/.test(k) ? "fi" : undefined}><FieldValue v={v} /></dd>
+          {/_fi$|^fi$/.test(k) && typeof v === "string" && CYRILLIC.test(v)
+            ? <dd><FieldValue v={v} /> <span className="draft-note" data-testid="review-uk-in-fi">поле фінське, а текст український — поверни з причиною або підтверди свідомо</span></dd>
+            : <dd lang={/_fi$|^fi$/.test(k) ? "fi" : undefined}><FieldValue v={v} /></dd>}
         </div>
       ))}
     </dl>

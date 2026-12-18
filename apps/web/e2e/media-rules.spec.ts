@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 /**
  * One set of media rules on every screen with audio or video (docs/29 stage 3; packages/domain/src/mediaRules.ts):

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 /** The preparation cycle around the rehearsal (TZ-EXAM-14 exposure part, TZ-EXAM-19, EXAM-09/10/11, EXV-03, AC-20). */
 const T0 = new Date("2026-11-03T09:00:00+02:00");

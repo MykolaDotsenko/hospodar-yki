@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 /** PR 1 (release): the built app carries a strict CSP and no screen violates it — everything is same-origin or blob:. */
 async function watchViolations(page: Page) {

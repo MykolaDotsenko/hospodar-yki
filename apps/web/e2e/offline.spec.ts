@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 /** Service-worker E2E runs on Chromium only (Playwright's SW interception/offline emulation); unit tests cover the SW logic. */
 test.skip(({ browserName }) => browserName !== "chromium", "service-worker E2E is Chromium-only");

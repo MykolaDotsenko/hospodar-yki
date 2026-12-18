@@ -11564,6 +11564,22 @@
         {
           "file": "apps/web/e2e/research-design.spec.ts",
           "contains": "R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 px reflow and 200 % text, focus never hidden; no engagement theatre, notification prompts or tracking"
+        },
+        {
+          "file": "apps/web/e2e/fixtures.ts",
+          "contains": "Ukrainian text inside an element marked lang=\\\"fi\\\" (WCAG 3.1.2)"
+        },
+        {
+          "file": "apps/web/e2e/dialogue.spec.ts",
+          "contains": "task-based: before the first own word the learner sees who they are, whom they talk to and what they want"
+        },
+        {
+          "file": "apps/web/e2e/r06-r08.spec.ts",
+          "contains": "R08 drafts: a field named Finnish that holds Ukrainian is shown to the S2 reviewer as such, never marked lang=fi"
+        },
+        {
+          "file": "apps/web/src/content/language-fields.test.ts",
+          "contains": "no `*_fi` text in any content JSON is Ukrainian, apart from the 14 R08 drafts awaiting S2"
         }
       ]
     },

@@ -56,13 +56,17 @@ const GROUP_UK: Record<string, string> = {
   identity: "Я і моє життя", housing: "Житло", home: "Житло", services: "Послуги й покупки", shopping: "Послуги й покупки", culture: "Культура й дозвілля",
   travel: "Подорожі й транспорт", transport: "Подорожі й транспорт", health: "Здоров'я", work: "Робота", environment: "Довкілля", society: "Суспільство",
   functions: "Корисні звороти", education: "Навчання", leisure: "Дозвілля", official: "Офіційні справи", authorities: "Офіційні справи",
-  partitiivi: "partitiivi", partitiivi_context: "partitiivi (залежить від змісту)", elatiivi: "elatiivi", illatiivi: "illatiivi", allatiivi: "allatiivi", ablatiivi: "ablatiivi",
+  partitiivi: "partitiivi", partitiivi_context: "partitiivi", elatiivi: "elatiivi", illatiivi: "illatiivi", allatiivi: "allatiivi", ablatiivi: "ablatiivi",
   MA_infinitiivi_illatiivi: "MA-infinitiivi (illatiivi)",
   Gen: "genetiivi", Par: "partitiivi", Ill: "illatiivi", Ela: "elatiivi", All: "allatiivi", Ade: "adessiivi",
   Conditional: "konditionaali", Passive: "passiivi",
   tenses: "Часи дієслова", clock: "Годинник і час",
 };
-export const groupLabel = (group: string) => GROUP_UK[group] ?? group;
+/** A Finnish case term that needs a word of Ukrainian beside it, kept apart so the term and the note carry their own language. */
+const GROUP_NOTE_UK: Record<string, string> = { partitiivi_context: "залежить від змісту" };
+export const groupName = (group: string) => GROUP_UK[group] ?? group;
+export const groupNote = (group: string): string | null => GROUP_NOTE_UK[group] ?? null;
+export const groupLabel = (group: string) => { const note = groupNote(group); return note ? `${groupName(group)} (${note})` : groupName(group); };
 export const PRACTICE_KINDS: { kind: PracticeKind; title: string; about: string }[] = [
   { kind: "paraphrase", title: "Те саме іншими словами", about: "Обери речення з тим самим значенням, потім перекажи своїми словами." },
   { kind: "reaction", title: "Реакція в ситуації", about: "Коротка усна відповідь у побутовій ситуації: прохання, відмова, уточнення." },
