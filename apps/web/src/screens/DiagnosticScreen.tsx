@@ -8,6 +8,7 @@ import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const NEXT_UK = {
@@ -246,7 +247,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
                 {r.isCorrect
                   ? <><strong>Правильно з першої спроби</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
                   : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi ?? "—"}</span> · ключ: <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>}
-                {r.explanation_uk && <><br /><span className="muted">{r.explanation_uk}</span></>}
+                {r.explanation_uk && <><br /><span className="muted"><UkWithFi text={r.explanation_uk} /></span></>}
               </li>
             ))}
           </ol>

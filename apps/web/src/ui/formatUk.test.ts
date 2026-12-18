@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countUk, durationUk, sizeUk } from "./formatUk.ts";
+import { countUk, durationUk, levelUk, sizeUk } from "./formatUk.ts";
 
 describe("Ukrainian lengths and counts for learner labels", () => {
   it("a clip length is minutes and seconds, never a decimal minute", () => {
@@ -26,5 +26,16 @@ describe("Ukrainian lengths and counts for learner labels", () => {
       ["1 питання", "2 питання", "4 питання", "5 питань", "11 питань", "12 питань", "21 питання", "22 питання", "25 питань"]);
     expect(countUk(1, ["хвилина", "хвилини", "хвилин"])).toBe("1 хвилина");
     expect(countUk(3, ["хвилина", "хвилини", "хвилин"])).toBe("3 хвилини");
+  });
+});
+
+describe("levelUk: a catalog level note becomes a level and who gave it, in Ukrainian", () => {
+  it("keeps only the level span and says whose estimate it is; no English reaches the learner", () => {
+    expect(levelUk("A1-A2 publisher stated / bridge into B1")).toBe("орієнтовно A1–A2 (за словами автора)");
+    expect(levelUk("B1-estimate")).toBe("орієнтовно B1 (оцінка редакції)");
+    expect(levelUk("B1-B2: explicitly claimed by creator; unofficial exam-like")).toBe("орієнтовно B1–B2 (за словами автора)");
+    expect(levelUk("A2-B1 practical colloquial chunks; editor estimate, publisher level unconfirmed")).toBe("орієнтовно A2–B1 (оцінка редакції)");
+    expect(levelUk("A2.1–B1.1")).toBe("орієнтовно A2.1–B1.1 (оцінка редакції)");
+    expect(levelUk("B1+ (publisher: B1 and up)")).toBe("орієнтовно B1+ (за словами автора)");
   });
 });

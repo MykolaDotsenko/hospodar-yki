@@ -8,6 +8,7 @@ import { masterclassDrafts } from "../storage/practiceDrafts.ts";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<MasterclassJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -38,7 +39,7 @@ export function MasterclassScreen({ repository, snapshot, onSaved, onHome, onLis
         {masterclasses.map((m, i) => (
           <li key={m.id}><button type="button" className="choice" onClick={() => setOpen(m)}>
             <span lang="fi">{i + 1}. {m.title_fi}</span>
-            <small>{MASTERCLASS_SKILL_UK[m.skill]} · {m.goal_uk} · {m.id in masterclassDrafts.read() ? "незавершений — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
+            <small>{MASTERCLASS_SKILL_UK[m.skill]} · <UkWithFi text={m.goal_uk} /> · {m.id in masterclassDrafts.read() ? "незавершений — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
           </button></li>
         ))}
       </ul>
@@ -106,7 +107,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
       <TrustNote />
       {kept && !saved && <p className="feedback" role="status" data-testid="lesson-restored">Незавершений урок відновлено з цього пристрою — з того самого кроку; дані відповіді не змінюються.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
-      <p className="muted">{m.goal_uk}. Орієнтовно {m.minutes} хв, без таймера.</p>
+      <p className="muted"><UkWithFi text={m.goal_uk} />. Орієнтовно {m.minutes} хв, без таймера.</p>
 
       {s.phase === "check" && recording && (
         <p className="feedback" data-testid="mc-recording">Запис до цієї теми має власний урок аудіювання: його питання перевіряють слухання. Пройди його спершу, якщо хочеш.{" "}
@@ -164,7 +165,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
         <>
           <p><strong>Твоя версія:</strong> <span lang="fi">{v.ownRepair}</span></p>
           <p className="feedback" role="status" data-testid="mc-corrected"><strong>Краща версія:</strong> <span lang="fi">{v.corrected_fi}</span></p>
-          <p>{v.why_uk}</p>
+          <p><UkWithFi text={v.why_uk} /></p>
           <div className="actions"><button type="button" className="btn" onClick={() => step({ type: "CONTINUE" })}>Далі</button></div>
         </>
       )}

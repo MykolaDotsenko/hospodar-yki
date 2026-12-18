@@ -8,6 +8,7 @@ import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { StepUp } from "./StepUp.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -328,7 +329,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
                   {issue && (
                     <p className="feedback warn">
                       <strong>{issue.found ? "Ти це помітив(ла)." : "Це варто змінити."}</strong> <span className="muted">({FOCUS_UK[issue.focus] ?? issue.focus})</span>{" "}
-                      <span lang="fi"><span className="learning-cue">{issue.fragment_fi}</span></span> — {issue.why_uk}
+                      <span lang="fi"><span className="learning-cue">{issue.fragment_fi}</span></span> — <UkWithFi text={issue.why_uk} />
                     </p>
                   )}
                 </div>

@@ -6,6 +6,7 @@ import { familyInfo } from "../content/workshop.ts";
 import { places } from "../content/places.ts";
 import { SKILL_UK } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 /** A plan lives only in memory for this page visit (MOT-11: nothing about it is stored without consent). */
 export interface ActiveSession { plan: SessionPlan; choice: SessionChoice }
@@ -95,7 +96,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
           return (
             <li key={`${b.kind}-${i}`} data-testid="plan-block" data-kind={b.kind} data-done={p.complete ? "yes" : "no"}>
               <p className="plan-kind">{KIND_UK[b.kind]}{b.skill ? ` · ${SKILL_UK[b.skill]}` : ""} · ≈ {b.minutes} хв</p>
-              <p className="today-title"><span {...(d.titleLang ? { lang: d.titleLang } : {})}>{d.title}</span>{d.place && <small className="muted"> · {d.place}</small>}</p>
+              <p className="today-title"><span {...(d.titleLang ? { lang: d.titleLang } : {})}>{d.titleLang === "fi" ? d.title : <UkWithFi text={d.title} />}</span>{d.place && <small className="muted"> · {d.place}</small>}</p>
               <p className="today-why">{d.why}</p>
               <p className="muted" aria-live="polite">{p.complete ? <><Icon name="ok" size={16} /> Зроблено</> : p.of > 1 ? `Зроблено ${p.done} з ${p.of}` : "Ще не почато"}</p>
               {!p.complete && <div className="actions"><button type="button" className={main ? "btn" : "btn secondary"} onClick={() => open(b, i)}>{p.done > 0 ? "Продовжити" : "Почати"}</button></div>}

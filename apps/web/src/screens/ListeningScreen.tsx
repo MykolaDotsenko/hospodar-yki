@@ -14,6 +14,7 @@ import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { isPublishedItem } from "../content/release.ts";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
 import { countUk, durationUk } from "../ui/formatUk.ts";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
 
@@ -385,7 +386,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
                 {r.isCorrect
                   ? <><strong>Правильно</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
                   : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi ?? "—"}</span> · ключ: <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>}
-                {r.why_uk && <><br /><span className="muted">{r.why_uk}</span></>}
+                {r.why_uk && <><br /><span className="muted"><UkWithFi text={r.why_uk} /></span></>}
                 {s.phase === "review" && (() => {
                   const p = places.find(x => x.questionId === r.id);
                   return p ? <><br /><button type="button" className="link-btn" onClick={() => playFrom(p.seekSeconds)}>

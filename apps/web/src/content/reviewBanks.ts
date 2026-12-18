@@ -39,7 +39,9 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 
 type Json = Record<string, unknown>;
 export type WalkScreen = "mission" | "r08" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
-export interface ReviewUnit { file: string; id: string; item: Json; label: string }
+export interface ReviewUnit { file: string; id: string; item: Json; label: string;
+  /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
+  labelLang?: "fi" | "uk" }
 export interface ReviewBank {
   id: string; title_uk: string; skills: ReviewSkill[]; audio: boolean;
   /** Where a learner meets it; `walk` opens that real screen in the reviewer sandbox (perItem: straight at this unit). */
@@ -66,11 +68,15 @@ export const REVIEWABLE_SOURCE_CATALOGS = ["sources/audio/oph-adult-spoken-finni
 export const unitId = (item: Json) => String(item.id ?? item.lesson_id ?? item.task_id ?? "");
 const LABEL_KEYS = ["prompt_fi", "title_fi", "expression_fi", "construction_fi", "question_fi", "stimulus_fi", "source_fi", "initial_prompt_fi",
   "fi", "first_task_fi", "name", "title_uk", "work"];
-const labelOf = (item: Json) => {
-  for (const k of LABEL_KEYS) if (typeof item[k] === "string" && (item[k] as string).trim()) return (item[k] as string).trim();
-  return unitId(item);
+const labelOf = (item: Json): { label: string; labelLang?: "fi" | "uk" } => {
+  for (const k of LABEL_KEYS) if (typeof item[k] === "string" && (item[k] as string).trim()) {
+    const label = (item[k] as string).trim();
+    if (/[\u0400-\u04FF]/.test(label)) return { label, labelLang: "uk" };
+    return k.endsWith("_fi") || k === "fi" ? { label, labelLang: "fi" } : { label };
+  }
+  return { label: unitId(item) };
 };
-const unit = (file: string) => (item: Json): ReviewUnit => ({ file, id: unitId(item), item, label: labelOf(item) });
+const unit = (file: string) => (item: Json): ReviewUnit => ({ file, id: unitId(item), item, ...labelOf(item) });
 /** True when the item or anything nested in it is an EXAM item — such a unit would expose it, so it is held out whole. */
 export function containsExamItem(v: unknown): boolean {
   if (Array.isArray(v)) return v.some(containsExamItem);
@@ -100,7 +106,7 @@ const themeUnits = Object.entries(themeFiles).sort(([a], [b]) => a.localeCompare
 });
 
 export const reviewBanks: ReviewBank[] = [
-  { id: "cloze", title_uk: "Граматика в контексті (cloze)", skills: ["grammar"], audio: false, source: ORIGINAL,
+  { id: "cloze", title_uk: "Граматика в контексті (пропуск у реченні)", skills: ["grammar"], audio: false, source: ORIGINAL,
     where_uk: "Навчання → місія; майстерня слабких місць", walk: { screen: "mission", perItem: true },
     ...rows(cloze, "exercises", `${B1}/grammar/contextual-cloze.json`) },
   { id: "r08", title_uk: "Значення → форма (R08, чернетки)", skills: ["grammar"], audio: false, source: ORIGINAL,

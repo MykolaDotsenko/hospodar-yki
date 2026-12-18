@@ -13,6 +13,7 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { LocationScheme } from "../ui/LocationScheme.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 const STEPS: Array<{ phase: MissionPhase; label: string }> = [
   { phase: "answer", label: "Спроба" },
@@ -288,7 +289,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
             <p className="muted" data-testid="mission-own">Твоя перша спроба: <span lang="fi">{mission.firstAnswer}</span>
               {mission.secondAnswer && <> · друга: <span lang="fi">{mission.secondAnswer}</span></>}</p>
           )}
-          {task.explanation_uk && <p>{task.explanation_uk}</p>}
+          {task.explanation_uk && <p><UkWithFi text={task.explanation_uk} /></p>}
           {mission.firstCorrect !== null && (() => {                          // LE-11: the own mark and the answer, one calm sentence
             const note = confidenceNote(mission.confidence, mission.firstCorrect);
             return note && <p className="muted" data-testid="confidence-note">{CONFIDENCE_NOTE_UK[note]}</p>;

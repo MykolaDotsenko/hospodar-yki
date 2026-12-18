@@ -24,3 +24,16 @@ export function countUk(n: number, forms: readonly [one: string, few: string, ma
   const c = rules.select(n);
   return `${n} ${c === "one" ? forms[0] : c === "few" ? forms[1] : forms[2]}`;
 }
+
+/**
+ * A catalog's free-text level note («A1-A2 publisher stated / bridge into B1», «B1-estimate», «B1-B2: explicitly claimed
+ * by creator») shown to a learner as the level and who gave it, in Ukrainian — never the editor's English note.
+ * Without a recognisable level the note is left out rather than shown raw.
+ */
+export function levelUk(note: string): string {
+  const m = /([ABC][12](?:\.[123])?\+?)(?:\s*[-–]\s*([ABC][12](?:\.[123])?\+?))?/.exec(note);
+  if (!m) return "рівень не вказано";
+  const level = m[2] ? `${m[1]}–${m[2]}` : m[1]!;
+  const byAuthor = /publisher|creator/i.test(note) && !/editor estimate|publisher level unconfirmed/i.test(note);
+  return `орієнтовно ${level} (${byAuthor ? "за словами автора" : "оцінка редакції"})`;
+}

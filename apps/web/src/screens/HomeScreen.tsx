@@ -13,6 +13,7 @@ import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
 import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type PlanTarget } from "./SessionPlanPanel.tsx";
 import { MyGoals, Welcome } from "./Welcome.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 export type HomeTarget = "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
@@ -90,12 +91,12 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
       {!welcome && !session && first && (
         <section className="today" aria-labelledby="today-title">
           <h2 id="today-title" className="today-kicker">Твій наступний крок</h2>
-          <p className="today-title">{first.title}</p>
+          <p className="today-title"><UkWithFi text={first.title} /></p>
           <p className="today-why">{first.why}</p>
           <div className="actions"><button type="button" className="btn" onClick={() => go(first.go)}>{first.cta}</button></div>
           {rest.length > 0 && (
             <ul className="today-rest" aria-label="Також на сьогодні">
-              {rest.map(r => <li key={r.cta}><span>{r.title}</span> <button type="button" className="btn secondary" onClick={() => go(r.go)}>{r.cta}</button></li>)}
+              {rest.map(r => <li key={r.cta}><span><UkWithFi text={r.title} /></span> <button type="button" className="btn secondary" onClick={() => go(r.go)}>{r.cta}</button></li>)}
             </ul>
           )}
           {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds }))} />}

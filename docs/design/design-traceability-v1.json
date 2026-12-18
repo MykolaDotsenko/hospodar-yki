@@ -10968,8 +10968,8 @@
       "status": "PARTIAL",
       "evidence": [
         {
-          "file": "apps/web/src/screens/MediaScreen.tsx",
-          "contains": "(оцінка редакції)"
+          "file": "apps/web/src/ui/formatUk.ts",
+          "contains": "оцінка редакції"
         }
       ],
       "gap": "UI labels the level as an editorial estimate; no automated test."
@@ -11071,8 +11071,8 @@
       "status": "PARTIAL",
       "evidence": [
         {
-          "file": "apps/web/src/screens/MediaScreen.tsx",
-          "contains": "(оцінка редакції)"
+          "file": "apps/web/src/ui/formatUk.ts",
+          "contains": "оцінка редакції"
         }
       ],
       "gap": "Editorial labelling; no automated level check."
@@ -11190,8 +11190,8 @@
       "status": "PARTIAL",
       "evidence": [
         {
-          "file": "apps/web/src/screens/MediaScreen.tsx",
-          "contains": "(оцінка редакції)"
+          "file": "apps/web/src/ui/formatUk.ts",
+          "contains": "оцінка редакції"
         }
       ],
       "gap": "Editorial labelling; no automated check."
@@ -11255,8 +11255,8 @@
       "status": "PARTIAL",
       "evidence": [
         {
-          "file": "apps/web/src/screens/MediaScreen.tsx",
-          "contains": "(оцінка редакції)"
+          "file": "apps/web/src/ui/formatUk.ts",
+          "contains": "оцінка редакції"
         },
         {
           "file": "scripts/validate_youtube_video_catalog.py",
@@ -11348,14 +11348,17 @@
       "id": "V5-AC-04",
       "source": "sources/youtube/YOUTUBE-AND-YLE-B1-HIGH-VALUE-ROUND5-2026-10.md",
       "summary": "Publisher B1/B2 kept as the author's claim, not our assessment",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
+          "file": "apps/web/src/ui/formatUk.test.ts",
+          "contains": "keeps only the level span and says whose estimate it is; no English reaches the learner"
+        },
+        {
           "file": "apps/web/src/screens/MediaScreen.tsx",
-          "contains": "(оцінка редакції)"
+          "contains": "levelUk(l.cefr_estimate)"
         }
-      ],
-      "gap": "No automated check."
+      ]
     },
     {
       "id": "V5-AC-05",
@@ -11611,7 +11614,7 @@
         },
         {
           "file": "apps/web/e2e/fixtures.ts",
-          "contains": "Ukrainian text inside an element marked lang=\\\"fi\\\" (WCAG 3.1.2)"
+          "contains": "Language of parts (WCAG 3.1.2): Ukrainian marked lang="
         },
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
@@ -11624,6 +11627,14 @@
         {
           "file": "apps/web/src/content/language-fields.test.ts",
           "contains": "no `*_fi` text in any content JSON is Ukrainian, apart from the 14 R08 drafts awaiting S2"
+        },
+        {
+          "file": "apps/web/src/ui/UkWithFi.test.ts",
+          "contains": "Finnish quoted in Ukrainian prose is marked lang=fi, nothing else"
+        },
+        {
+          "file": "apps/web/src/ui/formatUk.test.ts",
+          "contains": "a catalog level note becomes a level and who gave it, in Ukrainian"
         }
       ]
     },

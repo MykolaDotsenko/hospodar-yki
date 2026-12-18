@@ -45,7 +45,7 @@ test("walking a task saves only into a throwaway sandbox: learner progress is ne
   await expect(page.locator(".today")).toBeVisible();
   expect(await learnerRevision(page)).toBeNull();
   await openReviewer(page);
-  await page.getByRole("button", { name: "Граматика в контексті (cloze)" }).click();
+  await page.getByRole("button", { name: "Граматика в контексті (пропуск у реченні)" }).click();
   await page.getByRole("list", { name: "Одиниці банку" }).getByRole("button").first().click();
   await expect(page.locator(".review-key").first()).toBeVisible();                          // keys beside the task, before walking
   await page.getByRole("button", { name: "Пройти як учень" }).click();

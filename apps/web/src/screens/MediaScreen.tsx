@@ -7,6 +7,8 @@ import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { IN_RELEASE } from "../content/release.ts";
 import { durationUk } from "../ui/formatUk.ts";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { levelUk } from "../ui/formatUk.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Tab = "voices" | "video" | "pictures" | "illustrations" | "links";
@@ -133,13 +135,13 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
             {learnMore.map(g => g.links.length > 0 && (
               <section key={g.id} className="learn-more" aria-labelledby={`lm-${g.id}`} data-testid={`learn-more-${g.id}`}>
                 <h2 id={`lm-${g.id}`}>{g.title_uk}</h2>
-                <p className="muted">{g.about_uk}</p>
+                <p className="muted"><UkWithFi text={g.about_uk} /></p>
                 <ul className="learn-more-list">
                   {g.links.map(l => (
                     <li key={l.id}>
                       <a href={l.url} target="_blank" rel="noopener noreferrer"><span lang="fi">{l.title}</span> ↗</a>
                       <p className="muted">{[l.by, l.level, l.host].filter(Boolean).join(" · ")}</p>
-                      <p>{l.why_uk}</p>
+                      <p><UkWithFi text={l.why_uk} /></p>
                       {l.prompt_fi && !IN_RELEASE && <p>Після перегляду спробуй сам(а) (чернетка): <span lang="fi">{l.prompt_fi}</span></p>}
                     </li>
                   ))}
@@ -151,7 +153,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
               {externalLinks.map(l => (
                 <li key={l.id} className="media-card">
                   <h3 lang="fi">{l.title}</h3>
-                  <p className="muted">{l.creator}{l.cefr_estimate ? ` · орієнтовно ${l.cefr_estimate} (оцінка редакції)` : ""}</p>
+                  <p className="muted">{l.creator}{l.cefr_estimate ? ` · ${levelUk(l.cefr_estimate)}` : ""}</p>
                   {l.original_question_seeds?.length && !IN_RELEASE ? (                 /* draft Finnish questions: beta builds only */
                     <><p>Питання до перегляду (чернетки):</p><ul lang="fi">{l.original_question_seeds.map(q => <li key={q.id}>{q.prompt_fi}</li>)}</ul></>
                   ) : null}

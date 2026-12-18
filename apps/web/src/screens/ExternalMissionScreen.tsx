@@ -8,6 +8,7 @@ import { externalDrafts } from "../storage/practiceDrafts.ts";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 /** What the learner does: «Аудіювання», or «Письмо · джерело: запис» when the task is to write with the source as model. */
 const skillLabel = (m: ExternalMission) => m.responseSkill === m.skill ? SKILL_UK[m.skill] : `${SKILL_UK[m.responseSkill]} · джерело: ${m.skill === "listening" ? "запис" : "текст"}`;
@@ -134,7 +135,7 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
       {s.phase === "reflect" && (
         <>
           <p><strong>Твоя відповідь:</strong> <span lang="fi">{v.ownAnswer}</span></p>
-          <p className="feedback" role="status" data-testid="ext-reflection">{v.reflection_uk}</p>
+          <p className="feedback" role="status" data-testid="ext-reflection"><UkWithFi text={v.reflection_uk} /></p>
           {v.afterUrl && <p data-testid="ext-teacher-page">Тепер можна звірити з матеріалами вчителя на сайті видавця:{" "}
             <a href={v.afterUrl} target="_blank" rel="noopener noreferrer">сторінка з відповідями ↗</a></p>}
           <div className="actions"><button type="button" className="btn" onClick={() => step({ type: "CONTINUE" })}>Далі: нова ситуація</button></div>

@@ -3,6 +3,7 @@ import { addDiagnostic, interlocutorEvidence, INTERLOCUTOR_LADDER, REGISTER_MAX_
   type LadderTarget, type LearnerState, type PracticeLine } from "@hospodar/domain";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -64,15 +65,15 @@ export function InterlocutorShift({ card, situation, repository, snapshot, onSav
   return (
     <section className="stepup" aria-labelledby="register-title">
       <h2 id="register-title">Співрозмовник {index + 1} з {INTERLOCUTOR_LADDER.length}: {step.who_uk}</h2>
-      {index === 0 && <p className="muted">{SAME_ACT_UK} {REGISTER_NOTE_UK}</p>}
-      <p className={situation.lang === "fi" ? "prompt" : undefined} lang={situation.lang}>{situation.text}</p>
-      <p data-testid="register-cue"><strong>{step.cue_uk}</strong></p>
+      {index === 0 && <p className="muted"><UkWithFi text={`${SAME_ACT_UK} ${REGISTER_NOTE_UK}`} /></p>}
+      <p className={situation.lang === "fi" ? "prompt" : undefined} lang={situation.lang}>{situation.lang === "uk" ? <UkWithFi text={situation.text} /> : situation.text}</p>
+      <p data-testid="register-cue"><strong><UkWithFi text={step.cue_uk} /></strong></p>
       <form onSubmit={e => void save(e)} noValidate>
         <label className="field" htmlFor="register-text">Твоя відповідь фінською для цієї людини (без оцінки)</label>
         <textarea id="register-text" className="answer" lang="fi" rows={3} maxLength={REGISTER_MAX_CHARS} disabled={saving} value={text} onChange={e => setText(e.target.value)} />
         <fieldset className="choices-set">
           <legend>Чи доречно це звучить для цієї людини? <span className="muted">(самоперевірка — не оцінка; познач, що вдалося)</span></legend>
-          {step.checks_uk.map((c, i) => <label key={c} className="radio"><input type="checkbox" checked={checked.includes(i)} onChange={() => toggle(i)} /> {c}</label>)}
+          {step.checks_uk.map((c, i) => <label key={c} className="radio"><input type="checkbox" checked={checked.includes(i)} onChange={() => toggle(i)} /> <UkWithFi text={c} /></label>)}
         </fieldset>
         {error && <p className="feedback error" role="alert">{error}</p>}
         <div className="actions">

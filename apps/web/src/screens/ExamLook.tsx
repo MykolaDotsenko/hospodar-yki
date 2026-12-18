@@ -2,6 +2,7 @@ import { useState } from "react";
 import { examLook } from "../content/examLook.ts";
 import { localDate, markModelAnswersSeen, unmarkModelAnswersSeen, videoCheckStatus, type ExamLookLink } from "@hospodar/domain";
 import { readVideoExposure, updateVideoExposure } from "../storage/videoExposure.ts";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 const GROUPS: { id: ExamLookLink["group"]; title_uk: string }[] = [
   { id: "oph", title_uk: "Сторінки OPH" },
@@ -34,9 +35,9 @@ export function ExamLook() {
             <ul className="learn-more-list">
               {rows.map(l => (
                 <li key={l.id}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer">{l.title_uk} ↗</a>
+                  <a href={l.url} target="_blank" rel="noopener noreferrer"><UkWithFi text={l.title_uk} /> ↗</a>
                   <p className="muted">{[l.by, l.host].filter(Boolean).join(" · ")}</p>
-                  <p>{l.note_uk}</p>
+                  <p><UkWithFi text={l.note_uk} /></p>
                   {l.answersFrom && <p data-testid="exam-look-answers"><strong>Зразки відповідей — з {l.answersFrom}.</strong> До цього місця відповідай сам(а).</p>}
                   {l.answersFrom && (videoCheckStatus(seen, l.id) === "seen"
                     ? <p className="muted" data-testid={`exposure-${l.id}`}>Ти вже бачив(ла) зразки відповідей у цьому відео — тепер це приклад, а не нова перевірка.{" "}

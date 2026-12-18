@@ -22,6 +22,7 @@ import { DiagnosticScreen } from "./DiagnosticScreen.tsx";
 import { MasterclassScreen } from "./MasterclassScreen.tsx";
 import { ExternalMissionScreen } from "./ExternalMissionScreen.tsx";
 import { MediaScreen } from "./MediaScreen.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 /**
  * S2 reviewer workspace (docs/29 stage 1, QL-01, CURATED, LE-13). For every LEARN bank: walk a task on the real learner
@@ -101,8 +102,8 @@ function Workspace({ onHome }: { onHome: () => void }) {
     return (
       <section className="panel review-unit" aria-labelledby="unit-title">
         {banner}
-        <p className="eyebrow">{bank.title_uk} · {view.index + 1} з {bank.units.length}</p>
-        <h1 id="unit-title" tabIndex={-1}>{u.label}</h1>
+        <p className="eyebrow"><UkWithFi text={bank.title_uk} /> · {view.index + 1} з {bank.units.length}</p>
+        <h1 id="unit-title" tabIndex={-1} lang={u.labelLang}>{u.label}</h1>
         <dl className="place-status">
           <div><dt>Ідентифікатор</dt><dd><code>{u.id}</code></dd></div>
           <div><dt>Файл</dt><dd><code>{u.file}</code></dd></div>
@@ -133,7 +134,7 @@ function Workspace({ onHome }: { onHome: () => void }) {
     <section className="panel" aria-labelledby="bank-title">
       {banner}
       <p className="eyebrow">Банк контенту</p>
-      <h1 id="bank-title">{bank.title_uk}</h1>
+      <h1 id="bank-title"><UkWithFi text={bank.title_uk} /></h1>
       <p>Де бачить учень: {bank.where_uk}. Навички за замовчуванням: {bank.skills.map(s => REVIEW_SKILL_UK[s]).join(", ")}.{bank.audio ? " Є аудіо: перевір його разом із транскриптом." : ""}</p>
       {bank.heldOutForExam > 0 && <p className="muted">Ще {bank.heldOutForExam} одиниці цього файлу входять у пробний іспит, тому тут не показуються.</p>}
       {bank.walk && !bank.walk.perItem && <div className="actions"><button type="button" className="btn" onClick={() => setView({ kind: "walk", bank: bank.id, index: null })}>Пройти банк як учень</button></div>}
@@ -143,7 +144,7 @@ function Workspace({ onHome }: { onHome: () => void }) {
           return (
             <li key={key(u.file, u.id)} data-unit={u.id} data-file={u.file} data-hash={ready?.get(key(u.file, u.id)) ?? ""}>
               <button type="button" className="choice" onClick={() => setView({ kind: "unit", bank: bank.id, index: i })}>
-                <span>{u.label}</span>
+                <span lang={u.labelLang}>{u.label}</span>
                 <small>{u.id} · {STATUS_UK[statusOf(u)]}{d ? ` · твоє рішення: ${d.decision === "approve" ? "схвалити" : "повернути"}` : ""}</small>
               </button>
             </li>
@@ -216,7 +217,7 @@ function Banks({ banner, session, ready, statusOf, persist, open, onHome }: {
           <tbody>
             {reviewBanks.map(b => (
               <tr key={b.id} data-bank={b.id}>
-                <th scope="row"><button type="button" className="linkish" onClick={() => open(b.id)}>{b.title_uk}</button></th>
+                <th scope="row"><button type="button" className="linkish" onClick={() => open(b.id)}><UkWithFi text={b.title_uk} /></button></th>
                 <td>{b.units.length}</td>
                 <td>{b.units.filter(u => statusOf(u) === "approved").length}</td>
                 <td>{session.decisions.filter(d => b.units.some(u => u.file === d.file && u.id === d.item_id)).length}</td>

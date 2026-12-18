@@ -11,6 +11,7 @@ import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { StepUp } from "./StepUp.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<PracticeJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -43,7 +44,7 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   return (
     <section className="panel" data-accent="grammar" aria-labelledby="pr-title">
       <Eyebrow accent="grammar">Навчання · практика без підказки</Eyebrow>
-      <h1 id="pr-title">{meta ? meta.title : "Практика без підказки"}</h1>
+      <h1 id="pr-title">{meta ? <UkWithFi text={meta.title} /> : "Практика без підказки"}</h1>
       <p>Спершу твоя власна відповідь. Лише потім — зразок і пояснення. Наостанок — нова ситуація без зразка.</p>
       <TrustNote many>Тексти не оцінюються автоматично.</TrustNote>
       {!meta && due.length > 0 && (
@@ -56,7 +57,7 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
             const pool = practiceCards.filter(c => c.kind === k.kind);
             const finished = pool.filter(c => done.has(`${c.id}-transfer`)).length;
             return <li key={k.kind}><button type="button" className="choice" onClick={() => chooseKind(k.kind)}>
-              <span>{k.title}</span><small>{k.about} · пройдено {finished} з {pool.length}</small>
+              <span><UkWithFi text={k.title} /></span><small><UkWithFi text={k.about} /> · пройдено {finished} з {pool.length}</small>
             </button></li>;
           })}
         </ul>
@@ -88,7 +89,7 @@ function CardList({ title, about, pool, theme, onTheme, onlyNew, onOnlyNew, stat
   const filtered = shown.length !== pool.length;
   return (
     <>
-      <p className="muted">{about}</p>
+      <p className="muted"><UkWithFi text={about} /></p>
       {(filterable || pool.some(finished)) && (
         <div className="list-filter" role="group" aria-label="Які картки показати">
           {filterable && <><label className="field" htmlFor="pr-theme">{byCase ? "Один відмінок (за бажанням; інакше — вперемішку)" : "Тема карток"}</label>
@@ -105,7 +106,7 @@ function CardList({ title, about, pool, theme, onTheme, onlyNew, onOnlyNew, stat
           {shown.map(({ c, n }) => {
             const preview = practicePreview(c);                                  // what the card is about — its prompt, never the answer
             return <li key={c.id}><button type="button" className="choice" onClick={() => onOpen(c)}>
-              <span>Картка {n}{preview && <> ·{"\u00a0"}<span className="card-preview" lang={preview.lang}>{preview.text}</span></>}</span>
+              <span>Картка {n}{preview && <> ·{"\u00a0"}<span className="card-preview" lang={preview.lang}>{preview.lang === "uk" ? <UkWithFi text={preview.text} /> : preview.text}</span></>}</span>
               <small>{namesTheCase(c) ? status(c) : `${groupLabel(c.group)} · ${status(c)}`}</small>
             </button></li>;
           })}
@@ -143,7 +144,7 @@ function PlanBack({ plan }: { plan: string }) {
 
 function Lines({ lines }: { lines: PracticeLine[] }) {
   return <dl className="skill-lines">{lines.map((l, i) => (
-    <div key={i}><dt className="muted">{l.label_uk}</dt><dd className={l.lang === "fi" ? "prompt" : undefined} lang={l.lang}>{l.text}</dd></div>
+    <div key={i}><dt className="muted">{l.label_uk}</dt><dd className={l.lang === "fi" ? "prompt" : undefined} lang={l.lang}>{l.lang === "uk" ? <UkWithFi text={l.text} /> : l.text}</dd></div>
   ))}</dl>;
 }
 
@@ -215,7 +216,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
 
   return (
     <section className="panel" data-accent={card.attemptSkill} aria-labelledby="pr-run">
-      <Eyebrow accent={card.attemptSkill}>Практика без підказки · {meta.title}</Eyebrow>
+      <Eyebrow accent={card.attemptSkill}>Практика без підказки · <UkWithFi text={meta.title} /></Eyebrow>
       <h1 id="pr-run">{!namesTheCase(card) ? groupLabel(card.group)
         : s.phase === "plan" || s.phase === "attempt"                         // the case IS the answer: named only after the own one
           ? (card.kind === "rektio" ? "Відмінок вирішуєш сам(а)" : "Форму вирішуєш сам(а)")
@@ -341,7 +342,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
       {s.phase === "transfer" && v.transfer && (
         <form onSubmit={e => void finish(e)} noValidate>
           <p className="muted">{v.transfer.label_uk}</p>
-          <p className={v.transfer.lang === "fi" ? "prompt" : undefined} lang={v.transfer.lang}>{v.transfer.text}</p>
+          <p className={v.transfer.lang === "fi" ? "prompt" : undefined} lang={v.transfer.lang}>{v.transfer.lang === "uk" ? <UkWithFi text={v.transfer.text} /> : v.transfer.text}</p>
           <label className="field" htmlFor="pr-transfer">{speaking ? "Твої репліки фінською (можна сказати вголос; без оцінки)" : "Твій текст фінською (без оцінки)"}</label>
           <textarea id="pr-transfer" className="answer" lang="fi" rows={3} maxLength={PRACTICE_MAX_CHARS} disabled={saving} value={value} onChange={e => setValue(e.target.value)} />
           {error && <p className="feedback error" role="alert">{error}</p>}
