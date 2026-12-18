@@ -17,6 +17,7 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeVisible();
   await expect(page.getByText(/Не офіційний YKI/).first()).toBeVisible();
   await expect(page.locator(".pill", { hasText: "02 · Симуляція YKI" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Aloita/ }).locator('[lang="fi"]')).toHaveText("Aloita");   // WCAG 3.1.2: «Aloita · Почати»
   await page.getByRole("button", { name: /Aloita/ }).click();
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   await expect(page.getByText("Harjoituskoe · epävirallinen")).toBeVisible();
@@ -45,6 +46,8 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   await noLearningAids(page);
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Tulokset/ }).locator('[lang="fi"]')).toHaveText("Tulokset");
+  await expect(page.locator(".eyebrow [lang=\"fi\"]", { hasText: "harjoituskoe" })).toBeVisible();
   await expect(page.getByText(/не оцінюються автоматично/)).toBeVisible();
   await expect(page.locator(".skill-lines li", { hasText: "Говоріння" }).first()).toContainText("1 без оцінки");
   // Each answered item says what the learner chose: a wrong one names the own answer next to the key; an empty one has none.

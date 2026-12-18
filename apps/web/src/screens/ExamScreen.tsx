@@ -98,8 +98,8 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
     const used = profileById(session!.profileId);
     return (
       <section className="panel exam" aria-labelledby="ex-res">
-        <p className="eyebrow">02 · Симуляція YKI · harjoituskoe</p>
-        <h1 id="ex-res" ref={heading} tabIndex={-1}>Tulokset · Результати</h1>
+        <p className="eyebrow">02 · Симуляція YKI · <span lang="fi">harjoituskoe</span></p>
+        <h1 id="ex-res" ref={heading} tabIndex={-1}><span lang="fi">Tulokset</span> · Результати</h1>
         <p className="qualification">Лише точність завдань із ключем. Письмо й говоріння не оцінюються автоматично. Це не офіційний YKI і не прогноз рівня.</p>
         <ul className="skill-lines">
           {/* only the parts of this attempt: a listening-only subtest is not four lines with three dashes */}
@@ -410,7 +410,7 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
       {skills.length > 0 && <ExamKeyboardCheck skills={partial ? skills : null} />}
       {pending.length > 0 && <p className="muted" data-testid="device-pending">Ще не підтверджено: {pending.map(d => d === "headphones" ? "навушники" : "мікрофон").join(", ")}. Почати можна й так, але перевірка вбереже від технічної проблеми посеред завдання.</p>}
       <div className="actions">
-        <button type="button" className="btn" disabled={skills.length === 0} onClick={() => onStart(blueprint, minutes, partial ? skills : null, profile, profile.kind === "PRACTICE" ? choices : null)}>Aloita · Почати</button>
+        <button type="button" className="btn" disabled={skills.length === 0} onClick={() => onStart(blueprint, minutes, partial ? skills : null, profile, profile.kind === "PRACTICE" ? choices : null)}><span lang="fi">Aloita</span> · Почати</button>
         <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
       </div>
       {skills.length === 0 && <p className="feedback error" role="alert">Обери хоча б одну навичку.</p>}
