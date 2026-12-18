@@ -439,3 +439,39 @@ test("pause and resume (COG-11): an unfinished card survives a reload at the sam
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("hospodar-yki:web:practice-drafts:v1"))).toBeNull();
 });
+
+test("card list (UIO-08): each row says what the card is about — its prompt, never the answer; a long list filters by theme and by not yet done, numbers stay", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-practice").click();
+  await page.getByRole("button", { name: /Фрази для життя/ }).click();
+  const first = page.getByRole("button", { name: /^Картка 1 / });
+  await expect(first).toContainText("переїхати до Фінляндії");
+  await expect(first.locator(".card-preview")).toHaveAttribute("lang", "uk");
+  await expect(page.getByText("muuttaa Suomeen")).toHaveCount(0);                          // the expected phrase is not in the list
+  await expect(page.getByRole("list", { name: "Фрази для життя" }).getByRole("listitem")).toHaveCount(132);
+  await page.getByLabel("Тема карток").selectOption({ label: "Робота (12)" });
+  await expect(page.getByTestId("card-count")).toHaveText("Показано 12 з 132.");
+  await expect(page.getByRole("list", { name: "Фрази для життя" }).getByRole("listitem")).toHaveCount(12);
+  await expect(page.getByRole("button", { name: /^Картка 73 · подаватися на роботу/ })).toBeVisible();   // its place in the whole list
+  await axe(page);
+  await page.getByRole("button", { name: "Інші види практики" }).click();
+
+  await page.getByRole("button", { name: /Час дієслова й годинник/ }).click();             // 11 cards: no theme filter
+  await expect(page.getByLabel("Тема карток")).toHaveCount(0);
+  await expect(page.getByLabel("Лише ще не пройдені")).toHaveCount(0);                      // nothing done yet
+  const tense = page.getByRole("button", { name: /^Картка 1 / });
+  await expect(tense.locator(".card-preview")).toHaveAttribute("lang", "fi");
+  await expect(tense).toContainText("Minä ___ suomea joka päivä.");
+  await tense.click();
+  await page.getByLabel("opiskelen", { exact: true }).check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Opiskelen suomea joka ilta.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено на цьому пристрої/)).toBeVisible();
+  await page.getByRole("button", { name: "До списку карток" }).click();
+  await page.getByLabel("Лише ще не пройдені").check();
+  await expect(page.getByTestId("card-count")).toHaveText("Показано 10 з 11.");
+  await expect(page.getByRole("button", { name: /^Картка 1 / })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Картка 2 / })).toBeVisible();
+});

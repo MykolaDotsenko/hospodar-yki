@@ -117,6 +117,9 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 .plan-start > span { flex: 1 1 100%; color: var(--muted); }
 .plan-choice { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); margin-top: var(--space-md); max-width: 30em; }
 .plan-choice select { min-height: 44px; max-width: 100%; padding: 0 var(--space-md); border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); }
+.list-filter { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); margin: var(--space-md) 0; max-width: 30em; }
+.list-filter select { min-height: 44px; max-width: 100%; padding: 0 var(--space-md); border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); }
+.choice .card-preview { font-weight: 450; }
 .plan-blocks { list-style: none; margin: var(--space-base) 0 0; padding: 0; }
 .plan-blocks li { padding: var(--space-md) 0; border-top: 1px solid var(--stroke); }
 .plan-blocks li[data-done="yes"] .today-title { color: var(--muted); }

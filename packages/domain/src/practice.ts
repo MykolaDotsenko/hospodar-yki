@@ -322,6 +322,21 @@ export function practiceDue<T extends PracticeCard>(state: LearnerState, cards: 
 }
 
 /**
+ * What a card is about, for its row in the card list: the learner's own language when the prompt has it (chunk, rektio,
+ * opinion), otherwise the first Finnish prompt line. Only `prompt` is read — the text the learner sees before answering
+ * anyway — never `reveal`, `choice` or `transfer`, so the list cannot show the expected answer. Cut at a word boundary.
+ */
+export function practicePreview(card: PracticeCard, max = 60): { text: string; lang: "fi" | "uk" } | null {
+  const line = card.prompt.find(l => l.lang === "uk" && l.text.trim()) ?? card.prompt.find(l => l.text.trim());
+  if (!line) return null;
+  const text = line.text.replace(/\s+/g, " ").trim();
+  if (text.length <= max) return { text, lang: line.lang };
+  const cut = text.slice(0, max + 1);
+  const space = cut.lastIndexOf(" ");
+  return { text: `${(space > max / 2 ? cut.slice(0, space) : text.slice(0, max)).replace(/[\s,;:.–—-]+$/u, "")}…`, lang: line.lang };
+}
+
+/**
  * The next new card of the same kind after a finished one. For rektio it is the first unfinished card whose case differs
  * from the one just practised (interleaving); for every other kind, simply the next unfinished one.
  */

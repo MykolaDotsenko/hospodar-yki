@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, fluencyEvidence, fluencySecondsLeft, FLUENCY_ROUNDS_SECONDS, type FluencyFeel, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
+import { addDiagnostic, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, fluencyEvidence, fluencySecondsLeft, FLUENCY_ROUNDS_SECONDS, type FluencyFeel, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
   type LearnerState, type PracticeCard, type PracticeEvent, type PracticeJudgement, type PracticeKind, type PracticeLine, type PracticeSession } from "@hospodar/domain";
 import { PRACTICE_KINDS, groupLabel, practiceCards } from "../content/practice.ts";
 import { illustrations } from "../content/media.ts";
@@ -30,6 +30,9 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   const due = practiceDue(snapshot.state, practiceCards);
   const drafts = readPracticeDrafts();                                     // COG-11: unfinished cards on this device
   const [runId, setRunId] = useState(0);                                  // a due card may be the same card again
+  const [theme, setTheme] = useState("");                                 // learner's own filter of a long list (by learner-facing theme name)
+  const [onlyNew, setOnlyNew] = useState(false);
+  const chooseKind = (k: PracticeKind | null) => { setKind(k); setTheme(""); setOnlyNew(false); };
   const open = (c: PracticeCard | null) => { setCard(c); setRunId(n => n + 1); };
 
   if (card) return <PracticeRun key={`${card.id}-${runId}`} card={card} review={practiceSeenBefore(snapshot.state, card)} repository={repository} snapshot={snapshot} onSaved={onSaved}
@@ -52,29 +55,62 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
           {PRACTICE_KINDS.map(k => {
             const pool = practiceCards.filter(c => c.kind === k.kind);
             const finished = pool.filter(c => done.has(`${c.id}-transfer`)).length;
-            return <li key={k.kind}><button type="button" className="choice" onClick={() => setKind(k.kind)}>
+            return <li key={k.kind}><button type="button" className="choice" onClick={() => chooseKind(k.kind)}>
               <span>{k.title}</span><small>{k.about} · пройдено {finished} з {pool.length}</small>
             </button></li>;
           })}
         </ul>
       ) : (
-        <>
-          <p className="muted">{meta.about}</p>
-          <ul className="choices" aria-label={meta.title}>
-            {practiceCards.filter(c => c.kind === kind).map((c, i) => (
-              <li key={c.id}><button type="button" className="choice" onClick={() => open(c)}>
-                <span>Картка {i + 1}</span>
-                <small>{groupLabel(c.group)} · {c.id in drafts ? "незавершена — продовжиться з того самого місця" : done.has(`${c.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
-              </button></li>
-            ))}
-          </ul>
-        </>
+        <CardList title={meta.title} about={meta.about} pool={practiceCards.filter(c => c.kind === kind)} theme={theme} onTheme={setTheme} onlyNew={onlyNew} onOnlyNew={setOnlyNew}
+          status={c => c.id in drafts ? "незавершена — продовжиться з того самого місця" : done.has(`${c.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}
+          finished={c => done.has(`${c.id}-transfer`)} onOpen={open} />
       )}
       <div className="actions">
-        {meta && <button type="button" className="btn secondary" onClick={() => setKind(null)}>Інші види практики</button>}
+        {meta && <button type="button" className="btn secondary" onClick={() => chooseKind(null)}>Інші види практики</button>}
         <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
       </div>
     </section>
+  );
+}
+
+/**
+ * One kind's cards as ruled rows. Each row names what the card is about (its prompt — never the answer). A long list
+ * (over 12 cards in more than one theme) gets the learner's own filters: theme and «лише ще не пройдені». Numbers stay
+ * the card's place in the whole kind, so «Картка 7» is the same card whatever the filter.
+ */
+function CardList({ title, about, pool, theme, onTheme, onlyNew, onOnlyNew, status, finished, onOpen }: { title: string; about: string; pool: PracticeCard[]; theme: string; onTheme: (t: string) => void;
+  onlyNew: boolean; onOnlyNew: (v: boolean) => void; status: (c: PracticeCard) => string; finished: (c: PracticeCard) => boolean; onOpen: (c: PracticeCard) => void }) {
+  const themes = [...new Set(pool.map(c => groupLabel(c.group)))];
+  const filterable = themes.length > 1 && pool.length > 12;
+  const numbered = pool.map((c, i) => ({ c, n: i + 1 }));
+  const shown = numbered.filter(({ c }) => (!filterable || !theme || groupLabel(c.group) === theme) && (!onlyNew || !finished(c)));
+  const filtered = shown.length !== pool.length;
+  return (
+    <>
+      <p className="muted">{about}</p>
+      {(filterable || pool.some(finished)) && (
+        <div className="list-filter" role="group" aria-label="Які картки показати">
+          {filterable && <><label className="field" htmlFor="pr-theme">Тема карток</label>
+            <select id="pr-theme" value={theme} onChange={e => onTheme(e.target.value)}>
+              <option value="">Усі теми ({pool.length})</option>
+              {themes.map(t => <option key={t} value={t}>{t} ({pool.filter(c => groupLabel(c.group) === t).length})</option>)}
+            </select></>}
+          <label className="radio"><input type="checkbox" checked={onlyNew} onChange={e => onOnlyNew(e.target.checked)} /> Лише ще не пройдені</label>
+        </div>
+      )}
+      {filtered && <p className="muted" role="status" data-testid="card-count">Показано {shown.length} з {pool.length}.</p>}
+      {shown.length === 0 ? <p data-testid="card-list-empty">Тут усі картки вже пройдено. Зніми позначку «Лише ще не пройдені», щоб повторити будь-яку.</p> : (
+        <ul className="choices" aria-label={title}>
+          {shown.map(({ c, n }) => {
+            const preview = practicePreview(c);                                  // what the card is about — its prompt, never the answer
+            return <li key={c.id}><button type="button" className="choice" onClick={() => onOpen(c)}>
+              <span>Картка {n}{preview && <> ·{"\u00a0"}<span className="card-preview" lang={preview.lang}>{preview.text}</span></>}</span>
+              <small>{groupLabel(c.group)} · {status(c)}</small>
+            </button></li>;
+          })}
+        </ul>
+      )}
+    </>
   );
 }
 

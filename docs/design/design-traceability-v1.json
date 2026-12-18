@@ -795,6 +795,10 @@
         {
           "file": "apps/web/e2e/design.spec.ts",
           "contains": "typeface is the learner's choice: the device font for both languages, kept after reload; nothing else changes"
+        },
+        {
+          "file": "apps/web/e2e/practice.spec.ts",
+          "contains": "card list (UIO-08): each row says what the card is about — its prompt, never the answer; a long list filters by theme and by not yet done, numbers stay"
         }
       ]
     },
@@ -815,6 +819,10 @@
         {
           "file": "packages/domain/test/today.test.ts",
           "contains": "order follows the evidence: delayed check, then missed phrases, then scheduled grammar; at most three actions"
+        },
+        {
+          "file": "packages/domain/test/practice.test.ts",
+          "contains": "card list shows what a card is about, never its answer (UIO-08 actionable navigation)"
         }
       ]
     },
@@ -4464,6 +4472,10 @@
         {
           "file": "packages/domain/test/session-plan.test.ts",
           "contains": "only 10, 20 or 30 minutes; deterministic; a formative plan with no level, score or readiness field"
+        },
+        {
+          "file": "apps/web/e2e/practice.spec.ts",
+          "contains": "card list (UIO-08): each row says what the card is about — its prompt, never the answer; a long list filters by theme and by not yet done, numbers stay"
         }
       ]
     },

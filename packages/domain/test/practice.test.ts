@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, completePractice, dueCards, interleaveByGroup, nextPracticeCard, practiceDue, chunkCard, opinionCard, paraphraseCard, practiceEvidence, practiceReducer, practiceView,
+import { addDiagnostic, blankState, completePractice, dueCards, interleaveByGroup, nextPracticeCard, practiceDue, chunkCard, opinionCard, paraphraseCard, practiceEvidence, practiceReducer, practicePreview, practiceView,
   reactionCard, rektioCard, startPractice, validatePracticeCard, PracticeError, type PracticeCard } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
@@ -173,5 +173,32 @@ describe("argument map before a monologue (learner-concept-map)", () => {
     expect(readArgumentMap("pääajatus: hyvä · syy 1")).toBeNull();                          // an old free-text plan
     expect(readArgumentMap("Моя думка: a\nМоя думка: b")).toBeNull();
     expect(readArgumentMap("")).toBeNull();
+  });
+});
+
+describe("card list shows what a card is about, never its answer (UIO-08 actionable navigation)", () => {
+  it("every real card has a preview taken from what the learner reads before answering", () => {
+    for (const c of all) {
+      const p = practicePreview(c)!;
+      expect(p, c.id).not.toBeNull();
+      expect(p.text.length, c.id).toBeLessThanOrEqual(61);
+      const answers = [...c.reveal.map(l => l.text), ...(c.choice ? [c.choice.options_fi[c.choice.correct_index]!] : [])]
+        .map(t => t.trim()).filter(t => t.length >= 4 && !c.prompt.some(l => l.text.includes(t)));
+      for (const a of answers) expect(p.text.includes(a), `${c.id} preview shows the answer «${a}»`).toBe(false);
+    }
+  });
+  it("prefers the learner's own language, else the first Finnish line, cut at a word", () => {
+    expect(practicePreview(chunks[0]!)!.lang).toBe("uk");
+    const op = practicePreview(opinions[0]!)!;
+    expect(op.lang).toBe("uk");
+    expect(op.text).toBe(opinions[0]!.prompt.find(l => l.lang === "uk")!.text);
+    const long: PracticeCard = { ...paraphrase[0]!, prompt: [{ label_uk: "Ситуація", lang: "fi", text: "Soitat hammashoitolaan ja vastaanottaja kertoo, että vapaa aika olisi vasta tiistaina kello kahdeksan aamulla." }] };
+    const cut = practicePreview(long)!;
+    expect(cut.lang).toBe("fi");
+    expect(cut.text.endsWith("…")).toBe(true);
+    expect(cut.text.length).toBeLessThanOrEqual(61);
+    expect(long.prompt[0]!.text.startsWith(cut.text.slice(0, -1))).toBe(true);
+    expect(cut.text.slice(0, -1).endsWith(" ")).toBe(false);
+    expect(practicePreview({ ...paraphrase[0]!, prompt: [] })).toBeNull();
   });
 });
