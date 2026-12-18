@@ -20,19 +20,20 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
   const due = queue.map(q => q.due).find(Boolean) ?? null;
   const dueCount = queue.filter(q => q.due).length;
   const next = queue.filter(q => q.nextDay !== null)
-    .map(q => ({ tag: q.grammarTag, days: q.nextDay! - q.ageDays }))
+    .map(q => ({ days: q.nextDay! - q.ageDays }))
     .sort((a, b) => a.days - b.days)[0];
 
   const [text, setText] = useState("");
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | { error: string }>("idle");
   const [reflection, setReflection] = useState<DelayedTransferReflection | null>(null);
+  const [savedTag, setSavedTag] = useState<string | null>(null);
   const submitting = useRef(false);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (submitting.current || status === "saved") return;
     if (!due || !text.trim()) { setStatus({ error: "Спершу напиши відповідь." }); return; }
-    const response = text.trim(), taskId = due.taskId, day = due.day;
+    const response = text.trim(), taskId = due.taskId, day = due.day, tag = due.grammarTag;
     submitting.current = true;
     setStatus("saving");
     try {
@@ -49,6 +50,7 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
         throw Object.assign(new Error("Independent delayed response not found in readback"), { code: "READBACK_MISMATCH" });
       onSaved(verified);
       setReflection(comparison);
+      setSavedTag(tag);
       setText("");
       setStatus("saved");
     } catch (err) {
@@ -60,6 +62,7 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
   }
   function continueReview() {
     setReflection(null);
+    setSavedTag(null);
     setText("");
     setStatus("idle");
   }
@@ -74,6 +77,7 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
       {status === "saved" && (
         <>
           <p className="feedback" role="status"><Icon name="ok" /> Відповідь збережено на цьому пристрої (без оцінки).</p>
+          {savedTag && <p data-testid="ret-topic">Тема цієї перевірки — та сама, що й у твоїй місії: <span lang="fi">{savedTag}</span>.</p>}
           {reflection && (
             <section className="feedback" aria-label="Порівняння власних відповідей">
               <h2>Порівняй власні речення</h2>
@@ -96,7 +100,8 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
 
       {due && status !== "saved" ? (
         <form onSubmit={e => void submit(e)} noValidate>
-          <p className="muted">День {due.day} · тема: {due.grammarTag}</p>
+          {/* No «тема: illatiivi» here: naming the form before the own answer is a form hint (IV-AC-01); it is shown after the save. */}
+          <p className="muted">День {due.day} · яку форму вжити, вирішуєш сам(а)</p>
           <p className="prompt" lang="fi">{due.prompt_fi}</p>
           <label className="field" htmlFor="ret-input">Твоя відповідь фінською (без зразка)</label>
           <textarea id="ret-input" className="answer" lang="fi" rows={3} maxLength={1600}
@@ -110,7 +115,7 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
           </div>
         </form>
       ) : status !== "saved" && (
-        <p role="status">{next ? `Наступна перевірка: через ${next.days} дн. (${next.tag}).` : "Відкладені перевірки з'являться через 7 днів після першої місії на цю тему."}</p>
+        <p role="status">{next ? `Наступна перевірка: через ${next.days} дн.` : "Відкладені перевірки з'являться через 7 днів після першої місії на цю тему."}</p>
       )}
 
       <SkillChecks repository={repository} snapshot={snapshot} onSaved={onSaved} />

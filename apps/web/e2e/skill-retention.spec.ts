@@ -36,6 +36,9 @@ test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys 
   await page.clock.setFixedTime(DAY7);
   await openChecks(page);
   expect(await serious(page)).toEqual([]);
+  // Untried skills (listening, speaking here) share one line, not one identical line each.
+  await expect(page.getByTestId("skill-checks-untried")).toContainText("Аудіювання, говоріння");
+  await expect(page.getByText(/Почнеться через 7 днів|почнеться через 7 днів/)).toHaveCount(1);
   await page.getByRole("button", { name: "Пройти перевірку дня 7" }).first().click();
   await expect(page.getByText("Korjaustyö ja kulku porraskäytävässä")).toBeVisible();
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);

@@ -7905,6 +7905,10 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "first answers are honest evidence: the options are shown in a fixed per-question order, not the file order"
+        },
+        {
+          "file": "apps/web/e2e/retention-progress.spec.ts",
+          "contains": "IV-REQ-03: complete two due novel transfers one by one without merging or grading"
         }
       ]
     },

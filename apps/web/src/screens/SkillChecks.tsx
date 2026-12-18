@@ -23,16 +23,19 @@ export function SkillChecks({ repository, snapshot, onSaved }: { repository: Lea
       <h2 id="sk-title">Відкладені перевірки за навичками</h2>
       <p>Через 7, 14 і 30 днів після першого заняття з навички — <strong>нове</strong> завдання, якого ти ще не бачив(ла), без підказок. Відповідь зберігається до того, як з'являться ключі.</p>
       <ul className="skill-lines">
-        {queue.map(q => <li key={q.skill}><strong>{SKILL_UK[q.skill]}</strong><br />{line(q)}
+        {queue.filter(q => q.anchorDate).map(q => <li key={q.skill}><strong>{SKILL_UK[q.skill]}</strong><br />{line(q)}
           {q.due && <> <button type="button" className="btn" onClick={() => setOpen({ skill: q.skill, day: q.due!.day, check: q.due!.check })}>Пройти перевірку дня {q.due.day}</button></>}
         </li>)}
+        {/* Untried skills share one line instead of four identical «Почнеться через 7 днів…». */}
+        {queue.some(q => !q.anchorDate) && <li data-testid="skill-checks-untried">
+          <strong>{queue.filter(q => !q.anchorDate).map((q, i) => i === 0 ? SKILL_UK[q.skill] : SKILL_UK[q.skill].toLowerCase()).join(", ")}</strong><br />
+          {queue.every(q => !q.anchorDate) ? "Почнеться через 7 днів після першого заняття з навички." : "Ще не тренувалися: перевірка почнеться через 7 днів після першого заняття з навички."}</li>}
       </ul>
     </section>
   );
 }
 
 function line(q: SkillRetentionStatus): string {
-  if (!q.anchorDate) return "Почнеться через 7 днів після першого заняття з цієї навички.";
   const parts = [`Виконано: ${q.completed.length ? q.completed.map(d => `день ${d}`).join(", ") : "ще нічого"}`];
   if (q.missed.length) parts.push(`пропущено: ${q.missed.map(d => `день ${d}`).join(", ")} (не зараховується заднім числом)`);
   if (q.unavailable) parts.push(q.skill === "listening"

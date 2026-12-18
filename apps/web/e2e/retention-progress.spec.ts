@@ -95,18 +95,22 @@ test("IV-REQ-03: complete two due novel transfers one by one without merging or 
   await page.reload();
   await expect(page.getByText("Сьогодні є відкладена перевірка")).toBeVisible();
   await page.getByRole("button", { name: "Пройти" }).click();
-  await expect(page.getByText(/День 7 · тема: illatiivi/)).toBeVisible();
+  await expect(page.getByText(/День 7 · яку форму вжити, вирішуєш сам\(а\)/)).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("illatiivi");                // the form is not named before the own answer (IV-AC-01)
   await page.getByLabel(/Твоя відповідь фінською/).fill("Menen huomenna kirjastoon.");
   await page.getByRole("button", { name: "Зберегти відповідь" }).click();
+  await expect(page.getByTestId("ret-topic")).toContainText("illatiivi");             // named after the save
   await expect(page.getByRole("button", { name: "Наступне повторення (1)" })).toBeVisible();
   await page.getByRole("button", { name: "Наступне повторення (1)" }).click();
-  await expect(page.getByText(/День 7 · тема: elatiivi/)).toBeVisible();
+  await expect(page.getByText(/День 7 · яку форму вжити/)).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("elatiivi");
   await expect(page.getByRole("region", { name: "Порівняння власних відповідей" })).toHaveCount(0);
   await expect(page.getByText("Menen kauppaan.")).toHaveCount(0);
   await page.getByLabel(/Твоя відповідь фінською/).fill("Tulin koulusta.");
   await page.getByRole("button", { name: "Зберегти відповідь" }).click();
   await expect(page.getByRole("button", { name: /Наступне повторення/ })).toHaveCount(0);
   await expect(page.getByRole("region", { name: "Порівняння власних відповідей" })).toContainText("Tulin koulusta.");
+  await expect(page.getByTestId("ret-topic")).toContainText("elatiivi");
   await page.reload();
   await expect(page.getByText("Сьогодні є відкладена перевірка")).toHaveCount(0);
   await page.getByRole("button", { name: "Мій прогрес" }).click();
