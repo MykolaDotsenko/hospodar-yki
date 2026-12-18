@@ -19,6 +19,7 @@
     {
       "id": "kielibuusti-public-transport-2024",
       "title_fi": "Suomea julkisissa",
+      "title_uk": "фінська в громадському транспорті",
       "cefr_suggested": "A2.1–A2.2",
       "material_kind": "publisher_mp3_collection",
       "publisher": "Kielibuusti",
@@ -58,6 +59,7 @@
     {
       "id": "kielibuusti-dentist-dialogues-2023",
       "title_fi": "Hammaslääkäriin – kuuntele dialogeja",
+      "title_uk": "у стоматолога: діалоги",
       "cefr_suggested": "A2–B1",
       "material_kind": "embedded_audio_dialogues",
       "publisher": "Kielibuusti",
@@ -92,6 +94,7 @@
     {
       "id": "kielibuusti-hotel-reception-2026",
       "title_fi": "Asiakaspalvelutilanteita hotellin vastaanotossa",
+      "title_uk": "рецепція готелю: прохання й відповіді",
       "cefr_suggested": "A2–B1",
       "material_kind": "externally_hosted_video_dialogues",
       "publisher": "Kielibuusti",
@@ -127,6 +130,7 @@
     {
       "id": "kielibuusti-puhutsa-2026",
       "title_fi": "Puhutsä suomee?",
+      "title_uk": "розмовна фінська проти літературної",
       "cefr_suggested": "A2–B1",
       "material_kind": "external_colloquial_video_course",
       "publisher": "Kielibuusti",
@@ -161,6 +165,7 @@
     {
       "id": "kielibuusti-fiilis-2025",
       "title_fi": "Mikä fiilis?",
+      "title_uk": "почуття в розмовних діалогах",
       "cefr_suggested": "A2–B2",
       "material_kind": "written_colloquial_dialogues_not_audio",
       "publisher": "Kielibuusti",
@@ -195,6 +200,7 @@
     {
       "id": "kielibuusti-care-dialogues-2026",
       "title_fi": "Hoitajan ja potilaan vuorovaikutusta perushoitotilanteissa",
+      "title_uk": "медсестра й пацієнт: розмови під час догляду",
       "cefr_suggested": "B1–B2",
       "material_kind": "written_dialogues_not_audio",
       "publisher": "Kielibuusti",
@@ -229,6 +235,7 @@
     {
       "id": "kielibuusti-literature-podcast-2026",
       "title_fi": "Kirjallisuuspodcast suomenoppijoille",
+      "title_uk": "подкаст про літературу для тих, хто вчить фінську",
       "cefr_suggested": "B1–B2.1",
       "material_kind": "external_spoken_discussion_podcast",
       "publisher": "Kielibuusti",

@@ -88,3 +88,18 @@ test("pause and resume (COG-11): an unfinished external mission keeps the own an
   const drafts = await page.evaluate(() => JSON.parse(localStorage.getItem("hospodar-yki:web:external-drafts:v1") ?? "{}"));
   expect(Object.keys(drafts)).toEqual(["oph-everyday-course-booking"]);                              // «not found» left nothing
 });
+
+test("external mission list: each row says the situation in Ukrainian; a group of one publisher names it once, not in every row", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-external").click();
+  const row = page.getByRole("button", { name: /^Kurssivaraus/ });
+  await expect(row).toContainText("запис на курс");
+  await expect(row).not.toContainText("Слухання");
+  await expect(row).not.toContainText("Opetushallitus");                                            // said once under the heading
+  const oph = page.getByRole("region", { name: /Päivää!/ });
+  await expect(oph.getByText(/^Видавець: Opetushallitus/)).toHaveCount(1);
+  const mixed = page.getByRole("list", { name: /VIERKO/ });
+  await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("Opetushallitus");   // mixed group keeps it per row
+  await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("головна думка побутового запису");
+  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(27);
+});

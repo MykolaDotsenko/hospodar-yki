@@ -22,6 +22,14 @@ describe("missions with an external source (CURATED-09): link only, own words fi
     expect(toExternalMission({ ...dialogues[0]!, mission: { ...dialogues[0]!.mission, reflection_uk: "" } })).toBeNull();
   });
 
+  it("external mission: every mission names its situation in Ukrainian, without a skill word the app already shows", () => {
+    for (const m of all as ExternalMission[]) {
+      expect(m.title_uk, m.id).toBeTruthy();
+      expect(m.title_uk!, m.id).not.toMatch(/^(Слухання|Аудіювання|Читання|Говоріння|Письмо)\b/u);
+      expect(m.title_uk!, m.id).not.toMatch(/[äöÄÖ]/);                                            // a Ukrainian name, not a Finnish phrase
+    }
+    expect((all as ExternalMission[]).find(m => m.id === "oph-everyday-course-booking")!.title_uk).toBe("запис на курс");
+  });
   it("external mission: where the publisher's teacher page shows the answers, only the audio index is linked before the own answer; the teacher page appears after it", () => {
     const m = toExternalMission(oph[0]!)!;
     expect(m.firstUrl).toBe(oph[0]!.audio_index_url);

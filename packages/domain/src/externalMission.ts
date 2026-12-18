@@ -36,6 +36,9 @@ const READ = /not_audio|pdf|slide|docx|written/i;
 const LISTEN = /audio|mp3|podcast|video|spoken/i;
 const str = (x: unknown): x is string => typeof x === "string" && x.trim().length > 0;
 
+/** The catalog's Ukrainian title names the situation; a leading skill word («Слухання · …») is dropped — the app says the skill itself. */
+const situationUk = (t: string) => t.replace(/^(?:Слухання|Аудіювання|Читання|Говоріння|Письмо)\s*·\s*/u, "").trim();
+
 export function toExternalMission(x: ExternalSourceItem): ExternalMission | null {
   const m = x?.mission;
   if (!x || !/^[a-z\d_-]{1,80}$/i.test(String(x.id)) || x.is_official_yki === true || x.ui_status !== "external_task_usable_now") return null;
@@ -52,7 +55,7 @@ export function toExternalMission(x: ExternalSourceItem): ExternalMission | null
     afterUrl = after.url;
   }
   return {
-    id: x.id, title_fi: x.title_fi, title_uk: str(x.title_uk) ? x.title_uk : null, level: str(x.cefr_suggested) ? x.cefr_suggested : null,
+    id: x.id, title_fi: x.title_fi, title_uk: str(x.title_uk) ? situationUk(x.title_uk) : null, level: str(x.cefr_suggested) ? x.cefr_suggested : null,
     publisher: x.publisher, skill, firstUrl: first.url, firstHost: first.host, afterUrl, note_uk: str(x.source_note_uk) ? x.source_note_uk : null,
     prompt_fi: m.independent_prompt_fi, reflection_uk: m.reflection_uk, transfer_fi: m.transfer_prompt_fi,
     later_fi: str(m.delayed_recall_prompt_fi) ? m.delayed_recall_prompt_fi : null,

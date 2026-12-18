@@ -4476,6 +4476,14 @@
         {
           "file": "apps/web/e2e/practice.spec.ts",
           "contains": "card list (UIO-08): each row says what the card is about — its prompt, never the answer; a long list filters by theme and by not yet done, numbers stay"
+        },
+        {
+          "file": "apps/web/e2e/external-missions.spec.ts",
+          "contains": "external mission list: each row says the situation in Ukrainian; a group of one publisher names it once, not in every row"
+        },
+        {
+          "file": "packages/domain/test/external-mission.test.ts",
+          "contains": "external mission: every mission names its situation in Ukrainian, without a skill word the app already shows"
         }
       ]
     },

@@ -31,19 +31,24 @@ export function ExternalMissionScreen({ repository, snapshot, onSaved, onHome, i
       <h1 id="ext-title">Місії із зовнішніми джерелами</h1>
       <p>Запис чи текст відкривається на сайті видавця: OPH, Kielibuusti, aoe.fi. Застосунок нічого не копіює. Він дає завдання, підказує, як перевірити себе, і пропонує нову ситуацію.</p>
       <TrustNote many>Застосунок не чує запису, який ти обрав(ла), тому нічого не оцінює.</TrustNote>
-      {externalMissionGroups.map(g => g.missions.length > 0 && (
-        <section key={g.id} aria-labelledby={`ext-${g.id}`}>
+      {externalMissionGroups.map(g => {
+        if (g.missions.length === 0) return null;
+        const publishers = [...new Set(g.missions.map(m => m.publisher))];
+        const onePublisher = publishers.length === 1 ? publishers[0]! : null;             // said once under the heading, not in every row
+        return <section key={g.id} aria-labelledby={`ext-${g.id}`}>
           <h2 id={`ext-${g.id}`}>{g.title_uk}</h2>
+          {onePublisher && <p className="muted">Видавець: {onePublisher}</p>}
           <ul className="choices" aria-label={g.title_uk}>
             {g.missions.map(m => (
               <li key={m.id}><button type="button" className="choice" onClick={() => setOpen(m)}>
                 <span lang="fi">{m.title_fi}</span>
-                <small>{SKILL_UK[m.skill]}{m.level ? ` · ${m.level}` : ""} · {m.publisher} · {m.id in externalDrafts.read() ? "незавершена — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
+                {m.title_uk && <span className="choice-uk">{m.title_uk}</span>}
+                <small>{SKILL_UK[m.skill]}{m.level ? ` · ${m.level}` : ""}{onePublisher ? "" : ` · ${m.publisher}`} · {m.id in externalDrafts.read() ? "незавершена — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
               </button></li>
             ))}
           </ul>
-        </section>
-      ))}
+        </section>;
+      })}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );
