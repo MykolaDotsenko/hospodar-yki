@@ -15,7 +15,7 @@ async function openLesson(page: Page, title: RegExp) {
   await page.getByRole("list", { name: "Майстер-класи" }).getByRole("button", { name: title }).click();
 }
 
-test("masterclass (CURATED-09): own answers first; key, better version and model only after; new situation without text or model; two questions count as reading, texts ungraded", async ({ page }) => {
+test("masterclass (CURATED-09): own answers first; key, better version and model only after; new situation without text or model; two questions count as reading, texts ungraded; the task and the weak answer stay beside the model and the better version", async ({ page }) => {
   await openLesson(page, /Määräajat ja poikkeukset/);
   await expect(page.getByText(INPUT, { exact: false })).toBeVisible();
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);
@@ -46,12 +46,14 @@ test("masterclass (CURATED-09): own answers first; key, better version and model
   await page.getByLabel(/Твоя краща версія/).fill("Ilmoittaudu maanantaihin mennessä, tapaaminen on keskiviikkona.");
   await page.getByRole("button", { name: "Показати кращу версію" }).click();
   await expect(page.getByTestId("mc-corrected")).toContainText(CORRECTED);
+  await expect(page.getByTestId("mc-bad-again")).toContainText("Tapaaminen on maanantaina ja sen voi perua keskiviikkona."); // the «why» is about it
   await page.getByRole("button", { name: "Далі" }).click();
 
   await expect(page.getByTestId("mc-model")).toHaveCount(0);
   await page.getByLabel(/Твоя відповідь фінською/).fill("Ilmoittautuminen loppuu maanantaina. Tapaaminen on keskiviikkona.");
   await page.getByRole("button", { name: "Відповісти й побачити зразок" }).click();
   await expect(page.getByTestId("mc-model")).toContainText(MODEL);
+  await expect(page.getByTestId("mc-task-again")).toContainText("Selitä ystävälle kolme eri aikaa ja yksi poikkeus."); // compared against the task
   const compare = page.getByTestId("mc-compare");
   await expect(compare.locator("li")).toHaveCount(4);
   expect(await compare.innerText()).not.toMatch(/\d/);                                            // labels, never points

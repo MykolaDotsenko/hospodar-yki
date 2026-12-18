@@ -5,7 +5,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 const A1 = "Hei! Onko tässä kielikahvila?";
 
-test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded", async ({ page }) => {
+test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded; the question stays beside the model while the learner compares", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-speaking").click();
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
@@ -32,6 +32,8 @@ test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only a
   await page.getByLabel(/Miksi Oksana tuli/).fill("Hän haluaa puhua suomea.");
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("Hän haluaa harjoitella puhumista.")).toBeVisible();
+  // «means the same?» is judged against the question, so it stays above the learner's answer and the model
+  await expect(page.getByTestId("dlg-q-compare")).toContainText("Питання 1 з 2 · Miksi Oksana tuli kielikahvilaan?");
   await expect(page.locator(".learning-cue")).toContainText("Haluaisin harjoitella puhumista");
   await expect(page.getByText("← тут це сказано")).toBeVisible();
   expect(await serious(page)).toEqual([]);

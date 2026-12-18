@@ -319,7 +319,9 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           <div className="actions"><button type="submit" className="btn" disabled={working}>Відповісти</button></div>
         </form>
       ) : (
-        <div className="feedback" role="status">
+        <div className="feedback" role="status" data-testid="dlg-q-compare">
+          {/* the question stays: «means the same?» is judged against what was asked, not only against the model */}
+          <p><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></p>
           <p><strong>Твоя відповідь:</strong> <span lang="fi">{v.question.answer}</span></p>
           <p><strong>Приклад відповіді:</strong> <span lang="fi">{v.question.model_fi}</span></p>
           <fieldset className="choices-set">

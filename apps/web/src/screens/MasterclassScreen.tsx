@@ -163,6 +163,8 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
       )}
       {s.phase === "repaired" && (
         <>
+          {/* the weak answer stays: the explanation below talks about it, and the learner compares three versions */}
+          {v.bad_fi && <p data-testid="mc-bad-again"><span className="muted">Невдала відповідь: </span><span lang="fi">{v.bad_fi}</span></p>}
           <p><strong>Твоя версія:</strong> <span lang="fi">{v.ownRepair}</span></p>
           <p className="feedback" role="status" data-testid="mc-corrected"><strong>Краща версія:</strong> <span lang="fi">{v.corrected_fi}</span></p>
           <p><UkWithFi text={v.why_uk} /></p>
@@ -181,6 +183,8 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
       )}
       {s.phase === "model" && (
         <>
+          {/* the task stays: the comparison points below («чи названо…») are about what it asked for */}
+          {v.prompt_fi && <p data-testid="mc-task-again"><span className="muted">Завдання: </span><span lang="fi">{v.prompt_fi}</span></p>}
           <p><strong>Твоя відповідь:</strong> <span lang="fi">{v.ownResponse}</span></p>
           <p className="feedback" role="status" data-testid="mc-model"><strong>Зразок:</strong> <span lang="fi">{v.model_fi}</span></p>
           {v.compare_uk && v.compare_uk.length > 0 && (

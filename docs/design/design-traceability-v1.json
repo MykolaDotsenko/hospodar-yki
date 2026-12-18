@@ -1669,6 +1669,14 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
+        },
+        {
+          "file": "apps/web/e2e/dialogue.spec.ts",
+          "contains": "saved ungraded; the question stays beside the model while the learner compares"
+        },
+        {
+          "file": "apps/web/e2e/masterclass.spec.ts",
+          "contains": "texts ungraded; the task and the weak answer stay beside the model and the better version"
         }
       ]
     },
