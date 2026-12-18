@@ -272,6 +272,21 @@ test("graduated task sequencing: after a saved reaction card, the same situation
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("без оцінки");
 });
 
+test("interlocutor change stopped before the first save says nothing was saved and names the typed reply it did not keep; the section does not just vanish", async ({ page }) => {
+  await open(page, /Реакція в ситуації/);
+  await page.getByRole("textbox").fill("Anteeksi, voisitteko auttaa?");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Частково" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Hei, voisitko auttaa minua hetken?");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено/)).toBeVisible();
+  await page.getByRole("button", { name: "Різні співрозмовники (за бажанням)" }).click();
+  await page.getByLabel(/Твоя відповідь фінською для цієї людини/).fill("Moi, autatko mua?");
+  await page.getByRole("button", { name: "Досить на сьогодні" }).click();
+  await expect(page.getByTestId("register-skipped")).toHaveText("Різні співрозмовники пропущено — нічого не збережено. Текст останньої відповіді не збережено: «Зберегти й далі» не натиснуто.");
+});
+
 test("interlocutor change (pragmatic-speech-acts): after a saved reaction card, the same situation for a friend, a neighbour and an official; separate appropriateness self-check; own replies side by side; ungraded", async ({ page }) => {
   await open(page, /Реакція в ситуації/);
   await page.getByRole("textbox").fill("Anteeksi, voisitteko auttaa?");

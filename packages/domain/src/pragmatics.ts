@@ -24,6 +24,9 @@ export const INTERLOCUTOR_LADDER: readonly InterlocutorStep[] = Object.freeze([
 ]);
 /** The checks are about how the learner sounds, never about the goal: an apology stays an apology, an explanation an explanation. */
 export const SAME_ACT_UK = "Дія та сама, що в картці (подяка, вибачення, відмова, пояснення чи питання) — змінюється лише те, як ти звучиш для цієї людини.";
+/** After a dialogue there is no card: the act is the learner's own role-play in that conversation. */
+export const SAME_ACT_DIALOGUE_UK = "Ситуація та сама, що у твоїй розмові, і мета та сама — змінюється лише те, як ти звучиш для цієї людини.";
+export const sameActUk = (kind: string) => (kind === "dialogue" ? SAME_ACT_DIALOGUE_UK : SAME_ACT_UK);
 
 /** Shown with the ladder: register in Finland is not a fixed rule, and this is practice for when a situation asks for it. */
 export const REGISTER_NOTE_UK = "У Фінляндії багато хто й в установах звертається на «sinä». Тут ти тренуєш, як звучати ввічливіше, коли ситуація цього вимагає. Підказки — редакційна чернетка, їх ще перевірить викладач S2.";

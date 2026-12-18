@@ -191,7 +191,7 @@ test("pre-task planning before the role-play: optional own plan with a repair mo
   await expect(page.getByRole("button", { name: /скласти план/ })).toHaveCount(0);          // offered once, before the first reply
 });
 
-test("interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role-play for a friend, a neighbour and an official; separate self-checks; replies side by side; ungraded", async ({ page }) => {
+test("interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role-play for a friend, a neighbour and an official; separate self-checks; replies side by side; ungraded; the note names the conversation, not a card", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-speaking").click();
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
@@ -216,6 +216,8 @@ test("interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role
 
   await page.getByRole("button", { name: "Різні співрозмовники (за бажанням)" }).click();
   await expect(page.getByRole("heading", { name: "Співрозмовник 1 з 3: Друг або подруга" })).toBeVisible();
+  await expect(page.getByText(/Ситуація та сама, що у твоїй розмові/)).toBeVisible();       // a dialogue has no «картка»
+  await expect(page.getByText(/що в картці/)).toHaveCount(0);
   const reply = page.getByLabel(/Твоя відповідь фінською для цієї людини/);
   await reply.fill("Moi! Puhutko vähän hitaammin?");
   await page.getByLabel("Звертаєшся на «sinä»?").check();

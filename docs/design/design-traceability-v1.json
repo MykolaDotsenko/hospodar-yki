@@ -13363,6 +13363,18 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role-play for a friend, a neighbour and an official; separate self-checks; replies side by side; ungraded"
+        },
+        {
+          "file": "packages/domain/test/pragmatics.test.ts",
+          "contains": "the same-act note names where the ladder opens: the card after a reaction card, the own conversation after a dialogue (there is no card there)"
+        },
+        {
+          "file": "apps/web/e2e/practice.spec.ts",
+          "contains": "interlocutor change stopped before the first save says nothing was saved and names the typed reply it did not keep; the section does not just vanish"
+        },
+        {
+          "file": "apps/web/e2e/dialogue.spec.ts",
+          "contains": "the note names the conversation, not a card"
         }
       ],
       "gap": "After any saved reaction card (18) and after every finished dialogue role-play (9) the learner may say the same situation to a friend, a neighbour and an official in turn, each with a separate appropriateness self-check in Ukrainian (register, not content), saved ungraded, and then sees the own three replies side by side. Cues are an editorial draft pending S2 review (incl. how widely «sinä» is used with officials); appropriateness is self-reported only — no human feedback on it yet."
