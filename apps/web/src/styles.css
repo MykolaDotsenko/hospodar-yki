@@ -246,7 +246,7 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .audio-box audio { width: 100%; }
 .audio-label { margin: 0 0 var(--space-sm); font-weight: 700; color: var(--skill-listening); }
 .btn.secondary[aria-pressed="true"] { border-bottom-width: 5px; padding-bottom: 6.5px; }   /* the chosen option stands on a thicker rule; same height as its neighbours */
-.transcript { white-space: pre-wrap; font-size: 1rem; }
+.transcript { white-space: pre-wrap; font-size: 1rem; max-width: 30em; }   /* ~70 characters a line, like .reading-text (brand §9) */
 code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 
 @media (max-width: 560px) {

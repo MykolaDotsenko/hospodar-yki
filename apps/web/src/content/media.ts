@@ -39,7 +39,8 @@ export const sourceTitle = (source: string | null, fallback: string) => {
   return m ? m[1]!.replace(/_/g, " ") : fallback;
 };
 
-type AudioEntry = MediaEntry & { kind: string; topic?: string; level?: string; parent?: string; approx_duration_seconds?: number };
+/** `title_fi` overrides a file-name title that is English or lost its ä («Numbers 1 to 24», «Artjarvi»). */
+type AudioEntry = MediaEntry & { kind: string; title_fi?: string; topic?: string; level?: string; parent?: string; approx_duration_seconds?: number };
 const audio = admit((audioManifest as unknown as { items: AudioEntry[] }).items);
 export const openRecordings = audio.filter(a => a.kind === "original_recording");
 /** Time-cut parts of the two monologues; boundaries are NOT verified phrase boundaries (manifest warning). */

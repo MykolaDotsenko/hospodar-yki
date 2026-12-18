@@ -56,7 +56,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
                 const parts = segmentsOf(r.path);
                 return (
                   <li key={r.id} className="media-card">
-                    <h3 lang="fi">{sourceTitle(r.credit.source, r.id)}</h3>
+                    <h3 lang="fi">{r.title_fi ?? sourceTitle(r.credit.source, r.id)}</h3>
                     <p className="muted">{TOPIC_UK[r.topic ?? ""] ?? r.topic}{r.level ? ` · орієнтовно ${r.level}` : ""}</p>
                     <Player kind="audio" src={r.url} label="Увесь запис" />
                     {parts.length > 0 && (

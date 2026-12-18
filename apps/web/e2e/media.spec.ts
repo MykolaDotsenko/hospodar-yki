@@ -16,6 +16,11 @@ test("media library: licensed voices with credit, learner-started, same text in 
   await expect(page.getByRole("heading", { name: /Laulu tulipunaisesta kukasta/ })).toBeVisible();
   await expect(page.getByText("Той самий текст читають 2 різні голоси")).toBeVisible();
   await expect(page.getByRole("heading", { name: /Tapaaminen metroasemalla/ })).toBeVisible();
+  // Recording titles are Finnish, not the English file names, and keep their ä («Artjarvi» → «Artjärvi»).
+  const titles = await page.locator("h3[lang=fi]").allInnerTexts();
+  expect(titles).toContain("Murrenäyte: Artjärvi");
+  expect(titles).toContain("Luvut 1–24");
+  expect(titles.filter(t => /Numbers|Finnish dialogue|Artjarvi/.test(t))).toEqual([]);
   expect(await noAutoplay(page)).toBe(true);
   const credits = page.locator(".credit");
   expect(await credits.count()).toBeGreaterThan(10);

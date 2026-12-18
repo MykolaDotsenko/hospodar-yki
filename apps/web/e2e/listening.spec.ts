@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { charsPerLine } from "./helpers.ts";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -167,6 +168,8 @@ test("evidence-guided-listening: only in the review after the answers, the trans
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   const marks = page.getByTestId("answer-places").locator("mark");
   await expect(marks).toHaveCount(3);
+  // At desktop width the transcript keeps the measure of long Finnish text (~70 characters a line), not the panel's full width.
+  expect(await charsPerLine(page, ".prompt.transcript")).toBeLessThanOrEqual(75);
   expect((await marks.allInnerTexts()).map(t => /питання (\d)/.exec(t)![1]).sort()).toEqual(["1", "2", "3"]);
   const replay = page.getByRole("button", { name: /Послухати, де це сказано \(приблизно з \d+ с\)/ });
   await expect(replay).toHaveCount(3);

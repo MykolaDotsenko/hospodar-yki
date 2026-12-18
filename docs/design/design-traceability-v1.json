@@ -4291,6 +4291,10 @@
         {
           "file": "apps/web/e2e/yki-map.spec.ts",
           "contains": "YKI map on a 390 px phone: no word is broken between lines"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "evidence-guided-listening: only in the review after the answers, the transcript marks where each answer is said"
         }
       ],
       "gap": "Dark palette built and AA-checked on every screen; the bundled faces are checked to contain ä ö å and і ї є ґ and are scaled to one x-height; screen readers (TalkBack/VoiceOver) and real devices not tested. 19.11.2026 audit: the exam reading passage ran 91 characters per line at desktop width (LEARN reading 57, masterclasses 56); it now keeps the same ~70-character measure, guarded by E2E."

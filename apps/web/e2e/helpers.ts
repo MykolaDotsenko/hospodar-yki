@@ -43,3 +43,17 @@ export async function brokenWords(page: Page, selector: string): Promise<string[
     return out;
   });
 }
+
+/**
+ * About how many characters fit on one line of `selector` (the brand's measure for long Finnish text is ~70). The canvas
+ * ignores font-size-adjust, so the x-heights are compared to get the real glyph width (as in design.spec).
+ */
+export async function charsPerLine(page: Page, selector: string): Promise<number> {
+  return page.locator(selector).first().evaluate(e => {
+    const cs = getComputedStyle(e), c = document.createElement("canvas").getContext("2d")!;
+    c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const text = (e.textContent ?? "").trim(), avg = c.measureText(text).width / text.length;
+    const scale = 0.53 / (c.measureText("x").actualBoundingBoxAscent / parseFloat(cs.fontSize));
+    return (e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / (avg * scale);
+  });
+}
