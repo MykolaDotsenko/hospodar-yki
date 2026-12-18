@@ -19,6 +19,7 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   await expect(page.getByRole("alert")).toContainText("Спершу дай відповідь");
   await page.getByLabel("Ei tarvitse").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();   // no key seen yet: may discard
   await page.getByLabel("Oikein").check();                                  // wrong on purpose (statement is false)
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel(/Mitä tehdään tapaamisen alussa/).fill("He tutustuvat toisiinsa.");
@@ -33,6 +34,9 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   await expect(page.locator("ol.skill-lines > li").nth(1)).toContainText("Ще не так · твоя відповідь: Oikein · ключ: Väärin");
   await expect(page.locator("ol.skill-lines > li").nth(0)).toContainText("Правильно з першої спроби · Ei tarvitse");
   await expect(page.locator("ol.skill-lines > li").nth(0)).not.toContainText("твоя відповідь");
+  // the keys are on screen: no discard that would let the same text be first-answered again with them known (MOT-07)
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);
+  await expect(page.getByTestId("no-discard")).toBeVisible();
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Далі: написати" }).click();
   await expect(page.getByRole("alert")).toContainText("порівняй свої відкриті відповіді");

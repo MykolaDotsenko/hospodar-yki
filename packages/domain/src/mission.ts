@@ -73,6 +73,9 @@ export function missionView(state: MissionState) {
     showRepairHint: state.phase === "repair",
     showTransfer: state.phase === "transfer",
     firstAnswerLocked: state.phase !== "answer",
+    /** A draft may be thrown away only while nothing is frozen: a discard after the first answer would restart the same
+     *  task and let a retry — even one made after the key — stand as the first attempt (AC-47, R7-02, MOT-07). */
+    discardable: state.phase === "answer",
   };
 }
 

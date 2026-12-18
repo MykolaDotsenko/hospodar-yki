@@ -107,6 +107,8 @@ export function listeningView(s: ListeningSession, lesson: ListeningLesson) {
       chosen_fi: s.answers[x.id] === undefined ? null : x.options_fi[s.answers[x.id]!] ?? null,
       correct: x.correct_index, key_fi: x.options_fi[x.correct_index], why_uk: x.why_uk ?? null, isCorrect: s.answers[x.id] === x.correct_index })) : null,
     independent: s.support.length === 0,
+    /** Discard only before the keys: after them a restart would score answers given with the keys known (MOT-07 keys, R7-02). */
+    discardable: !answered,
     synthetic: /tts/i.test(lesson.narrators_type),
   };
 }

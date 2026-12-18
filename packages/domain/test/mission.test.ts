@@ -28,6 +28,15 @@ describe("mission phases (MVP-02…05, COLOR-02/03)", () => {
     expect(state.cards[task.id]!.stage).toBe(0); // guided success does not count as independent recall
     expect(state.errors[0]!.resolution).toBe("guided_repair");
   });
+  it("a draft can be thrown away only before the first answer: after it, a restart would let a retry stand as the first attempt", () => {
+    let s = startMission(task.id);
+    expect(missionView(s).discardable).toBe(true);
+    s = missionReducer(s, task, { type: "SUBMIT_FIRST", answer: "Helsinki" });
+    const seen: boolean[] = [missionView(s).discardable];
+    s = missionReducer(s, task, { type: "SUBMIT_REPAIR", answer: "Helsingissä" }); seen.push(missionView(s).discardable);   // key shown
+    s = missionReducer(s, task, { type: "CONTINUE" }); seen.push(missionView(s).discardable);
+    expect(seen).toEqual([false, false, false]);
+  });
   it("refuses empty answers and out-of-order events", () => {
     const s = startMission(task.id);
     expect(() => missionReducer(s, task, { type: "SUBMIT_FIRST", answer: "  " })).toThrow(MissionError);

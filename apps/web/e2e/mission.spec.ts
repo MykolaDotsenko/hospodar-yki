@@ -69,6 +69,25 @@ test("wrong → repair without key → feedback with key in its sentence beside 
   await expect(page.getByText("Виконано місій:")).toContainText("1");
 });
 
+test("AC-47 first answer frozen: past it there is no discard that would restart the same task — not in repair, not after the key; leaving and coming back keeps the step", async ({ page }) => {
+  await startMission(page);
+  await page.getByLabel("Впиши пропущену форму фінською").fill("kirjasto");
+  await expect(page.getByRole("button", { name: "Відкинути чернетку та почати заново" })).toBeVisible();   // nothing frozen yet
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByRole("heading", { name: "Спробуй виправити сам(а)" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Відкинути/ })).toHaveCount(0);
+  await expect(page.getByTestId("no-discard")).toContainText("Перша відповідь уже зафіксована");
+  await page.getByLabel("Впиши пропущену форму фінською").fill(KEY);
+  await page.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(page.locator(".learning-cue")).toHaveText(KEY);
+  await expect(page.getByRole("button", { name: /Відкинути/ })).toHaveCount(0);                            // the key is on screen
+  await page.goto("./");                                                                                    // leave…
+  await openLearn(page);                                                                                    // …and come back
+  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await expect(page.getByTestId("mission-own")).toHaveText(`Твоя перша спроба: kirjasto · друга: ${KEY}`);
+  await expect(page.getByRole("button", { name: /Відкинути/ })).toHaveCount(0);
+});
+
 test("empty answer is refused with an accessible error; keyboard-only flow works", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();      // progress loaded: the tab order no longer shifts under the keyboard

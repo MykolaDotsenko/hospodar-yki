@@ -56,6 +56,15 @@ describe("interactive reading: evidence span only after answering (IV-REQ-05, IV
     expect([r.correct, r.chosen_fi]).toEqual([false, mc.options_fi![Number(wrong)]]);
     expect(r.chosen_fi).not.toBe(r.key_fi);
   });
+  it("a reading draft can be discarded only before the keys: after them a restart would score answers given with the keys known", () => {
+    expect(readingView(startReading(I), I).discardable).toBe(true);
+    expect(readingView(run(answers().slice(0, 1)), I).discardable).toBe(true);   // mid-questions: no key seen yet
+    const fb = run(answers());
+    expect(readingView(fb, I).discardable).toBe(false);
+    const open = I.questions.find(q => q.type === "open")!;
+    const tr = run([{ type: "JUDGE", questionId: open.id, judgement: "partly" }, { type: "TO_TRANSFER", kind: "writing" }], fb);
+    expect(readingView(tr, I).discardable).toBe(false);
+  });
   it("transfer needs the open answer judged first, hides the text, and evidence is honest", () => {
     const fb = run(answers());
     expect(() => readingReducer(fb, I, { type: "TO_TRANSFER", kind: "writing" })).toThrow(/Compare/);

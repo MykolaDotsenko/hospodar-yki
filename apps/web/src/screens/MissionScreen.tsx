@@ -355,13 +355,17 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
         </details>
       )}
 
-      {/* Only when there is something to discard: a kept draft, a typed answer, or a mission past its first answer. */}
-      {mission.phase !== "done" && (draftRevision.current > 0 || input.trim() !== "" || mission.phase !== "answer") && (
+      {/* Only when there is something to discard (a kept draft or a typed answer) and nothing is frozen yet: past the first
+          answer a restart of the same task would let a retry — even one after the key — stand as the first attempt. */}
+      {view.discardable && (draftRevision.current > 0 || input.trim() !== "") && (
         <div className="actions">
           <button className="btn secondary" type="button" disabled={working} onClick={() => void discard()}>
             Відкинути чернетку та почати заново
           </button>
         </div>
+      )}
+      {!view.discardable && mission.phase !== "done" && (
+        <p className="muted" data-testid="no-discard">Перша відповідь уже зафіксована — її не відкидають і не переписують. Можна піти й повернутися: місія чекатиме тут.</p>
       )}
 
       {mission.phase === "done" && (

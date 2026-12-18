@@ -2836,6 +2836,10 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "PSY-07: wrong first attempt and repair text survive reload with NO answer key"
+        },
+        {
+          "file": "apps/web/e2e/mission.spec.ts",
+          "contains": "AC-47 first answer frozen: past it there is no discard that would restart the same task"
         }
       ]
     },
@@ -4976,6 +4980,10 @@
         {
           "file": "packages/domain/test/places.test.ts",
           "contains": "known first outcomes preserve earned keys and ungraded practice after eviction and replay"
+        },
+        {
+          "file": "packages/domain/test/reading.test.ts",
+          "contains": "a reading draft can be discarded only before the keys"
         }
       ]
     },
@@ -8823,6 +8831,14 @@
         {
           "file": "packages/domain/test/parity.test.ts",
           "contains": "completeMission produces identical state, including error log and first-attempt record"
+        },
+        {
+          "file": "apps/web/e2e/mission.spec.ts",
+          "contains": "AC-47 first answer frozen: past it there is no discard that would restart the same task"
+        },
+        {
+          "file": "packages/domain/test/mission.test.ts",
+          "contains": "a draft can be thrown away only before the first answer"
         }
       ]
     },

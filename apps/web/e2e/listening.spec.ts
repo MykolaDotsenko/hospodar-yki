@@ -33,6 +33,7 @@ test("IV-REQ-04: learner-started audio first; no text or key before answering; k
   await expect(page.getByRole("heading", { name: "Головне: про що це?" })).toBeVisible();
   await expect(page.locator(".transcript")).toHaveCount(0);
   await expect(page.locator(".learning-cue")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();                     // no key seen yet: may discard
   expect(await serious(page)).toEqual([]);
   await answerAll(page);
   await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
@@ -41,6 +42,8 @@ test("IV-REQ-04: learner-started audio first; no text or key before answering; k
   const rows = await page.locator("ol.skill-lines > li").allInnerTexts();
   expect(rows.some(r => r.includes("Ще не так"))).toBe(true);
   for (const r of rows) expect(r.includes("Ще не так") ? /твоя відповідь: \S.* · ключ: \S/.test(r) : !r.includes("твоя відповідь")).toBe(true);
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);                    // keys shown: no restart
+  await expect(page.getByTestId("no-discard")).toBeVisible();
   await expect(page.locator("audio track")).toHaveCount(0);
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   await expect(page.locator(".transcript")).toContainText("Sofia oli tilannut");

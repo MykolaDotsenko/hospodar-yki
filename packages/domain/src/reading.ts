@@ -195,6 +195,8 @@ export function readingView(s: ReadingSession, item: ReadingItem) {
       judged: s.judged[x.id] ?? null })) : null,
     transfer_fi: s.phase === "transfer" ? (s.transferKind === "speaking" ? item.speaking_transfer_fi : item.writing_transfer_fi) : null,
     transferKind: s.transferKind,
+    /** Discard only before the keys: after them a restart would score answers given with the keys known (MOT-07 keys, R7-02). */
+    discardable: s.phase === "questions",
     /** Glossable words exist and the text is on screen (questions and feedback). */
     glosses: (s.phase === "questions" || s.phase === "feedback") && item.glosses?.length ? item.glosses : null,
     glossed: s.glossed ?? [],
