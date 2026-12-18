@@ -275,7 +275,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
           draftStatus === "saved" ? "Чернетку збережено на цьому пристрої." :
           draftStatus === "error" ? "Останні зміни не підтверджено. Використай «Зберегти та вийти»." :
           "Зміни в полі автоматично зберігаються після короткої паузи. Для негайного збереження — «Зберегти та вийти»."}
-        Чернетка не вважається завершеною місією.
+        {" "}Чернетка не вважається завершеною місією.
       </p>}
 
       {view.showPrompt && <p className="prompt" lang="fi">{task.prompt_fi}</p>}

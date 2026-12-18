@@ -237,12 +237,16 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
       {!isPublishedItem(item) && <TrustNote />}
       {initialDraft && s.phase !== "done" && <p className="feedback" role="status">Незавершений діалог відновлено з цього пристрою.</p>}
 
+      {v.situation_uk && (                                             // task-based: role and goal before the first own word
+        <div className="situation" data-testid="dialogue-situation"><p><strong>Ситуація.</strong> {v.situation_uk}</p></div>
+      )}
       {s.phase !== "roleplay" && s.phase !== "transfer" && s.phase !== "done" && (
         <ol className="dialogue" aria-label="Репліки">
           {v.lines.map(l => (
             <li key={l.index} className={`line ${l.mine ? "mine" : "npc"}${l.evidence ? " evidence" : ""}`}>
               <span className="who">{l.mine ? "Ти" : "Співрозмовник"}</span>
               {l.mine && l.reply !== null && <p lang="fi">{l.reply || <span className="muted">(пропущено)</span>}</p>}
+              {l.mine && l.reply === null && l.text_fi === null && <p className="muted">твоя черга — нижче</p>}
               {l.clarification_fi && <p className="npc-aside"><span className="who">Співрозмовник не зрозумів: </span><span lang="fi">{l.clarification_fi}</span></p>}
               {l.repair && <p lang="fi"><span className="muted" lang="uk">Ти іншими словами: </span>{l.repair}</p>}
               {l.text_fi !== null && (
@@ -260,7 +264,9 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
       {s.phase === "turns" && (v.awaitingReply ? (
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "REPLY", text: inputRef.current }); }} noValidate>
           <label className="field" htmlFor="dlg-reply">Твоя репліка фінською — що ти скажеш?</label>
-          <input id="dlg-reply" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+          {v.intent_uk && <p className="turn-goal" id="dlg-goal" data-testid="dialogue-goal"><span className="muted">Твоє завдання в цій репліці:</span> {v.intent_uk}</p>}
+          <input id="dlg-reply" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)}
+            {...(v.intent_uk ? { "aria-describedby": "dlg-goal" } : {})} />
           <div className="actions">
             <button type="submit" className="btn" disabled={working}>Сказати</button>
             <button type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "SKIP_REPLY" })}>Пропустити й подивитися сценарій</button>
@@ -340,7 +346,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
             status === "saved" ? "Чернетка збережена на цьому пристрої." : status === "error" ? "Чернетку не підтверджено." : "Збереження почнеться після першої відповіді."}</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>
+            {status !== "idle" && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
           </div>
         </>
       )}

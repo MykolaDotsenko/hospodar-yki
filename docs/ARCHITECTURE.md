@@ -900,3 +900,12 @@ Kept after checking: Finlandica for Finnish, because it tells I, l and 1 apart (
 - **Schema:** optional `confidence` on a `MissionAttempt` (web only; legacy `app/core.mjs` never writes it and keeps such records). Backup restore admits exactly this one extra attempt field with a known value; an older export restores unchanged. Not in the research export.
 - **Evidence and limits:** [research #27 §7](../research/pedagogy/27-cognitive-memory-attention-psychology-2026-10.md); no effect is claimed until the R01 pilot. Not in EXAM or free production.
 - **Tests:** `packages/domain/test/confidence.test.ts`, `e2e/mission.spec.ts` (LE-11 tests).
+
+## 2026-12-18 — learner-view render review (phone width, 390 px)
+
+Screens were rendered as a learner preparing for YKI would see them; what looked wrong was fixed and guarded:
+- **Dialogues gave no task.** All 9 open with the learner's turn, but nothing said who the learner is, whom they talk to or what they want. Each item now carries `situation_uk` («Мета: …») and each own turn an `intent_uk` (what to do, never the Finnish words); `validateDialogue` refuses a leak of a Finnish word of the scripted line. Ukrainian editorial drafts, pending S2 like the rest of the item.
+- **Goal labels broke words** («Yhteiskunt / a») because label parts were separate flex items with `overflow-wrap: anywhere`; the text now flows as one element (first-run E2E checks no word spans two lines).
+- **Disabled secondary buttons looked active** (`.btn.secondary` overrode `.btn:disabled`).
+- **Sentences glued together** where JSX dropped a line break («вийти».Чернетка); a static test (`src/ui/jsxSpacing.test.ts`) scans every screen.
+- A script-focused heading no longer shows a focus ring; «Відкинути чернетку» is hidden while there is nothing to discard; the learner's pending turn says «твоя черга — нижче».

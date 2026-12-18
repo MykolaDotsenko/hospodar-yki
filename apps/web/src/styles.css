@@ -51,7 +51,7 @@ main .pill { white-space: normal; }   /* R10-16: the native file picker never wi
 main { padding: var(--space-lg) var(--space-base) var(--space-xl); }
 main:focus { outline: none; }
 h1 { font-size: clamp(1.7rem, 4.6vw, 2.4rem); font-weight: 700; line-height: 1.15; margin: 0 0 var(--space-base); }
-h1:focus { outline: none; }
+h1:focus, [tabindex="-1"]:is(h2, h3, p):focus { outline: none; }   /* a heading focused by script for screen readers is not a control: no ring */
 .eyebrow { margin: 0 0 var(--space-xs); font-size: .95rem; font-weight: 700; color: var(--forest); display: flex; align-items: center; gap: 6px; }
 .icon { flex: none; }
 /* One constant colour per skill, always together with its icon and name (DESIGN-03, COLOR-01: orientation, not a memory claim).
@@ -197,7 +197,7 @@ textarea.answer, input.answer { width: 100%; padding: 12px 14px; border: 1.5px s
 .btn { min-height: 44px; padding: 10px 22px; border: 1.5px solid var(--navy); background: var(--navy); color: var(--white); font-weight: 700; font-size: 1.05rem; cursor: pointer; }
 .btn.secondary { background: var(--white); color: var(--navy); }
 .btn.danger { background: var(--red); border-color: var(--red); color: var(--white); }
-.btn.danger:disabled { background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); }
+.btn.danger:disabled, .btn.secondary:disabled { background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); }
 code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .feedback { border-top: 3px solid var(--forest); background: var(--learn-tint); padding: 14px 16px; margin: var(--space-base) 0; }
 .feedback.warn { border-top-color: var(--gold); background: var(--warn-tint); }
@@ -285,6 +285,9 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 .dialogue .line { padding: var(--space-sm) 0; border-top: 1px solid var(--stroke); }
 .dialogue .line.mine { margin-left: clamp(16px, 8%, 56px); }
 .dialogue .line p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.situation { margin: var(--space-base) 0 0; padding: var(--space-sm) 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); }
+.situation p { margin: 0; max-width: 70ch; }
+.turn-goal { margin: var(--space-xs) 0 var(--space-sm); max-width: 70ch; }
 .dialogue .line .npc-aside { margin-top: var(--space-sm); padding-top: var(--space-xs); border-top: 1px dashed var(--stroke); }
 .dialogue .who { font-size: .9rem; font-weight: 700; color: var(--muted); }
 .dialogue .line.npc .who { color: var(--navy); }

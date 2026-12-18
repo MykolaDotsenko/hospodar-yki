@@ -319,7 +319,7 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
         <legend>Навички (усі 4 — повна репетиція; частина — окремий тренувальний субтест)</legend>
         {all.map(k => (
           <label key={k} className="radio"><input type="checkbox" checked={skills.includes(k)}
-            onChange={e => setSkills(s => e.target.checked ? all.filter(x => s.includes(x) || x === k) : s.filter(x => x !== k))} /> {SKILL_UK[k]} <span lang="fi" className="muted">· {SKILL_FI[k]}</span></label>
+            onChange={e => setSkills(s => e.target.checked ? all.filter(x => s.includes(x) || x === k) : s.filter(x => x !== k))} /> <span>{SKILL_UK[k]} <span lang="fi" className="muted">·{"\u00a0"}{SKILL_FI[k]}</span></span></label>
         ))}
         {partial && <p className="muted">Це тренувальний субтест, не «офіційний частковий YKI» (такий можливий лише для підтверджених OPH днів).</p>}
       </fieldset>

@@ -19,7 +19,7 @@ function GoalChoice({ value, onChange, legend }: { value: LearnerGoal[]; onChang
         const l = GOAL_LABEL(g);
         return (
           <label key={g} className="radio"><input type="checkbox" checked={value.includes(g)}
-            onChange={e => onChange(e.target.checked ? [...value, g] : value.filter(x => x !== g))} /> {l.uk} <span lang="fi" className="muted">· {l.fi}</span></label>
+            onChange={e => onChange(e.target.checked ? [...value, g] : value.filter(x => x !== g))} /> <span>{l.uk} <span lang="fi" className="muted">·{"\u00a0"}{l.fi}</span></span></label>
         );
       })}
     </fieldset>

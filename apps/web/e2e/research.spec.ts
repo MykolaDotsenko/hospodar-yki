@@ -35,6 +35,10 @@ test("research mode (R01 readiness): opt-in with a study code and consent; activ
   const panel = page.getByTestId("research-panel");
   const start = panel.getByRole("button", { name: "Почати участь" });
   await expect(start).toBeDisabled();
+  // A disabled secondary button must also LOOK disabled (it once kept the active white/navy look).
+  const look = (l: typeof start) => l.evaluate(b => [getComputedStyle(b).backgroundColor, getComputedStyle(b).color].join(" "));
+  const active = page.getByRole("button", { name: "На головну" });
+  expect(await look(start)).not.toBe(await look(active));
   await panel.getByLabel("Код учасника від дослідника").fill("olena@example.fi");
   for (const box of await panel.getByRole("checkbox").all()) await box.check();
   await expect(start).toBeDisabled();                                       // an e-mail is not a study code

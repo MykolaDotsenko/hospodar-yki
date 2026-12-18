@@ -12,10 +12,12 @@
       "id": "ctx-dialog-01",
       "theme": "identity",
       "title_fi": "Ensimmäinen kerta kielikahvilassa",
+      "situation_uk": "Ти вперше прийшов(ла) до мовного кафе в бібліотеці. Тебе зустрічає волонтерка Марʼя. Мета: зрозуміти, як тут усе влаштовано, і приєднатися до розмови.",
       "turns": [
         {
           "speaker": "A",
-          "text_fi": "Hei! Onko tässä kielikahvila? Olen ensimmäistä kertaa täällä."
+          "text_fi": "Hei! Onko tässä kielikahvila? Olen ensimmäistä kertaa täällä.",
+          "intent_uk": "Привітайся, запитай, чи тут мовне кафе, і скажи, що ти тут уперше."
         },
         {
           "speaker": "B",
@@ -23,7 +25,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Minä olen Oksana. Haluaisin harjoitella puhumista, mutta minua vähän jännittää."
+          "text_fi": "Minä olen Oksana. Haluaisin harjoitella puhumista, mutta minua vähän jännittää.",
+          "intent_uk": "Назви своє імʼя. Скажи, що хочеш потренувати розмову, але трохи хвилюєшся."
         },
         {
           "speaker": "B",
@@ -31,7 +34,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Pitääkö minun ilmoittautua johonkin ryhmään?"
+          "text_fi": "Pitääkö minun ilmoittautua johonkin ryhmään?",
+          "intent_uk": "Запитай, чи треба кудись записуватися."
         },
         {
           "speaker": "B",
@@ -39,7 +43,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Hienoa! Mistä täällä yleensä keskustellaan?"
+          "text_fi": "Hienoa! Mistä täällä yleensä keskustellaan?",
+          "intent_uk": "Зрадій і запитай, про що тут зазвичай говорять."
         },
         {
           "speaker": "B",
@@ -76,10 +81,12 @@
       "id": "ctx-dialog-02",
       "theme": "housing",
       "title_fi": "Soitto huoltoyhtiöön",
+      "situation_uk": "Ти мешканець(ка) будинку й телефонуєш до обслуговуючої компанії. Говориш із диспетчером. Мета: повідомити про несправність і домовитися, коли прийде майстер.",
       "turns": [
         {
           "speaker": "A",
-          "text_fi": "Hei, täällä puhuu talon asukas. Keittiön ikkunasta vetää todella paljon."
+          "text_fi": "Hei, täällä puhuu talon asukas. Keittiön ikkunasta vetää todella paljon.",
+          "intent_uk": "Привітайся, скажи, що ти мешканець(ка) будинку, і поясни проблему: з кухонного вікна дуже дме."
         },
         {
           "speaker": "B",
@@ -87,7 +94,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Huomasin sen viime viikolla, kun ulkona kylmeni."
+          "text_fi": "Huomasin sen viime viikolla, kun ulkona kylmeni.",
+          "intent_uk": "Скажи, коли ти це помітив(ла): минулого тижня, коли надворі похолоднішало."
         },
         {
           "speaker": "B",
@@ -95,7 +103,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Torstaiaamu ei valitettavasti sovi, koska olen töissä."
+          "text_fi": "Torstaiaamu ei valitettavasti sovi, koska olen töissä.",
+          "intent_uk": "Поясни, що ранок четверга не підходить, бо ти на роботі."
         },
         {
           "speaker": "B",
@@ -103,7 +112,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Se sopii hyvin. Voisitteko lähettää ajan myös tekstiviestillä?"
+          "text_fi": "Se sopii hyvin. Voisitteko lähettää ajan myös tekstiviestillä?",
+          "intent_uk": "Погодься на запропонований час і попроси надіслати його ще й повідомленням на телефон."
         },
         {
           "speaker": "B",
@@ -140,10 +150,12 @@
       "id": "ctx-dialog-03",
       "theme": "services",
       "title_fi": "Kahvinkeittimen palauttaminen",
+      "situation_uk": "Ти в магазині. Минулого тижня ти купив(ла) кавоварку, а вона не вмикається. Говориш із продавцем. Мета: обміняти товар або повернути гроші.",
       "turns": [
         {
           "speaker": "A",
-          "text_fi": "Hei, ostin tämän kahvinkeittimen viime viikolla, mutta se ei käynnisty."
+          "text_fi": "Hei, ostin tämän kahvinkeittimen viime viikolla, mutta se ei käynnisty.",
+          "intent_uk": "Привітайся й поясни: кавоварку купив(ла) минулого тижня, але вона не вмикається."
         },
         {
           "speaker": "B",
@@ -151,7 +163,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Kyllä, tässä on sähköinen kuitti puhelimessani."
+          "text_fi": "Kyllä, tässä on sähköinen kuitti puhelimessani.",
+          "intent_uk": "Скажи, що чек є — електронний, у телефоні."
         },
         {
           "speaker": "B",
@@ -159,7 +172,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Tarvitsen kahvinkeittimen heti, joten haluaisin uuden laitteen."
+          "text_fi": "Tarvitsen kahvinkeittimen heti, joten haluaisin uuden laitteen.",
+          "intent_uk": "Поясни, що кавоварка потрібна одразу, тому хочеш новий прилад."
         },
         {
           "speaker": "B",
@@ -167,7 +181,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Siinä tapauksessa haluaisin rahani takaisin, jos se on mahdollista."
+          "text_fi": "Siinä tapauksessa haluaisin rahani takaisin, jos se on mahdollista.",
+          "intent_uk": "Нового не буде до наступного тижня — попроси тоді повернути гроші, якщо можна."
         },
         {
           "speaker": "B",
@@ -204,10 +219,12 @@
       "id": "ctx-dialog-04",
       "theme": "culture",
       "title_fi": "Ilmoittautuminen uimakurssille",
+      "situation_uk": "Ти побачив(ла) оголошення про курс плавання для дорослих і телефонуєш до басейну. Мета: дізнатися, чи є місце й коли заняття, і записатися.",
       "turns": [
         {
           "speaker": "A",
-          "text_fi": "Hei! Näin ilmoituksen aikuisten uimakurssista. Onko ryhmässä vielä tilaa?"
+          "text_fi": "Hei! Näin ilmoituksen aikuisten uimakurssista. Onko ryhmässä vielä tilaa?",
+          "intent_uk": "Привітайся, скажи, що бачив(ла) оголошення про курс плавання для дорослих, і запитай, чи є ще місця."
         },
         {
           "speaker": "B",
@@ -215,7 +232,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Mihin aikaan torstain ryhmä alkaa?"
+          "text_fi": "Mihin aikaan torstain ryhmä alkaa?",
+          "intent_uk": "Запитай, о котрій починається група в четвер."
         },
         {
           "speaker": "B",
@@ -223,7 +241,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Tarvitseeko osallistujan osata uida etukäteen?"
+          "text_fi": "Tarvitseeko osallistujan osata uida etukäteen?",
+          "intent_uk": "Запитай, чи треба вже вміти плавати."
         },
         {
           "speaker": "B",
@@ -231,7 +250,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Hyvä! Voinko ilmoittautua nyt puhelimitse?"
+          "text_fi": "Hyvä! Voinko ilmoittautua nyt puhelimitse?",
+          "intent_uk": "Зрадій і запитай, чи можна записатися зараз по телефону."
         },
         {
           "speaker": "B",
@@ -268,10 +288,12 @@
       "id": "ctx-dialog-05",
       "theme": "travel",
       "title_fi": "Missä bussi pysähtyy?",
+      "situation_uk": "Ти заходиш в автобус. Тобі треба на Ринкову площу, бо там у тебе зустріч. Говориш із водієм. Мета: зʼясувати, як туди дістатися.",
       "turns": [
         {
           "speaker": "A",
-          "text_fi": "Anteeksi, meneekö tämä bussi vielä Kauppatorille?"
+          "text_fi": "Anteeksi, meneekö tämä bussi vielä Kauppatorille?",
+          "intent_uk": "Запитай водія, чи цей автобус ще їде до Ринкової площі."
         },
         {
           "speaker": "B",
@@ -279,7 +301,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Voi harmi! Missä minun kannattaa jäädä pois?"
+          "text_fi": "Voi harmi! Missä minun kannattaa jäädä pois?",
+          "intent_uk": "Висловь жаль і запитай, де тобі краще вийти."
         },
         {
           "speaker": "B",
@@ -287,7 +310,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Kuinka pitkä matka sieltä on suunnilleen?"
+          "text_fi": "Kuinka pitkä matka sieltä on suunnilleen?",
+          "intent_uk": "Запитай, наскільки далеко звідти приблизно."
         },
         {
           "speaker": "B",
@@ -295,7 +319,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Kiitos tiedosta. Myöhästynköhän tapaamisesta?"
+          "text_fi": "Kiitos tiedosta. Myöhästynköhän tapaamisesta?",
+          "intent_uk": "Подякуй і вголос подумай, чи не запізнишся на зустріч."
         },
         {
           "speaker": "B",
@@ -332,10 +357,12 @@
       "id": "ctx-dialog-06",
       "theme": "health",
       "title_fi": "Ajan siirtäminen",
+      "situation_uk": "Ти телефонуєш до поліклініки. На пʼятницю в тебе запис до лікаря, але змінився твій робочий графік. Говориш із реєстратором. Мета: перенести прийом на інший день.",
       "turns": [
         {
           "speaker": "A",
-          "text_fi": "Hyvää huomenta, haluaisin siirtää perjantain vastaanottoaikaani."
+          "text_fi": "Hyvää huomenta, haluaisin siirtää perjantain vastaanottoaikaani.",
+          "intent_uk": "Привітайся (зараз ранок) і скажи, що хочеш перенести свій прийом із пʼятниці."
         },
         {
           "speaker": "B",
@@ -343,7 +370,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Työvuoroni muuttui enkä pääse perjantaina aamulla."
+          "text_fi": "Työvuoroni muuttui enkä pääse perjantaina aamulla.",
+          "intent_uk": "Поясни причину: змінився графік роботи, і в пʼятницю зранку ти не можеш."
         },
         {
           "speaker": "B",
@@ -351,7 +379,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Maanantai sopii, mutta ehtisinkö paikalle vasta puoli kolmelta?"
+          "text_fi": "Maanantai sopii, mutta ehtisinkö paikalle vasta puoli kolmelta?",
+          "intent_uk": "Понеділок підходить — але запитай, чи можна прийти лише о пів на третю."
         },
         {
           "speaker": "B",
@@ -359,7 +388,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Keskiviikko sopii hyvin. Voitteko lähettää vahvistuksen?"
+          "text_fi": "Keskiviikko sopii hyvin. Voitteko lähettää vahvistuksen?",
+          "intent_uk": "Погодься на середу й попроси надіслати підтвердження."
         },
         {
           "speaker": "B",
@@ -396,10 +426,12 @@
       "id": "ctx-dialog-07",
       "theme": "work",
       "title_fi": "Työvuoron vaihtaminen",
+      "situation_uk": "Ти на роботі. Наступної пʼятниці в тебе вечірня зміна, а тобі треба на сімейне свято. Говориш із колегою. Мета: домовитися помінятися змінами.",
       "turns": [
         {
           "speaker": "A",
-          "text_fi": "Hei! Voisitko vaihtaa työvuoroa kanssani ensi perjantaina?"
+          "text_fi": "Hei! Voisitko vaihtaa työvuoroa kanssani ensi perjantaina?",
+          "intent_uk": "Привітайся й запитай колегу, чи може він(вона) помінятися з тобою змінами наступної пʼятниці."
         },
         {
           "speaker": "B",
@@ -407,7 +439,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Minulla on iltavuoro, mutta minun pitäisi päästä perhejuhliin."
+          "text_fi": "Minulla on iltavuoro, mutta minun pitäisi päästä perhejuhliin.",
+          "intent_uk": "Поясни: у тебе вечірня зміна, а тобі треба на сімейне свято."
         },
         {
           "speaker": "B",
@@ -415,7 +448,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Kiitos paljon! Voimmeko kysyä häneltä tänään?"
+          "text_fi": "Kiitos paljon! Voimmeko kysyä häneltä tänään?",
+          "intent_uk": "Подякуй і запитай, чи можете ви сьогодні спитати керівника."
         },
         {
           "speaker": "B",
@@ -423,7 +457,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Sopiiko, että menemme yhdessä juttelemaan hänen kanssaan?"
+          "text_fi": "Sopiiko, että menemme yhdessä juttelemaan hänen kanssaan?",
+          "intent_uk": "Запропонуй піти до керівника разом."
         },
         {
           "speaker": "B",
@@ -460,10 +495,12 @@
       "id": "ctx-dialog-08",
       "theme": "environment",
       "title_fi": "Mihin muovipakkaus kuuluu?",
+      "situation_uk": "Ти у дворі біля сміттєвого навісу з пакетами для сортування. Поруч сусід. Мета: зʼясувати, куди що викидати.",
       "turns": [
         {
           "speaker": "A",
-          "text_fi": "Anteeksi, osaatko sanoa, mihin nämä muovipakkaukset laitetaan?"
+          "text_fi": "Anteeksi, osaatko sanoa, mihin nämä muovipakkaukset laitetaan?",
+          "intent_uk": "Ввічливо звернися й запитай, куди викидати ці пластикові упаковки."
         },
         {
           "speaker": "B",
@@ -471,7 +508,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Pitääkö pakkaukset pestä kokonaan puhtaiksi?"
+          "text_fi": "Pitääkö pakkaukset pestä kokonaan puhtaiksi?",
+          "intent_uk": "Запитай, чи треба мити упаковки дочиста."
         },
         {
           "speaker": "B",
@@ -479,7 +517,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Entä nämä vanhat paristot? Voinko laittaa ne sekajätteeseen?"
+          "text_fi": "Entä nämä vanhat paristot? Voinko laittaa ne sekajätteeseen?",
+          "intent_uk": "Запитай про старі батарейки: чи можна їх викинути до змішаного сміття?"
         },
         {
           "speaker": "B",
@@ -487,7 +526,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Missä sellainen piste on lähistöllä?"
+          "text_fi": "Missä sellainen piste on lähistöllä?",
+          "intent_uk": "Запитай, де поблизу є такий пункт збору."
         },
         {
           "speaker": "B",
@@ -524,10 +564,12 @@
       "id": "ctx-dialog-09",
       "theme": "society",
       "title_fi": "Kurssi-ilmoittautumisen vahvistus",
+      "situation_uk": "Ти телефонуєш до довідкової служби курсів. У понеділок ти записався(лася) на курс, але підтвердження так і не прийшло. Мета: дізнатися, чи є в тебе місце на курсі.",
       "turns": [
         {
           "speaker": "A",
-          "text_fi": "Hei, ilmoittauduin kurssille maanantaina, mutta en ole saanut vahvistusta."
+          "text_fi": "Hei, ilmoittauduin kurssille maanantaina, mutta en ole saanut vahvistusta.",
+          "intent_uk": "Привітайся й поясни: у понеділок ти записався(лася) на курс, але підтвердження не отримав(ла)."
         },
         {
           "speaker": "B",
@@ -535,7 +577,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Nimeni on Olli Laine. Kurssi alkaa ensi kuussa."
+          "text_fi": "Nimeni on Olli Laine. Kurssi alkaa ensi kuussa.",
+          "intent_uk": "Назви своє імʼя і скажи, що курс починається наступного місяця."
         },
         {
           "speaker": "B",
@@ -543,7 +586,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Tarkoittaako se, etten ole vielä saanut kurssipaikkaa?"
+          "text_fi": "Tarkoittaako se, etten ole vielä saanut kurssipaikkaa?",
+          "intent_uk": "Уточни: чи означає це, що місця на курсі в тебе ще немає?"
         },
         {
           "speaker": "B",
@@ -551,7 +595,8 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Selvä. Kuinka kauan minun kannattaa odottaa?"
+          "text_fi": "Selvä. Kuinka kauan minun kannattaa odottaa?",
+          "intent_uk": "Скажи, що зрозумів(ла), і запитай, скільки варто чекати."
         },
         {
           "speaker": "B",

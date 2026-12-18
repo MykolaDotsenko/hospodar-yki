@@ -275,3 +275,22 @@ test("mediation after a dialogue (cefr-mediation-paraphrase): tell a friend who 
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("3 без оцінки");   // 2 dialogue questions + the relay
 });
+
+test("task-based: before the first own word the learner sees who they are, whom they talk to and what they want; a goal for each own turn, never the Finnish line; no discard button before there is a draft", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-speaking").click();
+  await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
+  await expect(page.getByTestId("dialogue-situation")).toContainText("Ти вперше прийшов(ла) до мовного кафе");
+  await expect(page.getByTestId("dialogue-situation")).toContainText("Мета:");
+  await expect(page.getByTestId("dialogue-goal")).toContainText("Привітайся, запитай, чи тут мовне кафе");
+  await expect(page.getByLabel(/Твоя репліка фінською/)).toHaveAttribute("aria-describedby", "dlg-goal");
+  await expect(page.getByText(A1)).toHaveCount(0);                                   // the goal is not the line
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);   // nothing to discard yet
+  expect(await serious(page)).toEqual([]);
+  await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Onko tämä kielikahvila?");
+  await page.getByRole("button", { name: "Сказати" }).click();
+  await expect(page.getByText(A1)).toBeVisible();
+  await expect(page.getByTestId("dialogue-goal")).toHaveCount(0);                    // after the own reply: the script line instead
+  await expect(page.getByTestId("dialogue-situation")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();
+});

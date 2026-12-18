@@ -12901,9 +12901,17 @@
         {
           "file": "apps/web/e2e/scenario.spec.ts",
           "contains": "a completed scenario step can be revisited with its original purpose"
+        },
+        {
+          "file": "apps/web/e2e/dialogue.spec.ts",
+          "contains": "task-based: before the first own word the learner sees who they are, whom they talk to and what they want; a goal for each own turn, never the Finnish line; no discard button before there is a draft"
+        },
+        {
+          "file": "packages/domain/test/dialogue.test.ts",
+          "contains": "refuses a situation or turn goal that already prints a Finnish word the learner must say"
         }
       ],
-      "gap": "«Ціла справа» per place: one life situation as understand (reading/listening) → say (dialogue) → write (clinic), built from existing S2-pending LEARN items in 5 places (housing, services, travel, work, society); a step is done after an own attempt, text-supported listening is shown as supported, success = done yourself, never a grade. The run is now a 20-minute scenario in all 5 places: a role and goal, a purpose before each understanding step, a changed condition before each own production (carried as a note above the task screen) and 2–3 explicit task-success criteria per step that the learner checks after it (self-report, kept on this device, never a grade; scripts are Ukrainian editorial drafts). Still missing: the changed condition is not built into the item itself (the partner's lines and prompts stay as authored), no human check of task success, and writing/speaking stay ungraded until human raters. Archived step identities preserve attempted status without reconstructing independence; completed steps can be revisited with their original scenario condition, including supported listening. Completion reports attempts, not proof of task success or a newly completed run."
+      "gap": "«Ціла справа» per place: one life situation as understand (reading/listening) → say (dialogue) → write (clinic), built from existing S2-pending LEARN items in 5 places (housing, services, travel, work, society); a step is done after an own attempt, text-supported listening is shown as supported, success = done yourself, never a grade. The run is now a 20-minute scenario in all 5 places: a role and goal, a purpose before each understanding step, a changed condition before each own production (carried as a note above the task screen) and 2–3 explicit task-success criteria per step that the learner checks after it (self-report, kept on this device, never a grade; scripts are Ukrainian editorial drafts). Since 18.12.2026 every one of the 9 dialogues also opens with a Ukrainian situation (who you are, whom you talk to, «Мета: …») and a goal for each own turn (what to do, never the Finnish words; a guard refuses a leak) — editorial drafts pending S2. Still missing: the changed condition is not built into the item itself (the partner's lines and prompts stay as authored), no human check of task success, and writing/speaking stay ungraded until human raters. Archived step identities preserve attempted status without reconstructing independence; completed steps can be revisited with their original scenario condition, including supported listening. Completion reports attempts, not proof of task success or a newly completed run."
     },
     {
       "id": "error-bottleneck-deliberate",

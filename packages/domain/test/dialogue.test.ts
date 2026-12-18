@@ -137,3 +137,30 @@ describe("dialogue: optional own plan before the role-play (pre-task-planning)",
     expect(planned.status).toBe("ungraded");
   });
 });
+
+describe("situation and turn goals before the learner speaks (task-based, R07 meaning first)", () => {
+  it("every real dialogue says who you are, whom you talk to and what you want, and gives a goal for every own turn", () => {
+    for (const d of items) {
+      expect(d.situation_uk, d.id).toMatch(/Мета:/);
+      expect(d.turns.filter(t => t.speaker === "A").every(t => typeof t.intent_uk === "string" && t.intent_uk.length > 10), d.id).toBe(true);
+      expect(d.turns.filter(t => t.speaker !== "A").some(t => "intent_uk" in t), d.id).toBe(false);
+    }
+  });
+  it("the goal is shown only for the turn about to be said, before the own reply; never the Finnish line", () => {
+    let s = startDialogue(D);
+    expect(dialogueView(s, D)).toMatchObject({ situation_uk: D.situation_uk, intent_uk: D.turns[0]!.intent_uk });
+    expect(dialogueView(s, D).lines[0]!.text_fi).toBeNull();
+    s = dialogueReducer(s, D, { type: "REPLY", text: "Hei! Onko tämä kielikahvila?" });
+    expect(dialogueView(s, D).intent_uk).toBeNull();                                // after the own reply: the script line instead
+    s = dialogueReducer(s, D, { type: "NEXT_TURN" });
+    expect(dialogueView(s, D).intent_uk).toBeNull();                                // partner's turn
+    s = dialogueReducer(s, D, { type: "NEXT_TURN" });
+    expect(dialogueView(s, D).intent_uk).toBe(D.turns[2]!.intent_uk);
+  });
+  it("refuses a situation or turn goal that already prints a Finnish word the learner must say", () => {
+    const leakTurn = { ...D, turns: D.turns.map((t, i) => i === 0 ? { ...t, intent_uk: "Скажи: Onko tässä kielikahvila?" } : t) };
+    expect(validateDialogue(leakTurn)).toBe(false);
+    expect(validateDialogue({ ...D, situation_uk: "Ти в місці «kielikahvila». Мета: поговорити." })).toBe(false);
+    expect(validateDialogue({ ...D, turns: D.turns.map((t, i) => i === 1 ? { ...t, intent_uk: "Відповідай" } : t) })).toBe(false);   // only own turns
+  });
+});

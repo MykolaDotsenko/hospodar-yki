@@ -264,7 +264,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       {s.phase !== "done" && <p className="muted" role="status">
         {status === "saving" ? "Зберігаю…" : status === "saved" ? "Чернетку збережено на цьому пристрої." :
           status === "error" ? "Останнє збереження не підтверджено." : "Зміни зберігаються після короткої паузи. Для негайного запису натисни «Зберегти та вийти»."}
-        Незавершена майстерня не входить до JSON-копії прогресу.
+        {" "}Незавершена майстерня не входить до JSON-копії прогресу.
       </p>}
       {error && <p className="feedback error" role="alert">{error}</p>}
 
