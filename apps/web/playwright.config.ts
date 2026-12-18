@@ -16,7 +16,8 @@ export default defineConfig({
   // Keep all three engines, but serialize E2E in CI rather than masking failures with retries.
   workers: process.env.CI ? 1 : undefined,
   retries: 0,
-  reporter: [["list"]],
+  // CI uploads no artifacts: a failed test also prints its page snapshot into the log (e2e/reporters).
+  reporter: [["list"], ["./e2e/reporters/print-failure-context.ts"]],
   // Every test starts as a learner who has already closed the first-run screen (empty goals, nothing else stored);
   // e2e/first-run.spec.ts opts out to test a truly new learner.
   use: { baseURL: "http://127.0.0.1:4173/", trace: "retain-on-failure",
