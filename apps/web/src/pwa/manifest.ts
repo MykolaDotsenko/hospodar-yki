@@ -34,4 +34,3 @@ export type PackState = "downloaded" | "partial" | "online_only";
 /** Honest status: "downloaded" only when every file of the pack is cached. */
 export const packState = (total: number, cached: number): PackState => total > 0 && cached === total ? "downloaded" : cached > 0 ? "partial" : "online_only";
 
-export const formatMb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(bytes < 10 * 1024 * 1024 ? 1 : 0)} МБ`;

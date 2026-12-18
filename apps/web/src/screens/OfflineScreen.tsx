@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
-import { formatMb, type OfflineManifest, type OfflinePack, type PackState } from "../pwa/manifest.ts";
+import { type OfflineManifest, type OfflinePack, type PackState } from "../pwa/manifest.ts";
 import { downloadPack, isOfflineReady, loadManifest, packStatus, removePack, type DownloadResult } from "../pwa/offline.ts";
+import { countUk, sizeUk } from "../ui/formatUk.ts";
+
+const FILES = ["файл", "файли", "файлів"] as const;
 
 /**
  * «Офлайн-доступ» (WEB-05): honest status of what works without internet, real sizes, explicit per-pack download and
@@ -38,7 +41,7 @@ export function OfflineScreen({ onHome }: { onHome: () => void }) {
     setMessage(null); setBusy({ id: pack.id, done: 0, total: pack.files.length });
     const r = await downloadPack(pack, caches, (done, total) => setBusy({ id: pack.id, done, total }));
     setBusy(null);
-    setMessage(r.ok ? { text: `«${pack.title_uk}» збережено для офлайну (${r.files} файлів, перевірено розмір і контрольну суму).`, error: false }
+    setMessage(r.ok ? { text: `«${pack.title_uk}» збережено для офлайну (${countUk(r.files, FILES)}, перевірено розмір і контрольну суму).`, error: false }
       : { text: `НЕ збережено повністю: ${REASON_UK[r.reason]} (${r.failedUrl.split("/").pop()}). Уже збережені файли лишилися; спробуй ще раз.`, error: true });
     await refresh(manifest);
   }
@@ -58,12 +61,12 @@ export function OfflineScreen({ onHome }: { onHome: () => void }) {
         : manifest === null ? <p>Офлайн-режим доступний лише у зібраній версії застосунку (не в режимі розробки).</p>
         : (
           <>
-            <p aria-live="polite"><strong>Сам застосунок:</strong> {isOfflineReady() ? "відкривається без інтернету." : "ще готується до роботи без інтернету — відкрий сторінку ще раз з інтернетом."} ({formatMb(manifest.shellBytes)})</p>
+            <p aria-live="polite"><strong>Сам застосунок:</strong> {isOfflineReady() ? "відкривається без інтернету" : "ще готується до роботи без інтернету — відкрий сторінку ще раз з інтернетом"} ({sizeUk(manifest.shellBytes)}).</p>
             <p>Аудіо й фото без інтернету працюють лише після того, як ти їх збережеш тут. Нічого не завантажується само.</p>
             <ul className="skill-lines" aria-label="Офлайн-пакети">
               {rows.map(r => (
                 <li key={r.pack.id}>
-                  <strong>{r.pack.title_uk}</strong> · {formatMb(r.pack.bytes)} · {r.pack.files.length} файлів<br />
+                  <strong>{r.pack.title_uk}</strong> · {sizeUk(r.pack.bytes)} · {countUk(r.pack.files.length, FILES)}<br />
                   Стан: <strong>{STATE_UK[r.state]}</strong>{r.state === "partial" ? ` (${r.cached} з ${r.pack.files.length})` : ""}
                   <div className="actions">
                     {r.state !== "downloaded" && <button type="button" className="btn secondary" disabled={busy !== null} onClick={() => void download(r.pack)}>
@@ -76,7 +79,7 @@ export function OfflineScreen({ onHome }: { onHome: () => void }) {
             {busy && <progress max={busy.total} value={busy.done} aria-label="Прогрес збереження">{busy.done} / {busy.total}</progress>}
             {message && <p className={message.error ? "feedback error" : "feedback"} role={message.error ? "alert" : "status"}>{message.text}</p>}
             {manifest.notOffline.videos > 0 && <p className="muted">Відео ({manifest.notOffline.videos}) офлайн не зберігаються: без перевірених субтитрів вони тут не відтворюються.</p>}
-            {estimate && <p className="muted">Браузер виділив цьому сайту {formatMb(estimate.quota)}, використано {formatMb(estimate.usage)}. Браузер може очистити офлайн-файли, якщо на пристрої мало місця — тоді стан тут покаже це.</p>}
+            {estimate && <p className="muted">Браузер виділив цьому сайту {sizeUk(estimate.quota)}, використано {sizeUk(estimate.usage)}. Браузер може очистити офлайн-файли, якщо на пристрої мало місця — тоді стан тут покаже це.</p>}
           </>
         )}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>

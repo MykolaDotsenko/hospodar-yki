@@ -9884,6 +9884,10 @@
         {
           "file": "apps/web/src/pwa/offline.test.ts",
           "contains": "offline navigation gets the cached shell; media not saved by the learner goes to the network; saved media answers ranges with 206"
+        },
+        {
+          "file": "apps/web/src/ui/formatUk.test.ts",
+          "contains": "a size reads in Ukrainian: decimal comma, ГБ from 1024 МБ"
         }
       ],
       "note": "Service-worker E2E runs in Chromium only; Firefox/WebKit rely on the sandboxed SW unit tests."

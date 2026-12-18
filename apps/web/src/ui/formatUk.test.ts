@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countUk, durationUk } from "./formatUk.ts";
+import { countUk, durationUk, sizeUk } from "./formatUk.ts";
 
 describe("Ukrainian lengths and counts for learner labels", () => {
   it("a clip length is minutes and seconds, never a decimal minute", () => {
@@ -9,6 +9,16 @@ describe("Ukrainian lengths and counts for learner labels", () => {
     expect(durationUk(23.6)).toBe("24 с");
     expect(durationUk(-3)).toBe("0 с");
     expect(durationUk(Number.NaN)).toBe("0 с");
+  });
+  it("a size reads in Ukrainian: decimal comma, ГБ from 1024 МБ — never «2.2 МБ» or «10242 МБ»", () => {
+    const MB = 1024 * 1024;
+    expect(sizeUk(2.2 * MB)).toBe("2,2 МБ");
+    expect(sizeUk(23.4 * MB)).toBe("23 МБ");
+    expect(sizeUk(8 * MB)).toBe("8 МБ");
+    expect(sizeUk(10242 * MB)).toBe("10 ГБ");
+    expect(sizeUk(1.5 * 1024 * MB)).toBe("1,5 ГБ");
+    expect(sizeUk(0.04 * MB)).toBe("менш як 0,1 МБ");
+    expect(sizeUk(-1)).toBe("0 МБ");
   });
   it("the noun agrees with the number", () => {
     const q = ["питання", "питання", "питань"] as const;

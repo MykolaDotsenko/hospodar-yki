@@ -14,6 +14,10 @@ test("WEB-05: the app opens offline after one online visit; media is online_only
   await expect(page.locator("p", { hasText: "Сам застосунок:" })).toContainText("відкривається без інтернету");
   const packs = page.getByRole("list", { name: "Офлайн-пакети" });
   await expect(packs.locator("li").first()).toContainText("лише з інтернетом");
+  // Sizes and counts read in Ukrainian: «2,2 МБ», «85 файлів» — never «2.2 МБ» or a quota of «10242 МБ».
+  const offlineText = await page.locator("main").innerText();
+  expect(offlineText).toMatch(/\d+(,\d)? (МБ|ГБ)/);
+  expect(offlineText).not.toMatch(/\d\.\d+ ?(МБ|ГБ|MB)|\d{4,} ?МБ/);
   expect(await serious(page)).toEqual([]);
   const audioUrl = await page.evaluate(async () => (await (await fetch("./offline-manifest.json")).json()).packs[0].files[0].url as string);
 
@@ -25,7 +29,7 @@ test("WEB-05: the app opens offline after one online visit; media is online_only
 
   await page.getByRole("button", { name: "Офлайн-доступ" }).click();
   await packs.getByRole("button", { name: "Зберегти для офлайну" }).first().click();
-  await expect(page.getByText(/збережено для офлайну \(\d+ файлів, перевірено розмір і контрольну суму\)/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/збережено для офлайну \(\d+ (?:файл|файли|файлів), перевірено розмір і контрольну суму\)/)).toBeVisible({ timeout: 30_000 });
   await expect(packs.locator("li").first()).toContainText("збережено для офлайну");
 
   // WEB-05: a stale same-URL audio response must NOT survive as a fake ready pack.

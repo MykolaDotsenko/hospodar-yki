@@ -4,6 +4,7 @@ import { FAMILIES, familyInfo, tagLabel, workshopItems } from "../content/worksh
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { countUk } from "../ui/formatUk.ts";
 
 const uaDate = (d: string) => d.split("-").reverse().join(".");
 const tagOf = (id: string) => exercises.find(e => e.id === id)?.grammar_tag ?? "";
@@ -63,7 +64,7 @@ function Family({ s, primary, open }: { s: FamilyStatus; primary: boolean; open:
       )}
       {s.set.length > 0 ? (
         <>
-          <p>У наборі: {s.set.length} {s.set.length === 1 ? "нове завдання" : "нових завдань"} — <Forms tags={s.set.map(tagOf)} sep=" → " />.
+          <p>У наборі: {countUk(s.set.length, ["нове завдання", "нові завдання", "нових завдань"])} — <Forms tags={s.set.map(tagOf)} sep=" → " />.
             {s.thin && " Нових завдань цієї родини майже не лишилося; більше з'явиться після рецензії S2-викладача."}</p>
           <div className="actions"><button type="button" className={primary ? "btn" : "btn secondary"} data-testid={`workshop-${s.family}`} onClick={() => open(s.set[0]!)}>{cta}</button></div>
         </>

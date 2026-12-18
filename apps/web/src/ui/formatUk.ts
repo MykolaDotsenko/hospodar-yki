@@ -11,6 +11,14 @@ export function durationUk(seconds: number): string {
   return m === 0 ? `${r} с` : r === 0 ? `${m} хв` : `${m} хв ${r} с`;
 }
 
+/** A file or storage size as a learner reads it: decimal comma, «ГБ» from 1024 МБ — «2,2 МБ», «23 МБ», «10 ГБ», never «10242 МБ». */
+export function sizeUk(bytes: number): string {
+  const mb = Math.max(0, Number.isFinite(bytes) ? bytes : 0) / 1024 / 1024;
+  const [value, unit] = mb >= 1024 ? [mb / 1024, "ГБ"] : [mb, "МБ"];
+  if (value > 0 && value < 0.05) return "менш як 0,1 МБ";
+  return `${new Intl.NumberFormat("uk", { maximumFractionDigits: value < 10 ? 1 : 0 }).format(value)} ${unit}`;
+}
+
 /** Ukrainian noun form for a count: forms = [one, few, many], e.g. ["питання", "питання", "питань"]. */
 export function countUk(n: number, forms: readonly [one: string, few: string, many: string]): string {
   const c = rules.select(n);

@@ -41,6 +41,8 @@ test("workshop: two wrong FIRST answers make a family a weak spot; the set mixes
 
   const location = page.locator(".workshop-family[data-family=location]");
   await expect(location).toContainText("inessiivi → elatiivi → illatiivi → adessiivi → allatiivi");   // interleaved, not blocked
+  await expect(location).toContainText("У наборі: 5 нових завдань");
+  await expect(page.locator(".workshop-family[data-family=rektio]")).toContainText("У наборі: 3 нові завдання");   // the noun agrees with the number
   await page.getByTestId("workshop-location").click();
   await wrongMission(page);
   await expect(location).toHaveAttribute("data-bottleneck", "no");                           // one wrong answer is not a pattern

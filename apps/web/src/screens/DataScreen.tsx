@@ -206,7 +206,7 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
       <h2>Відновити прогрес навчання з копії</h2>
       <p>Оберіть JSON-файл, створений кнопкою «Завантажити мої дані» в новій Web-версії Hospodar. Відновлюємо <strong>лише навчання</strong> — завдання, перші відповіді, повторення, діагностику і старі квитанції імпорту. <strong>Пробні іспити та голосові записи з файлу не відновлюються</strong>, і дані EXAM, уже збережені тут, не змінюються.</p>
       <p className="muted">Це не перевірка авторства файлу: JSON не має цифрового підпису. Дані перевіряються локально, без завантаження на сервер. Об'єднання двох профілів недоступне.</p>
-      <label className="field" htmlFor="web-restore-file">Резервна копія нової Web-версії (.json, не більш як 8 MB)</label>
+      <label className="field" htmlFor="web-restore-file">Резервна копія нової Web-версії (.json, не більш як 8 МБ)</label>
       <input id="web-restore-file" type="file" accept=".json,application/json" disabled={restoreStatus === "working"}
         onChange={e => void chooseBackup(e.target.files?.[0])} />
       {restoreCheck && (restoreCheck.ok ? (
