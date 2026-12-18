@@ -12882,9 +12882,13 @@
         {
           "file": "packages/domain/test/examPrep.test.ts",
           "contains": "LEARN focus lists only skills with wrong or unanswered keyed tasks or ungraded productions — counts, no grade"
+        },
+        {
+          "file": "packages/domain/test/examPrep.test.ts",
+          "contains": "starting the last unseen set before the planned re-check date is flagged (it would leave the re-check no new tasks); a repeat, a due re-check or a spare unseen set is not"
         }
       ],
-      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built."
+      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built."
     },
     {
       "id": "TZ-EXAM-20",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exposure, learnFocus, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, type PrepAttempt } from "../src/index.ts";
+import { exposure, learnFocus, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, type PrepAttempt } from "../src/index.ts";
 
 const sets = ["yki-mini-a", "yki-mini-b"];
 const zero = { correct: 0, objective: 0, ungraded: 0, unanswered: 0 };
@@ -32,6 +32,19 @@ describe("YKI preparation cycle: unseen sets, labelled repeats, day-14 re-check,
     const done = [...h, attempt("s2", "yki-mini-b", null, "2026-11-15T10:00:00Z")];
     expect(retestPlan(done, sets, "2026-12-01")).toMatchObject({ due: false, noneLeft: true, unseenBlueprint: null });
     expect(retestPlan([], sets, "2026-11-15")).toMatchObject({ due: false, lastOn: null });
+  });
+  it("starting the last unseen set before the planned re-check date is flagged (it would leave the re-check no new tasks); a repeat, a due re-check or a spare unseen set is not", () => {
+    const h = [attempt("s1", "yki-mini-a", null, "2026-11-01T10:00:00Z")];
+    expect(usesUpRetest(h, sets, "yki-mini-b", ["reading", "listening", "writing", "speaking"], "2026-11-01")).toBe(true);
+    expect(usesUpRetest(h, sets, "yki-mini-b", ["reading"], "2026-11-14")).toBe(true);
+    expect(usesUpRetest(h, sets, "yki-mini-a", ["reading"], "2026-11-01")).toBe(false);             // a repeat uses nothing up
+    expect(usesUpRetest(h, sets, "yki-mini-b", ["reading"], "2026-11-15")).toBe(false);             // the re-check is due: that is what B is for
+    expect(usesUpRetest(h, [...sets, "yki-mini-c"], "yki-mini-b", ["reading"], "2026-11-02")).toBe(false);   // C stays unseen for the re-check
+    expect(usesUpRetest([], sets, "yki-mini-a", ["reading"], "2026-11-01")).toBe(false);           // nothing planned before the first rehearsal
+    expect(usesUpRetest(h, sets, "yki-mini-b", [], "2026-11-01")).toBe(false);
+    const speakingOnly = [attempt("s1", "yki-mini-a", ["speaking"], "2026-11-01T10:00:00Z")];        // A's reading is still unseen
+    expect(usesUpRetest(speakingOnly, sets, "yki-mini-b", ["reading"], "2026-11-02")).toBe(false);
+    expect(usesUpRetest(speakingOnly, sets, "yki-mini-b", ["speaking"], "2026-11-02")).toBe(true);
   });
   it("LEARN focus lists only skills with wrong or unanswered keyed tasks or ungraded productions — counts, no grade", () => {
     const f = learnFocus({ reading: { correct: 2, objective: 3, ungraded: 0, unanswered: 1 }, listening: { correct: 4, objective: 4, ungraded: 0, unanswered: 0 },

@@ -22,7 +22,7 @@ async function finishEmpty(page: Page) {
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
 }
 
-test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check", async ({ page }) => {
+test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check; before day 14 the last unseen set says it would leave the re-check no new tasks", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await openExam(page);
   await expect(setLabel(page, /Міні-репетиція A/)).toContainText("ще не бачив(ла)");
@@ -42,8 +42,12 @@ test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to 
   await expect(setLabel(page, /Міні-репетиція B/).locator("input")).toBeChecked();          // unseen set by default
   await expect(setLabel(page, /Міні-репетиція A/)).toContainText("уже бачив(ла): Читання, Аудіювання, Письмо, Говоріння");
   await expect(page.getByTestId("exam-retest")).toContainText("з 17.11.2026");
+  await expect(page.getByTestId("exam-spends-retest")).toContainText("останній незнайомий набір");     // B is the only unseen set left
+  await expect(page.getByTestId("exam-spends-retest")).toContainText("з 17.11.2026 нових завдань не залишиться");
+  await expect(page.getByRole("button", { name: /Aloita/ })).toBeEnabled();                              // told, never blocked
   await setLabel(page, /Міні-репетиція A/).locator("input").check();
   await expect(page.getByText(/ти вже бачив\(ла\)\. Результат покаже повторення знайомого/)).toBeVisible();
+  await expect(page.getByTestId("exam-spends-retest")).toHaveCount(0);                                    // a repeat spends nothing
   await finishEmpty(page);
   await page.getByRole("button", { name: "Нова репетиція" }).click();
   await expect(page.locator(".exam-history li")).toHaveCount(2);
@@ -53,6 +57,8 @@ test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to 
   await openExam(page);
   await expect(page.getByTestId("exam-retest")).toContainText("Сьогодні — повторна перевірка");
   await expect(page.getByTestId("exam-retest")).toContainText("Міні-репетиція B");
+  await expect(setLabel(page, /Міні-репетиція B/).locator("input")).toBeChecked();
+  await expect(page.getByTestId("exam-spends-retest")).toHaveCount(0);                                    // due: this IS the re-check
 });
 
 test("results lead into LEARN on other material; an interrupted rehearsal continues with a Finnish notice (EXAM-10)", async ({ page }) => {

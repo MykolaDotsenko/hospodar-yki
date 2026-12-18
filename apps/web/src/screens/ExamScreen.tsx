@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createActor, type SnapshotFrom } from "xstate";
-import { remainingSeconds, scoreSession, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses , speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
+import { remainingSeconds, scoreSession, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
 import { audioUrlFor, examBlueprints, examContentVersion, itemsFor } from "../content/exam.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
@@ -288,6 +288,8 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
   const chosen = statuses.find(st => st.blueprintId === blueprint);
   const repeat = chosen ? skills.filter(k => chosen.seen.includes(k)) : [];
   const plan = history ? retestPlan(history, ids, localDate()) : null;
+  // TZ-EXAM-19: the re-check needs unseen tasks — say so before the last unseen set is spent early (never blocked).
+  const spendsRetest = history ? usesUpRetest(history, ids, blueprint, skills, localDate()) : false;
   const titleOf = (id: string | null) => examBlueprints.find(b => b.id === id)?.title_uk ?? "";
   // TZ-EXAM-17: headphone and microphone check before the start (advisory; never blocks — the typed plan remains).
   const [devices, setDevices] = useState<DeviceResults>({ headphones: "unchecked", microphone: "unchecked" });
@@ -310,6 +312,7 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
         })}
         <ExamCoverage blueprintId={blueprint} />
         {repeat.length > 0 && <p className="feedback warn" role="status">Ці завдання ({repeat.map(k => SKILL_UK[k]).join(", ")}) ти вже бачив(ла). Результат покаже повторення знайомого, а не нову перевірку.</p>}
+        {spendsRetest && plan?.retestOn && <p className="feedback warn" role="status" data-testid="exam-spends-retest">Це останній незнайомий набір для цих навичок. Якщо пройти його зараз, для повторної перевірки з {uaDate(plan.retestOn)} нових завдань не залишиться. Знайомий набір можна повторити будь-коли — результат покаже повторення, а не нову перевірку.</p>}
       </fieldset>
       <fieldset className="choices-set">
         <legend>Навички (усі 4 — повна репетиція; частина — окремий тренувальний субтест)</legend>
