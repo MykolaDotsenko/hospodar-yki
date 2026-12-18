@@ -81,6 +81,7 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
 function CardList({ title, about, pool, theme, onTheme, onlyNew, onOnlyNew, status, finished, onOpen }: { title: string; about: string; pool: PracticeCard[]; theme: string; onTheme: (t: string) => void;
   onlyNew: boolean; onOnlyNew: (v: boolean) => void; status: (c: PracticeCard) => string; finished: (c: PracticeCard) => boolean; onOpen: (c: PracticeCard) => void }) {
   const themes = [...new Set(pool.map(c => groupLabel(c.group)))];
+  const byCase = pool.length > 0 && pool.every(namesTheCase);                  // the «theme» of these cards is their answer
   const filterable = themes.length > 1 && pool.length > 12;
   const numbered = pool.map((c, i) => ({ c, n: i + 1 }));
   const shown = numbered.filter(({ c }) => (!filterable || !theme || groupLabel(c.group) === theme) && (!onlyNew || !finished(c)));
@@ -90,9 +91,9 @@ function CardList({ title, about, pool, theme, onTheme, onlyNew, onOnlyNew, stat
       <p className="muted">{about}</p>
       {(filterable || pool.some(finished)) && (
         <div className="list-filter" role="group" aria-label="Які картки показати">
-          {filterable && <><label className="field" htmlFor="pr-theme">Тема карток</label>
+          {filterable && <><label className="field" htmlFor="pr-theme">{byCase ? "Один відмінок (за бажанням; інакше — вперемішку)" : "Тема карток"}</label>
             <select id="pr-theme" value={theme} onChange={e => onTheme(e.target.value)}>
-              <option value="">Усі теми ({pool.length})</option>
+              <option value="">{byCase ? "Усі вперемішку" : "Усі теми"} ({pool.length})</option>
               {themes.map(t => <option key={t} value={t}>{t} ({pool.filter(c => groupLabel(c.group) === t).length})</option>)}
             </select></>}
           <label className="radio"><input type="checkbox" checked={onlyNew} onChange={e => onOnlyNew(e.target.checked)} /> Лише ще не пройдені</label>
@@ -105,7 +106,7 @@ function CardList({ title, about, pool, theme, onTheme, onlyNew, onOnlyNew, stat
             const preview = practicePreview(c);                                  // what the card is about — its prompt, never the answer
             return <li key={c.id}><button type="button" className="choice" onClick={() => onOpen(c)}>
               <span>Картка {n}{preview && <> ·{"\u00a0"}<span className="card-preview" lang={preview.lang}>{preview.text}</span></>}</span>
-              <small>{groupLabel(c.group)} · {status(c)}</small>
+              <small>{namesTheCase(c) ? status(c) : `${groupLabel(c.group)} · ${status(c)}`}</small>
             </button></li>;
           })}
         </ul>
@@ -113,6 +114,14 @@ function CardList({ title, about, pool, theme, onTheme, onlyNew, onOnlyNew, stat
     </>
   );
 }
+
+/**
+ * Rektio and corpus-form cards are grouped by their case, and the case is what the learner has to decide: it is named
+ * only after the own answer — not in the heading, not beside the card in the list — or the first try is no longer
+ * independent and interleaving (interleaving-grammar) has nothing left to discriminate. A learner may still choose to
+ * practise one case on purpose with the filter.
+ */
+const namesTheCase = (c: PracticeCard) => c.kind === "rektio" || c.kind === "form";
 
 /** The own plan back next to the model: drawn as the argument map when it is one, else as the learner wrote it. */
 function PlanBack({ plan }: { plan: string }) {
@@ -207,9 +216,10 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
   return (
     <section className="panel" data-accent={card.attemptSkill} aria-labelledby="pr-run">
       <Eyebrow accent={card.attemptSkill}>Практика без підказки · {meta.title}</Eyebrow>
-      <h1 id="pr-run">{card.kind === "rektio" || card.kind === "form"            // a Finnish case term, with a Ukrainian note beside it when it has one
-        ? <><span lang="fi">{groupName(card.group)}</span>{groupNote(card.group) && ` (${groupNote(card.group)})`}</>
-        : groupLabel(card.group)}</h1>
+      <h1 id="pr-run">{!namesTheCase(card) ? groupLabel(card.group)
+        : s.phase === "plan" || s.phase === "attempt"                         // the case IS the answer: named only after the own one
+          ? (card.kind === "rektio" ? "Відмінок вирішуєш сам(а)" : "Форму вирішуєш сам(а)")
+          : <><span lang="fi">{groupName(card.group)}</span>{groupNote(card.group) && ` (${groupNote(card.group)})`}</>}</h1>
       <ThresholdRoute steps={routeSteps} current={routeIndex} accent={card.attemptSkill} />
       <TrustNote />
       {kept && !saved && <p className="feedback" role="status" data-testid="practice-restored">Незавершену картку відновлено з цього пристрою{kept.session.phase !== "attempt" ? " — твоя перша відповідь лишилася такою, як була" : ""}.</p>}

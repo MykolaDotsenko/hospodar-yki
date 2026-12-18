@@ -7913,6 +7913,14 @@
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
           "contains": "IV-REQ-03: complete two due novel transfers one by one without merging or grading"
+        },
+        {
+          "file": "apps/web/e2e/practice.spec.ts",
+          "contains": "the case is named only after the own answer, never in the heading or the list"
+        },
+        {
+          "file": "apps/web/e2e/practice.spec.ts",
+          "contains": "self-compared, never scored; the case named only after"
         }
       ]
     },
@@ -13768,6 +13776,10 @@
         {
           "file": "apps/web/src/content/selection.test.ts",
           "contains": "a mission finished on an earlier day does not reorder anything: a new day starts with the plain R06 order"
+        },
+        {
+          "file": "packages/domain/test/practice.test.ts",
+          "contains": "rektio: the revealed pattern is its Finnish name, never the file key"
         }
       ],
       "gap": "Interleaving across confusable forms is built into the workshop sets (cloze families); the rektio practice cards are interleaved by case — due problem phrases and the next new card switch case (elatiivi / illatiivi / partitiivi …) instead of repeating one case in a block; chunks are deliberately not interleaved (research #27: forced interleaving of plain word lists did not help). Ordinary R06 cloze missions are now interleaved by grammar form too: the R06 order is kept, except that the next mission is never a second block of the form just finished today (the R06 top task moves one place and the learner sees why); a new day starts with the plain R06 order. Limits: the cloze bank has only 1–2 tasks per form, so such blocks are rare; no comparison with blocked order has been run (research #27 counter-evidence applies)."

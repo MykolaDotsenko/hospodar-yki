@@ -303,13 +303,14 @@ export function completePractice(state: LearnerState, s: PracticeSession, card: 
  * instead of repeating one case in a block. Research #27 found forced interleaving of plain word lists unhelpful, so this
  * applies to rektio (case choice) only; chunks keep their order.
  * `after` is the group of the task the learner has just finished (R06 cloze missions: its grammar form), so the first
- * item is also not a second block of that form when another is left.
+ * item is also not a second block of that form when another is left. `family` maps a group to what the learner sees as
+ * one case (rektio: `partitiivi_context` is partitiivi), so two cards of one case never count as interleaved.
  */
-export function interleaveByGroup<T extends { group: string }>(cards: readonly T[], after?: string): T[] {
+export function interleaveByGroup<T extends { group: string }>(cards: readonly T[], after?: string, family: (group: string) => string = g => g): T[] {
   const rest = [...cards], out: T[] = [];
   while (rest.length) {
-    const prev = out.length ? out[out.length - 1]!.group : after;
-    const i = rest.findIndex(c => c.group !== prev);
+    const prev = out.length ? family(out[out.length - 1]!.group) : after === undefined ? undefined : family(after);
+    const i = rest.findIndex(c => family(c.group) !== prev);
     out.push(rest.splice(i === -1 ? 0 : i, 1)[0]!);
   }
   return out;
@@ -319,7 +320,7 @@ export function interleaveByGroup<T extends { group: string }>(cards: readonly T
  * `cards` is the learner pool: a scheduled id that is not in it (e.g. an EXAM item, or a release build without drafts) is never served. */
 export function practiceDue<T extends PracticeCard>(state: LearnerState, cards: T[], today: LocalDate = localDate()): T[] {
   const due = dueCards(state, today).map(c => cards.find(x => x.id === c.id && isSpacedKind(x))).filter((x): x is T => !!x);
-  const rektio = interleaveByGroup(due.filter(c => c.kind === "rektio"));
+  const rektio = interleaveByGroup(due.filter(c => c.kind === "rektio"), undefined, rektioPatternName);   // by the case the learner sees
   let r = 0;
   return due.map(c => (c.kind === "rektio" ? rektio[r++]! : c));             // chunks keep their place and order
 }
@@ -345,7 +346,8 @@ export function practicePreview(card: PracticeCard, max = 60): { text: string; l
  */
 export function nextPracticeCard<T extends PracticeCard>(cards: readonly T[], current: T, finished: (id: string) => boolean): T | null {
   const open = cards.filter(c => c.kind === current.kind && c.id !== current.id && !finished(c.id));
-  if (current.kind === "rektio") return open.find(c => c.group !== current.group) ?? open[0] ?? null;
+  // a different case as the learner sees it: `partitiivi` and `partitiivi_context` are one case, partitiivi
+  if (current.kind === "rektio") return open.find(c => rektioPatternName(c.group) !== rektioPatternName(current.group)) ?? open[0] ?? null;
   return open[0] ?? null;
 }
 
@@ -464,6 +466,15 @@ export function chunkCard(i: ChunkItem): PracticeCard {
     transfer: { label_uk: "Нова ситуація", text: `Склади власне нове речення з «${i.expression_fi}» про свою ситуацію.`, lang: "uk" },
   };
 }
+/**
+ * The rektio file keys its patterns for the program (`partitiivi_context`, `MA_infinitiivi_illatiivi`); the learner
+ * reads the Finnish name, and a pattern that depends on the sentence says so in Ukrainian beside it.
+ */
+const PATTERN_FI: Record<string, string> = { partitiivi_context: "partitiivi", MA_infinitiivi_illatiivi: "MA-infinitiivi (illatiivi)" };
+const PATTERN_NOTE_UK: Record<string, string> = { partitiivi_context: "залежить від змісту" };
+export const rektioPatternName = (key: string): string => PATTERN_FI[key] ?? key;
+export const rektioPatternNote = (key: string): string | null => PATTERN_NOTE_UK[key] ?? null;
+
 export function rektioCard(i: RektioItem): PracticeCard {
   return {
     id: i.id, kind: "rektio", group: i.case_or_pattern, attemptSkill: "writing", transferSkill: "writing", reviewStatus: i.quality_status,
@@ -471,7 +482,8 @@ export function rektioCard(i: RektioItem): PracticeCard {
     reveal: [
       { label_uk: "Приклад", text: i.example_fi, lang: "fi" },
       { label_uk: "Конструкція", text: i.construction_fi, lang: "fi" },
-      { label_uk: "Відмінок / модель", text: i.case_or_pattern, lang: "fi" },
+      { label_uk: "Відмінок / модель", text: rektioPatternName(i.case_or_pattern), lang: "fi" },
+      ...(rektioPatternNote(i.case_or_pattern) ? [{ label_uk: "Зверни увагу", text: `Відмінок тут ${rektioPatternNote(i.case_or_pattern)} речення.`, lang: "uk" as const }] : []),
       { label_uk: "Значення", text: i.meaning_uk, lang: "uk" },
     ],
     transfer: { label_uk: "Нова ситуація", text: `Склади нове речення з конструкцією «${i.construction_fi}» про себе (інший відмінок не підставляй).`, lang: "uk" },

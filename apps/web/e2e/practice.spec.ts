@@ -342,16 +342,20 @@ test("repeated telling 4/3/2 after an opinion card: three rounds aloud with shri
   await expect(page.getByTestId("fluency-done")).toContainText("Мовлення не записувалося");
 });
 
-test("corpus form card (CURATED-09): write the form, then the source form, the whole sentence and the CC BY attribution; self-compared, never scored", async ({ page }) => {
+test("corpus form card (CURATED-09): write the form, then the source form, the whole sentence and the CC BY attribution; self-compared, never scored; the case named only after", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-practice").click();
   await page.getByRole("button", { name: /Форма слова в реченні/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await expect(page.getByText(/muutti ___\. \(mieli\)/)).toBeVisible();
   await expect(page.getByText("mielensä")).toHaveCount(0);                                         // the form is not shown before the attempt
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Форму вирішуєш сам(а)");       // nor its case, in the heading
+  await expect(page.locator("main")).not.toContainText("genetiivi");
   await page.getByRole("textbox").fill("mielen");
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("mielensä", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("genetiivi");
+  await expect(page.getByRole("heading", { level: 1 }).locator("[lang=fi]")).toHaveText("genetiivi");
   await expect(page.getByText(/UD Finnish FTB.*CC BY 4\.0.*адаптовано/)).toBeVisible();
   await expect(page.getByText(/інша природна форма теж може бути правильною/)).toBeVisible();
   await expect(page.getByText(/Правильно|Неправильно/)).toHaveCount(0);                           // never a score
@@ -380,12 +384,22 @@ test("clock card (CURATED-09): choose the time first; the clock face that shows 
   await expect(page.getByText(/Картку збережено/)).toBeVisible();
 });
 
-test("rektio interleaving (interleaving-grammar): after a finished rektio card the next card asks for a different case", async ({ page }) => {
-  await open(page, /Керування дієслів/);
+test("rektio interleaving (interleaving-grammar): after a finished rektio card the next card asks for a different case; the case is named only after the own answer, never in the heading or the list", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-practice").click();
+  await page.getByRole("button", { name: /Керування дієслів/ }).click();
+  const list = page.getByRole("list", { name: "Керування дієслів (rektio)" });
+  await expect(list.getByRole("listitem")).toHaveCount(40);
+  await expect(list).not.toContainText(/iivi/);                                           // the case is the answer: not beside the card
+  await expect(page.getByLabel(/Один відмінок/)).toHaveValue("");                         // all cases mixed unless the learner picks one
+  await page.getByRole("button", { name: /^Картка 1 / }).click();
   const caseOf = async () => {                                                            // the pattern is revealed after the answer
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Відмінок вирішуєш сам(а)");
+    await expect(page.locator("main")).not.toContainText(/iivi/);                         // nothing names the case before the own answer
     await page.getByRole("textbox").fill("Ajattelen sinua.");
     await page.getByRole("button", { name: "Відповісти" }).click();
     const value = await page.locator("dt", { hasText: "Відмінок / модель" }).locator("xpath=following-sibling::dd[1]").innerText();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(value.trim().split(" (")[0]!);   // named after it
     await page.getByRole("button", { name: "Інакше" }).click();
     await page.getByRole("button", { name: "Далі" }).click();
     await page.getByRole("textbox").fill("Uusi lause.");

@@ -3,7 +3,7 @@
  * (learning/exercises/b1/high-yield, knowledge/dictionaries/b1). All cards are S2-pending drafts.
  * EXAM-11 isolation: any id an EXAM blueprint uses is never offered here.
  */
-import { chunkCard, clockCard, formCard, opinionCard, tenseCard, paraphraseCard, reactionCard, rektioCard, validatePracticeCard, type PracticeCard, type PracticeKind,
+import { chunkCard, clockCard, formCard, opinionCard, tenseCard, paraphraseCard, reactionCard, rektioCard, rektioPatternName, rektioPatternNote, validatePracticeCard, type PracticeCard, type PracticeKind,
   type ChunkItem, type ClockExample, type FormItem, type TenseLesson, type TimeChoiceItem, type OpinionItem, type ParaphraseItem, type ReactionItem, type RektioItem } from "@hospodar/domain";
 import paraphrase from "../../../../learning/exercises/b1/high-yield/paraphrase-drills.json";
 import reactions from "../../../../learning/exercises/b1/high-yield/speaking-reaction-bank.json";
@@ -56,16 +56,14 @@ const GROUP_UK: Record<string, string> = {
   identity: "Я і моє життя", housing: "Житло", home: "Житло", services: "Послуги й покупки", shopping: "Послуги й покупки", culture: "Культура й дозвілля",
   travel: "Подорожі й транспорт", transport: "Подорожі й транспорт", health: "Здоров'я", work: "Робота", environment: "Довкілля", society: "Суспільство",
   functions: "Корисні звороти", education: "Навчання", leisure: "Дозвілля", official: "Офіційні справи", authorities: "Офіційні справи",
-  partitiivi: "partitiivi", partitiivi_context: "partitiivi", elatiivi: "elatiivi", illatiivi: "illatiivi", allatiivi: "allatiivi", ablatiivi: "ablatiivi",
-  MA_infinitiivi_illatiivi: "MA-infinitiivi (illatiivi)",
+  partitiivi: "partitiivi", elatiivi: "elatiivi", illatiivi: "illatiivi", allatiivi: "allatiivi", ablatiivi: "ablatiivi",
   Gen: "genetiivi", Par: "partitiivi", Ill: "illatiivi", Ela: "elatiivi", All: "allatiivi", Ade: "adessiivi",
   Conditional: "konditionaali", Passive: "passiivi",
   tenses: "Часи дієслова", clock: "Годинник і час",
 };
-/** A Finnish case term that needs a word of Ukrainian beside it, kept apart so the term and the note carry their own language. */
-const GROUP_NOTE_UK: Record<string, string> = { partitiivi_context: "залежить від змісту" };
-export const groupName = (group: string) => GROUP_UK[group] ?? group;
-export const groupNote = (group: string): string | null => GROUP_NOTE_UK[group] ?? null;
+/** A rektio pattern's Finnish name and, apart from it so each carries its own language, its Ukrainian note (domain). */
+export const groupName = (group: string) => GROUP_UK[group] ?? rektioPatternName(group);
+export const groupNote = (group: string): string | null => rektioPatternNote(group);
 export const groupLabel = (group: string) => { const note = groupNote(group); return note ? `${groupName(group)} (${note})` : groupName(group); };
 export const PRACTICE_KINDS: { kind: PracticeKind; title: string; about: string }[] = [
   { kind: "paraphrase", title: "Те саме іншими словами", about: "Обери речення з тим самим значенням, потім перекажи своїми словами." },
