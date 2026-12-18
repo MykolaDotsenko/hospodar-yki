@@ -11,6 +11,7 @@ import { countUk } from "../ui/formatUk.ts";
 import { ExamDeviceCheck } from "./ExamDeviceCheck.tsx";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
+import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
 import { examProfileFile, examProfiles, pinOf, profileById } from "../content/examProfiles.ts";
 import { shownChoices } from "@hospodar/domain";
 import { endsPart, examProfileHash, isPartClosed, partRemainingSeconds, PART_MINUTES_OPTIONS, playsUsed, profileAvailability, resolveExamRules, ruleValueUk, PRACTICE_PLAY_OPTIONS, type ExamProfile, type ExamRules, type PracticeChoices } from "@hospodar/domain";
@@ -220,10 +221,10 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
       {item.skill === "listening" && (
         <div className="exam-audio">
           {/* Media rules: no speed aid in the exam (not an OPH-verified feature); any change goes back to 1×. */}
-          {!audio ? <p>Äänitettä ei löydy.</p>
+          {!audio ? <p lang="fi">Äänitettä ei löydy.</p>
             : rules.playsAllowed === "unlimited" && rules.pauseSeek ? <TaskAudio context="exam" src={audio} label={`Äänite: ${item.heading ?? ""}`} />
             : <CountedAudio src={audio} label={`Äänite: ${item.heading ?? ""}`} playsLeft={playsLeft} pauseAllowed={rules.pauseSeek} disabled={disabled} onPlayed={onPlayed} />}
-          <p className="muted">{rules.playsAllowed === "unlimited" ? "Kuuntelukertoja ei rajoiteta" : `Kuuntelukertoja: ${rules.playsAllowed}`}
+          <p className="muted" lang="fi">{rules.playsAllowed === "unlimited" ? "Kuuntelukertoja ei rajoiteta" : `Kuuntelukertoja: ${rules.playsAllowed}`}
             {rules.rules.find(r => r.parameter === "listening.plays_allowed")!.status === "practice" ? " · harjoitussääntö (virallista 2027-sääntöä ei ole vahvistettu)." : "."}</p>
         </div>
       )}
@@ -454,24 +455,29 @@ function ExamRulesList({ rules }: { rules: ExamRules }) {
 /**
  * A recording played only by the learner's own button: plays are counted per recording and persisted before the play is
  * kept (rules: listening.plays_allowed, listening.pause_seek). No seeking; pausing only if the rules allow it.
+ * A recording known not to play here — a format this browser lacks, or offline without the audio saved on the device —
+ * keeps its button off with a system notice, so no listen is spent on it (R7-10, R11-13). A load that fails after the
+ * start is still counted (the count comes first, so a reload never gives a listen back); the notice says so.
  */
 function CountedAudio({ src, label, playsLeft, pauseAllowed, disabled, onPlayed }: {
   src: string; label: string; playsLeft: number | null; pauseAllowed: boolean; disabled: boolean; onPlayed: () => void;
 }) {
   const ref = useRef<HTMLAudioElement>(null);
   const [state, setState] = useState<"idle" | "playing" | "paused">("idle");
+  const rec = useRecordingProblem(src);
+  const blocked = rec.problem === "unsupported" || rec.problem === "offline_missing";
   const start = () => {
     const a = ref.current;
-    if (!a || state !== "idle" || playsLeft === 0) return;
+    if (!a || state !== "idle" || playsLeft === 0 || blocked) return;
     onPlayed();                                                           // counted first: a refused or failed play is still used
     a.currentTime = 0;
     setState("playing");
     void a.play().catch(() => setState("idle"));
   };
-  return (
+  return (<>
     <div className="actions" role="group" aria-label={label}>
-      <TaskAudio context="exam" bare src={src} label={label} audioRef={ref} onEnded={() => setState("idle")} />
-      <button type="button" className="btn secondary" disabled={disabled || state !== "idle" || playsLeft === 0} onClick={start} lang="fi">
+      <TaskAudio context="exam" bare src={src} label={label} audioRef={ref} onEnded={() => setState("idle")} onError={() => { setState("idle"); rec.failed(); }} />
+      <button type="button" className="btn secondary" disabled={disabled || blocked || state !== "idle" || playsLeft === 0} onClick={start} lang="fi">
         {state !== "idle" ? "Äänite soi…" : "Kuuntele äänite"}{playsLeft !== null ? ` (jäljellä ${playsLeft})` : ""}</button>
       {pauseAllowed && state !== "idle" && (
         <button type="button" className="btn secondary" lang="fi" onClick={() => {
@@ -480,5 +486,14 @@ function CountedAudio({ src, label, playsLeft, pauseAllowed, disabled, onPlayed 
         }}>{state === "playing" ? "Tauko" : "Jatka"}</button>
       )}
     </div>
-  );
+    {rec.problem && (
+      <div className="feedback warn" role={rec.problem === "failed" ? "alert" : "status"} data-testid="recording-problem" data-problem={rec.problem} data-system-notice>
+        <p>{recordingProblemUk(rec.problem, src)} {rec.problem === "offline_missing" ? "Прослуховування не витрачено: кнопка запрацює, щойно з'явиться мережа."
+          : rec.problem === "unsupported" ? "Прослуховування не витрачено."
+          : "Цей запуск уже зараховано — у тренуванні кожен запуск рахується одразу, тож перезавантаження не дає зайвих прослуховувань."}</p>
+        {recordingNextTimeUk(rec.problem) && <p className="muted">{recordingNextTimeUk(rec.problem)}</p>}
+        {rec.problem === "failed" && playsLeft !== 0 && <button type="button" className="btn secondary" onClick={() => { ref.current?.load(); rec.recheck(); }}>Спробувати ще раз</button>}
+      </div>
+    )}
+  </>);
 }

@@ -93,7 +93,7 @@ test("GL-03 listening: audio first, a lesson never met before; text support save
   await page.getByTestId("nav-listening").click();
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
-  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("play")));
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
   await page.getByRole("button", { name: "До питань" }).click();
   for (let i = 0; i < 4; i++) {
     await expect(page.getByText(`Питання ${i + 1} з 4`)).toBeVisible();

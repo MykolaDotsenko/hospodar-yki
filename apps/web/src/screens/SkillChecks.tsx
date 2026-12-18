@@ -115,8 +115,9 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
           {media.audio ? (
             <>
               <TaskAudio context="learn-task" src={media.audio} audioRef={audioRef}
+                hint={!v.ready && !s.support.includes("transcript") ? "Зараз можна відкрити текст — кнопка «Показати текст» нижче; тоді відповідь збережеться без оцінки." : undefined}
                 supportRecorded={() => latest.current.support.includes("slow")} onSlower={() => speed(SUPPORT_RATE)}
-                onPlay={() => { if (latest.current.phase === "answer") step({ type: "AUDIO_STARTED" }); }} />
+                onStarted={() => { if (latest.current.phase === "answer") step({ type: "AUDIO_STARTED" }); }} />
               {!v.ready && (
                 <div className="actions" role="group" aria-label="Швидкість і текст">
                   <button type="button" className="btn secondary" aria-pressed={rate === NORMAL_RATE} onClick={() => speed(NORMAL_RATE)}>1×</button>

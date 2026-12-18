@@ -4,7 +4,7 @@ import { charsPerLine } from "./helpers.ts";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
-const startedPlaying = (page: Page) => page.locator("audio").evaluate(a => a.dispatchEvent(new Event("play")));
+const startedPlaying = (page: Page) => page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
 async function open(page: Page) {
   await page.goto("./");
   await page.getByTestId("nav-listening").click();

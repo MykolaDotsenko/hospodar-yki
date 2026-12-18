@@ -11,6 +11,7 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
+import type { RecordingProblem } from "../ui/recording.ts";
 import { isPublishedItem } from "../content/release.ts";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
 import { countUk, durationUk } from "../ui/formatUk.ts";
@@ -145,6 +146,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   const generation = useRef(0);
   const busy = useRef(false);
   const [working, setWorking] = useState(false);
+  const [recProblem, setRecProblem] = useState<RecordingProblem | null>(null);
   const [status, setStatus] = useState<"idle" | "dirty" | "saving" | "saved" | "error">(initialDraft ? "saved" : "idle");
   const [error, setError] = useState<string | null>(null);
   const [rate, setRate] = useState(initialDraft?.session.support.includes("slow") ? 0.75 : 1);
@@ -221,7 +223,8 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     try { next = listeningReducer(latest.current, lesson, event); }
     catch (e) {
       setError(e instanceof ListeningError && e.code === "AUDIO_NOT_STARTED"
-        ? "Спершу прослухай запис (кнопка ▶ у плеєрі)." : "Цей крок зараз недоступний або відповідь не обрана.");
+        ? (recProblem ? "Запис тут зараз не грає (див. повідомлення під плеєром). Можна відкрити текст запису — тоді відповіді з підтримкою, без оцінки."
+          : "Спершу прослухай запис (кнопка ▶ у плеєрі).") : "Цей крок зараз недоступний або відповідь не обрана.");
       return;
     }
     busy.current = true; setWorking(true); generation.current++; setError(null);
@@ -299,9 +302,11 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       <p className="audio-label"><Icon name="listening" /> <span lang="fi">{lesson.title_fi}</span> · {v.synthetic ? "синтетичний голос, один диктор" : "живий голос, один читець (літературний текст, не розмовна B1)"} · <span data-testid="audio-length">{durationUk(lesson.duration_seconds)}</span></p>
       {credit && <p className="muted">Читає {credit.credit} · {credit.licence}{credit.source && <> · <a href={credit.source} target="_blank" rel="noopener noreferrer">джерело</a></>}</p>}
       {/* Media rules: before the answers a slower speed by any route is help, recorded durably first (setSpeed). */}
-      <TaskAudio context={mediaContext(s)} src={src!} audioRef={audioRef}
+      <TaskAudio context={mediaContext(s)} src={src!} audioRef={audioRef} onProblem={setRecProblem}
+        hint={(s.phase === "listen" || s.phase === "questions") && !s.support.includes("transcript")
+          ? "Зараз можна відкрити текст запису — кнопка «Показати текст» нижче; тоді відповіді збережуться з підтримкою, без оцінки." : undefined}
         supportRecorded={() => latest.current.support.includes("slow")} onSlower={() => setSpeed(0.75)}
-        onPlay={() => { if (["listen", "questions", "review"].includes(latest.current.phase)) void transition({ type: "AUDIO_STARTED" }); }}>
+        onStarted={() => { if (["listen", "questions", "review"].includes(latest.current.phase)) void transition({ type: "AUDIO_STARTED" }); }}>
         {v.allowSubtitles && media.subtitles && <track kind="subtitles" srcLang="fi" label="Suomi" src={media.subtitles} default />}
       </TaskAudio>
       {(s.phase === "listen" || s.phase === "questions" || s.phase === "review") && (

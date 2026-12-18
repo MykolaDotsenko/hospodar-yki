@@ -27,7 +27,7 @@ test("YKI map: 9 themes × 4 skills, honest content gaps, counts only — and a 
   await page.getByRole("button", { name: /Аудіювання · Kun verkkokaupan tilaus meni pieleen/ }).click();
   await expect(page.getByRole("button", { name: "Пропустити й слухати" })).toBeVisible();         // the lesson itself, not the list
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
-  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("play")));
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
   await page.getByRole("button", { name: "До питань" }).click();
   for (let i = 0; i < 4; i++) {
     await expect(page.getByText(`Питання ${i + 1} з 4`)).toBeVisible();

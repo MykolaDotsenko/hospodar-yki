@@ -3036,7 +3036,7 @@
       "id": "R7-10",
       "source": "research/ux/21-r07-meaningful-interactive-finnish-ux-2026-10.md",
       "summary": "Offline packs check hash/rights; missing media → meaningful fallback",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "packages/domain/test/media.test.ts",
@@ -3049,9 +3049,20 @@
         {
           "file": "apps/web/e2e/offline.spec.ts",
           "contains": "WEB-05: the app opens offline after one online visit; media is online_only until the learner saves a pack, then plays offline with ranges"
+        },
+        {
+          "file": "apps/web/e2e/recording-problem.spec.ts",
+          "contains": "offline without the audio saved: the task says so, the text opens the questions as support"
+        },
+        {
+          "file": "apps/web/e2e/recording-problem.spec.ts",
+          "contains": "a load that fails: «Запис не завантажився» as an alert, the questions stay closed, «Спробувати ще раз» loads again"
+        },
+        {
+          "file": "apps/web/src/ui/recording.test.ts",
+          "contains": "a format the browser cannot decode is «unsupported», whatever the network"
         }
-      ],
-      "gap": "Packs verified by size + SHA-256 and rights-gated at build; a runtime fallback inside a task when media fails to load is not tested."
+      ]
     },
     {
       "id": "R7-11",
@@ -4786,9 +4797,17 @@
         {
           "file": "packages/domain/test/media.test.ts",
           "contains": "every repo media entry used by apps/web is admitted, exists on disk, and hashes match where recorded"
+        },
+        {
+          "file": "apps/web/e2e/recording-problem.spec.ts",
+          "contains": "a format this browser cannot play: the LEARN player names it; in the EXAM the counted listen stays unspent with its button off"
+        },
+        {
+          "file": "apps/web/e2e/recording-problem.spec.ts",
+          "contains": "a load that fails: «Запис не завантажився» as an alert, the questions stay closed"
         }
       ],
-      "gap": "Unadmitted/missing media is never offered (build time); runtime load failure not tested."
+      "gap": "Build time: unadmitted or missing media is never offered. Runtime (tested): a recording that cannot play here — a format the browser lacks, offline without the audio saved, a failed load — is named under the player; in LEARN a ▶ that never sounded does not count as heard (the media «playing» event, not the play request), so the questions open only with the transcript as support, ungraded; in the EXAM rehearsal no listen is spent on a recording known not to play. Not yet: an EXAM listening answer given while its recording could not play is still counted in the practice result (no per-item «audio unavailable» mark in the session), and a hash mismatch or revoked right after install is checked only for offline packs, not before each play."
     },
     {
       "id": "R11-14",

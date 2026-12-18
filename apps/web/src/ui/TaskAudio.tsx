@@ -1,5 +1,6 @@
-import { useRef, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, type ReactNode, type Ref } from "react";
 import { mediaRules, NORMAL_RATE, rateVerdict, type MediaContext } from "@hospodar/domain";
+import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem, type RecordingProblem } from "./recording.ts";
 
 /**
  * The one player for a task recording: the LEARN listening mission, the delayed listening check and the EXAM
@@ -13,24 +14,41 @@ import { mediaRules, NORMAL_RATE, rateVerdict, type MediaContext } from "@hospod
  *   - in the EXAM, any change goes back to 1×.
  *
  * `supportRecorded` is a function so the check reads the screen's latest state, not the state of the last render.
+ *
+ * A recording that cannot play here (R7-10, R11-13) is said so under the player — the format this browser lacks, offline
+ * without the audio saved on the device, or a failed load with «Спробувати ще раз» — with the screen's own honest way on
+ * (`hint`, e.g. the transcript as support). A bare player leaves the notice to its screen (`onError`).
  */
-export function TaskAudio({ context, src, label, audioRef, onPlay, onSlower, supportRecorded, children, bare = false, onEnded }: {
+export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, supportRecorded, children, bare = false, onEnded, onError, onProblem, hint }: {
   context: MediaContext; src: string; label?: string; audioRef?: Ref<HTMLAudioElement>;
-  onPlay?: () => void; onSlower?: () => void; supportRecorded?: () => boolean; children?: ReactNode;
+  /** The recording really sounds (the media «playing» event). A ▶ that never produces sound — offline, an unsupported
+   * format, a failed load — is not «heard», so it never opens the questions as an unsupported first attempt (R11-13). */
+  onStarted?: () => void; onSlower?: () => void; supportRecorded?: () => boolean; children?: ReactNode;
   /** No player controls: the screen's own buttons start (and may pause) it — used when plays are counted or seeking is off. */
-  bare?: boolean; onEnded?: () => void;
+  bare?: boolean; onEnded?: () => void; onError?: () => void;
+  /** The screen learns of a problem (or of its end) to word its own messages. */
+  onProblem?: (p: RecordingProblem | null) => void;
+  /** The screen's honest alternative, shown after the notice (never a fallback recording). */
+  hint?: ReactNode;
 }) {
   const rules = mediaRules(context);
   const own = useRef<HTMLAudioElement | null>(null);
+  const { problem, failed, recheck } = useRecordingProblem(bare ? null : src);
+  const reported = useRef(onProblem);
+  reported.current = onProblem;
+  useEffect(() => {
+    reported.current?.(problem);
+    if (problem === null && own.current?.error) own.current.load();          // the network is back: let the next ▶ load again
+  }, [problem]);
   const setRef = (el: HTMLAudioElement | null) => {
     own.current = el;
     if (typeof audioRef === "function") audioRef(el);
     else if (audioRef) (audioRef as { current: HTMLAudioElement | null }).current = el;
   };
-  return (
+  return (<>
     <audio ref={setRef} controls={!bare} preload="none" src={src} aria-label={label} data-media-context={context}
       controlsList={rules.nativeSpeedMenu ? "nodownload" : "nodownload noplaybackrate"}
-      onPlay={onPlay} onEnded={onEnded}
+      onPlaying={onStarted} onEnded={onEnded} onError={() => { if (!bare) failed(); onError?.(); }}
       onRateChange={e => {
         const a = e.currentTarget;
         const verdict = rateVerdict(context, a.playbackRate, supportRecorded?.() ?? false);
@@ -40,5 +58,14 @@ export function TaskAudio({ context, src, label, audioRef, onPlay, onSlower, sup
       }}>
       {children}
     </audio>
-  );
+    {problem && (
+      <div className="feedback warn" role={problem === "failed" ? "alert" : "status"} data-testid="recording-problem" data-problem={problem}
+        data-system-notice={context === "exam" ? true : undefined}>
+        <p>{recordingProblemUk(problem, src)}</p>
+        {hint && <p>{hint}</p>}
+        {recordingNextTimeUk(problem) && <p className="muted">{recordingNextTimeUk(problem)}</p>}
+        {problem === "failed" && <button type="button" className="btn secondary" onClick={() => { own.current?.load(); recheck(); }}>Спробувати ще раз</button>}
+      </div>
+    )}
+  </>);
 }

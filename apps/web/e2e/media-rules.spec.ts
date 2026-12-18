@@ -18,7 +18,7 @@ const noBrowserSpeedMenu = (page: Page) => page.locator("audio[data-media-contex
 const rate = (page: Page) => page.locator("audio").first().evaluate(a => (a as HTMLAudioElement).playbackRate);
 /** A speed change that does not come from our buttons: the browser's controls, a shortcut or an extension. */
 const slowDownOutsideApp = (page: Page) => page.locator("audio").first().evaluate(a => { (a as HTMLAudioElement).playbackRate = 0.5; });
-const started = (page: Page) => page.locator("audio").first().evaluate(a => a.dispatchEvent(new Event("play")));
+const started = (page: Page) => page.locator("audio").first().evaluate(a => a.dispatchEvent(new Event("playing")));
 
 async function openLesson(page: Page) {
   await page.getByTestId("nav-listening").click();
