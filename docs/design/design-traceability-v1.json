@@ -4150,6 +4150,10 @@
         {
           "file": "apps/web/e2e/diagnostic.spec.ts",
           "contains": "speaking voice needs explicit consent; recording stays in the tab and only a flag is saved"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic-restore.spec.ts",
+          "contains": "Diagnostic self-check: ticks given in one quick burst all stay ticked, are saved, survive a reload and the summary names none as missing"
         }
       ]
     },
@@ -6922,6 +6926,10 @@
         {
           "file": "apps/web/e2e/reading.spec.ts",
           "contains": "the open-answer self-check asks its question on screen"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic-restore.spec.ts",
+          "contains": "Diagnostic self-check: ticks given in one quick burst all stay ticked, are saved, survive a reload and the summary names none as missing"
         }
       ]
     },

@@ -67,6 +67,39 @@ test("Diagnostic v9: independent answers, text, self-check and skill-evidence ar
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
 });
 
+test("Diagnostic self-check: ticks given in one quick burst all stay ticked, are saved, survive a reload and the summary names none as missing", async ({ page }) => {
+  await start(page);
+  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByLabel("Ei kumpaakaan näistä").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
+  await page.getByLabel(/Твій текст фінською/).fill(WRITTEN);
+  await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
+  await expect(page.getByRole("heading", { name: "Письмо: перевір себе" })).toBeVisible();
+  // All three in one task: the second and third land while the first tick is still being saved. They used to be dropped
+  // (the boxes sprang back) and the summary then told the learner they had not ticked them.
+  await page.locator("fieldset input[type=checkbox]").evaluateAll(boxes => boxes.forEach(b => (b as HTMLInputElement).click()));
+  for (const point of ["oma kielitaso", "sopiva aikataulu", "tarkka kysymys"]) await expect(page.getByLabel(point)).toBeChecked();
+  await expect(page.getByText("Чернетка збережена на пристрої.")).toBeVisible();
+  await page.reload(); await open(page);
+  for (const point of ["oma kielitaso", "sopiva aikataulu", "tarkka kysymys"]) await expect(page.getByLabel(point)).toBeChecked();
+  await page.getByLabel("sopiva aikataulu").uncheck();                                             // a tick can still be taken back
+  await expect(page.getByLabel("sopiva aikataulu")).not.toBeChecked();
+  await page.getByLabel("sopiva aikataulu").check();
+  await page.getByRole("button", { name: /Зберегти без оцінки й далі/ }).click();
+  await page.getByLabel(/усний план/).fill(SPOKEN);
+  await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
+  await expect(page.getByRole("heading", { name: "Говоріння: перевір себе" })).toBeVisible();
+  await page.locator("fieldset input[type=checkbox]").evaluateAll(boxes => boxes.forEach(b => (b as HTMLInputElement).click()));
+  for (const point of ["alkuperäinen aika", "syy lyhyesti", "uusi toivottu aika"]) await expect(page.getByLabel(point)).toBeChecked();
+  await page.getByRole("button", { name: /Зберегти без оцінки й завершити/ }).click();
+  const summary = page.getByRole("status").filter({ hasText: /Аудіювання: не перевірялося/ });
+  await expect(summary).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("не позначив(ла)");
+  await expect(page.locator("main")).not.toContainText("Не позначено");
+});
+
 test("Diagnostic v9: a competing tab cannot rewrite a frozen answer or leak reading keys", async ({ page, context }) => {
   await start(page);
   await page.getByLabel("Tapaamispäivä").check();

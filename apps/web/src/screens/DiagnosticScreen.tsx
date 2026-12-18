@@ -101,24 +101,35 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
     }, 650);
     return () => clearTimeout(timer);
   }, [loaded.kind, s, text, pick]);
+  // A voice clip lives only in this tab: the durable draft keeps the typed plan, or returns to the speaking step.
+  const durableOf = (next: DiagnosticSession): DiagnosticSession => {
+    const voice = next.step === "speaking_check" && next.speaking.voiceRecorded;
+    return voice ? (next.speaking.text ? { ...next, speaking: { ...next.speaking, voiceRecorded: false } }
+      : { ...next, step: "speaking" as const, speaking: { text: "", voiceRecorded: false }, speakingChecked: [] }) : next;
+  };
+  // Self-check is a private tick, not a correctness key or completed evidence. It changes at once, like typing, and the
+  // queued checkpoint saves it (CAS + readback; the status stays «dirty» until then). It is NOT gated on the save in
+  // flight: that dropped a second quick tick, the box sprang back, and the summary then said it was not ticked.
+  // Each tick toggles one point against the latest state, so two ticks between renders cannot undo each other.
+  function selfCheck(point: number, on: boolean) {
+    if (busy.current || loaded.kind !== "ready" || loaded.blocked) return;           // a step change is saving: boxes are disabled
+    const latest = current.current;
+    const had = latest.step === "writing_check" ? latest.writingChecked : latest.speakingChecked;
+    let next: DiagnosticSession;
+    try { next = diagnosticReducer(latest, B, { type: "SELF_CHECK", points: on ? [...had, point] : had.filter(x => x !== point) }); }
+    catch (e) { setMessage(e instanceof DiagnosticError ? ERR_UK[e.code] ?? "Цей крок недоступний." : "Цей крок недоступний."); return; }
+    current.current = next; setS(next); generation.current++; setMessage(null); setSaveStatus("dirty");
+    void checkpoint(durableOf(next), "", null).catch(failure);
+  }
   async function advance(event: DiagnosticEvent) {
     if (busy.current || loaded.kind !== "ready" || loaded.blocked) return;
     let next: DiagnosticSession;
     try { next = diagnosticReducer(current.current, B, event); }
     catch (e) { setMessage(e instanceof DiagnosticError ? ERR_UK[e.code] ?? "Цей крок недоступний." : "Цей крок недоступний."); return; }
     busy.current = true; setWorking(true); generation.current++; setMessage(null);
-    // Self-check is a private checkbox, not a correctness key or completed evidence.
-    // Update the controlled input synchronously for keyboard/Playwright accessibility;
-    // leave persistence status dirty until IndexedDB CAS + readback finishes.
-    if (event.type === "SELF_CHECK") {
-      current.current = next; setS(next); setSaveStatus("dirty");
-    }
     try {
       await queue.current;
-      const voice = next.step === "speaking_check" && next.speaking.voiceRecorded;
-      const durable = voice ? (next.speaking.text ? { ...next, speaking: { ...next.speaking, voiceRecorded: false } }
-        : { ...next, step: "speaking" as const, speaking: { text: "", voiceRecorded: false }, speakingChecked: [] }) : next;
-      await checkpoint(durable, "", null);
+      await checkpoint(durableOf(next), "", null);
       current.current = next; setS(next); textRef.current = ""; setText(""); pickRef.current = null; setPick(null);
     } catch (e) { failure(e); }
     finally { busy.current = false; setWorking(false); }
@@ -267,7 +278,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
       )}
 
       {s.step === "writing_check" && (
-        <SelfCheck points={v.writingTask.points_fi} checked={v.writingChecked} onChange={p => void advance({ type: "SELF_CHECK", points: p })}
+        <SelfCheck points={v.writingTask.points_fi} checked={v.writingChecked} onToggle={selfCheck} disabled={working}
           own={<div className="prompt transcript" lang="fi">{v.writing}</div>} legend="Що з цього є у твоєму тексті?">
           <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void saveSkill("writing")}>{working ? "Зберігаю…" : "Зберегти без оцінки й далі: говоріння"}</button></div>
         </SelfCheck>
@@ -277,7 +288,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
         onSubmit={voiceRecorded => void advance({ type: "SUBMIT_SPEAKING", text: textRef.current, voiceRecorded })} />}
 
       {s.step === "speaking_check" && (
-        <SelfCheck points={v.speakingTask.points_fi} checked={v.speakingChecked} onChange={p => void advance({ type: "SELF_CHECK", points: p })}
+        <SelfCheck points={v.speakingTask.points_fi} checked={v.speakingChecked} onToggle={selfCheck} disabled={working}
           own={v.speaking.text ? <div className="prompt transcript" lang="fi">{v.speaking.text}</div> : <p className="muted">Голосовий запис зроблено (лише в цій вкладці, не зберігається).</p>}
           legend="Що з цього ти сказав(ла)?">
           <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void saveSkill("speaking")}>{working ? "Зберігаю…" : "Зберегти без оцінки й завершити"}</button></div>
@@ -305,18 +316,18 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
   );
 }
 
-function SelfCheck({ points, checked, onChange, own, legend, children }: {
-  points: string[]; checked: number[]; onChange: (p: number[]) => void; own: ReactNode; legend: string; children: ReactNode;
+function SelfCheck({ points, checked, onToggle, disabled, own, legend, children }: {
+  points: string[]; checked: number[]; onToggle: (point: number, on: boolean) => void; disabled: boolean; own: ReactNode; legend: string; children: ReactNode;
 }) {
   return (
     <>
       <p>Твоя відповідь (зафіксована):</p>
       {own}
-      <fieldset className="choices-set">
+      <fieldset className="choices-set" disabled={disabled}>
         <legend>{legend} <span className="muted">(самоперевірка — не оцінка)</span></legend>
         {points.map((p, i) => (
           <label key={p} className="radio"><input type="checkbox" checked={checked.includes(i)}
-            onChange={e => onChange(e.target.checked ? [...checked, i] : checked.filter(x => x !== i))} /> <span lang="fi">{p}</span></label>
+            onChange={e => onToggle(i, e.target.checked)} /> <span lang="fi">{p}</span></label>
         ))}
       </fieldset>
       {children}
