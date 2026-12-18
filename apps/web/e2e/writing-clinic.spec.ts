@@ -18,6 +18,8 @@ async function toTransfer(page: Page) {
   await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
   await expect(page.getByRole("heading", { name: "Знайди проблеми в чужій чернетці" })).toBeVisible();
   await expect(page.locator(".learning-cue")).toHaveCount(0);
+  // the other person's draft is judged against the task, so the task and its points stay in view
+  await expect(page.getByTestId("clinic-task-again")).toContainText(/Завдання: Kirjoita isännöitsijälle.*що має бути в тексті: paikka · ajankohta/);
   await page.getByLabel(/Minulla on huono seinä kylpyhuone/).check();
   await page.getByRole("button", { name: "Показати, що варто змінити" }).click();
   await expect(page.getByText("Ти це помітив(ла).")).toHaveCount(1);
@@ -26,7 +28,9 @@ async function toTransfer(page: Page) {
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Далі: зразок" }).click();
   await expect(page.getByText(MODEL_START)).toBeVisible();
+  await expect(page.getByTestId("clinic-task-again")).toContainText("Kirjoita isännöitsijälle");
   await page.getByRole("button", { name: "Переписати свій текст" }).click();
+  await expect(page.getByTestId("clinic-task-again")).toContainText("Kirjoita isännöitsijälle");   // rewriting to the task
   const rewrite = page.getByLabel(/Твій переписаний текст/);
   await expect(rewrite).toHaveValue(DRAFT);
   // CURATED-09: the rubric's criteria as a wider self-check — labels only, never a weight, score or YKI scale.
@@ -39,6 +43,7 @@ async function toTransfer(page: Page) {
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
   await expect(page.getByRole("heading", { name: "Нова ситуація — без зразка" })).toBeVisible();
   await expect(page.getByText(MODEL_START)).toHaveCount(0);
+  await expect(page.getByTestId("clinic-task-again")).toHaveCount(0);                              // the new task has its own prompt
   await expect(page.getByText(DRAFT)).toHaveCount(0);
 }
 
@@ -47,7 +52,7 @@ test("writing criteria (CURATED-09): the rewrite step offers the rubric's criter
   await expect(page.getByTestId("writing-criteria")).toHaveCount(0);   // the new situation has no criteria list (no model, no scale)
 });
 
-test("IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded", async ({ page }) => {
+test("IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded; the task stays in view while judging and rewriting", async ({ page }) => {
   await toTransfer(page);
   await page.getByLabel(/Твій новий текст/).fill("Hei! Keittiön ikkunasta vetää kylmää. Sopiiko huolto tiistaina tai torstaina?");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();

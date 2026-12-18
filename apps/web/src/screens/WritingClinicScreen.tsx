@@ -246,6 +246,12 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
     finally { busy.current = false; setWorking(false); }
   }
 
+  // The task stays in view after the first draft: the other person's draft, the model and the rewrite are all judged
+  // against what it asks for («Що має бути в тексті»), and the learner no longer sees it once the own draft is in.
+  const taskAgain = (
+    <p className="muted" data-testid="clinic-task-again">Завдання: <span lang="fi">{v.prompt_fi}</span>
+      {" "}· що має бути в тексті: <span lang="fi">{v.required.join(" · ")}</span></p>
+  );
   const titles = { write: "Твій текст", selfcheck: "Перевір себе", spot: "Знайди проблеми в чужій чернетці", issues: "Що варто змінити",
     model: "Зразок", rewrite: "Перепиши свій текст", transfer: "Нова ситуація — без зразка", done: "Готово" };
   const textarea = (id: string, label: string) => (
@@ -318,6 +324,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       {(s.phase === "spot" || s.phase === "issues") && (
         <>
           <p>{s.phase === "spot" ? "Це навмисно слабка чернетка іншої людини на те саме завдання. Познач речення, які ти б змінив(ла)." : item.feedback_uk}</p>
+          {taskAgain}
           <fieldset className="choices-set" disabled={working || s.phase === "issues"}>
             <legend>Чернетка</legend>
             {v.sentences.map((t, i) => {
@@ -344,6 +351,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
 
       {s.phase === "model" && v.model && (
         <>
+          {taskAgain}
           <div className="prompt transcript" lang="fi">{v.model.text_fi}</div>
           <p className="muted">{v.model.note_uk}</p>
           <h2>Твій текст</h2>
@@ -357,6 +365,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
 
       {s.phase === "rewrite" && (
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void advance({ type: "SUBMIT_REWRITE", text: currentText() }); }} noValidate>
+          {taskAgain}
           <details className="why"><summary>Показати зразок ще раз</summary><div className="transcript" lang="fi">{v.model?.text_fi}</div></details>
           <ul>{v.selfCheck_uk.map(q => <li key={q}>{q}</li>)}</ul>
           <details className="why" data-testid="writing-criteria"><summary>Ширші ознаки для самоперевірки (не бал і не шкала YKI)</summary>
