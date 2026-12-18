@@ -55,6 +55,13 @@ describe("independent check timeline per skill (unseen-diagnostics)", () => {
     expect(t.find(x => x.skill === "listening")!.points[0]).toEqual({ point: "start", state: "no_probe" });
   });
 
+  it("an upcoming check names the day its window opens — the start day + 7 / 14 / 30 — and none before a start exists", () => {
+    const s = started();
+    expect(line(s, at(1), "reading").slice(1)).toEqual([
+      { point: 7, state: "upcoming", opens: "2026-11-08" }, { point: 14, state: "upcoming", opens: "2026-11-15" }, { point: 30, state: "upcoming", opens: "2026-12-01" }]);
+    expect(line(blankState(), D0, "reading").slice(1).every(p => p.opens === undefined)).toBe(true);
+  });
+
   it("the start point keeps its own first-answer counts; production is saved without counts", () => {
     const s = started();
     expect(line(s, at(1), "reading")[0]).toEqual({ point: "start", state: "done", date: "2026-11-01", scored: 2, correct: 1 });
@@ -87,7 +94,7 @@ describe("independent check timeline per skill (unseen-diagnostics)", () => {
   it("returns points only — no total, average, percentage or level field exists", () => {
     const s = check(started(), "reading", at(7));
     const keys = new Set(independentCheckTimeline(s, skillRetentionQueue(s, bank, at(8)), START).flatMap(x => x.points.flatMap(p => Object.keys(p))));
-    expect([...keys].sort()).toEqual(["correct", "date", "point", "scored", "state"]);
+    expect([...keys].sort()).toEqual(["correct", "date", "opens", "point", "scored", "state"]);   // opens: a calendar day, not a measure
   });
   it("a full 120-record history: the start says «not kept», a done day keeps its own counts, and the 7/14/30 windows do not shift", () => {
     let s = check(started(), "reading", at(7));

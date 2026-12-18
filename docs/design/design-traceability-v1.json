@@ -742,6 +742,10 @@
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R06: mission explains why it was chosen and lets the learner pick another"
+        },
+        {
+          "file": "packages/domain/test/next-review.test.ts",
+          "contains": "a missed task comes back tomorrow: the next review day is tomorrow with one task"
         }
       ]
     },
@@ -831,6 +835,10 @@
         {
           "file": "packages/domain/test/practice.test.ts",
           "contains": "card list shows what a card is about, never its answer (UIO-08 actionable navigation)"
+        },
+        {
+          "file": "packages/domain/test/check-timeline.test.ts",
+          "contains": "an upcoming check names the day its window opens"
         }
       ]
     },

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { calibrationSummary, delayedTransferQueue, dueCards, independentCheckTimeline, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
+import { calibrationSummary, delayedTransferQueue, dueCards, independentCheckTimeline, isSpacedKind, localDate, nextReviewDay, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { exercises } from "../content/cloze.ts";
@@ -8,6 +8,7 @@ import { transferBank } from "../content/transfer.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import { ExamHistoryList } from "./ExamHistoryList.tsx";
 import { YkiMap } from "./YkiMap.tsx";
+import { countUk } from "../ui/formatUk.ts";
 
 const SKILLS: Array<{ id: Skill; uk: string; fi: string }> = [
   { id: "reading", uk: "Читання", fi: "Tekstin ymmärtäminen" }, { id: "listening", uk: "Аудіювання", fi: "Puheen ymmärtäminen" },
@@ -18,7 +19,14 @@ const SKILLS: Array<{ id: Skill; uk: string; fi: string }> = [
 const START_IDS: Partial<Record<Skill, readonly string[]>> = {
   reading: baseline.reading.questions.map(q => q.id), writing: [DIAGNOSTIC_PRODUCTION_IDS.writing], speaking: [DIAGNOSTIC_PRODUCTION_IDS.speaking],
 };
-const shortDate = (d?: string) => (d ? ` (${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)})` : "");
+const dmy = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
+const shortDate = (d?: string) => (d ? ` (${dmy(d)})` : "");
+const dayNo = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86400000;
+/** «завтра (19.12.2026)», «через 3 дні (21.12.2026)» — a day the learner can plan for. */
+function whenUk(day: string, today: string): string {
+  const n = dayNo(day) - dayNo(today);
+  return `${n === 1 ? "завтра" : `через ${countUk(n, ["день", "дні", "днів"])}`} (${dmy(day)})`;
+}
 /** One separate point of the unseen-check line — counts of first answers only, no %, no trend, no level. */
 function pointText(p: TimelinePoint, objective: boolean): string {
   const name = p.point === "start" ? "Початкова діагностика" : `День ${p.point}, нове завдання`;
@@ -32,7 +40,7 @@ function pointText(p: TimelinePoint, objective: boolean): string {
     case "missed": return `${name}: пропущено — не зараховується заднім числом`;
     case "due": return `${name}: відкрита зараз`;
     case "unavailable": return `${name}: вікно відкрите, але нового завдання для тебе вже немає`;
-    case "upcoming": return `${name}: ще попереду`;
+    case "upcoming": return `${name}: ще попереду${p.opens ? ` — відкриється ${dmy(p.opens)}` : ""}`;
   }
 }
 
@@ -53,6 +61,8 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const timeline = independentCheckTimeline(state, skillQueue, START_IDS);
   const reviews = dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length;
   const practiceReviews = practiceDue(state, practiceCards).length;
+  const today = localDate();
+  const next = nextReviewDay(state, id => exercises.some(e => e.id === id) || practiceCards.some(c => c.id === id && isSpacedKind(c)), today);
   const actions = [
     ...(reviews ? [{ text: `Повторити ${reviews} заплановане(-их) завдання`, go: onLearn }] : []),
     ...(practiceReviews ? [{ text: `Повторити практику: ${practiceReviews} (фрази, форми, час)`, go: onPractice }] : []),
@@ -75,7 +85,8 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
         <div role="tabpanel">
           <h2>Сьогодні</h2>
           {actions.length ? <ul className="choices">{actions.map(x => <li key={x.text}><button type="button" className="choice" onClick={x.go}>{x.text}</button></li>)}</ul>
-            : <p>Немає запланованих повторень. Можна почати нову місію.</p>}
+            : next ? <p data-testid="next-review">Сьогодні повторювати нічого. Наступне повторення — {whenUk(next.day, today)}: {countUk(next.count, ["завдання", "завдання", "завдань"])}. Можна почати нову місію.</p>
+            : <p>Запланованих повторень немає. Можна почати нову місію.</p>}
           <h2>Граматика в контексті</h2>
           <ul>
             <li>Самостійно правильно з першої спроби: <strong>{independent}</strong> з {a.length}</li>

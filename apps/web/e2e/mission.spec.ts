@@ -67,6 +67,10 @@ test("wrong → repair without key → feedback with key in its sentence beside 
   await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
   await page.reload();
   await expect(page.getByText("Виконано місій:")).toContainText("1");
+  // nothing due today, but the missed task is planned for tomorrow: «Сьогодні» says when, never «nothing planned»
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.getByTestId("next-review")).toHaveText(/^Сьогодні повторювати нічого\. Наступне повторення — завтра \(\d\d\.\d\d\.\d{4}\): 1 завдання\./);
+  await expect(page.getByText(/Немає запланованих повторень|Запланованих повторень немає/)).toHaveCount(0);
 });
 
 test("AC-47 first answer frozen: past it there is no discard that would restart the same task — not in repair, not after the key; leaving and coming back keeps the step", async ({ page }) => {

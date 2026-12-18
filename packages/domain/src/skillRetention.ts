@@ -299,6 +299,8 @@ export interface TimelinePoint {
   point: TimelinePointKey; state: TimelineState;
   /** Local date of the saved attempt (done points only). */
   date?: string;
+  /** Local day the window opens (upcoming points with a known start day): a date a learner can plan for, not «ще попереду». */
+  opens?: string;
   /** Objective skills, scored answers only. */
   scored?: number; correct?: number;
   /** Listening with text or slower speed before answering: saved, ungraded. */
@@ -351,7 +353,7 @@ export function independentCheckTimeline(state: Pick<LearnerState, "diagnostics"
       if (status?.missed.includes(day)) return { point: day, state: "missed" };
       if (status?.due?.day === day) return { point: day, state: "due" };
       if (status?.unavailable === day) return { point: day, state: "unavailable" };
-      return { point: day, state: "upcoming" };
+      return { point: day, state: "upcoming", ...(status?.anchorDate ? { opens: fromOrdinal(ordinal(status.anchorDate) + day) } : {}) };
     });
     return { skill, points: [start, ...days] };
   });

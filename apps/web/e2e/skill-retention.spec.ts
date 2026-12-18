@@ -129,7 +129,8 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   const reading = page.getByTestId("check-line-reading");
   await expect(reading).toContainText("Початкова діагностика (03.11.2026): 1 з 2 перших відповідей правильні");
-  await expect(reading).toContainText("День 7, нове завдання: ще попереду");
+  await expect(reading).toContainText("День 7, нове завдання: ще попереду — відкриється 10.11.2026");   // a day to plan for
+  await expect(reading).toContainText("День 30, нове завдання: ще попереду — відкриється 03.12.2026");
   // A skill with no answer yet: one sentence, not four «ще попереду» lines.
   await expect(page.getByTestId("check-line-writing")).toHaveText("Перевірки на нових завданнях — через 7, 14 і 30 днів після першої відповіді в цій навичці.");
   await expect(page.getByTestId("check-line-listening")).toHaveText(/^Перевірки на нових завданнях — через 7, 14 і 30 днів/);
@@ -151,7 +152,7 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(reading).toContainText("Початкова діагностика (03.11.2026): 1 з 2 перших відповідей правильні");   // the start point is untouched
   await expect(reading).toContainText("День 7, нове завдання (10.11.2026): 2 з 3 перших відповідей правильні");
-  await expect(reading).toContainText("День 14, нове завдання: ще попереду");
+  await expect(reading).toContainText("День 14, нове завдання: ще попереду — відкриється 17.11.2026");
   await expect(page.getByText(/точки не складаються в лінію рівня/)).toBeVisible();
   const panel = await page.getByRole("tabpanel").innerText();
   expect(panel).not.toMatch(/\d\s*%/);

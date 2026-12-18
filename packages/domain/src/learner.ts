@@ -230,6 +230,16 @@ export function dueCards(state: LearnerState, today: LocalDate = localDate()): A
     .map(([id, card]) => ({ id, ...card }));
 }
 
+/**
+ * The nearest day after `today` with planned reviews, and how many fall on it — so «nothing due today» is never said as
+ * «nothing planned» when a review waits tomorrow. Only cards the caller still has content for (`known`) count.
+ */
+export function nextReviewDay(state: LearnerState, known: (id: string) => boolean, today: LocalDate = localDate()): { day: LocalDate; count: number } | null {
+  const days = Object.entries(state.cards)
+    .filter(([id, c]) => known(id) && c && typeof c.due === "string" && c.due > today).map(([, c]) => c.due).sort();
+  return days.length ? { day: days[0]!, count: days.filter(d => d === days[0]).length } : null;
+}
+
 export interface MissionResult {
   taskId: string; grammarTag?: string; firstAnswer: string; firstCorrect: boolean;
   secondAnswer?: string; repairCorrect?: boolean | null; transferText: string; confidence?: Confidence;
