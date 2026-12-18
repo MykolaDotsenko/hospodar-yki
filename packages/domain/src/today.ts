@@ -6,17 +6,20 @@
  *   1. a delayed 7/14/30 check that is due (independent delayed transfer is the outcome that matters)
  *   2. phrases the learner did not recall last time (spaced retrieval of confirmed problem items)
  *   3. grammar items scheduled for today
- *   4. brand-new learner → the short starting diagnostic
- *   5. a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity)
+ *   4. a later own recall the learner was given at the end of an external-source mission (the day it named has come)
+ *   5. brand-new learner → the short starting diagnostic
+ *   6. a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity)
  * Deterministic, explainable, never a level or readiness estimate. The learner can always choose something else.
  */
 import type { LearnerState, Skill } from "./learner.ts";
 
-export type TodayKind = "delayed_check" | "phrase_review" | "grammar_review" | "diagnostic" | "skill_practice";
-export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "start_here" | "never_practised" | "least_practised";
+export type TodayKind = "delayed_check" | "phrase_review" | "grammar_review" | "own_recall" | "diagnostic" | "skill_practice";
+export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "start_here" | "never_practised" | "least_practised";
 export interface TodayAction { kind: TodayKind; reason: TodayReason; count: number; skill: Skill | null }
 export interface TodayInput {
   delayedDue: number; phrasesDue: number; grammarDue: number;
+  /** Later own recalls of external-source missions open today (externalRecallsDue). */
+  recallsDue?: number;
   /** Any saved LEARN evidence at all (missions, practice, diagnostic). */
   hasAnyEvidence: boolean;
   practice: Record<Skill, number>;
@@ -37,6 +40,7 @@ export function todayPlan(input: TodayInput): TodayAction[] {
   if (count(input.delayedDue)) plan.push({ kind: "delayed_check", reason: "due_today", count: count(input.delayedDue), skill: null });
   if (count(input.phrasesDue)) plan.push({ kind: "phrase_review", reason: "missed_last_time", count: count(input.phrasesDue), skill: null });
   if (count(input.grammarDue)) plan.push({ kind: "grammar_review", reason: "scheduled_today", count: count(input.grammarDue), skill: null });
+  if (count(input.recallsDue ?? 0)) plan.push({ kind: "own_recall", reason: "named_day", count: count(input.recallsDue ?? 0), skill: null });
   if (!input.hasAnyEvidence) plan.push({ kind: "diagnostic", reason: "start_here", count: 0, skill: null });
   else {
     const never = SKILL_ORDER.find(s => count(input.practice[s]) === 0);

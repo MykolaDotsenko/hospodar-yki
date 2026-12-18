@@ -2133,6 +2133,10 @@
         {
           "file": "packages/domain/test/retention-parity.test.ts",
           "contains": "queue matches the reference on days 0…40 incl. Helsinki DST (25.10.2026)"
+        },
+        {
+          "file": "packages/domain/test/external-recall.test.ts",
+          "contains": "external recall: the delay is read only from an unambiguous Finnish phrase; a text without one stays a suggestion"
         }
       ]
     },
@@ -13018,9 +13022,17 @@
         {
           "file": "packages/domain/test/skill-retention.test.ts",
           "contains": "the first known skill day survives history eviction before any delayed check"
+        },
+        {
+          "file": "packages/domain/test/external-recall.test.ts",
+          "contains": "external recall: closed before the named day, open from it until answered once, then answered — never before the mission is finished"
+        },
+        {
+          "file": "apps/web/e2e/external-missions.spec.ts",
+          "contains": "external recall (spaced retrieval, MEM-01): on the day the task names, the mission comes back without source, model or earlier answer; ungraded, once; the earlier text only after saving"
         }
       ],
-      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Not scheduled: paraphrase, reaction and opinion cards (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check."
+      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Not scheduled: paraphrase, reaction and opinion cards (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). One fixed delay per task, not an expanding schedule; whether it improves delayed Finnish production is not measured."
     },
     {
       "id": "yki-constructive-alignment",

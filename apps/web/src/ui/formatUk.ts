@@ -37,3 +37,14 @@ export function levelUk(note: string): string {
   const byAuthor = /publisher|creator/i.test(note) && !/editor estimate|publisher level unconfirmed/i.test(note);
   return `орієнтовно ${level} (${byAuthor ? "за словами автора" : "оцінка редакції"})`;
 }
+
+/** A calendar day as a learner in Finland or Ukraine writes it: «2026-12-21» → «21.12.2026». */
+export const dateUk = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
+const dayNo = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86400000;
+/** Whole days from `from` to `to` (both YYYY-MM-DD). */
+export const daysBetween = (from: string, to: string) => dayNo(to) - dayNo(from);
+/** «завтра (19.12.2026)», «через 3 дні (21.12.2026)» — a day the learner can plan for. */
+export function whenUk(day: string, today: string): string {
+  const n = daysBetween(today, day);
+  return `${n === 1 ? "завтра" : `через ${countUk(n, ["день", "дні", "днів"])}`} (${dateUk(day)})`;
+}

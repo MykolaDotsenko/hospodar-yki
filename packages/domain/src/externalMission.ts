@@ -8,13 +8,15 @@
  *   reflect   ONLY NOW: how to check the own answer; and, where the publisher's teacher page shows the answers,
  *             that page's link (before the attempt only the audio index is linked)
  *   transfer  a new situation without the source                                         → ungraded
- *   done      plus a suggestion for a later own recall (not scheduled, not tracked)
+ *   done      plus a later own recall: when the task text names the delay («huomenna», «kolmen päivän päästä»,
+ *             «viikon kuluttua»…), the mission comes back on that day — without the source and without a model —
+ *             and the learner's new text is saved beside the old one (ungraded). Otherwise the text is only a suggestion.
  *
  * Nothing is scored: the app never heard the recording the learner chose, so it cannot check the answer.
  * The task texts are original drafts pending S2 review; a release build shows only published ones.
  */
 import { admitCatalogLink } from "./media.ts";
-import type { Skill } from "./learner.ts";
+import { localDate, type Diagnostic, type LearnerState, type LocalDate, type Skill } from "./learner.ts";
 
 export interface ExternalSourceItem {
   id: string; title_fi: string; title_uk?: string; cefr_suggested?: string; material_kind: string; publisher: string;
@@ -35,6 +37,24 @@ export interface ExternalMission {
   /** The publisher page with the answers: shown only after the own attempt (null when the first link is that page). */
   afterUrl: string | null;
   note_uk: string | null; prompt_fi: string; reflection_uk: string; transfer_fi: string; later_fi: string | null;
+  /** Days after the mission when the later recall opens, read from the task text itself; null = only a suggestion. */
+  laterDays: number | null;
+}
+
+/**
+ * The delay a later-recall task names, in days. Only unambiguous phrases count; a text without one (or with two that
+ * disagree, or «toisena päivänä» — "on another day") is not scheduled: the app does not guess a day.
+ */
+const word = (body: string) => new RegExp(`(?<!\\p{L})(?:${body})(?!\\p{L})`, "iu");     // \b is ASCII-only: «päästä» ends in ä
+const LATER: [RegExp, number][] = [
+  [word("huomenna|seuraavana päivänä"), 1],
+  [word("kahden päivän (?:päästä|kuluttua)"), 2],
+  [word("kolmen päivän (?:päästä|kuluttua)"), 3],
+  [word("viikon (?:päästä|kuluttua)|seuraavalla viikolla|ensi viikolla"), 7],
+];
+export function laterRecallDays(prompt: string | null | undefined): number | null {
+  const found = new Set(LATER.filter(([re]) => re.test(String(prompt ?? ""))).map(([, d]) => d));
+  return found.size === 1 ? [...found][0]! : null;
 }
 
 /** Slides, PDFs and written dialogues ("…_not_audio") are read; audio and video kinds are listened to. */
@@ -65,6 +85,7 @@ export function toExternalMission(x: ExternalSourceItem): ExternalMission | null
     publisher: x.publisher, skill, responseSkill: m.response_skill === "writing" ? "writing" : skill, firstUrl: first.url, firstHost: first.host, afterUrl, note_uk: str(x.source_note_uk) ? x.source_note_uk : null,
     prompt_fi: m.independent_prompt_fi, reflection_uk: m.reflection_uk, transfer_fi: m.transfer_prompt_fi,
     later_fi: str(m.delayed_recall_prompt_fi) ? m.delayed_recall_prompt_fi : null,
+    laterDays: str(m.delayed_recall_prompt_fi) ? laterRecallDays(m.delayed_recall_prompt_fi) : null,
   };
 }
 
@@ -135,4 +156,55 @@ export function restoreExternalDraft(raw: unknown, m: ExternalMission): External
   if (!s || s.missionId !== m.id || !["open", "reflect", "transfer"].includes(s.phase) || !ok(s.answer) || !ok(s.transfer)) return null;
   if ((s.phase !== "open") !== (s.answer.trim() !== "") || s.transfer !== "") return null;
   return { missionId: d.missionId, session: { ...s }, value: d.value, savedAt: d.savedAt };
+}
+
+/**
+ * The later own recall of a finished mission. It opens `laterDays` after the day the mission was saved (its `-transfer`
+ * evidence) and stays open until answered once. Unknown when that evidence has left the bounded history: then nothing
+ * is scheduled — no reminder rather than a wrong one. Answered = a `-later` record exists (or was archived).
+ */
+export type ExternalRecall =
+  | { state: "none" }
+  | { state: "upcoming"; opens: LocalDate; finished: LocalDate }
+  | { state: "due"; opens: LocalDate; finished: LocalDate }
+  | { state: "answered" };
+const dayOrdinal = (v: LocalDate) => { const [y, mo, d] = v.split("-").map(Number) as [number, number, number]; return Math.floor(Date.UTC(y, mo - 1, d) / 86400000); };
+const fromDayOrdinal = (n: number): LocalDate => new Date(n * 86400000).toISOString().slice(0, 10);
+const laterId = (m: Pick<ExternalMission, "id">) => `${m.id}-later`;
+
+export function externalRecall(m: ExternalMission, state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, today: LocalDate = localDate()): ExternalRecall {
+  if (!m.later_fi || !m.laterDays) return { state: "none" };
+  const has = (id: string) => (state.diagnostics ?? []).some(d => d.taskId === id) || (state.archivedDiagnosticIds ?? []).includes(id);
+  if (has(laterId(m))) return { state: "answered" };
+  const done = (state.diagnostics ?? []).filter(d => d.taskId === `${m.id}-transfer`).map(d => new Date(d.completedAt))
+    .filter(d => !Number.isNaN(d.getTime())).sort((a, b) => a.getTime() - b.getTime())[0];
+  if (!done) return { state: "none" };
+  const finished = localDate(done);
+  const opens = fromDayOrdinal(dayOrdinal(finished) + m.laterDays);
+  return { state: today >= opens ? "due" : "upcoming", opens, finished };
+}
+
+/** Missions whose later recall is open today, oldest first. */
+export function externalRecallsDue(missions: readonly ExternalMission[], state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, today: LocalDate = localDate()) {
+  return missions.flatMap(m => { const r = externalRecall(m, state, today); return r.state === "due" ? [{ mission: m, ...r }] : []; })
+    .sort((a, b) => a.opens.localeCompare(b.opens) || a.mission.id.localeCompare(b.mission.id));
+}
+
+/** «Kirjoita …» is written; every other later task (kerro, kysy, muodosta, tee dialogi…) is said and typed — as the transfer. */
+export const laterRecallSkill = (m: Pick<ExternalMission, "later_fi">): Extract<Skill, "writing" | "speaking"> =>
+  word("kirjoita").test(m.later_fi ?? "") ? "writing" : "speaking";
+
+/** The learner's earlier text in the new situation, for comparing AFTER the recall is saved (never before). */
+export function externalEarlierTransfer(m: Pick<ExternalMission, "id">, diagnostics: readonly Diagnostic[]): string | null {
+  const d = diagnostics.find(x => x.taskId === `${m.id}-transfer`);
+  return d ? d.response.replace(/^\[new situation, no source\]\s*/, "") : null;
+}
+
+/** The recall's own text: ungraded, once; refused unless the recall is open today. */
+export function externalRecallEvidence(m: ExternalMission, state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, answer: string, today: LocalDate = localDate()) {
+  const r = externalRecall(m, state, today);
+  if (r.state !== "due") throw new ExternalMissionError("NOT_ALLOWED", `Recall is ${r.state}`);
+  const days = dayOrdinal(today) - dayOrdinal(r.finished);
+  return { skill: laterRecallSkill(m), taskId: laterId(m), status: "ungraded" as const,
+    response: `[own recall ${days} days after the mission, no source, no model] ${text(answer)}` };
 }

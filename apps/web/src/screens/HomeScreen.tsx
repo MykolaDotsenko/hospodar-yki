@@ -1,4 +1,4 @@
-import { delayedTransferQueue, dueCards, goalPlaces, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+import { delayedTransferQueue, dueCards, externalRecallsDue, goalPlaces, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
   type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
@@ -8,12 +8,14 @@ import { exercises } from "../content/cloze.ts";
 import { practiceCards } from "../content/practice.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
+import { externalMissions } from "../content/externalMissions.ts";
 import { Icon, type IconName } from "../ui/icons.tsx";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
 import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type PlanTarget } from "./SessionPlanPanel.tsx";
 import { MyGoals, Welcome } from "./Welcome.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { countUk } from "../ui/formatUk.ts";
 
 export type HomeTarget = "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
@@ -35,6 +37,8 @@ function describe(a: TodayAction): { title: string; why: string; cta: string; go
       why: "Чому зараз: настав запланований день повторення саме цих фраз." };
     case "grammar_review": return { title: `Повтори граматичні завдання, заплановані на сьогодні: ${a.count}.`, go: "mission", cta: "Повторити граматику",
       why: "Чому зараз: настав запланований день повторення цих завдань." };
+    case "own_recall": return { title: `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} із зовнішнім джерелом.`, go: "external", cta: "Відповісти з пам'яті",
+      why: "Чому зараз: наприкінці місії завдання саме назвало цей день. Відповідь через кілька днів без підказок показує, що справді залишилося в пам'яті." };
     case "diagnostic": return { title: "Почни з короткого знайомства: по одному завданню на читання, письмо й говоріння.", go: "diagnostic", cta: "Почати діагностику",
       why: "Чому з цього: так застосунок побачить твої перші відповіді. Рівень чи оцінку він не визначає." };
     case "skill_practice": return { title: `Потренуй ${ACCUSATIVE[a.skill!]}.`, go: SKILL_VIEW[a.skill!], cta: `Тренувати ${ACCUSATIVE[a.skill!]}`,
@@ -58,7 +62,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const skillQueue = state ? skillRetentionQueue(state, skillRetentionBank) : [];
   const delayedDue = state ? delayedTransferQueue(state, transferBank).filter(q => q.due).length + skillQueue.filter(q => q.due).length : 0;
   const practice = state ? skillPracticeCounts(state) : { reading: 0, listening: 0, writing: 0, speaking: 0 };
-  const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, practice,
+  const recallsDue = state ? externalRecallsDue(externalMissions, state).length : 0;
+  const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, recallsDue, practice,
     hasAnyEvidence: state.attempts.length > 0 || state.diagnostics.length > 0 }) : [];
   const [first, ...rest] = plan.map(describe);
   const tileState = (skill: Skill) => {
@@ -76,7 +81,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
       note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
     { id: "practice", icon: "practice", label: `Практика без підказки${phrasesDue > 0 ? ` · повторити ${phrasesDue}` : ""}`, note: "Фрази, реакції, власна думка", to: "practice" },
     { id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" },
-    { id: "external", icon: "listening", label: "Місії із зовнішніми джерелами", note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
+    { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${recallsDue > 0 ? ` · з пам'яті сьогодні: ${recallsDue}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
     { id: "pictures", icon: "photo", label: "Фото-місії", note: "Опиши справжнє місце у Фінляндії", to: "pictures" },
     { id: "media", icon: "media", label: "Медіатека", note: "Живі голоси й відео з джерелами", to: "media" },
     { id: "diagnostic", icon: "start", label: state?.diagnostics.some(d => d.skill === "writing") ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" },

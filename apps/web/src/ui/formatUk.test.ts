@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countUk, durationUk, levelUk, sizeUk } from "./formatUk.ts";
+import { countUk, dateUk, daysBetween, durationUk, levelUk, sizeUk, whenUk } from "./formatUk.ts";
 
 describe("Ukrainian lengths and counts for learner labels", () => {
   it("a clip length is minutes and seconds, never a decimal minute", () => {
@@ -37,5 +37,16 @@ describe("levelUk: a catalog level note becomes a level and who gave it, in Ukra
     expect(levelUk("A2-B1 practical colloquial chunks; editor estimate, publisher level unconfirmed")).toBe("орієнтовно A2–B1 (оцінка редакції)");
     expect(levelUk("A2.1–B1.1")).toBe("орієнтовно A2.1–B1.1 (оцінка редакції)");
     expect(levelUk("B1+ (publisher: B1 and up)")).toBe("орієнтовно B1+ (за словами автора)");
+  });
+});
+
+describe("calendar days for learner labels", () => {
+  it("a day reads DD.MM.YYYY and «завтра» / «через N днів» agrees with the number, also across a month and a year", () => {
+    expect(dateUk("2026-12-04")).toBe("04.12.2026");
+    expect(daysBetween("2026-12-30", "2027-01-02")).toBe(3);
+    expect(whenUk("2026-12-19", "2026-12-18")).toBe("завтра (19.12.2026)");
+    expect(whenUk("2026-12-21", "2026-12-18")).toBe("через 3 дні (21.12.2026)");
+    expect(whenUk("2027-01-08", "2026-12-18")).toBe("через 21 день (08.01.2027)");
+    expect(whenUk("2026-12-25", "2026-12-18")).toBe("через 7 днів (25.12.2026)");
   });
 });

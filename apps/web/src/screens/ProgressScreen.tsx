@@ -8,7 +8,7 @@ import { transferBank } from "../content/transfer.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import { ExamHistoryList } from "./ExamHistoryList.tsx";
 import { YkiMap } from "./YkiMap.tsx";
-import { countUk } from "../ui/formatUk.ts";
+import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
 
 const SKILLS: Array<{ id: Skill; uk: string; fi: string }> = [
   { id: "reading", uk: "Читання", fi: "Tekstin ymmärtäminen" }, { id: "listening", uk: "Аудіювання", fi: "Puheen ymmärtäminen" },
@@ -19,14 +19,8 @@ const SKILLS: Array<{ id: Skill; uk: string; fi: string }> = [
 const START_IDS: Partial<Record<Skill, readonly string[]>> = {
   reading: baseline.reading.questions.map(q => q.id), writing: [DIAGNOSTIC_PRODUCTION_IDS.writing], speaking: [DIAGNOSTIC_PRODUCTION_IDS.speaking],
 };
-const dmy = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
+const dmy = dateUk;
 const shortDate = (d?: string) => (d ? ` (${dmy(d)})` : "");
-const dayNo = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86400000;
-/** «завтра (19.12.2026)», «через 3 дні (21.12.2026)» — a day the learner can plan for. */
-function whenUk(day: string, today: string): string {
-  const n = dayNo(day) - dayNo(today);
-  return `${n === 1 ? "завтра" : `через ${countUk(n, ["день", "дні", "днів"])}`} (${dmy(day)})`;
-}
 /** One separate point of the unseen-check line — counts of first answers only, no %, no trend, no level. */
 function pointText(p: TimelinePoint, objective: boolean): string {
   const name = p.point === "start" ? "Початкова діагностика" : `День ${p.point}, нове завдання`;

@@ -108,3 +108,57 @@ test("external mission list: each row says the situation in Ukrainian; a group o
   await email.click();
   await expect(page.getByText(/Місія із зовнішнім джерелом · Письмо · джерело: запис/)).toBeVisible();
 });
+
+test("external recall (spaced retrieval, MEM-01): on the day the task names, the mission comes back without source, model or earlier answer; ungraded, once; the earlier text only after saving", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
+  await page.goto("./");
+  await page.getByTestId("nav-external").click();
+  await page.getByRole("button", { name: /Kurssivaraus/ }).click();
+  await page.getByLabel(/Твоя відповідь фінською/).fill("Asiakas haluaa varata paikan kurssilta.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/Скажи вголос/).fill("Hei! Verkkolomake ei toimi. Voitteko auttaa?");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  // «Muodosta kolmen päivän päästä …» — the task names three days, so the app says the day instead of «через кілька днів».
+  await expect(page.getByTestId("ext-later")).toContainText("Відповісти ще раз, з пам'яті — через 3 дні (04.12.2026)");
+  await page.getByRole("button", { name: "До списку місій" }).click();
+  await expect(page.getByTestId("ext-recalls-due")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toContainText("уже пройдено · без зразка — через 3 дні (04.12.2026)");
+  await page.goto("./");
+  await expect(page.getByRole("button", { name: "Відповісти з пам'яті" })).toHaveCount(0);           // nothing before the day
+
+  await page.clock.setFixedTime(new Date("2026-12-04T09:00:00"));
+  await page.goto("./");
+  await expect(page.locator(".today-title")).toContainText("Відповідай з пам'яті, без джерела й зразка: 1 місія із зовнішнім джерелом.");
+  await page.getByRole("button", { name: "Відповісти з пам'яті" }).click();
+  await page.getByTestId("ext-recalls-due").getByRole("button", { name: /Kurssivaraus/ }).click();
+  await expect(page.getByTestId("ext-recall-when")).toContainText("Місію пройдено 01.12.2026 — 3 дні тому.");
+  await expect(page.locator(".prompt[lang=fi]")).toHaveText("Muodosta kolmen päivän päästä uusi ilmoittautumiskysymys ilman mallia.");
+  // From memory: no source link, no teacher page, no model, not even the learner's own earlier texts.
+  await expect(page.getByTestId("ext-source")).toHaveCount(0);
+  await expect(page.locator('a[href*="oph.fi"]')).toHaveCount(0);
+  await expect(page.getByText(/Verkkolomake ei toimi|varata paikan/)).toHaveCount(0);
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(page.getByRole("alert")).toContainText("Спершу напиши");
+  await page.getByLabel(/Скажи вголос і запиши/).fill("Voinko vielä ilmoittautua");
+  await page.reload();                                                                             // a break keeps the text
+  await page.getByTestId("nav-external").click();
+  await expect(page.getByTestId("ext-recalls-due")).toContainText("незавершена відповідь — продовжиться");
+  await page.getByTestId("ext-recalls-due").getByRole("button", { name: /Kurssivaraus/ }).click();
+  await expect(page.getByTestId("ext-recall-restored")).toBeVisible();
+  await expect(page.getByLabel(/Скажи вголос і запиши/)).toHaveValue("Voinko vielä ilmoittautua");
+  await page.getByLabel(/Скажи вголос і запиши/).fill("Voinko vielä ilmoittautua iltakurssille? Mitä kurssi maksaa?");
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(page.getByTestId("ext-recall-saved")).toContainText("без оцінки");
+  await expect(page.getByTestId("ext-recall-now")).toHaveText("Voinko vielä ilmoittautua iltakurssille? Mitä kurssi maksaa?");
+  await expect(page.getByTestId("ext-recall-earlier")).toHaveText("Hei! Verkkolomake ei toimi. Voitteko auttaa?");
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "До списку місій" }).click();
+  await expect(page.getByTestId("ext-recalls-due")).toHaveCount(0);                                // once only
+  await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toContainText("уже пройдено · з пам'яті — зроблено");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Відповісти з пам'яті" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.locator(".skill-lines li", { hasText: "Говоріння" })).toContainText("2 без оцінки");
+});
