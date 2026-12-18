@@ -2,7 +2,7 @@
  * Candidates for «План заняття» (packages/domain/src/sessionPlan.ts), built only from LEARN pools that already exclude
  * EXAM items and, in a release build, unpublished items (learnerPool). Nothing here is stored.
  */
-import { delayedTransferQueue, dueCards, localDate, placeOfTask, practiceDue, skillRetentionQueue, skillRetentionTaskId, workshopStatus,
+import { delayedTransferQueue, dueCards, externalRecallsDue, localDate, placeOfTask, practiceDue, skillRetentionQueue, skillRetentionTaskId, workshopStatus,
   type LearnerState, type SessionCandidates, type SessionTask, type YkiSkill } from "@hospodar/domain";
 import { exercises } from "./cloze.ts";
 import { practiceCards } from "./practice.ts";
@@ -14,6 +14,7 @@ import { listeningLessons } from "./listening.ts";
 import { clinicItems } from "./writingClinic.ts";
 import { dialogues } from "./dialogues.ts";
 import { placeIndex } from "./places.ts";
+import { externalMissions } from "./externalMissions.ts";
 import { IN_RELEASE, isPublishedItem } from "./release.ts";
 
 /** Editorial estimates in minutes, shown as «≈» (not measured): a reading text or a recording with its questions, a
@@ -55,10 +56,11 @@ export function sessionCandidates(state: LearnerState, now: Date = new Date()): 
   ];
   const phrases = practiceDue(state, practiceCards, today).map(c => c.id);
   const grammar = dueCards(state, today).filter(c => exercises.some(e => e.id === c.id)).map(c => c.id);
+  const recalls = externalRecallsDue(externalMissions, state, today).map(r => r.mission.id);
   const weak = workshopStatus(state, FAMILIES, workshopItems, today).filter(w => w.isBottleneck && w.set.length > 0);
   const pick = weak.find(w => w.retestDue) ?? weak[0];
   return {
-    review: { delayed, phrases, grammar },
+    review: { delayed, phrases, grammar, recalls },
     weakSpot: pick ? { family: pick.family, retestDue: pick.retestDue, set: pick.set } : null,
     tasks: sessionTasks,
   };

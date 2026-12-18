@@ -33,7 +33,8 @@ function laterNote(r: ExternalRecall, today: string): string {
 export function ExternalMissionScreen({ repository, snapshot, onSaved, onHome, initialId }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
   /** Opened from its life place in «Моє господарство»: this exact mission. */ initialId?: string | null }) {
   const [open, setOpen] = useState<ExternalMission | null>(() => externalMissions.find(m => m.id === initialId) ?? null);
-  const [recall, setRecall] = useState<ExternalMission | null>(null);
+  // From «План заняття»: `<mission>-later` opens that mission's recall (the screen itself says when it is not open).
+  const [recall, setRecall] = useState<ExternalMission | null>(() => externalMissions.find(m => `${m.id}-later` === initialId) ?? null);
   const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
   const today = localDate();
   const due = externalRecallsDue(externalMissions, snapshot.state, today);

@@ -10,7 +10,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 /** A plan lives only in memory for this page visit (MOT-11: nothing about it is stored without consent). */
 export interface ActiveSession { plan: SessionPlan; choice: SessionChoice }
-export type PlanTarget = "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop";
+export type PlanTarget = "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external";
 
 const KIND_UK: Record<SessionBlock["kind"], string> = { review: "Повторення", weak_spot: "Слабке місце", new_task: "Нова справа" };
 const placeTitle = (id: PlaceId | null) => (id ? places.find(p => p.id === id)?.title_uk ?? null : null);
@@ -23,9 +23,11 @@ export function makeSession(state: LearnerState, choice: SessionChoice, now: Dat
 function describe(b: SessionBlock): { title: string; titleLang?: "fi"; place: string | null; why: string } {
   if (b.kind === "review") {
     const n = (k: string) => b.items.filter(i => i.kind === k).length;
-    const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, n("phrase") && `фрази — ${n("phrase")}`, n("grammar") && `граматика — ${n("grammar")}`].filter(Boolean);
+    const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, n("phrase") && `фрази — ${n("phrase")}`, n("grammar") && `граматика — ${n("grammar")}`,
+      n("recall") && `відповідь з пам'яті — ${n("recall")}`].filter(Boolean);
     const why = [b.reasons.includes("DELAYED_CHECK_DUE") ? "минуло 7, 14 або 30 днів — так видно, що справді залишилося в пам'яті" : null,
-      b.reasons.includes("PHRASES_DUE") || b.reasons.includes("GRAMMAR_DUE") ? "настав запланований день повторення" : null].filter(Boolean).join("; ");
+      b.reasons.includes("PHRASES_DUE") || b.reasons.includes("GRAMMAR_DUE") ? "настав запланований день повторення" : null,
+      b.reasons.includes("RECALL_DUE") ? "настав день, який назвало завдання місії із зовнішнім джерелом" : null].filter(Boolean).join("; ");
     return { title: `Повтори: ${parts.join(", ")}`, place: null,
       why: `Чому зараз: ${why}.${b.later > 0 ? ` Ще ${b.later} — іншим разом, надолужувати не треба.` : ""}` };
   }
@@ -62,6 +64,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
     if (next.kind === "delayed") return go("retention", null);
     if (next.kind === "phrase") return go("practice", next.id);
     if (next.kind === "grammar") return go("mission", next.id);
+    if (next.kind === "recall") return go("external", next.done);              // `<mission>-later`: straight into the recall
     const t = taskInfo(next.id);
     if (t) go(t.view, t.id);
   }

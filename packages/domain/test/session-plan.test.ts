@@ -48,6 +48,19 @@ describe("session plan on 10, 20 or 30 minutes (DEC-01; docs/29 stage 3)", () =>
     expect(p.blocks[1]).toMatchObject({ minutes: 10, family: "location", reasons: ["WEAK_SPOT"] });
     expect(p.total).toBeLessThanOrEqual(30);
   });
+  it("a later own recall of an external-source mission joins the review after grammar; done only by its -later record saved after the plan", () => {
+    const c = cands({ review: { delayed: [], phrases: [], grammar: ["g1"], recalls: ["oph-kurssi"] } });
+    const p = plan(blankState(), c, { minutes: 10 });
+    expect(p.blocks[0]).toMatchObject({ kind: "review", minutes: 6, later: 0, reasons: ["GRAMMAR_DUE", "RECALL_DUE"] });
+    expect(p.blocks[0]!.items.map(i => [i.kind, i.id, i.store, i.done])).toEqual([["grammar", "g1", "attempts", "g1"], ["recall", "oph-kurssi", "diagnostics", "oph-kurssi-later"]]);
+    const old = said(blankState(), "speaking", "oph-kurssi-later", new Date(NOW.getTime() - 60_000));  // before the plan: not this session's work
+    expect(blockProgress(p.blocks[0]!, old, p.createdAt).pending.map(i => i.kind)).toEqual(["grammar", "recall"]);
+    const transferOnly = said(blankState(), "speaking", "oph-kurssi-transfer", new Date(NOW.getTime() + 60_000));
+    expect(blockProgress(p.blocks[0]!, transferOnly, p.createdAt).pending.map(i => i.kind)).toEqual(["grammar", "recall"]);
+    const now = said(blankState(), "speaking", "oph-kurssi-later", new Date(NOW.getTime() + 60_000));
+    expect(blockProgress(p.blocks[0]!, now, p.createdAt)).toMatchObject({ done: 1, of: 2 });
+    expect(plan(blankState(), cands(), { minutes: 10 }).blocks.some(b => b.reasons.includes("RECALL_DUE"))).toBe(false);
+  });
   it("from 20 minutes on, ten minutes stay for something new; 10 minutes is one main thing", () => {
     const c = cands({ review: { delayed: [], phrases: ["p1", "p2", "p3", "p4", "p5", "p6"], grammar: [] }, weakSpot: { family: "f", retestDue: true, set: ["w1"] } });
     expect(plan(blankState(), c, { minutes: 10 }).blocks.map(b => b.kind)).toEqual(["review"]);
