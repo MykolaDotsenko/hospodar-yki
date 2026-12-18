@@ -238,3 +238,22 @@ test("LE-11: without a mark nothing changes — no note, no calibration block", 
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.getByTestId("calibration")).toHaveCount(0);
 });
+
+test("a fresh mission on a phone: the Finnish task comes before the save notice; nothing to discard → no discard button; a typed answer brings it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await startMission(page);
+  const discard = page.getByRole("button", { name: "Відкинути чернетку та почати заново" });
+  await expect(discard).toHaveCount(0);
+  const prompt = await page.locator(".prompt[lang=fi]").first().boundingBox();
+  const notice = await page.getByTestId("mission-save-state").boundingBox();
+  const submit = await page.getByRole("button", { name: "Перевірити" }).boundingBox();
+  expect(prompt!.y).toBeLessThan(notice!.y);
+  expect(submit!.y).toBeLessThan(notice!.y);                                                     // the notice sits under the buttons
+  expect(prompt!.y + prompt!.height).toBeLessThan(844);                                          // the task is on the first screen
+  await page.getByLabel("Впиши пропущену форму фінською").fill("kirjast");
+  await expect(discard).toBeVisible();
+  await expect(page.getByTestId("mission-save-state")).toContainText("Чернетку збережено на цьому пристрої");
+  await discard.click();
+  await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("");
+  await expect(discard).toHaveCount(0);
+});

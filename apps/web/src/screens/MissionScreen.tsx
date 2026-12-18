@@ -270,13 +270,6 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
       <ThresholdRoute steps={steps.map(x => x.label)} current={current < 0 ? steps.length : current} accent="grammar" label="Кроки місії" />
       {isDraft(task) && <TrustNote />}
       {recovered && mission.phase !== "done" && <p className="feedback" role="status">Продовжуємо незавершену місію з останньої підтвердженої чернетки.</p>}
-      {mission.phase !== "done" && <p className="muted" role="status">
-        {draftStatus === "saving" ? "Зберігаю чернетку…" :
-          draftStatus === "saved" ? "Чернетку збережено на цьому пристрої." :
-          draftStatus === "error" ? "Останні зміни не підтверджено. Використай «Зберегти та вийти»." :
-          "Зміни в полі автоматично зберігаються після короткої паузи. Для негайного збереження — «Зберегти та вийти»."}
-        {" "}Чернетка не вважається завершеною місією.
-      </p>}
 
       {view.showPrompt && <p className="prompt" lang="fi">{task.prompt_fi}</p>}
       {view.showRepairHint && (
@@ -325,6 +318,14 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
             <button type="submit" className="btn" disabled={working}>{cta}</button>
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
           </div>
+          {/* Below the task and its buttons: the Finnish task comes first on a phone, the save state next to «Зберегти та вийти». */}
+          <p className="muted" role="status" data-testid="mission-save-state">
+            {draftStatus === "saving" ? "Зберігаю чернетку…" :
+              draftStatus === "saved" ? "Чернетку збережено на цьому пристрої." :
+              draftStatus === "error" ? "Останні зміни не підтверджено. Використай «Зберегти та вийти»." :
+              "Зміни в полі автоматично зберігаються після короткої паузи. Для негайного збереження — «Зберегти та вийти»."}
+            {" "}Чернетка не вважається завершеною місією.
+          </p>
         </form>
       )}
 
@@ -347,7 +348,8 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
         </details>
       )}
 
-      {mission.phase !== "done" && (
+      {/* Only when there is something to discard: a kept draft, a typed answer, or a mission past its first answer. */}
+      {mission.phase !== "done" && (draftRevision.current > 0 || input.trim() !== "" || mission.phase !== "answer") && (
         <div className="actions">
           <button className="btn secondary" type="button" disabled={working} onClick={() => void discard()}>
             Відкинути чернетку та почати заново
