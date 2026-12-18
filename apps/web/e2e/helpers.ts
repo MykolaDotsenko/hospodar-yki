@@ -21,3 +21,25 @@ export async function openConditions(page: Page) {
   const d = page.getByTestId("exam-conditions");
   if (!(await d.evaluate(e => (e as HTMLDetailsElement).open))) await d.locator("summary").click();
 }
+
+/**
+ * Words broken between lines inside `root` (visible text only): «Пис/ьмо», «mih/in?», «-ssa / -/ssä». `main` lets text
+ * break anywhere so nothing overflows; a table may then squeeze its columns until words split — in a grammar table that
+ * looks like a morpheme boundary. Returns the broken words (empty = none).
+ */
+export async function brokenWords(page: Page, selector: string): Promise<string[]> {
+  return page.locator(selector).evaluate(root => {
+    const out: string[] = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement!;
+      if (el.closest(".visually-hidden, .col-full") || getComputedStyle(el).display === "none") continue;
+      const text = n.textContent ?? "";
+      for (const m of text.matchAll(/\S+/g)) {
+        const r = document.createRange(); r.setStart(n, m.index!); r.setEnd(n, m.index! + m[0].length);
+        if (new Set([...r.getClientRects()].map(x => Math.round(x.top))).size > 1) out.push(m[0]);
+      }
+    }
+    return out;
+  });
+}

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { openLearn } from "./helpers.ts";
+import { brokenWords, openLearn } from "./helpers.ts";
 
 /** UIO-06: one meaningful picture of a place (in / out of / into), on request after the first attempt, with a static table. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -43,7 +43,7 @@ test("UIO-06 location scheme: only after the first attempt, on request; choose a
   await expect(page.locator(".location-scheme")).toHaveCount(0);                          // the new situation hides it (R7-06)
 });
 
-test("UIO-06 at 320 px: the scheme and its table fit without horizontal scroll", async ({ page }) => {
+test("UIO-06 at 320 px: the scheme and its table fit without horizontal scroll — and without splitting a Finnish form or an ending between lines", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
   await openLearn(page);
@@ -52,4 +52,11 @@ test("UIO-06 at 320 px: the scheme and its table fit without horizontal scroll",
   await page.locator("details.location-scheme summary").click();
   await expect(page.getByRole("table", { name: "Те саме таблицею" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  // Fitting by breaking words is no fit: «mih/in?», «kirjasto/on», «-ssa / -/ssä» read like morpheme boundaries.
+  expect(await brokenWords(page, ".location-table")).toEqual([]);
+  const table = page.getByRole("table", { name: "Те саме таблицею" });
+  await expect(table.locator('tr[aria-current="true"]')).toContainText("у цьому реченні: kirjastoon");
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });            // 200 % text: the table may scroll in its box, never the page
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  expect(await brokenWords(page, ".location-table")).toEqual([]);
 });

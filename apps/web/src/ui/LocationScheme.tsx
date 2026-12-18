@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { INNER_LOCATION_CASES, type InnerLocation, type LocationScheme as Scheme } from "@hospodar/domain";
 
 /**
@@ -35,20 +35,24 @@ export function LocationScheme({ scheme }: { scheme: Scheme }) {
           {shown === scheme.current && <> У цьому реченні: <strong lang="fi">{scheme.form_fi}</strong>.</>}
         </figcaption>
       </figure>
+      {/* At 200 % text a data table may scroll inside its own box (WCAG 1.4.10 exception), never the page. */}
+      <div className="table-scroll">
       <table className="location-table">
         <caption>Те саме таблицею</caption>
-        <thead><tr><th scope="col">Питання</th><th scope="col">Значення</th><th scope="col">Закінчення</th><th scope="col">У цьому реченні</th></tr></thead>
+        {/* Three columns fit a phone without splitting a word; the sentence's own form sits in its relation's row. */}
+        <thead><tr><th scope="col">Питання</th><th scope="col">Значення</th><th scope="col">Закінчення</th></tr></thead>
         <tbody>
           {INNER_LOCATION_CASES.map(c => (
             <tr key={c.id} aria-current={c.id === scheme.current ? "true" : undefined}>
               <th scope="row" lang="fi">{c.question_fi}</th>
-              <td>{c.question_uk}</td>
-              <td lang="fi">{c.endings_fi}</td>
-              <td lang="fi">{c.id === scheme.current ? scheme.form_fi : ""}</td>
+              <td>{c.question_uk}{c.id === scheme.current && <><br /><span className="muted">у цьому реченні:</span> <strong lang="fi">{scheme.form_fi}</strong></>}</td>
+              {/* each ending whole: a browser may break after the hyphen of «-ssä» */}
+              <td lang="fi">{c.endings_fi.split(" / ").map((e, i) => <Fragment key={e}>{i > 0 && " / "}<span className="ending">{e}</span></Fragment>)}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      </div>
     </details>
   );
 }

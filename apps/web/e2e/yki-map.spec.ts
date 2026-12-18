@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { brokenWords } from "./helpers.ts";
 
 /** yki-constructive-alignment: the 9 YKI themes × 4 skills map, counts only; listening lessons now live in their places. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -45,4 +46,20 @@ test("YKI map: 9 themes × 4 skills, honest content gaps, counts only — and a 
   await map(page).getByRole("button", { name: "Магазини та послуги" }).click();
   await expect(page.getByRole("heading", { name: "Магазини та послуги", level: 1 })).toBeVisible();
   await expect(page.getByRole("button", { name: /Аудіювання · Kun verkkokaupan/ })).toContainText("ти вже пробував(ла)");
+});
+
+test("YKI map on a 390 px phone: no word is broken between lines; columns say the skill by icon and short name, the full name stays for screen readers; no sideways page scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openProgress(page);
+  for (const name of ["Читання", "Аудіювання", "Письмо", "Говоріння"])
+    await expect(map(page).getByRole("columnheader", { name, exact: true })).toBeAttached();
+  await expect(map(page).locator("thead .col-short").first()).toBeVisible();
+  await expect(map(page).locator(".col-legend")).toContainText("Пис. — письмо");
+  // Every word of every visible cell sits on one line (no «Пис/ьмо», «Чит/анн/я»).
+  const broken = await brokenWords(page, ".yki-map table");
+  expect(broken).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(map(page).locator("thead .col-short").first()).toBeHidden();                     // wide: full names in view
+  await expect(map(page).locator("thead .col-full").first()).toBeVisible();
 });

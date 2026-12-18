@@ -456,11 +456,22 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .argument-map li { padding: var(--space-xs) 0; }
 textarea.plan-notes { width: 100%; padding: 12px 14px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1.1rem; }   /* any language: no lang="fi" */
 /* YKI preparation map: 9 themes × 4 skills (counts only, no colour-coded judgement) */
-.yki-map-scroll { max-width: 100%; overflow-x: auto; }
+.yki-map-scroll, .table-scroll { max-width: 100%; overflow-x: auto; position: relative; }   /* holds the table's visually hidden labels too */
 .yki-map-table { border-collapse: collapse; width: 100%; font-size: .95rem; }
 .yki-map-table th, .yki-map-table td { border-bottom: 1px solid var(--stroke); padding: var(--space-xs) var(--space-sm); text-align: left; vertical-align: top; }
 .yki-map-table thead th { font-size: .85rem; }
 .yki-map-table td[data-cell="gap"] { color: var(--muted); }
+/* Table cells never break a word mid-letter («Пис/ьмо»): `main` allows breaking anywhere, which let the table squeeze its columns. */
+.yki-map-table th, .yki-map-table td { overflow-wrap: normal; hyphens: manual; }
+.yki-map-table .col-short, .col-legend { display: none; }
+.yki-map-table .cell-keys { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; white-space: nowrap; }
+@media (max-width: 560px) {
+  .yki-map-table { font-size: .9rem; }
+  .yki-map-table th, .yki-map-table td { padding: var(--space-xs) 6px; }
+  .yki-map-table .col-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .yki-map-table .col-short { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .col-legend { display: block; }
+}
 .linkish { background: none; border: 0; padding: 0; min-height: 24px; color: var(--navy); text-decoration: underline; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 /* «Ціла справа»: ordered whole-task steps */
 .scenario { border-top: 2px solid var(--ink); padding-top: var(--space-sm); margin: var(--space-lg) 0; }
@@ -503,6 +514,9 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .location-table caption { text-align: left; color: var(--muted); padding-bottom: var(--space-xs); }
 .location-table th, .location-table td { text-align: left; padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: 1px solid var(--stroke); vertical-align: top; }
 .location-table tr[aria-current="true"] { background: var(--surface-subtle); }
+.location-table th, .location-table td { overflow-wrap: normal; hyphens: manual; }   /* never «mih/in?», «kirjasto/on» */
+.location-table .ending { white-space: nowrap; }
+@media (max-width: 560px) { .location-table { font-size: .92rem; } }
 @media (forced-colors: active) { .location-scheme svg { color: CanvasText; } }
 
 /* The rules of this attempt with their status (EXAM-06): a closed system notice, no colour, no decoration (exam skin). */

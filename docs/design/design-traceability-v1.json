@@ -435,6 +435,10 @@
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "keys stay hidden before feedback; unknown wrong forms are 'unclassified', never regex-guessed"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll — and without splitting a Finnish form or an ending between lines"
         }
       ]
     },
@@ -758,6 +762,10 @@
         {
           "file": "packages/domain/test/location-cases.test.ts",
           "contains": "location scheme: only for an inner location case with a spatial meaning; the form shown is the task's own key"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll — and without splitting a Finnish form or an ending between lines"
         }
       ],
       "gap": "Built for the three inner location cases in the LEARN cloze mission (3 items with an editor's spatial meaning; S2-pending like the items). Outer cases (-lla/-lta/-lle) have no picture yet. ENFORCED is the guarded rule (after the attempt, on request, static equivalent, no motion), not a learning effect: UX-I03 (visual vs static) NOT RUN."
@@ -1522,6 +1530,14 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "320 px wide and 200% text: no horizontal page scroll"
+        },
+        {
+          "file": "apps/web/e2e/yki-map.spec.ts",
+          "contains": "YKI map on a 390 px phone: no word is broken between lines"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll — and without splitting a Finnish form or an ending between lines"
         }
       ]
     },
@@ -4263,6 +4279,10 @@
         {
           "file": "apps/web/e2e/exam-rules.spec.ts",
           "contains": "step route on a phone: a step number never splits over two lines when the part name wraps (exam route)"
+        },
+        {
+          "file": "apps/web/e2e/yki-map.spec.ts",
+          "contains": "YKI map on a 390 px phone: no word is broken between lines"
         }
       ],
       "gap": "Dark palette built and AA-checked on every screen; the bundled faces are checked to contain ä ö å and і ї є ґ and are scaled to one x-height; screen readers (TalkBack/VoiceOver) and real devices not tested. 19.11.2026 audit: the exam reading passage ran 91 characters per line at desktop width (LEARN reading 57, masterclasses 56); it now keeps the same ~70-character measure, guarded by E2E."
