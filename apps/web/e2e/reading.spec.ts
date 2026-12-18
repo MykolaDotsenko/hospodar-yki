@@ -4,7 +4,7 @@ import { expect, test, type Page } from "./fixtures";
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 
-test("IV-REQ-05 reading: answer first; keys + exact evidence span with label only after; EXAM texts excluded; saved honestly", async ({ page }) => {
+test("IV-REQ-05 reading: answer first; keys + exact evidence span with label only after; EXAM texts excluded; saved honestly; the open-answer self-check asks its question on screen", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-reading").click();
   await expect(page.getByRole("button", { name: /Kirjaston kielikahvila/ })).toBeVisible();
@@ -40,7 +40,11 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Далі: написати" }).click();
   await expect(page.getByRole("alert")).toContainText("порівняй свої відкриті відповіді");
-  await page.getByRole("button", { name: "Частково" }).click();
+  const judge = page.getByRole("group", { name: /Твоя відповідь означає те саме, що й приклад\? \(оцінюєш ти — це не бал\)/ });
+  await expect(judge).toBeVisible();                                                               // a visible question, not three bare buttons
+  await expect(judge.getByRole("button")).toHaveText(["Те саме за змістом", "Частково", "Інше"]);
+  await judge.getByRole("button", { name: "Частково" }).click();
+  await expect(judge.getByRole("button", { name: "Частково" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Далі: написати" }).click();
   await expect(page.getByRole("heading", { name: "Нове завдання — без тексту" })).toBeVisible();
   await expect(page.locator(".reading-text")).toHaveCount(0);

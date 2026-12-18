@@ -6918,6 +6918,10 @@
         {
           "file": "packages/domain/test/parity.test.ts",
           "contains": "diagnostics and skill summary match; productive skills cannot be scored"
+        },
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "the open-answer self-check asks its question on screen"
         }
       ]
     },
@@ -11773,6 +11777,10 @@
         {
           "file": "apps/web/e2e/location-scheme.spec.ts",
           "contains": "UIO-06 location scheme: only after the first attempt, on request"
+        },
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "the open-answer self-check asks its question on screen"
         }
       ]
     },

@@ -335,12 +335,16 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
                     {r.type === "open" ? (
                       <>
                         <strong>Твоя відповідь:</strong> <span lang="fi">{r.answer}</span><br /><strong>Приклад:</strong> <span lang="fi">{r.key_fi}</span>
-                        <div className="actions" role="group" aria-label={`Порівняння, питання ${r.n}`}>
-                          {(Object.keys(JUDGE_UK) as ReadingJudgement[]).map(j => (
-                            <button key={j} type="button" className="btn secondary" disabled={working}
-                              aria-pressed={r.judged === j} onClick={() => void transition({ type: "JUDGE", questionId: r.id, judgement: j })}>{JUDGE_UK[j]}</button>
-                          ))}
-                        </div>
+                        {/* the self-check asks its question on screen, as in dialogues and practice — not three bare buttons */}
+                        <fieldset className="choices-set" data-testid={`rd-judge-${r.n}`}>
+                          <legend>Твоя відповідь означає те саме, що й приклад? <span className="muted">(оцінюєш ти — це не бал)</span></legend>
+                          <div className="actions">
+                            {(Object.keys(JUDGE_UK) as ReadingJudgement[]).map(j => (
+                              <button key={j} type="button" className="btn secondary" disabled={working}
+                                aria-pressed={r.judged === j} onClick={() => void transition({ type: "JUDGE", questionId: r.id, judgement: j })}>{JUDGE_UK[j]}</button>
+                            ))}
+                          </div>
+                        </fieldset>
                       </>
                     ) : v.supportedFrom !== null && r.n >= v.supportedFrom ? (
                       <><Verdict correct={r.correct === true} right="Збігається з ключем" chosen_fi={r.chosen_fi} key_fi={r.key_fi} />
