@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  clockCard, listeningReducer, listeningView, practiceReducer, practiceView, shownChoices, shuffleOptions, skillCheckView, startListening,
+  buildItems, clockCard, listeningReducer, listeningView, practiceReducer, practiceView, shownChoices, shuffleOptions, skillCheckView, startListening,
   startPractice, startSkillCheck, tenseCard, type ListeningLesson, type SkillCheckItem,
 } from "../src/index.ts";
 
@@ -80,5 +80,18 @@ describe("keyed choices are shown in a per-question order, not the file order (f
     ] } };
     const sv = skillCheckView(startSkillCheck("reading", 7, check), check);
     expect(sv.question!.choices).toEqual(shownChoices("c1-q1", ["a", "b", "c"]));
+  });
+
+  it("the practice exam: «always the first option» is right in fewer than half of the choice items; Oikein / Väärin keep their place", () => {
+    const content = { reading: json("learning/exercises/b1/contextual/reading-pack-v1.json"), listening: json("learning/exercises/b1/audio-long/lessons.json"),
+      baseline: json("learning/exercises/b1/diagnostics/baseline-v1.json") };
+    const items = json("learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json").blueprints.flatMap((b: never) => buildItems(b, content));
+    const choice = items.filter(i => i.kind === "choice");
+    expect(choice.length).toBeGreaterThanOrEqual(8);
+    const fileFirst = choice.filter(i => Number(i.correct) === 0).length;
+    const shownFirst = choice.filter(i => shownChoices(i.id, i.options!)[0]!.index === Number(i.correct)).length;
+    expect(fileFirst / choice.length).toBeGreaterThan(0.5);                       // the authored bias
+    expect(shownFirst / choice.length).toBeLessThan(0.5);
+    for (const i of items.filter(x => x.kind === "boolean")) expect(shownChoices(i.id, i.options!).map(c => c.text_fi)).toEqual(["Oikein", "Väärin"]);
   });
 });

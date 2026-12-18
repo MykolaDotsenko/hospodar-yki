@@ -5569,6 +5569,10 @@
         {
           "file": "packages/domain/test/exam-parity.test.ts",
           "contains": "scoreSession: refused before finish; same objective/ungraded/unanswered counts after; never a grade"
+        },
+        {
+          "file": "packages/domain/test/shown-choices.test.ts",
+          "contains": "the practice exam: «always the first option» is right in fewer than half of the choice items"
         }
       ]
     },

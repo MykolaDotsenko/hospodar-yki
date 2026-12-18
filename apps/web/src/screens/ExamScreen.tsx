@@ -11,6 +11,7 @@ import { ExamDeviceCheck } from "./ExamDeviceCheck.tsx";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { examProfileFile, examProfiles, pinOf, profileById } from "../content/examProfiles.ts";
+import { shownChoices } from "@hospodar/domain";
 import { endsPart, examProfileHash, isPartClosed, partRemainingSeconds, PART_MINUTES_OPTIONS, playsUsed, profileAvailability, resolveExamRules, ruleValueUk, PRACTICE_PLAY_OPTIONS, type ExamProfile, type ExamRules, type PracticeChoices } from "@hospodar/domain";
 import { ExamLook } from "./ExamLook.tsx";
 import { ExamHistoryList, SKILL_UK } from "./ExamHistoryList.tsx";
@@ -225,9 +226,11 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
       {item.options ? (
         <fieldset className="choices-set" disabled={disabled}>
           <legend lang="fi">{item.prompt}</legend>
-          {item.options.map((o, i) => {
-            const val = item.kind === "boolean" ? (i === 0 ? "true" : "false") : String(i);
-            return <label key={`${item.id}-${i}`} className="radio"><input type="radio" name={`ex-${item.id}`} checked={answer === val} onChange={() => onAnswer(val)} /> <span lang="fi">{o}</span></label>;
+          {/* A fixed per-item order (the authored items put the key first in 6 of 10 choice items; never third); the answer
+              keeps the option's place in the file, so checkpoints and scoring do not move. Oikein / Väärin keep their order. */}
+          {shownChoices(item.id, item.options).map(({ index, text_fi }) => {
+            const val = item.kind === "boolean" ? (index === 0 ? "true" : "false") : String(index);
+            return <label key={`${item.id}-${index}`} className="radio"><input type="radio" name={`ex-${item.id}`} checked={answer === val} onChange={() => onAnswer(val)} /> <span lang="fi">{text_fi}</span></label>;
           })}
         </fieldset>
       ) : (
