@@ -4521,9 +4521,21 @@
         {
           "file": "scripts/tests/test_validate_publish_reviewed.py",
           "contains": "def test_an_item_no_review_can_lift_is_not_published"
+        },
+        {
+          "file": "apps/web/e2e/reviewer.spec.ts",
+          "contains": "a 0-based key reads as the option it points at; each unit opens at its title; a bank is worked through from decision to decision, and back in a list the row the reviewer came from keeps the focus"
+        },
+        {
+          "file": "apps/web/src/screens/reviewFields.test.ts",
+          "contains": "every 0-based key index in every bank reads as the words of the option it points at"
+        },
+        {
+          "file": "apps/web/src/screens/reviewFields.test.ts",
+          "contains": "keys, accepted variants, models, scaffolds and feedback are marked; settings and flags about keys are not"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately."
+      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately."
     },
     {
       "id": "QL-02",

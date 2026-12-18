@@ -206,6 +206,7 @@ textarea.answer[lang="fi"], input.answer[lang="fi"] { font-size: 1.2rem; line-he
 .panel[data-accent] .field { font-weight: 700; font-size: .95rem; }
 .skill-lines dt { font-size: .9rem; font-weight: 700; color: var(--muted); }
 .field { display: block; font-weight: 700; margin: var(--space-base) 0 var(--space-sm); }
+.field > p { font-weight: 400; }   /* help and status lines under a field read as prose, not as a second label */
 textarea.answer, input.answer { width: 100%; padding: 12px 14px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1.1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-base); }
 .btn { min-height: 44px; padding: 10px 22px; border: 1.5px solid var(--navy); background: var(--navy); color: var(--white); font-weight: 700; font-size: 1.05rem; cursor: pointer; }

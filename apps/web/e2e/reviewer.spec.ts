@@ -114,6 +114,66 @@ test("an approval without the required card fields is refused; complete decision
   expect(out).toContain("PASS 2 decisions: 1 approved (s2_reviewed), 1 returned");             // the browser hash = the repository hash
 });
 
+test("a 0-based key reads as the option it points at; each unit opens at its title; a bank is worked through from decision to decision, and back in a list the row the reviewer came from keeps the focus", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });                                    // a long unit on a phone: the form is far below the task
+  await openReviewer(page);
+  await page.getByLabel("Псевдонімний ідентифікатор рецензента").fill("s2-rev-01");
+  await page.getByLabel("Псевдонімний ідентифікатор рецензента").press("Tab");
+  await page.getByRole("button", { name: "Тексти для читання", exact: true }).click();
+  const units = page.getByRole("list", { name: "Одиниці банку" }).getByRole("button");
+  const total = await units.count();
+  await expect(page.getByTestId("bank-progress")).toHaveText(`Твоїх рішень у цьому банку: 0 з ${total}.`);
+  await units.first().click();
+
+  // correct_index counts from 0: the row names the option itself, the same words as that line of the options list
+  const keyRow = page.locator(".review-key").filter({ has: page.locator("dt", { hasText: /^correct_index/ }) }).first();
+  const index = Number(await keyRow.locator("dd > code").first().innerText());
+  const options = keyRow.locator("xpath=preceding-sibling::div[dt[starts-with(normalize-space(.), 'options_fi')]]").locator("dd li");
+  await expect(keyRow.getByTestId("review-key-option").locator('[lang="fi"]')).toHaveText(await options.nth(index).innerText());
+  await expect(page.locator("#rv-level-file")).toHaveCount(0);                                   // the author's level waits for the approval card…
+  await page.getByLabel(/Схвалити: фінська, ключ, варіанти й права перевірено/).check();
+  await expect(page.locator("#rv-level-file")).toContainText("У файлі: level_hint = ");        // …and is shown beside the choice, never chosen
+  await expect(page.getByLabel("Рівень")).toHaveValue("");
+
+  // the next unit opens at its title — not at its decision form with the new task off-screen above
+  await page.getByRole("button", { name: "Наступна одиниця" }).click();
+  await expect(page.locator("#unit-title")).toBeFocused();
+  await expect(page.locator("#unit-title")).toBeInViewport();
+  await expect(page.locator(".review-unit .eyebrow")).toContainText(`2 з ${total}`);
+  await page.getByLabel("Повернути автору з причиною").check();
+  await page.getByLabel(RegExp("Ключ або прийнятні варіанти")).check();
+  await page.getByLabel("Що саме виправити").fill("Перевір, чи в питанні 2 не дві правильні відповіді.");
+  await page.getByRole("button", { name: "Записати рішення" }).click();
+  await expect(page.getByText(/Рішення «повернути» записано/)).toBeVisible();
+  await page.getByRole("button", { name: `Далі: одиниця без твого рішення (лишилось ${total - 1})` }).click();
+  await expect(page.locator(".review-unit .eyebrow")).toContainText(`3 з ${total}`);
+  await expect(page.locator("#unit-title")).toBeFocused();
+  await expect(page.locator("#unit-title")).toBeInViewport();
+
+  // back in the bank: the row of the unit just left keeps the focus, and the bank counts the decision
+  await page.getByRole("button", { name: "До банку" }).click();
+  await expect(units.nth(2)).toBeFocused();
+  await expect(units.nth(2)).toBeInViewport();
+  await expect(units.nth(1)).toContainText("твоє рішення: повернути");
+  await expect(page.getByTestId("bank-progress")).toHaveText(`Твоїх рішень у цьому банку: 1 з ${total}.`);
+  await page.getByRole("button", { name: "До всіх банків" }).click();
+  await expect(page.locator('tr[data-bank="reading"] button')).toBeFocused();
+
+  // a bank with every unit decided says where the decisions go next, and leads there
+  await page.getByRole("button", { name: "Репліки партнера: уточнення й зміна умови" }).click();
+  await page.getByRole("list", { name: "Одиниці банку" }).getByRole("button").first().click();
+  await page.getByLabel("Повернути автору з причиною").check();
+  await page.getByLabel(RegExp("Ключ або прийнятні варіанти")).check();
+  await page.getByLabel("Що саме виправити").fill("Додай варіант відповіді з умовним способом.");
+  await page.getByRole("button", { name: "Записати рішення" }).click();
+  await expect(page.getByTestId("bank-all-decided")).toContainText("файл рецензій");
+  await expect(page.getByRole("button", { name: /Далі: одиниця без твого рішення/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "До всіх банків" }).click();
+  await expect(page.locator('tr[data-bank="negotiation"] button')).toBeFocused();
+  await expect(page.getByRole("button", { name: /Завантажити файл рецензій \(2\)/ })).toBeEnabled();
+  expect(await axe(page)).toEqual([]);
+});
+
 test("every unit's browser hash equals the repository hash (one file format, one hash, in every engine)", async ({ page }) => {
   await openReviewer(page);
   const requests: { file: string; id: string; hash: string }[] = [];
