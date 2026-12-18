@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countUk, dateUk, daysBetween, durationUk, levelUk, sizeUk, whenUk } from "./formatUk.ts";
+import { countUk, dateUk, daysBetween, durationUk, levelRange, levelUk, sizeUk, whenUk } from "./formatUk.ts";
 
 describe("Ukrainian lengths and counts for learner labels", () => {
   it("a clip length is minutes and seconds, never a decimal minute", () => {
@@ -26,6 +26,16 @@ describe("Ukrainian lengths and counts for learner labels", () => {
       ["1 питання", "2 питання", "4 питання", "5 питань", "11 питань", "12 питань", "21 питання", "22 питання", "25 питань"]);
     expect(countUk(1, ["хвилина", "хвилини", "хвилин"])).toBe("1 хвилина");
     expect(countUk(3, ["хвилина", "хвилини", "хвилин"])).toBe("3 хвилини");
+  });
+});
+
+describe("levelRange: a level range is written with an en dash, never «+-»", () => {
+  it("normalises the manifest's hyphenated ranges and keeps single levels", () => {
+    expect(levelRange("B1+-B2")).toBe("B1+–B2");
+    expect(levelRange("A2 - B1")).toBe("A2–B1");
+    expect(levelRange("A1–B1")).toBe("A1–B1");
+    expect(levelRange("B1.1")).toBe("B1.1");
+    expect(levelRange("no level here")).toBeNull();
   });
 });
 

@@ -526,6 +526,7 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 /* …nor a hyphenated «kirjas-toon» (Firefox has a Finnish dictionary): a form here is shown whole; beats `main [lang="fi"]`. */
 .location-table [lang="fi"] { hyphens: manual; -webkit-hyphens: manual; }
 .location-table .ending { white-space: nowrap; }
+.level-range { white-space: nowrap; }   /* «B1–B2» never splits at its dash */
 @media (max-width: 560px) { .location-table { font-size: .92rem; } }
 @media (forced-colors: active) { .location-scheme svg { color: CanvasText; } }
 

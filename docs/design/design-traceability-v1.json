@@ -1714,9 +1714,13 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "media library: licensed voices with credit, learner-started, same text in two voices; axe clean"
+        },
+        {
+          "file": "apps/web/e2e/media.spec.ts",
+          "contains": "open recordings (COG-04): easiest first, dialect samples as their own group after them"
         }
       ],
-      "gap": "Listening asks gist→detail after the full clip; library video/audio only offers an ungraded note; no between-fragment questions."
+      "gap": "Listening asks gist→detail after the full clip. In the media library every open recording now has a task (a gist note for talk, «repeat aloud» for a short phrase) and is listed easiest first with dialect samples as their own group; notes stay ungraded; no between-fragment questions."
     },
     {
       "id": "COG-05",

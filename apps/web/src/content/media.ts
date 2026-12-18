@@ -42,7 +42,14 @@ export const sourceTitle = (source: string | null, fallback: string) => {
 /** `title_fi` overrides a file-name title that is English or lost its ä («Numbers 1 to 24», «Artjarvi»). */
 type AudioEntry = MediaEntry & { kind: string; title_fi?: string; topic?: string; level?: string; parent?: string; approx_duration_seconds?: number };
 const audio = admit((audioManifest as unknown as { items: AudioEntry[] }).items);
-export const openRecordings = audio.filter(a => a.kind === "original_recording");
+const CEFR_RANK: Record<string, number> = { A1: 1, A2: 2, B1: 3, "B1+": 3.5, B2: 4, C1: 5, C2: 6 };
+/** Lower bound of an editor's level estimate («A2-B1» → A2); an unknown level sorts last. */
+const easiest = (level?: string) => CEFR_RANK[/([ABC][12]\+?)/.exec(level ?? "")?.[1] ?? ""] ?? 9;
+/** Whole open recordings, easiest first (lower bound of the level estimate; stable within a level). */
+export const openRecordings = audio.filter(a => a.kind === "original_recording").sort((a, b) => easiest(a.level) - easiest(b.level));
+/** Everyday recordings first; regional dialect samples (SKN) are a group of their own, after them. */
+export const everydayRecordings = openRecordings.filter(r => r.topic !== "dialects");
+export const dialectRecordings = openRecordings.filter(r => r.topic === "dialects");
 /** Time-cut parts of the two monologues; boundaries are NOT verified phrase boundaries (manifest warning). */
 export const segmentsOf = (parentPath: string) => audio.filter(a => a.kind === "derived_excerpt" && a.parent === parentPath);
 

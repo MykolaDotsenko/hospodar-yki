@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { addDiagnostic, type LearnerState, type Skill } from "@hospodar/domain";
-import { illustrations, librivoxWorks, openRecordings, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions, type Credit } from "../content/media.ts";
+import { dialectRecordings, everydayRecordings, illustrations, librivoxWorks, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions, type Credit } from "../content/media.ts";
 import { externalLinks } from "../content/externalLinks.ts";
 import { learnMore } from "../content/learnMore.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -8,13 +8,16 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { IN_RELEASE } from "../content/release.ts";
 import { durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { levelUk } from "../ui/formatUk.ts";
+import { levelRange, levelUk } from "../ui/formatUk.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Tab = "voices" | "video" | "pictures" | "illustrations" | "links";
 const TABS: [Tab, string][] = [["voices", "Живі голоси"], ["video", "Відео"], ["pictures", "Фото-ситуації"], ["illustrations", "Ілюстрації"], ["links", "Зовнішні джерела"]];
 const TOPIC_UK: Record<string, string> = { dialects: "діалект", travel_social: "розмова в місті", services_travel_time: "числа й час", culture_society: "суспільство й культура",
   interaction: "взаємодія", speaking_repair: "перепитування", communication: "спілкування" };
+/** Short phrases and counting: the task is to say it aloud, not to summarise it. */
+const REPEAT_ALOUD = new Set(["interaction", "speaking_repair", "communication", "services_travel_time"]);
+type OpenRecording = (typeof everydayRecordings)[number];
 const PICTURE_PROMPT_FI = "Kuvaile kuvaa: Missä paikka on? Mitä siellä voi tehdä? Mitä sinä tekisit siellä?";
 
 /** Licensed repo media. Every item: learner-started playback, visible credit + licence + source; notes saved ungraded. */
@@ -22,6 +25,28 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
   const [tab, setTab] = useState<Tab>("voices");
   const note = (taskId: string, skill: Skill, label: string, prompt?: string) =>
     <NoteForm key={taskId} taskId={taskId} skill={skill} label={label} prompt={prompt} repository={repository} snapshot={snapshot} onSaved={onSaved} />;
+  /** One whole open recording with a task of its own: a gist note for talk, «repeat aloud» for a short phrase or numbers. */
+  const recording = (r: OpenRecording) => {
+    const parts = segmentsOf(r.path);
+    const level = r.level ? levelRange(r.level) : null;
+    return (
+      <li key={r.id} className="media-card" data-testid={`recording-${r.id}`}>
+        <h3 lang="fi">{r.title_fi ?? sourceTitle(r.credit.source, r.id)}</h3>
+        <p className="muted">{TOPIC_UK[r.topic ?? ""] ?? r.topic}{level && <> · орієнтовно <span className="level-range">{level}</span></>}</p>
+        <Player kind="audio" src={r.url} label="Увесь запис" />
+        {parts.length > 0 && (
+          <details className="why"><summary>Слухати частинами ({parts.length})</summary>
+            <p className="muted">Межі частин нарізано за часом і ще не перевірено за змістом.</p>
+            <ol className="parts">{parts.map((p, i) => <li key={p.id}><Player kind="audio" src={p.url} label={`Частина ${i + 1}`} /></li>)}</ol>
+          </details>
+        )}
+        <CreditLine c={r.credit} />
+        {REPEAT_ALOUD.has(r.topic ?? "")
+          ? <p data-testid={`repeat-aloud-${r.id}`}>Послухай і повтори вголос — так само, як у записі. Нічого не записується й не оцінюється.</p>
+          : note(`media-${r.id}`, "listening", "Про що запис? Своїми словами (фінською, без оцінки)")}
+      </li>
+    );
+  };
   return (
     <section className="panel" aria-labelledby="md-title">
       <p className="eyebrow">Навчання · медіатека</p>
@@ -53,25 +78,15 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
               </article>
             ))}
             <h2>Відкриті записи</h2>
-            <ul className="media-grid">
-              {openRecordings.map(r => {
-                const parts = segmentsOf(r.path);
-                return (
-                  <li key={r.id} className="media-card">
-                    <h3 lang="fi">{r.title_fi ?? sourceTitle(r.credit.source, r.id)}</h3>
-                    <p className="muted">{TOPIC_UK[r.topic ?? ""] ?? r.topic}{r.level ? ` · орієнтовно ${r.level}` : ""}</p>
-                    <Player kind="audio" src={r.url} label="Увесь запис" />
-                    {parts.length > 0 && (
-                      <details className="why"><summary>Слухати частинами ({parts.length})</summary>
-                        <p className="muted">Межі частин нарізано за часом і ще не перевірено за змістом.</p>
-                        <ol className="parts">{parts.map((p, i) => <li key={p.id}><Player kind="audio" src={p.url} label={`Частина ${i + 1}`} /></li>)}</ol>
-                      </details>
-                    )}
-                    <CreditLine c={r.credit} />
-                  </li>
-                );
-              })}
-            </ul>
+            <p className="muted">Від легшого до складнішого; рівень — орієнтовна оцінка редакції.</p>
+            <ul className="media-grid" data-testid="open-recordings">{everydayRecordings.map(r => recording(r))}</ul>
+            {dialectRecordings.length > 0 && (
+              <>
+                <h2>Діалекти</h2>
+                <p className="muted">Зразки регіональних діалектів. Діалект — не загальна розмовна мова: слухай, щоб звикнути до різних голосів, а не щоб вивчати ці форми.</p>
+                <ul className="media-grid" data-testid="dialect-recordings">{dialectRecordings.map(r => recording(r))}</ul>
+              </>
+            )}
           </>
         )}
 
