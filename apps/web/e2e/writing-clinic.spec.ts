@@ -165,3 +165,19 @@ test("a neutral word count under the own text: no target, no score", async ({ pa
   await expect(page.getByTestId("word-count")).toHaveText("Слів: 11");
   expect(await page.getByTestId("word-count").innerText()).not.toMatch(/%|з \d|мінімум|максимум|YKI/);
 });
+
+test("a fresh workshop: the Finnish task comes before the save notice; nothing to discard → no discard button; own text brings it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  const discard = page.getByRole("button", { name: "Відкинути незавершену чернетку" });
+  await expect(discard).toHaveCount(0);
+  const prompt = await page.locator(".prompt[lang=fi]").first().boundingBox();
+  const notice = await page.getByTestId("clinic-save-state").boundingBox();
+  expect(prompt!.y).toBeLessThan(notice!.y);
+  expect(prompt!.y + prompt!.height).toBeLessThan(844);                                        // the task is on the first screen
+  await page.getByLabel(/Твій текст фінською/).fill(DRAFT);
+  await expect(discard).toBeVisible();
+  await expect(page.getByTestId("clinic-save-state")).toContainText("Чернетку збережено на цьому пристрої");
+});

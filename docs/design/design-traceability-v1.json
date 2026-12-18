@@ -7449,9 +7449,13 @@
         {
           "file": "apps/web/e2e/reading.spec.ts",
           "contains": "wide screen (IV2-10): the text on the left and the question on the right are both in view; a phone keeps one column without sideways scroll"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "wide screen (IV2-10): the photo on the left stays in view while the learner writes about it on the right"
         }
       ],
-      "gap": "Reflow tested; LEARN reading keeps text and question side by side on a wide screen (one column on a phone). No diagrams yet to test text+diagram proximity."
+      "gap": "Reflow tested; LEARN reading and the photo mission keep the source (text, photo) and the task side by side on a wide screen (one column on a phone). No diagrams yet to test text+diagram proximity."
     },
     {
       "id": "IV2-11",

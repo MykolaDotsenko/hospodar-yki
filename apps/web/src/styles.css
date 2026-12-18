@@ -329,6 +329,8 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
   .split { display: grid; grid-template-columns: minmax(0, 36em) minmax(20em, 1fr); gap: var(--space-lg); align-items: start; }
   .split-source { position: sticky; top: var(--space-base); max-height: calc(100vh - 2 * var(--space-base)); overflow-y: auto; }
   .split-task > form, .split-task > ol:first-child { margin-top: 0; }
+  .split-source > .picture-figure { margin-top: 0; }
+  .split-task > form > .prompt:first-child { margin-top: 0; }
 }
 /* Word gloss on demand (IV2-01): an inline word, dotted, no button chrome; one meaning shown at a time below the text. */
 .gloss-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }

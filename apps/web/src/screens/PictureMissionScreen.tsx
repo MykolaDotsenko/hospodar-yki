@@ -211,20 +211,25 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   }
   const title = { look: "Що на фото?", support: "Приклади й переклад", transfer: "Нова ситуація — без фото", done: "Готово" }[s.phase];
   return (
-    <section className="panel" data-accent="speaking" aria-labelledby="pmm-title">
+    <section className="panel" data-accent="speaking" aria-labelledby="pmm-title" data-layout={v.showPicture ? "split" : undefined}>
       <Eyebrow accent="speaking">Навчання · фото-місія · {lesson.level}</Eyebrow>
       <h1 id="pmm-title" ref={heading} tabIndex={-1}>{title}</h1>
       <ThresholdRoute steps={["Твій опис", "Приклади", "Нова ситуація"]} current={{ look: 0, support: 1, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
       <TrustNote />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершену фото-місію відновлено з цього пристрою.</p>}
+      {/* Wide screen (IV2-10): the photo stays in view on the left while the learner writes about it on the right. */}
+      <div className={v.showPicture ? "split" : undefined} data-testid="picture-layout">
       {v.showPicture && (
+        <div className="split-source">
         <figure className="media-card picture-figure">
           <img src={picture.url} alt={picture.alt_fi} lang="fi" width={picture.width} height={picture.height} className="media-img" />
           <figcaption className="credit">{picture.credit.credit} · {picture.credit.licenceUrl
             ? <a href={picture.credit.licenceUrl} target="_blank" rel="noopener noreferrer">{picture.credit.licence}</a> : picture.credit.licence}
             {picture.credit.source && <> · <a href={picture.credit.source} target="_blank" rel="noopener noreferrer">джерело</a></>}</figcaption>
         </figure>
+        </div>
       )}
+      <div className="split-task">
       {(s.phase === "look" || s.phase === "transfer") && (
         <form onSubmit={e => { e.preventDefault(); if (s.phase === "look") void nextStage({ type: "SUBMIT_FIRST", text: inputRef.current }); else void finish(); }} noValidate>
           <p className="prompt" lang="fi">{v.prompt_fi}</p>
@@ -247,6 +252,8 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
             onClick={() => void nextStage({ type: "CONTINUE" })}>Далі: нова ситуація</button></div>
         </>
       )}
+      </div>
+      </div>
       {s.phase !== "done" && (
         <>
           {error && <p className="feedback error" role="alert">{error}</p>}

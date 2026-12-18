@@ -265,11 +265,6 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
         current={{ write: 0, selfcheck: 0, spot: 1, issues: 1, model: 1, rewrite: 2, transfer: 3, done: 4 }[s.phase]} accent="writing" />
       <TrustNote>Без автоматичної оцінки.</TrustNote>
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершену майстерню відновлено з перевіреної чернетки на цьому пристрої.</p>}
-      {s.phase !== "done" && <p className="muted" role="status">
-        {status === "saving" ? "Зберігаю…" : status === "saved" ? "Чернетку збережено на цьому пристрої." :
-          status === "error" ? "Останнє збереження не підтверджено." : "Зміни зберігаються після короткої паузи. Для негайного запису натисни «Зберегти та вийти»."}
-        {" "}Незавершена майстерня не входить до JSON-копії прогресу.
-      </p>}
       {error && <p className="feedback error" role="alert">{error}</p>}
 
       {s.phase === "write" && planStep === "editing" && (
@@ -373,10 +368,20 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       )}
 
       {s.phase !== "done" && (
-        <div className="actions">
-          <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-          <button type="button" className="btn secondary" disabled={working} onClick={() => void discard()}>Відкинути незавершену чернетку</button>
-        </div>
+        <>
+          {/* Under the task, next to «Зберегти та вийти»: the Finnish task and the own text come first. */}
+          <p className="muted" role="status" data-testid="clinic-save-state">
+            {status === "saving" ? "Зберігаю…" : status === "saved" ? "Чернетку збережено на цьому пристрої." :
+              status === "error" ? "Останнє збереження не підтверджено." : "Зміни зберігаються після короткої паузи. Для негайного запису натисни «Зберегти та вийти»."}
+            {" "}Незавершена майстерня не входить до JSON-копії прогресу.
+          </p>
+          <div className="actions">
+            <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
+            {/* Only when there is something to discard: a kept draft, typed text, or a workshop past its first step. */}
+            {(draftRevision.current > 0 || text.trim() !== "" || s.phase !== "write") &&
+              <button type="button" className="btn secondary" disabled={working} onClick={() => void discard()}>Відкинути незавершену чернетку</button>}
+          </div>
+        </>
       )}
 
       {s.phase === "done" && v.diff && (
