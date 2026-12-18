@@ -260,101 +260,108 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   const title = { questions: "Прочитай і відповідай", feedback: "Що вийшло і де це в тексті",
     transfer: "Нове завдання — без тексту", done: "Готово" }[s.phase];
   return (
-    <section className="panel" data-accent="reading" aria-labelledby="rdm-title">
+    <section className="panel" data-accent="reading" data-layout="split" aria-labelledby="rdm-title">
       <Eyebrow accent="reading">Навчання · читання · <span lang="fi">{item.title_fi}</span></Eyebrow>
       <h1 id="rdm-title" ref={heading} tabIndex={-1}>{title}</h1>
       <ThresholdRoute steps={["Питання", "Перевірка", "Нова ситуація"]} current={{ questions: 0, feedback: 1, transfer: 2, done: 3 }[s.phase]} accent="reading" />
       <TrustNote />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене читання відновлено з цього пристрою.</p>}
-      {v.showText && (() => {
-        let offset = 0;
-        return <div className="prompt reading-text" lang="fi">
-          {v.segments.map((seg, i) => {
-            const start = offset; offset += seg.text.length;
-            return seg.questionNumber === null ? <span key={i}>{withGlosses(seg.text, start)}</span> : (
-              <mark key={i} className="learning-cue evidence-span">{withGlosses(seg.text, start)}<span className="cue-label" lang="uk"> ← питання {seg.questionNumber}</span></mark>
-            );
-          })}
-        </div>;
-      })()}
-      {v.showText && v.glosses && (
-        <>
-          {/* Open: pinned to the bottom of the screen while the text scrolls, so a word tapped high in a long text shows its meaning at once. */}
-          <div id="gloss-box" className="gloss-box" data-open={openGloss ? "true" : "false"} data-testid="gloss-box">
-            <p role="status">{openGloss
-              ? <><span lang="fi">{openGloss.term_fi}</span> — {openGloss.gloss_uk}</>
-              : "Слова з пунктирним підкресленням можна торкнутися: з'явиться значення українською, по одному слову."}</p>
-            {openGloss && <div className="gloss-actions">
-              {openGloss.base_uk && (showBase
-                ? <p className="muted">Словникова форма: <span lang="fi">{openGloss.base_uk.split(" — ")[0]}</span>{openGloss.base_uk.includes(" — ") ? ` — ${openGloss.base_uk.split(" — ").slice(1).join(" — ")}` : ""}</p>
-                : <button type="button" className="link-btn" onClick={() => setShowBase(true)}>Словникова форма</button>)}
-              <button type="button" className="link-btn" onClick={() => setOpenTerm(null)}>Сховати</button>
-            </div>}
-          </div>
-          {s.phase === "questions" && <p className="muted" data-testid="gloss-rule">{v.supportedFrom
-            ? `Ти відкрив(ла) переклад слова: відповіді з питання ${v.supportedFrom} збережуться як «з підтримкою», без балу.`
-            : "Переклад — це підтримка: якщо відкриєш його, відповідь на це й наступні питання збережеться як «з підтримкою», без балу."}</p>}
-          <p className="muted">Переклади слів — чернетка, ще не перевірена викладачем фінської (S2).</p>
-        </>
-      )}
-      {s.phase === "questions" && v.question && (
-        <form onSubmit={e => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, value: inputRef.current }); }} noValidate>
-          {v.question.options_fi ? (
-            <fieldset className="choices-set" disabled={working}>
-              <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
-              {v.question.options_fi.map((o, i) => {
-                const val = v.question!.type === "true_false" ? (i === 0 ? "true" : "false") : String(i);
-                return <label key={`${v.question!.id}-${i}`} className="radio">
-                  <input type="radio" name="rq" checked={value === val} onChange={() => changeValue(val)} /> <span lang="fi">{o}</span>
-                </label>;
+      {/* Wide screens: the text on the left, the question or the check on the right (IV2-10 screen-fit proximity); one column on a phone. */}
+      <div className={v.showText ? "split" : undefined} data-testid="reading-layout">
+        <div className="split-source">
+          {v.showText && (() => {
+            let offset = 0;
+            return <div className="prompt reading-text" lang="fi">
+              {v.segments.map((seg, i) => {
+                const start = offset; offset += seg.text.length;
+                return seg.questionNumber === null ? <span key={i}>{withGlosses(seg.text, start)}</span> : (
+                  <mark key={i} className="learning-cue evidence-span">{withGlosses(seg.text, start)}<span className="cue-label" lang="uk"> ← питання {seg.questionNumber}</span></mark>
+                );
               })}
-            </fieldset>
-          ) : (
+            </div>;
+          })()}
+          {v.showText && v.glosses && (
             <>
-              <label className="field" htmlFor="rq-open"><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></label>
-              <input id="rq-open" className="answer" lang="fi" autoComplete="off" maxLength={600} disabled={working}
-                value={value} onInput={e => { inputRef.current = e.currentTarget.value; }}
-                onChange={e => changeValue(e.target.value)} />
+              {/* Open: pinned to the bottom of the screen while the text scrolls, so a word tapped high in a long text shows its meaning at once. */}
+              <div id="gloss-box" className="gloss-box" data-open={openGloss ? "true" : "false"} data-testid="gloss-box">
+                <p role="status">{openGloss
+                  ? <><span lang="fi">{openGloss.term_fi}</span> — {openGloss.gloss_uk}</>
+                  : "Слова з пунктирним підкресленням можна торкнутися: з'явиться значення українською, по одному слову."}</p>
+                {openGloss && <div className="gloss-actions">
+                  {openGloss.base_uk && (showBase
+                    ? <p className="muted">Словникова форма: <span lang="fi">{openGloss.base_uk.split(" — ")[0]}</span>{openGloss.base_uk.includes(" — ") ? ` — ${openGloss.base_uk.split(" — ").slice(1).join(" — ")}` : ""}</p>
+                    : <button type="button" className="link-btn" onClick={() => setShowBase(true)}>Словникова форма</button>)}
+                  <button type="button" className="link-btn" onClick={() => setOpenTerm(null)}>Сховати</button>
+                </div>}
+              </div>
+              {s.phase === "questions" && <p className="muted" data-testid="gloss-rule">{v.supportedFrom
+                ? `Ти відкрив(ла) переклад слова: відповіді з питання ${v.supportedFrom} збережуться як «з підтримкою», без балу.`
+                : "Переклад — це підтримка: якщо відкриєш його, відповідь на це й наступні питання збережеться як «з підтримкою», без балу."}</p>}
+              <p className="muted">Переклади слів — чернетка, ще не перевірена викладачем фінської (S2).</p>
             </>
           )}
-          {error && <p className="feedback error" role="alert">{error}</p>}
-          <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Відповісти"}</button></div>
-          <p className="muted">Перша відповідь фіксується; ключі й місце в тексті — після всіх питань.</p>
-        </form>
-      )}
-      {s.phase === "feedback" && v.results && (
-        <>
-          <ol className="skill-lines">
-            {v.results.map(r => (
-              <li key={r.id}><span className="muted">Питання {r.n}: </span><span lang="fi">{r.prompt_fi}</span><br />
-                {r.type === "open" ? (
-                  <>
-                    <strong>Твоя відповідь:</strong> <span lang="fi">{r.answer}</span><br /><strong>Приклад:</strong> <span lang="fi">{r.key_fi}</span>
-                    <div className="actions" role="group" aria-label={`Порівняння, питання ${r.n}`}>
-                      {(Object.keys(JUDGE_UK) as ReadingJudgement[]).map(j => (
-                        <button key={j} type="button" className="btn secondary" disabled={working}
-                          aria-pressed={r.judged === j} onClick={() => void transition({ type: "JUDGE", questionId: r.id, judgement: j })}>{JUDGE_UK[j]}</button>
-                      ))}
-                    </div>
-                  </>
-                ) : v.supportedFrom !== null && r.n >= v.supportedFrom ? (
-                  <><strong>{r.correct ? "Збігається з ключем" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span>
-                    <br /><span className="muted" data-testid={`supported-${r.n}`}>Після перекладу слова — з підтримкою, без балу.</span></>
-                ) : (
-                  <><strong>{r.correct ? "Правильно з першої спроби" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span></>
-                )}
-              </li>
-            ))}
-          </ol>
-          {error && <p className="feedback error" role="alert">{error}</p>}
-          <div className="actions">
-            <button type="button" className="btn" disabled={working}
-              onClick={() => void transition({ type: "TO_TRANSFER", kind: "writing" })}>Далі: написати</button>
-            <button type="button" className="btn secondary" disabled={working}
-              onClick={() => void transition({ type: "TO_TRANSFER", kind: "speaking" })}>Далі: сказати (план)</button>
-          </div>
-        </>
-      )}
+        </div>
+        <div className="split-task">
+          {s.phase === "questions" && v.question && (
+            <form onSubmit={e => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, value: inputRef.current }); }} noValidate>
+              {v.question.options_fi ? (
+                <fieldset className="choices-set" disabled={working}>
+                  <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
+                  {v.question.options_fi.map((o, i) => {
+                    const val = v.question!.type === "true_false" ? (i === 0 ? "true" : "false") : String(i);
+                    return <label key={`${v.question!.id}-${i}`} className="radio">
+                      <input type="radio" name="rq" checked={value === val} onChange={() => changeValue(val)} /> <span lang="fi">{o}</span>
+                    </label>;
+                  })}
+                </fieldset>
+              ) : (
+                <>
+                  <label className="field" htmlFor="rq-open"><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></label>
+                  <input id="rq-open" className="answer" lang="fi" autoComplete="off" maxLength={600} disabled={working}
+                    value={value} onInput={e => { inputRef.current = e.currentTarget.value; }}
+                    onChange={e => changeValue(e.target.value)} />
+                </>
+              )}
+              {error && <p className="feedback error" role="alert">{error}</p>}
+              <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Відповісти"}</button></div>
+              <p className="muted">Перша відповідь фіксується; ключі й місце в тексті — після всіх питань.</p>
+            </form>
+          )}
+          {s.phase === "feedback" && v.results && (
+            <>
+              <ol className="skill-lines">
+                {v.results.map(r => (
+                  <li key={r.id}><span className="muted">Питання {r.n}: </span><span lang="fi">{r.prompt_fi}</span><br />
+                    {r.type === "open" ? (
+                      <>
+                        <strong>Твоя відповідь:</strong> <span lang="fi">{r.answer}</span><br /><strong>Приклад:</strong> <span lang="fi">{r.key_fi}</span>
+                        <div className="actions" role="group" aria-label={`Порівняння, питання ${r.n}`}>
+                          {(Object.keys(JUDGE_UK) as ReadingJudgement[]).map(j => (
+                            <button key={j} type="button" className="btn secondary" disabled={working}
+                              aria-pressed={r.judged === j} onClick={() => void transition({ type: "JUDGE", questionId: r.id, judgement: j })}>{JUDGE_UK[j]}</button>
+                          ))}
+                        </div>
+                      </>
+                    ) : v.supportedFrom !== null && r.n >= v.supportedFrom ? (
+                      <><strong>{r.correct ? "Збігається з ключем" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span>
+                        <br /><span className="muted" data-testid={`supported-${r.n}`}>Після перекладу слова — з підтримкою, без балу.</span></>
+                    ) : (
+                      <><strong>{r.correct ? "Правильно з першої спроби" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span></>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              {error && <p className="feedback error" role="alert">{error}</p>}
+              <div className="actions">
+                <button type="button" className="btn" disabled={working}
+                  onClick={() => void transition({ type: "TO_TRANSFER", kind: "writing" })}>Далі: написати</button>
+                <button type="button" className="btn secondary" disabled={working}
+                  onClick={() => void transition({ type: "TO_TRANSFER", kind: "speaking" })}>Далі: сказати (план)</button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
       {s.phase === "transfer" && (
         <form onSubmit={e => void finish(e)} noValidate>
           <p className="prompt" lang="fi">{v.transfer_fi}</p>

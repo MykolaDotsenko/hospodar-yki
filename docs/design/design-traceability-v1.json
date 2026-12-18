@@ -7413,9 +7413,13 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "320 px wide and 200% text: no horizontal page scroll"
+        },
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "wide screen (IV2-10): the text on the left and the question on the right are both in view; a phone keeps one column without sideways scroll"
         }
       ],
-      "gap": "Reflow tested; no diagrams yet to test proximity."
+      "gap": "Reflow tested; LEARN reading keeps text and question side by side on a wide screen (one column on a phone). No diagrams yet to test text+diagram proximity."
     },
     {
       "id": "IV2-11",

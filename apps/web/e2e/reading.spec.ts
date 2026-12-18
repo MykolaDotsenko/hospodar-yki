@@ -129,3 +129,23 @@ test("word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary 
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/після перекладу слова — з підтримкою, без балу/)).toBeVisible();
 });
+
+test("wide screen (IV2-10): the text on the left and the question on the right are both in view; a phone keeps one column without sideways scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("./");
+  await page.getByTestId("nav-reading").click();
+  await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
+  const text = page.locator(".reading-text"), question = page.getByRole("group", { name: /Питання 1 з 3/ });
+  const [t, q] = [(await text.boundingBox())!, (await question.boundingBox())!];
+  expect(q.x).toBeGreaterThan(t.x + t.width);                                                  // side by side
+  expect(q.y).toBeLessThan(800);                                                                // the question is on the first screen
+  expect(t.width).toBeLessThanOrEqual(700);                                                    // a readable measure, not the whole width
+  await page.getByLabel("Ei tarvitse").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.getByRole("group", { name: /Питання 2 з 3/ })).toBeInViewport();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const [t2, q2] = [(await text.boundingBox())!, (await page.getByRole("group", { name: /Питання 2 з 3/ }).boundingBox())!];
+  expect(q2.y).toBeGreaterThan(t2.y + t2.height - 1);                                          // one column: the question under the text
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
