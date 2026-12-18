@@ -189,6 +189,9 @@ html[data-mode="exam"] .panel, .panel.review-unit { clip-path: none; border: 1px
 /* Finnish first (brand §3.4, PSY-03): the Finnish task is the largest, calmest text on the screen and carries the
    rule above it in the skill's colour; Ukrainian helper text steps back. Long Finnish compounds hyphenate on narrow screens. */
 main [lang="fi"] { hyphens: auto; -webkit-hyphens: auto; }
+/* Ukrainian inside a Finnish block (the exam's system notices) inherits that, and the browser's Ukrainian hyphenation
+   breaks «кно-пки», «тай-мером»: Ukrainian prose wraps whole words. */
+main [lang="uk"] { hyphens: manual; -webkit-hyphens: manual; }
 .radio .muted[lang="fi"] { hyphens: manual; -webkit-hyphens: manual; }   /* a short Finnish name next to its Ukrainian one wraps whole, never «tau-stani» */
 .prompt[lang="fi"] { color: var(--ink); font-weight: 450; }
 .panel[data-accent="reading"] .prompt[lang="fi"] { border-top-color: var(--skill-reading); }

@@ -60,7 +60,7 @@ export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, 
     </audio>
     {problem && (
       <div className="feedback warn" role={problem === "failed" ? "alert" : "status"} data-testid="recording-problem" data-problem={problem}
-        data-system-notice={context === "exam" ? true : undefined}>
+        data-system-notice={context === "exam" ? true : undefined} lang="uk">
         <p>{recordingProblemUk(problem, src)}</p>
         {hint && <p>{hint}</p>}
         {recordingNextTimeUk(problem) && <p className="muted">{recordingNextTimeUk(problem)}</p>}

@@ -5716,7 +5716,7 @@
         },
         {
           "file": "apps/web/e2e/exam-conditions.spec.ts",
-          "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, and never browser-translated"
+          "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, each part in its own language (WCAG 3.1.2), and never browser-translated"
         },
         {
           "file": "apps/web/e2e/exam-conditions.spec.ts",
@@ -5888,7 +5888,7 @@
         },
         {
           "file": "apps/web/e2e/exam-conditions.spec.ts",
-          "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, and never browser-translated"
+          "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, each part in its own language (WCAG 3.1.2), and never browser-translated"
         }
       ],
       "gap": "Item labels, buttons, route and recording controls are Finnish inside the attempt (guarded); the pre-start explanation is Ukrainian and no S2-reviewed Finnish instruction screen exists yet."
@@ -7567,7 +7567,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/exam-conditions.spec.ts",
-          "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, and never browser-translated"
+          "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, each part in its own language (WCAG 3.1.2), and never browser-translated"
         }
       ]
     },
@@ -12043,6 +12043,10 @@
         {
           "file": "apps/web/src/ui/formatUk.test.ts",
           "contains": "a catalog level note becomes a level and who gave it, in Ukrainian"
+        },
+        {
+          "file": "apps/web/e2e/exam-conditions.spec.ts",
+          "contains": "each part in its own language (WCAG 3.1.2)"
         }
       ]
     },
@@ -13043,10 +13047,10 @@
       "evidence": [
         {
           "file": "apps/web/e2e/exam-conditions.spec.ts",
-          "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, and never browser-translated"
+          "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, each part in its own language (WCAG 3.1.2), and never browser-translated"
         }
       ],
-      "gap": "Inside an attempt the interface is Finnish (route states, recording controls, statuses); Ukrainian appears only in marked system notices (privacy, consent, save failures) — enforced on every task of a full rehearsal. The Finnish strings are not yet S2-reviewed and the pre-start explanation is Ukrainian."
+      "gap": "Inside an attempt the interface is Finnish (route states, recording controls, statuses) and marked lang=\"fi\", so a screen reader speaks it in Finnish; Ukrainian appears only in marked system notices (privacy, consent, save failures), marked lang=\"uk\" — enforced on every task of a full rehearsal. The Finnish strings are not yet S2-reviewed and the pre-start explanation is Ukrainian."
     },
     {
       "id": "TZ-EXAM-10",

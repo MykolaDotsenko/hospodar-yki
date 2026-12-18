@@ -12,7 +12,24 @@ const attemptText = (page: Page) => page.locator("section[data-exam-attempt]").e
   return copy.textContent ?? "";
 });
 
-test("EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, and never browser-translated", async ({ page }) => {
+/** WCAG 3.1.2: every word inside the attempt is spoken in its own language — Finnish under lang="fi", the Ukrainian system
+ *  notices under lang="uk". Returns the text that is not (the page itself is lang="uk"). */
+const misspoken = (page: Page) => page.locator("section[data-exam-attempt]").evaluate(root => {
+  const bad: string[] = [];
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const text = (n.textContent ?? "").trim();
+    const el = n.parentElement;
+    if (!el || !/\p{L}/u.test(text) || el.closest("textarea")) continue;
+    const lang = ((el.closest("[lang]") as HTMLElement | null)?.lang ?? "").toLowerCase();
+    if (el.closest("[data-system-notice]") ? !lang.startsWith("uk") : !lang.startsWith("fi")) bad.push(`${lang || "page"}: ${text.slice(0, 60)}`);
+    // Ukrainian inside the Finnish attempt must not take the Finnish auto-hyphenation («кно-пки»)
+    if (lang.startsWith("uk") && getComputedStyle(el).hyphens === "auto") bad.push(`hyphenated Ukrainian: ${text.slice(0, 60)}`);
+  }
+  return bad;
+});
+
+test("EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, each part in its own language (WCAG 3.1.2), and never browser-translated", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   await page.getByRole("button", { name: /Aloita/ }).click();
@@ -22,6 +39,7 @@ test("EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only
     await expect(page.locator("section[data-exam-attempt]")).toHaveAttribute("translate", "no");
     const text = await attemptText(page);
     expect(text.match(CYRILLIC)?.[0] ?? "", `task ${n}: Ukrainian text inside the attempt: …${text.slice(Math.max(0, text.search(CYRILLIC) - 40), text.search(CYRILLIC) + 40)}…`).toBe("");
+    expect(await misspoken(page), `task ${n}: Finnish read as Ukrainian or the other way round (WCAG 3.1.2)`).toEqual([]);
     if (n < 9) await page.getByRole("button", { name: "Seuraava" }).click();
   }
 });

@@ -90,7 +90,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
   const busy = snap.matches("saving") || snap.matches("finishing") || snap.matches("clearing") || snap.matches("loading");
   const navBusy = busy || snap.matches("autosaving") || recording || snap.context.composingItemId !== null;
 
-  if (snap.matches("loading")) return <section className="panel exam" aria-busy="true"><p>Ladataan…</p></section>;
+  if (snap.matches("loading")) return <section className="panel exam" aria-busy="true"><p lang="fi">Ladataan…</p></section>;
   if (snap.matches("setup")) return <ExamSetup error={error} repository={repository} onStart={(blueprintId, minutes, skills, profile, practiceChoices) => actor.send({ type: "START", blueprintId, minutes, skills, now: Date.now(), sessionId: newId(), profile: pinOf(profile), practiceChoices })} onHome={onHome} />;
 
   if (snap.matches("finished") || snap.matches("clearing")) {
@@ -153,7 +153,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
   const partEnded = (session!.closedParts ?? []).find(p => p !== item.skill && session!.partClock?.[p] &&
     partRemainingSeconds(session!, p, (rules.partMinutes as Record<string, number | undefined>)[p], new Date()) === 0);
   return (
-    <section className="panel exam" aria-labelledby="ex-item" translate="no" data-exam-attempt>
+    <section className="panel exam" aria-labelledby="ex-item" translate="no" data-exam-attempt lang="fi">
       <div className="exam-bar">
         <span className="pill">{snap.context.skills ? `Osakoeharjoitus: ${snap.context.skills.map(k => SKILL_FI[k]).join(", ")}` : "Harjoituskoe"} · epävirallinen</span>
         <span className="pill" data-testid="exam-profile">Profiili: {pinned?.title_fi ?? "Harjoitus"}</span>
@@ -166,7 +166,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
       {resumed.current && resumed.current.sessionId === session!.sessionId && resumed.current.index === session!.index &&
         <p className="exam-resumed" role="status" lang="fi">Jatkat keskeytynyttä harjoitusta. Vastauksesi on tallennettu.</p>}
       {partEnded && parts.indexOf(item.skill) === session!.index && <p className="exam-resumed" role="status" lang="fi" data-testid="part-ended">Osan {SKILL_FI[partEnded]} aika päättyi. Osaan ei voi enää palata.</p>}
-      {changed && <p className="muted" data-system-notice>Профіль оновився після початку цієї спроби; вона лишається на версії, з якою почалася.</p>}
+      {changed && <p className="muted" data-system-notice lang="uk">Профіль оновився після початку цієї спроби; вона лишається на версії, з якою почалася.</p>}
       <ExamRulesList rules={rules} />
       {snap.matches("expired") ? (
         <div role="alert" className="exam-notice">
@@ -208,9 +208,9 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
         </>
       )}
       <p className="muted exam-save" aria-live="polite">{snap.context.composingItemId ? "Syöttö kesken — viimeistele teksti ennen tallennusta." : snap.matches("saving") ? "Tallennetaan siirtymää…" : snap.matches("saveError") ? "Tallennus epäonnistui." : snap.matches("autosaving") ? "Tallennetaan luonnosta…" : snap.context.dirty ? "Luonnos tallentuu pian." : "Tallennettu."}</p>
-      {snap.context.autosaveError && <p className="feedback error" role="alert" data-system-notice>Чернетку НЕ збережено ({snap.context.autosaveError}). Наступний перехід спробує ще раз — не закривай вкладку.</p>}
+      {snap.context.autosaveError && <p className="feedback error" role="alert" data-system-notice lang="uk">Чернетку НЕ збережено ({snap.context.autosaveError}). Наступний перехід спробує ще раз — не закривай вкладку.</p>}
       {snap.matches("saveError") && (
-        <div className="feedback error" role="alert" data-system-notice><p>НЕ збережено ({error}). Твоя відповідь лишилася тут.</p>
+        <div className="feedback error" role="alert" data-system-notice lang="uk"><p>НЕ збережено ({error}). Твоя відповідь лишилася тут.</p>
           <button type="button" className="btn" onClick={() => actor.send({ type: "RETRY" })}>Спробувати ще раз</button></div>
       )}
       {rules.sectionLock && endsPart(parts, session!.index) && (snap.matches("active") || snap.matches("autosaving")) && (
@@ -474,7 +474,7 @@ function NextSteps({ bySkill, repository, onLearn, problems = [] }: { bySkill: P
  */
 function ExamRulesList({ rules }: { rules: ExamRules }) {
   return (
-    <details className="exam-rules" data-system-notice data-testid="exam-rules">
+    <details className="exam-rules" data-system-notice lang="uk" data-testid="exam-rules">
       <summary>Правила цієї спроби: {rules.verified} з {rules.rules.length} підтверджено, {rules.practice} тренувальних</summary>
       <ul>
         {rules.rules.map(r => (
@@ -529,7 +529,7 @@ function CountedAudio({ src, label, playsLeft, pauseAllowed, disabled, onPlayed,
       )}
     </div>
     {rec.problem && (
-      <div className="feedback warn" role={rec.problem === "failed" ? "alert" : "status"} data-testid="recording-problem" data-problem={rec.problem} data-system-notice>
+      <div className="feedback warn" role={rec.problem === "failed" ? "alert" : "status"} data-testid="recording-problem" data-problem={rec.problem} data-system-notice lang="uk">
         <p>{recordingProblemUk(rec.problem, src)} {rec.problem === "offline_missing" ? "Прослуховування не витрачено: кнопка запрацює, щойно з'явиться мережа."
           : rec.problem === "unsupported" ? "Прослуховування не витрачено."
           : "Цей запуск уже зараховано — у тренуванні кожен запуск рахується одразу, тож перезавантаження не дає зайвих прослуховувань."}</p>
