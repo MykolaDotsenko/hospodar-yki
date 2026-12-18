@@ -155,3 +155,13 @@ test("«відновлено» only after a real return: saving the own draft an
   await page.getByTestId("nav-writing").click();
   await expect(page.getByText(/відновлено з перевіреної чернетки/)).toBeVisible();        // now it was
 });
+
+test("a neutral word count under the own text: no target, no score", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.locator("main ul button.choice").first().click();
+  await expect(page.getByTestId("word-count")).toHaveText("Слів: 0");
+  await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneessa on kosteutta, ja se on huono asia. Yhteys-tiedot alla.");
+  await expect(page.getByTestId("word-count")).toHaveText("Слів: 11");
+  expect(await page.getByTestId("word-count").innerText()).not.toMatch(/%|з \d|мінімум|максимум|YKI/);
+});

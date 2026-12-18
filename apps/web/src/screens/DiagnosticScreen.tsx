@@ -64,7 +64,15 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
     }).catch(e => { if (alive) { setLoadError(code(e)); setLoaded({ kind: "ready", draft: null, blocked: "Не вдалося прочитати чернетку. Дані не змінено." }); } });
     return () => { alive = false; };
   }, [repository]);
-  useEffect(() => { if (loaded.kind === "ready" && !loaded.blocked) heading.current?.focus(); }, [loaded.kind, s.step, s.readingIndex]);
+  // A step starts at its heading; the next reading question takes the focus in place (no jump above the text on a phone).
+  const questionRef = useRef<HTMLSpanElement>(null);
+  const lastStep = useRef<string | null>(null);
+  useEffect(() => {
+    if (loaded.kind !== "ready" || loaded.blocked) return;
+    const sameStep = lastStep.current === s.step; lastStep.current = s.step;
+    if (sameStep && s.step === "reading" && questionRef.current) questionRef.current.focus();
+    else heading.current?.focus();
+  }, [loaded.kind, s.step, s.readingIndex]);
   const setTyped = (t: string) => { textRef.current = t; setText(t); generation.current++; setMessage(null); setSaveStatus("dirty"); };
   const setChoice = (p: number) => { pickRef.current = p; setPick(p); generation.current++; setMessage(null); setSaveStatus("dirty"); };
   const failure = (e: unknown) => { setSaveStatus("error"); setMessage("Збереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e)); };
@@ -217,7 +225,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           <form onSubmit={(e: FormEvent) => { e.preventDefault(); if (pick === null) { setMessage(ERR_UK.INVALID_ANSWER!); return; }
             void advance({ type: "ANSWER_READING", questionId: v.question!.id, optionIndex: pick }); }}>
             <fieldset className="choices-set">
-              <legend><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></legend>
+              <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
               {v.question.options.map((o, i) => (
                 <label key={`${v.question!.id}-${i}`} className="radio"><input type="radio" name="dq" checked={pick === i} onChange={() => setChoice(i)} /> <span lang="fi">{o}</span></label>
               ))}

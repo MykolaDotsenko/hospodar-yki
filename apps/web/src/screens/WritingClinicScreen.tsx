@@ -252,6 +252,8 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       <label className="field" htmlFor={id}>{label}</label>
       <textarea id={id} className="answer" lang="fi" rows={7} maxLength={CLINIC_MAX_CHARS} disabled={working}
         value={text} onInput={e => { inputRef.current = e.currentTarget.value; }} onChange={e => changeText(e.target.value)} />
+      {/* A neutral count for the learner's own sense of length — no target, no score, nothing about YKI requirements. */}
+      <p className="muted word-count" data-testid="word-count">Слів: {(text.match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu) ?? []).length}</p>
     </>
   );
 

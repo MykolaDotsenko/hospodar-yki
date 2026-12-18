@@ -79,3 +79,17 @@ test("speaking voice needs explicit consent; recording stays in the tab and only
   expect(stored).toContain("Voice recorded this session (not retained)");
   expect(stored).not.toMatch(/blob:|data:audio/);
 });
+
+test("on a phone the second reading question takes the focus in place; the step still opens at its heading", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Стартова діагностика" }).click();
+  await expect(page.getByRole("heading", { name: "Читання" })).toBeFocused();
+  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  const next = page.locator(".question-focus", { hasText: "Питання 2 з" });
+  await expect(next).toBeFocused();
+  const top = await next.evaluate(e => e.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(0);
+  expect(top).toBeLessThan(844);
+});
