@@ -25,6 +25,7 @@ test("masterclass (CURATED-09): own answers first; key, better version and model
   await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);           // no key between the two questions
+  await expect(page.locator(".mc-input mark")).toHaveCount(0);                                    // nor a marked place
   await page.getByLabel("Ei koskaan").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   const results = page.getByRole("list", { name: "Твої відповіді й ключі" });
@@ -32,6 +33,12 @@ test("masterclass (CURATED-09): own answers first; key, better version and model
   await expect(results.locator("li").nth(1)).toContainText("Ще не так");
   await expect(results.locator("li").nth(1)).toContainText("Kyllä, jos ryhmä täyttyy");
   await expect(page.getByRole("radio")).toHaveCount(0);                                            // answers frozen
+  // With the keys the place of each answer is marked in the text itself (as in reading), not only quoted below.
+  const marks = page.locator(".mc-input mark.evidence-span");
+  await expect(marks).toHaveCount(2);
+  await expect(marks.nth(0)).toContainText("järjestetään keskiviikkona ← питання 1");
+  await expect(marks.nth(1)).toContainText("mikäli ryhmä täyttyy ← питання 2");
+  await expect(results.locator("li").nth(0)).toContainText("Де це в тексті (підсвічено вище)");
   await page.getByRole("button", { name: "Далі" }).click();
 
   await expect(page.getByText("Tapaaminen on maanantaina ja sen voi perua keskiviikkona.")).toBeVisible();

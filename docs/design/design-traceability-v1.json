@@ -7961,9 +7961,13 @@
         {
           "file": "packages/domain/test/reading.test.ts",
           "contains": "feedback reveals keys and highlights exactly each evidence span with its question number"
+        },
+        {
+          "file": "packages/domain/test/masterclass.test.ts",
+          "contains": "masterclass: with the keys, the text marks where each answer is (both quotes in all 12 lessons)"
         }
       ],
-      "gap": "Exact evidence spans highlighted only after submit in reading and dialogues; spans not yet S2/teacher-approved."
+      "gap": "Exact evidence spans highlighted only after submit in reading, dialogues and (18.12.2026) the masterclass text with its keys; spans not yet S2/teacher-approved."
     },
     {
       "id": "IV-AC-06",

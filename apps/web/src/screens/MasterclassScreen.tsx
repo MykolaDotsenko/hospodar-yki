@@ -115,7 +115,10 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
       {v.input_fi && (
         <div className="mc-input">
           <p className="muted">{recording ? "Навчальний текст (не транскрипт запису)" : "Текст"}</p>
-          <p className="prompt" lang="fi">{v.input_fi}</p>
+          {/* With the keys, the place of each answer is marked in the text itself, as in reading and listening (FEED: evidence where it is). */}
+          <p className="prompt" lang="fi">{(v.segments ?? [{ text: v.input_fi, questionNumber: null }]).map((seg, i) => seg.questionNumber === null
+            ? <span key={i}>{seg.text}</span>
+            : <mark key={i} className="learning-cue evidence-span">{seg.text}<span className="cue-label" lang="uk"> ← питання {seg.questionNumber}</span></mark>)}</p>
         </div>
       )}
 
@@ -140,7 +143,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
               <li key={i}><span lang="fi">{r.question_fi}</span>
                 <p><strong>{r.correct ? "Правильно з першої спроби" : "Ще не так"}</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi}</span>
                   {!r.correct && <> · ключ: <span lang="fi">{r.key_fi}</span></>}</p>
-                <p className="muted">Де це в тексті: <span lang="fi">«{r.evidence_fi}»</span></p></li>
+                <p className="muted">Де це в тексті{v.segments?.some(x => x.questionNumber === i + 1) ? " (підсвічено вище)" : ""}: <span lang="fi">«{r.evidence_fi}»</span></p></li>
             ))}
           </ol>
           <div className="actions"><button type="button" className="btn" onClick={() => step({ type: "CONTINUE" })}>Далі</button></div>
