@@ -92,7 +92,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
           <p className="prompt transcript" lang="fi" data-testid="dg-original">
             {v.marked.map((w, i) => <span key={i}>{i > 0 && " "}{w.shared ? <mark className="dg-shared">{w.word}</mark> : w.word}</span>)}
           </p>
-          <p className="muted">Підсвічено слова, які є і у твоєму тексті в тій самій формі. Інша форма чи синонім теж можуть бути правильними — це не бал.</p>
+          <p className="muted">Підкреслено слова, які є і у твоєму тексті в тій самій формі. Інша форма чи синонім теж можуть бути правильними — це не бал.</p>
           <h2>Твій текст</h2>
           <p className="prompt transcript" lang="fi">{v.own}</p>
           {s.phase === "compare" && (

@@ -11641,6 +11641,10 @@
         {
           "file": "scripts/tests/test_validate_design_tokens.py",
           "contains": "def test_repository_state_passes"
+        },
+        {
+          "file": "apps/web/e2e/dictogloss.spec.ts",
+          "contains": "the shared word is told by its underline alone: it must be visible against the box (WCAG 1.4.11"
         }
       ]
     },
