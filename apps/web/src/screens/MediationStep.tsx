@@ -55,7 +55,7 @@ export function MediationStep({ itemId, title_fi, text_fi, source = "reading", r
   if (saved) return <p className="voice-status" role="status" data-testid="mediation-done">{word.nom} збережено без оцінки.</p>;
   return (
     <section className="stepup" aria-labelledby="med-title">
-      <h2 id="med-title">{heard ? "Поясни комусь, що ти почув(-ла)" : talk ? "Розкажи комусь, про що була розмова" : "Поясни комусь, що тут написано"}</h2>
+      <h2 id="med-title">{heard ? "Поясни комусь, що ти почув(ла)" : talk ? "Розкажи комусь, про що була розмова" : "Поясни комусь, що тут написано"}</h2>
       <p>{heard
         ? "За бажанням: так буває в житті — людина поруч не зрозуміла, що сказали. Запис можна прослухати ще раз вище. Без зразка й без оцінки."
         : talk

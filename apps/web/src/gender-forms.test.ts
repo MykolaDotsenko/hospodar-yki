@@ -10,6 +10,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 
 const ROOT = new URL("../../../", import.meta.url);
 const STEM_CHANGE = /[а-яіїєґ']*(?:йшов|ішов|зберіг|міг|ніс|віз|ріс|пік|біг|ліг|сів|втік)\(-?ла\)/gi;
+const HYPHENATED = /[а-яіїєґ']+\(-(?:ла|а)\)/gi;
 
 function files(dir: string, ext: RegExp): string[] {
   return (readdirSync(new URL(dir, ROOT)) as string[]).flatMap(name => {
@@ -20,11 +21,21 @@ function files(dir: string, ext: RegExp): string[] {
   });
 }
 
+function scanned(): string[] {
+  const all = [...files("apps/web/src/", /\.tsx?$/), ...files("packages/domain/src/", /\.ts$/), ...files("learning/", /\.json$/)];
+  expect(all.length).toBeGreaterThan(100);
+  return all;
+}
+
 describe("gendered past tense in Ukrainian copy", () => {
-  it("no «(ла)» bracket on a verb whose feminine changes the stem («вийшов(ла)», «зберіг(-ла)», «знайшов(ла)»)", () => {
-    const scanned = [...files("apps/web/src/", /\.tsx?$/), ...files("packages/domain/src/", /\.ts$/), ...files("learning/", /\.json$/)];
-    expect(scanned.length).toBeGreaterThan(100);
-    const found = scanned.flatMap(f => [...readFileSync(new URL(f, ROOT), "utf8").matchAll(STEM_CHANGE)].map(m => `${f}: ${m[0]}`));
+  it("no «(ла)» bracket on a verb whose feminine changes the stem («вийшов(ла)», «зберіг(ла)», «знайшов(ла)»)", () => {
+    const found = scanned().flatMap(f => [...readFileSync(new URL(f, ROOT), "utf8").matchAll(STEM_CHANGE)].map(m => `${f}: ${m[0]}`));
+    expect(found).toEqual([]);
+  });
+
+  it("one bracket form everywhere: «обрав(ла)», never «обрав(-ла)» or «обрав(-а)»", () => {
+    // Two spellings of the same swap on one screen read as two different rules; the app's 70-odd uses are «(ла)».
+    const found = scanned().flatMap(f => [...readFileSync(new URL(f, ROOT), "utf8").matchAll(HYPHENATED)].map(m => `${f}: ${m[0]}`));
     expect(found).toEqual([]);
   });
 });

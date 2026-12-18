@@ -19,7 +19,7 @@ test("R06: mission explains why it was chosen and lets the learner pick another"
   await page.goto("./");
   await openLearn(page);
   await page.getByText("Чому це завдання зараз?").click();          // collapsed: the Finnish task stays the focus
-  await expect(page.getByText("Ти ще не пробував(-ла) це завдання.")).toBeVisible();
+  await expect(page.getByText("Ти ще не пробував(ла) це завдання.")).toBeVisible();
   await expect(page.getByText(/без оцінки рівня/)).toBeVisible();
   await expect(page.locator(".why")).not.toContainText(/B1|YKI|%/);
   const before = await page.locator(".prompt[lang=fi]").textContent();

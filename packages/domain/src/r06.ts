@@ -128,9 +128,9 @@ export function explainR06(r: R06Ranked, cards: Record<string, { due?: string }>
   const text: Partial<Record<R06Reason, string>> = {
     REVIEW_DUE: late && late > 0 ? `Планове повторення прострочене на ${late} дн.` : "Сьогодні час повторити це завдання.",
     CONFIRMED_FIRST_ERROR: "Минулого разу перша самостійна відповідь була неправильною.",
-    NEW_APPROVED_TASK: "Ти ще не пробував(-ла) це завдання.",
-    USER_CHOSEN_SKILL: "Ти обрав(-ла) цю навичку.",
-    USER_CHOSEN_TOPIC: "Ти обрав(-ла) цю тему.",
+    NEW_APPROVED_TASK: "Ти ще не пробував(ла) це завдання.",
+    USER_CHOSEN_SKILL: "Ти обрав(ла) цю навичку.",
+    USER_CHOSEN_TOPIC: "Ти обрав(ла) цю тему.",
   };
   return r.reasons.map(x => text[x]).filter((x): x is string => Boolean(x));
 }
