@@ -19,7 +19,7 @@
  */
 import { assign, fromPromise, setup } from "xstate";
 import { attachVoiceReceipt, createSession, recordPlay, type PracticeChoices, finishSession, isPartClosed, isPracticeExpired, navigateTo, resolveExamRules,
-  expirePart, isPartTimeUp, startPartClock, withPartHighWater, recordVoiceEvidence, removeVoiceReceipt, scoreSession,
+  expirePart, isPartTimeUp, startPartClock, withPartHighWater, recordVoiceEvidence, removeVoiceReceipt, scoreAttempt, recordAudioState, type RecordingObservation,
   setVoiceConsent, withElapsedHighWater, writeAnswer, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt } from "@hospodar/domain";
 import type { ExamCheckpoint, ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import { profileById } from "../content/examProfiles.ts";
@@ -54,6 +54,9 @@ export type ExamEvent =
       practiceChoices?: PracticeChoices | null }
   /** A listening play started; persisted (counted per recording) so a reload never gives a play back. */
   | { type: "AUDIO_PLAYED"; sourceId: string; allowed: number | "unlimited"; now: number }
+  /** R11-13: the recording sounded on this device («heard», final) or a problem was shown under its player; saved with the
+   *  next autosave, so the practice result never counts an answer given to a recording that could not play here. */
+  | { type: "AUDIO_STATE"; sourceId: string; state: RecordingObservation; now: number }
   | { type: "ANSWER"; itemId: string; value: string; now: number }
   | { type: "COMPOSE_START"; itemId: string }
   | { type: "COMPOSE_END"; itemId: string; value: string; now: number }
@@ -87,6 +90,11 @@ const tryPlay = (context: ExamContext, event: { sourceId: string; allowed: numbe
   if (!context.session || !context.items.some(i => i.skill === "listening" && i.sourceId === event.sourceId)) return null;
   try { return recordPlay(context.session, event.sourceId, event.allowed, new Date(event.now)); } catch { return null; }
 };
+/** The session with this recording observation, or null when it is not a listening recording of this attempt or refused. */
+const tryAudio = (context: ExamContext, event: { sourceId: string; state: RecordingObservation }) => {
+  if (!context.session || !context.items.some(i => i.skill === "listening" && i.sourceId === event.sourceId)) return null;
+  try { return recordAudioState(context.session, event.sourceId, event.state); } catch { return null; }
+};
 const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt; now: number }) => {
     if (c.items.find(i => i.id === e.itemId)?.skill !== "speaking") return null;
     try { return attachVoiceReceipt(c.session!, e.itemId, e.receipt, new Date(e.now)); } catch { return null; }
@@ -94,7 +102,7 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
   const record = (c: ExamContext): ExamHistoryRecord => {
     const s = c.session!;
     return { sessionId: s.sessionId, blueprintId: s.blueprintId, contentVersion, skills: c.skills, startedAt: s.startedAt,
-      finishedAt: s.finishedAt!, timeLimitMinutes: s.timeLimitMinutes, bySkill: scoreSession(c.items, s).bySkill,
+      finishedAt: s.finishedAt!, timeLimitMinutes: s.timeLimitMinutes, bySkill: scoreAttempt(c.items, s).bySkill,
       ...(s.profileId && s.profileHash ? { profileId: s.profileId, profileHash: s.profileHash } : {}) };
   };
   // An unconsented recording lived only in that page: after a reload it is gone, so it must not count as an answer.
@@ -228,6 +236,11 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
             { guard: ({ context, event }) => tryPlay(context, event) !== null, target: "saving",
               actions: assign(({ context, event }) => ({ after: "active" as const, session: tryPlay(context, event)! })) },
           ],
+          AUDIO_STATE: [
+            { guard: "runningExpired", target: "expired" },
+            { guard: ({ context, event }) => (tryAudio(context, event) ?? context.session) !== context.session,
+              actions: assign({ dirty: true, session: ({ context, event }) => tryAudio(context, event)! }) },
+          ],
           CONSENT: [
             { guard: "runningExpired", target: "expired" },
             { guard: ({ context, event }) => context.session!.voiceConsent !== event.consent && !(event.consent === false &&
@@ -278,6 +291,11 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
             { guard: ({ context }) => context.composingItemId !== null },
             { guard: "runningExpired" },
             { actions: assign({ dirty: true, session: ({ context, event }) => answered(context.session!, event.itemId, event.value, new Date(event.now)) }) },
+          ],
+          AUDIO_STATE: [
+            { guard: "runningExpired" },
+            { guard: ({ context, event }) => (tryAudio(context, event) ?? context.session) !== context.session,
+              actions: assign({ dirty: true, session: ({ context, event }) => tryAudio(context, event)! }) },
           ],
         },
       },

@@ -20,8 +20,11 @@ export function ExamHistoryList({ history }: { history: ExamHistoryRecord[] | nu
               <strong>{new Date(h.finishedAt).toLocaleDateString("uk-UA")}</strong> · {examBlueprints.find(b => b.id === h.blueprintId)?.title_uk ?? h.blueprintId}
               {h.skills ? ` · ${h.skills.map(k => SKILL_UK[k]).join(", ")}` : " · усі 4 навички"}
               {(repeats.get(h.sessionId) ?? []).length > 0 && <> · <em>повторення знайомого: {repeats.get(h.sessionId)!.map(k => SKILL_UK[k]).join(", ")}</em></>}<br />
-              {(Object.keys(h.bySkill) as ExamSkill[]).filter(k => h.bySkill[k].objective || h.bySkill[k].ungraded).map(k =>
-                `${SKILL_UK[k]}: ${h.bySkill[k].objective ? `${h.bySkill[k].correct}/${h.bySkill[k].objective} із ключем` : ""}${h.bySkill[k].ungraded ? `${h.bySkill[k].objective ? ", " : ""}${h.bySkill[k].ungraded} без оцінки` : ""}`).join(" · ") || "без відповідей"}
+              {(Object.keys(h.bySkill) as ExamSkill[]).filter(k => h.bySkill[k].objective || h.bySkill[k].ungraded || h.bySkill[k].unheard).map(k => {
+                const b = h.bySkill[k];
+                return `${SKILL_UK[k]}: ${[b.objective ? `${b.correct}/${b.objective} із ключем` : "", b.ungraded ? `${b.ungraded} без оцінки` : "",
+                  b.unheard ? `${b.unheard} не враховано (запис не прозвучав)` : ""].filter(Boolean).join(", ")}`;
+              }).join(" · ") || "без відповідей"}
               <br /><small className="muted">Версія завдань: {h.contentVersion}. Не прогноз складання YKI.</small>
             </li>
           ))}

@@ -4874,9 +4874,21 @@
         {
           "file": "apps/web/e2e/recording-problem.spec.ts",
           "contains": "a load that fails: «Запис не завантажився» as an alert, the questions stay closed"
+        },
+        {
+          "file": "packages/domain/test/exam-audio.test.ts",
+          "contains": "a recording that never sounded and showed a problem: its answers are «unheard» — out of the keyed count, never wrong or unanswered"
+        },
+        {
+          "file": "apps/web/e2e/recording-problem.spec.ts",
+          "contains": "R11-13 exam: a recording that failed to load is remembered across a reload, and its answers are not counted in the practice result"
+        },
+        {
+          "file": "apps/web/src/exam/examMachine.test.ts",
+          "contains": "R11-13: a recording observation is autosaved and survives a reload; a listening answer to a recording that never sounded is out of the keyed count"
         }
       ],
-      "gap": "Build time: unadmitted or missing media is never offered. Runtime (tested): a recording that cannot play here — a format the browser lacks, offline without the audio saved, a failed load — is named under the player; in LEARN a ▶ that never sounded does not count as heard (the media «playing» event, not the play request), so the questions open only with the transcript as support, ungraded; in the EXAM rehearsal no listen is spent on a recording known not to play. Not yet: an EXAM listening answer given while its recording could not play is still counted in the practice result (no per-item «audio unavailable» mark in the session), and a hash mismatch or revoked right after install is checked only for offline packs, not before each play."
+      "gap": "Build time: unadmitted or missing media is never offered. Runtime (tested): a recording that cannot play here — a format the browser lacks, offline without the audio saved, a failed load — is named under the player; in LEARN a ▶ that never sounded does not count as heard, so the questions open only with the transcript as support, ungraded; in the EXAM rehearsal no listen is spent on a recording known not to play, and an answer given while its recording never sounded is «не враховано» — out of the keyed count and the attempt history (persisted with the checkpoint). Not yet: a hash mismatch or a right revoked after install is checked only for offline packs, not before each play."
     },
     {
       "id": "R11-14",

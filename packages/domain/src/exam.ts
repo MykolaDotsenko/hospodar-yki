@@ -114,6 +114,8 @@ export interface ExamSession {
   lastAnswerAt?: string;
   /** TZ-EXAM-07: per-part clocks (only for parts with their own time): start + monotonic elapsed high-watermark. */
   partClock?: Partial<Record<ExamPart, { startedAt: string; highWaterMs: number }>>;
+  /** R11-13 (examAudio.ts): per recording (sourceId), whether it sounded on this device or which problem was shown. */
+  audio?: Record<string, "heard" | "unsupported" | "offline_missing" | "failed">;
 }
 export type ExamPart = ExamSkill;
 const PARTS: readonly string[] = ["reading", "listening", "writing", "speaking"];

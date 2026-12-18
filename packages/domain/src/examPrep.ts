@@ -16,11 +16,12 @@ export const EXAM_RETEST_AFTER_DAYS = 14;
 
 export interface PrepAttempt {
   sessionId: string; blueprintId: string; skills: PrepSkill[] | null; finishedAt: string;
-  bySkill: Record<PrepSkill, { correct: number; objective: number; ungraded: number; unanswered: number }>;
+  bySkill: Record<PrepSkill, { correct: number; objective: number; ungraded: number; unanswered: number; unheard?: number }>;
 }
 export interface SetStatus { blueprintId: string; seen: PrepSkill[]; unseenForChoice: boolean }
 export interface RetestPlan { lastOn: string | null; retestOn: string | null; due: boolean; unseenBlueprint: string | null; noneLeft: boolean }
-export interface LearnFocus { skill: PrepSkill; wrong: number; unanswered: number; ungraded: number }
+/** `unheard`: listening answers not counted because the recording never sounded on the device (R11-13, examAudio.ts). */
+export interface LearnFocus { skill: PrepSkill; wrong: number; unanswered: number; ungraded: number; unheard: number }
 
 const skillsOf = (a: { skills: PrepSkill[] | null }): PrepSkill[] => a.skills ?? [...EXAM_SKILLS];
 const localDay = (iso: string) => {
@@ -95,6 +96,6 @@ export function usesUpRetest(history: readonly PrepAttempt[], blueprintIds: read
 export function learnFocus(bySkill: PrepAttempt["bySkill"]): LearnFocus[] {
   return EXAM_SKILLS.map(skill => {
     const b = bySkill[skill];
-    return { skill, wrong: Math.max(0, b.objective - b.correct), unanswered: b.unanswered, ungraded: b.ungraded };   // unanswered is not part of objective
-  }).filter(f => f.wrong + f.unanswered + f.ungraded > 0);
+    return { skill, wrong: Math.max(0, b.objective - b.correct), unanswered: b.unanswered, ungraded: b.ungraded, unheard: b.unheard ?? 0 };   // unanswered is not part of objective
+  }).filter(f => f.wrong + f.unanswered + f.ungraded + f.unheard > 0);
 }

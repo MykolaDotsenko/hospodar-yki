@@ -49,7 +49,7 @@ describe("YKI preparation cycle: unseen sets, labelled repeats, day-14 re-check,
   it("LEARN focus lists only skills with wrong or unanswered keyed tasks or ungraded productions — counts, no grade", () => {
     const f = learnFocus({ reading: { correct: 2, objective: 3, ungraded: 0, unanswered: 1 }, listening: { correct: 4, objective: 4, ungraded: 0, unanswered: 0 },
       writing: { correct: 0, objective: 0, ungraded: 1, unanswered: 0 }, speaking: zero });
-    expect(f).toEqual([{ skill: "reading", wrong: 1, unanswered: 1, ungraded: 0 }, { skill: "writing", wrong: 0, unanswered: 0, ungraded: 1 }]);
+    expect(f).toEqual([{ skill: "reading", wrong: 1, unanswered: 1, ungraded: 0, unheard: 0 }, { skill: "writing", wrong: 0, unanswered: 0, ungraded: 1, unheard: 0 }]);
     expect(Object.keys(f[0]!)).not.toContain("level");
   });
 });

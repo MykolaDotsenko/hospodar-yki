@@ -17,6 +17,35 @@ async function openListening(page: Page) {
   await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();
 }
 
+/** Answers every remaining task of a listening-only rehearsal with its first option and finishes it; returns the number of tasks. */
+async function answerAllAndFinish(page: Page) {
+  const bar = await page.getByText(/^Tehtävä \d+ \/ \d+$/).textContent();
+  const [from, total] = bar!.match(/(\d+) \/ (\d+)/)!.slice(1).map(Number) as [number, number];
+  for (let i = from; i <= total; i++) {
+    await expect(page.getByText(`Tehtävä ${i} / ${total}`, { exact: true })).toBeVisible();
+    await page.locator(".choices-set input[type=radio]").first().check();
+    if (i < total) await page.getByRole("button", { name: "Seuraava", exact: true }).click();
+  }
+  await page.getByRole("button", { name: "Lopeta koe", exact: true }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Lopeta koe", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Tulokset · Результати" })).toBeVisible();
+  return total;
+}
+const forms = (n: number) => n % 10 === 1 && n % 100 !== 11 ? "відповідь" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "відповіді" : "відповідей";
+/** R11-13: the results never count a listening answer given while its recording did not sound here. */
+async function expectUnheard(page: Page, total: number, reason: string) {
+  await expect(page.locator(".skill-lines li").filter({ hasText: "Аудіювання" }).first()).toHaveText(new RegExp(`${total} не враховано`));
+  await expect(page.locator(".skill-lines li").filter({ hasText: "Аудіювання" }).first()).not.toContainText("із ключем правильні");
+  await expect(page.getByTestId("exam-unheard-note")).toContainText("так і не прозвучав");
+  const rows = page.locator("ol.skill-lines li").filter({ hasText: "Не враховано" });
+  await expect(rows).toHaveCount(total);
+  await expect(rows.first()).toContainText(reason);
+  await expect(rows.first()).toContainText("твоя відповідь:");
+  await expect(rows.first()).toContainText("ключ:");
+  await expect(page.locator(".exam-next")).toContainText(`${total} ${forms(total)} не враховано: запис не прозвучав`);
+  expect(await serious(page)).toEqual([]);
+}
+
 test.describe("offline", () => {
   test.skip(({ browserName }) => browserName !== "chromium", "offline + service-worker E2E is Chromium-only (as offline.spec.ts)");
 
@@ -89,6 +118,10 @@ test("a format this browser cannot play: the LEARN player names it; in the EXAM 
   await page.reload();
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   await expect(page.getByRole("button", { name: /Kuuntele äänite \(jäljellä 1\)/ })).toBeDisabled();   // still one left
+  // Answered anyway (guessing): the practice result does not count what was never heard (R11-13).
+  const total = await answerAllAndFinish(page);
+  await expectUnheard(page, total, "браузер на цьому пристрої не відтворює формат запису");
+  await expect(page.locator(".exam-next")).toContainText("Слухати можна в іншому браузері");
 });
 
 test.describe("failed load", () => {
@@ -110,5 +143,50 @@ test.describe("failed load", () => {
     await notice.getByRole("button", { name: "Спробувати ще раз" }).click();
     await expect(notice).toHaveCount(0);
     expect(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).error)).toBeNull();
+  });
+
+  test("R11-13 exam: a recording that failed to load is remembered across a reload, and its answers are not counted in the practice result", async ({ page }) => {
+    await page.route("**/*.ogg", route => route.abort());
+    await page.goto("./");
+    await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+    for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+    await page.getByRole("button", { name: /Aloita/ }).click();
+    await expect(page.getByText(/^Tehtävä 1 \//)).toBeVisible();
+    await page.locator("audio").evaluate(a => (a as HTMLAudioElement).play().catch(() => undefined));   // default rules: the player's own controls
+    const notice = page.getByTestId("recording-problem");
+    await expect(notice).toHaveAttribute("data-problem", "failed");
+    await expect(notice).toHaveAttribute("data-system-notice");
+    await page.locator(".choices-set input[type=radio]").first().check();
+    await page.getByRole("button", { name: "Seuraava", exact: true }).click();          // saved with the move
+    await expect(page.getByText(/^Tehtävä 2 \//)).toBeVisible();
+    await page.reload();                                                               // nothing loads again by itself after a reload
+    await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+    await expect(page.getByText(/^Tehtävä 2 \//)).toBeVisible();
+    await expect(page.getByTestId("recording-problem")).toHaveCount(0);
+    const total = await answerAllAndFinish(page);
+    await expectUnheard(page, total, "запис не завантажився");
+    await expect(page.locator("ul.skill-lines").first().locator("> li")).toHaveCount(1);   // a listening-only subtest lists only its own part
+    await page.getByRole("button", { name: "Нова репетиція" }).click();                // the history keeps it the same way
+    await expect(page.locator(".exam-history li").first()).toContainText(`Аудіювання: ${total} не враховано (запис не прозвучав)`);
+  });
+
+  test("R11-13 exam: a recording that sounded counts as usual, even after an earlier failed load", async ({ page }) => {
+    let fail = true;
+    await page.route("**/*.ogg", route => fail ? route.abort() : route.continue());
+    await page.goto("./");
+    await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+    for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+    await page.getByRole("button", { name: /Aloita/ }).click();
+    await expect(page.getByText(/^Tehtävä 1 \//)).toBeVisible();
+    await page.locator("audio").evaluate(a => (a as HTMLAudioElement).play().catch(() => undefined));
+    await expect(page.getByTestId("recording-problem")).toHaveAttribute("data-problem", "failed");
+    fail = false;
+    await page.getByTestId("recording-problem").getByRole("button", { name: "Спробувати ще раз" }).click();
+    await expect(page.getByTestId("recording-problem")).toHaveCount(0);
+    await page.locator("audio").evaluate(async a => { const m = a as HTMLAudioElement; m.muted = true; await m.play(); });   // it sounds now
+    const total = await answerAllAndFinish(page);
+    await expect(page.locator(".skill-lines li").filter({ hasText: "Аудіювання" }).first()).toContainText(`з ${total} із ключем`);
+    await expect(page.getByTestId("exam-unheard-note")).toHaveCount(0);
+    await expect(page.locator("ol.skill-lines li").filter({ hasText: "Не враховано" })).toHaveCount(0);
   });
 });
