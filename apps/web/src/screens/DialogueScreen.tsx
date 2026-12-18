@@ -93,6 +93,8 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   item: DialogueItem; repository: LearnerRepository; snapshot: Snap; initialDraft: DialogueDraftRow | null;
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
 }) {
+  // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
+  const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<DialogueSession>(() => initialDraft?.session ?? startDialogue(item));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -242,7 +244,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
       <ThresholdRoute steps={item.negotiation ? ["Розмова", "Що ти зрозумів(ла)", "Твоя ситуація", "Зміна умови"] : ["Розмова", "Що ти зрозумів(ла)", "Твоя ситуація"]}
         current={item.negotiation ? { turns: 0, questions: 1, roleplay: 2, transfer: 3, done: 4 }[s.phase] : { turns: 0, questions: 1, roleplay: 2, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
       {!isPublishedItem(item) && <TrustNote />}
-      {initialDraft && s.phase !== "done" && <p className="feedback" role="status">Незавершений діалог відновлено з цього пристрою.</p>}
+      {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершений діалог відновлено з цього пристрою.</p>}
 
       {v.situation_uk && (                                             // task-based: role and goal before the first own word
         <div className="situation" data-testid="dialogue-situation"><p><strong>Ситуація.</strong> {v.situation_uk}</p></div>

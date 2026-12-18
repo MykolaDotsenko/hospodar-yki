@@ -141,3 +141,17 @@ test("planning is optional: 'Без плану' goes straight to writing with no
   await expect(page.getByTestId("clinic-plan")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /скласти план/ })).toHaveCount(0);           // offered once
 });
+
+test("«відновлено» only after a real return: saving the own draft and going on does not claim the workshop was restored; a reload does", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.locator("main ul button.choice").first().click();
+  await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneessa on kosteutta. Huomasin sen viime viikolla. Voisitteko tulla katsomaan?");
+  await page.getByRole("button", { name: /Готово — перевірити себе/ }).click();
+  await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
+  await expect(page.getByRole("heading", { name: "Знайди проблеми в чужій чернетці" })).toBeVisible();
+  await expect(page.getByText(/відновлено з перевіреної чернетки/)).toHaveCount(0);       // nothing was restored
+  await page.reload();
+  await page.getByTestId("nav-writing").click();
+  await expect(page.getByText(/відновлено з перевіреної чернетки/)).toBeVisible();        // now it was
+});

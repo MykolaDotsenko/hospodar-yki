@@ -122,6 +122,8 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   lesson: ListeningLesson; repository: LearnerRepository; snapshot: Snap; initialDraft: ListeningDraftRow | null;
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
 }) {
+  // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
+  const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<ListeningSession>(() => initialDraft?.session ?? startListening(lesson));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -322,7 +324,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       <h1 id="lm-title" ref={heading} tabIndex={-1}>{titles[s.phase]}</h1>
       <ThresholdRoute steps={["Прогноз", "Слухання", "Питання", "Перевірка", "З текстом"]} current={{ predict: 0, listen: 1, questions: 2, feedback: 3, review: 4, done: 5 }[s.phase]} accent="listening" />
       {!isPublishedItem(lesson) && <TrustNote />}
-      {initialDraft && s.phase !== "done" && <p className="feedback" role="status">Незавершене аудіювання відновлено з цього пристрою.</p>}
+      {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене аудіювання відновлено з цього пристрою.</p>}
       {s.phase === "predict" && (
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition(inputRef.current.trim()
           ? { type: "SUBMIT_PREDICTION", text: inputRef.current } : { type: "SKIP_PREDICTION" }); }}>

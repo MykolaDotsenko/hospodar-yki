@@ -96,6 +96,8 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   item: ReadingItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ReadingDraftRow | null;
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
 }) {
+  // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
+  const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<ReadingSession>(() => initialDraft?.session ?? startReading(item));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -230,7 +232,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       <h1 id="rdm-title" ref={heading} tabIndex={-1}>{title}</h1>
       <ThresholdRoute steps={["Питання", "Перевірка", "Нова ситуація"]} current={{ questions: 0, feedback: 1, transfer: 2, done: 3 }[s.phase]} accent="reading" />
       <TrustNote />
-      {initialDraft && s.phase !== "done" && <p className="feedback" role="status">Незавершене читання відновлено з цього пристрою.</p>}
+      {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене читання відновлено з цього пристрою.</p>}
       {v.showText && (
         <div className="prompt reading-text" lang="fi">
           {v.segments.map((seg, i) => seg.questionNumber === null ? <span key={i}>{seg.text}</span> : (

@@ -91,6 +91,8 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
   item: ClinicItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ClinicDraftRow | null;
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
 }) {
+  // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
+  const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<ClinicSession>(() => initialDraft?.session ?? startClinic(item));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -260,7 +262,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       <ThresholdRoute steps={["Твій текст", "Розбір", "Переписування", "Нова ситуація"]}
         current={{ write: 0, selfcheck: 0, spot: 1, issues: 1, model: 1, rewrite: 2, transfer: 3, done: 4 }[s.phase]} accent="writing" />
       <TrustNote>Без автоматичної оцінки.</TrustNote>
-      {initialDraft && s.phase !== "done" && <p className="feedback" role="status">Незавершену майстерню відновлено з перевіреної чернетки на цьому пристрої.</p>}
+      {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершену майстерню відновлено з перевіреної чернетки на цьому пристрої.</p>}
       {s.phase !== "done" && <p className="muted" role="status">
         {status === "saving" ? "Зберігаю…" : status === "saved" ? "Чернетку збережено на цьому пристрої." :
           status === "error" ? "Останнє збереження не підтверджено." : "Зміни зберігаються після короткої паузи. Для негайного запису натисни «Зберегти та вийти»."}

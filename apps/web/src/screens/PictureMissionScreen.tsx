@@ -94,6 +94,8 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
 }) {
   const { lesson, picture } = m;
+  // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
+  const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<PictureSession>(() => initialDraft?.session ?? startPicture(lesson));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -214,7 +216,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
       <h1 id="pmm-title" ref={heading} tabIndex={-1}>{title}</h1>
       <ThresholdRoute steps={["Твій опис", "Приклади", "Нова ситуація"]} current={{ look: 0, support: 1, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
       <TrustNote />
-      {initialDraft && s.phase !== "done" && <p className="feedback" role="status">Незавершену фото-місію відновлено з цього пристрою.</p>}
+      {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершену фото-місію відновлено з цього пристрою.</p>}
       {v.showPicture && (
         <figure className="media-card picture-figure">
           <img src={picture.url} alt={picture.alt_fi} lang="fi" width={picture.width} height={picture.height} className="media-img" />
