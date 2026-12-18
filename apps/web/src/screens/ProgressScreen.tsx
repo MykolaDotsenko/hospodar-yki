@@ -108,9 +108,16 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
                   {xs.length === 0 ? "Ще не тренувалося в цій версії." :
                     s.id === "writing" || s.id === "speaking" ? `${xs.length} без оцінки — відповіді збережено; оцінити може лише людина (викладач).` :
                     `${scored.filter(d => d.correct).length} з ${scored.length} перевірених відповідей правильні; ${xs.length - scored.length} без оцінки.`}
-                  <ol className="check-line" aria-label={`${s.uk}: перевірки на нових завданнях`} data-testid={`check-line-${s.id}`}>
-                    {timeline.find(t => t.skill === s.id)!.points.map(p => <li key={String(p.point)}>{pointText(p, s.id === "reading" || s.id === "listening")}</li>)}
-                  </ol>
+                  {(() => {
+                    const points = timeline.find(t => t.skill === s.id)!.points;
+                    // Nothing in this skill yet: one calm sentence instead of four «ще попереду» lines (COG-07).
+                    const empty = !skillQueue.find(q => q.skill === s.id)?.anchorDate && points[0]!.state !== "done";
+                    return empty
+                      ? <p className="muted" data-testid={`check-line-${s.id}`}>Перевірки на нових завданнях — через 7, 14 і 30 днів після першої відповіді в цій навичці.</p>
+                      : <ol className="check-line" aria-label={`${s.uk}: перевірки на нових завданнях`} data-testid={`check-line-${s.id}`}>
+                          {points.map(p => <li key={String(p.point)}>{pointText(p, s.id === "reading" || s.id === "listening")}</li>)}
+                        </ol>;
+                  })()}
                 </li>
               );
             })}

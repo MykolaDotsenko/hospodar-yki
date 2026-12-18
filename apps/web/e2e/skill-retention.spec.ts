@@ -127,8 +127,9 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   const reading = page.getByTestId("check-line-reading");
   await expect(reading).toContainText("Початкова діагностика (03.11.2026): 1 з 2 перших відповідей правильні");
   await expect(reading).toContainText("День 7, нове завдання: ще попереду");
-  await expect(page.getByTestId("check-line-writing")).toContainText("Початкова діагностика: ще не пройдена");
-  await expect(page.getByTestId("check-line-listening")).toContainText("Початкова діагностика: для цієї навички її немає");
+  // A skill with no answer yet: one sentence, not four «ще попереду» lines.
+  await expect(page.getByTestId("check-line-writing")).toHaveText("Перевірки на нових завданнях — через 7, 14 і 30 днів після першої відповіді в цій навичці.");
+  await expect(page.getByTestId("check-line-listening")).toHaveText(/^Перевірки на нових завданнях — через 7, 14 і 30 днів/);
 
   await page.clock.setFixedTime(DAY7);
   await openChecks(page);
