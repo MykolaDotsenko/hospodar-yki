@@ -53,6 +53,9 @@ async function visit(page: Page, s: Screen) {
   await page.goto("./");
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await s.open(page);
+  // The screen itself, not a lazy chunk's «Відкриваю…» placeholder (exam, media and reviewer screens load on demand).
+  await expect(page.getByText("Відкриваю…", { exact: true })).toHaveCount(0);
+  await expect(page.locator("main h1").first()).toBeVisible();
   await page.waitForTimeout(50);
 }
 
@@ -70,6 +73,9 @@ const tooWide = (page: Page) => page.evaluate(() => {
 
 /** Engagement theatre the research rejects (R7-08, MOT-05, COG-12, GAM): streaks, XP, standings, loss framing. */
 const THEATRE = /стрік|streak|днів поспіль|\bXP\b|очки досвіду|рейтинг|лідерборд|leaderboard|бейдж|badge|нагород|медал|ти втратиш|не втрать|🔥/i;
+/** Internal requirement ids («TZ-EXAM-01», «QL-06», «IV-REQ-04») are for the team; CEFR ranges («A2-B1») and «SHA-256» are not ids. */
+const internalIds = (text: string) => [...text.matchAll(/\b(?:[A-Z][A-Z0-9]*-)+[A-Z]*\d{1,3}\b/g)].map(m => m[0])
+  .filter(id => !/^[ABC][12](\.\d)?-[ABC][12](\.\d)?$/.test(id) && id !== "SHA-256");
 
 test("R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 px reflow and 200 % text, focus never hidden; no engagement theatre, notification prompts or tracking", async ({ page, browserName }) => {
   test.setTimeout(240_000);
@@ -114,6 +120,9 @@ test("R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 
 
       // COG-05/07/12, MOT-05, R7-08: no streaks, XP, standings or loss framing; no toast or running animation on arrival.
       expect(await page.locator("body").innerText()).not.toMatch(THEATRE);
+      // A learner reads plain words: no internal requirement id anywhere in the screen's text — collapsed sections and
+      // screen-reader-only text included (textContent, not innerText).
+      expect(internalIds(await page.locator("main").evaluate(m => m.textContent ?? "")), `${s.name}: internal requirement id shown to the learner`).toEqual([]);
       await expect(page.locator("[role=alert]")).toHaveCount(0);
       // Only token micro-transitions (≤ --motion-max 250 ms, finite) may run; no keyframe animation or loop.
       expect(await page.evaluate(() => document.getAnimations().filter(a => {

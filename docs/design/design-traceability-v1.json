@@ -927,6 +927,14 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "home: two modes, honest exam status, no serious axe violations"
+        },
+        {
+          "file": "packages/domain/test/exam-profile.test.ts",
+          "contains": "a learner reads the reason in plain words: no internal requirement id"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "internal requirement id shown to the learner"
         }
       ]
     },
