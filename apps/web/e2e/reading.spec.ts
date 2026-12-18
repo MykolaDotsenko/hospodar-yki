@@ -56,6 +56,50 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("1 з 2 перевірених відповідей правильні; 1 без оцінки");
 });
 
+test("a text read again is practice: the note says so before the questions, a match reads «Збігається з ключем» with a repeat note, and the checked-answer counts stay first exposures (LE-01)", async ({ page }) => {
+  const readOnce = async () => {
+    await page.getByLabel("Ei tarvitse").check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+    await page.getByLabel("Väärin").check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+    await page.getByLabel(/Mitä tehdään tapaamisen alussa/).fill("Lyhyt tutustumisharjoitus.");
+    await page.getByRole("button", { name: "Відповісти" }).click();
+    await expect(page.getByRole("heading", { name: "Що вийшло і де це в тексті" })).toBeVisible();
+  };
+  const finish = async () => {
+    await page.getByRole("button", { name: "Те саме за змістом" }).click();
+    await page.getByRole("button", { name: "Далі: написати" }).click();
+    await page.getByLabel(/Твій текст фінською/).fill("Hei! Tulen kielikahvilaan ensi viikolla.");
+    await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  };
+  const readingLine = async () => {
+    await page.goto("./");
+    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    return page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
+  };
+  await page.goto("./");
+  await page.getByTestId("nav-reading").click();
+  await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
+  await expect(page.getByTestId("rd-repeat")).toHaveCount(0);                                         // the first reading is a first attempt
+  await readOnce();
+  await expect(page.getByText("Правильно з першої спроби")).toHaveCount(2);
+  await finish();
+  await expect(page.getByText(/відповіді з вибором — з першої спроби/)).toBeVisible();
+  await expect(await readingLine()).toContainText("2 з 2 перевірених відповідей правильні; 1 без оцінки");
+
+  await page.goto("./");
+  await page.getByTestId("nav-reading").click();
+  await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
+  await expect(page.getByTestId("rd-repeat")).toContainText("цього разу відповіді — повторення, без балу");
+  await readOnce();
+  await expect(page.getByText("Правильно з першої спроби")).toHaveCount(0);                        // never a second «first attempt»
+  await expect(page.locator("ol.skill-lines > li").nth(0)).toContainText("Збігається з ключем · Ei tarvitse");
+  await expect(page.getByTestId("repeat-1")).toHaveText("Повторення: на це питання ти вже відповідав(ла) — без балу.");
+  await finish();
+  await expect(page.getByText(/відповіді з вибором — повторення, без балу/)).toBeVisible();
+  await expect(await readingLine()).toContainText("2 з 2 перевірених відповідей правильні; 4 без оцінки");   // not «4 з 4»
+});
+
 test("mediation after reading: explain the notice in Ukrainian to a friend without Finnish; no model, own self-check, ungraded", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-reading").click();

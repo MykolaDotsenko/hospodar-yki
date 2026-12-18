@@ -130,6 +130,21 @@ export function hasDiagnosticEvidence(state: Pick<LearnerState, "diagnostics" | 
   return (state.archivedDiagnosticIds ?? []).includes(taskId) || (state.diagnostics ?? []).some(d => d.taskId === taskId);
 }
 
+/** One entry for addDiagnostic, as the evidence functions of the missions return it. */
+export interface DiagnosticEvidence { skill: Skill; taskId: string; status: "scored" | "ungraded"; correct?: boolean; response?: string }
+/**
+ * LE-01, IV-REQ-03: a keyed answer to an item the learner has answered before — its key was shown then — is not a new
+ * first attempt. Reading a text again, listening again, repeating a masterclass or re-running the diagnostic keeps such
+ * answers as ungraded practice with the match noted, so counts of checked answers stay first exposures only (the
+ * practice cards do the same, see practiceEvidence). `state` is the state BEFORE this save; ungraded entries pass as they are.
+ */
+export function keepFirstAttempts(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, evidence: readonly DiagnosticEvidence[]): DiagnosticEvidence[] {
+  return evidence.map(e => e.status === "scored" && hasDiagnosticEvidence(state, e.taskId)
+    ? { skill: e.skill, taskId: e.taskId, status: "ungraded" as const,
+        response: `[repeat: answered before with its key shown; matched the key: ${e.correct === true ? "yes" : "no"}]${e.response ? " " + e.response : ""}` }
+    : e);
+}
+
 /** Same tolerant V1 reader as the legacy app (filters + caps are audited by R11 preflight). */
 export function readState(raw: string | null | undefined): { state: LearnerState; recovered: boolean } {
   if (!raw) return { state: blankState(), recovered: false };

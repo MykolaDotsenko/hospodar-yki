@@ -5028,6 +5028,14 @@
         {
           "file": "packages/domain/test/reading.test.ts",
           "contains": "a reading draft can be discarded only before the keys"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic-restore.spec.ts",
+          "contains": "Diagnostic: no discard once the reading keys are shown; «ще раз» repeats the questions as practice"
+        },
+        {
+          "file": "packages/domain/test/diagnostic.test.ts",
+          "contains": "a second run is a repeat from its first question to its summary, and its answers are stored as ungraded repeats"
         }
       ]
     },
@@ -6275,6 +6283,22 @@
         {
           "file": "packages/domain/test/reading.test.ts",
           "contains": "feedback names the learner's own choice beside the key, in Finnish as it was on screen"
+        },
+        {
+          "file": "packages/domain/test/reading.test.ts",
+          "contains": "the second run's keyed answers are kept as ungraded practice with the match noted; checked-answer counts stay first exposures"
+        },
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "a text read again is practice: the note says so before the questions"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "a recording listened to again is practice: no second «Правильно» first answer"
+        },
+        {
+          "file": "apps/web/e2e/masterclass.spec.ts",
+          "contains": "a masterclass done again is practice: its two questions are no new first answers"
         }
       ]
     },

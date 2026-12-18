@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, masterclassEvidence, masterclassReducer, masterclassView, startMasterclass, masterclassDraft, restoreMasterclassDraft, MASTERCLASS_MAX_CHARS,
+import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, masterclassEvidence, masterclassReducer, masterclassView, startMasterclass, masterclassDraft, restoreMasterclassDraft, MASTERCLASS_MAX_CHARS,
   type LearnerState, type Masterclass, type MasterclassEvent, type MasterclassJudgement, type MasterclassSession } from "@hospodar/domain";
 import { MASTERCLASS_SKILL_UK, masterclasses, recordingLessonFor } from "../content/masterclasses.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -53,6 +53,8 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
 }) {
   // COG-11: an unfinished lesson continues where it was left; a frozen answer is never re-opened by a reload.
   const [kept] = useState(() => restoreMasterclassDraft(masterclassDrafts.read()[m.id], m));
+  // LE-01: a lesson finished before had its keys shown — its two questions are now practice, not first answers.
+  const [repeat] = useState(() => m.questions.some(q => hasDiagnosticEvidence(snapshot.state, `${m.id}-${q.id}`)));
   const [s, setS] = useState<MasterclassSession>(() => kept?.session ?? startMasterclass(m));
   const [value, setValue] = useState(kept?.value ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -87,7 +89,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
     busy.current = true; setSaving(true); setError(null);
     try {
       let next = snapshot.state;
-      for (const ev of masterclassEvidence(finished, m)) next = addDiagnostic(next, ev);
+      for (const ev of keepFirstAttempts(next, masterclassEvidence(finished, m))) next = addDiagnostic(next, ev);
       const committed = await repository.commit(next, snapshot.revision);
       const verified = await repository.read();                          // success only after a fresh, exact readback
       if (verified.revision !== committed.revision || JSON.stringify(verified.state) !== JSON.stringify(next))
@@ -133,6 +135,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
           </fieldset>
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Відповісти</button></div>
+          {repeat && <p className="muted" data-testid="mc-repeat">Ти вже проходив(ла) цей урок: відповіді на питання цього разу — повторення, без балу.</p>}
           <p className="muted">Відповідь фіксується. Ключі з'являться після обох питань. Можна зробити перерву: незавершений урок збережеться на цьому пристрої й продовжиться з того самого місця.</p>
         </form>
       )}
@@ -142,7 +145,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
           <ol className="skill-lines" aria-label="Твої відповіді й ключі">
             {v.results.map((r, i) => (
               <li key={i}><span lang="fi">{r.question_fi}</span>
-                <p><strong>{r.correct ? "Правильно з першої спроби" : "Ще не так"}</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi}</span>
+                <p><strong>{r.correct ? (repeat ? "Збігається з ключем · повторення" : "Правильно з першої спроби") : "Ще не так"}</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi}</span>
                   {!r.correct && <> · ключ: <span lang="fi">{r.key_fi}</span></>}</p>
                 <p className="muted">Де це в тексті{v.segments?.some(x => x.questionNumber === i + 1) ? " (підсвічено вище)" : ""}: <span lang="fi">«{r.evidence_fi}»</span></p></li>
             ))}
@@ -216,7 +219,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
         </form>
       )}
 
-      {saved && <p className="feedback" role="status"><Icon name="ok" /> Урок збережено на цьому пристрої. Два питання до тексту зараховано як читання; власні тексти — без оцінки.</p>}
+      {saved && <p className="feedback" role="status"><Icon name="ok" /> Урок збережено на цьому пристрої. {repeat ? "Це повторення: відповіді на питання збережено без балу, перші лишаються такими, як були" : "Два питання до тексту зараховано як читання"}; власні тексти — без оцінки.</p>}
       <div className="actions">
         {saved && <button type="button" className="btn" onClick={onNext}>Наступний майстер-клас</button>}
         <button type="button" className="btn secondary" disabled={saving} onClick={onList}>До списку майстер-класів</button>

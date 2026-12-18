@@ -76,6 +76,45 @@ test("masterclass (CURATED-09): own answers first; key, better version and model
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
 });
 
+test("a masterclass done again is practice: its two questions are no new first answers and the reading count stays the first run (LE-01)", async ({ page }) => {
+  const runLesson = async () => {
+    await openLesson(page, /Määräajat ja poikkeukset/);
+    await page.getByLabel("Keskiviikkona").check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+    await page.getByLabel("Ei koskaan").check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+    const results = page.getByRole("list", { name: "Твої відповіді й ключі" });
+    await expect(results.locator("li")).toHaveCount(2);
+    const first = await results.locator("li").nth(0).innerText();
+    await page.getByRole("button", { name: "Далі" }).click();
+    await page.getByLabel(/Твоя краща версія/).fill("Ilmoittaudu maanantaihin mennessä, tapaaminen on keskiviikkona.");
+    await page.getByRole("button", { name: "Показати кращу версію" }).click();
+    await page.getByRole("button", { name: "Далі" }).click();
+    await page.getByLabel(/Твоя відповідь фінською/).fill("Ilmoittautuminen loppuu maanantaina. Tapaaminen on keskiviikkona.");
+    await page.getByRole("button", { name: "Відповісти й побачити зразок" }).click();
+    await page.getByRole("button", { name: "Частково" }).click();
+    await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+    await page.getByLabel(/Твій текст фінською/).fill("Ilmoittaudu perjantaihin mennessä. Tapahtuma on sunnuntaina.");
+    await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+    return first;
+  };
+  const readingLine = async () => {
+    await page.goto("./");
+    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    return page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
+  };
+  expect(await runLesson()).toContain("Правильно з першої спроби");
+  await expect(page.getByText(/Два питання до тексту зараховано як читання/)).toBeVisible();
+  await expect(await readingLine()).toContainText("1 з 2 перевірених відповідей правильні; 0 без оцінки");
+  await openLesson(page, /Määräajat ja poikkeukset/);
+  await expect(page.getByTestId("mc-repeat")).toContainText("відповіді на питання цього разу — повторення, без балу");
+  const again = await runLesson();
+  expect(again).toContain("Збігається з ключем · повторення");
+  expect(again).not.toContain("з першої спроби");
+  await expect(page.getByText(/Це повторення: відповіді на питання збережено без балу/)).toBeVisible();
+  await expect(await readingLine()).toContainText("1 з 2 перевірених відповідей правильні; 2 без оцінки");   // not «2 з 4»
+});
+
 test("masterclass (CURATED-09): a listening masterclass says its text is not the transcript and opens the recording's own listening lesson", async ({ page }) => {
   await openLesson(page, /Ensikuuntelun pääasia/);
   await expect(page.getByText("Навчальний текст (не транскрипт запису)")).toBeVisible();

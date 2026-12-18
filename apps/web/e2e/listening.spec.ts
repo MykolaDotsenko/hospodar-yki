@@ -56,6 +56,39 @@ test("IV-REQ-04: learner-started audio first; no text or key before answering; k
   await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
 });
 
+test("a recording listened to again is practice: no second «Правильно» first answer, a repeat note, and the scored count stays the first listen (LE-01)", async ({ page }) => {
+  const listenOnce = async () => {
+    await open(page);
+    await startedPlaying(page);
+    await page.getByRole("button", { name: "До питань" }).click();
+    await answerAll(page);
+    await page.getByRole("button", { name: "Зберегти результат" }).click();
+  };
+  const listeningLine = async () => {
+    await page.goto("./");
+    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    return page.locator(".skill-lines li", { hasText: "Аудіювання" });
+  };
+  await listenOnce();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
+  const first = (await (await listeningLine()).innerText()).match(/(\d+) з 4 перевірених відповідей правильні; 0 без оцінки/);
+  expect(first).not.toBeNull();
+
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await startedPlaying(page);
+  await page.getByRole("button", { name: "До питань" }).click();
+  await expect(page.getByTestId("ls-repeat")).toContainText("цього разу відповіді — повторення, без балу");
+  await answerAll(page);
+  await expect(page.locator("ol.skill-lines > li strong", { hasText: /^Правильно$/ })).toHaveCount(0);
+  await expect(page.locator("ol.skill-lines > li").first()).toContainText("Повторення: на це питання ти вже відповідав(ла) — без балу.");
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Це повторення: відповіді збережено без балу/)).toBeVisible();
+  await expect(await listeningLine()).toContainText(`${first![1]} з 4 перевірених відповідей правильні; 4 без оцінки`);
+});
+
 test("mediation after listening: explain what you heard to a friend without Finnish; recording stays to replay, no transcript, no model, ungraded", async ({ page }) => {
   await open(page);
   await expect(page.getByRole("button", { name: /Українською — другові/ })).toHaveCount(0);   // only after the own listening work is saved

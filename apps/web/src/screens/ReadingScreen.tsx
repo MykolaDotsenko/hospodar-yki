@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { addDiagnostic, glossMarks, readingEvidence, readingReducer, readingView, startReading, ReadingError,
+import { addDiagnostic, glossMarks, hasDiagnosticEvidence, keepFirstAttempts, readingEvidence, readingReducer, readingView, startReading, ReadingError,
   type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession } from "@hospodar/domain";
 import { readingItems } from "../content/reading.ts";
 import { readingPayload, validReadingDraft } from "../storage/readingDraft.ts";
@@ -99,6 +99,9 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
+  // LE-01: questions answered in an earlier reading of this text had their keys shown then — this run repeats them as
+  // practice. Fixed at open (the state before this run), so the labels do not flip once this run is saved.
+  const [answeredBefore] = useState(() => new Set(item.questions.filter(q => q.type !== "open" && hasDiagnosticEvidence(snapshot.state, q.id)).map(q => q.id)));
   const [s, setS] = useState<ReadingSession>(() => initialDraft?.session ?? startReading(item));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -222,7 +225,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       await queue.current;
       await checkpoint(latest.current, exact);
       let state = snap.current.state;
-      for (const ev of readingEvidence(next, item)) state = addDiagnostic(state, ev);
+      for (const ev of keepFirstAttempts(state, readingEvidence(next, item))) state = addDiagnostic(state, ev);
       const saved = await repository.finishReadingDraft(state, snap.current.revision, draftRevision.current, item.id, exact);
       snap.current = saved; onSaved(saved);
       draftRevision.current = 0; lastWritten.current = "";
@@ -302,6 +305,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           )}
         </div>
         <div className="split-task">
+          {s.phase === "questions" && answeredBefore.size > 0 && <p className="muted" data-testid="rd-repeat">Ти вже читав(ла) цей текст: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
           {s.phase === "questions" && v.question && (
             <form onSubmit={e => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, value: inputRef.current }); }} noValidate>
               {v.question.options_fi ? (
@@ -346,6 +350,9 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
                           </div>
                         </fieldset>
                       </>
+                    ) : answeredBefore.has(r.id) ? (
+                      <><Verdict correct={r.correct === true} right="Збігається з ключем" chosen_fi={r.chosen_fi} key_fi={r.key_fi} />
+                        <br /><span className="muted" data-testid={`repeat-${r.n}`}>Повторення: на це питання ти вже відповідав(ла) — без балу.</span></>
                     ) : v.supportedFrom !== null && r.n >= v.supportedFrom ? (
                       <><Verdict correct={r.correct === true} right="Збігається з ключем" chosen_fi={r.chosen_fi} key_fi={r.key_fi} />
                         <br /><span className="muted" data-testid={`supported-${r.n}`}>Після перекладу слова — з підтримкою, без балу.</span></>
@@ -394,7 +401,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       )}
       {s.phase === "done" && (
         <div className="feedback" role="status">
-          <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — з першої спроби{s.glossFrom !== undefined ? " (після перекладу слова — з підтримкою, без балу)" : ""}; відкриті відповіді й нове завдання — без оцінки.</p>
+          <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — {answeredBefore.size > 0 ? "повторення, без балу (перші лишаються такими, як були)" : <>з першої спроби{s.glossFrom !== undefined ? " (після перекладу слова — з підтримкою, без балу)" : ""}</>}; відкриті відповіді й нове завдання — без оцінки.</p>
           <MediationStep itemId={item.id} title_fi={item.title_fi} text_fi={item.text_fi} repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />
           <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку текстів</button></div>
         </div>

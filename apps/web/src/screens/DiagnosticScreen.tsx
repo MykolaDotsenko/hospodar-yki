@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { addDiagnostic, diagnosticEvidence, diagnosticReducer, diagnosticSummary, diagnosticView, startDiagnostic,
+import { addDiagnostic, diagnosticEvidence, diagnosticReadingRepeat, diagnosticReducer, diagnosticSummary, diagnosticView, keepFirstAttempts, startDiagnostic,
   DiagnosticError, PRODUCTION_MAX_CHARS, type DiagnosticEvent, type DiagnosticSession, type LearnerState } from "@hospodar/domain";
 import { baseline as B } from "../content/diagnostic.ts";
 import { diagnosticPayload, validDiagnosticDraft } from "../storage/diagnosticDraft.ts";
@@ -46,6 +46,8 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
   const queue = useRef<Promise<void>>(Promise.resolve());
   const heading = useRef<HTMLHeadingElement>(null);
   const v = diagnosticView(s, B);
+  // LE-01: «ще раз» repeats reading questions whose keys were shown before — practice, never new first answers.
+  const repeat = diagnosticReadingRepeat(snapshot.state, s, B);
   useEffect(() => {
     let alive = true;
     void repository.readDiagnosticDraft().then(row => {
@@ -144,7 +146,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
     try {
       await queue.current;
       let history = snap.current.state;
-      for (const ev of diagnosticEvidence(before, B, skill)) history = addDiagnostic(history, ev);
+      for (const ev of keepFirstAttempts(history, diagnosticEvidence(before, B, skill))) history = addDiagnostic(history, ev);
       if (skill === "reading" || skill === "writing") {
         await checkpoint(before, "", null);
         const result = await repository.commitDiagnosticDraftStep(history,
@@ -230,6 +232,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
       <TrustNote>Це не рівень CEFR чи YKI.</TrustNote>
       {loaded.draft && s.step !== "summary" && <p className="feedback" role="status">Відновлено незавершену діагностику з цього пристрою.</p>}
 
+      {(s.step === "reading" || s.step === "reading_feedback") && repeat && <p className="muted" data-testid="dg-repeat">Ці питання вже були в твоїй діагностиці: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
       {s.step === "reading" && v.question && (
         <>
           <h2 lang="fi">{v.text.title_fi}</h2>
@@ -256,7 +259,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
               <li key={r.id}><span lang="fi">{r.prompt_fi}</span><br />
                 {/* Name both: a bare form after «Ще не так» read as the learner's own answer. */}
                 {r.isCorrect
-                  ? <><strong>Правильно з першої спроби</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
+                  ? <><strong>{repeat ? "Збігається з ключем · повторення" : "Правильно з першої спроби"}</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
                   : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi ?? "—"}</span> · ключ: <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>}
                 {r.explanation_uk && <><br /><span className="muted"><UkWithFi text={r.explanation_uk} /></span></>}
               </li>
@@ -304,14 +307,17 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           <p className="muted">Аудіо тимчасове: якщо вийти, голосову відповідь доведеться повторити. Аудіофайли не зберігаються.</p>}
         <div className="actions">
           <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-          {/* Nothing typed, picked or saved yet → nothing to discard. */}
-          {(saveStatus !== "idle" || revision.current > 0) &&
+          {/* Nothing typed, picked or saved yet → nothing to discard. With the reading keys on screen a restart would let the
+              same questions be first-answered with the keys known (MOT-07, as in reading and listening): no discard there. */}
+          {(saveStatus !== "idle" || revision.current > 0) && s.step !== "reading_feedback" &&
             <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
         </div>
-        {(saveStatus !== "idle" || revision.current > 0) &&
-          <p className="muted">Відкидання чернетки не видаляє вже записані результати попередніх кроків. Для повного видалення відкрий «Мої дані».</p>}
+        {s.step === "reading_feedback"
+          ? <p className="muted" data-testid="no-discard">Ключі вже показано, тому відповіді з читання лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>
+          : (saveStatus !== "idle" || revision.current > 0) &&
+            <p className="muted">Відкидання чернетки не видаляє вже записані результати попередніх кроків. Для повного видалення відкрий «Мої дані».</p>}
       </>}
-      {s.step === "summary" && <Summary s={s} onHome={onHome} onListening={onListening} />}
+      {s.step === "summary" && <Summary s={s} repeat={repeat} onHome={onHome} onListening={onListening} />}
     </section>
   );
 }
@@ -380,12 +386,14 @@ function Speaking({ task, text, setText, error, onSubmit }: {
   );
 }
 
-function Summary({ s, onHome, onListening }: { s: DiagnosticSession; onHome: () => void; onListening: () => void }) {
+function Summary({ s, repeat, onHome, onListening }: { s: DiagnosticSession; repeat: boolean; onHome: () => void; onListening: () => void }) {
   const sum = diagnosticSummary(s, B);
   return (
     <div role="status">
       <ul className="skill-lines">
-        <li><strong>Читання:</strong> {sum.reading.correct} з {sum.reading.total} з першої спроби{sum.reading.tooFewForConclusion ? " — замало питань для висновку" : ""}.</li>
+        <li><strong>Читання:</strong> {repeat
+          ? <>{sum.reading.correct} з {sum.reading.total} збіглися з ключем — це повторення тих самих питань, без балу; перші відповіді лишаються такими, як були.</>
+          : <>{sum.reading.correct} з {sum.reading.total} з першої спроби{sum.reading.tooFewForConclusion ? " — замало питань для висновку" : ""}.</>}</li>
         <li><strong>Письмо:</strong> збережено без оцінки.{sum.writingMissing_fi.length ? <> Ти не позначив(ла): <span lang="fi">{sum.writingMissing_fi.join(", ")}</span>.</> : " Ти позначив(ла) всі пункти завдання."}</li>
         <li><strong>Говоріння:</strong> {sum.speakingMode === "voice" ? "голосом (запис не збережено)" : "текстовий план"}, без оцінки.{sum.speakingMissing_fi.length ? <> Не позначено: <span lang="fi">{sum.speakingMissing_fi.join(", ")}</span>.</> : ""}</li>
         <li><strong>Аудіювання:</strong> не перевірялося — для цієї діагностики ще немає запису.</li>

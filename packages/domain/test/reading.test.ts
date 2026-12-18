@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, evidenceSpans, glossRuns, learnReadingPool, READING_GLOSS_MAX, readingEvidence, readingReducer, readingView, startReading, validateReadingItem,
+import { addDiagnostic, blankState, evidenceSpans, glossRuns, keepFirstAttempts, skillSummary, learnReadingPool, READING_GLOSS_MAX, readingEvidence, readingReducer, readingView, startReading, validateReadingItem,
   ReadingError, type ReadingEvent, type ReadingItem, type ReadingSession } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
@@ -80,6 +80,38 @@ describe("interactive reading: evidence span only after answering (IV-REQ-05, IV
     let st = blankState();
     for (const e of ev) st = addDiagnostic(st, e);
     expect(st.diagnostics).toHaveLength(I.questions.length + 1);
+  });
+});
+
+describe("a text read again is practice, not a second first attempt (LE-01, IV-REQ-03)", () => {
+  const finished = () => {
+    const open = I.questions.find(q => q.type === "open")!;
+    return run([...answers(), { type: "JUDGE", questionId: open.id, judgement: "same" }, { type: "TO_TRANSFER", kind: "writing" },
+      { type: "SUBMIT_TRANSFER", text: "Tulen kielikahvilaan." }]);
+  };
+  it("the second run's keyed answers are kept as ungraded practice with the match noted; checked-answer counts stay first exposures", () => {
+    let st = blankState();
+    for (const e of keepFirstAttempts(st, readingEvidence(finished(), I))) st = addDiagnostic(st, e);
+    const once = skillSummary(st).reading;
+    const keyed = I.questions.filter(q => q.type !== "open");
+    expect(once.scored).toBe(keyed.length);
+    const again = keepFirstAttempts(st, readingEvidence(finished(), I));
+    expect(again.filter(e => e.status === "scored")).toEqual([]);
+    for (const q of keyed) expect(again.find(e => e.taskId === q.id)).toEqual({ skill: "reading", taskId: q.id, status: "ungraded",
+      response: expect.stringMatching(/^\[repeat: answered before with its key shown; matched the key: (yes|no)\]/) });
+    expect(again.find(e => e.taskId === keyed[0]!.id)!.response).toContain("matched the key: yes");     // single choice answered right
+    expect(again.find(e => e.taskId === keyed[1]!.id)!.response).toContain("matched the key: no");      // true/false answered wrong
+    for (const e of again) st = addDiagnostic(st, e);
+    expect(skillSummary(st).reading.scored).toBe(once.scored);                                          // not 2× the first exposures
+    expect(skillSummary(st).reading.correct).toBe(once.correct);
+  });
+  it("an item known only from the archive is still a repeat; a new item and every ungraded entry pass unchanged", () => {
+    const archivedOnly = { ...blankState(), archivedDiagnosticIds: [I.questions[0]!.id] };
+    const ev = readingEvidence(finished(), I);
+    const out = keepFirstAttempts(archivedOnly, ev);
+    expect(out[0]).toMatchObject({ status: "ungraded" });
+    expect(out.slice(1)).toEqual(ev.slice(1));
+    expect(keepFirstAttempts(blankState(), ev)).toEqual(ev);
   });
 });
 

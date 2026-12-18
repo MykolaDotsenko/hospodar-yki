@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, answerPlaces, answerPlaceSegments, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, startListening,
+import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, startListening,
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError } from "@hospodar/domain";
 import { alternatesFor, cuesFor, listeningLessons, mediaFor, type LessonCredit } from "../content/listening.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
@@ -128,6 +128,8 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
+  // LE-01: questions answered in an earlier listen had their keys shown then — this run repeats them as practice.
+  const [answeredBefore] = useState(() => new Set(lesson.questions.filter(q => hasDiagnosticEvidence(snapshot.state, q.id)).map(q => q.id)));
   const [s, setS] = useState<ListeningSession>(() => initialDraft?.session ?? startListening(lesson));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -251,7 +253,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       await queue.current;
       await checkpoint(latest.current, "");
       let state = snap.current.state;
-      for (const ev of listeningEvidence(done, lesson)) state = addDiagnostic(state, ev);
+      for (const ev of keepFirstAttempts(state, listeningEvidence(done, lesson))) state = addDiagnostic(state, ev);
       const saved = await repository.finishListeningDraft(state, snap.current.revision, draftRevision.current, lesson.id);
       snap.current = saved; onSaved(saved);
       draftRevision.current = 0; lastWritten.current = "";
@@ -360,6 +362,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
             onClick={() => void transition({ type: "BEGIN_QUESTIONS" })}>{working ? "Зберігаю…" : "До питань"}</button></div>
         </>
       )}
+      {s.phase === "questions" && answeredBefore.size > 0 && <p className="muted" data-testid="ls-repeat">Ти вже слухав(ла) цей запис: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
       {s.phase === "questions" && v.question && (
         <form onSubmit={e => {
           e.preventDefault();
@@ -384,8 +387,9 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
               <li key={r.id}><span lang="fi">{r.prompt_fi}</span><br />
                 {/* Name both after a miss: a bare key after «Ще не так» reads as the learner's own answer. */}
                 {r.isCorrect
-                  ? <><strong>Правильно</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
+                  ? <><strong>{answeredBefore.has(r.id) ? "Збігається з ключем" : "Правильно"}</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
                   : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi ?? "—"}</span> · ключ: <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>}
+                {answeredBefore.has(r.id) && <><br /><span className="muted" data-testid={`repeat-${r.id}`}>Повторення: на це питання ти вже відповідав(ла) — без балу.</span></>}
                 {r.why_uk && <><br /><span className="muted"><UkWithFi text={r.why_uk} /></span></>}
                 {s.phase === "review" && (() => {
                   const p = places.find(x => x.questionId === r.id);
@@ -419,7 +423,8 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       )}
       {s.phase === "done" && (
         <div className="feedback" role="status">
-          <p><Icon name="ok" /> Збережено на цьому пристрої. {v.independent ? "Самостійні відповіді записано окремо для аудіювання." : "Відповіді з підтримкою збережено без оцінки."}</p>
+          <p><Icon name="ok" /> Збережено на цьому пристрої. {answeredBefore.size > 0 ? "Це повторення: відповіді збережено без балу, перші лишаються такими, як були."
+            : v.independent ? "Самостійні відповіді записано окремо для аудіювання." : "Відповіді з підтримкою збережено без оцінки."}</p>
           <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку записів</button></div>
         </div>
       )}

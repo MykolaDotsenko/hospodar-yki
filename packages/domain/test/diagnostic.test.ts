@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, diagnosticEvidence, diagnosticReducer, diagnosticSummary, diagnosticView, skillSummary,
+import { addDiagnostic, blankState, diagnosticEvidence, diagnosticReadingRepeat, diagnosticReducer, keepFirstAttempts, diagnosticSummary, diagnosticView, skillSummary,
   startDiagnostic, validateBaseline, DiagnosticError, type DiagnosticBaseline, type DiagnosticEvent, type DiagnosticSession } from "../src/index.ts";
 
 const B: DiagnosticBaseline = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/diagnostics/baseline-v1.json", import.meta.url), "utf8"));
@@ -65,5 +65,36 @@ describe("starting diagnostic (UX-06, R04: productive skills ungraded)", () => {
     let st = blankState();
     for (const k of ["reading", "writing", "speaking"] as const) for (const ev of diagnosticEvidence(s, B, k)) st = addDiagnostic(st, ev);
     expect(skillSummary(st)).toMatchObject({ reading: { scored: 2, correct: 1 }, writing: { scored: 0, ungraded: 1 }, speaking: { scored: 0, ungraded: 1 } });
+  });
+});
+
+describe("diagnostic «ще раз» (LE-01): reading questions answered in an earlier run are practice, not new first answers", () => {
+  const save = (st: ReturnType<typeof blankState>, s: DiagnosticSession) => {
+    for (const e of keepFirstAttempts(st, diagnosticEvidence(s, B, "reading"))) st = addDiagnostic(st, e);
+    return st;
+  };
+  const readingDone = () => run(readAll(i => B.reading.questions[i]!.correct_index));
+  it("the first run is no repeat at any step; after its reading is saved its own answers do not make it one", () => {
+    const fb = readingDone();
+    expect(diagnosticReadingRepeat(blankState(), startDiagnostic(B), B)).toBe(false);
+    expect(diagnosticReadingRepeat(blankState(), fb, B)).toBe(false);
+    const saved = save(blankState(), fb);
+    expect(saved.diagnostics.filter(d => d.status === "scored")).toHaveLength(B.reading.questions.length);
+    expect(diagnosticReadingRepeat(saved, { step: "writing" }, B)).toBe(false);                     // this run's own first answers
+    expect(diagnosticReadingRepeat(saved, { step: "summary" }, B)).toBe(false);
+  });
+  it("a second run is a repeat from its first question to its summary, and its answers are stored as ungraded repeats", () => {
+    const once = save(blankState(), readingDone());
+    expect(diagnosticReadingRepeat(once, startDiagnostic(B), B)).toBe(true);
+    const twice = save(once, readingDone());
+    expect(twice.diagnostics.filter(d => d.status === "scored")).toHaveLength(B.reading.questions.length);
+    expect(twice.diagnostics.slice(-B.reading.questions.length).every(d => d.status === "ungraded" && d.response.startsWith("[repeat:"))).toBe(true);
+    expect(diagnosticReadingRepeat(twice, { step: "writing" }, B)).toBe(true);
+    expect(diagnosticReadingRepeat(twice, { step: "summary" }, B)).toBe(true);
+    expect(skillSummary(twice).reading).toMatchObject({ scored: B.reading.questions.length, correct: B.reading.questions.length });
+  });
+  it("an earlier run known only from the archive still makes the next run a repeat", () => {
+    const archived = { ...blankState(), archivedDiagnosticIds: [B.reading.questions[0]!.id] };
+    expect(diagnosticReadingRepeat(archived, startDiagnostic(B), B)).toBe(true);
   });
 });

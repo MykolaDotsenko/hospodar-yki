@@ -100,6 +100,51 @@ test("Diagnostic self-check: ticks given in one quick burst all stay ticked, are
   await expect(page.locator("main")).not.toContainText("Не позначено");
 });
 
+test("Diagnostic: no discard once the reading keys are shown; «ще раз» repeats the questions as practice and the reading count stays the first run (LE-01, MOT-07)", async ({ page }) => {
+  const runReading = async () => {
+    await page.getByLabel("Tapaamispäivä").check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+    await page.getByLabel("Ei kumpaakaan näistä").check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+    await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
+  };
+  const runRest = async () => {
+    await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
+    await page.getByLabel(/Твій текст фінською/).fill(WRITTEN);
+    await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
+    await page.getByRole("button", { name: /Зберегти без оцінки й далі/ }).click();
+    await page.getByLabel(/усний план/).fill(SPOKEN);
+    await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
+    await page.getByRole("button", { name: /Зберегти без оцінки й завершити/ }).click();
+  };
+  const readingLine = async () => {
+    await page.goto("./");
+    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    return page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
+  };
+  await start(page);
+  await expect(page.getByTestId("dg-repeat")).toHaveCount(0);
+  await runReading();
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);           // keys on screen: no restart
+  await expect(page.getByTestId("no-discard")).toContainText("Ключі вже показано");
+  await expect(page.getByText("Правильно з першої спроби")).toHaveCount(2);
+  await runRest();
+  await expect(page.getByRole("status").filter({ hasText: /Читання: 2 з 2 з першої спроби/ })).toBeVisible();
+  await expect(await readingLine()).toContainText("2 з 2 перевірених відповідей правильні");
+
+  await page.goto("./");
+  await page.getByRole("button", { name: "Стартова діагностика (ще раз)" }).click();
+  await expect(page.getByTestId("dg-repeat")).toContainText("цього разу відповіді — повторення, без балу");
+  await runReading();
+  await expect(page.getByText("Правильно з першої спроби")).toHaveCount(0);
+  await expect(page.getByText("Збігається з ключем · повторення")).toHaveCount(2);
+  await runRest();
+  const summary = page.getByRole("status").filter({ hasText: /Аудіювання: не перевірялося/ });
+  await expect(summary).toContainText("Читання: 2 з 2 збіглися з ключем — це повторення тих самих питань, без балу");
+  await expect(summary).not.toContainText("з першої спроби");
+  await expect(await readingLine()).toContainText("2 з 2 перевірених відповідей правильні; 2 без оцінки");   // not «4 з 4»
+});
+
 test("Diagnostic v9: a competing tab cannot rewrite a frozen answer or leak reading keys", async ({ page, context }) => {
   await start(page);
   await page.getByLabel("Tapaamispäivä").check();
