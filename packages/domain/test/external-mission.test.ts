@@ -55,6 +55,26 @@ describe("missions with an external source (CURATED-09): link only, own words fi
     expect(verifiedMission.afterUrl).toBeNull();                           // no teacher answer page to hold back
   });
 
+  it("external mission: a task that asks the learner to write is writing, not the source's skill — label and ungraded evidence alike", () => {
+    const ms = all as ExternalMission[];
+    const writing = ms.filter(m => m.responseSkill === "writing").map(m => m.id);
+    expect(writing).toEqual(["oph-messages-write-contact", "vierko2-interaction-fix", "vierko2-write-email", "health-need-verbs", "health-transitivity",
+      "civic-service-question", "civic-consumer-return"]);
+    for (const m of ms) {
+      const asksToWrite = /^(?:[^.]*\.\s*)?Kirjoita\b/.test(m.prompt_fi);                     // the first or second sentence says «Kirjoita…»
+      const aboutTheSource = /^Kuuntele\b/.test(m.prompt_fi);
+      if (asksToWrite && !aboutTheSource) expect(m.responseSkill, m.id).toBe("writing");
+      if (m.responseSkill !== "writing") expect(m.responseSkill, m.id).toBe(m.skill);
+    }
+    const email = ms.find(m => m.id === "oph-messages-write-contact")!;
+    expect(email.skill).toBe("listening");                                                        // the source stays a recording
+    let s = startExternal(email);
+    s = externalReducer(s, email, { type: "ANSWER", text: "Hei, laskussani on virhe." });
+    s = externalReducer(s, email, { type: "CONTINUE" });
+    s = externalReducer(s, email, { type: "SUBMIT_TRANSFER", text: "Voisitteko toistaa?" });
+    expect(externalEvidence(s, email).map(e => [e.skill, e.status])).toEqual([["writing", "ungraded"], ["speaking", "ungraded"]]);
+  });
+
   it("external mission: nothing is scored; a track that was not found ends the mission with nothing saved", () => {
     const m = toExternalMission(dialogues[0]!)!;
     let s = startExternal(m);

@@ -9,10 +9,13 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 
+/** What the learner does: «Аудіювання», or «Письмо · джерело: запис» when the task is to write with the source as model. */
+const skillLabel = (m: ExternalMission) => m.responseSkill === m.skill ? SKILL_UK[m.skill] : `${SKILL_UK[m.responseSkill]} · джерело: ${m.skill === "listening" ? "запис" : "текст"}`;
+
 type Snap = { state: LearnerState; revision: number };
 const STEPS = ["Джерело і твоя відповідь", "Перевір себе", "Нова ситуація"];
 const STEP_INDEX = { open: 0, not_found: 0, reflect: 1, transfer: 2, done: 3 } as const;
-const SKILL_UK = { listening: "Аудіювання", reading: "Читання" } as const;
+const SKILL_UK = { listening: "Аудіювання", reading: "Читання", writing: "Письмо" } as const;
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 /**
@@ -43,7 +46,7 @@ export function ExternalMissionScreen({ repository, snapshot, onSaved, onHome, i
               <li key={m.id}><button type="button" className="choice" onClick={() => setOpen(m)}>
                 <span lang="fi">{m.title_fi}</span>
                 {m.title_uk && <span className="choice-uk">{m.title_uk}</span>}
-                <small>{SKILL_UK[m.skill]}{m.level ? ` · ${m.level}` : ""}{onePublisher ? "" : ` · ${m.publisher}`} · {m.id in externalDrafts.read() ? "незавершена — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
+                <small>{skillLabel(m)}{m.level ? ` · ${m.level}` : ""}{onePublisher ? "" : ` · ${m.publisher}`} · {m.id in externalDrafts.read() ? "незавершена — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
               </button></li>
             ))}
           </ul>
@@ -99,11 +102,11 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
   }
 
   return (
-    <section className="panel" data-accent={m.skill} aria-labelledby="ext-run">
-      <Eyebrow accent={m.skill}>Місія із зовнішнім джерелом · {SKILL_UK[m.skill]}{m.level ? ` · ${m.level}` : ""}</Eyebrow>
+    <section className="panel" data-accent={m.responseSkill} aria-labelledby="ext-run">
+      <Eyebrow accent={m.responseSkill}>Місія із зовнішнім джерелом · {skillLabel(m)}{m.level ? ` · ${m.level}` : ""}</Eyebrow>
       <h1 id="ext-run" lang="fi">{m.title_fi}</h1>
       {m.title_uk && <p className="muted">{m.title_uk}</p>}
-      <ThresholdRoute steps={STEPS} current={STEP_INDEX[s.phase]} accent={m.skill} />
+      <ThresholdRoute steps={STEPS} current={STEP_INDEX[s.phase]} accent={m.responseSkill} />
       <TrustNote />
       {kept && !saved && <p className="feedback" role="status" data-testid="lesson-restored">Незавершену місію відновлено з цього пристрою — з того самого кроку; дана відповідь не змінюється.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}

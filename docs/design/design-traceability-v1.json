@@ -4964,6 +4964,10 @@
         {
           "file": "packages/domain/test/places.test.ts",
           "contains": "known first outcomes preserve earned keys and ungraded practice after eviction and replay"
+        },
+        {
+          "file": "packages/domain/test/external-mission.test.ts",
+          "contains": "external mission: a task that asks the learner to write is writing, not the source's skill — label and ungraded evidence alike"
         }
       ]
     },

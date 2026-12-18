@@ -102,4 +102,9 @@ test("external mission list: each row says the situation in Ukrainian; a group o
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("Opetushallitus");   // mixed group keeps it per row
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("головна думка побутового запису");
   expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(27);
+  const email = page.getByRole("button", { name: /^Asiakaspalvelun yhteydenottoviesti/ });               // «Kirjoita noin 70 sanan viesti…»
+  await expect(email).toContainText("Письмо · джерело: запис");
+  await expect(email).not.toContainText("Аудіювання");
+  await email.click();
+  await expect(page.getByText(/Місія із зовнішнім джерелом · Письмо · джерело: запис/)).toBeVisible();
 });

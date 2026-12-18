@@ -20,10 +20,16 @@ export interface ExternalSourceItem {
   id: string; title_fi: string; title_uk?: string; cefr_suggested?: string; material_kind: string; publisher: string;
   source_page: string; audio_index_url?: string; first_attempt_url_policy?: string; source_note_uk?: string;
   is_official_yki?: boolean; ui_status?: string;
-  mission?: { independent_prompt_fi?: string; reflection_uk?: string; transfer_prompt_fi?: string; delayed_recall_prompt_fi?: string };
+  mission?: { independent_prompt_fi?: string; reflection_uk?: string; transfer_prompt_fi?: string; delayed_recall_prompt_fi?: string;
+    /** What the learner's own answer is when it is not about the source itself: a message or sentences written with the source as model. */
+    response_skill?: "writing" };
 }
 export interface ExternalMission {
-  id: string; title_fi: string; title_uk: string | null; level: string | null; publisher: string; skill: Extract<Skill, "listening" | "reading">;
+  id: string; title_fi: string; title_uk: string | null; level: string | null; publisher: string;
+  /** How the source is taken in (a recording is listened to, a text read). */
+  skill: Extract<Skill, "listening" | "reading">;
+  /** What the learner's own first answer trains: the source skill, or writing when the task is to write with the source as model. */
+  responseSkill: Extract<Skill, "listening" | "reading" | "writing">;
   /** The only link before the attempt. */
   firstUrl: string; firstHost: string;
   /** The publisher page with the answers: shown only after the own attempt (null when the first link is that page). */
@@ -56,7 +62,7 @@ export function toExternalMission(x: ExternalSourceItem): ExternalMission | null
   }
   return {
     id: x.id, title_fi: x.title_fi, title_uk: str(x.title_uk) ? situationUk(x.title_uk) : null, level: str(x.cefr_suggested) ? x.cefr_suggested : null,
-    publisher: x.publisher, skill, firstUrl: first.url, firstHost: first.host, afterUrl, note_uk: str(x.source_note_uk) ? x.source_note_uk : null,
+    publisher: x.publisher, skill, responseSkill: m.response_skill === "writing" ? "writing" : skill, firstUrl: first.url, firstHost: first.host, afterUrl, note_uk: str(x.source_note_uk) ? x.source_note_uk : null,
     prompt_fi: m.independent_prompt_fi, reflection_uk: m.reflection_uk, transfer_fi: m.transfer_prompt_fi,
     later_fi: str(m.delayed_recall_prompt_fi) ? m.delayed_recall_prompt_fi : null,
   };
@@ -106,7 +112,7 @@ export function externalView(s: ExternalSession, m: ExternalMission) {
 export function externalEvidence(s: ExternalSession, m: ExternalMission) {
   if (s.phase !== "done") throw new ExternalMissionError("NOT_ALLOWED", "Not finished");
   return [
-    { skill: m.skill, taskId: m.id, status: "ungraded" as const, response: `[external source on ${m.firstHost}; own words, not checked by the app] ${s.answer}` },
+    { skill: m.responseSkill, taskId: m.id, status: "ungraded" as const, response: `[external source on ${m.firstHost}; own words, not checked by the app] ${s.answer}` },
     { skill: "speaking" as const, taskId: `${m.id}-transfer`, status: "ungraded" as const, response: `[new situation, no source] ${s.transfer}` },
   ];
 }
