@@ -6,6 +6,7 @@ import { learnMore } from "../content/learnMore.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { IN_RELEASE } from "../content/release.ts";
+import { durationUk } from "../ui/formatUk.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Tab = "voices" | "video" | "pictures" | "illustrations" | "links";
@@ -79,7 +80,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
               {videos.map(v => (
                 <li key={v.id} className="media-card">
                   <h3 lang="fi">{sourceTitle(v.credit.source, v.id)}</h3>
-                  <p className="muted">{Math.round(v.duration_seconds / 6) / 10} хв · фінські субтитри</p>
+                  <p className="muted">{durationUk(v.duration_seconds)} · фінські субтитри</p>
                   <video className="media-video" controls preload="none" src={v.url} aria-label={`Відео: ${sourceTitle(v.credit.source, v.id)}`}>
                     <track kind="captions" srcLang="fi" label="Suomi" src={v.captions} default />
                   </video>

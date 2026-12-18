@@ -13,6 +13,9 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { isPublishedItem } from "../content/release.ts";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
+import { countUk, durationUk } from "../ui/formatUk.ts";
+
+const QUESTIONS = ["питання", "питання", "питань"] as const;
 
 type Snap = { state: LearnerState; revision: number };
 /** Before the answers the recording is a task stimulus (help is recorded); after them it is free (media rules). */
@@ -96,7 +99,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
         {listeningLessons.map(l => (
           <li key={l.id}><button type="button" className="choice" onClick={() => setSelected(l)}>
             <span lang="fi">{l.title_fi}</span>
-            <small>{/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {Math.round(l.duration_seconds / 60 * 10) / 10} хв · {l.questions.length} питання{l.questions.every(q => done.has(q.id)) ? " · уже прослухано" : ""}</small>
+            <small>{/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{l.questions.every(q => done.has(q.id)) ? " · уже прослухано" : ""}</small>
           </button></li>
         ))}
       </ul>

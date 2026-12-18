@@ -183,3 +183,17 @@ test("evidence-guided-listening: only in the review after the answers, the trans
   expect(Math.round(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).currentTime))).toBe(sec);
   expect(await serious(page)).toEqual([]);
 });
+
+test("listening list: a clip length a learner can picture («24 с», «2 хв 24 с»), never a decimal minute; the noun agrees with the number", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  const list = page.getByRole("list").filter({ has: page.getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }) }).first();
+  const rows = await list.locator("small").allInnerTexts();
+  expect(rows.length).toBeGreaterThan(5);
+  for (const r of rows) {
+    expect(r).not.toMatch(/\d\.\d\s*хв/);                                                       // no «0.4 хв»
+    expect(r).toMatch(/(\d+ хв( \d+ с)?|\d+ с) · \d+ (питання|питань)/);
+    const n = Number(/(\d+) (питання|питань)/.exec(r)![1]);
+    expect(r).toContain(n >= 5 && n <= 20 ? `${n} питань` : `${n} питання`);
+  }
+});

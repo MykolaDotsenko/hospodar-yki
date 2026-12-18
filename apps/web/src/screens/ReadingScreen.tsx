@@ -9,6 +9,7 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { countUk } from "../ui/formatUk.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
@@ -83,7 +84,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
         {readingItems.map(i => (
           <li key={i.id}><button type="button" className="choice" onClick={() => setSelected(i)}>
             <span lang="fi">{i.title_fi}</span>
-            <small>{i.questions.length} питання{done.has(`${i.id}-transfer`) ? " · уже прочитано" : ""}</small>
+            <small>{countUk(i.questions.length, ["питання", "питання", "питань"])}{done.has(`${i.id}-transfer`) ? " · уже прочитано" : ""}</small>
           </button></li>
         ))}
       </ul>

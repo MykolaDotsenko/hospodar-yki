@@ -79,7 +79,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome }: 
       <ul className="choices" aria-label="Фото-місії">
         {pictureMissions.map(x => (
           <li key={x.lesson.lesson_id}><button type="button" className="choice" onClick={() => setSelected(x)}>
-            <span>{x.picture.alt_uk}</span>
+            <span>{x.picture.alt_uk.replace(/\.\s*$/, "")}</span>
             <small>{x.lesson.level} · {done.has(`${x.lesson.lesson_id}-transfer`) ? "уже пройдено" : "фото → нова ситуація"}</small>
           </button></li>
         ))}

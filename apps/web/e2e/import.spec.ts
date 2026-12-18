@@ -31,7 +31,7 @@ test("imports legacy progress from this device: preview → backup download → 
   expect(await (await download.createReadStream()).toArray().then(c => Buffer.concat(c).toString("utf8"))).toBe(V1); // exact original bytes
   await page.getByLabel("Я зберіг(-ла) копію оригіналу").check();
   await importBtn.click();
-  await expect(page.getByText(/Перенесено й перевірено: 2 місій, 2 карток повторення, 1 діагностик/)).toBeVisible();
+  await expect(page.getByText(/Перенесено й перевірено: 2 місії, 2 картки повторення, 1 діагностика\./)).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:mvp:v1"))).toBe(V1);
   await page.getByRole("button", { name: "На головну" }).click();
   await expect(page.getByText("Виконано місій:")).toContainText("2");
@@ -59,7 +59,7 @@ test("a valid legacy export file imports the same way", async ({ page }) => {
   await expect(page.getByText(/Джерело: hospodar-yki-progress.json/)).toBeVisible();
   await page.getByLabel("Я зберіг(-ла) копію оригіналу").check();
   await page.getByRole("button", { name: "Перенести прогрес" }).click();
-  await expect(page.getByText(/Перенесено й перевірено: 2 місій/)).toBeVisible();
+  await expect(page.getByText(/Перенесено й перевірено: 2 місії/)).toBeVisible();
 });
 
 test("quota abort after queued learner write leaves no partial import or receipt; retry succeeds", async ({ page }) => {
@@ -89,7 +89,7 @@ test("quota abort after queued learner write leaves no partial import or receipt
   // A rolled-back transaction must leave the original target truly empty.
   // A second user-initiated attempt can then write ONE complete receipt.
   await page.getByRole("button", { name: "Перенести прогрес" }).click();
-  await expect(page.getByText(/Перенесено й перевірено: 2 місій, 2 карток повторення, 1 діагностик/)).toBeVisible();
+  await expect(page.getByText(/Перенесено й перевірено: 2 місії, 2 картки повторення, 1 діагностика\./)).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
   await expect(page.getByText("Виконано місій:")).toContainText("2");
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();

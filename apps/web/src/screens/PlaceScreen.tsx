@@ -9,6 +9,7 @@ import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { WarmUpBox } from "./WarmUp.tsx";
+import { countUk } from "../ui/formatUk.ts";
 
 /**
  * One place of «Моє господарство»: what being "господар" here means in real life, the real missions
@@ -89,7 +90,7 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
             <div className="scenario-role" data-testid="scenario-role">
               <p><strong>Твоя роль:</strong> {script.role_uk}</p>
               <p><strong>Мета:</strong> {script.goal_uk}</p>
-              <p className="muted">Орієнтовно {script.minutes} хвилин, без таймера. Перед кожним кроком умова трохи змінюється — як у житті. Після кроку перевір себе за критеріями: це твоя самооцінка, не оцінка.</p>
+              <p className="muted">Орієнтовно {countUk(script.minutes, ["хвилина", "хвилини", "хвилин"])}, без таймера. Перед кожним кроком умова трохи змінюється — як у житті. Після кроку перевір себе за критеріями: це твоя самооцінка, не оцінка.</p>
             </div>
           )}
           <ol className="scenario-steps">

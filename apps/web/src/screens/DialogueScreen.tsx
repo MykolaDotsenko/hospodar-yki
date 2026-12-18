@@ -12,6 +12,7 @@ import { StepUp } from "./StepUp.tsx";
 import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { isPublishedItem } from "../content/release.ts";
+import { countUk } from "../ui/formatUk.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
@@ -80,7 +81,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
       <ul className="choices" aria-label="Діалоги">
         {dialogues.map(d => (
           <li key={d.id}><button type="button" className="choice" onClick={() => setSelected(d)}>
-            <span lang="fi">{d.title_fi}</span><small>{done.has(`${d.id}-roleplay`) ? "уже пройдено" : `${d.turns.length} реплік · ${d.questions.length} питання`}</small>
+            <span lang="fi">{d.title_fi}</span><small>{done.has(`${d.id}-roleplay`) ? "уже пройдено" : `${countUk(d.turns.length, ["репліка", "репліки", "реплік"])} · ${countUk(d.questions.length, ["питання", "питання", "питань"])}`}</small>
           </button></li>
         ))}
       </ul>
