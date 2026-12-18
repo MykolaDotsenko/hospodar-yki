@@ -16,8 +16,10 @@ type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | nu
 const JUDGE_UK: Record<ReadingJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId }: {
+export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+  /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
+  back?: { label: string; go: () => void };
 }) {
   // A place in «Моє господарство» may open one text directly; an unfinished draft still wins below.
   const [selected, setSelected] = useState<ReadingItem | null>(() => readingItems.find(i => i.id === initialId) ?? null);
@@ -72,7 +74,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Reading key={item.id} item={item} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={clear} onHome={onHome} />;
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
   const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
   return (
     <section className="panel" data-accent="reading" aria-labelledby="rd-title">
@@ -93,9 +95,9 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   );
 }
 
-function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome }: {
+function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
   item: ReadingItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ReadingDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -403,7 +405,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — {answeredBefore.size > 0 ? "повторення, без балу (перші лишаються такими, як були)" : <>з першої спроби{s.glossFrom !== undefined ? " (після перекладу слова — з підтримкою, без балу)" : ""}</>}; відкриті відповіді й нове завдання — без оцінки.</p>
           <MediationStep itemId={item.id} title_fi={item.title_fi} text_fi={item.text_fi} repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку текстів</button></div>
+          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку текстів"}</button></div>
         </div>
       )}
     </section>

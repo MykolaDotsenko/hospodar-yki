@@ -24,10 +24,12 @@ const mediaContext = (s: ListeningSession): MediaContext => s.phase === "listen"
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ListeningDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId }: {
+export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
   /** Opened from a place: start this lesson (an unfinished draft still wins and is resumed first). */
   initialId?: string | null;
+  /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
+  back?: { label: string; go: () => void };
 }) {
   const [selected, setSelected] = useState<ListeningLesson | null>(() => listeningLessons.find(l => l.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -83,7 +85,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   const lesson = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (lesson) return <ListeningMission key={lesson.id} lesson={lesson} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={clear} onHome={onHome} />;
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
   if (dicto) {
     const cues = cuesFor(dicto.lesson);
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
@@ -122,9 +124,9 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   );
 }
 
-function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved, onExit, onHome }: {
+function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
   lesson: ListeningLesson; repository: LearnerRepository; snapshot: Snap; initialDraft: ListeningDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -425,7 +427,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої. {answeredBefore.size > 0 ? "Це повторення: відповіді збережено без балу, перші лишаються такими, як були."
             : v.independent ? "Самостійні відповіді записано окремо для аудіювання." : "Відповіді з підтримкою збережено без оцінки."}</p>
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку записів</button></div>
+          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку записів"}</button></div>
         </div>
       )}
       {s.phase === "done" && (

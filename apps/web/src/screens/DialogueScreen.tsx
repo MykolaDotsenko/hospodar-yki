@@ -19,7 +19,9 @@ const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за зм
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: DialogueDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null }) {
+export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+  /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
+  back?: { label: string; go: () => void } }) {
   const [selected, setSelected] = useState<DialogueItem | null>(() => dialogues.find(d => d.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -70,7 +72,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Dialogue key={item.id} item={item} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={clear} onHome={onHome} />;
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
   const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="dl-title">
@@ -90,9 +92,9 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   );
 }
 
-function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome }: {
+function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
   item: DialogueItem; repository: LearnerRepository; snapshot: Snap; initialDraft: DialogueDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -366,7 +368,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої без оцінки: відповіді на питання з твоєю самооцінкою{item.negotiation ? ", повторення іншими словами, твій план розмови і відповідь на змінену умову" : " і твій план розмови"}.</p>
           {!item.negotiation && planBack}
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку діалогів</button></div>
+          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку діалогів"}</button></div>
         </div>
       )}
       {s.phase === "done" && (                                         // graduated-task-sequencing: the role-play grows by one move each step

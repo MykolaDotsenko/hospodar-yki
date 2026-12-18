@@ -15,8 +15,10 @@ type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | nul
 const FOCUS_UK: Record<string, string> = { clarity: "зрозумілість", grammar: "граматика", register: "стиль", vocabulary: "лексика", content: "зміст", coherence: "зв'язність" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId }: {
+export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+  /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
+  back?: { label: string; go: () => void };
 }) {
   const [selected, setSelected] = useState<ClinicItem | null>(() => clinicItems.find(i => i.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -67,7 +69,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
-    initialDraft={resume ? loaded.draft : null} onExit={clear} onHome={onHome} />;
+    initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
   const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
   return (
     <section className="panel" data-accent="writing" aria-labelledby="wc-title">
@@ -88,9 +90,9 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   );
 }
 
-function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome }: {
+function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
   item: ClinicItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ClinicDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -402,7 +404,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
               : p.kind === "added" ? <ins key={i}>{p.text}</ins> : <del key={i}>{p.text}</del>)}
           </p>
           <p className="muted">{v.diff.some(p => p.kind !== "same") ? "Підкреслене — додано, закреслене — прибрано." : "Ти не змінив(ла) текст."} Переписаний текст — керована спроба (після зразка); новий текст — самостійний. Усе збережено без оцінки.</p>
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку завдань</button></div>
+          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку завдань"}</button></div>
         </div>
       )}
       {s.phase === "done" && (                                         // graduated-task-sequencing: the same message, richer each step

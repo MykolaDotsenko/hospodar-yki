@@ -114,3 +114,34 @@ test("a completed scenario step can be revisited with its original purpose", asy
   await expect(scenario(page).locator("li").nth(1)).toContainText("наступний крок");
   expect(await serious(page)).toEqual([]);
 });
+
+test("a step leads back to its whole task (task-based): save-and-exit returns to the place and the step resumes; when done the screen offers «Назад до справи», not the skill's list", async ({ page }) => {
+  await openServices(page);
+  await scenario(page).getByRole("button", { name: "Почати справу" }).click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await page.getByRole("button", { name: "Зберегти та вийти" }).click();
+  await expect(page.getByRole("heading", { name: "Магазини та послуги", level: 1 })).toBeVisible();   // the place, not Home
+  await scenario(page).getByRole("button", { name: "Почати справу" }).click();
+  await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();                         // the saved step goes on
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("play")));
+  await page.getByRole("button", { name: "До питань" }).click();
+  for (let i = 0; i < 4; i++) {
+    await expect(page.getByText(`Питання ${i + 1} з 4`)).toBeVisible();
+    const choice = page.locator('input[name="lq"]').first();
+    await expect(choice).toBeEnabled();
+    await choice.check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  const done = page.locator(".feedback", { hasText: "Самостійні відповіді записано окремо" });
+  await expect(done).toBeVisible();
+  await expect(page.getByRole("button", { name: "До списку записів" })).toHaveCount(0);
+  await done.getByRole("button", { name: "Назад до справи" }).click();
+  await expect(page.getByRole("heading", { name: "Магазини та послуги", level: 1 })).toBeVisible();
+  await expect(page.getByTestId("scenario-check-listening").getByRole("checkbox")).toHaveCount(3);    // the step's self-check waits here
+  await expect(scenario(page).locator("li").nth(1)).toContainText("наступний крок");
+  // Outside a whole task the same lesson still ends with its own list.
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await expect(page.getByTestId("scenario-banner")).toHaveCount(0);
+});
