@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "peer-review-prompts-v1",
+  "created_at": "2026-12-18",
+  "name": "Questions for a partner or teacher who reads the learner's own frozen text (peer review with metacognitive prompts)",
+  "origin": "project_original_draft",
+  "review_status": "editorial_draft_pending_S2_review",
+  "is_official_exam_content": false,
+  "licensing": "Project-authored original prompts; not copied from any external YKI or textbook material.",
+  "method_id": "peer-writing-with-prompts",
+  "sources": ["peerwrite25", "surface-deep24"],
+  "rationale_uk": "Партнер (інший учень) або викладач читає власний зафіксований текст учня і відповідає на питання про зміст, ясність, тон і форму: позначає місця, але не виправляє й не ставить оцінки; виправляє автор сам. Метакогнітивні питання підсилювали ефект peer tutoring L2-письма (peerwrite25); поєднання питань про зміст і про форму відповідає surface-deep24. Відгук партнера може бути неточним — учень звіряє його зі зразком. Фінські формулювання — редакторська чернетка: їх має підтвердити S2-викладач.",
+  "sheet_uk": {
+    "title_uk": "Прохання: прочитай мій текст і дай відповідь на питання",
+    "intro_uk": "Я вчу фінську. Це навчання, не іспит і не оцінка.",
+    "task_label_uk": "Завдання",
+    "required_label_uk": "Що має бути в тексті",
+    "text_label_uk": "Мій текст",
+    "questions_intro_uk": "Відповідай словами, не балами. Познач місця, але не виправляй — виправлю сам(а)."
+  },
+  "sheet_fi": {
+    "title_fi": "Pyyntö: lue tekstini ja vastaa kysymyksiin",
+    "intro_fi": "Opiskelen suomea. Tämä on harjoitus, ei koe eikä arvosana.",
+    "task_label_fi": "Tehtävä",
+    "required_label_fi": "Tekstissä pitää olla",
+    "text_label_fi": "Tekstini",
+    "questions_intro_fi": "Vastaa sanoin, älä anna pisteitä. Merkitse kohdat, mutta älä korjaa niitä – korjaan itse."
+  },
+  "questions": [
+    {
+      "id": "peer-q-task",
+      "layer": "content",
+      "question_uk": "Чи є в тексті все, що просить завдання? Чого бракує?",
+      "question_fi": "Onko tekstissä kaikki, mitä tehtävässä pyydetään? Mitä puuttuu?"
+    },
+    {
+      "id": "peer-q-request",
+      "layer": "content",
+      "question_uk": "Що автор просить, пропонує або повідомляє? Де в тексті це видно?",
+      "question_fi": "Mitä kirjoittaja pyytää, ehdottaa tai kertoo? Missä kohdassa se näkyy?"
+    },
+    {
+      "id": "peer-q-unclear",
+      "layer": "content",
+      "question_uk": "Яке речення тобі довелося перечитати, щоб зрозуміти? Познач його.",
+      "question_fi": "Minkä lauseen jouduit lukemaan uudelleen, jotta ymmärsit sen? Merkitse se."
+    },
+    {
+      "id": "peer-q-tone",
+      "layer": "content",
+      "question_uk": "Чи пасує тон адресатові — другові, сусідові чи установі?",
+      "question_fi": "Sopiiko sävy vastaanottajalle – ystävälle, naapurille tai virastolle?"
+    },
+    {
+      "id": "peer-q-form",
+      "layer": "form",
+      "question_uk": "Які одне-два слова чи форми ти б перевірив(ла)? Лише познач.",
+      "question_fi": "Mitkä yksi tai kaksi sanaa tai muotoa tarkistaisit? Merkitse ne vain."
+    },
+    {
+      "id": "peer-q-strength",
+      "layer": "strength",
+      "question_uk": "Що в тексті вдалося найкраще?",
+      "question_fi": "Mikä tekstissä onnistui parhaiten?"
+    }
+  ]
+}

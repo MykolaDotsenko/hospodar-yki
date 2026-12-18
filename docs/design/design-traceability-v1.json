@@ -13854,8 +13854,26 @@
     },
     {
       "id": "peer-writing-with-prompts",
-      "status": "NOT_YET",
-      "plan": "Needs a partner or teacher; the product is local-first and single-user today.",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "peer-writing-with-prompts: once the own text is frozen, the learner may send it with the partner's questions themselves — task, own text, questions, never the model; the partner's answer sits beside the rewrite for the session only"
+        },
+        {
+          "file": "packages/domain/test/peer-review.test.ts",
+          "contains": "the sheet carries the task, its points, the own frozen text and every question in both languages — never the model"
+        },
+        {
+          "file": "packages/domain/test/peer-review.test.ts",
+          "contains": "the question file is valid, an S2-pending draft, and asks about content before form, never for a grade"
+        },
+        {
+          "file": "apps/web/src/content/release.test.ts",
+          "contains": "no sheet for a writing partner until its questions are published"
+        }
+      ],
+      "gap": "Mechanism built in the LEARN writing clinic (apps/web/src/screens/PeerReview.tsx, packages/domain/src/peerReview.ts): once the own text is frozen, the learner may send a plain-text sheet — the task, its points, the own text and six questions in Ukrainian and Finnish (content → form → strength; mark places, do not correct, no score) — to a partner or teacher of their choice through the device's share sheet or clipboard; the app sends nothing, and the sheet carries no model, key or name. While waiting, the workshop keeps the frozen text and the model stays closed. At the rewrite the partner's answer can be pasted beside the own text for that session only (never stored), with a reminder that peer advice can be wrong; the author revises, and the new situation stays independent. Not built / not possible in code: the partner is a real person the app cannot provide; the questions (learning/exercises/b1/high-yield/peer-review-prompts-v1.json) are an S2-pending editorial draft, so a release build offers no sheet until they are published; no moderation of the partner's accuracy beyond comparing with the model; the method's measure — a new text 7–14 days later rated independently — needs human raters. No learning effect is claimed.",
       "blocked_by": "OTHER_LEARNERS_OR_TEACHER"
     },
     {

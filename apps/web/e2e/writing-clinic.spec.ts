@@ -186,3 +186,83 @@ test("a fresh workshop: the Finnish task comes before the save notice; nothing t
   await expect(discard).toBeVisible();
   await expect(page.getByTestId("clinic-save-state")).toContainText("Чернетку збережено на цьому пристрої");
 });
+
+test("peer-writing-with-prompts: once the own text is frozen, the learner may send it with the partner's questions themselves — task, own text, questions, never the model; the partner's answer sits beside the rewrite for the session only", async ({ page }) => {
+  await page.addInitScript(() => {                           // the OS share sheet and clipboard, observed instead of used
+    const w = window as unknown as { __sent: string[] };
+    w.__sent = [];
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (t: string) => { w.__sent.push(`copy:${t}`); } } });
+    Object.defineProperty(navigator, "share", { configurable: true, value: async (d: { text: string }) => { w.__sent.push(`share:${d.text}`); } });
+  });
+  const sent = () => page.evaluate(() => (window as unknown as { __sent: string[] }).__sent);
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  await expect(page.getByTestId("peer-share")).toHaveCount(0);                                   // the first attempt is the learner's own
+  await page.getByLabel(/Твій текст фінською/).fill(DRAFT);
+  await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
+  await expect(page.getByRole("heading", { name: "Перевір себе" })).toBeVisible();
+
+  const share = page.getByTestId("peer-share");
+  await share.locator("summary").click();
+  await expect(share.locator(".peer-questions li")).toHaveCount(6);
+  await expect(share).toContainText("редакторська чернетка");                                    // beta: S2-pending questions are labelled
+  const sheet = await page.getByTestId("peer-sheet").inputValue();
+  expect(sheet).toContain(DRAFT);
+  expect(sheet).toContain("Kirjoita isännöitsijälle");
+  expect(sheet).toContain("paikka · ajankohta");
+  expect(sheet).toContain("Mitä puuttuu?");
+  expect(sheet).toContain("не виправляй — виправлю сам(а)");
+  expect(sheet).not.toContain(MODEL_START);
+  expect(sheet).not.toMatch(/Olena|@|hospodar-yki:/);                                            // no name, address or device data
+  await share.getByRole("button", { name: "Скопіювати лист" }).click();
+  await expect(share.getByRole("status")).toContainText("Скопійовано");
+  await share.getByRole("button", { name: "Поділитися" }).click();
+  await expect(share.getByRole("status")).toContainText("Передано");
+  expect(await sent()).toEqual([`copy:${sheet}`, `share:${sheet}`]);                             // exactly the sheet shown, only on the learner's press
+  expect(await serious(page)).toEqual([]);
+
+  // waiting for the partner: the workshop keeps the frozen text, and the model stays closed
+  await page.getByRole("button", { name: "Зберегти та вийти" }).click();
+  await page.reload();
+  await page.getByTestId("nav-writing").click();
+  await expect(page.getByRole("heading", { name: "Перевір себе" })).toBeVisible();
+  await expect(page.getByText(MODEL_START)).toHaveCount(0);
+  await page.getByLabel("paikka").check();
+  await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
+  await page.getByRole("button", { name: "Показати, що варто змінити" }).click();
+  await page.getByRole("button", { name: "Далі: зразок" }).click();
+  await page.getByRole("button", { name: "Переписати свій текст" }).click();
+
+  const feedback = page.getByTestId("peer-feedback");
+  await feedback.locator("summary").first().click();
+  const note = "Rivi 2: mikä seinä? Kerro myös, milloin olet kotona.";
+  await feedback.getByLabel(/Встав відповідь партнера/).fill(note);
+  await expect(feedback).toContainText("Партнер теж може помилятися");
+  await expect(page.getByLabel(/Твій переписаний текст/)).toHaveValue(DRAFT);                   // the author revises — nothing is applied for them
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Зберегти та вийти" }).click();
+  await page.reload();
+  await page.getByTestId("nav-writing").click();
+  await expect(page.getByRole("heading", { name: "Перепиши свій текст" })).toBeVisible();
+  await page.getByTestId("peer-feedback").locator("summary").first().click();
+  await expect(page.getByTestId("peer-feedback").getByLabel(/Встав відповідь партнера/)).toHaveValue("");   // never stored
+  const stored = await page.evaluate(async () => {                                            // every store of every database, and localStorage
+    const out: string[] = [JSON.stringify(Object.entries(localStorage))];
+    for (const { name } of await indexedDB.databases()) {
+      if (!name) continue;
+      const db = await new Promise<IDBDatabase>((ok, fail) => { const r = indexedDB.open(name); r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error); });
+      for (const store of Array.from(db.objectStoreNames)) out.push(JSON.stringify(await new Promise((ok, fail) => {
+        const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error);
+      })));
+      db.close();
+    }
+    return out.join("\n");
+  });
+  expect(stored).toContain("Kylpyhuoneen seinässä");                                             // the own draft is kept…
+  expect(stored).not.toContain("Rivi 2");                                                        // …the partner's answer never is
+  await page.getByLabel(/Твій переписаний текст/).fill(DRAFT + " Olen kotona arkisin kello 17 jälkeen.");
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await expect(page.getByTestId("peer-feedback")).toHaveCount(0);                                // the new situation is independent
+  await expect(page.getByTestId("peer-share")).toHaveCount(0);
+});

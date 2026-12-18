@@ -36,6 +36,7 @@ import transfer from "../../../../learning/exercises/b1/grammar/delayed-transfer
 import inference from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
 import librivox from "../../../../learning/exercises/b1/audio-training/librivox-human.json";
 import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.json";
+import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
 export type WalkScreen = "mission" | "r08" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
@@ -142,6 +143,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "clinic", title_uk: "Майстерня письма", skills: ["writing"], audio: false, source: ORIGINAL,
     where_uk: "Майстерня письма", walk: { screen: "writing", perItem: true },
     ...rows(clinic, "items", `${B1}/high-yield/writing-repair-clinic.json`) },
+  { id: "peer-review", title_uk: "Питання для партнера, який читає текст учня", skills: ["writing"], audio: false, source: ORIGINAL,
+    where_uk: "Майстерня письма: після того як власний текст зафіксовано, учень сам надсилає його партнерові чи викладачеві з цими питаннями", walk: { screen: "writing", perItem: false },
+    ...root(peerPrompts, `${B1}/high-yield/peer-review-prompts-v1.json`) },
   { id: "listening", title_uk: "Аудіювання: довгі записи (синтетичний голос)", skills: ["listening"], audio: true, source: ORIGINAL,
     where_uk: "Аудіювання", walk: { screen: "listening", perItem: true },
     ...rows(listening, "lessons", `${B1}/audio-long/lessons.json`) },

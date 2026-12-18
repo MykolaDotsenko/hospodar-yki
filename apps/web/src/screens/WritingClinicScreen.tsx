@@ -8,6 +8,7 @@ import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { StepUp } from "./StepUp.tsx";
+import { PeerFeedback, PeerShare } from "./PeerReview.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
@@ -320,6 +321,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
           </fieldset>
           <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void persistFirst()}>
             {working ? "Зберігаю…" : "Зберегти чернетку й далі"}</button></div>
+          <PeerShare taskFi={v.prompt_fi} requiredFi={v.required} ownTextFi={v.ownDraft ?? ""} />
         </>
       )}
 
@@ -374,6 +376,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
             <ul>{writingCriteria.map(c => <li key={c.key}>{c.label_uk}{c.description_uk ? ` — ${c.description_uk}` : ""}</li>)}</ul>
             {contentFirstHint && <p className="muted">{contentFirstHint.replace(/^Оціни/, "Перевір")}</p>}
           </details>
+          <PeerFeedback taskFi={v.prompt_fi} requiredFi={v.required} ownTextFi={v.ownDraft ?? ""} />
           {textarea("cl-rewrite", "Твій переписаний текст (не копіюй зразок — покращ свій)")}
           <div className="actions"><button type="submit" className="btn" disabled={working}>Далі: нова ситуація</button></div>
         </form>
