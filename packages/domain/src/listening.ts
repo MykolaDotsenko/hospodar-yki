@@ -10,6 +10,7 @@
  * - First answers are frozen when submitted; keys appear only in `feedback`.
  * - Synthetic single-voice audio is practice, not authentic multi-talker listening (E05).
  */
+import { shownChoices } from "./media.ts";
 export interface ListeningQuestion {
   id: string; prompt_fi: string; options_fi: string[]; correct_index: number; why_uk?: string;
   /** Where the answer is said, verbatim from the transcript (evidence-guided-listening); used only after the answers. */
@@ -99,7 +100,7 @@ export function listeningView(s: ListeningSession, lesson: ListeningLesson) {
   return {
     phase: s.phase,
     showPlayer: s.phase !== "predict",
-    question: q ? { id: q.id, prompt_fi: q.prompt_fi, options_fi: q.options_fi, kind: s.index === 0 ? "gist" as const : "detail" as const, n: s.index + 1, of: lesson.questions.length } : null,
+    question: q ? { id: q.id, prompt_fi: q.prompt_fi, options_fi: q.options_fi, choices: shownChoices(q.id, q.options_fi), kind: s.index === 0 ? "gist" as const : "detail" as const, n: s.index + 1, of: lesson.questions.length } : null,
     showTranscript: s.phase === "review" || (s.support.includes("transcript") && !answered),
     allowSubtitles: s.phase === "review",
     results: answered ? lesson.questions.map(x => ({ id: x.id, prompt_fi: x.prompt_fi, chosen: s.answers[x.id] ?? null,

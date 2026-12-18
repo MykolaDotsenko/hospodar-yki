@@ -253,11 +253,11 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
 
       {s.phase === "attempt" && (
         <form onSubmit={e => { e.preventDefault(); step({ type: "ANSWER", value }); }} noValidate>
-          {v.options_fi ? (
+          {v.choices ? (
             <fieldset className="choices-set">
               <legend>{card.kind === "time" ? "Обери варіант" : "Обери речення з тим самим значенням"}</legend>
-              {v.options_fi.map((o, i) => (
-                <label key={i} className="radio"><input type="radio" name="pr-choice" checked={value === String(i)} onChange={() => setValue(String(i))} /> <span lang="fi">{o}</span></label>
+              {v.choices.map(({ index, text_fi }) => (
+                <label key={index} className="radio"><input type="radio" name="pr-choice" checked={value === String(index)} onChange={() => setValue(String(index))} /> <span lang="fi">{text_fi}</span></label>
               ))}
             </fieldset>
           ) : (

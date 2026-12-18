@@ -290,7 +290,8 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     feedback: "Що вийшло", review: "Послухай ще раз із текстом", done: "Готово" };
   const player = v.showPlayer && media.audio && (
     <div className="audio-box">
-      <p className="audio-label"><Icon name="listening" /> <span lang="fi">{lesson.title_fi}</span> · {v.synthetic ? "синтетичний голос, один диктор" : "живий голос, один читець (літературний текст, не розмовна B1)"}</p>
+      {/* The player loads nothing ahead (preload="none") and so reads «0:00 / 0:00» until played: say the length here. */}
+      <p className="audio-label"><Icon name="listening" /> <span lang="fi">{lesson.title_fi}</span> · {v.synthetic ? "синтетичний голос, один диктор" : "живий голос, один читець (літературний текст, не розмовна B1)"} · <span data-testid="audio-length">{durationUk(lesson.duration_seconds)}</span></p>
       {credit && <p className="muted">Читає {credit.credit} · {credit.licence}{credit.source && <> · <a href={credit.source} target="_blank" rel="noopener noreferrer">джерело</a></>}</p>}
       {/* Media rules: before the answers a slower speed by any route is help, recorded durably first (setSpeed). */}
       <TaskAudio context={mediaContext(s)} src={src!} audioRef={audioRef}
@@ -366,8 +367,8 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
         }}>
           <fieldset className="choices-set" disabled={working}>
             <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
-            {v.question.options_fi.map((o, i) => (
-              <label key={i} className="radio"><input type="radio" name="lq" checked={value === String(i)} onChange={() => changeValue(String(i))} /> <span lang="fi">{o}</span></label>
+            {v.question.choices.map(({ index, text_fi }) => (
+              <label key={index} className="radio"><input type="radio" name="lq" checked={value === String(index)} onChange={() => changeValue(String(index))} /> <span lang="fi">{text_fi}</span></label>
             ))}
           </fieldset>
           {error && <p className="feedback error" role="alert">{error}</p>}

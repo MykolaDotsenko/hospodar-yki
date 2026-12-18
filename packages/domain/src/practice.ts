@@ -15,6 +15,7 @@
  * Finnish answers are never string-matched because valid variants exist (R03: never punish valid forms).
  * Every card is an editorial draft pending S2 review and must be shown as such.
  */
+import { shownChoices } from "./media.ts";
 import { addDiagnostic, dueCards, hasDiagnosticEvidence, INTERVAL_DAYS, localDate, updateCard, withOwnCue, OWN_CUE_MAX_CHARS, type LearnerState, type LocalDate, type Skill } from "./learner.ts";
 
 export type PracticeKind = "paraphrase" | "reaction" | "opinion" | "chunk" | "rektio" | "form" | "time";
@@ -206,6 +207,8 @@ export function practiceView(s: PracticeSession, card: PracticeCard) {
     planHidden: s.phase === "attempt" && !!s.plan,                         // the plan is out of sight while answering
     plan: reveal && s.plan ? s.plan : null,                                // back only for self-comparison
     options_fi: s.phase === "attempt" && card.choice ? card.choice.options_fi : null,
+    /** The options as shown: a fixed per-card order; `index` (the place in the file) is what ANSWER takes. */
+    choices: s.phase === "attempt" && card.choice ? shownChoices(card.id, card.choice.options_fi) : null,
     first: s.phase === "attempt" ? null : card.choice ? card.choice.options_fi[Number(s.first)] ?? null : s.first,
     correct: reveal ? correct : null,
     key_fi: reveal && card.choice ? card.choice.options_fi[card.choice.correct_index]! : null,

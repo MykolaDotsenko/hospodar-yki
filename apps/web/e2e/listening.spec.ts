@@ -197,3 +197,26 @@ test("listening list: a clip length a learner can picture («24 с», «2 хв 2
     expect(r).toContain(n >= 5 && n <= 20 ? `${n} питань` : `${n} питання`);
   }
 });
+
+test("first answers are honest evidence: the options are shown in a fixed per-question order, not the file order — «always the first option» is no longer «always right»; the key counts wherever it stands; the player says how long the recording is", async ({ page }) => {
+  await open(page);
+  // The player loads nothing ahead (preload="none"), so its own clock reads 0:00 until played: the length is said beside it.
+  await expect(page.getByTestId("audio-length")).toHaveText("2 хв 23 с");
+  await startedPlaying(page);
+  await page.getByRole("button", { name: "До питань" }).click();
+  // In the file the key of every question of this lesson is its first option.
+  const shownFirst: string[] = [];
+  for (let i = 0; i < 4; i++) {
+    await expect(page.getByText(`Питання ${i + 1} з 4`)).toBeVisible();
+    shownFirst.push(await page.locator('input[name="lq"]').first().locator("xpath=..").innerText());
+    await page.locator('input[name="lq"]').first().check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  const verdicts = await page.locator(".skill-lines li strong").allInnerTexts();
+  expect(verdicts).toHaveLength(4);
+  expect(verdicts.filter(v => v === "Правильно").length).toBeLessThan(4);                  // the old «all right» is gone
+  // Each verdict follows the TEXT chosen: «Правильно» exactly where the first shown option is the key.
+  const keys = await page.locator(".skill-lines li .learning-cue").allInnerTexts();
+  shownFirst.forEach((chosen, i) => expect(verdicts[i]).toBe(chosen.trim() === keys[i]!.trim() ? "Правильно" : "Ще не так"));
+});

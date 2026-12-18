@@ -129,12 +129,12 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
         <form onSubmit={e => { e.preventDefault(); const qId = v.question!.id; const val = value;
           try { const next = skillCheckReducer(latest.current, check, { type: "ANSWER", questionId: qId, value: val }); latest.current = next; setS(next); setValue(""); if (next.phase === "ready") void save(next); }
           catch (err) { const c = code(err); setError(c === "AUDIO_NOT_STARTED" ? "Спершу ввімкни запис." : c === "EMPTY" ? "Спершу дай відповідь." : "Обери варіант."); } }} noValidate>
-          {v.question.options_fi ? (
+          {v.question.choices ? (
             <fieldset className="choices-set" disabled={!v.canAnswer}>
               <legend><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></legend>
-              {v.question.options_fi.map((o, i) => {
-                const val = v.question!.type === "true_false" ? (i === 0 ? "true" : "false") : String(i);
-                return <label key={`${v.question!.id}-${i}`} className="radio"><input type="radio" name="skq" checked={value === val} onChange={() => setValue(val)} /> <span lang="fi">{o}</span></label>;
+              {v.question.choices.map(({ index, text_fi }) => {
+                const val = v.question!.type === "true_false" ? (index === 0 ? "true" : "false") : String(index);
+                return <label key={`${v.question!.id}-${index}`} className="radio"><input type="radio" name="skq" checked={value === val} onChange={() => setValue(val)} /> <span lang="fi">{text_fi}</span></label>;
               })}
             </fieldset>
           ) : (

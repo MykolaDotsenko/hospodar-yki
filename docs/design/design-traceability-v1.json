@@ -1266,6 +1266,10 @@
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "keys stay hidden before feedback; unknown wrong forms are 'unclassified', never regex-guessed"
+        },
+        {
+          "file": "packages/domain/test/shown-choices.test.ts",
+          "contains": "listening: the answer keeps the option's place in the file — choosing the key's text is right wherever it is shown"
         }
       ],
       "gap": "caption_seen and day 7/14 in apps/web not yet",
@@ -7853,6 +7857,14 @@
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "keys stay hidden before feedback; unknown wrong forms are 'unclassified', never regex-guessed"
+        },
+        {
+          "file": "packages/domain/test/shown-choices.test.ts",
+          "contains": "the authored banks put the key first; as shown, «always the first one» is right in at most half of the questions"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "first answers are honest evidence: the options are shown in a fixed per-question order, not the file order"
         }
       ]
     },
