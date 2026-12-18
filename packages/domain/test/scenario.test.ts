@@ -69,6 +69,33 @@ describe("the 20-minute whole-task run (task-based): role, changing conditions, 
     expect(scriptedScenario([steps[1]!, steps[0]!, steps[2]!], housing)).toBeNull();
   });
 
+  it("whole task: the story fits the tasks its steps open — housing names the tap (listening), the window (dialogue) and the damp (writing); travel and work writing ask what their writing task asks", () => {
+    const item = (rel: string, title: string): string => {
+      const found: unknown[] = [];
+      const walk = (o: unknown): void => {
+        if (Array.isArray(o)) o.forEach(walk);
+        else if (o && typeof o === "object") { if ((o as { title_fi?: unknown }).title_fi === title) found.push(o); Object.values(o).forEach(walk); }
+      };
+      walk(JSON.parse(readFileSync(new URL(`../../../learning/exercises/b1/${rel}`, import.meta.url), "utf8")));
+      expect(found, title).toHaveLength(1);
+      return JSON.stringify(found[0]);
+    };
+    const by = (place: string) => script.scenarios.find(s => s.place === place)!;
+    const condition = (place: string, skill: string) => by(place).steps.find(st => st.skill === skill)!.condition_uk;
+    const housing = by("housing");
+    expect(item("themes/02-koti-ja-asuminen.json", "Huoltomiehen käynti")).toMatch(/Hana vuotaa/);
+    expect(housing.role_uk).toMatch(/тече кран/);
+    expect(condition("housing", "listening")).not.toMatch(/до його приходу/);           // the recording never says what to do before the visit
+    expect(item("contextual/dialogues-v1.json", "Soitto huoltoyhtiöön")).toMatch(/Keittiön ikkunasta vetää/);
+    expect(condition("housing", "speaking")).toMatch(/кухонного вікна/);
+    expect(item("high-yield/writing-repair-clinic.json", "Kosteusvaurio epäilyttää")).toMatch(/kosteutta/);
+    expect(condition("housing", "writing")).toMatch(/волог/);
+    expect(item("high-yield/writing-repair-clinic.json", "Autolla vai bussilla?")).toMatch(/kaksi esimerkkiä.*yksi haitta/);
+    expect(condition("travel", "writing")).toMatch(/двома прикладами.*мінусом/);
+    expect(item("high-yield/writing-repair-clinic.json", "Vaihtoehtoinen työvuoro")).toMatch(/kahta vaihtoehtoa/);
+    expect(condition("work", "writing")).toMatch(/два варіанти/);
+  });
+
   it("whole task: the learner's success checks are a self-report per step, validated, kept per place and skill, and dropped when malformed", () => {
     const step = { skill: "speaking" as const, success_uk: ["a", "b", "c"] };
     let log = setScenarioCheck(emptyScenarioChecks(), "housing", step, [2, 0]);
