@@ -267,3 +267,32 @@ test("AC-43 / COG-05: after feedback the single form cue never borrows a skill c
   }
   await expect(page.locator("[data-trust-note]")).toHaveCount(1);
 });
+
+test("A10-12 page titled (WCAG 2.4.2): every screen names itself in the tab title, never the bare app name; a place adds its own name; one h1 and no skipped heading level", async ({ page }) => {
+  test.setTimeout(120_000);
+  const expected: Record<string, string> = {
+    "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання",
+    "writing item": "Письмо", "dialogue item": "Говоріння", "practice card": "Практика без підказки", "picture mission": "Фото-місії",
+    "media library": "Медіатека", "place (Моє господарство)": "Житло та побут · Моє господарство", "workshop (слабкі місця)": "Майстерня слабких місць",
+    "diagnostic": "Стартова діагностика", "progress": "Мій прогрес", "my data": "Мої дані", "offline": "Офлайн-доступ",
+    "exam setup": "Симуляція YKI", "exam item": "Симуляція YKI",
+  };
+  const titles = new Map<string, string>();
+  for (const s of SCREENS) {
+    await visit(page, s);
+    const title = await page.title();
+    expect(title, `${s.name}: tab title`).toMatch(/^.+ — Hospodar YKI$/);
+    if (expected[s.name]) expect(title, s.name).toBe(`${expected[s.name]} — Hospodar YKI`);
+    titles.set(s.name, title);
+    // WCAG 1.3.1 / 2.4.6: one h1 per screen and an outline without jumps (h2 → h4), so a heading list reads as the page's map.
+    const levels = await page.locator("main").evaluate(m => [...m.querySelectorAll("h1, h2, h3, h4, h5, h6")]
+      .filter(h => (h as HTMLElement).offsetParent !== null || getComputedStyle(h).position === "fixed").map(h => `${h.tagName}:${(h.textContent ?? "").trim().slice(0, 30)}`));
+    expect(levels.filter(l => l.startsWith("H1")).length, `${s.name}: h1 count ${levels.join(" | ")}`).toBe(1);
+    const jumps = levels.map(l => Number(l[1])).flatMap((n, i, a) => i > 0 && n > a[i - 1]! + 1 ? [`${levels[i - 1]} → ${levels[i]}`] : []);
+    expect(jumps, `${s.name}: skipped heading level`).toEqual([]);
+  }
+  // Screens of different kinds never share a title (only a list and its own item, or the exam set-up and its task, may).
+  expect(new Set(titles.values()).size).toBeGreaterThanOrEqual(15);
+  await page.goto("./");                                                  // back on Home after a reload: its own title again
+  await expect(page).toHaveTitle("Головна — Hospodar YKI");
+});

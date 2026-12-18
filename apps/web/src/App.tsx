@@ -68,6 +68,19 @@ const STUDY_AREA: Partial<Record<View, StudyArea>> = {
   mission: "grammar", workshop: "grammar", practice: "practice", reading: "reading", listening: "listening", writing: "writing", dialogue: "dialogue",
   pictures: "pictures", masterclass: "masterclass", external: "external", media: "media", diagnostic: "diagnostic", retention: "checks", exam: "exam",
 };
+/**
+ * WCAG 2.4.2 Page Titled (A10-12): each screen names itself in the tab title, which a screen reader announces and the
+ * browser history lists — not «Hospodar YKI» for every screen. A place adds its own name.
+ */
+const VIEW_TITLE: Record<View, string> = {
+  home: "Головна", mission: "Граматика в контексті", workshop: "Майстерня слабких місць", place: "Моє господарство",
+  review: "Робоче місце рецензента S2", import: "Перенесення прогресу", retention: "Відкладені перевірки", progress: "Мій прогрес",
+  listening: "Аудіювання", diagnostic: "Стартова діагностика", writing: "Письмо", dialogue: "Говоріння", media: "Медіатека",
+  pictures: "Фото-місії", reading: "Читання", practice: "Практика без підказки", masterclass: "Майстер-класи",
+  external: "Місії із зовнішніми джерелами", exam: "Симуляція YKI", data: "Мої дані", offline: "Офлайн-доступ",
+};
+const screenTitle = (view: View, placeTitle?: string | null) =>
+  `${view === "place" && placeTitle ? `${placeTitle} · ${VIEW_TITLE.place}` : VIEW_TITLE[view]} — Hospodar YKI`;
 /** Release build: how many S2-published learner tasks this build carries (shown on Home, so an empty build says so). */
 const RELEASED_TASKS = exercises.length + practiceCards.length + dialogues.length + readingItems.length + clinicItems.length + listeningLessons.length + pictureMissions.length + masterclasses.length + externalMissions.length;
 
@@ -93,6 +106,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   // Research mode only (opt-in): active time on study screens, counted on this device (domain research.ts).
   useStudyMeter(EMPTY_IN_RELEASE[view] ? null : STUDY_AREA[view] ?? null);
   useEffect(() => { const f = () => setView(initialView()); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  useEffect(() => { document.title = screenTitle(view, view === "place" ? places.find(p => p.id === place)?.title_uk : null); }, [view, place]);
   // A new screen starts at its top. The page used to keep the scroll offset of the screen it came from, so a place, the
   // external missions, «Мій прогрес» or «Мої дані» opened from low on Home showed their middle, heading off-screen, focus
   // on <body>. The heading also takes the focus (screen readers announce the new screen) unless the screen already put

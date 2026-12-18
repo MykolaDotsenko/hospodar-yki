@@ -10591,7 +10591,7 @@
       "id": "A10-12",
       "source": "research/ux/22-r10-accessibility-mobile-qa-2026-10.md",
       "summary": "Easy checks: page title, alt text, headings, contrast, keyboard, structure",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/media.spec.ts",
@@ -10612,9 +10612,16 @@
         {
           "file": "apps/web/src/ui/learnerWords.test.ts",
           "contains": "no task screen names the file format; «Мої дані» and the research file may"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "A10-12 page titled (WCAG 2.4.2): every screen names itself in the tab title, never the bare app name"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes"
         }
-      ],
-      "gap": "No explicit page-title/heading-structure test."
+      ]
     },
     {
       "id": "A10-13",
