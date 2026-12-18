@@ -257,21 +257,31 @@ async function finishCafeDialogue(page: import("@playwright/test").Page) {
   await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
 }
 
-test("mediation after a dialogue (cefr-mediation-paraphrase): tell a friend who was not there, in Ukrainian, what was agreed; dialogue checks; the conversation on request; ungraded reading", async ({ page }) => {
+test("mediation after a dialogue (cefr-mediation-paraphrase): tell a friend who was not there, in Ukrainian, what was agreed; dialogue checks; the conversation on request; ungraded reading; the field names the listener and switching listeners keeps each text", async ({ page }) => {
   await finishCafeDialogue(page);
   const med = page.locator("section", { has: page.getByRole("heading", { name: "Розкажи комусь, про що була розмова" }) });
   await med.getByRole("button", { name: "Українською — другові, якого там не було" }).click();
   await expect(med.getByLabel("Хто з ким говорив і навіщо?")).toBeVisible();
   await expect(med.getByLabel("Про що домовилися?")).toBeVisible();
+  await expect(med.locator("legend")).toContainText("Чи є це у твоїй розповіді?");          // one word for it: a story, not an «пояснення»
   await expect(med.locator(".transcript")).toBeHidden();                                 // the conversation only on request
   await med.locator("summary").click();
   await expect(med.locator(".transcript")).toContainText("Oksana");
-  await med.getByRole("button", { name: "Зберегти пояснення" }).click();
+  await med.getByRole("button", { name: "Зберегти розповідь" }).click();
   await expect(med.getByRole("alert")).toContainText("Спершу напиши");
-  await med.getByLabel("Твоя розповідь українською").fill("Оксана вперше прийшла в мовне кафе і попросила говорити повільніше.");
+  await med.getByLabel("Твоя розповідь українською — другові, якого там не було").fill("Оксана вперше прийшла в мовне кафе і попросила говорити повільніше.");
   await med.getByLabel("Хто з ким говорив і навіщо?").check();
+  // choosing the other listener and coming back loses nothing; each listener has its own field
+  await med.getByRole("button", { name: "Розповісти іншій людині" }).click();
+  await med.getByRole("button", { name: "Простішою фінською — сусідові" }).click();
+  await expect(med.getByLabel("Твоя розповідь фінською — сусідові, простіше, ніж у розмові")).toHaveValue("");
+  await expect(med.getByLabel("Хто з ким говорив і навіщо?")).not.toBeChecked();
+  await med.getByRole("button", { name: "Розповісти іншій людині" }).click();
+  await med.getByRole("button", { name: "Українською — другові, якого там не було" }).click();
+  await expect(med.getByLabel("Твоя розповідь українською — другові, якого там не було")).toHaveValue(/^Оксана вперше прийшла/);
+  await expect(med.getByLabel("Хто з ким говорив і навіщо?")).toBeChecked();
   expect(await serious(page)).toEqual([]);
-  await med.getByRole("button", { name: "Зберегти пояснення" }).click();
+  await med.getByRole("button", { name: "Зберегти розповідь" }).click();
   await expect(page.getByTestId("mediation-done")).toContainText("без оцінки");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();

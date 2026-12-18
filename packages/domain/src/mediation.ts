@@ -10,18 +10,18 @@ export type MediationMode = "uk" | "fi";
 /** What was relayed: a text the learner read, a recording the learner heard, or a conversation the learner took part in. */
 export type MediationSource = "reading" | "listening" | "dialogue";
 export const MEDIATION_MODES: Readonly<Record<MediationMode, { label_uk: string; field_uk: string; lang: "uk" | "fi" }>> = Object.freeze({
-  uk: { label_uk: "Українською — другові, який не читає фінською", field_uk: "Твоє пояснення українською", lang: "uk" },
-  fi: { label_uk: "Простішою фінською — сусідові", field_uk: "Твоє пояснення фінською (простіше, ніж у тексті)", lang: "fi" },
+  uk: { label_uk: "Українською — другові, який не читає фінською", field_uk: "Твоє пояснення українською — другові, який не читає фінською", lang: "uk" },
+  fi: { label_uk: "Простішою фінською — сусідові", field_uk: "Твоє пояснення фінською — сусідові, простіше, ніж у тексті", lang: "fi" },
 });
 /** The same two listeners after a recording: the friend cannot understand spoken Finnish; "simpler than the recording". */
 export const MEDIATION_MODES_LISTENING: Readonly<Record<MediationMode, { label_uk: string; field_uk: string; lang: "uk" | "fi" }>> = Object.freeze({
-  uk: { label_uk: "Українською — другові, який не розуміє фінської", field_uk: "Твоє пояснення українською", lang: "uk" },
-  fi: { label_uk: "Простішою фінською — сусідові", field_uk: "Твоє пояснення фінською (простіше, ніж у записі)", lang: "fi" },
+  uk: { label_uk: "Українською — другові, який не розуміє фінської", field_uk: "Твоє пояснення українською — другові, який не розуміє фінської", lang: "uk" },
+  fi: { label_uk: "Простішою фінською — сусідові", field_uk: "Твоє пояснення фінською — сусідові, простіше, ніж у записі", lang: "fi" },
 });
 /** After a dialogue: the friend was not there; the neighbour hears a simpler account of what was agreed. */
 export const MEDIATION_MODES_DIALOGUE: Readonly<Record<MediationMode, { label_uk: string; field_uk: string; lang: "uk" | "fi" }>> = Object.freeze({
-  uk: { label_uk: "Українською — другові, якого там не було", field_uk: "Твоя розповідь українською", lang: "uk" },
-  fi: { label_uk: "Простішою фінською — сусідові", field_uk: "Твоя розповідь фінською (простіше, ніж у розмові)", lang: "fi" },
+  uk: { label_uk: "Українською — другові, якого там не було", field_uk: "Твоя розповідь українською — другові, якого там не було", lang: "uk" },
+  fi: { label_uk: "Простішою фінською — сусідові", field_uk: "Твоя розповідь фінською — сусідові, простіше, ніж у розмові", lang: "fi" },
 });
 export const mediationModes = (source: MediationSource = "reading") =>
   source === "listening" ? MEDIATION_MODES_LISTENING : source === "dialogue" ? MEDIATION_MODES_DIALOGUE : MEDIATION_MODES;

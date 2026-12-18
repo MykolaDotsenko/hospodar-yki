@@ -24,6 +24,13 @@ describe("mediation after reading or listening (cefr-mediation-paraphrase)", () 
     expect(mediationModes("listening").fi.field_uk).toMatch(/ніж у записі/);
     expect(mediationModes()).toBe(MEDIATION_MODES);
   });
+  it("once a listener is chosen its button is gone, so every field label names the listener (friend in Ukrainian, neighbour in simpler Finnish)", () => {
+    for (const source of ["reading", "listening", "dialogue"] as const) {
+      const m = mediationModes(source);
+      expect(m.uk.field_uk).toMatch(/українською — другові/);
+      expect(m.fi.field_uk).toMatch(/фінською — сусідові, простіше/);
+    }
+  });
   it("mediation after a dialogue: who talked and why, what was agreed, what happens next; a Ukrainian relay of the script is reading, simpler Finnish is writing, both ungraded", () => {
     expect(mediationChecks("dialogue")).toEqual(MEDIATION_CHECK_DIALOGUE_UK);
     expect(mediationModes("dialogue").uk.label_uk).toContain("якого там не було");
