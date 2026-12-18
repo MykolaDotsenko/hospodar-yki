@@ -122,7 +122,7 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions">
             <button type="submit" className="btn">Відповісти</button>
-            <button type="button" className="btn secondary" onClick={() => step({ type: "NOT_FOUND" })}>Не знайшов(ла) запису чи матеріалу</button>
+            <button type="button" className="btn secondary" onClick={() => step({ type: "NOT_FOUND" })}>Не можу знайти запис чи матеріал</button>
           </div>
           <p className="muted">Відповідай лише про те, що справді почув(ла) чи прочитав(ла). Можна зробити перерву: незавершена місія збережеться на цьому пристрої й продовжиться з того самого місця.</p>
         </form>

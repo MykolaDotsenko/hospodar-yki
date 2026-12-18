@@ -280,7 +280,7 @@ test("task-based: before the first own word the learner sees who they are, whom 
   await page.goto("./");
   await page.getByTestId("nav-speaking").click();
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
-  await expect(page.getByTestId("dialogue-situation")).toContainText("Ти вперше прийшов(ла) до мовного кафе");
+  await expect(page.getByTestId("dialogue-situation")).toContainText("Ти вперше в мовному кафе");
   await expect(page.getByTestId("dialogue-situation")).toContainText("Мета:");
   await expect(page.getByTestId("dialogue-goal")).toContainText("Привітайся, запитай, чи тут мовне кафе");
   await expect(page.getByLabel(/Твоя репліка фінською/)).toHaveAttribute("aria-describedby", "dlg-goal");

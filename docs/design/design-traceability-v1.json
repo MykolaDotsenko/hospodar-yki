@@ -11678,6 +11678,10 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "empty answer is refused with an accessible error; keyboard-only flow works"
+        },
+        {
+          "file": "apps/web/src/gender-forms.test.ts",
+          "contains": "no «(ла)» bracket on a verb whose feminine changes the stem"
         }
       ]
     },

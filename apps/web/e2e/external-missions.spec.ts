@@ -37,7 +37,7 @@ test("external mission (CURATED-09): a track that cannot be found ends the missi
   await page.goto("./");
   await page.getByTestId("nav-external").click();
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
-  await page.getByRole("button", { name: "Не знайшов(ла) запису чи матеріалу" }).click();
+  await page.getByRole("button", { name: "Не можу знайти запис чи матеріал" }).click();
   await expect(page.getByTestId("ext-not-found")).toContainText("нічого не збережено");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
@@ -84,7 +84,7 @@ test("pause and resume (COG-11): an unfinished external mission keeps the own an
   await page.goto("./");
   await page.getByTestId("nav-external").click();
   await page.getByRole("button", { name: /Terveyskeskuksessa/ }).click();
-  await page.getByRole("button", { name: /Не знайшов|не знайш/i }).click();
+  await page.getByRole("button", { name: /Не можу знайти/ }).click();
   const drafts = await page.evaluate(() => JSON.parse(localStorage.getItem("hospodar-yki:web:external-drafts:v1") ?? "{}"));
   expect(Object.keys(drafts)).toEqual(["oph-everyday-course-booking"]);                              // «not found» left nothing
 });

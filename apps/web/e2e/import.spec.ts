@@ -29,7 +29,7 @@ test("imports legacy progress from this device: preview → backup download → 
   await expect(importBtn).toBeDisabled();
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Завантажити копію оригіналу" }).click()]);
   expect(await (await download.createReadStream()).toArray().then(c => Buffer.concat(c).toString("utf8"))).toBe(V1); // exact original bytes
-  await page.getByLabel("Я зберіг(-ла) копію оригіналу").check();
+  await page.getByLabel("У мене вже є копія оригіналу").check();
   await importBtn.click();
   await expect(page.getByText(/Перенесено й перевірено: 2 місії, 2 картки повторення, 1 діагностика\./)).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:mvp:v1"))).toBe(V1);
@@ -57,7 +57,7 @@ test("a valid legacy export file imports the same way", async ({ page }) => {
   await page.getByRole("button", { name: "Перенести прогрес з попередньої версії" }).click();
   await page.getByLabel(/Або обери файл/).setInputFiles({ name: "hospodar-yki-progress.json", mimeType: "application/json", buffer: Buffer.from(V1) });
   await expect(page.getByText(/Джерело: hospodar-yki-progress.json/)).toBeVisible();
-  await page.getByLabel("Я зберіг(-ла) копію оригіналу").check();
+  await page.getByLabel("У мене вже є копія оригіналу").check();
   await page.getByRole("button", { name: "Перенести прогрес" }).click();
   await expect(page.getByText(/Перенесено й перевірено: 2 місії/)).toBeVisible();
 });
@@ -80,7 +80,7 @@ test("quota abort after queued learner write leaves no partial import or receipt
   await page.goto("./");
   await page.getByRole("button", { name: "Перенести прогрес з попередньої версії" }).click();
   await page.getByRole("button", { name: /Знайдено на цьому пристрої/ }).click();
-  await page.getByLabel("Я зберіг(-ла) копію оригіналу").check();
+  await page.getByLabel("У мене вже є копія оригіналу").check();
   await page.evaluate(() => { (window as unknown as { __importQuotaFault: boolean }).__importQuotaFault = true; });
   await page.getByRole("button", { name: "Перенести прогрес" }).click();
   await expect(page.getByRole("alert")).toContainText("Недостатньо місця");

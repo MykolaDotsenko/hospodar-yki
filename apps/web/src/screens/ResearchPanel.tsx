@@ -65,7 +65,7 @@ export function ResearchPanel({ readState }: { readState: () => Promise<LearnerS
         <>
           <p>Якщо дослідник запросив тебе перевірити, чи допомагає Hospodar вчити фінську, тут можна ввімкнути облік для дослідження. Без запрошення нічого вмикати не потрібно.</p>
           <p className="muted">Протокол дослідження — чернетка, ще не затверджена. Участь не змінює навчання і не дає оцінки чи рівня.</p>
-          {left && <p className="feedback" role="status"><Icon name="ok" /> Ти вийшов(ла) з дослідження: облік часу й позначку участі видалено з пристрою. Прогрес навчання лишився.</p>}
+          {left && <p className="feedback" role="status"><Icon name="ok" /> Участь у дослідженні завершено: облік часу й позначку участі видалено з пристрою. Прогрес навчання лишився.</p>}
           <label className="field" htmlFor="research-code">Код учасника від дослідника</label>
           <input id="research-code" className="answer" autoComplete="off" spellCheck={false} maxLength={21} aria-describedby="research-code-help"
             value={code} onChange={e => setCode(e.target.value)} />

@@ -121,7 +121,7 @@ export function ImportScreen({ repository, current, onImported, onHome }: {
               <h2>3. Збережи оригінал</h2>
               <p>Спершу завантаж точну копію оригінальних даних — так у тебе завжди буде шлях назад.</p>
               <div className="actions"><button type="button" className="btn secondary" onClick={downloadOriginal}>Завантажити копію оригіналу</button></div>
-              <label className="radio"><input type="checkbox" checked={backedUp} onChange={e => setBackedUp(e.target.checked)} /> <span>Я зберіг(-ла) копію оригіналу</span></label>
+              <label className="radio"><input type="checkbox" checked={backedUp} onChange={e => setBackedUp(e.target.checked)} /> <span>У мене вже є копія оригіналу</span></label>
               <div className="actions">
                 <button type="button" className="btn" disabled={!backedUp || status.kind === "working"} onClick={() => void runImport()}>
                   {status.kind === "working" ? "Переношу…" : "Перенести прогрес"}

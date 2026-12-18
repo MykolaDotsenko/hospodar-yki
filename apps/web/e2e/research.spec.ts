@@ -78,7 +78,7 @@ test("research mode (R01 readiness): opt-in with a study code and consent; activ
 
   await panel.getByRole("button", { name: "Вийти з дослідження" }).click();
   await panel.getByRole("button", { name: "Так, вийти й видалити облік" }).click();
-  await expect(panel).toContainText("Ти вийшов(ла) з дослідження");
+  await expect(panel).toContainText("Участь у дослідженні завершено");
   expect(await page.evaluate(() => Object.keys(localStorage).filter(k => k.includes("research")))).toEqual([]);
   await page.reload();
   await openData(page);
