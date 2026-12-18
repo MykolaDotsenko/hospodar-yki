@@ -74,7 +74,8 @@ h2 { font-size: 1.25rem; line-height: 1.25; margin: var(--space-lg) 0 var(--spac
 /* Home sections open like ledger sections: a heading hung from an ink rule. */
 nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top: 2px solid var(--ink); }
 .btn:disabled { opacity: 1; cursor: not-allowed; background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); }
-.radio { display: flex; gap: var(--space-sm); align-items: center; min-height: 44px; }
+.radio { display: flex; gap: var(--space-sm); align-items: flex-start; min-height: 44px; padding-block: 9px; }
+.radio > input { flex: none; margin-block: 6px 0; }   /* the box sits on the FIRST line of a long label (consent, options), not in its middle; one-line rows look as before */
 .qualification, .footer p { color: var(--muted); font-size: .88rem; }
 .footer { padding-bottom: var(--space-xl); }
 .theme-choice select, .font-choice select { min-height: 44px; max-width: 100%; padding: 0 var(--space-md); border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); }

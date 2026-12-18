@@ -11817,6 +11817,10 @@
         {
           "file": "apps/web/e2e/reading.spec.ts",
           "contains": "the open-answer self-check asks its question on screen"
+        },
+        {
+          "file": "apps/web/e2e/design.spec.ts",
+          "contains": "a tick box sits on the first line of a long statement (consent, erase choices), not in its middle"
         }
       ]
     },
