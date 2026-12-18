@@ -2045,7 +2045,7 @@
         },
         {
           "file": "apps/web/e2e/workshop.spec.ts",
-          "contains": "workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms; a delayed check comes after 7 days"
+          "contains": "workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms without naming which form comes next; a delayed check comes after 7 days"
         }
       ],
       "gap": "Confusable forms (e.g. -ssa/-sta/-Vn) are interleaved in workshop sets after the learner's own errors, on S2-pending cloze tasks; R08 items are unpublished and the equal-time blocked-vs-interleaved comparison (PSY-E04) is NOT RUN."
@@ -7921,6 +7921,10 @@
         {
           "file": "apps/web/e2e/practice.spec.ts",
           "contains": "self-compared, never scored; the case named only after"
+        },
+        {
+          "file": "apps/web/e2e/workshop.spec.ts",
+          "contains": "the set mixes NEW tasks of confusable forms without naming which form comes next"
         }
       ]
     },
@@ -8863,7 +8867,7 @@
         },
         {
           "file": "apps/web/e2e/workshop.spec.ts",
-          "contains": "workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms; a delayed check comes after 7 days"
+          "contains": "workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms without naming which form comes next; a delayed check comes after 7 days"
         }
       ]
     },
@@ -13065,7 +13069,7 @@
         },
         {
           "file": "apps/web/e2e/workshop.spec.ts",
-          "contains": "workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms; a delayed check comes after 7 days"
+          "contains": "workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms without naming which form comes next; a delayed check comes after 7 days"
         },
         {
           "file": "packages/domain/test/bottleneck.test.ts",
@@ -13755,7 +13759,7 @@
         },
         {
           "file": "apps/web/e2e/workshop.spec.ts",
-          "contains": "workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms; a delayed check comes after 7 days"
+          "contains": "workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms without naming which form comes next; a delayed check comes after 7 days"
         },
         {
           "file": "apps/web/src/content/workshop.test.ts",
