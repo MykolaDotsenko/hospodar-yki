@@ -32,6 +32,8 @@ test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to 
   const next = page.locator(".exam-next");
   await expect(next.getByRole("list", { name: "Розбір у Навчанні" }).locator("li")).toHaveCount(4);
   await expect(next).toContainText("ці завдання іспиту там не з'являються");
+  await expect(next.getByText(/ці завдання іспиту там не з'являються/)).toHaveCount(1);       // said once, not once per skill
+  await expect(next.getByRole("list", { name: "Розбір у Навчанні" }).locator("li").first()).toContainText(/— \d+ завдан(ня|ь) без відповіді\./);
   await expect(page.getByTestId("exam-next-retest")).toContainText("з 17.11.2026");
   expect(await page.locator("main").innerText()).not.toMatch(/рівень \d|\d\s*%|прогноз склад|taso [A-C]/i);
   expect(await serious(page)).toEqual([]);

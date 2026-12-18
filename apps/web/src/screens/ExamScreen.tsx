@@ -7,6 +7,7 @@ import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepositor
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { ExamVoice, useVerifiedClip } from "./ExamVoice.tsx";
 import { ExamFidelity } from "./ExamFidelity.tsx";
+import { countUk } from "../ui/formatUk.ts";
 import { ExamDeviceCheck } from "./ExamDeviceCheck.tsx";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
@@ -85,9 +86,12 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
         <ol className="skill-lines">
           {r.details.map(d => {
             const it = items.find(x => x.id === d.id)!;
-            const key = it.options && d.correct !== undefined ? (it.kind === "boolean" ? (d.correct === "true" ? "Oikein" : "Väärin") : it.options[Number(d.correct)]) : null;
+            const shown = (v: string | number | undefined) => it.options && v !== undefined ? (it.kind === "boolean" ? (String(v) === "true" ? "Oikein" : "Väärin") : it.options[Number(v)]) : null;
+            const key = shown(d.correct), mine = d.status === "incorrect" ? shown(session!.answers[d.id]) : null;
             return <li key={d.id}><span lang="fi">{it.prompt}</span><br />
               <strong>{{ correct: "Правильно", incorrect: "Неправильно", ungraded: "Без оцінки", unanswered: "Без відповіді" }[d.status]}</strong>
+              {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
+              {mine && <> · твоя відповідь: <span lang="fi">{mine}</span></>}
               {key && <> · ключ: <span lang="fi">{key}</span></>}
               {d.voice === "stored" && <StoredVoice receipt={session!.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => actor.send({ type: "VOICE_UNVERIFIED", itemId: d.id })} />}</li>;
           })}
@@ -403,17 +407,19 @@ function NextSteps({ bySkill, repository, onLearn }: { bySkill: Parameters<typeo
   return (
     <section className="exam-next" aria-labelledby="ex-next">
       <h2 id="ex-next">Що далі</h2>
-      {focus.length === 0 ? <p>У завданнях із ключем помилок і пропусків немає. Письмо й говоріння тут не оцінювалися.</p> : (
+      {focus.length === 0 ? <p>У завданнях із ключем помилок і пропусків немає. Письмо й говоріння тут не оцінювалися.</p> : (<>
+        <p>Тренуй у Навчанні на інших завданнях: ці завдання іспиту там не з'являються.</p>
         <ul className="skill-lines" aria-label="Розбір у Навчанні">
           {focus.map(f => (
             <li key={f.skill}><strong>{SKILL_UK[f.skill]}</strong>{" — "}
-              {[f.wrong ? `неправильно: ${f.wrong}` : "", f.unanswered ? `без відповіді: ${f.unanswered}` : "", f.ungraded ? `без оцінки: ${f.ungraded}` : ""].filter(Boolean).join(", ")}.
-              {" "}Тренуй у Навчанні на інших завданнях: ці завдання іспиту там не з'являються.
+              {[f.wrong ? countUk(f.wrong, ["неправильна відповідь", "неправильні відповіді", "неправильних відповідей"]) : "",
+                f.unanswered ? countUk(f.unanswered, ["завдання без відповіді", "завдання без відповіді", "завдань без відповіді"]) : "",
+                f.ungraded ? countUk(f.ungraded, ["відповідь без оцінки", "відповіді без оцінки", "відповідей без оцінки"]) : ""].filter(Boolean).join(", ")}.
               {onLearn && <div className="actions"><button type="button" className="btn secondary" onClick={() => onLearn(f.skill)}>Тренувати: {SKILL_UK[f.skill].toLowerCase()}</button></div>}
             </li>
           ))}
         </ul>
-      )}
+      </>)}
       {plan?.retestOn && !plan.noneLeft && <p data-testid="exam-next-retest">Повторна перевірка на незнайомому наборі ({title}) — з {uaDate(plan.retestOn)}, через 14 днів.</p>}
       {plan?.noneLeft && <p className="muted" data-testid="exam-next-retest">Незнайомих наборів для цих навичок більше немає; повторна репетиція покаже знайомі завдання.</p>}
     </section>

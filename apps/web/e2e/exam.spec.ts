@@ -47,6 +47,12 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
   await expect(page.getByText(/не оцінюються автоматично/)).toBeVisible();
   await expect(page.locator(".skill-lines li", { hasText: "Говоріння" }).first()).toContainText("1 без оцінки");
+  // Each answered item says what the learner chose: a wrong one names the own answer next to the key; an empty one has none.
+  const rows = await page.locator("ol.skill-lines > li").allInnerTexts();
+  expect(rows.filter(t => /Неправильно/.test(t) && !/твоя відповідь: .+ · ключ:/.test(t))).toEqual([]);
+  expect(rows.filter(t => /Без відповіді/.test(t) && /твоя відповідь/.test(t))).toEqual([]);
+  expect(rows.filter(t => /Правильно|Неправильно/.test(t))).toHaveLength(1);           // only the first item was answered
+  expect(rows.find(t => /Неправильно/.test(t))).toContain("твоя відповідь: Pihalla · ключ: Kellarissa");   // its first shown option is wrong
   await expect(page.getByText(/%|B1|taitotaso 3/)).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
   await page.reload();
