@@ -94,7 +94,7 @@ describe("browser quota failures and actionable error UX", () => {
     expect(isQuotaFailure(null)).toBe(false);
   });
   it("never advises that incomplete drafts are in the JSON backup", () => {
-    expect(writeFailureAdvice({ code: "QUOTA_OR_DISK_FULL" })).toContain("не входять у JSON-копію");
+    expect(writeFailureAdvice({ code: "QUOTA_OR_DISK_FULL" })).toContain("не входять у копію даних («Мої дані»)");
     expect(writeFailureAdvice({ code: "REVISION_CONFLICT" })).toContain("іншій вкладці");
     expect(writeFailureAdvice({ code: "READBACK_MISMATCH" })).toContain("міг відбутися");
     expect(writeFailureAdvice({ code: "SAVE_FAILED" })).toContain("не підтверджене");

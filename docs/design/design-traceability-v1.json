@@ -10541,6 +10541,10 @@
         {
           "file": "apps/web/e2e/home.spec.ts",
           "contains": "a screen opened from low on Home starts at its top with its heading focused; returning to Home starts at the top too (phone)"
+        },
+        {
+          "file": "apps/web/src/ui/learnerWords.test.ts",
+          "contains": "no task screen names the file format; «Мої дані» and the research file may"
         }
       ],
       "gap": "No explicit page-title/heading-structure test."

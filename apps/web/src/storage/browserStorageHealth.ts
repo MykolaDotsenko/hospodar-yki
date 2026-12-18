@@ -102,7 +102,7 @@ export function writeFailureAdvice(error: unknown): string {
   const code = typeof error === "object" && error !== null
     ? (error as { code?: unknown }).code : null;
   if (code === "QUOTA_OR_DISK_FULL" || isQuotaFailure(error))
-    return "Браузеру може бракувати місця. Не закривай сторінку: скопіюй свій незбережений текст, звільни місце й повтори збереження. Незавершені чернетки не входять у JSON-копію.";
+    return "Браузеру може бракувати місця. Не закривай сторінку: скопіюй свій незбережений текст, звільни місце й повтори збереження. Незавершені чернетки не входять у копію даних («Мої дані»).";
   if (code === "REVISION_CONFLICT")
     return "Дані змінилися в іншій вкладці. Не перезаписуй їх: скопіюй незбережений текст і онови застосунок для відновлення підтвердженої версії.";
   if (code === "READ_FAILED" || code === "READBACK_MISMATCH")

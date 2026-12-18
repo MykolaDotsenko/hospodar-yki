@@ -374,7 +374,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
           <p className="muted" role="status" data-testid="clinic-save-state">
             {status === "saving" ? "Зберігаю…" : status === "saved" ? "Чернетку збережено на цьому пристрої." :
               status === "error" ? "Останнє збереження не підтверджено." : "Зміни зберігаються після короткої паузи. Для негайного запису натисни «Зберегти та вийти»."}
-            {" "}Незавершена майстерня не входить до JSON-копії прогресу.
+            {" "}Незавершена майстерня не входить у копію даних («Мої дані»).
           </p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
