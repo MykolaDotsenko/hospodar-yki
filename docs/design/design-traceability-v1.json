@@ -620,7 +620,7 @@
       "id": "COLOR-17",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Exam, unseen diagnostic and transfer get no colour hints; skill colour ≠ answer highlight",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
@@ -633,9 +633,20 @@
         {
           "file": "scripts/validate_color_memory_policy.py",
           "contains": "data[\"mode_policy\"][\"exam\"][\"answer_cues\"] is False"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "EXAM rehearsal (XState): no aids before finish, persisted navigation survives reload, results only after a durable finish"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable; alone on the screen"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step"
         }
       ],
-      "gap": "EXAM in apps/web not built",
       "plan": "G2-c EXAM engine in apps/web"
     },
     {
@@ -1289,7 +1300,7 @@
       "id": "MULTI-09",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Honest evidence: uncued / assisted / caption_seen / transfer / day7-14 separately",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "packages/domain/test/mission.test.ts",
@@ -1302,16 +1313,23 @@
         {
           "file": "packages/domain/test/shown-choices.test.ts",
           "contains": "listening: the answer keeps the option's place in the file — choosing the key's text is right wherever it is shown"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 listening: audio first, a lesson never met before; text support saves ungraded"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "IV-REQ-04: learner-started audio first; no text or key before answering"
         }
       ],
-      "gap": "caption_seen and day 7/14 in apps/web not yet",
       "plan": "G2-c part 2 (audio, diagnostics, 4 skills, progress)"
     },
     {
       "id": "MULTI-10",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "EXAM: no learning overlays, pop quizzes, karaoke, hints, mascots, AI grades",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "app/tests/exam-core.test.mjs",
@@ -1320,9 +1338,16 @@
         {
           "file": "app/tests/exam-core.test.mjs",
           "contains": "all objective choices score by source keys but open writing/speaking remain ungraded"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "EXAM rehearsal (XState): no aids before finish, persisted navigation survives reload, results only after a durable finish"
+        },
+        {
+          "file": "apps/web/e2e/exam-conditions.spec.ts",
+          "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices"
         }
       ],
-      "gap": "Legacy EXAM only",
       "plan": "G2-c EXAM engine in apps/web"
     },
     {
@@ -1485,15 +1510,18 @@
       "id": "IV-REQ-10",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Mode isolation: zero trainer feedback in exam",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "app/tests/exam-core.test.mjs",
           "contains": "all question keys are hidden behind finishSession in the scoring API"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "EXAM rehearsal (XState): no aids before finish, persisted navigation survives reload, results only after a durable finish"
         }
       ],
-      "plan": "G2-c EXAM engine in apps/web",
-      "gap": "Legacy EXAM only; apps/web has no EXAM yet"
+      "plan": "G2-c EXAM engine in apps/web"
     },
     {
       "id": "IV-REQ-11",
@@ -2380,9 +2408,17 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "Negotiation: partner asks to clarify → second wording before the script → confirm; reload keeps it; condition changes only after own role-play"
+        },
+        {
+          "file": "apps/web/e2e/scenario.spec.ts",
+          "contains": "whole task run (task-based): a role and goal; a purpose before understanding; a changed condition carried above the task screen"
+        },
+        {
+          "file": "apps/web/e2e/data.spec.ts",
+          "contains": "LEARN-16/WEB-07: my data — verified JSON export, then separate typed-confirmation erase of EXAM and LEARN"
         }
       ],
-      "gap": "Each skill has its own mission; no single integrated 4-skill mission; export/clear UI not in apps/web."
+      "gap": "«Ціла справа» in a place joins understanding (reading/listening), saying (dialogue) and writing in one situation with first attempts, explanation, self-repair and a changed condition; «Мої дані» exports and erases. Not yet: the whole task is built only in places that have all the steps, from S2-pending drafts, and no delayed outcome of the integrated cycle is measured."
     },
     {
       "id": "GL-03",
@@ -3366,7 +3402,7 @@
       "id": "R6-02",
       "source": "research/pedagogy/33-r06-transparent-adaptive-finnish-learning-2026-10.md",
       "summary": "LEARN only; never EXAM-only content or answer leaks",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
@@ -3375,9 +3411,16 @@
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "extensions are off by default: labelled drafts excluded unless explicitly allowed"
+        },
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "IV-REQ-05 reading: answer first; keys + exact evidence span with label only after; EXAM texts excluded"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "bank from real repo content is valid, withheld from EXAM and from every LEARN pool"
         }
-      ],
-      "gap": "apps/web has no EXAM items yet, so no explicit exclusion test exists."
+      ]
     },
     {
       "id": "R6-03",
@@ -3565,14 +3608,25 @@
       "id": "R6-14",
       "source": "research/pedagogy/33-r06-transparent-adaptive-finnish-learning-2026-10.md",
       "summary": "Low data cap, export/delete, local privacy, no default telemetry",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/import.spec.ts",
           "contains": "imports legacy progress from this device: preview → backup download → confirm → verified; old data untouched"
+        },
+        {
+          "file": "apps/web/e2e/data.spec.ts",
+          "contains": "LEARN-16/WEB-07: my data — verified JSON export, then separate typed-confirmation erase of EXAM and LEARN"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "no engagement theatre, notification prompts or tracking"
+        },
+        {
+          "file": "packages/domain/test/places.test.ts",
+          "contains": "known first outcomes preserve earned keys and ungraded practice after eviction and replay"
         }
-      ],
-      "gap": "No telemetry exists; export/delete UI not built in apps/web."
+      ]
     },
     {
       "id": "R6-15",
@@ -4741,14 +4795,29 @@
       "id": "R11-08",
       "source": "research/architecture/r11-offline-integrity-resilience-2026-10.md",
       "summary": "Eviction/quota user-visible warning + usable export",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "errors are typed StorageError"
+        },
+        {
+          "file": "apps/web/e2e/storage-health.spec.ts",
+          "contains": "low estimated quota and absent browser storage are communicated without changing user data"
+        },
+        {
+          "file": "apps/web/e2e/storage-health.spec.ts",
+          "contains": "best-effort storage is disclosed; persistence is requested only on an explicit click"
+        },
+        {
+          "file": "apps/web/e2e/data.spec.ts",
+          "contains": "LEARN-16/WEB-07: my data — verified JSON export, then separate typed-confirmation erase of EXAM and LEARN"
+        },
+        {
+          "file": "apps/web/e2e/import.spec.ts",
+          "contains": "quota abort after queued learner write leaves no partial import or receipt; retry succeeds"
         }
-      ],
-      "gap": "Quota mapped to a typed error; no quota UI test; export only via the legacy backup flow."
+      ]
     },
     {
       "id": "R11-09",
@@ -4829,7 +4898,7 @@
       "id": "R11-15",
       "source": "research/architecture/r11-offline-integrity-resilience-2026-10.md",
       "summary": "Writing/voice privacy; no forced cloud or AI evaluation",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/diagnostic.spec.ts",
@@ -4838,9 +4907,20 @@
         {
           "file": "packages/domain/test/diagnostic.test.ts",
           "contains": "speaking accepts a text plan or a session-only voice flag; empty is refused; audio is never in evidence"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "no engagement theatre, notification prompts or tracking"
+        },
+        {
+          "file": "apps/web/e2e/csp.spec.ts",
+          "contains": "built app: strict same-origin Content-Security-Policy and no-referrer are present"
+        },
+        {
+          "file": "apps/web/e2e/exam-voice.spec.ts",
+          "contains": "E06: without consent a recording is page-only and does not survive reload"
         }
-      ],
-      "gap": "No network/AI calls exist; no automated test asserting zero network requests."
+      ]
     },
     {
       "id": "R11-16",
@@ -5295,7 +5375,7 @@
       "id": "CURATED-03",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "No AI dependency in the learner runtime",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "packages/domain/test/diagnostic.test.ts",
@@ -5304,9 +5384,16 @@
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "explanations describe observed signals only"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "no engagement theatre, notification prompts or tracking"
+        },
+        {
+          "file": "apps/web/e2e/csp.spec.ts",
+          "contains": "built app: strict same-origin Content-Security-Policy and no-referrer are present"
         }
-      ],
-      "gap": "No LLM/network model is used anywhere; no automated test asserts zero network/model calls."
+      ]
     },
     {
       "id": "CURATED-04",
@@ -6008,8 +6095,23 @@
       "id": "LEARN-01",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Adaptive Mix (recommended) alternating all four skills by real gaps and SRS",
-      "status": "NOT_YET",
-      "plan": "4-skill scheduler on top of the R06 ranker (currently cloze only)."
+      "status": "PARTIAL",
+      "plan": "4-skill scheduler on top of the R06 ranker (currently cloze only).",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "session plan: a fresh learner's 30 minutes are new tasks in different skills with reasons; one main action; nothing stored"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "review first: a phrase due today opens directly"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "manual choice: a chosen skill that does not fit the time is said honestly; a longer session offers it; a chosen place filters"
+        }
+      ],
+      "gap": "Home's 10/20/30-minute plan mixes skills: due reviews first, then a weak spot, then new tasks in different skills, each with its reason and a manual choice of skill or place. Not yet: it is planned per session and stored nowhere (no persistent «mix» mode), and alternation follows the plan's order, not measured per-skill gaps."
     },
     {
       "id": "LEARN-02",
@@ -6192,7 +6294,7 @@
       "id": "LEARN-12",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Small sessions 10/20/30 min, big 'Continue', clear next mission, no forced streak",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
@@ -6201,15 +6303,22 @@
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R06: mission explains why it was chosen and lets the learner pick another"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "session plan: a fresh learner's 30 minutes are new tasks in different skills with reasons; one main action; nothing stored"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "review first: a phrase due today opens directly"
         }
-      ],
-      "gap": "Session length choice (DEC-01) not built."
+      ]
     },
     {
       "id": "LEARN-13",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Prove learning: 7/14-day unseen checks; repeating the same key is not B1 evidence",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
@@ -6218,9 +6327,24 @@
         {
           "file": "packages/domain/test/retention-parity.test.ts",
           "contains": "a missed day-7 window is reported missed on day 14, never passed retroactively"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable; alone on the screen"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 writing: withheld prompt, own text saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 listening: audio first, a lesson never met before; text support saves ungraded"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "bank from real repo content is valid, withheld from EXAM and from every LEARN pool"
         }
-      ],
-      "gap": "Delayed unseen checks only for grammar writing transfer (GL-03)."
+      ]
     },
     {
       "id": "LEARN-14",
@@ -6243,7 +6367,7 @@
       "id": "LEARN-15",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "'Why this task now?' for every recommendation",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
@@ -6252,9 +6376,16 @@
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "explanations describe observed signals only"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "UIO-01 home: one recommended next step with its reason"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "session plan: a fresh learner's 30 minutes are new tasks in different skills with reasons; one main action; nothing stored"
         }
-      ],
-      "gap": "Reasons shown for cloze recommendations only."
+      ]
     },
     {
       "id": "LEARN-16",
@@ -6443,7 +6574,7 @@
       "id": "LE-10",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Unseen transfer at 7/14 days with exposure log, 4 skill streams",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
@@ -6456,9 +6587,24 @@
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
           "contains": "LE-10: own earlier Finnish sentence remains hidden until delayed answer is durably saved"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable; alone on the screen"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 writing: withheld prompt, own text saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 listening: audio first, a lesson never met before; text support saves ungraded"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "bank from real repo content is valid, withheld from EXAM and from every LEARN pool"
         }
-      ],
-      "gap": "Only the grammar writing stream exists."
+      ]
     },
     {
       "id": "LE-11",
@@ -6718,8 +6864,19 @@
       "id": "MODE-02",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "learn offers adaptive_mix (recommended), structured course and skill focus",
-      "status": "NOT_YET",
-      "plan": "Same plan as LEARN-01/02/03."
+      "status": "PARTIAL",
+      "plan": "Same plan as LEARN-01/02/03.",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "session plan: a fresh learner's 30 minutes are new tasks in different skills with reasons; one main action; nothing stored"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "manual choice: a chosen skill that does not fit the time is said honestly; a longer session offers it; a chosen place filters"
+        }
+      ],
+      "gap": "The session plan offers a mix (default) or a chosen skill or place for one session; there is no stored mode switch and no structured course."
     },
     {
       "id": "MODE-03",
@@ -7016,7 +7173,7 @@
       "id": "PER-06",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Same-question memorisation never counts as B1 progress; unseen 7/14-day checks",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
@@ -7025,15 +7182,30 @@
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
           "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable; alone on the screen"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 writing: withheld prompt, own text saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 listening: audio first, a lesson never met before; text support saves ungraded"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "bank from real repo content is valid, withheld from EXAM and from every LEARN pool"
         }
-      ],
-      "gap": "Unseen checks for grammar writing only."
+      ]
     },
     {
       "id": "PER-07",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Local by default: no login, analytics, mic upload or hidden sync",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/diagnostic.spec.ts",
@@ -7042,9 +7214,20 @@
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "starts blank at revision 0, commits atomically and reads back after reopen"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "no engagement theatre, notification prompts or tracking"
+        },
+        {
+          "file": "apps/web/e2e/csp.spec.ts",
+          "contains": "built app: strict same-origin Content-Security-Policy and no-referrer are present"
+        },
+        {
+          "file": "apps/web/e2e/exam-voice.spec.ts",
+          "contains": "E06: without consent a recording is page-only and does not survive reload"
         }
-      ],
-      "gap": "No such features exist; no automated test asserts zero network requests."
+      ]
     },
     {
       "id": "SIM-01",
@@ -7784,7 +7967,7 @@
       "id": "IV2-AC-15",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "7/14-day unseen uses new assessment-eligible items without media cues",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
@@ -7793,9 +7976,24 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable; alone on the screen"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 writing: withheld prompt, own text saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 listening: audio first, a lesson never met before; text support saves ungraded"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "bank from real repo content is valid, withheld from EXAM and from every LEARN pool"
         }
-      ],
-      "gap": "Delayed checks only for grammar writing (GL-03)."
+      ]
     },
     {
       "id": "IV2-AC-16",
@@ -7981,14 +8179,21 @@
       "id": "IV-13",
       "source": "research/ux/18-interactive-visual-learning-evidence-2026-10.md",
       "summary": "Micro-missions 10–20 min with meaningful topic choice",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R06: mission explains why it was chosen and lets the learner pick another"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "session plan: a fresh learner's 30 minutes are new tasks in different skills with reasons; one main action; nothing stored"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "manual choice: a chosen skill that does not fit the time is said honestly; a longer session offers it; a chosen place filters"
         }
-      ],
-      "gap": "Task choice exists; session length and topic choice not built."
+      ]
     },
     {
       "id": "IV-14",
@@ -8246,7 +8451,7 @@
       "id": "IV-AC-14",
       "source": "research/ux/18-interactive-visual-learning-evidence-2026-10.md",
       "summary": "7/14-day test uses new item IDs/contexts from a separate bank",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
@@ -8255,9 +8460,24 @@
         {
           "file": "packages/domain/test/retention-parity.test.ts",
           "contains": "records match; duplicate, early, wrong-day and empty submissions fail in both"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable; alone on the screen"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 writing: withheld prompt, own text saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 listening: audio first, a lesson never met before; text support saves ungraded"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "bank from real repo content is valid, withheld from EXAM and from every LEARN pool"
         }
-      ],
-      "gap": "Separate transfer bank for grammar writing only."
+      ]
     },
     {
       "id": "IV-AC-15",
@@ -8393,8 +8613,23 @@
       "id": "AC-02",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Learning → mix: all four skills, adaptive alternation, no blind random",
-      "status": "NOT_YET",
-      "plan": "With LEARN-01."
+      "status": "PARTIAL",
+      "plan": "With LEARN-01.",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "session plan: a fresh learner's 30 minutes are new tasks in different skills with reasons; one main action; nothing stored"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "review first: a phrase due today opens directly"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "manual choice: a chosen skill that does not fit the time is said honestly; a longer session offers it; a chosen place filters"
+        }
+      ],
+      "gap": "Home's 10/20/30-minute plan mixes skills: due reviews first, then a weak spot, then new tasks in different skills, each with its reason and a manual choice of skill or place. Not yet: it is planned per session and stored nowhere (no persistent «mix» mode), and alternation follows the plan's order, not measured per-skill gaps."
     },
     {
       "id": "AC-03",
@@ -8621,14 +8856,21 @@
       "id": "AC-24",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Empty/insufficient bank → honest 'not enough verified tasks' blocker",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/src/App.tsx",
           "contains": "завдання «значення → форма» з'являться після рецензії"
+        },
+        {
+          "file": "apps/web/e2e/release.spec.ts",
+          "contains": "release build: every learning section and the YKI rehearsal show «Ще не перевірено» instead of drafts"
+        },
+        {
+          "file": "apps/web/e2e/release.spec.ts",
+          "contains": "release build: a session plan offers no draft — with nothing published it says so instead of planning"
         }
-      ],
-      "gap": "Honest notice exists for R08 only; no E2E and no general bank-size blocker."
+      ]
     },
     {
       "id": "AC-25",
@@ -9072,14 +9314,29 @@
       "id": "AC-56",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Independent 7/14-day items are new and never shown in learn/exam",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
           "contains": "IV-REQ-03: day-7 delayed check appears only after 7 real days, is saved ungraded and not repeatable"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable; alone on the screen"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 writing: withheld prompt, own text saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 listening: audio first, a lesson never met before; text support saves ungraded"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "bank from real repo content is valid, withheld from EXAM and from every LEARN pool"
         }
-      ],
-      "gap": "Grammar writing only."
+      ]
     },
     {
       "id": "AC-57",
@@ -9101,7 +9358,7 @@
       "id": "AC-58",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Quick start 10/20/30 min; missing streak never blocks or erases progress",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
@@ -9110,9 +9367,16 @@
         {
           "file": "app/tests/r08-motivation-core.test.mjs",
           "contains": "after a break, nonjudgmental comeback; no penalty or streak pressure"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "session plan: a fresh learner's 30 minutes are new tasks in different skills with reasons; one main action; nothing stored"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "no engagement theatre, notification prompts or tracking"
         }
-      ],
-      "gap": "Session length choice not built."
+      ]
     },
     {
       "id": "AC-59",
@@ -9446,7 +9710,7 @@
       "id": "C-05",
       "source": "docs/27-stack-architecture-compatibility-and-implementation-gates.md",
       "summary": "LEARN localStorage → IDB migration without loss, with export and idempotent retry",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/import.spec.ts",
@@ -9455,9 +9719,12 @@
         {
           "file": "apps/web/e2e/import.spec.ts",
           "contains": "a backup file with unknown fields or truncation risk is blocked with a clear reason"
+        },
+        {
+          "file": "apps/web/e2e/import.spec.ts",
+          "contains": "quota abort after queued learner write leaves no partial import or receipt; retry succeeds"
         }
-      ],
-      "gap": "Import is atomic with backup and receipt; idempotent retry of the same import is not tested in apps/web."
+      ]
     },
     {
       "id": "C-06",
@@ -9592,7 +9859,7 @@
       "id": "REL-04",
       "source": "docs/24-reliability-hardened-architecture-web-android.md",
       "summary": "Disk full/quota exceeded blocks progression with a recoverable warning, never silent loss",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
@@ -9601,9 +9868,16 @@
         {
           "file": "app/tests/attempt-storage.test.mjs",
           "contains": "disk failure rejects whole logical unit and retry is permitted"
+        },
+        {
+          "file": "apps/web/e2e/import.spec.ts",
+          "contains": "quota abort after queued learner write leaves no partial import or receipt; retry succeeds"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic-restore.spec.ts",
+          "contains": "Diagnostic: injected IDB quota abort rolls back evidence AND phase; reload safely retries once"
         }
-      ],
-      "gap": "Quota maps to a typed error; no UI test of the warning."
+      ]
     },
     {
       "id": "REL-05",
@@ -9732,9 +10006,21 @@
         {
           "file": "apps/web/e2e/diagnostic.spec.ts",
           "contains": "speaking voice needs explicit consent; recording stays in the tab and only a flag is saved"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "no engagement theatre, notification prompts or tracking"
+        },
+        {
+          "file": "apps/web/e2e/csp.spec.ts",
+          "contains": "built app: strict same-origin Content-Security-Policy and no-referrer are present"
+        },
+        {
+          "file": "apps/web/e2e/exam-voice.spec.ts",
+          "contains": "E06: without consent a recording is page-only and does not survive reload"
         }
       ],
-      "gap": "No cloud, AI or uploads exist; no automated secret/network test."
+      "gap": "No cloud, AI, accounts or uploads exist: every screen is checked for requests to other origins (none) under a strict same-origin CSP, and a voice recording is kept only on the device with consent. Not yet: a scan of the built bundle for API keys or secrets; EU RLS applies only if a cloud is ever added."
     },
     {
       "id": "REL-15",
