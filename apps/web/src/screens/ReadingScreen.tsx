@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, readingEvidence, readingReducer, readingView, startReading, ReadingError,
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { addDiagnostic, glossMarks, readingEvidence, readingReducer, readingView, startReading, ReadingError,
   type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession } from "@hospodar/domain";
 import { readingItems } from "../content/reading.ts";
 import { readingPayload, validReadingDraft } from "../storage/readingDraft.ts";
@@ -113,7 +113,39 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   const [status, setStatus] = useState<"idle" | "dirty" | "saving" | "saved" | "error">(initialDraft ? "saved" : "idle");
   const [error, setError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const [openTerm, setOpenTerm] = useState<string | null>(null);     // one gloss at a time (anti-overload)
+  const [showBase, setShowBase] = useState(false);
   const v = readingView(s, item);
+  const marks = v.glosses ? glossMarks(item.text_fi, v.glosses) ?? [] : [];
+  const openGloss = openTerm ? v.glosses?.find(g => g.term_fi === openTerm) ?? null : null;
+  /**
+   * Open a word's meaning. It is recorded in the session and written to the device draft at once, so a reload cannot
+   * turn the answers after it back into independent ones; an answer is only accepted after that write (transition()).
+   */
+  function gloss(term: string) {
+    if (busy.current) return;
+    if (openTerm === term) { setOpenTerm(null); return; }
+    let next: ReadingSession;
+    try { next = readingReducer(latest.current, item, { type: "GLOSS", term }); } catch { return; }
+    const changed = JSON.stringify(next) !== JSON.stringify(latest.current);
+    latest.current = next; setS(next); setOpenTerm(term); setShowBase(false);
+    if (changed) void checkpoint(next, inputRef.current).catch(handleError);
+  }
+  /** One segment of the text with its marked words as buttons; a mark crossing a segment edge stays plain text. */
+  function withGlosses(text: string, start: number) {
+    const parts: ReactNode[] = [];
+    let pos = 0;
+    for (const m of marks) {
+      if (m.start < start + pos || m.end > start + text.length) continue;
+      const a = m.start - start, b = m.end - start;
+      if (a > pos) parts.push(text.slice(pos, a));
+      parts.push(<button key={m.term} type="button" className="gloss-term" aria-expanded={openTerm === m.term} aria-controls="gloss-box"
+        onClick={() => gloss(m.term)}>{text.slice(a, b)}</button>);
+      pos = b;
+    }
+    if (pos < text.length) parts.push(text.slice(pos));
+    return parts;
+  }
   // A new phase starts at its heading; the next question of the same phase gets the focus itself, so on a phone the
   // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).
   const questionRef = useRef<HTMLSpanElement>(null);
@@ -234,12 +266,36 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       <ThresholdRoute steps={["Питання", "Перевірка", "Нова ситуація"]} current={{ questions: 0, feedback: 1, transfer: 2, done: 3 }[s.phase]} accent="reading" />
       <TrustNote />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене читання відновлено з цього пристрою.</p>}
-      {v.showText && (
-        <div className="prompt reading-text" lang="fi">
-          {v.segments.map((seg, i) => seg.questionNumber === null ? <span key={i}>{seg.text}</span> : (
-            <mark key={i} className="learning-cue evidence-span">{seg.text}<span className="cue-label" lang="uk"> ← питання {seg.questionNumber}</span></mark>
-          ))}
-        </div>
+      {v.showText && (() => {
+        let offset = 0;
+        return <div className="prompt reading-text" lang="fi">
+          {v.segments.map((seg, i) => {
+            const start = offset; offset += seg.text.length;
+            return seg.questionNumber === null ? <span key={i}>{withGlosses(seg.text, start)}</span> : (
+              <mark key={i} className="learning-cue evidence-span">{withGlosses(seg.text, start)}<span className="cue-label" lang="uk"> ← питання {seg.questionNumber}</span></mark>
+            );
+          })}
+        </div>;
+      })()}
+      {v.showText && v.glosses && (
+        <>
+          {/* Open: pinned to the bottom of the screen while the text scrolls, so a word tapped high in a long text shows its meaning at once. */}
+          <div id="gloss-box" className="gloss-box" data-open={openGloss ? "true" : "false"} data-testid="gloss-box">
+            <p role="status">{openGloss
+              ? <><span lang="fi">{openGloss.term_fi}</span> — {openGloss.gloss_uk}</>
+              : "Слова з пунктирним підкресленням можна торкнутися: з'явиться значення українською, по одному слову."}</p>
+            {openGloss && <div className="gloss-actions">
+              {openGloss.base_uk && (showBase
+                ? <p className="muted">Словникова форма: <span lang="fi">{openGloss.base_uk.split(" — ")[0]}</span>{openGloss.base_uk.includes(" — ") ? ` — ${openGloss.base_uk.split(" — ").slice(1).join(" — ")}` : ""}</p>
+                : <button type="button" className="link-btn" onClick={() => setShowBase(true)}>Словникова форма</button>)}
+              <button type="button" className="link-btn" onClick={() => setOpenTerm(null)}>Сховати</button>
+            </div>}
+          </div>
+          {s.phase === "questions" && <p className="muted" data-testid="gloss-rule">{v.supportedFrom
+            ? `Ти відкрив(ла) переклад слова: відповіді з питання ${v.supportedFrom} збережуться як «з підтримкою», без балу.`
+            : "Переклад — це підтримка: якщо відкриєш його, відповідь на це й наступні питання збережеться як «з підтримкою», без балу."}</p>}
+          <p className="muted">Переклади слів — чернетка, ще не перевірена викладачем фінської (S2).</p>
+        </>
       )}
       {s.phase === "questions" && v.question && (
         <form onSubmit={e => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, value: inputRef.current }); }} noValidate>
@@ -281,6 +337,9 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
                       ))}
                     </div>
                   </>
+                ) : v.supportedFrom !== null && r.n >= v.supportedFrom ? (
+                  <><strong>{r.correct ? "Збігається з ключем" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span>
+                    <br /><span className="muted" data-testid={`supported-${r.n}`}>Після перекладу слова — з підтримкою, без балу.</span></>
                 ) : (
                   <><strong>{r.correct ? "Правильно з першої спроби" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span></>
                 )}
@@ -323,7 +382,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       )}
       {s.phase === "done" && (
         <div className="feedback" role="status">
-          <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — з першої спроби; відкриті відповіді й нове завдання — без оцінки.</p>
+          <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — з першої спроби{s.glossFrom !== undefined ? " (після перекладу слова — з підтримкою, без балу)" : ""}; відкриті відповіді й нове завдання — без оцінки.</p>
           <MediationStep itemId={item.id} title_fi={item.title_fi} text_fi={item.text_fi} repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />
           <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку текстів</button></div>
         </div>

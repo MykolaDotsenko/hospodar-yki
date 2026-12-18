@@ -88,3 +88,44 @@ test("on a phone the next question takes the focus in place: no jump back above 
   expect(top).toBeLessThan(844);                                                         // the question is on screen
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(200);                        // not sent back to the top
 });
+
+test("word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary form on request; answers after it are saved as supported, kept over a reload; no gloss in the new task", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-reading").click();
+  await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
+  const box = page.getByTestId("gloss-box");
+  await expect(box).toContainText("пунктирним підкресленням");
+  await expect(page.getByTestId("gloss-rule")).toContainText("якщо відкриєш його");
+  await expect(page.locator(".reading-text .gloss-term")).toHaveCount(6);
+  await page.getByLabel("Ei tarvitse").check();                                                   // question 1 answered independently
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "kokoontuu" }).click();
+  await expect(box.getByRole("status")).toHaveText("kokoontuu — збирається, зустрічається");
+  await expect(page.getByRole("button", { name: "kokoontuu" })).toHaveAttribute("aria-expanded", "true");
+  await box.getByRole("button", { name: "Словникова форма" }).click();
+  await expect(box).toContainText("Словникова форма: kokoontua — збиратися (про групу)");
+  await page.getByRole("button", { name: "Ohjaaja" }).click();                                    // one at a time
+  await expect(box.getByRole("status")).toHaveText("Ohjaaja — ведучий, інструктор групи");
+  await expect(page.getByRole("button", { name: "kokoontuu" })).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByTestId("gloss-rule")).toContainText("відповіді з питання 2 збережуться як «з підтримкою»");
+  expect(await serious(page)).toEqual([]);
+
+  await page.reload();                                                                             // the support record survives
+  await page.getByTestId("nav-reading").click();
+  await expect(page.getByText("Незавершене читання відновлено з цього пристрою.")).toBeVisible();
+  await expect(page.getByTestId("gloss-rule")).toContainText("відповіді з питання 2");
+  await page.getByLabel("Väärin").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByLabel(/Mitä tehdään tapaamisen alussa/).fill("Lyhyt tutustumisharjoitus.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.getByText("Правильно з першої спроби")).toHaveCount(1);                       // question 1 only
+  await expect(page.getByTestId("supported-2")).toHaveText("Після перекладу слова — з підтримкою, без балу.");
+  await expect(page.getByText("Збігається з ключем")).toHaveCount(1);
+  await page.getByRole("button", { name: "Те саме за змістом" }).click();
+  await page.getByRole("button", { name: "Далі: написати" }).click();
+  await expect(page.locator(".gloss-term")).toHaveCount(0);                                       // the new task has no text and no gloss
+  await expect(page.getByTestId("gloss-box")).toHaveCount(0);
+  await page.getByLabel(/Твій текст фінською/).fill("Hei! Tulen kielikahvilaan ensi keskiviikkona.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/після перекладу слова — з підтримкою, без балу/)).toBeVisible();
+});

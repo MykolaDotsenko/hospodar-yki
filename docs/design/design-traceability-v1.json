@@ -7307,8 +7307,22 @@
       "id": "IV2-01",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "Gloss-on-demand, one primary gloss, anti-overload",
-      "status": "NOT_YET",
-      "plan": "After S2 glossary data; one gloss + 'show more', logged as assisted."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary form on request; answers after it are saved as supported, kept over a reload; no gloss in the new task"
+        },
+        {
+          "file": "packages/domain/test/reading.test.ts",
+          "contains": "a gloss opened before an answer makes that and every later objective answer supported and ungraded; earlier answers stay scored"
+        },
+        {
+          "file": "apps/web/src/storage/readingDraft.test.ts",
+          "contains": "a paused reading keeps the opened word glosses and from which question answers are supported; an impossible support record is refused"
+        }
+      ],
+      "gap": "Built for LEARN reading texts only; glossary is an S2-pending draft (release shows none); no gloss_exposure analytics beyond the local session/draft; combined-gloss variant (IV2-AC-01) not built."
     },
     {
       "id": "IV2-02",
@@ -7588,6 +7602,10 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "slower speed keeps pitch and marks the attempt as supported"
+        },
+        {
+          "file": "packages/domain/test/reading.test.ts",
+          "contains": "a gloss opened before an answer makes that and every later objective answer supported and ungraded; earlier answers stay scored"
         }
       ]
     },
@@ -13615,9 +13633,21 @@
         {
           "file": "apps/web/e2e/practice.spec.ts",
           "contains": "Phrase card: model hidden until own answer, self-comparison required before the new situation"
+        },
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary form on request; answers after it are saved as supported, kept over a reload; no gloss in the new task"
+        },
+        {
+          "file": "packages/domain/test/reading.test.ts",
+          "contains": "a gloss opened before an answer makes that and every later objective answer supported and ungraded; earlier answers stay scored"
+        },
+        {
+          "file": "packages/domain/test/reading.test.ts",
+          "contains": "every real gloss marks a whole word of its own text once, at most 8 per text, a Ukrainian meaning; drafts stay S2-pending"
         }
       ],
-      "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; no on-demand word gloss inside reading texts."
+      "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; since 18.12.2026 an on-demand word gloss in all 9 LEARN reading texts (57 glosses, at most 8 per text, one meaning at a time, the dictionary form only on request; answers given after a gloss are saved as supported and ungraded, also over a reload). Gaps: the glosses are an S2-pending editorial draft (a release build shows none until published); no glosses in listening transcripts or dialogues; single vs combined gloss not compared as controlled variants (IV2-AC-01); no delayed vocabulary outcome measured."
     },
     {
       "id": "interleaving-grammar",

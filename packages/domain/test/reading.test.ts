@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, evidenceSpans, learnReadingPool, readingEvidence, readingReducer, readingView, startReading, validateReadingItem,
+import { addDiagnostic, blankState, evidenceSpans, glossRuns, learnReadingPool, READING_GLOSS_MAX, readingEvidence, readingReducer, readingView, startReading, validateReadingItem,
   ReadingError, type ReadingEvent, type ReadingItem, type ReadingSession } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
@@ -56,5 +56,65 @@ describe("interactive reading: evidence span only after answering (IV-REQ-05, IV
     let st = blankState();
     for (const e of ev) st = addDiagnostic(st, e);
     expect(st.diagnostics).toHaveLength(I.questions.length + 1);
+  });
+});
+
+describe("word gloss on demand in reading (method glosses, IV2-01, IV2-AC-14)", () => {
+  const bank = JSON.parse(readFileSync(new URL("learning/exercises/b1/contextual/reading-glosses-v1.json", root), "utf8")).items as
+    { reading_item_id: string; glosses: NonNullable<ReadingItem["glosses"]>; quality_status: string }[];
+  const withG = (i: ReadingItem): ReadingItem => ({ ...i, glosses: bank.find(b => b.reading_item_id === i.id)!.glosses });
+
+  it("every real gloss marks a whole word of its own text once, at most 8 per text, a Ukrainian meaning; drafts stay S2-pending", () => {
+    expect(bank.map(b => b.reading_item_id).sort()).toEqual(items.map(i => i.id).sort());
+    for (const b of bank) {
+      const item = withG(items.find(i => i.id === b.reading_item_id)!);
+      expect(validateReadingItem(item), b.reading_item_id).toBe(true);
+      expect(b.glosses.length).toBeLessThanOrEqual(READING_GLOSS_MAX);
+      expect(b.quality_status).toBe("pending_S2_teacher_review");
+      const runs = glossRuns(item.text_fi, b.glosses)!;
+      expect(runs.map(r => r.text).join("")).toBe(item.text_fi);                                  // the text is unchanged
+      expect(runs.filter(r => r.term).map(r => r.term).sort()).toEqual(b.glosses.map(g => g.term_fi).sort());
+    }
+    const base = withG(I);
+    expect(validateReadingItem({ ...base, glosses: [{ term_fi: "kahvi", gloss_uk: "кава" }] })).toBe(false);       // only inside «kielikahvila»: not a whole word
+    expect(validateReadingItem({ ...base, glosses: [{ term_fi: "kokoontuu", gloss_uk: "kokoontua" }] })).toBe(false); // a Finnish «meaning»
+    expect(validateReadingItem({ ...base, glosses: [...base.glosses!, ...base.glosses!.slice(0, 1)] })).toBe(false); // the same word twice
+    expect(validateReadingItem({ ...base, glosses: Array.from({ length: 9 }, () => base.glosses![0]!) })).toBe(false);
+  });
+
+  it("a gloss opened before an answer makes that and every later objective answer supported and ungraded; earlier answers stay scored", () => {
+    const G = withG(I);
+    const rG = (events: ReadingEvent[]) => events.reduce((x, e) => readingReducer(x, G, e), startReading(G));
+    const [a1, ...rest] = G.questions.map(q => ({ type: "ANSWER" as const, questionId: q.id,
+      value: q.type === "single_choice" ? String(q.correct_index) : q.type === "true_false" ? String(q.answer) : "Lyhyt harjoitus." }));
+    const term = G.glosses![0]!.term_fi;
+    let s = rG([a1!, { type: "GLOSS", term }, { type: "GLOSS", term }, ...rest]);
+    expect(s.glossFrom).toBe(1);
+    expect(s.glossed).toEqual([term]);                                                            // once, however often opened
+    expect(readingView(s, G).supportedFrom).toBe(2);
+    for (const q of G.questions) if (q.type === "open") s = readingReducer(s, G, { type: "JUDGE", questionId: q.id, judgement: "same" });
+    s = readingReducer(readingReducer(s, G, { type: "TO_TRANSFER", kind: "writing" }), G, { type: "SUBMIT_TRANSFER", text: "Tulen mukaan." });
+    const ev = readingEvidence(s, G);
+    const objective = G.questions.map((q, i) => ({ q, i, e: ev.find(e => e.taskId === q.id)! })).filter(x => x.q.type !== "open");
+    for (const { i, e } of objective) {
+      if (i < 1) expect(e.status, `question ${i + 1}`).toBe("scored");
+      else { expect(e.status, `question ${i + 1}`).toBe("ungraded"); expect(String((e as { response?: string }).response)).toMatch(/^supported:gloss/); }
+    }
+    expect(ev.filter(e => e.status === "scored").every(e => "correct" in e)).toBe(true);
+    expect(() => readingReducer(s, G, { type: "GLOSS", term })).toThrow(ReadingError);             // done: no glosses
+  });
+
+  it("a gloss after all answers supports nothing; an unknown word or a text without glosses refuses it; the transfer has no text and no gloss", () => {
+    const G = withG(I);
+    let s = answers().reduce((x, e) => readingReducer(x, G, e), startReading(G));
+    s = readingReducer(s, G, { type: "GLOSS", term: G.glosses![1]!.term_fi });
+    expect(s.glossFrom).toBeUndefined();
+    expect(readingView(s, G).supportedFrom).toBeNull();
+    expect(() => readingReducer(startReading(G), G, { type: "GLOSS", term: "kahvi" })).toThrow(ReadingError);
+    expect(() => readingReducer(startReading(I), I, { type: "GLOSS", term: G.glosses![0]!.term_fi })).toThrow(ReadingError);
+    for (const q of G.questions) if (q.type === "open") s = readingReducer(s, G, { type: "JUDGE", questionId: q.id, judgement: "same" });
+    s = readingReducer(s, G, { type: "TO_TRANSFER", kind: "speaking" });
+    expect(readingView(s, G).glosses).toBeNull();
+    expect(() => readingReducer(s, G, { type: "GLOSS", term: G.glosses![0]!.term_fi })).toThrow(ReadingError);
   });
 });

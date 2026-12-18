@@ -1,9 +1,19 @@
 /** Reading texts for LEARN, minus every text an EXAM blueprint uses (EXAM-11 held-out isolation). */
-import { learnReadingPool, validateReadingItem, type ReadingItem } from "@hospodar/domain";
+import { learnReadingPool, validateReadingItem, type ReadingGloss, type ReadingItem } from "@hospodar/domain";
 import pack from "../../../../learning/exercises/b1/contextual/reading-pack-v1.json";
+import glossBank from "../../../../learning/exercises/b1/contextual/reading-glosses-v1.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import { learnerPool } from "./release.ts";
 
-const items = learnerPool((pack as unknown as { items: ReadingItem[] }).items);
-if (!items.every(validateReadingItem)) throw new Error("reading-pack-v1.json has an invalid item");
+/**
+ * Word glosses (method glosses, IV2-01) live in their own S2-pending bank and are joined to their text here. A release
+ * build keeps only published gloss sets, so an unreviewed gloss never reaches a release learner.
+ */
+type GlossSet = { id: string; reading_item_id: string; glosses: ReadingGloss[] };
+const glossSets = learnerPool((glossBank as unknown as { items: GlossSet[] }).items);
+const glossesOf = (id: string) => glossSets.find(g => g.reading_item_id === id)?.glosses;
+
+const items = learnerPool((pack as unknown as { items: ReadingItem[] }).items)
+  .map(i => { const glosses = glossesOf(i.id); return glosses ? { ...i, glosses } : i; });
+if (!items.every(validateReadingItem)) throw new Error("reading-pack-v1.json or reading-glosses-v1.json has an invalid item");
 export const readingItems = learnReadingPool(items, (exam as unknown as { blueprints: { skill_blocks: { skill: string; item_id: string }[] }[] }).blueprints);

@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-18",
+  "purpose": "On-demand word glosses for LEARN reading texts (method glosses, IV2-01): one primary Ukrainian meaning per tapped word, its dictionary form on request. Support, not a key: an answer given after a gloss is saved as supported and ungraded.",
+  "review_note": "Editorial draft written with AI assistance outside the learner runtime; every gloss and base form must be confirmed by a Finnish S2 teacher before release. Not an answer key; never used in EXAM.",
+  "level": "B1 (uncalibrated)",
+  "items": [
+    {
+      "id": "gloss-ctx-reading-01-identity",
+      "reading_item_id": "ctx-reading-01-identity",
+      "glosses": [
+        {
+          "term_fi": "kokoontuu",
+          "gloss_uk": "збирається, зустрічається",
+          "base_uk": "kokoontua — збиратися (про групу)"
+        },
+        {
+          "term_fi": "ilmoittautumista",
+          "gloss_uk": "попереднього запису, реєстрації",
+          "base_uk": "ilmoittautuminen — запис, реєстрація"
+        },
+        {
+          "term_fi": "Ohjaaja",
+          "gloss_uk": "ведучий, інструктор групи",
+          "base_uk": "ohjaaja — керівник групи"
+        },
+        {
+          "term_fi": "jaetaan",
+          "gloss_uk": "розподіляють",
+          "base_uk": "jakaa — ділити, розподіляти"
+        },
+        {
+          "term_fi": "tutustumisharjoitus",
+          "gloss_uk": "вправа на знайомство",
+          "base_uk": "tutustua — знайомитися; harjoitus — вправа"
+        },
+        {
+          "term_fi": "ilmapiirissä",
+          "gloss_uk": "в атмосфері",
+          "base_uk": "ilmapiiri — атмосфера"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-ctx-reading-02-housing",
+      "reading_item_id": "ctx-reading-02-housing",
+      "glosses": [
+        {
+          "term_fi": "huoltotöitä",
+          "gloss_uk": "роботи з обслуговування (ремонт)",
+          "base_uk": "huoltotyö — технічне обслуговування"
+        },
+        {
+          "term_fi": "katkaistaan",
+          "gloss_uk": "перекривають, відключають",
+          "base_uk": "katkaista — перервати, відключити"
+        },
+        {
+          "term_fi": "palautetaan",
+          "gloss_uk": "відновлюють, вмикають знову",
+          "base_uk": "palauttaa — повернути, відновити"
+        },
+        {
+          "term_fi": "etukäteen",
+          "gloss_uk": "заздалегідь"
+        },
+        {
+          "term_fi": "viivästyy",
+          "gloss_uk": "затримується",
+          "base_uk": "viivästyä — затримуватися"
+        },
+        {
+          "term_fi": "ilmoitustaululla",
+          "gloss_uk": "на дошці оголошень",
+          "base_uk": "ilmoitustaulu — дошка оголошень"
+        },
+        {
+          "term_fi": "vesivuodon",
+          "gloss_uk": "протікання води",
+          "base_uk": "vesivuoto — витік води"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-ctx-reading-03-services",
+      "reading_item_id": "ctx-reading-03-services",
+      "glosses": [
+        {
+          "term_fi": "takuu",
+          "gloss_uk": "гарантія"
+        },
+        {
+          "term_fi": "voimassa",
+          "gloss_uk": "чинна, дійсна",
+          "base_uk": "olla voimassa — бути чинним"
+        },
+        {
+          "term_fi": "liitteenä",
+          "gloss_uk": "у вкладенні (до листа)",
+          "base_uk": "liite — вкладення, додаток"
+        },
+        {
+          "term_fi": "varastotilanne",
+          "gloss_uk": "наявність на складі",
+          "base_uk": "varasto — склад; tilanne — ситуація"
+        },
+        {
+          "term_fi": "Säilytä",
+          "gloss_uk": "збережи, не викидай",
+          "base_uk": "säilyttää — зберігати"
+        },
+        {
+          "term_fi": "käsitelty",
+          "gloss_uk": "розглянуто, опрацьовано",
+          "base_uk": "käsitellä — розглядати, опрацьовувати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-ctx-reading-04-culture",
+      "reading_item_id": "ctx-reading-04-culture",
+      "glosses": [
+        {
+          "term_fi": "kokeilukerran",
+          "gloss_uk": "пробне заняття",
+          "base_uk": "kokeilukerta — пробний раз"
+        },
+        {
+          "term_fi": "sisäliikuntakengät",
+          "gloss_uk": "кросівки для залу",
+          "base_uk": "sisäliikunta — спорт у приміщенні; kengät — взуття"
+        },
+        {
+          "term_fi": "venyttelyn",
+          "gloss_uk": "розтяжку",
+          "base_uk": "venyttely — розтяжка"
+        },
+        {
+          "term_fi": "vauhdikkaamman",
+          "gloss_uk": "жвавішу, швидшу",
+          "base_uk": "vauhdikas — жвавий, швидкий"
+        },
+        {
+          "term_fi": "jatkoryhmä",
+          "gloss_uk": "наступна група (продовження курсу)",
+          "base_uk": "jatko — продовження; ryhmä — група"
+        },
+        {
+          "term_fi": "maksullinen",
+          "gloss_uk": "платний"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-ctx-reading-05-travel",
+      "reading_item_id": "ctx-reading-05-travel",
+      "glosses": [
+        {
+          "term_fi": "poikkeusreittiä",
+          "gloss_uk": "зміненим (об'їзним) маршрутом",
+          "base_uk": "poikkeusreitti — тимчасовий маршрут"
+        },
+        {
+          "term_fi": "ei pysähdy",
+          "gloss_uk": "не зупиняється",
+          "base_uk": "pysähtyä — зупинятися"
+        },
+        {
+          "term_fi": "sijaitsee",
+          "gloss_uk": "розташована",
+          "base_uk": "sijaita — розташовуватися"
+        },
+        {
+          "term_fi": "ruuhkat",
+          "gloss_uk": "затори",
+          "base_uk": "ruuhka — затор, тиснява"
+        },
+        {
+          "term_fi": "ylimääräistä",
+          "gloss_uk": "додатковий (час)",
+          "base_uk": "ylimääräinen — додатковий"
+        },
+        {
+          "term_fi": "myöhästyminen",
+          "gloss_uk": "запізнення",
+          "base_uk": "myöhästyä — запізнюватися"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-ctx-reading-06-health",
+      "reading_item_id": "ctx-reading-06-health",
+      "glosses": [
+        {
+          "term_fi": "Kiireettömissä",
+          "gloss_uk": "у нетермінових (справах)",
+          "base_uk": "kiireetön — нетерміновий"
+        },
+        {
+          "term_fi": "arkisin",
+          "gloss_uk": "у робочі дні",
+          "base_uk": "arki — будні"
+        },
+        {
+          "term_fi": "kuluessa",
+          "gloss_uk": "протягом",
+          "base_uk": "kahden arkipäivän kuluessa — протягом двох робочих днів"
+        },
+        {
+          "term_fi": "vastaanottoaika",
+          "gloss_uk": "час прийому (у лікаря)",
+          "base_uk": "vastaanotto — прийом; aika — час"
+        },
+        {
+          "term_fi": "peru",
+          "gloss_uk": "скасуй",
+          "base_uk": "perua — скасувати"
+        },
+        {
+          "term_fi": "hätätilanteisiin",
+          "gloss_uk": "для екстрених ситуацій",
+          "base_uk": "hätätilanne — надзвичайна ситуація"
+        },
+        {
+          "term_fi": "puhelinjonoja",
+          "gloss_uk": "черги на телефонній лінії",
+          "base_uk": "jono — черга"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-ctx-reading-07-work",
+      "reading_item_id": "ctx-reading-07-work",
+      "glosses": [
+        {
+          "term_fi": "kuuluu työaikaan",
+          "gloss_uk": "входить у робочий час",
+          "base_uk": "kuulua — належати, входити до"
+        },
+        {
+          "term_fi": "palautteen",
+          "gloss_uk": "зворотного зв'язку, відгуку",
+          "base_uk": "palaute — відгук, зворотний зв'язок"
+        },
+        {
+          "term_fi": "mennessä",
+          "gloss_uk": "до (певного дня)",
+          "base_uk": "maanantaihin mennessä — до понеділка"
+        },
+        {
+          "term_fi": "Esihenkilöt",
+          "gloss_uk": "безпосередні керівники",
+          "base_uk": "esihenkilö — керівник"
+        },
+        {
+          "term_fi": "työvuorojen",
+          "gloss_uk": "робочих змін",
+          "base_uk": "työvuoro — робоча зміна"
+        },
+        {
+          "term_fi": "suorittaa",
+          "gloss_uk": "виконати, пройти"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-ctx-reading-08-environment",
+      "reading_item_id": "ctx-reading-08-environment",
+      "glosses": [
+        {
+          "term_fi": "jätekatokseen",
+          "gloss_uk": "під навіс для сміттєвих контейнерів",
+          "base_uk": "jätekatos — накрите місце для контейнерів"
+        },
+        {
+          "term_fi": "keräysastia",
+          "gloss_uk": "контейнер для збору"
+        },
+        {
+          "term_fi": "kartongin",
+          "gloss_uk": "картону",
+          "base_uk": "kartonki — картон"
+        },
+        {
+          "term_fi": "Paristoja",
+          "gloss_uk": "батарейки",
+          "base_uk": "paristo — батарейка"
+        },
+        {
+          "term_fi": "sekajätteeseen",
+          "gloss_uk": "у змішане (несортоване) сміття",
+          "base_uk": "sekajäte — змішані відходи"
+        },
+        {
+          "term_fi": "neuvontatilaisuuden",
+          "gloss_uk": "інформаційну зустріч",
+          "base_uk": "neuvonta — консультація; tilaisuus — захід"
+        },
+        {
+          "term_fi": "kierrätystä",
+          "gloss_uk": "переробку, сортування відходів",
+          "base_uk": "kierrätys — вторинна переробка"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-ctx-reading-09-society",
+      "reading_item_id": "ctx-reading-09-society",
+      "glosses": [
+        {
+          "term_fi": "Kansalaisopiston",
+          "gloss_uk": "народного університету (курсів для дорослих)",
+          "base_uk": "kansalaisopisto — заклад освіти для дорослих"
+        },
+        {
+          "term_fi": "ei kuitenkaan varmistu",
+          "gloss_uk": "все ж не підтверджується (одразу)",
+          "base_uk": "varmistua — підтвердитися"
+        },
+        {
+          "term_fi": "vahvistusviestin",
+          "gloss_uk": "лист-підтвердження",
+          "base_uk": "vahvistus — підтвердження; viesti — повідомлення"
+        },
+        {
+          "term_fi": "Suosituimmat",
+          "gloss_uk": "найпопулярніші",
+          "base_uk": "suosittu — популярний"
+        },
+        {
+          "term_fi": "alennuksista",
+          "gloss_uk": "про знижки",
+          "base_uk": "alennus — знижка"
+        },
+        {
+          "term_fi": "puhelimitse",
+          "gloss_uk": "телефоном"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    }
+  ]
+}
