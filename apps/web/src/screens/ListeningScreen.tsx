@@ -156,7 +156,15 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   const after = mediaContext(s) === "learn-after";
   const src = after && variant !== "normal" ? alternates.find(a => a.variant === variant)?.url ?? media.audio : media.audio;
   const credit = (lesson as { credit?: LessonCredit }).credit;
-  useEffect(() => { heading.current?.focus(); }, [s.phase, s.index]);
+  // A new phase starts at its heading; the next question of the same phase gets the focus itself, so on a phone the
+  // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).
+  const questionRef = useRef<HTMLSpanElement>(null);
+  const lastPhase = useRef<string | null>(null);               // null until the first render: the screen opens at its heading
+  useEffect(() => {
+    const samePhase = lastPhase.current === s.phase; lastPhase.current = s.phase;
+    if (samePhase && s.phase === "questions" && questionRef.current) questionRef.current.focus();
+    else heading.current?.focus();
+  }, [s.phase, s.index]);
   useEffect(() => {
     // Restored supported listening must not silently revert to standard speed.
     if (audioRef.current) {
@@ -352,7 +360,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
           void transition({ type: "ANSWER", questionId: v.question!.id, optionIndex: Number(inputRef.current) });
         }}>
           <fieldset className="choices-set" disabled={working}>
-            <legend><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></legend>
+            <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
             {v.question.options_fi.map((o, i) => (
               <label key={i} className="radio"><input type="radio" name="lq" checked={value === String(i)} onChange={() => changeValue(String(i))} /> <span lang="fi">{o}</span></label>
             ))}

@@ -111,7 +111,15 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   const [error, setError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const v = readingView(s, item);
-  useEffect(() => { heading.current?.focus(); }, [s.phase, s.index]);
+  // A new phase starts at its heading; the next question of the same phase gets the focus itself, so on a phone the
+  // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).
+  const questionRef = useRef<HTMLSpanElement>(null);
+  const lastPhase = useRef<string | null>(null);               // null until the first render: the screen opens at its heading
+  useEffect(() => {
+    const samePhase = lastPhase.current === s.phase; lastPhase.current = s.phase;
+    if (samePhase && s.phase === "questions" && questionRef.current) questionRef.current.focus();
+    else heading.current?.focus();
+  }, [s.phase, s.index]);
 
   function checkpoint(state: ReadingSession, input: string) {
     const payload = readingPayload(state, input, item);
@@ -234,7 +242,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
         <form onSubmit={e => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, value: inputRef.current }); }} noValidate>
           {v.question.options_fi ? (
             <fieldset className="choices-set" disabled={working}>
-              <legend><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></legend>
+              <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
               {v.question.options_fi.map((o, i) => {
                 const val = v.question!.type === "true_false" ? (i === 0 ? "true" : "false") : String(i);
                 return <label key={`${v.question!.id}-${i}`} className="radio">
@@ -244,7 +252,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
             </fieldset>
           ) : (
             <>
-              <label className="field" htmlFor="rq-open"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></label>
+              <label className="field" htmlFor="rq-open"><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></label>
               <input id="rq-open" className="answer" lang="fi" autoComplete="off" maxLength={600} disabled={working}
                 value={value} onInput={e => { inputRef.current = e.currentTarget.value; }}
                 onChange={e => changeValue(e.target.value)} />

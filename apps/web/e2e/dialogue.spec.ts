@@ -294,3 +294,21 @@ test("task-based: before the first own word the learner sees who they are, whom 
   await expect(page.getByTestId("dialogue-situation")).toBeVisible();
   await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();
 });
+
+test("on a phone each new line of the conversation takes the focus where it is; the screen does not jump back to its heading at every turn", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("nav-speaking").click();
+  await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
+  await expect(page.getByRole("heading", { name: "Розмова" })).toBeFocused();
+  await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Onko tämä kielikahvila?");
+  await page.getByRole("button", { name: "Сказати" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();                             // the partner's line appears
+  const newest = page.locator(".dialogue .line").last();
+  await expect(newest).toBeFocused();
+  await expect(newest).toContainText("Kyllä on, tervetuloa!");
+  await expect(page.getByRole("heading", { name: "Розмова" })).not.toBeFocused();
+  const top = await newest.evaluate(e => e.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(0);
+  expect(top).toBeLessThan(844);
+});

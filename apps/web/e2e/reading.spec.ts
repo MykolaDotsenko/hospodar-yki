@@ -72,3 +72,19 @@ test("mediation after reading: explain the notice in Ukrainian to a friend witho
   await expect(page.getByTestId("mediation-done")).toContainText("без оцінки");
   expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|рівень|бал:/);
 });
+
+test("on a phone the next question takes the focus in place: no jump back above the whole text after each answer; the screen still opens at its heading", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("nav-reading").click();
+  await page.locator("main ul button.choice").first().click();
+  await expect(page.getByRole("heading", { name: "Прочитай і відповідай" })).toBeFocused();
+  await page.locator('main input[type="radio"]').first().check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  const next = page.locator(".question-focus", { hasText: "Питання 2 з" });
+  await expect(next).toBeFocused();
+  const top = await next.evaluate(e => e.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(0);
+  expect(top).toBeLessThan(844);                                                         // the question is on screen
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(200);                        // not sent back to the top
+});

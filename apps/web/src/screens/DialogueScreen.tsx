@@ -131,7 +131,14 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   );
   const planHiddenNote = s.phase === production && ownPlan && <p className="muted" data-testid="dialogue-plan-hidden">Твій план сховано, поки відповідаєш. Він повернеться після твоєї відповіді.</p>;
   const planBack = ownPlan && <p className="plan-back" data-testid="dialogue-plan"><strong>Твій план:</strong> {ownPlan}<br /><span className="muted">Порівняй: що з плану ти сказав(ла), а що можна додати?</span></p>;
-  useEffect(() => { heading.current?.focus(); }, [s.phase, s.turn, s.qIndex, s.repair, s.repairJudged]);
+  // A new phase starts at its heading; inside the conversation the newest line takes the focus, so on a phone the learner
+  // stays next to the reply field instead of jumping above the growing list of lines at every turn.
+  const lastPhase = useRef<string | null>(null);
+  useEffect(() => {
+    const samePhase = lastPhase.current === s.phase; lastPhase.current = s.phase;
+    const newest = samePhase && s.phase === "turns" ? document.querySelector<HTMLElement>(".dialogue .line:last-child") : null;
+    if (newest) { newest.tabIndex = -1; newest.focus(); } else heading.current?.focus();
+  }, [s.phase, s.turn, s.qIndex, s.repair, s.repairJudged]);
 
   function checkpoint(state: DialogueSession, input: string) {
     const payload = dialoguePayload(state, input, item);

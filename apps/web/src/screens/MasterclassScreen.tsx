@@ -183,11 +183,14 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
             <div data-testid="mc-compare"><p className="muted">Порівняй за цими ознаками (це не бал і не шкала YKI):</p>
               <ul>{v.compare_uk.map(c => <li key={c}>{c}</li>)}</ul></div>
           )}
-          <div className="actions" role="group" aria-label="Порівняй свою відповідь зі зразком">
+          <fieldset className="choices-set judge-set">
+              <legend>Твоя відповідь передає те саме, що й зразок? <span className="muted">(оцінюєш ти — це не бал)</span></legend>
+              <div className="actions">
             {(Object.keys(JUDGE_UK) as MasterclassJudgement[]).map(j => (
               <button key={j} type="button" className="btn secondary" aria-pressed={v.judged === j} onClick={() => step({ type: "JUDGE", judgement: j })}>{JUDGE_UK[j]}</button>
             ))}
           </div>
+            </fieldset>
           <p className="muted">Це самооцінка, не автоматична перевірка: правильних варіантів фінською буває кілька.</p>
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="button" className="btn" onClick={() => step({ type: "CONTINUE" })}>Далі: нова ситуація</button></div>

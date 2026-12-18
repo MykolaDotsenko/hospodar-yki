@@ -257,11 +257,14 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
             return text && <p className="muted">{text}</p>;
           })()}
           {v.needsJudgement && (
-            <div className="actions" role="group" aria-label="Порівняй свою відповідь зі зразком">
+            <fieldset className="choices-set judge-set">
+              <legend>Твоя відповідь передає те саме, що й зразок? <span className="muted">(оцінюєш ти — це не бал)</span></legend>
+              <div className="actions">
               {(Object.keys(JUDGE_UK) as PracticeJudgement[]).map(j => (
                 <button key={j} type="button" className="btn secondary" aria-pressed={v.judged === j} onClick={() => step({ type: "JUDGE", judgement: j })}>{JUDGE_UK[j]}</button>
               ))}
             </div>
+            </fieldset>
           )}
           {v.needsJudgement && <p className="muted">Це самооцінка, не автоматична перевірка: правильних варіантів фінською буває кілька.{isSpacedKind(card) && ` Якщо «частково» чи «інакше» — ${hasOwnCue(card) ? "фраза повернеться" : "завдання повернеться"} на повторення (1, 3, 7, 14, 30 днів).`}</p>}
           {offerCue && (
