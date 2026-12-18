@@ -4634,6 +4634,10 @@
         {
           "file": "apps/web/e2e/import.spec.ts",
           "contains": "a backup file with unknown fields or truncation risk is blocked with a clear reason"
+        },
+        {
+          "file": "apps/web/e2e/import.spec.ts",
+          "contains": "with nothing found in this browser the screen says so"
         }
       ]
     },

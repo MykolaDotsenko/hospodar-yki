@@ -20,6 +20,7 @@ test("imports legacy progress from this device: preview → backup download → 
   await seedOld(page, V1);
   await page.goto("./");
   await page.getByRole("button", { name: "Перенести прогрес з попередньої версії" }).click();
+  await expect(page.getByText(/^Або обери файл резервної копії/)).toBeVisible();               // a second way after the first
   await page.getByRole("button", { name: /Знайдено на цьому пристрої/ }).click();
   await expect(page.getByText("Дані можна перенести без втрат.")).toBeVisible();
   await expect(page.getByText("Місій:")).toContainText("2");
@@ -41,21 +42,25 @@ test("imports legacy progress from this device: preview → backup download → 
   await expect(page.getByRole("button", { name: /Знайдено на цьому пристрої/ })).toHaveCount(0);
 });
 
-test("a backup file with unknown fields or truncation risk is blocked with a clear reason", async ({ page }) => {
+test("a backup file with unknown fields or truncation risk is blocked with a clear reason; with nothing found in this browser the screen says so", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Перенести прогрес з попередньої версії" }).click();
-  await page.getByLabel(/Або обери файл/).setInputFiles({ name: "old.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ ...JSON.parse(V1), extra: 1 })) });
+  // Nothing from the previous version in this browser: say so, and no «Або …» without a first way.
+  await expect(page.getByTestId("import-none-here")).toHaveText("У цьому браузері даних попередньої версії не знайдено.");
+  await expect(page.getByText("Обери файл резервної копії (.json) з попередньої версії", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Або обери файл/)).toHaveCount(0);
+  await page.getByLabel(/(?:Або о|О)бери файл резервної копії/).setInputFiles({ name: "old.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ ...JSON.parse(V1), extra: 1 })) });
   await expect(page.getByRole("alert")).toHaveText(/невідомі дані/);
   await expect(page.getByRole("button", { name: "Перенести прогрес" })).toHaveCount(0);
   const many = { ...JSON.parse(V1), attempts: Array.from({ length: 121 }, (_, i) => ({ ...JSON.parse(V1).attempts[1], taskId: "t" + i })) };
-  await page.getByLabel(/Або обери файл/).setInputFiles({ name: "big.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(many)) });
+  await page.getByLabel(/(?:Або о|О)бери файл резервної копії/).setInputFiles({ name: "big.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(many)) });
   await expect(page.getByRole("alert")).toHaveText(/обрізано/);
 });
 
 test("a valid legacy export file imports the same way", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Перенести прогрес з попередньої версії" }).click();
-  await page.getByLabel(/Або обери файл/).setInputFiles({ name: "hospodar-yki-progress.json", mimeType: "application/json", buffer: Buffer.from(V1) });
+  await page.getByLabel(/(?:Або о|О)бери файл резервної копії/).setInputFiles({ name: "hospodar-yki-progress.json", mimeType: "application/json", buffer: Buffer.from(V1) });
   await expect(page.getByText(/Джерело: hospodar-yki-progress.json/)).toBeVisible();
   await page.getByLabel("У мене вже є копія оригіналу").check();
   await page.getByRole("button", { name: "Перенести прогрес" }).click();

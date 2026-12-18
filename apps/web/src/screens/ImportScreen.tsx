@@ -86,14 +86,15 @@ export function ImportScreen({ repository, current, onImported, onHome }: {
       {status.kind !== "done" && !hasProgress && (
         <>
           <h2>1. Звідки перенести</h2>
-          <div className="actions">
-            {oldOnDevice !== null && (
+          {/* «Або …» only when there is a first way; otherwise say plainly that nothing was found here */}
+          {oldOnDevice !== null ? (
+            <div className="actions">
               <button type="button" className="btn secondary" onClick={() => choose({ kind: "legacy_v1_this_device", raw: oldOnDevice, label: "попередня версія на цьому пристрої" })}>
                 Знайдено на цьому пристрої — перевірити
               </button>
-            )}
-          </div>
-          <label className="field" htmlFor="import-file">Або обери файл резервної копії (.json) з попередньої версії</label>
+            </div>
+          ) : <p className="muted" data-testid="import-none-here">У цьому браузері даних попередньої версії не знайдено.</p>}
+          <label className="field" htmlFor="import-file">{oldOnDevice !== null ? "Або обери" : "Обери"} файл резервної копії (.json) з попередньої версії</label>
           <input id="import-file" type="file" accept="application/json,.json" onChange={e => void onFile(e.target.files?.[0])} />
 
           {check && (
