@@ -5108,6 +5108,10 @@
         {
           "file": "apps/web/e2e/calm.spec.ts",
           "contains": "DESIGN-16 calm mode: fewer fills, no decoration, same content and answer policy; persists"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "a screen opened from low on Home starts at its top with its heading focused; returning to Home starts at the top too (phone)"
         }
       ],
       "gap": "Screen reader (TalkBack/VoiceOver) and real devices not tested."
@@ -10525,6 +10529,10 @@
         {
           "file": "scripts/tests/test_validate_design_tokens.py",
           "contains": "def test_repository_state_passes"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "a screen opened from low on Home starts at its top with its heading focused; returning to Home starts at the top too (phone)"
         }
       ],
       "gap": "No explicit page-title/heading-structure test."

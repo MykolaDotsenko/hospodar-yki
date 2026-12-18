@@ -63,3 +63,35 @@ test("320 px home: no horizontal scroll, tiles stack, utility links stay reachab
   await expect(page.getByRole("button", { name: "Мої дані: копія й видалення" })).toBeVisible();
   expect(await serious(page)).toEqual([]);
 });
+
+test("a screen opened from low on Home starts at its top with its heading focused; returning to Home starts at the top too (phone)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await expect(page.locator(".today")).toBeVisible();
+  const atTop = async (heading: string | RegExp) => {
+    const h = page.locator("main h1");
+    await expect(h).toHaveText(heading);
+    await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
+    await expect(h).toBeInViewport();
+    await expect(h).toBeFocused();                                                 // a screen reader hears the new screen
+  };
+  const openFromLow = async (name: RegExp | string, heading: string | RegExp) => {
+    const target = page.getByRole("button", { name });
+    await target.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(400);              // the learner really is low on Home
+    await target.click();
+    await atTop(heading);
+  };
+  await openFromLow("Мої дані: копія й видалення", "Мої дані");
+  await page.getByRole("button", { name: "На головну" }).first().click();
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
+  await openFromLow(/Місії із зовнішніми джерелами/, "Місії із зовнішніми джерелами");
+  await page.getByRole("button", { name: "На головну" }).first().click();
+  await openFromLow("Мій прогрес", "Що вже вмієш і що далі");
+  await page.getByRole("button", { name: "На головну" }).first().click();
+  const place = page.locator("[data-testid^=place-]").first();
+  await place.scrollIntoViewIfNeeded();
+  await place.click();
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
+  await expect(page.locator("main h1")).toBeFocused();
+});

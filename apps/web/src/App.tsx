@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { GoalRecord, LearnerState } from "@hospodar/domain";
 import { HomeScreen } from "./screens/HomeScreen.tsx";
 import type { ActiveSession } from "./screens/SessionPlanPanel.tsx";
@@ -90,6 +90,26 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   // Research mode only (opt-in): active time on study screens, counted on this device (domain research.ts).
   useStudyMeter(EMPTY_IN_RELEASE[view] ? null : STUDY_AREA[view] ?? null);
   useEffect(() => { const f = () => setView(initialView()); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  // A new screen starts at its top. The page used to keep the scroll offset of the screen it came from, so a place, the
+  // external missions, «Мій прогрес» or «Мої дані» opened from low on Home showed their middle, heading off-screen, focus
+  // on <body>. The heading also takes the focus (screen readers announce the new screen) unless the screen already put
+  // it somewhere inside <main> itself (its own heading or field). Not on the first render: a reload keeps its place.
+  const shownScreen = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const key = `${view}|${place ?? ""}|${startId ?? ""}`;
+    if (shownScreen.current === null || shownScreen.current === key) { shownScreen.current = key; return; }
+    shownScreen.current = key;
+    window.scrollTo(0, 0);
+    const frame = requestAnimationFrame(() => {
+      const main = document.getElementById("main"), active = document.activeElement;
+      if (!main || (active && active !== document.body && active !== main && main.contains(active))) return;
+      const heading = main.querySelector<HTMLElement>("h1");
+      if (!heading) return;
+      if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [view, place, startId]);
   const [snapshot, setSnapshot] = useState<{ state: LearnerState; revision: number } | null>(null);
   // «План заняття»: memory only for this page visit — never written to storage (MOT-11), so a reload forgets it.
   const [session, setSession] = useState<ActiveSession | null>(null);
