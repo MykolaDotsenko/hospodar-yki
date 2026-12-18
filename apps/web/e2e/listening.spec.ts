@@ -37,6 +37,10 @@ test("IV-REQ-04: learner-started audio first; no text or key before answering; k
   await answerAll(page);
   await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
   await expect(page.locator(".learning-cue").first()).toHaveText("Takin väri");
+  // a miss names the own choice beside the key; a hit names only the key
+  const rows = await page.locator("ol.skill-lines > li").allInnerTexts();
+  expect(rows.some(r => r.includes("Ще не так"))).toBe(true);
+  for (const r of rows) expect(r.includes("Ще не так") ? /твоя відповідь: \S.* · ключ: \S/.test(r) : !r.includes("твоя відповідь")).toBe(true);
   await expect(page.locator("audio track")).toHaveCount(0);
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   await expect(page.locator(".transcript")).toContainText("Sofia oli tilannut");

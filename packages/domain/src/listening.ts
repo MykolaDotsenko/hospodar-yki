@@ -104,6 +104,7 @@ export function listeningView(s: ListeningSession, lesson: ListeningLesson) {
     showTranscript: s.phase === "review" || (s.support.includes("transcript") && !answered),
     allowSubtitles: s.phase === "review",
     results: answered ? lesson.questions.map(x => ({ id: x.id, prompt_fi: x.prompt_fi, chosen: s.answers[x.id] ?? null,
+      chosen_fi: s.answers[x.id] === undefined ? null : x.options_fi[s.answers[x.id]!] ?? null,
       correct: x.correct_index, key_fi: x.options_fi[x.correct_index], why_uk: x.why_uk ?? null, isCorrect: s.answers[x.id] === x.correct_index })) : null,
     independent: s.support.length === 0,
     synthetic: /tts/i.test(lesson.narrators_type),

@@ -41,6 +41,21 @@ describe("interactive reading: evidence span only after answering (IV-REQ-05, IV
     expect(marked.map(x => x.text).sort()).toEqual(I.questions.map(q => q.evidence_fi).sort());
     expect(v.results!.map(r => r.correct)).toEqual(I.questions.map(q => q.type === "open" ? null : q.type === "single_choice"));
   });
+  it("feedback names the learner's own choice beside the key, in Finnish as it was on screen", () => {
+    const v = readingView(run(answers()), I);
+    for (const [i, q] of I.questions.entries()) {
+      const r = v.results![i]!;
+      if (q.type === "single_choice") expect(r.chosen_fi).toBe(q.options_fi![q.correct_index!]);
+      else if (q.type === "true_false") expect([r.chosen_fi, r.key_fi]).toEqual(q.answer ? ["Väärin", "Oikein"] : ["Oikein", "Väärin"]);
+      else expect(r.chosen_fi).toBe("Lyhyt harjoitus.");
+    }
+    const mc = I.questions.find(q => q.type === "single_choice")!;
+    const wrong = String((mc.correct_index! + 1) % mc.options_fi!.length);
+    const other = run(I.questions.map(q => ({ type: "ANSWER" as const, questionId: q.id, value: q.id === mc.id ? wrong : q.type === "true_false" ? "true" : "Jotain." })));
+    const r = readingView(other, I).results!.find(x => x.id === mc.id)!;
+    expect([r.correct, r.chosen_fi]).toEqual([false, mc.options_fi![Number(wrong)]]);
+    expect(r.chosen_fi).not.toBe(r.key_fi);
+  });
   it("transfer needs the open answer judged first, hides the text, and evidence is honest", () => {
     const fb = run(answers());
     expect(() => readingReducer(fb, I, { type: "TO_TRANSFER", kind: "writing" })).toThrow(/Compare/);

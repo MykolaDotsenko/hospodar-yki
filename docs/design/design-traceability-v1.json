@@ -6215,6 +6215,10 @@
         {
           "file": "packages/domain/test/parity.test.ts",
           "contains": "completeMission produces identical state, including error log and first-attempt record"
+        },
+        {
+          "file": "packages/domain/test/reading.test.ts",
+          "contains": "feedback names the learner's own choice beside the key, in Finnish as it was on screen"
         }
       ]
     },

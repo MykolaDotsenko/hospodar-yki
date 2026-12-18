@@ -343,10 +343,10 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
                         </div>
                       </>
                     ) : v.supportedFrom !== null && r.n >= v.supportedFrom ? (
-                      <><strong>{r.correct ? "Збігається з ключем" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span>
+                      <><Verdict correct={r.correct === true} right="Збігається з ключем" chosen_fi={r.chosen_fi} key_fi={r.key_fi} />
                         <br /><span className="muted" data-testid={`supported-${r.n}`}>Після перекладу слова — з підтримкою, без балу.</span></>
                     ) : (
-                      <><strong>{r.correct ? "Правильно з першої спроби" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span></>
+                      <Verdict correct={r.correct === true} right="Правильно з першої спроби" chosen_fi={r.chosen_fi} key_fi={r.key_fi} />
                     )}
                   </li>
                 ))}
@@ -396,4 +396,11 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       )}
     </section>
   );
+}
+
+/** Name both after a miss: a bare key after «Ще не так» reads as the learner's own answer (as in the diagnostic and master classes). */
+function Verdict({ correct, right, chosen_fi, key_fi }: { correct: boolean; right: string; chosen_fi: string | null; key_fi: string }) {
+  return correct
+    ? <><strong>{right}</strong> · <span lang="fi">{key_fi}</span></>
+    : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{chosen_fi ?? "—"}</span> · ключ: <span lang="fi">{key_fi}</span></>;
 }

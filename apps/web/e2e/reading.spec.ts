@@ -29,6 +29,10 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   await expect(page.locator("mark.evidence-span", { hasText: "eikä osallistuminen maksa mitään" })).toContainText("← питання 1");
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(1);
   await expect(page.getByText("Ще не так")).toHaveCount(1);
+  // the own wrong choice is named beside the key, never a bare key after «Ще не так»
+  await expect(page.locator("ol.skill-lines > li").nth(1)).toContainText("Ще не так · твоя відповідь: Oikein · ключ: Väärin");
+  await expect(page.locator("ol.skill-lines > li").nth(0)).toContainText("Правильно з першої спроби · Ei tarvitse");
+  await expect(page.locator("ol.skill-lines > li").nth(0)).not.toContainText("твоя відповідь");
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Далі: написати" }).click();
   await expect(page.getByRole("alert")).toContainText("порівняй свої відкриті відповіді");

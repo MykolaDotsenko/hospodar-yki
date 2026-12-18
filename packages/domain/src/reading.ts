@@ -164,6 +164,9 @@ export function readingReducer(s: ReadingSession, item: ReadingItem, e: ReadingE
 
 const correctOf = (q: ReadingQuestion, v: string | undefined) =>
   q.type === "single_choice" ? v === String(q.correct_index) : q.type === "true_false" ? v === String(q.answer) : null;
+/** The learner's own choice in Finnish, as it was on screen: a bare key after «Ще не так» reads as the learner's own answer. */
+const chosenOf = (q: ReadingQuestion, v: string | undefined): string | null =>
+  v === undefined ? null : q.type === "single_choice" ? q.options_fi![Number(v)] ?? null : q.type === "true_false" ? (v === "true" ? "Oikein" : "Väärin") : v;
 
 /** Visibility: text always; keys, model answers and evidence highlight only in feedback; the text is hidden in transfer. */
 export function readingView(s: ReadingSession, item: ReadingItem) {
@@ -187,7 +190,7 @@ export function readingView(s: ReadingSession, item: ReadingItem) {
     question: q ? { id: q.id, type: q.type, n: s.index + 1, of: item.questions.length, prompt_fi: q.prompt_fi ?? q.statement_fi ?? "",
       options_fi: q.type === "single_choice" ? q.options_fi! : q.type === "true_false" ? ["Oikein", "Väärin"] : null } : null,
     results: reveal ? item.questions.map((x, i) => ({ id: x.id, n: i + 1, type: x.type, prompt_fi: x.prompt_fi ?? x.statement_fi ?? "",
-      answer: s.answers[x.id] ?? null, correct: correctOf(x, s.answers[x.id]),
+      answer: s.answers[x.id] ?? null, chosen_fi: chosenOf(x, s.answers[x.id]), correct: correctOf(x, s.answers[x.id]),
       key_fi: x.type === "single_choice" ? x.options_fi![x.correct_index!]! : x.type === "true_false" ? (x.answer ? "Oikein" : "Väärin") : x.model_answer_fi!,
       judged: s.judged[x.id] ?? null })) : null,
     transfer_fi: s.phase === "transfer" ? (s.transferKind === "speaking" ? item.speaking_transfer_fi : item.writing_transfer_fi) : null,

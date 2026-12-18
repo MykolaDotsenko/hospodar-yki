@@ -381,7 +381,10 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
           <ol className="skill-lines">
             {v.results.map(r => (
               <li key={r.id}><span lang="fi">{r.prompt_fi}</span><br />
-                <strong>{r.isCorrect ? "Правильно" : "Ще не так"}</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span>
+                {/* Name both after a miss: a bare key after «Ще не так» reads as the learner's own answer. */}
+                {r.isCorrect
+                  ? <><strong>Правильно</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
+                  : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi ?? "—"}</span> · ключ: <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>}
                 {r.why_uk && <><br /><span className="muted">{r.why_uk}</span></>}
                 {s.phase === "review" && (() => {
                   const p = places.find(x => x.questionId === r.id);
