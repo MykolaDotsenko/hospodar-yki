@@ -63,7 +63,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
     nextExternalRecallDay(externalMissions, state, today)].filter((x): x is { day: string; count: number } => x !== null)
     .reduce<{ day: string; count: number } | null>((m, x) => !m || x.day < m.day ? x : x.day === m.day ? { day: m.day, count: m.count + x.count } : m, null);
   const actions = [
-    ...(reviews ? [{ text: `Повторити ${reviews} заплановане(-их) завдання`, go: onLearn }] : []),
+    ...(reviews ? [{ text: `Повторити ${countUk(reviews, ["заплановане завдання", "заплановані завдання", "запланованих завдань"])}`, go: onLearn }] : []),
     ...(practiceReviews ? [{ text: `Повторити практику: ${practiceReviews} (фрази, форми, час)`, go: onPractice }] : []),
     ...(retDue ? [{ text: "Пройти відкладену перевірку (нова ситуація)", go: onRetention }] : []),
     ...(recallsDue ? [{ text: `Відповісти з пам'яті: ${countUk(recallsDue, ["місія", "місії", "місій"])} із зовнішнім джерелом`, go: onExternal }] : []),

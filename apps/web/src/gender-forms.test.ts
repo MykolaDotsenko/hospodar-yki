@@ -11,6 +11,8 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 const ROOT = new URL("../../../", import.meta.url);
 const STEM_CHANGE = /[а-яіїєґ']*(?:йшов|ішов|зберіг|міг|ніс|віз|ріс|пік|біг|ліг|сів|втік)\(-?ла\)/gi;
 const HYPHENATED = /[а-яіїєґ']+\(-(?:ла|а)\)/gi;
+/** A bracket glued to a word that is not one of the three plain appends: «(ла)» on a verb, «(а)» on an adjective, «(ка)» on a noun. */
+const OTHER_SWAP = /[а-яіїєґ'’]+\((?!(?:ла|а|ка)\))-?[а-яіїєґ]{1,6}\)/gi;
 
 function files(dir: string, ext: RegExp): string[] {
   return (readdirSync(new URL(dir, ROOT)) as string[]).flatMap(name => {
@@ -36,6 +38,13 @@ describe("gendered past tense in Ukrainian copy", () => {
   it("one bracket form everywhere: «обрав(ла)», never «обрав(-ла)» or «обрав(-а)»", () => {
     // Two spellings of the same swap on one screen read as two different rules; the app's 70-odd uses are «(ла)».
     const found = scanned().flatMap(f => [...readFileSync(new URL(f, ROOT), "utf8").matchAll(HYPHENATED)].map(m => `${f}: ${m[0]}`));
+    expect(found).toEqual([]);
+  });
+
+  it("a bracket only appends an ending («(ла)», «(а)», «(ка)»); «повернувся(лася)», «певен(на)», «він(вона)», «заплановане(-их)» are reworded", () => {
+    // The reader builds the other form by adding the bracket to the word; anything else makes a non-word («повернувсялася»).
+    // A count is written with countUk («3 заплановані завдання»), a gendered phrase without the gendered word («Ти знову тут»).
+    const found = scanned().flatMap(f => [...readFileSync(new URL(f, ROOT), "utf8").matchAll(OTHER_SWAP)].map(m => `${f}: ${m[0]}`));
     expect(found).toEqual([]);
   });
 });

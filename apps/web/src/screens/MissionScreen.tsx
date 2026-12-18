@@ -29,7 +29,7 @@ const STEPS: Array<{ phase: MissionPhase; label: string }> = [
 const CONFIDENCE_UK: Record<Confidence, string> = { sure: "Знаю", unsure: "Не впевнений(а)", guess: "Вгадую" };
 const CONFIDENCE_NOTE_UK: Record<NonNullable<ReturnType<typeof confidenceNote>>, string> = {
   confident_miss: "Ти був(ла) упевнений(а), а форма інша. Такі несподіванки добре запам'ятовуються, якщо зараз спокійно порівняти обидві форми.",
-  lucky: "Правильно, хоча ти не був(ла) певен(на): наступне повторення покаже, чи знання вже твоє.",
+  lucky: "Правильно, хоча впевненості не було: наступне повторення покаже, чи знання вже твоє.",
   sure_right: "Ти був(ла) упевнений(а) — і відповідь правильна.",
   unsure_miss: "Ти й сам(а) відчував(ла), що тут ще не певно. Повторимо завтра.",
 };

@@ -11825,6 +11825,10 @@
         {
           "file": "apps/web/src/gender-forms.test.ts",
           "contains": "one bracket form everywhere: «обрав(ла)», never «обрав(-ла)»"
+        },
+        {
+          "file": "apps/web/src/gender-forms.test.ts",
+          "contains": "a bracket only appends an ending («(ла)», «(а)», «(ка)»)"
         }
       ]
     },
