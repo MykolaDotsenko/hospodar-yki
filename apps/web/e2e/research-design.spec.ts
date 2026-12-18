@@ -117,6 +117,12 @@ test("R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 
         return out;
       });
       expect(small, `${s.name}: targets too small`).toEqual([]);
+      // A collapsed section looks openable: every <summary> keeps the browser's triangle or draws one back.
+      const bare = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("main summary")].filter(e => e.getBoundingClientRect().height > 0)
+        .filter(e => { const cs = getComputedStyle(e), mark = getComputedStyle(e, "::before").content;
+          return !(cs.display === "list-item" && cs.listStyleType !== "none") && ["none", "normal", '""'].includes(mark); })
+        .map(e => (e.textContent ?? "").trim().slice(0, 50)));
+      expect(bare, `${s.name}: a <summary> without a disclosure marker`).toEqual([]);
 
       // COG-05/07/12, MOT-05, R7-08: no streaks, XP, standings or loss framing; no toast or running animation on arrival.
       expect(await page.locator("body").innerText()).not.toMatch(THEATRE);

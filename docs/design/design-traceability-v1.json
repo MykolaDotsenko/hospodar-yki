@@ -398,7 +398,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -410,7 +410,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "app/tests/exam-core.test.mjs",
@@ -624,7 +624,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "scripts/tests/test_validate_design_tokens.py",
@@ -713,7 +713,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -725,7 +725,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "packages/domain/test/mission.test.ts",
@@ -1012,7 +1012,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "scripts/tests/test_validate_design_tokens.py",
@@ -1194,7 +1194,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -1206,7 +1206,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/e2e/calm.spec.ts",
@@ -1321,7 +1321,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -1636,7 +1636,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "packages/domain/test/reading.test.ts",
@@ -1824,7 +1824,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
@@ -1909,7 +1909,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -2058,7 +2058,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
@@ -2319,7 +2319,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/e2e/listening.spec.ts",
@@ -2606,7 +2606,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
@@ -2811,7 +2811,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -2823,7 +2823,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "packages/domain/test/parity.test.ts",
@@ -3116,7 +3116,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ],
       "gap": "Web UI/storage/CI done per slice; manual browser + Android accessibility verification not done."
@@ -4186,7 +4186,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -4437,7 +4437,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
@@ -5192,7 +5192,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
@@ -6017,7 +6017,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "packages/domain/test/mission.test.ts",
@@ -6147,7 +6147,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ],
       "gap": "Progress is shared across missions; no explicit mode switch exists to test."
@@ -6743,7 +6743,11 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
+        },
+        {
+          "file": "packages/domain/test/mission.test.ts",
+          "contains": "feedback shows the key in its own sentence: the gap filled, the base-form hint gone"
         }
       ]
     },
@@ -6755,7 +6759,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "packages/domain/test/parity.test.ts",
@@ -6783,7 +6787,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
@@ -7726,7 +7730,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -8313,7 +8317,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -8622,7 +8626,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -9194,7 +9198,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "app/tests/exam-core.test.mjs",
@@ -9307,7 +9311,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
@@ -10023,7 +10027,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "packages/domain/test/mission.test.ts",
@@ -11378,7 +11382,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ],
       "gap": "Loop exists for app content; not yet for any video."
@@ -11682,6 +11686,10 @@
         {
           "file": "apps/web/src/gender-forms.test.ts",
           "contains": "no «(ла)» bracket on a verb whose feminine changes the stem"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 location scheme: only after the first attempt, on request"
         }
       ]
     },
@@ -11786,7 +11794,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "app/tests/exam-core.test.mjs",
@@ -13101,7 +13109,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "packages/domain/test/mission.test.ts",
@@ -13135,7 +13143,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },
@@ -13145,7 +13153,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
@@ -13173,7 +13181,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
@@ -13417,7 +13425,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "wrong → repair without key → feedback with key → transfer → saved; survives reload"
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",

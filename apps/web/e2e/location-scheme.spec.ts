@@ -18,8 +18,11 @@ test("UIO-06 location scheme: only after the first attempt, on request; choose a
   const scheme = page.locator("details.location-scheme");
   await expect(scheme).toHaveCount(1);
   await expect(scheme).not.toHaveAttribute("open", "");                                   // on request, not pushed
+  const marker = () => scheme.locator("summary").evaluate(e => getComputedStyle(e, "::before").content);
+  expect(await marker()).toMatch(/▶/);                                                    // it looks openable (a flex summary loses the default one)
   await scheme.locator("summary").focus();
   await page.keyboard.press("Enter");                                                     // keyboard opens it
+  expect(await marker()).toMatch(/▼/);
   await expect(page.getByRole("img", { name: /mihin\? куди\?/ })).toBeVisible();          // the task's own relation first
   await expect(page.locator("figcaption")).toContainText("kirjastoon");
   await expect(page.getByRole("button", { name: /куди\?/ })).toHaveAttribute("aria-pressed", "true");

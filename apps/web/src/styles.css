@@ -197,6 +197,7 @@ main [lang="fi"] { hyphens: auto; -webkit-hyphens: auto; }
 textarea.answer[lang="fi"], input.answer[lang="fi"] { font-size: 1.2rem; line-height: 1.55; }
 .radio > [lang="fi"]:not(.muted), .choices-set legend [lang="fi"], legend[lang="fi"] { font-size: 1.1rem; }   /* Finnish answers, not secondary Finnish names */
 .dialogue .line p[lang="fi"], .dialogue .line p > [lang="fi"] { font-size: 1.1rem; }
+.feedback .key-sentence { font-size: 1.1rem; }   /* the key in its Finnish sentence after a mission (FEED) */
 .field { color: var(--ink); }
 .panel[data-accent] .field { font-weight: 700; font-size: .95rem; }
 .skill-lines dt { font-size: .9rem; font-weight: 700; color: var(--muted); }
@@ -531,6 +532,10 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 /* The rules of this attempt with their status (EXAM-06): a closed system notice, no colour, no decoration (exam skin). */
 .exam-rules { margin: var(--space-sm) 0; border-top: 1px solid var(--stroke); padding-top: var(--space-xs); color: var(--muted); }
 .exam-rules summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+/* A flex <summary> loses the browser's disclosure triangle, and a closed section then reads as a plain line. The same
+   triangle is drawn back (hidden from screen readers, which announce the expanded state themselves). */
+.location-scheme > summary::before, .exam-rules > summary::before { content: "▶"; content: "▶" / ""; font-size: .7em; margin-right: .6em; }
+.location-scheme[open] > summary::before, .exam-rules[open] > summary::before { content: "▼"; content: "▼" / ""; }
 .exam-conditions { margin: var(--space-base) 0; padding: var(--space-xs) 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); }
 .exam-conditions > summary { cursor: pointer; min-height: 44px; padding: var(--space-xs) 0; font-weight: 700; }
 .exam-conditions > summary [data-testid="exam-conditions-now"] { font-weight: 400; }

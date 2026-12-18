@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
-  completeMission, confidenceNote, type Confidence, locationSchemeFor, missionReducer, missionResult, missionView, startMission,
+  completeMission, completedSentence, confidenceNote, type Confidence, locationSchemeFor, missionReducer, missionResult, missionView, startMission,
   type LearnerState, type MissionPhase, type MissionState, MissionError,
 } from "@hospodar/domain";
 import { exercises, isDraft, type ClozeExercise } from "../content/cloze.ts";
@@ -280,7 +280,14 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
           <p>{mission.firstCorrect ? "Правильно з першої спроби." : mission.repairCorrect ? "Друга спроба правильна — це керована підказка, тому повторимо завтра." : "Ось правильна форма. Повторимо завтра."}</p>
           {task.meaning_uk && <p className="meaning-first"><span className="meaning-label">Зміст</span><span className="meaning-text">{task.meaning_uk}</span></p>}
           {task.semantic_relation_uk && <p className="meaning-first"><span className="meaning-label">Значення форми</span><span className="meaning-text">{task.semantic_relation_uk}</span></p>}
-          <p lang="fi"><span className="learning-cue">{task.answer_fi}</span></p>
+          {(() => {                                                            // the form in its sentence, not alone
+            const c = completedSentence(task.prompt_fi, task.answer_fi);
+            return <p className="key-sentence" lang="fi" data-testid="mission-key">{c ? <>{c.before}<span className="learning-cue">{c.answer}</span>{c.after}</> : <span className="learning-cue">{task.answer_fi}</span>}</p>;
+          })()}
+          {mission.firstCorrect === false && (                               // the own tries beside it, so the difference can be seen
+            <p className="muted" data-testid="mission-own">Твоя перша спроба: <span lang="fi">{mission.firstAnswer}</span>
+              {mission.secondAnswer && <> · друга: <span lang="fi">{mission.secondAnswer}</span></>}</p>
+          )}
           {task.explanation_uk && <p>{task.explanation_uk}</p>}
           {mission.firstCorrect !== null && (() => {                          // LE-11: the own mark and the answer, one calm sentence
             const note = confidenceNote(mission.confidence, mission.firstCorrect);

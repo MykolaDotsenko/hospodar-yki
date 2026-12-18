@@ -76,6 +76,16 @@ export function missionView(state: MissionState) {
   };
 }
 
+/**
+ * The task sentence with the key in its gap and the base-form hint gone, for the feedback step (FEED: the form is seen
+ * in its sentence, not alone): «Huomenna menen ___ (kirjasto).» → «Huomenna menen | kirjastoon | .». Null when the
+ * prompt has no gap, so a screen falls back to the bare key.
+ */
+export function completedSentence(prompt: string, answer: string): { before: string; answer: string; after: string } | null {
+  const gap = /___(?:\s*\([^)]*\))?/.exec(prompt);
+  return gap ? { before: prompt.slice(0, gap.index), answer, after: prompt.slice(gap.index + gap[0].length) } : null;
+}
+
 /** Convert a finished mission into the persisted record (input to completeMission). */
 export function missionResult(state: MissionState, grammarTag?: string): MissionResult {
   if (state.phase !== "done" || state.firstCorrect === null) throw new MissionError("NOT_ALLOWED", "Mission is not finished");

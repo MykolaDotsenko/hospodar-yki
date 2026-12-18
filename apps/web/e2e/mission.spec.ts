@@ -43,7 +43,7 @@ test("home: two modes, honest exam status, no serious axe violations", async ({ 
   expect(await axe(page)).toEqual([]);
 });
 
-test("wrong → repair without key → feedback with key → transfer → saved; survives reload", async ({ page }) => {
+test("wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload", async ({ page }) => {
   await startMission(page);
   await expect(page.locator(".prompt[lang=fi]")).toContainText("kirjasto");
   await expect(page.getByText("Чернетка: ще не перевірено S2-викладачем.")).toBeVisible();
@@ -56,6 +56,8 @@ test("wrong → repair without key → feedback with key → transfer → saved;
   await page.getByLabel("Впиши пропущену форму фінською").fill(KEY);
   await page.getByRole("button", { name: "Перевірити ще раз" }).click();
   await expect(page.locator(".learning-cue")).toHaveText(KEY);          // key only in feedback
+  await expect(page.getByTestId("mission-key")).toHaveText(`Huomenna menen ${KEY}.`);   // …in its own sentence, the hint gone
+  await expect(page.getByTestId("mission-own")).toHaveText(`Твоя перша спроба: kirjasto · друга: ${KEY}`);
   await expect(page.getByText(/керована підказка/)).toBeVisible();
   expect(await axe(page)).toEqual([]);
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
