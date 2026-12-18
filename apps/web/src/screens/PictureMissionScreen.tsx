@@ -74,7 +74,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome }: 
     <section className="panel" data-accent="speaking" aria-labelledby="pm-title">
       <Eyebrow accent="speaking">Навчання · фото-місії</Eyebrow>
       <h1 id="pm-title">Фото-місії</h1>
-      <p>Спершу сам(а) описуєш фото фінською. Потім бачиш приклади й український переклад. Наостанок — нова ситуація без фото й перекладу.</p>
+      <p>Спершу сам(а) описуєш фото фінською. Потім бачиш приклади речень і опис фото українською. Наостанок — нова ситуація без фото й підказок.</p>
       <TrustNote many>Відповіді не оцінюються автоматично.</TrustNote>
       <ul className="choices" aria-label="Фото-місії">
         {pictureMissions.map(x => (
@@ -209,7 +209,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
     } catch (e) { failed(e); }
     finally { busy.current = false; setWorking(false); }
   }
-  const title = { look: "Що на фото?", support: "Приклади й переклад", transfer: "Нова ситуація — без фото", done: "Готово" }[s.phase];
+  const title = { look: "Що на фото?", support: "Приклади й опис фото", transfer: "Нова ситуація — без фото", done: "Готово" }[s.phase];
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="pmm-title" data-layout={v.showPicture ? "split" : undefined}>
       <Eyebrow accent="speaking">Навчання · фото-місія · {lesson.level}</Eyebrow>
@@ -233,7 +233,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
       {(s.phase === "look" || s.phase === "transfer") && (
         <form onSubmit={e => { e.preventDefault(); if (s.phase === "look") void nextStage({ type: "SUBMIT_FIRST", text: inputRef.current }); else void finish(); }} noValidate>
           <p className="prompt" lang="fi">{v.prompt_fi}</p>
-          <label className="field" htmlFor="pm-text">{s.phase === "look" ? "Твоя відповідь фінською (без підказок)" : "Твоя відповідь фінською (без фото й перекладу; без оцінки)"}</label>
+          <label className="field" htmlFor="pm-text">{s.phase === "look" ? "Твоя відповідь фінською (без підказок)" : "Твоя відповідь фінською (без фото й підказок; без оцінки)"}</label>
           <textarea id="pm-text" className="answer" lang="fi" rows={3} maxLength={PICTURE_MAX_CHARS} disabled={working}
             value={text} onChange={e => changeText(e.target.value)} />
           <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : s.phase === "look" ? "Готово" : "Зберегти й завершити"}</button></div>
@@ -245,9 +245,9 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
           <div className="feedback">
             <p><strong>Як можна сказати:</strong></p>
             <ul lang="fi">{v.models_fi.map(x => <li key={x}>{x}</li>)}</ul>
-            <p><strong>Переклад (лише на цьому кроці):</strong> {picture.alt_uk}</p>
+            <p><strong>Що на фото, українською (лише на цьому кроці):</strong> {picture.alt_uk}</p>
           </div>
-          <p className="muted">Це приклади, не єдина правильна відповідь. Далі буде нова ситуація — без фото й перекладу.</p>
+          <p className="muted">Це приклади, не єдина правильна відповідь. Далі буде нова ситуація — без фото й опису.</p>
           <div className="actions"><button type="button" className="btn" disabled={working}
             onClick={() => void nextStage({ type: "CONTINUE" })}>Далі: нова ситуація</button></div>
         </>

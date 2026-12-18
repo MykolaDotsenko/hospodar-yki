@@ -10,21 +10,23 @@ test("IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only
   await page.getByRole("button", { name: /Ринкова площа Турку/ }).click();
   await expect(page.getByRole("img", { name: /Turun kauppatori/ })).toBeVisible();
   await expect(page.getByText("Torilla voi ostaa ruokaa.")).toHaveCount(0);
-  await expect(page.getByText(/Переклад \(лише на цьому кроці\)/)).toHaveCount(0);
+  await expect(page.getByText(/Що на фото, українською/)).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Готово" }).click();
   await expect(page.getByRole("alert")).toContainText("Спершу напиши");
   await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill("Tässä on tori ja ihmisiä.");
   await page.getByRole("button", { name: "Готово" }).click();
   await expect(page.getByText("Torilla voi ostaa ruokaa.")).toBeVisible();
-  await expect(page.getByText(/Переклад \(лише на цьому кроці\)/)).toBeVisible();
+  // the Ukrainian line describes the photo — it is not a translation of the example sentences, and says so
+  await expect(page.getByText(/Що на фото, українською \(лише на цьому кроці\): Ринкова площа Турку просто неба\./)).toBeVisible();
+  await expect(page.getByText(/^Переклад/)).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
   await expect(page.getByRole("heading", { name: "Нова ситуація — без фото" })).toBeVisible();
   await expect(page.locator("img")).toHaveCount(1);                         // only the brand mark remains
   await expect(page.getByText(/Ринкова площа/)).toHaveCount(0);
   await expect(page.getByText("Torilla voi ostaa ruokaa.")).toHaveCount(0);
-  await page.getByLabel(/без фото й перекладу/).fill("Anteeksi, paljonko yksi omena maksaa?");
+  await page.getByLabel(/без фото й підказок/).fill("Anteeksi, paljonko yksi omena maksaa?");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
   await page.goto("./");
