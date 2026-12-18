@@ -30,6 +30,8 @@ async function speakingSubtest(page: Page) {
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await page.getByRole("button", { name: /Aloita/ }).click();
+  // Wait for the task screen: until it renders, the set-up screen (with its own text fields) is still the page.
+  await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await page.getByRole("textbox").fill("Sopisiko perjantai?");
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
