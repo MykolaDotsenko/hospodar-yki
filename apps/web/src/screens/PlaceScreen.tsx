@@ -33,7 +33,7 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
   const status = (q: Quest) => {
     if (q.view !== "practice") return tried(q.taskPrefix ?? q.itemId) ? "ти вже пробував(ла)" : "ще не пробував(ла)";
     const ids = practiceIdsOf(id, q.practiceKind!);
-    return `карток: ${ids.length} · пройдено ${ids.filter(tried).length}`;
+    return `${countUk(ids.length, ["картка", "картки", "карток"])} · пройдено ${ids.filter(tried).length}`;
   };
   const go = (q: Quest) => {
     if (q.view !== "practice") return open(q.view, q.itemId);

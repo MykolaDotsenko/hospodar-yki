@@ -242,7 +242,10 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           <ol className="skill-lines">
             {v.reading.map(r => (
               <li key={r.id}><span lang="fi">{r.prompt_fi}</span><br />
-                <strong>{r.isCorrect ? "Правильно з першої спроби" : "Ще не так"}</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span>
+                {/* Name both: a bare form after «Ще не так» read as the learner's own answer. */}
+                {r.isCorrect
+                  ? <><strong>Правильно з першої спроби</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
+                  : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi ?? "—"}</span> · ключ: <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>}
                 {r.explanation_uk && <><br /><span className="muted">{r.explanation_uk}</span></>}
               </li>
             ))}
@@ -289,9 +292,12 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           <p className="muted">Аудіо тимчасове: якщо вийти, голосову відповідь доведеться повторити. Аудіофайли не зберігаються.</p>}
         <div className="actions">
           <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-          <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>
+          {/* Nothing typed, picked or saved yet → nothing to discard. */}
+          {(saveStatus !== "idle" || revision.current > 0) &&
+            <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
         </div>
-        <p className="muted">Відкидання чернетки не видаляє вже записані результати попередніх кроків. Для повного видалення відкрий «Мої дані».</p>
+        {(saveStatus !== "idle" || revision.current > 0) &&
+          <p className="muted">Відкидання чернетки не видаляє вже записані результати попередніх кроків. Для повного видалення відкрий «Мої дані».</p>}
       </>}
       {s.step === "summary" && <Summary s={s} onHome={onHome} onListening={onListening} />}
     </section>

@@ -16,6 +16,8 @@ test("Господарство: nine places, never locked; a door opens after th
   await expect(page.getByTestId("place-door")).toContainText("ще зачинені");
   await expect(page.getByText(/Застосунок цього не перевіряє/)).toBeVisible();       // MOT-03: nothing is tracked by default
   await expect(page.getByTestId("deed").getByRole("status")).toHaveCount(0);         // a private mark only if the learner sets it
+  await expect(page.locator("main")).toContainText(/\d+ (картка|картки|карток) · пройдено \d+/);   // count first, agreeing noun
+  await expect(page.locator("main")).not.toContainText("карток: ");
   expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze()).violations
     .filter(v => ["serious", "critical"].includes(v.impact ?? ""))).toEqual([]);
 
