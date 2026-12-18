@@ -13527,6 +13527,14 @@
         {
           "file": "packages/domain/test/graduated.test.ts",
           "contains": "the writing clinic and dialogue role-plays have their own sequences (own text grows; no model, no key)"
+        },
+        {
+          "file": "apps/web/e2e/practice.spec.ts",
+          "contains": "graduated task sequencing stopped before the first step says nothing was saved (no «Тексти збережено» for 0 of 3)"
+        },
+        {
+          "file": "apps/web/e2e/dialogue.spec.ts",
+          "contains": "stopping says exactly what was and was not saved"
         }
       ],
       "gap": "After a saved reaction/opinion card, writing-clinic task or dialogue the learner may redo the same situation with constraints added one at a time and kept (reaction: brief → polite → specific; opinion: second reason → counter-view → own example; writing: concrete detail → linked ideas → clear next step; dialogue role-play: reason → question to the partner → proposed next step). Ukrainian instructions only, no new Finnish keys or models; each step saved ungraded with a self-check; optional and stoppable. Constraints are not adapted to the learner's own performance (no grader), and quality of the harder versions is not assessed (needs human raters)."

@@ -22,14 +22,21 @@ export function StepUp({ card, situation, repository, snapshot, onSaved }: {
   const [check, setCheck] = useState<StepUpCheck | null>(null);
   const [savedSteps, setSavedSteps] = useState(0);
   const [stopped, setStopped] = useState(false);
+  const [unsavedAtStop, setUnsavedAtStop] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  if (stopped || savedSteps === all.length) return (
-    <p className="voice-status" role="status" data-testid="stepup-done">
-      {savedSteps === all.length ? "Усі ускладнення пройдено." : `Ускладнень пройдено: ${savedSteps} з ${all.length}.`} Тексти збережено без оцінки; перевіряв(ла) ти сам(а).
-    </p>
-  );
+  if (stopped || savedSteps === all.length) {
+    // say only what is true: nothing saved when stopped before the first step; the text of an unsaved step is not kept
+    const savedNote = savedSteps === all.length ? "Усі ускладнення пройдено. Тексти збережено без оцінки; перевіряв(ла) ти сам(а)."
+      : savedSteps === 0 ? "Ускладнення пропущено — нічого не збережено."
+      : `Ускладнень пройдено: ${savedSteps} з ${all.length}. ${savedSteps === 1 ? "Текст збережено" : "Тексти збережено"} без оцінки; перевіряв(ла) ти сам(а).`;
+    return (
+      <p className="voice-status" role="status" data-testid="stepup-done">
+        {savedNote}{unsavedAtStop && " Текст останнього кроку не збережено: «Зберегти крок» не натиснуто."}
+      </p>
+    );
+  }
   if (index === null) return (
     <section className="stepup" aria-labelledby="stepup-title">
       <h2 id="stepup-title">Ускладнити ту саму ситуацію</h2>
@@ -76,7 +83,7 @@ export function StepUp({ card, situation, repository, snapshot, onSaved }: {
         {error && <p className="feedback error" role="alert">{error}</p>}
         <div className="actions">
           <button type="submit" className="btn" disabled={saving}>{saving ? "Зберігаю…" : "Зберегти крок"}</button>
-          <button type="button" className="btn secondary" disabled={saving} onClick={() => setStopped(true)}>Досить на сьогодні</button>
+          <button type="button" className="btn secondary" disabled={saving} onClick={() => { setUnsavedAtStop(Boolean(text.trim())); setStopped(true); }}>Досить на сьогодні</button>
         </div>
       </form>
     </section>

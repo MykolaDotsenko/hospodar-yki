@@ -218,6 +218,20 @@ test("pre-task planning (opinion): optional own plan as an argument map (learner
   await expect(page.getByRole("button", { name: "Скласти план (за бажанням)" })).toHaveCount(0);
 });
 
+test("graduated task sequencing stopped before the first step says nothing was saved (no «Тексти збережено» for 0 of 3)", async ({ page }) => {
+  await open(page, /Реакція в ситуації/);
+  await page.getByRole("textbox").fill("Anteeksi, voisitteko auttaa?");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Частково" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Hei, voisitko auttaa minua hetken?");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено/)).toBeVisible();
+  await page.getByRole("button", { name: "Ускладнити (за бажанням)" }).click();
+  await page.getByRole("button", { name: "Досить на сьогодні" }).click();
+  await expect(page.getByTestId("stepup-done")).toHaveText("Ускладнення пропущено — нічого не збережено.");
+});
+
 test("graduated task sequencing: after a saved reaction card, the same situation again with one more constraint per step; ungraded self-check; stoppable", async ({ page }) => {
   await open(page, /Реакція в ситуації/);
   await page.getByRole("textbox").fill("Anteeksi, voisitteko auttaa?");

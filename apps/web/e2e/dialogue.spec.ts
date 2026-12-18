@@ -54,7 +54,7 @@ test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only a
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("2 без оцінки");
 });
 
-test("graduated task sequencing in a dialogue: after the dialogue is saved, the own role-play again with one more move per step; ungraded self-check, stoppable", async ({ page }) => {
+test("graduated task sequencing in a dialogue: after the dialogue is saved, the own role-play again with one more move per step; ungraded self-check, stoppable; stopping says exactly what was and was not saved", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-speaking").click();
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
@@ -86,8 +86,9 @@ test("graduated task sequencing in a dialogue: after the dialogue is saved, the 
   await expect(page.getByRole("heading", { name: "Ускладнення 2 з 3" })).toBeVisible();
   await expect(constraints.nth(1)).toContainText("Запитай партнера");
   expect(await serious(page)).toEqual([]);
+  await page.getByLabel(/Твоя відповідь фінською/).fill("Hei! Mikä sinun nimesi on?");          // typed, never saved
   await page.getByRole("button", { name: "Досить на сьогодні" }).click();
-  await expect(page.getByTestId("stepup-done")).toContainText("Ускладнень пройдено: 1 з 3");
+  await expect(page.getByTestId("stepup-done")).toHaveText("Ускладнень пройдено: 1 з 3. Текст збережено без оцінки; перевіряв(ла) ти сам(а). Текст останнього кроку не збережено: «Зберегти крок» не натиснуто.");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("3 без оцінки");
