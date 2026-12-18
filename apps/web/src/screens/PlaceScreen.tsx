@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { clearDeedNote, deedDoneOn, deedNote, everTried, hospodarAtPlace, localDate, markDeed, placeProgress, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
+import { clearDeedNote, deedDoneOn, deedNote, everTried, externalRecall, hospodarAtPlace, localDate, markDeed, placeProgress, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
 import { onDeedsChanged, readDeeds, updateDeeds } from "../storage/deeds.ts";
 import { readScenarioChecks, updateScenarioChecks } from "../storage/scenarioChecks.ts";
 import { scenarioScriptFor } from "../content/scenarioScripts.ts";
@@ -9,7 +9,8 @@ import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { WarmUpBox } from "./WarmUp.tsx";
-import { countUk } from "../ui/formatUk.ts";
+import { countUk, whenUk } from "../ui/formatUk.ts";
+import { externalMissions } from "../content/externalMissions.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 /**
@@ -31,12 +32,22 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
   const lastTime = deedNote(deeds, id);
   const progress = placeProgress(state, placeIndex).find(p => p.place === id)!;
   const tried = (prefix: string) => everTried(state, prefix);
+  const today = localDate();
+  /** An external-source mission's later own recall (externalMission.ts): its day, and the place opens it directly. */
+  const recallOf = (q: Quest) => {
+    const m = q.view === "external" ? externalMissions.find(x => x.id === q.itemId) : undefined;
+    return m ? externalRecall(m, state, today) : null;
+  };
   const status = (q: Quest) => {
+    const r = recallOf(q);
+    if (r?.state === "due") return "ти вже пробував(ла) · сьогодні — з пам'яті, без зразка";
+    if (r?.state === "upcoming") return `ти вже пробував(ла) · з пам'яті — ${whenUk(r.opens, today)}`;
     if (q.view !== "practice") return tried(q.taskPrefix ?? q.itemId) ? "ти вже пробував(ла)" : "ще не пробував(ла)";
     const ids = practiceIdsOf(id, q.practiceKind!);
     return `${countUk(ids.length, ["картка", "картки", "карток"])} · пройдено ${ids.filter(tried).length}`;
   };
   const go = (q: Quest) => {
+    if (recallOf(q)?.state === "due") return open("external", `${q.itemId}-later`);
     if (q.view !== "practice") return open(q.view, q.itemId);
     const ids = practiceIdsOf(id, q.practiceKind!);
     open("practice", ids.find(c => !tried(c)) ?? ids[0]!);

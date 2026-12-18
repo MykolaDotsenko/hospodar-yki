@@ -45,6 +45,7 @@ test("external mission (CURATED-09): a track that cannot be found ends the missi
 });
 
 test("external missions in their places (docs/29 queue 10): a place lists its source missions; one opens straight into that mission; a done mission says so in its place", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await page.goto("./");
   await page.getByTestId("place-health").click();
   const quests = page.getByRole("list", { name: /^Справи:/ });
@@ -62,8 +63,18 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
   await expect(page.getByText(/Місію збережено на цьому пристрої — без оцінки/)).toBeVisible();
   await page.goto("./");
   await page.getByTestId("place-health").click();
-  await expect(page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ })).toContainText("ти вже пробував(ла)");
+  const done = () => page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ });
+  // «Kerro seuraavalla viikolla …»: the place names the day of the own recall …
+  await expect(done()).toContainText("ти вже пробував(ла) · з пам'яті — через 7 днів (08.12.2026)");
   expect(await serious(page)).toEqual([]);
+  // … and on that day the same row opens the recall itself, not the source mission again.
+  await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
+  await page.goto("./");
+  await page.getByTestId("place-health").click();
+  await expect(done()).toContainText("сьогодні — з пам'яті, без зразка");
+  await done().click();
+  await expect(page.getByTestId("ext-recall-when")).toContainText("Місію пройдено 01.12.2026 — 7 днів тому.");
+  await expect(page.getByTestId("ext-source")).toHaveCount(0);
 });
 
 test("pause and resume (COG-11): an unfinished external mission keeps the own answer after a reload; the teacher page stays after-only; «not found» keeps nothing", async ({ page }) => {
