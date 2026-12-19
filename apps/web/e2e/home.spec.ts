@@ -9,7 +9,8 @@ test("UIO-01 home: one recommended next step with its reason; four skills with c
   const today = page.locator(".today");
   await expect(today.getByRole("heading", { name: "Твій наступний крок" })).toBeVisible();
   await expect(today.locator(".btn:not(.secondary)")).toHaveCount(1);                       // exactly one primary action
-  await expect(today).toContainText("Почни з короткого знайомства");                         // brand-new learner
+  // brand-new learner; the invitation names every skill the run tries (PER-01: listening too, on a recording)
+  await expect(today).toContainText("Почни з короткого знайомства: по одному завданню на читання, аудіювання, письмо й говоріння.");
   await expect(today).toContainText(/Чому з цього:.*Рівень чи оцінку він не визначає/);     // visible reason, no level claim
   expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%/);
 

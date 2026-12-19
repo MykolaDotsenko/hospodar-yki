@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { goalRecord, localDate, LEARNER_GOAL_IDS, YKI_SKILLS, type GoalRecord, type LearnerGoal, type YkiSkill } from "@hospodar/domain";
 import { places } from "../content/places.ts";
+import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
 import { writeGoals } from "../storage/goals.ts";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
+import { listUk } from "../ui/formatUk.ts";
 
 const GOAL_LABEL = (g: LearnerGoal) => {
   if (g === "yki") return { uk: "Скласти іспит YKI", fi: "YKI-testi" };
@@ -81,7 +83,7 @@ export function Welcome({ onDone }: { onDone: (record: GoalRecord, next: "diagno
         <button type="button" className="btn" onClick={() => finish("diagnostic")}>Почати з короткого знайомства</button>
         <button type="button" className="btn secondary" onClick={() => finish("home")}>Без знайомства — одразу до справ</button>
       </div>
-      <p className="muted">Знайомство — по одному завданню на читання, письмо й говоріння, кілька хвилин. Рівня чи оцінки воно не визначає.</p>
+      <p className="muted">Знайомство — по одному завданню на {listUk(DIAGNOSTIC_SKILLS_UK)}, кілька хвилин. Рівня чи оцінки воно не визначає.</p>
     </section>
   );
 }

@@ -45,6 +45,7 @@ test("first run: what the app is, the two modes, an optional real-life goal and 
 
 test("the short diagnostic is offered, not required: «Почати з короткого знайомства» opens it; skipping without a goal is fine too", async ({ page }) => {
   await page.goto("./");
+  await expect(welcome(page)).toContainText("Знайомство — по одному завданню на читання, аудіювання, письмо й говоріння, кілька хвилин.");
   await welcome(page).getByRole("button", { name: "Почати з короткого знайомства" }).click();
   await expect(page.locator("#dg-title")).toBeVisible();                                    // the starting diagnostic itself
   expect(JSON.parse((await stored(page))!)).toMatchObject({ version: 1, goals: [] });      // closed without a goal: still closed

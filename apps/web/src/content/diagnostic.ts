@@ -40,6 +40,10 @@ const b: DiagnosticBaseline = { ...(data as unknown as DiagnosticBaseline), writ
   ...(probes.length ? { listeningProbes: probes } : {}) };
 if (!validateBaseline(b)) throw new Error("the LEARN diagnostic is invalid");
 export const baseline = b;
+/** A first run has a listening part: this build has a recording for it. Welcome and Home name the skills it tries. */
+export const diagnosticHasListening = probes.length > 0;
+/** «читання, аудіювання, письмо», then «й говоріння» — the invitation's list, without the conjunction. */
+export const DIAGNOSTIC_SKILLS_UK: readonly string[] = ["читання", ...(diagnosticHasListening ? ["аудіювання"] : []), "письмо", "говоріння"];
 /** Recording and transcript of a probe (the transcript only after the answers). */
 export const probeMedia = (lessonId: string) => {
   const l = listeningLessons.find(x => x.id === lessonId);
