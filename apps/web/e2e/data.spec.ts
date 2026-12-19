@@ -37,6 +37,7 @@ async function speakingSubtest(page: Page) {
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
   await page.getByRole("button", { name: "Нова репетиція" }).click();
+  await page.getByRole("button", { name: "Так, почати нову" }).click();                // own words: confirmed first (WCAG 3.3.4)
   await expect(page.locator(".exam-history li")).toHaveCount(1);
   await page.getByRole("button", { name: "На головну" }).click();
 }

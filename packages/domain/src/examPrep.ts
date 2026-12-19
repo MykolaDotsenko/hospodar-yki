@@ -99,3 +99,29 @@ export function learnFocus(bySkill: PrepAttempt["bySkill"]): LearnFocus[] {
     return { skill, wrong: Math.max(0, b.objective - b.correct), unanswered: b.unanswered, ungraded: b.ungraded, unheard: b.unheard ?? 0 };   // unanswered is not part of objective
   }).filter(f => f.wrong + f.unanswered + f.ungraded + f.unheard > 0);
 }
+
+/**
+ * Home, row «02 · Симуляція YKI» (MOT-02 the learner's own goal steers what comes first; TZ-EXAM-19 the delayed
+ * re-check): what the rehearsals so far mean today, so the re-check 14 days after a rehearsal is not found only by
+ * opening the exam screen on the right day.
+ *  - an unfinished rehearsal is named first: the exam screen continues it, so the entry must not say «start»;
+ *  - after a rehearsal: the date of the last one and of the re-check on an unseen set, or that the re-check is today,
+ *    or — when no unseen set is left — that a repeat shows familiar tasks (never a recycled «new» check);
+ *  - with no rehearsal yet, only a learner who chose the YKI goal is told where to start (everyone else sees no line).
+ * Read only from the exam's own store; never a grade, a level or a readiness estimate; nothing here is stored.
+ */
+export type HomeExamStatus =
+  | { kind: "unfinished" }
+  | { kind: "start" }
+  | { kind: "planned"; lastOn: string; retestOn: string }
+  | { kind: "due"; lastOn: string }
+  | { kind: "none_left"; lastOn: string };
+
+export function homeExamStatus(input: { history: readonly PrepAttempt[]; blueprintIds: readonly string[]; today: string; ykiGoal: boolean; unfinished: boolean }): HomeExamStatus | null {
+  if (input.unfinished) return { kind: "unfinished" };
+  const plan = retestPlan(input.history, input.blueprintIds, input.today);
+  if (!plan.lastOn) return input.ykiGoal ? { kind: "start" } : null;
+  if (plan.noneLeft) return { kind: "none_left", lastOn: plan.lastOn };
+  if (plan.due) return { kind: "due", lastOn: plan.lastOn };
+  return { kind: "planned", lastOn: plan.lastOn, retestOn: plan.retestOn! };
+}

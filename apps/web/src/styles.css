@@ -94,6 +94,8 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 .mode-entry-exam .mode-number, .mode-entry-exam .mode-cta { color: var(--navy); }
 .mode-entry strong { font-size: 1.35rem; line-height: 1.2; }
 .mode-entry small { color: var(--muted); font-size: .95rem; }
+.mode-entry > :not(.mode-number) { grid-column: 2; }   /* a fourth line (the rehearsal status) stays in the text column */
+.mode-entry .mode-status { color: var(--ink); }
 .mode-cta { font-weight: 700; color: var(--forest); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* "Сьогодні": the one recommended next step (UIO-01). The gold diagonal marks only this hero and the two mode entries. */
@@ -235,6 +237,7 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .why summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 24px; }
 .why ul { margin: var(--space-sm) 0; padding-left: 1.2em; }
 /* EXAM results: the learner's own open answer, read again after the finish; line breaks kept, ~70 characters a line */
+.exam-new-confirm { margin-top: var(--space-base); padding-top: var(--space-sm); border-top: 2px solid var(--ink); }
 .why.own-answer { margin: var(--space-sm) 0 0; padding: var(--space-sm) var(--space-md); }
 .own-answer-text { margin: var(--space-sm) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 34em; }
 /* A list of things to open is a ruled register: one row each, a chevron at the end of the row, no boxes. */

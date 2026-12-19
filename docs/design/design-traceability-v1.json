@@ -5201,8 +5201,13 @@
         {
           "file": "packages/domain/test/goals.test.ts",
           "contains": "goals prefer their places among equals in the session plan, with a visible reason; skill balance still comes first"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
         }
-      ]
+      ],
+      "note": "The goal «Скласти іспит YKI» now has an effect of its own: with no rehearsal yet, Home's «02» entry says where to start (how the exam looks, then one skill); it never filters or ranks anything else."
     },
     {
       "id": "MOT-03",
@@ -13161,9 +13166,13 @@
         {
           "file": "apps/web/e2e/data.spec.ts",
           "contains": "LEARN-16/WEB-07: my data — verified JSON export, then separate typed-confirmation erase of EXAM and LEARN"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "EXAM-03 subtest (speaking only) + draft autosave survives reload without navigation + EXAM-09 history after finish"
         }
       ],
-      "gap": "Local export/erase of exam writing tested; legal privacy review not done."
+      "gap": "Local export/erase of exam writing tested; «Нова репетиція» no longer clears a finished rehearsal holding the learner's own texts or voice without a confirmation that says what goes and how to keep the writing (WCAG 3.3.4; cancel keeps it). Legal privacy review not done."
     },
     {
       "id": "E07-G10",
@@ -13590,9 +13599,17 @@
         {
           "file": "packages/domain/test/examPrep.test.ts",
           "contains": "starting the last unseen set before the planned re-check date is flagged (it would leave the re-check no new tasks); a repeat, a due re-check or a spare unseen set is not"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
+        },
+        {
+          "file": "packages/domain/test/examPrep.test.ts",
+          "contains": "Home names the rehearsal cycle: an unfinished rehearsal first, then the last rehearsal with its re-check date, the re-check today, or no unseen set left; with no rehearsal only the YKI goal gets a start line — never a grade"
         }
       ],
-      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built."
+      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Home's «02» entry names the cycle (an open rehearsal to continue, the last rehearsal with its re-check date, «Пройти повторну перевірку» from day 14 with the days since, or no unseen set left), and the results of the latest rehearsal say on that day where the re-check starts. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built."
     },
     {
       "id": "TZ-EXAM-20",

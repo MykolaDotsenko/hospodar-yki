@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exposure, learnFocus, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, type PrepAttempt } from "../src/index.ts";
+import { exposure, homeExamStatus, learnFocus, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, type PrepAttempt } from "../src/index.ts";
 
 const sets = ["yki-mini-a", "yki-mini-b"];
 const zero = { correct: 0, objective: 0, ungraded: 0, unanswered: 0 };
@@ -51,5 +51,20 @@ describe("YKI preparation cycle: unseen sets, labelled repeats, day-14 re-check,
       writing: { correct: 0, objective: 0, ungraded: 1, unanswered: 0 }, speaking: zero });
     expect(f).toEqual([{ skill: "reading", wrong: 1, unanswered: 1, ungraded: 0, unheard: 0 }, { skill: "writing", wrong: 0, unanswered: 0, ungraded: 1, unheard: 0 }]);
     expect(Object.keys(f[0]!)).not.toContain("level");
+  });
+  it("Home names the rehearsal cycle: an unfinished rehearsal first, then the last rehearsal with its re-check date, the re-check today, or no unseen set left; with no rehearsal only the YKI goal gets a start line — never a grade", () => {
+    const h = [attempt("s1", "yki-mini-a", null, "2026-11-01T10:00:00Z", { reading: { correct: 3, objective: 4, ungraded: 0, unanswered: 0 } })];
+    const at = (history: PrepAttempt[], today: string, ykiGoal = false, unfinished = false) => homeExamStatus({ history, blueprintIds: sets, today, ykiGoal, unfinished });
+    expect(at([], "2026-11-01")).toBeNull();                                            // no goal, no rehearsal: no line
+    expect(at([], "2026-11-01", true)).toEqual({ kind: "start" });
+    expect(at([], "2026-11-01", true, true)).toEqual({ kind: "unfinished" });             // the exam screen continues it
+    expect(at(h, "2026-11-02", false, true)).toEqual({ kind: "unfinished" });
+    expect(at(h, "2026-11-14")).toEqual({ kind: "planned", lastOn: "2026-11-01", retestOn: "2026-11-15" });
+    expect(at(h, "2026-11-15")).toEqual({ kind: "due", lastOn: "2026-11-01" });
+    expect(at(h, "2026-11-30", true)).toEqual({ kind: "due", lastOn: "2026-11-01" });     // still due until it is taken
+    const done = [...h, attempt("s2", "yki-mini-b", null, "2026-11-15T10:00:00Z")];
+    expect(at(done, "2026-12-01", true)).toEqual({ kind: "none_left", lastOn: "2026-11-15" });
+    for (const s of [at(h, "2026-11-14"), at(h, "2026-11-15"), at(done, "2026-12-01")])
+      expect(JSON.stringify(s)).not.toMatch(/level|grade|score|ready|correct|taso|pass/i);
   });
 });

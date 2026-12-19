@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createActor, type SnapshotFrom } from "xstate";
 import { remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
@@ -8,7 +8,7 @@ import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepositor
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { ExamVoice, useVerifiedClip } from "./ExamVoice.tsx";
 import { ExamFidelity } from "./ExamFidelity.tsx";
-import { countUk } from "../ui/formatUk.ts";
+import { countUk, daysBetween, daysUk } from "../ui/formatUk.ts";
 import { ExamDeviceCheck } from "./ExamDeviceCheck.tsx";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
@@ -91,6 +91,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
   useEffect(() => { onFocus?.(inAttempt); }, [onFocus, inAttempt]);
   useEffect(() => () => onFocus?.(false), [onFocus]);
   const busy = snap.matches("saving") || snap.matches("finishing") || snap.matches("clearing") || snap.matches("loading");
+  const newRehearsal = useRef<HTMLButtonElement>(null);
   const navBusy = busy || snap.matches("autosaving") || recording || snap.context.composingItemId !== null;
 
   if (snap.matches("loading")) return <section className="panel exam" aria-busy="true"><p lang="fi">Ladataan…</p></section>;
@@ -104,6 +105,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
         <p className="eyebrow">02 · Симуляція YKI · <span lang="fi">harjoituskoe</span></p>
         <h1 id="ex-res" ref={heading} tabIndex={-1}><span lang="fi">Tulokset</span> · Результати</h1>
         <p className="qualification">Лише точність завдань із ключем. Письмо й говоріння не оцінюються автоматично. Це не офіційний YKI і не прогноз рівня.</p>
+        <RecheckDue repository={repository} onJump={() => { newRehearsal.current?.scrollIntoView({ block: "center" }); newRehearsal.current?.focus(); }} />
         <ul className="skill-lines">
           {/* only the parts of this attempt: a listening-only subtest is not four lines with three dashes */}
           {(Object.keys(r.bySkill) as ExamItem["skill"][]).filter(k => items.some(i => i.skill === k)).map(k => {
@@ -141,10 +143,10 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
           problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]} />
         {error && <p className="feedback error" role="alert">Не вдалося очистити ({error}).</p>}
         {used && <ExamFidelity profile={used} compact />}
-        <div className="actions">
-          <button type="button" className="btn" disabled={busy} onClick={() => actor.send({ type: "NEW_REHEARSAL" })}>Нова репетиція</button>
-          <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
-        </div>
+        <NewRehearsal busy={busy} buttonRef={newRehearsal} onNew={() => actor.send({ type: "NEW_REHEARSAL" })} onHome={onHome}
+          ownTexts={items.filter(i => !i.options && (session!.answers[i.id] ?? "").trim() !== "").length}
+          ownVoices={items.filter(i => voiceEvidenceOf(session!, i.id) === "stored").length}
+          packaged={items.some(i => (i.skill === "writing" || i.skill === "speaking") && (session!.answers[i.id] ?? "").trim() !== "")} />
       </section>
     );
   }
@@ -449,6 +451,55 @@ const uaDate = (d: string) => d.split("-").reverse().join(".");
  * TZ-EXAM-19, AC-20: after a rehearsal, review happens in LEARN on other material (exam tasks never appear there), and
  * 14 days later an unseen set is the delayed re-check. Counts only — never a level, a grade or a pass prediction.
  */
+/**
+ * TZ-EXAM-19: on the results of the latest rehearsal, the day its re-check on an unseen set is due (Home's «Пройти
+ * повторну перевірку» lands here while those results are still open), with a way down to «Нова репетиція».
+ */
+function RecheckDue({ repository, onJump }: { repository: ExamRepository; onJump: () => void }) {
+  const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
+  useEffect(() => { repository.history().then(setHistory, () => setHistory([])); }, [repository]);
+  const plan = history ? retestPlan(history, examBlueprints.map(b => b.id), localDate()) : null;
+  if (!plan?.due || !plan.lastOn) return null;
+  const title = examBlueprints.find(b => b.id === plan.unseenBlueprint)?.title_uk;
+  return (
+    <div className="feedback" role="status" data-testid="exam-recheck-due">
+      <p>Сьогодні — повторна перевірка на незнайомому наборі ({title}): від репетиції {uaDate(plan.lastOn)} минуло {daysUk(daysBetween(plan.lastOn, localDate()))}.
+        Нижче — результати тієї репетиції; повторну перевірку почни кнопкою «Нова репетиція».</p>
+      <button type="button" className="link-btn" onClick={onJump}>Перейти до нової репетиції</button>
+    </div>
+  );
+}
+
+/**
+ * «Нова репетиція» removes the finished rehearsal from the device; its history keeps only the summary. When it holds the
+ * learner's own words or voice, the learner confirms first and is told how to keep them (WCAG 3.3.4 Error Prevention:
+ * deleting the learner's own data is confirmed). A rehearsal without them clears at once, as before.
+ */
+function NewRehearsal({ busy, buttonRef, onNew, onHome, ownTexts, ownVoices, packaged }: { busy: boolean; buttonRef: RefObject<HTMLButtonElement | null>;
+  onNew: () => void; onHome: () => void; ownTexts: number; ownVoices: number; packaged: boolean }) {
+  const [asking, setAsking] = useState(false);
+  const ask = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { if (asking) ask.current?.focus(); }, [asking]);
+  const what = [ownTexts ? countUk(ownTexts, ["текст", "тексти", "текстів"]) : "",
+    ownVoices ? countUk(ownVoices, ["запис голосу", "записи голосу", "записів голосу"]) : ""].filter(Boolean).join(" і ");
+  if (asking) return (
+    <div className="exam-new-confirm" data-testid="exam-new-confirm">
+      <p ref={ask} tabIndex={-1}>Нова репетиція прибере цю з пристрою разом із твоїми відповідями — {what}. В історії лишиться тільки підсумок.
+        {packaged && " Письмо й говоріння можна спершу зберегти кнопкою «Завантажити пакет для викладача» вище."}</p>
+      <div className="actions">
+        <button type="button" className="btn" disabled={busy} onClick={onNew}>Так, почати нову</button>
+        <button type="button" className="btn secondary" onClick={() => { setAsking(false); requestAnimationFrame(() => buttonRef.current?.focus()); }}>Скасувати</button>
+      </div>
+    </div>
+  );
+  return (
+    <div className="actions">
+      <button ref={buttonRef} type="button" className="btn" disabled={busy} onClick={() => ownTexts + ownVoices > 0 ? setAsking(true) : onNew()}>Нова репетиція</button>
+      <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
+    </div>
+  );
+}
+
 function NextSteps({ bySkill, repository, onLearn, problems = [] }: { bySkill: Parameters<typeof learnFocus>[0]; repository: ExamRepository; onLearn?: (skill: ExamSkill) => void;
   /** R11-13: recording problems behind «не враховано», for the next-time advice. */
   problems?: RecordingProblemState[] }) {

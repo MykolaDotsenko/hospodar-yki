@@ -1,4 +1,4 @@
-import { delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+import { delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, homeExamStatus, type HomeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
   type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
@@ -16,7 +16,9 @@ import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type Plan
 import { MyGoals, Welcome } from "./Welcome.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { checkDaysUk, countUk, daysUk } from "../ui/formatUk.ts";
+import { checkDaysUk, countUk, dateUk, daysBetween, daysUk } from "../ui/formatUk.ts";
+import { examBlueprints } from "../content/exam.ts";
+import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 
 export type HomeTarget = "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
@@ -60,14 +62,31 @@ function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external
   }
 }
 
-export function HomeScreen({ state, go, openPlace, guide = false, session = null, onSession = () => {}, start = () => {}, goals = null, onGoals = () => {} }: {
+/** What the learner's rehearsals so far mean today (domain homeExamStatus), as the line and the action of the «02» entry. */
+function examCycleLine(s: HomeExamStatus, today: string): { text: string; cta: string } {
+  switch (s.kind) {
+    case "unfinished": return { text: "Репетицію не завершено — відповіді збережено на цьому пристрої.", cta: "Продовжити репетицію" };
+    case "start": return { text: "Твоя мета — YKI: на екрані репетиції спершу подивись, як виглядає іспит, а потім спробуй одну навичку.", cta: "Почати репетицію" };
+    case "planned": return { text: `Остання репетиція — ${dateUk(s.lastOn)}. Повторна перевірка на незнайомому наборі — з ${dateUk(s.retestOn)}.`, cta: "Почати репетицію" };
+    case "due": return { text: `Сьогодні — повторна перевірка на незнайомому наборі: від репетиції ${dateUk(s.lastOn)} минуло ${daysUk(daysBetween(s.lastOn, today))}.`, cta: "Пройти повторну перевірку" };
+    case "none_left": return { text: `Остання репетиція — ${dateUk(s.lastOn)}. Незнайомих наборів більше немає: повторна репетиція покаже знайомі завдання.`, cta: "Почати репетицію" };
+  }
+}
+
+export function HomeScreen({ state, go, openPlace, guide = false, session = null, onSession = () => {}, start = () => {}, goals = null, onGoals = () => {}, examCycle = null }: {
   state: LearnerState | null; go: (v: HomeTarget) => void; openPlace: (id: PlaceId) => void; guide?: boolean;
   /** «План заняття» (DEC-01 10/20/30): kept by App in memory only; when present it replaces the next-step card (one main action). */
   session?: ActiveSession | null; onSession?: (s: ActiveSession | null) => void; start?: (v: PlanTarget, id: string | null) => void;
   /** The learner's own goals and the first-run mark (storage/goals.ts). */
   goals?: GoalRecord | null; onGoals?: (r: GoalRecord) => void;
+  /** The rehearsal history and whether a rehearsal is open, read from the exam's own store (null: not read). */
+  examCycle?: { history: ExamHistoryRecord[]; unfinished: boolean } | null;
 }) {
   const welcome = shouldWelcome(state, goals);
+  // TZ-EXAM-19 + MOT-02: the re-check 14 days after a rehearsal, an open rehearsal, or — for the YKI goal — where to start.
+  const examStatus = examCycle && !welcome ? homeExamStatus({ history: examCycle.history, blueprintIds: examBlueprints.map(b => b.id), today: localDate(),
+    ykiGoal: goals?.goals.includes("yki") ?? false, unfinished: examCycle.unfinished }) : null;
+  const examLine = examStatus ? examCycleLine(examStatus, localDate()) : null;
   const goalPlaceIds = goalPlaces(goals);
   const done = state?.attempts.length ?? 0;
   // Grammar missions only, each counted once and past the bounded history (missionsFinished): photo, external and other
@@ -144,7 +163,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
           <span className="mode-number">02</span>
           <strong>Симуляція YKI</strong>
           <small id="exam-note">Тренувальна репетиція з 4 навичок, без підказок. Не офіційний YKI: правила цифрового іспиту 2027 ще не підтверджено.</small>
-          <span className="mode-cta">Почати репетицію →</span>
+          {examLine && <small className="mode-status" data-testid="exam-cycle">{examLine.text}</small>}
+          <span className="mode-cta">{examLine?.cta ?? "Почати репетицію"} →</span>
         </button>
       </div>
 

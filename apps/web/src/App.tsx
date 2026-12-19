@@ -4,7 +4,7 @@ import { HomeScreen } from "./screens/HomeScreen.tsx";
 import type { ActiveSession } from "./screens/SessionPlanPanel.tsx";
 import { onGoalsChanged, readGoals } from "./storage/goals.ts";
 import type { LearnerRepository } from "./storage/learnerRepository.ts";
-import type { ExamRepository } from "./storage/examRepository.ts";
+import type { ExamHistoryRecord, ExamRepository } from "./storage/examRepository.ts";
 import type { VoiceStore } from "./storage/voiceStore.ts";
 import { MissionScreen } from "./screens/MissionScreen.tsx";
 import { learnerR08Tasks } from "./content/r08.ts";
@@ -186,6 +186,20 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   useEffect(() => {
     repository.read().then(setSnapshot, e => setLoadError(String(e?.code ?? e)));
   }, [repository]);
+  // Home, «02 · Симуляція YKI» (TZ-EXAM-19): the rehearsal history and an open rehearsal, read from the exam's own store
+  // (never LEARN storage) each time Home opens. The first Home waits for it briefly so the entry does not grow under the
+  // learner's finger; a store that does not answer in time leaves the entry without the line (undefined → null).
+  const [examCycle, setExamCycle] = useState<{ history: ExamHistoryRecord[]; unfinished: boolean } | null | undefined>(undefined);
+  useEffect(() => {
+    if (view !== "home") return;
+    let live = true, late = false;
+    const timer = setTimeout(() => { late = true; setExamCycle(c => c === undefined ? null : c); }, 800);
+    Promise.all([examRepository.history(), examRepository.read()]).then(
+      ([history, current]) => { if (live && !late) setExamCycle({ history, unfinished: !!current && !current.session.finishedAt }); },
+      () => { if (live && !late) setExamCycle(c => c ?? null); },
+    ).finally(() => clearTimeout(timer));
+    return () => { live = false; clearTimeout(timer); };
+  }, [view, examRepository]);
 
   return (
     <>
@@ -228,8 +242,8 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         )}
         {/* Home appears whole once the progress is read: drawn before, its tiles slid down under the learner's finger as the
             plan, the guide and the goal arrived above them (a tap meant for one tile hit another, or nothing). */}
-        {view === "home" && (snapshot || loadError ? <HomeScreen state={snapshot?.state ?? null} guide={showGuide} go={v => goTo(v)} openPlace={id => { setPlace(id); goTo("place"); }}
-          session={session} onSession={setSession} start={(v, id) => goTo(v, id)} goals={goals} onGoals={setGoals} /> : loadingScreen)}
+        {view === "home" && ((snapshot || loadError) && examCycle !== undefined ? <HomeScreen state={snapshot?.state ?? null} guide={showGuide} go={v => goTo(v)} openPlace={id => { setPlace(id); goTo("place"); }}
+          session={session} onSession={setSession} start={(v, id) => goTo(v, id)} goals={goals} onGoals={setGoals} examCycle={examCycle} /> : loadingScreen)}
         {view === "place" && place && snapshot && <PlaceScreen id={place} state={snapshot.state} guide={showGuide} onHome={() => goTo("home")}
           open={(v, id, note) => goTo(v === "dialogue" ? "dialogue" : v === "writing" ? "writing" : v === "practice" ? "practice" : v === "listening" ? "listening" : v === "external" ? "external" : v === "pictures" ? "pictures" : "reading", id, false,
             note ? { place: places.find(p => p.id === place)?.title_uk ?? "", text: note } : null)} />}
