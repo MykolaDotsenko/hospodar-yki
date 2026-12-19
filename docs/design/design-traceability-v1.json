@@ -10812,6 +10812,10 @@
         {
           "file": "app/tests/exam-core.test.mjs",
           "contains": "all question keys are hidden behind finishSession in the scoring API"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer"
         }
       ]
     },
@@ -13503,9 +13507,13 @@
         {
           "file": "apps/web/e2e/exam.spec.ts",
           "contains": "rater package (TZ-EXAM-16): after a finished rehearsal the learner downloads their writing/speaking with the prompts, OPH criterion names and an empty rating form; the app rates nothing"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer"
         }
       ],
-      "gap": "No grade is ever produced (tested); a package for a human S2 rater now exists — after a finished rehearsal the learner may download their writing and typed speaking answers with the prompts, the OPH criterion dimension names with links to the official PDFs and an empty rating form (the app never rates; voice stays on the device). Double-marked calibration does not exist (needs S2 raters)."
+      "gap": "No grade is ever produced (tested); a package for a human S2 rater now exists — after a finished rehearsal the learner may download their writing and typed speaking answers with the prompts, the OPH criterion dimension names with links to the official PDFs and an empty rating form (the app never rates; voice stays on the device). Double-marked calibration does not exist (needs S2 raters). After the finish the learner can read each own writing/typed speaking answer again, collapsed, with its word count and line breaks — never a grade, never before the finish."
     },
     {
       "id": "TZ-EXAM-17",

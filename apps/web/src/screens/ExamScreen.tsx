@@ -32,6 +32,8 @@ const UNHEARD_UK: Record<RecordingProblemState, string> = {
   offline_missing: "не було мережі, а запис не збережений на пристрої",
   failed: "запис не завантажився",
 };
+const WORDS = ["слово", "слова", "слів"] as const;
+const wordsIn = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 const newId = () => "sess-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 type Machine = ReturnType<typeof createExamMachine>;
 
@@ -123,6 +125,14 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
               {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
               {mine && <> · твоя відповідь: <span lang="fi">{mine}</span></>}
               {key && <> · ключ: <span lang="fi">{key}</span></>}
+              {/* An open answer (writing, a typed speaking plan, a short reading answer) can be read again after the finish —
+                  the learner's own words, never a model or a mark. */}
+              {!it.options && (session!.answers[d.id] ?? "").trim() !== "" && (
+                <details className="why own-answer" data-testid="exam-own-text">
+                  <summary>Твоя відповідь · {countUk(wordsIn(session!.answers[d.id]!), WORDS)}</summary>
+                  <p className="own-answer-text" lang="fi">{session!.answers[d.id]}</p>
+                </details>
+              )}
               {d.voice === "stored" && <StoredVoice receipt={session!.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => actor.send({ type: "VOICE_UNVERIFIED", itemId: d.id })} />}</li>;
           })}
         </ol>

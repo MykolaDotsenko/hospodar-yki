@@ -65,6 +65,39 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeVisible();
 });
 
+test("after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await page.getByRole("button", { name: /Aloita/ }).click();
+  await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
+  await page.locator('input[type="radio"]').first().check();
+  for (let i = 1; i < 8; i++) {
+    await page.getByRole("button", { name: "Seuraava" }).click();
+    await expect(page.getByText(`Tehtävä ${i + 1} / 9`)).toBeVisible();
+  }
+  await page.getByRole("textbox").fill("Hei!\nHaluaisin kysyä kurssista.");                       // writing, two lines
+  await page.getByRole("button", { name: "Seuraava" }).click();
+  await expect(page.getByText("Tehtävä 9 / 9")).toBeVisible();
+  await page.getByRole("textbox").fill("Valitettavasti en pääse torstaina.");                     // a typed speaking plan
+  await expect(page.getByTestId("exam-own-text")).toHaveCount(0);                                 // nothing of the kind inside the attempt
+  await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+  const own = page.getByTestId("exam-own-text");
+  await expect(own).toHaveCount(2);                                                               // writing + speaking plan; the empty open reading answer has none
+  const writing = page.locator("ol.skill-lines > li", { hasText: "Kirjoita kurssin järjestäjälle" }).getByTestId("exam-own-text");
+  await expect(writing.locator("summary")).toHaveText("Твоя відповідь · 4 слова");
+  await expect(writing.locator(".own-answer-text")).toBeHidden();                                 // collapsed: the list stays short
+  await writing.locator("summary").click();
+  const text = writing.locator(".own-answer-text");
+  await expect(text).toHaveAttribute("lang", "fi");
+  expect(await text.evaluate(e => e.textContent)).toBe("Hei!\nHaluaisin kysyä kurssista.");
+  expect(await text.evaluate(e => getComputedStyle(e).whiteSpace)).toBe("pre-wrap");              // the line break stays a line break
+  await expect(page.locator("ol.skill-lines > li", { hasText: "Missä huoltotyöt tehdään?" }).getByTestId("exam-own-text")).toHaveCount(0);
+  await expect(page.locator("ol.skill-lines > li", { hasText: "Sinun pitää muuttaa" }).getByTestId("exam-own-text").locator("summary")).toHaveText("Твоя відповідь · 4 слова");
+  expect(await serious(page)).toEqual([]);
+});
+
 test("EXAM practice timer is labelled unofficial and visible; LEARN progress is untouched by the rehearsal", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
