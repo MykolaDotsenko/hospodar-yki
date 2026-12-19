@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createActor, type SnapshotFrom } from "xstate";
-import { remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
+import { answerGroups, remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
 import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor } from "../content/exam.ts";
 import { durationFi } from "../ui/formatFi.ts";
@@ -116,31 +116,43 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
         </ul>
         {r.details.some(d => d.status === "unheard") && <p className="muted" data-testid="exam-unheard-note">Не враховано — відповіді на аудіювання, коли запис на цьому пристрої так і не прозвучав. Без прослуховування вони не показують розуміння, тому не входять у підсумок; ключ є в переліку нижче.</p>}
         <h2>Відповіді по завданнях</h2>
-        <ol className="skill-lines">
-          {r.details.map(d => {
-            const it = items.find(x => x.id === d.id)!;
-            const shown = (v: string | number | undefined) => it.options && v !== undefined ? (it.kind === "boolean" ? (String(v) === "true" ? "Oikein" : "Väärin") : it.options[Number(v)]) : null;
-            const key = shown(d.correct), mine = d.status === "incorrect" || d.status === "unheard" ? shown(session!.answers[d.id]) : null;
-            return <li key={d.id}><span lang="fi">{it.prompt}</span><br />
-              <strong>{{ correct: "Правильно", incorrect: "Неправильно", ungraded: "Без оцінки", unanswered: "Без відповіді", unheard: "Не враховано" }[d.status]}</strong>
-              {d.problem && <> · {UNHEARD_UK[d.problem]}</>}
-              {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
-              {mine && <> · твоя відповідь: <span lang="fi">{mine}</span></>}
-              {key && <> · ключ: <span lang="fi">{key}</span></>}
-              {/* A short open reading answer is not marked; like a key, its authored example follows the learner's own answer. */}
-              {d.status === "ungraded" && it.skill === "reading" && exampleAnswerFor(d.id) &&
-                <> · приклад відповіді: <span lang="fi" data-testid="exam-example">{exampleAnswerFor(d.id)}</span></>}
-              {/* An open answer (writing, a typed speaking plan, a short reading answer) can be read again after the finish —
-                  the learner's own words, never a model or a mark. */}
-              {!it.options && (session!.answers[d.id] ?? "").trim() !== "" && (
-                <details className="why own-answer" data-testid="exam-own-text">
-                  <summary>Твоя відповідь · {countUk(wordsIn(session!.answers[d.id]!), WORDS)}</summary>
-                  <p className="own-answer-text" lang="fi">{session!.answers[d.id]}</p>
-                </details>
-              )}
-              {d.voice === "stored" && <StoredVoice receipt={session!.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => actor.send({ type: "VOICE_UNVERIFIED", itemId: d.id })} />}</li>;
-          })}
-        </ol>
+        {/* Grouped like the attempt itself: by part, and inside reading/listening by its text or recording, so a learner
+            reviewing a mistake knows which part and which text it came from (the summary above names the same parts). */}
+        {answerGroups(items, r.details).map(g => (
+          <div key={g.skill} className="answer-group" data-skill={g.skill}>
+            <h3><span>{SKILL_UK[g.skill]}</span> <span lang="fi" className="muted">· {SKILL_FI[g.skill]}</span></h3>
+            {g.sources.map(src => (
+              <Fragment key={src.sourceId}>
+                {src.heading && <p className="answer-source">{g.skill === "listening" ? "Запис" : "Текст"}: <span lang="fi">{src.heading}</span></p>}
+                <ol className="skill-lines">
+                  {src.details.map(d => {
+                    const it = items.find(x => x.id === d.id)!;
+                    const shown = (v: string | number | undefined) => it.options && v !== undefined ? (it.kind === "boolean" ? (String(v) === "true" ? "Oikein" : "Väärin") : it.options[Number(v)]) : null;
+                    const key = shown(d.correct), mine = d.status === "incorrect" || d.status === "unheard" ? shown(session!.answers[d.id]) : null;
+                    return <li key={d.id}><span lang="fi">{it.prompt}</span><br />
+                      <strong>{{ correct: "Правильно", incorrect: "Неправильно", ungraded: "Без оцінки", unanswered: "Без відповіді", unheard: "Не враховано" }[d.status]}</strong>
+                      {d.problem && <> · {UNHEARD_UK[d.problem]}</>}
+                      {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
+                      {mine && <> · твоя відповідь: <span lang="fi">{mine}</span></>}
+                      {key && <> · ключ: <span lang="fi">{key}</span></>}
+                      {/* A short open reading answer is not marked; like a key, its authored example follows the learner's own answer. */}
+                      {d.status === "ungraded" && it.skill === "reading" && exampleAnswerFor(d.id) &&
+                        <> · приклад відповіді: <span lang="fi" data-testid="exam-example">{exampleAnswerFor(d.id)}</span></>}
+                      {/* An open answer (writing, a typed speaking plan, a short reading answer) can be read again after the finish —
+                          the learner's own words, never a model or a mark. */}
+                      {!it.options && (session!.answers[d.id] ?? "").trim() !== "" && (
+                        <details className="why own-answer" data-testid="exam-own-text">
+                          <summary>Твоя відповідь · {countUk(wordsIn(session!.answers[d.id]!), WORDS)}</summary>
+                          <p className="own-answer-text" lang="fi">{session!.answers[d.id]}</p>
+                        </details>
+                      )}
+                      {d.voice === "stored" && <StoredVoice receipt={session!.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => actor.send({ type: "VOICE_UNVERIFIED", itemId: d.id })} />}</li>;
+                  })}
+                </ol>
+              </Fragment>
+            ))}
+          </div>
+        ))}
         <RaterPackageButton items={items} session={session!} />
         <NextSteps bySkill={r.bySkill} repository={repository} onLearn={onLearn}
           problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]} />

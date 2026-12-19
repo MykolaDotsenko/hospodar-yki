@@ -56,6 +56,14 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   expect(rows.filter(t => /Без відповіді/.test(t) && /твоя відповідь/.test(t))).toEqual([]);
   expect(rows.filter(t => /Правильно|Неправильно/.test(t))).toHaveLength(1);           // only the first item was answered
   expect(rows.find(t => /Неправильно/.test(t))).toContain("твоя відповідь: Pihalla · ключ: Kellarissa");   // its first shown option is wrong
+  // The answers by part, as the attempt ran them: the part as a heading, its text or recording named once above its questions.
+  const groups = page.locator(".answer-group");
+  await expect(groups.locator("h3")).toHaveText(["Читання · Tekstin ymmärtäminen", "Аудіювання · Puheen ymmärtäminen", "Письмо · Kirjoittaminen", "Говоріння · Puhuminen"]);
+  await expect(page.locator('.answer-group[data-skill="reading"] .answer-source')).toHaveText("Текст: Taloyhtiön vesikatko");
+  await expect(page.locator('.answer-group[data-skill="listening"] .answer-source')).toHaveText("Запис: Vesikatko ja huoltokäynti");
+  await expect(page.locator('.answer-group[data-skill="writing"] .answer-source, .answer-group[data-skill="speaking"] .answer-source')).toHaveCount(0);
+  await expect(page.locator('.answer-group[data-skill="reading"] li').first()).toContainText("твоя відповідь: Pihalla · ключ: Kellarissa");
+  await expect(page.locator('.answer-group[data-skill="listening"] li')).toHaveCount(4);
   await expect(page.getByText(/%|B1|taitotaso 3/)).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
   await page.reload();

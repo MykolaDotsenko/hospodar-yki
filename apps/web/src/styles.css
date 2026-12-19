@@ -32,6 +32,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-size: 1.0625
 a { color: var(--navy); text-underline-offset: 3px; }
 button, input, textarea, select { font: inherit; border-radius: 0; }   /* square on every engine (iOS rounds controls by default) */
 input[type="file"] { max-width: 100%; color: var(--ink); }
+progress { max-width: 100%; }   /* its default 10em width outgrows a 320 px phone at 200 % text (WCAG 1.4.10) */
 /* The browser's own «Choose File» was a small rounded grey pill under 24 px (WCAG 2.5.8): square, 44 px, like .btn.secondary. */
 input[type="file"]::file-selector-button { min-height: 44px; margin-right: 12px; padding: 8px 18px; border: 1.5px solid var(--navy); border-radius: 0; background: var(--white); color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; }
 /* A player keeps the browser's default width (~300 px) unless told otherwise: never wider than its column (WCAG 1.4.10 at 320 px). */
@@ -269,6 +270,11 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .skill-lines { list-style: none; padding: 0; display: grid; }
 .skill-lines li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--stroke); }
 .skill-lines .check-line { margin: var(--space-sm) 0 0; padding-left: 1.4rem; font-size: .95rem; }
+/* Exam results, answers by part: the part as a heading, its text or recording named once above its questions. */
+.answer-group > h3 { margin: var(--space-lg) 0 0; }
+.answer-source { margin: var(--space-sm) 0 0; color: var(--muted); }
+.answer-source [lang="fi"] { color: var(--ink); font-weight: 700; }
+.answer-source + .skill-lines { margin-top: 0; }
 .skill-lines .check-line li { padding: 0; border-bottom: 0; }
 .audio-box { margin: var(--space-base) 0; padding: var(--space-md); border: 1px solid var(--stroke); border-top: 4px solid var(--skill-listening); background: var(--white); }
 .audio-box audio { width: 100%; }
