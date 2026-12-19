@@ -120,6 +120,55 @@ test("mediation after listening: explain what you heard to a friend without Finn
   await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 1 без оцінки");
 });
 
+test("glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  await expect(page.locator(".gloss-term")).toHaveCount(0);
+  await startedPlaying(page);
+  await page.getByRole("button", { name: "До питань" }).click();
+  await expect(page.locator(".gloss-term")).toHaveCount(0);
+  await answerAll(page);
+  await expect(page.locator(".gloss-term")).toHaveCount(0);                                        // the keys first, the words with the text
+  await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
+  const terms = page.locator(".transcript .gloss-term");
+  await expect(terms).toHaveCount(8);
+  await expect(page.getByTestId("gloss-box")).toHaveAttribute("data-open", "false");
+  await expect(page.getByText("Переклади слів — чернетка, ще не перевірена викладачем фінської (S2).")).toBeVisible();
+  // A word high in the long transcript: its meaning shows at once at the bottom of the phone screen.
+  await terms.first().click();
+  const box = page.getByTestId("gloss-box");
+  await expect(box).toHaveAttribute("data-open", "true");
+  await expect(box.getByRole("status")).toHaveText("kokotaulukon — таблицю розмірів");
+  const rect = (await box.boundingBox())!;
+  expect(rect.y + rect.height).toBeLessThanOrEqual(844 + 1);
+  expect(rect.y).toBeGreaterThan(0);
+  await box.getByRole("button", { name: "Словникова форма" }).click();
+  await expect(box).toContainText("Словникова форма: kokotaulukko — таблиця розмірів");
+  await terms.nth(3).click();                                                                       // one meaning at a time
+  await expect(box.getByRole("status")).toHaveText("varastossa — на складі");
+  await expect(box).not.toContainText("Словникова форма:");                                        // the next word opens without its form
+  await expect(terms.first()).toHaveAttribute("aria-expanded", "false");
+  await expect(terms.nth(3)).toHaveAttribute("aria-expanded", "true");
+  expect(await serious(page)).toEqual([]);
+  await terms.nth(3).click();
+  await expect(box).toHaveAttribute("data-open", "false");
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();          // a gloss after the answers changes none of them
+  await page.goto("./");
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
+
+  // The transcript as support before the answers carries no glosses: the words come only after the own answers.
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Muuttunut bussireitti/ }).click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await page.getByRole("button", { name: "Показати текст (підтримка)" }).click();
+  await expect(page.locator(".transcript")).toBeVisible();
+  await expect(page.locator(".gloss-term")).toHaveCount(0);
+  await expect(page.getByTestId("gloss-box")).toHaveCount(0);
+});
+
 test("support before answering (transcript) is allowed for accessibility but saved ungraded", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: "Показати текст (підтримка)" }).click();

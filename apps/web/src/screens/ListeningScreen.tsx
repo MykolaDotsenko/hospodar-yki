@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, startListening,
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError } from "@hospodar/domain";
-import { alternatesFor, cuesFor, listeningLessons, mediaFor, type LessonCredit } from "../content/listening.ts";
+import { alternatesFor, cuesFor, glossesFor, listeningLessons, mediaFor, type LessonCredit } from "../content/listening.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { listeningPayload, validListeningDraft } from "../storage/listeningDraft.ts";
@@ -16,6 +16,7 @@ import { isPublishedItem } from "../content/release.ts";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
 import { countUk, durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
 
@@ -156,6 +157,9 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   const media = mediaFor(lesson);
   // evidence-guided-listening: where each answer is said — computed always, shown only in the review after the answers.
   const places = media.transcript ? answerPlaces(media.transcript, lesson.questions, lesson.duration_seconds) : [];
+  // glosses: a word's meaning on tap in the transcript — only in the review, after the own answers, so it changes no answer.
+  const gloss = glossesFor(lesson);
+  const glossUi = useWordGlosses(media.transcript ?? "", s.phase === "review" ? gloss?.glosses : null);
   const playFrom = (sec: number) => {
     const a = audioRef.current;
     if (!a) return;
@@ -355,11 +359,18 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       {player}
       {v.showTranscript && media.transcript && (s.phase === "review" && places.length
         ? <div className="prompt transcript" lang="fi" data-testid="answer-places">
-            {answerPlaceSegments(media.transcript, places).map((seg, i) => seg.questionNumber === null ? <span key={i}>{seg.text}</span> : (
-              <mark key={i} className="learning-cue evidence-span">{seg.text}<span className="cue-label" lang="uk"> ← питання {seg.questionNumber}</span></mark>
-            ))}
+            {(() => {
+              let offset = 0;
+              return answerPlaceSegments(media.transcript, places).map((seg, i) => {
+                const start = offset; offset += seg.text.length;
+                return seg.questionNumber === null ? <span key={i}>{glossUi.withGlosses(seg.text, start)}</span> : (
+                  <mark key={i} className="learning-cue evidence-span">{glossUi.withGlosses(seg.text, start)}<span className="cue-label" lang="uk"> ← питання {seg.questionNumber}</span></mark>
+                );
+              });
+            })()}
           </div>
-        : <div className="prompt transcript" lang="fi">{media.transcript}</div>)}
+        : <div className="prompt transcript" lang="fi">{glossUi.withGlosses(media.transcript, 0)}</div>)}
+      {s.phase === "review" && v.showTranscript && media.transcript && gloss && <GlossBox g={glossUi} draft={gloss.draft} />}
       {(s.phase === "listen" || s.phase === "questions") && notesBox}
       {s.phase === "listen" && (
         <>

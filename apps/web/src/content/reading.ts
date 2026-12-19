@@ -3,7 +3,7 @@ import { learnReadingPool, validateReadingItem, type ReadingGloss, type ReadingI
 import pack from "../../../../learning/exercises/b1/contextual/reading-pack-v1.json";
 import glossBank from "../../../../learning/exercises/b1/contextual/reading-glosses-v1.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
-import { learnerPool } from "./release.ts";
+import { isPublishedItem, learnerPool } from "./release.ts";
 
 /**
  * Word glosses (method glosses, IV2-01) live in their own S2-pending bank and are joined to their text here. A release
@@ -12,6 +12,8 @@ import { learnerPool } from "./release.ts";
 type GlossSet = { id: string; reading_item_id: string; glosses: ReadingGloss[] };
 const glossSets = learnerPool((glossBank as unknown as { items: GlossSet[] }).items);
 const glossesOf = (id: string) => glossSets.find(g => g.reading_item_id === id)?.glosses;
+/** True unless the text's gloss set is S2-published: the learner sees the draft label with the glosses. */
+export const readingGlossesDraft = (id: string) => !isPublishedItem(glossSets.find(g => g.reading_item_id === id));
 
 const items = learnerPool((pack as unknown as { items: ReadingItem[] }).items)
   .map(i => { const glosses = glossesOf(i.id); return glosses ? { ...i, glosses } : i; });

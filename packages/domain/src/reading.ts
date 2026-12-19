@@ -87,7 +87,12 @@ export function glossRuns(text: string, glosses: readonly ReadingGloss[]): { tex
   return runs;
 }
 
-function validGlosses(g: unknown, text: string): boolean {
+/**
+ * A gloss set fits its text: at most READING_GLOSS_MAX, each a short Ukrainian meaning (no Finnish letters) of a whole
+ * word that occurs in the text, no word twice, no two marks overlapping. Absent = valid (no glosses). Used for reading
+ * texts and listening transcripts alike.
+ */
+export function validWordGlosses(g: unknown, text: string): boolean {
   if (g === undefined) return true;
   if (!Array.isArray(g) || g.length > READING_GLOSS_MAX) return false;
   const terms = new Set<string>();
@@ -108,7 +113,7 @@ export function validateReadingItem(x: unknown): x is ReadingItem {
     (q.type === "single_choice" && Array.isArray(q.options_fi) && Number.isInteger(q.correct_index) && q.correct_index! >= 0 && q.correct_index! < q.options_fi.length) ||
     (q.type === "true_false" && typeof q.answer === "boolean" && typeof q.statement_fi === "string") ||
     (q.type === "open" && typeof q.model_answer_fi === "string")));
-  return okQ && evidenceSpans(i) !== null && validGlosses(i.glosses, i.text_fi);
+  return okQ && evidenceSpans(i) !== null && validWordGlosses(i.glosses, i.text_fi);
 }
 
 /** LEARN pool = reading items minus anything an EXAM blueprint uses (held-out isolation). */

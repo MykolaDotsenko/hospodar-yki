@@ -25,6 +25,7 @@ async function pools(channel: "beta" | "release") {
       allListening: listening.allListeningLessons.map(l => l.id), pictures: pictures.pictureMissions.map(m => m.lesson.lesson_id),
       transfer: transfer.transferBank.items.map(i => i.task_id), skillChecks: [...b.reading, ...b.listening, ...b.writing, ...b.speaking].map(i => i.id),
       librivox: media.librivoxWorks.flatMap(w => w.narrators.flatMap(n => n.parts.map(p => p.id))), r08: r08.learnerR08Tasks.map(t => t.id),
+      listeningGlosses: listening.allListeningLessons.flatMap(l => { const g = listening.glossesFor(l); return g ? [g.id] : []; }),
     } as Record<string, string[]>,
     negotiation: dialogues.dialogues.filter(d => d.negotiation).length, peerSheet: peer.peerPrompts !== null,
     diagnostic: diagnostic.diagnosticAvailable, examForms: exam.examBlueprints.map(f => f.id), skillChecksAvailable: retention.skillChecksAvailable,

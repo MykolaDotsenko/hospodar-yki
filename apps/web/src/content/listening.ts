@@ -1,11 +1,12 @@
 /** Listening lessons + their media, read from the single physical owners (learning/, assets/audio). */
-import { admitMedia, heldOutReadingIds, parseVttCues, shuffleOptions, validateListeningLesson, type ListeningLesson, type VttCue } from "@hospodar/domain";
+import { admitMedia, heldOutReadingIds, parseVttCues, shuffleOptions, validateListeningLesson, validWordGlosses, type ListeningLesson, type ReadingGloss, type VttCue } from "@hospodar/domain";
 import data from "../../../../learning/exercises/b1/audio-long/lessons.json";
 import stories from "../../../../learning/exercises/b1/audio-long/human-stories.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
 import inferenceBank from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
-import { learnerPool } from "./release.ts";
+import glossBank from "../../../../learning/exercises/b1/audio-long/listening-glosses-v1.json";
+import { isPublishedItem, learnerPool } from "./release.ts";
 
 type Story = { id: string; title_fi: string; audio_path: string; transcript_path: string; duration_seconds: number; narrator: string;
   rights: string; audio_source: string; teacher_review: string; questions: { prompt_fi: string; options_fi: string[]; correct_index: number }[]; review_card?: unknown };
@@ -96,4 +97,24 @@ const vttRaw = import.meta.glob("../../../../assets/audio/long/b1/*.vtt", { quer
 export const cuesFor = (l: ListeningLesson): VttCue[] => {
   const raw = find(vttRaw, l.subtitles_path);
   return raw ? parseVttCues(raw) : [];
+};
+
+/**
+ * Word glosses in a transcript (method glosses), from their own S2-pending bank: shown only in the review after the
+ * learner's own answers, so they change no answer. A release build keeps only published sets. A set that does not fit
+ * its transcript, or that targets a lesson an EXAM rehearsal uses, fails at load (and every test with it) instead of
+ * reaching a learner.
+ */
+type GlossSet = { id: string; lesson_id: string; glosses: ReadingGloss[] };
+const glossSets = learnerPool((glossBank as unknown as { items: GlossSet[] }).items).filter(g => {
+  if (examIds.has(g.lesson_id)) throw new Error(`listening-glosses-v1.json: ${g.id} glosses a lesson an EXAM rehearsal uses`);
+  const lesson = listeningLessons.find(l => l.id === g.lesson_id);
+  if (!lesson) return false;                       // its lesson is not in this build's pool (a release build: published only)
+  const text = mediaFor(lesson).transcript;
+  if (!text || !validWordGlosses(g.glosses, text)) throw new Error(`listening-glosses-v1.json: ${g.id} does not fit its transcript`);
+  return true;
+});
+export const glossesFor = (l: ListeningLesson): { id: string; glosses: ReadingGloss[]; draft: boolean } | null => {
+  const g = glossSets.find(x => x.lesson_id === l.id);
+  return g ? { id: g.id, glosses: g.glosses, draft: !isPublishedItem(g) } : null;
 };

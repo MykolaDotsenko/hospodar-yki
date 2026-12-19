@@ -7690,9 +7690,13 @@
         {
           "file": "apps/web/src/storage/readingDraft.test.ts",
           "contains": "a paused reading keeps the opened word glosses and from which question answers are supported; an impossible support record is refused"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent"
         }
       ],
-      "gap": "Built for LEARN reading texts only; glossary is an S2-pending draft (release shows none); no gloss_exposure analytics beyond the local session/draft; combined-gloss variant (IV2-AC-01) not built."
+      "gap": "Built for LEARN reading texts and, since 18.12.2026, the transcripts of the 4 long LEARN listening lessons (review only, after the own answers); glossaries are S2-pending drafts (release shows none); no gloss_exposure analytics beyond the local session/draft; combined-gloss variant (IV2-AC-01) not built."
     },
     {
       "id": "IV2-02",
@@ -14330,9 +14334,17 @@
         {
           "file": "packages/domain/test/reading.test.ts",
           "contains": "every real gloss marks a whole word of its own text once, at most 8 per text, a Ukrainian meaning; drafts stay S2-pending"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent"
+        },
+        {
+          "file": "apps/web/src/content/listeningGlosses.test.ts",
+          "contains": "every set glosses a LEARN lesson's own transcript (whole words, at most 8, Ukrainian meanings) and stays an S2-pending draft; none touches a lesson an EXAM rehearsal uses"
         }
       ],
-      "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; since 18.12.2026 an on-demand word gloss in all 9 LEARN reading texts (57 glosses, at most 8 per text, one meaning at a time, the dictionary form only on request; answers given after a gloss are saved as supported and ungraded, also over a reload). Gaps: the glosses are an S2-pending editorial draft (a release build shows none until published); no glosses in listening transcripts or dialogues; single vs combined gloss not compared as controlled variants (IV2-AC-01); no delayed vocabulary outcome measured."
+      "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; since 18.12.2026 an on-demand word gloss in all 9 LEARN reading texts (57 glosses, at most 8 per text, one meaning at a time, the dictionary form only on request; answers given after a gloss are saved as supported and ungraded, also over a reload); since 18.12.2026 also in the transcripts of the 4 long LEARN listening lessons (32 glosses), only in the review after the learner's own answers, so no answer changes (never in the support transcript before the answers, never in a lesson an EXAM rehearsal uses). Gaps: the glosses are an S2-pending editorial draft (a release build shows none until published); no glosses in the short training transcripts, the human-voiced stories or dialogues; single vs combined gloss not compared as controlled variants (IV2-AC-01); no delayed vocabulary outcome measured."
     },
     {
       "id": "interleaving-grammar",

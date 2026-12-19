@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-18",
+  "purpose": "On-demand word glosses in the transcripts of the long LEARN listening lessons (never a lesson an EXAM rehearsal uses) (method glosses): shown only after the learner's own answers, one primary Ukrainian meaning per tapped word, its dictionary form on request. Support for understanding the transcript, not a key; it changes no answer or score.",
+  "review_note": "Editorial draft written with AI assistance outside the learner runtime; every gloss and base form must be confirmed by a Finnish S2 teacher before release. Not an answer key; never used in EXAM.",
+  "level": "B1 (uncalibrated)",
+  "items": [
+    {
+      "id": "gloss-b1long-03-verkkokaupan-palautus",
+      "lesson_id": "b1long-03-verkkokaupan-palautus",
+      "glosses": [
+        {
+          "term_fi": "kokotaulukon",
+          "gloss_uk": "таблицю розмірів",
+          "base_uk": "kokotaulukko — таблиця розмірів"
+        },
+        {
+          "term_fi": "noutopisteeseen",
+          "gloss_uk": "до пункту видачі посилок",
+          "base_uk": "noutopiste — пункт видачі"
+        },
+        {
+          "term_fi": "toimituslista",
+          "gloss_uk": "перелік товарів у посилці",
+          "base_uk": "toimituslista — накладна, пакувальний лист"
+        },
+        {
+          "term_fi": "varastossa",
+          "gloss_uk": "на складі",
+          "base_uk": "varasto — склад"
+        },
+        {
+          "term_fi": "pahoitteli",
+          "gloss_uk": "перепросив, висловив жаль",
+          "base_uk": "pahoitella — перепрошувати, шкодувати"
+        },
+        {
+          "term_fi": "vaihtotuotteen",
+          "gloss_uk": "товар на заміну",
+          "base_uk": "vaihtotuote — товар для обміну"
+        },
+        {
+          "term_fi": "kuitin",
+          "gloss_uk": "чек, квитанцію",
+          "base_uk": "kuitti — чек, квитанція"
+        },
+        {
+          "term_fi": "reklamaatiossa",
+          "gloss_uk": "у скарзі на товар чи послугу",
+          "base_uk": "reklamaatio — рекламація, скарга"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-b1long-04-muuttunut-bussireitti",
+      "lesson_id": "b1long-04-muuttunut-bussireitti",
+      "glosses": [
+        {
+          "term_fi": "poikkeusreitistä",
+          "gloss_uk": "про тимчасовий об'їзний маршрут",
+          "base_uk": "poikkeusreitti — об'їзний маршрут"
+        },
+        {
+          "term_fi": "väliaikaisesti",
+          "gloss_uk": "тимчасово",
+          "base_uk": "väliaikainen — тимчасовий"
+        },
+        {
+          "term_fi": "sijaitsi",
+          "gloss_uk": "розташовувалася",
+          "base_uk": "sijaita — розташовуватися, бути десь"
+        },
+        {
+          "term_fi": "liikennesovelluksen",
+          "gloss_uk": "застосунок для поїздок громадським транспортом",
+          "base_uk": "liikennesovellus — транспортний застосунок"
+        },
+        {
+          "term_fi": "aamupalaverista",
+          "gloss_uk": "(запізнитися) на ранкову нараду",
+          "base_uk": "palaveri — нарада"
+        },
+        {
+          "term_fi": "kuljettajalta",
+          "gloss_uk": "у водія",
+          "base_uk": "kuljettaja — водій"
+        },
+        {
+          "term_fi": "vahvisti",
+          "gloss_uk": "підтвердив",
+          "base_uk": "vahvistaa — підтверджувати"
+        },
+        {
+          "term_fi": "pysäkkikuulutuksia",
+          "gloss_uk": "оголошення зупинок",
+          "base_uk": "kuulutus — оголошення (по гучномовцю)"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-b1long-05-taloyhtion-pihatalkoot",
+      "lesson_id": "b1long-05-taloyhtion-pihatalkoot",
+      "glosses": [
+        {
+          "term_fi": "epäsiistissä",
+          "gloss_uk": "неохайному, неприбраному",
+          "base_uk": "epäsiisti — неохайний"
+        },
+        {
+          "term_fi": "lojui",
+          "gloss_uk": "валялися",
+          "base_uk": "lojua — валятися, лежати безладно"
+        },
+        {
+          "term_fi": "hallitus",
+          "gloss_uk": "правління (житлового товариства)",
+          "base_uk": "taloyhtiön hallitus — правління житлового товариства"
+        },
+        {
+          "term_fi": "pihatalkoot",
+          "gloss_uk": "спільне прибирання двору",
+          "base_uk": "talkoot — спільна добровільна праця сусідів"
+        },
+        {
+          "term_fi": "kunnossapito",
+          "gloss_uk": "догляд, утримання в порядку",
+          "base_uk": "kunnossapito — утримання, обслуговування"
+        },
+        {
+          "term_fi": "Ilmoitustaululle",
+          "gloss_uk": "на дошку оголошень",
+          "base_uk": "ilmoitustaulu — дошка оголошень"
+        },
+        {
+          "term_fi": "verkkokyselyn",
+          "gloss_uk": "онлайн-опитування",
+          "base_uk": "verkkokysely — опитування в інтернеті"
+        },
+        {
+          "term_fi": "haravoi",
+          "gloss_uk": "згрібав граблями",
+          "base_uk": "haravoida — згрібати граблями"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    },
+    {
+      "id": "gloss-b1long-06-uimahallin-uusi-ryhma",
+      "lesson_id": "b1long-06-uimahallin-uusi-ryhma",
+      "glosses": [
+        {
+          "term_fi": "kilpailullisista",
+          "gloss_uk": "змагальних",
+          "base_uk": "kilpailullinen — змагальний"
+        },
+        {
+          "term_fi": "vesiliikuntaryhmää",
+          "gloss_uk": "групу занять у воді",
+          "base_uk": "vesiliikunta — фізичні вправи у воді"
+        },
+        {
+          "term_fi": "osallistumismaksu",
+          "gloss_uk": "плата за участь",
+          "base_uk": "osallistumismaksu — внесок за участь"
+        },
+        {
+          "term_fi": "sisäänpääsy",
+          "gloss_uk": "вхід (квиток)",
+          "base_uk": "sisäänpääsy — вхід, плата за вхід"
+        },
+        {
+          "term_fi": "sarjakortti",
+          "gloss_uk": "абонемент на кілька відвідувань",
+          "base_uk": "sarjakortti — абонемент"
+        },
+        {
+          "term_fi": "varusteita",
+          "gloss_uk": "спорядження",
+          "base_uk": "varuste — спорядження, екіпірування"
+        },
+        {
+          "term_fi": "edetä",
+          "gloss_uk": "просуватися, рухатися далі",
+          "base_uk": "edetä — просуватися вперед"
+        },
+        {
+          "term_fi": "jaksamisen",
+          "gloss_uk": "сил на щоденне життя",
+          "base_uk": "jaksaa — мати сили, витримувати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review"
+    }
+  ]
+}

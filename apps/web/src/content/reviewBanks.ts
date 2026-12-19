@@ -27,6 +27,7 @@ import reading from "../../../../learning/exercises/b1/contextual/reading-pack-v
 import readingGlosses from "../../../../learning/exercises/b1/contextual/reading-glosses-v1.json";
 import clinic from "../../../../learning/exercises/b1/high-yield/writing-repair-clinic.json";
 import listening from "../../../../learning/exercises/b1/audio-long/lessons.json";
+import listeningGlosses from "../../../../learning/exercises/b1/audio-long/listening-glosses-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
 import { heldOutReading } from "./listening.ts";
 import stories from "../../../../learning/exercises/b1/audio-long/human-stories.json";
@@ -149,6 +150,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "listening", title_uk: "Аудіювання: довгі записи (синтетичний голос)", skills: ["listening"], audio: true, source: ORIGINAL,
     where_uk: "Аудіювання", walk: { screen: "listening", perItem: true },
     ...rows(listening, "lessons", `${B1}/audio-long/lessons.json`) },
+  { id: "listening-glosses", title_uk: "Переклад слова на дотик у транскриптах аудіювання", skills: ["listening", "vocabulary"], audio: false, source: ORIGINAL,
+    where_uk: "Аудіювання: позначені слова транскрипту, лише після власних відповідей; одне значення за раз", walk: { screen: "listening", perItem: false },
+    ...rows(listeningGlosses, "items", `${B1}/audio-long/listening-glosses-v1.json`) },
   { id: "tenses", title_uk: "Часи дієслова: вибір форми й пояснення", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Практика → «Час дієслова й годинник»: вибір, потім пояснення часу й часова шкала; відкрите завдання стає новою ситуацією",
     walk: { screen: "practice", perItem: false },
