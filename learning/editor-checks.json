@@ -147,6 +147,26 @@
           "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
           "id": "b1-read-inference-003",
           "reason_uk": "У тексті «Pakettia noutaessa tarvitaan» (правильно «noudettaessa») і «käytettävyydestä» (краще «käyttöajoista»); текст озвучено, тому виправлення — разом із новим записом."
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-007",
+          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-008",
+          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-009",
+          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-010",
+          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
         }
       ]
     }

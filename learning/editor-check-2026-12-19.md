@@ -10,7 +10,7 @@
 
 **Позначка:** `editor_check: {schema, round, content_hash}` у кожному перевіреному завданні (`scripts/apply_editor_check.py`). Будь-яка зміна тексту завдання робить хеш недійсним; `scripts/validate_content_publication.py` не пропустить такий стан, доки завдання не перевірять знову або не знімуть позначку.
 
-## Лишилися чернетками (18)
+## Лишилися чернетками (22)
 
 | Файл | Завдання | Причина |
 |---|---|---|
@@ -32,6 +32,10 @@
 | `learning/exercises/b1/audio-long/lessons.json` | b1long-05-taloyhtion-pihatalkoot | У записі речення «jakoivat tehtävät pieniin ryhmiin» (за змістом — «jakautuivat pieniin ryhmiin»); змінити можна лише з новим записом. |
 | `learning/exercises/b1/audio-long/human-stories.json` | human-prinsessa-complete | Літературний текст 1900-х років: у заголовку друкованого джерела «PRINSESA»; текст джерела не змінюємо, рішення — за S2. |
 | `learning/exercises/b1/high-yield/reading-inference-bank.json` | b1-read-inference-003 | У тексті «Pakettia noutaessa tarvitaan» (правильно «noudettaessa») і «käytettävyydestä» (краще «käyttöajoista»); текст озвучено, тому виправлення — разом із новим записом. |
+| `learning/exercises/b1/high-yield/writing-repair-clinic.json` | b1-clinic-007 | Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку. |
+| `learning/exercises/b1/high-yield/writing-repair-clinic.json` | b1-clinic-008 | Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку. |
+| `learning/exercises/b1/high-yield/writing-repair-clinic.json` | b1-clinic-009 | Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку. |
+| `learning/exercises/b1/high-yield/writing-repair-clinic.json` | b1-clinic-010 | Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку. |
 
 ## Виправлення (266)
 
