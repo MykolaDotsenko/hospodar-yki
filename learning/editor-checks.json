@@ -147,28 +147,102 @@
           "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
           "id": "b1-read-inference-003",
           "reason_uk": "У тексті «Pakettia noutaessa tarvitaan» (правильно «noudettaessa») і «käytettävyydestä» (краще «käyttöajoista»); текст озвучено, тому виправлення — разом із новим записом."
-        },
-        {
-          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
-          "id": "b1-clinic-007",
-          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
-        },
-        {
-          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
-          "id": "b1-clinic-008",
-          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
-        },
-        {
-          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
-          "id": "b1-clinic-009",
-          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
-        },
-        {
-          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
-          "id": "b1-clinic-010",
-          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
         }
       ]
+    },
+    {
+      "id": "2026-12-19-media",
+      "checked_at": "2026-12-19",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-19",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-19-media.md",
+      "not_checked_uk": "Перевірено лише ці 18 нових завдань (14 фото-місій пошукового раунду 19.12.2026 і 4 завдання клініки письма, написані після першого раунду). Рецензія викладача S2 не проводилась.",
+      "files": [
+        "learning/exercises/a1/image-led/lessons.json",
+        "learning/exercises/b1/high-yield/writing-repair-clinic.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-tram-stop"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-tram-winter"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a1-picture-tram-13"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-pharmacy"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-bottle-return"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-kela-centre"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-emergency"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-waste-yard"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-recycling-bins"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-ecopoint"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-airport-recycling"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-police"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-polling-station"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-school"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-007"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-008"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-009"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-010"
+        }
+      ],
+      "unchecked": []
     }
   ]
 }

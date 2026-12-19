@@ -5920,9 +5920,21 @@
         {
           "file": "scripts/tests/test_validate_material_usage.py",
           "contains": "test_material_search_is_logged_with_a_record_and_reported_when_due_never_failing_ci_for_time"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "search round 19.12.2026 (CURATED-10): a new open-licensed photo lives in its life place with its own mission"
+        },
+        {
+          "file": "scripts/tests/test_validate_visual_assets.py",
+          "contains": "test_photo_without_its_own_mission_is_rejected"
+        },
+        {
+          "file": "scripts/tests/test_validate_visual_assets.py",
+          "contains": "test_photo_license_url_must_match_its_licence"
         }
       ],
-      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. The rounds themselves are recurring work for an AI assistant outside the app (a scheduled task) plus a person for rights, Finnish and publication."
+      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication."
     },
     {
       "id": "EXAM-PILLAR-01",
@@ -6796,6 +6808,10 @@
         {
           "file": "apps/web/e2e/restore.spec.ts",
           "contains": "PSY-07 a text done long ago stays «уже прочитано» once its answers left the recent history (archive), and its repeat is still a repeat; Home says «ще раз» only after a finished diagnostic"
+        },
+        {
+          "file": "apps/web/e2e/media.spec.ts",
+          "contains": "a video that shows a model answer says so on its card: own attempt first, the model only after (LE-01)"
         }
       ]
     },

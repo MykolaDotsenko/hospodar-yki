@@ -77,7 +77,11 @@ test("pictures: alt text, credit + licence link, ungraded description; uncaption
 test("external sources are link-only cards: https, new tab, noopener, no iframe/embed", async ({ page }) => {
   await open(page, "Зовнішні джерела");
   const links = page.getByRole("link", { name: /Відкрити на/ });
-  expect(await links.count()).toBe(64);
+  expect(await links.count()).toBe(81);
+  // a video that shows a model answer says so on its card: own attempt first, the model only after (LE-01)
+  const modelCard = page.locator(".media-card").filter({ hasText: "YKI harjoitus: Puhuminen Kertominen 1" });
+  await expect(modelCard.getByTestId("model-answer-note")).toHaveText(/Спершу виконай завдання сам\(а\), потім дивись/);
+  await expect(page.locator(".media-card").filter({ hasText: "Kuuntele puhekieltä! Veera kertoo työstään" }).getByTestId("model-answer-note")).toHaveCount(0);
   for (const h of await links.evaluateAll(as => as.map(a => [a.getAttribute("href"), a.getAttribute("target"), a.getAttribute("rel")])))
     expect(h).toEqual([expect.stringMatching(/^https:\/\/(www\.)?youtube\.com\//), "_blank", "noopener noreferrer"]);
   await expect(page.locator("iframe, embed, object")).toHaveCount(0);

@@ -4073,14 +4073,727 @@
       "title_is_editorial_summary": false,
       "round": 6,
       "educator_provenance": "Official University of Turku teaching-video page, direct watch link verified"
+    },
+    {
+      "id": "yt-r7-01",
+      "provider": "youtube",
+      "youtube_video_id": "0D3C1FQNST4",
+      "watch_url": "https://www.youtube.com/watch?v=0D3C1FQNST4",
+      "creator": "Suomen kurssi",
+      "title": "Kuuntele puhekieltä! Veera kertoo työstään (B1)",
+      "publication_date": null,
+      "cefr_estimate": "B1",
+      "skills": [
+        "listening",
+        "vocabulary"
+      ],
+      "yki_topics": [
+        "work",
+        "spoken_language_puhekieli",
+        "gist_and_details"
+      ],
+      "product_fit_score_100": 88,
+      "why_useful": "B1 colloquial-Finnish listening about a person's job, from the same teacher series as catalogued items yBMzBiCBFA8/Im5e3pvc-Fk; trains puhekieli comprehension the YKI listening part uses.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@SuomenKurssi",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-01-q1",
+          "prompt_fi": "Mitä Veera tekee työssään?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r7-01-q2",
+          "prompt_fi": "Kerro omasta työstäsi tai opiskelustasi kolmella lauseella.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7
+    },
+    {
+      "id": "yt-r7-02",
+      "provider": "youtube",
+      "youtube_video_id": "zmSQELuWyWA",
+      "watch_url": "https://www.youtube.com/watch?v=zmSQELuWyWA",
+      "creator": "YKI Harjoitus",
+      "title": "YKI harjoitus: Puhuminen Kertominen 1",
+      "publication_date": null,
+      "cefr_estimate": "B1",
+      "skills": [
+        "speaking"
+      ],
+      "yki_topics": [
+        "YKI_practice",
+        "narration"
+      ],
+      "product_fit_score_100": 84,
+      "why_useful": "Narration-task prompt followed by a model answer and vocabulary; usable only as own-attempt-first, then compare. The video shows a model answer: make your own attempt first, then watch.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@ykiharjoitus8587",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-02-q1",
+          "prompt_fi": "Kerro, mitä teit viime viikonloppuna. Puhu noin minuutin ajan.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7,
+      "model_answer_shown_in_video": true
+    },
+    {
+      "id": "yt-r7-03",
+      "provider": "youtube",
+      "youtube_video_id": "akgFloYxzHs",
+      "watch_url": "https://www.youtube.com/watch?v=akgFloYxzHs",
+      "creator": "YKI Harjoitus",
+      "title": "YKI Harjoitus: Puhuminen H2 keskustelu B",
+      "publication_date": null,
+      "cefr_estimate": "B1",
+      "skills": [
+        "speaking",
+        "listening"
+      ],
+      "yki_topics": [
+        "YKI_practice",
+        "dialogue"
+      ],
+      "product_fit_score_100": 83,
+      "why_useful": "Dialogue-task practice with sample answers afterwards; trains turn-taking prompts of the YKI speaking dialogue. The video shows a model answer: make your own attempt first, then watch.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@ykiharjoitus8587",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-03-q1",
+          "prompt_fi": "Ystäväsi kysyy, lähdetkö hänen kanssaan elokuviin lauantaina. Vastaa ja ehdota toista aikaa.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7,
+      "model_answer_shown_in_video": true
+    },
+    {
+      "id": "yt-r7-04",
+      "provider": "youtube",
+      "youtube_video_id": "1rIMYRg5kAs",
+      "watch_url": "https://www.youtube.com/watch?v=1rIMYRg5kAs",
+      "creator": "YKI Harjoitus",
+      "title": "YKI Harjoitus- Kirjoittaminen- Mielipide 2",
+      "publication_date": null,
+      "cefr_estimate": "B1",
+      "skills": [
+        "writing"
+      ],
+      "yki_topics": [
+        "YKI_practice",
+        "opinion_text"
+      ],
+      "product_fit_score_100": 79,
+      "why_useful": "Opinion-text prompt with a sample essay and vocabulary; continues catalogued 'Mielipide 1' (qxcYzmKWaow). The video shows a model answer: make your own attempt first, then watch.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@ykiharjoitus8587",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-04-q1",
+          "prompt_fi": "Kirjoita mielipiteesi: pitäisikö kaupungin bussien olla ilmaisia? Perustele kahdella syyllä.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7,
+      "model_answer_shown_in_video": true
+    },
+    {
+      "id": "yt-r7-05",
+      "provider": "youtube",
+      "youtube_video_id": "8tTNHO7QLGE",
+      "watch_url": "https://www.youtube.com/watch?v=8tTNHO7QLGE",
+      "creator": "YKI Harjoitus",
+      "title": "YKI Harjoitus - Kirjoittaminen - Mielipide 3",
+      "publication_date": null,
+      "cefr_estimate": "B1",
+      "skills": [
+        "writing"
+      ],
+      "yki_topics": [
+        "YKI_practice",
+        "opinion_text"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "Further opinion-writing prompt with model text; gives the learner a new topic for transfer after Mielipide 1–2. The video shows a model answer: make your own attempt first, then watch.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@ykiharjoitus8587",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-05-q1",
+          "prompt_fi": "Kirjoita mielipiteesi: onko etätyö parempi kuin työ toimistossa? Perustele.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7,
+      "model_answer_shown_in_video": true
+    },
+    {
+      "id": "yt-r7-06",
+      "provider": "youtube",
+      "youtube_video_id": "QuRL7j4U0-o",
+      "watch_url": "https://www.youtube.com/watch?v=QuRL7j4U0-o",
+      "creator": "YKI Harjoitus",
+      "title": "YKI Harjoitus: Kirjoittaminen- Mielipide 4",
+      "publication_date": null,
+      "cefr_estimate": "B1",
+      "skills": [
+        "writing"
+      ],
+      "yki_topics": [
+        "YKI_practice",
+        "opinion_text"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "Fourth opinion-writing prompt with model text; another unseen topic for delayed transfer practice. The video shows a model answer: make your own attempt first, then watch.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@ykiharjoitus8587",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-06-q1",
+          "prompt_fi": "Kirjoita mielipiteesi taloyhtiön uudesta säännöstä: grillaus parvekkeella kielletään.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7,
+      "model_answer_shown_in_video": true
+    },
+    {
+      "id": "yt-r7-07",
+      "provider": "youtube",
+      "youtube_video_id": "bJAqrgmjsro",
+      "watch_url": "https://www.youtube.com/watch?v=bJAqrgmjsro",
+      "creator": "Laurea - RDI",
+      "title": "Opi työelämän suomea - Työvuoron vaihtaminen",
+      "publication_date": null,
+      "cefr_estimate": "A2",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "phone_or_colleague_request",
+        "negotiation"
+      ],
+      "product_fit_score_100": 86,
+      "why_useful": "Acted workplace dialogue (asking a colleague to swap a shift) with real people; a typical YKI 'situation' with request-and-respond language.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@laureaRDI",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-07-q1",
+          "prompt_fi": "Kysy esihenkilöltä kohteliaasti, voitko vaihtaa työvuoroa perjantaina.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7,
+      "rights_note": "Laurea i4L publications page (seen only as a search snippet) says the 'Opi työelämän suomea' series was made by Laurea i4L, Haaga-Helia, Lingsoft and Arffman and is Creative Commons licensed; exact CC variant and uploader channel not seen. Keep link-only until the licence text is read."
+    },
+    {
+      "id": "yt-r7-08",
+      "provider": "youtube",
+      "youtube_video_id": "TbxZPI9zesI",
+      "watch_url": "https://www.youtube.com/watch?v=TbxZPI9zesI",
+      "creator": "Laurea - RDI",
+      "title": "Opi työelämän suomea - Töistä myöhästyminen",
+      "publication_date": null,
+      "cefr_estimate": "A2",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "apologising",
+        "explaining_a_problem"
+      ],
+      "product_fit_score_100": 86,
+      "why_useful": "Acted scene about being late for work: apologising, explaining, agreeing next steps — the problem-situation language YKI speaking tasks ask for.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@laureaRDI",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-08-q1",
+          "prompt_fi": "Myöhästyt töistä bussin takia. Mitä sanot tai kirjoitat esihenkilölle?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7,
+      "rights_note": "Laurea i4L publications page (seen only as a search snippet) says the 'Opi työelämän suomea' series was made by Laurea i4L, Haaga-Helia, Lingsoft and Arffman and is Creative Commons licensed; exact CC variant and uploader channel not seen. Keep link-only until the licence text is read."
+    },
+    {
+      "id": "yt-r7-09",
+      "provider": "youtube",
+      "youtube_video_id": "uubAicX0744",
+      "watch_url": "https://www.youtube.com/watch?v=uubAicX0744",
+      "creator": "Laurea - RDI",
+      "title": "Opi työelämän suomea - Kuinka huomioida työkaverit tasavertaisesti",
+      "publication_date": null,
+      "cefr_estimate": "B1",
+      "skills": [
+        "listening"
+      ],
+      "yki_topics": [
+        "work",
+        "workplace_culture"
+      ],
+      "product_fit_score_100": 72,
+      "why_useful": "Acted workplace-culture scene (including colleagues fairly) — authentic B1 listening on Finnish work norms.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@laureaRDI",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-09-q1",
+          "prompt_fi": "Miten voit ottaa uuden työkaverin mukaan kahvitaukoon? Keksi kaksi lausetta.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7,
+      "rights_note": "Laurea i4L publications page (seen only as a search snippet) says the 'Opi työelämän suomea' series was made by Laurea i4L, Haaga-Helia, Lingsoft and Arffman and is Creative Commons licensed; exact CC variant and uploader channel not seen. Keep link-only until the licence text is read."
+    },
+    {
+      "id": "yt-r7-10",
+      "provider": "youtube",
+      "youtube_video_id": "F7IGgdoH2UA",
+      "watch_url": "https://www.youtube.com/watch?v=F7IGgdoH2UA",
+      "creator": "Mateas App",
+      "title": "Mateas-video: Erikoissairaanhoito (kieli: selkosuomi)",
+      "publication_date": null,
+      "cefr_estimate": "A2",
+      "skills": [
+        "listening"
+      ],
+      "yki_topics": [
+        "health",
+        "hospital",
+        "services",
+        "selkosuomi"
+      ],
+      "product_fit_score_100": 76,
+      "why_useful": "Plain-Finnish (selkosuomi) acted video on how specialist hospital care works in Finland — health-service listening with real (amateur) actors.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@mateasapp6785",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-10-q1",
+          "prompt_fi": "Mitä erikoissairaanhoito tarkoittaa? Selitä omin sanoin yhdellä lauseella.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7
+    },
+    {
+      "id": "yt-r7-11",
+      "provider": "youtube",
+      "youtube_video_id": "eJZ7ZFp3V7g",
+      "watch_url": "https://www.youtube.com/watch?v=eJZ7ZFp3V7g",
+      "creator": "Mateas App",
+      "title": "Mateas-video: Hammashuolto (kieli: selkosuomi)",
+      "publication_date": null,
+      "cefr_estimate": "A2",
+      "skills": [
+        "listening"
+      ],
+      "yki_topics": [
+        "health",
+        "dentist",
+        "services",
+        "selkosuomi"
+      ],
+      "product_fit_score_100": 76,
+      "why_useful": "Plain-Finnish acted video on public dental care — booking and visit routines the learner meets in real life.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@mateasapp6785",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-11-q1",
+          "prompt_fi": "Varaa aika hammaslääkärille puhelimessa. Mitä sanot ensin?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7
+    },
+    {
+      "id": "yt-r7-12",
+      "provider": "youtube",
+      "youtube_video_id": "eBybdm7bQUU",
+      "watch_url": "https://www.youtube.com/watch?v=eBybdm7bQUU",
+      "creator": "Selkotuubi",
+      "title": "Selkokielen päivä 28. toukokuuta: Essi Lehtinen, Kela",
+      "publication_date": null,
+      "cefr_estimate": "B1",
+      "skills": [
+        "listening"
+      ],
+      "yki_topics": [
+        "Kela",
+        "public_services",
+        "authentic_speaker"
+      ],
+      "product_fit_score_100": 68,
+      "why_useful": "A real Kela employee speaking about plain language — short authentic-speaker listening on the Kela domain.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@Selkotuubi",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-12-q1",
+          "prompt_fi": "Mitä asioita Kelasta voi hakea? Mainitse yksi asia, jota tarvitset itse.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7
+    },
+    {
+      "id": "yt-r7-13",
+      "provider": "youtube",
+      "youtube_video_id": "HFx1RotvC0o",
+      "watch_url": "https://www.youtube.com/watch?v=HFx1RotvC0o",
+      "creator": "Selkotuubi",
+      "title": "Selkokielen päivä 28. toukokuuta: Riikka Törnroos, Satasairaala",
+      "publication_date": null,
+      "cefr_estimate": "B1",
+      "skills": [
+        "listening"
+      ],
+      "yki_topics": [
+        "health",
+        "hospital",
+        "authentic_speaker"
+      ],
+      "product_fit_score_100": 64,
+      "why_useful": "A hospital professional speaking about clear communication — new authentic voice for multi-talker listening on health care.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@Selkotuubi",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-13-q1",
+          "prompt_fi": "Miksi selkokieli on tärkeää sairaalassa? Kerro yksi syy.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7
+    },
+    {
+      "id": "yt-r7-14",
+      "provider": "youtube",
+      "youtube_video_id": "2ra6A5wL7JM",
+      "watch_url": "https://www.youtube.com/watch?v=2ra6A5wL7JM",
+      "creator": "Selkotuubi",
+      "title": "Selkosanomat  - Helppoja uutisia",
+      "publication_date": null,
+      "cefr_estimate": "A2",
+      "skills": [
+        "listening",
+        "reading"
+      ],
+      "yki_topics": [
+        "news",
+        "learning_strategies",
+        "authentic_speaker"
+      ],
+      "product_fit_score_100": 70,
+      "why_useful": "Two Finnish learners and their teacher discuss using easy-Finnish news — real learner voices plus a pointer to selkosanomat.fi reading practice.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@Selkotuubi",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-14-q1",
+          "prompt_fi": "Lue yksi selkouutinen ja kerro sen tärkein asia kahdella lauseella.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7
+    },
+    {
+      "id": "yt-r7-15",
+      "provider": "youtube",
+      "youtube_video_id": "--bPo_Eq6yc",
+      "watch_url": "https://www.youtube.com/watch?v=--bPo_Eq6yc",
+      "creator": "Kielibuusti Språkboost",
+      "title": "Tänään: How to pronounce Finnish words with Ä [æ]?",
+      "publication_date": null,
+      "cefr_estimate": "A2",
+      "skills": [
+        "pronunciation",
+        "listening"
+      ],
+      "yki_topics": [
+        "phonetics",
+        "vowels"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Ä vs e is a known difficulty for Ukrainian speakers; a short university-project pronunciation clip with contrastive words.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@kielibuustisprakboost2175",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-15-q1",
+          "prompt_fi": "Sano ääneen: tänään, päivä, äiti. Kuuntele, kuulostaako ä eri tavalla kuin a.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7
+    },
+    {
+      "id": "yt-r7-16",
+      "provider": "youtube",
+      "youtube_video_id": "vb7PLCFMH0A",
+      "watch_url": "https://www.youtube.com/watch?v=vb7PLCFMH0A",
+      "creator": "Kielibuusti Språkboost",
+      "title": "Yksi: How to pronounce Finnish words with Y [y]?",
+      "publication_date": null,
+      "cefr_estimate": "A2",
+      "skills": [
+        "pronunciation",
+        "listening"
+      ],
+      "yki_topics": [
+        "phonetics",
+        "vowels"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Y vs i/u is absent from Ukrainian; a focused clip for perception-then-production practice.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@kielibuustisprakboost2175",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-16-q1",
+          "prompt_fi": "Sano ääneen: yksi, kyllä, tyttö. Missä sanassa y on pitkä?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7
+    },
+    {
+      "id": "yt-r7-17",
+      "provider": "youtube",
+      "youtube_video_id": "WKFxiNRFOrg",
+      "watch_url": "https://www.youtube.com/watch?v=WKFxiNRFOrg",
+      "creator": "Kielibuusti Språkboost",
+      "title": "Söitkö?: How to pronounce Finnish words with Ö [ø]?",
+      "publication_date": null,
+      "cefr_estimate": "A2",
+      "skills": [
+        "pronunciation",
+        "listening"
+      ],
+      "yki_topics": [
+        "phonetics",
+        "vowels"
+      ],
+      "product_fit_score_100": 76,
+      "why_useful": "Ö is the third front rounded/unrounded vowel Ukrainian speakers lack; completes the ä/y/ö set.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "oembed_author_url": "https://www.youtube.com/@kielibuustisprakboost2175",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-17-q1",
+          "prompt_fi": "Sano ääneen: söitkö, työ, köyhä. Vertaa ö- ja o-ääntä: söi – soi.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "round": 7
     }
   ],
-  "last_curated_update": "2026-10-23",
+  "last_curated_update": "2026-12-19",
   "priority_note_round2": "Practical multi-speaker A2-B1 audio-only dialogues, YKI email self-production, Finnish Flow two-person conversations and natural Puhekieli take precedence over passive long grammar videos. Guide YKI 2026 not authoritative 2027 format.",
   "round3_update": "8 added with publisher watch-page URLs; six/seven are publisher described A1-A2 slow scenario stories best used as bridging material, not substitute for B1+ naturally spoken exam prep. One authentic Kielibuusti working-life interview. All remain pending playback and S2 verification.",
   "round4_update": "Quality-gated +6 video URLs (44 total). B1/B2 explicit listening, 2 independent productive YKI-style lessons, native workplace coffee phrases, natural-speed KatChats and two news discussion examples; no generic A1/A2 video dumps. All checked against 38 unique previous IDs, no duplicate.",
   "round5_update": "Added 3 high-quality YouTube listening clips, excluding duplicates: two teacher-authored B1-B2 comprehension lesson videos (salary and illness) and one normal-speed B1+ two-speaker city interview. One editorial video title marked; claims remain publisher-metadata-only, no playback verified.",
   "yki_mock_index": "sources/official/yki-mock-simulation-sources.json",
   "mock_classification_warning": "3 preexisting YouTube records tagged. Timed speaking mock is not complete official 4-skill YKI nor faithful digital 2027 UX. Video sample-answer leakage invalidates held-out exam scoring.",
-  "round6_update": "17 unique publisher-sourced University of Turku YouTube watch IDs added for puhekieli, pronunciation, active interaction, imperfekti and clock/time. Direct outbound YouTube ID verified by clicking university lesson links; playback/embeddability/transcript/teacher review remain pending."
+  "round6_update": "17 unique publisher-sourced University of Turku YouTube watch IDs added for puhekieli, pronunciation, active interaction, imperfekti and clock/time. Direct outbound YouTube ID verified by clicking university lesson links; playback/embeddability/transcript/teacher review remain pending.",
+  "round7_update": "19.12.2026: 17 new link-only watch IDs (Suomen kurssi B1 puhekieli; YKI Harjoitus speaking/opinion-writing practice with model answers; Laurea «Opi työelämän suomea» work-life dialogues; Mateas plain-Finnish health care; Selkotuubi/Selkosanomat easy-language speakers; Kielibuusti ä/y/ö pronunciation). Title and channel confirmed through YouTube oEmbed; playback, captions, embeddability and teacher review pending. Four Kata B1 videos returned HTTP 401 on oEmbed and stay out. Record: sources/audio/SEARCH-ROUND-2026-12-19.md."
 }

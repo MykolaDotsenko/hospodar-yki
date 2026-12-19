@@ -193,6 +193,10 @@ def editor_rounds(root: Path = ROOT) -> tuple[dict[str, dict], list[str]]:
         log = r.get("log")
         if not isinstance(log, str) or ".." in log or not (root / log).is_file():
             errors.append(f"{label}: log must be an existing file with every change of the round")
+        units = r.get("units")
+        if units is not None and (not isinstance(units, list) or not units or not all(
+                isinstance(u, dict) and u.get("file") in (r.get("files") or []) and isinstance(u.get("id"), str) and u["id"] for u in units)):
+            errors.append(f"{label}: units, when given, list {{file, id}} of the round's own files")
         rounds[rid] = r
     return rounds, errors
 

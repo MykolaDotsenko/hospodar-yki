@@ -18,7 +18,7 @@ class VisualAssetTests(unittest.TestCase):
                 target=self.root/p.relative_to(ROOT)
                 target.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy2(p,target)
-    def test_real_svg_and_eight_photo_sources_valid(self):
+    def test_real_svg_and_photo_sources_valid(self):
         self.assertEqual(check(self.root),[])
     def test_photo_source_is_not_photo_binary(self):
         self.assertTrue(any("not all" in e.lower() or "missing" in e.lower()
@@ -36,8 +36,8 @@ class VisualAssetTests(unittest.TestCase):
     def test_all_new_photo_ids_have_ungraded_lessons(self):
         data=json.loads((self.root/"assets/images/pictures/sources.json").read_text())
         lessons=json.loads((self.root/"learning/exercises/a1/image-led/lessons.json").read_text())
-        self.assertEqual(len(data["items"]),8)
-        self.assertEqual(len(lessons["items"]),8)
+        self.assertEqual(len(data["items"]),22)
+        self.assertEqual(len(lessons["items"]),22)
         self.assertEqual(set(x["id"] for x in data["items"]),
                          set(x["image_id"] for x in lessons["items"]))
         self.assertTrue(all(x["response_status"]=="ungraded" for x in lessons["items"]))
@@ -67,6 +67,21 @@ class VisualAssetTests(unittest.TestCase):
         data["items"][7]["response_status"]="official_YKI_B1"
         path.write_text(json.dumps(data))
         self.assertTrue(any("assessment" in e.lower() for e in check(self.root)))
+
+    def test_photo_license_url_must_match_its_licence(self):
+        path=self.root/"assets/images/pictures/sources.json"
+        data=json.loads(path.read_text())
+        row=next(x for x in data["items"] if x["license"]=="CC BY 2.0")
+        row["license_url"]="https://creativecommons.org/licenses/by-nc/2.0/"
+        path.write_text(json.dumps(data))
+        self.assertTrue(any("license" in e.lower() for e in check(self.root)))
+
+    def test_photo_without_its_own_mission_is_rejected(self):
+        p=self.root/"learning/exercises/a1/image-led/lessons.json"
+        data=json.loads(p.read_text())
+        data["items"]=[x for x in data["items"] if x["image_id"]!="oulu-apteekki"]
+        p.write_text(json.dumps(data))
+        self.assertTrue(any("one image-driven" in e for e in check(self.root)))
 
 if __name__=="__main__":
     unittest.main()

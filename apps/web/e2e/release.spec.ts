@@ -92,7 +92,7 @@ test.describe("release build", () => {
     await expect(draftLabels(page)).toHaveCount(0);
   });
 
-  test("release build: a unit the editor round left unchecked is not offered — a recording with a doubtful sentence, a writing task written after the round", async ({ page }) => {
+  test("release build: a unit the editor rounds left unchecked is not offered — a recording with a doubtful sentence; a writing task written after round 1 is offered once a separate editor checked it", async ({ page }) => {
     await home(page);
     await page.getByTestId("nav-listening").click();
     await expect(page.getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).first()).toBeVisible();
@@ -100,7 +100,8 @@ test.describe("release build", () => {
     await home(page);
     await page.getByTestId("nav-writing").click();
     await expect(page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).first()).toBeVisible();
-    await expect(page.getByRole("button", { name: /Ensimmäinen viesti uudelle ystävälle/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Ensimmäinen viesti uudelle ystävälle/ }).first()).toBeVisible();   // round 2026-12-19-media
+    await expect(draftLabels(page)).toHaveCount(0);
   });
 
   test("release build: speaking keeps the echo player of licensed live voices — «Вимова» opens it in the media library, no draft label", async ({ page }) => {

@@ -39,6 +39,7 @@ def main() -> int:
             "indirect_syndicated_page_not_youtube_page",
             "indirect_podcast_author_link",
             "publisher_direct_watch_link_verified_by_click",
+            "youtube_oembed_title_and_channel_seen",
         }
         assert item["title_is_editorial_summary"] == (
             item["source_verification"] ==

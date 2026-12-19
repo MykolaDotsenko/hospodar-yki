@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "verified_count": 8,
-  "source_count": 8,
+  "verified_count": 22,
+  "source_count": 22,
   "assets": [
     {
       "id": "kauppatori-turku",
@@ -241,6 +241,424 @@
       "download_method": "Wikimedia Commons JPEG 960px thumbnail",
       "derivative_note": "Commons JPEG thumbnail; portrait files may be proportionally downsampled with Pillow to <=1200px; CC BY-SA 4.0 applies; no other edits",
       "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Qwenselin_kahvila.jpg?width=640"
+    },
+    {
+      "id": "tampere-kaupin-kampus-pysakki",
+      "path": "assets/images/pictures/tampere-kaupin-kampus-pysakki.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kaupin-kampus-stop.jpg",
+      "author": "Osmo Lundell",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Pysäkillä on kaksi mustaa kylttiä, joissa on keltaiset kuvat ja tekstit: toisessa on bussi ja toisessa raitiovaunu, ja molemmissa lukee Kaupin kampus.",
+      "alt_uk": "На зупинці дві чорні таблички з жовтими знаками й написами: на одній автобус, на іншій трамвай, і на обох написано Kaupin kampus.",
+      "levels": [
+        "A2.1",
+        "A2.2",
+        "B1.1"
+      ],
+      "topics": [
+        "transport",
+        "travel",
+        "city",
+        "describe_picture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 99745,
+      "sha256": "176e74563608787d1680a71dbbda81b09e921d4befbcf8f8751c3cd8d773ac47",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY-SA 4.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Kaupin-kampus-stop.jpg/960px-Kaupin-kampus-stop.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "tampere-raitiovaunu-hameenkatu",
+      "path": "assets/images/pictures/tampere-raitiovaunu-hameenkatu.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Raitiovaunu_Hämeenkadulla.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Punainen raitiovaunu ajaa talvisella kadulla, ja sen edessä lukee 3 Hervanta.",
+      "alt_uk": "Узимку червоний трамвай їде вулицею, а спереду на ньому написано 3 Hervanta.",
+      "levels": [
+        "A2.1",
+        "A2.2",
+        "B1.1"
+      ],
+      "topics": [
+        "transport",
+        "travel",
+        "city"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 177582,
+      "sha256": "1296b1510fbd4f8682f24b2ea27717eaed4bb23d70a8d2fcc018bfa4de8064ae",
+      "width": 960,
+      "height": 611,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY-SA 4.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Raitiovaunu_H%C3%A4meenkadulla.jpg/960px-Raitiovaunu_H%C3%A4meenkadulla.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "helsinki-raitiovaunu-13",
+      "path": "assets/images/pictures/helsinki-raitiovaunu-13.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tram_line_13_(Kalasatama–Pasila)_in_Helsinki,_Finland,_2024_August.jpg",
+      "author": "Tuula Sipilä",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Värikäs raitiovaunu numero 13 ajaa leveällä kadulla aurinkoisena kesäpäivänä.",
+      "alt_uk": "Різнокольоровий трамвай номер 13 їде широкою вулицею сонячного літнього дня.",
+      "levels": [
+        "A1.3",
+        "A2.1",
+        "A2.2"
+      ],
+      "topics": [
+        "transport",
+        "city",
+        "describe_picture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 158903,
+      "sha256": "c2791876f3062bfdd0db2ae3900c385bdd35f24f3433cf688f2c0c6e520b7534",
+      "width": 960,
+      "height": 604,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY 4.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Tram_line_13_%28Kalasatama%E2%80%93Pasila%29_in_Helsinki%2C_Finland%2C_2024_August.jpg/960px-Tram_line_13_%28Kalasatama%E2%80%93Pasila%29_in_Helsinki%2C_Finland%2C_2024_August.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "oulu-apteekki",
+      "path": "assets/images/pictures/oulu-apteekki.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rotuaarin_Apteekki_Kauppurienkatu_9_Oulu_20260201.jpg",
+      "author": "Estormiz",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alt_fi": "Liiketalon katutasossa on apteekki, ja sen ikkunan yläpuolella palaa vihreä APTEEKKI-kyltti.",
+      "alt_uk": "На першому поверсі будинку аптека, а над її вітриною світиться зелена вивіска APTEEKKI.",
+      "levels": [
+        "A2.1",
+        "A2.2",
+        "B1.1"
+      ],
+      "topics": [
+        "shopping",
+        "health",
+        "services",
+        "city"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 216670,
+      "sha256": "29173dfc3700e0956c4e7b633326ebfbb75427fac313d2d230884f5c07ddfd18",
+      "width": 960,
+      "height": 961,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Rotuaarin_Apteekki_Kauppurienkatu_9_Oulu_20260201.jpg/960px-Rotuaarin_Apteekki_Kauppurienkatu_9_Oulu_20260201.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "turku-pullonpalautus",
+      "path": "assets/images/pictures/turku-pullonpalautus.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pullonpalautus_-_bottles_return.jpg",
+      "author": "Miriginger",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Kaupan seinällä on neljä pullonpalautusautomaattia, ja kahdessa niistä on lappu, jossa lukee ”epäkunnossa”.",
+      "alt_uk": "На стіні магазину чотири автомати для повернення пляшок, і на двох із них папірець із написом «не працює».",
+      "levels": [
+        "A2.1",
+        "A2.2",
+        "B1.1"
+      ],
+      "topics": [
+        "shopping",
+        "environment",
+        "services",
+        "describe_picture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 195791,
+      "sha256": "cf4ca87123ad1e8e0dd00ac02accbdb7bf1dc9bcb66428d1bbe68ab1bad6cc7f",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY-SA 4.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Pullonpalautus_-_bottles_return.jpg/960px-Pullonpalautus_-_bottles_return.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "vuosaari-hyvinvointikeskus-kela",
+      "path": "assets/images/pictures/vuosaari-hyvinvointikeskus-kela.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vuosaaren_terveys-_ja_hyvinvointikeskus_-_Helsinki_-_1.jpg",
+      "author": "Paju~commonswiki",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Ison harmaan talon seinässä lukee Perhekeskus, Terveys- ja hyvinvointikeskus ja Vuosaaren seurakunta, ja alhaalla on Kelan kyltti.",
+      "alt_uk": "На стіні великого сірого будинку написи «Сімейний центр», «Центр здоров'я та добробуту» і «Парафія Вуосаарі», а внизу видно вивіску Kela.",
+      "levels": [
+        "A2.2",
+        "B1.1",
+        "B1.2"
+      ],
+      "topics": [
+        "services",
+        "health",
+        "society",
+        "city"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 189546,
+      "sha256": "95d40ca78da36be254806f2858d6bb3da7b44401106827e0f2359416e55406d1",
+      "width": 960,
+      "height": 677,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY-SA 3.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Vuosaaren_terveys-_ja_hyvinvointikeskus_-_Helsinki_-_1.jpg/960px-Vuosaaren_terveys-_ja_hyvinvointikeskus_-_Helsinki_-_1.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "jyvaskyla-nova-paivystys",
+      "path": "assets/images/pictures/jyvaskyla-nova-paivystys.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nova_-_päivystys.jpg",
+      "author": "Tiia Monto",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Sairaalan sisäänkäynnin vieressä on punainen seinä, jossa lukee PÄIVYSTYS.",
+      "alt_uk": "Поруч із входом до лікарні червона стіна з написом PÄIVYSTYS (невідкладна допомога).",
+      "levels": [
+        "A2.2",
+        "B1.1",
+        "B1.2"
+      ],
+      "topics": [
+        "health",
+        "services"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 242866,
+      "sha256": "3458376674478ac4ad81d4254e3b876181ecbed4d3ad1fc4c494085090a01147",
+      "width": 960,
+      "height": 605,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY-SA 3.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Nova_-_p%C3%A4ivystys.jpg/960px-Nova_-_p%C3%A4ivystys.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "tampere-taloyhtion-jatepiste",
+      "path": "assets/images/pictures/tampere-taloyhtion-jatepiste.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:MolokDomino_Lentävänniemi_2.jpg",
+      "author": "Annhh",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Kerrostalojen pihalla on pitkä rivi mustia jäteastioita, ja eri jätteille on omat kannet.",
+      "alt_uk": "На подвір'ї багатоквартирних будинків стоїть довгий ряд чорних контейнерів, і для різних відходів є окремі кришки.",
+      "levels": [
+        "A2.2",
+        "B1.1"
+      ],
+      "topics": [
+        "housing",
+        "environment",
+        "describe_picture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 122299,
+      "sha256": "5d2ba6a266b971dab041d3d1ff4f54b81293c7c3ab8d9cd3b10b31d27987fea8",
+      "width": 960,
+      "height": 467,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY-SA 4.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/MolokDomino_Lent%C3%A4v%C3%A4nniemi_2.jpg/960px-MolokDomino_Lent%C3%A4v%C3%A4nniemi_2.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "jyvaskyla-lajittelupiste",
+      "path": "assets/images/pictures/jyvaskyla-lajittelupiste.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Waste_bins_in_Jyväskylä.jpg",
+      "author": "Tiia Monto",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Metsän reunassa on vihreitä jäteastioita, joissa lukee esimerkiksi paperi, metalli ja kuivajäte.",
+      "alt_uk": "На краю лісу стоять зелені контейнери з написами, наприклад, «папір», «метал» і «сухе сміття» (тобто змішані відходи).",
+      "levels": [
+        "A2.1",
+        "A2.2",
+        "B1.1"
+      ],
+      "topics": [
+        "environment",
+        "housing",
+        "nature"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 191693,
+      "sha256": "4c8b5a9c78d14668cd07a907015ca82cd8ef8a9114f936636ae2a3a4f604ff09",
+      "width": 960,
+      "height": 435,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY-SA 3.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Waste_bins_in_Jyv%C3%A4skyl%C3%A4.jpg/960px-Waste_bins_in_Jyv%C3%A4skyl%C3%A4.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "helsinki-ekopiste-pysakointihalli",
+      "path": "assets/images/pictures/helsinki-ekopiste-pysakointihalli.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Prisma-Viikki-kierrätysjakeet-2023.jpg",
+      "author": "Aatu Dorochenko",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Pysäköintihallin seinällä on vihreitä kylttejä ja luukkuja: paristot, metalli, kartonki, paperi, vaatteet ja lasi.",
+      "alt_uk": "На стіні паркінгу зелені таблички й віконця: батарейки, метал, картон, папір, одяг і скло.",
+      "levels": [
+        "A2.1",
+        "A2.2",
+        "B1.1"
+      ],
+      "topics": [
+        "environment",
+        "shopping",
+        "describe_picture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 193228,
+      "sha256": "48ea387ca5fb96234f1fe22f6d5796ac33cefd223e41a3c48e8df144748752f5",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY-SA 4.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Prisma-Viikki-kierr%C3%A4tysjakeet-2023.jpg/960px-Prisma-Viikki-kierr%C3%A4tysjakeet-2023.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "rovaniemi-lentoasema-ekopiste",
+      "path": "assets/images/pictures/rovaniemi-lentoasema-ekopiste.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Recycling_at_EFRO_20100924.jpg",
+      "author": "Jann Kuusisaari",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "alt_fi": "Lentoaseman edessä on katos, jonka alla on kuusi metallista roska-astiaa eri jätteille, ja taustalla on poroveistos.",
+      "alt_uk": "Перед аеропортом стоїть навіс, під яким шість металевих урн для різних відходів, а позаду видно скульптуру оленів.",
+      "levels": [
+        "A2.2",
+        "B1.1"
+      ],
+      "topics": [
+        "environment",
+        "travel"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 257876,
+      "sha256": "56ab64f246f9241c8df0794b57860e4d67e8ec9a0691b51bebd952ba10eb106e",
+      "width": 800,
+      "height": 1200,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail, downscaled proportionally to 1200px height (Pillow LANCZOS, quality 88); no other edits; CC BY 2.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Recycling_at_EFRO_20100924.jpg/960px-Recycling_at_EFRO_20100924.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "helsinki-malmin-poliisitalo",
+      "path": "assets/images/pictures/helsinki-malmin-poliisitalo.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Malmin_poliisitalo_Malminkaarelta_2026.jpg",
+      "author": "Kotivalo",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Punatiilisen talon katon reunassa lukee POLIISI ja POLIS, ja edessä näkyy Malmin aseman kyltti.",
+      "alt_uk": "Угорі на будинку з червоної цегли написано POLIISI і POLIS, а попереду видно табличку станції Malmi.",
+      "levels": [
+        "A2.2",
+        "B1.1",
+        "B1.2"
+      ],
+      "topics": [
+        "society",
+        "services",
+        "city"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 160861,
+      "sha256": "97c32c081cd95f759aab521d8f9c5ff021d2f25b1e15dbd08063398b0309f4a2",
+      "width": 960,
+      "height": 639,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY-SA 4.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Malmin_poliisitalo_Malminkaarelta_2026.jpg/960px-Malmin_poliisitalo_Malminkaarelta_2026.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "oulu-aanestyspaikka",
+      "path": "assets/images/pictures/oulu-aanestyspaikka.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Polling_station_Allitie_3_Oulu_20230402.jpg",
+      "author": "Estormiz",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alt_fi": "Talvisen päiväkodin portin vieressä on kyltti, jossa lukee: 9. äänestysalueen vaalihuoneisto.",
+      "alt_uk": "Біля воріт дитячого садка взимку стоїть табличка з написом «Приміщення для голосування 9-ї виборчої дільниці».",
+      "levels": [
+        "B1.1",
+        "B1.2"
+      ],
+      "topics": [
+        "society",
+        "describe_picture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 198703,
+      "sha256": "53acf74992bcd8a40492ac22e1633bfbc0ff9613db49386c2e10a5df52ccda4d",
+      "width": 960,
+      "height": 640,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Polling_station_Allitie_3_Oulu_20230402.jpg/960px-Polling_station_Allitie_3_Oulu_20230402.jpg",
+      "search_round": "2026-12-19"
+    },
+    {
+      "id": "vantaa-ilolan-koulu",
+      "path": "assets/images/pictures/vantaa-ilolan-koulu.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ilola_school_main_building_in_Ilola,_Vantaa,_Finland,_2022_May.jpg",
+      "author": "Ximonic (Simo Räsänen)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Punatiilisessä koulurakennuksessa on suuret ikkunat, ja sen edessä on tyhjä koulun piha.",
+      "alt_uk": "Шкільна будівля з червоної цегли має великі вікна, а перед нею порожнє шкільне подвір'я.",
+      "levels": [
+        "A2.1",
+        "A2.2",
+        "B1.1"
+      ],
+      "topics": [
+        "study",
+        "work",
+        "describe_picture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 181006,
+      "sha256": "a734ec6a3ad003b72c539a7135c1c5959c968747f77a47b092fc81be6d7494e7",
+      "width": 960,
+      "height": 609,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG 960px thumbnail; no other edits; CC BY 4.0 applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Ilola_school_main_building_in_Ilola%2C_Vantaa%2C_Finland%2C_2022_May.jpg/960px-Ilola_school_main_building_in_Ilola%2C_Vantaa%2C_Finland%2C_2022_May.jpg",
+      "search_round": "2026-12-19"
     }
   ],
   "failures": [],

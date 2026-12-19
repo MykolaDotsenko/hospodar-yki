@@ -51,7 +51,8 @@ describe("release mode: learners get only checked content (S2-published or edito
     }
     for (const pool of ["cloze", "practice", "dialogues", "reading", "writing", "listening", "pictures", "transfer", "skillChecks"])
       expect(p.entries[pool]!.length, pool).toBeGreaterThan(0);
-    expect(p.entries.writing).not.toContain("b1-clinic-007");                  // written after the round: a draft, withheld
+    expect(p.entries.writing).toContain("b1-clinic-007");                      // written after round 1, checked by a separate editor in a later round
+    expect(p.entries.pictures).toContain("a2-picture-pharmacy");               // a photo of the 19.12.2026 search round, editor-checked
     expect(p.entries.listening).not.toContain("b1long-05-taloyhtion-pihatalkoot");  // a doubtful sentence is in its recording
     expect(p.entries.r08).toEqual([]);                                   // R08 drafts were not in the editor round
     expect(p.diagnostic && p.skillChecksAvailable && p.negotiation > 0).toBe(true);
