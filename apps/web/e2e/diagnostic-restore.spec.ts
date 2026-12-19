@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
 import { readFileSync } from "node:fs";
+import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening } from "./helpers";
 
 const WRITTEN = "Hei! Puhun suomea vähän. Sopiiko maanantai? Milloin kurssi alkaa?";
 const SPOKEN = "Valitettavasti en pääse torstaina. Sopisiko perjantai tai maanantai?";
@@ -38,6 +39,27 @@ test("Diagnostic v9: independent answers, text, self-check and skill-evidence ar
   await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
   await exit(page); await resume(page);
   await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
+  await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
+  await expect(page.getByRole("heading", { name: "Аудіювання", exact: true })).toBeVisible();
+  await exit(page); await resume(page);
+  await expect(page.getByRole("heading", { name: "Аудіювання", exact: true })).toBeVisible();
+  await expect(page.locator("input[name=dlq]").first()).toBeDisabled();              // not heard yet: still closed after a reload
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  await page.getByLabel(DIAGNOSTIC_LISTENING_KEYS[0], { exact: true }).check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.getByText(/Питання 2 з 4/)).toBeVisible();
+  await exit(page); await resume(page);
+  await expect(page.getByText(/Питання 2 з 4/)).toBeVisible();                       // the frozen first answer stays given
+  await expect(page.locator("input[name=dlq]").first()).toBeEnabled();               // heard in this run: open after a reload
+  await expect(page.locator(".learning-cue, .transcript")).toHaveCount(0);           // no key or text before the last answer
+  for (const key of DIAGNOSTIC_LISTENING_KEYS.slice(1)) {
+    await page.getByLabel(key, { exact: true }).check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Аудіювання: що вийшло" })).toBeVisible();
+  await exit(page); await resume(page);
+  await expect(page.getByRole("heading", { name: "Аудіювання: що вийшло" })).toBeVisible();
+  await expect(page.getByText("Правильно з першої спроби")).toHaveCount(4);
   await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
   await expect(page.getByRole("heading", { name: "Письмо" })).toBeVisible();
   await page.getByLabel(/Твій текст фінською/).fill(WRITTEN);
@@ -56,13 +78,14 @@ test("Diagnostic v9: independent answers, text, self-check and skill-evidence ar
   await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
   await expect(page.getByRole("heading", { name: "Говоріння: перевір себе" })).toBeVisible();
   await page.getByRole("button", { name: /Зберегти без оцінки й завершити/ }).click();
-  await expect(page.getByRole("status").filter({ hasText: /Аудіювання: не перевірялося/ })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: /Аудіювання: «Muuttunut bussireitti»: 4 з 4 з першої спроби/ })).toBeVisible();
   const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
   expect(a11y.violations.filter(v => ["serious", "critical"].includes(v.impact ?? ""))).toEqual([]);
   await page.reload(); await open(page);
   await expect(page.getByRole("heading", { name: "Читання" })).toBeVisible();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) })).toContainText("4 з 4 перевірених відповідей правильні");
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("1 без оцінки");
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
 });
@@ -73,7 +96,8 @@ test("Diagnostic self-check: ticks given in one quick burst all stay ticked, are
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Ei kumpaakaan näistä").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
+  await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
+  await throughDiagnosticListening(page);
   await page.getByLabel(/Твій текст фінською/).fill(WRITTEN);
   await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
   await expect(page.getByRole("heading", { name: "Письмо: перевір себе" })).toBeVisible();
@@ -94,7 +118,7 @@ test("Diagnostic self-check: ticks given in one quick burst all stay ticked, are
   await page.locator("fieldset input[type=checkbox]").evaluateAll(boxes => boxes.forEach(b => (b as HTMLInputElement).click()));
   for (const point of ["alkuperäinen aika", "syy lyhyesti", "uusi toivottu aika"]) await expect(page.getByLabel(point)).toBeChecked();
   await page.getByRole("button", { name: /Зберегти без оцінки й завершити/ }).click();
-  const summary = page.getByRole("status").filter({ hasText: /Аудіювання: не перевірялося/ });
+  const summary = page.getByRole("status").filter({ hasText: /Аудіювання:/ });
   await expect(summary).toBeVisible();
   await expect(page.locator("main")).not.toContainText("не позначив(ла)");
   await expect(page.locator("main")).not.toContainText("Не позначено");
@@ -108,8 +132,9 @@ test("Diagnostic: no discard once the reading keys are shown; «ще раз» re
     await page.getByRole("button", { name: "Відповісти" }).click();
     await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
   };
-  const runRest = async () => {
-    await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
+  const runRest = async (listening: readonly string[]) => {
+    await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
+    await throughDiagnosticListening(page, listening);
     await page.getByLabel(/Твій текст фінською/).fill(WRITTEN);
     await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
     await page.getByRole("button", { name: /Зберегти без оцінки й далі/ }).click();
@@ -128,7 +153,7 @@ test("Diagnostic: no discard once the reading keys are shown; «ще раз» re
   await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);           // keys on screen: no restart
   await expect(page.getByTestId("no-discard")).toContainText("Ключі вже показано");
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(2);
-  await runRest();
+  await runRest(DIAGNOSTIC_LISTENING_KEYS);
   await expect(page.getByRole("status").filter({ hasText: /Читання: 2 з 2 з першої спроби/ })).toBeVisible();
   await expect(await readingLine()).toContainText("2 з 2 перевірених відповідей правильні");
 
@@ -138,10 +163,12 @@ test("Diagnostic: no discard once the reading keys are shown; «ще раз» re
   await runReading();
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(0);
   await expect(page.getByText("Збігається з ключем · повторення")).toHaveCount(2);
-  await runRest();
-  const summary = page.getByRole("status").filter({ hasText: /Аудіювання: не перевірялося/ });
+  // The reading questions repeat; the listening part plays another recording, one not met yet — a first answer again.
+  await runRest(["Takin väri", "Vaihto tai rahojen palautus", "Hän tarvitsi takin seuraavalla viikolla", "Todistaakseen palautuksen"]);
+  const summary = page.getByRole("status").filter({ hasText: /Аудіювання:/ });
   await expect(summary).toContainText("Читання: 2 з 2 збіглися з ключем — це повторення тих самих питань, без балу");
-  await expect(summary).not.toContainText("з першої спроби");
+  await expect(summary).toContainText("Аудіювання: «Kun verkkokaupan tilaus meni pieleen»: 4 з 4 з першої спроби");
+  await expect(summary).not.toContainText("Читання: 2 з 2 з першої спроби");
   await expect(await readingLine()).toContainText("2 з 2 перевірених відповідей правильні; 2 без оцінки");   // not «4 з 4»
 });
 
@@ -168,7 +195,8 @@ test("Diagnostic v9: private unfinished text stays outside portable JSON and is 
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Täydellinen kielitaito").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
+  await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
+  await throughDiagnosticListening(page);
   await page.getByLabel(/Твій текст фінською/).fill(PRIVATE);
   await exit(page);
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
@@ -207,7 +235,7 @@ test("Diagnostic: injected IDB quota abort rolls back evidence AND phase; reload
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
   await page.evaluate(() => { (window as unknown as { __diagnosticQuotaFault: boolean }).__diagnosticQuotaFault = true; });
-  await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
+  await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   await expect(page.getByRole("alert")).toContainText("QUOTA_OR_DISK_FULL");
   await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
 
@@ -215,8 +243,30 @@ test("Diagnostic: injected IDB quota abort rolls back evidence AND phase; reload
   // draft write failed. Both records must still describe the OLD stage.
   await page.reload(); await open(page);
   await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
+  await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
+  await expect(page.getByRole("heading", { name: "Аудіювання", exact: true })).toBeVisible();
+  await exit(page); await resume(page);
+  await expect(page.getByRole("heading", { name: "Аудіювання", exact: true })).toBeVisible();
+
+  // The same at the listening step: its four first answers and the move to writing are one write.
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  for (const key of DIAGNOSTIC_LISTENING_KEYS) {
+    await page.getByLabel(key, { exact: true }).check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Аудіювання: що вийшло" })).toBeVisible();
+  await page.evaluate(() => { (window as unknown as { __diagnosticQuotaFault: boolean }).__diagnosticQuotaFault = true; });
+  await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
+  await expect(page.getByRole("alert")).toContainText("QUOTA_OR_DISK_FULL");
+  await expect(page.getByRole("heading", { name: "Аудіювання: що вийшло" })).toBeVisible();
+  await page.reload(); await open(page);
+  await expect(page.getByRole("heading", { name: "Аудіювання: що вийшло" })).toBeVisible();
   await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
   await expect(page.getByRole("heading", { name: "Письмо" })).toBeVisible();
   await exit(page); await resume(page);
   await expect(page.getByRole("heading", { name: "Письмо" })).toBeVisible();
+  await page.getByRole("button", { name: "Зберегти та вийти" }).click();
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  const listening = page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) });
+  await expect(listening).toContainText("4 з 4 перевірених відповідей правильні; 0 без оцінки");   // once: the aborted write left nothing
 });

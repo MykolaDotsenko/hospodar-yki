@@ -71,6 +71,18 @@ describe("independent check timeline per skill (unseen-diagnostics)", () => {
     expect(line(again, at(2), "reading")[0]).toMatchObject({ scored: 2, correct: 1 });
   });
 
+  it("PER-01 the listening start is the diagnostic's own listening answers; the same recording answered in LEARN is practice, never the start", () => {
+    const START_L = { ...START, listening: ["probe-q1", "probe-q2"] };
+    const timeline = (s: LearnerState) => independentCheckTimeline(s, skillRetentionQueue(s, bank, at(1)), START_L).find(x => x.skill === "listening")!.points[0];
+    const learnFirst = addDiagnostic(blankState(), { skill: "listening", taskId: "probe-q1", status: "scored", correct: true }, D0);   // a LEARN mission
+    expect(timeline(learnFirst)).toEqual({ point: "start", state: "not_taken" });
+    let s = addDiagnostic(blankState(), { skill: "listening", taskId: "probe-q1", status: "scored", correct: false, response: "diagnostic:2" }, D0);
+    s = addDiagnostic(s, { skill: "listening", taskId: "probe-q2", status: "scored", correct: true, response: "diagnostic:0" }, D0);
+    expect(timeline(s)).toEqual({ point: "start", state: "done", date: "2026-11-01", scored: 2, correct: 1 });
+    // a later LEARN replay of that recording never replaces the start
+    expect(timeline(addDiagnostic(s, { skill: "listening", taskId: "probe-q1", status: "scored", correct: true }, at(1)))).toMatchObject({ scored: 2, correct: 1 });
+  });
+
   it("each day is a separate point: done with its own counts, due, missed — never merged with the start", () => {
     let s = started();
     expect(line(s, at(7), "reading").map(p => p.state)).toEqual(["done", "due", "upcoming", "upcoming"]);

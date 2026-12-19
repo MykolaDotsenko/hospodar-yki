@@ -98,8 +98,8 @@ test("final save conflict keeps the learner on the new-task step with their text
   await other.getByRole("button", { name: "Відповісти" }).click();
   await other.getByLabel("Täydellinen kielitaito").check();
   await other.getByRole("button", { name: "Відповісти" }).click();
-  await other.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
-  await expect(other.getByRole("heading", { name: "Письмо" })).toBeVisible();
+  await other.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
+  await expect(other.getByRole("heading", { name: "Аудіювання", exact: true })).toBeVisible();
   const T = "Hei! Keittiön ikkunasta vetää kylmää. Sopiiko huolto tiistaina?";
   await page.getByLabel(/Твій новий текст/).fill(T);
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();

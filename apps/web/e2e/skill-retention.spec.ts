@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
+import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening } from "./helpers";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00");
 const DAY7 = new Date("2026-11-10T09:00:00+02:00");
@@ -195,8 +196,9 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Täydellinen kielitaito").check();                                // wrong on purpose
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
-  await expect(page.getByRole("heading", { name: "Письмо" })).toBeVisible();
+  await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
+  const [k1, k2, , k4] = DIAGNOSTIC_LISTENING_KEYS;
+  await throughDiagnosticListening(page, [k1, k2, "Hän oli sairas", k4]);                  // one wrong on purpose
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   const reading = page.getByTestId("check-line-reading");
@@ -205,7 +207,10 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await expect(reading).toContainText("День 30, нове завдання: ще попереду — відкриється 03.12.2026");
   // A skill with no answer yet: one sentence, not four «ще попереду» lines.
   await expect(page.getByTestId("check-line-writing")).toHaveText("Перевірки на нових завданнях — через 7, 14 і 30 днів після першої відповіді в цій навичці.");
-  await expect(page.getByTestId("check-line-listening")).toHaveText(/^Перевірки на нових завданнях — через 7, 14 і 30 днів/);
+  // PER-01: listening has its own start now — the diagnostic's recording, not a guess from the reading part.
+  const listening = page.getByTestId("check-line-listening");
+  await expect(listening).toContainText("Початкова діагностика (03.11.2026): 3 з 4 перших відповідей правильні");
+  await expect(listening).toContainText("День 7, нове завдання: ще попереду — відкриється 10.11.2026");
 
   await page.clock.setFixedTime(DAY7);
   await openChecks(page);
@@ -225,6 +230,8 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await expect(reading).toContainText("Початкова діагностика (03.11.2026): 1 з 2 перших відповідей правильні");   // the start point is untouched
   await expect(reading).toContainText("День 7, нове завдання (10.11.2026): 2 з 3 перших відповідей правильні");
   await expect(reading).toContainText("День 14, нове завдання: ще попереду — відкриється 17.11.2026");
+  await expect(listening).toContainText("Початкова діагностика (03.11.2026): 3 з 4 перших відповідей правильні");
+  await expect(listening).toContainText("День 7, нове завдання: відкрита зараз");                  // another recording waits
   await expect(page.getByText(/точки не складаються в лінію рівня/)).toBeVisible();
   const panel = await page.getByRole("tabpanel").innerText();
   expect(panel).not.toMatch(/\d\s*%/);

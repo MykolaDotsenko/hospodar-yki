@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, HISTORY_LIMIT, knownTaskIds, validateBaseline } from "@hospodar/domain";
+import { addDiagnostic, blankState, HISTORY_LIMIT, knownTaskIds, skillRetentionQueue, validateBaseline } from "@hospodar/domain";
 import raw from "../../../../learning/exercises/b1/diagnostics/baseline-v1.json";
-import { baseline, DIAGNOSTIC_PRODUCTION_IDS, diagnosticFinished } from "./diagnostic.ts";
+import { baseline, DIAGNOSTIC_LISTENING_IDS, DIAGNOSTIC_PRODUCTION_IDS, diagnosticFinished, probeMedia } from "./diagnostic.ts";
+import { listeningLessons } from "./listening.ts";
 import { EXAM_ITEM_IDS } from "./reviewBanks.ts";
 import { skillRetentionBank } from "./skillRetention.ts";
 
@@ -18,6 +19,33 @@ describe("starting diagnostic never shows an EXAM task (EXAM-11)", () => {
     expect(withheld.has(DIAGNOSTIC_PRODUCTION_IDS.speaking)).toBe(false);
     expect([baseline.writing[0]!.id, baseline.speaking[0]!.id]).toEqual([DIAGNOSTIC_PRODUCTION_IDS.writing, DIAGNOSTIC_PRODUCTION_IDS.speaking]);
     expect(validateBaseline(baseline)).toBe(true);
+  });
+});
+
+describe("PER-01 the diagnostic's listening part plays a recorded LEARN lesson", () => {
+  it("every candidate is a LEARN lesson with its recording and transcript, never an EXAM item, asked with the lesson's own questions and keys", () => {
+    const probes = baseline.listeningProbes ?? [];
+    expect(probes.map(p => p.lessonId)).toEqual([...DIAGNOSTIC_LISTENING_IDS]);          // a beta build has all three
+    for (const p of probes) {
+      expect(EXAM_ITEM_IDS.has(p.lessonId), p.lessonId).toBe(false);
+      const lesson = listeningLessons.find(l => l.id === p.lessonId)!;
+      expect(p.questions.map(q => [q.id, q.options, q.correct_index])).toEqual(lesson.questions.map(q => [q.id, q.options_fi, q.correct_index]));
+      for (const q of p.questions) expect(EXAM_ITEM_IDS.has(q.id), q.id).toBe(false);
+      expect(p.questions.length).toBeGreaterThanOrEqual(3);
+      const m = probeMedia(p.lessonId);
+      expect(m.audio, p.lessonId).toBeTruthy();
+      expect(m.transcript, p.lessonId).toBeTruthy();
+    }
+  });
+  it("its answers start the listening clock, and the day-7 listening check then plays another recording — one the learner has not met", () => {
+    const probe = baseline.listeningProbes![0]!;
+    const day0 = new Date(2026, 11, 1, 10);
+    let st = blankState();
+    for (const q of probe.questions) st = addDiagnostic(st, { skill: "listening", taskId: q.id, status: "scored", correct: true }, day0);
+    const listening = skillRetentionQueue(st, skillRetentionBank, new Date(2026, 11, 8, 10)).find(x => x.skill === "listening")!;
+    expect(listening.anchorDate).toBe("2026-12-01");
+    expect(listening.due?.day).toBe(7);
+    expect(listening.due!.check.item.id).not.toBe(probe.lessonId);
   });
 });
 

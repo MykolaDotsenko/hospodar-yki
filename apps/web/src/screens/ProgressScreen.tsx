@@ -19,9 +19,10 @@ const SKILLS: Array<{ id: Skill; uk: string; fi: string }> = [
   { id: "writing", uk: "Письмо", fi: "Kirjoittaminen" }, { id: "speaking", uk: "Говоріння", fi: "Puhuminen" },
 ];
 
-/** The starting diagnostic's own task ids per skill (listening has none: its baseline item is script-only). */
+/** The starting diagnostic's own task ids per skill; listening: the questions of the recordings it may play (PER-01). */
 const START_IDS: Partial<Record<Skill, readonly string[]>> = {
   reading: baseline.reading.questions.map(q => q.id), writing: [DIAGNOSTIC_PRODUCTION_IDS.writing], speaking: [DIAGNOSTIC_PRODUCTION_IDS.speaking],
+  ...(baseline.listeningProbes?.length ? { listening: baseline.listeningProbes.flatMap(p => p.questions.map(q => q.id)) } : {}),
 };
 const dmy = dateUk;
 const shortDate = (d?: string) => (d ? ` (${dmy(d)})` : "");

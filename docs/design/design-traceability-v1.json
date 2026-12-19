@@ -7385,7 +7385,7 @@
       "id": "PER-01",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Baseline diagnosis of four skills separately",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/diagnostic.spec.ts",
@@ -7394,9 +7394,45 @@
         {
           "file": "apps/web/src/content/diagnostic.test.ts",
           "contains": "other writing or speaking, or a half-done run, is not a finished diagnostic; its last step (also from the archive or an earlier version) is"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 diagnostic listening: the recording answered here is «уже прослухано» in the listening list; answering it there again is a repeat, and the start stays the diagnostic's first answers"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 diagnostic listening: a recording this browser cannot play is said so; before the first answer the part may be skipped — nothing is scored, the summary says why and the listening start waits for a real recording"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · diagnostic listening: quiet until started, the questions stay closed until it sounds, no text before the last answer; a slower speed goes back to 1× (a probe has no help); afterwards the text and a free replay"
+        },
+        {
+          "file": "packages/domain/test/diagnostic.test.ts",
+          "contains": "PER-01 reading → listening → writing; the questions open only once the recording really plays; a first answer is frozen; keys only after every answer; scored under the lesson's own question ids"
+        },
+        {
+          "file": "packages/domain/test/diagnostic.test.ts",
+          "contains": "each run plays the first recording the learner has not met (recent, archive or a delayed check); when all are known the run has no listening part — a replay measures nothing"
+        },
+        {
+          "file": "apps/web/src/content/diagnostic.test.ts",
+          "contains": "every candidate is a LEARN lesson with its recording and transcript, never an EXAM item, asked with the lesson's own questions and keys"
+        },
+        {
+          "file": "apps/web/src/storage/diagnosticDraft.test.ts",
+          "contains": "PER-01 a draft saved before the listening part existed (no `listening`, fingerprint without the candidates) resumes as the three-part run it was"
+        },
+        {
+          "file": "apps/web/src/storage/diagnosticDraft.repository.test.ts",
+          "contains": "PER-01 a listening run commits reading → listening → writing in order, each with its evidence; it cannot finish before its listening is on record"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic-restore.spec.ts",
+          "contains": "Diagnostic: injected IDB quota abort rolls back evidence AND phase; reload safely retries once"
         }
       ],
-      "gap": "Listening is not probed (script-only item); reading/writing/speaking are."
+      "note": "All four skills are probed separately (19.12.2026): reading and listening scored on first answers, writing and speaking saved ungraded with an own self-check; the summary keeps one line per skill, no %, level or total. Listening plays a recorded LEARN lesson the learner has not met (exposure accounting as in the day-7/14/30 checks; never an EXAM recording); its first answers become the listening start in «Мій прогрес». Limits: the items are a labelled draft (synthetic voice, S2 review pending), 2 reading and 4 listening questions are too few for a conclusion (the summary says so), and a closed held-out bank with equated forms is human work."
     },
     {
       "id": "PER-02",
@@ -14226,9 +14262,21 @@
         {
           "file": "apps/web/e2e/skill-retention.spec.ts",
           "contains": "not repeatable; alone on the screen; a wrong answer names the key as «ключ»"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 diagnostic listening: the recording answered here is «уже прослухано» in the listening list; answering it there again is a repeat, and the start stays the diagnostic's first answers"
+        },
+        {
+          "file": "packages/domain/test/check-timeline.test.ts",
+          "contains": "PER-01 the listening start is the diagnostic's own listening answers; the same recording answered in LEARN is practice, never the start"
+        },
+        {
+          "file": "packages/domain/test/diagnostic.test.ts",
+          "contains": "each run plays the first recording the learner has not met (recent, archive or a delayed check); when all are known the run has no listening part — a replay measures nothing"
         }
       ],
-      "gap": "One starting diagnostic (reading + writing + speaking; listening not probed: its baseline item has no recording). The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a separate S2-authored held-out diagnostic bank with equated forms, and re-checks beyond day 30 (only 3 withheld items per skill exist) — both need human-authored content. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed."
+      "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a separate S2-authored held-out diagnostic bank with equated forms, and re-checks beyond day 30 (only 3 withheld items per skill exist) — both need human-authored content. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed."
     },
     {
       "id": "writing-revision",
@@ -14739,9 +14787,13 @@
         {
           "file": "apps/web/e2e/media-rules.spec.ts",
           "contains": "strategic audio notes in the delayed listening check: own notes while listening (not support, answers stay scored), back next to the keys, never stored"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "strategic audio notes in the diagnostic listening: own notes while listening (answers stay scored), back next to the keys, never stored — not even in the draft"
         }
       ],
-      "gap": "Optional own notes (when / where / what) while listening and answering in the LEARN listening mission, like exam note paper; own processing, not support, so answers stay independent and scored; shown back next to the keys; session only, never stored or scored. Also offered in the delayed listening checks (7/14/30) with the same rules — own processing, answers stay scored, notes back next to the keys, never stored (one shared AudioNotes component). Not offered in the EXAM rehearsal (OPH 2027 note-taking rules unverified); no guidance on note quality."
+      "gap": "Optional own notes (when / where / what) while listening and answering in the LEARN listening mission, like exam note paper; own processing, not support, so answers stay independent and scored; shown back next to the keys; session only, never stored or scored. Also offered in the delayed listening checks (7/14/30) and, since 19.12.2026, in the starting diagnostic's listening part (not in its draft either) with the same rules — own processing, answers stay scored, notes back next to the keys, never stored (one shared AudioNotes component). Not offered in the EXAM rehearsal (OPH 2027 note-taking rules unverified); no guidance on note quality."
     },
     {
       "id": "autonomy-support-and-choice",
