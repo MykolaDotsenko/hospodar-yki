@@ -81,7 +81,7 @@ test("LEARN-16/WEB-07: my data — verified JSON export, then separate typed-con
   await expect(page.getByLabel(/Усі пробні іспити.*\(порожньо\)/)).toBeDisabled();
 
   await page.reload();                                                        // durable, not just UI state
-  await expect(page.getByText(/Виконано місій: 1/)).toBeVisible();
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 1 з \d+/);
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   await expect(page.getByText("Ще немає завершених репетицій.")).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
@@ -95,7 +95,7 @@ test("LEARN-16/WEB-07: my data — verified JSON export, then separate typed-con
   // Erasing LEARN data also erases the learner's goals and the first-run mark: the device is new again.
   await expect(page.getByRole("region", { name: "Перший раз тут" })).toBeVisible();
   await page.getByRole("button", { name: "Без знайомства — одразу до справ" }).click();
-  await expect(page.getByText(/Виконано місій: 0/)).toBeVisible();
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 0 з \d+/);
 });
 
 test("a second tab's newer progress is never erased by a stale screen (REVISION_CONFLICT, data kept)", async ({ page, context }) => {
@@ -110,7 +110,7 @@ test("a second tab's newer progress is never erased by a stale screen (REVISION_
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();
   await expect(page.getByRole("alert")).toHaveText(/НЕ видалено.*іншій вкладці/);
   await page.reload();
-  await expect(page.getByText(/Виконано місій: 2/)).toBeVisible();
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 2 з \d+/);
 });
 
 test("LEARN-16: an unfinished mission is erasable but never falsely exported as completed", async ({ page }) => {

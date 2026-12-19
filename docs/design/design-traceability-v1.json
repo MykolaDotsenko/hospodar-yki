@@ -866,6 +866,18 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "voice mission recall (spaced retrieval, MEM-01): on the day its Finnish later task names, the mission comes back without photo, recording, model or earlier answer; ungraded, once; the earlier text only after saving"
+        },
+        {
+          "file": "packages/domain/test/mission.test.ts",
+          "contains": "a mission done again on its review day counts once; tasks the build no longer offers do not count"
+        },
+        {
+          "file": "packages/domain/test/mission.test.ts",
+          "contains": "keeps counting after the bounded attempt history drops old records: the review card stays"
+        },
+        {
+          "file": "apps/web/e2e/mission.spec.ts",
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         }
       ]
     },

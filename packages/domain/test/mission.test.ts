@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MissionError, missionReducer, missionResult, missionView, startMission, completeMission, blankState, completedSentence, checkCloze, onlyDotsDiffer } from "../src/index.ts";
+import { MissionError, missionReducer, missionResult, missionView, startMission, completeMission, blankState, completedSentence, checkCloze, onlyDotsDiffer, missionsFinished, HISTORY_LIMIT } from "../src/index.ts";
 // @ts-expect-error vitest runs in Node
 import { readFileSync } from "node:fs";
 
@@ -83,5 +83,27 @@ describe("ä/ö slips are named, never forgiven (E07-G04, FEED)", () => {
     const two = { id: "t", answer_fi: "menen kauppaan", accepted_alternatives_fi: ["käyn kaupassa"] };
     expect(onlyDotsDiffer(two, "kayn kaupassa")).toBe(true);
     expect(onlyDotsDiffer(two, "käyn kaupassa")).toBe(false);
+  });
+});
+
+describe("finished grammar missions on Home (honest counter, MOT-08)", () => {
+  const ids = ["b1-g-001", "b1-g-002", "b1-g-003"];
+  const finish = (s: ReturnType<typeof blankState>, taskId: string, at: string) =>
+    completeMission(s, { taskId, firstAnswer: "x", firstCorrect: false, secondAnswer: "y", repairCorrect: true, transferText: "Oma lause." }, new Date(at));
+  it("a mission done again on its review day counts once; tasks the build no longer offers do not count", () => {
+    let s = finish(blankState(), "b1-g-001", "2026-12-01T09:00:00Z");
+    s = finish(s, "b1-g-001", "2026-12-02T09:00:00Z");
+    s = finish(s, "b1-g-099", "2026-12-02T10:00:00Z");
+    expect(s.attempts).toHaveLength(3);
+    expect(missionsFinished(s, ids)).toBe(1);
+    expect(missionsFinished(s, [...ids, "b1-g-001"])).toBe(1);
+    expect(missionsFinished(s, [])).toBe(0);
+    expect(missionsFinished(blankState(), ids)).toBe(0);
+  });
+  it("keeps counting after the bounded attempt history drops old records: the review card stays", () => {
+    let s = finish(blankState(), "b1-g-002", "2026-12-01T09:00:00Z");
+    for (let i = 0; i < HISTORY_LIMIT; i++) s = finish(s, "b1-g-003", `2026-12-02T09:${String(i % 60).padStart(2, "0")}:00Z`);
+    expect(s.attempts.some(a => a.taskId === "b1-g-002")).toBe(false);
+    expect(missionsFinished(s, ids)).toBe(2);
   });
 });

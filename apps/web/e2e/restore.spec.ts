@@ -50,7 +50,7 @@ test("WEB-07: restore LEARN after explicit empty-profile check; preserve indepen
   await page.getByRole("button", { name: "Відновити навчання" }).click();
   await expect(page.getByText(/Навчання відновлено та перечитано зі сховища/)).toBeVisible();
   await page.reload();
-  await expect(page.getByText(/Виконано місій: 1/)).toBeVisible();
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 1 з \d+/);
   // The export retains first independent answer and ungraded transfer; restore is not a score reset.
   const reexport = JSON.parse(await exportText(page));
   expect(reexport.learn.state.attempts[0]).toMatchObject({
@@ -105,7 +105,7 @@ test("rejects tampered and foreign files; refuses silent merge with existing lea
   // Nothing was restored: the erased device is new again, so the first run shows (goals went with LEARN data).
   await expect(page.getByRole("region", { name: "Перший раз тут" })).toBeVisible();
   await page.getByRole("button", { name: "Без знайомства — одразу до справ" }).click();
-  await expect(page.getByText(/Виконано місій: 0/)).toBeVisible();
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 0 з \d+/);
 });
 
 test("a second tab wins the race: restore is refused without overwriting its first attempts", async ({ page, context }) => {
@@ -121,5 +121,5 @@ test("a second tab wins the race: restore is refused without overwriting its fir
   await page.getByRole("button", { name: "Відновити навчання" }).click();
   await expect(page.getByRole("alert")).toContainText(/прогрес змінився в іншій вкладці/);
   await page.reload();
-  await expect(page.getByText(/Виконано місій: 1/)).toBeVisible();
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 1 з \d+/);
 });

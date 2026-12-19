@@ -1,4 +1,4 @@
-import { delayedTransferQueue, dueCards, externalRecallsDue, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+import { delayedTransferQueue, dueCards, externalRecallsDue, missionsFinished, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
   type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
@@ -69,6 +69,9 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const welcome = shouldWelcome(state, goals);
   const goalPlaceIds = goalPlaces(goals);
   const done = state?.attempts.length ?? 0;
+  // Grammar missions only, each counted once and past the bounded history (missionsFinished): photo, external and other
+  // work is counted on its own tiles, so the line names what it counts instead of «Виконано місій: 0» after them.
+  const finished = state ? missionsFinished(state, exercises.map(e => e.id)) : 0;
   const grammarDue = state ? dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length : 0;
   const practiceDueNow = state ? practiceDue(state, spacedCards) : [];
   const phrasesDue = practiceDueNow.length;
@@ -123,7 +126,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
             </ul>
           )}
           {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds }))} />}
-          <p className="muted today-count" aria-live="polite">Виконано місій: <strong>{done}</strong> · на повторення сьогодні: <strong>{grammarDue}</strong></p>
+          {exercises.length > 0 && <p className="muted today-count" aria-live="polite" data-testid="grammar-count">Граматичні місії: пройдено <strong>{finished}</strong> з {exercises.length} · на повторення сьогодні: <strong>{grammarDue}</strong></p>}
         </section>
       )}
 

@@ -270,6 +270,17 @@ export function nextReviewDay(state: LearnerState, known: (id: string) => boolea
   return days.length ? { day: days[0]!, count: days.filter(d => d === days[0]).length } : null;
 }
 
+/**
+ * How many of the given grammar missions the learner has finished at least once. Read from the review cards — every
+ * finished mission keeps one and they are never evicted — together with the bounded attempt history, so the number
+ * keeps growing past HISTORY_LIMIT and a mission done again on its review day still counts once. Only IDs the caller
+ * still offers (`ids`) count, so a release build never counts tasks it no longer shows.
+ */
+export function missionsFinished(state: LearnerState, ids: readonly string[]): number {
+  const seen = new Set<string>([...state.attempts.map(a => a.taskId), ...Object.keys(state.cards)]);
+  return new Set(ids.filter(id => seen.has(id))).size;
+}
+
 export interface MissionResult {
   taskId: string; grammarTag?: string; firstAnswer: string; firstCorrect: boolean;
   secondAnswer?: string; repairCorrect?: boolean | null; transferText: string; confidence?: Confidence;

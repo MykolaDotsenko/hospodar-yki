@@ -74,7 +74,7 @@ test("R03/R08 reviewer preview: meaning → form → editor-tagged cause; learne
   await page.getByRole("button", { name: "Завершити" }).click();
   await expect(page.getByText("Перегляд завершено. Нічого не збережено.")).toBeVisible();
   await page.goto("./");
-  await expect(page.getByText("Виконано місій:")).toContainText("0");
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 0 з \d+/);
 });
 
 test("R08 unknown wrong form is 'unclassified', never guessed", async ({ page }) => {
