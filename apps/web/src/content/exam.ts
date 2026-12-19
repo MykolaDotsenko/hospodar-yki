@@ -23,6 +23,15 @@ export const itemsFor = (blueprintId: string, skills: ExamSkill[] | null = null)
   const items = buildItems(b, content);
   return skills ? items.filter(i => skills.includes(i.skill)) : items;
 };
+/** The authored example answer of an open reading question (S2-pending like every key), or null. Shown only in the results
+ * of a finished attempt, beside «Без оцінки», as a choice shows its key: an example to compare with, never a mark (TZ-EXAM-16). */
+export const exampleAnswerFor = (itemId: string): string | null => {
+  for (const text of (content as unknown as { reading: { items: { questions: { id: string; type: string; model_answer_fi?: unknown }[] }[] } }).reading.items) {
+    const q = text.questions.find(x => x.id === itemId);
+    if (q) return q.type === "open" && typeof q.model_answer_fi === "string" && q.model_answer_fi.trim() ? q.model_answer_fi.trim() : null;
+  }
+  return null;
+};
 /** Recorded with every finished attempt, so history says which item-bank version was used. */
 export const examContentVersion = `mini-rehearsals ${(mini as { schema_version?: string; created_at?: string }).schema_version ?? "?"} · ${(mini as { created_at?: string }).created_at ?? "?"}`;
 

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createActor, type SnapshotFrom } from "xstate";
 import { remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
-import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, itemsFor } from "../content/exam.ts";
+import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor } from "../content/exam.ts";
 import { durationFi } from "../ui/formatFi.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
@@ -127,6 +127,9 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
               {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
               {mine && <> · твоя відповідь: <span lang="fi">{mine}</span></>}
               {key && <> · ключ: <span lang="fi">{key}</span></>}
+              {/* A short open reading answer is not marked; like a key, its authored example follows the learner's own answer. */}
+              {d.status === "ungraded" && it.skill === "reading" && exampleAnswerFor(d.id) &&
+                <> · приклад відповіді: <span lang="fi" data-testid="exam-example">{exampleAnswerFor(d.id)}</span></>}
               {/* An open answer (writing, a typed speaking plan, a short reading answer) can be read again after the finish —
                   the learner's own words, never a model or a mark. */}
               {!it.options && (session!.answers[d.id] ?? "").trim() !== "" && (

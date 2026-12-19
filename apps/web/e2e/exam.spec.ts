@@ -66,6 +66,31 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeVisible();
 });
 
+test("an answered open reading question shows its authored example after the finish, beside «Без оцінки» (TZ-EXAM-16) — never a mark, never inside the attempt", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  for (const s of ["Аудіювання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await page.getByRole("button", { name: /Aloita/ }).click();
+  for (let i = 1; i < 3; i++) {
+    await expect(page.getByText(`Tehtävä ${i} / 3`)).toBeVisible();
+    await page.getByRole("button", { name: "Seuraava" }).click();
+  }
+  await expect(page.getByText("Tehtävä 3 / 3")).toBeVisible();
+  await page.getByRole("textbox").fill("Soittaa huoltoyhtiöön heti.");
+  await expect(page.getByTestId("exam-example")).toHaveCount(0);                                  // nothing of the kind inside the attempt
+  expect(await page.locator("main").innerText()).not.toContain("Ilmoittaa huoltoyhtiölle mahdollisimman pian.");   // the text itself says it otherwise
+  await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+  const open = page.locator("ol.skill-lines > li", { hasText: "Mitä pitää tehdä, jos asukas huomaa vuodon?" });
+  await expect(open).toContainText("Без оцінки · приклад відповіді: Ilmoittaa huoltoyhtiölle mahdollisimman pian.");
+  await expect(open.getByTestId("exam-example")).toHaveAttribute("lang", "fi");
+  await expect(open.getByTestId("exam-own-text").locator("summary")).toHaveText("Твоя відповідь · 3 слова");   // own words stay beside it
+  await expect(page.getByTestId("exam-example")).toHaveCount(1);                                  // a choice keeps its key, no example
+  expect(await page.locator("main").innerText()).not.toMatch(/рівень|\d\s*%|бал(?:и|ів)?\b|taso/i);
+  expect(await serious(page)).toEqual([]);
+});
+
 test("after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
@@ -95,6 +120,7 @@ test("after the finish an open answer can be read again — the learner's own wo
   expect(await text.evaluate(e => e.textContent)).toBe("Hei!\nHaluaisin kysyä kurssista.");
   expect(await text.evaluate(e => getComputedStyle(e).whiteSpace)).toBe("pre-wrap");              // the line break stays a line break
   await expect(page.locator("ol.skill-lines > li", { hasText: "Missä huoltotyöt tehdään?" }).getByTestId("exam-own-text")).toHaveCount(0);
+  await expect(page.locator("ol.skill-lines > li", { hasText: "Mitä pitää tehdä" }).getByTestId("exam-example")).toHaveCount(0);   // unanswered: no example
   await expect(page.locator("ol.skill-lines > li", { hasText: "Sinun pitää muuttaa" }).getByTestId("exam-own-text").locator("summary")).toHaveText("Твоя відповідь · 4 слова");
   expect(await serious(page)).toEqual([]);
 });
