@@ -13343,9 +13343,17 @@
         {
           "file": "apps/web/e2e/media-rules.spec.ts",
           "contains": "media rules · EXAM listening: quiet until started, no browser speed menu, any speed change goes back to 1×, no text"
+        },
+        {
+          "file": "apps/web/e2e/exam-rules.spec.ts",
+          "contains": "a listening task says how long its recording is, in Finnish, beside a player that loads nothing ahead (its own clock reads 0:00 until played)"
+        },
+        {
+          "file": "apps/web/src/ui/formatFi.test.ts",
+          "contains": "a recording's length inside the exam reads as Finnish writes it: «24 s», «1 min», «2 min 23 s», whole seconds"
         }
       ],
-      "gap": "Playback rules now come from the profile or the learner's practice choice: plays per recording are counted before the play and persisted (a reload never gives one back), limited plays or no pause/seek switch to the exam's own play button with no seek bar, and the speed stays 1×. The headphone check exists (advisory). Missing: several human speakers with cleared rights (licensed audio, human queue) and verified OPH 2027 playback values."
+      "gap": "Playback rules now come from the profile or the learner's practice choice: plays per recording are counted before the play and persisted (a reload never gives one back), limited plays or no pause/seek switch to the exam's own play button with no seek bar, and the speed stays 1×. The player loads nothing ahead, so its own clock reads 0:00 until played (with counted plays there is no clock at all): every listening task says the recording's length in Finnish beside it («Äänitteen kesto 2 min 23 s»), as LEARN listening does. The headphone check exists (advisory). Missing: several human speakers with cleared rights (licensed audio, human queue) and verified OPH 2027 playback values."
     },
     {
       "id": "TZ-EXAM-11",

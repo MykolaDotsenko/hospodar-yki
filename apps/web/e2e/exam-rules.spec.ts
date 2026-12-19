@@ -79,6 +79,7 @@ test("practice choices: one play per recording, counted before it plays, kept af
   await expect(play).toBeEnabled();
   expect(await page.locator(".exam-audio audio").evaluate(a => (a as HTMLAudioElement).controls)).toBe(false);   // no seek bar
   await expect(page.getByText(/Kuuntelukertoja: 1 · harjoitussääntö/)).toBeVisible();
+  await expect(page.getByTestId("exam-audio-length")).toHaveText("Äänitteen kesto 2 min 23 s");   // no seek bar, no clock: the length is said
   await play.click();
   await expect(page.getByText("Tallennettu.", { exact: true })).toBeVisible({ timeout: 5000 });
   await page.reload();                                                                       // a reload never gives the play back
@@ -89,6 +90,21 @@ test("practice choices: one play per recording, counted before it plays, kept af
   await expect(page.getByRole("button", { name: /\(jäljellä 0\)/ })).toBeDisabled();
   await page.getByTestId("exam-rules").locator("summary").click();
   await expect(page.getByTestId("exam-rules").locator('li[data-rule="listening.plays_allowed"]')).toContainText("тренувальне правило, яке ти обрав(ла) перед стартом");
+  expect(await serious(page)).toEqual([]);
+});
+
+test("a listening task says how long its recording is, in Finnish, beside a player that loads nothing ahead (its own clock reads 0:00 until played)", async ({ page }) => {
+  await start(page, "Аудіювання");
+  const player = page.locator(".exam-audio audio");
+  await expect(player).toHaveAttribute("preload", "none");                                    // its own clock reads 0:00 until played
+  const length = page.getByTestId("exam-audio-length");
+  await expect(length).toHaveText("Äänitteen kesto 2 min 23 s");
+  expect(await length.evaluate(el => el.closest("[lang]")?.getAttribute("lang"))).toBe("fi");    // the attempt speaks Finnish (TZ-EXAM-09)
+  await expect(length.locator("xpath=..")).toContainText("Kuuntelukertoja ei rajoiteta · harjoitussääntö");
+  await page.locator('input[type="radio"]').first().check();
+  await page.getByRole("button", { name: "Seuraava" }).click();                               // every question of the recording says it
+  await expect(page.getByText("Tehtävä 2 / 4")).toBeVisible();
+  await expect(length).toHaveText("Äänitteen kesto 2 min 23 s");
   expect(await serious(page)).toEqual([]);
 });
 

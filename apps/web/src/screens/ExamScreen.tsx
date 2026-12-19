@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createActor, type SnapshotFrom } from "xstate";
 import { remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
-import { audioUrlFor, examBlueprints, examContentVersion, itemsFor } from "../content/exam.ts";
+import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, itemsFor } from "../content/exam.ts";
+import { durationFi } from "../ui/formatFi.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { ExamVoice, useVerifiedClip } from "./ExamVoice.tsx";
@@ -247,6 +248,7 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
     onComposeEnd(value);
   };
   const audio = item.skill === "listening" ? audioUrlFor(item.audioPath) : null;
+  const seconds = audio ? audioSecondsFor(item.sourceId) : null;
   return (
     <div className="exam-item">
       {item.passage && <><h2 lang="fi">{item.heading}</h2><div className="exam-passage" lang="fi">{item.passage}</div></>}
@@ -257,7 +259,9 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
             : rules.playsAllowed === "unlimited" && rules.pauseSeek ? <TaskAudio context="exam" src={audio} label={`Äänite: ${item.heading ?? ""}`}
                 onStarted={() => onAudioState?.("heard")} onProblem={p => { if (p) onAudioState?.(p); }} />
             : <CountedAudio src={audio} label={`Äänite: ${item.heading ?? ""}`} playsLeft={playsLeft} pauseAllowed={rules.pauseSeek} disabled={disabled} onPlayed={onPlayed} onAudioState={onAudioState} />}
-          <p className="muted" lang="fi">{rules.playsAllowed === "unlimited" ? "Kuuntelukertoja ei rajoiteta" : `Kuuntelukertoja: ${rules.playsAllowed}`}
+          {/* The player loads nothing ahead (media rule 1) and so reads «0:00 / 0:00» until played: say the length here. */}
+          <p className="muted" lang="fi">{seconds !== null && <><span data-testid="exam-audio-length">Äänitteen kesto {durationFi(seconds)}</span> · </>}
+            {rules.playsAllowed === "unlimited" ? "Kuuntelukertoja ei rajoiteta" : `Kuuntelukertoja: ${rules.playsAllowed}`}
             {rules.rules.find(r => r.parameter === "listening.plays_allowed")!.status === "practice" ? " · harjoitussääntö (virallista 2027-sääntöä ei ole vahvistettu)." : "."}</p>
         </div>
       )}
