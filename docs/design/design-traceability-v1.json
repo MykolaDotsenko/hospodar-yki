@@ -1,6 +1,6 @@
 {
   "schema": "hospodar-design-traceability-v1",
-  "updated": "2026-11-14",
+  "updated": "2026-12-19",
   "purpose": "Every design/UX requirement from the canonical spec and research has an honest implementation status; ENFORCED and PARTIAL entries point to tests that exist. Checked by scripts/validate_design_traceability.py. Status describes the product, not a learning effect.",
   "sources": [
     "docs/15-two-modes-skill-scopes.md",
@@ -1444,9 +1444,21 @@
         {
           "file": "packages/domain/test/picture-mission.test.ts",
           "contains": "support shows models + gloss; transfer hides photo, models and gloss; evidence is ungraded"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "first answer: photo + voice + listening question + a Ukrainian instruction, no model, no self-check, no solution illustration"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "new situation: no photo, no voice, no listening question, no model; its own Ukrainian instruction; the idea for another day only when done"
         }
       ],
-      "gap": "8 image-led missions (a1/image-led, S2-pending) on rights-admitted photos. The Ukrainian gloss is scene-level (photo alt_uk), not per chunk; the 7–14-day repeat with a different unseen image is not built; no effect claim from pictures."
+      "gap": "8 image-led missions (a1/image-led, S2-pending) on rights-admitted photos. The Ukrainian gloss is scene-level (photo alt_uk), not per chunk; the 7–14-day repeat with a different unseen image is not built; no effect claim from pictures. Since 19.12.2026 the five A1.3–A2.2 audio-visual lessons (a1/audio-visual, S2-pending drafts) run in apps/web «Фото-місії → З живим голосом» on four admitted human recordings and five rights-admitted photos: the learner starts the voice and answers the listening question before any model (a slower voice before the answer is help, saved durably before it slows and named beside the answer), models, a self-check question and the solution illustration only after the first answer, then a new situation without photo, recording or translation; a Ukrainian line says how the recording relates to the photo (it is not always the same scene); an idea for another day only at the end, no reminder. Release builds show none until S2 publishes them."
     },
     {
       "id": "IV-REQ-07",
@@ -2831,6 +2843,10 @@
         {
           "file": "apps/web/src/media-rules.test.ts",
           "contains": "media rules: every <audio>/<video> is registered with its context and an E2E check; task recordings use the one task player"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · voice mission: quiet until started, no browser speed menu; a slower voice before the first answer waits at 1× until the help is saved, and the help survives a reload"
         }
       ]
     },
@@ -2952,6 +2968,18 @@
         {
           "file": "packages/domain/test/media-rules.test.ts",
           "contains": "a slower speed makes the delayed listening check ungraded, shows no text and does not replace listening"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · voice mission: quiet until started, no browser speed menu; a slower voice before the first answer waits at 1× until the help is saved, and the help survives a reload"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "a slower voice before the first answer is help on record and named in the evidence; never on a photo mission or after the answer"
+        },
+        {
+          "file": "apps/web/src/storage/pictureDraft.test.ts",
+          "contains": "a slower voice survives a reload with the first answer and after it; forged or misplaced it is refused"
         }
       ]
     },
@@ -3005,6 +3033,10 @@
         {
           "file": "apps/web/src/media-rules.test.ts",
           "contains": "media rules: nothing autoplays or is played by code without the learner; the task player hides the browser speed menu"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · voice mission: quiet until started, no browser speed menu; a slower voice before the first answer waits at 1× until the help is saved, and the help survives a reload"
         }
       ]
     },
@@ -3021,6 +3053,14 @@
         {
           "file": "packages/domain/test/writing-clinic.test.ts",
           "contains": "spot → issues reports found/missed by sentence, then the model; model hidden again in transfer"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "new situation: no photo, no voice, no listening question, no model; its own Ukrainian instruction; the idea for another day only when done"
         }
       ]
     },
@@ -4607,6 +4647,10 @@
         {
           "file": "apps/web/e2e/practice.spec.ts",
           "contains": "Phrase card: model hidden until own answer, self-comparison required before the new situation"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
         }
       ]
     },
@@ -8194,6 +8238,10 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
         }
       ],
       "gap": "Gloss is scene-level, not per chunk."
@@ -8410,6 +8458,14 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "new situation: no photo, no voice, no listening question, no model; its own Ukrainian instruction; the idea for another day only when done"
         }
       ]
     },
@@ -10879,9 +10935,13 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        },
+        {
+          "file": "apps/web/src/storage/pictureDraft.test.ts",
+          "contains": "all five audio-visual lessons are offered in a beta build, each with an admitted human recording and photo"
         }
       ],
-      "gap": "A1.3 picture missions + B1 content exist; no level route or placement."
+      "gap": "A1.3 picture missions + B1 content exist; no level route or placement. Since 19.12.2026 the five A1.3–A2.2 live-voice + photo lessons also run (beta, S2-pending), labelled with their level; still no level route or placement."
     },
     {
       "id": "RANGE-02",
@@ -13965,6 +14025,10 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
         }
       ]
     },

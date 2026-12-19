@@ -117,6 +117,30 @@ test("media rules · delayed listening check: quiet, no text before the answer; 
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);
 });
 
+test("media rules · voice mission: quiet until started, no browser speed menu; a slower voice before the first answer waits at 1× until the help is saved, and the help survives a reload", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-pictures").click();
+  await page.getByRole("list", { name: "Місії з живим голосом" }).getByRole("button", { name: /Магазин: попросити повторити/ }).click();
+  await expect(page.locator("audio")).toHaveCount(1);
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+
+  await slowDownOutsideApp(page);
+  await expect(page.getByText("Повільніший запис — це допомога; так і збережеться біля твоєї відповіді.")).toBeVisible();   // on record first…
+  await expect.poll(() => rate(page)).toBe(0.75);                                                                        // …then slower
+  await expect(page.getByRole("button", { name: "0,75× (підтримка)" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Як можна сказати:")).toHaveCount(0);                                                      // slower is not a model
+
+  await page.reload();
+  await page.getByTestId("nav-pictures").click();
+  await expect(page.getByText(/Незавершену фото-місію відновлено/)).toBeVisible();
+  await expect(page.getByText("Повільніший запис — це допомога; так і збережеться біля твоєї відповіді.")).toBeVisible(); // the help kept with the draft
+  await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill("Anteeksi, en ymmärrä.");
+  await page.getByRole("button", { name: "Готово" }).click();
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");                              // after the answer: free replay
+});
+
 test("media rules · dictogloss: nothing plays until the learner's button, no text before the reconstruction", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-listening").click();

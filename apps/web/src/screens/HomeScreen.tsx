@@ -89,7 +89,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
     { id: "practice", icon: "practice", label: `Практика без підказки${phrasesDue > 0 ? ` · повторити ${phrasesDue}` : ""}`, note: "Фрази, реакції, власна думка", to: "practice" },
     { id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" },
     { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${recallsDue > 0 ? ` · з пам'яті сьогодні: ${recallsDue}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
-    { id: "pictures", icon: "photo", label: "Фото-місії", note: "Опиши справжнє місце у Фінляндії", to: "pictures" },
+    { id: "pictures", icon: "photo", label: "Фото-місії", note: "Справжні місця у Фінляндії, деякі — з живим голосом", to: "pictures" },
     { id: "media", icon: "media", label: "Медіатека", note: "Живі голоси й відео з джерелами", to: "media" },
     { id: "diagnostic", icon: "start", label: state?.diagnostics.some(d => d.skill === "writing") ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" },
   ];

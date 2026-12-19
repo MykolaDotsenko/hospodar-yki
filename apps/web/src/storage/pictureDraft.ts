@@ -11,6 +11,8 @@ import {
 export interface PictureDraftMaterial {
   lesson: PictureLesson;
   picture: { id: string; url: string; alt_fi: string; alt_uk: string; credit: unknown };
+  /** The live-voice recording of a voice mission; none for a photo mission. */
+  audio?: { id: string; url: string; credit: unknown } | null;
 }
 
 export interface PictureDraftPayload {
@@ -20,8 +22,11 @@ export interface PictureDraftPayload {
 }
 
 export function pictureFingerprint(material: PictureDraftMaterial): string {
-  // Detect changes in the editorial content, picture or provenance. Not an authenticity signature.
-  const text = JSON.stringify([material.lesson, material.picture]);
+  // Detect changes in the editorial content, picture, recording or provenance. Not an authenticity signature.
+  // A photo mission hashes exactly what it always did, so its kept drafts stay valid.
+  const text = JSON.stringify(material.audio
+    ? [material.lesson, material.picture, { id: material.audio.id, url: material.audio.url, credit: material.audio.credit }]
+    : [material.lesson, material.picture]);
   let hash = 2166136261;
   for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
   return (hash >>> 0).toString(16).padStart(8, "0");
@@ -41,7 +46,9 @@ export function validPictureDraft(value: unknown, material: PictureDraftMaterial
       !p.session || typeof p.session !== "object" || Array.isArray(p.session)) return false;
 
   const s = p.session as PictureSession;
-  if (Object.keys(s).sort().join("|") !== "first|lessonId|phase|transfer" ||
+  // `slower` (a slower live voice before the first answer, on record as help) exists only on a voice mission.
+  const keys = Object.keys(s).sort().join("|");
+  if (!(keys === "first|lessonId|phase|transfer" || (keys === "first|lessonId|phase|slower|transfer" && s.slower === true && material.lesson.audio_id)) ||
       s.lessonId !== material.lesson.lesson_id ||
       (s.phase !== "look" && s.phase !== "support" && s.phase !== "transfer") ||
       typeof s.first !== "string" || typeof s.transfer !== "string" ||
@@ -49,6 +56,7 @@ export function validPictureDraft(value: unknown, material: PictureDraftMaterial
       (s.phase === "support" && p.input !== "")) return false;
   try {
     let replay = startPicture(material.lesson);
+    if (s.slower) replay = pictureReducer(replay, material.lesson, { type: "SLOWER" });
     if (s.phase === "support" || s.phase === "transfer") {
       if (!s.first || s.first !== s.first.trim()) return false;
       replay = pictureReducer(replay, material.lesson, { type: "SUBMIT_FIRST", text: s.first });

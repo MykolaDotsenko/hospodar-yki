@@ -62,7 +62,7 @@ def check(root:Path=ROOT)->list[str]:
             s=illustrations.get(iid,{})
             if s.get("mode")!="LEARN_only" or s.get("has_visible_solution") is not True or not (root/s.get("path","-")).is_file():
                 errors.append("Unsafe post-attempt scaffold "+str(rid))
-        fields=("title_uk","audio_relation","listen_fi","first_task_fi","first_task_uk","repair_task_fi","transfer_task_fi","transfer_task_uk","delayed_prompt_fi")
+        fields=("title_uk","audio_relation","audio_relation_uk","listen_fi","first_task_fi","first_task_uk","repair_task_fi","transfer_task_fi","transfer_task_uk","delayed_prompt_fi")
         if any(not isinstance(row.get(k),str) or not row[k].strip() for k in fields):
             errors.append("Incomplete pedagogy "+str(rid))
         models=row.get("model_after_attempt_fi")

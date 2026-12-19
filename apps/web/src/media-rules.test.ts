@@ -56,6 +56,7 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
 const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count?: number }[] = [
   { file: "screens/ListeningScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} LEARN listening` },
   { file: "screens/SkillChecks.tsx", contexts: ["learn-task"], e2e: `${E2E} delayed listening check` },
+  { file: "screens/PictureMissionScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} voice mission` },
   // two exam players: the native one (unlimited plays, pause/seek allowed) and the counted one with no controls
   { file: "screens/ExamScreen.tsx", contexts: ["exam"], e2e: `${E2E} EXAM listening`, count: 2 },
 ];

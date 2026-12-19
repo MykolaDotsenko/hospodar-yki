@@ -336,6 +336,8 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 .credit { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
 .note-form .field { margin-top: var(--space-sm); }
 .picture-figure { margin: var(--space-base) 0; max-width: 560px; }
+/* A scheme's words as text under it: on a phone the words inside the image are too small to read (WCAG 1.4.5). */
+.figure-text { margin: var(--space-sm) 0 var(--space-xs); color: var(--ink); }
 /* Reading: evidence span marked with underline + text label, only after answering (IV-AC-05, COLOR-14). */
 /* Long Finnish text: one step above the options, regular weight, and a measure of about 65–70 characters
    (31em in Finlandica) — medium lines support comprehension better than full-width ones. */
