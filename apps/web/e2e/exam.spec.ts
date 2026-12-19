@@ -104,18 +104,24 @@ test("EXAM-03 subtest (speaking only) + draft autosave survives reload without n
 });
 
 test("EXAM-10: writing typed just before the page is hidden (another app, the phone locks) is saved at once — the attempt resumes with it after the tab is discarded", async ({ page, context }) => {
+  await page.clock.install();                                                 // the page's timers run only when the test lets them
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await page.getByRole("button", { name: /Aloita/ }).click();
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
+  // Time stops right after the typing: the editor's 1.2 s autosave pause can never end on its own, so only hiding the
+  // page can save the text (a fixed short wait before closing was a race on a busy machine).
+  await page.clock.pauseAt(Date.now() + 60_000);
   await page.getByRole("textbox").first().pressSequentially("Hei! Kirjoitan teille, koska", { delay: 5 });
+  await expect(page.getByText("Luonnos tallentuu pian.")).toBeVisible();      // waiting for the pause, nothing written yet
   await page.evaluate(() => {
     Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
     document.dispatchEvent(new Event("visibilitychange"));
   });
-  await page.waitForTimeout(300);                                             // inside the 1.2 s autosave pause
+  await expect(page.getByText("Tallennettu.", { exact: true })).toBeVisible();   // saved by hiding, with the pause still running
   await page.close({ runBeforeUnload: false });
+  await context.clock.resume();                                               // the clock belongs to the context: time runs again
   const again = await context.newPage();
   await again.goto("./");
   await again.getByRole("button", { name: /Симуляція YKI/ }).click();
