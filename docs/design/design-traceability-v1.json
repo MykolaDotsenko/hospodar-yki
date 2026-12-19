@@ -878,6 +878,14 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "groups open checks by day, skills in order and grammar last; closed ones are left out"
+        },
+        {
+          "file": "apps/web/src/ui/formatUk.test.ts",
+          "contains": "names the day after the first answer and what is checked; several days each with their own areas"
         }
       ]
     },

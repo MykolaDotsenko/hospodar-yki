@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countUk, dateUk, daysBetween, daysUk, durationUk, levelRange, levelUk, sizeUk, whenUk } from "./formatUk.ts";
+import { checkDaysUk, countUk, dateUk, listUk, daysBetween, daysUk, durationUk, levelRange, levelUk, sizeUk, whenUk } from "./formatUk.ts";
 
 describe("Ukrainian lengths and counts for learner labels", () => {
   it("a clip length is minutes and seconds, never a decimal minute", () => {
@@ -61,5 +61,20 @@ describe("calendar days for learner labels", () => {
     expect(whenUk("2026-12-21", "2026-12-18")).toBe("через 3 дні (21.12.2026)");
     expect(whenUk("2027-01-08", "2026-12-18")).toBe("через 21 день (08.01.2027)");
     expect(whenUk("2026-12-25", "2026-12-18")).toBe("через 7 днів (25.12.2026)");
+  });
+});
+
+describe("why a delayed check is due, in Ukrainian (UIO-08)", () => {
+  it("lists with «й» before a consonant and «і» before a vowel", () => {
+    expect(listUk([])).toBe("");
+    expect(listUk(["письмо"])).toBe("письмо");
+    expect(listUk(["читання", "письмо", "говоріння"])).toBe("читання, письмо й говоріння");
+    expect(listUk(["читання", "аудіювання"])).toBe("читання і аудіювання");
+  });
+  it("names the day after the first answer and what is checked; several days each with their own areas", () => {
+    expect(checkDaysUk([])).toBe("");
+    expect(checkDaysUk([{ day: 7, areas: ["reading", "writing", "speaking"] }])).toBe("настав 7-й день після першої відповіді — читання, письмо й говоріння");
+    expect(checkDaysUk([{ day: 7, areas: ["grammar"] }, { day: 14, areas: ["reading", "listening"] }]))
+      .toBe("настали дні перевірки після першої відповіді: 7-й — граматика; 14-й — читання і аудіювання");
   });
 });

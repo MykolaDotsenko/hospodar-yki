@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, skillPracticeCounts, todayPlan, type TodayInput } from "../src/index.ts";
+import { addDiagnostic, blankState, dueCheckDays, skillPracticeCounts, todayPlan, type TodayInput } from "../src/index.ts";
 
 const base: TodayInput = { delayedDue: 0, phrasesDue: 0, grammarDue: 0, hasAnyEvidence: true, practice: { reading: 4, listening: 4, writing: 4, speaking: 4 } };
 
@@ -28,5 +28,18 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     s = addDiagnostic(s, { skill: "reading", taskId: "d7-r-9", status: "scored", correct: false });
     s = addDiagnostic(s, { skill: "speaking", taskId: "d14-x", status: "ungraded", response: "x" });
     expect(skillPracticeCounts(s)).toEqual({ reading: 1, listening: 0, writing: 0, speaking: 0 });
+  });
+});
+
+describe("why a delayed check is due today names the day and what is checked (UIO-08)", () => {
+  const skill = (s: "reading" | "listening" | "writing" | "speaking", day: number | null) => ({ skill: s, due: day ? { day } : null });
+  it("groups open checks by day, skills in order and grammar last; closed ones are left out", () => {
+    expect(dueCheckDays([skill("speaking", 7), skill("reading", 7), skill("writing", 14), skill("listening", null)],
+      [{ due: { day: 7 } }, { due: null }, { due: { day: 7 } }]))
+      .toEqual([{ day: 7, areas: ["reading", "speaking", "grammar"] }, { day: 14, areas: ["writing"] }]);
+  });
+  it("nothing open → nothing to name", () => {
+    expect(dueCheckDays([skill("reading", null)], [{ due: null }])).toEqual([]);
+    expect(dueCheckDays([], [])).toEqual([]);
   });
 });

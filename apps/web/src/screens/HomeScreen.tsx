@@ -1,4 +1,4 @@
-import { delayedTransferQueue, dueCards, externalRecallsDue, missionsFinished, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+import { delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
   type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
@@ -16,7 +16,7 @@ import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type Plan
 import { MyGoals, Welcome } from "./Welcome.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { countUk, daysUk } from "../ui/formatUk.ts";
+import { checkDaysUk, countUk, daysUk } from "../ui/formatUk.ts";
 
 export type HomeTarget = "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
@@ -34,10 +34,11 @@ type RecallsDue = { external: number; pictures: number; first: "external" | "pic
 
 /** What the learner reads for each recommended step: the action, why now, and the button. Never a level or a score. */
 /** `wordsDue`: how many of the due practice cards are words the learner marked in texts (named as words, not phrases). */
-function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }): { title: string; why: string; cta: string; go: HomeTarget } {
+/** `checkDays`: the delayed checks open today by day (dueCheckDays), so «why now» names the day and what is checked. */
+function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }, checkDays: readonly DueCheckDay[] = []): { title: string; why: string; cta: string; go: HomeTarget } {
   switch (a.kind) {
     case "delayed_check": return { title: "Сьогодні є відкладена перевірка: нове завдання без підказки.", go: "retention", cta: "Пройти",
-      why: "Чому зараз: минуло 7, 14 або 30 днів після заняття. Так видно, що справді залишилося в пам'яті." };
+      why: `Чому зараз: ${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"}. Так видно, що справді залишилося в пам'яті.` };
     case "phrase_review": {
       const words = Math.min(wordsDue, a.count), onlyWords = words === a.count;
       return { title: `Повтори ${words === 0 ? "фрази, які минулого разу не вдалося згадати" : onlyWords ? "слова, які ти позначив(ла) в текстах" : "фрази, які минулого разу не вдалося згадати, і слова з текстів"}: ${a.count}.`,
@@ -77,7 +78,9 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const phrasesDue = practiceDueNow.length;
   const wordsDue = practiceDueNow.filter(c => c.kind === "word").length;
   const skillQueue = state ? skillRetentionQueue(state, skillRetentionBank) : [];
-  const delayedDue = state ? delayedTransferQueue(state, transferBank).filter(q => q.due).length + skillQueue.filter(q => q.due).length : 0;
+  const transferQueue = state ? delayedTransferQueue(state, transferBank) : [];
+  const delayedDue = transferQueue.filter(q => q.due).length + skillQueue.filter(q => q.due).length;
+  const checkDays = dueCheckDays(skillQueue, transferQueue);
   const practice = state ? skillPracticeCounts(state) : { reading: 0, listening: 0, writing: 0, speaking: 0 };
   const externalDue = state ? externalRecallsDue(externalMissions, state) : [];
   const pictureDue = state ? pictureRecallsDue(pictureMissions.map(m => m.lesson), state) : [];
@@ -86,7 +89,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
     first: pictureDue.length > 0 && (externalDue.length === 0 || pictureDue[0]!.opens < externalDue[0]!.opens) ? "pictures" : "external" };
   const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, recallsDue, practice,
     hasAnyEvidence: state.attempts.length > 0 || state.diagnostics.length > 0 }) : [];
-  const [first, ...rest] = plan.map(a => describe(a, wordsDue, recalls));
+  const [first, ...rest] = plan.map(a => describe(a, wordsDue, recalls, checkDays));
   const tileState = (skill: Skill) => {
     const q = skillQueue.find(x => x.skill === skill);
     const saved = practice[skill] ? `Збережено відповідей: ${practice[skill]}` : "Ще не тренувалося";

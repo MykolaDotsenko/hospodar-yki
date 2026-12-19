@@ -34,6 +34,26 @@ export function skillPracticeCounts(state: Pick<LearnerState, "diagnostics">): R
   return out;
 }
 
+/** What a due delayed check is about: one of the four skills, or a grammar mission's new sentence. */
+export type CheckArea = Skill | "grammar";
+export interface DueCheckDay { day: number; areas: CheckArea[] }
+const AREA_ORDER: CheckArea[] = [...SKILL_ORDER, "grammar"];
+
+/**
+ * The delayed checks open today, grouped by their day (7, 14, 30 after the first answer), so «why now» can name the day
+ * and what is checked instead of «7, 14 or 30 days». Inputs are the two queues (skillRetentionQueue,
+ * delayedTransferQueue); only open (`due`) entries count. Days ascending, areas in skill order then grammar.
+ */
+export function dueCheckDays(skills: ReadonlyArray<{ skill: Skill; due: { day: number } | null }>,
+  grammar: ReadonlyArray<{ due: { day: number } | null }>): DueCheckDay[] {
+  const byDay = new Map<number, Set<CheckArea>>();
+  const add = (day: number, area: CheckArea) => { if (!byDay.has(day)) byDay.set(day, new Set()); byDay.get(day)!.add(area); };
+  for (const s of skills) if (s.due) add(s.due.day, s.skill);
+  for (const g of grammar) if (g.due) add(g.due.day, "grammar");
+  return [...byDay.entries()].sort((a, b) => a[0] - b[0])
+    .map(([day, areas]) => ({ day, areas: AREA_ORDER.filter(a => areas.has(a)) }));
+}
+
 /** Ordered actions; the first is the single primary step, the rest (at most two) are secondary. */
 export function todayPlan(input: TodayInput): TodayAction[] {
   const plan: TodayAction[] = [];
