@@ -187,6 +187,37 @@ test("a fresh workshop: the Finnish task comes before the save notice; nothing t
   await expect(page.getByTestId("clinic-save-state")).toContainText("Чернетку збережено на цьому пристрої");
 });
 
+test("discarding a draft asks first (WCAG 3.3.4): «Залишити» keeps the text and gives focus back to the button; «Так, відкинути» removes it from the device, also after a reload", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  const field = page.getByLabel(/Твій текст фінською/);
+  await field.fill(DRAFT);
+  await expect(page.getByTestId("clinic-save-state")).toContainText("Чернетку збережено на цьому пристрої");
+  const discard = page.getByRole("button", { name: "Відкинути незавершену чернетку" });
+  await discard.click();                                                                         // next to «Зберегти та вийти»: a mis-tap only asks
+  const ask = page.getByTestId("discard-confirm");
+  await expect(ask).toContainText("Відкинути чернетку? Твої відповіді в ній зникнуть з цього пристрою.");
+  await expect(ask.locator("p")).toBeFocused();
+  await expect(field).toHaveValue(DRAFT);
+  expect(await serious(page)).toEqual([]);
+  await ask.getByRole("button", { name: "Залишити" }).click();
+  await expect(ask).toHaveCount(0);
+  await expect(discard).toBeFocused();
+  await page.reload();
+  await page.getByTestId("nav-writing").click();                                                 // the unfinished workshop reopens by itself
+  await expect(field).toHaveValue(DRAFT);                                                        // kept on the device
+  await discard.click();
+  await page.getByRole("button", { name: "Так, відкинути" }).click();
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  await expect(field).toHaveValue("");
+  await page.reload();
+  await page.getByTestId("nav-writing").click();
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  await expect(field).toHaveValue("");                                                           // gone from the device
+});
+
 test("peer-writing-with-prompts: once the own text is frozen, the learner may send it with the partner's questions themselves — task, own text, questions, never the model; the partner's answer sits beside the rewrite for the session only", async ({ page }) => {
   await page.addInitScript(() => {                           // the OS share sheet and clipboard, observed instead of used
     const w = window as unknown as { __sent: string[] };

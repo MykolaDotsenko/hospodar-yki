@@ -14,6 +14,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk } from "../ui/formatUk.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
@@ -379,7 +380,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           }</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && v.discardable && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
+            {status !== "idle" && v.discardable && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
           </div>
           {!v.discardable && <p className="muted" data-testid="no-discard">Ключі вже показано, тому перші відповіді лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>}
         </>

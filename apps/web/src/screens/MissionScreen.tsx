@@ -16,6 +16,7 @@ import { LocationScheme } from "../ui/LocationScheme.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 
 const STEPS: Array<{ phase: MissionPhase; label: string }> = [
   { phase: "answer", label: "Спроба" },
@@ -371,9 +372,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
           answer a restart of the same task would let a retry — even one after the key — stand as the first attempt. */}
       {view.discardable && (draftRevision.current > 0 || input.trim() !== "") && (
         <div className="actions">
-          <button className="btn secondary" type="button" disabled={working} onClick={() => void discard()}>
-            Відкинути чернетку та почати заново
-          </button>
+          <DiscardDraft label="Відкинути чернетку та почати заново" className="btn secondary" disabled={working} onConfirm={() => void discard()} />
         </div>
       )}
       {!view.discardable && mission.phase !== "done" && (

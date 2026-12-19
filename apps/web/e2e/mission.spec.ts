@@ -211,6 +211,8 @@ test("LEARN-07: autonomous answer field autosaves after a pause; discard is deli
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("kirjast");
   await expect(page.getByText(/Продовжуємо незавершену місію/)).toBeVisible();
   await page.getByRole("button", { name: "Відкинути чернетку та почати заново" }).click();
+  await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("kirjast");     // asked first, nothing gone yet
+  await page.getByRole("button", { name: "Так, відкинути" }).click();
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("");
   await page.reload();
   await openLearn(page);
@@ -279,6 +281,7 @@ test("a fresh mission on a phone: the Finnish task comes before the save notice;
   await expect(discard).toBeVisible();
   await expect(page.getByTestId("mission-save-state")).toContainText("Чернетку збережено на цьому пристрої");
   await discard.click();
+  await page.getByRole("button", { name: "Так, відкинути" }).click();
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("");
   await expect(discard).toHaveCount(0);
 });

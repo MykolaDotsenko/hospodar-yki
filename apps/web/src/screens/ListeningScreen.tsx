@@ -19,6 +19,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { wordCards } from "../content/words.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
 /** The transcript words a review may mark for later: the lesson's glossed words in this build. */
@@ -448,7 +449,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
           }</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && v.discardable && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
+            {status !== "idle" && v.discardable && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
           </div>
           {!v.discardable && <p className="muted" data-testid="no-discard">Ключі вже показано, тому перші відповіді лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>}
         </>

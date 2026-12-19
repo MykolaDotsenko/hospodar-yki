@@ -11,6 +11,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const NEXT_UK = {
@@ -312,7 +313,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           {/* Nothing typed, picked or saved yet → nothing to discard. With the reading keys on screen a restart would let the
               same questions be first-answered with the keys known (MOT-07, as in reading and listening): no discard there. */}
           {(saveStatus !== "idle" || revision.current > 0) && s.step !== "reading_feedback" &&
-            <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
+            <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
         </div>
         {s.step === "reading_feedback"
           ? <p className="muted" data-testid="no-discard">Ключі вже показано, тому відповіді з читання лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>

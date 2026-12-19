@@ -4840,9 +4840,13 @@
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "atomically commits the finished mission and removes its draft; rejects replay"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "discarding a draft asks first (WCAG 3.3.4): «Залишити» keeps the text and gives focus back to the button; «Так, відкинути» removes it from the device, also after a reload"
         }
       ],
-      "gap": "Screen reader (TalkBack/VoiceOver) and real devices not tested."
+      "gap": "Deleting the learner's own words is confirmed: every LEARN «Відкинути чернетку» (next to «Зберегти та вийти») only asks first, and the exam's «Нова репетиція» asks when the finished rehearsal holds own texts or voice (WCAG 3.3.4), so a mis-tap no longer loses them. Screen reader (TalkBack/VoiceOver) and real devices not tested."
     },
     {
       "id": "QL-09",

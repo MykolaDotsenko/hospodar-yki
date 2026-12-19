@@ -17,6 +17,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { LaterRecallRun } from "../ui/LaterRecallRun.tsx";
 import { pictureRecallTexts, readPictureRecallDraft } from "../storage/practiceDrafts.ts";
 import { dateUk, whenUk } from "../ui/formatUk.ts";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Mission = (typeof pictureMissions)[number];
@@ -361,7 +362,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
             "Збереження почнеться після першої відповіді."}</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
+            {status !== "idle" && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
           </div>
         </>
       )}

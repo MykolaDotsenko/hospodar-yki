@@ -237,6 +237,9 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .why summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 24px; }
 .why ul { margin: var(--space-sm) 0; padding-left: 1.2em; }
 /* EXAM results: the learner's own open answer, read again after the finish; line breaks kept, ~70 characters a line */
+.discard-confirm { flex-basis: 100%; }                 /* inside an .actions row: the question takes its own line */
+.discard-confirm p { margin: 0; }
+.discard-confirm .actions { margin-top: var(--space-sm); }
 .exam-new-confirm { margin-top: var(--space-base); padding-top: var(--space-sm); border-top: 2px solid var(--ink); }
 .why.own-answer { margin: var(--space-sm) 0 0; padding: var(--space-sm) var(--space-md); }
 .own-answer-text { margin: var(--space-sm) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 34em; }

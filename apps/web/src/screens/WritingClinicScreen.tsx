@@ -12,6 +12,7 @@ import { PeerFeedback, PeerShare } from "./PeerReview.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -396,7 +397,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
             {/* Only when there is something to discard: a kept draft, typed text, or a workshop past its first step. */}
             {(draftRevision.current > 0 || text.trim() !== "" || s.phase !== "write") &&
-              <button type="button" className="btn secondary" disabled={working} onClick={() => void discard()}>Відкинути незавершену чернетку</button>}
+              <DiscardDraft label="Відкинути незавершену чернетку" className="btn secondary" disabled={working} onConfirm={() => void discard()} />}
           </div>
         </>
       )}
