@@ -30,7 +30,7 @@ async function wrongMission(page: Page) {
 test("UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.getByText("Ще не тренувалося в цій версії.").first()).toBeVisible();
+  await expect(page.getByText("Ще не тренувалося в навчанні.").first()).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
   await wrongMission(page);
   await page.getByRole("button", { name: "Мій прогрес" }).click();

@@ -4,7 +4,7 @@ import { HomeScreen } from "./screens/HomeScreen.tsx";
 import type { ActiveSession } from "./screens/SessionPlanPanel.tsx";
 import { onGoalsChanged, readGoals } from "./storage/goals.ts";
 import type { LearnerRepository } from "./storage/learnerRepository.ts";
-import type { ExamRepository } from "./storage/examRepository.ts";
+import type { ExamHistoryRecord, ExamRepository } from "./storage/examRepository.ts";
 import type { VoiceStore } from "./storage/voiceStore.ts";
 import { MissionScreen } from "./screens/MissionScreen.tsx";
 import { learnerR08Tasks } from "./content/r08.ts";
@@ -44,6 +44,7 @@ import type { StudyArea } from "@hospodar/domain";
 import { useStudyMeter } from "./ui/useStudyMeter.ts";
 import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
 import { flushOnLeave } from "./ui/leaveFlush.ts";
+import { watchSteps } from "./ui/stepStart.ts";
 import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readFont, readGuide, readLetters, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
 
 type View = "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
@@ -145,16 +146,22 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   // on <body>. The heading also takes the focus (screen readers announce the new screen) unless the screen already put
   // it somewhere inside <main> itself (its own heading or field). Not on the first render: a reload keeps its place.
   const shownScreen = useRef<string | null>(null);
+  // A screen that first loads its content has no heading yet when this looks for it: the step watcher gives it the focus
+  // when it arrives. The watcher also keeps the focus with what an action brought, on every screen (ui/stepStart.ts).
+  const awaitingHeading = useRef(false);
+  useEffect(() => { const main = document.getElementById("main"); return main ? watchSteps(main, awaitingHeading) : undefined; }, []);
   useLayoutEffect(() => {
     const key = `${view}|${place ?? ""}|${startId ?? ""}`;
     if (shownScreen.current === null || shownScreen.current === key) { shownScreen.current = key; return; }
     shownScreen.current = key;
     window.scrollTo(0, appHistory.startY(screenKey(nav)));                // after Back/Forward: where the learner left it
+    awaitingHeading.current = true;
     const frame = requestAnimationFrame(() => {
       const main = document.getElementById("main"), active = document.activeElement;
-      if (!main || (active && active !== document.body && active !== main && main.contains(active))) return;
-      const heading = main.querySelector<HTMLElement>("h1");
-      if (!heading) return;
+      const heading = main?.querySelector<HTMLElement>("h1");
+      if (!main || !heading) return;                                      // not there yet: the watcher waits for it
+      awaitingHeading.current = false;
+      if (active && active !== document.body && active !== main && main.contains(active)) return;
       if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
       heading.focus({ preventScroll: true });
     });
@@ -186,6 +193,20 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   useEffect(() => {
     repository.read().then(setSnapshot, e => setLoadError(String(e?.code ?? e)));
   }, [repository]);
+  // Home, «02 · Симуляція YKI» (TZ-EXAM-19): the rehearsal history and an open rehearsal, read from the exam's own store
+  // (never LEARN storage) each time Home opens. The first Home waits for it briefly so the entry does not grow under the
+  // learner's finger; a store that does not answer in time leaves the entry without the line (undefined → null).
+  const [examCycle, setExamCycle] = useState<{ history: ExamHistoryRecord[]; unfinished: boolean } | null | undefined>(undefined);
+  useEffect(() => {
+    if (view !== "home") return;
+    let live = true, late = false;
+    const timer = setTimeout(() => { late = true; setExamCycle(c => c === undefined ? null : c); }, 800);
+    Promise.all([examRepository.history(), examRepository.read()]).then(
+      ([history, current]) => { if (live && !late) setExamCycle({ history, unfinished: !!current && !current.session.finishedAt }); },
+      () => { if (live && !late) setExamCycle(c => c ?? null); },
+    ).finally(() => clearTimeout(timer));
+    return () => { live = false; clearTimeout(timer); };
+  }, [view, examRepository]);
 
   return (
     <>
@@ -228,10 +249,10 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         )}
         {/* Home appears whole once the progress is read: drawn before, its tiles slid down under the learner's finger as the
             plan, the guide and the goal arrived above them (a tap meant for one tile hit another, or nothing). */}
-        {view === "home" && (snapshot || loadError ? <HomeScreen state={snapshot?.state ?? null} guide={showGuide} go={v => goTo(v)} openPlace={id => { setPlace(id); goTo("place"); }}
-          session={session} onSession={setSession} start={(v, id) => goTo(v, id)} goals={goals} onGoals={setGoals} /> : loadingScreen)}
+        {view === "home" && ((snapshot || loadError) && examCycle !== undefined ? <HomeScreen state={snapshot?.state ?? null} guide={showGuide} go={v => goTo(v)} openPlace={id => { setPlace(id); goTo("place"); }}
+          session={session} onSession={setSession} start={(v, id) => goTo(v, id)} goals={goals} onGoals={setGoals} examCycle={examCycle} /> : loadingScreen)}
         {view === "place" && place && snapshot && <PlaceScreen id={place} state={snapshot.state} guide={showGuide} onHome={() => goTo("home")}
-          open={(v, id, note) => goTo(v === "dialogue" ? "dialogue" : v === "writing" ? "writing" : v === "practice" ? "practice" : v === "listening" ? "listening" : v === "external" ? "external" : "reading", id, false,
+          open={(v, id, note) => goTo(v === "dialogue" ? "dialogue" : v === "writing" ? "writing" : v === "practice" ? "practice" : v === "listening" ? "listening" : v === "external" ? "external" : v === "pictures" ? "pictures" : "reading", id, false,
             note ? { place: places.find(p => p.id === place)?.title_uk ?? "", text: note } : null)} />}
         {view === "offline" && <OfflineScreen onHome={() => goTo("home")} />}
         {view === "data" && snapshot && <DataScreen repository={repository} examRepository={examRepository} voiceStore={voiceStore} snapshot={snapshot} onErased={s => { setSnapshot(s); setSession(null); setGoals(readGoals()); }} onHome={() => goTo("home")} />}
@@ -241,16 +262,16 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         {view === "practice" && !EMPTY_IN_RELEASE.practice && snapshot && <PracticeScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialCardId={startId} />}
         {view === "masterclass" && !EMPTY_IN_RELEASE.masterclass && snapshot && <MasterclassScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onListening={id => goTo("listening", id)} />}
         {view === "external" && !EMPTY_IN_RELEASE.external && snapshot && <ExternalMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
-        {view === "pictures" && !EMPTY_IN_RELEASE.pictures && snapshot && <PictureMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} />}
+        {view === "pictures" && !EMPTY_IN_RELEASE.pictures && snapshot && <PictureMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
         {view === "media" && snapshot && <Suspense fallback={loadingScreen}><MediaScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")}
           focus={startId === "echo" ? "echo" : null}
           back={startId === "echo" ? { label: EMPTY_IN_RELEASE.dialogue ? "Назад до говоріння" : "Назад до діалогів", go: () => goTo("dialogue") } : undefined} /></Suspense>}
         {view === "dialogue" && !EMPTY_IN_RELEASE.dialogue && snapshot && <DialogueScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} onEcho={() => goTo("media", "echo")} />}
         {view === "writing" && !EMPTY_IN_RELEASE.writing && snapshot && <WritingClinicScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} />}
-        {view === "diagnostic" && !EMPTY_IN_RELEASE.diagnostic && snapshot && <DiagnosticScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onListening={() => goTo("listening")} />}
+        {view === "diagnostic" && !EMPTY_IN_RELEASE.diagnostic && snapshot && <DiagnosticScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onOpen={to => goTo(to)} />}
         {view === "listening" && !EMPTY_IN_RELEASE.listening && snapshot && <ListeningScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} />}
         {view === "retention" && snapshot && <RetentionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} />}
-        {view === "progress" && snapshot && <ProgressScreen state={snapshot.state} examRepository={examRepository} onHome={() => goTo("home")} onLearn={() => goTo("mission")} onPractice={() => goTo("practice")} onRetention={() => goTo("retention")} onExternal={() => goTo("external")} onPlace={id => { setPlace(id); goTo("place"); }} />}
+        {view === "progress" && snapshot && <ProgressScreen state={snapshot.state} examRepository={examRepository} onHome={() => goTo("home")} onLearn={() => goTo("mission")} onPractice={() => goTo("practice")} onRetention={() => goTo("retention")} onExternal={() => goTo("external")} onPictures={() => goTo("pictures")} onExam={() => goTo("exam")} onPlace={id => { setPlace(id); goTo("place"); }} />}
         {view === "import" && snapshot && <ImportScreen repository={repository} current={snapshot} onImported={s => { setSnapshot(s); setSession(null); }} onHome={() => goTo("home")} />}
         {view === "review" && !IN_RELEASE && <Suspense fallback={loadingScreen}><ReviewerScreen onHome={() => { leaveReview(); goTo("home"); }} /></Suspense>}
         {view === "workshop" && !EMPTY_IN_RELEASE.workshop && snapshot && <WorkshopScreen state={snapshot.state} guide={showGuide} onHome={() => goTo("home")} open={id => goTo("mission", id, true)} />}

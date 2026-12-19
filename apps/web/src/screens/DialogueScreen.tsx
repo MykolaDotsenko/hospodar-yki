@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, dialogueEvidence, dialogueReducer, dialogueView, startDialogue, DialogueError, DIALOGUE_MAX_CHARS, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS,
-  type DialogueEvent, type DialogueItem, type DialogueSession, type LearnerState, type SelfJudgement } from "@hospodar/domain";
+  type DialogueEvent, type DialogueItem, type DialogueSession, type LearnerState, type SelfJudgement, knownTaskIds } from "@hospodar/domain";
 import { dialogues } from "../content/dialogues.ts";
 import { dialoguePayload, validDialogueDraft } from "../storage/dialogueDraft.ts";
 import type { LearnerRepository, DialogueDraftRow } from "../storage/learnerRepository.ts";
@@ -16,6 +16,8 @@ import { countUk } from "../ui/formatUk.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
@@ -34,6 +36,9 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
+  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  const shownId = dialogues.find(d => d.id === openDraft?.session.itemId)?.id ?? selected?.id;
+  useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked" : shownId ? `dialogue:${shownId}` : "list");   // the list returns to the row of the dialogue just left
   useEffect(() => {
     let alive = true;
     void repository.readDialogueDraft().then(row => {
@@ -81,7 +86,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Dialogue key={item.id} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
-  const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
+  const done = knownTaskIds(snapshot.state);
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="dl-title">
       <Eyebrow accent="speaking">Навчання · розмова</Eyebrow>
@@ -90,7 +95,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
       <TrustNote many>Лише текст, запису ще немає. Без автоматичної оцінки.</TrustNote>
       <ul className="choices" aria-label="Діалоги">
         {dialogues.map(d => (
-          <li key={d.id}><button type="button" className="choice" onClick={() => setSelected(d)}>
+          <li key={d.id}><button type="button" className="choice" data-opens={`dialogue:${d.id}`} onClick={() => setSelected(d)}>
             <span lang="fi">{d.title_fi}</span><small>{done.has(`${d.id}-roleplay`) ? "уже пройдено" : `${countUk(d.turns.length, ["репліка", "репліки", "реплік"])} · ${countUk(d.questions.length, ["питання", "питання", "питань"])}`}</small>
           </button></li>
         ))}
@@ -132,6 +137,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   // Optional own plan before the first own production (pre-task-planning): session only, hidden while replying, back after.
   const production = item.negotiation ? "roleplay" : "transfer";
   const [planStep, setPlanStep] = useState<"none" | "editing" | "done">("none");
+  const planIntro = useRef<HTMLParagraphElement>(null), taskRef = useRef<HTMLDivElement>(null);
   const [voiceConsent, setVoiceConsent] = useState(false);              // own voice (LEARN-10): only after the own tick, only in this tab
   const [roleplayTake, setRoleplayTake] = useTakeUrl();
   const [transferTake, setTransferTake] = useTakeUrl();
@@ -140,7 +146,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   const planForm = (
     <form className="plan-step" onSubmit={e => { e.preventDefault(); setPlanStep("done"); }} noValidate>
       <div className="prompt" lang="fi">{v.transfer_fi}</div>
-      <p>Короткий план перед розмовою. Без таймера й без оцінки. Коли почнеш відповідати, план сховається: говори з пам'яті. Він не зберігається — лише на цей раз.</p>
+      <p ref={planIntro} tabIndex={-1}>Короткий план перед розмовою. Без таймера й без оцінки. Коли почнеш відповідати, план сховається: говори з пам'яті. Він не зберігається — лише на цей раз.</p>
       <ol className="plan-frame">{DIALOGUE_PLAN_FRAME_UK.map(q => <li key={q}>{q}</li>)}</ol>
       <label className="field" htmlFor="dlg-plan">Твій план — ключові слова будь-якою мовою</label>
       <textarea id="dlg-plan" className="plan-notes" rows={3} maxLength={DIALOGUE_PLAN_MAX_CHARS} value={plan} onChange={e => setPlan(e.target.value)} />
@@ -155,14 +161,24 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   );
   const planHiddenNote = s.phase === production && ownPlan && <p className="muted" data-testid="dialogue-plan-hidden">Твій план сховано, поки відповідаєш. Він повернеться після твоєї відповіді.</p>;
   const planBack = ownPlan && <p className="plan-back" data-testid="dialogue-plan"><strong>Твій план:</strong> {ownPlan}<br /><span className="muted">Порівняй: що з плану ти сказав(ла), а що можна додати?</span></p>;
-  // A new phase starts at its heading; inside the conversation the newest line takes the focus, so on a phone the learner
-  // stays next to the reply field instead of jumping above the growing list of lines at every turn.
+  // A new phase starts at its heading. Inside a phase the focus follows what the last action brought, where it is: the
+  // newest line of the conversation (also right after the own reply, when the reply field is gone), the comparison after
+  // an own answer, then the next question. So on a phone the learner is not thrown back above the whole conversation
+  // between two questions, and a keyboard or screen-reader user never lands on <body> (R10-02).
+  const questionRef = useRef<HTMLSpanElement>(null);
+  const compareRef = useRef<HTMLDivElement>(null);
   const lastPhase = useRef<string | null>(null);
+  const said = Object.keys(s.replies).length, answered = Object.keys(s.answers).length;
   useEffect(() => {
     const samePhase = lastPhase.current === s.phase; lastPhase.current = s.phase;
-    const newest = samePhase && s.phase === "turns" ? document.querySelector<HTMLElement>(".dialogue .line:last-child") : null;
-    if (newest) { newest.tabIndex = -1; newest.focus(); } else heading.current?.focus();
-  }, [s.phase, s.turn, s.qIndex, s.repair, s.repairJudged]);
+    const target = !samePhase ? null
+      : s.phase === "turns" ? document.querySelector<HTMLElement>(".dialogue .line:last-child")
+      : s.phase === "questions" ? compareRef.current ?? questionRef.current : null;
+    if (target) { target.tabIndex = -1; target.focus(); } else heading.current?.focus();
+  }, [s.phase, s.turn, s.qIndex, s.repair, s.repairJudged, said, answered]);
+  // The optional plan opens and closes inside one phase: its instruction takes the focus when it opens, the task when it
+  // closes — the button the learner pressed is gone in both cases.
+  useEffect(() => { (planStep === "editing" ? planIntro : planStep === "done" ? taskRef : null)?.current?.focus(); }, [planStep]);
 
   function checkpoint(state: DialogueSession, input: string) {
     const payload = dialoguePayload(state, input, item);
@@ -257,9 +273,10 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
     finally { busy.current = false; setWorking(false); }
   }
   const title = { turns: "Розмова", questions: "Що ти зрозумів(ла)?", roleplay: "Твоя ситуація", transfer: item.negotiation ? "Умова змінилася" : "Твоя ситуація", done: "Готово" }[s.phase];
+  const split = s.phase === "questions";                 // the conversation and a question about it: side by side on a wide screen
 
   return (
-    <section className="panel" data-accent="speaking" aria-labelledby="dlg-title">
+    <section className="panel" data-accent="speaking" aria-labelledby="dlg-title" data-layout={split ? "split" : undefined}>
       <Eyebrow accent="speaking">Навчання · розмова · <span lang="fi">{item.title_fi}</span></Eyebrow>
       <h1 id="dlg-title" ref={heading} tabIndex={-1}>{title}</h1>
       <ThresholdRoute steps={item.negotiation ? ["Розмова", "Що ти зрозумів(ла)", "Твоя ситуація", "Зміна умови"] : ["Розмова", "Що ти зрозумів(ла)", "Твоя ситуація"]}
@@ -267,66 +284,97 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
       {!isPublishedItem(item) && <TrustNote />}
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершений діалог відновлено з цього пристрою.</p>}
 
-      {v.situation_uk && (                                             // task-based: role and goal before the first own word
-        <div className="situation" data-testid="dialogue-situation"><p><strong>Ситуація.</strong> {v.situation_uk}</p></div>
-      )}
-      {s.phase !== "roleplay" && s.phase !== "transfer" && s.phase !== "done" && (
-        <ol className="dialogue" aria-label="Репліки">
-          {v.lines.map(l => (
-            <li key={l.index} className={`line ${l.mine ? "mine" : "npc"}${l.evidence ? " evidence" : ""}`}>
-              <span className="who">{l.mine ? "Ти" : "Співрозмовник"}</span>
-              {l.mine && l.reply !== null && (l.reply ? <p lang="fi">{l.reply}</p> : <p className="muted">(пропущено)</p>)}
-              {l.mine && l.reply === null && l.text_fi === null && <p className="muted">твоя черга — нижче</p>}
-              {l.clarification_fi && <p className="npc-aside"><span className="who">Співрозмовник не зрозумів: </span><span lang="fi">{l.clarification_fi}</span></p>}
-              {l.repair && <p><span className="muted">Ти іншими словами: </span><span lang="fi">{l.repair}</span></p>}
-              {l.text_fi !== null && (
-                <p className={l.mine ? "script" : undefined}>
-                  {l.mine && <span className="muted">У сценарії: </span>}
-                  <span lang="fi">{l.evidence ? <span className="learning-cue">{l.text_fi}</span> : l.text_fi}</span>
-                  {l.evidence && <span className="cue-label"> ← тут це сказано</span>}
-                </p>
-              )}
-            </li>
+      {/* Wide screens, with the questions (IV2-10): the conversation on the left, the question beside it and following it
+          down the page — the line where it is said and the comparison are in view together. One column on a phone. */}
+      <div className={split ? "split task-follows" : undefined} data-testid="dialogue-layout">
+        <div className={split ? "split-source" : undefined}>
+          {v.situation_uk && (                                             // task-based: role and goal before the first own word
+            <div className="situation" data-testid="dialogue-situation"><p><strong>Ситуація.</strong> {v.situation_uk}</p></div>
+          )}
+          {s.phase !== "roleplay" && s.phase !== "transfer" && s.phase !== "done" && (
+            <ol className="dialogue" aria-label="Репліки">
+              {v.lines.map(l => (
+                <li key={l.index} className={`line ${l.mine ? "mine" : "npc"}${l.evidence ? " evidence" : ""}`}>
+                  <span className="who">{l.mine ? "Ти" : "Співрозмовник"}</span>
+                  {l.mine && l.reply !== null && (l.reply ? <p lang="fi">{l.reply}</p> : <p className="muted">(пропущено)</p>)}
+                  {l.mine && l.reply === null && l.text_fi === null && <p className="muted">твоя черга — нижче</p>}
+                  {l.clarification_fi && <p className="npc-aside"><span className="who">Співрозмовник не зрозумів: </span><span lang="fi">{l.clarification_fi}</span></p>}
+                  {l.repair && <p><span className="muted">Ти іншими словами: </span><span lang="fi">{l.repair}</span></p>}
+                  {l.text_fi !== null && (
+                    <p className={l.mine ? "script" : undefined}>
+                      {l.mine && <span className="muted">У сценарії: </span>}
+                      <span lang="fi">{l.evidence ? <span className="learning-cue">{l.text_fi}</span> : l.text_fi}</span>
+                      {l.evidence && <span className="cue-label"> ← тут це сказано</span>}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+        <div className={split ? "split-task" : undefined}>
+          {s.phase === "turns" && (v.awaitingReply ? (
+            <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "REPLY", text: inputRef.current }); }} noValidate>
+              <label className="field" htmlFor="dlg-reply">Твоя репліка фінською — що ти скажеш?</label>
+              {v.intent_uk && <p className="turn-goal" id="dlg-goal" data-testid="dialogue-goal"><span className="muted">Твоє завдання в цій репліці:</span> {v.intent_uk}</p>}
+              <input id="dlg-reply" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)}
+                {...(v.intent_uk ? { "aria-describedby": "dlg-goal" } : {})} />
+              <FinnishLetters target="dlg-reply" disabled={working} />
+              <div className="actions">
+                <button type="submit" className="btn" disabled={working}>Сказати</button>
+                <button type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "SKIP_REPLY" })}>Пропустити й подивитися сценарій</button>
+              </div>
+            </form>
+          ) : v.awaitingRephrase ? (
+            <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "REPHRASE", text: inputRef.current }); }} noValidate>
+              <label className="field" htmlFor="dlg-rephrase">Скажи те саме фінською іншими словами або простіше (зразок побачиш після цього)</label>
+              <input id="dlg-rephrase" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+              <FinnishLetters target="dlg-rephrase" disabled={working} />
+              <div className="actions"><button type="submit" className="btn" disabled={working}>Сказати інакше</button></div>
+            </form>
+          ) : v.awaitingRepairConfirm ? (
+            <fieldset className="choices-set">
+              <legend>Твій другий варіант передає той самий зміст, що й репліка у сценарії? <span className="muted">(оцінюєш ти — це не бал)</span></legend>
+              <div className="actions">
+                {(Object.keys(JUDGE_UK) as SelfJudgement[]).map(j => (
+                  <button key={j} type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "JUDGE_REPAIR", judgement: j })}>{JUDGE_UK[j]}</button>
+                ))}
+              </div>
+            </fieldset>
+          ) : (
+            <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void transition({ type: "NEXT_TURN" })}>Далі</button></div>
           ))}
-        </ol>
-      )}
 
-      {s.phase === "turns" && (v.awaitingReply ? (
-        <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "REPLY", text: inputRef.current }); }} noValidate>
-          <label className="field" htmlFor="dlg-reply">Твоя репліка фінською — що ти скажеш?</label>
-          {v.intent_uk && <p className="turn-goal" id="dlg-goal" data-testid="dialogue-goal"><span className="muted">Твоє завдання в цій репліці:</span> {v.intent_uk}</p>}
-          <input id="dlg-reply" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)}
-            {...(v.intent_uk ? { "aria-describedby": "dlg-goal" } : {})} />
-          <FinnishLetters target="dlg-reply" disabled={working} />
-          <div className="actions">
-            <button type="submit" className="btn" disabled={working}>Сказати</button>
-            <button type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "SKIP_REPLY" })}>Пропустити й подивитися сценарій</button>
-          </div>
-        </form>
-      ) : v.awaitingRephrase ? (
-        <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "REPHRASE", text: inputRef.current }); }} noValidate>
-          <label className="field" htmlFor="dlg-rephrase">Скажи те саме фінською іншими словами або простіше (зразок побачиш після цього)</label>
-          <input id="dlg-rephrase" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
-          <FinnishLetters target="dlg-rephrase" disabled={working} />
-          <div className="actions"><button type="submit" className="btn" disabled={working}>Сказати інакше</button></div>
-        </form>
-      ) : v.awaitingRepairConfirm ? (
-        <fieldset className="choices-set">
-          <legend>Твій другий варіант передає той самий зміст, що й репліка у сценарії? <span className="muted">(оцінюєш ти — це не бал)</span></legend>
-          <div className="actions">
-            {(Object.keys(JUDGE_UK) as SelfJudgement[]).map(j => (
-              <button key={j} type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "JUDGE_REPAIR", judgement: j })}>{JUDGE_UK[j]}</button>
-            ))}
-          </div>
-        </fieldset>
-      ) : (
-        <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void transition({ type: "NEXT_TURN" })}>Далі</button></div>
-      ))}
+          {s.phase === "questions" && v.question && (v.question.model_fi === null ? (
+            <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, text: inputRef.current }); }} noValidate>
+              <label className="field" htmlFor="dlg-q"><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></label>
+              <input id="dlg-q" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+              <FinnishLetters target="dlg-q" disabled={working} />
+              <div className="actions"><button type="submit" className="btn" disabled={working}>Відповісти</button></div>
+            </form>
+          ) : (
+            <div className="feedback" role="status" data-testid="dlg-q-compare" ref={compareRef} tabIndex={-1}>
+              {/* the question stays: «means the same?» is judged against what was asked, not only against the model */}
+              <p><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></p>
+              <p><strong>Твоя відповідь:</strong> <span lang="fi">{v.question.answer}</span></p>
+              <p><strong>Приклад відповіді:</strong> <span lang="fi">{v.question.model_fi}</span></p>
+              <fieldset className="choices-set">
+                <legend>Твоя відповідь означає те саме? <span className="muted">(оцінюєш ти — це не бал)</span></legend>
+                <div className="actions">
+                  {(Object.keys(JUDGE_UK) as SelfJudgement[]).map(j => (
+                    <button key={j} type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "JUDGE", questionId: v.question!.id, judgement: j })}>{JUDGE_UK[j]}</button>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {s.phase === production && planStep === "editing" && planForm}
       {s.phase === "roleplay" && planStep !== "editing" && (
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "SUBMIT_ROLEPLAY", text: inputRef.current }); }} noValidate>
-          <div className="prompt" lang="fi">{v.transfer_fi}</div>
+          <div className="prompt" lang="fi" ref={taskRef} tabIndex={-1}>{v.transfer_fi}</div>
           {planOffer}{planHiddenNote}
           <label className="field" htmlFor="dlg-roleplay">Твої репліки фінською (без оцінки). Після цього умова зміниться.</label>
           <textarea id="dlg-roleplay" className="answer" lang="fi" rows={4} disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
@@ -337,30 +385,6 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           <div className="actions"><button type="submit" className="btn" disabled={working}>Далі</button></div>
         </form>
       )}
-
-      {s.phase === "questions" && v.question && (v.question.model_fi === null ? (
-        <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, text: inputRef.current }); }} noValidate>
-          <label className="field" htmlFor="dlg-q"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></label>
-          <input id="dlg-q" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
-          <FinnishLetters target="dlg-q" disabled={working} />
-          <div className="actions"><button type="submit" className="btn" disabled={working}>Відповісти</button></div>
-        </form>
-      ) : (
-        <div className="feedback" role="status" data-testid="dlg-q-compare">
-          {/* the question stays: «means the same?» is judged against what was asked, not only against the model */}
-          <p><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></p>
-          <p><strong>Твоя відповідь:</strong> <span lang="fi">{v.question.answer}</span></p>
-          <p><strong>Приклад відповіді:</strong> <span lang="fi">{v.question.model_fi}</span></p>
-          <fieldset className="choices-set">
-            <legend>Твоя відповідь означає те саме? <span className="muted">(оцінюєш ти — це не бал)</span></legend>
-            <div className="actions">
-              {(Object.keys(JUDGE_UK) as SelfJudgement[]).map(j => (
-                <button key={j} type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "JUDGE", questionId: v.question!.id, judgement: j })}>{JUDGE_UK[j]}</button>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-      ))}
 
       {s.phase === "transfer" && !(production === "transfer" && planStep === "editing") && (
         <form onSubmit={e => void finish(e)} noValidate>
@@ -377,7 +401,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
               {planBack}
               <div className="prompt" lang="fi">{v.change_fi}</div>
             </>
-          ) : <><div className="prompt" lang="fi">{v.transfer_fi}</div>{planOffer}{planHiddenNote}</>}
+          ) : <><div className="prompt" lang="fi" ref={taskRef} tabIndex={-1}>{v.transfer_fi}</div>{planOffer}{planHiddenNote}</>}
           <label className="field" htmlFor="dlg-transfer">{v.change_fi ? "Що ти скажеш тепер? Фінською, без оцінки" : "Твої репліки фінською (можна потім сказати вголос; без оцінки)"}</label>
           <textarea id="dlg-transfer" className="answer" lang="fi" rows={4} disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
           <FinnishLetters target="dlg-transfer" disabled={working} />
@@ -395,13 +419,13 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
             status === "saved" ? "Чернетка збережена на цьому пристрої." : status === "error" ? "Чернетку не підтверджено." : "Збереження почнеться після першої відповіді."}</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
+            {status !== "idle" && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
           </div>
         </>
       )}
       {s.phase === "done" && (
         <div className="feedback" role="status">
-          <p><Icon name="ok" /> Збережено на цьому пристрої без оцінки: відповіді на питання з твоєю самооцінкою{item.negotiation ? ", повторення іншими словами, твій план розмови і відповідь на змінену умову" : " і твій план розмови"}.</p>
+          <p><Icon name="ok" /> Збережено на цьому пристрої без оцінки: відповіді на питання з твоєю самооцінкою{item.negotiation ? ", повторення іншими словами, твої репліки у своїй ситуації і відповідь на змінену умову" : " і твої репліки у своїй ситуації"}.</p>
           {!item.negotiation && planBack}
           <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку діалогів"}</button></div>
         </div>

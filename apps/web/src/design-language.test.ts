@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 // @ts-expect-error vitest runs in Node; the browser tsconfig deliberately has no Node types
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 const read = (f: string): string => readFileSync(new URL(f, import.meta.url), "utf8");
 const css = read("./styles.css").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -83,5 +83,29 @@ describe("form language: a ruled ledger, not a dashboard (DESIGN-11)", () => {
     const weights = new Set([...css.matchAll(/font-weight\s*:\s*(\d+)/g)].map(m => Number(m[1])));
     for (const w of weights) expect(w >= 400 && w <= 700, String(w)).toBe(true);
     expect(css).toMatch(/font-synthesis-weight: none/);
+  });
+});
+
+describe("text fields share one look (DESIGN-11, WCAG 1.4.10)", () => {
+  it("every text input and textarea is a styled field — «answer» (Finnish) or «plan-notes» (any language) — never a browser-default box with its own fixed width", () => {
+    // A bare field kept the browser's thin border and its ~20-character width: it looked unlike every other answer field
+    // and outgrew a 320 px phone at 200 % text (the «Перед справою» warm-up, the exam keyboard check).
+    const files = (readdirSync(new URL("./", import.meta.url), { recursive: true }) as string[]).filter(f => f.endsWith(".tsx"));
+    const bare: string[] = [];
+    let fields = 0;
+    for (const f of files) {
+      for (const m of read(`./${f}`).matchAll(/<(textarea|input)\b((?:=>|[^>])*)>/g)) {   // «=>» inside onChange is not the tag's end
+        const type = /type="([^"]+)"/.exec(m[2]!)?.[1] ?? "text";
+        if (["checkbox", "radio", "file", "hidden"].includes(type)) continue;
+        fields++;
+        if (!/className=(?:"[^"]*\b(answer|plan-notes)\b[^"]*"|\{[^}]*"(answer|plan-notes)"[^}]*\})/.test(m[2]!)) bare.push(`${f}: <${m[1]}${m[2]!.slice(0, 60)}`);
+      }
+    }
+    expect(fields).toBeGreaterThan(40);                                 // the scan really sees the app's fields
+    expect(bare).toEqual([]);
+    expect(css).toMatch(/textarea\.answer, input\.answer \{ width: 100%;/);
+    expect(css).toMatch(/textarea\.plan-notes \{ width: 100%;/);
+    expect(css).toMatch(/input\.plan-notes \{ width: 100%;/);
+    expect(css).toMatch(/progress \{ max-width: 100%; \}/);             // the offline download bar, same reason
   });
 });

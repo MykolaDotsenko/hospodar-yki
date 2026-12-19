@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { addDiagnostic, diagnosticEvidence, diagnosticReadingRepeat, diagnosticReducer, diagnosticSummary, diagnosticView, keepFirstAttempts, startDiagnostic,
-  DiagnosticError, PRODUCTION_MAX_CHARS, type DiagnosticEvent, type DiagnosticSession, type LearnerState } from "@hospodar/domain";
-import { baseline as B } from "../content/diagnostic.ts";
+import { addDiagnostic, diagnosticEvidence, diagnosticListeningRepeat, diagnosticProbesUsed, diagnosticReadingRepeat, diagnosticReducer, diagnosticSummary, diagnosticView, keepFirstAttempts,
+  listeningProbeFor, startDiagnostic, DiagnosticError, PRODUCTION_MAX_CHARS, type DiagnosticEvent, type DiagnosticSession, type LearnerState } from "@hospodar/domain";
+import { baseline as B, probeMedia } from "../content/diagnostic.ts";
 import { diagnosticPayload, validDiagnosticDraft } from "../storage/diagnosticDraft.ts";
 import type { DiagnosticDraftRow, LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -11,29 +11,39 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { TaskAudio } from "../ui/TaskAudio.tsx";
+import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
+import type { RecordingProblem } from "../ui/recording.ts";
 
 type Snap = { state: LearnerState; revision: number };
-const NEXT_UK = {
-  reading_detail: "Читання: перечитай речення з ключовими словами часу й заперечення (ei, eikä, mutta).",
-  writing_points: "Письмо: у наступному тексті признач кожному пункту завдання окреме речення.",
-  speaking_points: "Говоріння: перед відповіддю склади короткий план із пунктів завдання.",
-  listening_missions: "Аудіювання тут не перевірялося (запису ще немає) — спробуй місії «Аудіювання».",
-  grammar_in_context: "Граматика в контексті: щоденна місія «Навчання».",
-} as const;
+/** Where each next step leads: the summary's rows open the matching LEARN screen (UIO-01, actionable next step). */
+export type DiagnosticNextView = "reading" | "listening" | "writing" | "dialogue" | "mission";
+const NEXT_UK: Record<string, { to: DiagnosticNextView; title: string; advice: string }> = {
+  reading_detail: { to: "reading", title: "Читання", advice: "перечитай речення з ключовими словами часу й заперечення (ei, eikä, mutta)." },
+  writing_points: { to: "writing", title: "Письмо", advice: "у наступному тексті признач кожному пункту завдання окреме речення." },
+  speaking_points: { to: "dialogue", title: "Говоріння", advice: "перед відповіддю склади короткий план із пунктів завдання." },
+  listening_detail: { to: "listening", title: "Аудіювання", advice: "слухай спершу головне — хто, де, що змінилося, — потім деталі; текст запису відкривай лише після відповідей." },
+  listening_next: { to: "listening", title: "Аудіювання", advice: "далі — нові записи, кожен зі своїми питаннями." },
+  listening_missions: { to: "listening", title: "Аудіювання", advice: "у цьому проході не перевірялося — почни з першого запису в місіях." },
+  grammar_in_context: { to: "mission", title: "Граматика в контексті", advice: "щоденна місія: спершу власна відповідь, потім підказка." },
+};
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: DiagnosticDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const ERR_UK: Record<string, string> = {
   TOO_SHORT: "Напиши щонайменше 20 символів — хоч кілька речень.",
   EMPTY_RESPONSE: "Запиши голос або напиши свій усний план.",
   INVALID_ANSWER: "Обери відповідь.",
+  AUDIO_NOT_STARTED: "Спершу ввімкни запис — питання стануть активними.",
 };
 
 /** One short probe per skill. Writing/speaking are never scored; the voice stays in this tab only. */
-export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onListening }: {
-  repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; onListening: () => void;
+export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen }: {
+  repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; onOpen: (to: DiagnosticNextView) => void;
 }) {
 
-  const [s, setS] = useState<DiagnosticSession>(() => startDiagnostic(B));
+  // PER-01: a new run plays the first listening recording this learner has not met.
+  const [s, setS] = useState<DiagnosticSession>(() => startDiagnostic(B, listeningProbeFor(snapshot.state, B)));
   const current = useRef(s); current.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
   const [text, setText] = useState(""), textRef = useRef("");
@@ -50,6 +60,10 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
   const v = diagnosticView(s, B);
   // LE-01: «ще раз» repeats reading questions whose keys were shown before — practice, never new first answers.
   const repeat = diagnosticReadingRepeat(snapshot.state, s, B);
+  const listeningRepeat = diagnosticListeningRepeat(snapshot.state, s, B);
+  const [notes, setNotes] = useState<AudioNotesValue>(EMPTY_AUDIO_NOTES);          // own notes while listening: this tab only
+  const [recProblem, setRecProblem] = useState<RecordingProblem | null>(null);
+  const [normalTempo, setNormalTempo] = useState(false);                     // a slower speed was asked for and put back
   useEffect(() => {
     let alive = true;
     void repository.readDiagnosticDraft().then(row => {
@@ -75,9 +89,9 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
   useEffect(() => {
     if (loaded.kind !== "ready" || loaded.blocked) return;
     const sameStep = lastStep.current === s.step; lastStep.current = s.step;
-    if (sameStep && s.step === "reading" && questionRef.current) questionRef.current.focus();
+    if (sameStep && (s.step === "reading" || s.step === "listening") && questionRef.current) questionRef.current.focus();
     else heading.current?.focus();
-  }, [loaded.kind, s.step, s.readingIndex]);
+  }, [loaded.kind, s.step, s.readingIndex, s.listening?.index]);
   const setTyped = (t: string) => { textRef.current = t; setText(t); generation.current++; setMessage(null); setSaveStatus("dirty"); };
   const setChoice = (p: number) => { pickRef.current = p; setPick(p); generation.current++; setMessage(null); setSaveStatus("dirty"); };
   const failure = (e: unknown) => { setSaveStatus("error"); setMessage("Збереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e)); };
@@ -137,7 +151,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
     } catch (e) { failure(e); }
     finally { busy.current = false; setWorking(false); }
   }
-  async function saveSkill(skill: "reading" | "writing" | "speaking") {
+  async function saveSkill(skill: "reading" | "listening" | "writing" | "speaking") {
     if (busy.current || loaded.kind !== "ready" || loaded.blocked) return;
     const before = current.current;
     let after: DiagnosticSession;
@@ -148,7 +162,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
       await queue.current;
       let history = snap.current.state;
       for (const ev of keepFirstAttempts(history, diagnosticEvidence(before, B, skill))) history = addDiagnostic(history, ev);
-      if (skill === "reading" || skill === "writing") {
+      if (skill !== "speaking") {
         await checkpoint(before, "", null);
         const result = await repository.commitDiagnosticDraftStep(history,
           diagnosticPayload(after, "", null, B), skill, snap.current.revision, revision.current);
@@ -203,7 +217,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
     try {
       await repository.discardDiagnosticDraft(snap.current.revision, loaded.draft.revision);
       setLoaded({ kind: "ready", draft: null, blocked: null });
-      current.current = startDiagnostic(B); setS(current.current);
+      current.current = startDiagnostic(B, listeningProbeFor(snap.current.state, B)); setS(current.current);
       revision.current = 0; savedPayload.current = ""; textRef.current = ""; setText(""); pickRef.current = null; setPick(null);
     } catch (e) { setLoadError(code(e)); }
     finally { setDiscarding(false); }
@@ -221,15 +235,17 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
     </div>
   </section>;
   const saveError = message && <p className="feedback error" role="alert">{message}</p>;
-  const titles = { reading: "Читання", reading_feedback: "Читання: що вийшло", writing: "Письмо", writing_check: "Письмо: перевір себе",
-    speaking: "Говоріння", speaking_check: "Говоріння: перевір себе", summary: "Що далі" };
+  const titles = { reading: "Читання", reading_feedback: "Читання: що вийшло", listening: "Аудіювання", listening_feedback: "Аудіювання: що вийшло",
+    writing: "Письмо", writing_check: "Письмо: перевір себе", speaking: "Говоріння", speaking_check: "Говоріння: перевір себе", summary: "Що далі" };
+  const route = v.withListening ? ["Читання", "Аудіювання", "Письмо", "Говоріння", "Підсумок"] : ["Читання", "Письмо", "Говоріння", "Підсумок"];
+  const L = v.listening, media = L ? probeMedia(L.lessonId) : null;
 
-  const dgAccent = s.step.startsWith("reading") ? "reading" as const : s.step.startsWith("writing") ? "writing" as const : s.step.startsWith("speaking") ? "speaking" as const : "grammar" as const;
+  const dgAccent = s.step.startsWith("reading") ? "reading" as const : s.step.startsWith("listening") ? "listening" as const : s.step.startsWith("writing") ? "writing" as const : s.step.startsWith("speaking") ? "speaking" as const : "grammar" as const;
   return (
     <section className="panel" data-accent={dgAccent} aria-labelledby="dg-title">
-      <Eyebrow accent={dgAccent}>Навчання · стартова діагностика · крок {v.stepNumber} з 4</Eyebrow>
+      <Eyebrow accent={dgAccent}>Навчання · стартова діагностика · крок {v.stepNumber} з {v.stepCount}</Eyebrow>
       <h1 id="dg-title" ref={heading} tabIndex={-1}>{titles[s.step]}</h1>
-      <ThresholdRoute steps={["Читання", "Письмо", "Говоріння", "Підсумок"]} current={v.stepNumber - 1} accent={dgAccent} />
+      <ThresholdRoute steps={route} current={v.stepNumber - 1} accent={dgAccent} />
       <TrustNote>Це не рівень CEFR чи YKI.</TrustNote>
       {loaded.draft && s.step !== "summary" && <p className="feedback" role="status">Відновлено незавершену діагностику з цього пристрою.</p>}
 
@@ -266,7 +282,64 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
               </li>
             ))}
           </ol>
-          <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void saveSkill("reading")}>{working ? "Зберігаю…" : "Зберегти й далі: письмо"}</button></div>
+          <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void saveSkill("reading")}>{working ? "Зберігаю…" : v.withListening ? "Зберегти й далі: аудіювання" : "Зберегти й далі: письмо"}</button></div>
+        </>
+      )}
+
+      {(s.step === "listening" || s.step === "listening_feedback") && listeningRepeat && <p className="muted" data-testid="dg-listening-repeat">Цей запис ти вже слухав(ла): цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
+      {(s.step === "listening" || s.step === "listening_feedback") && L && media && (
+        <>
+          <h2 lang="fi">{L.title_fi}</h2>
+          {s.step === "listening" && <p className="muted">Запис синтезовано одним голосом, ще не перевірено S2-викладачем; це не автентичне мовлення YKI. Слухай скільки треба. Текст запису — лише після відповідей.</p>}
+          {/* One player for the task and, after the answers, for listening again with the text (media rules). */}
+          {media.audio
+            ? <TaskAudio context={s.step === "listening" ? "learn-task" : "learn-after"} src={media.audio} label={`Äänite: ${L.title_fi}`} onProblem={setRecProblem}
+                // A probe measures listening at the normal tempo: a slower speed from outside the app goes back to 1×.
+                onSlower={() => setNormalTempo(true)}
+                onStarted={() => { if (current.current.step === "listening" && !current.current.listening?.heard) void advance({ type: "LISTENING_STARTED" }); }}
+                hint={s.step !== "listening" ? undefined : L.canSkip
+                  ? "Аудіювання цього разу можна пропустити — кнопка «Пропустити аудіювання цього разу» нижче. Читання, письмо й говоріння від цього не зміняться."
+                  : "Питання вже відкриті: відповідай з того, що почув(ла)."} />
+            : <p className="feedback error" role="alert">Запису немає на цьому пристрої — аудіювання цього разу не перевірити чесно.</p>}
+          {s.step === "listening" && normalTempo &&
+            <p className="muted" role="status" data-testid="dg-normal-tempo">У діагностиці запис звучить у звичайному темпі — так видно, що ти вже розумієш на слух. Повільніше можна в місіях «Аудіювання» (тоді без оцінки).</p>}
+          {s.step === "listening" && <>
+            <AudioNotesBox notes={notes} onChange={setNotes} idPrefix="dg-note" />
+            {L.question && (
+              <form onSubmit={(e: FormEvent) => { e.preventDefault(); if (pick === null) { setMessage(ERR_UK.INVALID_ANSWER!); return; }
+                void advance({ type: "ANSWER_LISTENING", questionId: L.question!.id, optionIndex: pick }); }}>
+                <fieldset className="choices-set" disabled={!L.heard || working}>
+                  <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {L.question.n} з {L.question.of} · </span><span lang="fi">{L.question.prompt_fi}</span></span></legend>
+                  {L.question.choices.map(({ index, text_fi }) => (
+                    <label key={`${L.question!.id}-${index}`} className="radio"><input type="radio" name="dlq" checked={pick === index} onChange={() => setChoice(index)} /> <span lang="fi">{text_fi}</span></label>
+                  ))}
+                </fieldset>
+                {!L.heard && <p className="muted">Спершу ввімкни запис — питання стануть активними.</p>}
+                <div className="actions"><button type="submit" className="btn" disabled={!L.heard}>Відповісти</button></div>
+              </form>
+            )}
+            <p className="muted">Перша відповідь фіксується; ключі й текст запису — після всіх питань.</p>
+            {L.canSkip && (recProblem !== null || !media.audio) && (
+              <div className="actions">
+                <button type="button" className="btn secondary" disabled={working} onClick={() => void advance({ type: "SKIP_LISTENING" })}>Пропустити аудіювання цього разу</button>
+              </div>
+            )}
+          </>}
+          {s.step === "listening_feedback" && L.feedback && <>
+            <AudioNotesBack notes={notes} />
+            <ol className="skill-lines">
+              {L.feedback.map(r => (
+                <li key={r.id}><span lang="fi">{r.prompt_fi}</span><br />
+                  {r.isCorrect
+                    ? <><strong>{listeningRepeat ? "Збігається з ключем · повторення" : "Правильно з першої спроби"}</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
+                    : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi ?? "—"}</span> · ключ: <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>}
+                  {r.explanation_uk && <><br /><span className="muted"><UkWithFi text={r.explanation_uk} /></span></>}
+                </li>
+              ))}
+            </ol>
+            {media.transcript && <details><summary>Текст запису — послухай ще раз і знайди відповіді</summary><div className="prompt transcript" lang="fi">{media.transcript}</div></details>}
+            <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void saveSkill("listening")}>{working ? "Зберігаю…" : "Зберегти й далі: письмо"}</button></div>
+          </>}
         </>
       )}
 
@@ -311,15 +384,15 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
           {/* Nothing typed, picked or saved yet → nothing to discard. With the reading keys on screen a restart would let the
               same questions be first-answered with the keys known (MOT-07, as in reading and listening): no discard there. */}
-          {(saveStatus !== "idle" || revision.current > 0) && s.step !== "reading_feedback" &&
-            <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
+          {(saveStatus !== "idle" || revision.current > 0) && s.step !== "reading_feedback" && s.step !== "listening_feedback" &&
+            <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
         </div>
-        {s.step === "reading_feedback"
-          ? <p className="muted" data-testid="no-discard">Ключі вже показано, тому відповіді з читання лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>
+        {s.step === "reading_feedback" || s.step === "listening_feedback"
+          ? <p className="muted" data-testid="no-discard">Ключі вже показано, тому відповіді з {s.step === "reading_feedback" ? "читання" : "аудіювання"} лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>
           : (saveStatus !== "idle" || revision.current > 0) &&
             <p className="muted">Відкидання чернетки не видаляє вже записані результати попередніх кроків. Для повного видалення відкрий «Мої дані».</p>}
       </>}
-      {s.step === "summary" && <Summary s={s} repeat={repeat} onHome={onHome} onListening={onListening} />}
+      {s.step === "summary" && <Summary s={s} repeat={repeat} listeningRepeat={listeningRepeat} probesUsed={diagnosticProbesUsed(snapshot.state, B)} onHome={onHome} onOpen={onOpen} />}
     </section>
   );
 }
@@ -389,25 +462,34 @@ function Speaking({ task, text, setText, error, onSubmit }: {
   );
 }
 
-function Summary({ s, repeat, onHome, onListening }: { s: DiagnosticSession; repeat: boolean; onHome: () => void; onListening: () => void }) {
+function Summary({ s, repeat, listeningRepeat, probesUsed, onHome, onOpen }: { s: DiagnosticSession; repeat: boolean; listeningRepeat: boolean; probesUsed: boolean; onHome: () => void; onOpen: (to: DiagnosticNextView) => void }) {
   const sum = diagnosticSummary(s, B);
-  return (
+  return (<>
     <div role="status">
       <ul className="skill-lines">
         <li><strong>Читання:</strong> {repeat
           ? <>{sum.reading.correct} з {sum.reading.total} збіглися з ключем — це повторення тих самих питань, без балу; перші відповіді лишаються такими, як були.</>
           : <>{sum.reading.correct} з {sum.reading.total} з першої спроби{sum.reading.tooFewForConclusion ? " — замало питань для висновку" : ""}.</>}</li>
+        <li><strong>Аудіювання:</strong> {!sum.listening ? probesUsed && !s.listening ? "усі записи діагностики ти вже слухав(ла), тож у цьому проході без аудіювання — повтор нічого б не виміряв." : "не перевірялося в цьому проході."
+          : sum.listening.skipped ? "пропущено — запис не відтворився на цьому пристрої."
+          : listeningRepeat ? <>«<span lang="fi">{sum.listening.title_fi}</span>»: {sum.listening.correct} з {sum.listening.total} збіглися з ключем — це повторення запису, без балу; перші відповіді лишаються такими, як були.</>
+          : <>«<span lang="fi">{sum.listening.title_fi}</span>»: {sum.listening.correct} з {sum.listening.total} з першої спроби{sum.listening.tooFewForConclusion ? " — замало питань для висновку" : ""}.</>}</li>
         <li><strong>Письмо:</strong> збережено без оцінки.{sum.writingMissing_fi.length ? <> Ти не позначив(ла): <span lang="fi">{sum.writingMissing_fi.join(", ")}</span>.</> : " Ти позначив(ла) всі пункти завдання."}</li>
         <li><strong>Говоріння:</strong> {sum.speakingMode === "voice" ? "голосом (запис не збережено)" : "текстовий план"}, без оцінки.{sum.speakingMissing_fi.length ? <> Не позначено: <span lang="fi">{sum.speakingMissing_fi.join(", ")}</span>.</> : ""}</li>
-        <li><strong>Аудіювання:</strong> не перевірялося — для цієї діагностики ще немає запису.</li>
       </ul>
-      <h2>Наступні кроки</h2>
-      <ul>{sum.next.map(n => <li key={n}>{NEXT_UK[n]}</li>)}</ul>
-      <p className="qualification">Це не рівень CEFR, не бал і не прогноз YKI. Письмо та говоріння не оцінюються автоматично — їх може переглянути викладач.</p>
-      <div className="actions">
-        <button type="button" className="btn" onClick={onHome}>На головну</button>
-        <button type="button" className="btn secondary" onClick={onListening}><Icon name="listening" /> До аудіювання</button>
-      </div>
     </div>
-  );
+    {/* Each next step is a row that opens its LEARN screen: the advice and the way to act on it in one place. */}
+    <h2>Наступні кроки</h2>
+    <ul className="choices" aria-label="Наступні кроки" data-testid="dg-next">
+      {sum.next.map(n => { const x = NEXT_UK[n]!; return (
+        <li key={n}><button type="button" className="choice" data-next={n} onClick={() => onOpen(x.to)}>
+          <span>{x.title}</span><small><UkWithFi text={x.advice} /></small>
+        </button></li>
+      ); })}
+    </ul>
+    <p className="qualification">Це не рівень CEFR, не бал і не прогноз YKI. Письмо та говоріння не оцінюються автоматично — їх може переглянути викладач.</p>
+    <div className="actions">
+      <button type="button" className="btn" onClick={onHome}>На головну</button>
+    </div>
+  </>);
 }

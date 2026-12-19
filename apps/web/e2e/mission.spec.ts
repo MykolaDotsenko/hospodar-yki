@@ -66,7 +66,7 @@ test("wrong → repair without key → feedback with key in its sentence beside 
   await page.getByRole("button", { name: "Зберегти місію" }).click();
   await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
   await page.reload();
-  await expect(page.getByText("Виконано місій:")).toContainText("1");
+  await expect(page.getByTestId("grammar-count")).toContainText(/Граматичні місії: пройдено 1 з \d+/);
   // nothing due today, but the missed task is planned for tomorrow: «Сьогодні» says when, never «nothing planned»
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.getByTestId("next-review")).toHaveText(/^Сьогодні повторювати нічого\. Наступне повторення — завтра \(\d\d\.\d\d\.\d{4}\): 1 завдання\./);
@@ -174,7 +174,7 @@ test("PSY-07: wrong first attempt and repair text survive reload with NO answer 
   await expect(page.locator(".learning-cue")).toHaveCount(0);
   await page.getByLabel("Впиши пропущену форму фінською").fill("kirjasto**");
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
-  await expect(page.getByText(/Виконано місій: 0/)).toBeVisible();
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 0 з \d+/);
   await page.reload();
   await openLearn(page);
   await expect(page.getByText(/Продовжуємо незавершену місію/)).toBeVisible();
@@ -198,7 +198,7 @@ test("PSY-07: wrong first attempt and repair text survive reload with NO answer 
   await page.getByRole("button", { name: "Зберегти місію" }).click();
   await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
   await page.reload();
-  await expect(page.getByText("Виконано місій:")).toContainText("1");
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 1 з \d+/);
   expect(await axe(page)).toEqual([]);
 });
 
@@ -211,11 +211,13 @@ test("LEARN-07: autonomous answer field autosaves after a pause; discard is deli
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("kirjast");
   await expect(page.getByText(/Продовжуємо незавершену місію/)).toBeVisible();
   await page.getByRole("button", { name: "Відкинути чернетку та почати заново" }).click();
+  await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("kirjast");     // asked first, nothing gone yet
+  await page.getByRole("button", { name: "Так, відкинути" }).click();
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("");
   await page.reload();
   await openLearn(page);
   await expect(page.getByText(/Продовжуємо незавершену місію/)).toHaveCount(0);
-  await expect(page.getByText(/Виконано місій: 0/)).toHaveCount(0); // mission view, not Home statistics
+  await expect(page.getByTestId("grammar-count")).toHaveCount(0); // mission view, not Home statistics
 });
 
 test("LE-11 own confidence mark: optional, frozen with the first answer, survives a reload, one calm note after the key; counts only in progress", async ({ page }) => {
@@ -279,6 +281,7 @@ test("a fresh mission on a phone: the Finnish task comes before the save notice;
   await expect(discard).toBeVisible();
   await expect(page.getByTestId("mission-save-state")).toContainText("Чернетку збережено на цьому пристрої");
   await discard.click();
+  await page.getByRole("button", { name: "Так, відкинути" }).click();
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("");
   await expect(discard).toHaveCount(0);
 });

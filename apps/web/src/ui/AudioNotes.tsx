@@ -4,7 +4,7 @@ import { AUDIO_NOTE_FIELDS_UK, AUDIO_NOTE_MAX_CHARS } from "@hospodar/domain";
 /**
  * strategic-audio-notes: the learner's own notes while listening (when / where / what), like the exam's note paper — own
  * processing, not support, so answers stay independent and scored. Session only: never stored or scored. Shared by the
- * LEARN listening lesson and the delayed listening check.
+ * LEARN listening lesson, the delayed listening check and the starting diagnostic's listening part.
  */
 export type AudioNotesValue = Record<"when" | "where" | "what", string>;
 export const EMPTY_AUDIO_NOTES: AudioNotesValue = { when: "", where: "", what: "" };

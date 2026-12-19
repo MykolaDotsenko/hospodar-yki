@@ -35,7 +35,7 @@ test("imports legacy progress from this device: preview → backup download → 
   await expect(page.getByText(/Перенесено й перевірено: 2 місії, 2 картки повторення, 1 діагностика\./)).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:mvp:v1"))).toBe(V1);
   await page.getByRole("button", { name: "На головну" }).click();
-  await expect(page.getByText("Виконано місій:")).toContainText("2");
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 2 з \d+/);
   // Second time: destination not empty → refused, nothing changed.
   await page.getByRole("button", { name: "Перенести прогрес з попередньої версії" }).click();
   await expect(page.getByText(/вже є прогрес/)).toBeVisible();
@@ -119,7 +119,7 @@ test("quota abort after queued learner write leaves no partial import or receipt
   await page.getByRole("button", { name: "Перенести прогрес" }).click();
   await expect(page.getByText(/Перенесено й перевірено: 2 місії, 2 картки повторення, 1 діагностика\./)).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
-  await expect(page.getByText("Виконано місій:")).toContainText("2");
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 2 з \d+/);
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
   await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("1 запис про перенесення з попередньої версії");
 });

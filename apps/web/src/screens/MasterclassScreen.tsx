@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, masterclassEvidence, masterclassReducer, masterclassView, startMasterclass, masterclassDraft, restoreMasterclassDraft, MASTERCLASS_MAX_CHARS,
-  type LearnerState, type Masterclass, type MasterclassEvent, type MasterclassJudgement, type MasterclassSession } from "@hospodar/domain";
+  type LearnerState, type Masterclass, type MasterclassEvent, type MasterclassJudgement, type MasterclassSession, knownTaskIds } from "@hospodar/domain";
 import { MASTERCLASS_SKILL_UK, masterclasses, recordingLessonFor } from "../content/masterclasses.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -10,6 +10,7 @@ import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<MasterclassJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -27,7 +28,8 @@ export function MasterclassScreen({ repository, snapshot, onSaved, onHome, onLis
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; onListening: (lessonId: string) => void;
 }) {
   const [open, setOpen] = useState<Masterclass | null>(null);
-  const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
+  useSubScreen(open ? `lesson:${open.id}` : "list");                      // a lesson starts at its top; the catalogue returns to its row
+  const done = knownTaskIds(snapshot.state);
   if (open) return <MasterclassRun key={open.id} m={open} repository={repository} snapshot={snapshot} onSaved={onSaved} onListening={onListening}
     onNext={() => setOpen(masterclasses.find(x => x.id !== open.id && !done.has(`${x.id}-transfer`)) ?? null)} onList={() => setOpen(null)} />;
   return (
@@ -38,7 +40,7 @@ export function MasterclassScreen({ repository, snapshot, onSaved, onHome, onLis
       <TrustNote many>Підготовка до YKI keskitaso, не офіційні завдання. Тексти не оцінюються автоматично.</TrustNote>
       <ul className="choices" aria-label="Майстер-класи">
         {masterclasses.map((m, i) => (
-          <li key={m.id}><button type="button" className="choice" onClick={() => setOpen(m)}>
+          <li key={m.id}><button type="button" className="choice" data-opens={`lesson:${m.id}`} onClick={() => setOpen(m)}>
             <span lang="fi">{i + 1}. {m.title_fi}</span>
             <small>{MASTERCLASS_SKILL_UK[m.skill]} · <UkWithFi text={m.goal_uk} /> · {m.id in masterclassDrafts.read() ? "незавершений — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
           </button></li>
@@ -70,6 +72,15 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
   }, [s, value]);
   const busy = useRef(false);
   const v = masterclassView(s, m);
+  // The next question takes the focus at its own start. It is drawn into the same form, so the focus used to stay on
+  // the «Відповісти» of the question before — below the new options, with nothing said about a new question.
+  const questionRef = useRef<HTMLSpanElement>(null);
+  const asked = useRef(v.question?.n ?? null);
+  useEffect(() => {
+    const n = v.question?.n ?? null, before = asked.current;
+    asked.current = n;
+    if (n !== null && before !== null && n !== before) questionRef.current?.focus();
+  }, [v.question?.n]);
   const recording = recordingLessonFor(m);
   const speaking = m.produceSkill === "speaking";
 
@@ -129,7 +140,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
       {v.question && (
         <form onSubmit={e => { e.preventDefault(); step({ type: "ANSWER", index: value === "" ? -1 : Number(value) }); }} noValidate>
           <fieldset className="choices-set">
-            <legend>Питання {v.question.n} з {v.question.of}: <span lang="fi">{v.question.question_fi}</span></legend>
+            <legend><span ref={questionRef} tabIndex={-1} className="question-focus">Питання {v.question.n} з {v.question.of}: <span lang="fi">{v.question.question_fi}</span></span></legend>
             {v.question.choices.map(({ index, text_fi }) => (                                   // shown order; the value is the file index
               <label key={index} className="radio"><input type="radio" name="mc-q" checked={value === String(index)} onChange={() => setValue(String(index))} /> <span lang="fi">{text_fi}</span></label>
             ))}

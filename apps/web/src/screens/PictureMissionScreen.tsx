@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { addDiagnostic, pictureEvidence, pictureReducer, pictureView, startPicture, PICTURE_MAX_CHARS,
-  type LearnerState, type PictureSession, type PictureEvent } from "@hospodar/domain";
-import { pictureMissions } from "../content/pictureMissions.ts";
+import { addDiagnostic, localDate, pictureEarlierTransfer, pictureEvidence, pictureRecall, pictureRecallEvidence, pictureRecallSkill, pictureRecallSubject,
+  pictureReducer, pictureView, recallsOpenToday, startPicture, NORMAL_RATE, PICTURE_MAX_CHARS, SUPPORT_RATE,
+  type LearnerState, type MissionRecall, type PictureSession, type PictureEvent, knownTaskIds } from "@hospodar/domain";
+import { missionTitle, pictureMissions } from "../content/pictureMissions.ts";
 import { picturePayload, validPictureDraft } from "../storage/pictureDraft.ts";
 import type { LearnerRepository, PictureDraftRow } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -10,17 +11,37 @@ import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { CreditLine } from "../ui/CreditLine.tsx";
+import { TaskAudio } from "../ui/TaskAudio.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { LaterRecallRun } from "../ui/LaterRecallRun.tsx";
+import { pictureRecallTexts, readPictureRecallDraft } from "../storage/practiceDrafts.ts";
+import { dateUk, whenUk } from "../ui/formatUk.ts";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Mission = (typeof pictureMissions)[number];
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: PictureDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function PictureMissionScreen({ repository, snapshot, onSaved, onHome }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void }) {
-  const [selected, setSelected] = useState<Mission | null>(null);
+/** What a finished mission's row says about its later recall (laterRecall.ts). */
+function recallNote(r: MissionRecall, today: string): string {
+  return r.state === "upcoming" ? ` · з пам'яті — ${whenUk(r.opens, today)}` : r.state === "due" ? " · з пам'яті — сьогодні" : r.state === "answered" ? " · з пам'яті — зроблено" : "";
+}
+
+export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, initialId = null }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
+  /** From «Сьогодні», «План заняття» or a place: `<mission>-later` opens that mission's later recall (the screen itself says
+   *  when it is not open); a mission's own id opens the mission (an unfinished draft of another one still comes first). */ initialId?: string | null }) {
+  const [selected, setSelected] = useState<Mission | null>(() => pictureMissions.find(x => x.lesson.lesson_id === initialId) ?? null);
+  const [recall, setRecall] = useState<Mission | null>(() => pictureMissions.find(x => `${x.lesson.lesson_id}-later` === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
+  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  const shownId = pictureMissions.find(x => x.lesson.lesson_id === openDraft?.session.lessonId)?.lesson.lesson_id ?? selected?.lesson.lesson_id;
+  useSubScreen(recall ? `recall:${recall.lesson.lesson_id}` : loaded.kind === "loading" ? null : loaded.blocked ? "blocked"   // the list returns to the row of the mission just left
+    : shownId ? `mission:${shownId}` : "list");
   useEffect(() => {
     let active = true;
     void repository.readPictureDraft().then(row => {
@@ -51,6 +72,13 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome }: 
     finally { setDiscarding(false); }
   }
 
+  if (recall) return <LaterRecallRun key={recall.lesson.lesson_id} id={recall.lesson.lesson_id} testId="voice" kind={recall.audio ? "Голос і фото" : "Фото-місія"}
+    skill={pictureRecallSkill(recall.lesson)} title={missionTitle(recall)} laterFi={recall.lesson.later_fi ?? ""}
+    away={recall.audio ? "без фото, запису, прикладів і без своєї тодішньої відповіді" : "без фото, прикладів і без своєї тодішньої відповіді"}
+    earlierAfter={recall.audio ? "одразу після фото й запису" : "одразу після фото"}
+    recallOf={(st, day) => pictureRecall(recall.lesson, st, day)} evidence={(st, answer, day) => pictureRecallEvidence(recall.lesson, st, answer, day)}
+    earlier={d => pictureEarlierTransfer(recall.lesson, d)} drafts={pictureRecallTexts} maxChars={PICTURE_MAX_CHARS}
+    listLabel="До списку фото-місій" onList={() => setRecall(null)} repository={repository} snapshot={snapshot} onSaved={onSaved} />;
   if (loaded.kind === "loading") return <section className="panel" role="status">Перевіряю незавершену фото-місію…</section>;
   if (loaded.blocked) return (
     <section className="panel" aria-labelledby="pm-blocked">
@@ -71,21 +99,45 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome }: 
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (m) return <PictureMission key={m.lesson.lesson_id} m={m} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={clear} onHome={onHome} />;
-  const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
+  const done = knownTaskIds(snapshot.state);
+  const today = localDate();
+  const due = recallsOpenToday(pictureMissions, x => pictureRecallSubject(x.lesson), snapshot.state, today);
+  const photoOnly = pictureMissions.filter(x => !x.audio), withVoice = pictureMissions.filter(x => x.audio);
+  const row = (x: Mission) => (
+    <li key={x.lesson.lesson_id}><button type="button" className="choice" data-opens={`mission:${x.lesson.lesson_id}`} onClick={() => setSelected(x)}>
+      <span>{missionTitle(x)}</span>
+      <small>{x.lesson.level} · {done.has(`${x.lesson.lesson_id}-transfer`) ? `уже пройдено${recallNote(pictureRecall(x.lesson, snapshot.state, today), today)}` : x.audio ? "голос і фото → нова ситуація" : "фото → нова ситуація"}</small>
+    </button></li>
+  );
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="pm-title">
       <Eyebrow accent="speaking">Навчання · фото-місії</Eyebrow>
       <h1 id="pm-title">Фото-місії</h1>
-      <p>Спершу сам(а) описуєш фото фінською. Потім бачиш приклади речень і опис фото українською. Наостанок — нова ситуація без фото й підказок.</p>
+      <p>{withVoice.length > 0
+        ? "Спершу сам(а) відповідаєш фінською — про фото або на почутий запис. Потім бачиш приклади речень і опис фото українською. Наостанок — нова ситуація без фото, запису й підказок."
+        : "Спершу сам(а) описуєш фото фінською. Потім бачиш приклади речень і опис фото українською. Наостанок — нова ситуація без фото й підказок."}</p>
       <TrustNote many>Відповіді не оцінюються автоматично.</TrustNote>
-      <ul className="choices" aria-label="Фото-місії">
-        {pictureMissions.map(x => (
-          <li key={x.lesson.lesson_id}><button type="button" className="choice" onClick={() => setSelected(x)}>
-            <span>{x.picture.alt_uk.replace(/\.\s*$/, "")}</span>
-            <small>{x.lesson.level} · {done.has(`${x.lesson.lesson_id}-transfer`) ? "уже пройдено" : "фото → нова ситуація"}</small>
-          </button></li>
-        ))}
-      </ul>
+      {due.length > 0 && <section aria-labelledby="pm-recall" data-testid="voice-recalls-due">
+        <h2 id="pm-recall">Сьогодні — з пам'яті, без фото й запису</h2>
+        <p className="muted">Наприкінці цих місій завдання назвало день, щоб відповісти ще раз — з пам'яті. Цей день настав.</p>
+        <ul className="choices" aria-label="Сьогодні — з пам'яті, без фото й запису">
+          {due.map(({ item: x, finished }) => (
+            <li key={x.lesson.lesson_id}><button type="button" className="choice" data-opens={`recall:${x.lesson.lesson_id}`} onClick={() => setRecall(x)}>
+              <span>{missionTitle(x)}</span>
+              <small>{x.lesson.level} · місію пройдено {dateUk(finished)} · {readPictureRecallDraft(x.lesson.lesson_id) ? "незавершена відповідь — продовжиться" : "відповісти з пам'яті"}</small>
+            </button></li>
+          ))}
+        </ul>
+      </section>}
+      {withVoice.length > 0 && (
+        <>
+          <h2>З живим голосом</h2>
+          <p className="muted">Короткий запис живого голосу й фото: послухай, відповідай сам(а), потім — приклади й нова ситуація без фото й запису.</p>
+          <ul className="choices" aria-label="Місії з живим голосом">{withVoice.map(row)}</ul>
+          <h2>Опиши фото</h2>
+        </>
+      )}
+      <ul className="choices" aria-label="Фото-місії">{photoOnly.map(row)}</ul>
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );
@@ -95,7 +147,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   m: Mission; repository: LearnerRepository; snapshot: Snap; initialDraft: PictureDraftRow | null;
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
 }) {
-  const { lesson, picture } = m;
+  const { lesson, picture, audio, illustration } = m;
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<PictureSession>(() => initialDraft?.session ?? startPicture(lesson));
@@ -112,8 +164,10 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   const [status, setStatus] = useState<"idle" | "dirty" | "saving" | "saved" | "error">(initialDraft ? "saved" : "idle");
   const [error, setError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [rate, setRate] = useState<number>(NORMAL_RATE);
   const v = pictureView(s, lesson);
-  useEffect(() => { heading.current?.focus(); }, [s.phase]);
+  useEffect(() => { heading.current?.focus(); setRate(NORMAL_RATE); }, [s.phase]);     // a new step's player starts at 1×
 
   function checkpoint(state: PictureSession, input: string): Promise<void> {
     const payload = picturePayload(state, input, m);
@@ -149,6 +203,25 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   function failed(e: unknown) {
     setStatus("error");
     setError("Збереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
+  }
+  function applyRate(next: number) {
+    setRate(next);
+    if (audioRef.current) { audioRef.current.playbackRate = next; audioRef.current.preservesPitch = true; }
+  }
+  /** Media rules (learn-task): before the first answer a slower voice is help — on record, durably, before it slows down. */
+  async function speed(next: typeof NORMAL_RATE | typeof SUPPORT_RATE) {
+    if (next === NORMAL_RATE || latest.current.phase !== "look" || latest.current.slower) { applyRate(next); return; }
+    if (busy.current) return;
+    let marked: PictureSession;
+    try { marked = pictureReducer(latest.current, lesson, { type: "SLOWER" }); } catch { return; }
+    busy.current = true; setWorking(true); generation.current++; setError(null);
+    try {
+      await queue.current;
+      await checkpoint(marked, inputRef.current);
+      latest.current = marked; setS(marked);
+      applyRate(next);
+    } catch (e) { failed(e); }
+    finally { busy.current = false; setWorking(false); }
   }
   async function nextStage(event: PictureEvent) {
     if (busy.current) return;
@@ -210,12 +283,31 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
     } catch (e) { failed(e); }
     finally { busy.current = false; setWorking(false); }
   }
-  const title = { look: "Що на фото?", support: "Приклади й опис фото", transfer: "Нова ситуація — без фото", done: "Готово" }[s.phase];
+  const title = audio
+    ? { look: "Послухай і відповідай", support: "Приклади й перевірка", transfer: "Нова ситуація — без фото й запису", done: "Готово" }[s.phase]
+    : { look: "Що на фото?", support: "Приклади й опис фото", transfer: "Нова ситуація — без фото", done: "Готово" }[s.phase];
+  // The recording, learner-started; credit + licence beside it; an honest line on how it relates to the photo.
+  // One task player (media rules): a task stimulus before the first answer, a free replay with the models after it.
+  const voice = audio && v.audio_id === audio.id && (
+    <div className="audio-box" data-testid="voice-source">
+      {v.listen_fi && <p className="audio-label"><Icon name="listening" /> <span lang="fi">{v.listen_fi}</span></p>}
+      <TaskAudio context={s.phase === "look" ? "learn-task" : "learn-after"} src={audio.url} audioRef={audioRef} label="Запис живого голосу"
+        supportRecorded={() => latest.current.slower === true} onSlower={() => void speed(SUPPORT_RATE)} />
+      <div className="actions" role="group" aria-label="Швидкість запису">
+        <button type="button" className="btn secondary" disabled={working} aria-pressed={rate === NORMAL_RATE} onClick={() => void speed(NORMAL_RATE)}>1×</button>
+        <button type="button" className="btn secondary" disabled={working} aria-pressed={rate === SUPPORT_RATE} onClick={() => void speed(SUPPORT_RATE)}>{s.phase === "look" ? "0,75× (підтримка)" : "0,75×"}</button>
+      </div>
+      {s.phase === "look" && <p className="muted">{s.slower ? "Повільніший запис — це допомога; так і збережеться біля твоєї відповіді." : "Слухати можна скільки завгодно. Повільніше — це допомога: так і збережеться біля відповіді."}</p>}
+      <CreditLine c={audio.credit} />
+      {lesson.audio_relation_uk && <p className="muted"><UkWithFi text={lesson.audio_relation_uk} /></p>}
+    </div>
+  );
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="pmm-title" data-layout={v.showPicture ? "split" : undefined}>
-      <Eyebrow accent="speaking">Навчання · фото-місія · {lesson.level}</Eyebrow>
+      <Eyebrow accent="speaking">Навчання · {audio ? "голос і фото" : "фото-місія"} · {lesson.level}</Eyebrow>
       <h1 id="pmm-title" ref={heading} tabIndex={-1}>{title}</h1>
-      <ThresholdRoute steps={["Твій опис", "Приклади", "Нова ситуація"]} current={{ look: 0, support: 1, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
+      {audio && lesson.title_uk && s.phase !== "transfer" && <p className="muted">{lesson.title_uk}</p>}
+      <ThresholdRoute steps={[audio ? "Твоя відповідь" : "Твій опис", "Приклади", "Нова ситуація"]} current={{ look: 0, support: 1, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
       <TrustNote />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершену фото-місію відновлено з цього пристрою.</p>}
       {/* Wide screen (IV2-10): the photo stays in view on the left while the learner writes about it on the right. */}
@@ -233,7 +325,9 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
       <div className="split-task">
       {(s.phase === "look" || s.phase === "transfer") && (
         <form onSubmit={e => { e.preventDefault(); if (s.phase === "look") void nextStage({ type: "SUBMIT_FIRST", text: inputRef.current }); else void finish(); }} noValidate>
+          {s.phase === "look" && voice}
           <p className="prompt" lang="fi">{v.prompt_fi}</p>
+          {v.task_uk && <p className="muted">{v.task_uk}</p>}
           <label className="field" htmlFor="pm-text">{s.phase === "look" ? "Твоя відповідь фінською (без підказок)" : "Твоя відповідь фінською (без фото й підказок; без оцінки)"}</label>
           <textarea id="pm-text" className="answer" lang="fi" rows={3} maxLength={PICTURE_MAX_CHARS} disabled={working}
             value={text} onChange={e => changeText(e.target.value)} />
@@ -247,9 +341,18 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
           <div className="feedback">
             <p><strong>Як можна сказати:</strong></p>
             <ul lang="fi">{v.models_fi.map(x => <li key={x}>{x}</li>)}</ul>
+            {v.repair_fi && <p data-testid="voice-self-check"><strong>Перевір свою відповідь:</strong> <span lang="fi">{v.repair_fi}</span></p>}
             <p><strong>Що на фото, українською (лише на цьому кроці):</strong> {picture.alt_uk}</p>
           </div>
-          <p className="muted">Це приклади, не єдина правильна відповідь. Далі буде нова ситуація — без фото й опису.</p>
+          {illustration && v.illustration_id === illustration.id && (
+            <figure className="media-card picture-figure" data-testid="voice-illustration">
+              <img src={illustration.url} alt={illustration.alt_uk} className="media-img" />
+              {/* The scheme's words are tiny on a phone (an image of text, WCAG 1.4.5): the same words as text. */}
+              <figcaption><p className="figure-text" lang="fi" data-testid="voice-illustration-text">{illustration.alt_fi}</p><CreditLine c={illustration.credit} /></figcaption>
+            </figure>
+          )}
+          {voice && <details className="why"><summary>Послухати запис ще раз</summary>{voice}</details>}
+          <p className="muted">Це приклади, не єдина правильна відповідь. Далі буде нова ситуація — {audio ? "без фото, запису й опису" : "без фото й опису"}.</p>
           <div className="actions"><button type="button" className="btn" disabled={working}
             onClick={() => void nextStage({ type: "CONTINUE" })}>Далі: нова ситуація</button></div>
         </>
@@ -264,13 +367,20 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
             "Збереження почнеться після першої відповіді."}</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
+            {status !== "idle" && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
           </div>
         </>
       )}
       {s.phase === "done" && (
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої без оцінки: перша спроба й відповідь у новій ситуації.</p>
+          {v.later_fi && (() => {
+            const r = pictureRecall(lesson, snapshot.state);
+            return r.state === "upcoming" || r.state === "due"
+              ? <p data-testid="voice-later"><strong>Ще раз, з пам'яті — {r.state === "due" ? "сьогодні" : whenUk(r.opens, localDate())}:</strong> <span lang="fi">{v.later_fi}</span>{" "}
+                  <span className="muted">Місія повернеться в цьому списку й у «Сьогодні» — {audio ? "без фото, запису, прикладів" : "без фото, прикладів"} і твоєї сьогоднішньої відповіді. Нагадувань поза застосунком не буде.</span></p>
+              : <p data-testid="voice-later"><strong>Ідея на інший день — без прикладів:</strong> <span lang="fi">{v.later_fi}</span> <span className="muted">Нагадування не буде.</span></p>;
+          })()}
           <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку фото-місій</button></div>
         </div>
       )}

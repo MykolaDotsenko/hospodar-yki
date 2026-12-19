@@ -123,7 +123,7 @@ export interface LearnerRepository {
   discardPictureDraft(expectedLearnerRevision: number, expectedDraftRevision: number): Promise<void>;
   readDiagnosticDraft(): Promise<DiagnosticDraftRow | null>;
   saveDiagnosticDraft(draft: DiagnosticDraftPayload, expectedLearnerRevision: number, expectedDraftRevision: number): Promise<DiagnosticDraftRow>;
-  commitDiagnosticDraftStep(next: LearnerState, nextDraft: DiagnosticDraftPayload, skill: "reading" | "writing", expectedLearnerRevision: number, expectedDraftRevision: number): Promise<{ snapshot: LearnerSnapshot; draft: DiagnosticDraftRow }>;
+  commitDiagnosticDraftStep(next: LearnerState, nextDraft: DiagnosticDraftPayload, skill: "reading" | "listening" | "writing", expectedLearnerRevision: number, expectedDraftRevision: number): Promise<{ snapshot: LearnerSnapshot; draft: DiagnosticDraftRow }>;
   finishDiagnosticDraft(next: LearnerState, expectedLearnerRevision: number, expectedDraftRevision: number, exactText: string, voiceOnly: boolean): Promise<LearnerSnapshot>;
   discardDiagnosticDraft(expectedLearnerRevision: number, expectedDraftRevision: number): Promise<void>;
 }
@@ -773,10 +773,13 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
         result = await db.transaction("rw", db.learner, db.diagnosticDraft, async () => {
           const revision = (await db.learner.get("current"))?.revision ?? 0;
           const old = await db.diagnosticDraft.get("active");
-          const expectedStep = skill === "reading" ? "reading_feedback" : "writing_check";
-          const nextStep = skill === "reading" ? "writing" : "speaking";
+          // PER-01: a run with a listening part goes reading → listening → writing; one without it reading → writing.
+          const withListening = old?.session.listening !== undefined;
+          const expectedStep = skill === "reading" ? "reading_feedback" : skill === "listening" ? "listening_feedback" : "writing_check";
+          const nextStep = skill === "reading" ? (withListening ? "listening" : "writing") : skill === "listening" ? "writing" : "speaking";
           if (revision !== expectedLearnerRevision || !old ||
               old.revision !== expectedDraftRevision || old.learnerRevision !== revision ||
+              (payload.session.listening !== undefined) !== withListening ||
               old.session.step !== expectedStep || payload.session.step !== nextStep ||
               old.session.baselineId !== payload.session.baselineId ||
               old.contentFingerprint !== payload.contentFingerprint ||
@@ -818,6 +821,8 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
           if (revision !== expectedLearnerRevision || !old ||
               old.revision !== expectedDraftRevision || old.learnerRevision !== revision ||
               !old.session.saved.includes("reading") || !old.session.saved.includes("writing") ||
+              // A listening part that was not skipped must be on record before the run can finish.
+              (old.session.listening !== undefined && !old.session.listening.skipped && !old.session.saved.includes("listening")) ||
               !speechAccepted)
             throw new StorageError("REVISION_CONFLICT", "Diagnostic speaking evidence stale or not confirmed");
           const newRevision = revision + 1;

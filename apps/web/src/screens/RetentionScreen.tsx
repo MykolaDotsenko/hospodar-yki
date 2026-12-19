@@ -129,7 +129,8 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
       <Eyebrow accent="grammar">Навчання · відкладена перевірка</Eyebrow>
       <h1 id="ret-title">Через 7 / 14 / 30 днів</h1>
       {!skillRun && grammarFirst && grammar}
-      <SkillChecks repository={repository} snapshot={snapshot} onSaved={onSaved} onRunning={onRunning} />
+      <SkillChecks repository={repository} snapshot={snapshot} onSaved={onSaved} onRunning={onRunning}
+        mainElsewhere={!skillRun && grammarFirst && (due && status !== "saved" ? true : status === "saved" && dueCount > 0)} />
       {!skillRun && !grammarFirst && grammar}
 
       <div className="actions">

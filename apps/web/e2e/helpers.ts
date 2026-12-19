@@ -57,3 +57,25 @@ export async function charsPerLine(page: Page, selector: string): Promise<number
     return (e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / (avg * scale);
   });
 }
+
+/** The keys of the starting diagnostic's first listening recording (PER-01: «Muuttunut bussireitti», a LEARN lesson). */
+export const DIAGNOSTIC_LISTENING_KEYS = ["Putkiremontin takia", "Jäämään suurella pysäkillä ja kävelemään",
+  "Hän saattaisi hieman myöhästyä", "Noin kaksi viikkoa"] as const;
+
+/**
+ * Starting diagnostic, listening part (PER-01): the questions stay closed until the recording sounds; start it, give one
+ * first answer per question — `picks` are option texts (default: the keys) — then save and go on to writing.
+ */
+export async function throughDiagnosticListening(page: Page, picks: readonly string[] = DIAGNOSTIC_LISTENING_KEYS) {
+  await expect(page.getByRole("heading", { name: "Аудіювання", exact: true })).toBeVisible();
+  await expect(page.locator("input[name=dlq]").first()).toBeDisabled();
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  for (const [i, pick] of picks.entries()) {
+    await expect(page.locator(".question-focus")).toContainText(`Питання ${i + 1} з ${picks.length}`);
+    await page.getByLabel(pick, { exact: true }).check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Аудіювання: що вийшло" })).toBeVisible();
+  await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
+  await expect(page.getByRole("heading", { name: "Письмо", exact: true })).toBeVisible();
+}

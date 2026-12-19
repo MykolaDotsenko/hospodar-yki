@@ -21,6 +21,7 @@ import type { LearnerState, RetentionEntry, Skill } from "./learner.ts";
 import { addDiagnostic, HISTORY_LIMIT } from "./learner.ts";
 import { TRANSFER_DAYS, type TransferDay } from "./retention.ts";
 import type { ListeningSupport } from "./listening.ts";
+import { DIAGNOSTIC_LISTENING_RESPONSE } from "./diagnostic.ts";
 import { shownChoices } from "./media.ts";
 
 export interface CheckQuestion {
@@ -313,8 +314,10 @@ const firstPer = <T extends { taskId: string }>(xs: readonly T[]) => {
 };
 
 /**
- * `startTaskIds`: the task ids of the starting diagnostic per skill (reading question ids, the writing and speaking task id).
- * A skill without ids (listening: the baseline listening is script-only and not valid for diagnosis) has no start probe.
+ * `startTaskIds`: the task ids of the starting diagnostic per skill (reading question ids, the writing and speaking task id,
+ * the question ids of the recordings its listening part may play). A skill without ids has no start probe.
+ * Listening ids are LEARN lesson ids, so only answers saved BY the diagnostic count as its start (their response is
+ * `diagnostic:<choice>`, DIAGNOSTIC_LISTENING_RESPONSE); the same lesson answered in LEARN is ordinary practice.
  */
 export function independentCheckTimeline(state: Pick<LearnerState, "diagnostics" | "retention">, statuses: readonly SkillRetentionStatus[],
   startTaskIds: Partial<Record<Skill, readonly string[]>>): SkillTimeline[] {
@@ -333,7 +336,8 @@ export function independentCheckTimeline(state: Pick<LearnerState, "diagnostics"
     let start: TimelinePoint;
     if (!ids.length) start = { point: "start", state: "no_probe" };
     else {
-      const xs = firstPer(diagnostics.filter(d => d.skill === skill && ids.includes(d.taskId)));
+      const xs = firstPer(diagnostics.filter(d => d.skill === skill && ids.includes(d.taskId) &&
+        (skill !== "listening" || DIAGNOSTIC_LISTENING_RESPONSE.test(d.response))));
       const date = xs.length ? dayOf(xs[0]!.completedAt) : undefined;
       // A full history may have dropped the start: say "not kept", never "not taken".
       start = xs.length ? { point: "start", state: "done", ...(date ? { date } : {}), ...counts(skill, xs) }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, clinicEvidence, clinicReducer, clinicView, startClinic, ClinicError, CLINIC_MAX_CHARS, CLINIC_PLAN_FRAME_UK, CLINIC_PLAN_MAX_CHARS,
-  type ClinicEvent, type ClinicItem, type ClinicSession, type LearnerState } from "@hospodar/domain";
+  type ClinicEvent, type ClinicItem, type ClinicSession, type LearnerState, knownTaskIds } from "@hospodar/domain";
 import { clinicItems, contentFirstHint, writingCriteria } from "../content/writingClinic.ts";
 import { clinicPayload, validClinicDraft } from "../storage/clinicDraft.ts";
 import type { ClinicDraftRow, LearnerRepository } from "../storage/learnerRepository.ts";
@@ -12,6 +12,8 @@ import { PeerFeedback, PeerShare } from "./PeerReview.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -27,6 +29,9 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
+  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  const shownId = clinicItems.find(i => i.id === openDraft?.session.itemId)?.id ?? selected?.id;
+  useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked" : shownId ? `task:${shownId}` : "list");   // the list returns to the row of the task just left
   useEffect(() => {
     let alive = true;
     void repository.readClinicDraft().then(row => {
@@ -73,7 +78,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
     initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
-  const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
+  const done = knownTaskIds(snapshot.state);
   return (
     <section className="panel" data-accent="writing" aria-labelledby="wc-title">
       <Eyebrow accent="writing">Навчання · письмо</Eyebrow>
@@ -82,7 +87,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
       <TrustNote many>Письмо автоматично не оцінюється.</TrustNote>
       <ul className="choices" aria-label="Завдання з письма">
         {clinicItems.map(i => (
-          <li key={i.id}><button type="button" className="choice" onClick={() => setSelected(i)}>
+          <li key={i.id}><button type="button" className="choice" data-opens={`task:${i.id}`} onClick={() => setSelected(i)}>
             <span lang="fi">{i.title_fi}</span>
             <small>{done.has(i.id + "-transfer") ? "уже пройдено" : String(i.required.length) + " пункти завдання"}</small>
           </button></li>
@@ -396,7 +401,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
             {/* Only when there is something to discard: a kept draft, typed text, or a workshop past its first step. */}
             {(draftRevision.current > 0 || text.trim() !== "" || s.phase !== "write") &&
-              <button type="button" className="btn secondary" disabled={working} onClick={() => void discard()}>Відкинути незавершену чернетку</button>}
+              <DiscardDraft label="Відкинути незавершену чернетку" className="btn secondary" disabled={working} onConfirm={() => void discard()} />}
           </div>
         </>
       )}

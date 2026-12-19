@@ -117,7 +117,10 @@
       "author": "Suomipoika",
       "notes": "Коротке підтвердження",
       "verified_license": "2026-10-21",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "e5c671753f8cc2a83016ae51fa049d62d7ea732a",
+      "commons_size_bytes": 15242,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "kiitos",
@@ -140,7 +143,10 @@
       "author": "Vassilik",
       "notes": "Подяка в реальній розмові",
       "verified_license": "2026-10-21",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "c48614991e19f0603039d2b1f83f33d57c970e10",
+      "commons_size_bytes": 12203,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "hei",
@@ -163,7 +169,10 @@
       "author": "Vassilik",
       "notes": "Привітання",
       "verified_license": "2026-10-21",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "9e13641db59c69cca5211fbcfaf895d51f7f5d25",
+      "commons_size_bytes": 10117,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "ei",
@@ -209,7 +218,10 @@
       "author": "Suomipoika",
       "notes": "Переведення питання на співрозмовника",
       "verified_license": "2026-10-21",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "15dffeaef3cfb63d94ece7fb4150633ae66e083b",
+      "commons_size_bytes": 28201,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "hei_hei",
@@ -229,10 +241,14 @@
       "source_page": "https://commons.wikimedia.org/wiki/File:Fi-hei_hei.ogg",
       "license": "CC-BY-SA-3.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "author": "Suomipoika",
+      "author": "Vassilik",
       "notes": "Прощання",
       "verified_license": "2026-10-21",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "b77bda59e997f7a5a093ad247b63565f79f99114",
+      "commons_size_bytes": 18271,
+      "license_rechecked": "2026-12-19",
+      "attribution_correction": "19.12.2026: Commons file page names Vassilik (was recorded as Suomipoika)."
     },
     {
       "id": "en_ymmarra_alt",
@@ -278,7 +294,10 @@
       "author": "Eequor",
       "notes": "Ще одна версія, дає різноманітність вимови",
       "verified_license": "2026-10-21",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "2cca6d26e115d7212185ec2c5dd50c3cff1698d1",
+      "commons_size_bytes": 8390,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "helsinki",
@@ -301,7 +320,10 @@
       "author": "Mårten Mellberg",
       "notes": "Топонім фінською",
       "verified_license": "2026-10-21",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "64dfe8803960535735758b050ff14c72d04c6308",
+      "commons_size_bytes": 28434,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "han",
@@ -324,7 +346,10 @@
       "author": "Jyri Leskinen",
       "notes": "Звук ä; особовий займенник",
       "verified_license": "2026-10-21",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "886c6deae90b017077ceabd97da7bd048957292a",
+      "commons_size_bytes": 10353,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "numero_1_10",
@@ -347,7 +372,11 @@
       "author": "Wikimedia Commons uploader (see file page)",
       "notes": "Коротке число-вправляння",
       "verified_license": "2026-10-21",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "8b3935e4ec25ad300d5305539e93df0ff9389fa6",
+      "commons_size_bytes": 161387,
+      "license_rechecked": "2026-12-19",
+      "attribution_todo": "Commons gives the author as «the uploader»: name the uploading account from the file history before redistribution."
     },
     {
       "id": "metro_dialogue",
@@ -407,7 +436,10 @@
       "source_page": "https://commons.wikimedia.org/wiki/File:Fi-anteeksi.ogg",
       "license": "CC-BY-3.0",
       "author": "Suomipoika",
-      "notes": "Потрібна атрибуція автора; за необхідності до навчальної вправи створити оригінальний текст."
+      "notes": "Потрібна атрибуція автора; за необхідності до навчальної вправи створити оригінальний текст.",
+      "commons_sha1": "1942a63b1934ce0d484eed2dde4280b10e1a4af8",
+      "commons_size_bytes": 21806,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "opiskelemme",
@@ -427,7 +459,10 @@
       "source_page": "https://commons.wikimedia.org/wiki/File:Fi-Opiskelemme_suomea.ogg",
       "license": "CC-BY-SA-3.0",
       "author": "Vassilik",
-      "notes": "Оригінальний запис; якщо переробляти, дотриматися ShareAlike."
+      "notes": "Оригінальний запис; якщо переробляти, дотриматися ShareAlike.",
+      "commons_sha1": "51a89c26678e03bf5a85b2f79c35861081705c27",
+      "commons_size_bytes": 15554,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "uusi",
@@ -447,7 +482,10 @@
       "source_page": "https://commons.wikimedia.org/wiki/File:Fi-uusi.ogg",
       "license": "CC0-1.0",
       "author": "SchwaWolf",
-      "notes": "Наголос і довгота; окреме слово, не іспитове аудіозавдання."
+      "notes": "Наголос і довгота; окреме слово, не іспитове аудіозавдання.",
+      "commons_sha1": "2ed56cff08867c14df64e0357b86fd6a71abbe2d",
+      "commons_size_bytes": 54657,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "sydan",
@@ -467,7 +505,10 @@
       "source_page": "https://commons.wikimedia.org/wiki/File:Fi-syd%C3%A4n.ogg",
       "license": "CC0-1.0",
       "author": "SchwaWolf",
-      "notes": "Лексика здоров'я; навчання вимови."
+      "notes": "Лексика здоров'я; навчання вимови.",
+      "commons_sha1": "31a8c7dcf3eb9b391242eb59314d08fd2583e57d",
+      "commons_size_bytes": 48074,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "vesi",
@@ -487,7 +528,10 @@
       "source_page": "https://commons.wikimedia.org/wiki/File:Fi-vesi.ogg",
       "license": "CC0-1.0",
       "author": "SchwaWolf",
-      "notes": "Окреме слово."
+      "notes": "Окреме слово.",
+      "commons_sha1": "445740e984628ae31a63ce72458c3f96f50076ce",
+      "commons_size_bytes": 41511,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "rautuu_dialect",
@@ -632,7 +676,10 @@
       "acoustic_review": "pending",
       "teacher_review": "pending",
       "source_type": "individual_recorded_phrase_not_dialogue",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "bfa33dc3fa98c17377b3dd299a9a8b8b04f2a894",
+      "commons_size_bytes": 19205,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "hyvaa_paivaa_2026",
@@ -663,7 +710,10 @@
       "acoustic_review": "pending",
       "teacher_review": "pending",
       "source_type": "individual_recorded_phrase_not_dialogue",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "f6dc087311d3d55b6fa35bc52a4bc0778304c868",
+      "commons_size_bytes": 33104,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "hyvaa_huomenta_2026",
@@ -694,7 +744,10 @@
       "acoustic_review": "pending",
       "teacher_review": "pending",
       "source_type": "individual_recorded_phrase_not_dialogue",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "11e0415eb1058350dd70d532489af1657347e6de",
+      "commons_size_bytes": 48132,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "en_syo_elaimesta_2026",
@@ -725,7 +778,10 @@
       "acoustic_review": "pending",
       "teacher_review": "pending",
       "source_type": "individual_recorded_phrase_not_dialogue",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "0ff3431fb9225c41531b20770a18f1a950edf7ba",
+      "commons_size_bytes": 40862,
+      "license_rechecked": "2026-12-19"
     },
     {
       "id": "ei_missaan_tapauksessa_2026",
@@ -756,7 +812,10 @@
       "acoustic_review": "pending",
       "teacher_review": "pending",
       "source_type": "individual_recorded_phrase_not_dialogue",
-      "is_official_yki": false
+      "is_official_yki": false,
+      "commons_sha1": "a697af1beaf764e139dd36b6aeee6d2b4a2f8b3b",
+      "commons_size_bytes": 18386,
+      "license_rechecked": "2026-12-19"
     }
   ],
   "official_yki_link_only": [

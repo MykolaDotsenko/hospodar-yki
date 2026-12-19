@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
-import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, dueCards, externalRecallsDue, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextReviewDay, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
+import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, skillTotals, dueCards, externalRecallsDue, homeExamStatus, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextPictureRecallDay, nextReviewDay, pictureRecallsDue, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { exercises } from "../content/cloze.ts";
 import { spacedCards } from "../content/words.ts";
 import { transferBank } from "../content/transfer.ts";
 import { externalMissions } from "../content/externalMissions.ts";
+import { pictureMissions } from "../content/pictureMissions.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import { ExamHistoryList } from "./ExamHistoryList.tsx";
+import { examBlueprints } from "../content/exam.ts";
+import { examCycleLine } from "../ui/examCycle.ts";
 import { YkiMap } from "./YkiMap.tsx";
 import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
 
@@ -16,9 +19,10 @@ const SKILLS: Array<{ id: Skill; uk: string; fi: string }> = [
   { id: "writing", uk: "Письмо", fi: "Kirjoittaminen" }, { id: "speaking", uk: "Говоріння", fi: "Puhuminen" },
 ];
 
-/** The starting diagnostic's own task ids per skill (listening has none: its baseline item is script-only). */
+/** The starting diagnostic's own task ids per skill; listening: the questions of the recordings it may play (PER-01). */
 const START_IDS: Partial<Record<Skill, readonly string[]>> = {
   reading: baseline.reading.questions.map(q => q.id), writing: [DIAGNOSTIC_PRODUCTION_IDS.writing], speaking: [DIAGNOSTIC_PRODUCTION_IDS.speaking],
+  ...(baseline.listeningProbes?.length ? { listening: baseline.listeningProbes.flatMap(p => p.questions.map(q => q.id)) } : {}),
 };
 const dmy = dateUk;
 const shortDate = (d?: string) => (d ? ` (${dmy(d)})` : "");
@@ -40,10 +44,14 @@ function pointText(p: TimelinePoint, objective: boolean): string {
 }
 
 /** UX-05 / UIO-08 / IV-REQ-09: separate signals per skill, actionable next steps, no %, no level. */
-export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace, onExternal = () => {} }: { state: LearnerState; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void; onExternal?: () => void }) {
+export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace, onExternal = () => {}, onPictures = () => {}, onExam }: { state: LearnerState; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void; onExternal?: () => void; onPictures?: () => void; onExam?: () => void }) {
   const [tab, setTab] = useState<"learn" | "exam">("learn");
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
-  useEffect(() => { examRepository.history().then(setHistory, () => setHistory([])); }, [examRepository]);
+  const [unfinished, setUnfinished] = useState(false);
+  useEffect(() => {
+    examRepository.history().then(setHistory, () => setHistory([]));
+    examRepository.read().then(c => setUnfinished(!!c && !c.session.finishedAt), () => setUnfinished(false));
+  }, [examRepository]);
   const a = state.attempts;
   const independent = a.filter(x => x.firstCorrect).length;
   const guided = a.filter(x => !x.firstCorrect && x.repairCorrect).length;
@@ -52,23 +60,31 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const retDone = queue.reduce((n, q) => n + q.completed.length, 0) + skillQueue.reduce((n, q) => n + q.completed.length, 0);
   const retMissed = queue.reduce((n, q) => n + q.missed.length, 0) + skillQueue.reduce((n, q) => n + q.missed.length, 0);
   const retDue = queue.filter(q => q.due).length + skillQueue.filter(q => q.due).length;
-  const delayed = (taskId: string) => /^d(?:7|14|30)-/.test(taskId);
+  const totals = skillTotals(state);
   const timeline = independentCheckTimeline(state, skillQueue, START_IDS);
   const reviews = dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length;
   const practiceDueNow = practiceDue(state, spacedCards);                   // practice cards and words marked in texts
   const practiceReviews = practiceDueNow.length;
   const wordReviews = practiceDueNow.filter(c => c.kind === "word").length;
   const today = localDate();
+  // TZ-EXAM-19: the same rehearsal-cycle line as Home's «02» entry — an open rehearsal or the re-check today gets a row
+  // to the exam; a planned date or «no unseen set left» is only said. No goal here: with no rehearsal there is no line.
+  const examStatus = history ? homeExamStatus({ history, blueprintIds: examBlueprints.map(b => b.id), today, ykiGoal: false, unfinished }) : null;
+  const examLine = examStatus ? examCycleLine(examStatus, today) : null;
+  const examRow = onExam && (examStatus?.kind === "due" || examStatus?.kind === "unfinished");
   const recallsDue = externalRecallsDue(externalMissions, state, today).length;
-  // The nearest scheduled day of any kind: a card review or an external mission's own recall (same day → counted together).
+  const pictureLessons = pictureMissions.map(m => m.lesson);
+  const voiceRecallsDue = pictureRecallsDue(pictureLessons, state, today).length;
+  // The nearest scheduled day of any kind: a card review or a mission's own later recall (same day → counted together).
   const next = [nextReviewDay(state, id => exercises.some(e => e.id === id) || spacedCards.some(c => c.id === id && isSpacedKind(c)), today),
-    nextExternalRecallDay(externalMissions, state, today)].filter((x): x is { day: string; count: number } => x !== null)
+    nextExternalRecallDay(externalMissions, state, today), nextPictureRecallDay(pictureLessons, state, today)].filter((x): x is { day: string; count: number } => x !== null)
     .reduce<{ day: string; count: number } | null>((m, x) => !m || x.day < m.day ? x : x.day === m.day ? { day: m.day, count: m.count + x.count } : m, null);
   const actions = [
     ...(reviews ? [{ text: `Повторити ${countUk(reviews, ["заплановане завдання", "заплановані завдання", "запланованих завдань"])}`, go: onLearn }] : []),
     ...(practiceReviews ? [{ text: `Повторити практику: ${practiceReviews} (${wordReviews === practiceReviews ? "слова з текстів" : wordReviews ? "фрази, форми, час, слова з текстів" : "фрази, форми, час"})`, go: onPractice }] : []),
     ...(retDue ? [{ text: "Пройти відкладену перевірку (нова ситуація)", go: onRetention }] : []),
     ...(recallsDue ? [{ text: `Відповісти з пам'яті: ${countUk(recallsDue, ["місія", "місії", "місій"])} із зовнішнім джерелом`, go: onExternal }] : []),
+    ...(voiceRecallsDue ? [{ text: `Відповісти з пам'яті: ${countUk(voiceRecallsDue, ["фото-місія", "фото-місії", "фото-місій"])} з живим голосом`, go: onPictures }] : []),
   ].slice(0, 4);
   return (
     <section className="panel" aria-labelledby="prog-title">
@@ -81,6 +97,12 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
       {tab === "exam" ? (
         <div role="tabpanel">
           <p>Завершені тренувальні репетиції. Вони зберігаються окремо від навчання й не змішуються з ним: тут лише кількість відповідей із ключем, без оцінки й без прогнозу YKI.</p>
+          {examLine && <>
+            <h2>Далі</h2>
+            <p data-testid="progress-exam-next">{examLine.text}</p>
+            {examRow && <ul className="choices"><li><button type="button" className="choice" onClick={onExam}>{examLine.cta}</button></li></ul>}
+            <h2>Історія репетицій</h2>
+          </>}
           <ExamHistoryList history={history} />
         </div>
       ) : (
@@ -115,13 +137,15 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
           <h2>Чотири навички</h2>
           <ul className="skill-lines">
             {SKILLS.map(s => {
-              const xs = state.diagnostics.filter(d => d.skill === s.id && !delayed(d.taskId));
-              const scored = xs.filter(d => d.status === "scored");
+              // Every answer this device knows, not only the last HISTORY_LIMIT (MOT-04): the archive keeps first outcomes.
+              const t = totals[s.id];
               return (
                 <li key={s.id}><strong>{s.uk}</strong> <span lang="fi" className="muted">· {s.fi}</span><br />
-                  {xs.length === 0 ? "Ще не тренувалося в цій версії." :
-                    s.id === "writing" || s.id === "speaking" ? `${xs.length} без оцінки — відповіді збережено; оцінити може лише людина (викладач).` :
-                    `${scored.filter(d => d.correct).length} з ${scored.length} перевірених відповідей правильні; ${xs.length - scored.length} без оцінки.`}
+                  {!t.practised ? "Ще не тренувалося в навчанні." :
+                    t.scored + t.ungraded === 0 ? "Тренувалося раніше; результати тих відповідей на цьому пристрої не збереглися." :
+                    s.id === "writing" || s.id === "speaking"
+                      ? `${t.ungraded} без оцінки${t.older ? "" : " — відповіді збережено"}; оцінити може лише людина (викладач).`   // older texts: the note below
+                      : `${t.correct} з ${t.scored} перевірених відповідей правильні; ${t.ungraded} без оцінки.`}
                   {(() => {
                     const points = timeline.find(t => t.skill === s.id)!.points;
                     // Nothing in this skill yet: one calm sentence instead of four «ще попереду» lines (COG-07).
@@ -136,6 +160,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
               );
             })}
           </ul>
+          {SKILLS.some(s => totals[s.id].older > 0) && <p className="muted" data-testid="skills-older">Тут усі відповіді, відомі на цьому пристрої. Пристрій тримає докладно останні {HISTORY_LIMIT}; з давніших лишився результат першої спроби, без тексту.</p>}
           <p className="muted">Кожна перевірка — інше, нове для тебе завдання; їхня складність не вирівняна, тому точки не складаються в лінію рівня — порівнюй їх обережно.</p>
           <p className="muted">Це твої відповіді на цьому пристрої, а не рівень B1 і не прогноз YKI.</p>
           <YkiMap state={state} onPlace={onPlace} />

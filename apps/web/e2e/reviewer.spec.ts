@@ -68,7 +68,7 @@ test("walking a task saves only into a throwaway sandbox: learner progress is ne
   await expect.poll(() => sandboxes(page)).toEqual([]);
   expect(await learnerRevision(page)).toBeNull();
   await page.goto("./");
-  await expect(page.getByText("Виконано місій:")).toContainText("0");
+  await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 0 з \d+/);
 });
 
 test("an approval without the required card fields is refused; complete decisions survive a reload and download as a file the repository script accepts", async ({ page }) => {

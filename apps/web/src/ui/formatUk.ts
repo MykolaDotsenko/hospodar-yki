@@ -2,6 +2,8 @@
  * Ukrainian number words for learner-facing labels: a clip length a learner can picture («24 с», «2 хв 24 с») instead of
  * «0.4 хв» with an English decimal point, and plural forms that agree with the number («2 питання», «5 питань»).
  */
+import type { CheckArea, DueCheckDay } from "@hospodar/domain";
+
 const rules = new Intl.PluralRules("uk");
 
 /** «24 с», «1 хв», «2 хв 24 с». Rounded to whole seconds; negative or missing lengths read as 0 с. */
@@ -56,4 +58,19 @@ export const daysBetween = (from: string, to: string) => dayNo(to) - dayNo(from)
 export function whenUk(day: string, today: string): string {
   const n = daysBetween(today, day);
   return `${n === 1 ? "завтра" : `через ${daysUk(n)}`} (${dateUk(day)})`;
+}
+
+const AREA_UK: Record<CheckArea, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння", grammar: "граматика" };
+/** «a», «a й b», «a, b і c»: «і» before a vowel, «й» otherwise (every listed word ends in a vowel). */
+export function listUk(words: readonly string[]): string {
+  if (words.length <= 1) return words[0] ?? "";
+  const last = words[words.length - 1]!;
+  return `${words.slice(0, -1).join(", ")}${/^[аеєиіїоуюя]/i.test(last) ? " і " : " й "}${last}`;
+}
+/** Why a delayed check is due today: the day after the first answer and what is checked (domain dueCheckDays). */
+export function checkDaysUk(days: readonly DueCheckDay[]): string {
+  const what = (d: DueCheckDay) => listUk(d.areas.map(a => AREA_UK[a]));
+  if (days.length === 0) return "";
+  if (days.length === 1) return `настав ${days[0]!.day}-й день після першої відповіді — ${what(days[0]!)}`;
+  return `настали дні перевірки після першої відповіді: ${days.map(d => `${d.day}-й — ${what(d)}`).join("; ")}`;
 }

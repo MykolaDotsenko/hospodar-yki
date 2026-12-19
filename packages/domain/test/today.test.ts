@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, skillPracticeCounts, todayPlan, type TodayInput } from "../src/index.ts";
+import { addDiagnostic, blankState, dueCheckDays, HISTORY_LIMIT, skillPracticeCounts, skillTotals, todayPlan, type TodayInput } from "../src/index.ts";
 
 const base: TodayInput = { delayedDue: 0, phrasesDue: 0, grammarDue: 0, hasAnyEvidence: true, practice: { reading: 4, listening: 4, writing: 4, speaking: 4 } };
 
@@ -17,6 +17,15 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     expect(todayPlan({ ...base, practice: { reading: 5, listening: 0, writing: 0, speaking: 2 } })[0]).toEqual({ kind: "skill_practice", reason: "never_practised", count: 0, skill: "listening" });
     expect(todayPlan({ ...base, practice: { reading: 5, listening: 3, writing: 7, speaking: 3 } })[0]).toEqual({ kind: "skill_practice", reason: "least_practised", count: 3, skill: "listening" });
   });
+  it("a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)", () => {
+    const practice = { reading: 5, listening: 0, writing: 7, speaking: 3 };
+    expect(todayPlan({ ...base, practice, focus: "writing" })[0]).toEqual({ kind: "skill_practice", reason: "chosen_focus", count: 7, skill: "writing" });
+    expect(todayPlan({ ...base, practice, focus: null })[0]).toEqual({ kind: "skill_practice", reason: "never_practised", count: 0, skill: "listening" });   // back to all four: the next step follows at once
+    expect(todayPlan({ ...base, practice, focus: "grammar" as never })[0]).toMatchObject({ reason: "never_practised" });                                     // not a skill: ignored
+    expect(todayPlan({ ...base, practice, delayedDue: 1, focus: "writing" }).map(a => a.kind)).toEqual(["delayed_check", "skill_practice"]);
+    expect(todayPlan({ ...base, hasAnyEvidence: false, practice: { reading: 0, listening: 0, writing: 0, speaking: 0 }, focus: "speaking" }))
+      .toEqual([{ kind: "diagnostic", reason: "start_here", count: 0, skill: null }]);
+  });
   it("is deterministic and never produces a level, percentage or readiness claim; bad counts are treated as zero", () => {
     const input = { ...base, delayedDue: -1, phrasesDue: Number.NaN, grammarDue: 1.5 };
     expect(todayPlan(input)).toEqual(todayPlan(structuredClone(input)));
@@ -28,5 +37,39 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     s = addDiagnostic(s, { skill: "reading", taskId: "d7-r-9", status: "scored", correct: false });
     s = addDiagnostic(s, { skill: "speaking", taskId: "d14-x", status: "ungraded", response: "x" });
     expect(skillPracticeCounts(s)).toEqual({ reading: 1, listening: 0, writing: 0, speaking: 0 });
+  });
+  it("MOT-04 answers that left the recent history still count: a skill trained weeks ago is never «never practised», and its totals keep the known first outcomes", () => {
+    // Day 1: speaking and two keyed listening answers; then 120 newer reading answers push them out of the recent history.
+    let s = addDiagnostic(blankState(), { skill: "speaking", taskId: "dlg-1-roleplay", status: "ungraded", response: "Hei!" }, new Date("2026-11-01T10:00:00Z"));
+    s = addDiagnostic(s, { skill: "listening", taskId: "ls-1-q1", status: "scored", correct: true, response: "0" }, new Date("2026-11-01T10:05:00Z"));
+    s = addDiagnostic(s, { skill: "listening", taskId: "ls-1-q2", status: "scored", correct: false, response: "1" }, new Date("2026-11-01T10:06:00Z"));
+    s = addDiagnostic(s, { skill: "listening", taskId: "d7-ls-9-q1", status: "scored", correct: true, response: "0" }, new Date("2026-11-08T10:00:00Z"));
+    for (let i = 0; i < HISTORY_LIMIT; i++) s = addDiagnostic(s, { skill: "reading", taskId: `rd-${i}`, status: "scored", correct: i % 2 === 0, response: "0" }, new Date("2026-11-15T10:00:00Z"));
+    expect(s.diagnostics.some(d => d.skill !== "reading")).toBe(false);                   // all gone from the recent history
+    const t = skillTotals(s);
+    expect(t.speaking).toEqual({ scored: 0, correct: 0, ungraded: 1, older: 1, practised: true });
+    expect(t.listening).toEqual({ scored: 2, correct: 1, ungraded: 0, older: 2, practised: true });   // the d7 check is not practice
+    expect(t.reading).toMatchObject({ scored: HISTORY_LIMIT, correct: HISTORY_LIMIT / 2, older: 0 });
+    expect(t.writing.practised).toBe(false);
+    expect(skillPracticeCounts(s)).toEqual({ reading: HISTORY_LIMIT, listening: 2, writing: 0, speaking: 1 });
+    const plan = todayPlan({ ...base, hasAnyEvidence: true, practice: skillPracticeCounts(s) });
+    expect(plan[0]).toMatchObject({ kind: "skill_practice", reason: "never_practised", skill: "writing" });   // not speaking or listening
+    // A legacy archive kept only the day: still practised, counted as one, never «never practised».
+    const legacy = { ...blankState(), archivedDiagnosticIds: ["old-1"], archivedSkillStartDates: { speaking: "2026-10-01" } };
+    expect(skillTotals(legacy).speaking).toEqual({ scored: 0, correct: 0, ungraded: 0, older: 0, practised: true });
+    expect(skillPracticeCounts(legacy).speaking).toBe(1);
+  });
+});
+
+describe("why a delayed check is due today names the day and what is checked (UIO-08)", () => {
+  const skill = (s: "reading" | "listening" | "writing" | "speaking", day: number | null) => ({ skill: s, due: day ? { day } : null });
+  it("groups open checks by day, skills in order and grammar last; closed ones are left out", () => {
+    expect(dueCheckDays([skill("speaking", 7), skill("reading", 7), skill("writing", 14), skill("listening", null)],
+      [{ due: { day: 7 } }, { due: null }, { due: { day: 7 } }]))
+      .toEqual([{ day: 7, areas: ["reading", "speaking", "grammar"] }, { day: 14, areas: ["writing"] }]);
+  });
+  it("nothing open → nothing to name", () => {
+    expect(dueCheckDays([skill("reading", null)], [{ due: null }])).toEqual([]);
+    expect(dueCheckDays([], [])).toEqual([]);
   });
 });

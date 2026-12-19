@@ -9,7 +9,8 @@ test("UIO-01 home: one recommended next step with its reason; four skills with c
   const today = page.locator(".today");
   await expect(today.getByRole("heading", { name: "Твій наступний крок" })).toBeVisible();
   await expect(today.locator(".btn:not(.secondary)")).toHaveCount(1);                       // exactly one primary action
-  await expect(today).toContainText("Почни з короткого знайомства");                         // brand-new learner
+  // brand-new learner; the invitation names every skill the run tries (PER-01: listening too, on a recording)
+  await expect(today).toContainText("Почни з короткого знайомства: по одному завданню на читання, аудіювання, письмо й говоріння.");
   await expect(today).toContainText(/Чому з цього:.*Рівень чи оцінку він не визначає/);     // visible reason, no level claim
   expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%/);
 
@@ -56,6 +57,53 @@ test("home follows the learner: after first practice the next step names the ski
   await expect(page.getByRole("heading", { name: "Читання з доказами" })).toBeVisible();
 });
 
+test("MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-practice").click();                                               // one phrase card: writing evidence
+  await page.getByRole("button", { name: /Фрази для життя/ }).click();
+  await page.getByRole("button", { name: /^Картка 1 / }).click();
+  await page.getByRole("textbox").fill("muuttaa Suomeen");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Те саме за змістом" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Muutin Suomeen viime vuonna.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено/)).toBeVisible();
+  await page.goto("./");
+  const today = page.locator(".today");
+  await expect(today).toContainText("Потренуй читання.");                                      // all four in turn: a never-practised skill
+  await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: усі чотири навички по черзі.");
+
+  await page.getByRole("button", { name: "Змінити мету" }).click();
+  await expect(page.getByRole("radio", { name: /^Усі чотири навички по черзі/ })).toBeChecked();
+  await page.getByRole("radio", { name: /^Говоріння/ }).check();
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: говоріння.");
+  await expect(today).toContainText("Потренуй говоріння.");
+  await expect(today).toContainText("Чому це: це твій фокус навчання. Змінити його можна в «Моя мета».");
+  await expect(page.getByTestId("nav-speaking")).toContainText("Твій фокус · Ще не тренувалося");
+  await expect(page.getByTestId("nav-reading")).not.toContainText("Твій фокус");
+
+  await page.reload();                                                                           // kept on this device
+  await expect(today).toContainText("Потренуй говоріння.");
+  await page.getByRole("group", { name: "Або склади план заняття:" }).getByRole("button", { name: "20 хв" }).click();
+  await expect(page.locator("#plan-skill")).toHaveValue("speaking");                            // a new plan starts from the focus…
+  const newTasks = page.locator("[data-testid=plan-block][data-kind=new_task]");
+  await expect(newTasks.first()).toBeVisible();
+  for (const text of await newTasks.locator(".plan-kind").allInnerTexts()) expect(text).toContain("Нова справа · Говоріння");
+  await page.locator("#plan-skill").selectOption("");                                           // …and can be changed for this session only
+  await page.getByRole("button", { name: "Закрити план" }).click();
+  await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: говоріння.");
+
+  await page.getByRole("button", { name: "Змінити мету" }).click();
+  await page.getByRole("radio", { name: /^Усі чотири навички по черзі/ }).check();
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(today).toContainText("Потренуй читання.");                                      // the next step follows the new choice at once
+  await expect(page.getByTestId("nav-writing")).toContainText("Збережено відповідей: 2");      // no answer lost by either change
+  await expect(page.getByTestId("nav-speaking")).not.toContainText("Твій фокус");
+});
+
 test("Home appears whole once the progress is read: on a slow device it says «Відкриваю…», and then no tile moves under the learner's finger", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   // A slow device: every IndexedDB open answers 1.2 s late (the open request's success handler is deferred).
@@ -81,22 +129,30 @@ test("Home appears whole once the progress is read: on a slow device it says «�
   await expect(page.getByRole("tab", { name: "Ілюстрації" })).toBeVisible();
 });
 
-test("before the app's script has arrived the page already shows the brand and «Відкриваю…», not a blank screen; the app then takes over in the same place", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 640 });
-  let arrive!: () => void;
-  const gate = new Promise<void>(r => { arrive = r; });
-  await page.route(/\/assets\/index-[^/]*\.js$/, async route => { await gate; await route.continue(); });   // a slow connection
-  await page.goto("./", { waitUntil: "commit" });
-  await expect(page.getByRole("status")).toHaveText("Відкриваю…");
-  await expect(page.locator("header .brand")).toContainText("Hospodar YKI");
-  const shell = await page.locator("header .brand").boundingBox();
-  expect(shell?.x).toBeLessThan(40);                                          // at the left, where the app draws it
-  arrive();
-  await expect(page.locator(".today")).toBeVisible();
-  expect(await page.locator("header .brand").boundingBox()).toEqual(shell);   // nothing moves when the app takes over
-  await expect(page.locator("main")).toHaveCount(1);
-  await expect(page.locator("header")).toHaveCount(1);
-  expect(await serious(page)).toEqual([]);
+test("before the app's script has arrived the page already shows the brand and «Відкриваю…», not a blank screen; the app then takes over in the same place", async ({ browser }) => {
+  // Phones (the calm-mode switch wraps under the brand) up to the widest phone layout: the brand never jumps.
+  // Each width is a first visit in its own browser profile: an installed service worker would serve the script at once.
+  const { baseURL, storageState } = test.info().project.use;
+  for (const width of [320, 390, 560]) {
+    const context = await browser.newContext({ baseURL, storageState, viewport: { width, height: 640 }, serviceWorkers: "block" });
+    const page = await context.newPage();
+    let arrive!: () => void;
+    const gate = new Promise<void>(r => { arrive = r; });
+    const slow = /\/assets\/index-[^/]*\.js$/;
+    await page.route(slow, async route => { await gate; await route.continue(); });   // a slow connection
+    await page.goto("./", { waitUntil: "commit" });
+    await expect(page.getByRole("status")).toHaveText("Відкриваю…");
+    await expect(page.locator("header .brand")).toContainText("Hospodar YKI");
+    const shell = await page.locator("header .brand").boundingBox();
+    expect(shell?.x).toBeLessThan(40);                                          // at the left, where the app draws it
+    arrive();
+    await expect(page.locator(".today")).toBeVisible();
+    expect(await page.locator("header .brand").boundingBox(), `${width} px`).toEqual(shell);   // nothing moves when the app takes over
+    await expect(page.locator("main")).toHaveCount(1);
+    await expect(page.locator("header")).toHaveCount(1);
+    expect(await serious(page)).toEqual([]);
+    await context.close();
+  }
 });
 
 test("320 px home: no horizontal scroll, tiles stack, utility links stay reachable", async ({ page }) => {

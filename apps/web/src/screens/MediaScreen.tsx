@@ -1,6 +1,6 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { addDiagnostic, type LearnerState, type Skill } from "@hospodar/domain";
-import { dialectRecordings, everydayRecordings, illustrations, librivoxWorks, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions, type Credit } from "../content/media.ts";
+import { dialectRecordings, everydayRecordings, illustrations, librivoxWorks, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions } from "../content/media.ts";
 import { externalLinks } from "../content/externalLinks.ts";
 import { learnMore } from "../content/learnMore.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -12,6 +12,7 @@ import { EchoPlayer } from "../ui/EchoPlayer.tsx";
 import { ECHO_BOUNDARIES_REVIEWED, echoCues } from "../content/echo.ts";
 import { levelRange, levelUk } from "../ui/formatUk.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { CreditLine } from "../ui/CreditLine.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Tab = "voices" | "video" | "pictures" | "illustrations" | "links";
@@ -212,15 +213,6 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
 /** Audio only. Video is rendered inline with a mandatory captions <track> (A11Y-03), never through this helper. */
 function Player({ src, label }: { kind: "audio"; src: string; label: string }) {
   return <figure className="player"><figcaption>{label}</figcaption><audio controls preload="none" src={src} aria-label={label} /></figure>;
-}
-
-function CreditLine({ c }: { c: Credit }): ReactNode {
-  return (
-    <p className="credit">
-      {c.credit} · {c.licenceUrl ? <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer">{c.licence}</a> : c.licence}
-      {c.source && <> · <a href={c.source} target="_blank" rel="noopener noreferrer">джерело</a></>}
-    </p>
-  );
 }
 
 function NoteForm({ taskId, skill, label, prompt, repository, snapshot, onSaved }: {

@@ -43,7 +43,7 @@ export function WarmUpBox({ place, state, lastTimeNext }: { place: PlaceId; stat
           {!v.revealed ? (
             <form onSubmit={e => { e.preventDefault(); act({ type: "TRY", text: input }); }}>
               <label className="field" htmlFor="warm-up-try">Пригадай фінською (своїми словами)</label>
-              <input id="warm-up-try" lang="fi" maxLength={WARM_UP_MAX_CHARS} autoComplete="off" spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
+              <input id="warm-up-try" className="answer" lang="fi" maxLength={WARM_UP_MAX_CHARS} autoComplete="off" spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
               <FinnishLetters target="warm-up-try" />
               {error && <p className="feedback error" role="alert">{error}</p>}
               <div className="actions">
@@ -66,7 +66,7 @@ export function WarmUpBox({ place, state, lastTimeNext }: { place: PlaceId; stat
       {v.phase === "first_line" && (
         <form onSubmit={e => { e.preventDefault(); act({ type: "FIRST_LINE", text: input }); }}>
           <label className="field" htmlFor="warm-up-first">Що ти скажеш першим, коли прийдеш? Напиши фінською своїми словами.</label>
-          <textarea id="warm-up-first" lang="fi" rows={2} maxLength={WARM_UP_MAX_CHARS} spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
+          <textarea id="warm-up-first" className="answer" lang="fi" rows={2} maxLength={WARM_UP_MAX_CHARS} spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
           <FinnishLetters target="warm-up-first" />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Готово</button></div>

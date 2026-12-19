@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, readingEvidence, readingReducer, readingView, scheduleMarkedWords, startReading, ReadingError,
-  type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession } from "@hospodar/domain";
+  type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession, knownTaskIds } from "@hospodar/domain";
 import { readingGlossesDraft, readingItems } from "../content/reading.ts";
 import { wordCards } from "../content/words.ts";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
@@ -14,6 +14,8 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk } from "../ui/formatUk.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
@@ -30,6 +32,9 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
+  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  const shownId = readingItems.find(i => i.id === openDraft?.session.itemId)?.id ?? selected?.id;
+  useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked" : shownId ? `text:${shownId}` : "list");   // the list returns to the row of the text just left
   useEffect(() => {
     let alive = true;
     void repository.readReadingDraft().then(row => {
@@ -79,7 +84,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Reading key={item.id} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
-  const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
+  const done = knownTaskIds(snapshot.state);
   return (
     <section className="panel" data-accent="reading" aria-labelledby="rd-title">
       <Eyebrow accent="reading">Навчання · читання</Eyebrow>
@@ -88,7 +93,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
       <TrustNote many>Тексти, що є в симуляції YKI, тут не показуються.</TrustNote>
       <ul className="choices" aria-label="Тексти">
         {readingItems.map(i => (
-          <li key={i.id}><button type="button" className="choice" onClick={() => setSelected(i)}>
+          <li key={i.id}><button type="button" className="choice" data-opens={`text:${i.id}`} onClick={() => setSelected(i)}>
             <span lang="fi">{i.title_fi}</span>
             <small>{countUk(i.questions.length, ["питання", "питання", "питань"])}{done.has(`${i.id}-transfer`) ? " · уже прочитано" : ""}</small>
           </button></li>
@@ -379,7 +384,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           }</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && v.discardable && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
+            {status !== "idle" && v.discardable && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
           </div>
           {!v.discardable && <p className="muted" data-testid="no-discard">Ключі вже показано, тому перші відповіді лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>}
         </>

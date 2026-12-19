@@ -25,7 +25,7 @@ export function ExamKeyboardCheck({ skills }: { skills: ExamSkill[] | null }) {
       <p>На цифровому іспиті відповіді друкуються. Набери речення нижче так, як бачиш, щоб перевірити клавіатуру. Нічого не зберігається й не оцінюється.</p>
       <p className="prompt" lang="fi">{KEYBOARD_SAMPLE_FI}</p>
       <label className="field" htmlFor="keyboard-typed">Набери це речення</label>
-      <input id="keyboard-typed" lang="fi" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} maxLength={KEYBOARD_MAX_CHARS}
+      <input id="keyboard-typed" className="answer" lang="fi" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} maxLength={KEYBOARD_MAX_CHARS}
         value={typed} onChange={e => { setTyped(e.target.value); setResult(null); }} />
       <div className="actions"><button type="button" className="btn secondary" onClick={() => setResult(keyboardCheck(typed))}>Перевірити клавіатуру</button></div>
       {result && (

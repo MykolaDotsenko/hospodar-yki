@@ -125,9 +125,47 @@ export function isArchivedSkillStartDates(value: unknown): value is Partial<Reco
     return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === day;
   });
 }
-/** A saved answer remains known after its response leaves the recent-history window. */
+/** A delayed check saves its answers as `d7-<id>`, `d14-<id>` or `d30-<id>` of the very item it used (skillRetention.ts). */
+const DELAYED_CHECK = /^d(?:7|14|30)-/;
+/**
+ * A saved answer remains known after its response leaves the recent-history window. An answer given in a delayed check
+ * is an answer to the same task: the check shows its keys at the end, and a listening check uses a LEARN lesson the
+ * learner had not met — so that lesson, opened later in LEARN, is a repeat, never a new first attempt (LE-01, GL-03).
+ */
 export function hasDiagnosticEvidence(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, taskId: string): boolean {
-  return (state.archivedDiagnosticIds ?? []).includes(taskId) || (state.diagnostics ?? []).some(d => d.taskId === taskId);
+  const same = (id: string) => id === taskId || (DELAYED_CHECK.test(id) && id.replace(DELAYED_CHECK, "") === taskId);
+  return (state.archivedDiagnosticIds ?? []).some(same) || (state.diagnostics ?? []).some(d => same(d.taskId));
+}
+
+/**
+ * Every task id this learner has saved evidence for: the recent history plus the ids whose answers left the bounded
+ * history (HISTORY_LIMIT). Lists mark «уже пройдено» from it, so a task done a month ago stays marked done (PSY-07).
+ */
+export function knownTaskIds(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">): Set<string> {
+  return new Set([...(state.archivedDiagnosticIds ?? []), ...(state.diagnostics ?? []).map(d => d.taskId)]);
+}
+
+/** What the first known attempt at a task earned: a key (first scored answer right), own ungraded practice, or only that it was tried. */
+export type FirstOutcome = "key" | "practice" | "tried";
+/**
+ * The first known outcome of every task the learner has met, for the place and map views (MOT-07/08). Diagnostics are
+ * append-only, so the first recent record is the first attempt. A task that left the recent history keeps its archived
+ * first outcome; an archived id without one is still tried (exposure, never an invented key). A later recent record of
+ * an archived task is a repeat and never replaces it.
+ */
+export function firstOutcomes(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds" | "archivedFirstDiagnostics">): Map<string, FirstOutcome> {
+  const out = new Map<string, FirstOutcome>();
+  const archived = new Set(state.archivedDiagnosticIds ?? []);
+  for (const e of state.archivedFirstDiagnostics ?? []) {
+    if (!archived.has(e.taskId) || out.has(e.taskId)) continue;
+    out.set(e.taskId, e.outcome === "ungraded" ? "practice" : e.outcome === "correct" && (e.skill === "reading" || e.skill === "listening") ? "key" : "tried");
+  }
+  for (const id of archived) if (!out.has(id)) out.set(id, "tried");
+  for (const d of state.diagnostics ?? []) {
+    if (out.has(d.taskId)) continue;
+    out.set(d.taskId, d.status !== "scored" ? "practice" : d.correct === true ? "key" : "tried");
+  }
+  return out;
 }
 
 /** One entry for addDiagnostic, as the evidence functions of the missions return it. */
@@ -270,6 +308,17 @@ export function nextReviewDay(state: LearnerState, known: (id: string) => boolea
   return days.length ? { day: days[0]!, count: days.filter(d => d === days[0]).length } : null;
 }
 
+/**
+ * How many of the given grammar missions the learner has finished at least once. Read from the review cards — every
+ * finished mission keeps one and they are never evicted — together with the bounded attempt history, so the number
+ * keeps growing past HISTORY_LIMIT and a mission done again on its review day still counts once. Only IDs the caller
+ * still offers (`ids`) count, so a release build never counts tasks it no longer shows.
+ */
+export function missionsFinished(state: LearnerState, ids: readonly string[]): number {
+  const seen = new Set<string>([...state.attempts.map(a => a.taskId), ...Object.keys(state.cards)]);
+  return new Set(ids.filter(id => seen.has(id))).size;
+}
+
 export interface MissionResult {
   taskId: string; grammarTag?: string; firstAnswer: string; firstCorrect: boolean;
   secondAnswer?: string; repairCorrect?: boolean | null; transferText: string; confidence?: Confidence;
@@ -355,6 +404,45 @@ export function addDiagnostic(state: LearnerState,
   next.diagnostics = history.slice(-HISTORY_LIMIT);
   return next;
 }
+/** Per-skill totals over everything this device still knows; see skillTotals. */
+export interface SkillTotals {
+  /** First answers with a key, and how many of them were right. */
+  scored: number; correct: number;
+  /** Answers saved without a mark (writing, speaking, supported listening, repeats). */
+  ungraded: number;
+  /** Of these, taken from the archive: only the first outcome is kept there, not the text. */
+  older: number;
+  /** Any ordinary LEARN answer in this skill is known, even when only its day survived (legacy archive). */
+  practised: boolean;
+}
+/**
+ * Honest progress (MOT-04): the recent history keeps the last HISTORY_LIMIT answers, so counting only it made a skill
+ * trained two weeks ago read «ще не тренувалося» and stopped the totals from growing after ~a week of daily practice.
+ * Here the known first outcome of every evicted task (archivedFirstDiagnostics) is added, and an evicted ordinary day
+ * (archivedSkillStartDates) still marks the skill as practised. Delayed checks (d7-/d14-/d30-) have their own line and
+ * are left out. An evicted task keeps one outcome, so older repeats of it are not counted again.
+ */
+export function skillTotals(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds" | "archivedFirstDiagnostics" | "archivedSkillStartDates">): Record<Skill, SkillTotals> {
+  const skills: Skill[] = ["reading", "listening", "writing", "speaking"];
+  const out = Object.fromEntries(skills.map(s => [s, { scored: 0, correct: 0, ungraded: 0, older: 0, practised: false }])) as Record<Skill, SkillTotals>;
+  for (const d of state.diagnostics ?? []) {
+    const t = out[d.skill];
+    if (!t || DELAYED_CHECK.test(d.taskId)) continue;
+    t.practised = true;
+    if (d.status === "scored") { t.scored++; if (d.correct === true) t.correct++; } else t.ungraded++;
+  }
+  const archived = new Set(state.archivedDiagnosticIds ?? []), counted = new Set<string>();
+  for (const e of state.archivedFirstDiagnostics ?? []) {
+    const t = out[e.skill];
+    if (!t || !archived.has(e.taskId) || counted.has(e.taskId) || DELAYED_CHECK.test(e.taskId)) continue;
+    counted.add(e.taskId);
+    t.practised = true; t.older++;
+    if (e.outcome === "ungraded") t.ungraded++; else { t.scored++; if (e.outcome === "correct") t.correct++; }
+  }
+  for (const s of skills) if (state.archivedSkillStartDates?.[s]) out[s].practised = true;
+  return out;
+}
+
 export function skillSummary(state: LearnerState) {
   const skills: Skill[] = ["reading", "listening", "writing", "speaking"];
   return Object.fromEntries(skills.map(skill => {

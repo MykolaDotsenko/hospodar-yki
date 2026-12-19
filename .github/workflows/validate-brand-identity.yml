@@ -24,6 +24,17 @@ on:
       - 'research/design/16-color-attention-memory-research-2026-10.md'
       - 'research/design/color-memory-evidence-v1.json'
       - 'scripts/validate_color_memory_policy.py'
+      - 'scripts/tests/test_validate_color_memory_policy.py'
+      # AC-45: the colour-claim scan reads these texts, so a new «+26 %» anywhere fails here
+      - 'docs/**'
+      - 'research/**'
+      - 'learning/**'
+      - 'sources/**'
+      - 'knowledge/**'
+      - 'app/**'
+      - 'apps/web/src/**'
+      - 'README.md'
+      - 'AGENTS.md'
       - 'scripts/validate_brand_identity.py'
       - '.github/workflows/validate-brand-identity.yml'
   pull_request:
@@ -49,6 +60,17 @@ on:
       - 'research/design/16-color-attention-memory-research-2026-10.md'
       - 'research/design/color-memory-evidence-v1.json'
       - 'scripts/validate_color_memory_policy.py'
+      - 'scripts/tests/test_validate_color_memory_policy.py'
+      # AC-45: the colour-claim scan reads these texts, so a new «+26 %» anywhere fails here
+      - 'docs/**'
+      - 'research/**'
+      - 'learning/**'
+      - 'sources/**'
+      - 'knowledge/**'
+      - 'app/**'
+      - 'apps/web/src/**'
+      - 'README.md'
+      - 'AGENTS.md'
       - 'scripts/validate_brand_identity.py'
       - '.github/workflows/validate-brand-identity.yml'
 permissions:
@@ -64,8 +86,10 @@ jobs:
           python-version: '3.12'
       - name: Verify SVG mark, two-mode navigation and accessible color pairs
         run: python3 scripts/validate_brand_identity.py
-      - name: Verify source-grounded color-memory cue policy
-        run: python3 scripts/validate_color_memory_policy.py
+      - name: Verify source-grounded color-memory cue policy (AC-45 cue scope, no effect size as a percentage)
+        run: |
+          python3 scripts/validate_color_memory_policy.py
+          python3 -m unittest discover -s scripts/tests -p 'test_validate_color_memory_policy.py' -v
       - name: Verify tokens.json is the only app colour source, contrast pairs and DESIGN-01a roles
         run: |
           python3 scripts/validate_design_tokens.py

@@ -1,5 +1,5 @@
-import { delayedTransferQueue, dueCards, externalRecallsDue, goalPlaces, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
-  type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction } from "@hospodar/domain";
+import { delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+  type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
@@ -9,13 +9,18 @@ import { spacedCards } from "../content/words.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
 import { externalMissions } from "../content/externalMissions.ts";
+import { pictureMissions } from "../content/pictureMissions.ts";
 import { Icon, type IconName } from "../ui/icons.tsx";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
 import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type PlanTarget } from "./SessionPlanPanel.tsx";
 import { MyGoals, Welcome } from "./Welcome.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { countUk, daysUk } from "../ui/formatUk.ts";
+import { checkDaysUk, countUk, daysUk, listUk } from "../ui/formatUk.ts";
+import { examCycleLine } from "../ui/examCycle.ts";
+import { examBlueprints } from "../content/exam.ts";
+import { DIAGNOSTIC_SKILLS_UK, diagnosticFinished } from "../content/diagnostic.ts";
+import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 
 export type HomeTarget = "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
@@ -28,12 +33,16 @@ const SKILL_WHAT: Record<Skill, string> = {
 };
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
 
+/** Later own recalls open today, by kind of mission; `first` is where the oldest one waits. */
+type RecallsDue = { external: number; pictures: number; first: "external" | "pictures" };
+
 /** What the learner reads for each recommended step: the action, why now, and the button. Never a level or a score. */
 /** `wordsDue`: how many of the due practice cards are words the learner marked in texts (named as words, not phrases). */
-function describe(a: TodayAction, wordsDue = 0): { title: string; why: string; cta: string; go: HomeTarget } {
+/** `checkDays`: the delayed checks open today by day (dueCheckDays), so «why now» names the day and what is checked. */
+function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }, checkDays: readonly DueCheckDay[] = []): { title: string; why: string; cta: string; go: HomeTarget } {
   switch (a.kind) {
     case "delayed_check": return { title: "Сьогодні є відкладена перевірка: нове завдання без підказки.", go: "retention", cta: "Пройти",
-      why: "Чому зараз: минуло 7, 14 або 30 днів після заняття. Так видно, що справді залишилося в пам'яті." };
+      why: `Чому зараз: ${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"}. Так видно, що справді залишилося в пам'яті.` };
     case "phrase_review": {
       const words = Math.min(wordsDue, a.count), onlyWords = words === a.count;
       return { title: `Повтори ${words === 0 ? "фрази, які минулого разу не вдалося згадати" : onlyWords ? "слова, які ти позначив(ла) в текстах" : "фрази, які минулого разу не вдалося згадати, і слова з текстів"}: ${a.count}.`,
@@ -42,42 +51,63 @@ function describe(a: TodayAction, wordsDue = 0): { title: string; why: string; c
     }
     case "grammar_review": return { title: `Повтори граматичні завдання, заплановані на сьогодні: ${a.count}.`, go: "mission", cta: "Повторити граматику",
       why: "Чому зараз: настав запланований день повторення цих завдань." };
-    case "own_recall": return { title: `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} із зовнішнім джерелом.`, go: "external", cta: "Відповісти з пам'яті",
+    case "own_recall": return { go: recalls.first, cta: "Відповісти з пам'яті",
+      title: recalls.pictures === 0 ? `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} із зовнішнім джерелом.`
+        : recalls.external === 0 ? `Відповідай з пам'яті, без фото, запису й зразка: ${countUk(a.count, ["фото-місія", "фото-місії", "фото-місій"])} з живим голосом.`
+        : `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} — ${recalls.external} із зовнішнім джерелом і ${recalls.pictures} з живим голосом.`,
       why: "Чому зараз: наприкінці місії завдання саме назвало цей день. Відповідь через кілька днів без підказок показує, що справді залишилося в пам'яті." };
-    case "diagnostic": return { title: "Почни з короткого знайомства: по одному завданню на читання, письмо й говоріння.", go: "diagnostic", cta: "Почати діагностику",
+    case "diagnostic": return { title: `Почни з короткого знайомства: по одному завданню на ${listUk(DIAGNOSTIC_SKILLS_UK)}.`, go: "diagnostic", cta: "Почати діагностику",
       why: "Чому з цього: так застосунок побачить твої перші відповіді. Рівень чи оцінку він не визначає." };
     case "skill_practice": return { title: `Потренуй ${ACCUSATIVE[a.skill!]}.`, go: SKILL_VIEW[a.skill!], cta: `Тренувати ${ACCUSATIVE[a.skill!]}`,
-      why: a.reason === "never_practised" ? "Чому це: з цієї навички ще немає жодної твоєї відповіді."
+      why: a.reason === "chosen_focus" ? "Чому це: це твій фокус навчання. Змінити його можна в «Моя мета»."
+        : a.reason === "never_practised" ? "Чому це: з цієї навички ще немає жодної твоєї відповіді."
         : `Чому це: тут найменше практики серед чотирьох навичок — збережено відповідей: ${a.count}.` };
   }
 }
 
-export function HomeScreen({ state, go, openPlace, guide = false, session = null, onSession = () => {}, start = () => {}, goals = null, onGoals = () => {} }: {
+/** What the learner's rehearsals so far mean today (domain homeExamStatus), as the line and the action of the «02» entry. */
+export function HomeScreen({ state, go, openPlace, guide = false, session = null, onSession = () => {}, start = () => {}, goals = null, onGoals = () => {}, examCycle = null }: {
   state: LearnerState | null; go: (v: HomeTarget) => void; openPlace: (id: PlaceId) => void; guide?: boolean;
   /** «План заняття» (DEC-01 10/20/30): kept by App in memory only; when present it replaces the next-step card (one main action). */
   session?: ActiveSession | null; onSession?: (s: ActiveSession | null) => void; start?: (v: PlanTarget, id: string | null) => void;
   /** The learner's own goals and the first-run mark (storage/goals.ts). */
   goals?: GoalRecord | null; onGoals?: (r: GoalRecord) => void;
+  /** The rehearsal history and whether a rehearsal is open, read from the exam's own store (null: not read). */
+  examCycle?: { history: ExamHistoryRecord[]; unfinished: boolean } | null;
 }) {
   const welcome = shouldWelcome(state, goals);
+  // TZ-EXAM-19 + MOT-02: the re-check 14 days after a rehearsal, an open rehearsal, or — for the YKI goal — where to start.
+  const examStatus = examCycle && !welcome ? homeExamStatus({ history: examCycle.history, blueprintIds: examBlueprints.map(b => b.id), today: localDate(),
+    ykiGoal: goals?.goals.includes("yki") ?? false, unfinished: examCycle.unfinished }) : null;
+  const examLine = examStatus ? examCycleLine(examStatus, localDate()) : null;
   const goalPlaceIds = goalPlaces(goals);
+  const focus = focusSkill(goals);                       // MODE-05 / LEARN-03: the learner's own skill focus, or null
   const done = state?.attempts.length ?? 0;
+  // Grammar missions only, each counted once and past the bounded history (missionsFinished): photo, external and other
+  // work is counted on its own tiles, so the line names what it counts instead of «Виконано місій: 0» after them.
+  const finished = state ? missionsFinished(state, exercises.map(e => e.id)) : 0;
   const grammarDue = state ? dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length : 0;
   const practiceDueNow = state ? practiceDue(state, spacedCards) : [];
   const phrasesDue = practiceDueNow.length;
   const wordsDue = practiceDueNow.filter(c => c.kind === "word").length;
   const skillQueue = state ? skillRetentionQueue(state, skillRetentionBank) : [];
-  const delayedDue = state ? delayedTransferQueue(state, transferBank).filter(q => q.due).length + skillQueue.filter(q => q.due).length : 0;
+  const transferQueue = state ? delayedTransferQueue(state, transferBank) : [];
+  const delayedDue = transferQueue.filter(q => q.due).length + skillQueue.filter(q => q.due).length;
+  const checkDays = dueCheckDays(skillQueue, transferQueue);
   const practice = state ? skillPracticeCounts(state) : { reading: 0, listening: 0, writing: 0, speaking: 0 };
-  const recallsDue = state ? externalRecallsDue(externalMissions, state).length : 0;
-  const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, recallsDue, practice,
-    hasAnyEvidence: state.attempts.length > 0 || state.diagnostics.length > 0 }) : [];
-  const [first, ...rest] = plan.map(a => describe(a, wordsDue));
+  const externalDue = state ? externalRecallsDue(externalMissions, state) : [];
+  const pictureDue = state ? pictureRecallsDue(pictureMissions.map(m => m.lesson), state) : [];
+  const recallsDue = externalDue.length + pictureDue.length;
+  const recalls: RecallsDue = { external: externalDue.length, pictures: pictureDue.length,
+    first: pictureDue.length > 0 && (externalDue.length === 0 || pictureDue[0]!.opens < externalDue[0]!.opens) ? "pictures" : "external" };
+  const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, recallsDue, practice, focus,
+    hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
+  const [first, ...rest] = plan.map(a => describe(a, wordsDue, recalls, checkDays));
   const tileState = (skill: Skill) => {
     const q = skillQueue.find(x => x.skill === skill);
     const saved = practice[skill] ? `Збережено відповідей: ${practice[skill]}` : "Ще не тренувалося";
     const later = q?.due ? " · відкладена перевірка сьогодні" : q?.anchorDate && q.nextDay ? ` · перевірка через ${daysUk(q.nextDay - q.ageDays)}` : "";
-    return saved + later;
+    return (skill === focus ? "Твій фокус · " : "") + saved + later;
   };
   const estate = state ? placeProgress(state, placeIndex) : [];
   const doors = estate.filter(p => p.doorOpen).length, keys = estate.reduce((n, p) => n + p.keys, 0);
@@ -88,10 +118,10 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
       note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
     { id: "practice", icon: "practice", label: `Практика без підказки${phrasesDue > 0 ? ` · повторити ${phrasesDue}` : ""}`, note: "Фрази, реакції, власна думка", to: "practice" },
     { id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" },
-    { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${recallsDue > 0 ? ` · з пам'яті сьогодні: ${recallsDue}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
-    { id: "pictures", icon: "photo", label: "Фото-місії", note: "Опиши справжнє місце у Фінляндії", to: "pictures" },
+    { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${externalDue.length > 0 ? ` · з пам'яті сьогодні: ${externalDue.length}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
+    { id: "pictures", icon: "photo", label: `Фото-місії${pictureDue.length > 0 ? ` · з пам'яті сьогодні: ${pictureDue.length}` : ""}`, note: "Справжні місця у Фінляндії, деякі — з живим голосом", to: "pictures" },
     { id: "media", icon: "media", label: "Медіатека", note: "Живі голоси й відео з джерелами", to: "media" },
-    { id: "diagnostic", icon: "start", label: state?.diagnostics.some(d => d.skill === "writing") ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" },
+    { id: "diagnostic", icon: "start", label: state && diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" },
   ];
 
   return (
@@ -111,8 +141,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
               {rest.map(r => <li key={r.cta}><span><UkWithFi text={r.title} /></span> <button type="button" className="btn secondary" onClick={() => go(r.go)}>{r.cta}</button></li>)}
             </ul>
           )}
-          {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds }))} />}
-          <p className="muted today-count" aria-live="polite">Виконано місій: <strong>{done}</strong> · на повторення сьогодні: <strong>{grammarDue}</strong></p>
+          {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds, skill: focus }))} />}
+          {exercises.length > 0 && <p className="muted today-count" aria-live="polite" data-testid="grammar-count">Граматичні місії: пройдено <strong>{finished}</strong> з {exercises.length} · на повторення сьогодні: <strong>{grammarDue}</strong></p>}
         </section>
       )}
 
@@ -127,7 +157,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
           <span className="mode-number">02</span>
           <strong>Симуляція YKI</strong>
           <small id="exam-note">Тренувальна репетиція з 4 навичок, без підказок. Не офіційний YKI: правила цифрового іспиту 2027 ще не підтверджено.</small>
-          <span className="mode-cta">Почати репетицію →</span>
+          {examLine && <small className="mode-status" data-testid="exam-cycle">{examLine.text}</small>}
+          <span className="mode-cta">{examLine?.cta ?? "Почати репетицію"} →</span>
         </button>
       </div>
 

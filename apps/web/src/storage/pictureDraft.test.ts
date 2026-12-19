@@ -48,3 +48,39 @@ describe("Picture Mission reducer-replayed checkpoint, IV-REQ-06", () => {
     expect(pictureView(transferred(), m.lesson).models_fi).toBeNull();
   });
 });
+
+describe("a voice mission's checkpoint (audio-visual lessons): the slower help stays on record; a photo mission's drafts are untouched", () => {
+  const voice = pictureMissions.find(x => x.audio)!;
+  const vStart = () => startPicture(voice.lesson);
+  const slow = () => pictureReducer(vStart(), voice.lesson, { type: "SLOWER" });
+
+  it("all five audio-visual lessons are offered in a beta build, each with an admitted human recording and photo", () => {
+    const voiced = pictureMissions.filter(x => x.audio);
+    expect(voiced.map(x => x.lesson.lesson_id).sort()).toEqual(
+      ["av-a13-market-numbers", "av-a13-shop-repair", "av-a21-bus-metro-transfer", "av-a21-library-clarify", "av-a22-train-new-plan"]);
+    for (const x of voiced) {
+      expect(x.audio!.id).toBe(x.lesson.audio_id);
+      expect(x.audio!.credit.credit, x.lesson.lesson_id).toBeTruthy();
+      expect(x.picture.id).toBe(x.lesson.image_id);
+      expect(x.lesson.audio_relation_uk, x.lesson.lesson_id).toMatch(/[а-яіїєґ]/i);        // said in Ukrainian, not the English note
+    }
+  });
+
+  it("a slower voice survives a reload with the first answer and after it; forged or misplaced it is refused", () => {
+    expect(validPictureDraft(picturePayload(slow(), "En ymmärrä.", voice), voice)).toBe(true);
+    const slowSupport = pictureReducer(slow(), voice.lesson, { type: "SUBMIT_FIRST", text: "En ymmärrä." });
+    expect(validPictureDraft(picturePayload(slowSupport, "", voice), voice)).toBe(true);
+    expect(validPictureDraft(picturePayload(pictureReducer(slowSupport, voice.lesson, { type: "CONTINUE" }), "", voice), voice)).toBe(true);
+    const raw = picturePayload(vStart(), "", voice);
+    for (const f of [
+      { ...raw, session: { ...vStart(), slower: false } },                                        // only `true` is a record
+      { ...raw, session: { ...vStart(), slower: "yes" } },
+      { ...picturePayload(start(), "", m), session: { ...start(), slower: true } },               // a photo mission has no voice to slow
+    ]) expect(validPictureDraft(f, f.session.lessonId === m.lesson.lesson_id ? m : voice)).toBe(false);
+  });
+
+  it("a changed recording makes an old voice draft stale; a photo mission hashes exactly what it did before the voice missions", () => {
+    expect(pictureFingerprint({ ...voice, audio: { ...voice.audio!, url: voice.audio!.url + "?v2" } })).not.toBe(pictureFingerprint(voice));
+    expect(pictureFingerprint(m)).toBe(pictureFingerprint({ lesson: m.lesson, picture: m.picture }));
+  });
+});

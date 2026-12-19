@@ -214,8 +214,8 @@ export const reviewBanks: ReviewBank[] = [
     source: { kind: "public_domain", license: "public-domain", urlField: "source_page" },
     where_uk: "Медіатека", walk: { screen: "media", perItem: false },
     ...rows(librivox, "items", `${B1}/audio-training/librivox-human.json`) },
-  { id: "audio-visual", title_uk: "A1: звук і фото (старий застосунок)", skills: ["listening", "speaking"], audio: true, source: ORIGINAL,
-    where_uk: "Лише в старому застосунку app/ (тут показано повністю)", walk: null,
+  { id: "audio-visual", title_uk: "A1–A2: живий голос і фото", skills: ["listening", "writing"], audio: true, source: ORIGINAL,
+    where_uk: "Фото-місії → «З живим голосом» (лише ті, для яких є допущені фото й запис)", walk: { screen: "pictures", perItem: false },
     ...rows(audioVisual, "items", "learning/exercises/a1/audio-visual/lessons.json") },
 ];
 

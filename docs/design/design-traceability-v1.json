@@ -1,6 +1,6 @@
 {
   "schema": "hospodar-design-traceability-v1",
-  "updated": "2026-11-14",
+  "updated": "2026-12-19",
   "purpose": "Every design/UX requirement from the canonical spec and research has an honest implementation status; ENFORCED and PARTIAL entries point to tests that exist. Checked by scripts/validate_design_traceability.py. Status describes the product, not a learning effect.",
   "sources": [
     "docs/15-two-modes-skill-scopes.md",
@@ -282,6 +282,10 @@
         {
           "file": "apps/web/e2e/design.spec.ts",
           "contains": "DESIGN-11 authored form language: two typefaces loaded from the app itself, square ruled surfaces, one signature cut per screen"
+        },
+        {
+          "file": "apps/web/src/design-language.test.ts",
+          "contains": "every text input and textarea is a styled field"
         }
       ],
       "gap": "Rejected by tests in apps/web: emoji, gradients, glass blur, animation loops, drop shadows, accent stripes down the left edge of a box, rounded cards and pill shapes, uppercase tracked labels; rendered Home, task and exam screens are checked for these, and lists are ruled rows instead of card grids (brand identity §9, 15.11.2026). Still open: review by a human designer (no screenshot diff), one human-made illustration style (DESIGN-07), and the legacy app/ keeps its earlier look."
@@ -367,6 +371,10 @@
         {
           "file": "apps/web/e2e/focus.spec.ts",
           "contains": "focus budget and orientation hold on every mission step"
+        },
+        {
+          "file": "apps/web/e2e/calm.spec.ts",
+          "contains": "DESIGN-16 calm mode stays reachable on a phone"
         }
       ]
     },
@@ -563,7 +571,7 @@
       "id": "COLOR-14",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Semantic correspondence cue only after attempt, with text labels",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
@@ -576,9 +584,17 @@
         {
           "file": "apps/web/e2e/reading.spec.ts",
           "contains": "IV-REQ-05 reading: answer first; keys + exact evidence span with label only after; EXAM texts excluded; saved honestly"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "evidence-guided-listening: only in the review after the answers, the transcript marks where each answer is said and a button replays from about that place"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "EXAM rehearsal (XState): no aids before finish, persisted navigation survives reload, results only after a durable finish"
         }
       ],
-      "gap": "Correspondence cue (evidence highlighted with a text label) only after the learner's answer — in dialogues and reading texts. Not yet in listening transcripts."
+      "note": "The correspondence cue (the same restrained cue colour + a text label «← питання N» / «← тут це сказано») appears only after the learner's own answer: in dialogues, reading texts and, since the evidence-guided listening review, listening transcripts; never during an EXAM attempt (the exam firewall finds no .learning-cue/.evidence-span). A cue between a verified VTT and the current line is not used: subtitle timing is not editorially verified (AUD-02)."
     },
     {
       "id": "COLOR-15",
@@ -706,6 +722,10 @@
         {
           "file": "apps/web/e2e/skill-retention.spec.ts",
           "contains": "not repeatable; alone on the screen; a wrong answer names the key as «ключ»"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "one main action on the checks screen (UIO-01): a due grammar check above keeps its save as the filled button; every skill check below is secondary"
         }
       ]
     },
@@ -761,6 +781,14 @@
         {
           "file": "packages/domain/test/next-review.test.ts",
           "contains": "a missed task comes back tomorrow: the next review day is tomorrow with one task"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 diagnostic listening: the recording answered here is «уже прослухано» in the listening list; answering it there again is a repeat, and the start stays the diagnostic's first answers"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step"
         }
       ]
     },
@@ -858,6 +886,42 @@
         {
           "file": "packages/domain/test/external-recall.test.ts",
           "contains": "external recall: the nearest day a recall opens is named with how many open then; an open or answered one is not «next»"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "picture recall: due recalls oldest first; the next day with how many open then; «Kirjoita» is writing, «Kerro»/«Keksi» speaking; the earlier text only without the app's tag"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "voice mission recall (spaced retrieval, MEM-01): on the day its Finnish later task names, the mission comes back without photo, recording, model or earlier answer; ungraded, once; the earlier text only after saving"
+        },
+        {
+          "file": "packages/domain/test/mission.test.ts",
+          "contains": "a mission done again on its review day counts once; tasks the build no longer offers do not count"
+        },
+        {
+          "file": "packages/domain/test/mission.test.ts",
+          "contains": "keeps counting after the bounded attempt history drops old records: the review card stays"
+        },
+        {
+          "file": "apps/web/e2e/mission.spec.ts",
+          "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "groups open checks by day, skills in order and grammar last; closed ones are left out"
+        },
+        {
+          "file": "apps/web/src/ui/formatUk.test.ts",
+          "contains": "names the day after the first answer and what is checked; several days each with their own areas"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 diagnostic listening: the recording answered here is «уже прослухано» in the listening list; answering it there again is a repeat, and the start stays the diagnostic's first answers"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step"
         }
       ]
     },
@@ -974,6 +1038,10 @@
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
           "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
         }
       ]
     },
@@ -1444,9 +1512,33 @@
         {
           "file": "packages/domain/test/picture-mission.test.ts",
           "contains": "support shows models + gloss; transfer hides photo, models and gloss; evidence is ungraded"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "first answer: photo + voice + listening question + a Ukrainian instruction, no model, no self-check, no solution illustration"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "new situation: no photo, no voice, no listening question, no model; its own Ukrainian instruction; the idea for another day only when done"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "voice mission recall (spaced retrieval, MEM-01): on the day its Finnish later task names, the mission comes back without photo, recording, model or earlier answer; ungraded, once; the earlier text only after saving"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "a voice mission lives in its place: «Магазини та послуги» lists it with its level and opens it; the own answers open the door without any YKI map cell; on the named day the same row opens the recall"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "a row names the mission by its own title or by the place its photo shows, never by what the description says to look for"
         }
       ],
-      "gap": "8 image-led missions (a1/image-led, S2-pending) on rights-admitted photos. The Ukrainian gloss is scene-level (photo alt_uk), not per chunk; the 7–14-day repeat with a different unseen image is not built; no effect claim from pictures."
+      "gap": "8 image-led missions (a1/image-led, S2-pending) on rights-admitted photos. The Ukrainian gloss is scene-level (photo alt_uk), not per chunk; the 7–14-day repeat with a different unseen image is not built; no effect claim from pictures. Since 19.12.2026 the five A1.3–A2.2 audio-visual lessons (a1/audio-visual, S2-pending drafts) run in apps/web «Фото-місії → З живим голосом» on four admitted human recordings and five rights-admitted photos: the learner starts the voice and answers the listening question before any model (a slower voice before the answer is help, saved durably before it slows and named beside the answer), models, a self-check question and the solution illustration only after the first answer, then a new situation without photo, recording or translation; a Ukrainian line says how the recording relates to the photo (it is not always the same scene); the later task only at the end: when it names its day («huomenna», «viikon päästä/kuluttua» — 3 of the 5 lessons) the mission comes back on that day as an own recall without photo, recording, model or the earlier answer (shared with external-source missions), otherwise it stays a suggestion; no reminder outside the app. Release builds show none until S2 publishes them. Since 19.12.2026 each mission is also listed in its life place, and a row names the mission by its title or by the place its photo shows — the rest of the Ukrainian description (what to look for) waits for the step after the own answer."
     },
     {
       "id": "IV-REQ-07",
@@ -1590,6 +1682,14 @@
         {
           "file": "apps/web/e2e/location-scheme.spec.ts",
           "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll — and without splitting a Finnish form or an ending between lines"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 at 320 px the diagnostic's listening step and its review reflow without a horizontal page scroll — the player is never wider than its column (WCAG 1.4.10)"
+        },
+        {
+          "file": "apps/web/e2e/places.spec.ts",
+          "contains": "«Перед справою» at 320 px and 200 % text: the own-try and first-line fields are full-width answer fields"
         }
       ]
     },
@@ -1637,8 +1737,22 @@
       "id": "A10-06",
       "source": "research/ux/22-r10-accessibility-mobile-qa-2026-10.md",
       "summary": "Focused element not entirely obscured",
-      "status": "NOT_YET",
-      "plan": "add Playwright check when sticky UI appears"
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "A10-06 (WCAG 2.4.11): with a word's meaning open — pinned to the bottom of the screen or of the text's column — nothing the keyboard moves to is hidden under it; closed, the page keeps no reserved space"
+        },
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "a tapped word's meaning opens in view: on a laptop the text's own column no longer leaves it below the screen, on a phone it is pinned to the bottom; the tapped word stays in view"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 px reflow and 200 % text, focus never hidden; no engagement theatre, notification prompts or tracking"
+        }
+      ],
+      "note": "The sticky UI that appeared is the open word meaning (pinned to the bottom of the screen on a phone, of the text's own column on a wide screen). While it is open the page and that column keep its height free at the bottom (scroll-padding), so focus never lands under it (the walk found a word entirely hidden at 390 px and at 1024 px before the fix); opening a meaning brings it into view (on a 1280×800 laptop it used to open below the screen). The wide-screen source column is sticky beside the task, never over it. WebKit skips the keyboard walk (it does not tab to buttons by default)."
     },
     {
       "id": "A10-07",
@@ -2197,6 +2311,14 @@
         {
           "file": "packages/domain/test/external-recall.test.ts",
           "contains": "external recall: the delay is read only from an unambiguous Finnish phrase; a text without one stays a suggestion"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "picture recall: the day comes only from each lesson's own Finnish later task; «myöhemmin» or no day stays a suggestion; photo missions have none"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "voice mission recall (spaced retrieval, MEM-01): on the day its Finnish later task names, the mission comes back without photo, recording, model or earlier answer; ungraded, once; the earlier text only after saving"
         }
       ]
     },
@@ -2465,6 +2587,10 @@
         {
           "file": "packages/domain/test/skill-retention.test.ts",
           "contains": "the first known skill day survives history eviction before any delayed check"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "a lesson met in a delayed listening check is a repeat in LEARN: its keys were shown, so a later answer is never a new first attempt (LE-01)"
         }
       ],
       "gap": "All four skills now have day 7/14/30 checks on new items (reading: 3 withheld texts; writing/speaking: 3 withheld theme prompts each; listening: the first lesson this learner has not met, EXAM lessons excluded), missed/late recorded. Gaps: speaking is a typed plan, not a recorded voice; the listening pool is small (5 lessons, synthetic single voice + 1 human story) and runs out; all items S2-pending; no baseline-vs-delayed comparison per skill. The earliest known ordinary LEARN day per skill survives diagnostic eviction and Web restore (no scores or text retained); delayed answers never create an anchor."
@@ -2756,9 +2882,21 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "media library: licensed voices with credit, learner-started, same text in two voices; axe clean"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll"
+        },
+        {
+          "file": "apps/web/e2e/calm.spec.ts",
+          "contains": "DESIGN-16 calm mode stays reachable on a phone"
+        },
+        {
+          "file": "apps/web/e2e/yki-map.spec.ts",
+          "contains": "at 200 % text the table box scrolls by keyboard"
         }
       ],
-      "gap": "axe + keyboard + 320 px/200 % automated; TalkBack/VoiceOver and real devices NOT RUN."
+      "gap": "axe + keyboard + 320 px/200 % automated (whole-suite runs at 320 px — light, dark, and 200 % text — with a reflow check at every DOM change; the 200 % run found the offline download bar and the warm-up fields too wide, both fixed and guarded; a scrolling table box is keyboard-reachable); TalkBack/VoiceOver and real devices NOT RUN."
     },
     {
       "id": "R11",
@@ -2831,6 +2969,10 @@
         {
           "file": "apps/web/src/media-rules.test.ts",
           "contains": "media rules: every <audio>/<video> is registered with its context and an E2E check; task recordings use the one task player"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · voice mission: quiet until started, no browser speed menu; a slower voice before the first answer waits at 1× until the help is saved, and the help survives a reload"
         }
       ]
     },
@@ -2952,6 +3094,18 @@
         {
           "file": "packages/domain/test/media-rules.test.ts",
           "contains": "a slower speed makes the delayed listening check ungraded, shows no text and does not replace listening"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · voice mission: quiet until started, no browser speed menu; a slower voice before the first answer waits at 1× until the help is saved, and the help survives a reload"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "a slower voice before the first answer is help on record and named in the evidence; never on a photo mission or after the answer"
+        },
+        {
+          "file": "apps/web/src/storage/pictureDraft.test.ts",
+          "contains": "a slower voice survives a reload with the first answer and after it; forged or misplaced it is refused"
         }
       ]
     },
@@ -3005,6 +3159,10 @@
         {
           "file": "apps/web/src/media-rules.test.ts",
           "contains": "media rules: nothing autoplays or is played by code without the learner; the task player hides the browser speed menu"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · voice mission: quiet until started, no browser speed menu; a slower voice before the first answer waits at 1× until the help is saved, and the help survives a reload"
         }
       ]
     },
@@ -3021,6 +3179,14 @@
         {
           "file": "packages/domain/test/writing-clinic.test.ts",
           "contains": "spot → issues reports found/missed by sentence, then the model; model hidden again in transfer"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "new situation: no photo, no voice, no listening question, no model; its own Ukrainian instruction; the idea for another day only when done"
         }
       ]
     },
@@ -4607,6 +4773,10 @@
         {
           "file": "apps/web/e2e/practice.spec.ts",
           "contains": "Phrase card: model hidden until own answer, self-comparison required before the new situation"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
         }
       ]
     },
@@ -4722,9 +4892,13 @@
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "atomically commits the finished mission and removes its draft; rejects replay"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "discarding a draft asks first (WCAG 3.3.4): «Залишити» keeps the text and gives focus back to the button; «Так, відкинути» removes it from the device, also after a reload"
         }
       ],
-      "gap": "Screen reader (TalkBack/VoiceOver) and real devices not tested."
+      "gap": "Deleting the learner's own words is confirmed: every LEARN «Відкинути чернетку» (next to «Зберегти та вийти») only asks first, and the exam's «Нова репетиція» asks when the finished rehearsal holds own texts or voice (WCAG 3.3.4), so a mis-tap no longer loses them. Screen reader (TalkBack/VoiceOver) and real devices not tested."
     },
     {
       "id": "QL-09",
@@ -4894,9 +5068,13 @@
         {
           "file": "apps/web/src/pwa/offline.test.ts",
           "contains": "offline navigation gets the cached shell; media not saved by the learner goes to the network; saved media answers ranges with 206"
+        },
+        {
+          "file": "apps/web/e2e/offline.spec.ts",
+          "contains": "R11-11: after the whole browser is closed and opened again with no network, the app opens from the device with the learner's goal, saved answers and an open rehearsal intact"
         }
       ],
-      "gap": "Offline reload tested; a full browser restart and eviction under storage pressure are not tested."
+      "gap": "Offline reload and a full browser restart with no network are tested in Chromium (persistent profile: goal, saved LEARN answers and an open rehearsal survive). Eviction under storage pressure, a real device restart and the media packs across a restart are not tested."
     },
     {
       "id": "R11-12",
@@ -5083,8 +5261,13 @@
         {
           "file": "packages/domain/test/goals.test.ts",
           "contains": "goals prefer their places among equals in the session plan, with a visible reason; skill balance still comes first"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
         }
-      ]
+      ],
+      "note": "The goal «Скласти іспит YKI» now has an effect of its own: with no rehearsal yet, Home's «02» entry says where to start (how the exam looks, then one skill); it never filters or ranks anything else."
     },
     {
       "id": "MOT-03",
@@ -5127,6 +5310,26 @@
         {
           "file": "packages/domain/test/places.test.ts",
           "contains": "known first outcomes preserve earned keys and ungraded practice after eviction and replay"
+        },
+        {
+          "file": "apps/web/e2e/restore.spec.ts",
+          "contains": "PSY-07 a text done long ago stays «уже прочитано» once its answers left the recent history (archive), and its repeat is still a repeat; Home says «ще раз» only after a finished diagnostic"
+        },
+        {
+          "file": "apps/web/src/content/diagnostic.test.ts",
+          "contains": "lists know every task done, also after its answers left the bounded history (knownTaskIds)"
+        },
+        {
+          "file": "apps/web/e2e/restore.spec.ts",
+          "contains": "MOT-04 progress counts every known answer: after the answers left the recent history (archive), the skill lines and the YKI map keep their totals, a skill trained before is never «ще не тренувалося», and Home never calls it untried"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "MOT-04 answers that left the recent history still count: a skill trained weeks ago is never «never practised», and its totals keep the known first outcomes"
+        },
+        {
+          "file": "packages/domain/test/coverage.test.ts",
+          "contains": "MOT-04 a theme trained before the recent history still counts on the map: archived first outcomes keep their keys and practice, an id alone is tried but no key, and a later replay adds nothing"
         }
       ]
     },
@@ -5199,6 +5402,10 @@
         {
           "file": "packages/domain/test/diagnostic.test.ts",
           "contains": "a second run is a repeat from its first question to its summary, and its answers are stored as ungraded repeats"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "LE-01 after a delayed listening check showed its keys, the same recording opened in «Аудіювання» is a repeat: no new first answers, no new key"
         }
       ]
     },
@@ -5815,6 +6022,10 @@
         {
           "file": "packages/domain/test/shown-choices.test.ts",
           "contains": "the practice exam: «always the first option» is right in fewer than half of the choice items"
+        },
+        {
+          "file": "packages/domain/test/exam-answer-groups.test.ts",
+          "contains": "every answer exactly once, parts in route order, each text or recording once with its title"
         }
       ]
     },
@@ -6014,9 +6225,13 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
         }
       ],
-      "gap": "History records date, set, scope, content version and per-skill objective counts, and labels repeats of familiar material; there is no unseen item bank yet beyond the two mini sets."
+      "gap": "History records date, set, scope, content version and per-skill objective counts with the skipped tasks of each part (a skipped task is never hidden behind «0/1 із ключем»), and labels repeats of familiar material; there is no unseen item bank yet beyond the two mini sets."
     },
     {
       "id": "EXAM-10",
@@ -6043,6 +6258,15 @@
         {
           "file": "apps/web/e2e/exam.spec.ts",
           "contains": "EXAM-10: writing typed just before the page is hidden (another app, the phone locks) is saved at once — the attempt resumes with it after the tab is discarded"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade",
+          "note": "A choice (radio) is saved at once on the tap, without the 1.2 s typing pause: the test freezes the page timers and still sees «Tallennettu.»."
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "EXAM rehearsal keeps the focus with the learner's work: a thinking pause does not stop the typing and a choice low on a long task does not throw it back to its top"
         }
       ]
     },
@@ -6188,7 +6412,7 @@
       "id": "LEARN-03",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Skill Focus: one chosen skill; mission stays within it",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/listening.spec.ts",
@@ -6201,9 +6425,17 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)"
         }
       ],
-      "gap": "Per-skill missions exist as separate entries; no Skill Focus mode switch."
+      "gap": "A focus steers new practice (Home's next step, the skill tile, a new session plan's «Нова справа» with every new task in that skill); reviews and delayed checks of all four skills still come first, by design (spaced retrieval), and each skill mission stays within its skill."
     },
     {
       "id": "LEARN-04",
@@ -6426,7 +6658,7 @@
       "id": "LEARN-14",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Switch between mix and single module and back without losing progress",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
@@ -6435,9 +6667,12 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
         }
-      ],
-      "gap": "Progress is shared across missions; no explicit mode switch exists to test."
+      ]
     },
     {
       "id": "LEARN-15",
@@ -6529,6 +6764,18 @@
         {
           "file": "apps/web/e2e/masterclass.spec.ts",
           "contains": "a masterclass done again is practice: its two questions are no new first answers"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "a lesson met in a delayed listening check is a repeat in LEARN: its keys were shown, so a later answer is never a new first attempt (LE-01)"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "LE-01 after a delayed listening check showed its keys, the same recording opened in «Аудіювання» is a repeat: no new first answers, no new key"
+        },
+        {
+          "file": "apps/web/e2e/restore.spec.ts",
+          "contains": "PSY-07 a text done long ago stays «уже прочитано» once its answers left the recent history (archive), and its repeat is still a repeat; Home says «ще раз» only after a finished diagnostic"
         }
       ]
     },
@@ -6950,16 +7197,34 @@
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
           "contains": "manual choice: a chosen skill that does not fit the time is said honestly; a longer session offers it; a chosen place filters"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
         }
       ],
-      "gap": "The session plan offers a mix (default) or a chosen skill or place for one session; there is no stored mode switch and no structured course."
+      "gap": "The recommended mix is the default; one skill can be chosen and kept as «Фокус навчання» (MODE-05), and the session plan still lets the learner pick a skill or place for one session. Not built: a structured course for all four skills (LEARN-02, waits for S2-published content) and a custom mix of two or three skills."
     },
     {
       "id": "MODE-03",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "exam offers full_exam, each module separately and optional practice_subset",
-      "status": "NOT_YET",
-      "plan": "Same plan as EXAM-03/04."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "EXAM-03 subtest (speaking only) + draft autosave survives reload without navigation + EXAM-09 history after finish"
+        },
+        {
+          "file": "apps/web/src/exam/examMachine.test.ts",
+          "contains": "EXAM-03: a chosen subset (speaking only) contains exactly those items and survives a reload"
+        },
+        {
+          "file": "apps/web/src/exam/examMachine.test.ts",
+          "contains": "all four skills selected (or none) means the full rehearsal, never a partial claim"
+        }
+      ],
+      "note": "The rehearsal offers all four skills (full), any single skill and any practice subset; an official partial profile is offered for no date, because OPH has published no allowedSkills per date (AC-16, EXAM-14)."
     },
     {
       "id": "MODE-04",
@@ -6981,14 +7246,26 @@
       "id": "MODE-05",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Chosen mode/skills persist; focus can change without losing progress",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "stale writer (second tab) gets REVISION_CONFLICT and nothing is overwritten"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
+        },
+        {
+          "file": "packages/domain/test/goals.test.ts",
+          "contains": "a learning focus is one of the four YKI skills or none (all four in turn); unknown values read as none, an older record without one stays valid (MODE-05, LEARN-03)"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)"
         }
       ],
-      "gap": "No mode/skill preference is stored yet."
+      "gap": "The stored choice is «Фокус навчання» in «Моя мета»: all four skills in turn (default) or one skill, kept on this device with the goals (erased with LEARN data, not in the JSON copy) and changed only by the learner. A custom mix of two or three skills and a structured course (MODE-02) are not built."
     },
     {
       "id": "MODE-06",
@@ -7160,14 +7437,54 @@
       "id": "PER-01",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Baseline diagnosis of four skills separately",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/diagnostic.spec.ts",
           "contains": "UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step"
+        },
+        {
+          "file": "apps/web/src/content/diagnostic.test.ts",
+          "contains": "other writing or speaking, or a half-done run, is not a finished diagnostic; its last step (also from the archive or an earlier version) is"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 diagnostic listening: the recording answered here is «уже прослухано» in the listening list; answering it there again is a repeat, and the start stays the diagnostic's first answers"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 diagnostic listening: a recording this browser cannot play is said so; before the first answer the part may be skipped — nothing is scored, the summary says why and the listening start waits for a real recording"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · diagnostic listening: quiet until started, the questions stay closed until it sounds, no text before the last answer; a slower speed goes back to 1× (a probe has no help); afterwards the text and a free replay"
+        },
+        {
+          "file": "packages/domain/test/diagnostic.test.ts",
+          "contains": "PER-01 reading → listening → writing; the questions open only once the recording really plays; a first answer is frozen; keys only after every answer; scored under the lesson's own question ids"
+        },
+        {
+          "file": "packages/domain/test/diagnostic.test.ts",
+          "contains": "each run plays the first recording the learner has not met (recent, archive or a delayed check); when all are known the run has no listening part — a replay measures nothing"
+        },
+        {
+          "file": "apps/web/src/content/diagnostic.test.ts",
+          "contains": "every candidate is a LEARN lesson with its recording and transcript, never an EXAM item, asked with the lesson's own questions and keys"
+        },
+        {
+          "file": "apps/web/src/storage/diagnosticDraft.test.ts",
+          "contains": "PER-01 a draft saved before the listening part existed (no `listening`, fingerprint without the candidates) resumes as the three-part run it was"
+        },
+        {
+          "file": "apps/web/src/storage/diagnosticDraft.repository.test.ts",
+          "contains": "PER-01 a listening run commits reading → listening → writing in order, each with its evidence; it cannot finish before its listening is on record"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic-restore.spec.ts",
+          "contains": "Diagnostic: injected IDB quota abort rolls back evidence AND phase; reload safely retries once"
         }
       ],
-      "gap": "Listening is not probed (script-only item); reading/writing/speaking are."
+      "note": "All four skills are probed separately (19.12.2026): reading and listening scored on first answers, writing and speaking saved ungraded with an own self-check; the summary keeps one line per skill, no %, level or total. Listening plays a recorded LEARN lesson the learner has not met (exposure accounting as in the day-7/14/30 checks; never an EXAM recording); its first answers become the listening start in «Мій прогрес». Limits: the items are a labelled draft (synthetic voice, S2 review pending), 2 reading and 4 listening questions are too few for a conclusion (the summary says so), and a closed held-out bank with equated forms is human work."
     },
     {
       "id": "PER-02",
@@ -7847,9 +8164,13 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "wide screen (IV2-10): the photo on the left stays in view while the learner writes about it on the right"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "wide screen (IV2-10): while the dialogue's questions are answered the conversation stays beside the question"
         }
       ],
-      "gap": "Reflow tested; LEARN reading and the photo mission keep the source (text, photo) and the task side by side on a wide screen (one column on a phone). No diagrams yet to test text+diagram proximity."
+      "gap": "Reflow tested; LEARN reading, the photo mission and a dialogue's questions keep the source (text, photo, conversation) and the task side by side on a wide screen (one column on a phone). No diagrams yet to test text+diagram proximity."
     },
     {
       "id": "IV2-11",
@@ -8194,6 +8515,10 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
         }
       ],
       "gap": "Gloss is scene-level, not per chunk."
@@ -8240,8 +8565,26 @@
       "id": "IV-11",
       "source": "research/ux/18-interactive-visual-learning-evidence-2026-10.md",
       "summary": "On-demand context gloss after the own attempt",
-      "status": "NOT_YET",
-      "plan": "With IV2-01."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary form on request; answers after it are saved as supported, kept over a reload; no gloss in the new task"
+        },
+        {
+          "file": "packages/domain/test/reading.test.ts",
+          "contains": "a gloss opened before an answer makes that and every later objective answer supported and ungraded; earlier answers stay scored"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        }
+      ],
+      "note": "Gloss on request, one meaning at a time; an answer after a gloss is saved as supported, never as an uncued success; listening and picture glosses only after the own answers. Glossaries are S2-pending drafts (release shows none); the combined-gloss variant (IV2-AC-01) is separate."
     },
     {
       "id": "IV-12",
@@ -8410,6 +8753,14 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "new situation: no photo, no voice, no listening question, no model; its own Ukrainian instruction; the idea for another day only when done"
         }
       ]
     },
@@ -8661,9 +9012,37 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "empty answer is refused with an accessible error; keyboard-only flow works"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll"
+        },
+        {
+          "file": "apps/web/e2e/calm.spec.ts",
+          "contains": "DESIGN-16 calm mode stays reachable on a phone"
+        },
+        {
+          "file": "apps/web/e2e/yki-map.spec.ts",
+          "contains": "at 200 % text the table box scrolls by keyboard"
+        },
+        {
+          "file": "apps/web/e2e/places.spec.ts",
+          "contains": "«Перед справою» at 320 px and 200 % text: the own-try and first-line fields are full-width answer fields"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "inside a step the focus follows what the action brought: the own answer → its comparison, the next step → its first line, the next question → the question, a closed word meaning → the word"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "a card, a lesson or a mission opened from the end of a long list starts at its top with its heading in focus, and the list comes back at the row it was opened from (R10-02)"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "the focus rule never puts the focus on a button: a form opens at its question and closes on the line it belongs to"
         }
       ],
-      "gap": "Screen reader (TalkBack/VoiceOver) and real devices not tested."
+      "gap": "A data table that scrolls inside its own box (320 px or 200 % text) is then a named, focusable region the arrow keys scroll (WCAG 2.1.1, apps/web/src/ui/ScrollRegion.tsx); the calm-mode switch stays in the header on a phone. Focus order (WCAG 2.4.3): after an in-page action the keyboard focus moves to what the action brought, to the heading of a new (sub-)screen or back to the row of a list instead of falling to <body>. Measured by a slow sweep of the E2E suite at 390 px (each click followed for 220 ms): 671 such events over 214 actions before, 16 over 10 after — ten while the pressed control is still switched off by its own action, six still open (a grammar mission restarted by «Так, відкинути» in its first step, «Спробувати ще раз» after a recording that failed to load, «Попросити постійне зберігання», «Оновити зараз» before the reload). The sweep covers the states the E2E suite walks, not every state of the app. Screen reader (TalkBack/VoiceOver) and real devices not tested."
     },
     {
       "id": "A11Y-06",
@@ -8739,9 +9118,13 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
         }
       ],
-      "gap": "Separate per-skill missions; no single-skill mode selector."
+      "gap": "A stored focus makes new practice on Home and in a new plan come from one skill, and each skill mission trains only its skill; reviews and delayed checks of the other skills still come first by design, so a focus is not a pure single-skill mode."
     },
     {
       "id": "AC-08",
@@ -8759,14 +9142,21 @@
       "id": "AC-09",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Switching scope mid-day keeps history; next mission respects the new choice",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "stale writer (second tab) gets REVISION_CONFLICT and nothing is overwritten"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)"
         }
-      ],
-      "gap": "No scope selector exists yet."
+      ]
     },
     {
       "id": "AC-10",
@@ -9026,6 +9416,22 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "320 px: media library reflows without horizontal page scroll"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 at 320 px the diagnostic's listening step and its review reflow without a horizontal page scroll — the player is never wider than its column (WCAG 1.4.10)"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll"
+        },
+        {
+          "file": "apps/web/e2e/places.spec.ts",
+          "contains": "«Перед справою» at 320 px and 200 % text: the own-try and first-line fields are full-width answer fields"
+        },
+        {
+          "file": "apps/web/src/design-language.test.ts",
+          "contains": "every text input and textarea is a styled field"
         }
       ]
     },
@@ -9237,8 +9643,22 @@
       "id": "AC-45",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Automatic policy check separates 'colour alone' from 'signalling ensemble'; no g as %",
-      "status": "NOT_YET",
-      "plan": "Add to the research/doc validators."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "scripts/tests/test_validate_color_memory_policy.py",
+          "contains": "def test_the_visual_cue_effect_g_0_261_is_never_26_percent"
+        },
+        {
+          "file": "scripts/tests/test_validate_color_memory_policy.py",
+          "contains": "def test_a_signalling_ensemble_effect_must_not_read_as_colour_alone"
+        },
+        {
+          "file": "scripts/validate_color_memory_policy.py",
+          "contains": "scope_problems=cue_scope_errors(data[\"sources\"],extra[\"science_constraints\"][\"data_sources\"])"
+        }
+      ],
+      "note": "Since 19.12.2026: every colour/cue source with effect sizes declares cue_scope (signaling_ensemble or color_alone) and says so in its finding/scope and policy note; a repository-wide scan of docs, research, brand, learning, sources, knowledge, app and apps/web/src fails on an effect size retold as a percentage near a colour/cue/memory claim unless the sentence negates it. A static guard on wording, not evidence about colour."
     },
     {
       "id": "AC-46",
@@ -10636,6 +11056,10 @@
         {
           "file": "app/tests/exam-core.test.mjs",
           "contains": "all question keys are hidden behind finishSession in the scoring API"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer"
         }
       ]
     },
@@ -10879,9 +11303,17 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        },
+        {
+          "file": "apps/web/src/storage/pictureDraft.test.ts",
+          "contains": "all five audio-visual lessons are offered in a beta build, each with an admitted human recording and photo"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "a voice mission lives in its place: «Магазини та послуги» lists it with its level and opens it; the own answers open the door without any YKI map cell; on the named day the same row opens the recall"
         }
       ],
-      "gap": "A1.3 picture missions + B1 content exist; no level route or placement."
+      "gap": "A1.3 picture missions + B1 content exist; no level route or placement. Since 19.12.2026 the five A1.3–A2.2 live-voice + photo lessons also run (beta, S2-pending), labelled with their level; still no level route or placement. Since 19.12.2026 the A1.3–B1.1 photo and live-voice missions are also met in their life places, labelled with their level."
     },
     {
       "id": "RANGE-02",
@@ -12163,9 +12595,33 @@
         {
           "file": "apps/web/src/ui/useAppHistory.test.ts",
           "contains": "an entry that does not fit this build is invalid — never a screen it cannot show"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "a card, a lesson or a mission opened from the end of a long list starts at its top with its heading in focus, and the list comes back at the row it was opened from (R10-02)"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "inside a step the focus follows what the action brought: the own answer → its comparison, the next step → its first line, the next question → the question, a closed word meaning → the word"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "EXAM rehearsal keeps the focus with the learner's work: a thinking pause does not stop the typing and a choice low on a long task does not throw it back to its top"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "dialogue questions on a phone: the comparison takes the focus after an answer and the next question after the self-check"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "the focus rule never puts the focus on a button: a form opens at its question and closes on the line it belongs to"
+        },
+        {
+          "file": "apps/web/e2e/exam-voice.spec.ts",
+          "contains": "E06: a stored recording can be deleted, and a recording whose bytes vanished is dropped with a clear message"
         }
       ],
-      "gap": "The browser's and the phone's Back/Forward move between the app's own screens (each screen change is a history entry that names only the screen — no learner text; Back returns to where the learner left a screen, focus on its heading). Inside one screen Back does not step back through its own states: from a text opened from a list it returns to the screen before the list, not to the list. Screen reader (TalkBack/VoiceOver) and real devices not tested."
+      "gap": "The browser's and the phone's Back/Forward move between the app's own screens (each screen change is a history entry that names only the screen — no learner text; Back returns to where the learner left a screen, focus on its heading). Inside one screen Back does not step back through its own states: from a text opened from a list it returns to the screen before the list, not to the list. Where the learner is after an action is one rule (apps/web/src/ui/stepStart.ts, useSubScreen.ts): a card, lesson, mission, text or recording opened from a list starts at its top with its heading in focus, and the list comes back at the row it was opened from; inside a step the focus follows what the action brought (the comparison, the next step's first line, the next question) without moving the page, instead of falling to <body> — and never onto a control, so a second Enter or Space starts nothing (a control that came instead is one Tab away, through its row; only the pressed control itself, switched off for under five seconds, gets the focus back); a screen whose heading arrives after its content loads still gets the focus on it. In the EXAM rehearsal saving never takes the focus: before, the heading took it at every autosave, so typing stopped after each thinking pause in a writing task and a choice low on a long task threw the page to its top. The exam's «delete the recording?» opens with the focus on «Peruuta» and the notice takes it after a deletion. Screen reader (TalkBack/VoiceOver) and real devices not tested."
     },
     {
       "id": "R10-03",
@@ -12973,9 +13429,13 @@
         {
           "file": "apps/web/e2e/data.spec.ts",
           "contains": "LEARN-16/WEB-07: my data — verified JSON export, then separate typed-confirmation erase of EXAM and LEARN"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "EXAM-03 subtest (speaking only) + draft autosave survives reload without navigation + EXAM-09 history after finish"
         }
       ],
-      "gap": "Local export/erase of exam writing tested; legal privacy review not done."
+      "gap": "Local export/erase of exam writing tested; «Нова репетиція» no longer clears a finished rehearsal holding the learner's own texts or voice without a confirmation that says what goes and how to keep the writing (WCAG 3.3.4; cancel keeps it). Legal privacy review not done."
     },
     {
       "id": "E07-G10",
@@ -13181,9 +13641,17 @@
         {
           "file": "apps/web/e2e/media-rules.spec.ts",
           "contains": "media rules · EXAM listening: quiet until started, no browser speed menu, any speed change goes back to 1×, no text"
+        },
+        {
+          "file": "apps/web/e2e/exam-rules.spec.ts",
+          "contains": "a listening task says how long its recording is, in Finnish, beside a player that loads nothing ahead (its own clock reads 0:00 until played)"
+        },
+        {
+          "file": "apps/web/src/ui/formatFi.test.ts",
+          "contains": "a recording's length inside the exam reads as Finnish writes it: «24 s», «1 min», «2 min 23 s», whole seconds"
         }
       ],
-      "gap": "Playback rules now come from the profile or the learner's practice choice: plays per recording are counted before the play and persisted (a reload never gives one back), limited plays or no pause/seek switch to the exam's own play button with no seek bar, and the speed stays 1×. The headphone check exists (advisory). Missing: several human speakers with cleared rights (licensed audio, human queue) and verified OPH 2027 playback values."
+      "gap": "Playback rules now come from the profile or the learner's practice choice: plays per recording are counted before the play and persisted (a reload never gives one back), limited plays or no pause/seek switch to the exam's own play button with no seek bar, and the speed stays 1×. The player loads nothing ahead, so its own clock reads 0:00 until played (with counted plays there is no clock at all): every listening task says the recording's length in Finnish beside it («Äänitteen kesto 2 min 23 s»), as LEARN listening does. The headphone check exists (advisory). Missing: several human speakers with cleared rights (licensed audio, human queue) and verified OPH 2027 playback values."
     },
     {
       "id": "TZ-EXAM-11",
@@ -13311,9 +13779,21 @@
         {
           "file": "apps/web/e2e/exam.spec.ts",
           "contains": "rater package (TZ-EXAM-16): after a finished rehearsal the learner downloads their writing/speaking with the prompts, OPH criterion names and an empty rating form; the app rates nothing"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "an answered open reading question shows its authored example after the finish, beside «Без оцінки» (TZ-EXAM-16) — never a mark, never inside the attempt"
+        },
+        {
+          "file": "packages/domain/test/exam-answer-groups.test.ts",
+          "contains": "every answer exactly once, parts in route order, each text or recording once with its title"
         }
       ],
-      "gap": "No grade is ever produced (tested); a package for a human S2 rater now exists — after a finished rehearsal the learner may download their writing and typed speaking answers with the prompts, the OPH criterion dimension names with links to the official PDFs and an empty rating form (the app never rates; voice stays on the device). Double-marked calibration does not exist (needs S2 raters)."
+      "gap": "No grade is ever produced (tested); a package for a human S2 rater now exists — after a finished rehearsal the learner may download their writing and typed speaking answers with the prompts, the OPH criterion dimension names with links to the official PDFs and an empty rating form (the app never rates; voice stays on the device). Double-marked calibration does not exist (needs S2 raters). After the finish the learner can read each own writing/typed speaking answer again, collapsed, with its word count and line breaks — never a grade, never before the finish. An answered open reading question shows its authored example answer (S2-pending like every key) after the finish, beside «Без оцінки» and the learner's own words — an example to compare with, never a mark; an unanswered one shows none, as an unanswered choice shows no key."
     },
     {
       "id": "TZ-EXAM-17",
@@ -13390,9 +13870,21 @@
         {
           "file": "packages/domain/test/examPrep.test.ts",
           "contains": "starting the last unseen set before the planned re-check date is flagged (it would leave the re-check no new tasks); a repeat, a due re-check or a spare unseen set is not"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
+        },
+        {
+          "file": "packages/domain/test/examPrep.test.ts",
+          "contains": "Home names the rehearsal cycle: an unfinished rehearsal first, then the last rehearsal with its re-check date, the re-check today, or no unseen set left; with no rehearsal only the YKI goal gets a start line — never a grade"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
         }
       ],
-      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built."
+      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Home's «02» entry names the cycle (an open rehearsal to continue, the last rehearsal with its re-check date, «Пройти повторну перевірку» from day 14 with the days since, or no unseen set left), and the results of the latest rehearsal say on that day where the re-check starts. «Мій прогрес» → «Пробні іспити» says the same under «Далі», with a row to the exam only when a rehearsal is open or the re-check is due. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built."
     },
     {
       "id": "TZ-EXAM-20",
@@ -13594,9 +14086,25 @@
         {
           "file": "packages/domain/test/words.test.ts",
           "contains": "a newly marked word comes back the next day and counts no review and no failure; marking it again brings it back to day 1"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "picture recall: closed before the named day, open from it until answered once; the record names the days and that photo, recording and model were away"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "picture recall: a mission whose record left the bounded history is not scheduled (no reminder rather than a wrong day); an archived recall counts as answered"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "voice mission recall (spaced retrieval, MEM-01): on the day its Finnish later task names, the mission comes back without photo, recording, model or earlier answer; ungraded, once; the earlier text only after saving"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "voice mission recall in «План заняття»: the review block names a live-voice mission; «Почати» opens the recall itself; saving it marks the block done"
         }
       ],
-      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured."
+      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured."
     },
     {
       "id": "yki-constructive-alignment",
@@ -13621,6 +14129,10 @@
         {
           "file": "packages/domain/test/coverage.test.ts",
           "contains": "counts only FIRST attempts: a later correct retry adds no key; ungraded production is practice, not success"
+        },
+        {
+          "file": "packages/domain/test/coverage.test.ts",
+          "contains": "MOT-04 a theme trained before the recent history still counts on the map: archived first outcomes keep their keys and practice, an id alone is tried but no key, and a later replay adds nothing"
         }
       ],
       "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink (4 of 36 cells, all writing: identity/culture/health/environment; the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, S2-pending) — filling them needs S2-authored material. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs the held-out S2 bank), and speaking cells count typed role-play/reactions, not recorded speech."
@@ -13878,9 +14390,21 @@
         {
           "file": "apps/web/e2e/skill-retention.spec.ts",
           "contains": "not repeatable; alone on the screen; a wrong answer names the key as «ключ»"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 diagnostic listening: the recording answered here is «уже прослухано» in the listening list; answering it there again is a repeat, and the start stays the diagnostic's first answers"
+        },
+        {
+          "file": "packages/domain/test/check-timeline.test.ts",
+          "contains": "PER-01 the listening start is the diagnostic's own listening answers; the same recording answered in LEARN is practice, never the start"
+        },
+        {
+          "file": "packages/domain/test/diagnostic.test.ts",
+          "contains": "each run plays the first recording the learner has not met (recent, archive or a delayed check); when all are known the run has no listening part — a replay measures nothing"
         }
       ],
-      "gap": "One starting diagnostic (reading + writing + speaking; listening not probed: its baseline item has no recording). The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a separate S2-authored held-out diagnostic bank with equated forms, and re-checks beyond day 30 (only 3 withheld items per skill exist) — both need human-authored content. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed."
+      "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a separate S2-authored held-out diagnostic bank with equated forms, and re-checks beyond day 30 (only 3 withheld items per skill exist) — both need human-authored content. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed."
     },
     {
       "id": "writing-revision",
@@ -13965,6 +14489,10 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
         }
       ]
     },
@@ -14387,9 +14915,13 @@
         {
           "file": "apps/web/e2e/media-rules.spec.ts",
           "contains": "strategic audio notes in the delayed listening check: own notes while listening (not support, answers stay scored), back next to the keys, never stored"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "strategic audio notes in the diagnostic listening: own notes while listening (answers stay scored), back next to the keys, never stored — not even in the draft"
         }
       ],
-      "gap": "Optional own notes (when / where / what) while listening and answering in the LEARN listening mission, like exam note paper; own processing, not support, so answers stay independent and scored; shown back next to the keys; session only, never stored or scored. Also offered in the delayed listening checks (7/14/30) with the same rules — own processing, answers stay scored, notes back next to the keys, never stored (one shared AudioNotes component). Not offered in the EXAM rehearsal (OPH 2027 note-taking rules unverified); no guidance on note quality."
+      "gap": "Optional own notes (when / where / what) while listening and answering in the LEARN listening mission, like exam note paper; own processing, not support, so answers stay independent and scored; shown back next to the keys; session only, never stored or scored. Also offered in the delayed listening checks (7/14/30) and, since 19.12.2026, in the starting diagnostic's listening part (not in its draft either) with the same rules — own processing, answers stay scored, notes back next to the keys, never stored (one shared AudioNotes component). Not offered in the EXAM rehearsal (OPH 2027 note-taking rules unverified); no guidance on note quality."
     },
     {
       "id": "autonomy-support-and-choice",
@@ -14470,6 +15002,10 @@
         {
           "file": "apps/web/src/content/words.test.ts",
           "contains": "every glossed word of a LEARN reading text or long listening lesson makes exactly one valid, unpublished card"
+        },
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "a tapped word's meaning opens in view: on a laptop the text's own column no longer leaves it below the screen, on a phone it is pinned to the bottom; the tapped word stays in view"
         }
       ],
       "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; since 18.12.2026 an on-demand word gloss in all 9 LEARN reading texts (57 glosses, at most 8 per text, one meaning at a time, the dictionary form only on request; answers given after a gloss are saved as supported and ungraded, also over a reload); since 18.12.2026 also in the transcripts of the 4 long LEARN listening lessons (32 glosses), only in the review after the learner's own answers, so no answer changes (never in the support transcript before the answers, never in a lesson an EXAM rehearsal uses). Since 19.12.2026 a word whose meaning is open can be marked «Повторити це слово згодом» (a checkbox; in reading while the text is shown, in listening only in the review after the own answers); marking is not support and changes no answer, survives a pause, and the text's final save schedules the word: it comes back in «Практика» the next day as its own sentence from that text, the meaning first from memory, the gloss only after, then an own new Finnish sentence (spaced-retrieval). Gaps: the glosses are an S2-pending editorial draft (so are the word cards built from them) (a release build shows none until published); no glosses in the short training transcripts, the human-voiced stories or dialogues; single vs combined gloss not compared as controlled variants (IV2-AC-01); no delayed vocabulary outcome measured."
@@ -14725,9 +15261,17 @@
         {
           "file": "packages/domain/test/places.test.ts",
           "contains": "no decay, streak or level: the same evidence gives the same result whatever the date (MOT-04/06)"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "a voice mission lives in its place: «Магазини та послуги» lists it with its level and opens it; the own answers open the door without any YKI map cell; on the named day the same row opens the recall"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "the YKI map (keskitaso themes × skills) does not count them: its cells are the same with or without them"
         }
       ],
-      "gap": "«Моє господарство»: nine never-locked life places, a door per own attempt and a key per correct first independent answer; no XP, streak, level, rank, mascot or sound. Effect on delayed Finnish outcomes not measured."
+      "gap": "«Моє господарство»: nine never-locked life places, a door per own attempt and a key per correct first independent answer; no XP, streak, level, rank, mascot or sound. Effect on delayed Finnish outcomes not measured. Since 19.12.2026 the 13 photo and live-voice missions (A1.3–B1.1) also sit in the place their photo shows (services, housing, travel, culture, health): their own answers open that door and count as own Finnish practice, never keys, and they add no cell to the YKI map; the row names the level and opens the mission, or its recall on the named day."
     },
     {
       "id": "contrast-uk-fi",

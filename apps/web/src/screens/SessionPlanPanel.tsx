@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { blockProgress, planSession, PLACE_IDS, SESSION_MINUTES, YKI_SKILLS,
-  type LearnerState, type PlaceId, type SessionBlock, type SessionChoice, type SessionMinutes, type SessionPlan, type YkiSkill } from "@hospodar/domain";
+import { blockProgress, delayedTransferQueue, dueCheckDays, planSession, PLACE_IDS, SESSION_MINUTES, skillRetentionQueue, skillRetentionTaskId, YKI_SKILLS,
+  type DueCheckDay, type LearnerState, type PlaceId, type SessionBlock, type SessionChoice, type SessionMinutes, type SessionPlan, type YkiSkill } from "@hospodar/domain";
 import { PLAN_DRAFTS, sessionCandidates, taskInfo } from "../content/session.ts";
 import { familyInfo } from "../content/workshop.ts";
 import { places } from "../content/places.ts";
@@ -8,10 +8,14 @@ import { wordCards } from "../content/words.ts";
 import { SKILL_UK } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { pictureMissions } from "../content/pictureMissions.ts";
+import { skillRetentionBank } from "../content/skillRetention.ts";
+import { transferBank } from "../content/transfer.ts";
+import { checkDaysUk } from "../ui/formatUk.ts";
 
 /** A plan lives only in memory for this page visit (MOT-11: nothing about it is stored without consent). */
 export interface ActiveSession { plan: SessionPlan; choice: SessionChoice }
-export type PlanTarget = "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external";
+export type PlanTarget = "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external" | "pictures";
 
 const KIND_UK: Record<SessionBlock["kind"], string> = { review: "Повторення", weak_spot: "Слабке місце", new_task: "Нова справа" };
 const placeTitle = (id: PlaceId | null) => (id ? places.find(p => p.id === id)?.title_uk ?? null : null);
@@ -20,17 +24,26 @@ export function makeSession(state: LearnerState, choice: SessionChoice, now: Dat
   return { plan: planSession(state, sessionCandidates(state, now), choice, { now, allowDrafts: PLAN_DRAFTS }), choice };
 }
 
+/** Which missions the block's later recalls come from: «місії із зовнішнім джерелом», «місії з живим голосом» or both. */
+function recallKinds(b: SessionBlock): string {
+  const ids = b.items.filter(i => i.kind === "recall").map(i => i.id);
+  const voice = ids.filter(id => pictureMissions.some(m => m.lesson.lesson_id === id)).length;
+  return voice === 0 ? "місії із зовнішнім джерелом" : voice === ids.length ? (voice === 1 ? "місії з живим голосом" : "місій з живим голосом")
+    : "місій із зовнішнім джерелом і з живим голосом";
+}
+
 /** What the learner reads for a block: the thing to do and why now. Never a level, score or prediction. */
-function describe(b: SessionBlock): { title: string; titleLang?: "fi"; place: string | null; why: string } {
+function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = []): { title: string; titleLang?: "fi"; place: string | null; why: string } {
   if (b.kind === "review") {
     const n = (k: string) => b.items.filter(i => i.kind === k).length;
     // a due practice card is a phrase or task — or a word the learner marked in a text (named as a word)
     const words = b.items.filter(i => i.kind === "phrase" && wordCards.some(c => c.id === i.id)).length, phrases = n("phrase") - words;
     const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, phrases && `фрази — ${phrases}`, words && `слова з текстів — ${words}`, n("grammar") && `граматика — ${n("grammar")}`,
       n("recall") && `відповідь з пам'яті — ${n("recall")}`].filter(Boolean);
-    const why = [b.reasons.includes("DELAYED_CHECK_DUE") ? "минуло 7, 14 або 30 днів — так видно, що справді залишилося в пам'яті" : null,
+    const why = [b.reasons.includes("DELAYED_CHECK_DUE")
+      ? `${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"} — так видно, що справді залишилося в пам'яті` : null,
       b.reasons.includes("PHRASES_DUE") || b.reasons.includes("GRAMMAR_DUE") ? "настав запланований день повторення" : null,
-      b.reasons.includes("RECALL_DUE") ? "настав день, який назвало завдання місії із зовнішнім джерелом" : null].filter(Boolean).join("; ");
+      b.reasons.includes("RECALL_DUE") ? `настав день, який назвало завдання ${recallKinds(b)}` : null].filter(Boolean).join("; ");
     return { title: `Повтори: ${parts.join(", ")}`, place: null,
       why: `Чому зараз: ${why}.${b.later > 0 ? ` Ще ${b.later} — іншим разом, надолужувати не треба.` : ""}` };
   }
@@ -60,6 +73,14 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
   const progress = plan.blocks.map(b => blockProgress(b, state, plan.createdAt));
   const current = progress.findIndex(p => !p.complete);
   const rechoose = (next: Partial<SessionChoice>) => onSession(makeSession(state, { ...choice, ...next }));
+  /** The days and areas of this block's own delayed checks (a short plan may hold only some of today's). */
+  const checkDaysOf = (b: SessionBlock): DueCheckDay[] => {
+    const ids = new Set(b.items.filter(i => i.kind === "delayed").map(i => i.id));
+    if (ids.size === 0) return [];
+    const at = new Date(plan.createdAt);
+    return dueCheckDays(skillRetentionQueue(state, skillRetentionBank, at).filter(q => ids.has(skillRetentionTaskId(q.skill))),
+      delayedTransferQueue(state, transferBank, at).filter(q => ids.has(q.taskId)));
+  };
 
   function open(b: SessionBlock, i: number) {
     const next = progress[i]!.pending[0] ?? b.items[0]!;
@@ -67,7 +88,8 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
     if (next.kind === "delayed") return go("retention", null);
     if (next.kind === "phrase") return go("practice", next.id);
     if (next.kind === "grammar") return go("mission", next.id);
-    if (next.kind === "recall") return go("external", next.done);              // `<mission>-later`: straight into the recall
+    // `<mission>-later`: straight into the recall, on the screen of its mission's kind
+    if (next.kind === "recall") return go(pictureMissions.some(m => m.lesson.lesson_id === next.id) ? "pictures" : "external", next.done);
     const t = taskInfo(next.id);
     if (t) go(t.view, t.id);
   }
@@ -98,7 +120,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
       {plan.blocks.length === 0 && plan.missing === null && <p className="feedback" role="status">Поки немає завдань для плану на цьому пристрої.</p>}
       <ol className="plan-blocks">
         {plan.blocks.map((b, i) => {
-          const d = describe(b), p = progress[i]!, main = i === current;
+          const d = describe(b, checkDaysOf(b)), p = progress[i]!, main = i === current;
           return (
             <li key={`${b.kind}-${i}`} data-testid="plan-block" data-kind={b.kind} data-done={p.complete ? "yes" : "no"}>
               <p className="plan-kind">{KIND_UK[b.kind]}{b.skill ? ` · ${SKILL_UK[b.skill]}` : ""} · ≈ {b.minutes} хв</p>

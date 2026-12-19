@@ -61,6 +61,105 @@ test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to 
   await expect(page.getByTestId("exam-spends-retest")).toHaveCount(0);                                    // due: this IS the re-check
 });
 
+test("Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade", async ({ page }) => {
+  await page.clock.install({ time: T0 });
+  await page.goto("./");
+  await expect(page.locator(".today")).toBeVisible();
+  const entry = page.locator(".mode-entry-exam");
+  await expect(page.getByTestId("exam-cycle")).toHaveCount(0);                          // no goal, no rehearsal: the entry as it was
+  await expect(entry.locator(".mode-cta")).toHaveText("Почати репетицію →");
+
+  await page.getByRole("button", { name: "Змінити мету" }).click();                       // the learner's own goal (MOT-02)
+  await page.getByLabel(/Скласти іспит YKI/).check();
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(page.getByTestId("exam-cycle")).toHaveText("Твоя мета — YKI: на екрані репетиції спершу подивись, як виглядає іспит, а потім спробуй одну навичку.");
+
+  await entry.click();
+  await page.getByRole("button", { name: /Aloita/ }).click();
+  await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
+  await page.goto("./");                                                                 // left mid-rehearsal
+  await expect(page.getByTestId("exam-cycle")).toHaveText("Репетицію не завершено — відповіді збережено на цьому пристрої.");
+  await expect(entry.locator(".mode-cta")).toHaveText("Продовжити репетицію →");
+  await entry.click();
+  await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();                           // the exam screen continues it
+  for (let n = 1; n < 9; n++) await page.getByRole("button", { name: "Seuraava" }).click();
+  await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+
+  await page.goto("./");
+  await expect(page.getByTestId("exam-cycle")).toHaveText("Остання репетиція — 03.11.2026. Повторна перевірка на незнайомому наборі — з 17.11.2026.");
+  await expect(entry.locator(".mode-cta")).toHaveText("Почати репетицію →");
+  expect(await entry.innerText()).not.toMatch(/рівень|\d\s*%|готов|taso|оцінк/i);
+  expect(await serious(page)).toEqual([]);
+
+  await page.clock.setFixedTime(new Date("2026-11-20T09:00:00+02:00"));                   // past day 14, the check not yet taken
+  await page.goto("./");
+  await expect(page.getByTestId("exam-cycle")).toHaveText("Сьогодні — повторна перевірка на незнайомому наборі: від репетиції 03.11.2026 минуло 17 днів.");
+  await expect(entry.locator(".mode-cta")).toHaveText("Пройти повторну перевірку →");
+  await entry.click();                                                                    // the last results are still open on the device
+  const due = page.getByTestId("exam-recheck-due");
+  await expect(due).toContainText("Сьогодні — повторна перевірка на незнайомому наборі (Міні-репетиція B: робота та суспільство): від репетиції 03.11.2026 минуло 17 днів.");
+  await due.getByRole("button", { name: "Перейти до нової репетиції" }).click();
+  await expect(page.getByRole("button", { name: "Нова репетиція" })).toBeFocused();
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Нова репетиція" }).click();                     // no own words in it: cleared at once
+  await expect(page.getByTestId("exam-retest")).toContainText("Сьогодні — повторна перевірка");
+  await expect(setLabel(page, /Міні-репетиція B/).locator("input")).toBeChecked();      // the unseen set is preselected
+  await page.goto("./");
+  await expect(page.getByTestId("exam-cycle")).toContainText("Сьогодні — повторна перевірка");   // still due until a rehearsal on B is finished
+});
+
+test("«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade", async ({ page }) => {
+  await page.clock.install({ time: T0 });
+  await page.goto("./");
+  const openTab = async () => {
+    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    await page.getByRole("tab", { name: "Пробні іспити" }).click();
+  };
+  await openTab();
+  await expect(page.getByTestId("progress-exam-next")).toHaveCount(0);                   // nothing yet: no line, no heading
+  await expect(page.getByText("Ще немає завершених репетицій.")).toBeVisible();
+  await page.getByRole("tab", { name: "Навчання" }).click();
+  await expect(page.getByText("Ще не тренувалося в навчанні.")).toHaveCount(4);          // «в цій версії» meant nothing to a new learner
+
+  await page.goto("./");
+  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await page.getByRole("button", { name: /Aloita/ }).click();
+  await page.clock.pauseAt(T0.getTime() + 60_000);                                       // timers stand still: no typing pause can end
+  await page.getByLabel("Kellarissa").check();
+  await expect(page.getByText("Tallennettu.", { exact: true })).toBeVisible();           // a choice is saved at once (EXAM-10)
+  await page.clock.resume();
+  await page.goto("./");                                                                 // left mid-rehearsal
+  await openTab();
+  await expect(page.getByTestId("progress-exam-next")).toHaveText("Репетицію не завершено — відповіді збережено на цьому пристрої.");
+  await page.getByRole("button", { name: "Продовжити репетицію" }).click();
+  await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();                           // the exam screen continues it
+  await expect(page.getByLabel("Kellarissa")).toBeChecked();
+  for (let n = 1; n < 9; n++) await page.getByRole("button", { name: "Seuraava" }).click();
+  await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+
+  await page.goto("./");
+  await openTab();
+  const panel = page.getByRole("tabpanel");
+  await expect(page.getByTestId("progress-exam-next")).toHaveText("Остання репетиція — 03.11.2026. Повторна перевірка на незнайомому наборі — з 17.11.2026.");
+  await expect(panel.getByRole("button", { name: "Почати репетицію" })).toHaveCount(0);  // before day 14 nothing to press here
+  const entry = page.locator(".exam-history li");
+  await expect(entry).toHaveCount(1);
+  for (const skill of ["Читання", "Аудіювання", "Письмо", "Говоріння"]) await expect(entry).toContainText(new RegExp(`${skill}: [^·]*\\d+ без відповіді`));
+  expect(await panel.innerText()).not.toMatch(/рівень|\d\s*%|готов|taso|оцінка:/i);
+  expect(await serious(page)).toEqual([]);
+
+  await page.clock.setFixedTime(new Date("2026-11-20T09:00:00+02:00"));                   // past day 14, the check not yet taken
+  await page.goto("./");
+  await openTab();
+  await expect(page.getByTestId("progress-exam-next")).toHaveText("Сьогодні — повторна перевірка на незнайомому наборі: від репетиції 03.11.2026 минуло 17 днів.");
+  await page.getByRole("button", { name: "Пройти повторну перевірку" }).click();
+  await expect(page.getByTestId("exam-recheck-due")).toContainText("Сьогодні — повторна перевірка на незнайомому наборі");
+});
+
 test("results lead into LEARN on other material; an interrupted rehearsal continues with a Finnish notice (EXAM-10)", async ({ page }) => {
   await openExam(page);
   await page.getByRole("button", { name: /Aloita/ }).click();

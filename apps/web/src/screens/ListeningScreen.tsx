@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, scheduleMarkedWords, startListening,
-  rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError } from "@hospodar/domain";
+  rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError, knownTaskIds } from "@hospodar/domain";
 import { alternatesFor, cuesFor, glossesFor, listeningLessons, mediaFor, type LessonCredit } from "../content/listening.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
 import { MediationStep } from "./MediationStep.tsx";
@@ -19,6 +19,8 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { wordCards } from "../content/words.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
+import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
 /** The transcript words a review may mark for later: the lesson's glossed words in this build. */
@@ -42,6 +44,10 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
   const [dicto, setDicto] = useState<{ lesson: ListeningLesson; cue: number } | null>(null);
+  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  const shownId = listeningLessons.find(l => l.id === openDraft?.session.lessonId)?.id ?? selected?.id;
+  useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked"       // a recording starts at its top; the list returns to its row
+    : shownId ? `lesson:${shownId}` : dicto ? `dicto:${dicto.lesson.id}` : "list");
   useEffect(() => {
     let alive = true;
     void repository.readListeningDraft().then(row => {
@@ -97,7 +103,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
       audioUrl={mediaFor(dicto.lesson).audio} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
   }
-  const done = new Set(snapshot.state.diagnostics.filter(d => d.skill === "listening").map(d => d.taskId));
+  const done = knownTaskIds(snapshot.state);
   const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0);
   return (
     <section className="panel" data-accent="listening" aria-labelledby="lst-title">
@@ -106,9 +112,9 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
       <p className="muted">Більшість записів синтезовано одним голосом (Piper TTS); «живий голос» — читання людиною (LibriVox, суспільне надбання). Ніщо ще не перевірено S2-викладачем і не є автентичним мовленням YKI.</p>
       <ul className="choices" aria-label="Аудіозаписи">
         {listeningLessons.map(l => (
-          <li key={l.id}><button type="button" className="choice" onClick={() => setSelected(l)}>
+          <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
             <span lang="fi">{l.title_fi}</span>
-            <small>{/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{l.questions.every(q => done.has(q.id)) ? " · уже прослухано" : ""}</small>
+            <small>{/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{l.questions.every(q => hasDiagnosticEvidence(snapshot.state, q.id)) ? " · уже прослухано" : ""}</small>
           </button></li>
         ))}
       </ul>
@@ -118,7 +124,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
         {dictoLessons.map(l => {
           const n = cuesFor(l).length, next = nextDictoglossCue(done, l.id, n);
           return (
-            <li key={l.id}><button type="button" className="choice" disabled={next === null} onClick={() => next !== null && setDicto({ lesson: l, cue: next })}>
+            <li key={l.id}><button type="button" className="choice" data-opens={`dicto:${l.id}`} disabled={next === null} onClick={() => next !== null && setDicto({ lesson: l, cue: next })}>
               <span lang="fi">{l.title_fi}</span>
               <small>{next === null ? `усі ${n} уривків відтворено` : `уривок ${next + 1} з ${n}`}</small>
             </button></li>
@@ -448,7 +454,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
           }</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && v.discardable && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
+            {status !== "idle" && v.discardable && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
           </div>
           {!v.discardable && <p className="muted" data-testid="no-discard">Ключі вже показано, тому перші відповіді лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>}
         </>

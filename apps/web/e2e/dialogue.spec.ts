@@ -147,7 +147,7 @@ test("Negotiation: partner asks to clarify → second wording before the script 
   expect(await serious(page)).toEqual([]);
   await page.getByLabel(/Що ти скажеш тепер/).fill("Valitettavasti se ei sovi, olen töissä. Kävisikö perjantai?");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByText(/повторення іншими словами, твій план розмови і відповідь на змінену умову/)).toBeVisible();
+  await expect(page.getByText(/повторення іншими словами, твої репліки у своїй ситуації і відповідь на змінену умову/)).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("3 без оцінки");

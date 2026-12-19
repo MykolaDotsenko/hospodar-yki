@@ -57,8 +57,23 @@ export function ExamVoice({ item, session, revision, voiceStore, send, disabled,
   const receipt = session.voiceReceipts?.[item.id];
   const evidence = voiceEvidenceOf(session, item.id);
   const [message, setMessage] = useState<{ text: string; tone: "ok" | "warn" | "error" } | null>(null);
+  // After a deletion the confirming buttons are gone and nothing new appears in their row: the notice that says what
+  // happened takes the focus (R10-02), never the recording button beside it — a second Enter must not start a recording.
+  const notice = useRef<HTMLParagraphElement>(null), noticeTakesFocus = useRef(false);
+  useEffect(() => {
+    if (!noticeTakesFocus.current || !message) return;
+    noticeTakesFocus.current = false;
+    notice.current?.focus({ preventScroll: true });
+  }, [message]);
   const [ephemeralUrl, setEphemeralUrl] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // The question «delete?» opens with the focus on the way out, as a confirmation should (WCAG 3.3.4): Enter pressed
+  // twice keeps the recording. «Peruuta» gives the focus back to the button that asked.
+  const deleteButton = useRef<HTMLButtonElement>(null), keepButton = useRef<HTMLButtonElement>(null), backToDelete = useRef(false);
+  useEffect(() => {
+    if (confirmDelete) keepButton.current?.focus();
+    else if (backToDelete.current) { backToDelete.current = false; deleteButton.current?.focus(); }
+  }, [confirmDelete]);
   const rec = useRef<{ recorder: MediaRecorder; stream: MediaStream; startedAt: number } | null>(null);
   const [recording, setRecording] = useState(false);
   const [timedStart, setTimedStart] = useState<number | null>(null);     // timed task start (ms), see below
@@ -137,6 +152,7 @@ export function ExamVoice({ item, session, revision, voiceStore, send, disabled,
       await voiceStore.deleteClip(receipt);
       send({ type: "VOICE_REMOVED", itemId: item.id, now: Date.now() });
       setConfirmDelete(false);
+      noticeTakesFocus.current = true;
       setMessage({ tone: "ok", text: "Запис видалено з цього пристрою." });
     } catch (e) { setMessage({ tone: "error", text: `Запис НЕ видалено (${String((e as { code?: string })?.code ?? "SAVE_FAILED")}).` }); }
   }
@@ -170,14 +186,14 @@ export function ExamVoice({ item, session, revision, voiceStore, send, disabled,
         {timed?.phase === "prep" && <button type="button" className="btn secondary" onClick={() => setTimedStart(null)}>Peruuta ajastus</button>}
         <button type="button" className="btn secondary" disabled={(disabled && !recording) || timed?.phase === "prep"} onClick={() => void (recording ? stop() : start())}>
           {recording ? <><Icon name="stop" /> Lopeta nauhoitus</> : evidence ? "Nauhoita uudelleen" : <><Icon name="mic" /> Nauhoita vastaus</>}</button>
-        {evidence === "stored" && !recording && !confirmDelete && <button type="button" className="btn secondary" disabled={disabled} onClick={() => setConfirmDelete(true)}>Poista nauhoite</button>}
+        {evidence === "stored" && !recording && !confirmDelete && <button ref={deleteButton} type="button" className="btn secondary" disabled={disabled} onClick={() => setConfirmDelete(true)}>Poista nauhoite</button>}
         {confirmDelete && <>
           <button type="button" className="btn danger" disabled={disabled} onClick={() => void remove()}>Kyllä, poista nauhoite</button>
-          <button type="button" className="btn secondary" onClick={() => setConfirmDelete(false)}>Peruuta</button>
+          <button ref={keepButton} type="button" className="btn secondary" onClick={() => { backToDelete.current = true; setConfirmDelete(false); }}>Peruuta</button>
         </>}
       </div>
       {recording && <p className="voice-status warn" role="status" lang="fi">Nauhoitus käynnissä. Lopeta se ennen kuin siirryt toiseen tehtävään.</p>}
-      {message && <p className={message.tone === "error" ? "feedback error" : `voice-status${message.tone === "warn" ? " warn" : ""}`} role={message.tone === "error" ? "alert" : "status"} data-system-notice lang="uk">{message.text}</p>}
+      {message && <p ref={notice} tabIndex={-1} className={message.tone === "error" ? "feedback error" : `voice-status${message.tone === "warn" ? " warn" : ""}`} role={message.tone === "error" ? "alert" : "status"} data-system-notice lang="uk">{message.text}</p>}
       {playUrl && !recording && <figure className="player"><figcaption lang="fi">{storedUrl ? "Tallennettu nauhoitteesi" : "Nauhoitteesi (vain tällä sivulla)"}</figcaption>
         <audio controls src={playUrl} aria-label="Kuuntele vastauksesi" /></figure>}
     </div>

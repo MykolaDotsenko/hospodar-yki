@@ -218,6 +218,29 @@ test("«Перед справою» warm-up (mobile-contextual-micropractice): p
   await expect(page.getByRole("button", { name: "Іду зараз — розминка на 2 хвилини" })).toBeVisible();
 });
 
+test("«Перед справою» at 320 px and 200 % text: the own-try and first-line fields are full-width answer fields that never widen the page (WCAG 1.4.10)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("./");
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  await page.getByTestId("place-services").click();
+  const box = page.getByTestId("warm-up");
+  const pageScroll = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const fills = async (field: ReturnType<typeof box.getByLabel>) => {
+    await expect(field).toHaveClass(/\banswer\b/);                                              // the app's own answer field, not a browser default
+    const [f, b] = [(await field.boundingBox())!, (await box.boundingBox())!];
+    expect(Math.abs(f.width - b.width)).toBeLessThanOrEqual(1);                                // as wide as its column, no wider
+  };
+  await box.getByRole("button", { name: "Іду зараз — розминка на 2 хвилини" }).click();
+  await fills(box.getByLabel("Пригадай фінською"));
+  expect(await pageScroll()).toBe(0);
+  for (let i = 0; i < 3; i++) {
+    await box.getByRole("button", { name: "Не пригадую" }).click();
+    await box.getByRole("button", { name: /Наступна фраза|Далі: моє перше речення/ }).click();
+  }
+  await fills(box.getByLabel(/Що ти скажеш першим/));
+  expect(await pageScroll()).toBe(0);
+});
+
 test("«Перед справою»: the learner's own note from the last deed comes first in the warm-up", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("place-services").click();

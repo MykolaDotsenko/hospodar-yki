@@ -15,6 +15,8 @@ import { PRACTICE_KINDS, practiceCards } from "./practice.ts";
 import { listeningLessons } from "./listening.ts";
 import { externalMissions } from "./externalMissions.ts";
 import { EXTERNAL_MISSION_PLACE } from "./externalMissionPlaces.ts";
+import { missionTitle, pictureMissions } from "./pictureMissions.ts";
+import { PICTURE_MISSION_PLACE } from "./pictureMissionPlaces.ts";
 
 const themeFiles = import.meta.glob("../../../../learning/exercises/b1/themes/*.json", { eager: true, import: "default" }) as Record<string, { id: string; title_fi: string; title_uk: string }>;
 const THEME_FILE: Record<PlaceId, string> = {
@@ -40,7 +42,7 @@ const LIFE: Record<PlaceId, { goal_uk: string; deed_uk: string }> = {
   society: { goal_uk: "Впоратися з офіційними справами: Kela, курси, онлайн-послуги міста.", deed_uk: "Відкрий сайт свого міста фінською й знайди одну сторінку, яка тобі справді потрібна." },
 };
 
-export type QuestView = "reading" | "listening" | "dialogue" | "writing" | "practice" | "external";
+export type QuestView = "reading" | "listening" | "dialogue" | "writing" | "practice" | "external" | "pictures";
 export interface Quest { view: QuestView; itemId: string; kindUk: string; title: string; titleLang: "fi" | "uk"; practiceKind?: PracticeKind; count?: number;
   /** Evidence task ids start with this when it differs from itemId (listening questions). */ taskPrefix?: string;
   /** The YKI skill of a single-item quest (practice groups have none here). */ skill?: YkiSkill }
@@ -103,6 +105,19 @@ for (const { place, kind, ids } of practiceBy.values()) {
 for (const m of externalMissions) {
   const p = EXTERNAL_MISSION_PLACE[m.id];
   if (p) questsBy.get(p)!.push({ view: "external", itemId: m.id, taskPrefix: m.id, kindUk: "Місія з джерелом", title: m.title_fi, titleLang: "fi" });
+}
+
+/**
+ * Photo and live-voice missions (A1.3–B1.1, ungraded) in the place their photo shows. The learner's own first answer
+ * there opens the door and counts as own practice, like a vocabulary card: they carry no YKI skill, so the YKI map
+ * (themes × skills of keskitaso) is unchanged, and they never become a whole-task step. The level is named in the row.
+ */
+for (const m of pictureMissions) {
+  const p = PICTURE_MISSION_PLACE[m.lesson.lesson_id];
+  if (!p) continue;
+  indexItems.push({ itemId: m.lesson.lesson_id, place: p });
+  questsBy.get(p)!.push({ view: "pictures", itemId: m.lesson.lesson_id, kindUk: `${m.audio ? "Голос і фото" : "Фото-місія"} ${m.lesson.level}`,
+    title: missionTitle(m), titleLang: "uk" });
 }
 
 export const placeIndex = buildPlaceIndex(indexItems);

@@ -348,6 +348,26 @@ export function finishSession(session: ExamSession, now: Date = new Date()): Exa
 type SkillCount = { correct: number; objective: number; ungraded: number; unanswered: number };
 export type ExamDetail = { id: string; skill: ExamSkill; status: "unanswered" | "correct" | "incorrect" | "ungraded"; correct?: number | string | undefined; voice?: "stored" | "ephemeral" | null };
 /** Only after finish. Objective keys only; open responses ungraded; never a YKI grade or pass prediction. */
+/**
+ * The answers after a finished attempt, grouped as the attempt ran them: each part (skill) once, in item order, and inside
+ * it each source (a reading text, a recording) once with its title — so a learner reviewing a mistake knows which part and
+ * which text it came from. Works on any per-item detail (scored or audio-adjusted); nothing is added, dropped or reordered
+ * within a source.
+ */
+export function answerGroups<D extends { id: string }>(items: readonly ExamItem[], details: readonly D[]) {
+  const groups: { skill: ExamSkill; sources: { sourceId: string; heading?: string; details: D[] }[] }[] = [];
+  for (const d of details) {
+    const it = items.find(i => i.id === d.id);
+    if (!it) throw new Error(`No item for answer ${d.id}`);
+    let g = groups.find(x => x.skill === it.skill);
+    if (!g) groups.push(g = { skill: it.skill, sources: [] });
+    let src = g.sources.find(x => x.sourceId === it.sourceId);
+    if (!src) g.sources.push(src = { sourceId: it.sourceId, ...(it.heading ? { heading: it.heading } : {}), details: [] });
+    src.details.push(d);
+  }
+  return groups;
+}
+
 export function scoreSession(items: ExamItem[], session: ExamSession) {
   if (!session.finishedAt) throw new Error("Cannot reveal assessment before finishing");
   const blank = (): SkillCount => ({ correct: 0, objective: 0, ungraded: 0, unanswered: 0 });
