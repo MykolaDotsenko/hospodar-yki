@@ -16,7 +16,7 @@ import clock from "../../../../learning/exercises/grammar/time-and-clock/lessons
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import { builtFrom, learnerPool } from "./release.ts";
 
-const items = <T,>(x: unknown) => learnerPool((x as { items: T[] }).items);          // release builds: S2-published only
+const items = <T,>(x: unknown) => learnerPool((x as { items: T[] }).items);          // release builds: S2-published or editor-checked only
 const cards: PracticeCard[] = [
   ...items<ParaphraseItem>(paraphrase).map(paraphraseCard),
   ...items<ReactionItem>(reactions).map(reactionCard),

@@ -399,7 +399,14 @@ Not covered by automation: screen readers (TalkBack/VoiceOver/NVDA), real device
 - **Gate widened:** the publication gate now also covers `knowledge/dictionaries/**` (chunks, rektio); a returned draft card must name reviewer, date, categories and reason. `negotiation-moves-v1.json` got a root `id` so it can carry a card.
 - **Not done:** no item is reviewed (needs a human S2 teacher); `published` and the release mode «learners get only published» are the next step (code queue 2); EXAM items are excluded here and reviewed in their own sealed process (stage 4); the app cannot verify that a reviewer is a qualified S2 teacher.
 
-## 2026-11-14 — release channel: learners get only S2-published content (docs/29 stage 1, code queue 2)
+## 2026-12-19 — release channel: editor-checked content reaches learners (owner decision)
+
+- **Decision:** the owner removed the S2-only release gate: «достатньо, що штучний інтелект перевірив і виправив помилки». This replaces the 2026-11-14 rule below and the clause of AGENTS.md rule 5 that kept release builds S2-`published`-only.
+- **Code:** `packages/domain/src/release.ts` `isReleasableItem` = S2-`published` or a valid `editor_check`; `releasePool`, `needsDraftNote`, the session plan (`SessionTask.releasable`), the R06 ranker (`reviewStatus: "editor_checked"`), partner moves, the peer sheet and the cloze selection follow it. Home, the footer and the delayed-check screen name the AI language editor, never an S2 teacher; units the round left unchecked (22) stay out of the release build.
+- **Unchanged:** an editor check never writes `s2_reviewed`/`published` or a reviewer identity; any edit invalidates it; EXAM forms are offered only when every task they use is checked; R08 drafts were not in the round and stay withheld; `#review` stays beta-only.
+- **Tests:** domain `release.test.ts`, web `content/release.test.ts`, `e2e/release.spec.ts`; `scripts/release_readiness.py` RG-CONTENT now passes with ≥1 checked item.
+
+## 2026-11-14 — release channel: learners get only S2-published content (docs/29 stage 1, code queue 2) — superseded 2026-12-19
 
 - **Channel:** `VITE_HOSPODAR_CHANNEL=release` at build time makes a release build; anything else is the beta build used today (`packages/domain/src/release.ts` `releaseChannelOf`, `releasePool`; `apps/web/src/content/release.ts`).
 - **Pools:** every learner pool goes through `learnerPool` in its content module: cloze, the five practice banks, dialogues (partner moves join only when that file is published), reading, writing clinic, listening lessons and the human story, picture missions, delayed grammar transfer, delayed skill checks (no checks at all if too few are published), LibriVox excerpts, the diagnostic (only when its reading block, first writing and first speaking task are published) and EXAM forms (only when every task they use is published). R08 stays published-only in every build. In a release build the R06 ranker no longer accepts labelled drafts.

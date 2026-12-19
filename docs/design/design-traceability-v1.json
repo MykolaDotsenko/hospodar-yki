@@ -2480,19 +2480,19 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build no pool holds an unpublished item (today nothing is published, so every pool is empty)"
+          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "a published item does reach the release pool, and the draft next to it does not"
+          "contains": "a published or editor-checked item reaches the release pool; an S2-approved-but-unpublished one and a bare draft do not"
         },
         {
           "file": "packages/domain/test/release.test.ts",
-          "contains": "a release pool holds only published items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out"
+          "contains": "a release pool holds only published (or editor-checked) items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section and the YKI rehearsal show «Ще не перевірено» instead of drafts"
+          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
@@ -3612,18 +3612,18 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build no pool holds an unpublished item (today nothing is published, so every pool is empty)"
+          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
         },
         {
           "file": "packages/domain/test/release.test.ts",
-          "contains": "a release pool holds only published items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out"
+          "contains": "a release pool holds only published (or editor-checked) items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: a session plan offers no draft — with nothing published it says so instead of planning"
+          "contains": "release build: a session plan offers only checked tasks — none carries a draft label"
         }
       ],
-      "gap": "In a release build the ranker and the session plan get only S2-published tasks (labelled drafts are not allowed); the beta build still ranks labelled drafts via allowLabelledDrafts. 0 items published; rights/offline filters unchanged."
+      "gap": "In a release build the ranker and the session plan get only checked tasks — S2-published or editor-checked (owner decision 19.12.2026; R06 reviewStatus \"editor_checked\") — and no labelled draft; the beta build still ranks labelled drafts via allowLabelledDrafts. Rights/offline filters unchanged."
     },
     {
       "id": "R6-04",
@@ -4698,11 +4698,11 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build no pool holds an unpublished item (today nothing is published, so every pool is empty)"
+          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section and the YKI rehearsal show «Ще не перевірено» instead of drafts"
+          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
@@ -9366,11 +9366,11 @@
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section and the YKI rehearsal show «Ще не перевірено» instead of drafts"
+          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: a session plan offers no draft — with nothing published it says so instead of planning"
+          "contains": "release build: a session plan offers only checked tasks — none carries a draft label"
         }
       ]
     },
@@ -11188,11 +11188,11 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build no pool holds an unpublished item (today nothing is published, so every pool is empty)"
+          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section and the YKI rehearsal show «Ще не перевірено» instead of drafts"
+          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
         }
       ],
       "gap": "A release build offers an EXAM form only when every task it uses is S2-published (none today); EXAM forms are reviewed outside the LEARN workspace, and that sealed review process does not exist yet."
@@ -14558,7 +14558,7 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "no sheet for a writing partner until its questions are published"
+          "contains": "the sheet for a writing partner: its questions are editor-checked"
         }
       ],
       "gap": "Mechanism built in the LEARN writing clinic (apps/web/src/screens/PeerReview.tsx, packages/domain/src/peerReview.ts): once the own text is frozen, the learner may send a plain-text sheet — the task, its points, the own text and six questions in Ukrainian and Finnish (content → form → strength; mark places, do not correct, no score) — to a partner or teacher of their choice through the device's share sheet or clipboard; the app sends nothing, and the sheet carries no model, key or name. While waiting, the workshop keeps the frozen text and the model stays closed. At the rewrite the partner's answer can be pasted beside the own text for that session only (never stored), with a reminder that peer advice can be wrong; the author revises, and the new situation stays independent. Not built / not possible in code: the partner is a real person the app cannot provide; the questions (learning/exercises/b1/high-yield/peer-review-prompts-v1.json) are an S2-pending editorial draft, so a release build offers no sheet until they are published; no moderation of the partner's accuracy beyond comparing with the model; the method's measure — a new text 7–14 days later rated independently — needs human raters. No learning effect is claimed.",
@@ -15289,7 +15289,7 @@
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: speaking and listening point to what is already usable — licensed live voices, no draft; speaking opens the echo player"
+          "contains": "release build: speaking keeps the echo player of licensed live voices — «Вимова» opens it in the media library, no draft label"
         }
       ],
       "gap": "Since 19.12.2026 an echo player in the media library («Повторювати за голосом — фраза за фразою») on two licensed human open recordings (numbers 1–24, 24 phrases; a metro-station dialogue, 10 phrases): one phrase at a time from the learner's own button, as often as wanted, no time pressure; a long phrase is marked to be spoken along with the voice; an optional own take only after consent, only in the tab, gone with the phrase — nothing stored or scored. The speaking area points to it: «Діалоги» (text only) has a «Вимова» row that opens the library at the first echo player, phrases unfolded and focused, with a way back to the dialogues; in a release build, where speaking has no published task yet, «Ще не перевірено» offers it under «Поки що можна» (listening likewise points to the library's live voices). Phrase boundaries are found automatically at pauses ≥ 0.35 s (scripts/build_echo_cues.py, tied to the file's sha256) and the player says they are unchecked; the two read-aloud monologues are left out (10 s without a pause; a shorter gap may be a double consonant). Gaps: no S2-checked boundaries or transcripts, one voice per recording, no multi-talker licensed set (R05), no own-take comparison beyond the learner's ear, and no expert intelligibility measure on new phrases (the method's measurement; needs raters)."

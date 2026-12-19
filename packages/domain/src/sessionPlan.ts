@@ -40,8 +40,8 @@ export interface SessionTask {
   prefix: string;
   /** Evidence written only when the whole task is finished (e.g. `<id>-transfer`); defaults to `prefix`. */
   donePrefix?: string;
-  /** "published" in a release build; drafts are planned only where the build already shows labelled drafts. */
-  published: boolean;
+  /** S2-published or editor-checked (release.ts isReleasableItem); drafts are planned only where the build already shows labelled drafts. */
+  releasable: boolean;
   examOnly?: boolean;
 }
 export interface SessionCandidates {
@@ -144,7 +144,7 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
   const exposure = skillExposure(state);
   const goals = (choice.goals ?? []).filter(g => typeof g === "string");
   const least = Math.min(...YKI_SKILLS.map(s => exposure[s]));
-  const usable = candidates.tasks.filter(t => t && !t.examOnly && (t.published || opts.allowDrafts) && !everTried(state, t.prefix) &&
+  const usable = candidates.tasks.filter(t => t && !t.examOnly && (t.releasable || opts.allowDrafts) && !everTried(state, t.prefix) &&
     (choice.skill == null || t.skill === choice.skill) && (choice.place == null || t.place === choice.place) &&
     Number.isInteger(t.minutes) && t.minutes >= 1);
   const byId = new Map(usable.map(t => [t.id, t]));
@@ -154,7 +154,7 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
   while (newCount < MAX_NEW_TASKS && remaining >= 1) {
     const pool = usable.filter(t => !planned.has(t.id) && (choice.skill != null || !usedSkills.has(t.skill)) && t.minutes <= remaining);
     if (!pool.length) break;
-    const r06: R06Task[] = pool.map(t => ({ id: t.id, skill: t.skill, reviewStatus: t.published ? "s2_approved" : "labelled_draft",
+    const r06: R06Task[] = pool.map(t => ({ id: t.id, skill: t.skill, reviewStatus: t.releasable ? "editor_checked" : "labelled_draft",
       redistributionCleared: true, offlineAvailable: true, estimatedMinutes: t.minutes, ...(t.place ? { topic: t.place } : {}) }));
     const ranked = rankR06Tasks({ tasks: r06, state: state as never, today: localDay(now),
       availableMinutes: Math.min(remaining, 180), skills: YKI_SKILLS, allowLabelledDrafts: opts.allowDrafts,

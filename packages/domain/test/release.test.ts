@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isEditorCheckedItem, isPublishedItem, needsDraftNote, releaseChannelOf, releasePool } from "../src/index.ts";
+import { isEditorCheckedItem, isPublishedItem, isReleasableItem, needsDraftNote, releaseChannelOf, releasePool } from "../src/index.ts";
 
 const card = (status: string) => ({ review_card: { schema: "hospodar-review-card-v1", status } });
 const items = [
@@ -8,7 +8,7 @@ const items = [
 ];
 
 describe("release channel (docs/29 stage 1, QL-01)", () => {
-  it("a release pool holds only published items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out", () => {
+  it("a release pool holds only published (or editor-checked) items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out", () => {
     expect(releasePool(items, "release").map(i => i.id)).toEqual(["pub"]);
   });
   it("beta keeps every item (screens label drafts)", () => {
@@ -26,11 +26,15 @@ describe("release channel (docs/29 stage 1, QL-01)", () => {
   });
 
   const check = (over: Record<string, unknown> = {}) => ({ editor_check: { schema: "hospodar-editor-check-v1", round: "2026-12-19", content_hash: "sha256:" + "a".repeat(64), ...over } });
-  it("an editor check is not a review: the item stays out of a release pool and is not «published»; only the beta draft note goes", () => {
+  it("an editor-checked item reaches a release pool and loses the draft note, yet is never «published» (owner decision 19.12.2026)", () => {
     const checked = { id: "checked", ...check() };
     expect(isEditorCheckedItem(checked)).toBe(true);
     expect(isPublishedItem(checked)).toBe(false);
-    expect(releasePool([checked, items[0]!], "release").map(i => i.id)).toEqual(["pub"]);
+    expect(isReleasableItem(checked)).toBe(true);
+    expect(releasePool([checked, items[0]!, items[1]!, { id: "plain" }], "release").map(i => i.id)).toEqual(["checked", "pub"]);
+    // An entry built from several items is released only when every part is checked or published.
+    expect(releasePool([{ id: "pair" }], "release", () => [checked, { id: "plain" }])).toEqual([]);
+    expect(releasePool([{ id: "pair" }], "release", () => [checked, items[0]])).toHaveLength(1);
     expect(needsDraftNote([checked])).toBe(false);
     expect(needsDraftNote([items[0]])).toBe(false);                 // S2-published needs no note either
     expect(needsDraftNote([checked, items[0]])).toBe(false);

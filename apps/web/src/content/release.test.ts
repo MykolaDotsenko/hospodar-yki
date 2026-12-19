@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { isPublishedItem } from "@hospodar/domain";
+import { isReleasableItem } from "@hospodar/domain";
+import editorChecks from "../../../../learning/editor-checks.json";
 import { reviewBanks } from "./reviewBanks.ts";
 
 /**
- * Release mode (docs/29 stage 1, code queue 2): a release build gives learners only S2-published items. Every pool a
- * learner screen draws from is loaded once as a release build and once as the beta build used today.
+ * Release mode (docs/29 stage 1, code queue 2; owner decision 19.12.2026): a release build gives learners only items that
+ * are S2-published or carry the owner-accepted language-editor check — never an unchecked draft. Every pool a learner
+ * screen draws from is loaded once as a release build and once as the beta build.
  */
 const rawById = new Map<string, unknown>(reviewBanks.flatMap(b => b.units.map(u => [u.id, u.item] as const)));
 afterEach(() => { vi.unstubAllEnvs(); vi.doUnmock("../../../../learning/exercises/b1/grammar/contextual-cloze.json"); vi.resetModules(); });
@@ -33,22 +35,30 @@ async function pools(channel: "beta" | "release") {
   };
 }
 
-describe("release mode: learners get only S2-published content", () => {
-  it("in a release build no pool holds an unpublished item (today nothing is published, so every pool is empty)", async () => {
+/** Units the editor round left unchecked (learning/editor-checks.json): they must stay out of every release pool. */
+const unchecked = (editorChecks as unknown as { rounds: { unchecked: { id: string }[] }[] }).rounds.flatMap(r => r.unchecked.map(u => u.id));
+
+describe("release mode: learners get only checked content (S2-published or editor-checked)", () => {
+  it("in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty", async () => {
     const p = await pools("release");
     expect(p.channel).toBe("release");
+    expect(unchecked.length).toBeGreaterThan(0);
     for (const [pool, ids] of Object.entries(p.entries)) {
-      for (const id of ids) expect(isPublishedItem(rawById.get(id)), `${pool}: ${id} is not published`).toBe(true);
+      for (const id of ids) {
+        if (rawById.has(id)) expect(isReleasableItem(rawById.get(id)), `${pool}: ${id} is not checked`).toBe(true);
+        expect(unchecked, `${pool}: ${id} was left unchecked`).not.toContain(id);
+      }
     }
-    expect(Object.values(p.entries).flat()).toEqual([]);
-    expect(p.negotiation).toBe(0);
-    expect(p.peerSheet).toBe(false);                                     // no sheet for a writing partner until its questions are published
-    expect(p.diagnostic).toBe(false);
-    expect(p.examForms).toEqual([]);
-    expect(p.skillChecksAvailable).toBe(false);
-    expect(p.words).toBe(0);                                             // no gloss set published: no marked word can come back
+    for (const pool of ["cloze", "practice", "dialogues", "reading", "writing", "listening", "pictures", "transfer", "skillChecks"])
+      expect(p.entries[pool]!.length, pool).toBeGreaterThan(0);
+    expect(p.entries.writing).not.toContain("b1-clinic-007");                  // written after the round: a draft, withheld
+    expect(p.entries.listening).not.toContain("b1long-05-taloyhtion-pihatalkoot");  // a doubtful sentence is in its recording
+    expect(p.entries.r08).toEqual([]);                                   // R08 drafts were not in the editor round
+    expect(p.diagnostic && p.skillChecksAvailable && p.negotiation > 0).toBe(true);
+    expect(p.peerSheet).toBe(true);                                      // the sheet for a writing partner: its questions are editor-checked
+    expect(p.words).toBeGreaterThan(0);
   });
-  it("the beta build keeps every draft, so the empty release pools come from the filter, not from missing content", async () => {
+  it("the beta build keeps every draft as well (labelled), so it holds more than the release build", async () => {
     const p = await pools("beta");
     expect(p.channel).toBe("beta");
     for (const [pool, ids] of Object.entries(p.entries)) if (pool !== "r08") expect(ids.length, pool).toBeGreaterThan(0);
@@ -56,14 +66,15 @@ describe("release mode: learners get only S2-published content", () => {
     expect(p.diagnostic && p.examForms.length > 0 && p.skillChecksAvailable && p.negotiation > 0 && p.peerSheet).toBe(true);
     expect(p.words).toBeGreaterThan(0);
   });
-  it("a published item does reach the release pool, and the draft next to it does not", async () => {
+  it("a published or editor-checked item reaches the release pool; an S2-approved-but-unpublished one and a bare draft do not", async () => {
     const card = (status: string) => ({ schema: "hospodar-review-card-v1", status });
     const base = { prompt_fi: "Asun ___ (Helsinki).", answer_fi: "Helsingissä", explanation_uk: "Місце: -ssa.", transfer_task_fi: "Missä sinä asut?" };
     vi.doMock("../../../../learning/exercises/b1/grammar/contextual-cloze.json", () => ({ default: { exercises: [
       { ...base, id: "pub-1", review_card: card("published") }, { ...base, id: "rev-1", review_card: card("s2_reviewed") }, { ...base, id: "draft-1" },
+      { ...base, id: "ec-1", editor_check: { schema: "hospodar-editor-check-v1", round: "2026-12-19", content_hash: `sha256:${"b".repeat(64)}` } },
     ] } }));
     vi.resetModules();
     vi.stubEnv("VITE_HOSPODAR_CHANNEL", "release");
-    expect((await import("./cloze.ts")).exercises.map(e => e.id)).toEqual(["pub-1"]);
+    expect((await import("./cloze.ts")).exercises.map(e => e.id)).toEqual(["pub-1", "ec-1"]);
   });
 });

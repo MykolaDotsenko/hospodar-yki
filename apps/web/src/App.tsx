@@ -62,13 +62,13 @@ const loadingScreen = <p className="muted" role="status">Відкриваю…</
 const initialView = (): View => (location.hash === "#review" && !IN_RELEASE ? "review" : "home");
 /** Leaving the reviewer: a new entry without #review (a reload stays on Home; Back returns to the workspace). */
 const leaveReview = () => { try { history.pushState(null, "", location.pathname + location.search); } catch { /* stays one entry */ } };
-/** Release build: a learner screen whose pool has no S2-published item shows «Ще не перевірено» instead. */
+/** Release build: a learner screen whose pool has no S2-published or editor-checked item shows «Ще не перевірено» instead. */
 const EMPTY_IN_RELEASE: Partial<Record<View, boolean>> = IN_RELEASE ? {
   mission: exercises.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
   reading: readingItems.length === 0, writing: clinicItems.length === 0, listening: listeningLessons.length === 0,
   pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, exam: examBlueprints.length === 0,
 } : {};
-/** Release build: what a skill with no published task already offers — licensed human recordings, nothing to grade. */
+/** Release build: what a skill with no checked task already offers — licensed human recordings, nothing to grade. */
 const MEANWHILE: Partial<Record<View, { label: string; note: string }>> = {
   dialogue: { label: "Вимова: повторювати за живим голосом — фраза за фразою", note: "Справжні записи з медіатеки · нічого не оцінюється" },
   listening: { label: "Живі голоси в медіатеці", note: "Справжні записи з автором і ліцензією · нотатки без оцінки" },
@@ -93,7 +93,7 @@ const VIEWS = Object.keys(VIEW_TITLE) as View[];
 const HOME: Nav<View, PlaceId> = { view: "home", place: null, startId: null, workshop: false, note: null };
 const screenTitle = (view: View, placeTitle?: string | null) =>
   `${view === "place" && placeTitle ? `${placeTitle} · ${VIEW_TITLE.place}` : VIEW_TITLE[view]} — Hospodar YKI`;
-/** Release build: how many S2-published learner tasks this build carries (shown on Home, so an empty build says so). */
+/** Release build: how many checked learner tasks (S2-published or editor-checked) this build carries — shown on Home, so an empty build says so. */
 const RELEASED_TASKS = exercises.length + practiceCards.length + dialogues.length + readingItems.length + clinicItems.length + listeningLessons.length + pictureMissions.length + masterclasses.length + externalMissions.length;
 
 export function App({ repository, examRepository, voiceStore, markUrl }: { repository: LearnerRepository; examRepository: ExamRepository; voiceStore: VoiceStore; markUrl: string }) {
@@ -244,7 +244,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         )}
         {loadError && <p className="feedback error" role="alert">Не вдалося прочитати локальний прогрес ({loadError}). Навчання працює, але нічого не буде збережено.</p>}
         {view === "home" && IN_RELEASE && (
-          <p className="feedback" role="status" data-testid="release-notice">Збірка випуску: тут лише завдання, перевірені викладачем S2 (зараз {RELEASED_TASKS}).
+          <p className="feedback" role="status" data-testid="release-notice">Збірка випуску: тут лише перевірені завдання (зараз {RELEASED_TASKS}), чернеток немає.
             {RELEASED_TASKS === 0 && " Поки що жодного — розділи покажуть «Ще не перевірено»."}</p>
         )}
         {/* Home appears whole once the progress is read: drawn before, its tiles slid down under the learner's finger as the
@@ -294,7 +294,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         <p className="guide-choice"><label><input type="checkbox" checked={guide} onChange={e => setGuide(e.target.checked)} /> Показувати Господаря</label></p>
         <p className="guide-choice"><label><input type="checkbox" checked={letters} onChange={e => setLetters(e.target.checked)} /> <span>Кнопки <span lang="fi">ä ö</span> під полями для фінської</span></label></p>
         {IN_RELEASE
-          ? <p data-channel="release">Збірка випуску: лише завдання, перевірені викладачем S2.</p>
+          ? <p data-channel="release">Збірка випуску: лише перевірені завдання, без чернеток.</p>
           : <p><a href="#review">Режим рецензента S2 (для викладачів)</a>{learnerR08Tasks.length === 0 && " · завдання «значення → форма» з'являться після рецензії"}</p>}
         </>}
       </footer>

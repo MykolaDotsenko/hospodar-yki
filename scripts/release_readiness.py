@@ -4,7 +4,8 @@ docs/RELEASE.md go/no-go matrix).
 
 Every gate ends PASS, FAIL, NOT_RUN or BLOCKED — never PASS without evidence:
 
-  RG-CONTENT   the content publication gate passes AND the release build would carry at least one S2-published item
+  RG-CONTENT   the content publication gate passes AND the release build would carry at least one checked item
+               (S2-published or editor-checked — owner decision 19.12.2026)
   RG-CLAIMS    the automated forbidden-claims checks ran and passed (UI never calls itself the official YKI; no
                competitor efficacy ranking) — only with --run-tests, otherwise NOT_RUN
   RG-BUILD     a release build (VITE_HOSPODAR_CHANNEL=release) exists at --dist: no source maps, the whole build within the
@@ -98,13 +99,14 @@ def content_gate(root: Path) -> dict:
     sys.path.insert(0, str(root / "scripts"))
     import validate_content_publication as cp  # noqa: E402
     errors, s = cp.check(cp.load_files())
-    ev = [f"{s['files']} content files, {s['cards']} review cards, {s['reviewed']} S2-reviewed, {s['published']} published"]
+    ev = [f"{s['files']} content files, {s['cards']} review cards, {s['reviewed']} S2-reviewed, {s['published']} published, "
+          f"{s['editor_checked']} editor-checked (AI language editor, owner-accepted)"]
     if errors:
-        return gate("RG-CONTENT", "Content: S2 publication gate", "FAIL", ev + errors[:5])
-    if s["published"] == 0:
-        return gate("RG-CONTENT", "Content: S2 publication gate", "BLOCKED", ev,
-                    "no item is S2-published: a release build would carry no learning content (human S2 review)")
-    return gate("RG-CONTENT", "Content: S2 publication gate", "PASS", ev)
+        return gate("RG-CONTENT", "Content: publication gate", "FAIL", ev + errors[:5])
+    if s["published"] + s["editor_checked"] == 0:
+        return gate("RG-CONTENT", "Content: publication gate", "BLOCKED", ev,
+                    "no item is S2-published or editor-checked: a release build would carry no learning content")
+    return gate("RG-CONTENT", "Content: publication gate", "PASS", ev)
 
 
 def claims_gate(root: Path, run: bool) -> dict:

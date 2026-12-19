@@ -2,8 +2,8 @@
 """Write (or refresh) the editor-check markers of one round (owner decision 19.12.2026, learning/editor-checks.json).
 
 An editor check is a language editor's proofreading round that the owner accepted — never an S2 teacher's review. Its
-marker on a stored unit is only {schema, round, content_hash}: the beta build then drops the per-task draft note for that
-unit, a release build still shows only S2-`published` items, and any later edit of the unit makes the hash stale
+marker on a stored unit is only {schema, round, content_hash}: the unit then has no draft note and reaches release builds
+(owner decisions 19.12.2026), it never becomes `s2_reviewed`/`published`, and any later edit of the unit makes the hash stale
 (scripts/validate_content_publication.py fails until the unit is checked again or the marker is removed).
 
 A unit gets the marker when its file is in the round's `files`, it is not in the round's `unchecked` list, it is not an

@@ -3,7 +3,7 @@ import { addDiagnostic, blankState, focusSkill, goalPlaces, goalRecord, LEARNER_
   type SessionCandidates, type SessionTask } from "../src/index.ts";
 
 const NOW = new Date("2026-11-16T09:00:00+02:00");
-const task = (id: string, skill: SessionTask["skill"], place: SessionTask["place"]): SessionTask => ({ id, skill, minutes: 8, place, prefix: id, published: false });
+const task = (id: string, skill: SessionTask["skill"], place: SessionTask["place"]): SessionTask => ({ id, skill, minutes: 8, place, prefix: id, releasable: false });
 
 describe("learner goals and the first run (MOT-02, MOT-11; docs/29 stage 3)", () => {
   it("a goal is one of the nine life places or YKI; stored in a fixed order, unknown values dropped, never a level", () => {

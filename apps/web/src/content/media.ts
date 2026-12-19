@@ -55,7 +55,7 @@ export const segmentsOf = (parentPath: string) => audio.filter(a => a.kind === "
 
 type LibriVoxEntry = MediaEntry & { work: string; writer: string; duration_seconds: number; boundary_start: string; boundary_end: string; level_hint: string;
   questions: { kind: string; prompt_fi: string }[] };
-const librivox = admit(learnerPool((librivoxManifest as unknown as { items: LibriVoxEntry[] }).items));   // release: S2-published excerpts only
+const librivox = admit(learnerPool((librivoxManifest as unknown as { items: LibriVoxEntry[] }).items));   // release: S2-published or editor-checked excerpts only
 /** Grouped by work → narrator → parts (parts cut at detected pauses in read speech). */
 export const librivoxWorks = [...new Set(librivox.map(l => l.work))].map(work => {
   const parts = librivox.filter(l => l.work === work);
