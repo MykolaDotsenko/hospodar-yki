@@ -6023,6 +6023,10 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "results lead into LEARN on other material; an interrupted rehearsal continues with a Finnish notice (EXAM-10)"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "EXAM-10: writing typed just before the page is hidden (another app, the phone locks) is saved at once — the attempt resumes with it after the tab is discarded"
         }
       ]
     },

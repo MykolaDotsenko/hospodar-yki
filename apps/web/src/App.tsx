@@ -211,7 +211,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
             <button type="button" className="btn secondary" onClick={applyUpdate}>Оновити зараз</button></div>
         )}
         {focused && backBlocked && (
-          <p className="feedback" role="status" lang="uk" data-system-notice data-testid="exam-back-notice">Кнопка «Назад» не виходить зі спроби.
+          <p className="exam-resumed" role="status" lang="uk" data-system-notice data-testid="exam-back-notice">Кнопка «Назад» не виходить зі спроби.
             Вийти можна кнопкою «<span lang="fi">Keskeytä ja jatka myöhemmin</span>»: спробу буде збережено, і її можна продовжити пізніше.</p>
         )}
         {EMPTY_IN_RELEASE[view] && <NotReviewedYet onHome={() => goTo("home")} meanwhile={MEANWHILE[view] && { ...MEANWHILE[view], go: () => goTo("media", view === "dialogue" ? "echo" : null) }} />}

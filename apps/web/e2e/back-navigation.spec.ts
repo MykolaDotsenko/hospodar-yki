@@ -96,6 +96,7 @@ test("inside an exam attempt Back does not leave: the task stays, a marked Ukrai
   await expect(notice).toHaveAttribute("data-system-notice");
   await expect(notice.locator('span[lang="fi"]')).toHaveText("Keskeytä ja jatka myöhemmin");
   await expect(page.locator("section[data-exam-attempt]")).not.toContainText("Назад");   // the attempt itself stays Finnish-only
+  await expect(page.locator(".learning-cue, .evidence-span, .feedback:not(.error), .draft-note")).toHaveCount(0);   // a system notice, not an aid
   await page.goBack();                                                        // again: still there
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
 
