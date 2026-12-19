@@ -5274,6 +5274,18 @@
         {
           "file": "apps/web/src/content/diagnostic.test.ts",
           "contains": "lists know every task done, also after its answers left the bounded history (knownTaskIds)"
+        },
+        {
+          "file": "apps/web/e2e/restore.spec.ts",
+          "contains": "MOT-04 progress counts every known answer: after the answers left the recent history (archive), the skill lines and the YKI map keep their totals, a skill trained before is never «ще не тренувалося», and Home never calls it untried"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "MOT-04 answers that left the recent history still count: a skill trained weeks ago is never «never practised», and its totals keep the known first outcomes"
+        },
+        {
+          "file": "packages/domain/test/coverage.test.ts",
+          "contains": "MOT-04 a theme trained before the recent history still counts on the map: archived first outcomes keep their keys and practice, an id alone is tried but no key, and a later replay adds nothing"
         }
       ]
     },
@@ -13953,6 +13965,10 @@
         {
           "file": "packages/domain/test/coverage.test.ts",
           "contains": "counts only FIRST attempts: a later correct retry adds no key; ungraded production is practice, not success"
+        },
+        {
+          "file": "packages/domain/test/coverage.test.ts",
+          "contains": "MOT-04 a theme trained before the recent history still counts on the map: archived first outcomes keep their keys and practice, an id alone is tried but no key, and a later replay adds nothing"
         }
       ],
       "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink (4 of 36 cells, all writing: identity/culture/health/environment; the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, S2-pending) — filling them needs S2-authored material. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs the held-out S2 bank), and speaking cells count typed role-play/reactions, not recorded speech."

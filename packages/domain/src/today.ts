@@ -12,7 +12,7 @@
  *      without a focus, a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity)
  * Deterministic, explainable, never a level or readiness estimate. The learner can always choose something else.
  */
-import type { LearnerState, Skill } from "./learner.ts";
+import { skillTotals, type LearnerState, type Skill } from "./learner.ts";
 
 export type TodayKind = "delayed_check" | "phrase_review" | "grammar_review" | "own_recall" | "diagnostic" | "skill_practice";
 export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "start_here" | "never_practised" | "least_practised" | "chosen_focus";
@@ -30,11 +30,15 @@ export interface TodayInput {
 const SKILL_ORDER: Skill[] = ["reading", "listening", "writing", "speaking"];
 const count = (n: number) => (Number.isInteger(n) && n > 0 ? n : 0);
 
-/** Saved answers per skill from ordinary practice; delayed checks (`d7-…`) are a separate signal and not counted here. */
-export function skillPracticeCounts(state: Pick<LearnerState, "diagnostics">): Record<Skill, number> {
-  const out: Record<Skill, number> = { reading: 0, listening: 0, writing: 0, speaking: 0 };
-  for (const d of state.diagnostics ?? []) if (d.skill in out && !/^d(?:7|14|30)-/.test(d.taskId)) out[d.skill] += 1;
-  return out;
+/**
+ * Saved answers per skill from ordinary practice; delayed checks (`d7-…`) are a separate signal and not counted here.
+ * Answers that left the recent history still count (skillTotals), so a skill trained weeks ago is never «never
+ * practised»; one known only by its archived day counts as one.
+ */
+export function skillPracticeCounts(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds" | "archivedFirstDiagnostics" | "archivedSkillStartDates">): Record<Skill, number> {
+  const t = skillTotals(state);
+  const n = (s: Skill) => Math.max(t[s].scored + t[s].ungraded, t[s].practised ? 1 : 0);
+  return { reading: n("reading"), listening: n("listening"), writing: n("writing"), speaking: n("speaking") };
 }
 
 /** What a due delayed check is about: one of the four skills, or a grammar mission's new sentence. */

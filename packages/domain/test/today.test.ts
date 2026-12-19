@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, dueCheckDays, skillPracticeCounts, todayPlan, type TodayInput } from "../src/index.ts";
+import { addDiagnostic, blankState, dueCheckDays, HISTORY_LIMIT, skillPracticeCounts, skillTotals, todayPlan, type TodayInput } from "../src/index.ts";
 
 const base: TodayInput = { delayedDue: 0, phrasesDue: 0, grammarDue: 0, hasAnyEvidence: true, practice: { reading: 4, listening: 4, writing: 4, speaking: 4 } };
 
@@ -37,6 +37,27 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     s = addDiagnostic(s, { skill: "reading", taskId: "d7-r-9", status: "scored", correct: false });
     s = addDiagnostic(s, { skill: "speaking", taskId: "d14-x", status: "ungraded", response: "x" });
     expect(skillPracticeCounts(s)).toEqual({ reading: 1, listening: 0, writing: 0, speaking: 0 });
+  });
+  it("MOT-04 answers that left the recent history still count: a skill trained weeks ago is never «never practised», and its totals keep the known first outcomes", () => {
+    // Day 1: speaking and two keyed listening answers; then 120 newer reading answers push them out of the recent history.
+    let s = addDiagnostic(blankState(), { skill: "speaking", taskId: "dlg-1-roleplay", status: "ungraded", response: "Hei!" }, new Date("2026-11-01T10:00:00Z"));
+    s = addDiagnostic(s, { skill: "listening", taskId: "ls-1-q1", status: "scored", correct: true, response: "0" }, new Date("2026-11-01T10:05:00Z"));
+    s = addDiagnostic(s, { skill: "listening", taskId: "ls-1-q2", status: "scored", correct: false, response: "1" }, new Date("2026-11-01T10:06:00Z"));
+    s = addDiagnostic(s, { skill: "listening", taskId: "d7-ls-9-q1", status: "scored", correct: true, response: "0" }, new Date("2026-11-08T10:00:00Z"));
+    for (let i = 0; i < HISTORY_LIMIT; i++) s = addDiagnostic(s, { skill: "reading", taskId: `rd-${i}`, status: "scored", correct: i % 2 === 0, response: "0" }, new Date("2026-11-15T10:00:00Z"));
+    expect(s.diagnostics.some(d => d.skill !== "reading")).toBe(false);                   // all gone from the recent history
+    const t = skillTotals(s);
+    expect(t.speaking).toEqual({ scored: 0, correct: 0, ungraded: 1, older: 1, practised: true });
+    expect(t.listening).toEqual({ scored: 2, correct: 1, ungraded: 0, older: 2, practised: true });   // the d7 check is not practice
+    expect(t.reading).toMatchObject({ scored: HISTORY_LIMIT, correct: HISTORY_LIMIT / 2, older: 0 });
+    expect(t.writing.practised).toBe(false);
+    expect(skillPracticeCounts(s)).toEqual({ reading: HISTORY_LIMIT, listening: 2, writing: 0, speaking: 1 });
+    const plan = todayPlan({ ...base, hasAnyEvidence: true, practice: skillPracticeCounts(s) });
+    expect(plan[0]).toMatchObject({ kind: "skill_practice", reason: "never_practised", skill: "writing" });   // not speaking or listening
+    // A legacy archive kept only the day: still practised, counted as one, never «never practised».
+    const legacy = { ...blankState(), archivedDiagnosticIds: ["old-1"], archivedSkillStartDates: { speaking: "2026-10-01" } };
+    expect(skillTotals(legacy).speaking).toEqual({ scored: 0, correct: 0, ungraded: 0, older: 0, practised: true });
+    expect(skillPracticeCounts(legacy).speaking).toBe(1);
   });
 });
 

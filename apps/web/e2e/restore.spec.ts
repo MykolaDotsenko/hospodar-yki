@@ -163,3 +163,59 @@ test("PSY-07 a text done long ago stays «уже прочитано» once its a
   await row.click();
   await expect(page.getByTestId("rd-repeat")).toContainText("цього разу відповіді — повторення, без балу");
 });
+
+test("MOT-04 progress counts every known answer: after the answers left the recent history (archive), the skill lines and the YKI map keep their totals, a skill trained before is never «ще не тренувалося», and Home never calls it untried", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-reading").click();
+  await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
+  await page.getByLabel("Ei tarvitse").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByLabel("Väärin").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByLabel(/Mitä tehdään tapaamisen alussa/).fill("Lyhyt tutustumisharjoitus.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Те саме за змістом" }).click();
+  await page.getByRole("button", { name: "Далі: написати" }).click();
+  await page.getByLabel(/Твій текст фінською/).fill("Hei! Tulen kielikahvilaan ensi viikolla.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/відповіді з вибором — з першої спроби/)).toBeVisible();
+  const lines = async () => {
+    await page.goto("./");
+    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    const line = (name: string) => page.locator(".skill-lines > li").filter({ has: page.locator("strong", { hasText: new RegExp(`^${name}$`) }) });
+    return { reading: await line("Читання").innerText(), writing: await line("Письмо").innerText(),
+      map: await page.getByTestId("yki-map-summary").innerText() };
+  };
+  const before = await lines();
+  expect(before.reading).toContain("2 з 2 перевірених відповідей правильні");
+  expect(before.writing).toContain("без оцінки — відповіді збережено");
+  expect(before.map).not.toMatch(/тема-навичка: 0 з/);
+
+  // As after 120 newer answers: only the ids and the first outcomes stay (the archive), the texts are gone.
+  await page.goto("./");
+  const backup = JSON.parse(await exportText(page));
+  type D = { skill: string; taskId: string; status: string; correct?: boolean };
+  const st = backup.learn.state as { diagnostics: D[]; archivedDiagnosticIds?: string[]; archivedFirstDiagnostics?: unknown[] };
+  st.archivedDiagnosticIds = st.diagnostics.map(d => d.taskId);
+  st.archivedFirstDiagnostics = st.diagnostics.map(d => ({ taskId: d.taskId, skill: d.skill,
+    outcome: d.status === "ungraded" ? "ungraded" : d.correct ? "correct" : "incorrect" }));
+  st.diagnostics = [];
+  backup.counts.diagnostics = 0;
+  await eraseLearn(page);
+  await upload(page, JSON.stringify(backup));
+  await page.getByLabel(/Підтверджую: відновлюю лише навчання/).check();
+  await page.getByRole("button", { name: "Відновити навчання" }).click();
+  await expect(page.getByText(/Навчання відновлено та перечитано зі сховища/)).toBeVisible();
+
+  const after = await lines();
+  expect(after.reading).toContain("2 з 2 перевірених відповідей правильні");
+  expect(after.reading.match(/(\d+) без оцінки/)![1]).toBe(before.reading.match(/(\d+) без оцінки/)![1]);
+  expect(after.writing).not.toContain("Ще не тренувалося");
+  expect(after.writing).not.toContain("відповіді збережено");                         // their texts are no longer kept
+  await expect(page.getByTestId("skills-older")).toContainText("з давніших лишився результат першої спроби, без тексту");
+  expect(after.map).toBe(before.map);                                                   // the YKI map keeps the tried theme
+  await page.goto("./");
+  await page.getByRole("button", { name: "Без знайомства — одразу до справ" }).click();     // the goal was erased with LEARN
+  await expect(page.getByText("Чому це: з цієї навички ще немає жодної твоєї відповіді.")).toHaveCount(1);   // listening/speaking only…
+  await expect(page.locator(".today")).not.toContainText(/Читання|Письмо/);                // …never reading or writing
+});

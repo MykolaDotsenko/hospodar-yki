@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, dueCards, externalRecallsDue, homeExamStatus, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextPictureRecallDay, nextReviewDay, pictureRecallsDue, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
+import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, skillTotals, dueCards, externalRecallsDue, homeExamStatus, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextPictureRecallDay, nextReviewDay, pictureRecallsDue, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { exercises } from "../content/cloze.ts";
@@ -59,7 +59,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const retDone = queue.reduce((n, q) => n + q.completed.length, 0) + skillQueue.reduce((n, q) => n + q.completed.length, 0);
   const retMissed = queue.reduce((n, q) => n + q.missed.length, 0) + skillQueue.reduce((n, q) => n + q.missed.length, 0);
   const retDue = queue.filter(q => q.due).length + skillQueue.filter(q => q.due).length;
-  const delayed = (taskId: string) => /^d(?:7|14|30)-/.test(taskId);
+  const totals = skillTotals(state);
   const timeline = independentCheckTimeline(state, skillQueue, START_IDS);
   const reviews = dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length;
   const practiceDueNow = practiceDue(state, spacedCards);                   // practice cards and words marked in texts
@@ -136,13 +136,15 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
           <h2>Чотири навички</h2>
           <ul className="skill-lines">
             {SKILLS.map(s => {
-              const xs = state.diagnostics.filter(d => d.skill === s.id && !delayed(d.taskId));
-              const scored = xs.filter(d => d.status === "scored");
+              // Every answer this device knows, not only the last HISTORY_LIMIT (MOT-04): the archive keeps first outcomes.
+              const t = totals[s.id];
               return (
                 <li key={s.id}><strong>{s.uk}</strong> <span lang="fi" className="muted">· {s.fi}</span><br />
-                  {xs.length === 0 ? "Ще не тренувалося в навчанні." :
-                    s.id === "writing" || s.id === "speaking" ? `${xs.length} без оцінки — відповіді збережено; оцінити може лише людина (викладач).` :
-                    `${scored.filter(d => d.correct).length} з ${scored.length} перевірених відповідей правильні; ${xs.length - scored.length} без оцінки.`}
+                  {!t.practised ? "Ще не тренувалося в навчанні." :
+                    t.scored + t.ungraded === 0 ? "Тренувалося раніше; результати тих відповідей на цьому пристрої не збереглися." :
+                    s.id === "writing" || s.id === "speaking"
+                      ? `${t.ungraded} без оцінки${t.older ? "" : " — відповіді збережено"}; оцінити може лише людина (викладач).`   // older texts: the note below
+                      : `${t.correct} з ${t.scored} перевірених відповідей правильні; ${t.ungraded} без оцінки.`}
                   {(() => {
                     const points = timeline.find(t => t.skill === s.id)!.points;
                     // Nothing in this skill yet: one calm sentence instead of four «ще попереду» lines (COG-07).
@@ -157,6 +159,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
               );
             })}
           </ul>
+          {SKILLS.some(s => totals[s.id].older > 0) && <p className="muted" data-testid="skills-older">Тут усі відповіді, відомі на цьому пристрої. Пристрій тримає докладно останні {HISTORY_LIMIT}; з давніших лишився результат першої спроби, без тексту.</p>}
           <p className="muted">Кожна перевірка — інше, нове для тебе завдання; їхня складність не вирівняна, тому точки не складаються в лінію рівня — порівнюй їх обережно.</p>
           <p className="muted">Це твої відповіді на цьому пристрої, а не рівень B1 і не прогноз YKI.</p>
           <YkiMap state={state} onPlace={onPlace} />

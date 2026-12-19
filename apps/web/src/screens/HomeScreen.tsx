@@ -1,5 +1,5 @@
 import { delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
-  type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction } from "@hospodar/domain";
+  type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
@@ -101,7 +101,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const recalls: RecallsDue = { external: externalDue.length, pictures: pictureDue.length,
     first: pictureDue.length > 0 && (externalDue.length === 0 || pictureDue[0]!.opens < externalDue[0]!.opens) ? "pictures" : "external" };
   const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, recallsDue, practice, focus,
-    hasAnyEvidence: state.attempts.length > 0 || state.diagnostics.length > 0 }) : [];
+    hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
   const [first, ...rest] = plan.map(a => describe(a, wordsDue, recalls, checkDays));
   const tileState = (skill: Skill) => {
     const q = skillQueue.find(x => x.skill === skill);

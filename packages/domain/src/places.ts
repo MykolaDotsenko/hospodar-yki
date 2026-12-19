@@ -12,7 +12,7 @@
  *  - nothing decays, resets or is lost after a pause; no streak, XP, level, rank or comparison
  *    (MOT-04/05/06); never a CEFR or YKI estimate; never used in EXAM (MOT-01, MOT-15).
  */
-import type { LearnerState } from "./learner.ts";
+import { firstOutcomes, type LearnerState } from "./learner.ts";
 
 export const PLACE_IDS = ["identity", "housing", "services", "culture", "travel", "health", "work", "environment", "society"] as const;
 export type PlaceId = typeof PLACE_IDS[number];
@@ -72,38 +72,17 @@ export interface PlaceProgress {
 }
 
 export function placeProgress(state: LearnerState, index: PlaceIndex): PlaceProgress[] {
-  const firstByTask = new Map<string, { status: string; correct?: boolean }>();
-  for (const d of state.diagnostics ?? []) {                // diagnostics are append-only; the first record is the first attempt
-    if (!firstByTask.has(d.taskId)) firstByTask.set(d.taskId, d);
-  }
   const out = new Map<PlaceId, PlaceProgress>(PLACE_IDS.map(p => [p, { place: p, keys: 0, practice: 0, itemsTried: 0, itemsTotal: 0, doorOpen: false }]));
   for (const i of index.items) out.get(i.place)!.itemsTotal++;
   const tried = new Set<string>();
-  const archived = new Set(state.archivedDiagnosticIds ?? []);
-  const markTried = (taskId: string) => {
+  // First known outcomes, recent or archived: IDs alone preserve exposure, not correctness (firstOutcomes).
+  for (const [taskId, outcome] of firstOutcomes(state)) {
     const item = placeOfTask(index, taskId);
-    if (!item) return null;
+    if (!item) continue;
     const p = out.get(item.place)!;
     p.doorOpen = true;
     if (!tried.has(item.itemId)) { tried.add(item.itemId); p.itemsTried++; }
-    return p;
-  };
-  // IDs alone preserve exposure, not correctness. Known archived outcomes preserve earned keys and practice.
-  for (const taskId of archived) markTried(taskId);
-  const counted = new Set<string>();
-  for (const entry of state.archivedFirstDiagnostics ?? []) {
-    if (!archived.has(entry.taskId) || counted.has(entry.taskId)) continue;
-    counted.add(entry.taskId);
-    const p = markTried(entry.taskId);
-    if (!p) continue;
-    if (entry.outcome === "correct" && ["reading", "listening"].includes(entry.skill)) p.keys++;
-    else if (entry.outcome === "ungraded") p.practice++;
-  }
-  for (const [taskId, d] of firstByTask) {
-    const p = markTried(taskId);
-    if (!p || archived.has(taskId)) continue;
-    if (d.status === "scored") { if (d.correct === true) p.keys++; }
-    else p.practice++;
+    if (outcome === "key") p.keys++; else if (outcome === "practice") p.practice++;
   }
   return PLACE_IDS.map(p => out.get(p)!);
 }

@@ -1,6 +1,7 @@
 /**
  * YKI preparation map (yki-constructive-alignment): the nine YKI keskitaso themes × the four YKI skills.
- * Pure and deterministic; derived from the learner's FIRST attempts only (diagnostics are append-only).
+ * Pure and deterministic; derived from the learner's FIRST attempts only (diagnostics are append-only), also those
+ * that left the recent history (archived first outcomes; an archived id alone counts as tried, never as a key).
  *
  *  - a cell counts the LEARN items of that theme and skill, how many the learner has tried, and how many first
  *    scored answers were correct ("keys") — counts only, never a percentage, level, grade or pass prediction;
@@ -9,7 +10,7 @@
  *  - exam items are never part of LEARN pools, so they never appear here (EXAM-11).
  * The can-do lines are an editorial summary of public YKI task descriptions, not OPH assessment criteria.
  */
-import type { LearnerState } from "./learner.ts";
+import { firstOutcomes, type LearnerState } from "./learner.ts";
 import { PLACE_IDS, placeOfTask, YKI_SKILLS, type PlaceId, type PlaceIndex, type YkiSkill } from "./places.ts";
 
 export interface CoverageCell { place: PlaceId; skill: YkiSkill; itemsTotal: number; itemsTried: number; keys: number; practice: number }
@@ -21,14 +22,13 @@ export function coverageMap(state: LearnerState, index: PlaceIndex): CoverageSum
   for (const p of PLACE_IDS) for (const s of YKI_SKILLS) cells.set(key(p, s), { place: p, skill: s, itemsTotal: 0, itemsTried: 0, keys: 0, practice: 0 });
   for (const i of index.items) if (i.skill) cells.get(key(i.place, i.skill))!.itemsTotal++;
 
-  const first = new Map<string, { status: string; correct?: boolean }>();
-  for (const d of state.diagnostics ?? []) if (!first.has(d.taskId)) first.set(d.taskId, d);
+  // First known outcomes, recent or archived: a theme trained before the last HISTORY_LIMIT answers stays tried (MOT-04).
   const triedItems = new Set<string>();
-  for (const [taskId, d] of first) {
+  for (const [taskId, outcome] of firstOutcomes(state)) {
     const item = placeOfTask(index, taskId);
     if (!item?.skill) continue;
     const c = cells.get(key(item.place, item.skill))!;
-    if (d.status === "scored") { if (d.correct === true) c.keys++; } else c.practice++;
+    if (outcome === "key") c.keys++; else if (outcome === "practice") c.practice++;
     if (!triedItems.has(item.itemId)) { triedItems.add(item.itemId); c.itemsTried++; }
   }
   const all = [...cells.values()];
