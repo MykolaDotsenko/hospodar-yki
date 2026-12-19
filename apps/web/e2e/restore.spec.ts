@@ -123,3 +123,43 @@ test("a second tab wins the race: restore is refused without overwriting its fir
   await page.reload();
   await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 1 з \d+/);
 });
+
+test("PSY-07 a text done long ago stays «уже прочитано» once its answers left the recent history (archive), and its repeat is still a repeat; Home says «ще раз» only after a finished diagnostic", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-reading").click();
+  await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
+  await page.getByLabel("Ei tarvitse").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByLabel("Väärin").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByLabel(/Mitä tehdään tapaamisen alussa/).fill("Lyhyt tutustumisharjoitus.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Те саме за змістом" }).click();
+  await page.getByRole("button", { name: "Далі: написати" }).click();
+  await page.getByLabel(/Твій текст фінською/).fill("Hei! Tulen kielikahvilaan ensi viikolla.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/відповіді з вибором — з першої спроби/)).toBeVisible();
+  // A written retell is writing, not the starting diagnostic: no «ще раз» for a diagnostic never taken.
+  await page.goto("./");
+  await expect(page.getByTestId("nav-diagnostic")).toContainText("Стартова діагностика");
+  await expect(page.getByTestId("nav-diagnostic")).not.toContainText("ще раз");
+
+  // As after 120 newer answers: the text's answers leave the recent history and only their ids stay in the archive.
+  const backup = JSON.parse(await exportText(page));
+  const st = backup.learn.state as { diagnostics: { taskId: string }[]; archivedDiagnosticIds?: string[] };
+  st.archivedDiagnosticIds = [...new Set(st.diagnostics.map(d => d.taskId))];
+  st.diagnostics = [];
+  backup.counts.diagnostics = 0;
+  await eraseLearn(page);
+  await upload(page, JSON.stringify(backup));
+  await page.getByLabel(/Підтверджую: відновлюю лише навчання/).check();
+  await page.getByRole("button", { name: "Відновити навчання" }).click();
+  await expect(page.getByText(/Навчання відновлено та перечитано зі сховища/)).toBeVisible();
+
+  await page.goto("./");
+  await page.getByTestId("nav-reading").click();
+  const row = page.getByRole("button", { name: /^Kirjaston kielikahvila/ });
+  await expect(row).toContainText("уже прочитано");
+  await row.click();
+  await expect(page.getByTestId("rd-repeat")).toContainText("цього разу відповіді — повторення, без балу");
+});

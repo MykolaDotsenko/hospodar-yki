@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, glossMarks, localDate, markedWord, myWords, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, fluencyEvidence, fluencySecondsLeft, FLUENCY_ROUNDS_SECONDS, type FluencyFeel, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
-  type LearnerState, type PracticeCard, type PracticeEvent, type PracticeJudgement, type PracticeKind, type PracticeLine, type PracticeSession } from "@hospodar/domain";
+  type LearnerState, type PracticeCard, type PracticeEvent, type PracticeJudgement, type PracticeKind, type PracticeLine, type PracticeSession, knownTaskIds } from "@hospodar/domain";
 import { PRACTICE_KINDS, groupLabel, groupName, groupNote, practiceCards } from "../content/practice.ts";
 import { spacedCards, WORD_KIND } from "../content/words.ts";
 import { dateUk, daysUk } from "../ui/formatUk.ts";
@@ -32,7 +32,7 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   const start = spacedCards.find(c => c.id === initialCardId) ?? null;    // opened from a place or from the session plan
   const [kind, setKind] = useState<PracticeKind | null>(start?.kind ?? null);
   const [card, setCard] = useState<PracticeCard | null>(start);
-  const done = new Set([...(snapshot.state.archivedDiagnosticIds ?? []), ...snapshot.state.diagnostics.map(d => d.taskId)]);
+  const done = knownTaskIds(snapshot.state);
 
   const due = practiceDue(snapshot.state, spacedCards);                    // practice banks and the learner's marked words
   const mine = myWords(snapshot.state, spacedCards);                       // words marked in texts (words.ts)

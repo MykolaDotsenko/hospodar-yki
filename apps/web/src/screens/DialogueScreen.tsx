@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, dialogueEvidence, dialogueReducer, dialogueView, startDialogue, DialogueError, DIALOGUE_MAX_CHARS, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS,
-  type DialogueEvent, type DialogueItem, type DialogueSession, type LearnerState, type SelfJudgement } from "@hospodar/domain";
+  type DialogueEvent, type DialogueItem, type DialogueSession, type LearnerState, type SelfJudgement, knownTaskIds } from "@hospodar/domain";
 import { dialogues } from "../content/dialogues.ts";
 import { dialoguePayload, validDialogueDraft } from "../storage/dialogueDraft.ts";
 import type { LearnerRepository, DialogueDraftRow } from "../storage/learnerRepository.ts";
@@ -82,7 +82,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Dialogue key={item.id} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
-  const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
+  const done = knownTaskIds(snapshot.state);
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="dl-title">
       <Eyebrow accent="speaking">Навчання · розмова</Eyebrow>

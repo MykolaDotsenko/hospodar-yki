@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, externalEarlierTransfer, externalEvidence, externalRecall, externalRecallEvidence, externalRecallsDue, externalReducer, externalView, laterRecallSkill,
   startExternal, externalDraft, localDate, restoreExternalDraft, EXTERNAL_MAX_CHARS,
-  type ExternalEvent, type ExternalMission, type ExternalRecall, type ExternalSession, type LearnerState } from "@hospodar/domain";
+  type ExternalEvent, type ExternalMission, type ExternalRecall, type ExternalSession, type LearnerState, knownTaskIds } from "@hospodar/domain";
 import { externalMissionGroups, externalMissions } from "../content/externalMissions.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -37,7 +37,7 @@ export function ExternalMissionScreen({ repository, snapshot, onSaved, onHome, i
   const [open, setOpen] = useState<ExternalMission | null>(() => externalMissions.find(m => m.id === initialId) ?? null);
   // From «План заняття»: `<mission>-later` opens that mission's recall (the screen itself says when it is not open).
   const [recall, setRecall] = useState<ExternalMission | null>(() => externalMissions.find(m => `${m.id}-later` === initialId) ?? null);
-  const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
+  const done = knownTaskIds(snapshot.state);
   const today = localDate();
   const due = externalRecallsDue(externalMissions, snapshot.state, today);
   if (recall) return <LaterRecallRun key={recall.id} id={recall.id} testId="ext" kind="Місія із зовнішнім джерелом" skill={laterRecallSkill(recall)}

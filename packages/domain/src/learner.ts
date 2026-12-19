@@ -137,6 +137,14 @@ export function hasDiagnosticEvidence(state: Pick<LearnerState, "diagnostics" | 
   return (state.archivedDiagnosticIds ?? []).some(same) || (state.diagnostics ?? []).some(d => same(d.taskId));
 }
 
+/**
+ * Every task id this learner has saved evidence for: the recent history plus the ids whose answers left the bounded
+ * history (HISTORY_LIMIT). Lists mark «уже пройдено» from it, so a task done a month ago stays marked done (PSY-07).
+ */
+export function knownTaskIds(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">): Set<string> {
+  return new Set([...(state.archivedDiagnosticIds ?? []), ...(state.diagnostics ?? []).map(d => d.taskId)]);
+}
+
 /** One entry for addDiagnostic, as the evidence functions of the missions return it. */
 export interface DiagnosticEvidence { skill: Skill; taskId: string; status: "scored" | "ungraded"; correct?: boolean; response?: string }
 /**

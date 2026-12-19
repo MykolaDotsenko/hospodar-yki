@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, scheduleMarkedWords, startListening,
-  rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError } from "@hospodar/domain";
+  rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError, knownTaskIds } from "@hospodar/domain";
 import { alternatesFor, cuesFor, glossesFor, listeningLessons, mediaFor, type LessonCredit } from "../content/listening.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
 import { MediationStep } from "./MediationStep.tsx";
@@ -98,7 +98,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
       audioUrl={mediaFor(dicto.lesson).audio} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
   }
-  const done = new Set(snapshot.state.diagnostics.filter(d => d.skill === "listening").map(d => d.taskId));
+  const done = knownTaskIds(snapshot.state);
   const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0);
   return (
     <section className="panel" data-accent="listening" aria-labelledby="lst-title">

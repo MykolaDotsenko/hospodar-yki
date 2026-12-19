@@ -5266,6 +5266,14 @@
         {
           "file": "packages/domain/test/places.test.ts",
           "contains": "known first outcomes preserve earned keys and ungraded practice after eviction and replay"
+        },
+        {
+          "file": "apps/web/e2e/restore.spec.ts",
+          "contains": "PSY-07 a text done long ago stays «уже прочитано» once its answers left the recent history (archive), and its repeat is still a repeat; Home says «ще раз» only after a finished diagnostic"
+        },
+        {
+          "file": "apps/web/src/content/diagnostic.test.ts",
+          "contains": "lists know every task done, also after its answers left the bounded history (knownTaskIds)"
         }
       ]
     },
@@ -6700,6 +6708,10 @@
         {
           "file": "apps/web/e2e/skill-retention.spec.ts",
           "contains": "LE-01 after a delayed listening check showed its keys, the same recording opened in «Аудіювання» is a repeat: no new first answers, no new key"
+        },
+        {
+          "file": "apps/web/e2e/restore.spec.ts",
+          "contains": "PSY-07 a text done long ago stays «уже прочитано» once its answers left the recent history (archive), and its repeat is still a repeat; Home says «ще раз» only after a finished diagnostic"
         }
       ]
     },
@@ -7366,6 +7378,10 @@
         {
           "file": "apps/web/e2e/diagnostic.spec.ts",
           "contains": "UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step"
+        },
+        {
+          "file": "apps/web/src/content/diagnostic.test.ts",
+          "contains": "other writing or speaking, or a half-done run, is not a finished diagnostic; its last step (also from the archive or an earlier version) is"
         }
       ],
       "gap": "Listening is not probed (script-only item); reading/writing/speaking are."

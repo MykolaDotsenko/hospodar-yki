@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, readingEvidence, readingReducer, readingView, scheduleMarkedWords, startReading, ReadingError,
-  type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession } from "@hospodar/domain";
+  type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession, knownTaskIds } from "@hospodar/domain";
 import { readingGlossesDraft, readingItems } from "../content/reading.ts";
 import { wordCards } from "../content/words.ts";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
@@ -80,7 +80,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Reading key={item.id} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
-  const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
+  const done = knownTaskIds(snapshot.state);
   return (
     <section className="panel" data-accent="reading" aria-labelledby="rd-title">
       <Eyebrow accent="reading">Навчання · читання</Eyebrow>

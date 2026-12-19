@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, masterclassEvidence, masterclassReducer, masterclassView, startMasterclass, masterclassDraft, restoreMasterclassDraft, MASTERCLASS_MAX_CHARS,
-  type LearnerState, type Masterclass, type MasterclassEvent, type MasterclassJudgement, type MasterclassSession } from "@hospodar/domain";
+  type LearnerState, type Masterclass, type MasterclassEvent, type MasterclassJudgement, type MasterclassSession, knownTaskIds } from "@hospodar/domain";
 import { MASTERCLASS_SKILL_UK, masterclasses, recordingLessonFor } from "../content/masterclasses.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -27,7 +27,7 @@ export function MasterclassScreen({ repository, snapshot, onSaved, onHome, onLis
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; onListening: (lessonId: string) => void;
 }) {
   const [open, setOpen] = useState<Masterclass | null>(null);
-  const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
+  const done = knownTaskIds(snapshot.state);
   if (open) return <MasterclassRun key={open.id} m={open} repository={repository} snapshot={snapshot} onSaved={onSaved} onListening={onListening}
     onNext={() => setOpen(masterclasses.find(x => x.id !== open.id && !done.has(`${x.id}-transfer`)) ?? null)} onList={() => setOpen(null)} />;
   return (
