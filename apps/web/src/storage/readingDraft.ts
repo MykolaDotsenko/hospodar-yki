@@ -28,9 +28,12 @@ export function validReadingDraft(value: unknown, item: ReadingItem): value is R
       typeof p.input !== "string" || p.input.length > 1600 ||
       !p.session || typeof p.session !== "object" || Array.isArray(p.session)) return false;
   const s = p.session as ReadingSession;
-  const keys = Object.keys(s).filter(k => k !== "glossFrom" && k !== "glossed").sort().join("|");   // gloss fields only once used
+  const keys = Object.keys(s).filter(k => k !== "glossFrom" && k !== "glossed" && k !== "review").sort().join("|");   // gloss fields only once used
   if (keys !== "answers|index|itemId|judged|phase|transfer|transferKind" ||
       ("glossed" in s && (!Array.isArray(s.glossed) || s.glossed.length === 0 || s.glossed.length > 8 || !s.glossed.every(t => typeof t === "string"))) ||
+      // words marked for review: opened words only, each once (words.ts schedules them at the final save)
+      ("review" in s && (!Array.isArray(s.review) || s.review.length === 0 || s.review.length > 8 || new Set(s.review).size !== s.review.length ||
+        !s.review.every(t => typeof t === "string" && (s.glossed ?? []).includes(t)))) ||
       ("glossFrom" in s && (!Number.isInteger(s.glossFrom) || !("glossed" in s))) ||
       s.itemId !== item.id || !["questions", "feedback", "transfer"].includes(s.phase) ||
       !Number.isInteger(s.index) || s.index < 0 || s.index > item.questions.length ||
@@ -43,6 +46,8 @@ export function validReadingDraft(value: unknown, item: ReadingItem): value is R
     let expected = startReading(item);
     // Replay: the glosses were first opened while question `glossFrom` was on screen, or (no glossFrom) only after the answers.
     const glossAll = () => { for (const term of s.glossed ?? []) expected = readingReducer(expected, item, { type: "GLOSS", term }); };
+    // Marking a word changes nothing else, so it is replayed last while the text is still shown (before the transfer).
+    const markAll = () => { for (const term of s.review ?? []) expected = readingReducer(expected, item, { type: "MARK_WORD", term }); };
     for (let i = 0; i <= s.index; i++) {
       if (s.glossFrom === i && (i < s.index || s.phase === "questions")) glossAll();
       if (i === s.index) break;
@@ -51,6 +56,7 @@ export function validReadingDraft(value: unknown, item: ReadingItem): value is R
       if (typeof valueForQuestion !== "string" || valueForQuestion.length > 600) return false;
       expected = readingReducer(expected, item, { type: "ANSWER", questionId: q.id, value: valueForQuestion });
     }
+    if (s.phase === "questions") markAll();
     if (s.phase !== "questions") {
       if (s.glossed && s.glossFrom === undefined) glossAll();
       for (const id of Object.keys(s.judged)) {
@@ -58,6 +64,7 @@ export function validReadingDraft(value: unknown, item: ReadingItem): value is R
         if (judgement !== "same" && judgement !== "partly" && judgement !== "different") return false;
         expected = readingReducer(expected, item, { type: "JUDGE", questionId: id, judgement });
       }
+      markAll();
       if (s.phase === "transfer")
         expected = readingReducer(expected, item, { type: "TO_TRANSFER", kind: s.transferKind });
     }

@@ -345,6 +345,8 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 /* Word gloss on demand (IV2-01): an inline word, dotted, no button chrome; one meaning shown at a time below the text. */
 .gloss-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .gloss-term[aria-expanded="true"] { background: var(--surface-subtle); text-decoration-style: solid; }
+/* the word a review card asks about, in its sentence: the item itself, no colour (answer cues come only after the attempt) */
+.word-asked { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .gloss-box { max-width: 31em; margin: var(--space-sm) 0; padding: var(--space-sm) 0; border-top: 1px solid var(--stroke); }
 .gloss-box p { margin: 0; }
 .gloss-box[data-open="true"] { position: sticky; bottom: 0; z-index: 2; padding: var(--space-sm) var(--space-md); background: var(--white); border: 1px solid var(--stroke); }

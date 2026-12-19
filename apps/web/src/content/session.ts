@@ -5,7 +5,7 @@
 import { delayedTransferQueue, dueCards, externalRecallsDue, localDate, placeOfTask, practiceDue, skillRetentionQueue, skillRetentionTaskId, workshopStatus,
   type LearnerState, type SessionCandidates, type SessionTask, type YkiSkill } from "@hospodar/domain";
 import { exercises } from "./cloze.ts";
-import { practiceCards } from "./practice.ts";
+import { spacedCards } from "./words.ts";
 import { transferBank } from "./transfer.ts";
 import { skillRetentionBank } from "./skillRetention.ts";
 import { FAMILIES, workshopItems } from "./workshop.ts";
@@ -54,7 +54,7 @@ export function sessionCandidates(state: LearnerState, now: Date = new Date()): 
     ...delayedTransferQueue(state, transferBank, now).filter(q => q.due).map(q => ({ id: q.taskId, prefix: q.taskId })),
     ...skillRetentionQueue(state, skillRetentionBank, now).filter(q => q.due).map(q => ({ id: skillRetentionTaskId(q.skill), prefix: skillRetentionTaskId(q.skill) })),
   ];
-  const phrases = practiceDue(state, practiceCards, today).map(c => c.id);
+  const phrases = practiceDue(state, spacedCards, today).map(c => c.id);         // practice cards and marked words
   const grammar = dueCards(state, today).filter(c => exercises.some(e => e.id === c.id)).map(c => c.id);
   const recalls = externalRecallsDue(externalMissions, state, today).map(r => r.mission.id);
   const weak = workshopStatus(state, FAMILIES, workshopItems, today).filter(w => w.isBottleneck && w.set.length > 0);

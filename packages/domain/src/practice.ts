@@ -18,9 +18,11 @@
 import { shownChoices } from "./media.ts";
 import { addDiagnostic, dueCards, hasDiagnosticEvidence, INTERVAL_DAYS, localDate, updateCard, withOwnCue, OWN_CUE_MAX_CHARS, type LearnerState, type LocalDate, type Skill } from "./learner.ts";
 
-export type PracticeKind = "paraphrase" | "reaction" | "opinion" | "chunk" | "rektio" | "form" | "time";
+/** `word`: a word the learner marked after its gloss in a text (words.ts); not a bank of its own, never listed by kind. */
+export type PracticeKind = "paraphrase" | "reaction" | "opinion" | "chunk" | "rektio" | "form" | "time" | "word";
 export type PracticeJudgement = "same" | "partly" | "different";
-export interface PracticeLine { label_uk: string; text: string; lang: "fi" | "uk" }
+/** `mark`: a word of `text` to emphasise (its first whole-word occurrence) — the word a `word` card asks about. */
+export interface PracticeLine { label_uk: string; text: string; lang: "fi" | "uk"; mark?: string }
 export interface PracticeCard {
   id: string;
   kind: PracticeKind;
@@ -45,7 +47,7 @@ export interface PracticeSession {
   /** Optional own pre-task plan (opinion cards only): hidden while answering, shown again for self-comparison. Never scored or stored. */
   plan?: string;
   /**
-   * Own memory cue (keyword-mnemonic-retrieval; chunk/rektio only). `cue`: the text the learner typed after seeing the
+   * Own memory cue (keyword-mnemonic-retrieval; chunk/rektio phrases and marked words only). `cue`: the text the learner typed after seeing the
    * phrase (undefined = not touched, "" = remove). `cueShown`: on a review the learner opened their stored cue before
    * answering — the first answer is then labelled as made with their own cue.
    */
@@ -110,10 +112,11 @@ export class PracticeError extends Error {
   constructor(public readonly code: "NOT_ALLOWED" | "EMPTY" | "INVALID" | "NOT_JUDGED", m: string) { super(m); this.name = "PracticeError"; }
 }
 
-const KINDS: PracticeKind[] = ["paraphrase", "reaction", "opinion", "chunk", "rektio", "form", "time"];
+const KINDS: PracticeKind[] = ["paraphrase", "reaction", "opinion", "chunk", "rektio", "form", "time", "word"];
 const SKILLS: Skill[] = ["reading", "listening", "writing", "speaking"];
 const okLine = (l: PracticeLine | undefined) => !!l && typeof l.text === "string" && l.text.trim().length > 0 &&
-  typeof l.label_uk === "string" && (l.lang === "fi" || l.lang === "uk");
+  typeof l.label_uk === "string" && (l.lang === "fi" || l.lang === "uk") &&
+  (l.mark === undefined || (typeof l.mark === "string" && l.mark.trim() !== "" && l.text.includes(l.mark)));
 const norm = (t: string) => t.normalize("NFC").toLocaleLowerCase("fi-FI").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 export function validatePracticeCard(x: unknown): x is PracticeCard {
@@ -127,10 +130,15 @@ export function validatePracticeCard(x: unknown): x is PracticeCard {
     if (!ch || !Array.isArray(ch.options_fi) || ch.options_fi.length < 2 || !ch.options_fi.every(o => typeof o === "string" && o.trim()) ||
         !Number.isInteger(ch.correct_index) || ch.correct_index < 0 || ch.correct_index >= ch.options_fi.length || c.attemptSkill !== "reading") return false;
     if (c.kind === "paraphrase" && (typeof c.recall_uk !== "string" || !c.recall_uk.trim())) return false;
+  } else if (c.kind === "word") {
+    // A word card asks what a Finnish word means in its sentence: the own answer is read and written in Ukrainian,
+    // then a new Finnish sentence. It is never a choice and never claims to train listening.
+    if (c.choice || c.attemptSkill !== "reading" || c.transferSkill !== "writing" || !c.prompt.some(l => l.lang === "fi" && l.mark)) return false;
   } else if (c.choice || c.attemptSkill === "reading" || c.attemptSkill === "listening") return false;
-  // Exam-style leak guard: the expected answer must not already be printed in what the learner sees first.
+  // Exam-style leak guard: the expected answer must not already be printed in what the learner sees first. A word card's
+  // expected answer is its Ukrainian meaning (its Finnish dictionary form may share the stem with the word asked about).
   const before = norm(c.prompt.map(l => l.text).join(" "));
-  const keys = c.kind === "paraphrase" || c.kind === "time" ? [] : c.reveal.filter(l => l.lang === "fi").map(l => norm(l.text)).filter(k => k.length >= 4);
+  const keys = c.kind === "paraphrase" || c.kind === "time" ? [] : c.reveal.filter(l => l.lang === (c.kind === "word" ? "uk" : "fi")).map(l => norm(l.text)).filter(k => k.length >= 4);
   return !keys.some(k => before.includes(k));
 }
 
@@ -236,7 +244,7 @@ export function practiceEvidence(s: PracticeSession, card: PracticeCard, opts: {
     ? { skill: "reading" as const, taskId: card.id, status: "scored" as const, correct: Number(s.first) === card.choice.correct_index,
         response: chosen }
     : { skill: card.attemptSkill, taskId: card.id, status: "ungraded" as const,
-        response: `[${opts.review ? "answer to a card answered before" : "own first answer"}${s.plan ? ", after an own plan (hidden while answering)" : ""}${s.cueShown ? ", after opening own memory cue" : ""}; self-compared ${s.judged ?? "none"}] ${s.first}` };
+        response: `[${card.kind === "word" ? "own meaning of a word marked in a text, recalled in its sentence" : opts.review ? "answer to a card answered before" : "own first answer"}${s.plan ? ", after an own plan (hidden while answering)" : ""}${s.cueShown ? ", after opening own memory cue" : ""}; self-compared ${s.judged ?? "none"}] ${s.first}` };
   return [
     first,
     ...(card.kind === "paraphrase" ? [{ skill: "writing" as const, taskId: `${card.id}-recall`, status: "ungraded" as const, response: `[guided retell after feedback] ${s.recall}` }] : []),
@@ -247,7 +255,8 @@ export function practiceEvidence(s: PracticeSession, card: PracticeCard, opts: {
 /**
  * Spaced retrieval of CONFIRMED problems (method spaced-retrieval, research #27 PSY-04, and the
  * chunk bank's own usage_rule: "add a chunk to the learner's personal SRS ONLY after explicit failure").
- *  - scheduled kinds: chunk and rektio phrases, «Форма слова в реченні» (form) and «Час дієслова й годинник» (time);
+ *  - scheduled kinds: chunk and rektio phrases, «Форма слова в реченні» (form), «Час дієслова й годинник» (time) and
+ *    words the learner marked in a text (word: scheduled by the text's final save, words.ts — marking is not a review);
  *  - a card enters the 1/3/7/14/30 schedule only after a failed retrieval: a free answer the learner judged "partly" or
  *    "different", or a keyed choice (time) whose first choice was not the key; a card that was right at first sight is
  *    never scheduled (no bank flooding);
@@ -257,13 +266,16 @@ export function practiceEvidence(s: PracticeSession, card: PracticeCard, opts: {
  *  - a card answered before (scheduled, or any saved answer with its id) is never scored as a new first attempt again;
  *  - for free answers the signal is the learner's SELF-REPORT: it schedules practice, it is never a score or a level;
  *    a review of a keyed choice is kept as ungraded practice, not as a new scored first attempt (see practiceEvidence);
- *  - an own memory cue typed after seeing the phrase is kept with a SCHEDULED phrase card only (chunk/rektio: no mnemonic
- *    for a phrase the learner already knew — keyword-mnemonic-retrieval limitation "not for every word"); "" removes it.
+ *  - an own memory cue typed after seeing the phrase is kept with a SCHEDULED phrase or marked word only (chunk/rektio/word:
+ *    no mnemonic for a phrase the learner already knew — keyword-mnemonic-retrieval limitation "not for every word"); "" removes it.
  */
-export const SPACED_KINDS: readonly PracticeKind[] = Object.freeze(["chunk", "rektio", "form", "time"]);
+export const SPACED_KINDS: readonly PracticeKind[] = Object.freeze(["chunk", "rektio", "form", "time", "word"]);
 export const isSpacedKind = (card: PracticeCard) => SPACED_KINDS.includes(card.kind);
-/** Own memory cues belong to phrases (keyword-mnemonic-retrieval), not to every scheduled card. */
-export const hasOwnCue = (card: PracticeCard) => card.kind === "chunk" || card.kind === "rektio";
+/**
+ * Own memory cues belong to phrases and to words the learner marked as hard in a text (keyword-mnemonic-retrieval:
+ * «для складних слів», «не для кожного слова»), not to every scheduled card.
+ */
+export const hasOwnCue = (card: PracticeCard) => card.kind === "chunk" || card.kind === "rektio" || card.kind === "word";
 /** Did the learner retrieve it on this run? Keyed choice: the first choice was the key; free answer: judged "same". */
 export function practiceRecalled(s: PracticeSession, card: PracticeCard): boolean {
   return card.choice ? s.first !== "" && Number(s.first) === card.choice.correct_index : s.judged === "same";

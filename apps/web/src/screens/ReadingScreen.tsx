@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, readingEvidence, readingReducer, readingView, startReading, ReadingError,
+import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, readingEvidence, readingReducer, readingView, scheduleMarkedWords, startReading, ReadingError,
   type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession } from "@hospodar/domain";
 import { readingGlossesDraft, readingItems } from "../content/reading.ts";
-import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
+import { wordCards } from "../content/words.ts";
+import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { readingPayload, validReadingDraft } from "../storage/readingDraft.ts";
 import type { LearnerRepository, ReadingDraftRow } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -134,6 +135,14 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
     return true;
   });
   const withGlosses = glossUi.withGlosses;
+  /** Mark an opened word «повторити згодом» (a toggle): kept in the session and its device draft, scheduled by finish(). */
+  function markWord(term: string) {
+    if (busy.current) return;
+    let next: ReadingSession;
+    try { next = readingReducer(latest.current, item, { type: "MARK_WORD", term }); } catch { return; }
+    latest.current = next; setS(next);
+    void checkpoint(next, inputRef.current).catch(handleError);
+  }
   // A new phase starts at its heading; the next question of the same phase gets the focus itself, so on a phone the
   // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).
   const questionRef = useRef<HTMLSpanElement>(null);
@@ -211,6 +220,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       await checkpoint(latest.current, exact);
       let state = snap.current.state;
       for (const ev of keepFirstAttempts(state, readingEvidence(next, item))) state = addDiagnostic(state, ev);
+      state = scheduleMarkedWords(state, markedWordIds(item.id, next.review, wordCards));   // in the same atomic write
       const saved = await repository.finishReadingDraft(state, snap.current.revision, draftRevision.current, item.id, exact);
       snap.current = saved; onSaved(saved);
       draftRevision.current = 0; lastWritten.current = "";
@@ -269,7 +279,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
             </div>;
           })()}
           {v.showText && v.glosses && (
-            <GlossBox g={glossUi} draft={readingGlossesDraft(item.id)}>
+            <GlossBox g={glossUi} draft={readingGlossesDraft(item.id)} mark={{ marked: v.review, toggle: markWord, disabled: working }}>
               {s.phase === "questions" && <p className="muted" data-testid="gloss-rule">{v.supportedFrom
                 ? `Ти відкрив(ла) переклад слова: відповіді з питання ${v.supportedFrom} збережуться як «з підтримкою», без балу.`
                 : "Переклад — це підтримка: якщо відкриєш його, відповідь на це й наступні питання збережеться як «з підтримкою», без балу."}</p>}
@@ -374,6 +384,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       {s.phase === "done" && (
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — {answeredBefore.size > 0 ? "повторення, без балу (перші лишаються такими, як були)" : <>з першої спроби{s.glossFrom !== undefined ? " (після перекладу слова — з підтримкою, без балу)" : ""}</>}; відкриті відповіді й нове завдання — без оцінки.</p>
+          <WordsScheduled count={markedWordIds(item.id, s.review, wordCards).length} />
           <MediationStep itemId={item.id} title_fi={item.title_fi} text_fi={item.text_fi} repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />
           <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку текстів"}</button></div>
         </div>

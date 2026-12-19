@@ -5,7 +5,7 @@ import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { exercises } from "../content/cloze.ts";
-import { practiceCards } from "../content/practice.ts";
+import { spacedCards } from "../content/words.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
 import { externalMissions } from "../content/externalMissions.ts";
@@ -29,12 +29,17 @@ const SKILL_WHAT: Record<Skill, string> = {
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
 
 /** What the learner reads for each recommended step: the action, why now, and the button. Never a level or a score. */
-function describe(a: TodayAction): { title: string; why: string; cta: string; go: HomeTarget } {
+/** `wordsDue`: how many of the due practice cards are words the learner marked in texts (named as words, not phrases). */
+function describe(a: TodayAction, wordsDue = 0): { title: string; why: string; cta: string; go: HomeTarget } {
   switch (a.kind) {
     case "delayed_check": return { title: "Сьогодні є відкладена перевірка: нове завдання без підказки.", go: "retention", cta: "Пройти",
       why: "Чому зараз: минуло 7, 14 або 30 днів після заняття. Так видно, що справді залишилося в пам'яті." };
-    case "phrase_review": return { title: `Повтори фрази, які минулого разу не вдалося згадати: ${a.count}.`, go: "practice", cta: "Повторити фрази",
-      why: "Чому зараз: настав запланований день повторення саме цих фраз." };
+    case "phrase_review": {
+      const words = Math.min(wordsDue, a.count), onlyWords = words === a.count;
+      return { title: `Повтори ${words === 0 ? "фрази, які минулого разу не вдалося згадати" : onlyWords ? "слова, які ти позначив(ла) в текстах" : "фрази, які минулого разу не вдалося згадати, і слова з текстів"}: ${a.count}.`,
+        go: "practice", cta: onlyWords ? "Повторити слова" : "Повторити фрази",
+        why: `Чому зараз: настав запланований день повторення саме ${words === 0 ? "цих фраз" : onlyWords ? "цих слів" : "цих фраз і слів"}.` };
+    }
     case "grammar_review": return { title: `Повтори граматичні завдання, заплановані на сьогодні: ${a.count}.`, go: "mission", cta: "Повторити граматику",
       why: "Чому зараз: настав запланований день повторення цих завдань." };
     case "own_recall": return { title: `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} із зовнішнім джерелом.`, go: "external", cta: "Відповісти з пам'яті",
@@ -58,14 +63,16 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const goalPlaceIds = goalPlaces(goals);
   const done = state?.attempts.length ?? 0;
   const grammarDue = state ? dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length : 0;
-  const phrasesDue = state ? practiceDue(state, practiceCards).length : 0;
+  const practiceDueNow = state ? practiceDue(state, spacedCards) : [];
+  const phrasesDue = practiceDueNow.length;
+  const wordsDue = practiceDueNow.filter(c => c.kind === "word").length;
   const skillQueue = state ? skillRetentionQueue(state, skillRetentionBank) : [];
   const delayedDue = state ? delayedTransferQueue(state, transferBank).filter(q => q.due).length + skillQueue.filter(q => q.due).length : 0;
   const practice = state ? skillPracticeCounts(state) : { reading: 0, listening: 0, writing: 0, speaking: 0 };
   const recallsDue = state ? externalRecallsDue(externalMissions, state).length : 0;
   const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, recallsDue, practice,
     hasAnyEvidence: state.attempts.length > 0 || state.diagnostics.length > 0 }) : [];
-  const [first, ...rest] = plan.map(describe);
+  const [first, ...rest] = plan.map(a => describe(a, wordsDue));
   const tileState = (skill: Skill) => {
     const q = skillQueue.find(x => x.skill === skill);
     const saved = practice[skill] ? `Збережено відповідей: ${practice[skill]}` : "Ще не тренувалося";

@@ -36,14 +36,32 @@ export interface ReadingSession {
   glossFrom?: number;
   /** Glossed words opened, in order, once each (gloss exposure; kept only in the session and its draft). */
   glossed?: string[];
+  /**
+   * Opened words the learner marked «повторити згодом», in order (words.ts: the text's final save schedules them for the
+   * next day). Marking shows nothing new, so it is no support; absent = none marked.
+   */
+  review?: string[];
 }
 export type ReadingEvent =
   | { type: "ANSWER"; questionId: string; value: string } | { type: "JUDGE"; questionId: string; judgement: ReadingJudgement }
   | { type: "TO_TRANSFER"; kind: "writing" | "speaking" } | { type: "SUBMIT_TRANSFER"; text: string }
-  | { type: "GLOSS"; term: string };
+  | { type: "GLOSS"; term: string } | { type: "MARK_WORD"; term: string };
 
 export class ReadingError extends Error {
   constructor(public readonly code: "NOT_ALLOWED" | "EMPTY" | "INVALID" | "NOT_JUDGED", m: string) { super(m); this.name = "ReadingError"; }
+}
+
+/** Toggle one word in a session's marked list; an empty list is no list, so the session is as it was before marking. */
+export function toggleMarkedWord(marked: readonly string[] | undefined, term: string): string[] | undefined {
+  const list = marked ?? [];
+  const next = list.includes(term) ? list.filter(t => t !== term) : [...list, term];
+  return next.length ? next : undefined;
+}
+/** The session with this marked list (absent when empty); every other field and its place stays as it was. */
+export function withMarkedWords<S extends { review?: string[] }>(s: S, review: string[] | undefined): S {
+  if (review) return { ...s, review };
+  const { review: _none, ...rest } = s;
+  return rest as S;
 }
 
 /** Every evidence span must occur exactly once and spans must not overlap, so the highlight is unambiguous. */
@@ -158,6 +176,11 @@ export function readingReducer(s: ReadingSession, item: ReadingItem, e: ReadingE
       const glossFrom = s.glossFrom ?? (s.phase === "questions" ? s.index : undefined);    // after the answers a gloss supports nothing
       return { ...s, glossed, ...(glossFrom !== undefined ? { glossFrom } : {}) };
     }
+    case "MARK_WORD": {
+      // Only a word whose meaning the learner has opened, while the text is on screen (a toggle).
+      if ((s.phase !== "questions" && s.phase !== "feedback") || !s.glossed?.includes(e.term)) return no();
+      return withMarkedWords(s, toggleMarkedWord(s.review, e.term));
+    }
     case "SUBMIT_TRANSFER": {
       if (s.phase !== "transfer") return no();
       const t = e.text.trim();
@@ -205,6 +228,8 @@ export function readingView(s: ReadingSession, item: ReadingItem) {
     /** Glossable words exist and the text is on screen (questions and feedback). */
     glosses: (s.phase === "questions" || s.phase === "feedback") && item.glosses?.length ? item.glosses : null,
     glossed: s.glossed ?? [],
+    /** Opened words marked for review (the gloss box shows the toggle as pressed). */
+    review: s.review ?? [],
     /** Question numbers (1-based) whose answers are saved as supported because a gloss was opened before them. */
     supportedFrom: s.glossFrom === undefined ? null : s.glossFrom + 1,
   };

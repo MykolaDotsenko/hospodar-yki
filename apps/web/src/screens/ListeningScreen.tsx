@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, startListening,
+import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, scheduleMarkedWords, startListening,
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError } from "@hospodar/domain";
 import { alternatesFor, cuesFor, glossesFor, listeningLessons, mediaFor, type LessonCredit } from "../content/listening.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
@@ -16,9 +16,12 @@ import { isPublishedItem } from "../content/release.ts";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
 import { countUk, durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
+import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
+import { wordCards } from "../content/words.ts";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
+/** The transcript words a review may mark for later: the lesson's glossed words in this build. */
+const glossTermsOf = (l: ListeningLesson) => glossesFor(l)?.glosses.map(g => g.term_fi) ?? [];
 
 type Snap = { state: LearnerState; revision: number };
 /** Before the answers the recording is a task stimulus (help is recorded); after them it is free (media rules). */
@@ -45,7 +48,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
       const lesson = listeningLessons.find(l => l.id === row?.session?.lessonId);
       const blocked = row && (!lesson || !validListeningDraft({
         session: row.session, input: row.input, contentFingerprint: row.contentFingerprint,
-      }, lesson) || row.learnerRevision !== snapshot.revision)
+      }, lesson, glossTermsOf(lesson)) || row.learnerRevision !== snapshot.revision)
         ? "Незавершене аудіювання несумісне з поточним матеріалом або прогресом. Підказки й результати приховано; чернетку не перезаписано." : null;
       if (row && !blocked && lesson) setSelected(lesson); // Preserve the done stage after atomic draft deletion.
       setLoaded({ kind: "ready", draft: row, blocked });
@@ -191,7 +194,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
 
   function checkpoint(state: ListeningSession, input: string) {
     const payload = listeningPayload(state, input, lesson);
-    if (!validListeningDraft(payload, lesson)) return Promise.reject(new Error("INVALID_DRAFT"));
+    if (!validListeningDraft(payload, lesson, glossTermsOf(lesson))) return Promise.reject(new Error("INVALID_DRAFT"));
     const fingerprint = JSON.stringify(payload);
     const next = queue.current.then(async () => {
       if (fingerprint === lastWritten.current) return;
@@ -241,6 +244,14 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     } catch (e) { handleError(e); }
     finally { busy.current = false; setWorking(false); }
   }
+  /** Mark a glossed transcript word «повторити згодом» (a toggle, review only): kept in the draft, scheduled by finish(). */
+  function markWord(term: string) {
+    if (busy.current) return;
+    let next: ListeningSession;
+    try { next = listeningReducer(latest.current, lesson, { type: "MARK_WORD", term }); } catch { return; }
+    latest.current = next; setS(next);
+    void checkpoint(next, inputRef.current).catch(handleError);
+  }
   function setSpeed(speed: 1 | 0.75) {
     if (busy.current) return;
     const apply = () => {
@@ -263,6 +274,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       await checkpoint(latest.current, "");
       let state = snap.current.state;
       for (const ev of keepFirstAttempts(state, listeningEvidence(done, lesson))) state = addDiagnostic(state, ev);
+      state = scheduleMarkedWords(state, markedWordIds(lesson.id, done.review, wordCards));   // in the same atomic write
       const saved = await repository.finishListeningDraft(state, snap.current.revision, draftRevision.current, lesson.id);
       snap.current = saved; onSaved(saved);
       draftRevision.current = 0; lastWritten.current = "";
@@ -370,7 +382,9 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
             })()}
           </div>
         : <div className="prompt transcript" lang="fi">{glossUi.withGlosses(media.transcript, 0)}</div>)}
-      {s.phase === "review" && v.showTranscript && media.transcript && gloss && <GlossBox g={glossUi} draft={gloss.draft} />}
+      {s.phase === "review" && v.showTranscript && media.transcript && gloss && (
+        <GlossBox g={glossUi} draft={gloss.draft} mark={{ marked: s.review ?? [], toggle: markWord, disabled: working }} />
+      )}
       {(s.phase === "listen" || s.phase === "questions") && notesBox}
       {s.phase === "listen" && (
         <>
@@ -443,6 +457,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої. {answeredBefore.size > 0 ? "Це повторення: відповіді збережено без балу, перші лишаються такими, як були."
             : v.independent ? "Самостійні відповіді записано окремо для аудіювання." : "Відповіді з підтримкою збережено без оцінки."}</p>
+          <WordsScheduled count={markedWordIds(lesson.id, s.review, wordCards).length} />
           <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку записів"}</button></div>
         </div>
       )}

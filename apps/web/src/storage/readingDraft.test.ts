@@ -74,4 +74,30 @@ describe("LEARN Reading checkpoint replay / safe reveal", () => {
     expect(after.glossFrom).toBeUndefined();
     expect(validReadingDraft(readingPayload(after, "", item), item)).toBe(true);
   });
+  it("words marked for review survive a pause in every phase the text is shown, and up to the transfer; a forged mark is refused", () => {
+    const [g1, g2] = [item.glosses![0]!.term_fi, item.glosses![1]!.term_fi];
+    const q0 = item.questions[0]!;
+    const a0 = q0.type === "single_choice" ? String(q0.correct_index) : q0.type === "true_false" ? "true" : shortText;
+    // marked while question 1 is open, then answered on: the mark stays, nothing else moves
+    let s = readingReducer(readingReducer(startReading(item), item, { type: "GLOSS", term: g1 }), item, { type: "MARK_WORD", term: g1 });
+    expect(validReadingDraft(readingPayload(s, "", item), item)).toBe(true);
+    s = readingReducer(s, item, { type: "ANSWER", questionId: q0.id, value: a0 });
+    expect(validReadingDraft(readingPayload(s, "", item), item)).toBe(true);
+    // after the answers: open, mark and unmark; the transfer phase keeps the list
+    let fb = readingReducer(readingReducer(answerAll(item), item, { type: "GLOSS", term: g2 }), item, { type: "GLOSS", term: g1 });
+    fb = readingReducer(readingReducer(fb, item, { type: "MARK_WORD", term: g1 }), item, { type: "MARK_WORD", term: g2 });
+    expect(validReadingDraft(readingPayload(fb, "", item), item)).toBe(true);
+    let t = fb;
+    for (const q of item.questions) if (q.type === "open") t = readingReducer(t, item, { type: "JUDGE", questionId: q.id, judgement: "partly" });
+    t = readingReducer(t, item, { type: "TO_TRANSFER", kind: "writing" });
+    expect(t.review).toEqual([g1, g2]);
+    expect(validReadingDraft(readingPayload(t, "", item), item)).toBe(true);
+    const unmarked = readingReducer(readingReducer(fb, item, { type: "MARK_WORD", term: g1 }), item, { type: "MARK_WORD", term: g2 });
+    expect("review" in unmarked).toBe(false);
+    expect(validReadingDraft(readingPayload(unmarked, "", item), item)).toBe(true);
+    // forged: a word never opened, an empty list, a word twice, not a list
+    const opened = readingReducer(answerAll(item), item, { type: "GLOSS", term: g1 });              // only g1 was opened
+    for (const review of [[g2], [], [g1, g1], "x"] as unknown[])
+      expect(validReadingDraft(readingPayload({ ...opened, review } as ReadingSession, "", item), item)).toBe(false);
+  });
 });

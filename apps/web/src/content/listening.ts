@@ -105,7 +105,7 @@ export const cuesFor = (l: ListeningLesson): VttCue[] => {
  * its transcript, or that targets a lesson an EXAM rehearsal uses, fails at load (and every test with it) instead of
  * reaching a learner.
  */
-type GlossSet = { id: string; lesson_id: string; glosses: ReadingGloss[] };
+type GlossSet = { id: string; lesson_id: string; glosses: ReadingGloss[]; quality_status: string };
 const glossSets = learnerPool((glossBank as unknown as { items: GlossSet[] }).items).filter(g => {
   if (examIds.has(g.lesson_id)) throw new Error(`listening-glosses-v1.json: ${g.id} glosses a lesson an EXAM rehearsal uses`);
   const lesson = listeningLessons.find(l => l.id === g.lesson_id);
@@ -114,7 +114,7 @@ const glossSets = learnerPool((glossBank as unknown as { items: GlossSet[] }).it
   if (!text || !validWordGlosses(g.glosses, text)) throw new Error(`listening-glosses-v1.json: ${g.id} does not fit its transcript`);
   return true;
 });
-export const glossesFor = (l: ListeningLesson): { id: string; glosses: ReadingGloss[]; draft: boolean } | null => {
+export const glossesFor = (l: ListeningLesson): { id: string; glosses: ReadingGloss[]; draft: boolean; status: string } | null => {
   const g = glossSets.find(x => x.lesson_id === l.id);
-  return g ? { id: g.id, glosses: g.glosses, draft: !isPublishedItem(g) } : null;
+  return g ? { id: g.id, glosses: g.glosses, draft: !isPublishedItem(g), status: g.quality_status } : null;
 };

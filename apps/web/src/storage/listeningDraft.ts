@@ -20,8 +20,11 @@ export function listeningFingerprint(lesson: ListeningLesson): string {
 export const listeningPayload = (session: ListeningSession, input: string, lesson: ListeningLesson): ListeningDraftPayload =>
   ({ session, input, contentFingerprint: listeningFingerprint(lesson) });
 
-/** Safely reconstruct the exact recorded phase before showing keys or classifying supported work. */
-export function validListeningDraft(value: unknown, lesson: ListeningLesson): value is ListeningDraftPayload {
+/**
+ * Safely reconstruct the exact recorded phase before showing keys or classifying supported work. `glossTerms`: the
+ * lesson's glossed transcript words — the only words a review may have marked for later (words.ts).
+ */
+export function validListeningDraft(value: unknown, lesson: ListeningLesson, glossTerms: readonly string[] = []): value is ListeningDraftPayload {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const p = value as Record<string, unknown>;
   if (Object.keys(p).sort().join("|") !== "contentFingerprint|input|session" ||
@@ -29,7 +32,9 @@ export function validListeningDraft(value: unknown, lesson: ListeningLesson): va
       typeof p.input !== "string" || p.input.length > 400 ||
       !p.session || typeof p.session !== "object" || Array.isArray(p.session)) return false;
   const s = p.session as ListeningSession;
-  if (Object.keys(s).sort().join("|") !== "answers|audioStarts|index|lessonId|phase|prediction|support" ||
+  if (Object.keys(s).filter(k => k !== "review").sort().join("|") !== "answers|audioStarts|index|lessonId|phase|prediction|support" ||
+      ("review" in s && (s.phase !== "review" || !Array.isArray(s.review) || s.review.length === 0 || s.review.length > 8 ||
+        new Set(s.review).size !== s.review.length || !s.review.every(t => typeof t === "string" && glossTerms.includes(t)))) ||
       s.lessonId !== lesson.id || !["predict", "listen", "questions", "feedback", "review"].includes(s.phase) ||
       !Number.isInteger(s.audioStarts) || s.audioStarts < 0 || s.audioStarts > 1000 ||
       !Number.isInteger(s.index) || s.index < 0 || s.index > lesson.questions.length ||
@@ -59,7 +64,10 @@ export function validListeningDraft(value: unknown, lesson: ListeningLesson): va
           if (typeof answer !== "number" || !Number.isInteger(answer)) return false;
           expected = listeningReducer(expected, lesson, { type: "ANSWER", questionId: q.id, optionIndex: answer });
         }
-        if (s.phase === "review") expected = listeningReducer(expected, lesson, { type: "OPEN_REVIEW" });
+        if (s.phase === "review") {
+          expected = listeningReducer(expected, lesson, { type: "OPEN_REVIEW" });
+          for (const term of s.review ?? []) expected = listeningReducer(expected, lesson, { type: "MARK_WORD", term });
+        }
       }
     }
     return JSON.stringify(expected) === JSON.stringify(s);
