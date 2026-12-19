@@ -1,7 +1,7 @@
 /**
  * LEARN masterclass (learning/exercises/b1/masterclasses/lessons.json; CURATED-09, IV-REQ-07, UIO-03).
  * One short original lesson per skill, in the order the file's own notes demand («зразок і ключі приховувати до
- * самостійної спроби»; «оцінювати незалежний перенос на нову ситуацію»):
+ * самостійної спроби»; «оцінювати самостійне перенесення на нову ситуацію»):
  *
  *   check     a Finnish text and two questions, answered alone, one at a time; each answer is frozen
  *   checked   ONLY NOW: the key and the words in the text that show it

@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode, type Ref } from "react";
 import { mediaRules, NORMAL_RATE, rateVerdict, type MediaContext } from "@hospodar/domain";
 import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem, type RecordingProblem } from "./recording.ts";
+import { focusQuietly } from "./stepStart.ts";
 
 /**
  * The one player for a task recording: the LEARN listening mission, the delayed listening check and the EXAM
@@ -16,8 +17,9 @@ import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem, type Reco
  * `supportRecorded` is a function so the check reads the screen's latest state, not the state of the last render.
  *
  * A recording that cannot play here (R7-10, R11-13) is said so under the player — the format this browser lacks, offline
- * without the audio saved on the device, or a failed load with «Спробувати ще раз» — with the screen's own honest way on
- * (`hint`, e.g. the transcript as support). A bare player leaves the notice to its screen (`onError`).
+ * without the audio saved on the device, or a failed load with «Спробувати ще раз», which loads and starts it again —
+ * with the screen's own honest way on (`hint`, e.g. the transcript as support). A bare player leaves the notice to its
+ * screen (`onError`).
  */
 export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, supportRecorded, children, bare = false, onEnded, onError, onProblem, hint }: {
   context: MediaContext; src: string; label?: string; audioRef?: Ref<HTMLAudioElement>;
@@ -40,6 +42,20 @@ export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, 
     reported.current?.(problem);
     if (problem === null && own.current?.error) own.current.load();          // the network is back: let the next ▶ load again
   }, [problem]);
+  /**
+   * «Спробувати ще раз» does what it says: the recording is loaded anew and started — the learner's own press starts it,
+   * as ▶ would. The notice (and this button) goes; the player takes the focus, so the keyboard and a screen reader are
+   * at the recording that now sounds instead of at the top of the page. A second failure is said again.
+   */
+  const retry = () => {
+    const a = own.current;
+    recheck();
+    if (!a) return;
+    a.load();
+    void a.play().catch(() => undefined);                               // a refused or failed start is reported by the media error
+    a.focus({ preventScroll: true });
+    if (document.activeElement !== a) focusQuietly(a);                  // an engine whose player takes no focus by itself
+  };
   const setRef = (el: HTMLAudioElement | null) => {
     own.current = el;
     if (typeof audioRef === "function") audioRef(el);
@@ -64,7 +80,7 @@ export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, 
         <p>{recordingProblemUk(problem, src)}</p>
         {hint && <p>{hint}</p>}
         {recordingNextTimeUk(problem) && <p className="muted">{recordingNextTimeUk(problem)}</p>}
-        {problem === "failed" && <button type="button" className="btn secondary" onClick={() => { own.current?.load(); recheck(); }}>Спробувати ще раз</button>}
+        {problem === "failed" && <button type="button" className="btn secondary" onClick={retry}>Спробувати ще раз</button>}
       </div>
     )}
   </>);

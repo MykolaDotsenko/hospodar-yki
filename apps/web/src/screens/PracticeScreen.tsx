@@ -63,7 +63,7 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
       <Eyebrow accent="grammar">Навчання · практика без підказки</Eyebrow>
       <h1 id="pr-title">{meta ? <UkWithFi text={meta.title} /> : "Практика без підказки"}</h1>
       <p>Спершу твоя власна відповідь. Лише потім — зразок і пояснення. Наостанок — нова ситуація без зразка.</p>
-      <TrustNote many>Тексти не оцінюються автоматично.</TrustNote>
+      <TrustNote many of={practiceCards}>Тексти не оцінюються автоматично.</TrustNote>
       {!meta && due.length > 0 && (
         <p className="feedback" role="status">Сьогодні на повторення: <strong>{due.length}</strong> — {dueWhat}.{" "}
           <button type="button" className="btn" onClick={() => open(due[0]!)}>Повторити</button></p>
@@ -262,7 +262,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           ? (card.kind === "rektio" ? "Відмінок вирішуєш сам(а)" : "Форму вирішуєш сам(а)")
           : <><span lang="fi">{groupName(card.group)}</span>{groupNote(card.group) && ` (${groupNote(card.group)})`}</>}</h1>
       <ThresholdRoute steps={routeSteps} current={routeIndex} accent={card.attemptSkill} />
-      <TrustNote />
+      <TrustNote of={card} />
       {kept && !saved && <p className="feedback" role="status" data-testid="practice-restored">Незавершену картку відновлено з цього пристрою{kept.session.phase !== "attempt" ? " — твоя перша відповідь лишилася такою, як була" : ""}.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
       {review && s.phase === "attempt" && <p className="muted">{word ? "Згадай значення сам(а): переклад з'явиться після твоєї відповіді." : "Повторення: згадай без зразка."}</p>}

@@ -39,7 +39,12 @@
       }
     ],
     "id": "02-koti-ja-asuminen-reading-01",
-    "kind": "reading_comprehension"
+    "kind": "reading_comprehension",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:59a2c4df659133c4c15da7a35c5fca6602af79c01f3629609544a28abbbc65b0"
+    }
   },
   "listening": {
     "title_fi": "Huoltomiehen käynti",
@@ -79,7 +84,7 @@
           "Ikkuna ei mene kiinni"
         ],
         "correct_index": 1,
-        "explanation_uk": "Asukas sanoo «Hana vuotaa edelleen».",
+        "explanation_uk": "Мешканець каже: «Hana vuotaa edelleen» — кран досі протікає.",
         "id": "02-koti-ja-asuminen-l-q1"
       },
       {
@@ -91,7 +96,7 @@
           "Kello 16"
         ],
         "correct_index": 2,
-        "explanation_uk": "Aika muutettiin neljään iltapäivällä.",
+        "explanation_uk": "Час перенесли на четверту дня (16:00), бо о десятій мешканець на роботі.",
         "id": "02-koti-ja-asuminen-l-q2"
       }
     ],
@@ -99,7 +104,12 @@
     "kind": "script_based_listening",
     "audio_status": "script_only_no_recording_yet",
     "recommended_voice_locale": "fi-FI",
-    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified"
+    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:6227d377a6551cae95c7ff6ab9238eb2d84b94cc54c781f0d8b0c2915e3de9bb"
+    }
   },
   "speaking": [
     {
@@ -112,7 +122,12 @@
       ],
       "hint_fi": "Kokeile kohteliasta rakennetta: Voisitteko tulla...?",
       "training_timing_only": true,
-      "id": "02-koti-ja-asuminen-speaking-01"
+      "id": "02-koti-ja-asuminen-speaking-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4c3c04e8731548f02946e79234ea9c5702ffe7ab391b9a4f856abd2b991e5631"
+      }
     },
     {
       "kind": "opinion",
@@ -124,13 +139,18 @@
       ],
       "hint_fi": "Käytä sanoja toisaalta ja kuitenkin.",
       "training_timing_only": true,
-      "id": "02-koti-ja-asuminen-speaking-02"
+      "id": "02-koti-ja-asuminen-speaking-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6523c740750adf08f027b5136a8aea0c5948f924051e9c5526f1c5ed3dcd9b07"
+      }
     }
   ],
   "writing": [
     {
       "kind": "formal_message",
-      "prompt_fi": "Kirjoita huoltoyhtiölle viesti vuotavasta hanasta. Kerro missä, kuinka kauan ja milloin olet kotona.",
+      "prompt_fi": "Kirjoita huoltoyhtiölle viesti vuotavasta hanasta. Kerro, missä hana on, kuinka kauan se on vuotanut ja milloin olet kotona.",
       "required_points_fi": [
         "ongelman paikka",
         "tilanteen kesto",
@@ -138,7 +158,12 @@
       ],
       "hint_fi": "Kirjoita selkeä otsikko.",
       "training_timing_only": true,
-      "id": "02-koti-ja-asuminen-writing-01"
+      "id": "02-koti-ja-asuminen-writing-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:481389fcbe929f748861fe6591f517b11d6c128271aafe9823abb8c47d3e52fe"
+      }
     },
     {
       "kind": "informal_message",
@@ -150,7 +175,12 @@
       ],
       "hint_fi": "Vältä syyttävää sävyä.",
       "training_timing_only": true,
-      "id": "02-koti-ja-asuminen-writing-02"
+      "id": "02-koti-ja-asuminen-writing-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e477835a9c0e467230bf473d6722b69760e6695e2346810af16570b7dccb2b68"
+      }
     }
   ],
   "chunks": [
@@ -158,37 +188,67 @@
       "fi": "Hana vuotaa.",
       "uk": "Кран протікає.",
       "example_fi": "Kylpyhuoneen hana vuotaa.",
-      "id": "02-koti-ja-asuminen-chunk-01"
+      "id": "02-koti-ja-asuminen-chunk-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:33a249860773db78f5381e1260a3f4272ba72bc6332c9f6066b7a4622eae02ab"
+      }
     },
     {
       "fi": "Voisitteko tulla katsomaan sitä?",
       "uk": "Чи могли б ви прийти це оглянути?",
       "example_fi": "Voisitteko tulla katsomaan hanaa huomenna?",
-      "id": "02-koti-ja-asuminen-chunk-02"
+      "id": "02-koti-ja-asuminen-chunk-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5849e6c1b4810f33d928b1c81dd55e9a1594480e35340086a711dcb6b12fa678"
+      }
     },
     {
       "fi": "Milloin teille sopisi?",
       "uk": "Коли вам було б зручно?",
       "example_fi": "Milloin teille sopisi huoltokäynti?",
-      "id": "02-koti-ja-asuminen-chunk-03"
+      "id": "02-koti-ja-asuminen-chunk-03",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0d0a565645078e8bc87aae18d322c56b0cbcc0303450be5dbdefb4dc1ed2647a"
+      }
     },
     {
       "fi": "Olen kotona neljän jälkeen.",
       "uk": "Я вдома після четвертої.",
       "example_fi": "Olen kotona neljän jälkeen.",
-      "id": "02-koti-ja-asuminen-chunk-04"
+      "id": "02-koti-ja-asuminen-chunk-04",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:005f0739140a373b0e1213226c08385b9926edc24d14aab3ce7f1a5f3bd0dfee"
+      }
     },
     {
       "fi": "Vettä ei tule.",
       "uk": "Немає води.",
       "example_fi": "Meidän asunnossamme ei tule vettä.",
-      "id": "02-koti-ja-asuminen-chunk-05"
+      "id": "02-koti-ja-asuminen-chunk-05",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:768ae267827c5c1154afd5c599d4c9ef25ae1cdd8db3bd381138c9d19408721c"
+      }
     },
     {
       "fi": "Pahoittelen häiriötä.",
       "uk": "Перепрошую за незручності.",
       "example_fi": "Pahoittelen häiriötä ja kiitän ymmärryksestä.",
-      "id": "02-koti-ja-asuminen-chunk-06"
+      "id": "02-koti-ja-asuminen-chunk-06",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7e65cbc8e7dff774cd2d78a2291fa7200a4a83ab68b38dc39794bb7c4a7c498b"
+      }
     }
   ]
 }

@@ -117,7 +117,7 @@ test("a word met in a listening transcript: marked in the review after the own a
   await expect(box.getByRole("status")).toHaveText("kokotaulukon — таблицю розмірів");
   await box.getByRole("checkbox", { name: "Повторити це слово згодом" }).check();
   await expect(page.getByTestId("word-marked")).toBeVisible();
-  await expect(page.getByText("Переклади слів — чернетка, ще не перевірена викладачем фінської (S2).")).toBeVisible();
+  await expect(page.getByText(/Переклади слів — чернетка/)).toHaveCount(0);                    // editor-checked glosses: no draft label
 
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await expect(page.getByTestId("nav-listening")).toBeVisible();

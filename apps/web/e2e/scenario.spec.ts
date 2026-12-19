@@ -40,11 +40,12 @@ test("whole task in a place: ordered steps, the first opens its lesson directly,
   await expect(page.locator(".eyebrow")).toContainText("Kahvinkeittimen palauttaminen");        // the dialogue of this situation
 });
 
-test("places without something to understand, say AND write offer no whole task (no fake scenario)", async ({ page }) => {
+test("since every place has something to understand, say AND write, each offers its whole task — «Хто я» ends in its own writing task (a place missing one gets none: domain scenario test)", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("place-identity").click();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(scenario(page)).toHaveCount(0);
+  await expect(scenario(page)).toHaveCount(1);
+  await expect(scenario(page)).toContainText("Ensimmäinen viesti uudelle ystävälle");
 });
 
 test("whole task run (task-based): a role and goal; a purpose before understanding; a changed condition carried above the task screen; the learner checks task success after the step", async ({ page }) => {

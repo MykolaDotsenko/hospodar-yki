@@ -6,16 +6,19 @@
  * only once the learner has marked its word (it is in their schedule); the cards are never a list to drill.
  */
 import { validatePracticeCard, wordCard, type PracticeCard } from "@hospodar/domain";
-import { readingGlossStatus, readingItems } from "./reading.ts";
+import { readingGlossSet, readingGlossStatus, readingItems } from "./reading.ts";
+import { builtFrom } from "./release.ts";
 import { glossesFor, listeningLessons, mediaFor } from "./listening.ts";
 import { practiceCards } from "./practice.ts";
 
+/** A word card shows a sentence of its text and the gloss: its draft note follows both units. */
+const traced = <T extends object | null>(card: T, ...stored: unknown[]): T => (card ? builtFrom(card, ...stored) : card);
 const built = [
   ...readingItems.flatMap(i => (i.glosses ?? []).map(g =>
-    wordCard({ id: i.id, title_fi: i.title_fi, text: i.text_fi, kind: "reading" }, g, readingGlossStatus(i.id)))),
+    traced(wordCard({ id: i.id, title_fi: i.title_fi, text: i.text_fi, kind: "reading" }, g, readingGlossStatus(i.id)), i.id, readingGlossSet(i.id)))),
   ...listeningLessons.flatMap(l => {
     const set = glossesFor(l), text = mediaFor(l).transcript;
-    return set && text ? set.glosses.map(g => wordCard({ id: l.id, title_fi: l.title_fi, text, kind: "listening" }, g, set.status)) : [];
+    return set && text ? set.glosses.map(g => traced(wordCard({ id: l.id, title_fi: l.title_fi, text, kind: "listening" }, g, set.status), l.id, set.id)) : [];
   }),
 ];
 if (built.some(c => c === null || !validatePracticeCard(c))) throw new Error("a glossed word does not make a valid review card");

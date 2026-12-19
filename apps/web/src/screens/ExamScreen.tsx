@@ -13,6 +13,7 @@ import { ExamDeviceCheck } from "./ExamDeviceCheck.tsx";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
+import { backToRow } from "../ui/stepStart.ts";
 import { examProfileFile, examProfiles, pinOf, profileById } from "../content/examProfiles.ts";
 import { shownChoices } from "@hospodar/domain";
 import { endsPart, examProfileHash, isPartClosed, partRemainingSeconds, PART_MINUTES_OPTIONS, playsUsed, profileAvailability, resolveExamRules, ruleValueUk, PRACTICE_PLAY_OPTIONS, type ExamProfile, type ExamRules, type PracticeChoices } from "@hospodar/domain";
@@ -593,6 +594,9 @@ function ExamRulesList({ rules }: { rules: ExamRules }) {
  * A recording known not to play here — a format this browser lacks, or offline without the audio saved on the device —
  * keeps its button off with a system notice, so no listen is spent on it (R7-10, R11-13). A load that fails after the
  * start is still counted (the count comes first, so a reload never gives a listen back); the notice says so.
+ * The learner's own button is also the way to try again: a press after a failed load loads the recording anew. (It used
+ * to need «Спробувати ще раз» first — a press on the play button itself was refused by the browser at once, and the
+ * listen was spent on silence.)
  */
 function CountedAudio({ src, label, playsLeft, pauseAllowed, disabled, onPlayed, onAudioState }: {
   src: string; label: string; playsLeft: number | null; pauseAllowed: boolean; disabled: boolean; onPlayed: () => void;
@@ -605,19 +609,26 @@ function CountedAudio({ src, label, playsLeft, pauseAllowed, disabled, onPlayed,
   report.current = onAudioState;
   useEffect(() => { if (rec.problem) report.current?.(rec.problem); }, [rec.problem]);
   const blocked = rec.problem === "unsupported" || rec.problem === "offline_missing";
+  // After a recording that sounded, the learner is back at the row of its button (ui/stepStart.ts backToRow) — unless
+  // they are already answering.
+  const row = useRef<HTMLDivElement>(null), playButton = useRef<HTMLButtonElement>(null), sounded = useRef(false);
+  useEffect(() => {
+    if (state === "idle" && sounded.current) { sounded.current = false; backToRow(row.current, playButton.current); }
+  }, [state]);
   const start = () => {
     const a = ref.current;
     if (!a || state !== "idle" || playsLeft === 0 || blocked) return;
     onPlayed();                                                           // counted first: a refused or failed play is still used
+    if (a.error) { a.load(); rec.recheck(); }                             // after a failed load: load anew, and let a second failure be said again
     a.currentTime = 0;
     setState("playing");
     void a.play().catch(() => setState("idle"));
   };
   return (<>
-    <div className="actions" role="group" aria-label={label}>
+    <div className="actions" role="group" aria-label={label} ref={row}>
       <TaskAudio context="exam" bare src={src} label={label} audioRef={ref} onEnded={() => setState("idle")} onError={() => { setState("idle"); rec.failed(); }}
-        onStarted={() => onAudioState?.("heard")} />
-      <button type="button" className="btn secondary" disabled={disabled || blocked || state !== "idle" || playsLeft === 0} onClick={start} lang="fi">
+        onStarted={() => { sounded.current = true; onAudioState?.("heard"); }} />
+      <button ref={playButton} type="button" className="btn secondary" disabled={disabled || blocked || state !== "idle" || playsLeft === 0} onClick={start} lang="fi">
         {state !== "idle" ? "Äänite soi…" : "Kuuntele äänite"}{playsLeft !== null ? ` (jäljellä ${playsLeft})` : ""}</button>
       {pauseAllowed && state !== "idle" && (
         <button type="button" className="btn secondary" lang="fi" onClick={() => {
@@ -632,7 +643,8 @@ function CountedAudio({ src, label, playsLeft, pauseAllowed, disabled, onPlayed,
           : rec.problem === "unsupported" ? "Прослуховування не витрачено."
           : "Цей запуск уже зараховано — у тренуванні кожен запуск рахується одразу, тож перезавантаження не дає зайвих прослуховувань."}</p>
         {recordingNextTimeUk(rec.problem) && <p className="muted">{recordingNextTimeUk(rec.problem)}</p>}
-        {rec.problem === "failed" && playsLeft !== 0 && <button type="button" className="btn secondary" onClick={() => { ref.current?.load(); rec.recheck(); }}>Спробувати ще раз</button>}
+        {rec.problem === "failed" && playsLeft !== 0 &&
+          <p>Кнопка <span lang="fi">«Kuuntele äänite»</span> спробує завантажити запис ще раз{playsLeft !== null ? " — це буде наступне прослуховування" : ""}.</p>}
       </div>
     )}
   </>);

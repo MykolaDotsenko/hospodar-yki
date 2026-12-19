@@ -54,7 +54,7 @@ describe("the 20-minute whole-task run (task-based): role, changing conditions, 
     { skill: "listening", itemId: "l1", taskPrefix: "l1" }, { skill: "speaking", itemId: "s1", taskPrefix: "s1" }, { skill: "writing", itemId: "w1", taskPrefix: "w1" }];
 
   it("whole task: every place script has a role, a goal, about 20 minutes, a condition and 2–4 success criteria per step, all in Ukrainian with no Finnish key", () => {
-    expect(script.scenarios.map(s => s.place).sort()).toEqual(["housing", "services", "society", "travel", "work"]);
+    expect(script.scenarios.map(s => s.place).sort()).toEqual(["culture", "environment", "health", "housing", "identity", "services", "society", "travel", "work"]);   // all 9 places since 19.12.2026
     for (const s of script.scenarios) {
       expect(s.minutes).toBe(20);
       expect(s.steps.filter(st => st.skill === "speaking" || st.skill === "writing").every(st => st.condition_uk.startsWith("Зміна:"))).toBe(true);   // the situation changes before each own production

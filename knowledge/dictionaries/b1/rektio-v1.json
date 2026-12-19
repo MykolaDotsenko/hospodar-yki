@@ -16,7 +16,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f3951a1ba7fbb9aea843d3a04923fd08988b6c97e02e72a5b8647480d0e5b07a"
+      }
     },
     {
       "id": "rektio-002",
@@ -29,7 +34,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:42f9a40280792511b391b51e65f4c020599d44bb588c2c630ce402179ffc526d"
+      }
     },
     {
       "id": "rektio-003",
@@ -42,7 +52,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d47510097f4f3d7bc34c71c35e5488958e74545e375dd2d6ef12bb96cfdeb631"
+      }
     },
     {
       "id": "rektio-004",
@@ -55,7 +70,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3885e9ca2be36666bc56562ca35217d828a72d44700771fa5b5792c49a0a1da1"
+      }
     },
     {
       "id": "rektio-005",
@@ -68,7 +88,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:289dca608a57d91be0b31b6902fad14ee73c6d4ccb1ec5e58e8c7b2c7289592a"
+      }
     },
     {
       "id": "rektio-006",
@@ -81,7 +106,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b403839944fa81062e94189ccbddc6af1cc6cb7f9ecc40155ff4cb16233a85ba"
+      }
     },
     {
       "id": "rektio-007",
@@ -94,7 +124,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b851351544221511521ba2c771f72c4a215f1b702c3836cc4da9f55b2c6f58dc"
+      }
     },
     {
       "id": "rektio-008",
@@ -107,7 +142,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:aa3a6eab371209adb7bae8f484c98c6d9a5fc106d486a5bbb6187591d3f1edff"
+      }
     },
     {
       "id": "rektio-009",
@@ -120,7 +160,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d012ae8d1b9561278d39496cbda914075a57450b40e307d14f981c0c0a5cfbc7"
+      }
     },
     {
       "id": "rektio-010",
@@ -133,33 +178,48 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b5c52c70963e00e2ee7f23839185acfed9dd553ec78e337158b943d579674c0b"
+      }
     },
     {
       "id": "rektio-011",
       "construction_fi": "pitää jostakin",
       "case_or_pattern": "elatiivi",
-      "meaning_uk": "подобатися щось",
+      "meaning_uk": "любити щось; (комусь) подобатися",
       "example_fi": "Pidän tästä kaupungista.",
       "example_uk": "Мені подобається це місто.",
       "focus": "verb_government",
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:809a6165aa858fb1e762c86d307d4547235f42485d7ee33c88191e417622606b"
+      }
     },
     {
       "id": "rektio-012",
       "construction_fi": "tykätä jostakin",
       "case_or_pattern": "elatiivi",
-      "meaning_uk": "подобатися щось (розмовно)",
+      "meaning_uk": "любити щось; (комусь) подобатися (розмовно)",
       "example_fi": "Tykkään tästä elokuvasta.",
       "example_uk": "Мені подобається цей фільм.",
       "focus": "verb_government",
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4bf1c6e56997dc27ba59fa278d89be4fed7d8b05a256c941d8443ccbc196dd1b"
+      }
     },
     {
       "id": "rektio-013",
@@ -172,7 +232,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:aa824248eef79c8a2b13cc6a7967045b127c0efc56924f6667e52a031655cfe5"
+      }
     },
     {
       "id": "rektio-014",
@@ -185,7 +250,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:66671876ef1a781450bf304a6b8f6fc72f53b119129d6d1bc76a02f8d49f927f"
+      }
     },
     {
       "id": "rektio-015",
@@ -198,7 +268,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5c4a66003be1842b17b63e3627903246e6347670e6837eeb08213455e122a5ee"
+      }
     },
     {
       "id": "rektio-016",
@@ -211,7 +286,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:1d4a4b1c006e141716d257b702908f7a9af9a4f962b5fc8685833433c9b7edd9"
+      }
     },
     {
       "id": "rektio-017",
@@ -224,20 +304,30 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:622fe9da1371bbc093fe45b2224cf60d9dda7b24f3577a8502718598261b2817"
+      }
     },
     {
       "id": "rektio-018",
       "construction_fi": "selviytyä jostakin",
       "case_or_pattern": "elatiivi",
       "meaning_uk": "впоратися з чимось",
-      "example_fi": "Selvisin vaikeasta tilanteesta.",
+      "example_fi": "Selviydyin vaikeasta tilanteesta.",
       "example_uk": "Я впоралася зі складною ситуацією.",
       "focus": "verb_government",
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:296df16e9efcbcf8c59bbba768adb4388be281d4993b72b94f1bd6ebf8d7b1ab"
+      }
     },
     {
       "id": "rektio-019",
@@ -250,7 +340,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:89a1825df38cfe2a2c1abf991ab78adfb39d58f5f6cf922b2dfd639b3ffc8e2a"
+      }
     },
     {
       "id": "rektio-020",
@@ -263,7 +358,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:cf1aa9eb2c7c4ff68a7266d3e8beadbdba8634861506232e920bc093911ba7a2"
+      }
     },
     {
       "id": "rektio-021",
@@ -276,20 +376,30 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:538273daea76be8d06d01c4cada97c0b175b616f1d4ac2a71b195a5cc78e8569"
+      }
     },
     {
       "id": "rektio-022",
-      "construction_fi": "tutustua johonkin",
+      "construction_fi": "tutustua johonkin/johonkuhun",
       "case_or_pattern": "illatiivi",
-      "meaning_uk": "познайомитися з чимось",
+      "meaning_uk": "познайомитися з кимось або чимось",
       "example_fi": "Tutustuin uusiin naapureihini.",
       "example_uk": "Я познайомилася зі своїми новими сусідами.",
       "focus": "verb_government",
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5d00945ff91fa1b39624fd0836c46fd9094ca0a9f5007e310cd3740ee68f3423"
+      }
     },
     {
       "id": "rektio-023",
@@ -302,7 +412,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8d8816522045f66cc34223a6bf38193737bffd30963b8b8b2c7e98224e71a22f"
+      }
     },
     {
       "id": "rektio-024",
@@ -315,7 +430,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:83fbeda94655dbccf82bb8ff2d37b9835e246f1fbe9ee244be38b188ff9b9170"
+      }
     },
     {
       "id": "rektio-025",
@@ -328,7 +448,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:907148f9a6a132f8e2775cc0f9a7baa86297fcf016518d6cc64f7aadafb4c81a"
+      }
     },
     {
       "id": "rektio-026",
@@ -341,7 +466,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d705d76368af856f8964dbc3e0239f344d317808ee6861be44187ba670cd5475"
+      }
     },
     {
       "id": "rektio-027",
@@ -354,7 +484,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2efa8a80e8c84c28dafa37a38877708e0dc1656d9d2c959fc247f448a361e7fa"
+      }
     },
     {
       "id": "rektio-028",
@@ -367,7 +502,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e64ecb91c5b4bbf7bbf4d777a8027b8ff1eb89b8bef6b02bf953cc74d5c82b24"
+      }
     },
     {
       "id": "rektio-029",
@@ -380,7 +520,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b00b2f15e65d12669f7dfa0049ee1fd96be440d9b1da4e74cbd9b6367a4f1bbe"
+      }
     },
     {
       "id": "rektio-030",
@@ -393,7 +538,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:400a4bb63185f2cbd32a646406f1edb3560abed08374f681888af96abfdea37b"
+      }
     },
     {
       "id": "rektio-031",
@@ -406,7 +556,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9f2296908b9a2317ef496518d5de345d0166b4fe24d381b2861413427e6580d0"
+      }
     },
     {
       "id": "rektio-032",
@@ -419,7 +574,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a901b121c49366ed0e94f72ec2984124a04642c8b60e2366985eeb047957aa5e"
+      }
     },
     {
       "id": "rektio-033",
@@ -432,7 +592,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3ad1c179f9f83a176154c8621b76b192fc33d199ae9e35e426eda191a6a2f6f4"
+      }
     },
     {
       "id": "rektio-034",
@@ -445,7 +610,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:cd4b411a0f0c252f19158e430331adad16873caa6fb41c0e649c3d83f5dbed47"
+      }
     },
     {
       "id": "rektio-035",
@@ -458,7 +628,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:762b48bfe4a24ce137a151e00ce94cbcda494390e93a3f215ef8b626a2236057"
+      }
     },
     {
       "id": "rektio-036",
@@ -471,7 +646,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:fa74fcb4305c93e3595e40ec0dd451751d6438d5a1bdd8e4f2dbe1afc68a0900"
+      }
     },
     {
       "id": "rektio-037",
@@ -484,7 +664,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0ecb176a0984e1b93e45fa4869d66fccfe5987abc6c63a1041ae5420097b9a5c"
+      }
     },
     {
       "id": "rektio-038",
@@ -497,7 +682,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:092ec72889ba33d1b79561dc1419ed0ff9da0337e834de28030d9af8ae4e0316"
+      }
     },
     {
       "id": "rektio-039",
@@ -510,7 +700,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b4daa43635c918b1be264f9ef86bcb42a1af3d5fba581e2d252ff4ec5bcb4e73"
+      }
     },
     {
       "id": "rektio-040",
@@ -523,7 +718,12 @@
       "level_hint": "A2.2-B1",
       "practice": "Produce a new context sentence without looking at model; contrast with nearby cases.",
       "quality_status": "pending_S2_teacher_review",
-      "known_status": "unassessed"
+      "known_status": "unassessed",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8d0089a847eb068b2db0e43c729d501506cf54d13439cc72f17d978ba154ce8e"
+      }
     }
   ]
 }

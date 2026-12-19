@@ -37,7 +37,7 @@ export function MasterclassScreen({ repository, snapshot, onSaved, onHome, onLis
       <Eyebrow accent="reading">Навчання · майстер-класи</Eyebrow>
       <h1 id="mc-title">Майстер-класи</h1>
       <p>Короткі уроки на 25 хвилин, кожен про одну навичку. Спершу твої відповіді. Потім ключ, краща версія і зразок. Наостанок нова ситуація без зразка.</p>
-      <TrustNote many>Підготовка до YKI keskitaso, не офіційні завдання. Тексти не оцінюються автоматично.</TrustNote>
+      <TrustNote many of={masterclasses}>Підготовка до YKI keskitaso, не офіційні завдання. Тексти не оцінюються автоматично.</TrustNote>
       <ul className="choices" aria-label="Майстер-класи">
         {masterclasses.map((m, i) => (
           <li key={m.id}><button type="button" className="choice" data-opens={`lesson:${m.id}`} onClick={() => setOpen(m)}>
@@ -118,7 +118,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
       <Eyebrow accent={accent(m)}>Майстер-клас · {MASTERCLASS_SKILL_UK[m.skill]} · {m.level}</Eyebrow>
       <h1 id="mc-run" lang="fi">{m.title_fi}</h1>
       <ThresholdRoute steps={STEPS} current={STEP_INDEX[s.phase]} accent={accent(m)} />
-      <TrustNote />
+      <TrustNote of={m} />
       {kept && !saved && <p className="feedback" role="status" data-testid="lesson-restored">Незавершений урок відновлено з цього пристрою — з того самого кроку; дані відповіді не змінюються.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
       <p className="muted"><UkWithFi text={m.goal_uk} />. Орієнтовно {m.minutes} хв, без таймера.</p>

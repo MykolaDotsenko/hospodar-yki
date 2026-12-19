@@ -90,7 +90,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
       <Eyebrow accent="reading">Навчання · читання</Eyebrow>
       <h1 id="rd-title">Читання з доказами</h1>
       <p>Спершу відповідаєш сам(а). Потім бачиш відповіді й підсвічене місце в тексті, де це сказано.</p>
-      <TrustNote many>Тексти, що є в симуляції YKI, тут не показуються.</TrustNote>
+      <TrustNote many of={readingItems}>Тексти, що є в симуляції YKI, тут не показуються.</TrustNote>
       <ul className="choices" aria-label="Тексти">
         {readingItems.map(i => (
           <li key={i.id}><button type="button" className="choice" data-opens={`text:${i.id}`} onClick={() => setSelected(i)}>
@@ -268,7 +268,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       <Eyebrow accent="reading">Навчання · читання · <span lang="fi">{item.title_fi}</span></Eyebrow>
       <h1 id="rdm-title" ref={heading} tabIndex={-1}>{title}</h1>
       <ThresholdRoute steps={["Питання", "Перевірка", "Нова ситуація"]} current={{ questions: 0, feedback: 1, transfer: 2, done: 3 }[s.phase]} accent="reading" />
-      <TrustNote />
+      <TrustNote of={item} />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене читання відновлено з цього пристрою.</p>}
       {/* Wide screens: the text on the left, the question or the check on the right (IV2-10 screen-fit proximity); one column on a phone. */}
       <div className={v.showText ? "split" : undefined} data-testid="reading-layout">

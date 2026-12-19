@@ -40,7 +40,7 @@ export const sourceTitle = (source: string | null, fallback: string) => {
 };
 
 /** `title_fi` overrides a file-name title that is English or lost its ä («Numbers 1 to 24», «Artjarvi»). */
-type AudioEntry = MediaEntry & { kind: string; title_fi?: string; topic?: string; level?: string; parent?: string; approx_duration_seconds?: number };
+type AudioEntry = MediaEntry & { kind: string; title_fi?: string; topic?: string; level?: string; parent?: string; approx_duration_seconds?: number; model_source_note_uk?: string };
 const audio = admit((audioManifest as unknown as { items: AudioEntry[] }).items);
 const CEFR_RANK: Record<string, number> = { A1: 1, A2: 2, B1: 3, "B1+": 3.5, B2: 4, C1: 5, C2: 6 };
 /** Lower bound of an editor's level estimate («A2-B1» → A2); an unknown level sorts last. */
@@ -92,3 +92,6 @@ export interface VideoQuestion { id: string; type: string; prompt_fi: string; pr
 const videoQuestionsById = new Map(learnerPool((videoExercises as unknown as { items: { id: string; questions: VideoQuestion[] }[] }).items)
   .map(i => [i.id, i.questions.filter(q => q.prompt_fi?.trim())]));
 export const videoQuestions = (videoId: string): VideoQuestion[] => videoQuestionsById.get(videoId) ?? [];
+const videoExerciseItems = learnerPool((videoExercises as unknown as { items: { id: string }[] }).items);
+/** The stored units the media screen shows text of (LibriVox excerpt questions, video questions): its draft note follows them. */
+export const mediaUnits: readonly unknown[] = [...librivox, ...videoExerciseItems];

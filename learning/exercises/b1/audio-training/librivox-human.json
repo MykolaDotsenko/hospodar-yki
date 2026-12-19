@@ -46,10 +46,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5b4f44037722da2c875ac90ce5d6a0bf4158cc4910b11361d52b1bad7cd65b09"
+      }
     },
     {
       "id": "librivox-tuija-rautatie-02",
@@ -87,10 +92,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9e5bf54821126ee5f8d202db2b6df39b0958b373b9642f089bf144654abf0072"
+      }
     },
     {
       "id": "librivox-tuija-rautatie-03",
@@ -128,10 +138,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2fedec67d1debc9c29d7765e174f132c389bd999e5f42cb1e76542b15200404a"
+      }
     },
     {
       "id": "librivox-tuija-rautatie-04",
@@ -169,10 +184,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6e8965c90a93dc7d1b3e495715b562a4d58bee61a5eac62038b3ecc38879ae68"
+      }
     },
     {
       "id": "librivox-tuija-rautatie-05",
@@ -210,10 +230,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4f4bf68652c09519278fa64f1b1eb01a6fe57a485e76dfb9b6da9c42832a37c2"
+      }
     },
     {
       "id": "librivox-mari-laulu-01",
@@ -251,10 +276,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d510fc15156a7d93f414c89da0f9518f0084f1a8373791be513647feb03fb578"
+      }
     },
     {
       "id": "librivox-mari-laulu-02",
@@ -292,10 +322,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c35b4fb6bacd31a8b368a1c30fbde60fd1c80b53f7f9f98e20c0ecbea3b8a75a"
+      }
     },
     {
       "id": "librivox-mari-laulu-03",
@@ -333,10 +368,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3dbdef71f1853f3ca8eb74c8186f0c5a7a098e0ba40ac47c39f2393737096266"
+      }
     },
     {
       "id": "librivox-mari-laulu-04",
@@ -374,10 +414,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0d14c212bc153d2c25970b59befeaf29d8613dba8fd379f5f73cd5939fe9c410"
+      }
     },
     {
       "id": "librivox-mari-laulu-05",
@@ -415,10 +460,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3c0694d076dd48fd0c7e08dedbe343f7e95dd9c81b0c4db135f23289c18014e8"
+      }
     },
     {
       "id": "librivox-teemu-laulu-01",
@@ -456,10 +506,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:44f827393293ecd8e7530a93603c1a36dbe78b50eb2b1fc6fffb5af4137bdf32"
+      }
     },
     {
       "id": "librivox-teemu-laulu-02",
@@ -497,10 +552,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:87c401cf9e9e5be366abe9bcd18f0e5a67f1e63c4370f0aea7523807b7b6ef4f"
+      }
     },
     {
       "id": "librivox-teemu-laulu-03",
@@ -538,10 +598,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2d55f28e5aae7035a474dd38e5798bf136bc019517ebc15422535ef962ac30c6"
+      }
     },
     {
       "id": "librivox-teemu-laulu-04",
@@ -579,10 +644,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b91da4a3495a05546b979dff1a864bbad3c1313899600b42e6e580137e67107f"
+      }
     },
     {
       "id": "librivox-teemu-laulu-05",
@@ -620,10 +690,15 @@
         },
         {
           "kind": "transfer",
-          "prompt_fi": "Kerro yksi samanaiheinen asia nykyelämästä.",
+          "prompt_fi": "Kerro jokin samaan aiheeseen liittyvä asia nykyajasta.",
           "automated_grading": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4e4e761d27f501542f82731e8ad3020b504430e5268ae4d1ebdc896d9df11bde"
+      }
     }
   ]
 }

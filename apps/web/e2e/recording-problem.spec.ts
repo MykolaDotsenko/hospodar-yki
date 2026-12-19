@@ -143,6 +143,40 @@ test.describe("failed load", () => {
     await notice.getByRole("button", { name: "Спробувати ще раз" }).click();
     await expect(notice).toHaveCount(0);
     expect(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).error)).toBeNull();
+    // It does what it says: the recording starts, as after ▶, and the player — not <body> — has the focus.
+    await expect.poll(() => page.locator("audio").evaluate(a => (a as HTMLAudioElement).paused)).toBe(false);
+    await expect(page.locator("audio")).toBeFocused();
+  });
+
+  test("R11-13 exam, counted listens: after a load that failed the learner's own button loads the recording anew — the next listen is heard, not spent on silence", async ({ page }) => {
+    let fail = true;
+    await page.route("**/*.ogg", route => fail ? route.abort() : route.continue());
+    await page.goto("./");
+    await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+    for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+    await openConditions(page);
+    await page.getByLabel("2 рази").check();
+    await page.getByRole("button", { name: /Aloita/ }).click();
+    await expect(page.getByText(/^Tehtävä 1 \//)).toBeVisible();
+    await page.getByRole("button", { name: /Kuuntele äänite \(jäljellä 2\)/ }).click();
+    const notice = page.getByTestId("recording-problem");
+    await expect(notice).toHaveAttribute("data-problem", "failed");
+    await expect(notice).toContainText("Цей запуск уже зараховано");
+    await expect(notice).toContainText("Кнопка «Kuuntele äänite» спробує завантажити запис ще раз — це буде наступне прослуховування.");
+    await expect(notice.getByRole("button")).toHaveCount(0);                             // one way to try again: the learner's own button
+    expect(await serious(page)).toEqual([]);
+    fail = false;
+    await page.getByRole("button", { name: /Kuuntele äänite \(jäljellä 1\)/ }).click();
+    await expect(page.getByRole("button", { name: /Äänite soi… \(jäljellä 0\)/ })).toBeDisabled();
+    await expect(notice).toHaveCount(0);
+    await expect.poll(() => page.locator("audio").evaluate(a => (a as HTMLAudioElement).currentTime)).toBeGreaterThan(0);   // it sounds
+    // When the recording ends, the learner is at its row: not on <body>, and never on a button that spends a listen.
+    await page.locator("audio").evaluate(a => { const m = a as HTMLAudioElement; m.currentTime = m.duration - 0.2; });
+    await expect(page.getByRole("button", { name: /Kuuntele äänite \(jäljellä 0\)/ })).toBeDisabled();
+    await expect(page.getByRole("group", { name: /^Äänite:/ })).toBeFocused();
+    const total = await answerAllAndFinish(page);
+    await expect(page.locator(".skill-lines li").filter({ hasText: "Аудіювання" }).first()).toContainText(`з ${total} із ключем`);
+    await expect(page.getByTestId("exam-unheard-note")).toHaveCount(0);
   });
 
   test("R11-13 exam: a recording that failed to load is remembered across a reload, and its answers are not counted in the practice result", async ({ page }) => {

@@ -16,7 +16,7 @@
 import { hasDiagnosticEvidence, validateBaseline, type DiagnosticBaseline, type DiagnosticListeningProbe, type DiagnosticProductionTask, type LearnerState } from "@hospodar/domain";
 import data from "../../../../learning/exercises/b1/diagnostics/baseline-v1.json";
 import { listeningLessons, mediaFor } from "./listening.ts";
-import { learnerPool } from "./release.ts";
+import { knownUnits, learnerPool } from "./release.ts";
 
 const themeFiles = import.meta.glob("../../../../learning/exercises/b1/themes/*.json", { eager: true, import: "default" }) as
   Record<string, { writing: DiagnosticProductionTask[]; speaking: DiagnosticProductionTask[] }>;
@@ -40,6 +40,8 @@ const b: DiagnosticBaseline = { ...(data as unknown as DiagnosticBaseline), writ
   ...(probes.length ? { listeningProbes: probes } : {}) };
 if (!validateBaseline(b)) throw new Error("the LEARN diagnostic is invalid");
 export const baseline = b;
+// Its reading block and the script kept for a future recording are units of this file; writing and speaking are theme tasks.
+knownUnits(b.reading, (data as { listening?: unknown }).listening);
 /** A first run has a listening part: this build has a recording for it. Welcome and Home name the skills it tries. */
 export const diagnosticHasListening = probes.length > 0;
 /** «читання, аудіювання, письмо», then «й говоріння» — the invitation's list, without the conjunction. */

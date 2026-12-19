@@ -12,7 +12,6 @@ import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import type { RecordingProblem } from "../ui/recording.ts";
-import { isPublishedItem } from "../content/release.ts";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
 import { countUk, durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
@@ -101,10 +100,10 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   if (dicto) {
     const cues = cuesFor(dicto.lesson);
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
-      audioUrl={mediaFor(dicto.lesson).audio} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
+      audioUrl={mediaFor(dicto.lesson).audio!} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
   }
   const done = knownTaskIds(snapshot.state);
-  const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0);
+  const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0 && mediaFor(l).audio !== null);
   return (
     <section className="panel" data-accent="listening" aria-labelledby="lst-title">
       <Eyebrow accent="listening">Навчання · аудіювання</Eyebrow>
@@ -359,7 +358,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       <Eyebrow accent="listening">Навчання · аудіювання</Eyebrow>
       <h1 id="lm-title" ref={heading} tabIndex={-1}>{titles[s.phase]}</h1>
       <ThresholdRoute steps={["Прогноз", "Слухання", "Питання", "Перевірка", "З текстом"]} current={{ predict: 0, listen: 1, questions: 2, feedback: 3, review: 4, done: 5 }[s.phase]} accent="listening" />
-      {!isPublishedItem(lesson) && <TrustNote />}
+      <TrustNote of={lesson} />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене аудіювання відновлено з цього пристрою.</p>}
       {s.phase === "predict" && (
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition(inputRef.current.trim()

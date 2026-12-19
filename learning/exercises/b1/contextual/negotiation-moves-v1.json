@@ -65,5 +65,10 @@
       "clarification": 2,
       "condition_change": 2
     }
+  },
+  "editor_check": {
+    "schema": "hospodar-editor-check-v1",
+    "round": "2026-12-19",
+    "content_hash": "sha256:b86302f83ddd8566d000d3de734035844b97e3183b688e27d9d3acb0ad9daccf"
   }
 }

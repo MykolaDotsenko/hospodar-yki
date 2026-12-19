@@ -31,6 +31,11 @@ for x in manifest['items']:
     else:
         verify(x['path'] in sources,'Uncatalogued original '+x['path'])
         source=sources[x['path']]
+        if source.get('download', {}).get('type') == 'publisher_mp3_transcoded':
+            verify(source.get('local_sha256') == hashlib.sha256(data).hexdigest(), 'Publisher local SHA-256 mismatch '+x['path'])
+            verify(source.get('license') == x.get('license') == 'CC-BY-4.0' and source.get('author') == x.get('author'), 'Publisher source licence/author mismatch '+x['path'])
+            verify(len(source.get('source_sha256', '')) == 64 and source.get('source_bytes', 0) > 0 and source.get('conversion'), 'Publisher original provenance missing '+x['path'])
+            verify(source.get('acoustic_review') == 'pending' and x.get('transcript_verified') is False, 'Unreviewed source overstated '+x['path'])
         if source.get('commons_sha1'):
             verify(hashlib.sha1(data).hexdigest()==source['commons_sha1'],'Commons SHA-1 mismatch '+x['path'])
             verify(len(data)==source['commons_size_bytes'],'Commons size mismatch '+x['path'])

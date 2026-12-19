@@ -79,4 +79,4 @@ if __name__=="__main__":
     problems=check()
     for err in problems:print("FAIL:",err)
     if problems:raise SystemExit(1)
-    print("PASS verified live-audio, photos and five draft ungraded transfer missions")
+    print("PASS verified live-audio, photos and draft ungraded transfer missions")

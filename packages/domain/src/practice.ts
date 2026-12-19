@@ -375,16 +375,42 @@ export interface RektioItem { id: string; construction_fi: string; case_or_patte
 export interface FormItem {
   id: string; grammar_focus: string; cloze_fi: string; context_fi: string; answer_fi: string; lemma_fi: string;
   teacher_review: string; original_source: string; source_license: string;
+  /** UD features of the removed form (e.g. "Case=Ill|Number=Plur"); the cue below names what the sentence cannot show. */
+  morph_features?: string; upos?: string;
 }
+const NOMINAL = new Set(["NOUN", "PROPN", "ADJ", "PRON", "NUM"]);
+const PSOR: Record<string, string> = { "Sing1": "-ni", "Sing2": "-si", "Plur1": "-mme", "Plur2": "-nne", "Sing3": "-nsa/-nsä", "Plur3": "-nsa/-nsä", "3": "-nsa/-nsä" };
+/**
+ * What the blank needs that the sentence alone does not decide (language-editor check 19.12.2026: in many corpus lines
+ * «olisi» or «on», «tiedettiin» or «tiedetään», singular or plural, with or without a possessive suffix all fit). Named
+ * with the Finnish grammar terms the learner meets in Finnish grammars; the case is never named — choosing it is the task.
+ */
+export function formCue(i: Pick<FormItem, "morph_features" | "upos">): string | null {
+  const f = new Map((i.morph_features ?? "").split("|").filter(Boolean).map(kv => kv.split("=") as [string, string]));
+  const cues: string[] = [];
+  if (f.get("Mood") === "Cnd") cues.push("konditionaali");
+  if (f.get("Voice") === "Pass") cues.push(f.get("Tense") === "Past" ? "passiivin imperfekti" : f.get("Tense") === "Pres" ? "passiivin preesens" : "passiivi");
+  if (f.get("Number") === "Plur" && NOMINAL.has(i.upos ?? "")) cues.push("monikko");
+  const person = f.get("Person[psor]");
+  if (person) cues.push(`omistusliite ${PSOR[`${f.get("Number[psor]") ?? ""}${person}`] ?? PSOR[person] ?? ""}`.trim());
+  return cues.length ? cues.join(" · ") : null;
+}
+/**
+ * Is the corpus line a whole sentence a learner can read on its own? A line that starts mid-sentence (lower case after an
+ * optional dash or quote) is a fragment: not offered (language-editor check 19.12.2026).
+ */
+export const formLineIsSentence = (context_fi: string): boolean => /^[-–—"”«\s]*[A-ZÅÄÖ0-9]/.test(context_fi.trim());
 /**
  * «Форма слова в реченні» (CURATED-09): write the form of the lemma that fits the sentence, then see the corpus form and
  * compare yourself. The corpus keeps ONE form; another natural form may be right too, so the first answer is
  * self-compared and never scored. The source and the adaptation are named on the card (CC BY 4.0 requires it).
  */
 export function formCard(i: FormItem): PracticeCard {
+  const cue = formCue(i);
   return {
     id: i.id, kind: "form", group: i.grammar_focus, attemptSkill: "writing", transferSkill: "writing", reviewStatus: i.teacher_review,
-    prompt: [{ label_uk: "Впиши форму слова в дужках, яка пасує до речення", text: `${i.cloze_fi.replace(/_{3,}/, "___")} (${i.lemma_fi})`, lang: "fi" }],
+    prompt: [{ label_uk: "Впиши форму слова в дужках, яка пасує до речення", text: `${i.cloze_fi.replace(/_{3,}/, "___")} (${i.lemma_fi})`, lang: "fi" },
+      ...(cue ? [{ label_uk: "Потрібна форма", text: cue, lang: "fi" as const }] : [])],
     reveal: [
       { label_uk: "Форма в джерелі", text: i.answer_fi, lang: "fi" },
       { label_uk: "Усе речення", text: i.context_fi, lang: "fi" },

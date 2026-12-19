@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerPlaces, answerPlaceSegments, glossMarks, READING_GLOSS_MAX, validWordGlosses } from "@hospodar/domain";
+import { answerPlaces, answerPlaceSegments, glossMarks, isEditorCheckedItem, READING_GLOSS_MAX, validWordGlosses } from "@hospodar/domain";
 import bank from "../../../../learning/exercises/b1/audio-long/listening-glosses-v1.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import { allListeningLessons, glossesFor, listeningLessons, mediaFor } from "./listening.ts";
@@ -18,7 +18,8 @@ describe("word glosses in listening transcripts (method glosses)", () => {
       expect(validWordGlosses(g.glosses, text), g.id).toBe(true);
       expect(g.glosses.length).toBeLessThanOrEqual(READING_GLOSS_MAX);
       expect(g.quality_status).toBe("pending_S2_teacher_review");
-      expect(glossesFor(lesson!)).toMatchObject({ id: g.id, draft: true });
+      // The beta draft label follows the owner-accepted editor check (19.12.2026); the S2 status above stays pending.
+      expect(glossesFor(lesson!)).toMatchObject({ id: g.id, draft: !isEditorCheckedItem(g) });
     }
     // The lessons the EXAM rehearsals use exist in the data, so the check above is not vacuous.
     expect(allListeningLessons.some(l => examIds.has(l.id))).toBe(true);

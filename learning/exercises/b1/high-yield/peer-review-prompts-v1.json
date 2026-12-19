@@ -1,6 +1,7 @@
 {
   "schema_version": "1.0.0",
   "id": "peer-review-prompts-v1",
+  "editor_check": {"schema": "hospodar-editor-check-v1", "round": "2026-12-19", "content_hash": "sha256:b3384fdfd80788d8aa59a13642c4f328e1f417f719eb3f45188f97d8eb3dff90"},
   "created_at": "2026-12-18",
   "name": "Questions for a partner or teacher who reads the learner's own frozen text (peer review with metacognitive prompts)",
   "origin": "project_original_draft",
@@ -43,7 +44,7 @@
       "id": "peer-q-unclear",
       "layer": "content",
       "question_uk": "Яке речення тобі довелося перечитати, щоб зрозуміти? Познач його.",
-      "question_fi": "Minkä lauseen jouduit lukemaan uudelleen, jotta ymmärsit sen? Merkitse se."
+      "question_fi": "Minkä lauseen jouduit lukemaan uudelleen, ennen kuin ymmärsit sen? Merkitse se."
     },
     {
       "id": "peer-q-tone",
@@ -55,7 +56,7 @@
       "id": "peer-q-form",
       "layer": "form",
       "question_uk": "Які одне-два слова чи форми ти б перевірив(ла)? Лише познач.",
-      "question_fi": "Mitkä yksi tai kaksi sanaa tai muotoa tarkistaisit? Merkitse ne vain."
+      "question_fi": "Mitä sanoja tai muotoja tarkistaisit (yksi tai kaksi)? Merkitse ne, älä korjaa."
     },
     {
       "id": "peer-q-strength",

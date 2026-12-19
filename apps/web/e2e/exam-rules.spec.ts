@@ -371,3 +371,50 @@ test("set-up on a phone: the usual practice conditions are one summary line (ope
   await expect(now).toHaveText("Тренувальний · таймер 15 хв · запис 2 рази · без повернення");
   expect(await serious(page)).toEqual([]);
 });
+
+// From task 3 on, the next task's «Seuraava» opens exactly where the last one was (scrolled to it): a second tap lands on it.
+async function toTask3(page: Page) {
+  for (const n of [2, 3]) { await page.getByRole("button", { name: "Seuraava" }).click(); await expect(page.getByText(`Tehtävä ${n} / 9`)).toBeVisible(); }
+  const next = page.getByRole("button", { name: "Seuraava" });
+  await next.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(600);                                                               // the earlier clicks are long past
+  const b = (await next.boundingBox())!;
+  return { next, x: b.x + b.width / 2, y: b.y + b.height / 2 };
+}
+
+test("a double tap on «Seuraava» moves one task, never two: the second tap does not act on the task that appeared under it", async ({ page }) => {
+  await start(page);
+  const { next, x, y } = await toTask3(page);
+  // A real double click: the first click moves on; the second, counted by the browser as its second (detail 2), lands
+  // after task 4 has arrived, on its «Seuraava» — enabled again by then.
+  const t0 = Date.now();
+  await page.mouse.click(x, y);
+  await expect(page.getByText("Tehtävä 4 / 9")).toBeVisible();
+  await expect(next).toBeEnabled();
+  expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.textContent, [x, y])).toBe("Seuraava");   // what is under the pointer now
+  await page.mouse.down({ clickCount: 2 }); await page.mouse.up({ clickCount: 2 });              // the second press of the double click
+  expect(Date.now() - t0).toBeLessThan(500);                                                    // still one double click
+  await page.waitForTimeout(600);
+  await expect(page.getByText("Tehtävä 4 / 9")).toBeVisible();                                   // not 5: no task skipped
+  await next.click();                                                                            // a deliberate later click still works
+  await expect(page.getByText("Tehtävä 5 / 9")).toBeVisible();
+});
+
+test.describe("touch", () => {
+  test.use({ hasTouch: true });
+  test("two quick touches on the same spot of «Seuraava» move one task; a later touch moves on", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "touch emulation is checked in Chromium");
+    await start(page);
+    const { next, x, y } = await toTask3(page);
+    const t0 = Date.now();
+    await page.touchscreen.tap(x, y);
+    await expect(page.getByText("Tehtävä 4 / 9")).toBeVisible();
+    await expect(next).toBeEnabled();
+    await page.touchscreen.tap(x, y);
+    expect(Date.now() - t0).toBeLessThan(500);
+    await page.waitForTimeout(600);
+    await expect(page.getByText("Tehtävä 4 / 9")).toBeVisible();
+    await page.touchscreen.tap(x, y);
+    await expect(page.getByText("Tehtävä 5 / 9")).toBeVisible();
+  });
+});

@@ -8,10 +8,12 @@ import { createVoiceStore } from "./storage/voiceStore.ts";
 import "./fonts.css";
 import "./styles.css";
 import { registerServiceWorker } from "./pwa/offline.ts";
+import { installDoubleTapGuard } from "./ui/doubleTapGuard.ts";
 
 const icon = document.createElement("link");
 icon.rel = "icon"; icon.type = "image/svg+xml"; icon.href = markUrl;
 document.head.append(icon);
+installDoubleTapGuard(document);                                // a second tap never acts on the next step
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode><App repository={createLearnerRepository()} examRepository={createExamRepository()} voiceStore={createVoiceStore()} markUrl={markUrl} /></StrictMode>,

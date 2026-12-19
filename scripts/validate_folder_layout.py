@@ -67,7 +67,7 @@ def check_tree(root: Path):
         errors.append("machine registry still exists")
     # Essential binary payloads can never be silently dropped to appease checkers.
     counts = {
-        "audio": len(list((root / "assets/audio").rglob("*.ogg"))) + len(list((root / "assets/audio").rglob("*.mp3"))),
+        "audio": sum(len(list((root / "assets/audio").rglob(pattern))) for pattern in ("*.ogg", "*.oga", "*.mp3")),
         "video": len(list((root / "assets/video").rglob("*.webm"))),
         "svg": len(list((root / "assets/images").rglob("*.svg"))),
         "pdf": len(list((root / "knowledge/books").rglob("*.pdf"))),

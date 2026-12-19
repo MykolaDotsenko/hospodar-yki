@@ -4,7 +4,7 @@
   "created_at": "2026-10-21",
   "origin": "original",
   "is_official_yki": false,
-  "instructions_uk": "Працюй без підказок. Після відповіді перевір доказ у тексті. Для open-question оцінювати за змістом, не за буквальним збігом.",
+  "instructions_uk": "Працюй без підказок. Після відповіді перевір доказ у тексті. Відкриті запитання оцінюй за змістом, а не за буквальним збігом.",
   "items": [
     {
       "topic": "housing",
@@ -37,7 +37,7 @@
           "prompt_fi": "Mihin mennessä apua tarvitsevan asukkaan pitää ottaa yhteyttä huoltoyhtiöön?",
           "model_answer_fi": "Viimeistään perjantaina.",
           "evidence_fi": "viimeistään perjantaina",
-          "explanation_uk": "У відкритій відповіді достатньо часу з правильним значенням.",
+          "explanation_uk": "У відкритій відповіді достатньо назвати день (термін) із правильним значенням.",
           "scoring": "semantic_manual_or_reviewed_AI_only_no_exact_string_match",
           "id": "b1-read-inference-001-q3"
         },
@@ -54,7 +54,12 @@
       "level": "B1",
       "genre": "public_notice",
       "answers_visible_after_submission": true,
-      "authorship": "original_non_official"
+      "authorship": "original_non_official",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f984448e225a4cf02ab5a27b416444f692a45ba82f6cbf6f9f4b5ea3a46dd835"
+      }
     },
     {
       "topic": "work",
@@ -93,10 +98,10 @@
         },
         {
           "type": "true_false",
-          "statement_fi": "Kaikista työvuorolistan muutoksista ilmoitetaan työntekijöille erikseen.",
+          "statement_fi": "Julkaisun jälkeen tehdyistä työvuorolistan muutoksista ilmoitetaan työntekijöille erikseen.",
           "answer": true,
           "evidence_fi": "tällaisista muutoksista ilmoitetaan työntekijöille erikseen",
-          "explanation_uk": "Далі після публікації зміни повідомлятимуть окремо.",
+          "explanation_uk": "Про зміни після публікації повідомляють окремо.",
           "id": "b1-read-inference-002-q4"
         }
       ],
@@ -104,7 +109,12 @@
       "level": "B1",
       "genre": "public_notice",
       "answers_visible_after_submission": true,
-      "authorship": "original_non_official"
+      "authorship": "original_non_official",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:1f3f10fbb0216896d0f51836800704eb5219c0396288f49ebe126163a0daf60c"
+      }
     },
     {
       "topic": "services",
@@ -204,7 +214,12 @@
       "level": "B1",
       "genre": "public_notice",
       "answers_visible_after_submission": true,
-      "authorship": "original_non_official"
+      "authorship": "original_non_official",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4b2d0eeef4c57d633ccb9d8796ba08831b332392dcb0ac25ac63711f0b95482b"
+      }
     },
     {
       "topic": "society",
@@ -254,7 +269,12 @@
       "level": "B1",
       "genre": "public_notice",
       "answers_visible_after_submission": true,
-      "authorship": "original_non_official"
+      "authorship": "original_non_official",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:66b8770ecacfc729013c39ed73bb01e5ba7a89e9b367f3ccecc65a95bc66a9a6"
+      }
     }
   ]
 }

@@ -5,7 +5,9 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from validate_content_publication import check, content_hash, load_files  # noqa: E402
+from validate_content_publication import check, content_hash, editor_rounds, load_files  # noqa: E402
+import json
+import tempfile
 
 
 def item(**extra):
@@ -31,8 +33,31 @@ def card_for(it, **over):
     return published
 
 
+ROUND = {"id": "2026-12-19", "checked_at": "2026-12-19", "checker_role": "ai_language_editor",
+         "human_s2_review": False, "accepted_by": "owner", "accepted_at": "2026-12-19",
+         "scope": ["finnish", "answer_keys", "ukrainian"], "log": "learning/editor-check-2026-12-19.md"}
+ROUNDS = {ROUND["id"]: ROUND}
+
+
+def checked(it, **over):
+    """The item with an editor-check marker bound to its current content."""
+    marked = dict(it)
+    marked["editor_check"] = {"schema": "hospodar-editor-check-v1", "round": "2026-12-19",
+                              "content_hash": content_hash(it), **over}
+    return marked
+
+
 def run(*items):
-    return check({"learning/exercises/test.json": {"exercises": list(items)}})
+    return check({"learning/exercises/test.json": {"exercises": list(items)}}, ROUNDS)
+
+
+def registry(tmp, *rounds, log=True, schema="hospodar-editor-checks-v1"):
+    root = Path(tmp)
+    (root / "learning").mkdir()
+    if log:
+        (root / "learning/editor-check-2026-12-19.md").write_text("# log\n", encoding="utf-8")
+    (root / "learning/editor-checks.json").write_text(json.dumps({"schema": schema, "rounds": list(rounds)}), encoding="utf-8")
+    return editor_rounds(root)
 
 
 class PublicationGateTests(unittest.TestCase):
@@ -93,6 +118,86 @@ class PublicationGateTests(unittest.TestCase):
         self.assertEqual(run(draft)[0], [])
         claim = item(teacher_review="approved", review_card={"schema": "hospodar-review-card-v1", "status": "draft"})
         self.assertTrue(run(claim)[0])
+
+
+class EditorCheckTests(unittest.TestCase):
+    """Owner decision 19.12.2026: an AI language editor's pass is recorded — and is never a review."""
+
+    def test_matching_marker_passes_and_is_counted_apart_from_reviews(self):
+        errors, stats = run(checked(item()), item(id="b1-cloze-002"))
+        self.assertEqual(errors, [])
+        self.assertEqual((stats["editor_checked"], stats["cards"], stats["reviewed"], stats["published"]), (1, 0, 0, 0))
+
+    def test_marker_does_not_change_the_item_hash(self):
+        it = item()
+        self.assertEqual(content_hash(checked(it)), content_hash(it))
+
+    def test_edit_after_the_check_fails(self):
+        marked = checked(item())
+        marked["answer_fi"] = "Helsinkissä"
+        errors, stats = run(marked)
+        self.assertTrue(any("edited after the check" in e for e in errors), errors)
+        self.assertEqual(stats["editor_checked"], 0)
+
+    def test_unknown_round_or_schema_fails(self):
+        for over, needle in (({"round": "2026-01-01"}, "is not registered"), ({"schema": "v0"}, "editor_check.schema")):
+            errors, _ = run(checked(item(), **over))
+            self.assertTrue(any(needle in e for e in errors), (over, errors))
+        self.assertTrue(run(dict(item(), editor_check="2026-12-19"))[0])
+
+    def test_marker_never_backs_an_approval_claim(self):
+        for value in ("approved", "s2_approved", "published"):
+            errors, stats = run(checked(item(teacher_review=value)))
+            self.assertTrue(errors and "an editor_check is not a review" in errors[0], (value, errors))
+            self.assertEqual(stats["editor_checked"], 0)
+
+    def test_marker_cannot_carry_reviewer_or_status_fields(self):
+        for extra in ({"reviewer_role": "S2_teacher"}, {"reviewer_id": "s2-rev-01"}, {"status": "published"}):
+            errors, _ = run(checked(item(), **extra))
+            self.assertTrue(any("holds only schema, round and content_hash" in e for e in errors), (extra, errors))
+
+    def test_card_and_marker_do_not_disturb_each_other(self):
+        published = card_for(item(teacher_review=None))
+        both = checked(published)
+        errors, stats = run(both)
+        self.assertEqual(errors, [])
+        self.assertEqual((stats["published"], stats["editor_checked"]), (1, 1))
+        self.assertEqual(content_hash(both), content_hash(published))
+
+    def test_nested_unit_with_a_marker_is_found(self):
+        nested = {"id": "theme-07", "chunks": [checked(item(id="07-chunk-01"))]}
+        nested["chunks"][0]["answer_fi"] = "muutettu"
+        errors, _ = check({"learning/exercises/test.json": {"themes": [nested]}}, ROUNDS)
+        self.assertTrue(any("edited after the check" in e for e in errors), errors)
+
+    def test_registry_accepts_only_an_ai_editor_round_accepted_by_the_owner(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rounds, errors = registry(tmp, ROUND)
+            self.assertEqual((sorted(rounds), errors), (["2026-12-19"], []))
+        for over, needle in (({"checker_role": "S2_teacher"}, "never a teacher's review"),
+                             ({"human_s2_review": True}, "never a teacher's review"),
+                             ({"accepted_by": "ai"}, "accepted_by owner"),
+                             ({"scope": ["everything"]}, "scope must be"),
+                             ({"scope": []}, "scope must be"),
+                             ({"checked_at": "yesterday"}, "checked_at"),
+                             ({"id": "round-1"}, "unique YYYY-MM-DD")):
+            with tempfile.TemporaryDirectory() as tmp:
+                _, errors = registry(tmp, {**ROUND, **over})
+                self.assertTrue(any(needle in e for e in errors), (over, errors))
+
+    def test_registry_needs_its_change_log_and_a_known_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(any("log must be an existing file" in e for e in registry(tmp, ROUND, log=False)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            rounds, errors = registry(tmp, ROUND, schema="v0")
+            self.assertTrue(errors and not rounds)
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(editor_rounds(Path(tmp)), ({}, []))
+
+    def test_repository_markers_all_match_their_items(self):
+        errors, stats = check(load_files())
+        self.assertEqual([e for e in errors if "editor_check" in e], [])
+        self.assertGreaterEqual(stats["editor_checked"], 0)
 
 
 if __name__ == "__main__":

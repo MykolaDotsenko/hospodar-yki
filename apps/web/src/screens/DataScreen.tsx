@@ -176,7 +176,9 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
       {storageReport === null ? <p role="status">Перевіряю стан сховища браузера…</p> :
         !storageReport.supported ? <p role="status">Браузер не надає даних про режим зберігання. Статус невідомий.</p> : (
         <div aria-labelledby="local-storage-title">
-          <p role="status">
+          {/* Keyed by the mode: when «Попросити постійне зберігання» succeeds, its button leaves and this line is the
+              answer — a new element, so the focus goes to it instead of to <body> (ui/stepStart.ts). */}
+          <p role="status" key={storageReport.persistence}>
             {storageReport.persistence === "persistent" ? "Браузер підтвердив постійний режим зберігання для цього сайту." :
               storageReport.persistence === "best-effort" ? "Звичайний режим: браузер може очистити дані цього сайту, якщо на пристрої забракне місця." :
               "Режим зберігання не вдалося визначити."}

@@ -44,6 +44,13 @@
       "found": 30,
       "added": 26,
       "record": "sources/audio/SEARCH-ROUND-2026-12-20.md"
+    },
+    {
+      "date": "2026-12-20",
+      "scope_uk": "Раунд 2: шість відкритих навчальних записів Kielibuusti, два подкасти Finking Cap B1–B2, три неімпортовані джерела; джерело фраз та SHA-256.",
+      "found": 11,
+      "added": 8,
+      "record": "sources/audio/SEARCH-ROUND-2026-12-20-TRANSPORT.md"
     }
   ],
   "items": [
@@ -90,7 +97,7 @@
     {
       "path": "sources/audio/recording-sources.json",
       "reason": "NOT_LEARNER_MATERIAL",
-      "note_uk": "Усі 33 відкриті оригінали підключено через assets/audio/available.json; 19 нових перевірено за SHA-1 Commons 20.12.2026. Цей перелік зберігає походження, права та зовнішні кандидатські/офіційні джерела; не є окремою бібліотекою для учня."
+      "note_uk": "Усі 39 відкритих оригіналів підключено через assets/audio/available.json; 19 Commons перевірено за SHA-1, 6 Kielibuusti за джерельним і локальним SHA-256 та декодуванням. Цей перелік зберігає походження, права та зовнішні кандидатські/офіційні джерела; не є окремою бібліотекою для учня."
     },
     {
       "path": "sources/learning/10-yki-resources-machine-index.json",

@@ -4434,6 +4434,245 @@
         }
       ],
       "title_is_editorial_summary": false
+    },
+    {
+      "id": "yt-r8-dKVH9RdVWe4",
+      "provider": "youtube",
+      "youtube_video_id": "dKVH9RdVWe4",
+      "watch_url": "https://www.youtube.com/watch?v=dKVH9RdVWe4",
+      "creator": "Learn Finnish with Finking Cap",
+      "title": "Community and sense of community in Finland (another Finking Cap Pocast chat with Veera!)",
+      "publication_date": "2026-04-13",
+      "cefr_estimate": "B1.2–B2.1",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "society",
+        "culture"
+      ],
+      "product_fit_score_100": 90,
+      "why_useful": "Publisher describes two friends discussing community, contrasting countryside and city, at slow/occasionally faster Finnish pace. Useful for comparing views.",
+      "source_verification": "watch_page_title_description_seen",
+      "publisher_source_page": "https://finkingcap.com/blog/podcast-finnish-sense-of-community-finland/",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Johdanto",
+          "start_seconds": 0,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Vieraan esittely",
+          "start_seconds": 35,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Välipala",
+          "start_seconds": 71,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Letut",
+          "start_seconds": 225,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Maaseutu ja Helsinki",
+          "start_seconds": 452,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Lasten turvallisuus",
+          "start_seconds": 600,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Naapureihin tutustuminen",
+          "start_seconds": 716,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Saunatarina",
+          "start_seconds": 872,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Talkoot",
+          "start_seconds": 1040,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Yhteisöllisyys maaseudulla",
+          "start_seconds": 1249,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Paikkakunnan koko ja ystävät",
+          "start_seconds": 1560,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Juhannus ja kyläjuhlat",
+          "start_seconds": 1786,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Sana huikka",
+          "start_seconds": 2035,
+          "end_seconds": null
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r8-dKVH9RdVWe4-draft-1",
+          "prompt_fi": "Kuuntele valitsemasi osuus yhteisöllisyydestä. Miten puhujien kokemukset eroavat?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r8-dKVH9RdVWe4-draft-2",
+          "prompt_fi": "Kuvittele, että muutat uuteen taloyhtiöön. Ehdota naapurille yhteistä toimintaa ja perustele ehdotuksesi.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false
+    },
+    {
+      "id": "yt-r8-yg-GhYaz8_g",
+      "provider": "youtube",
+      "youtube_video_id": "yg-GhYaz8_g",
+      "watch_url": "https://www.youtube.com/watch?v=yg-GhYaz8_g",
+      "creator": "Learn Finnish with Finking Cap",
+      "title": "Want to work for yourself in Finland? Liisa Hanén talked to me about micropreneurship (in Finnish)",
+      "publication_date": "2026-03-12",
+      "cefr_estimate": "B2.1",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "society"
+      ],
+      "product_fit_score_100": 90,
+      "why_useful": "Publisher describes an interview with an expert on microentrepreneurship. Practice explaining and comparing viewpoints in Finnish; not current legal or financial advice.",
+      "source_verification": "watch_page_title_description_seen",
+      "publisher_source_page": "https://finkingcap.com/blog/start-business-in-finland/",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Johdanto",
+          "start_seconds": 0,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Vieraan esittely",
+          "start_seconds": 137,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Työn merkitys",
+          "start_seconds": 274,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Pienyrittäjyys",
+          "start_seconds": 366,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Suomi ja muut maat",
+          "start_seconds": 499,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Vinkkejä yrittäjyyteen",
+          "start_seconds": 791,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Ajankohtaiset aiheet",
+          "start_seconds": 946,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "YEL keskustelussa",
+          "start_seconds": 1180,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "YEL:n tausta",
+          "start_seconds": 1291,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Tulevaisuuden näkymä",
+          "start_seconds": 1804,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Tukea yrittäjälle",
+          "start_seconds": 2143,
+          "end_seconds": null
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r8-yg-GhYaz8_g-draft-1",
+          "prompt_fi": "Kuuntele yksi osuus. Millaisen haasteen vieras kuvaa ja miten hän perustelee näkökulmansa?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r8-yg-GhYaz8_g-draft-2",
+          "prompt_fi": "Ystäväsi pohtii yrittäjyyttä ja palkkatyötä. Vertaa vaihtoehtoja yleisellä tasolla ja perustele oma näkemyksesi.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false
     }
   ],
   "last_curated_update": "2026-12-20",
@@ -4444,5 +4683,6 @@
   "yki_mock_index": "sources/official/yki-mock-simulation-sources.json",
   "mock_classification_warning": "3 preexisting YouTube records tagged. Timed speaking mock is not complete official 4-skill YKI nor faithful digital 2027 UX. Video sample-answer leakage invalidates held-out exam scoring.",
   "round6_update": "17 unique publisher-sourced University of Turku YouTube watch IDs added for puhekieli, pronunciation, active interaction, imperfekti and clock/time. Direct outbound YouTube ID verified by clicking university lesson links; playback/embeddability/transcript/teacher review remain pending.",
-  "round7_update": "Four publisher-described scenario videos with source-described chapter starts, original ungraded draft prompts; audio provenance, live playback and captions remain unverified."
+  "round7_update": "Four publisher-described scenario videos with source-described chapter starts, original ungraded draft prompts; audio provenance, live playback and captions remain unverified.",
+  "round8_update": "Two publisher-described conversations/interviews aimed at intermediate and advanced learners, 24 publisher chapter starts cross-checked against the publisher blog, four original prompts; full playback and caption review pending."
 }

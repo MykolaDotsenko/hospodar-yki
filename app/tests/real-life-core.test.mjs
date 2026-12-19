@@ -34,3 +34,8 @@ test("failed input doesn't overwrite the first attempt",()=>{
  assert.throws(()=>submitStage(s,""),/own answer/);
  assert.equal(s.initial,"first");
 });
+
+test("photo and audio remain in the first two stages only, never during transfer or done",()=>{
+ const a=newSession(), b=submitStage(a,"first"), c=submitStage(b,"repair"), d=submitStage(c,"transfer");
+ assert.deepEqual([a,b,c,d].map(s=>visibleStage(lesson,s).showSource),[true,true,false,false]);
+});

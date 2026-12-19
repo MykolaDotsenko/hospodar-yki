@@ -36,7 +36,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0a6619fd49b6068d3510920e17a3307807e69c62e379cda0f8cc9524ff7773d7"
+      }
     },
     {
       "lesson_id": "av-a13-shop-repair",
@@ -48,7 +53,7 @@
       "audio_relation_uk": "У записі — лише фраза «En ymmärrä» живим голосом, а не розмова в магазині.",
       "listen_fi": "Kuuntele ilmaus kahdesti. Mitä puhuja sanoo?",
       "first_task_fi": "Myyjä sanoo jotakin, mutta et ymmärrä. Miten vastaat kohteliaasti?",
-      "first_task_uk": "Продавця не зрозуміло: спочатку самостійно відповідай.",
+      "first_task_uk": "Ти не розумієш продавця: спершу відповідай самостійно та ввічливо.",
       "repair_task_fi": "Käytä kuulemaasi ilmausta ja pyydä myyjää sanomaan asia uudelleen.",
       "model_after_attempt_fi": [
         "En ymmärrä.",
@@ -65,7 +70,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f07cb1241a65da38badd40bd238e93612be650df02db540fda281381335f4595"
+      }
     },
     {
       "lesson_id": "av-a21-bus-metro-transfer",
@@ -94,7 +104,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6ca85054df0beb5df7df948646aab0c3845a263d3119e14d2d419f291173084c"
+      }
     },
     {
       "lesson_id": "av-a21-library-clarify",
@@ -113,7 +128,7 @@
         "Voisitko suositella helppoa kirjaa?"
       ],
       "transfer_task_fi": "Työpaikalla kysytään sopivaa kokousaikaa. Et tiedä vielä. Miten vastaat ja lupaat tarkistaa?",
-      "transfer_task_uk": "Нова ситуація: робочий графік і ввічлива невизначеність.",
+      "transfer_task_uk": "Нова ситуація: на роботі питають про зручний час наради: скажи, що ще не знаєш, і пообіцяй перевірити.",
       "delayed_prompt_fi": "Keksi uusi tilanne, jossa kysyt lisätietoa, kun et tiedä vastausta.",
       "scaffold_illustration_id": null,
       "review_days": [
@@ -123,7 +138,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:091813bfbfa82ee246975910901e8e4ac56542a210d666431dcd8dca72bb7c91"
+      }
     },
     {
       "lesson_id": "av-a22-train-new-plan",
@@ -152,6 +172,185 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:839b1a4330746b8519f35f736df002adf1577434a9fa2197cfc9a9624e8a413f"
+      }
+    },
+    {
+      "lesson_id": "av-a22-julkiset-1",
+      "level": "A2.2",
+      "title_uk": "Поїздка на роботу: розмова",
+      "image_id": "espoo-bussipysakki",
+      "audio_id": "julkiset-1",
+      "audio_relation": "Publisher-authored public-transport listening; photo is illustrative, not the recording location; excerpts from publisher teacher script, alignment pending",
+      "audio_relation_uk": "Навчальний запис про громадський транспорт від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "listen_fi": "Kuuntele kahden matkustajan keskustelu.",
+      "first_task_fi": "Mistä he puhuvat ja miksi toinen on valinnut tietyn lipun?",
+      "first_task_uk": "Про що розмова та чому один співрозмовник обрав певний квиток?",
+      "repair_task_fi": "Mieti, mikä ilmaus kertoo syyn.",
+      "model_after_attempt_fi": [
+        "Onks sulla kuukausilippu?",
+        "Tulee halvemmaksi."
+      ],
+      "transfer_task_fi": "Työkaveri kysyy, miksi kuljet nykyään pyörällä. Selitä valintasi ja kysy hänen työmatkastaan.",
+      "transfer_task_uk": "Колега питає, чому ти їздиш велосипедом: поясни й постав зустрічне питання.",
+      "delayed_prompt_fi": "Kirjoita huomenna lyhyt keskustelu työmatkasta ilman mallia.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a21-julkiset-2",
+      "level": "A2.1",
+      "title_uk": "У транспорті: ситуація 2",
+      "image_id": "espoo-bussipysakki",
+      "audio_id": "julkiset-2",
+      "audio_relation": "Publisher-authored public-transport listening; photo is illustrative, not the recording location; excerpts from publisher teacher script, alignment pending",
+      "audio_relation_uk": "Навчальний запис про громадський транспорт від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "listen_fi": "Kuuntele lyhyt keskustelu.",
+      "first_task_fi": "Mitä ensimmäinen puhuja haluaa ja mitä toinen ehdottaa?",
+      "first_task_uk": "Чого хоче перший співрозмовник і що пропонує другий?",
+      "repair_task_fi": "Mieti, miten pyyntö ja vastaus sopivat tilanteeseen.",
+      "model_after_attempt_fi": [
+        "Hei, mahtuuko vielä yhdet vaunut?",
+        "Joo, jos me tiivistetään vähän."
+      ],
+      "transfer_task_fi": "Bussi on täynnä ja sinulla on iso laukku. Kysy kohteliaasti, onko laukulle tilaa.",
+      "transfer_task_uk": "Автобус повний: ввічливо запитай, чи є місце для великої сумки.",
+      "delayed_prompt_fi": "Kirjoita huomenna uusi kohtelias kysymys tilasta.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a21-julkiset-3",
+      "level": "A2.1",
+      "title_uk": "У транспорті: ситуація 3",
+      "image_id": "intercity-junassa",
+      "audio_id": "julkiset-3",
+      "audio_relation": "Publisher-authored public-transport listening; photo is illustrative, not the recording location; excerpts from publisher teacher script, alignment pending",
+      "audio_relation_uk": "Навчальний запис про громадський транспорт від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "listen_fi": "Kuuntele lyhyt keskustelu.",
+      "first_task_fi": "Mitä ensimmäinen puhuja aikoo tehdä?",
+      "first_task_uk": "Що збирається зробити перший співрозмовник?",
+      "repair_task_fi": "Tunnista, mikä sana kertoo paikasta.",
+      "model_after_attempt_fi": [
+        "Anteeks, mä jään tässä.",
+        "Joo."
+      ],
+      "transfer_task_fi": "Olet junassa ikkunapaikalla ja jäät pois. Pyydä vieressä istuvaa päästämään sinut ohi.",
+      "transfer_task_uk": "Ти біля вікна у вагоні: попроси сусіда пропустити тебе.",
+      "delayed_prompt_fi": "Kirjoita huomenna pyyntö, jolla pääset pois ruuhkaisesta junasta.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a21-julkiset-4",
+      "level": "A2.1",
+      "title_uk": "У транспорті: ситуація 4",
+      "image_id": "espoo-bussipysakki",
+      "audio_id": "julkiset-4",
+      "audio_relation": "Publisher-authored public-transport listening; photo is illustrative, not the recording location; excerpts from publisher teacher script, alignment pending",
+      "audio_relation_uk": "Навчальний запис про громадський транспорт від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "listen_fi": "Kuuntele lyhyt ilmaus.",
+      "first_task_fi": "Mitä puhuja haluaa tehdä ja milloin?",
+      "first_task_uk": "Що й коли хоче зробити мовець?",
+      "repair_task_fi": "Kuuntele uudelleen ja huomaa, miten pyyntö ilmaistaan.",
+      "model_after_attempt_fi": [
+        "Anteeks",
+        "mä jäisin tolla seuraavalla pysäkillä."
+      ],
+      "transfer_task_fi": "Haluat jäädä pois vasta kahden pysäkin päästä. Kerro siitä vieressä olevalle matkustajalle.",
+      "transfer_task_uk": "Тобі виходити через дві зупинки: скажи про це пасажиру поруч.",
+      "delayed_prompt_fi": "Kirjoita huomenna, mitä sanot, kun jäät pois seuraavalla asemalla.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a21-julkiset-5",
+      "level": "A2.1",
+      "title_uk": "У транспорті: ситуація 5",
+      "image_id": "intercity-junassa",
+      "audio_id": "julkiset-5",
+      "audio_relation": "Publisher-authored public-transport listening; photo is illustrative, not the recording location; excerpts from publisher teacher script, alignment pending",
+      "audio_relation_uk": "Навчальний запис про громадський транспорт від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "listen_fi": "Kuuntele kaksi lyhyttä puheenvuoroa.",
+      "first_task_fi": "Mitä ensimmäinen puhuja pyytää ja miten toinen reagoi?",
+      "first_task_uk": "Про що просить перший мовець і як реагує другий?",
+      "repair_task_fi": "Mieti, mikä tekee kysymyksestä kohteliaan.",
+      "model_after_attempt_fi": [
+        "Pääsisinkö mä tästä?",
+        "Joo totta kai."
+      ],
+      "transfer_task_fi": "Kirjastossa joku seisoo hyllyn edessä. Pyydä kohteliaasti päästä hyllylle.",
+      "transfer_task_uk": "У бібліотеці хтось стоїть перед потрібною полицею: ввічливо попроси доступ.",
+      "delayed_prompt_fi": "Kirjoita huomenna uusi kohtelias pyyntö päästä ohi.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a22-julkiset-6",
+      "level": "A2.2",
+      "title_uk": "У транспорті: ситуація 6",
+      "image_id": "espoo-bussipysakki",
+      "audio_id": "julkiset-6",
+      "audio_relation": "Publisher-authored public-transport listening; photo is illustrative, not the recording location; excerpts from publisher teacher script, alignment pending",
+      "audio_relation_uk": "Навчальний запис про громадський транспорт від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "listen_fi": "Kuuntele lyhyt keskustelu.",
+      "first_task_fi": "Mitä toinen matkustaja tarjoaa ja miksi toinen ei ota sitä vastaan?",
+      "first_task_uk": "Що пропонує один пасажир і чому інший відмовляється?",
+      "repair_task_fi": "Mieti, miten tarjoukseen vastataan ja perustellaan vastaus.",
+      "model_after_attempt_fi": [
+        "Anteeks, haluaisitko sä istua?",
+        "Eiku mä jään tossa seuraavalla."
+      ],
+      "transfer_task_fi": "Tarjoat paikkaa toiselle matkustajalle. Hän kieltäytyy. Kirjoita molempien lyhyet puheenvuorot.",
+      "transfer_task_uk": "Запропонуй місце іншому пасажиру, який відмовляється: напиши обидві репліки.",
+      "delayed_prompt_fi": "Kirjoita viikon päästä uusi dialogi avun tarjoamisesta ja kohteliaasta kieltäytymisestä.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
       "response_status": "ungraded"
     }
   ],
@@ -164,7 +363,7 @@
       "title_uk": "Магазин / кафе: ввічлива відповідь",
       "independent_listening_prompt_fi": "Kuuntele ilmaus. Missä palvelutilanteessa voit käyttää sitä? Kirjoita esimerkki omin sanoin.",
       "independent_task_uk": "Прослухай фразу і самостійно наведи доречний приклад із кафе.",
-      "repair_prompt_fi": "Vertaa omaa vastaustasi. Tarkista, sanotaanko ilmaus annettaessa jotakin vai kiitokseen vastattaessa.",
+      "repair_prompt_fi": "Vertaa omaa vastaustasi. Tarkista, sanotaanko ilmaus silloin, kun annetaan jotakin, vai silloin, kun vastataan kiitokseen.",
       "models_after_first_attempt_fi": [
         "Ole hyvä!",
         "Kiitos! — Ole hyvä!"
@@ -186,14 +385,14 @@
       "photo_id": "turku-paakirjasto",
       "title_uk": "Офіційніше привітання",
       "independent_listening_prompt_fi": "Kuuntele tervehdys. Mihin aikaan päivästä sitä voi käyttää? Kirjoita oma vastaus.",
-      "independent_task_uk": "Послухай привітання і сформулюй відповідь.",
+      "independent_task_uk": "Послухай привітання. О якій порі дня його вживають? Напиши власну відповідь.",
       "repair_prompt_fi": "Mieti, onko ilmaus luonteva aamulla, päivällä vai myöhään illalla.",
       "models_after_first_attempt_fi": [
         "Hyvää päivää!",
         "Päivää!"
       ],
       "transfer_prompt_fi": "Tulet ensimmäistä kertaa terveysasemalle. Tervehdi vastaanottovirkailijaa ja kysy, mistä löydät ilmoittautumisen.",
-      "transfer_prompt_uk": "Перенесення: вітаєш реєстратуру медичного центру.",
+      "transfer_prompt_uk": "Перенесення: привітайся з реєстратором медичного центру і спитай, де реєструватися.",
       "delayed_selftest_fi": "Keksi eri tapa tervehtiä kirjastossa huomenna.",
       "asset_status": "verified_local_audio_draft_mission_not_shipped",
       "mode": "LEARN_draft_not_shipped",
@@ -216,7 +415,7 @@
         "Huomenta!"
       ],
       "transfer_prompt_fi": "Saavut aamulla työpaikalle. Tervehdi työkaveria ja kysy, miten hän voi.",
-      "transfer_prompt_uk": "Ситуація на роботі: привітай колегу та спитай як справи.",
+      "transfer_prompt_uk": "Ситуація на роботі: привітай колегу та спитай, як справи.",
       "delayed_selftest_fi": "Seuraavana päivänä käytä ilmaisua eri aamutilanteessa.",
       "asset_status": "verified_local_audio_draft_mission_not_shipped",
       "mode": "LEARN_draft_not_shipped",
@@ -238,7 +437,7 @@
         "En syö eläinperäisiä tuotteita.",
         "Onko tässä annoksessa maitoa tai kananmunaa?"
       ],
-      "transfer_prompt_fi": "Kahvilan ruokalista ei kerro allergeeneista. Kysy, sisältääkö annos maitoa. Älä väitä allergiaa, jos kyseessä on vain mieltymys.",
+      "transfer_prompt_fi": "Kahvilan ruokalista ei kerro allergeeneista. Kysy, sisältääkö annos maitoa. Älä väitä olevasi allerginen, jos kyseessä on vain mieltymys.",
       "transfer_prompt_uk": "У новому кафе уточни склад страви без вигадування алергії.",
       "delayed_selftest_fi": "Selitä viikon kuluttua omin sanoin jokin ruokavalioon liittyvä toive.",
       "asset_status": "verified_local_audio_draft_mission_not_shipped",
@@ -256,12 +455,12 @@
       "title_uk": "Категорична відмова й регістр",
       "independent_listening_prompt_fi": "Kuuntele ilmaus. Onko kieltäytyminen lievä vai voimakas? Vastaa suomeksi.",
       "independent_task_uk": "Яка сила відмови: нейтральна чи різка? Поясни.",
-      "repair_prompt_fi": "Vertaa sävyä: Ei missään tapauksessa on hyvin vahva; Valitettavasti se ei sovi on usein kohteliaampi.",
+      "repair_prompt_fi": "Vertaa sävyä: ”Ei missään tapauksessa” on hyvin vahva; ”Valitettavasti se ei sovi” on usein kohteliaampi.",
       "models_after_first_attempt_fi": [
         "Ei missään tapauksessa!",
         "Valitettavasti se ei sovi minulle."
       ],
-      "transfer_prompt_fi": "Naapuri ehdottaa myöhäisillan kovaa meteliä. Kieltäydy asiallisesti, selitä lyhyesti ja ehdota hiljaisempaa vaihtoehtoa.",
+      "transfer_prompt_fi": "Naapuri ehdottaa äänekkäitä juhlia myöhään illalla. Kieltäydy asiallisesti, selitä lyhyesti ja ehdota hiljaisempaa vaihtoehtoa.",
       "transfer_prompt_uk": "Перенесення: сусід пропонує галас увечері — відмов ввічливо.",
       "delayed_selftest_fi": "Viikon kuluttua ilmaise voimakas kielto ja kohtelias vaihtoehto.",
       "asset_status": "verified_local_audio_draft_mission_not_shipped",

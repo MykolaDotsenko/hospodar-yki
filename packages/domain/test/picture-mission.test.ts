@@ -50,8 +50,8 @@ const asPicture = (v: Record<string, unknown>) => ({
 const V = asPicture(voiced.find(v => v.scaffold_illustration_id)!);
 
 describe("live voice + photo (A1.3–A2.2 audio-visual lessons): the voice is input before the own answer, never in the new situation", () => {
-  it("all five lessons are valid with a Ukrainian line on how the recording relates to the photo; a half-described voice is refused", () => {
-    expect(voiced).toHaveLength(5);
+  it("all eleven lessons are valid with a Ukrainian line on how the recording relates to the photo; a half-described voice is refused", () => {
+    expect(voiced).toHaveLength(11);
     for (const v of voiced) expect(validatePictureLesson(asPicture(v)), String(v.lesson_id)).toBe(true);
     expect(validatePictureLesson({ ...V, listen_fi: undefined })).toBe(false);                 // a recording needs its listening question
     expect(validatePictureLesson({ ...V, audio_id: undefined, listen_fi: undefined })).toBe(false); // a relation note without a recording
@@ -113,6 +113,12 @@ describe("later own recall of a live-voice mission (spaced retrieval, MEM-01): b
       "av-a13-shop-repair": "2026-12-08",             // «Kerro viikon päästä …»
       "av-a21-bus-metro-transfer": "none",            // «Kerro myöhemmin …»: no day named, no guess
       "av-a21-library-clarify": "none",               // no day at all
+      "av-a22-julkiset-1": "2026-12-02",
+      "av-a21-julkiset-2": "2026-12-02",
+      "av-a21-julkiset-3": "2026-12-02",
+      "av-a21-julkiset-4": "2026-12-02",
+      "av-a21-julkiset-5": "2026-12-02",
+      "av-a22-julkiset-6": "2026-12-08",
       "av-a22-train-new-plan": "2026-12-08",          // «Kirjoita … viikon kuluttua …»
     });
     for (const l of lessons) expect(pictureRecall(l, finishPicture(blankState(), l, "2026-12-01"), "2026-12-31")).toEqual({ state: "none" });

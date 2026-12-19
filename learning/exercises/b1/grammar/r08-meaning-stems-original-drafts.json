@@ -36,7 +36,7 @@
       "explanation_uk": "Перебування всередині магазину → missä? → inessiivi.",
       "learning_focus": "case_choice",
       "stem_transparency": "semitransparent",
-      "transfer_prompt_fi": "Напиши, де ти зараз чекаєш друга, використай слово asema.",
+      "transfer_prompt_fi": "Напиши, де ти зараз чекаєш друга, використай слово kahvila.",
       "known_wrong_forms": [
         {
           "form": "kaupasta",
@@ -241,7 +241,7 @@
       "explanation_uk": "Напрямок усередину → illatiivi: laukkuun.",
       "learning_focus": "case_choice",
       "stem_transparency": "transparent",
-      "transfer_prompt_fi": "Поясни, куди покладеш телефон, використай інший предмет меблів.",
+      "transfer_prompt_fi": "Поясни, куди покладеш телефон, використай інше місце, у яке можна щось покласти (наприклад, tasku або laatikko).",
       "known_wrong_forms": [
         {
           "form": "laukussa",
@@ -341,7 +341,7 @@
       "accepted_alternatives_fi": [],
       "semantic_relation": "completed_object",
       "semantic_question_uk": "Чи дію завершено стосовно цілого об'єкта?",
-      "explanation_uk": "Avasin ... kokonaan: завершена дія над дверима → total object: oven.",
+      "explanation_uk": "Avasin ... kokonaan: завершена дія над дверима → повний (тотальний) об'єкт: oven.",
       "learning_focus": "object_case",
       "stem_transparency": "semitransparent",
       "transfer_prompt_fi": "Скажи одним реченням про завершену дію з іншим предметом.",
@@ -374,7 +374,7 @@
       "accepted_alternatives_fi": [],
       "semantic_relation": "valency",
       "semantic_question_uk": "Яку форму вимагає дієслово odottaa?",
-      "explanation_uk": "Odott aa (odotan) вимагає partitiivi: odotan bussia.",
+      "explanation_uk": "Odottaa (odotan) вимагає partitiivi: odotan bussia.",
       "learning_focus": "valency",
       "stem_transparency": "transparent",
       "transfer_prompt_fi": "Склади речення з odotan та іншою істотою або річчю.",
@@ -405,7 +405,7 @@
       "answer_fi": "kahvista",
       "accepted_alternatives_fi": [],
       "semantic_relation": "valency",
-      "semantic_question_uk": "Яку форму вимагає конструкція pitää jostakin?",
+      "semantic_question_uk": "Яку форму вимагає дієслово pitää у значенні «подобатися»?",
       "explanation_uk": "Pidän kahvista: у значенні 'подобається' pitää + elatiivi.",
       "learning_focus": "valency",
       "stem_transparency": "transparent",

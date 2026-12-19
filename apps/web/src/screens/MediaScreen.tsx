@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { addDiagnostic, type LearnerState, type Skill } from "@hospodar/domain";
-import { dialectRecordings, everydayRecordings, illustrations, librivoxWorks, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions } from "../content/media.ts";
+import { mediaUnits, dialectRecordings, everydayRecordings, illustrations, librivoxWorks, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions } from "../content/media.ts";
 import { externalLinks } from "../content/externalLinks.ts";
 import { learnMore } from "../content/learnMore.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -18,7 +18,7 @@ type Snap = { state: LearnerState; revision: number };
 type Tab = "voices" | "video" | "pictures" | "illustrations" | "links";
 const TABS: [Tab, string][] = [["voices", "Живі голоси"], ["video", "Відео"], ["pictures", "Фото-ситуації"], ["illustrations", "Ілюстрації"], ["links", "Зовнішні джерела"]];
 const TOPIC_UK: Record<string, string> = { dialects: "діалект", travel_social: "розмова в місті", services_travel_time: "числа й час", culture_society: "суспільство й культура",
-  interaction: "взаємодія", speaking_repair: "перепитування", communication: "спілкування", politeness: "ввічливість", follow_up_questions: "уточнення", travel_city: "місто", pronunciation: "вимова", everyday: "щоденне життя", shopping: "покупки", health: "здоров’я", shopping_health: "покупки й здоров’я", politeness_services: "ввічливе обслуговування", greetings_services: "привітання", greetings_daily_routine: "привітання", food_dietary_preferences: "харчові вподобання", refusing_strongly_politeness: "відмова" };
+  interaction: "взаємодія", speaking_repair: "перепитування", communication: "спілкування", politeness: "ввічливість", follow_up_questions: "уточнення", travel_city: "місто", pronunciation: "вимова", public_transport: "громадський транспорт", everyday: "щоденне життя", shopping: "покупки", health: "здоров’я", shopping_health: "покупки й здоров’я", politeness_services: "ввічливе обслуговування", greetings_services: "привітання", greetings_daily_routine: "привітання", food_dietary_preferences: "харчові вподобання", refusing_strongly_politeness: "відмова" };
 /** Short phrases and counting: the task is to say it aloud, not to summarise it. */
 const REPEAT_ALOUD = new Set(["interaction", "speaking_repair", "communication", "services_travel_time"]);
 type OpenRecording = (typeof everydayRecordings)[number];
@@ -64,6 +64,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
           </details>
         )}
         <CreditLine c={r.credit} />
+        {r.model_source_note_uk && <p className="muted">Повний запис перекодовано в OGG без монтажу; перевірка звучання очікується.</p>}
         {REPEAT_ALOUD.has(r.topic ?? "") || (r.approx_duration_seconds !== undefined && r.approx_duration_seconds <= 20)
           ? <p data-testid={`repeat-aloud-${r.id}`}>Послухай і повтори вголос — так само, як у записі. {cues ? "Нічого не оцінюється." : "Нічого не записується й не оцінюється."}</p>
           : note(`media-${r.id}`, "listening", "Про що запис? Своїми словами (фінською, без оцінки)")}
@@ -75,7 +76,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
       <p className="eyebrow">Навчання · медіатека</p>
       <h1 id="md-title">Медіатека</h1>
       <p>Лише матеріали з перевіреними правами: автор і ліцензія вказані біля кожного. Нічого не вмикається само — ти запускаєш відтворення.</p>
-      <TrustNote many>Нотатки зберігаються без оцінки.</TrustNote>
+      <TrustNote many of={mediaUnits}>Нотатки зберігаються без оцінки.</TrustNote>
       <div className="tabs media-tabs" role="tablist" aria-label="Тип матеріалу">
         {TABS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className="tab" onClick={() => setTab(id)}>{label}</button>)}
       </div>

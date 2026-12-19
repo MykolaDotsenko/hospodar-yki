@@ -25,4 +25,10 @@ export const PICTURE_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = O
   "av-a21-bus-metro-transfer": "travel",
   "av-a21-library-clarify": "culture",
   "av-a22-train-new-plan": "travel",
+  "av-a22-julkiset-1": "travel",
+  "av-a21-julkiset-2": "travel",
+  "av-a21-julkiset-3": "travel",
+  "av-a21-julkiset-4": "travel",
+  "av-a21-julkiset-5": "travel",
+  "av-a22-julkiset-6": "travel",
 });

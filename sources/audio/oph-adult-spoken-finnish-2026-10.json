@@ -169,6 +169,11 @@
         "reflection_uk": "Звір лише після власної відповіді: чи названо мету й домовленість? Якщо потрібний трек не знайдено, запиши це, не вигадуй почутого.",
         "transfer_prompt_fi": "Haluat ilmoittautua iltakurssille, mutta verkkolomake ei toimi. Soita ja pyydä apua.",
         "delayed_recall_prompt_fi": "Muodosta kolmen päivän päästä uusi ilmoittautumiskysymys ilman mallia."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:27b2915544e8a921e9a9fe95364485f3c8f525ba562f4c7c0c2f5159003bd8f0"
       }
     },
     {
@@ -202,10 +207,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Kuuntele Terveyskeskuksessa. Kuka tarvitsee palvelua ja mitä hänen pitää tehdä seuraavaksi? Vastaa suomeksi.",
+        "independent_prompt_fi": "Kuuntele äänite ”Terveyskeskuksessa”. Kuka tarvitsee palvelua ja mitä hänen pitää tehdä seuraavaksi? Vastaa suomeksi.",
         "reflection_uk": "Після відповіді відкрий матеріал викладача й перевір лише головну дію та порядок кроків.",
         "transfer_prompt_fi": "Tulet terveyskeskukseen, mutta et tiedä, minne ilmoittaudutaan. Kysy ystävällisesti.",
         "delayed_recall_prompt_fi": "Kerro seuraavalla viikolla, miten pyytäisit vastaanotosta ohjeet."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:94bba7bd17fa6e13477be5b35a680225e41a386d48d31ece18d13d2114b47c82"
       }
     },
     {
@@ -240,9 +250,14 @@
       "ui_status": "external_task_usable_now",
       "mission": {
         "independent_prompt_fi": "Kuuntele Reittiopas. Kerro, mitä hyötyä reittioppaasta on ja mitä tietoa matkustaja tarvitsee.",
-        "reflection_uk": "Після спроби порівняй зміст і зверни увагу на різницю між записаним і розмовним фінським.",
+        "reflection_uk": "Після спроби порівняй зміст і зверни увагу на різницю між літературною та розмовною фінською.",
         "transfer_prompt_fi": "Tarvitset reitin kirjastosta terveyskeskukseen. Selitä suomeksi, mitä tietoja syötät reittioppaaseen.",
         "delayed_recall_prompt_fi": "Kuvaile viikon päästä eri matkan reitti ilman apusanoja."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:02381fa0734c23b4388e4a5ae76d50bf200ea8eb3b1e107223c316bcf92c75b6"
       }
     },
     {
@@ -259,7 +274,7 @@
       "teacher_page_contains_answers": true,
       "first_attempt_url_policy": "audio_index_only_hide_teacher_answer_page_until_attempt",
       "original_track_label_fi": "Meneekö tämä bussi Rastilaan?",
-      "source_note_uk": "Пошукай у Päivää! «Meneekö tämä bussi Rastilaan?». Назви зупинки є частиною чужого запису, не списуй викладацький ключ.",
+      "source_note_uk": "Пошукай у Päivää! «Meneekö tämä bussi Rastilaan?». Назви зупинок є частиною чужого запису, не списуй викладацький ключ.",
       "source_rights_note": "Opetushallitus teacher-guide and SoundCloud-hosted audio: free online listening does NOT grant permission to download, bundle, remix, transcribe, publish full teacher answers or ship Android/offline binaries. Companion printed textbook may be paid.",
       "license": "publisher_copyright_no_redistribution_rights_verified",
       "reported_components": {
@@ -277,9 +292,14 @@
       "ui_status": "external_task_usable_now",
       "mission": {
         "independent_prompt_fi": "Kuuntele bussitilanne. Mitä matkustaja haluaa varmistaa? Kerro yksi kohtelias tapa pyytää neuvoa.",
-        "reflection_uk": "Перевір після незалежної відповіді: чи зрозуміла мета питання, чи є ввічливе прохання? Не вгадуй цифри автобуса.",
+        "reflection_uk": "Перевір після незалежної відповіді: чи зрозуміла мета питання, чи є ввічливе прохання? Не вгадуй номер автобуса.",
         "transfer_prompt_fi": "Olet Turussa uudella bussilinjalla. Pyydä kuljettajaa kertomaan, missä pitää jäädä pois.",
         "delayed_recall_prompt_fi": "Kysy seuraavana päivänä sama asia eri sanoin."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5aac5ac2d932cf4dd7b088a6510b3ab94a8d436b6d06c5f6a34e7143a2d8a597"
       }
     },
     {
@@ -314,9 +334,14 @@
       "ui_status": "external_task_usable_now",
       "mission": {
         "independent_prompt_fi": "Kuuntele Uusi naapuri -luvun ensimmäinen keskustelu. Millaista tietoa naapuri tarvitsee uudessa talossa? Vastaa omin sanoin.",
-        "reflection_uk": "Після відповіді перевір головну думку, не звіряй кожне слово. Якщо потрібне аудіо не знайшлося, відміть обмеження доступності.",
+        "reflection_uk": "Після відповіді перевір головну думку, не звіряй кожне слово. Якщо потрібне аудіо не знайшлося, зазнач, що запис недоступний.",
         "transfer_prompt_fi": "Olet juuri muuttanut uuteen taloon. Kysy naapurilta, mistä löydät pesutuvan.",
         "delayed_recall_prompt_fi": "Kysy viikon kuluttua naapurilta jotakin muuta talon yhteisistä tiloista."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a0fa2855ab1def5cf6f32b435304e9f3e413551f089842e828312c1a150eec98"
       }
     },
     {
@@ -351,9 +376,14 @@
       "ui_status": "external_task_usable_now",
       "mission": {
         "independent_prompt_fi": "Kuuntele luvun 2 tilanne, jos äänite on saatavilla. Mitä asumiseen liittyvää ongelmaa käsitellään? Selitä ilman mallia.",
-        "reflection_uk": "Відокрем факт із прослуханого від своєї вигаданої ситуації; перевір, чи зрозуміло кому й коли повідомляють про проблему.",
+        "reflection_uk": "Відокрем факт із прослуханого від своєї вигаданої ситуації; перевір, чи зрозуміло, кому й коли повідомляють про проблему.",
         "transfer_prompt_fi": "Keittiön hana vuotaa uudessa asunnossasi. Soita huoltoyhtiöön, kerro ongelmasta ja sovi käynnistä.",
         "delayed_recall_prompt_fi": "Kirjoita lyhyt uusi huoltoilmoitus ensi viikolla."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:99f4c6238b431b88313558b9f426a4c200bef39702f6dbcdea1046edba5575b9"
       }
     },
     {
@@ -387,10 +417,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Kuuntele luku 4:n ensimmäinen keskustelu. Mikä on puhujien ongelma tai valintatilanne? Kerro kaksi vertailuperustetta vain, jos kuulit ne.",
+        "independent_prompt_fi": "Kuuntele luvun 4 ensimmäinen keskustelu. Mikä on puhujien ongelma tai valintatilanne? Kerro kaksi vertailuperustetta vain, jos kuulit ne.",
         "reflection_uk": "Перевір, чи відрізняєш місячну ціну від наповнення послуги. Не вигадуй вартість, якщо не почув чисел.",
         "transfer_prompt_fi": "Soitat operaattorille. Kysy, onko liittymässä määräaikainen sopimus ja mitä rajaton internet tarkoittaa.",
         "delayed_recall_prompt_fi": "Muodosta kolmen päivän päästä kaksi muuta hintaan liittyvää kysymystä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d356cd883f7fc9ae09e8a8e5e5622a09b8e36c736c897c7f34f08e9796b12e39"
       }
     },
     {
@@ -425,10 +460,15 @@
       "ui_status": "external_task_usable_now",
       "mission": {
         "response_skill": "writing",
-        "independent_prompt_fi": "Kirjoita noin 70 sanan viesti puhelinoperaattorille. Selitä laskutusongelma, pyydä tarkistusta ja kerro, miten sinuun voi vastata. Käytä keksittyjä tietoja.",
+        "independent_prompt_fi": "Kirjoita noin 70 sanan viesti puhelinoperaattorille. Selitä laskutusongelma, pyydä tarkistusta ja kerro, miten sinulle voi vastata. Käytä keksittyjä tietoja.",
         "reflection_uk": "Після своєї спроби перевір структуру: причина контакту → факти → чітке прохання → завершення. Не вводь реальних номерів, імен чи банківських даних.",
         "transfer_prompt_fi": "Operaattori vastaa, mutta selitys on epäselvä. Kirjoita asiallinen jatkokysymys ja ehdota ratkaisua.",
         "delayed_recall_prompt_fi": "Viikon kuluttua kirjoita vastaava lyhyt reklamaatio toisesta palvelusta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f332c35f687269d835556f720388c83e6d555644c8637c4b5bc6993797c42a26"
       }
     },
     {
@@ -445,7 +485,7 @@
       "teacher_page_contains_answers": true,
       "first_attempt_url_policy": "audio_index_only_hide_teacher_answer_page_until_attempt",
       "original_track_label_fi": "Melek ostoksilla – maksaminen",
-      "source_note_uk": "Palataan!, luku 5, kuuntelu 1: покупки. Плейлист відкрий до сторінки з учительськими відповідями.",
+      "source_note_uk": "Palataan!, luku 5, kuuntelu 1: покупки. Спершу відкрий плейлист, а сторінку з учительськими відповідями — лише після власної спроби.",
       "source_rights_note": "Opetushallitus teacher-guide and SoundCloud-hosted audio: free online listening does NOT grant permission to download, bundle, remix, transcribe, publish full teacher answers or ship Android/offline binaries. Companion printed textbook may be paid.",
       "license": "publisher_copyright_no_redistribution_rights_verified",
       "reported_components": {
@@ -466,6 +506,11 @@
         "reflection_uk": "Зверни увагу на мотив покупця й спосіб оплати. Для перевірки відкрий матеріал Opetushallitus тільки після власної спроби.",
         "transfer_prompt_fi": "Haluat ostaa lahjan, mutta korttisi ei toimi. Selitä tilanne myyjälle kohteliaasti.",
         "delayed_recall_prompt_fi": "Tee kolmen päivän päästä uusi ostostilanteen dialogi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:95b73ee6384de33fff4e72785a3000301386a0d3a11548200214d1a0489cc72b"
       }
     },
     {
@@ -482,7 +527,7 @@
       "teacher_page_contains_answers": true,
       "first_attempt_url_policy": "audio_index_only_hide_teacher_answer_page_until_attempt",
       "original_track_label_fi": "Pesukoneen toimitus ja asennus",
-      "source_note_uk": "Palataan!, luku 5, kuuntelu 10: додаткові послуги після покупки пральної машини. Ціни не заучувати, перевір слухом.",
+      "source_note_uk": "Palataan!, luku 5, kuuntelu 10: додаткові послуги після покупки пральної машини. Ціни не заучуй — перевір їх на слух.",
       "source_rights_note": "Opetushallitus teacher-guide and SoundCloud-hosted audio: free online listening does NOT grant permission to download, bundle, remix, transcribe, publish full teacher answers or ship Android/offline binaries. Companion printed textbook may be paid.",
       "license": "publisher_copyright_no_redistribution_rights_verified",
       "reported_components": {
@@ -502,7 +547,12 @@
         "independent_prompt_fi": "Kuuntele, miten asiakas ja myyjä sopivat pesukoneen palveluista. Mitä palveluja tarvitaan? Mitkä niistä ovat välttämättömiä? Vastaa vain kuulemasi perusteella.",
         "reflection_uk": "Розрізни доставку, встановлення та вивезення старої техніки; не вигадуй конкретних сум.",
         "transfer_prompt_fi": "Ostit jääkaapin. Soita kauppaan ja sovi toimitusajasta sekä vanhan laitteen poisviennistä.",
-        "delayed_recall_prompt_fi": "Viikon päästä tee uusi puhelu kodinkoneen toimituksesta."
+        "delayed_recall_prompt_fi": "Viikon päästä soita uusi harjoituspuhelu kodinkoneen toimituksesta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:375460c32eb07ee2aa4bfa3d555bd7095db6a7deb1631ba5fd60b9b672d043ad"
       }
     },
     {
@@ -536,10 +586,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Kuuntele luku 19:n ensimmäinen keskustelu. Mikä on henkilön huoli ja millaisia ehdotuksia keskustelussa tehdään?",
+        "independent_prompt_fi": "Kuuntele luvun 19 ensimmäinen keskustelu. Mikä on henkilön huoli ja millaisia ehdotuksia keskustelussa tehdään?",
         "reflection_uk": "Після незалежної спроби відділи проблему від запропонованих дій. Не сприймай репліки героїв як персональні медичні рекомендації.",
         "transfer_prompt_fi": "Ystäväsi kertoo, että hän on viime aikoina ollut väsynyt. Kysy, miten hän voi, ja ehdota ystävällisesti avun hakemista, jos huoli jatkuu.",
         "delayed_recall_prompt_fi": "Kerro viikon kuluttua toisesta hyvinvointiin liittyvästä huolesta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0f4bb186901bd7b5de4d6bea267f607b6276bce7f80db0e79956b824e6403cfc"
       }
     },
     {
@@ -576,7 +631,12 @@
         "independent_prompt_fi": "Kuuntele keskustelu lääkärin kanssa. Mitä potilaan pitää tehdä vastaanotolla seuraavaksi? Kuvaile puhetilanteen kohteliaisuutta.",
         "reflection_uk": "Після першої спроби перевір порядок дій та форму ввічливого звертання. Це тренування мови, не інструкція щодо лікування.",
         "transfer_prompt_fi": "Lääkärin ohje jäi epäselväksi. Pyydä häntä selittämään ohje uudelleen rauhallisesti ja selkeästi.",
-        "delayed_recall_prompt_fi": "Muistele viikon kuluttua kaksi kohteliasta tarkentavaa kysymystä."
+        "delayed_recall_prompt_fi": "Muistele viikon kuluttua kahta kohteliasta tarkentavaa kysymystä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:484b94bfc3481c7f467a9a3b7b7793237f9bc416663b9755dba91aabc984bc36"
       }
     }
   ]

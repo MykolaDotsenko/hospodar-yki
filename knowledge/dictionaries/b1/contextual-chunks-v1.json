@@ -46,7 +46,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5d36d3a414d3521cd846adf7c9b57ca5d0fcb9411d9ad8c1a66221cc1596a2cf"
+      }
     },
     {
       "id": "ctx-identity-002",
@@ -72,7 +77,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:dac818353d75d8e502f7da9a911d262532837b24e2f38c57df5a2cd5ac6cda64"
+      }
     },
     {
       "id": "ctx-identity-003",
@@ -98,7 +108,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d20c540a4e9ec4a58cb28494e55f0487f4fb2d0f3c5a5217e4c2088562445dd7"
+      }
     },
     {
       "id": "ctx-identity-004",
@@ -124,7 +139,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ab5cc270766146c25530b0625a83dc1c3d9347bc826485c0d67a61023793145e"
+      }
     },
     {
       "id": "ctx-identity-005",
@@ -150,7 +170,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c9629e3278ceaf1873a762fdb9add20497a4971d12879056865201956cc2e9d4"
+      }
     },
     {
       "id": "ctx-identity-006",
@@ -176,7 +201,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7941ba17b597844359ea1fb427db23112540cda8061d66a306586e15157a8015"
+      }
     },
     {
       "id": "ctx-identity-007",
@@ -202,7 +232,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d0ac2f04b8602c8a234ba01d6a308c6cb4faa4038cf82991f1eda89f0c29dd00"
+      }
     },
     {
       "id": "ctx-identity-008",
@@ -228,7 +263,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5a31da5a1cb13017fdcf930707c7d44272f6762a12db679ab531d012fdfb69d5"
+      }
     },
     {
       "id": "ctx-identity-009",
@@ -254,7 +294,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:445702e084778bfdb2080e1c522ee91ad0db54d65a42d57c758b7c927925c7c4"
+      }
     },
     {
       "id": "ctx-identity-010",
@@ -280,7 +325,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a7959f1f0abc604d227db487dbe984646d645f3161b0eac8fb39736a2a9689cb"
+      }
     },
     {
       "id": "ctx-identity-011",
@@ -306,7 +356,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ca8af166e975c79319afd57e6e31e804df34d4b3f1c78e94550694aa5eefcd81"
+      }
     },
     {
       "id": "ctx-identity-012",
@@ -332,7 +387,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0aa773eedb681927afd65c36503d702796ae7bf95400756db62f903950064069"
+      }
     },
     {
       "id": "ctx-housing-001",
@@ -342,7 +402,7 @@
       "expression_fi": "ilmoittaa viasta",
       "meaning_uk": "повідомити про несправність",
       "context_fi": "Ilmoitin viasta huoltoyhtiölle.",
-      "context_uk": "Я повідомила про несправність обслуговуючу компанію.",
+      "context_uk": "Я повідомила про несправність компанію, яка обслуговує будинок.",
       "tags": [
         "housing",
         "service"
@@ -358,7 +418,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:258615376986eba2f7593f6009804f0e502d912947b869cd1355974adbf1a471"
+      }
     },
     {
       "id": "ctx-housing-002",
@@ -384,7 +449,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:39d419e7d2468f022a6d4387a39743a96ad4b2bba3f6553480454a4c500fee70"
+      }
     },
     {
       "id": "ctx-housing-003",
@@ -410,7 +480,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f617dadb7c98df737835fb5bcb89832407df08a4beb07cb46efd7405ac4d50dc"
+      }
     },
     {
       "id": "ctx-housing-004",
@@ -436,7 +511,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e6be2e3a42199d646f11c4c93c9c472bf46c8d3c230b0e5fbf2464f4fcc870f6"
+      }
     },
     {
       "id": "ctx-housing-005",
@@ -462,7 +542,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:00c30d7f2bda43cc99d13e6f83704ef69c75cf48b09c98e8de81aada4795db75"
+      }
     },
     {
       "id": "ctx-housing-006",
@@ -488,7 +573,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:994e4bcef616e2f61983d32c2912fa671ed7ca8714d2832c653647081c5503a9"
+      }
     },
     {
       "id": "ctx-housing-007",
@@ -514,7 +604,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f7c5d0510a15061255fc91aafd03f75c81fa57d64664531fe246dafacb4ed6c4"
+      }
     },
     {
       "id": "ctx-housing-008",
@@ -540,7 +635,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8e64f081ef7c49257b08b58851b0e7052008982becfdae6c6542324cc8f0591d"
+      }
     },
     {
       "id": "ctx-housing-009",
@@ -566,7 +666,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e9e122bcd36a8c5c95390a50da32aedfbeab7ae7a102eb78b9c613727e735503"
+      }
     },
     {
       "id": "ctx-housing-010",
@@ -592,7 +697,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2f2ef621baf1975b6012762473947acb0c80e1e92ba3be65bf23ca5c1e920fc5"
+      }
     },
     {
       "id": "ctx-housing-011",
@@ -618,7 +728,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c4bed3c81ba7de0e8b819d015bccf70229d381fb01908666f445955e4f8fa166"
+      }
     },
     {
       "id": "ctx-housing-012",
@@ -644,7 +759,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f1e4635777e55c1bc12db985d8c0bdd3de86236ee1c8af7feaa8de644e99dd9a"
+      }
     },
     {
       "id": "ctx-services-001",
@@ -670,7 +790,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6a8d6ac965777366348063ca4ad8f8ca05735a745ea362d8554a801594ba52af"
+      }
     },
     {
       "id": "ctx-services-002",
@@ -696,7 +821,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c8b24d2249ac1a9d2c2a243b05d576b44f821b59a93ea3cf8b23388bad3a1053"
+      }
     },
     {
       "id": "ctx-services-003",
@@ -722,7 +852,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8f1f82c29948f2bf0d72699baaf5a960e40300c9171a46df37828634755d4547"
+      }
     },
     {
       "id": "ctx-services-004",
@@ -730,14 +865,14 @@
       "level_hint": "A2.2-B1",
       "unit_type": "functional_chunk",
       "expression_fi": "saada rahat takaisin",
-      "meaning_uk": "повернути кошти",
+      "meaning_uk": "отримати гроші назад",
       "context_fi": "Haluaisin saada rahani takaisin.",
       "context_uk": "Я хотіла б отримати свої гроші назад.",
       "tags": [
         "service",
         "consumer"
       ],
-      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «повернути кошти». Потім придумай власне речення в новій ситуації.",
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «отримати гроші назад». Потім придумай власне речення в новій ситуації.",
       "production_mode": [
         "speak",
         "write"
@@ -748,7 +883,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5c040d6db1a4089f2128daed64a45e6604bc3b40c2db8a63bb045fb92a4fe89b"
+      }
     },
     {
       "id": "ctx-services-005",
@@ -774,7 +914,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8c03a5a0f5ea0838950679e62e83b668179734c611bda7d8a6cf3ce49a8bfa3c"
+      }
     },
     {
       "id": "ctx-services-006",
@@ -800,7 +945,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f98beb09b03e987b9d683893202032635d4665f7468449d8be339c8bfecb858f"
+      }
     },
     {
       "id": "ctx-services-007",
@@ -826,7 +976,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:97d02dc492d6ca5228dcb193c19a277b99a8cd2574a9c2e754d02996bc5da90c"
+      }
     },
     {
       "id": "ctx-services-008",
@@ -852,7 +1007,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:cbc7dc939efa7dd89ca4768d74a98a34b79986654f5f486c31403a390c214eff"
+      }
     },
     {
       "id": "ctx-services-009",
@@ -878,7 +1038,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c66ba1ff892a2ec250599cb9f09cfe7e23d3c68116a8c22405b7b9266b448bd6"
+      }
     },
     {
       "id": "ctx-services-010",
@@ -904,7 +1069,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f3e2fd87f6525a86a38252f50936fdd6926f20ef30a18f129325d3326c04cc79"
+      }
     },
     {
       "id": "ctx-services-011",
@@ -930,7 +1100,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:867a9e87020f389b3a7503a2d13ad48e2ddb1df184312b9bdc28814b66ecabc2"
+      }
     },
     {
       "id": "ctx-services-012",
@@ -956,7 +1131,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7fc9175db759e746c82697a11bcc0f74f027aae4165656b874d114e1804b7280"
+      }
     },
     {
       "id": "ctx-culture-001",
@@ -982,7 +1162,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a1f5ff4fcdacea559b0e24bab768372afd91213c5e60bd32a21fe8246ab12cb0"
+      }
     },
     {
       "id": "ctx-culture-002",
@@ -1008,7 +1193,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:18d0319b86ea9466e8bff1f989a3d3a6a8cc235f37e493b5ad1da5b7b2f03c65"
+      }
     },
     {
       "id": "ctx-culture-003",
@@ -1034,7 +1224,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7876df28a9fd58de20323aaa3dce189a402918f38d4cd4d642337150850219c3"
+      }
     },
     {
       "id": "ctx-culture-004",
@@ -1060,7 +1255,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5d1c9d07b70e0e4ccdea66ca957a41099d71237c491586324532a57cb40f4d9c"
+      }
     },
     {
       "id": "ctx-culture-005",
@@ -1086,7 +1286,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:34dfa2245166f0a7a602bdeaddfc4087a61db51b7287f59dbf7880c99c6e2473"
+      }
     },
     {
       "id": "ctx-culture-006",
@@ -1112,7 +1317,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:007107f02d14b83b74ccaeaa8b9de2849435e00091997be11ae86912f66f4636"
+      }
     },
     {
       "id": "ctx-culture-007",
@@ -1138,7 +1348,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6a26cb95ad9cbddf7a1a4327ad491c2e785b4d973fc595a6abeedfaabcb40149"
+      }
     },
     {
       "id": "ctx-culture-008",
@@ -1164,7 +1379,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c13e723124dbb8aa5716aecfee6971a0489daa0c8cb71f8234a13cf0d6f9cd3e"
+      }
     },
     {
       "id": "ctx-culture-009",
@@ -1190,7 +1410,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b57d8e4a2364a405576876a127b460b10abb0a5d54ba509777fb6c9c23309366"
+      }
     },
     {
       "id": "ctx-culture-010",
@@ -1216,7 +1441,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:fa2f29996f5816339be870154b2ca84538d15a5369b2afee29e9e25fc807740b"
+      }
     },
     {
       "id": "ctx-culture-011",
@@ -1242,7 +1472,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c2e59ac2d706f7354a355ecec1da00503a4aae47555d19f422f59030305a6b8d"
+      }
     },
     {
       "id": "ctx-culture-012",
@@ -1268,7 +1503,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f1d578b7065f84167fb5da374eed4a2448f7379cd6ab0363fa47f08013081c87"
+      }
     },
     {
       "id": "ctx-travel-001",
@@ -1294,7 +1534,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:dd40b9f84ac154963f379f428d942132a60d6d03ef296afa9ba9d8508c620c58"
+      }
     },
     {
       "id": "ctx-travel-002",
@@ -1320,7 +1565,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:bc5028c2a332ec3bccbd492c86a3ed8960eb88ff8029a15ba63568e3c303ae8f"
+      }
     },
     {
       "id": "ctx-travel-003",
@@ -1346,7 +1596,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e6d247759e9fd5d91aee774041732c2bbcd45b2c60a06c0bcaaa62b044c1305f"
+      }
     },
     {
       "id": "ctx-travel-004",
@@ -1372,7 +1627,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:547aad1e8e7282c6bd89f6fd7171fab80b121e4d0673f76b177f10d54893424b"
+      }
     },
     {
       "id": "ctx-travel-005",
@@ -1398,7 +1658,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f5816bd40e0810ee46104d388b5e04c8c57e7e66e2818b4c31f380f9482b8f0e"
+      }
     },
     {
       "id": "ctx-travel-006",
@@ -1424,7 +1689,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:08b64e1b3d84ec6c4ca99b0bc2715e78fdda4047e74344abe9eb1304b33bdd25"
+      }
     },
     {
       "id": "ctx-travel-007",
@@ -1450,7 +1720,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4ae1e5cd8534a6f4f77f4ffdace12d5e737c486a49c616031bc2c614371bcbb9"
+      }
     },
     {
       "id": "ctx-travel-008",
@@ -1476,7 +1751,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a753f6db53c0e45e4878d5fc9d7905480d643b02e2746760bb33aceca379fb91"
+      }
     },
     {
       "id": "ctx-travel-009",
@@ -1502,7 +1782,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ba8c346048305ac0b03eb3be1f829d45ea86c091a146774333c98a2532732388"
+      }
     },
     {
       "id": "ctx-travel-010",
@@ -1510,14 +1795,14 @@
       "level_hint": "A2.2-B1",
       "unit_type": "functional_chunk",
       "expression_fi": "löytää perille",
-      "meaning_uk": "дістатися до місця призначення",
-      "context_fi": "Löydänkö perille ilman autoa?",
-      "context_uk": "Чи зможу я дістатися туди без автомобіля?",
+      "meaning_uk": "знайти дорогу до місця призначення",
+      "context_fi": "Löydänkö perille ilman karttaa?",
+      "context_uk": "Чи знайду я дорогу туди без карти?",
       "tags": [
         "travel",
         "transport"
       ],
-      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «дістатися до місця призначення». Потім придумай власне речення в новій ситуації.",
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «знайти дорогу до місця призначення». Потім придумай власне речення в новій ситуації.",
       "production_mode": [
         "speak",
         "write"
@@ -1528,7 +1813,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b9e939dde7852b59c87c94be7d1045a88a7a1b234b00999e95b8047eddb27f91"
+      }
     },
     {
       "id": "ctx-travel-011",
@@ -1554,7 +1844,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4061097f260e0a56522e176bf7ab1420186d68363426fb6576c7e6724389b176"
+      }
     },
     {
       "id": "ctx-travel-012",
@@ -1580,7 +1875,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5f5ef0acac40ec62a36311fc6c34e8e84be4be9713b952d6e03da4764fdaea39"
+      }
     },
     {
       "id": "ctx-health-001",
@@ -1606,7 +1906,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9b192ae61f3a80fb0429206e23729177e97fddc5346d035ced568de1b6971b16"
+      }
     },
     {
       "id": "ctx-health-002",
@@ -1632,7 +1937,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d882b612f30d10ac42a78dbe63b094db14395ef877b2774edf0fe2fea1f98e34"
+      }
     },
     {
       "id": "ctx-health-003",
@@ -1658,7 +1968,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:eeeb8cd218c2aef3f80dade04cf4bd6d1729c4fe513a88f65204bebdd0a9b198"
+      }
     },
     {
       "id": "ctx-health-004",
@@ -1684,7 +1999,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4143a453fdc6ad00bbffb6cb274c19780f82e5fcb0d543f7707b5c3b413b8313"
+      }
     },
     {
       "id": "ctx-health-005",
@@ -1710,7 +2030,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:95e6f3e60de6e706ac6ed9fe375eea3b5a9950701a782bad9dd57eba1fc77054"
+      }
     },
     {
       "id": "ctx-health-006",
@@ -1736,7 +2061,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:1cd6716d9f150dabe029402b47ea19f8cf7e69c2c2140ad0831bd669e6a10173"
+      }
     },
     {
       "id": "ctx-health-007",
@@ -1762,7 +2092,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:fae726cf12fed7f2cf635c405fa659bd85ef06fc666ed3d9e854225a89b9846f"
+      }
     },
     {
       "id": "ctx-health-008",
@@ -1788,7 +2123,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:66f0716165b59dcc4e6faab05f4401e228791cad135ce2177c4c96029e1fc82a"
+      }
     },
     {
       "id": "ctx-health-009",
@@ -1814,7 +2154,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:12655ce659b97d5c516508d29c8d2248f6bd6a5aa8b247a4bdd7a44b6b043a5b"
+      }
     },
     {
       "id": "ctx-health-010",
@@ -1840,7 +2185,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4dd5a82c555cad2b2632023c32f1e4582421570289c0570a65f40ba0c18d6ed5"
+      }
     },
     {
       "id": "ctx-health-011",
@@ -1866,7 +2216,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:cb18e931bd881499970c905d1c18598076af1cc9d5f6cfdbda8b811648455e68"
+      }
     },
     {
       "id": "ctx-health-012",
@@ -1892,7 +2247,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:877ccc1dd4928d450312f4f50d759ca45e97f0f1d5e2815d99751bb60892ace3"
+      }
     },
     {
       "id": "ctx-work-001",
@@ -1918,7 +2278,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c1fce2970656f9e6bae5703d7c1f97a08c27b2d3af56cc6b9d95f61f0c5b80df"
+      }
     },
     {
       "id": "ctx-work-002",
@@ -1944,7 +2309,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e76f0977fb6e3219461231e0c7c2b71fd25292ec49cdd9fed1429c7d808e5ad9"
+      }
     },
     {
       "id": "ctx-work-003",
@@ -1970,7 +2340,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:136581279948f63a87a85b0847474fd29e9ee58229dafddcff11bd50b65974b8"
+      }
     },
     {
       "id": "ctx-work-004",
@@ -1978,14 +2353,14 @@
       "level_hint": "A2.2-B1",
       "unit_type": "functional_chunk",
       "expression_fi": "työvuoron vaihtaminen",
-      "meaning_uk": "зміна робочої зміни",
+      "meaning_uk": "обмін робочими змінами",
       "context_fi": "Haluaisin sopia työvuoron vaihtamisesta.",
-      "context_uk": "Я хотіла б домовитися про зміну робочої зміни.",
+      "context_uk": "Я хотіла б домовитися про обмін робочими змінами.",
       "tags": [
         "work",
         "training"
       ],
-      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «зміна робочої зміни». Потім придумай власне речення в новій ситуації.",
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «обмін робочими змінами». Потім придумай власне речення в новій ситуації.",
       "production_mode": [
         "speak",
         "write"
@@ -1996,7 +2371,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:57b620b7ae34fa16378ba55b070caae14d6d6c0381b55618f4880e5293f1d095"
+      }
     },
     {
       "id": "ctx-work-005",
@@ -2022,7 +2402,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f00b1d8e7ff79ff682ced02664e74d039b53646ecfe0f48c620635873e56e1df"
+      }
     },
     {
       "id": "ctx-work-006",
@@ -2048,7 +2433,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7e28a96644ee577b4142463a9ed39e950f043cb0510ebe7b48b9c8d719853b9a"
+      }
     },
     {
       "id": "ctx-work-007",
@@ -2074,7 +2464,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:423042992f67151f16d295d5d2e67ed55123fbf6a6b5937368a4fcaa4b25f434"
+      }
     },
     {
       "id": "ctx-work-008",
@@ -2100,7 +2495,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8a72102410eb8da7fa9900f7b4579f0fa2da693b97fdb6c76c76ac983ad7b383"
+      }
     },
     {
       "id": "ctx-work-009",
@@ -2126,7 +2526,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e089cddf821009daaf8d3a73a78989e942cae0bdd1ce98778f11b214827dad97"
+      }
     },
     {
       "id": "ctx-work-010",
@@ -2152,7 +2557,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:75843615d038f51b28e0c32131a908a75af3785dd786491bc037da6ab2374c17"
+      }
     },
     {
       "id": "ctx-work-011",
@@ -2178,7 +2588,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:90c00516d171139eee3c0ca2b0507c1e11ba051b82fbdd1094aa3dea7856406b"
+      }
     },
     {
       "id": "ctx-work-012",
@@ -2204,7 +2619,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:63e7dd31635733eda07d51acdc647833e6a927ad3a0db349010145a821b9148b"
+      }
     },
     {
       "id": "ctx-environment-001",
@@ -2230,7 +2650,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:cce4ce7e8a8fbf6be99bb4c5e1a5e4204f7d38566e57882b81811b7e5939fd8b"
+      }
     },
     {
       "id": "ctx-environment-002",
@@ -2256,7 +2681,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9a92bbc85b13033a4e795c2e1ee5fd5eb84bb92bfbffd047665e237a63a1f9b3"
+      }
     },
     {
       "id": "ctx-environment-003",
@@ -2282,7 +2712,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3995f94d31f58d9113c15ed5b30682387773a14b0553f27114fbcf1f67297be0"
+      }
     },
     {
       "id": "ctx-environment-004",
@@ -2308,7 +2743,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b0dab6bc7e5d9a87603bb9f20e4c63d9ef6373e1b9a463468f1fee436383eb4a"
+      }
     },
     {
       "id": "ctx-environment-005",
@@ -2334,7 +2774,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:1be289435e25f9a0ac15e122b847d0f0bc53cf1024bd771db03d5fb77cad9bd0"
+      }
     },
     {
       "id": "ctx-environment-006",
@@ -2360,7 +2805,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:44e1ee4a4f2b00c6427dd73398dcb97d0b6ef51c15e79037c445a32c9330cd56"
+      }
     },
     {
       "id": "ctx-environment-007",
@@ -2386,7 +2836,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f595e345c5c038c7ece5cd2d1bfc99becd5264e6f728f3405e5e1afacdd95b7d"
+      }
     },
     {
       "id": "ctx-environment-008",
@@ -2412,7 +2867,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:133bb8b518f9621896783ceabd4bc41368fbb5fb1aeea1d3e70f06ce0254baa9"
+      }
     },
     {
       "id": "ctx-environment-009",
@@ -2420,14 +2880,14 @@
       "level_hint": "A2.2-B1",
       "unit_type": "functional_chunk",
       "expression_fi": "ympäristöystävällinen vaihtoehto",
-      "meaning_uk": "екологічніший варіант",
+      "meaning_uk": "екологічний варіант",
       "context_fi": "Pyöräily on usein ympäristöystävällinen vaihtoehto.",
-      "context_uk": "Велосипед часто є екологічнішим варіантом.",
+      "context_uk": "Їзда на велосипеді — часто екологічний варіант.",
       "tags": [
         "environment",
         "daily"
       ],
-      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «екологічніший варіант». Потім придумай власне речення в новій ситуації.",
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «екологічний варіант». Потім придумай власне речення в новій ситуації.",
       "production_mode": [
         "speak",
         "write"
@@ -2438,7 +2898,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2ce3342bc108061fa258c8f6d89bc2b5d0a6624c50164c7b1745d27c3e2a0e2d"
+      }
     },
     {
       "id": "ctx-environment-010",
@@ -2464,7 +2929,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3edb093a14804c70965f490e87b4db51ca2b4697c1ac41bdb00d0160ab6c6e7b"
+      }
     },
     {
       "id": "ctx-environment-011",
@@ -2490,7 +2960,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d0cd31acf19acddb648e9f11fcc26cc825e4c47e08181a1775cdaff9ee2f8425"
+      }
     },
     {
       "id": "ctx-environment-012",
@@ -2516,7 +2991,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f1de3af743fac9536c49675ba3a8253e5e9e733ee17a59913bdac6d41e7d49fe"
+      }
     },
     {
       "id": "ctx-society-001",
@@ -2542,7 +3022,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:61428944d354587bb529ebfd8462b2afdfe23f54b425421a0ba36fd94f6de334"
+      }
     },
     {
       "id": "ctx-society-002",
@@ -2568,7 +3053,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:378fe5761b701a5ba761402047c885aab91be91c019c4e57bbfc4698cf1e62bc"
+      }
     },
     {
       "id": "ctx-society-003",
@@ -2594,7 +3084,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ccf4608d0d79068fabc5a8dd3dd866a78d07c16c7699c8e08ad7af085039394f"
+      }
     },
     {
       "id": "ctx-society-004",
@@ -2620,7 +3115,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:49fb34f939fa847034b25ea5445f5421678dba5a929eb7696abd38997a12fa05"
+      }
     },
     {
       "id": "ctx-society-005",
@@ -2646,7 +3146,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:45ae24c5c380fc263eb558b5104c0f03add5063332a291491417d7642b6e0353"
+      }
     },
     {
       "id": "ctx-society-006",
@@ -2672,7 +3177,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3e9fe287e027939247bf1de5aa90e7943b7d88d7191d0290ad2885799e24851c"
+      }
     },
     {
       "id": "ctx-society-007",
@@ -2698,7 +3208,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7ce601f4ea12fa487deb75cab8f6ca57a6ae87b851b4474d6315174399d9e0a2"
+      }
     },
     {
       "id": "ctx-society-008",
@@ -2724,7 +3239,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2213487d0458c21e1587b99e57efc0e936f7c4e0c16b1609cfcf3dafdf56105e"
+      }
     },
     {
       "id": "ctx-society-009",
@@ -2750,7 +3270,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5edad540d87cb500b704d9d1f65825f52a61ad5e167d503697001ece7663eba3"
+      }
     },
     {
       "id": "ctx-society-010",
@@ -2776,7 +3301,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2a14dda72582ea4d3574825a8d529b56477ff174e100bc7c5f66ffca33c99bc8"
+      }
     },
     {
       "id": "ctx-society-011",
@@ -2802,7 +3332,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0a91e98d82dea44cb6fe694cf0f92e02103c00d338375f3fc7552e68a6dd876f"
+      }
     },
     {
       "id": "ctx-society-012",
@@ -2828,7 +3363,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3e793a06fd9811595893436e2cb5c9b2b69d6ecd3f417b69d28ea2c020d23473"
+      }
     },
     {
       "id": "ctx-functions-001",
@@ -2854,7 +3394,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b71d0e3ff03cb66b0416daa7b725ab6cc09aab2eb1ece067906344c61ddc136a"
+      }
     },
     {
       "id": "ctx-functions-002",
@@ -2880,7 +3425,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:556e6fc23c8d1f4bd471d95ccdb3b01893e2a303e7a8a0984af848e81cb18107"
+      }
     },
     {
       "id": "ctx-functions-003",
@@ -2890,7 +3440,7 @@
       "expression_fi": "olen eri mieltä",
       "meaning_uk": "я не погоджуюся",
       "context_fi": "Olen eri mieltä tästä asiasta.",
-      "context_uk": "Я не погоджуюся з цього питання.",
+      "context_uk": "У цьому питанні я не погоджуюся.",
       "tags": [
         "discourse",
         "interaction"
@@ -2906,7 +3456,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8f88f275ae37856133e423f3b38aed1b1da94602d2675531822d6d0ac6117e7f"
+      }
     },
     {
       "id": "ctx-functions-004",
@@ -2932,7 +3487,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:cad5508d0f828ae774c8d3a43aeb89a6655d6b72943bc5f623bad3cef4aedad5"
+      }
     },
     {
       "id": "ctx-functions-005",
@@ -2958,7 +3518,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:251dd816ca301c319ca98079a917267623e59bda417f409a2b2eada611e8e042"
+      }
     },
     {
       "id": "ctx-functions-006",
@@ -2984,7 +3549,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3283a822b12c36a5c4ae700908a025ac29be283b3c174a643ce830ed4984d71c"
+      }
     },
     {
       "id": "ctx-functions-007",
@@ -3010,7 +3580,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:25c297442fc22751ea0063c8726285ebfa22344ec1ceea6473cf98d8d2dfa8a6"
+      }
     },
     {
       "id": "ctx-functions-008",
@@ -3036,7 +3611,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8f6ce08ee91427d7cc6f558f5e48e55b073507b46158e41b8ea2c34d7cca414b"
+      }
     },
     {
       "id": "ctx-functions-009",
@@ -3062,7 +3642,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d5d5ca6274356663aacd0f7015678b7b3740ac45c732e6317fef43924c02161d"
+      }
     },
     {
       "id": "ctx-functions-010",
@@ -3088,7 +3673,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:62af4397e4c9745dd8706f988592b9af91c82fb623ed729301b9b5fbb1edebce"
+      }
     },
     {
       "id": "ctx-functions-011",
@@ -3114,7 +3704,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:01012305cc2eb00e9fa7a99524daff79d3fb6df3bdc6e112ace571127813fc89"
+      }
     },
     {
       "id": "ctx-functions-012",
@@ -3140,7 +3735,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b51ee7d1709676269f0f91cab1734635453a9f9094d5e6681a6ead9df4fe0255"
+      }
     },
     {
       "id": "ctx-functions-013",
@@ -3149,7 +3749,7 @@
       "unit_type": "functional_chunk",
       "expression_fi": "sen sijaan",
       "meaning_uk": "натомість",
-      "context_fi": "En tule maanantaina, mutta voin tulla tiistaina sen sijaan.",
+      "context_fi": "En tule maanantaina, mutta voin sen sijaan tulla tiistaina.",
       "context_uk": "Я не прийду в понеділок, але натомість можу прийти у вівторок.",
       "tags": [
         "discourse",
@@ -3166,7 +3766,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:85bdb6536f9fd4bf1f26d6bfdd3bdda3501c0a06a103ecd6309cb5530d1366eb"
+      }
     },
     {
       "id": "ctx-functions-014",
@@ -3192,7 +3797,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c8dea9a664c2d7b9715fc09e48a9e9ef0cd5c610fa6564253e1e04ac73d82c46"
+      }
     },
     {
       "id": "ctx-functions-015",
@@ -3218,7 +3828,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2f98f9c70fe42689c39f9135aa58cb6a4f9561f9bd5f550dd787b52ae831ece7"
+      }
     },
     {
       "id": "ctx-functions-016",
@@ -3244,7 +3859,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:cbb257b3caef4b178311baa812cb166c5ae7ac9791061b4b298a88ec6750e9be"
+      }
     },
     {
       "id": "ctx-functions-017",
@@ -3270,7 +3890,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f9567e4f7e3f5fce39e90923c6f8be095c8a1ca7887ee689a2b6a45599b211b2"
+      }
     },
     {
       "id": "ctx-functions-018",
@@ -3296,7 +3921,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:eeff610b7ec9d836a931b83edb1aae47904946b2f1e8772e66893d85a06195a9"
+      }
     },
     {
       "id": "ctx-functions-019",
@@ -3322,7 +3952,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a2dbd2f3309916efbdec86d6e2ea58c67dff7368ff3fad0289dd333afc24b73b"
+      }
     },
     {
       "id": "ctx-functions-020",
@@ -3348,7 +3983,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0e3c25a78b246b85d6740eeec0ed575ac0c96942240ef1f743cae77312f95c1c"
+      }
     },
     {
       "id": "ctx-functions-021",
@@ -3374,7 +4014,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:16843d732fdabfed9f48104c9a4ada664ac38b3aeba3443d83177ec35ed6d75c"
+      }
     },
     {
       "id": "ctx-functions-022",
@@ -3400,7 +4045,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4da0e9553ab0ccc195e7407ae3530ea5b532ed9ac704a13b82d90b5271ed99e2"
+      }
     },
     {
       "id": "ctx-functions-023",
@@ -3426,7 +4076,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a3d42c5053fd5d232b2f2cd878ca4ac2fddf536827350bf1cce0e79e346d3d06"
+      }
     },
     {
       "id": "ctx-functions-024",
@@ -3452,7 +4107,12 @@
       "source_type": "project_original",
       "is_official_yki": false,
       "linguistic_review": "pending_S2_teacher",
-      "default_known_status": "unassessed_not_unknown"
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c11cc42e5d796b1603812c7130e5bac419df3e340466e7cc26fae8692ecb80d3"
+      }
     }
   ]
 }

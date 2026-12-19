@@ -6,7 +6,7 @@
   "theme_count": 9,
   "distribution": "2 prompts per theme",
   "warnings": [
-    "Original prompts, not past/offical YKI tasks",
+    "Original prompts, not past/official YKI tasks",
     "3 minutes are suggested training time, NOT published YKI limit",
     "Do not show scaffolds before initial attempt",
     "AI cannot certify official YKI speaking/writing levels",
@@ -48,13 +48,18 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0246b49f5c4a8464884f9a2ba08df4041b4767c4d05f85810e378b4ab7be9fdc"
+      }
     },
     {
       "id": "opinion-002",
       "theme": "identity",
       "question_fi": "Pitäisikö kaikkien opiskella jotakin uutta aikuisena?",
-      "question_uk": "Чи варто дорослим продовжувати навчатися?",
+      "question_uk": "Чи всім слід вивчати щось нове в дорослому віці?",
       "required_points_fi": [
         "Kerro oma mielipiteesi ja yksi kokemus oppimisesta.",
         "Perustele kaksi hyötyä tai haittaa."
@@ -85,7 +90,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:528c34b2a7b7ba59c8cad0cf37e2d7a38a0cb168dd47c4b3f610a2b5550a32b2"
+      }
     },
     {
       "id": "opinion-003",
@@ -122,13 +132,18 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ba7c8886531a634031e3b28386dabcc31c77a3663779f4ed4ebe1572ee25a011"
+      }
     },
     {
       "id": "opinion-004",
       "theme": "housing",
       "question_fi": "Pitäisikö taloyhtiössä olla yhteisiä tapahtumia?",
-      "question_uk": "Чи корисні спільні заходи мешканців?",
+      "question_uk": "Чи мають у житловому товаристві (будинку) бути спільні заходи для мешканців?",
       "required_points_fi": [
         "Kerro, miten naapurit voisivat tutustua.",
         "Perustele, miksi osallistuminen voi olla tärkeää tai hankalaa."
@@ -159,7 +174,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:aab3988b6b0176e7f42b3c8b055d0e165cfd13353a1485183da7bd36e1dc7789"
+      }
     },
     {
       "id": "opinion-005",
@@ -196,13 +216,18 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7bb7264b9fa6d836c9aa2b1da7d4d0c269145b6d81b10cbc8beafc4a68c25aad"
+      }
     },
     {
       "id": "opinion-006",
       "theme": "services",
       "question_fi": "Pitäisikö asiakaspalvelua saada myös kasvokkain?",
-      "question_uk": "Чи потрібне обслуговування наживо?",
+      "question_uk": "Чи має обслуговування клієнтів бути доступним також особисто (віч-на-віч)?",
       "required_points_fi": [
         "Kerro kaksi syytä, miksi kasvokkainen palvelu voi olla hyödyllistä.",
         "Mainitse myös verkkopalvelun etu."
@@ -233,13 +258,18 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7ef57b9a0be5901fedb507f99a624cbbeb1b2aa700e693726f4151f7c5691867"
+      }
     },
     {
       "id": "opinion-007",
       "theme": "culture",
       "question_fi": "Onko tärkeämpää harrastaa yhdessä vai yksin?",
-      "question_uk": "Краще займатися хобі разом чи самостійно?",
+      "question_uk": "Що важливіше: займатися хобі разом з іншими чи наодинці?",
       "required_points_fi": [
         "Kerro oma harrastuksesi ja mielipiteesi.",
         "Kerro yksi hyöty ja yksi vaikeus."
@@ -270,7 +300,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:67ea401d0a175aaaf4edb580281a60dc84384cfae2361d8ffb90f7b9c77f9c15"
+      }
     },
     {
       "id": "opinion-008",
@@ -307,7 +342,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e46a21998618e939a369b4ef7bd521ef4299092fb005212fcdafa6008ffe8676"
+      }
     },
     {
       "id": "opinion-009",
@@ -344,13 +384,18 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e3d7f66401bcc89942306cb7f6670596c7dffdd274702d1c98d697b1baeaa8be"
+      }
     },
     {
       "id": "opinion-010",
       "theme": "travel",
       "question_fi": "Onko matkustaminen tärkeää kielten oppimisessa?",
-      "question_uk": "Чи допомагають подорожі вивчати мови?",
+      "question_uk": "Чи важливі подорожі для вивчення мов?",
       "required_points_fi": [
         "Kerro tilanteesta, jossa käytit vierasta kieltä.",
         "Nimeä kaksi matkustamisen hyötyä tai haittaa."
@@ -381,13 +426,18 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:eb76b58dd908bcec176a09d6f1b68a2f1877b5526132ea2a02089ff3552a1bf7"
+      }
     },
     {
       "id": "opinion-011",
       "theme": "health",
       "question_fi": "Miten kiireinen ihminen voi huolehtia hyvinvoinnistaan?",
-      "question_uk": "Як зайнятій людині дбати про здоров'я?",
+      "question_uk": "Як зайнятій людині дбати про своє самопочуття?",
       "required_points_fi": [
         "Ehdota kahta tavallista arjen tapaa.",
         "Selitä, miksi niiden toteuttaminen voi olla vaikeaa."
@@ -418,13 +468,18 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b8b4d76315a5ff9d080eadfd8d95b878f08feb468d9de9b0bbaaa703cb667fcd"
+      }
     },
     {
       "id": "opinion-012",
       "theme": "health",
       "question_fi": "Pitäisikö työpaikoilla puhua enemmän jaksamisesta?",
-      "question_uk": "Чи варто на роботі більше говорити про добробут?",
+      "question_uk": "Чи варто на роботі більше говорити про те, як зберегти сили й не виснажитися?",
       "required_points_fi": [
         "Kerro, miksi työssä jaksaminen on tärkeää.",
         "Anna yksi konkreettinen ehdotus työntekijöille."
@@ -455,7 +510,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:66222604734e6dcb9b337bc9dda98f4c74ce6d317957825a720615d5df11f4e2"
+      }
     },
     {
       "id": "opinion-013",
@@ -463,7 +523,7 @@
       "question_fi": "Onko etätyö vai toimistotyö parempi?",
       "question_uk": "Віддалена чи офісна робота?",
       "required_points_fi": [
-        "Vertaa työn rauhaa ja yhteistyötä.",
+        "Vertaa työrauhaa ja yhteistyötä.",
         "Kerro oma mielipiteesi ja yksi esimerkki."
       ],
       "constraint_change_fi": "Miten järjestäisit työsi, jos työpaikalla olisi meluisaa?",
@@ -492,7 +552,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:236e7e5797d25e24f4b625221a971aa6f489a6b885280b40fe2766f2dfdcffe1"
+      }
     },
     {
       "id": "opinion-014",
@@ -529,7 +594,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3f7bf3e42a9a07fa0401bb0e5ade8f7e11221dad697fa74c048fd23b8eb18e25"
+      }
     },
     {
       "id": "opinion-015",
@@ -566,7 +636,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:860afa66cd3770a166aec15035f93f7e9caf2c93656a1fc5497433d25fd420d3"
+      }
     },
     {
       "id": "opinion-016",
@@ -603,7 +678,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:bc2151cea33f0dbf3a8ef93f5e1d4efcc82b41cf0f96b3833eef6dd9d6e486e4"
+      }
     },
     {
       "id": "opinion-017",
@@ -640,7 +720,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:09c1cb3c3fa8736bbe4977488d7c85f6470216fb7ecfa78a8ab459c0c54a5f36"
+      }
     },
     {
       "id": "opinion-018",
@@ -677,7 +762,12 @@
       ],
       "unseen_transfer_required": true,
       "origin": "project_original",
-      "linguistic_review": "pending_S2_teacher"
+      "linguistic_review": "pending_S2_teacher",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f9ee63eb5a146f81f37c87926bc950e0773c51ef135ab4a046af421026d733e7"
+      }
     }
   ]
 }

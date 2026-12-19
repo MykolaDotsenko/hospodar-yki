@@ -17,17 +17,26 @@ async function home(page: Page) {
 }
 
 test.describe("beta build (today's default)", () => {
-  test("every unpublished task a learner opens carries the draft label", async ({ page }) => {
-    const open: [string, RegExp][] = [["nav-listening", /Kun verkkokaupan tilaus meni pieleen/], ["nav-speaking", /Ensimmäinen kerta kielikahvilassa/],
+  test("an editor-checked task carries no draft label, a task left unchecked keeps it, and Home says who checked", async ({ page }) => {
+    await home(page);
+    // One honest sentence on Home: an AI language editor checked the exercises; an S2 teacher has not (owner decision 19.12.2026).
+    await expect(page.locator(".qualification")).toContainText("перевірив мовний редактор-ШІ; викладач фінської як другої мови (S2) їх ще не перевіряв");
+    await expect(page.locator(".qualification")).toContainText("Завдання, які цю перевірку не пройшли, позначено як чернетки.");
+    const checked: [string, RegExp][] = [["nav-listening", /Kun verkkokaupan tilaus meni pieleen/], ["nav-speaking", /Ensimmäinen kerta kielikahvilassa/],
       ["nav-reading", /Kirjaston kielikahvila/], ["nav-writing", /Kosteusvaurio epäilyttää/]];
-    for (const [nav, item] of open) {
+    for (const [nav, item] of checked) {
       await home(page);
       await page.getByTestId(nav).click();
       await page.getByRole("button", { name: item }).first().click();
-      await expect(draftLabels(page).first(), nav).toContainText("Чернетка: ще не перевірено S2-викладачем.");
+      await expect(page.locator(".draft-note"), nav).toHaveCount(0);
     }
     await home(page);
     await page.getByRole("button", { name: /Почати місію/ }).click();
+    await expect(page.locator(".draft-note")).toHaveCount(0);
+    // b1long-05: a doubtful sentence is spoken in its recording, so it stays a labelled draft until it is re-recorded.
+    await home(page);
+    await page.getByTestId("nav-listening").click();
+    await page.getByRole("button", { name: /Yhteinen piha, yhteinen päätös/ }).first().click();
     await expect(draftLabels(page).first()).toContainText("Чернетка: ще не перевірено S2-викладачем.");
   });
 });

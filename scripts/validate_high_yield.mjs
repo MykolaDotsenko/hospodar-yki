@@ -6,7 +6,7 @@ const [p,s,w,r]=["paraphrase-drills.json","speaking-reaction-bank.json","writing
 const ok=(value,msg)=>{if(!value)throw Error(msg)};
 const opinion=load(root+"opinion-argumentation-v1.json");
 const ids=[...p,...s,...w,...r,...opinion].map(x=>x.id);ok(new Set(ids).size===ids.length,"Duplicate IDs");
-ok(p.length===24&&s.length===18&&w.length===6&&r.length===5,"Item count changed");
+ok(p.length===24&&s.length===18&&w.length===10&&r.length===5,"Item count changed");
 ok(p.filter(x=>x.correct_index===0).length===12&&p.filter(x=>x.correct_index===1).length===12,"Answer key imbalance");
 for(const x of p)ok(x.choices_fi.length===2&&x.choices_fi[0]!==x.choices_fi[1]&&x.source_fi&&x.explanation_uk&&x.transfer_prompt_fi,"Bad paraphrase "+x.id);
 for(const x of s)ok(x.stimulus_fi&&x.model_answer_fi&&x.transfer_prompt_fi&&x.model_visibility==="after_first_attempt"&&!x.model_is_official_yki_answer,"Bad speaking "+x.id);

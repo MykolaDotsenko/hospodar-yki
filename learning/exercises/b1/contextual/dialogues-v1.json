@@ -75,13 +75,18 @@
       "audio_status": "script_only_no_recording_yet",
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ba4a1690c7c987442f6c41a063f692db95f67b252e13277272cf5977187905f4"
+      }
     },
     {
       "id": "ctx-dialog-02",
       "theme": "housing",
       "title_fi": "Soitto huoltoyhtiöön",
-      "situation_uk": "Ти живеш у цьому будинку й телефонуєш до обслуговуючої компанії. Говориш із диспетчером. Мета: повідомити про несправність і домовитися, коли прийде майстер.",
+      "situation_uk": "Ти живеш у цьому будинку й телефонуєш до компанії з обслуговування будинку. Говориш із диспетчером. Мета: повідомити про несправність і домовитися, коли прийде майстер.",
       "turns": [
         {
           "speaker": "A",
@@ -132,7 +137,7 @@
         {
           "id": "ctx-dialog-02-q2",
           "type": "open",
-          "prompt_fi": "Milloin käynti lopulta sovittiin?",
+          "prompt_fi": "Milloin huoltomies lopulta tulee?",
           "model_answer_fi": "Perjantaina kello neljän jälkeen.",
           "evidence_fi": "Entä perjantaina kello neljän jälkeen?",
           "scoring": "semantic"
@@ -144,7 +149,12 @@
       "audio_status": "script_only_no_recording_yet",
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:470bb9565a07799f233668df443ec00edae1c6d4c4d0e89f6451783dd675849d"
+      }
     },
     {
       "id": "ctx-dialog-03",
@@ -213,7 +223,12 @@
       "audio_status": "script_only_no_recording_yet",
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f45cbdc7930a8e2e6e871ae2a3db95c164f8ada4fb53860b3a3ab3842383702e"
+      }
     },
     {
       "id": "ctx-dialog-04",
@@ -262,7 +277,7 @@
         {
           "id": "ctx-dialog-04-q1",
           "type": "open",
-          "prompt_fi": "Millä päivällä on vapaita paikkoja?",
+          "prompt_fi": "Minä päivänä on vapaita paikkoja?",
           "model_answer_fi": "Torstaina.",
           "evidence_fi": "torstaina on muutama paikka",
           "scoring": "semantic"
@@ -282,7 +297,12 @@
       "audio_status": "script_only_no_recording_yet",
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4262b48ed1a9aa39d92b4b4b52d8e82cda443b8eef35153fbe155803439551d2"
+      }
     },
     {
       "id": "ctx-dialog-05",
@@ -302,7 +322,7 @@
         {
           "speaker": "A",
           "text_fi": "Voi harmi! Missä minun kannattaa jäädä pois?",
-          "intent_uk": "Висловь жаль і запитай, де тобі краще вийти."
+          "intent_uk": "Вислови жаль і запитай, де тобі краще вийти."
         },
         {
           "speaker": "B",
@@ -351,7 +371,12 @@
       "audio_status": "script_only_no_recording_yet",
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a2e1d1c00c577667587b8708072ec8cc369f3a11f64f0e0ef8fd0cedcf27e534"
+      }
     },
     {
       "id": "ctx-dialog-06",
@@ -370,7 +395,7 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Työvuoroni muuttui enkä pääse perjantaina aamulla.",
+          "text_fi": "Työvuoroni muuttui, enkä pääse perjantaina aamulla.",
           "intent_uk": "Поясни причину: змінився графік роботи, і в пʼятницю зранку ти не можеш."
         },
         {
@@ -379,7 +404,7 @@
         },
         {
           "speaker": "A",
-          "text_fi": "Maanantai sopii, mutta ehtisinkö paikalle vasta puoli kolmelta?",
+          "text_fi": "Maanantai sopii, mutta voisinko tulla paikalle vasta puoli kolmelta?",
           "intent_uk": "Понеділок підходить — але запитай, чи можна прийти лише о пів на третю."
         },
         {
@@ -420,7 +445,12 @@
       "audio_status": "script_only_no_recording_yet",
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:79c01326bd51068a83294feff0ba7c8ec492d6a7657cb63438e2eb0094069fd4"
+      }
     },
     {
       "id": "ctx-dialog-07",
@@ -489,7 +519,12 @@
       "audio_status": "script_only_no_recording_yet",
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a03f8a435e1a892264570980cfc0db848b315d90f6ac5de37c3bbc74956864fb"
+      }
     },
     {
       "id": "ctx-dialog-08",
@@ -558,7 +593,12 @@
       "audio_status": "script_only_no_recording_yet",
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5f9d7cc95163e1649e269f0f9aa7b2b36eff07f646bb40e7288c034c8ad5ae32"
+      }
     },
     {
       "id": "ctx-dialog-09",
@@ -627,7 +667,12 @@
       "audio_status": "script_only_no_recording_yet",
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d1c3a3791d0ad015ebe7e4b428923168010c5638000a56a39cafe8a1bc59fa57"
+      }
     }
   ]
 }

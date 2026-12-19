@@ -41,7 +41,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c824b63516fcc49b802fa56d97f38de844c34f7ba6af88a36b8973e996da4bf8"
+      }
     },
     {
       "id": "gloss-ctx-reading-02-housing",
@@ -83,7 +88,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0036e43b0129301729598361d2339351c134d9f1ebe800364e12bd1fa8acd3ab"
+      }
     },
     {
       "id": "gloss-ctx-reading-03-services",
@@ -120,7 +130,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7804189c66e4f58b0fe040cc223d1e94676bcfa02a819ae28e8557ad31a2a1f1"
+      }
     },
     {
       "id": "gloss-ctx-reading-04-culture",
@@ -134,7 +149,7 @@
         {
           "term_fi": "sisäliikuntakengät",
           "gloss_uk": "кросівки для залу",
-          "base_uk": "sisäliikunta — спорт у приміщенні; kengät — взуття"
+          "base_uk": "sisäliikunta — спорт у приміщенні; kenkä — черевик (мн. kengät — взуття)"
         },
         {
           "term_fi": "venyttelyn",
@@ -157,7 +172,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:85284143e5aa0d5d0d52d6b22393cd16acff3a6e2c6ba575bb2164e975c74ab8"
+      }
     },
     {
       "id": "gloss-ctx-reading-05-travel",
@@ -195,7 +215,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0b59c505cfa47110b61efcba9c335db3cef6ca830fe072fd227f9dd4e21efb11"
+      }
     },
     {
       "id": "gloss-ctx-reading-06-health",
@@ -238,7 +263,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:492bb19b55bc56aec0ec9a092c7530785a6b03b05c95da6a8908f895b56bdb00"
+      }
     },
     {
       "id": "gloss-ctx-reading-07-work",
@@ -275,7 +305,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4645fd968d27fb4cd70e2e538d15508f27d5a6f1d15bbd5172e7d561b308cd12"
+      }
     },
     {
       "id": "gloss-ctx-reading-08-environment",
@@ -317,7 +352,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f16469d9a02e46299894e45c3ae9879f6174d0d6bbd0d01029044c273452ef4a"
+      }
     },
     {
       "id": "gloss-ctx-reading-09-society",
@@ -354,7 +394,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:188ab6f9b197e1cfb88196419ccb2733580c1422f6a1331d0a690376575e8400"
+      }
     }
   ]
 }

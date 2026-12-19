@@ -80,6 +80,11 @@ describe("canonical item JSON (parity with scripts/validate_content_publication.
     expect(canonicalReviewJson({ ...item, prompt_fi: "Olen ___ (koulu)." })).not.toBe(canonicalReviewJson(item));
     expect(REVIEW_MARKER_KEYS).toEqual(["teacher_review", "teacher_audio_review", "linguistic_review", "quality_status", "review_status", "meaning_review_status", "answerKeyReviewed"]);
   });
+  it("an editor-check marker is not content either: the S2 review hash of a checked item is the hash of the item", () => {
+    const item = { id: "x", prompt_fi: "Olen ___ (kauppa)." };
+    const checked = { ...item, editor_check: { schema: "hospodar-editor-check-v1", round: "2026-12-19", content_hash: `sha256:${"a".repeat(64)}` } };
+    expect(canonicalReviewJson(checked)).toBe(canonicalReviewJson(item));
+  });
   it("refuses numbers whose text differs between JavaScript and Python", () => {
     expect(() => canonicalReviewJson({ x: 0.00001 })).toThrow(/canonical/);
     expect(canonicalReviewJson({ x: 0.0001, y: 143 })).toBe('{"x":0.0001,"y":143}');
