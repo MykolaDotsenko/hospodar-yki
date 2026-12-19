@@ -39,6 +39,17 @@ async function pools(channel: "beta" | "release") {
 const unchecked = (editorChecks as unknown as { rounds: { unchecked: { id: string }[] }[] }).rounds.flatMap(r => r.unchecked.map(u => u.id));
 
 describe("release mode: learners get only checked content (S2-published or editor-checked)", () => {
+  it("in a release build «План заняття» may plan every task the release screens offer — a listening lesson built from checked units included", async () => {
+    vi.resetModules();
+    vi.stubEnv("VITE_HOSPODAR_CHANNEL", "release");
+    const [session, listening] = await Promise.all([import("./session.ts"), import("./listening.ts")]);
+    expect(session.PLAN_DRAFTS).toBe(false);
+    const blocked = session.sessionTasks.filter(t => !t.releasable).map(t => t.id);
+    expect(blocked).toEqual([]);                                          // the release pools hold only checked tasks
+    const training = listening.listeningLessons.filter(l => !isReleasableItem(l));  // built from checked units, no marker of their own
+    expect(training.length).toBeGreaterThan(0);
+    for (const l of training) expect(session.taskInfo(l.id)?.releasable, l.id).toBe(true);
+  });
   it("in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty", async () => {
     const p = await pools("release");
     expect(p.channel).toBe("release");
