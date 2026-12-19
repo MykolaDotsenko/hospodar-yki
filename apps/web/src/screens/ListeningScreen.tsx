@@ -109,7 +109,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
         {listeningLessons.map(l => (
           <li key={l.id}><button type="button" className="choice" onClick={() => setSelected(l)}>
             <span lang="fi">{l.title_fi}</span>
-            <small>{/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{l.questions.every(q => done.has(q.id)) ? " · уже прослухано" : ""}</small>
+            <small>{/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{l.questions.every(q => hasDiagnosticEvidence(snapshot.state, q.id)) ? " · уже прослухано" : ""}</small>
           </button></li>
         ))}
       </ul>

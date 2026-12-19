@@ -168,7 +168,9 @@ test("LE-01 after a delayed listening check showed its keys, the same recording 
   // The same recording in LEARN: said to be a repeat before the first answer; saved without points.
   await page.goto("./");
   await page.getByTestId("nav-listening").click();
-  await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: title }).first().click();
+  const row = page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: title }).first();
+  await expect(row).toContainText("уже прослухано");                    // the list knows it too, before it is opened
+  await row.click();
   const skip = page.getByRole("button", { name: "Пропустити й слухати" });
   if (await skip.count()) await skip.click();
   await page.locator("audio").first().evaluate(a => a.dispatchEvent(new Event("playing")));
