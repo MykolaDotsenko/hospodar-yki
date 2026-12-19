@@ -5020,9 +5020,13 @@
         {
           "file": "apps/web/src/pwa/offline.test.ts",
           "contains": "offline navigation gets the cached shell; media not saved by the learner goes to the network; saved media answers ranges with 206"
+        },
+        {
+          "file": "apps/web/e2e/offline.spec.ts",
+          "contains": "R11-11: after the whole browser is closed and opened again with no network, the app opens from the device with the learner's goal, saved answers and an open rehearsal intact"
         }
       ],
-      "gap": "Offline reload tested; a full browser restart and eviction under storage pressure are not tested."
+      "gap": "Offline reload and a full browser restart with no network are tested in Chromium (persistent profile: goal, saved LEARN answers and an open rehearsal survive). Eviction under storage pressure, a real device restart and the media packs across a restart are not tested."
     },
     {
       "id": "R11-12",
