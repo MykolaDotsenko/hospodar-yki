@@ -7655,6 +7655,14 @@
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
           "contains": "C-04: navigation is persisted first; reload resumes the same item with the typed answer"
+        },
+        {
+          "file": "apps/web/e2e/exam-rules.spec.ts",
+          "contains": "a double tap on «Seuraava» moves one task, never two: the second tap does not act on the task that appeared under it"
+        },
+        {
+          "file": "apps/web/e2e/exam-rules.spec.ts",
+          "contains": "two quick touches on the same spot of «Seuraava» move one task; a later touch moves on"
         }
       ]
     },
@@ -9708,6 +9716,10 @@
         {
           "file": "packages/domain/test/mission.test.ts",
           "contains": "a draft can be thrown away only before the first answer"
+        },
+        {
+          "file": "apps/web/src/ui/doubleTapGuard.test.ts",
+          "contains": "a second tap that lands on a step which arrived after the first is swallowed — double click or same-spot touch"
         }
       ]
     },
