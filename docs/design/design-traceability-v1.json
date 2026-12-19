@@ -1658,6 +1658,10 @@
         {
           "file": "apps/web/e2e/location-scheme.spec.ts",
           "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll — and without splitting a Finnish form or an ending between lines"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 at 320 px the diagnostic's listening step and its review reflow without a horizontal page scroll — the player is never wider than its column (WCAG 1.4.10)"
         }
       ]
     },
@@ -9332,6 +9336,10 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "320 px: media library reflows without horizontal page scroll"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 at 320 px the diagnostic's listening step and its review reflow without a horizontal page scroll — the player is never wider than its column (WCAG 1.4.10)"
         }
       ]
     },

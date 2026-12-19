@@ -204,3 +204,27 @@ test("strategic audio notes in the diagnostic listening: own notes while listeni
   expect(stored).toContain("b1long-4-q1");                     // the answers are on record…
   expect(stored).not.toContain("putkiremontti");               // …the notes never are
 });
+
+test("PER-01 at 320 px the diagnostic's listening step and its review reflow without a horizontal page scroll — the player is never wider than its column (WCAG 1.4.10)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+  await page.goto("./");
+  await page.getByRole("button", { name: "Стартова діагностика" }).click();
+  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByLabel("Ei kumpaakaan näistä").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
+  await page.locator("details.audio-notes summary").click();
+  expect(await fits()).toBe(true);
+  const column = await page.locator("#dg-title").evaluate(h => h.parentElement!.getBoundingClientRect().right);
+  expect(await page.locator("audio").evaluate(a => a.getBoundingClientRect().right)).toBeLessThanOrEqual(column + 1);
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  for (const key of DIAGNOSTIC_LISTENING_KEYS) {
+    await page.getByLabel(key, { exact: true }).check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await page.getByText("Текст запису — послухай ще раз і знайди відповіді").click();
+  expect(await fits()).toBe(true);
+  expect(await serious(page)).toEqual([]);
+});
