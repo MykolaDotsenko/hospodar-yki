@@ -12,6 +12,7 @@ import { Icon } from "../ui/icons.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk } from "../ui/formatUk.ts";
+import { debouncedSave } from "../ui/leaveFlush.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
@@ -171,14 +172,13 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   useEffect(() => {
     if (busy.current || s.phase === "done" || (s.phase === "questions" && !value && draftRevision.current === 0)) return;
     const id = generation.current;
-    const timer = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
       void checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error");
         setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
-    }, 650);
-    return () => clearTimeout(timer);
+    });
   }, [s, value, item]);
 
   function changeValue(next: string) {

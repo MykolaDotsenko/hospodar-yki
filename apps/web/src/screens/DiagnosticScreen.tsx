@@ -9,6 +9,7 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { debouncedSave } from "../ui/leaveFlush.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const NEXT_UK = {
@@ -97,11 +98,10 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
         (s.step === "speaking_check" && s.speaking.voiceRecorded) ||
         (s.step === "reading" && pick === null && revision.current === 0)) return;
     const id = generation.current;
-    const timer = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
       void checkpoint(current.current, textRef.current, pickRef.current).catch(failure);
-    }, 650);
-    return () => clearTimeout(timer);
+    });
   }, [loaded.kind, s, text, pick]);
   // A voice clip lives only in this tab: the durable draft keeps the typed plan, or returns to the speaking step.
   const durableOf = (next: DiagnosticSession): DiagnosticSession => {

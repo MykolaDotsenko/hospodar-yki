@@ -138,3 +138,38 @@ test("the «Перейти до змісту» skip link moves focus to the cont
   await expect(page.getByLabel(/Твій текст фінською/)).toHaveValue("Hei! Kylpyhuoneen seinässä on tumma läikkä.");
   await expect(page.locator(".today")).toHaveCount(0);
 });
+
+test("what was typed in the last moment before Back or the header link is saved: the learner's whole text comes back (the last words used to be lost)", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  const box = page.getByLabel(/Твій текст фінською/);
+  await box.pressSequentially("Hei! Kylpyhuoneessa on läikkä.", { delay: 5 });
+  await page.goBack();                                                        // at once, inside the 650 ms pause: nothing saved yet
+  await expect(page.locator(".today")).toBeVisible();
+  await page.getByTestId("nav-writing").click();
+  await expect(box).toHaveValue("Hei! Kylpyhuoneessa on läikkä.");
+  await box.click(); await page.keyboard.press("Control+End");               // go on writing at the end
+  await box.pressSequentially(" Voitteko tulla?", { delay: 5 });
+  await page.locator("a.brand").click();                                      // the header link, inside the pause
+  await expect(page.locator(".today")).toBeVisible();
+  await page.getByTestId("nav-writing").click();
+  await expect(box).toHaveValue("Hei! Kylpyhuoneessa on läikkä. Voitteko tulla?");
+});
+
+test("a task's waiting save runs when the page is hidden (another app, the phone locks): the text survives the tab being discarded right after", async ({ page, context }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  await page.getByLabel(/Твій текст фінською/).pressSequentially("Hei! Kylpyhuoneessa on läikkä.", { delay: 5 });
+  await page.evaluate(() => {                                                 // the learner switches to another app
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await page.waitForTimeout(250);                                             // well inside the 650 ms pause
+  await page.close({ runBeforeUnload: false });                              // the phone discards the tab
+  const again = await context.newPage();
+  await again.goto("./");
+  await again.getByTestId("nav-writing").click();
+  await expect(again.getByLabel(/Твій текст фінською/)).toHaveValue("Hei! Kylpyhuoneessa on läikkä.");
+});

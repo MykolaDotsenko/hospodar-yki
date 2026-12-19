@@ -18,6 +18,7 @@ import { countUk, durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { wordCards } from "../content/words.ts";
+import { debouncedSave } from "../ui/leaveFlush.ts";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
 /** The transcript words a review may mark for later: the lesson's glossed words in this build. */
@@ -209,13 +210,12 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   useEffect(() => {
     if (busy.current || s.phase === "done" || (s.phase === "predict" && !value && draftRevision.current === 0)) return;
     const id = generation.current;
-    const timer = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
       void checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error"); setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
-    }, 650);
-    return () => clearTimeout(timer);
+    });
   }, [s, value, lesson]);
 
   function changeValue(next: string) {

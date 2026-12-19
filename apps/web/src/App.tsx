@@ -43,6 +43,7 @@ import { PLACE_IDS, type PlaceId } from "@hospodar/domain";
 import type { StudyArea } from "@hospodar/domain";
 import { useStudyMeter } from "./ui/useStudyMeter.ts";
 import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
+import { flushOnLeave } from "./ui/leaveFlush.ts";
 import { applyAppearance, applyFont, applyGuide, applyTheme, readAppearance, readFont, readGuide, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
 
 type View = "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
@@ -108,6 +109,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   // task-based: the condition of the «Ціла справа» step the learner opened from a place, shown above that task's screen.
   const [scenarioNote, setScenarioNote] = useState<{ place: string; text: string } | null>(null);
   const goTo = (v: View, id: string | null = null, workshop = false, note: { place: string; text: string } | null = null) => {
+    flushOnLeave();                                                    // what was typed in the last pause is saved first
     appHistory.remember();
     setStartId(id); setFromWorkshop(workshop); setScenarioNote(note); setView(v);
   };
@@ -123,8 +125,14 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   useEffect(() => { if (!focused) setBackBlocked(false); }, [focused]);
   const appHistory = useAppHistory<View, PlaceId>(nav, {
     views: VIEWS, places: PLACE_IDS, home: HOME, locked: focused, onLocked: () => setBackBlocked(true),
-    apply: n => { setPlace(n.place); setStartId(n.startId); setFromWorkshop(n.workshop); setScenarioNote(n.note); setView(n.view); },
+    apply: n => { flushOnLeave(); setPlace(n.place); setStartId(n.startId); setFromWorkshop(n.workshop); setScenarioNote(n.note); setView(n.view); },
   });
+  // A task's waiting save also runs when the page is hidden (another app, the phone locks) or closed.
+  useEffect(() => {
+    const hidden = () => { if (document.visibilityState === "hidden") flushOnLeave(); };
+    document.addEventListener("visibilitychange", hidden); addEventListener("pagehide", flushOnLeave);
+    return () => { document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", flushOnLeave); };
+  }, []);
   // #review opens the S2 reviewer workspace (beta). Any other #fragment is not a route: the «Перейти до змісту» skip link
   // (#main) used to send the learner Home from any screen, mid-task included. Leaving #review is a history step (popstate).
   useEffect(() => {

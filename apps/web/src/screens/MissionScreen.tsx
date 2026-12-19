@@ -14,6 +14,7 @@ import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { LocationScheme } from "../ui/LocationScheme.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { debouncedSave } from "../ui/leaveFlush.ts";
 
 const STEPS: Array<{ phase: MissionPhase; label: string }> = [
   { phase: "answer", label: "Спроба" },
@@ -135,15 +136,14 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
     if (!ready || blocked || mission.phase === "done" || busy.current) return;
     if (mission.phase === "answer" && !input && draftRevision.current === 0) return;
     const generation = editGeneration.current;
-    const timeout = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (generation !== editGeneration.current) return;
       void enqueueCheckpoint(mission, input).catch(e => {
         setDraftStatus("error");
         setError("Автозбереження не підтверджено (" +
           String((e as { code?: string })?.code ?? "SAVE_FAILED") + "). " + writeFailureAdvice(e));
       });
-    }, 650);
-    return () => clearTimeout(timeout);
+    });
   }, [mission, input, task, ready, blocked]);
 
   // Read the actual control synchronously before any state update can rerender it.

@@ -2131,9 +2131,17 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "PSY-07: wrong first attempt and repair text survive reload with NO answer key"
+        },
+        {
+          "file": "apps/web/e2e/back-navigation.spec.ts",
+          "contains": "what was typed in the last moment before Back or the header link is saved: the learner's whole text comes back (the last words used to be lost)"
+        },
+        {
+          "file": "apps/web/src/ui/leaveFlush.test.ts",
+          "contains": "leaving inside the pause saves at once, and the pause's end does not save again"
         }
       ],
-      "gap": "Web cloze now has an independent paused draft and readback-verified autosave, but other LEARN skill screens and physical mobile kill/eviction durability are not covered."
+      "gap": "All seven LEARN task screens (grammar mission, reading, listening, writing clinic, dialogue, photo mission, starting diagnostic) keep an autosaved draft that a reload or a later visit restores; what was typed in the 650 ms pause before leaving (the phone's Back, the header link, another screen) or before the page is hidden or closed is saved at once (src/ui/leaveFlush.ts) — it used to be lost. A save started only while the page is being closed or reloaded does not complete in Chromium (the browser stops it); hiding the page first (another app, the phone locks) does save. Physical mobile kill/eviction durability is not covered."
     },
     {
       "id": "PSY-08",
@@ -12318,9 +12326,13 @@
         {
           "file": "app/tests/exam-core.test.mjs",
           "contains": "local drafts survive reload, but voice evidence does not masquerade as persisted audio"
+        },
+        {
+          "file": "apps/web/e2e/back-navigation.spec.ts",
+          "contains": "a task's waiting save runs when the page is hidden (another app, the phone locks): the text survives the tab being discarded right after"
         }
       ],
-      "gap": "Rotation/interruption not tested on devices."
+      "gap": "A task's waiting autosave (LEARN 650 ms, exam editor 1.2 s) now runs at once when the page is hidden (another app, the phone locks) or closed, and when the learner leaves the screen; a save started only while the page is being closed or reloaded does not complete in Chromium. Rotation/interruption not tested on devices."
     },
     {
       "id": "R10-14",

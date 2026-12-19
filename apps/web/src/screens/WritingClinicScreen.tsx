@@ -10,6 +10,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { StepUp } from "./StepUp.tsx";
 import { PeerFeedback, PeerShare } from "./PeerReview.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { debouncedSave } from "../ui/leaveFlush.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -141,13 +142,12 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
   useEffect(() => {
     if (busy.current || s.phase === "done" || (s.phase === "write" && !text && draftRevision.current === 0)) return;
     const id = generation.current;
-    const timer = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
       void checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error"); setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
-    }, 650);
-    return () => clearTimeout(timer);
+    });
   }, [s, text, item]);
 
   function changeText(value: string) {

@@ -13,6 +13,7 @@ import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { isPublishedItem } from "../content/release.ts";
 import { countUk } from "../ui/formatUk.ts";
+import { debouncedSave } from "../ui/leaveFlush.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
@@ -171,13 +172,12 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   useEffect(() => {
     if (busy.current || s.phase === "done" || (!text && draftRevision.current === 0)) return;
     const id = generation.current;
-    const timer = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
       void checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error"); setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
-    }, 650);
-    return () => clearTimeout(timer);
+    });
   }, [s, text, item]);
   function changeText(next: string) {
     inputRef.current = next; generation.current++;
