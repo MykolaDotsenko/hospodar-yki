@@ -11,6 +11,7 @@ import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { countUk, dateUk, daysBetween, whenUk } from "../ui/formatUk.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 /** What the learner does: «Аудіювання», or «Письмо · джерело: запис» when the task is to write with the source as model. */
 const skillLabel = (m: ExternalMission) => m.responseSkill === m.skill ? SKILL_UK[m.skill] : `${SKILL_UK[m.responseSkill]} · джерело: ${m.skill === "listening" ? "запис" : "текст"}`;
@@ -145,6 +146,7 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
           <p className="prompt" lang="fi">{v.prompt_fi}</p>
           <label className="field" htmlFor="ext-answer">Твоя відповідь фінською, своїми словами (без оцінки)</label>
           <textarea id="ext-answer" className="answer" lang="fi" rows={4} maxLength={EXTERNAL_MAX_CHARS} value={value} onChange={e => setValue(e.target.value)} />
+          <FinnishLetters target="ext-answer" />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions">
             <button type="submit" className="btn">Відповісти</button>
@@ -173,6 +175,7 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
           <p className="prompt" lang="fi">{v.transfer_fi}</p>
           <label className="field" htmlFor="ext-transfer">Скажи вголос і запиши свої репліки фінською (без оцінки)</label>
           <textarea id="ext-transfer" className="answer" lang="fi" rows={4} maxLength={EXTERNAL_MAX_CHARS} disabled={saving} value={value} onChange={e => setValue(e.target.value)} />
+          <FinnishLetters target="ext-transfer" disabled={saving} />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn" disabled={saving}>{saving ? "Зберігаю…" : "Зберегти й завершити"}</button></div>
         </form>
@@ -255,6 +258,7 @@ function RecallRun({ m, repository, snapshot, onSaved, onList }: { m: ExternalMi
           {restored && <p className="muted" data-testid="ext-recall-restored">Твій незавершений текст відновлено з цього пристрою.</p>}
           <label className="field" htmlFor="ext-recall-answer">{writing ? "Напиши фінською (без оцінки)" : "Скажи вголос і запиши свої репліки фінською (без оцінки)"}</label>
           <textarea id="ext-recall-answer" className="answer" lang="fi" rows={4} maxLength={EXTERNAL_MAX_CHARS} disabled={saving} value={value} onChange={e => setValue(e.target.value)} />
+          <FinnishLetters target="ext-recall-answer" disabled={saving} />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn" disabled={saving}>{saving ? "Зберігаю…" : "Зберегти"}</button></div>
           <p className="muted">Можна зробити перерву: текст збережеться на цьому пристрої. Завдання не зникне, поки ти не відповіси.</p>

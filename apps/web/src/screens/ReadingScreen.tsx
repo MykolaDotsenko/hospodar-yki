@@ -13,6 +13,7 @@ import { MediationStep } from "./MediationStep.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk } from "../ui/formatUk.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
@@ -306,6 +307,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
                   <input id="rq-open" className="answer" lang="fi" autoComplete="off" maxLength={600} disabled={working}
                     value={value} onInput={e => { inputRef.current = e.currentTarget.value; }}
                     onChange={e => changeValue(e.target.value)} />
+                  <FinnishLetters target="rq-open" disabled={working} />
                 </>
               )}
               {error && <p className="feedback error" role="alert">{error}</p>}
@@ -362,6 +364,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           <textarea id="rd-transfer" className="answer" lang="fi" rows={4} maxLength={1600} disabled={working} value={value}
             onInput={e => { inputRef.current = e.currentTarget.value; }}
             onChange={e => changeValue(e.target.value)} />
+          <FinnishLetters target="rd-transfer" disabled={working} />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Зберегти й завершити"}</button></div>
         </form>

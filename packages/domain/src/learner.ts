@@ -209,6 +209,21 @@ export function checkCloze(task: ClozeTask, answer: unknown): { valid: boolean; 
   return { valid: true, correct: accepted.some(x => normalizeFinnish(x) === typed) };
 }
 
+const undotted = (t: string) => t.replace(/ä/gu, "a").replace(/ö/gu, "o");
+/**
+ * True when a wrong answer differs from an accepted form ONLY in ä/ö written as a/o, or a/o written as ä/ö
+ * («kavin» for «kävin», «talossä» for «talossa»). It changes nothing about correctness — a and ä are different sounds and
+ * letters in Finnish, the key stays exact — it only lets the feedback name the kind of slip (FEED: process feedback,
+ * not «wrong» alone), and points to the letter buttons for a learner whose keyboard has no ä/ö (E07-G04).
+ */
+export function onlyDotsDiffer(task: ClozeTask, answer: unknown): boolean {
+  if (!task || !task.answer_fi) return false;
+  const typed = normalizeFinnish(answer);
+  if (!typed) return false;
+  const accepted = [task.answer_fi, ...(task.accepted_alternatives_fi ?? [])].map(normalizeFinnish);
+  return !accepted.includes(typed) && accepted.some(a => undotted(a) === undotted(typed));
+}
+
 export function localDate(now: Date = new Date()): LocalDate {
   if (!(now instanceof Date) || Number.isNaN(now.getTime())) throw new Error("Invalid date");
   const p = (n: number) => String(n).padStart(2, "0");

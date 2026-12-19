@@ -46,3 +46,14 @@ export function applyFont(f: FontChoice) {
   if (f === "system") document.documentElement.dataset.font = "system"; else delete document.documentElement.dataset.font;
   try { if (f === "system") localStorage.setItem(FONT_KEY, "system"); else localStorage.removeItem(FONT_KEY); } catch { /* preference only */ }
 }
+
+/** ä ö buttons under LEARN Finnish fields (E07-G04). Shown by default — a learner with a Finnish layout can hide them.
+ *  Presentation only (the fields, keys and scoring are the same either way), stored per viewer as a convenience. */
+const LETTERS_KEY = "hospodar-yki:web:letters";
+export function readLetters(): boolean {
+  try { return localStorage.getItem(LETTERS_KEY) !== "off"; } catch { return true; }
+}
+export function applyLetters(show: boolean) {
+  if (show) delete document.documentElement.dataset.letters; else document.documentElement.dataset.letters = "off";
+  try { if (show) localStorage.removeItem(LETTERS_KEY); else localStorage.setItem(LETTERS_KEY, "off"); } catch { /* preference only */ }
+}

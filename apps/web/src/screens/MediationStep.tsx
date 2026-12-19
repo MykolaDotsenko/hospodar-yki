@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { addDiagnostic, mediationChecks, mediationEvidence, mediationModes, MEDIATION_MAX_CHARS, type LearnerState, type MediationMode, type MediationSource } from "@hospodar/domain";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -75,6 +76,7 @@ export function MediationStep({ itemId, title_fi, text_fi, source = "reading", r
           <label className="field" htmlFor="med-text">{modes[mode].field_uk}</label>
           <textarea id="med-text" className={modes[mode].lang === "fi" ? "answer" : "plan-notes"} lang={modes[mode].lang} rows={4}
             maxLength={MEDIATION_MAX_CHARS} disabled={saving} value={text} onChange={e => setText(e.target.value)} />
+          {modes[mode].lang === "fi" && <FinnishLetters target="med-text" disabled={saving} />}
           <fieldset className="choices-set">
             <legend>Чи є це {word.loc}? <span className="muted">(самоперевірка — не оцінка)</span></legend>
             {checks.map((q, i) => (

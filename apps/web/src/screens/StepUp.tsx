@@ -3,6 +3,7 @@ import { activeConstraints, addDiagnostic, stepUpEvidence, stepUpFor, STEP_UP_MA
   type LearnerState, type PracticeLine, type StepUpCheck, type StepUpTarget } from "@hospodar/domain";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -74,6 +75,7 @@ export function StepUp({ card, situation, repository, snapshot, onSaved }: {
       <form onSubmit={e => void save(e)} noValidate>
         <label className="field" htmlFor="stepup-text">Твоя відповідь фінською (без оцінки)</label>
         <textarea id="stepup-text" className="answer" lang="fi" rows={3} maxLength={STEP_UP_MAX_CHARS} disabled={saving} value={text} onChange={e => setText(e.target.value)} />
+        <FinnishLetters target="stepup-text" disabled={saving} />
         <fieldset className="choices-set">
           <legend>{active.map(c => c.check_uk).join(" ")} <span className="muted">(самоперевірка — не оцінка)</span></legend>
           {(Object.keys(CHECK_UK) as StepUpCheck[]).map(k => (

@@ -14,6 +14,7 @@ import { MediationStep } from "./MediationStep.tsx";
 import { isPublishedItem } from "../content/release.ts";
 import { countUk } from "../ui/formatUk.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
@@ -289,6 +290,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           {v.intent_uk && <p className="turn-goal" id="dlg-goal" data-testid="dialogue-goal"><span className="muted">Твоє завдання в цій репліці:</span> {v.intent_uk}</p>}
           <input id="dlg-reply" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)}
             {...(v.intent_uk ? { "aria-describedby": "dlg-goal" } : {})} />
+          <FinnishLetters target="dlg-reply" disabled={working} />
           <div className="actions">
             <button type="submit" className="btn" disabled={working}>Сказати</button>
             <button type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "SKIP_REPLY" })}>Пропустити й подивитися сценарій</button>
@@ -298,6 +300,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "REPHRASE", text: inputRef.current }); }} noValidate>
           <label className="field" htmlFor="dlg-rephrase">Скажи те саме фінською іншими словами або простіше (зразок побачиш після цього)</label>
           <input id="dlg-rephrase" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+          <FinnishLetters target="dlg-rephrase" disabled={working} />
           <div className="actions"><button type="submit" className="btn" disabled={working}>Сказати інакше</button></div>
         </form>
       ) : v.awaitingRepairConfirm ? (
@@ -320,6 +323,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           {planOffer}{planHiddenNote}
           <label className="field" htmlFor="dlg-roleplay">Твої репліки фінською (без оцінки). Після цього умова зміниться.</label>
           <textarea id="dlg-roleplay" className="answer" lang="fi" rows={4} disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+          <FinnishLetters target="dlg-roleplay" disabled={working} />
           <div className="actions"><button type="submit" className="btn" disabled={working}>Далі</button></div>
         </form>
       )}
@@ -328,6 +332,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, text: inputRef.current }); }} noValidate>
           <label className="field" htmlFor="dlg-q"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></label>
           <input id="dlg-q" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+          <FinnishLetters target="dlg-q" disabled={working} />
           <div className="actions"><button type="submit" className="btn" disabled={working}>Відповісти</button></div>
         </form>
       ) : (
@@ -359,6 +364,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           ) : <><div className="prompt" lang="fi">{v.transfer_fi}</div>{planOffer}{planHiddenNote}</>}
           <label className="field" htmlFor="dlg-transfer">{v.change_fi ? "Що ти скажеш тепер? Фінською, без оцінки" : "Твої репліки фінською (можна потім сказати вголос; без оцінки)"}</label>
           <textarea id="dlg-transfer" className="answer" lang="fi" rows={4} disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+          <FinnishLetters target="dlg-transfer" disabled={working} />
           <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Зберегти й завершити"}</button></div>
         </form>
       )}

@@ -10,6 +10,7 @@ import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { daysUk } from "../ui/formatUk.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const SKILL_UK: Record<Skill, string> = { reading: "Читання", listening: "Аудіювання", writing: "Письмо", speaking: "Говоріння" };
@@ -150,6 +151,7 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
             <>
               <label className="field" htmlFor="skq-open"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></label>
               <input id="skq-open" className="answer" lang="fi" autoComplete="off" maxLength={600} value={value} onChange={e => setValue(e.target.value)} />
+              <FinnishLetters target="skq-open" />
             </>
           )}
           {!v.canAnswer && <p className="muted">Спершу ввімкни запис — питання стануть активними.</p>}
@@ -164,6 +166,7 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
           <p className="prompt" lang="fi">{check.item.prompt_fi}</p>
           <label className="field" htmlFor="skc-text">{skill === "speaking" ? "Скажи вголос і запиши свої репліки фінською (без оцінки)" : "Твій текст фінською (без оцінки)"}</label>
           <textarea id="skc-text" className="answer" lang="fi" rows={4} maxLength={SKILL_CHECK_MAX_CHARS} disabled={saving || v.ready} value={value} onChange={e => setValue(e.target.value)} />
+          <FinnishLetters target="skc-text" disabled={saving || v.ready} />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn" disabled={saving || v.ready}>{saving ? "Зберігаю…" : "Зберегти відповідь"}</button></div>
         </form>

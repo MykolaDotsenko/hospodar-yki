@@ -208,6 +208,11 @@ textarea.answer[lang="fi"], input.answer[lang="fi"] { font-size: 1.2rem; line-he
 .field { display: block; font-weight: 700; margin: var(--space-base) 0 var(--space-sm); }
 .field > p { font-weight: 400; }   /* help and status lines under a field read as prose, not as a second label */
 textarea.answer, input.answer { width: 100%; padding: 12px 14px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1.1rem; }
+/* ä ö under a LEARN Finnish field (E07-G04): a quiet row of square 44 px keys right below the text; never in the exam. */
+.fi-letters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }   /* clear of the field's 3 px focus ring */
+.fi-letters button { min-width: 44px; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--navy); font-size: 1.15rem; cursor: pointer; }
+.fi-letters button:disabled { background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); cursor: not-allowed; }
+:root[data-letters="off"] .fi-letters, :root[data-letters="off"] .fi-letters-note { display: none; }   /* the learner's own choice in the footer */
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-base); }
 .btn { min-height: 44px; padding: 10px 22px; border: 1.5px solid var(--navy); background: var(--navy); color: var(--white); font-weight: 700; font-size: 1.05rem; cursor: pointer; }
 .btn.secondary { background: var(--white); color: var(--navy); }

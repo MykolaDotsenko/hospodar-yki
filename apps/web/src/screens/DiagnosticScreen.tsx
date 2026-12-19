@@ -10,6 +10,7 @@ import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const NEXT_UK = {
@@ -275,6 +276,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           <p>Що має бути в тексті: <span lang="fi">{v.writingTask.points_fi.join(" · ")}</span>.</p>
           <label className="field" htmlFor="dg-writing">Твій текст фінською (без зразка; автоматично не оцінюється)</label>
           <textarea id="dg-writing" className="answer" lang="fi" rows={6} disabled={working} maxLength={PRODUCTION_MAX_CHARS} value={text} onChange={e => setTyped(e.target.value)} />
+          <FinnishLetters target="dg-writing" disabled={working} />
           
           <div className="actions"><button type="submit" className="btn">Готово — перевірити себе</button></div>
         </form>
@@ -380,6 +382,7 @@ function Speaking({ task, text, setText, error, onSubmit }: {
       )}
       <label className="field" htmlFor="dg-speaking">{supported ? "Або (чи також) напиши свій усний план чи відповідь" : "Мікрофон недоступний — напиши свій усний план чи відповідь"}</label>
       <textarea id="dg-speaking" className="answer" lang="fi" rows={4} maxLength={PRODUCTION_MAX_CHARS} value={text} onChange={e => setText(e.target.value)} />
+      <FinnishLetters target="dg-speaking" />
       
       <div className="actions"><button type="submit" className="btn" disabled={rec === "recording"}>Готово — перевірити себе</button></div>
     </form>

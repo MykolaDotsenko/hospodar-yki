@@ -11,6 +11,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { EchoPlayer } from "../ui/EchoPlayer.tsx";
 import { ECHO_BOUNDARIES_REVIEWED, echoCues } from "../content/echo.ts";
 import { levelRange, levelUk } from "../ui/formatUk.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Tab = "voices" | "video" | "pictures" | "illustrations" | "links";
@@ -242,6 +243,7 @@ function NoteForm({ taskId, skill, label, prompt, repository, snapshot, onSaved 
       {prompt && <p lang="fi" className="muted">{prompt}</p>}
       <label className="field" htmlFor={id}>{label}</label>
       <textarea id={id} className="answer" lang="fi" rows={3} maxLength={1200} value={text} onChange={e => { setText(e.target.value); if (state !== "saving") setState("idle"); }} />
+      <FinnishLetters target={id} />
       {typeof state === "object" && <p className="feedback error" role="alert">{state.error === "EMPTY" ? "Спершу напиши нотатку." : `НЕ збережено (${state.error}). Текст лишився тут.`}</p>}
       {state === "saved" && <p className="feedback" role="status">Збережено без оцінки.</p>}
       <div className="actions"><button type="submit" className="btn secondary" disabled={state === "saving"}>{state === "saving" ? "Зберігаю…" : "Зберегти нотатку"}</button></div>

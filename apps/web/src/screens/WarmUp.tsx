@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { startWarmUp, warmUpCards, warmUpReducer, warmUpView, WARM_UP_MAX_CHARS, WarmUpError, type LearnerState, type PlaceId, type WarmUp as WarmUpState } from "@hospodar/domain";
 import { practiceCards } from "../content/practice.ts";
 import { countUk } from "../ui/formatUk.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 /**
  * «Перед справою» (mobile-contextual-micropractice): an optional 2-minute warm-up right before the real deed of this place.
@@ -43,6 +44,7 @@ export function WarmUpBox({ place, state, lastTimeNext }: { place: PlaceId; stat
             <form onSubmit={e => { e.preventDefault(); act({ type: "TRY", text: input }); }}>
               <label className="field" htmlFor="warm-up-try">Пригадай фінською (своїми словами)</label>
               <input id="warm-up-try" lang="fi" maxLength={WARM_UP_MAX_CHARS} autoComplete="off" spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
+              <FinnishLetters target="warm-up-try" />
               {error && <p className="feedback error" role="alert">{error}</p>}
               <div className="actions">
                 <button type="submit" className="btn">Показати фразу</button>
@@ -65,6 +67,7 @@ export function WarmUpBox({ place, state, lastTimeNext }: { place: PlaceId; stat
         <form onSubmit={e => { e.preventDefault(); act({ type: "FIRST_LINE", text: input }); }}>
           <label className="field" htmlFor="warm-up-first">Що ти скажеш першим, коли прийдеш? Напиши фінською своїми словами.</label>
           <textarea id="warm-up-first" lang="fi" rows={2} maxLength={WARM_UP_MAX_CHARS} spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
+          <FinnishLetters target="warm-up-first" />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Готово</button></div>
         </form>

@@ -3783,9 +3783,13 @@
         {
           "file": "packages/domain/test/parity.test.ts",
           "contains": "normalizeFinnish matches on tricky Finnish input"
+        },
+        {
+          "file": "packages/domain/test/mission.test.ts",
+          "contains": "an answer that differs from the key only in a/ä or o/ö is still wrong, and onlyDotsDiffer names that slip"
         }
       ],
-      "gap": "Normalisation tested; S2 vetting of variants pending."
+      "gap": "Normalisation tested; S2 vetting of variants pending. 19.12.2026: the LEARN cloze check is shown to keep ä/ö exact (a dots-only slip stays wrong; the feedback names it); vetting alternatives and puhekieli is still the S2 reviewer's."
     },
     {
       "id": "R8-08",
@@ -4416,9 +4420,21 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "evidence-guided-listening: only in the review after the answers, the transcript marks where each answer is said"
+        },
+        {
+          "file": "apps/web/e2e/finnish-letters.spec.ts",
+          "contains": "E07-G04: the ä ö row types the exact key without a Finnish keyboard — at the cursor, the field keeps the focus, the draft keeps the letters, and the answer counts as the first try"
+        },
+        {
+          "file": "apps/web/e2e/finnish-letters.spec.ts",
+          "contains": "E07-G04: keyboard only — Tab reaches the row, Enter puts the letter where the cursor was and returns to the text"
+        },
+        {
+          "file": "apps/web/src/ui/finnishLetters.test.ts",
+          "contains": "every LEARN Finnish answer field has the row naming that field, right after it"
         }
       ],
-      "gap": "Dark palette built and AA-checked on every screen; the bundled faces are checked to contain ä ö å and і ї є ґ and are scaled to one x-height; screen readers (TalkBack/VoiceOver) and real devices not tested. 19.11.2026 audit: the exam reading passage ran 91 characters per line at desktop width (LEARN reading 57, masterclasses 56); it now keeps the same ~70-character measure, guarded by E2E."
+      "gap": "Dark palette built and AA-checked on every screen; the bundled faces are checked to contain ä ö å and і ї є ґ and are scaled to one x-height; screen readers (TalkBack/VoiceOver) and real devices not tested. 19.11.2026 audit: the exam reading passage ran 91 characters per line at desktop width (LEARN reading 57, masterclasses 56); it now keeps the same ~70-character measure, guarded by E2E. 19.12.2026: every LEARN Finnish answer field (35, guarded by a static test) carries an optional ä ö Ä Ö row that types at the cursor, keeps the field focused and goes through the field's own draft save, 44 px keys, hideable for the whole app in the footer; never in the exam. Real phone keyboards (long-press, predictive text) and screen readers not tested."
     },
     {
       "id": "SD-G09",
@@ -6267,6 +6283,10 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "COG-05: repair asks about the actual grammar tag, not generic location for verb valency"
+        },
+        {
+          "file": "apps/web/e2e/finnish-letters.spec.ts",
+          "contains": "FEED: an answer wrong only in the dots stays wrong, the repair names the slip without the key, and the feedback names it beside the own try"
         }
       ]
     },
@@ -12853,9 +12873,13 @@
         {
           "file": "apps/web/e2e/exam-rules.spec.ts",
           "contains": "keyboard check (digital-task-literacy): on the set-up screen one sample sentence says whether ä/ö can be typed and whether the Ukrainian layout is on; nothing stored, nothing inside the attempt"
+        },
+        {
+          "file": "apps/web/src/ui/finnishLetters.test.ts",
+          "contains": "the exam screens never carry it"
         }
       ],
-      "gap": "Composition boundaries (an unfinished IME composition blocks navigation and finish), exact ä/ö and decomposed Unicode, the paste rule and a keyboard/layout check pass browser E2E on Chromium, Firefox and WebKit (synthetic composition events). Not yet: a real Android/iOS keyboard on a device (long-press ä/ö, predictive text) — needs device testing."
+      "gap": "Composition boundaries (an unfinished IME composition blocks navigation and finish), exact ä/ö and decomposed Unicode, the paste rule and a keyboard/layout check pass browser E2E on Chromium, Firefox and WebKit (synthetic composition events). Not yet: a real Android/iOS keyboard on a device (long-press ä/ö, predictive text) — needs device testing. LEARN Finnish fields have an optional ä ö row (19.12.2026); the exam deliberately has none, and its keyboard check says so."
     },
     {
       "id": "E07-G05",
@@ -13183,6 +13207,10 @@
         {
           "file": "packages/domain/test/exam-rules.test.ts",
           "contains": "exam rules: a verified observation the engine reproduces replaces the practice rule and keeps its date"
+        },
+        {
+          "file": "apps/web/e2e/finnish-letters.spec.ts",
+          "contains": "the exam's writing field has no letter row: the OPH 2027 editor is not verified, the exam has its own keyboard check"
         }
       ],
       "gap": "Paste, counter and spellcheck now come from the profile (practice: paste allowed, no counter, no spellcheck; a verified value is applied). Autocorrect, autocomplete, translation and writing-assistant hooks stay off; the OPH 2027 editor behaviour is unverified."

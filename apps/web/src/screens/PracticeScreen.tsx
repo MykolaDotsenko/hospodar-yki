@@ -14,6 +14,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { StepUp } from "./StepUp.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<PracticeJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -308,6 +309,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
               <label className="field" htmlFor="pr-first">{word ? <>Що означає «<span lang="fi">{asked}</span>» у цьому реченні? Напиши українською, своїми словами (без оцінки)</>
                 : card.attemptSkill === "speaking" ? "Скажи вголос і запиши свої репліки фінською (без оцінки)" : "Твоя відповідь фінською (без зразка, без оцінки)"}</label>
               <textarea id="pr-first" className="answer" lang={word ? "uk" : "fi"} rows={3} maxLength={PRACTICE_MAX_CHARS} value={value} onChange={e => setValue(e.target.value)} />
+              {!word && <FinnishLetters target="pr-first" />}
             </>
           )}
           {error && <p className="feedback error" role="alert">{error}</p>}
@@ -366,6 +368,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
         <form onSubmit={e => { e.preventDefault(); step({ type: "SUBMIT_RECALL", text: value }); }} noValidate>
           <label className="field" htmlFor="pr-recall">{v.recall_uk}</label>
           <textarea id="pr-recall" className="answer" lang="fi" rows={3} maxLength={PRACTICE_MAX_CHARS} value={value} onChange={e => setValue(e.target.value)} />
+          <FinnishLetters target="pr-recall" />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Далі</button></div>
         </form>
@@ -377,6 +380,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           <p className={v.transfer.lang === "fi" ? "prompt" : undefined} lang={v.transfer.lang}>{v.transfer.lang === "uk" ? <UkWithFi text={v.transfer.text} /> : v.transfer.text}</p>
           <label className="field" htmlFor="pr-transfer">{speaking ? "Твої репліки фінською (можна сказати вголос; без оцінки)" : "Твій текст фінською (без оцінки)"}</label>
           <textarea id="pr-transfer" className="answer" lang="fi" rows={3} maxLength={PRACTICE_MAX_CHARS} disabled={saving} value={value} onChange={e => setValue(e.target.value)} />
+          <FinnishLetters target="pr-transfer" disabled={saving} />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn" disabled={saving}>{saving ? "Зберігаю…" : "Зберегти й завершити"}</button></div>
         </form>

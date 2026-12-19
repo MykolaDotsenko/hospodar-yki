@@ -9,6 +9,7 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<MasterclassJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -160,6 +161,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
           <p className="prompt" lang="fi">{v.bad_fi}</p>
           <label className="field" htmlFor="mc-repair">Твоя краща версія фінською (без оцінки)</label>
           <textarea id="mc-repair" className="answer" lang="fi" rows={3} maxLength={MASTERCLASS_MAX_CHARS} value={value} onChange={e => setValue(e.target.value)} />
+          <FinnishLetters target="mc-repair" />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Показати кращу версію</button></div>
         </form>
@@ -180,6 +182,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
           <p className="prompt" lang="fi">{v.prompt_fi}</p>
           <label className="field" htmlFor="mc-response">{speaking ? "Скажи вголос і запиши свої репліки фінською (без оцінки)" : "Твоя відповідь фінською (без зразка, без оцінки)"}</label>
           <textarea id="mc-response" className="answer" lang="fi" rows={4} maxLength={MASTERCLASS_MAX_CHARS} value={value} onChange={e => setValue(e.target.value)} />
+          <FinnishLetters target="mc-response" />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Відповісти й побачити зразок</button></div>
         </form>
@@ -214,6 +217,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
           <p className="prompt" lang="fi">{v.transfer_fi}</p>
           <label className="field" htmlFor="mc-transfer">{speaking ? "Твої репліки фінською (можна сказати вголос; без оцінки)" : "Твій текст фінською (без оцінки)"}</label>
           <textarea id="mc-transfer" className="answer" lang="fi" rows={4} maxLength={MASTERCLASS_MAX_CHARS} disabled={saving} value={value} onChange={e => setValue(e.target.value)} />
+          <FinnishLetters target="mc-transfer" disabled={saving} />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn" disabled={saving}>{saving ? "Зберігаю…" : "Зберегти й завершити"}</button></div>
         </form>

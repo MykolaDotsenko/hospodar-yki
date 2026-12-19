@@ -44,7 +44,7 @@ import type { StudyArea } from "@hospodar/domain";
 import { useStudyMeter } from "./ui/useStudyMeter.ts";
 import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
 import { flushOnLeave } from "./ui/leaveFlush.ts";
-import { applyAppearance, applyFont, applyGuide, applyTheme, readAppearance, readFont, readGuide, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
+import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readFont, readGuide, readLetters, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
 
 type View = "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
 /**
@@ -175,6 +175,8 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   useEffect(() => { applyFont(font); }, [font]);
   const [guide, setGuide] = useState<boolean>(readGuide);
   useEffect(() => { applyGuide(guide); }, [guide]);
+  const [letters, setLetters] = useState<boolean>(readLetters);
+  useLayoutEffect(() => { applyLetters(letters); }, [letters]);   // before paint: a hidden row never flashes
   const showGuide = guide && appearance !== "calm";            // never in EXAM or inside a task: only Home and place screens receive it
   // DESIGN-12: the exam has its own neutral skin; LEARN keeps the expressive one. Presentation only.
   useEffect(() => { document.documentElement.dataset.mode = view === "exam" ? "exam" : "learn"; }, [view]);
@@ -269,6 +271,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
             <option value="brand">Фірмові: Arsenal і Finlandica</option><option value="system">Звичний шрифт пристрою</option>
           </select></p>
         <p className="guide-choice"><label><input type="checkbox" checked={guide} onChange={e => setGuide(e.target.checked)} /> Показувати Господаря</label></p>
+        <p className="guide-choice"><label><input type="checkbox" checked={letters} onChange={e => setLetters(e.target.checked)} /> Кнопки <span lang="fi">ä ö</span> під полями для фінської</label></p>
         {IN_RELEASE
           ? <p data-channel="release">Збірка випуску: лише завдання, перевірені викладачем S2.</p>
           : <p><a href="#review">Режим рецензента S2 (для викладачів)</a>{learnerR08Tasks.length === 0 && " · завдання «значення → форма» з'являться після рецензії"}</p>}
