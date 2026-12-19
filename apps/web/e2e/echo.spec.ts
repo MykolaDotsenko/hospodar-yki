@@ -104,7 +104,7 @@ test("echo player from the speaking area: «Діалоги» → «Вимова�
   await row.click();
 
   await expect(page.getByRole("heading", { level: 1, name: "Медіатека" })).toBeAttached();
-  const box = page.locator('[data-testid^="echo-"]').first();
+  const box = page.locator('details[data-testid^="echo-"]').first();
   await expect(box).toHaveAttribute("open", "");
   await expect(box.locator("summary")).toBeFocused();
   await expect(box.getByTestId("echo-status")).toHaveText(/^Фраза 1 з \d+/);
@@ -119,6 +119,6 @@ test("echo player from the speaking area: «Діалоги» → «Вимова�
   // From Home the library opens as before: at its top, nothing unfolded.
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByTestId("nav-media").click();
-  await expect(page.locator('[data-testid^="echo-"][open]')).toHaveCount(0);
+  await expect(page.locator('details[data-testid^="echo-"][open]')).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Назад до діалогів" })).toHaveCount(0);
 });

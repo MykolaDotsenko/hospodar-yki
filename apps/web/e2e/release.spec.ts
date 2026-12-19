@@ -78,6 +78,30 @@ test.describe("release build", () => {
     expect(await axe(page)).toEqual([]);
   });
 
+  test("release build: speaking and listening point to what is already usable — licensed live voices, no draft; speaking opens the echo player", async ({ page }) => {
+    await home(page);
+    await page.locator("main button").filter({ hasText: /^Говоріння/ }).first().click();
+    await expect(page.getByRole("heading", { name: "Ще не перевірено" })).toBeVisible();
+    await page.getByRole("list", { name: "Поки що можна" }).getByRole("button", { name: /Вимова: повторювати за живим голосом/ }).click();
+    await expect(page.locator('details[data-testid^="echo-"][open]').first()).toBeVisible();
+    await expect(page.locator('details[data-testid^="echo-"] > summary').first()).toBeFocused();
+    await expect(draftLabels(page)).toHaveCount(0);
+    expect(await axe(page)).toEqual([]);
+    await page.getByRole("button", { name: "Назад до говоріння" }).click();
+    await expect(page.getByRole("heading", { name: "Ще не перевірено" })).toBeVisible();
+    await home(page);
+    await page.locator("main button").filter({ hasText: /^Аудіювання/ }).first().click();
+    await page.getByRole("list", { name: "Поки що можна" }).getByRole("button", { name: /Живі голоси в медіатеці/ }).click();
+    await expect(page.getByRole("heading", { name: "Медіатека" })).toBeVisible();
+    await expect(page.getByTestId("open-recordings")).toBeVisible();
+    for (const name of [/^Читання/, /^Письмо/, /Почати місію/]) {                      // nothing of the kind there: no pointer
+      await home(page);
+      await page.locator("main button").filter({ hasText: name }).first().click();
+      await expect(page.getByRole("heading", { name: "Ще не перевірено" })).toBeVisible();
+      await expect(page.getByTestId("meanwhile")).toHaveCount(0);
+    }
+  });
+
   test("release build: the reviewer workspace is not reachable and the media library hides draft questions", async ({ page }) => {
     await page.goto("./#review");
     await expect(page.locator(".today")).toBeVisible();

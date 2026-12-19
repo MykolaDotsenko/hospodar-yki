@@ -63,6 +63,11 @@ const EMPTY_IN_RELEASE: Partial<Record<View, boolean>> = IN_RELEASE ? {
   reading: readingItems.length === 0, writing: clinicItems.length === 0, listening: listeningLessons.length === 0,
   pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, exam: examBlueprints.length === 0,
 } : {};
+/** Release build: what a skill with no published task already offers — licensed human recordings, nothing to grade. */
+const MEANWHILE: Partial<Record<View, { label: string; note: string }>> = {
+  dialogue: { label: "Вимова: повторювати за живим голосом — фраза за фразою", note: "Справжні записи з медіатеки · нічого не оцінюється" },
+  listening: { label: "Живі голоси в медіатеці", note: "Справжні записи з автором і ліцензією · нотатки без оцінки" },
+};
 /** Research mode: the study-time area of each LEARN/EXAM screen. Home, places, progress, data and the reviewer are not study time. */
 const STUDY_AREA: Partial<Record<View, StudyArea>> = {
   mission: "grammar", workshop: "grammar", practice: "practice", reading: "reading", listening: "listening", writing: "writing", dialogue: "dialogue",
@@ -177,7 +182,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
           <div className="feedback" role="status"><p>Доступна нова версія застосунку. Прогрес збережено на пристрої й не зміниться.</p>
             <button type="button" className="btn secondary" onClick={applyUpdate}>Оновити зараз</button></div>
         )}
-        {EMPTY_IN_RELEASE[view] && <NotReviewedYet onHome={() => goTo("home")} />}
+        {EMPTY_IN_RELEASE[view] && <NotReviewedYet onHome={() => goTo("home")} meanwhile={MEANWHILE[view] && { ...MEANWHILE[view], go: () => goTo("media", view === "dialogue" ? "echo" : null) }} />}
         {scenarioNote && view !== "home" && view !== "place" && view !== "exam" && (
           <p className="plan-back scenario-banner" role="note" data-testid="scenario-banner"><strong>Ціла справа · {scenarioNote.place}.</strong> {scenarioNote.text}{" "}
             <button type="button" className="link-btn" onClick={() => { setPlace(place); goTo("place"); }}>Назад до справи</button></p>
@@ -204,7 +209,8 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         {view === "external" && !EMPTY_IN_RELEASE.external && snapshot && <ExternalMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
         {view === "pictures" && !EMPTY_IN_RELEASE.pictures && snapshot && <PictureMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} />}
         {view === "media" && snapshot && <Suspense fallback={loadingScreen}><MediaScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")}
-          focus={startId === "echo" ? "echo" : null} back={startId === "echo" ? { label: "Назад до діалогів", go: () => goTo("dialogue") } : undefined} /></Suspense>}
+          focus={startId === "echo" ? "echo" : null}
+          back={startId === "echo" ? { label: EMPTY_IN_RELEASE.dialogue ? "Назад до говоріння" : "Назад до діалогів", go: () => goTo("dialogue") } : undefined} /></Suspense>}
         {view === "dialogue" && !EMPTY_IN_RELEASE.dialogue && snapshot && <DialogueScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} onEcho={() => goTo("media", "echo")} />}
         {view === "writing" && !EMPTY_IN_RELEASE.writing && snapshot && <WritingClinicScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} />}
         {view === "diagnostic" && !EMPTY_IN_RELEASE.diagnostic && snapshot && <DiagnosticScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onListening={() => goTo("listening")} />}

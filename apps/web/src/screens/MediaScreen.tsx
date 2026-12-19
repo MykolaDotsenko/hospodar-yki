@@ -31,7 +31,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
   // After the App's own scroll-to-top and heading focus (a layout effect): the card's title stays in view above the player.
   useEffect(() => {
     if (focus !== "echo") return;
-    const box = document.querySelector<HTMLDetailsElement>('[data-testid^="echo-"]');
+    const box = document.querySelector<HTMLDetailsElement>('details[data-testid^="echo-"]');
     if (!box) return;
     box.open = true;
     box.closest("li")?.scrollIntoView({ block: "start" });
