@@ -12189,6 +12189,10 @@
         {
           "file": "apps/web/e2e/research-design.spec.ts",
           "contains": "R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 px reflow and 200 % text, focus never hidden; no engagement theatre, notification prompts or tracking"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "Home appears whole once the progress is read: on a slow device it says «Відкриваю…», and then no tile moves under the learner's finger"
         }
       ]
     },

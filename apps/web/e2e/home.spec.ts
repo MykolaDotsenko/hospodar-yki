@@ -56,6 +56,31 @@ test("home follows the learner: after first practice the next step names the ski
   await expect(page.getByRole("heading", { name: "Читання з доказами" })).toBeVisible();
 });
 
+test("Home appears whole once the progress is read: on a slow device it says «Відкриваю…», and then no tile moves under the learner's finger", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  // A slow device: every IndexedDB open answers 1.2 s late (the open request's success handler is deferred).
+  await page.addInitScript(() => {
+    const open = IDBFactory.prototype.open;
+    const onsuccess = Object.getOwnPropertyDescriptor(IDBRequest.prototype, "onsuccess")!;
+    IDBFactory.prototype.open = function (this: IDBFactory, name: string, version?: number) {
+      const req = version === undefined ? open.call(this, name) : open.call(this, name, version);
+      Object.defineProperty(req, "onsuccess", { configurable: true, get: () => null,
+        set: (fn: ((e: Event) => unknown) | null) => onsuccess.set!.call(req, fn ? (e: Event) => { setTimeout(() => fn.call(req, e), 1200); } : null) });
+      return req;
+    };
+  });
+  await page.goto("./");
+  await expect(page.getByText("Відкриваю…")).toBeVisible();
+  await expect(page.getByTestId("nav-media")).toHaveCount(0);                    // nothing to tap that will still move
+  const tile = page.getByTestId("nav-media");
+  await expect(tile).toBeVisible({ timeout: 10_000 });
+  const first = await tile.boundingBox();
+  await page.waitForTimeout(1500);
+  expect(await tile.boundingBox()).toEqual(first);
+  await tile.click();
+  await expect(page.getByRole("tab", { name: "Ілюстрації" })).toBeVisible();
+});
+
 test("320 px home: no horizontal scroll, tiles stack, utility links stay reachable", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
