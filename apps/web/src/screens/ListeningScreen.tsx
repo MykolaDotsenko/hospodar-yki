@@ -101,10 +101,10 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   if (dicto) {
     const cues = cuesFor(dicto.lesson);
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
-      audioUrl={mediaFor(dicto.lesson).audio} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
+      audioUrl={mediaFor(dicto.lesson).audio!} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
   }
   const done = knownTaskIds(snapshot.state);
-  const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0);
+  const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0 && mediaFor(l).audio !== null);
   return (
     <section className="panel" data-accent="listening" aria-labelledby="lst-title">
       <Eyebrow accent="listening">Навчання · аудіювання</Eyebrow>

@@ -6,6 +6,14 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 const SEG1 = "Sofia oli tilannut verkkokaupasta uuden takin";
 
+/** Presses the listen button, waits until the segment really sounds, then jumps past its end (a test need not sit through ~10 s). */
+async function hearSegment(page: Page, button: string) {
+  await page.getByRole("button", { name: button }).click();
+  await expect(page.getByRole("button", { name: "Уривок звучить…" })).toBeDisabled();
+  await page.locator("audio").evaluate(a => { (a as HTMLAudioElement).currentTime = 30; });
+  await expect(page.getByRole("button", { name: "Уривок звучить…" })).toHaveCount(0);
+}
+
 test("dictogloss: listen (max twice) → write from memory → only then the original, shared word forms marked, ungraded; next time the next segment", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-listening").click();
@@ -17,8 +25,8 @@ test("dictogloss: listen (max twice) → write from memory → only then the ori
   await expect(page.getByText(SEG1)).toHaveCount(0);
   await page.getByRole("button", { name: "До письма" }).click();
   await expect(page.getByRole("alert")).toContainText("Спершу прослухай");
-  await page.getByRole("button", { name: "Прослухати уривок" }).click();
-  await page.getByRole("button", { name: "Прослухати ще раз (останній)" }).click();
+  await hearSegment(page, "Прослухати уривок");
+  await hearSegment(page, "Прослухати ще раз (останній)");
   await expect(page.getByRole("button", { name: "Прослухано двічі" })).toBeDisabled();
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "До письма" }).click();
@@ -46,3 +54,43 @@ test("dictogloss: listen (max twice) → write from memory → only then the ori
   await page.getByRole("button", { name: "До списку записів" }).click();
   await expect(page.getByRole("list", { name: "Диктоглос" }).getByRole("button", { name: /Kun verkkokaupan/ })).toContainText("уривок 2 з 12");
 });
+
+test.describe("a listen is one that was heard", () => {
+  // The service worker would fetch the file itself, out of reach of page.route.
+  test.use({ serviceWorkers: "block" });
+
+  test("dictogloss counts a listen only when the segment sounds: a recording that failed to load spends none, says so and keeps the writing step closed; the same button tries again; a double tap spends one listen (R7-10, R11-13)", async ({ page }) => {
+    let fail = true;
+    await page.route("**/*.ogg", route => fail ? route.abort() : route.continue());
+    await page.goto("./");
+    await page.getByTestId("nav-listening").click();
+    await page.getByRole("list", { name: "Диктоглос" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
+    await expect(page.getByRole("heading", { name: "Послухай уривок" })).toBeVisible();
+    const notice = page.getByTestId("recording-problem");
+    await expect(notice).toHaveAttribute("data-problem", "failed");
+    await expect(notice).toHaveText("Запис не завантажився. Прослуховування не витрачено. Та сама кнопка спробує ще раз.");
+    const first = page.getByRole("button", { name: "Прослухати уривок" });
+    await first.click();                                                           // nothing sounds …
+    await expect(first).toBeEnabled();                                             // … so both listens are still there
+    await expect(notice).toHaveAttribute("data-problem", "failed");
+    await page.getByRole("button", { name: "До письма" }).click();                 // and nothing heard is nothing to write down
+    await expect(page.getByRole("alert").filter({ hasText: "Спершу прослухай уривок." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Послухай уривок" })).toBeVisible();
+    expect(await serious(page)).toEqual([]);
+
+    fail = false;
+    await first.dblclick();                                                        // the same button tries again; an impatient double tap
+    await expect(page.getByRole("button", { name: "Уривок звучить…" })).toBeDisabled();
+    await expect(notice).toHaveCount(0);
+    await page.locator("audio").evaluate(a => { (a as HTMLAudioElement).currentTime = 30; });
+    const again = page.getByRole("button", { name: "Прослухати ще раз (останній)" });
+    await expect(again).toBeEnabled();                                             // one listen spent, not two
+    // After the segment the learner is at the row of that button: not on <body>, and not on the button, where Space
+    // would spend the last listen.
+    await expect(page.locator(".actions").filter({ has: again })).toBeFocused();
+    await expect(again).not.toBeFocused();
+    await page.getByRole("button", { name: "До письма" }).click();
+    await expect(page.getByRole("heading", { name: "Відтвори, що почув(ла)" })).toBeVisible();
+  });
+});
+

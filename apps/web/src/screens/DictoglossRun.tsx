@@ -7,6 +7,8 @@ import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
+import { backToRow } from "../ui/stepStart.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<DictoglossJudgement, string> = { most: "Майже все", main: "Головне", little: "Небагато" };
@@ -15,9 +17,14 @@ const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAIL
 /**
  * Dictogloss (packages/domain/src/dictogloss.ts): one ~10 s segment of a lesson, heard at most twice, reconstructed in
  * Finnish from memory, then compared with its transcript. Short, so it is saved only when finished (verified readback).
+ *
+ * A listen is one the learner really heard (R7-10, R11-13): it is counted when the segment starts to sound, not at the
+ * press. While the segment is on its way or sounds, its button is off, so a double tap cannot spend both listens on one
+ * hearing. A recording that cannot play here is said so and spends nothing; after a failed load the same button tries
+ * again. Without a heard segment the writing step stays closed — its text is the answer.
  */
 export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repository, snapshot, onSaved, onExit }: {
-  lesson: ListeningLesson; cue: VttCue; cueIndex: number; cueCount: number; audioUrl: string | null;
+  lesson: ListeningLesson; cue: VttCue; cueIndex: number; cueCount: number; audioUrl: string;
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onExit: () => void;
 }) {
   const [s, setS] = useState<DictoglossSession>(() => startDictogloss(lesson.id, cueIndex));
@@ -25,8 +32,20 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
+  /** «starting»: pressed, not yet audible; «sounding»: the segment is heard. */
+  const [player, setPlayer] = useState<"idle" | "starting" | "sounding">("idle");
+  const asked = useRef(false);                 // a press that has not been counted yet
+  const [cutShort, setCutShort] = useState(false);   // the load failed after this listen had started to sound (and was counted)
+  const rec = useRecordingProblem(audioUrl);
+  const blocked = rec.problem === "unsupported" || rec.problem === "offline_missing";
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, [s.phase]);            // each step starts at its heading, like every other run
+  // After the segment the learner is back at the row of the listen button (it was off while the segment sounded).
+  const listenRow = useRef<HTMLDivElement>(null), listenButton = useRef<HTMLButtonElement>(null), sounded = useRef(false);
+  useEffect(() => {
+    if (player === "sounding") sounded.current = true;
+    else if (player === "idle" && sounded.current) { sounded.current = false; backToRow(listenRow.current, listenButton.current); }
+  }, [player]);
   const v = dictoglossView(s, cue);
 
   function step(e: DictoglossEvent) {
@@ -38,13 +57,21 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
   }
   function play() {
     const a = audio.current;
-    if (v.listensLeft === 0) return;
-    step({ type: "PLAYED" });
-    if (!a) return;
+    if (!a || player !== "idle" || blocked || v.listensLeft === 0) return;
+    if (a.error) { a.load(); rec.recheck(); }                        // after a failed load the same button tries again
+    asked.current = true; setPlayer("starting"); setCutShort(false); setError(null);
     a.currentTime = cue.start;
-    const stop = () => { if (a.currentTime >= cue.end) { a.pause(); a.removeEventListener("timeupdate", stop); } };
-    a.addEventListener("timeupdate", stop);
-    void a.play().catch(() => a.removeEventListener("timeupdate", stop));
+    void a.play().catch(() => { asked.current = false; setPlayer("idle"); });
+  }
+  /** The segment is audible: this press is a listen now. Later «playing» events (after buffering) count nothing. */
+  function sounds() {
+    if (!asked.current) return;
+    asked.current = false; setPlayer("sounding");
+    step({ type: "PLAYED" });
+  }
+  function failed() {
+    setCutShort(player === "sounding");
+    asked.current = false; setPlayer("idle"); rec.failed();
   }
   async function finish() {
     let done: DictoglossSession;
@@ -67,16 +94,27 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
       <h1 id="dg-title" ref={heading} tabIndex={-1}>{{ listen: "Послухай уривок", write: "Відтвори, що почув(ла)", compare: "Порівняй з оригіналом", done: "Готово" }[s.phase]}</h1>
       <TrustNote>Без автоматичної оцінки.</TrustNote>
       <p className="muted">Уривок {cueIndex + 1} з {cueCount}, близько {Math.round(cue.end - cue.start)} с. Синтетичний голос, один диктор.</p>
-      {audioUrl && <audio ref={audio} preload="auto" src={audioUrl} />}
+      <audio ref={audio} preload="auto" src={audioUrl} onPlaying={sounds} onError={failed}
+        onTimeUpdate={e => { if (e.currentTarget.currentTime >= cue.end) e.currentTarget.pause(); }}
+        onPause={() => setPlayer("idle")} onEnded={() => setPlayer("idle")} />
 
       {s.phase === "listen" && (
         <>
           <p>Послухай уважно — не більше двох разів. Можна робити короткі нотатки на папері. Тексту поки не буде.</p>
-          <div className="actions">
-            <button type="button" className="btn secondary" disabled={v.listensLeft === 0} onClick={play}>
-              <Icon name="listening" /> {v.listensLeft === 2 ? "Прослухати уривок" : v.listensLeft === 1 ? "Прослухати ще раз (останній)" : "Прослухано двічі"}</button>
-            <button type="button" className="btn" onClick={() => step({ type: "START_WRITING" })}>До письма</button>
+          <div className="actions" ref={listenRow}>
+            <button ref={listenButton} type="button" className="btn secondary" disabled={player !== "idle" || blocked || v.listensLeft === 0} onClick={play}>
+              <Icon name="listening" /> {player === "starting" ? "Запускаю запис…" : player === "sounding" ? "Уривок звучить…"
+                : v.listensLeft === 2 ? "Прослухати уривок" : v.listensLeft === 1 ? "Прослухати ще раз (останній)" : "Прослухано двічі"}</button>
+            <button type="button" className="btn" onClick={() => { if (v.canWrite) audio.current?.pause(); step({ type: "START_WRITING" }); }}>До письма</button>
           </div>
+          {rec.problem && (
+            <div className="feedback warn" role={rec.problem === "failed" ? "alert" : "status"} data-testid="recording-problem" data-problem={rec.problem}>
+              <p>{rec.problem === "failed" && cutShort ? "Запис обірвався. Це прослуховування вже пораховано." : recordingProblemUk(rec.problem, audioUrl) + " Прослуховування не витрачено."}
+                {rec.problem === "failed" && v.listensLeft > 0 && " Та сама кнопка спробує ще раз."}</p>
+              {recordingNextTimeUk(rec.problem) && <p className="muted">{recordingNextTimeUk(rec.problem)}</p>}
+              {blocked && <p>Без запису цей уривок не відтворити: його текст — це і є відповідь. Повернись до нього, коли запис буде доступний.</p>}
+            </div>
+          )}
         </>
       )}
 

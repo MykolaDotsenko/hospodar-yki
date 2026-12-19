@@ -214,6 +214,7 @@ test("LEARN-07: autonomous answer field autosaves after a pause; discard is deli
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("kirjast");     // asked first, nothing gone yet
   await page.getByRole("button", { name: "Так, відкинути" }).click();
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("");
+  await expect(page.getByRole("heading", { name: "Твоя відповідь" })).toBeFocused();           // the restarted mission starts at its heading, not on <body>
   await page.reload();
   await openLearn(page);
   await expect(page.getByText(/Продовжуємо незавершену місію/)).toHaveCount(0);

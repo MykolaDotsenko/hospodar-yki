@@ -87,7 +87,10 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
   const steps = useMemo(() => STEPS.filter(s => s.phase !== "repair" || reachedRepair || mission.phase === "answer"), [reachedRepair, mission.phase]);
   const current = steps.findIndex(s => s.phase === mission.phase);
 
-  useEffect(() => { if (ready && !blocked) heading.current?.focus(); }, [ready, blocked, mission.phase, task.id]);
+  // A mission restarted by «Так, відкинути» in its first step shows the same heading, task and field again: it starts
+  // at its heading like any other start, instead of leaving the keyboard on <body> where the button was (A11Y-05).
+  const [restarts, setRestarts] = useState(0);
+  useEffect(() => { if (ready && !blocked) heading.current?.focus(); }, [ready, blocked, mission.phase, task.id, restarts]);
 
   useEffect(() => {
     let alive = true;
@@ -230,7 +233,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
       lastWritten.current = "";
       setBlocked(null); setRecovered(false);
       setMission(startMission(task.id)); setConfidence(null); inputRef.current = ""; setInput(""); setDraftStatus("idle");
-      setError(null); setChoosing(false);
+      setError(null); setChoosing(false); setRestarts(n => n + 1);
     } catch (e) {
       setError("Не вдалося відкинути чернетку (" + String((e as { code?: string })?.code ?? "SAVE_FAILED") + ").");
     } finally { busy.current = false; setWorking(false); }
