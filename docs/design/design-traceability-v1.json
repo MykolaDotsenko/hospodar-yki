@@ -4711,6 +4711,10 @@
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
           "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+        },
+        {
+          "file": "apps/web/e2e/import.spec.ts",
+          "contains": "a full mission history (120 kept on this device) is named on «Мій прогрес»: the grammar counts are the last 120, older records are not kept"
         }
       ]
     },

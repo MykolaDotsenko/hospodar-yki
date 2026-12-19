@@ -67,6 +67,27 @@ test("a valid legacy export file imports the same way", async ({ page }) => {
   await expect(page.getByText(/Перенесено й перевірено: 2 місії/)).toBeVisible();
 });
 
+test("a full mission history (120 kept on this device) is named on «Мій прогрес»: the grammar counts are the last 120, older records are not kept", async ({ page }) => {
+  const full = { ...JSON.parse(V1), attempts: Array.from({ length: 120 }, (_, i) => ({ ...JSON.parse(V1).attempts[1], taskId: "t" + i })) };
+  await page.goto("./");
+  await page.getByRole("button", { name: "Перенести прогрес з попередньої версії" }).click();
+  await page.getByLabel(/(?:Або о|О)бери файл резервної копії/).setInputFiles({ name: "full.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(full)) });
+  await page.getByLabel("У мене вже є копія оригіналу").check();
+  await page.getByRole("button", { name: "Перенести прогрес" }).click();
+  await expect(page.getByText(/Перенесено й перевірено: 120 місій/)).toBeVisible();
+  await page.goto("./");
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.getByText("Самостійно правильно з першої спроби:")).toContainText("120 з 120");
+  await expect(page.getByTestId("grammar-history-limit")).toHaveText("Граматика: тут рахуються останні 120 місій — старіші записи цей пристрій не зберігає.");
+});
+
+test("fewer than 120 missions: no history note", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.getByRole("heading", { name: "Граматика в контексті" })).toBeVisible();
+  await expect(page.getByTestId("grammar-history-limit")).toHaveCount(0);
+});
+
 test("quota abort after queued learner write leaves no partial import or receipt; retry succeeds", async ({ page }) => {
   await seedOld(page, V1);
   await page.addInitScript(() => {

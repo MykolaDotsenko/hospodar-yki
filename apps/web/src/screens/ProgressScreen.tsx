@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { calibrationSummary, delayedTransferQueue, dueCards, externalRecallsDue, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextReviewDay, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
+import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, dueCards, externalRecallsDue, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextReviewDay, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { exercises } from "../content/cloze.ts";
@@ -106,6 +106,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
               </div>
             );
           })()}
+          {a.length >= HISTORY_LIMIT && <p className="muted" data-testid="grammar-history-limit">Граматика: тут рахуються останні {HISTORY_LIMIT} місій — старіші записи цей пристрій не зберігає.</p>}
           <h2>Відкладені перевірки 7 / 14 / 30</h2>
           <ul>
             <li>Виконано (без оцінки): <strong>{retDone}</strong></li>
