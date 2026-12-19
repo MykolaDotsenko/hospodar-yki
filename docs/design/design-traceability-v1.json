@@ -10156,7 +10156,7 @@
       "source": "docs/23-android-offline-game-and-3gb-media-architecture.md",
       "summary": "Word/voice input, ä/ö, Android Back, media interruptions, mic permission/revoke, resume",
       "status": "NOT_YET",
-      "plan": "Android build (Gradle/Room/Media3/PAD) not compiled or device-tested."
+      "plan": "Android build (Gradle/Room/Media3/PAD) not compiled or device-tested. The web app's Back/Forward between its own screens is built and tested in browsers (R10-02); Android system Back in a packaged app is not."
     },
     {
       "id": "ANDR-09",
@@ -12079,6 +12079,10 @@
         {
           "file": "apps/web/e2e/exam-conditions.spec.ts",
           "contains": "each part in its own language (WCAG 3.1.2)"
+        },
+        {
+          "file": "apps/web/e2e/back-navigation.spec.ts",
+          "contains": "the «Перейти до змісту» skip link moves focus to the content and keeps the screen — it used to send the learner Home from any screen"
         }
       ]
     },
@@ -12095,9 +12099,21 @@
         {
           "file": "app/tests/exam-core.test.mjs",
           "contains": "all question keys are hidden behind finishSession in the scoring API"
+        },
+        {
+          "file": "apps/web/e2e/back-navigation.spec.ts",
+          "contains": "Back and Forward move between the app's own screens: a place, «Мій прогрес» and a skill list return to Home where the learner left it, focus on the heading; the app is never left"
+        },
+        {
+          "file": "apps/web/e2e/back-navigation.spec.ts",
+          "contains": "Back from a «Ціла справа» step returns to its place with the step condition gone; a task's own draft comes back on Forward; history holds no learner text"
+        },
+        {
+          "file": "apps/web/src/ui/useAppHistory.test.ts",
+          "contains": "an entry that does not fit this build is invalid — never a screen it cannot show"
         }
       ],
-      "gap": "Screen reader (TalkBack/VoiceOver) and real devices not tested."
+      "gap": "The browser's and the phone's Back/Forward move between the app's own screens (each screen change is a history entry that names only the screen — no learner text; Back returns to where the learner left a screen, focus on its heading). Inside one screen Back does not step back through its own states: from a text opened from a list it returns to the screen before the list, not to the list. Screen reader (TalkBack/VoiceOver) and real devices not tested."
     },
     {
       "id": "R10-03",
@@ -13260,9 +13276,13 @@
         {
           "file": "apps/web/e2e/exam-rules.spec.ts",
           "contains": "focused mode: inside an attempt no app navigation or settings; «Keskeytä» leaves only when saved and the attempt resumes"
+        },
+        {
+          "file": "apps/web/e2e/back-navigation.spec.ts",
+          "contains": "inside an exam attempt Back does not leave: the task stays, a marked Ukrainian system notice names the attempt's own way out; after the attempt Back works again"
         }
       ],
-      "gap": "Focused mode is built: inside an attempt the app hides its navigation, calm toggle and settings; «Keskeytä ja jatka myöhemmin» leaves only when everything is saved and the attempt resumes. Still missing: update-never-interrupts proof on a real device and real-device mic/headphone testing (CI uses a Web Audio fake microphone)."
+      "gap": "Focused mode is built: inside an attempt the app hides its navigation, calm toggle and settings; «Keskeytä ja jatka myöhemmin» leaves only when everything is saved and the attempt resumes; the browser's or phone's Back inside an attempt does not leave it and a marked system notice names that way out. Still missing: update-never-interrupts proof on a real device and real-device mic/headphone testing (CI uses a Web Audio fake microphone)."
     },
     {
       "id": "TZ-EXAM-18",
