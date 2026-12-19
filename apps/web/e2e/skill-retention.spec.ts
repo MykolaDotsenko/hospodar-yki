@@ -43,6 +43,11 @@ test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys 
   const order = await page.evaluate(() => { const hs = [...document.querySelectorAll("main h2")].map(h => h.textContent); return [hs.indexOf("Відкладені перевірки за навичками"), hs.indexOf("Граматика в новій ситуації")]; });
   expect(order[0]).toBeGreaterThanOrEqual(0);
   expect(order[0]).toBeLessThan(order[1]!);
+  // One main action (UIO-01): the first open check is the filled button; the next one is secondary.
+  const checks = page.locator(".skill-lines").getByRole("button", { name: "Пройти перевірку дня 7" });
+  await expect(checks).toHaveCount(2);
+  await expect(checks.nth(0)).toHaveAttribute("data-main", "true");
+  await expect(checks.nth(1)).toHaveClass(/secondary/);
   await page.getByRole("button", { name: "Пройти перевірку дня 7" }).first().click();
   await expect(page.getByText("Korjaustyö ja kulku porraskäytävässä")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Граматика в новій ситуації" })).toHaveCount(0);   // one task on the screen
@@ -164,4 +169,27 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   expect(panel).not.toMatch(/\d\s*%/);
   expect(panel).not.toMatch(/\b(A1|A2|B1|B2)\b(?! і не прогноз)/);
   expect(await serious(page)).toEqual([]);
+});
+
+test("one main action on the checks screen (UIO-01): a due grammar check above keeps its save as the filled button; every skill check below is secondary", async ({ page }) => {
+  await page.clock.install({ time: T0 });
+  await page.goto("./");
+  await page.getByRole("button", { name: /Навчання/ }).click();
+  await page.getByLabel("Впиши пропущену форму фінською").fill("kirjasto");
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await page.getByLabel("Впиши пропущену форму фінською").fill("kirjastoon");
+  await page.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/Твоє власне речення/).fill("Menen kauppaan.");
+  await page.getByRole("button", { name: "Зберегти місію" }).click();
+  await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
+  await page.goto("./");
+  await paraphraseCard(page);
+  await page.clock.setFixedTime(DAY7);
+  await openChecks(page);
+  await expect(page.getByRole("button", { name: "Зберегти відповідь" })).toHaveClass(/^btn$/);   // the grammar check's own save
+  const checks = page.locator(".skill-lines").getByRole("button", { name: "Пройти перевірку дня 7" });
+  await expect(checks).toHaveCount(2);
+  for (const b of await checks.all()) await expect(b).toHaveClass(/secondary/);
+  await expect(page.locator(".skill-lines [data-main]")).toHaveCount(0);
 });

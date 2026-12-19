@@ -17,10 +17,14 @@ const SKILL_UK: Record<Skill, string> = { reading: "Читання", listening: 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 /** GL-03: one delayed 7/14/30 check per skill, on a NEW withheld item; saved before anything is revealed. */
-export function SkillChecks({ repository, snapshot, onSaved, onRunning }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void;
+export function SkillChecks({ repository, snapshot, onSaved, onRunning, mainElsewhere = false }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void;
   /** A check is open: the screen around it hides what is not this check (one task per screen). */
-  onRunning?: (running: boolean) => void }) {
+  onRunning?: (running: boolean) => void;
+  /** The screen already shows its main action above (the grammar check's save): every check here is then secondary (UIO-01). */
+  mainElsewhere?: boolean }) {
   const queue = skillRetentionQueue(snapshot.state, skillRetentionBank);
+  // One main action per screen: the first open check is the filled button, the others are secondary.
+  const firstDue = mainElsewhere ? null : queue.find(q => q.anchorDate && q.due)?.skill ?? null;
   const [open, setOpen] = useState<{ skill: Skill; day: 7 | 14 | 30; check: SkillCheckItem } | null>(null);
   useEffect(() => { onRunning?.(open !== null); }, [open, onRunning]);
   if (open) return <SkillCheckRun key={`${open.skill}-${open.day}`} {...open} repository={repository} snapshot={snapshot} onSaved={onSaved} onClose={() => setOpen(null)} />;
@@ -30,7 +34,8 @@ export function SkillChecks({ repository, snapshot, onSaved, onRunning }: { repo
       <p>Через 7, 14 і 30 днів після першого заняття з навички — <strong>нове</strong> завдання, якого ти ще не бачив(ла), без підказок. Відповідь зберігається до того, як з'являться ключі.</p>
       <ul className="skill-lines">
         {queue.filter(q => q.anchorDate).map(q => <li key={q.skill}><strong>{SKILL_UK[q.skill]}</strong><br />{line(q)}
-          {q.due && <> <button type="button" className="btn" onClick={() => setOpen({ skill: q.skill, day: q.due!.day, check: q.due!.check })}>Пройти перевірку дня {q.due.day}</button></>}
+          {q.due && <> <button type="button" className={q.skill === firstDue ? "btn" : "btn secondary"} data-main={q.skill === firstDue ? "true" : undefined}
+            onClick={() => setOpen({ skill: q.skill, day: q.due!.day, check: q.due!.check })}>Пройти перевірку дня {q.due.day}</button></>}
         </li>)}
         {/* Untried skills share one line instead of four identical «Почнеться через 7 днів…». */}
         {queue.some(q => !q.anchorDate) && <li data-testid="skill-checks-untried">

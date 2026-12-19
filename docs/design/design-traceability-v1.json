@@ -706,6 +706,10 @@
         {
           "file": "apps/web/e2e/skill-retention.spec.ts",
           "contains": "not repeatable; alone on the screen; a wrong answer names the key as «ключ»"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "one main action on the checks screen (UIO-01): a due grammar check above keeps its save as the filled button; every skill check below is secondary"
         }
       ]
     },
