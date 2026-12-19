@@ -17,15 +17,17 @@ import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue 
 import type { RecordingProblem } from "../ui/recording.ts";
 
 type Snap = { state: LearnerState; revision: number };
-const NEXT_UK = {
-  reading_detail: "Читання: перечитай речення з ключовими словами часу й заперечення (ei, eikä, mutta).",
-  writing_points: "Письмо: у наступному тексті признач кожному пункту завдання окреме речення.",
-  speaking_points: "Говоріння: перед відповіддю склади короткий план із пунктів завдання.",
-  listening_detail: "Аудіювання: у місіях «Аудіювання» слухай спершу головне — хто, де, що змінилося, — потім деталі; текст запису відкривай лише після відповідей.",
-  listening_next: "Аудіювання: далі — місії «Аудіювання», кожна з новим записом.",
-  listening_missions: "Аудіювання в цьому проході не перевірялося — спробуй місії «Аудіювання».",
-  grammar_in_context: "Граматика в контексті: щоденна місія «Навчання».",
-} as const;
+/** Where each next step leads: the summary's rows open the matching LEARN screen (UIO-01, actionable next step). */
+export type DiagnosticNextView = "reading" | "listening" | "writing" | "dialogue" | "mission";
+const NEXT_UK: Record<string, { to: DiagnosticNextView; title: string; advice: string }> = {
+  reading_detail: { to: "reading", title: "Читання", advice: "перечитай речення з ключовими словами часу й заперечення (ei, eikä, mutta)." },
+  writing_points: { to: "writing", title: "Письмо", advice: "у наступному тексті признач кожному пункту завдання окреме речення." },
+  speaking_points: { to: "dialogue", title: "Говоріння", advice: "перед відповіддю склади короткий план із пунктів завдання." },
+  listening_detail: { to: "listening", title: "Аудіювання", advice: "слухай спершу головне — хто, де, що змінилося, — потім деталі; текст запису відкривай лише після відповідей." },
+  listening_next: { to: "listening", title: "Аудіювання", advice: "далі — нові записи, кожен зі своїми питаннями." },
+  listening_missions: { to: "listening", title: "Аудіювання", advice: "у цьому проході не перевірялося — почни з першого запису в місіях." },
+  grammar_in_context: { to: "mission", title: "Граматика в контексті", advice: "щоденна місія: спершу власна відповідь, потім підказка." },
+};
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: DiagnosticDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const ERR_UK: Record<string, string> = {
@@ -36,8 +38,8 @@ const ERR_UK: Record<string, string> = {
 };
 
 /** One short probe per skill. Writing/speaking are never scored; the voice stays in this tab only. */
-export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onListening }: {
-  repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; onListening: () => void;
+export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen }: {
+  repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; onOpen: (to: DiagnosticNextView) => void;
 }) {
 
   // PER-01: a new run plays the first listening recording this learner has not met.
@@ -390,7 +392,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           : (saveStatus !== "idle" || revision.current > 0) &&
             <p className="muted">Відкидання чернетки не видаляє вже записані результати попередніх кроків. Для повного видалення відкрий «Мої дані».</p>}
       </>}
-      {s.step === "summary" && <Summary s={s} repeat={repeat} listeningRepeat={listeningRepeat} probesUsed={diagnosticProbesUsed(snapshot.state, B)} onHome={onHome} onListening={onListening} />}
+      {s.step === "summary" && <Summary s={s} repeat={repeat} listeningRepeat={listeningRepeat} probesUsed={diagnosticProbesUsed(snapshot.state, B)} onHome={onHome} onOpen={onOpen} />}
     </section>
   );
 }
@@ -460,9 +462,9 @@ function Speaking({ task, text, setText, error, onSubmit }: {
   );
 }
 
-function Summary({ s, repeat, listeningRepeat, probesUsed, onHome, onListening }: { s: DiagnosticSession; repeat: boolean; listeningRepeat: boolean; probesUsed: boolean; onHome: () => void; onListening: () => void }) {
+function Summary({ s, repeat, listeningRepeat, probesUsed, onHome, onOpen }: { s: DiagnosticSession; repeat: boolean; listeningRepeat: boolean; probesUsed: boolean; onHome: () => void; onOpen: (to: DiagnosticNextView) => void }) {
   const sum = diagnosticSummary(s, B);
-  return (
+  return (<>
     <div role="status">
       <ul className="skill-lines">
         <li><strong>Читання:</strong> {repeat
@@ -475,13 +477,19 @@ function Summary({ s, repeat, listeningRepeat, probesUsed, onHome, onListening }
         <li><strong>Письмо:</strong> збережено без оцінки.{sum.writingMissing_fi.length ? <> Ти не позначив(ла): <span lang="fi">{sum.writingMissing_fi.join(", ")}</span>.</> : " Ти позначив(ла) всі пункти завдання."}</li>
         <li><strong>Говоріння:</strong> {sum.speakingMode === "voice" ? "голосом (запис не збережено)" : "текстовий план"}, без оцінки.{sum.speakingMissing_fi.length ? <> Не позначено: <span lang="fi">{sum.speakingMissing_fi.join(", ")}</span>.</> : ""}</li>
       </ul>
-      <h2>Наступні кроки</h2>
-      <ul>{sum.next.map(n => <li key={n}>{NEXT_UK[n]}</li>)}</ul>
-      <p className="qualification">Це не рівень CEFR, не бал і не прогноз YKI. Письмо та говоріння не оцінюються автоматично — їх може переглянути викладач.</p>
-      <div className="actions">
-        <button type="button" className="btn" onClick={onHome}>На головну</button>
-        <button type="button" className="btn secondary" onClick={onListening}><Icon name="listening" /> До аудіювання</button>
-      </div>
     </div>
-  );
+    {/* Each next step is a row that opens its LEARN screen: the advice and the way to act on it in one place. */}
+    <h2>Наступні кроки</h2>
+    <ul className="choices" aria-label="Наступні кроки" data-testid="dg-next">
+      {sum.next.map(n => { const x = NEXT_UK[n]!; return (
+        <li key={n}><button type="button" className="choice" data-next={n} onClick={() => onOpen(x.to)}>
+          <span>{x.title}</span><small><UkWithFi text={x.advice} /></small>
+        </button></li>
+      ); })}
+    </ul>
+    <p className="qualification">Це не рівень CEFR, не бал і не прогноз YKI. Письмо та говоріння не оцінюються автоматично — їх може переглянути викладач.</p>
+    <div className="actions">
+      <button type="button" className="btn" onClick={onHome}>На головну</button>
+    </div>
+  </>);
 }

@@ -49,6 +49,9 @@ test("UX-06 diagnostic: reading keys only after answers; writing/speaking ungrad
   await expect(summary).toContainText("Аудіювання: «Muuttunut bussireitti»: 3 з 4 з першої спроби — замало питань для висновку");
   await expect(summary).not.toContainText("%");
   expect(await serious(page)).toEqual([]);
+  await expect(page.locator("[data-next=listening_detail]")).toContainText("слухай спершу головне");   // a wrong answer: a how-to first
+  await page.locator("[data-next=writing_points]").click();                                          // a next step opens its screen
+  await expect(page).toHaveTitle(/^Письмо/);
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("1 без оцінки");
@@ -117,11 +120,15 @@ test("PER-01 diagnostic listening: the recording answered here is «уже пр�
   const lines = page.locator("[role=status] > ul.skill-lines > li");
   await expect(lines.nth(0)).toContainText("Читання:");
   await expect(lines.nth(1)).toHaveText("Аудіювання: «Muuttunut bussireitti»: 4 з 4 з першої спроби — замало питань для висновку.");
-  await expect(summary).toContainText("Аудіювання: далі — місії «Аудіювання», кожна з новим записом.");
+  // Every next step is a row that opens its own LEARN screen; corrective steps first, then «go on», then grammar.
+  const next = page.getByTestId("dg-next").locator("button");
+  expect(await next.evaluateAll(els => els.map(e => e.getAttribute("data-next"))))
+    .toEqual(["reading_detail", "writing_points", "speaking_points", "listening_next", "grammar_in_context"]);
+  await expect(page.locator("[data-next=listening_next] small")).toHaveText("далі — нові записи, кожен зі своїми питаннями.");
+  await expect(summary).not.toContainText("Наступні кроки");                       // the live result line holds results only
   expect(await serious(page)).toEqual([]);
 
-  await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await page.locator("[data-next=listening_next]").click();                          // the row opens the listening missions
   const item = page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Muuttunut bussireitti/ });
   await expect(item).toContainText("уже прослухано");
   await item.click();
@@ -164,8 +171,7 @@ test("PER-01 diagnostic listening: a recording this browser cannot play is said 
   await throughSpeaking(page);
   const lines = page.locator("[role=status] > ul.skill-lines > li");
   await expect(lines.nth(1)).toHaveText("Аудіювання: пропущено — запис не відтворився на цьому пристрої.");
-  await expect(page.locator("[role=status]").filter({ has: page.locator("ul.skill-lines") }))
-    .toContainText("Аудіювання в цьому проході не перевірялося — спробуй місії «Аудіювання».");
+  await expect(page.locator("[data-next=listening_missions] small")).toHaveText("у цьому проході не перевірялося — почни з першого запису в місіях.");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.getByTestId("check-line-listening")).toHaveText(/^Перевірки на нових завданнях — через 7, 14 і 30 днів/);

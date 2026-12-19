@@ -773,6 +773,14 @@
         {
           "file": "packages/domain/test/next-review.test.ts",
           "contains": "a missed task comes back tomorrow: the next review day is tomorrow with one task"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 diagnostic listening: the recording answered here is «уже прослухано» in the listening list; answering it there again is a repeat, and the start stays the diagnostic's first answers"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step"
         }
       ]
     },
@@ -898,6 +906,14 @@
         {
           "file": "apps/web/src/ui/formatUk.test.ts",
           "contains": "names the day after the first answer and what is checked; several days each with their own areas"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "PER-01 diagnostic listening: the recording answered here is «уже прослухано» in the listening list; answering it there again is a repeat, and the start stays the diagnostic's first answers"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic.spec.ts",
+          "contains": "UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step"
         }
       ]
     },

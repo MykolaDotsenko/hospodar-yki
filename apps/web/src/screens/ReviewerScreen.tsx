@@ -458,7 +458,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
       {bank.walk?.screen === "writing" && <WritingClinicScreen {...common} initialId={id} />}
       {bank.walk?.screen === "listening" && <ListeningScreen {...common} initialId={id} />}
       {bank.walk?.screen === "pictures" && <PictureMissionScreen {...common} />}
-      {bank.walk?.screen === "diagnostic" && <DiagnosticScreen {...common} onListening={exit} />}
+      {bank.walk?.screen === "diagnostic" && <DiagnosticScreen {...common} onOpen={exit} />}
       {bank.walk?.screen === "media" && <MediaScreen {...common} />}
       {bank.walk?.screen === "masterclass" && <MasterclassScreen {...common} onListening={exit} />}
       {bank.walk?.screen === "external" && <ExternalMissionScreen {...common} />}
