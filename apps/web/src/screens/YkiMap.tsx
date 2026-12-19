@@ -1,6 +1,7 @@
 import { coverageMap, SKILL_CAN_DO_UK, YKI_SKILLS, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { Icon } from "../ui/icons.tsx";
+import { ScrollRegion } from "../ui/ScrollRegion.tsx";
 
 /**
  * YKI preparation map (yki-constructive-alignment): nine YKI themes × four skills.
@@ -19,7 +20,7 @@ export function YkiMap({ state, onPlace }: { state: LearnerState; onPlace?: (id:
       <h2 id="yki-map-title">Карта підготовки: 9 тем YKI × 4 навички</h2>
       <p className="muted">У клітинці — скільки завдань навчання ти вже спробував(ла) з доступних. «—» означає, що в застосунку для цього поєднання ще немає матеріалу; це не твоя слабкість. Завдання пробного іспиту тут не рахуються.</p>
       <p data-testid="yki-map-summary">Спробувано поєднань тема-навичка: <strong>{m.triedCells}</strong> з {m.availableCells} доступних. Без матеріалу поки: {m.contentGaps.length}.</p>
-      <div className="yki-map-scroll">
+      <ScrollRegion className="yki-map-scroll" label="Карта підготовки таблицею: гортай убік стрілками">
         <table className="yki-map-table">
           <caption className="visually-hidden">Спробувані завдання за темами YKI й навичками</caption>
           <thead><tr><th scope="col">Тема</th>{YKI_SKILLS.map(s => (
@@ -48,7 +49,7 @@ export function YkiMap({ state, onPlace }: { state: LearnerState; onPlace?: (id:
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       <p className="muted col-legend" aria-hidden="true">{YKI_SKILLS.map(s => `${SKILL_SHORT_UK[s]} — ${SKILL_UK[s].toLowerCase()}`).join(", ")}.</p>
       <h3>Що означає кожна навичка</h3>
       <dl className="place-status">

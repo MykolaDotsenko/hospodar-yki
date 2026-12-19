@@ -23,6 +23,7 @@ import { MasterclassScreen } from "./MasterclassScreen.tsx";
 import { ExternalMissionScreen } from "./ExternalMissionScreen.tsx";
 import { MediaScreen } from "./MediaScreen.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { ScrollRegion } from "../ui/ScrollRegion.tsx";
 import { declaredLevel, isKeyField, keyCues, resolveKey, stimulusOf, type ResolvedKey } from "./reviewFields.ts";
 
 /**
@@ -240,7 +241,7 @@ function Banks({ banner, session, ready, statusOf, persist, open, onHome }: {
         {reviewer && !validReviewerId(reviewer) && <p className="feedback warn" role="status">Такий ідентифікатор не підходить: лише латиниця, цифри та <code>_ . -</code>, без пробілів.</p>}
       </div>
       <p data-testid="review-summary">Одиниць: <strong>{reviewUnitCount}</strong> у {reviewBanks.length} банках. У репозиторії схвалено: {count(["approved"])}; повернуто: {count(["returned"])}; змінено після рецензії: {count(["approved_changed", "returned_changed"])}. Твоїх рішень у цьому браузері: <strong>{session.decisions.length}</strong>.</p>
-      <div className="yki-map-scroll">
+      <ScrollRegion className="yki-map-scroll" label="Банки контенту таблицею: гортай убік стрілками">
         <table className="yki-map-table review-banks">
           <caption className="visually-hidden">Банки контенту для рецензії</caption>
           <thead><tr><th scope="col">Банк</th><th scope="col">Одиниць</th><th scope="col">Схвалено</th><th scope="col">Твої рішення</th></tr></thead>
@@ -255,7 +256,7 @@ function Banks({ banner, session, ready, statusOf, persist, open, onHome }: {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       <p className="muted">Завдання пробного іспиту тут не показано ({EXAM_ITEM_IDS.size} одиниць, з них {examHeld} у навчальних файлах, і файли форм {EXAM_ONLY_FILES.length}): їх рецензують окремо, щоб вони лишалися невідомими до спроби.</p>
       <h2>Файл рецензій</h2>
       {stale.length > 0 && <p className="feedback warn" role="status">Рішень, які застаріли, бо одиниця змінилася після рецензії: {stale.length}. До файлу вони не потраплять — переглянь ці одиниці знову: {stale.map(d => unitOf(d)?.id ?? d.item_id).join(", ")}.</p>}

@@ -48,7 +48,7 @@ test("YKI map: 9 themes × 4 skills, honest content gaps, counts only — and a 
   await expect(page.getByRole("button", { name: /Аудіювання · Kun verkkokaupan/ })).toContainText("ти вже пробував(ла)");
 });
 
-test("YKI map on a 390 px phone: no word is broken between lines; columns say the skill by icon and short name, the full name stays for screen readers; no sideways page scroll", async ({ page }) => {
+test("YKI map on a 390 px phone: no word is broken between lines; columns say the skill by icon and short name, the full name stays for screen readers; no sideways page scroll; at 200 % text the table box scrolls by keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openProgress(page);
   for (const name of ["Читання", "Аудіювання", "Письмо", "Говоріння"])
@@ -59,6 +59,18 @@ test("YKI map on a 390 px phone: no word is broken between lines; columns say th
   const broken = await brokenWords(page, ".yki-map table");
   expect(broken).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const box = page.locator(".yki-map-scroll");
+  await expect(box).not.toHaveAttribute("tabindex");                                           // it fits: no extra tab stop
+  // 200 % text: the table scrolls inside its own box, never the page — and that box is then reachable without a mouse (WCAG 2.1.1).
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const region = page.getByRole("region", { name: /Карта підготовки таблицею/ });
+  await expect(region).toHaveAttribute("tabindex", "0");
+  await region.focus();
+  for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowRight");
+  await expect.poll(() => region.evaluate(e => e.scrollLeft)).toBeGreaterThan(0);
+  await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+  await expect(box).not.toHaveAttribute("tabindex");                                           // back to fitting: the tab stop goes again
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(map(page).locator("thead .col-short").first()).toBeHidden();                     // wide: full names in view
   await expect(map(page).locator("thead .col-full").first()).toBeVisible();

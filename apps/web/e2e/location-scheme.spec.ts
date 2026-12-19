@@ -59,7 +59,18 @@ test("UIO-06 at 320 px: the scheme and its table fit without horizontal scroll �
   expect(await brokenWords(page, ".location-table")).toEqual([]);
   const table = page.getByRole("table", { name: "Те саме таблицею" });
   await expect(table.locator('tr[aria-current="true"]')).toContainText("у цьому реченні: kirjastoon");
+  const box = page.locator(".table-scroll");
+  expect(await box.evaluate(e => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1);       // at 100 % text the table fits its own box too («Закінчення» was cut by 10 px)
+  await expect(box).not.toHaveAttribute("tabindex");                                           // it fits: no extra tab stop
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });            // 200 % text: the table may scroll in its box, never the page
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   expect(await brokenWords(page, ".location-table")).toEqual([]);
+  // WCAG 2.1.1: a box that scrolls must scroll without a mouse — now a named region in the tab order; the arrow keys move it.
+  const region = page.getByRole("region", { name: /Те саме таблицею/ });
+  await expect(region).toHaveAttribute("tabindex", "0");
+  await region.focus();
+  await expect(region).toBeFocused();
+  for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowRight");
+  await expect.poll(() => region.evaluate(e => e.scrollLeft)).toBeGreaterThan(0);
+  expect(await serious(page)).toEqual([]);                                                     // scrollable-region-focusable among them
 });

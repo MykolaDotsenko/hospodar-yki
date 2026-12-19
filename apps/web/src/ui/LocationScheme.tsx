@@ -1,5 +1,6 @@
 import { Fragment, useState } from "react";
 import { INNER_LOCATION_CASES, type InnerLocation, type LocationScheme as Scheme } from "@hospodar/domain";
+import { ScrollRegion } from "./ScrollRegion.tsx";
 
 /**
  * UIO-06 semantic visual (packages/domain/src/locationCases.ts): in, out of, into a place. Shown on request in the
@@ -36,7 +37,7 @@ export function LocationScheme({ scheme }: { scheme: Scheme }) {
         </figcaption>
       </figure>
       {/* At 200 % text a data table may scroll inside its own box (WCAG 1.4.10 exception), never the page. */}
-      <div className="table-scroll">
+      <ScrollRegion className="table-scroll" label="Те саме таблицею: гортай убік стрілками">
       <table className="location-table">
         <caption>Те саме таблицею</caption>
         {/* Three columns fit a phone without splitting a word; the sentence's own form sits in its relation's row. */}
@@ -52,7 +53,7 @@ export function LocationScheme({ scheme }: { scheme: Scheme }) {
           ))}
         </tbody>
       </table>
-      </div>
+      </ScrollRegion>
     </details>
   );
 }

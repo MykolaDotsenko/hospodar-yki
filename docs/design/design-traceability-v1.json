@@ -367,6 +367,10 @@
         {
           "file": "apps/web/e2e/focus.spec.ts",
           "contains": "focus budget and orientation hold on every mission step"
+        },
+        {
+          "file": "apps/web/e2e/calm.spec.ts",
+          "contains": "DESIGN-16 calm mode stays reachable on a phone"
         }
       ]
     },
@@ -2870,9 +2874,21 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "media library: licensed voices with credit, learner-started, same text in two voices; axe clean"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll"
+        },
+        {
+          "file": "apps/web/e2e/calm.spec.ts",
+          "contains": "DESIGN-16 calm mode stays reachable on a phone"
+        },
+        {
+          "file": "apps/web/e2e/yki-map.spec.ts",
+          "contains": "at 200 % text the table box scrolls by keyboard"
         }
       ],
-      "gap": "axe + keyboard + 320 px/200 % automated; TalkBack/VoiceOver and real devices NOT RUN."
+      "gap": "axe + keyboard + 320 px/200 % automated (a whole-suite run at 320 px, light and dark, found no page overflow; a scrolling table box is keyboard-reachable); TalkBack/VoiceOver and real devices NOT RUN."
     },
     {
       "id": "R11",
@@ -8976,9 +8992,21 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "empty answer is refused with an accessible error; keyboard-only flow works"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll"
+        },
+        {
+          "file": "apps/web/e2e/calm.spec.ts",
+          "contains": "DESIGN-16 calm mode stays reachable on a phone"
+        },
+        {
+          "file": "apps/web/e2e/yki-map.spec.ts",
+          "contains": "at 200 % text the table box scrolls by keyboard"
         }
       ],
-      "gap": "Screen reader (TalkBack/VoiceOver) and real devices not tested."
+      "gap": "A data table that scrolls inside its own box (320 px or 200 % text) is then a named, focusable region the arrow keys scroll (WCAG 2.1.1, apps/web/src/ui/ScrollRegion.tsx); the calm-mode switch stays in the header on a phone. Screen reader (TalkBack/VoiceOver) and real devices not tested."
     },
     {
       "id": "A11Y-06",
@@ -9356,6 +9384,10 @@
         {
           "file": "apps/web/e2e/diagnostic.spec.ts",
           "contains": "PER-01 at 320 px the diagnostic's listening step and its review reflow without a horizontal page scroll — the player is never wider than its column (WCAG 1.4.10)"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll"
         }
       ]
     },
