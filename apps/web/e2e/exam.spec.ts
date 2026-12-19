@@ -103,6 +103,26 @@ test("EXAM-03 subtest (speaking only) + draft autosave survives reload without n
   expect(await serious(page)).toEqual([]);
 });
 
+test("EXAM-10: writing typed just before the page is hidden (another app, the phone locks) is saved at once — the attempt resumes with it after the tab is discarded", async ({ page, context }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  for (const s of ["Читання", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await page.getByRole("button", { name: /Aloita/ }).click();
+  await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
+  await page.getByRole("textbox").first().pressSequentially("Hei! Kirjoitan teille, koska", { delay: 5 });
+  await page.evaluate(() => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await page.waitForTimeout(300);                                             // inside the 1.2 s autosave pause
+  await page.close({ runBeforeUnload: false });
+  const again = await context.newPage();
+  await again.goto("./");
+  await again.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await expect(again.getByText("Jatkat keskeytynyttä harjoitusta. Vastauksesi on tallennettu.")).toBeVisible();
+  await expect(again.getByRole("textbox").first()).toHaveValue("Hei! Kirjoitan teille, koska");
+});
+
 test("at least one skill must be chosen before starting", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();

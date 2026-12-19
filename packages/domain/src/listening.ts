@@ -11,6 +11,7 @@
  * - Synthetic single-voice audio is practice, not authentic multi-talker listening (E05).
  */
 import { shownChoices } from "./media.ts";
+import { toggleMarkedWord, withMarkedWords } from "./reading.ts";
 export interface ListeningQuestion {
   id: string; prompt_fi: string; options_fi: string[]; correct_index: number; why_uk?: string;
   /** Where the answer is said, verbatim from the transcript (evidence-guided-listening); used only after the answers. */
@@ -25,12 +26,17 @@ export type ListeningSupport = "transcript" | "slow";
 export interface ListeningSession {
   lessonId: string; phase: ListeningPhase; prediction: string; audioStarts: number;
   support: ListeningSupport[]; answers: Record<string, number>; index: number;
+  /**
+   * Transcript words whose gloss the learner opened in the review and marked «повторити згодом», in order (words.ts:
+   * the final save schedules them for the next day). Only after the own answers, so no answer changes; absent = none.
+   */
+  review?: string[];
 }
 export type ListeningEvent =
   | { type: "SUBMIT_PREDICTION"; text: string } | { type: "SKIP_PREDICTION" }
   | { type: "AUDIO_STARTED" } | { type: "REQUEST_SUPPORT"; kind: ListeningSupport }
   | { type: "BEGIN_QUESTIONS" } | { type: "ANSWER"; questionId: string; optionIndex: number }
-  | { type: "OPEN_REVIEW" } | { type: "FINISH" };
+  | { type: "OPEN_REVIEW" } | { type: "FINISH" } | { type: "MARK_WORD"; term: string };
 
 /**
  * Strategic audio notes (method strategic-audio-notes): while listening and answering, the learner may jot what they
@@ -89,6 +95,9 @@ export function listeningReducer(s: ListeningSession, lesson: ListeningLesson, e
       return { ...s, answers, index, phase: index >= lesson.questions.length ? "feedback" : "questions" };
     }
     case "OPEN_REVIEW": return s.phase === "feedback" ? { ...s, phase: "review" } : no();
+    case "MARK_WORD":                                  // a toggle; the screen offers it only for a glossed transcript word
+      if (s.phase !== "review" || typeof e.term !== "string" || !e.term.trim() || e.term.length > 40) return no();
+      return withMarkedWords(s, toggleMarkedWord(s.review, e.term));
     case "FINISH": return s.phase === "feedback" || s.phase === "review" ? { ...s, phase: "done" } : no();
   }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MissionError, missionReducer, missionResult, missionView, startMission, completeMission, blankState, completedSentence } from "../src/index.ts";
+import { MissionError, missionReducer, missionResult, missionView, startMission, completeMission, blankState, completedSentence, checkCloze, onlyDotsDiffer } from "../src/index.ts";
 // @ts-expect-error vitest runs in Node
 import { readFileSync } from "node:fs";
 
@@ -57,5 +57,31 @@ describe("mission phases (MVP-02…05, COLOR-02/03)", () => {
       expect(sentence, t.prompt_fi).not.toMatch(/___|\(/);                                  // no gap and no hint left
       expect(sentence, t.prompt_fi).toContain(t.answer_fi);
     }
+  });
+});
+
+describe("ä/ö slips are named, never forgiven (E07-G04, FEED)", () => {
+  const kavin = { id: "t-kavin", answer_fi: "kävin", accepted_alternatives_fi: ["Kävin"] };
+  it("an answer that differs from the key only in a/ä or o/ö is still wrong, and onlyDotsDiffer names that slip", () => {
+    expect(checkCloze(kavin, "kavin")).toEqual({ valid: true, correct: false });              // the key stays exact
+    expect(onlyDotsDiffer(kavin, "kavin")).toBe(true);
+    expect(onlyDotsDiffer(kavin, "Kavin.")).toBe(true);                                       // same normalisation as the check
+    expect(onlyDotsDiffer({ id: "t", answer_fi: "talossa" }, "talossä")).toBe(true);           // dots added where none belong
+    expect(onlyDotsDiffer({ id: "t", answer_fi: "kylässä" }, "kylassa")).toBe(true);
+    expect(onlyDotsDiffer({ id: "t", answer_fi: "töissä" }, "toissa")).toBe(true);
+    expect(onlyDotsDiffer({ id: "t", answer_fi: "ka\u0308vin" }, "kavin")).toBe(true); // decomposed key
+  });
+  it("a right answer, an empty one or one with any other difference is not a dots-only slip", () => {
+    expect(onlyDotsDiffer(kavin, "kävin")).toBe(false);
+    expect(onlyDotsDiffer(kavin, "  ")).toBe(false);
+    expect(onlyDotsDiffer(kavin, "kavi")).toBe(false);                                        // a letter missing as well
+    expect(onlyDotsDiffer(kavin, "kävi")).toBe(false);
+    expect(onlyDotsDiffer({ id: "t", answer_fi: "tuli" }, "tuuli")).toBe(false);               // length is not dots
+    expect(onlyDotsDiffer({ id: "t", answer_fi: "" }, "kavin")).toBe(false);
+  });
+  it("the slip is read against every accepted form, and an accepted one is never called a slip", () => {
+    const two = { id: "t", answer_fi: "menen kauppaan", accepted_alternatives_fi: ["käyn kaupassa"] };
+    expect(onlyDotsDiffer(two, "kayn kaupassa")).toBe(true);
+    expect(onlyDotsDiffer(two, "käyn kaupassa")).toBe(false);
   });
 });

@@ -4,6 +4,7 @@ import { addDiagnostic, interlocutorEvidence, INTERLOCUTOR_LADDER, REGISTER_MAX_
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const UNSAVED_NOTE = " Текст останньої відповіді не збережено: «Зберегти й далі» не натиснуто.";
@@ -74,6 +75,7 @@ export function InterlocutorShift({ card, situation, repository, snapshot, onSav
       <form onSubmit={e => void save(e)} noValidate>
         <label className="field" htmlFor="register-text">Твоя відповідь фінською для цієї людини (без оцінки)</label>
         <textarea id="register-text" className="answer" lang="fi" rows={3} maxLength={REGISTER_MAX_CHARS} disabled={saving} value={text} onChange={e => setText(e.target.value)} />
+        <FinnishLetters target="register-text" disabled={saving} />
         <fieldset className="choices-set">
           <legend>Чи доречно це звучить для цієї людини? <span className="muted">(самоперевірка — не оцінка; познач, що вдалося)</span></legend>
           {step.checks_uk.map((c, i) => <label key={c} className="radio"><input type="checkbox" checked={checked.includes(i)} onChange={() => toggle(i)} /> <UkWithFi text={c} /></label>)}

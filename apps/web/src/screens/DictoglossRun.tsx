@@ -6,6 +6,7 @@ import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { Icon } from "../ui/icons.tsx";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<DictoglossJudgement, string> = { most: "Майже все", main: "Головне", little: "Небагато" };
@@ -82,6 +83,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
           <p>Напиши уривок фінською так близько до почутого, як можеш. Не страшно, якщо не все — відтвори зміст своїми словами.</p>
           <label className="field" htmlFor="dg-text">Твій текст фінською (без оцінки)</label>
           <textarea id="dg-text" className="answer" lang="fi" rows={4} maxLength={DICTOGLOSS_MAX_CHARS} value={text} onChange={e => setText(e.target.value)} />
+          <FinnishLetters target="dg-text" />
           <div className="actions"><button type="submit" className="btn">Показати оригінал</button></div>
         </form>
       )}

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { calibrationSummary, delayedTransferQueue, dueCards, externalRecallsDue, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextReviewDay, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
+import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, dueCards, externalRecallsDue, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextReviewDay, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { exercises } from "../content/cloze.ts";
-import { practiceCards } from "../content/practice.ts";
+import { spacedCards } from "../content/words.ts";
 import { transferBank } from "../content/transfer.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
@@ -55,16 +55,18 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const delayed = (taskId: string) => /^d(?:7|14|30)-/.test(taskId);
   const timeline = independentCheckTimeline(state, skillQueue, START_IDS);
   const reviews = dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length;
-  const practiceReviews = practiceDue(state, practiceCards).length;
+  const practiceDueNow = practiceDue(state, spacedCards);                   // practice cards and words marked in texts
+  const practiceReviews = practiceDueNow.length;
+  const wordReviews = practiceDueNow.filter(c => c.kind === "word").length;
   const today = localDate();
   const recallsDue = externalRecallsDue(externalMissions, state, today).length;
   // The nearest scheduled day of any kind: a card review or an external mission's own recall (same day → counted together).
-  const next = [nextReviewDay(state, id => exercises.some(e => e.id === id) || practiceCards.some(c => c.id === id && isSpacedKind(c)), today),
+  const next = [nextReviewDay(state, id => exercises.some(e => e.id === id) || spacedCards.some(c => c.id === id && isSpacedKind(c)), today),
     nextExternalRecallDay(externalMissions, state, today)].filter((x): x is { day: string; count: number } => x !== null)
     .reduce<{ day: string; count: number } | null>((m, x) => !m || x.day < m.day ? x : x.day === m.day ? { day: m.day, count: m.count + x.count } : m, null);
   const actions = [
     ...(reviews ? [{ text: `Повторити ${countUk(reviews, ["заплановане завдання", "заплановані завдання", "запланованих завдань"])}`, go: onLearn }] : []),
-    ...(practiceReviews ? [{ text: `Повторити практику: ${practiceReviews} (фрази, форми, час)`, go: onPractice }] : []),
+    ...(practiceReviews ? [{ text: `Повторити практику: ${practiceReviews} (${wordReviews === practiceReviews ? "слова з текстів" : wordReviews ? "фрази, форми, час, слова з текстів" : "фрази, форми, час"})`, go: onPractice }] : []),
     ...(retDue ? [{ text: "Пройти відкладену перевірку (нова ситуація)", go: onRetention }] : []),
     ...(recallsDue ? [{ text: `Відповісти з пам'яті: ${countUk(recallsDue, ["місія", "місії", "місій"])} із зовнішнім джерелом`, go: onExternal }] : []),
   ].slice(0, 4);
@@ -104,6 +106,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
               </div>
             );
           })()}
+          {a.length >= HISTORY_LIMIT && <p className="muted" data-testid="grammar-history-limit">Граматика: тут рахуються останні {HISTORY_LIMIT} місій — старіші записи цей пристрій не зберігає.</p>}
           <h2>Відкладені перевірки 7 / 14 / 30</h2>
           <ul>
             <li>Виконано (без оцінки): <strong>{retDone}</strong></li>

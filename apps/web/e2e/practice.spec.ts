@@ -77,7 +77,7 @@ test("Spaced retrieval: a phrase judged 'partly' returns the next day; a recalle
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByRole("textbox").fill("Haluan muuttaa Suomeen ensi vuonna.");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByText(/Наступне повторення — через \d+ дн\./)).toBeVisible();
+  await expect(page.getByText(/Наступне повторення — через \d+ (день|дні|днів)\./)).toBeVisible();
   await page.getByRole("button", { name: "До списку карток" }).click();
   await expect(page.getByText(/Сьогодні на повторення/)).toHaveCount(0);
 });
@@ -112,7 +112,7 @@ test("Spaced retrieval of grammar choices: a wrong tense choice returns the next
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByRole("textbox").fill("Opiskelen suomea aamulla.");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByText(/Наступне повторення — через \d+ дн\./)).toBeVisible();
+  await expect(page.getByText(/Наступне повторення — через \d+ (день|дні|днів)\./)).toBeVisible();
   await page.getByRole("button", { name: "До списку карток" }).click();
   await expect(page.getByText(/Сьогодні на повторення/)).toHaveCount(0);
 
@@ -181,7 +181,7 @@ test("own memory cue (keyword-mnemonic-retrieval): offered only for a phrase jud
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByRole("textbox").fill("Haluan muuttaa Suomeen.");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByText(/Наступне повторення — через \d+ дн\./)).toBeVisible();
+  await expect(page.getByText(/Наступне повторення — через \d+ (день|дні|днів)\./)).toBeVisible();
   expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|рівень|бал:/);
 });
 

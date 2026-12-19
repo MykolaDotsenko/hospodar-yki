@@ -44,6 +44,10 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "screens/DictoglossRun.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} dictogloss`, why: "no controls; one segment, started only by the learner's button, at most twice" },
   { file: "screens/MediaScreen.tsx", tag: "video", context: "library", e2e: `${E2E} media library`, why: "watching outside a task" },
   { file: "screens/MediaScreen.tsx", tag: "audio", context: "library", e2e: `${E2E} media library`, why: "listening outside a task" },
+  { file: "ui/EchoPlayer.tsx", tag: "audio", context: "library", e2e: `${E2E} echo player`, why: "no controls; one phrase of a library recording, started only by the learner's button" },
+  { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
+  { file: "screens/PracticeScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own spoken practice answer again beside the model, on request, only in the tab" },
+  { file: "screens/DialogueScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own role-play again beside «Ти сказав(ла)» when the condition changes, on request, only in the tab" },
   { file: "screens/DiagnosticScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own voice, played back on request" },
   { file: "screens/ExamVoice.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own exam answer, played back on request" },
   { file: "screens/ExamScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own exam answer in the summary" },
@@ -58,6 +62,7 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
 /** Where code may call .play(): only inside a handler of the learner's own button. */
 const PLAY_CALLS: Record<string, RegExp> = {
   "screens/DictoglossRun.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
+  "ui/EchoPlayer.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,
   // evidence-guided-listening: «Послухати, де це сказано» in the review after the answers
   "screens/ListeningScreen.tsx": /const playFrom = \(sec: number\) => \{[\s\S]*?a\.play\(\)/,
@@ -94,6 +99,7 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
       if (/\.play\(/.test(code(src))) { expect(Object.keys(PLAY_CALLS)).toContain(f); expect(src).toMatch(PLAY_CALLS[f]!); }
     }
     expect(read("screens/DictoglossRun.tsx")).toMatch(/onClick=\{play\}/);
+    expect(read("ui/EchoPlayer.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("screens/ListeningScreen.tsx")).toMatch(/s\.phase === "review"[\s\S]*?onClick=\{\(\) => playFrom\(/);   // only a button, only after the answers
     expect(read("screens/ExamScreen.tsx")).toMatch(/onClick=\{start\}/);
     expect(tags(read("screens/ExamScreen.tsx"), "TaskAudio").filter(t => /\bbare\b/.test(t))).toHaveLength(1);

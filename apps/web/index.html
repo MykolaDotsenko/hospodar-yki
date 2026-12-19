@@ -10,7 +10,15 @@
 </head>
 <body>
   <a class="skip" href="#main">Перейти до змісту</a>
-  <div id="root"></div>
+  <!-- Shown at once, before the app's script has arrived and run (on a slow phone connection the first visit was a blank
+       page for about 3 s). The same markup the app draws while it reads the progress, so nothing moves when it takes over. -->
+  <div id="root">
+    <header class="topbar"><div class="wrap topbar-inner">
+      <a class="brand" href="./"><img class="brand-mark" src="../../assets/images/brand/hospodar-yki-mark.svg" alt="" width="46" height="46"><span><strong>Hospodar YKI</strong><small>Фінська для життя. Впевненість для YKI.</small></span></a>
+    </div></header>
+    <main id="main" class="wrap" tabindex="-1"><p class="muted" role="status">Відкриваю…</p></main>
+  </div>
+  <noscript><p class="wrap">Hospodar YKI працює в браузері з увімкненим JavaScript.</p></noscript>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

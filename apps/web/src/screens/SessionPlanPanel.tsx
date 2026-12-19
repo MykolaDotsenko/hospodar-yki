@@ -4,6 +4,7 @@ import { blockProgress, planSession, PLACE_IDS, SESSION_MINUTES, YKI_SKILLS,
 import { PLAN_DRAFTS, sessionCandidates, taskInfo } from "../content/session.ts";
 import { familyInfo } from "../content/workshop.ts";
 import { places } from "../content/places.ts";
+import { wordCards } from "../content/words.ts";
 import { SKILL_UK } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
@@ -23,7 +24,9 @@ export function makeSession(state: LearnerState, choice: SessionChoice, now: Dat
 function describe(b: SessionBlock): { title: string; titleLang?: "fi"; place: string | null; why: string } {
   if (b.kind === "review") {
     const n = (k: string) => b.items.filter(i => i.kind === k).length;
-    const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, n("phrase") && `фрази — ${n("phrase")}`, n("grammar") && `граматика — ${n("grammar")}`,
+    // a due practice card is a phrase or task — or a word the learner marked in a text (named as a word)
+    const words = b.items.filter(i => i.kind === "phrase" && wordCards.some(c => c.id === i.id)).length, phrases = n("phrase") - words;
+    const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, phrases && `фрази — ${phrases}`, words && `слова з текстів — ${words}`, n("grammar") && `граматика — ${n("grammar")}`,
       n("recall") && `відповідь з пам'яті — ${n("recall")}`].filter(Boolean);
     const why = [b.reasons.includes("DELAYED_CHECK_DUE") ? "минуло 7, 14 або 30 днів — так видно, що справді залишилося в пам'яті" : null,
       b.reasons.includes("PHRASES_DUE") || b.reasons.includes("GRAMMAR_DUE") ? "настав запланований день повторення" : null,

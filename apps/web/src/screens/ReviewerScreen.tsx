@@ -23,7 +23,7 @@ import { MasterclassScreen } from "./MasterclassScreen.tsx";
 import { ExternalMissionScreen } from "./ExternalMissionScreen.tsx";
 import { MediaScreen } from "./MediaScreen.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { declaredLevel, isKeyField, resolveKey, type ResolvedKey } from "./reviewFields.ts";
+import { declaredLevel, isKeyField, keyCues, resolveKey, stimulusOf, type ResolvedKey } from "./reviewFields.ts";
 
 /**
  * S2 reviewer workspace (docs/29 stage 1, QL-01, CURATED, LE-13). For every LEARN bank: walk a task on the real learner
@@ -277,24 +277,25 @@ function ItemFields({ value }: { value: Record<string, unknown> }) {
   const { review_card: card, ...rest } = value;
   return (
     <>
-      <FieldList value={rest} />
+      <FieldList value={rest} stimulus={stimulusOf(value)} />
       {card !== undefined && <><h3>Картка рецензії в репозиторії</h3><FieldList value={card as Record<string, unknown>} /></>}
     </>
   );
 }
 /** A field named Finnish that holds Ukrainian is a content slip the reviewer should see, not read aloud as Finnish. */
 const CYRILLIC = /[\u0400-\u04FF]/;
-function FieldList({ value }: { value: Record<string, unknown> }) {
+function FieldList({ value, stimulus = null }: { value: Record<string, unknown>; stimulus?: string | null }) {
   return (
     <dl className="review-fields">
       {Object.entries(value).map(([k, v]) => {
-        const keyField = isKeyField(k, v), resolved = resolveKey(value, k);
+        const keyField = isKeyField(k, v), resolved = resolveKey(value, k), cues = keyCues(value, k, stimulus);
         return (
           <div key={k} className={keyField ? "review-key" : undefined}>
             <dt>{k}{keyField && <span className="draft-note">ключ / зразок</span>}</dt>
             {/_fi$|^fi$/.test(k) && typeof v === "string" && CYRILLIC.test(v)
               ? <dd><FieldValue v={v} /> <span className="draft-note" data-testid="review-uk-in-fi">поле фінське, а текст український — поверни з причиною або підтверди свідомо</span></dd>
-              : <dd lang={/_fi$|^fi$/.test(k) ? "fi" : undefined}><FieldValue v={v} />{resolved && <KeyTarget r={resolved} />}</dd>}
+              : <dd lang={/_fi$|^fi$/.test(k) ? "fi" : undefined}><FieldValue v={v} stimulus={stimulus} />{resolved && <KeyTarget r={resolved} />}
+                {cues.map(c => <span key={c} className="draft-note" data-testid="review-key-cue" lang="uk">{c}; вирішуєш ти</span>)}</dd>}
           </div>
         );
       })}
@@ -307,12 +308,12 @@ function KeyTarget({ r }: { r: NonNullable<ResolvedKey> }) {
     ? <span className="review-key-target" data-testid="review-key-option"> → «<span lang="fi">{r.option}</span>»</span>
     : <span className="draft-note" data-testid="review-key-problem" lang="uk">{r.problem} — поверни з причиною</span>;
 }
-function FieldValue({ v }: { v: unknown }) {
+function FieldValue({ v, stimulus = null }: { v: unknown; stimulus?: string | null }) {
   if (v === null || v === undefined) return <span className="muted">—</span>;
   if (typeof v === "string") return <span className="review-text">{v}</span>;
   if (typeof v !== "object") return <code>{String(v)}</code>;
-  if (Array.isArray(v)) return v.length === 0 ? <span className="muted">[]</span> : <ol start={0}>{v.map((x, i) => <li key={i}><FieldValue v={x} /></li>)}</ol>;
-  return <FieldList value={v as Record<string, unknown>} />;
+  if (Array.isArray(v)) return v.length === 0 ? <span className="muted">[]</span> : <ol start={0}>{v.map((x, i) => <li key={i}><FieldValue v={x} stimulus={stimulus} /></li>)}</ol>;
+  return <FieldList value={v as Record<string, unknown>} stimulus={stimulus} />;
 }
 
 function DecisionForm({ bank, unit, hash, existing, reviewerId, onSubmit, onWithdraw }: {

@@ -39,10 +39,12 @@ import { pictureMissions } from "./content/pictureMissions.ts";
 import { diagnosticAvailable } from "./content/diagnostic.ts";
 import { examBlueprints } from "./content/exam.ts";
 import { WorkshopScreen } from "./screens/WorkshopScreen.tsx";
-import type { PlaceId } from "@hospodar/domain";
+import { PLACE_IDS, type PlaceId } from "@hospodar/domain";
 import type { StudyArea } from "@hospodar/domain";
 import { useStudyMeter } from "./ui/useStudyMeter.ts";
-import { applyAppearance, applyFont, applyGuide, applyTheme, readAppearance, readFont, readGuide, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
+import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
+import { flushOnLeave } from "./ui/leaveFlush.ts";
+import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readFont, readGuide, readLetters, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
 
 type View = "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
 /**
@@ -57,12 +59,19 @@ const loadingScreen = <p className="muted" role="status">Відкриваю…</
 
 /** The S2 reviewer workspace exists only in beta builds: a release build never shows keys or drafts. */
 const initialView = (): View => (location.hash === "#review" && !IN_RELEASE ? "review" : "home");
+/** Leaving the reviewer: a new entry without #review (a reload stays on Home; Back returns to the workspace). */
+const leaveReview = () => { try { history.pushState(null, "", location.pathname + location.search); } catch { /* stays one entry */ } };
 /** Release build: a learner screen whose pool has no S2-published item shows «Ще не перевірено» instead. */
 const EMPTY_IN_RELEASE: Partial<Record<View, boolean>> = IN_RELEASE ? {
   mission: exercises.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
   reading: readingItems.length === 0, writing: clinicItems.length === 0, listening: listeningLessons.length === 0,
   pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, exam: examBlueprints.length === 0,
 } : {};
+/** Release build: what a skill with no published task already offers — licensed human recordings, nothing to grade. */
+const MEANWHILE: Partial<Record<View, { label: string; note: string }>> = {
+  dialogue: { label: "Вимова: повторювати за живим голосом — фраза за фразою", note: "Справжні записи з медіатеки · нічого не оцінюється" },
+  listening: { label: "Живі голоси в медіатеці", note: "Справжні записи з автором і ліцензією · нотатки без оцінки" },
+};
 /** Research mode: the study-time area of each LEARN/EXAM screen. Home, places, progress, data and the reviewer are not study time. */
 const STUDY_AREA: Partial<Record<View, StudyArea>> = {
   mission: "grammar", workshop: "grammar", practice: "practice", reading: "reading", listening: "listening", writing: "writing", dialogue: "dialogue",
@@ -79,6 +88,8 @@ const VIEW_TITLE: Record<View, string> = {
   pictures: "Фото-місії", reading: "Читання", practice: "Практика без підказки", masterclass: "Майстер-класи",
   external: "Місії із зовнішніми джерелами", exam: "Симуляція YKI", data: "Мої дані", offline: "Офлайн-доступ",
 };
+const VIEWS = Object.keys(VIEW_TITLE) as View[];
+const HOME: Nav<View, PlaceId> = { view: "home", place: null, startId: null, workshop: false, note: null };
 const screenTitle = (view: View, placeTitle?: string | null) =>
   `${view === "place" && placeTitle ? `${placeTitle} · ${VIEW_TITLE.place}` : VIEW_TITLE[view]} — Hospodar YKI`;
 /** Release build: how many S2-published learner tasks this build carries (shown on Home, so an empty build says so). */
@@ -98,6 +109,8 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   // task-based: the condition of the «Ціла справа» step the learner opened from a place, shown above that task's screen.
   const [scenarioNote, setScenarioNote] = useState<{ place: string; text: string } | null>(null);
   const goTo = (v: View, id: string | null = null, workshop = false, note: { place: string; text: string } | null = null) => {
+    flushOnLeave();                                                    // what was typed in the last pause is saved first
+    appHistory.remember();
     setStartId(id); setFromWorkshop(workshop); setScenarioNote(note); setView(v);
   };
   // A «Ціла справа» step returns to its place when the learner leaves the task (done, save and exit, discard), where the
@@ -105,7 +118,27 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   const scenarioBack = scenarioNote ? { label: "Назад до справи", go: () => { setPlace(place); goTo("place"); } } : undefined;
   // Research mode only (opt-in): active time on study screens, counted on this device (domain research.ts).
   useStudyMeter(EMPTY_IN_RELEASE[view] ? null : STUDY_AREA[view] ?? null);
-  useEffect(() => { const f = () => setView(initialView()); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  // Back and Forward (the phone's Back gesture) move between the app's own screens; inside an exam attempt Back stays and
+  // says where the way out is. Before the title effect: each history entry keeps its own screen's title.
+  const nav: Nav<View, PlaceId> = { view, place, startId, workshop: fromWorkshop, note: scenarioNote };
+  const [backBlocked, setBackBlocked] = useState(false);
+  useEffect(() => { if (!focused) setBackBlocked(false); }, [focused]);
+  const appHistory = useAppHistory<View, PlaceId>(nav, {
+    views: VIEWS, places: PLACE_IDS, home: HOME, locked: focused, onLocked: () => setBackBlocked(true),
+    apply: n => { flushOnLeave(); setPlace(n.place); setStartId(n.startId); setFromWorkshop(n.workshop); setScenarioNote(n.note); setView(n.view); },
+  });
+  // A task's waiting save also runs when the page is hidden (another app, the phone locks) or closed.
+  useEffect(() => {
+    const hidden = () => { if (document.visibilityState === "hidden") flushOnLeave(); };
+    document.addEventListener("visibilitychange", hidden); addEventListener("pagehide", flushOnLeave);
+    return () => { document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", flushOnLeave); };
+  }, []);
+  // #review opens the S2 reviewer workspace (beta). Any other #fragment is not a route: the «Перейти до змісту» skip link
+  // (#main) used to send the learner Home from any screen, mid-task included. Leaving #review is a history step (popstate).
+  useEffect(() => {
+    const f = () => { if (initialView() === "review") setView("review"); };
+    addEventListener("hashchange", f); return () => removeEventListener("hashchange", f);
+  }, []);
   useEffect(() => { document.title = screenTitle(view, view === "place" ? places.find(p => p.id === place)?.title_uk : null); }, [view, place]);
   // A new screen starts at its top. The page used to keep the scroll offset of the screen it came from, so a place, the
   // external missions, «Мій прогрес» or «Мої дані» opened from low on Home showed their middle, heading off-screen, focus
@@ -116,7 +149,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
     const key = `${view}|${place ?? ""}|${startId ?? ""}`;
     if (shownScreen.current === null || shownScreen.current === key) { shownScreen.current = key; return; }
     shownScreen.current = key;
-    window.scrollTo(0, 0);
+    window.scrollTo(0, appHistory.startY(screenKey(nav)));                // after Back/Forward: where the learner left it
     const frame = requestAnimationFrame(() => {
       const main = document.getElementById("main"), active = document.activeElement;
       if (!main || (active && active !== document.body && active !== main && main.contains(active))) return;
@@ -142,6 +175,8 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   useEffect(() => { applyFont(font); }, [font]);
   const [guide, setGuide] = useState<boolean>(readGuide);
   useEffect(() => { applyGuide(guide); }, [guide]);
+  const [letters, setLetters] = useState<boolean>(readLetters);
+  useLayoutEffect(() => { applyLetters(letters); }, [letters]);   // before paint: a hidden row never flashes
   const showGuide = guide && appearance !== "calm";            // never in EXAM or inside a task: only Home and place screens receive it
   // DESIGN-12: the exam has its own neutral skin; LEARN keeps the expressive one. Presentation only.
   useEffect(() => { document.documentElement.dataset.mode = view === "exam" ? "exam" : "learn"; }, [view]);
@@ -177,7 +212,11 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
           <div className="feedback" role="status"><p>Доступна нова версія застосунку. Прогрес збережено на пристрої й не зміниться.</p>
             <button type="button" className="btn secondary" onClick={applyUpdate}>Оновити зараз</button></div>
         )}
-        {EMPTY_IN_RELEASE[view] && <NotReviewedYet onHome={() => goTo("home")} />}
+        {focused && backBlocked && (
+          <p className="exam-resumed" role="status" lang="uk" data-system-notice data-testid="exam-back-notice">Кнопка «Назад» не виходить зі спроби.
+            Вийти можна кнопкою «<span lang="fi">Keskeytä ja jatka myöhemmin</span>»: спробу буде збережено, і її можна продовжити пізніше.</p>
+        )}
+        {EMPTY_IN_RELEASE[view] && <NotReviewedYet onHome={() => goTo("home")} meanwhile={MEANWHILE[view] && { ...MEANWHILE[view], go: () => goTo("media", view === "dialogue" ? "echo" : null) }} />}
         {scenarioNote && view !== "home" && view !== "place" && view !== "exam" && (
           <p className="plan-back scenario-banner" role="note" data-testid="scenario-banner"><strong>Ціла справа · {scenarioNote.place}.</strong> {scenarioNote.text}{" "}
             <button type="button" className="link-btn" onClick={() => { setPlace(place); goTo("place"); }}>Назад до справи</button></p>
@@ -203,15 +242,17 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         {view === "masterclass" && !EMPTY_IN_RELEASE.masterclass && snapshot && <MasterclassScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onListening={id => goTo("listening", id)} />}
         {view === "external" && !EMPTY_IN_RELEASE.external && snapshot && <ExternalMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
         {view === "pictures" && !EMPTY_IN_RELEASE.pictures && snapshot && <PictureMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} />}
-        {view === "media" && snapshot && <Suspense fallback={loadingScreen}><MediaScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} /></Suspense>}
-        {view === "dialogue" && !EMPTY_IN_RELEASE.dialogue && snapshot && <DialogueScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} />}
+        {view === "media" && snapshot && <Suspense fallback={loadingScreen}><MediaScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")}
+          focus={startId === "echo" ? "echo" : null}
+          back={startId === "echo" ? { label: EMPTY_IN_RELEASE.dialogue ? "Назад до говоріння" : "Назад до діалогів", go: () => goTo("dialogue") } : undefined} /></Suspense>}
+        {view === "dialogue" && !EMPTY_IN_RELEASE.dialogue && snapshot && <DialogueScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} onEcho={() => goTo("media", "echo")} />}
         {view === "writing" && !EMPTY_IN_RELEASE.writing && snapshot && <WritingClinicScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} />}
         {view === "diagnostic" && !EMPTY_IN_RELEASE.diagnostic && snapshot && <DiagnosticScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onListening={() => goTo("listening")} />}
         {view === "listening" && !EMPTY_IN_RELEASE.listening && snapshot && <ListeningScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} />}
         {view === "retention" && snapshot && <RetentionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} />}
         {view === "progress" && snapshot && <ProgressScreen state={snapshot.state} examRepository={examRepository} onHome={() => goTo("home")} onLearn={() => goTo("mission")} onPractice={() => goTo("practice")} onRetention={() => goTo("retention")} onExternal={() => goTo("external")} onPlace={id => { setPlace(id); goTo("place"); }} />}
         {view === "import" && snapshot && <ImportScreen repository={repository} current={snapshot} onImported={s => { setSnapshot(s); setSession(null); }} onHome={() => goTo("home")} />}
-        {view === "review" && !IN_RELEASE && <Suspense fallback={loadingScreen}><ReviewerScreen onHome={() => { history.replaceState(null, "", location.pathname); goTo("home"); }} /></Suspense>}
+        {view === "review" && !IN_RELEASE && <Suspense fallback={loadingScreen}><ReviewerScreen onHome={() => { leaveReview(); goTo("home"); }} /></Suspense>}
         {view === "workshop" && !EMPTY_IN_RELEASE.workshop && snapshot && <WorkshopScreen state={snapshot.state} guide={showGuide} onHome={() => goTo("home")} open={id => goTo("mission", id, true)} />}
         {view === "mission" && !EMPTY_IN_RELEASE.mission && snapshot && (
           <MissionScreen key={startId ?? "ranked"} repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")}
@@ -230,6 +271,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
             <option value="brand">Фірмові: Arsenal і Finlandica</option><option value="system">Звичний шрифт пристрою</option>
           </select></p>
         <p className="guide-choice"><label><input type="checkbox" checked={guide} onChange={e => setGuide(e.target.checked)} /> Показувати Господаря</label></p>
+        <p className="guide-choice"><label><input type="checkbox" checked={letters} onChange={e => setLetters(e.target.checked)} /> <span>Кнопки <span lang="fi">ä ö</span> під полями для фінської</span></label></p>
         {IN_RELEASE
           ? <p data-channel="release">Збірка випуску: лише завдання, перевірені викладачем S2.</p>
           : <p><a href="#review">Режим рецензента S2 (для викладачів)</a>{learnerR08Tasks.length === 0 && " · завдання «значення → форма» з'являться після рецензії"}</p>}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { advanceR08, createR08Trial, r08View, R08_CHOICE_UK, R08_FAMILY_UK, type R08Session, type R08Task } from "@hospodar/domain";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 /** R03/R08 meaning → form mission. In `preview` (S2 reviewer) nothing is persisted. */
 export function R08MissionScreen({ task, preview, onExit }: { task: R08Task; preview: boolean; onExit: () => void }) {
@@ -48,6 +49,7 @@ export function R08MissionScreen({ task, preview, onExit }: { task: R08Task; pre
           <p className="prompt" lang="fi">{view.promptFi}</p>
           <label className="field" htmlFor="r08-input">Впиши форму слова <span lang="fi">«{view.lemmaFi}»</span></label>
           <input id="r08-input" className="answer" lang="fi" autoComplete="off" autoCapitalize="none" spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
+          <FinnishLetters target="r08-input" />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Перевірити</button></div>
         </form>
@@ -63,6 +65,7 @@ export function R08MissionScreen({ task, preview, onExit }: { task: R08Task; pre
           </div>
           <label className="field" htmlFor="r08-repair">Ще раз форма слова <span lang="fi">«{view.lemmaFi}»</span> (необов'язково, не оцінюється)</label>
           <input id="r08-repair" className="answer" lang="fi" autoComplete="off" autoCapitalize="none" spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
+          <FinnishLetters target="r08-repair" />
           <div className="actions"><button type="submit" className="btn">{input.trim() ? "Перевірити ще раз" : "Показати правильну форму"}</button></div>
         </form>
       )}
@@ -85,6 +88,7 @@ export function R08MissionScreen({ task, preview, onExit }: { task: R08Task; pre
           <p className="prompt" lang={/[\u0400-\u04FF]/.test(view.transferPromptFi) ? "uk" : "fi"}>{view.transferPromptFi}</p>   {/* the 14 S2-pending drafts ask this in Ukrainian */}
           <label className="field" htmlFor="r08-transfer">Твоє речення фінською (без зразка, не оцінюється автоматично)</label>
           <textarea id="r08-transfer" className="answer" lang="fi" rows={3} maxLength={1600} value={input} onChange={e => setInput(e.target.value)} />
+          <FinnishLetters target="r08-transfer" />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Завершити</button></div>
         </form>

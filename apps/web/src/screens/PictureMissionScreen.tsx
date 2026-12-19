@@ -8,6 +8,8 @@ import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { debouncedSave } from "../ui/leaveFlush.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Mission = (typeof pictureMissions)[number];
@@ -131,14 +133,13 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   useEffect(() => {
     if (busy.current || s.phase === "done" || (s.phase === "look" && !text && draftRevision.current === 0)) return;
     const current = generation.current;
-    const timer = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (current !== generation.current) return;
       void checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error");
         setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
-    }, 650);
-    return () => clearTimeout(timer);
+    });
   }, [s, text, m]);
 
   function changeText(value: string) {
@@ -236,6 +237,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
           <label className="field" htmlFor="pm-text">{s.phase === "look" ? "Твоя відповідь фінською (без підказок)" : "Твоя відповідь фінською (без фото й підказок; без оцінки)"}</label>
           <textarea id="pm-text" className="answer" lang="fi" rows={3} maxLength={PICTURE_MAX_CHARS} disabled={working}
             value={text} onChange={e => changeText(e.target.value)} />
+          <FinnishLetters target="pm-text" disabled={working} />
           <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : s.phase === "look" ? "Готово" : "Зберегти й завершити"}</button></div>
         </form>
       )}

@@ -4,7 +4,7 @@ import { FAMILIES, familyInfo, tagLabel, workshopItems } from "../content/worksh
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
-import { countUk } from "../ui/formatUk.ts";
+import { countUk, daysUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 const uaDate = (d: string) => d.split("-").reverse().join(".");
@@ -60,7 +60,7 @@ function Family({ s, primary, open }: { s: FamilyStatus; primary: boolean; open:
       {!s.retestDue && s.retestOn && <p>Перевірка на новому завданні — з {uaDate(s.retestOn)} (7 днів після останньої практики).</p>}
       {s.delayed.length > 0 && (
         <ul className="skill-lines" aria-label="Відкладені перевірки">
-          {s.delayed.map(d => <li key={d.taskId}>Через {d.gapDays} дн. на новому завданні (<Forms tags={[tagOf(d.taskId)]} sep="" />): {d.correct ? "правильно з першої спроби" : "ще не так"}</li>)}
+          {s.delayed.map(d => <li key={d.taskId}>Через {daysUk(d.gapDays)} на новому завданні (<Forms tags={[tagOf(d.taskId)]} sep="" />): {d.correct ? "правильно з першої спроби" : "ще не так"}</li>)}
         </ul>
       )}
       {s.set.length > 0 ? (

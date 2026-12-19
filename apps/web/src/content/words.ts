@@ -1,0 +1,29 @@
+/**
+ * Words the learner marked in a text come back for review (domain words.ts; methods glosses, spaced-retrieval,
+ * keyword-mnemonic-retrieval). One review card per glossed word of a LEARN reading text or long listening lesson, built
+ * from the gloss sets this build already shows (content/reading.ts, content/listening.ts): a release build keeps only
+ * published sets, so it has none today, and a text an EXAM rehearsal uses carries no glosses at all. A card is served
+ * only once the learner has marked its word (it is in their schedule); the cards are never a list to drill.
+ */
+import { validatePracticeCard, wordCard, type PracticeCard } from "@hospodar/domain";
+import { readingGlossStatus, readingItems } from "./reading.ts";
+import { glossesFor, listeningLessons, mediaFor } from "./listening.ts";
+import { practiceCards } from "./practice.ts";
+
+const built = [
+  ...readingItems.flatMap(i => (i.glosses ?? []).map(g =>
+    wordCard({ id: i.id, title_fi: i.title_fi, text: i.text_fi, kind: "reading" }, g, readingGlossStatus(i.id)))),
+  ...listeningLessons.flatMap(l => {
+    const set = glossesFor(l), text = mediaFor(l).transcript;
+    return set && text ? set.glosses.map(g => wordCard({ id: l.id, title_fi: l.title_fi, text, kind: "listening" }, g, set.status)) : [];
+  }),
+];
+if (built.some(c => c === null || !validatePracticeCard(c))) throw new Error("a glossed word does not make a valid review card");
+/** Review cards of every glossed word in this build (served only when the learner marked the word). */
+export const wordCards = built as PracticeCard[];
+/** Everything the 1/3/7/14/30 schedule may serve: the practice banks and the learner's marked words. */
+export const spacedCards: PracticeCard[] = [...practiceCards, ...wordCards];
+if (new Set(spacedCards.map(c => c.id)).size !== spacedCards.length) throw new Error("two review cards share an id");
+/** How «Практика» names the learner's own marked words (not a bank of its own: listed only once a word is marked). */
+export const WORD_KIND = { kind: "word" as const, title: "Мої слова з текстів",
+  about: "Слова, які ти позначив(ла) в перекладі під час читання чи аудіювання: згадай значення в реченні, потім ужий слово у власному реченні." };

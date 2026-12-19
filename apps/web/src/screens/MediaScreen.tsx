@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { addDiagnostic, type LearnerState, type Skill } from "@hospodar/domain";
 import { dialectRecordings, everydayRecordings, illustrations, librivoxWorks, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions, type Credit } from "../content/media.ts";
 import { externalLinks } from "../content/externalLinks.ts";
@@ -8,7 +8,10 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { IN_RELEASE } from "../content/release.ts";
 import { durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { EchoPlayer } from "../ui/EchoPlayer.tsx";
+import { ECHO_BOUNDARIES_REVIEWED, echoCues } from "../content/echo.ts";
 import { levelRange, levelUk } from "../ui/formatUk.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Tab = "voices" | "video" | "pictures" | "illustrations" | "links";
@@ -21,13 +24,26 @@ type OpenRecording = (typeof everydayRecordings)[number];
 const PICTURE_PROMPT_FI = "Kuvaile kuvaa: Missä paikka on? Mitä siellä voi tehdä? Mitä sinä tekisit siellä?";
 
 /** Licensed repo media. Every item: learner-started playback, visible credit + licence + source; notes saved ungraded. */
-export function MediaScreen({ repository, snapshot, onSaved, onHome }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void }) {
+export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
+  /** «echo»: opened from the speaking area — the first recording with an echo player, its phrases open, focus on them. */
+  focus?: "echo" | null;
+  back?: { label: string; go: () => void } }) {
   const [tab, setTab] = useState<Tab>("voices");
+  // After the App's own scroll-to-top and heading focus (a layout effect): the card's title stays in view above the player.
+  useEffect(() => {
+    if (focus !== "echo") return;
+    const box = document.querySelector<HTMLDetailsElement>('details[data-testid^="echo-"]');
+    if (!box) return;
+    box.open = true;
+    box.closest("li")?.scrollIntoView({ block: "start" });
+    box.querySelector("summary")?.focus({ preventScroll: true });
+  }, [focus]);
   const note = (taskId: string, skill: Skill, label: string, prompt?: string) =>
     <NoteForm key={taskId} taskId={taskId} skill={skill} label={label} prompt={prompt} repository={repository} snapshot={snapshot} onSaved={onSaved} />;
   /** One whole open recording with a task of its own: a gist note for talk, «repeat aloud» for a short phrase or numbers. */
   const recording = (r: OpenRecording) => {
     const parts = segmentsOf(r.path);
+    const cues = echoCues.get(r.id);                                    // phrase by phrase, to repeat aloud (shadowing)
     const level = r.level ? levelRange(r.level) : null;
     return (
       <li key={r.id} className="media-card" data-testid={`recording-${r.id}`}>
@@ -40,9 +56,15 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
             <ol className="parts">{parts.map((p, i) => <li key={p.id}><Player kind="audio" src={p.url} label={`Частина ${i + 1}`} /></li>)}</ol>
           </details>
         )}
+        {cues && (
+          <details className="why" data-testid={`echo-${r.id}`}>
+            <summary>Повторювати за голосом — фраза за фразою ({cues.length})</summary>
+            <EchoPlayer src={r.url} cues={cues} title={r.title_fi ?? sourceTitle(r.credit.source, r.id)} reviewed={ECHO_BOUNDARIES_REVIEWED} />
+          </details>
+        )}
         <CreditLine c={r.credit} />
         {REPEAT_ALOUD.has(r.topic ?? "")
-          ? <p data-testid={`repeat-aloud-${r.id}`}>Послухай і повтори вголос — так само, як у записі. Нічого не записується й не оцінюється.</p>
+          ? <p data-testid={`repeat-aloud-${r.id}`}>Послухай і повтори вголос — так само, як у записі. {cues ? "Нічого не оцінюється." : "Нічого не записується й не оцінюється."}</p>
           : note(`media-${r.id}`, "listening", "Про що запис? Своїми словами (фінською, без оцінки)")}
       </li>
     );
@@ -179,7 +201,10 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
           </>
         )}
       </div>
-      <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
+      <div className="actions">
+        {back && <button type="button" className="btn secondary" onClick={back.go}>{back.label}</button>}
+        <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
+      </div>
     </section>
   );
 }
@@ -218,6 +243,7 @@ function NoteForm({ taskId, skill, label, prompt, repository, snapshot, onSaved 
       {prompt && <p lang="fi" className="muted">{prompt}</p>}
       <label className="field" htmlFor={id}>{label}</label>
       <textarea id={id} className="answer" lang="fi" rows={3} maxLength={1200} value={text} onChange={e => { setText(e.target.value); if (state !== "saving") setState("idle"); }} />
+      <FinnishLetters target={id} />
       {typeof state === "object" && <p className="feedback error" role="alert">{state.error === "EMPTY" ? "Спершу напиши нотатку." : `НЕ збережено (${state.error}). Текст лишився тут.`}</p>}
       {state === "saved" && <p className="feedback" role="status">Збережено без оцінки.</p>}
       <div className="actions"><button type="submit" className="btn secondary" disabled={state === "saving"}>{state === "saving" ? "Зберігаю…" : "Зберегти нотатку"}</button></div>

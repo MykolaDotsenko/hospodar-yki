@@ -12,7 +12,12 @@
  * opened, every later answer is saved as `supported` and ungraded — never independent evidence (IV2-AC-14).
  *
  * Exam isolation (EXAM-11, YKI-FID-07): items used by an EXAM blueprint are never offered in LEARN.
+ *
+ * Choices are SHOWN in a per-question order (shownChoices), never the file order: the reading pack never puts its key
+ * last, so «not the last one» would have passed as understanding. The answer keeps the option's place in the file.
  */
+import { shownChoices } from "./media.ts";
+
 export interface ReadingQuestion {
   id: string; type: "single_choice" | "true_false" | "open"; prompt_fi?: string; statement_fi?: string;
   options_fi?: string[]; correct_index?: number; answer?: boolean; model_answer_fi?: string; evidence_fi: string;
@@ -36,14 +41,32 @@ export interface ReadingSession {
   glossFrom?: number;
   /** Glossed words opened, in order, once each (gloss exposure; kept only in the session and its draft). */
   glossed?: string[];
+  /**
+   * Opened words the learner marked «повторити згодом», in order (words.ts: the text's final save schedules them for the
+   * next day). Marking shows nothing new, so it is no support; absent = none marked.
+   */
+  review?: string[];
 }
 export type ReadingEvent =
   | { type: "ANSWER"; questionId: string; value: string } | { type: "JUDGE"; questionId: string; judgement: ReadingJudgement }
   | { type: "TO_TRANSFER"; kind: "writing" | "speaking" } | { type: "SUBMIT_TRANSFER"; text: string }
-  | { type: "GLOSS"; term: string };
+  | { type: "GLOSS"; term: string } | { type: "MARK_WORD"; term: string };
 
 export class ReadingError extends Error {
   constructor(public readonly code: "NOT_ALLOWED" | "EMPTY" | "INVALID" | "NOT_JUDGED", m: string) { super(m); this.name = "ReadingError"; }
+}
+
+/** Toggle one word in a session's marked list; an empty list is no list, so the session is as it was before marking. */
+export function toggleMarkedWord(marked: readonly string[] | undefined, term: string): string[] | undefined {
+  const list = marked ?? [];
+  const next = list.includes(term) ? list.filter(t => t !== term) : [...list, term];
+  return next.length ? next : undefined;
+}
+/** The session with this marked list (absent when empty); every other field and its place stays as it was. */
+export function withMarkedWords<S extends { review?: string[] }>(s: S, review: string[] | undefined): S {
+  if (review) return { ...s, review };
+  const { review: _none, ...rest } = s;
+  return rest as S;
 }
 
 /** Every evidence span must occur exactly once and spans must not overlap, so the highlight is unambiguous. */
@@ -158,6 +181,11 @@ export function readingReducer(s: ReadingSession, item: ReadingItem, e: ReadingE
       const glossFrom = s.glossFrom ?? (s.phase === "questions" ? s.index : undefined);    // after the answers a gloss supports nothing
       return { ...s, glossed, ...(glossFrom !== undefined ? { glossFrom } : {}) };
     }
+    case "MARK_WORD": {
+      // Only a word whose meaning the learner has opened, while the text is on screen (a toggle).
+      if ((s.phase !== "questions" && s.phase !== "feedback") || !s.glossed?.includes(e.term)) return no();
+      return withMarkedWords(s, toggleMarkedWord(s.review, e.term));
+    }
     case "SUBMIT_TRANSFER": {
       if (s.phase !== "transfer") return no();
       const t = e.text.trim();
@@ -193,7 +221,8 @@ export function readingView(s: ReadingSession, item: ReadingItem) {
     showText: s.phase !== "transfer" && s.phase !== "done",
     segments,
     question: q ? { id: q.id, type: q.type, n: s.index + 1, of: item.questions.length, prompt_fi: q.prompt_fi ?? q.statement_fi ?? "",
-      options_fi: q.type === "single_choice" ? q.options_fi! : q.type === "true_false" ? ["Oikein", "Väärin"] : null } : null,
+      options_fi: q.type === "single_choice" ? q.options_fi! : q.type === "true_false" ? ["Oikein", "Väärin"] : null,
+      choices: q.type === "single_choice" ? shownChoices(q.id, q.options_fi!) : q.type === "true_false" ? shownChoices(q.id, ["Oikein", "Väärin"]) : null } : null,
     results: reveal ? item.questions.map((x, i) => ({ id: x.id, n: i + 1, type: x.type, prompt_fi: x.prompt_fi ?? x.statement_fi ?? "",
       answer: s.answers[x.id] ?? null, chosen_fi: chosenOf(x, s.answers[x.id]), correct: correctOf(x, s.answers[x.id]),
       key_fi: x.type === "single_choice" ? x.options_fi![x.correct_index!]! : x.type === "true_false" ? (x.answer ? "Oikein" : "Väärin") : x.model_answer_fi!,
@@ -205,6 +234,8 @@ export function readingView(s: ReadingSession, item: ReadingItem) {
     /** Glossable words exist and the text is on screen (questions and feedback). */
     glosses: (s.phase === "questions" || s.phase === "feedback") && item.glosses?.length ? item.glosses : null,
     glossed: s.glossed ?? [],
+    /** Opened words marked for review (the gloss box shows the toggle as pressed). */
+    review: s.review ?? [],
     /** Question numbers (1-based) whose answers are saved as supported because a gloss was opened before them. */
     supportedFrom: s.glossFrom === undefined ? null : s.glossFrom + 1,
   };

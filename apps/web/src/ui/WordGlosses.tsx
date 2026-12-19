@@ -37,10 +37,16 @@ export function useWordGlosses(text: string, glosses: readonly ReadingGloss[] | 
 /**
  * The meaning of the open word. Pinned to the bottom of the screen while the text scrolls (CSS), so a word tapped high
  * in a long text shows its meaning at once. `children` sit between the box and the draft note (a screen's own rule).
+ * `mark`: the learner may mark the open word «повторити згодом» (domain words.ts) — a checkbox (like «Лише ще не
+ * пройдені»), so both states stay visible; the screen schedules the marked words when it saves the finished text.
  */
-export function GlossBox({ g, draft, children }: { g: ReturnType<typeof useWordGlosses>; draft: boolean; children?: ReactNode }) {
+export function GlossBox({ g, draft, mark, children }: {
+  g: ReturnType<typeof useWordGlosses>; draft: boolean; children?: ReactNode;
+  mark?: { marked: readonly string[]; toggle: (term: string) => void; disabled?: boolean };
+}) {
   const o = g.open;
   const [base, ...meaning] = o?.base_uk?.split(" — ") ?? [];
+  const marked = !!o && !!mark?.marked.includes(o.term_fi);
   return (
     <>
       <div id="gloss-box" className="gloss-box" data-open={o ? "true" : "false"} data-testid="gloss-box">
@@ -53,9 +59,19 @@ export function GlossBox({ g, draft, children }: { g: ReturnType<typeof useWordG
             : <button type="button" className="link-btn" onClick={g.revealBase}>Словникова форма</button>)}
           <button type="button" className="link-btn" onClick={g.close}>Сховати</button>
         </div>}
+        {o && mark && <label className="radio"><input type="checkbox" checked={marked} disabled={mark.disabled} data-testid="mark-word"
+          onChange={() => mark.toggle(o.term_fi)} /> Повторити це слово згодом</label>}
+        {marked && <p className="muted" data-testid="word-marked">Позначено: слово повернеться в «Практику» завтра, коли збережеш це завдання.</p>}
       </div>
       {children}
       {draft && <p className="muted">Переклади слів — чернетка, ще не перевірена викладачем фінської (S2).</p>}
     </>
   );
+}
+
+/** After a finished text: the marked words now scheduled, said once (nothing when none were marked). */
+export function WordsScheduled({ count }: { count: number }) {
+  if (count < 1) return null;
+  return <p data-testid="words-scheduled">{count === 1 ? "Позначене слово повернеться" : `Позначені слова (${count}) повернуться`} в «Практику» завтра:
+    спершу згадаєш значення в реченні сам(а), потім складеш власне речення.</p>;
 }

@@ -191,3 +191,23 @@ test("every unit's browser hash equals the repository hash (one file format, one
   const mismatched = requests.filter((r, i) => python[i]!.matches !== 1 || python[i]!.hash !== r.hash).map(r => `${r.file}#${r.id}`);
   expect(mismatched).toEqual([]);
 });
+
+test("item-writing cues beside a key: «clearly the longest» and «only option word for word in the text» are named for the reviewer to judge; a key without them gets none", async ({ page }) => {
+  await openReviewer(page);
+  await page.getByRole("button", { name: "Тексти для читання", exact: true }).click();
+  const units = page.getByRole("list", { name: "Одиниці банку" });
+  const keyRow = () => page.locator(".review-key").filter({ has: page.locator("dt", { hasText: /^correct_index/ }) }).first();
+  const cases: [RegExp, string | null][] = [
+    [/Lauantain poikkeusreitti/, "ключ помітно найдовший із варіантів — уважний учень може вгадати за довжиною; вирішуєш ти"],
+    [/Liikuntaryhmän kokeilukerta/, "ключ дослівно є в тексті, а інших варіантів там немає — його можна знайти пошуком слова, не розуміючи; вирішуєш ти"],
+    [/Kirjaston kielikahvila/, null],
+  ];
+  for (const [title, cue] of cases) {
+    await units.getByRole("button", { name: title }).click();
+    await expect(page.locator("#unit-title")).toContainText(title);
+    if (cue) await expect(keyRow().getByTestId("review-key-cue")).toHaveText(cue);
+    else await expect(keyRow().getByTestId("review-key-cue")).toHaveCount(0);
+    await page.getByRole("button", { name: "До банку", exact: true }).click();
+  }
+  expect(await axe(page)).toEqual([]);
+});

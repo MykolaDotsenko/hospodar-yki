@@ -31,7 +31,9 @@
 body { margin: 0; background: var(--paper); color: var(--ink); font-size: 1.0625rem; line-height: 1.5; }   /* rem, not px: the learner's own browser text size wins (WCAG 1.4.4, R10-05) */
 a { color: var(--navy); text-underline-offset: 3px; }
 button, input, textarea, select { font: inherit; border-radius: 0; }   /* square on every engine (iOS rounds controls by default) */
-input[type="file"] { max-width: 100%; }
+input[type="file"] { max-width: 100%; color: var(--ink); }
+/* The browser's own «Choose File» was a small rounded grey pill under 24 px (WCAG 2.5.8): square, 44 px, like .btn.secondary. */
+input[type="file"]::file-selector-button { min-height: 44px; margin-right: 12px; padding: 8px 18px; border: 1.5px solid var(--navy); border-radius: 0; background: var(--white); color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; }
 /* R10-05: at 320 px with 200 % text a long Finnish word must wrap, never widen the page. Fieldsets default to min-width:min-content. */
 fieldset { min-width: 0; }
 main, h1, h2, h3, legend, .radio, .choice, .btn { overflow-wrap: anywhere; }   /* breaks only where a word cannot fit */
@@ -208,6 +210,11 @@ textarea.answer[lang="fi"], input.answer[lang="fi"] { font-size: 1.2rem; line-he
 .field { display: block; font-weight: 700; margin: var(--space-base) 0 var(--space-sm); }
 .field > p { font-weight: 400; }   /* help and status lines under a field read as prose, not as a second label */
 textarea.answer, input.answer { width: 100%; padding: 12px 14px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1.1rem; }
+/* ä ö under a LEARN Finnish field (E07-G04): a quiet row of square 44 px keys right below the text; never in the exam. */
+.fi-letters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }   /* clear of the field's 3 px focus ring */
+.fi-letters button { min-width: 44px; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--navy); font-size: 1.15rem; cursor: pointer; }
+.fi-letters button:disabled { background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); cursor: not-allowed; }
+:root[data-letters="off"] .fi-letters, :root[data-letters="off"] .fi-letters-note { display: none; }   /* the learner's own choice in the footer */
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-base); }
 .btn { min-height: 44px; padding: 10px 22px; border: 1.5px solid var(--navy); background: var(--navy); color: var(--white); font-weight: 700; font-size: 1.05rem; cursor: pointer; }
 .btn.secondary { background: var(--white); color: var(--navy); }
@@ -269,7 +276,7 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 /* Calm / low-stimulation appearance: same content, labels and states; fewer fills and no motion. */
 .toggle { cursor: pointer; min-height: 44px; color: var(--ink); background: none; }
 .toggle[aria-pressed="true"] { background: var(--navy); color: var(--white); border-color: var(--navy); }
-.topbar-inner > :last-child { margin-left: auto; }
+.topbar-inner > :last-child:not(:first-child) { margin-left: auto; }   /* a lone brand (the static shell in index.html) stays left */
 .topbar-inner { flex-wrap: wrap; }
 [data-appearance="calm"] .mode-entry::after { display: none; }
 [data-appearance="calm"] .prompt { background: var(--white); }
@@ -345,6 +352,8 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 /* Word gloss on demand (IV2-01): an inline word, dotted, no button chrome; one meaning shown at a time below the text. */
 .gloss-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .gloss-term[aria-expanded="true"] { background: var(--surface-subtle); text-decoration-style: solid; }
+/* the word a review card asks about, in its sentence: the item itself, no colour (answer cues come only after the attempt) */
+.word-asked { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .gloss-box { max-width: 31em; margin: var(--space-sm) 0; padding: var(--space-sm) 0; border-top: 1px solid var(--stroke); }
 .gloss-box p { margin: 0; }
 .gloss-box[data-open="true"] { position: sticky; bottom: 0; z-index: 2; padding: var(--space-sm) var(--space-md); background: var(--white); border: 1px solid var(--stroke); }

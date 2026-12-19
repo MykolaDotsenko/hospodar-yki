@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
-  completeMission, completedSentence, confidenceNote, type Confidence, locationSchemeFor, missionReducer, missionResult, missionView, startMission,
+  completeMission, completedSentence, confidenceNote, type Confidence, locationSchemeFor, missionReducer, missionResult, missionView, onlyDotsDiffer, startMission,
   type LearnerState, type MissionPhase, type MissionState, MissionError,
 } from "@hospodar/domain";
 import { exercises, isDraft, type ClozeExercise } from "../content/cloze.ts";
@@ -13,7 +13,9 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { LocationScheme } from "../ui/LocationScheme.tsx";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { debouncedSave } from "../ui/leaveFlush.ts";
 
 const STEPS: Array<{ phase: MissionPhase; label: string }> = [
   { phase: "answer", label: "Спроба" },
@@ -135,15 +137,14 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
     if (!ready || blocked || mission.phase === "done" || busy.current) return;
     if (mission.phase === "answer" && !input && draftRevision.current === 0) return;
     const generation = editGeneration.current;
-    const timeout = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (generation !== editGeneration.current) return;
       void enqueueCheckpoint(mission, input).catch(e => {
         setDraftStatus("error");
         setError("Автозбереження не підтверджено (" +
           String((e as { code?: string })?.code ?? "SAVE_FAILED") + "). " + writeFailureAdvice(e));
       });
-    }, 650);
-    return () => clearTimeout(timeout);
+    });
   }, [mission, input, task, ready, blocked]);
 
   // Read the actual control synchronously before any state update can rerender it.
@@ -274,7 +275,14 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
 
       {view.showPrompt && <p className="prompt" lang="fi">{task.prompt_fi}</p>}
       {view.showRepairHint && (
-        <p className="feedback warn" role="status">Поки не так. {repairQuestionFor(task.grammar_tag)} Правильну форму покажемо після другої спроби.</p>
+        <p className="feedback warn" role="status">
+          {onlyDotsDiffer(task, mission.firstAnswer)               // E07-G04 / FEED: name the slip, never forgive it
+            ? <span data-testid="dots-hint">Поки не так, але різниця лише в крапках над літерами: <span lang="fi">a</span> чи <span lang="fi">ä</span>,
+                {" "}<span lang="fi">o</span> чи <span lang="fi">ö</span>. У фінській це різні звуки, а голосна закінчення підлаштовується під голосні
+                слова: <span lang="fi">talossa</span>, але <span lang="fi">kylässä</span>.<span className="fi-letters-note"> Немає <span lang="fi">ä</span>
+                {" "}чи <span lang="fi">ö</span> на клавіатурі — є кнопки під полем.</span></span>
+            : <>Поки не так. {repairQuestionFor(task.grammar_tag)}</>}
+          {" "}Правильну форму покажемо після другої спроби.</p>
       )}
       {view.showKey && (
         <div className="feedback" role="status">
@@ -287,7 +295,9 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
           })()}
           {mission.firstCorrect === false && (                               // the own tries beside it, so the difference can be seen
             <p className="muted" data-testid="mission-own">Твоя перша спроба: <span lang="fi">{mission.firstAnswer}</span>
-              {mission.secondAnswer && <> · друга: <span lang="fi">{mission.secondAnswer}</span></>}</p>
+              {mission.secondAnswer && <> · друга: <span lang="fi">{mission.secondAnswer}</span></>}
+              {(onlyDotsDiffer(task, mission.firstAnswer) || (mission.repairCorrect === false && onlyDotsDiffer(task, mission.secondAnswer)))
+                && <span data-testid="dots-note"> Різниця лише в крапках над літерами (<span lang="fi">a/ä, o/ö</span>) — у фінській це різні літери й різні звуки.</span>}</p>
           )}
           {task.explanation_uk && <p><UkWithFi text={task.explanation_uk} /></p>}
           {mission.firstCorrect !== null && (() => {                          // LE-11: the own mark and the answer, one calm sentence
@@ -309,6 +319,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
               {mission.phase === "transfer"
                 ? <textarea id="mission-input" className="answer" lang="fi" rows={3} maxLength={1600} disabled={working} value={input} onChange={e => { inputRef.current = e.target.value; editGeneration.current++; setInput(e.target.value); setDraftStatus("dirty"); }} aria-describedby={error ? "mission-error" : undefined} />
                 : <input id="mission-input" className="answer" lang="fi" autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={working} value={input} onChange={e => { inputRef.current = e.target.value; editGeneration.current++; setInput(e.target.value); setDraftStatus("dirty"); }} aria-describedby={error ? "mission-error" : undefined} />}
+              <FinnishLetters target="mission-input" disabled={working} />
             </>
           )}
           {mission.phase === "answer" && (

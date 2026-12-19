@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { reviewBanks } from "../content/reviewBanks.ts";
-import { declaredLevel, isKeyField, resolveKey } from "./reviewFields.ts";
+import { declaredLevel, isKeyField, keyCues, resolveKey, stimulusOf } from "./reviewFields.ts";
 
 /** Every record (the item and anything nested in it) of every unit the S2 reviewer workspace shows. */
 function records(): Record<string, unknown>[] {
@@ -26,6 +26,36 @@ describe("S2 reviewer workspace: what a reviewer is shown about a key (QL-01)", 
     const q1 = (reading.item.questions as Record<string, unknown>[])[0]!;
     expect(q1.correct_index).toBe(1);
     expect(resolveKey(q1, "correct_index")).toEqual({ option: "Ei tarvitse" });   // not «Kyllä, joka kerta», the first one counted from 1
+  });
+
+  test("item-writing cues beside a key: clearly the longest option, or the only option found word for word in the text; a cue, never a verdict", () => {
+    const LONG = "ключ помітно найдовший із варіантів — уважний учень може вгадати за довжиною";
+    const SCAN = "ключ дослівно є в тексті, а інших варіантів там немає — його можна знайти пошуком слова, не розуміючи";
+    const text = "Huolto tehdään kellarissa, joten työntekijöiden ei tarvitse tulla asuntoihin.";
+    expect(keyCues({ options_fi: ["Pihalla", "Kellarissa", "Jokaisen asunnon keittiössä"], correct_index: 1 }, "correct_index", text)).toEqual([SCAN]);
+    expect(keyCues({ options_fi: ["Uusi laite tai rahat takaisin", "Vain uusi laite", "Maksullinen korjaus"], correct_index: 0 }, "correct_index", null)).toEqual([LONG]);
+    expect(keyCues({ options_fi: ["Keskiviikkona", "Maanantaina", "Tiistaina"], correct_index: 0 }, "correct_index", null)).toEqual([]);   // longest, not clearly
+    expect(keyCues({ options_fi: ["kellarissa", "pihalla", "asuntoihin"], correct_index: 0 }, "correct_index", text)).toEqual([]);         // a distractor is there too
+    expect(keyCues({ options_fi: ["Oikein", "Väärin"], correct_index: 0 }, "correct_index", text)).toEqual([]);                             // two options: no cue
+    expect(keyCues({ options_fi: ["a", "b", "c"], correct_index: 5 }, "correct_index", text)).toEqual([]);                                 // a broken key is resolveKey's
+    expect(keyCues({ options_fi: ["Kellarissa", "Pihalla", "Katolla"], correct_index: 0 }, "options_fi", text)).toEqual([]);              // only beside the key
+    expect(stimulusOf({ text_fi: "Teksti.", transcript_fi: "Muu." })).toBe("Teksti.");
+    expect(stimulusOf({ title_fi: "Otsikko" })).toBeNull();
+    // Across every bank the reviewer opens: some keys carry a cue, most do not (a cue for all would be noise).
+    let keyed = 0, cued = 0;
+    for (const bank of reviewBanks) for (const unit of bank.units) {
+      const stimulus = stimulusOf(unit.item);
+      const walk = (v: unknown) => {
+        if (Array.isArray(v)) { v.forEach(walk); return; }
+        if (!v || typeof v !== "object") return;
+        const r = v as Record<string, unknown>;
+        if (typeof r.correct_index === "number") { keyed++; if (keyCues(r, "correct_index", stimulus).length) cued++; }
+        Object.values(r).forEach(walk);
+      };
+      walk(unit.item);
+    }
+    expect(cued).toBeGreaterThan(0);
+    expect(cued / keyed).toBeLessThan(0.5);
   });
 
   test("a key that points at no option, or an answer that is not among the choices, is named instead of passed", () => {

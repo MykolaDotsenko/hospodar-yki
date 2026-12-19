@@ -21,6 +21,7 @@ import { ExamCoverage } from "./ExamCoverage.tsx";
 import { RaterPackageButton } from "./RaterPackageButton.tsx";
 import { ExamKeyboardCheck } from "./ExamKeyboardCheck.tsx";
 import { YkiAudioGuide } from "./YkiAudioGuide.tsx";
+import { debouncedSave } from "../ui/leaveFlush.ts";
 
 /** EXAM practice rehearsal UI. Neutral, Finnish instructions, no learning cues, hints or feedback before a durable finish. */
 const SKILL_FI: Record<ExamItem["skill"], string> = { reading: "Tekstin ymmärtäminen", listening: "Puheen ymmärtäminen", writing: "Kirjoittaminen", speaking: "Puhuminen" };
@@ -69,8 +70,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
   }, [actor, snap, session]);
   useEffect(() => {                                                       // draft autosave: 1.2 s after the last keystroke, never blocks typing
     if (!snap.context.dirty || snap.context.composingItemId || !snap.matches("active")) return;
-    const t = setTimeout(() => actor.send({ type: "AUTOSAVE" }), 1200);
-    return () => clearTimeout(t);
+    return debouncedSave(() => actor.send({ type: "AUTOSAVE" }), 1200);   // or at once when the page is hidden or closed
   }, [actor, snap]);
   const [recording, setRecording] = useState(false);
   const pruned = useRef<string | null>(null);

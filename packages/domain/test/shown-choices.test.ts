@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  buildItems, clockCard, listeningReducer, listeningView, practiceReducer, practiceView, shownChoices, shuffleOptions, skillCheckView, startListening,
-  startPractice, startSkillCheck, tenseCard, type ListeningLesson, type SkillCheckItem,
+  buildItems, clockCard, diagnosticReducer, diagnosticView, listeningReducer, listeningView, masterclassReducer, masterclassView, practiceReducer, practiceView,
+  readingReducer, readingView, shownChoices, shuffleOptions, skillCheckView, startDiagnostic, startListening, startMasterclass, startPractice, startReading,
+  startSkillCheck, tenseCard, toMasterclass, type DiagnosticBaseline, type ListeningLesson, type MasterclassLesson, type ReadingItem, type SkillCheckItem,
 } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
@@ -93,5 +94,46 @@ describe("keyed choices are shown in a per-question order, not the file order (f
     expect(fileFirst / choice.length).toBeGreaterThan(0.5);                       // the authored bias
     expect(shownFirst / choice.length).toBeLessThan(0.5);
     for (const i of items.filter(x => x.kind === "boolean")) expect(shownChoices(i.id, i.options!).map(c => c.text_fi)).toEqual(["Oikein", "Väärin"]);
+  });
+
+  it("reading, masterclasses and the diagnostic show choices in the per-question order too: the reading pack never puts its key last in the file — as shown it does; the answer stays the file index", () => {
+    // Reading: in the file the key is never the last of three options, so «not the last one» passed as understanding.
+    const reading: ReadingItem[] = json("learning/exercises/b1/contextual/reading-pack-v1.json").items;
+    const keyed = reading.flatMap(it => it.questions.filter(q => q.type === "single_choice").map(q => ({ item: it, q })));
+    expect(keyed.length).toBeGreaterThanOrEqual(9);
+    expect(keyed.filter(({ q }) => q.correct_index === q.options_fi!.length - 1)).toHaveLength(0);          // the file bias guarded against
+    const shownAt = keyed.map(({ item, q }) => {
+      let s = startReading(item);
+      while (item.questions[s.index]!.id !== q.id) {                                                    // earlier questions: any answer
+        const e = item.questions[s.index]!;
+        s = readingReducer(s, item, { type: "ANSWER", questionId: e.id, value: e.type === "single_choice" ? "0" : e.type === "true_false" ? "true" : "vastaus" });
+      }
+      const v = readingView(s, item);
+      expect(v.question!.choices!.map(c => c.text_fi)).toEqual(shownChoices(q.id, q.options_fi!).map(c => c.text_fi));
+      const key = v.question!.choices!.find(c => c.text_fi === q.options_fi![q.correct_index!])!;
+      const after = readingReducer(s, item, { type: "ANSWER", questionId: q.id, value: String(key.index) });
+      expect(after.answers[q.id]).toBe(String(q.correct_index));                                        // the file index is stored
+      return v.question!.choices!.indexOf(key);
+    });
+    expect(shownAt.filter(p => p === 2).length).toBeGreaterThanOrEqual(1);                             // as shown, the key is sometimes last
+    expect(new Set(shownAt).size).toBe(3);
+
+    // Masterclasses: question ids repeat across lessons («check-1»), so the order is seeded with the lesson id as well.
+    const lessons = (json("learning/exercises/b1/masterclasses/lessons.json").lessons as MasterclassLesson[]).map(toMasterclass).filter(m => m !== null);
+    const firstOrders = new Set(lessons.map(m => JSON.stringify(masterclassView(startMasterclass(m), m).question!.choices.map(c => c.index))));
+    expect(firstOrders.size).toBeGreaterThanOrEqual(2);                                                // not one fixed permutation for every «check-1»
+    for (const m of lessons) {
+      const q = m.questions[0]!, v = masterclassView(startMasterclass(m), m);
+      expect(v.question!.choices.map(c => c.text_fi).sort()).toEqual([...q.options_fi].sort());
+      const key = v.question!.choices.find(c => c.text_fi === q.options_fi[q.correct_index])!;
+      expect(masterclassReducer(startMasterclass(m), m, { type: "ANSWER", index: key.index }).answers[0]).toBe(q.correct_index);
+    }
+
+    // Diagnostic: the same rule; the stored answer is the option's place in the file.
+    const b: DiagnosticBaseline = json("learning/exercises/b1/diagnostics/baseline-v1.json");
+    const s0 = startDiagnostic(b), q0 = b.reading.questions[0]!, v0 = diagnosticView(s0, b);
+    expect(v0.question!.choices).toEqual(shownChoices(q0.id, q0.options));
+    const k0 = v0.question!.choices.find(c => c.text_fi === q0.options[q0.correct_index])!;
+    expect(diagnosticReducer(s0, b, { type: "ANSWER_READING", questionId: q0.id, optionIndex: k0.index }).readingAnswers[q0.id]).toBe(q0.correct_index);
   });
 });

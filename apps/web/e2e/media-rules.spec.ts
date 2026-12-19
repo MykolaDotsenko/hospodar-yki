@@ -155,6 +155,16 @@ test("media rules · media library: every recording and video is quiet and loads
   }
 });
 
+test("media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-media").click();
+  const echo = page.getByTestId("echo-numbers_1_24");
+  await echo.locator("summary").click();
+  await expect(echo.getByRole("button", { name: "Слухати фразу" })).toBeVisible();
+  expect(await echo.locator("audio").evaluateAll(els => els.map(e => { const m = e as HTMLAudioElement; return [m.paused, m.autoplay, m.controls, m.preload]; })))
+    .toEqual([[true, false, false, "none"]]);                                                      // no own take yet; no controls: only the learner's button
+});
+
 test("strategic audio notes in the delayed listening check: own notes while listening (not support, answers stay scored), back next to the keys, never stored", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await page.goto("./");

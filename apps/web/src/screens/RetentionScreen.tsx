@@ -7,6 +7,7 @@ import { SkillChecks } from "./SkillChecks.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { countUk } from "../ui/formatUk.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 /**
  * LE-10 / IV-REQ-03: independent 7/14/30-day retrieval, then optional
@@ -110,6 +111,7 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
           <textarea id="ret-input" className="answer" lang="fi" rows={3} maxLength={1600}
             value={text} disabled={status === "saving"}
             onChange={e => setText(e.target.value)} />
+          <FinnishLetters target="ret-input" disabled={status === "saving"} />
           {typeof status === "object" && <p className="feedback error" role="alert">{status.error}</p>}
           <div className="actions">
             <button type="submit" className="btn" disabled={status === "saving" || !text.trim()}>

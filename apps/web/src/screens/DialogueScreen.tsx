@@ -13,15 +13,23 @@ import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { isPublishedItem } from "../content/release.ts";
 import { countUk } from "../ui/formatUk.ts";
+import { debouncedSave } from "../ui/leaveFlush.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: DialogueDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+/** An own spoken role-play (a few turns), cut off after three minutes; heard only in this tab. */
+const DIALOGUE_TAKE_MAX_MS = 180_000;
+
+export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back, onEcho }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
-  back?: { label: string; go: () => void } }) {
+  back?: { label: string; go: () => void };
+  /** shadowing: the dialogues are text only, so the speaking area points to a live voice — the echo player of the media library. */
+  onEcho?: () => void }) {
   const [selected, setSelected] = useState<DialogueItem | null>(() => dialogues.find(d => d.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -87,6 +95,14 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
           </button></li>
         ))}
       </ul>
+      {onEcho && <>
+        <h2>Вимова</h2>
+        <ul className="choices" aria-label="Вимова">
+          <li><button type="button" className="choice" onClick={onEcho} data-testid="to-echo">
+            <span>Повторювати за живим голосом — фраза за фразою</span><small>Справжні записи з медіатеки · нічого не записується без твого дозволу й не оцінюється</small>
+          </button></li>
+        </ul>
+      </>}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );
@@ -116,6 +132,9 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   // Optional own plan before the first own production (pre-task-planning): session only, hidden while replying, back after.
   const production = item.negotiation ? "roleplay" : "transfer";
   const [planStep, setPlanStep] = useState<"none" | "editing" | "done">("none");
+  const [voiceConsent, setVoiceConsent] = useState(false);              // own voice (LEARN-10): only after the own tick, only in this tab
+  const [roleplayTake, setRoleplayTake] = useTakeUrl();
+  const [transferTake, setTransferTake] = useTakeUrl();
   const [plan, setPlan] = useState("");
   const ownPlan = planStep === "done" && plan.trim() ? plan.trim() : null;
   const planForm = (
@@ -161,13 +180,12 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   useEffect(() => {
     if (busy.current || s.phase === "done" || (!text && draftRevision.current === 0)) return;
     const id = generation.current;
-    const timer = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
       void checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error"); setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
-    }, 650);
-    return () => clearTimeout(timer);
+    });
   }, [s, text, item]);
   function changeText(next: string) {
     inputRef.current = next; generation.current++;
@@ -279,6 +297,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           {v.intent_uk && <p className="turn-goal" id="dlg-goal" data-testid="dialogue-goal"><span className="muted">Твоє завдання в цій репліці:</span> {v.intent_uk}</p>}
           <input id="dlg-reply" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)}
             {...(v.intent_uk ? { "aria-describedby": "dlg-goal" } : {})} />
+          <FinnishLetters target="dlg-reply" disabled={working} />
           <div className="actions">
             <button type="submit" className="btn" disabled={working}>Сказати</button>
             <button type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "SKIP_REPLY" })}>Пропустити й подивитися сценарій</button>
@@ -288,6 +307,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "REPHRASE", text: inputRef.current }); }} noValidate>
           <label className="field" htmlFor="dlg-rephrase">Скажи те саме фінською іншими словами або простіше (зразок побачиш після цього)</label>
           <input id="dlg-rephrase" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+          <FinnishLetters target="dlg-rephrase" disabled={working} />
           <div className="actions"><button type="submit" className="btn" disabled={working}>Сказати інакше</button></div>
         </form>
       ) : v.awaitingRepairConfirm ? (
@@ -310,6 +330,10 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           {planOffer}{planHiddenNote}
           <label className="field" htmlFor="dlg-roleplay">Твої репліки фінською (без оцінки). Після цього умова зміниться.</label>
           <textarea id="dlg-roleplay" className="answer" lang="fi" rows={4} disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+          <FinnishLetters target="dlg-roleplay" disabled={working} />
+          <OwnTakeRecorder consent={voiceConsent} onConsent={setVoiceConsent} url={roleplayTake} onUrl={setRoleplayTake} maxMs={DIALOGUE_TAKE_MAX_MS}
+            audioLabel="Твій запис ролі" deniedHint="Скажи свої репліки вголос без запису й запиши їх текстом."
+            hint="Послухай себе: чи зрозуміла б тебе ця людина? Допиши або виправ текст, якщо хочеш. Запис зникне, коли закриєш діалог." />
           <div className="actions"><button type="submit" className="btn" disabled={working}>Далі</button></div>
         </form>
       )}
@@ -318,6 +342,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, text: inputRef.current }); }} noValidate>
           <label className="field" htmlFor="dlg-q"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></label>
           <input id="dlg-q" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+          <FinnishLetters target="dlg-q" disabled={working} />
           <div className="actions"><button type="submit" className="btn" disabled={working}>Відповісти</button></div>
         </form>
       ) : (
@@ -343,12 +368,22 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
             <>
               <p className="muted">Ситуація: <span lang="fi">{v.transfer_fi}</span></p>
               <p><strong>Ти сказав(ла):</strong> <span lang="fi">{v.roleplay}</span></p>
+              {roleplayTake && (
+                <div className="audio-box" data-testid="own-take-roleplay">
+                  <p className="muted">Твій запис ролі — послухай, як ти це сказав(ла), перш ніж відповісти по-новому.</p>
+                  <audio controls preload="none" src={roleplayTake} aria-label="Твій запис ролі" />
+                </div>
+              )}
               {planBack}
               <div className="prompt" lang="fi">{v.change_fi}</div>
             </>
           ) : <><div className="prompt" lang="fi">{v.transfer_fi}</div>{planOffer}{planHiddenNote}</>}
           <label className="field" htmlFor="dlg-transfer">{v.change_fi ? "Що ти скажеш тепер? Фінською, без оцінки" : "Твої репліки фінською (можна потім сказати вголос; без оцінки)"}</label>
           <textarea id="dlg-transfer" className="answer" lang="fi" rows={4} disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+          <FinnishLetters target="dlg-transfer" disabled={working} />
+          <OwnTakeRecorder consent={voiceConsent} onConsent={setVoiceConsent} url={transferTake} onUrl={setTransferTake} maxMs={DIALOGUE_TAKE_MAX_MS}
+            audioLabel="Твій запис у зміненій ситуації" deniedHint="Скажи вголос без запису й запиши текстом."
+            hint={`Послухай себе: ${v.change_fi ? "чи сказав(ла) ти, що змінилося і що тобі тепер потрібно?" : "чи зрозуміла б тебе ця людина?"} Запис зникне, коли закриєш діалог; зберігається лише текст.`} />
           <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Зберегти й завершити"}</button></div>
         </form>
       )}

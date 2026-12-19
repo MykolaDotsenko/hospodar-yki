@@ -10,6 +10,8 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { StepUp } from "./StepUp.tsx";
 import { PeerFeedback, PeerShare } from "./PeerReview.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { debouncedSave } from "../ui/leaveFlush.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -141,13 +143,12 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
   useEffect(() => {
     if (busy.current || s.phase === "done" || (s.phase === "write" && !text && draftRevision.current === 0)) return;
     const id = generation.current;
-    const timer = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
       void checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error"); setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
-    }, 650);
-    return () => clearTimeout(timer);
+    });
   }, [s, text, item]);
 
   function changeText(value: string) {
@@ -262,6 +263,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       <label className="field" htmlFor={id}>{label}</label>
       <textarea id={id} className="answer" lang="fi" rows={7} maxLength={CLINIC_MAX_CHARS} disabled={working}
         value={text} onInput={e => { inputRef.current = e.currentTarget.value; }} onChange={e => changeText(e.target.value)} />
+      <FinnishLetters target={id} disabled={working} />
       {/* A neutral count for the learner's own sense of length — no target, no score, nothing about YKI requirements. */}
       <p className="muted word-count" data-testid="word-count">Слів: {(text.match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu) ?? []).length}</p>
     </>

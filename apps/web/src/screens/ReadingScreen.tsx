@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, readingEvidence, readingReducer, readingView, startReading, ReadingError,
+import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, readingEvidence, readingReducer, readingView, scheduleMarkedWords, startReading, ReadingError,
   type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession } from "@hospodar/domain";
 import { readingGlossesDraft, readingItems } from "../content/reading.ts";
-import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
+import { wordCards } from "../content/words.ts";
+import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { readingPayload, validReadingDraft } from "../storage/readingDraft.ts";
 import type { LearnerRepository, ReadingDraftRow } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -11,6 +12,8 @@ import { Icon } from "../ui/icons.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk } from "../ui/formatUk.ts";
+import { debouncedSave } from "../ui/leaveFlush.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
@@ -134,6 +137,14 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
     return true;
   });
   const withGlosses = glossUi.withGlosses;
+  /** Mark an opened word «повторити згодом» (a toggle): kept in the session and its device draft, scheduled by finish(). */
+  function markWord(term: string) {
+    if (busy.current) return;
+    let next: ReadingSession;
+    try { next = readingReducer(latest.current, item, { type: "MARK_WORD", term }); } catch { return; }
+    latest.current = next; setS(next);
+    void checkpoint(next, inputRef.current).catch(handleError);
+  }
   // A new phase starts at its heading; the next question of the same phase gets the focus itself, so on a phone the
   // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).
   const questionRef = useRef<HTMLSpanElement>(null);
@@ -162,14 +173,13 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   useEffect(() => {
     if (busy.current || s.phase === "done" || (s.phase === "questions" && !value && draftRevision.current === 0)) return;
     const id = generation.current;
-    const timer = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
       void checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error");
         setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
-    }, 650);
-    return () => clearTimeout(timer);
+    });
   }, [s, value, item]);
 
   function changeValue(next: string) {
@@ -211,6 +221,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       await checkpoint(latest.current, exact);
       let state = snap.current.state;
       for (const ev of keepFirstAttempts(state, readingEvidence(next, item))) state = addDiagnostic(state, ev);
+      state = scheduleMarkedWords(state, markedWordIds(item.id, next.review, wordCards));   // in the same atomic write
       const saved = await repository.finishReadingDraft(state, snap.current.revision, draftRevision.current, item.id, exact);
       snap.current = saved; onSaved(saved);
       draftRevision.current = 0; lastWritten.current = "";
@@ -269,7 +280,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
             </div>;
           })()}
           {v.showText && v.glosses && (
-            <GlossBox g={glossUi} draft={readingGlossesDraft(item.id)}>
+            <GlossBox g={glossUi} draft={readingGlossesDraft(item.id)} mark={{ marked: v.review, toggle: markWord, disabled: working }}>
               {s.phase === "questions" && <p className="muted" data-testid="gloss-rule">{v.supportedFrom
                 ? `Ти відкрив(ла) переклад слова: відповіді з питання ${v.supportedFrom} збережуться як «з підтримкою», без балу.`
                 : "Переклад — це підтримка: якщо відкриєш його, відповідь на це й наступні питання збережеться як «з підтримкою», без балу."}</p>}
@@ -280,13 +291,13 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           {s.phase === "questions" && answeredBefore.size > 0 && <p className="muted" data-testid="rd-repeat">Ти вже читав(ла) цей текст: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
           {s.phase === "questions" && v.question && (
             <form onSubmit={e => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, value: inputRef.current }); }} noValidate>
-              {v.question.options_fi ? (
+              {v.question.choices ? (
                 <fieldset className="choices-set" disabled={working}>
                   <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
-                  {v.question.options_fi.map((o, i) => {
-                    const val = v.question!.type === "true_false" ? (i === 0 ? "true" : "false") : String(i);
-                    return <label key={`${v.question!.id}-${i}`} className="radio">
-                      <input type="radio" name="rq" checked={value === val} onChange={() => changeValue(val)} /> <span lang="fi">{o}</span>
+                  {v.question.choices.map(({ index, text_fi }) => {                 // shown order; the value is the file index
+                    const val = v.question!.type === "true_false" ? (index === 0 ? "true" : "false") : String(index);
+                    return <label key={`${v.question!.id}-${index}`} className="radio">
+                      <input type="radio" name="rq" checked={value === val} onChange={() => changeValue(val)} /> <span lang="fi">{text_fi}</span>
                     </label>;
                   })}
                 </fieldset>
@@ -296,6 +307,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
                   <input id="rq-open" className="answer" lang="fi" autoComplete="off" maxLength={600} disabled={working}
                     value={value} onInput={e => { inputRef.current = e.currentTarget.value; }}
                     onChange={e => changeValue(e.target.value)} />
+                  <FinnishLetters target="rq-open" disabled={working} />
                 </>
               )}
               {error && <p className="feedback error" role="alert">{error}</p>}
@@ -352,6 +364,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           <textarea id="rd-transfer" className="answer" lang="fi" rows={4} maxLength={1600} disabled={working} value={value}
             onInput={e => { inputRef.current = e.currentTarget.value; }}
             onChange={e => changeValue(e.target.value)} />
+          <FinnishLetters target="rd-transfer" disabled={working} />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Зберегти й завершити"}</button></div>
         </form>
@@ -374,6 +387,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       {s.phase === "done" && (
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — {answeredBefore.size > 0 ? "повторення, без балу (перші лишаються такими, як були)" : <>з першої спроби{s.glossFrom !== undefined ? " (після перекладу слова — з підтримкою, без балу)" : ""}</>}; відкриті відповіді й нове завдання — без оцінки.</p>
+          <WordsScheduled count={markedWordIds(item.id, s.review, wordCards).length} />
           <MediationStep itemId={item.id} title_fi={item.title_fi} text_fi={item.text_fi} repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />
           <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку текстів"}</button></div>
         </div>

@@ -61,3 +61,19 @@ describe("LEARN Listening support-aware checkpoint reducer replay", () => {
     expect(validListeningDraft({ ...listeningPayload(s, "", lesson), session: { ...s, audioStarts: 0 } }, lesson)).toBe(false);
   });
 });
+
+describe("LEARN Listening: words marked in the review after the own answers", () => {
+  const review = () => listeningReducer(answerAll(), lesson, { type: "OPEN_REVIEW" });
+  const terms = ["pysäkki", "kuljettaja"];
+  it("a pause in the review keeps the marked words; only glossed words of the lesson, only in the review", () => {
+    const marked = listeningReducer(listeningReducer(review(), lesson, { type: "MARK_WORD", term: terms[0]! }), lesson, { type: "MARK_WORD", term: terms[1]! });
+    expect(validListeningDraft(listeningPayload(marked, "", lesson), lesson, terms)).toBe(true);
+    expect(validListeningDraft(listeningPayload(marked, "", lesson), lesson)).toBe(false);                 // not a glossed word of this lesson
+    expect(validListeningDraft(listeningPayload(marked, "", lesson), lesson, [terms[0]!])).toBe(false);
+    const unmarked = listeningReducer(listeningReducer(marked, lesson, { type: "MARK_WORD", term: terms[0]! }), lesson, { type: "MARK_WORD", term: terms[1]! });
+    expect(validListeningDraft(listeningPayload(unmarked, "", lesson), lesson, terms)).toBe(true);
+    const feedback = answerAll();
+    for (const forged of [{ ...feedback, review: [terms[0]!] }, { ...review(), review: [] }, { ...review(), review: [terms[0]!, terms[0]!] }])
+      expect(validListeningDraft(listeningPayload(forged as ListeningSession, "", lesson), lesson, terms)).toBe(false);
+  });
+});

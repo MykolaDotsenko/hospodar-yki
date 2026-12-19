@@ -9,6 +9,8 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { debouncedSave } from "../ui/leaveFlush.ts";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const NEXT_UK = {
@@ -97,11 +99,10 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
         (s.step === "speaking_check" && s.speaking.voiceRecorded) ||
         (s.step === "reading" && pick === null && revision.current === 0)) return;
     const id = generation.current;
-    const timer = setTimeout(() => {
+    return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
       void checkpoint(current.current, textRef.current, pickRef.current).catch(failure);
-    }, 650);
-    return () => clearTimeout(timer);
+    });
   }, [loaded.kind, s, text, pick]);
   // A voice clip lives only in this tab: the durable draft keeps the typed plan, or returns to the speaking step.
   const durableOf = (next: DiagnosticSession): DiagnosticSession => {
@@ -241,8 +242,8 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
             void advance({ type: "ANSWER_READING", questionId: v.question!.id, optionIndex: pick }); }}>
             <fieldset className="choices-set">
               <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
-              {v.question.options.map((o, i) => (
-                <label key={`${v.question!.id}-${i}`} className="radio"><input type="radio" name="dq" checked={pick === i} onChange={() => setChoice(i)} /> <span lang="fi">{o}</span></label>
+              {v.question.choices.map(({ index, text_fi }) => (                               // shown order; the value is the file index
+                <label key={`${v.question!.id}-${index}`} className="radio"><input type="radio" name="dq" checked={pick === index} onChange={() => setChoice(index)} /> <span lang="fi">{text_fi}</span></label>
               ))}
             </fieldset>
             
@@ -275,6 +276,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           <p>Що має бути в тексті: <span lang="fi">{v.writingTask.points_fi.join(" · ")}</span>.</p>
           <label className="field" htmlFor="dg-writing">Твій текст фінською (без зразка; автоматично не оцінюється)</label>
           <textarea id="dg-writing" className="answer" lang="fi" rows={6} disabled={working} maxLength={PRODUCTION_MAX_CHARS} value={text} onChange={e => setTyped(e.target.value)} />
+          <FinnishLetters target="dg-writing" disabled={working} />
           
           <div className="actions"><button type="submit" className="btn">Готово — перевірити себе</button></div>
         </form>
@@ -380,6 +382,7 @@ function Speaking({ task, text, setText, error, onSubmit }: {
       )}
       <label className="field" htmlFor="dg-speaking">{supported ? "Або (чи також) напиши свій усний план чи відповідь" : "Мікрофон недоступний — напиши свій усний план чи відповідь"}</label>
       <textarea id="dg-speaking" className="answer" lang="fi" rows={4} maxLength={PRODUCTION_MAX_CHARS} value={text} onChange={e => setText(e.target.value)} />
+      <FinnishLetters target="dg-speaking" />
       
       <div className="actions"><button type="submit" className="btn" disabled={rec === "recording"}>Готово — перевірити себе</button></div>
     </form>

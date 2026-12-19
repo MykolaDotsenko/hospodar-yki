@@ -16,6 +16,8 @@ export * from "./reading.ts";
 export * from "./dataExport.ts";
 export * from "./dataRestore.ts";
 export * from "./practice.ts";
+export * from "./words.ts";
+export * from "./echo.ts";
 export * from "./skillRetention.ts";
 export * from "./examProfile.ts";
 export * from "./today.ts";
