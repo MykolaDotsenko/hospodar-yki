@@ -241,8 +241,8 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
             void advance({ type: "ANSWER_READING", questionId: v.question!.id, optionIndex: pick }); }}>
             <fieldset className="choices-set">
               <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
-              {v.question.options.map((o, i) => (
-                <label key={`${v.question!.id}-${i}`} className="radio"><input type="radio" name="dq" checked={pick === i} onChange={() => setChoice(i)} /> <span lang="fi">{o}</span></label>
+              {v.question.choices.map(({ index, text_fi }) => (                               // shown order; the value is the file index
+                <label key={`${v.question!.id}-${index}`} className="radio"><input type="radio" name="dq" checked={pick === index} onChange={() => setChoice(index)} /> <span lang="fi">{text_fi}</span></label>
               ))}
             </fieldset>
             

@@ -12,7 +12,12 @@
  * opened, every later answer is saved as `supported` and ungraded — never independent evidence (IV2-AC-14).
  *
  * Exam isolation (EXAM-11, YKI-FID-07): items used by an EXAM blueprint are never offered in LEARN.
+ *
+ * Choices are SHOWN in a per-question order (shownChoices), never the file order: the reading pack never puts its key
+ * last, so «not the last one» would have passed as understanding. The answer keeps the option's place in the file.
  */
+import { shownChoices } from "./media.ts";
+
 export interface ReadingQuestion {
   id: string; type: "single_choice" | "true_false" | "open"; prompt_fi?: string; statement_fi?: string;
   options_fi?: string[]; correct_index?: number; answer?: boolean; model_answer_fi?: string; evidence_fi: string;
@@ -216,7 +221,8 @@ export function readingView(s: ReadingSession, item: ReadingItem) {
     showText: s.phase !== "transfer" && s.phase !== "done",
     segments,
     question: q ? { id: q.id, type: q.type, n: s.index + 1, of: item.questions.length, prompt_fi: q.prompt_fi ?? q.statement_fi ?? "",
-      options_fi: q.type === "single_choice" ? q.options_fi! : q.type === "true_false" ? ["Oikein", "Väärin"] : null } : null,
+      options_fi: q.type === "single_choice" ? q.options_fi! : q.type === "true_false" ? ["Oikein", "Väärin"] : null,
+      choices: q.type === "single_choice" ? shownChoices(q.id, q.options_fi!) : q.type === "true_false" ? shownChoices(q.id, ["Oikein", "Väärin"]) : null } : null,
     results: reveal ? item.questions.map((x, i) => ({ id: x.id, n: i + 1, type: x.type, prompt_fi: x.prompt_fi ?? x.statement_fi ?? "",
       answer: s.answers[x.id] ?? null, chosen_fi: chosenOf(x, s.answers[x.id]), correct: correctOf(x, s.answers[x.id]),
       key_fi: x.type === "single_choice" ? x.options_fi![x.correct_index!]! : x.type === "true_false" ? (x.answer ? "Oikein" : "Väärin") : x.model_answer_fi!,

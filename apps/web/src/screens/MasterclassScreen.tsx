@@ -129,8 +129,8 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
         <form onSubmit={e => { e.preventDefault(); step({ type: "ANSWER", index: value === "" ? -1 : Number(value) }); }} noValidate>
           <fieldset className="choices-set">
             <legend>Питання {v.question.n} з {v.question.of}: <span lang="fi">{v.question.question_fi}</span></legend>
-            {v.question.options_fi.map((o, i) => (
-              <label key={i} className="radio"><input type="radio" name="mc-q" checked={value === String(i)} onChange={() => setValue(String(i))} /> <span lang="fi">{o}</span></label>
+            {v.question.choices.map(({ index, text_fi }) => (                                   // shown order; the value is the file index
+              <label key={index} className="radio"><input type="radio" name="mc-q" checked={value === String(index)} onChange={() => setValue(String(index))} /> <span lang="fi">{text_fi}</span></label>
             ))}
           </fieldset>
           {error && <p className="feedback error" role="alert">{error}</p>}

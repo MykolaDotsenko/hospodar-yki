@@ -290,13 +290,13 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           {s.phase === "questions" && answeredBefore.size > 0 && <p className="muted" data-testid="rd-repeat">Ти вже читав(ла) цей текст: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
           {s.phase === "questions" && v.question && (
             <form onSubmit={e => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, value: inputRef.current }); }} noValidate>
-              {v.question.options_fi ? (
+              {v.question.choices ? (
                 <fieldset className="choices-set" disabled={working}>
                   <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
-                  {v.question.options_fi.map((o, i) => {
-                    const val = v.question!.type === "true_false" ? (i === 0 ? "true" : "false") : String(i);
-                    return <label key={`${v.question!.id}-${i}`} className="radio">
-                      <input type="radio" name="rq" checked={value === val} onChange={() => changeValue(val)} /> <span lang="fi">{o}</span>
+                  {v.question.choices.map(({ index, text_fi }) => {                 // shown order; the value is the file index
+                    const val = v.question!.type === "true_false" ? (index === 0 ? "true" : "false") : String(index);
+                    return <label key={`${v.question!.id}-${index}`} className="radio">
+                      <input type="radio" name="rq" checked={value === val} onChange={() => changeValue(val)} /> <span lang="fi">{text_fi}</span>
                     </label>;
                   })}
                 </fieldset>

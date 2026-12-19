@@ -8277,6 +8277,10 @@
         {
           "file": "apps/web/e2e/workshop.spec.ts",
           "contains": "the set mixes NEW tasks of confusable forms without naming which form comes next"
+        },
+        {
+          "file": "packages/domain/test/shown-choices.test.ts",
+          "contains": "reading, masterclasses and the diagnostic show choices in the per-question order too: the reading pack never puts its key last in the file — as shown it does; the answer stays the file index"
         }
       ]
     },

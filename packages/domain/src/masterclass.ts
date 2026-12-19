@@ -18,6 +18,7 @@
  */
 import type { Skill } from "./learner.ts";
 import { answerPlaceSegments } from "./listening.ts";
+import { shownChoices } from "./media.ts";
 
 export interface MasterclassChoice { id: string; kind: "multiple_choice"; question_fi: string; options_fi: string[]; correct_index: number; evidence_fi: string }
 export interface MasterclassRepair { id: string; kind: "self_correction"; bad_example_fi: string; corrected_fi: string; explanation_uk: string }
@@ -139,7 +140,9 @@ export function masterclassView(s: MasterclassSession, m: Masterclass) {
     input_fi: after(["check", "checked", "repair", "repaired", "respond", "model"]) ? m.input_fi : null,
     /** The text cut into plain and «where this is» segments — marked only with the keys, after both own answers (as reading does). */
     segments: s.phase === "checked" ? evidenceSegments(m) : after(["check", "repair", "repaired", "respond", "model"]) ? [{ text: m.input_fi, questionNumber: null }] : null,
-    question: s.phase === "check" ? { n: s.answers.length + 1, of: m.questions.length, question_fi: m.questions[s.answers.length]!.question_fi, options_fi: m.questions[s.answers.length]!.options_fi } : null,
+    // Shown in a per-question order (its ids repeat across lessons, so the lesson id is part of the seed); the answer is the file index.
+    question: s.phase === "check" ? { n: s.answers.length + 1, of: m.questions.length, question_fi: m.questions[s.answers.length]!.question_fi, options_fi: m.questions[s.answers.length]!.options_fi,
+      choices: shownChoices(`${m.id}-${m.questions[s.answers.length]!.id}`, m.questions[s.answers.length]!.options_fi) } : null,
     results: s.phase === "checked" ? m.questions.map((q, i) => ({
       question_fi: q.question_fi, chosen_fi: q.options_fi[s.answers[i]!]!, correct: s.answers[i] === q.correct_index,
       key_fi: q.options_fi[q.correct_index]!, evidence_fi: q.evidence_fi,

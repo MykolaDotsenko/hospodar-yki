@@ -10,6 +10,7 @@
  * NOT valid for diagnosis; the learner is pointed to the recorded listening missions instead.
  */
 import { hasDiagnosticEvidence, type LearnerState, type Skill } from "./learner.ts";
+import { shownChoices } from "./media.ts";
 
 export interface DiagnosticReadingQuestion { id: string; prompt_fi: string; options: string[]; correct_index: number; explanation_uk?: string }
 export interface DiagnosticProductionTask { id: string; kind: string; prompt_fi: string; required_points_fi: string[] }
@@ -112,7 +113,7 @@ export function diagnosticView(s: DiagnosticSession, b: DiagnosticBaseline) {
     step: s.step,
     stepNumber: ({ reading: 1, reading_feedback: 1, writing: 2, writing_check: 2, speaking: 3, speaking_check: 3, summary: 4 } as const)[s.step],
     text: { title_fi: b.reading.title_fi, text_fi: b.reading.text_fi },
-    question: q ? { id: q.id, prompt_fi: q.prompt_fi, options: q.options, n: s.readingIndex + 1, of: b.reading.questions.length } : null,
+    question: q ? { id: q.id, prompt_fi: q.prompt_fi, options: q.options, choices: shownChoices(q.id, q.options), n: s.readingIndex + 1, of: b.reading.questions.length } : null,
     reading,
     writingTask: { id: w.id, prompt_fi: w.prompt_fi, points_fi: w.required_points_fi },
     // Points are shown with the task (what to cover) — that is the task, not an answer key.
