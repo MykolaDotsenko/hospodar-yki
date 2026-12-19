@@ -141,10 +141,12 @@ test.describe("failed load", () => {
     await expect(page.getByRole("alert").filter({ hasText: "Запис тут зараз не грає" })).toBeVisible();
     await page.unroute("**/*.ogg");
     await notice.getByRole("button", { name: "Спробувати ще раз" }).click();
-    await expect(notice).toHaveCount(0);
-    expect(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).error)).toBeNull();
     // It does what it says: the recording starts, as after ▶, and the player — not <body> — has the focus.
-    await expect.poll(() => page.locator("audio").evaluate(a => (a as HTMLAudioElement).paused)).toBe(false);
+    await expect.poll(() => page.locator("audio").evaluate(a => {
+      const m = a as HTMLAudioElement;
+      return m.error === null && !m.paused && m.currentTime > 0;
+    }), { timeout: 10_000 }).toBe(true);
+    await expect(notice).toHaveCount(0);
     await expect(page.locator("audio")).toBeFocused();
   });
 

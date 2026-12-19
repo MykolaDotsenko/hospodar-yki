@@ -6,15 +6,19 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 const SEG1 = "Sofia oli tilannut verkkokaupasta uuden takin";
 
-/** Presses the listen button, waits until the segment really sounds, then jumps past its end (a test need not sit through ~10 s). */
+/** Hear the real segment twice without a forced seek racing the next press in Firefox/WebKit. */
 async function hearSegment(page: Page, button: string) {
   await page.getByRole("button", { name: button }).click();
-  await expect(page.getByRole("button", { name: "Уривок звучить…" })).toBeDisabled();
-  await page.locator("audio").evaluate(a => { (a as HTMLAudioElement).currentTime = 30; });
+  await expect(page.getByRole("button", { name: "Уривок звучить…" })).toBeDisabled({ timeout: 10_000 });
+  await expect.poll(() => page.locator("audio").evaluate(a => {
+    const m = a as HTMLAudioElement;
+    return m.paused && !m.seeking && m.currentTime >= 10.7; // cue 1 ends at 10.703 s
+  }), { timeout: 20_000 }).toBe(true);
   await expect(page.getByRole("button", { name: "Уривок звучить…" })).toHaveCount(0);
 }
 
 test("dictogloss: listen (max twice) → write from memory → only then the original, shared word forms marked, ungraded; next time the next segment", async ({ page }) => {
+  test.setTimeout(75_000);
   await page.goto("./");
   await page.getByTestId("nav-listening").click();
   const item = page.getByRole("list", { name: "Диктоглос" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ });

@@ -42,9 +42,10 @@ export function admitVideo(e: MediaEntry, captionsPath: string | null | undefine
   return base;
 }
 
-/** "CC-BY-SA-3.0" / "CC BY-SA 3.0" → "CC BY-SA 3.0" (one display form for the same licence). */
+/** Use readable Creative Commons display names while retaining the exact licence and version. */
 export function normaliseLicence(l: string): string {
   const m = /^cc[- ]by(-sa)?[- ](\d\.\d)$/i.exec(l.trim());
+  if (/^cc0[- ]?1\.0$/i.test(l.trim())) return "CC0 1.0";
   return m ? `CC BY${m[1] ? "-SA" : ""} ${m[2]}` : l.trim();
 }
 

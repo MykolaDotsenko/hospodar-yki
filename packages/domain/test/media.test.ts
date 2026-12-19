@@ -35,6 +35,8 @@ describe("media rights gate (AGENTS media rule)", () => {
     expect(admitMedia({ ...ok, path: "assets/../secret.jpg" })).toMatchObject({ ok: false });
     expect(admitMedia({ ...illustrations[0]!, source_page: undefined })).toMatchObject({ ok: true, source: null });
     expect(["CC-BY-SA-3.0", "CC BY-SA 3.0", "cc-by-4.0"].map(normaliseLicence)).toEqual(["CC BY-SA 3.0", "CC BY-SA 3.0", "CC BY 4.0"]);
+    expect(["CC0-1.0", "CC0 1.0", "cc01.0"].map(normaliseLicence)).toEqual(["CC0 1.0", "CC0 1.0", "CC0 1.0"]);
+    expect(admitMedia({ ...ok, license: "CC0-1.0" })).toMatchObject({ ok: true, licence: "CC0 1.0" });
   });
   it("A11Y-03: a video is admitted only with a reviewed WebVTT caption file; the 3 open videos have none", () => {
     for (const v of video) expect(admitVideo(v, (v as { captions_path?: string }).captions_path)).toMatchObject({ ok: false, reason: expect.stringContaining("WCAG 1.2.2") });

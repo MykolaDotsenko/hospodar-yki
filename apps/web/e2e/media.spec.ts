@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -25,6 +26,7 @@ test("media library: licensed voices with credit, learner-started, same text in 
   const credits = page.locator(".credit");
   expect(await credits.count()).toBeGreaterThan(10);
   await expect(credits.filter({ hasText: "CC BY-SA 3.0" }).first()).toBeVisible();
+  await expect(page.getByTestId("recording-uusi").locator(".credit")).toContainText("CC0 1.0");
   expect(await serious(page)).toEqual([]);
   await page.getByLabel(/Про що текст\? Своїми словами/).first().fill("Tekstissä puhutaan rautatiestä.");
   await page.getByRole("button", { name: "Зберегти нотатку" }).first().click();
@@ -77,7 +79,11 @@ test("pictures: alt text, credit + licence link, ungraded description; uncaption
 test("external sources are link-only cards: https, new tab, noopener, no iframe/embed", async ({ page }) => {
   await open(page, "Зовнішні джерела");
   const links = page.getByRole("link", { name: /Відкрити на/ });
-  expect(await links.count()).toBe(68);
+  // Compare to the physical catalog, so additions are tested without a stale hard-coded count.
+  const catalog = JSON.parse(readFileSync(new URL("../../../sources/youtube/youtube-catalog.json", import.meta.url), "utf8")) as { items: { watch_url: string }[] };
+  expect(catalog.items.length).toBeGreaterThan(0);
+  await expect(links).toHaveCount(catalog.items.length);
+  expect((await links.evaluateAll(as => as.map(a => a.getAttribute("href")))).sort()).toEqual(catalog.items.map(l => l.watch_url).sort());
   for (const h of await links.evaluateAll(as => as.map(a => [a.getAttribute("href"), a.getAttribute("target"), a.getAttribute("rel")])))
     expect(h).toEqual([expect.stringMatching(/^https:\/\/(www\.)?youtube\.com\//), "_blank", "noopener noreferrer"]);
   await expect(page.locator("iframe, embed, object")).toHaveCount(0);
