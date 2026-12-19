@@ -8,6 +8,8 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { IN_RELEASE } from "../content/release.ts";
 import { durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { EchoPlayer } from "../ui/EchoPlayer.tsx";
+import { ECHO_BOUNDARIES_REVIEWED, echoCues } from "../content/echo.ts";
 import { levelRange, levelUk } from "../ui/formatUk.ts";
 
 type Snap = { state: LearnerState; revision: number };
@@ -28,6 +30,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
   /** One whole open recording with a task of its own: a gist note for talk, «repeat aloud» for a short phrase or numbers. */
   const recording = (r: OpenRecording) => {
     const parts = segmentsOf(r.path);
+    const cues = echoCues.get(r.id);                                    // phrase by phrase, to repeat aloud (shadowing)
     const level = r.level ? levelRange(r.level) : null;
     return (
       <li key={r.id} className="media-card" data-testid={`recording-${r.id}`}>
@@ -40,9 +43,15 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
             <ol className="parts">{parts.map((p, i) => <li key={p.id}><Player kind="audio" src={p.url} label={`Частина ${i + 1}`} /></li>)}</ol>
           </details>
         )}
+        {cues && (
+          <details className="why" data-testid={`echo-${r.id}`}>
+            <summary>Повторювати за голосом — фраза за фразою ({cues.length})</summary>
+            <EchoPlayer src={r.url} cues={cues} title={r.title_fi ?? sourceTitle(r.credit.source, r.id)} reviewed={ECHO_BOUNDARIES_REVIEWED} />
+          </details>
+        )}
         <CreditLine c={r.credit} />
         {REPEAT_ALOUD.has(r.topic ?? "")
-          ? <p data-testid={`repeat-aloud-${r.id}`}>Послухай і повтори вголос — так само, як у записі. Нічого не записується й не оцінюється.</p>
+          ? <p data-testid={`repeat-aloud-${r.id}`}>Послухай і повтори вголос — так само, як у записі. {cues ? "Нічого не оцінюється." : "Нічого не записується й не оцінюється."}</p>
           : note(`media-${r.id}`, "listening", "Про що запис? Своїми словами (фінською, без оцінки)")}
       </li>
     );

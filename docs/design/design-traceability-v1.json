@@ -14580,9 +14580,27 @@
     },
     {
       "id": "shadowing",
-      "status": "NOT_YET",
-      "plan": "Echo player with pauses and own local recording; needs human audio segments.",
-      "blocked_by": "LICENSED_HUMAN_AUDIO"
+      "status": "PARTIAL",
+      "blocked_by": "LICENSED_HUMAN_AUDIO",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/echo.spec.ts",
+          "contains": "echo player (shadowing): a phrase plays from its start and stops at its end, only from the learner's button; an own take is consented, tab-only and goes with the phrase"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before"
+        },
+        {
+          "file": "apps/web/src/content/echo.test.ts",
+          "contains": "every phrase list matches the exact recording bytes, a human open recording, and passes the check; boundaries are honestly unreviewed"
+        },
+        {
+          "file": "packages/domain/test/echo.test.ts",
+          "contains": "refuses empty, unordered, overlapping, too short, too long, outside or malformed cues"
+        }
+      ],
+      "gap": "Since 19.12.2026 an echo player in the media library («Повторювати за голосом — фраза за фразою») on two licensed human open recordings (numbers 1–24, 24 phrases; a metro-station dialogue, 10 phrases): one phrase at a time from the learner's own button, as often as wanted, no time pressure; a long phrase is marked to be spoken along with the voice; an optional own take only after consent, only in the tab, gone with the phrase — nothing stored or scored. Phrase boundaries are found automatically at pauses ≥ 0.35 s (scripts/build_echo_cues.py, tied to the file's sha256) and the player says they are unchecked; the two read-aloud monologues are left out (10 s without a pause; a shorter gap may be a double consonant). Gaps: no S2-checked boundaries or transcripts, one voice per recording, no multi-talker licensed set (R05), no own-take comparison beyond the learner's ear, and no expert intelligibility measure on new phrases (the method's measurement; needs raters)."
     },
     {
       "id": "gamification",
