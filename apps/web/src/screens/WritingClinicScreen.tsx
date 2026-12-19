@@ -8,14 +8,18 @@ import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { StepUp } from "./StepUp.tsx";
+import { PeerFeedback, PeerShare } from "./PeerReview.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
 const FOCUS_UK: Record<string, string> = { clarity: "зрозумілість", grammar: "граматика", register: "стиль", vocabulary: "лексика", content: "зміст", coherence: "зв'язність" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId }: {
+export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+  /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
+  back?: { label: string; go: () => void };
 }) {
   const [selected, setSelected] = useState<ClinicItem | null>(() => clinicItems.find(i => i.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -66,7 +70,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
-    initialDraft={resume ? loaded.draft : null} onExit={clear} onHome={onHome} />;
+    initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
   const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
   return (
     <section className="panel" data-accent="writing" aria-labelledby="wc-title">
@@ -87,10 +91,12 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   );
 }
 
-function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome }: {
+function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
   item: ClinicItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ClinicDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
 }) {
+  // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
+  const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<ClinicSession>(() => initialDraft?.session ?? startClinic(item));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -243,6 +249,12 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
     finally { busy.current = false; setWorking(false); }
   }
 
+  // The task stays in view after the first draft: the other person's draft, the model and the rewrite are all judged
+  // against what it asks for («Що має бути в тексті»), and the learner no longer sees it once the own draft is in.
+  const taskAgain = (
+    <p className="muted" data-testid="clinic-task-again">Завдання: <span lang="fi">{v.prompt_fi}</span>
+      {" "}· що має бути в тексті: <span lang="fi">{v.required.join(" · ")}</span></p>
+  );
   const titles = { write: "Твій текст", selfcheck: "Перевір себе", spot: "Знайди проблеми в чужій чернетці", issues: "Що варто змінити",
     model: "Зразок", rewrite: "Перепиши свій текст", transfer: "Нова ситуація — без зразка", done: "Готово" };
   const textarea = (id: string, label: string) => (
@@ -250,6 +262,8 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       <label className="field" htmlFor={id}>{label}</label>
       <textarea id={id} className="answer" lang="fi" rows={7} maxLength={CLINIC_MAX_CHARS} disabled={working}
         value={text} onInput={e => { inputRef.current = e.currentTarget.value; }} onChange={e => changeText(e.target.value)} />
+      {/* A neutral count for the learner's own sense of length — no target, no score, nothing about YKI requirements. */}
+      <p className="muted word-count" data-testid="word-count">Слів: {(text.match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu) ?? []).length}</p>
     </>
   );
 
@@ -260,12 +274,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       <ThresholdRoute steps={["Твій текст", "Розбір", "Переписування", "Нова ситуація"]}
         current={{ write: 0, selfcheck: 0, spot: 1, issues: 1, model: 1, rewrite: 2, transfer: 3, done: 4 }[s.phase]} accent="writing" />
       <TrustNote>Без автоматичної оцінки.</TrustNote>
-      {initialDraft && s.phase !== "done" && <p className="feedback" role="status">Незавершену майстерню відновлено з перевіреної чернетки на цьому пристрої.</p>}
-      {s.phase !== "done" && <p className="muted" role="status">
-        {status === "saving" ? "Зберігаю…" : status === "saved" ? "Чернетку збережено на цьому пристрої." :
-          status === "error" ? "Останнє збереження не підтверджено." : "Зміни зберігаються після короткої паузи. Для негайного запису натисни «Зберегти та вийти»."}
-        Незавершена майстерня не входить до JSON-копії прогресу.
-      </p>}
+      {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершену майстерню відновлено з перевіреної чернетки на цьому пристрої.</p>}
       {error && <p className="feedback error" role="alert">{error}</p>}
 
       {s.phase === "write" && planStep === "editing" && (
@@ -312,12 +321,14 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
           </fieldset>
           <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void persistFirst()}>
             {working ? "Зберігаю…" : "Зберегти чернетку й далі"}</button></div>
+          <PeerShare taskFi={v.prompt_fi} requiredFi={v.required} ownTextFi={v.ownDraft ?? ""} />
         </>
       )}
 
       {(s.phase === "spot" || s.phase === "issues") && (
         <>
           <p>{s.phase === "spot" ? "Це навмисно слабка чернетка іншої людини на те саме завдання. Познач речення, які ти б змінив(ла)." : item.feedback_uk}</p>
+          {taskAgain}
           <fieldset className="choices-set" disabled={working || s.phase === "issues"}>
             <legend>Чернетка</legend>
             {v.sentences.map((t, i) => {
@@ -329,7 +340,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
                   {issue && (
                     <p className="feedback warn">
                       <strong>{issue.found ? "Ти це помітив(ла)." : "Це варто змінити."}</strong> <span className="muted">({FOCUS_UK[issue.focus] ?? issue.focus})</span>{" "}
-                      <span lang="fi"><span className="learning-cue">{issue.fragment_fi}</span></span> — {issue.why_uk}
+                      <span lang="fi"><span className="learning-cue">{issue.fragment_fi}</span></span> — <UkWithFi text={issue.why_uk} />
                     </p>
                   )}
                 </div>
@@ -344,6 +355,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
 
       {s.phase === "model" && v.model && (
         <>
+          {taskAgain}
           <div className="prompt transcript" lang="fi">{v.model.text_fi}</div>
           <p className="muted">{v.model.note_uk}</p>
           <h2>Твій текст</h2>
@@ -357,22 +369,34 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
 
       {s.phase === "rewrite" && (
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void advance({ type: "SUBMIT_REWRITE", text: currentText() }); }} noValidate>
+          {taskAgain}
           <details className="why"><summary>Показати зразок ще раз</summary><div className="transcript" lang="fi">{v.model?.text_fi}</div></details>
           <ul>{v.selfCheck_uk.map(q => <li key={q}>{q}</li>)}</ul>
           <details className="why" data-testid="writing-criteria"><summary>Ширші ознаки для самоперевірки (не бал і не шкала YKI)</summary>
             <ul>{writingCriteria.map(c => <li key={c.key}>{c.label_uk}{c.description_uk ? ` — ${c.description_uk}` : ""}</li>)}</ul>
             {contentFirstHint && <p className="muted">{contentFirstHint.replace(/^Оціни/, "Перевір")}</p>}
           </details>
+          <PeerFeedback taskFi={v.prompt_fi} requiredFi={v.required} ownTextFi={v.ownDraft ?? ""} />
           {textarea("cl-rewrite", "Твій переписаний текст (не копіюй зразок — покращ свій)")}
           <div className="actions"><button type="submit" className="btn" disabled={working}>Далі: нова ситуація</button></div>
         </form>
       )}
 
       {s.phase !== "done" && (
-        <div className="actions">
-          <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-          <button type="button" className="btn secondary" disabled={working} onClick={() => void discard()}>Відкинути незавершену чернетку</button>
-        </div>
+        <>
+          {/* Under the task, next to «Зберегти та вийти»: the Finnish task and the own text come first. */}
+          <p className="muted" role="status" data-testid="clinic-save-state">
+            {status === "saving" ? "Зберігаю…" : status === "saved" ? "Чернетку збережено на цьому пристрої." :
+              status === "error" ? "Останнє збереження не підтверджено." : "Зміни зберігаються після короткої паузи. Для негайного запису натисни «Зберегти та вийти»."}
+            {" "}Незавершена майстерня не входить у копію даних («Мої дані»).
+          </p>
+          <div className="actions">
+            <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
+            {/* Only when there is something to discard: a kept draft, typed text, or a workshop past its first step. */}
+            {(draftRevision.current > 0 || text.trim() !== "" || s.phase !== "write") &&
+              <button type="button" className="btn secondary" disabled={working} onClick={() => void discard()}>Відкинути незавершену чернетку</button>}
+          </div>
+        </>
       )}
 
       {s.phase === "done" && v.diff && (
@@ -383,7 +407,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
               : p.kind === "added" ? <ins key={i}>{p.text}</ins> : <del key={i}>{p.text}</del>)}
           </p>
           <p className="muted">{v.diff.some(p => p.kind !== "same") ? "Підкреслене — додано, закреслене — прибрано." : "Ти не змінив(ла) текст."} Переписаний текст — керована спроба (після зразка); новий текст — самостійний. Усе збережено без оцінки.</p>
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку завдань</button></div>
+          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку завдань"}</button></div>
         </div>
       )}
       {s.phase === "done" && (                                         // graduated-task-sequencing: the same message, richer each step

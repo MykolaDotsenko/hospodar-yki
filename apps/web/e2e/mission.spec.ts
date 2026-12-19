@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 // First unattempted exercise for a fresh profile: b1-g-001 "Huomenna menen ___ (kirjasto)." → kirjastoon
@@ -43,7 +43,7 @@ test("home: two modes, honest exam status, no serious axe violations", async ({ 
   expect(await axe(page)).toEqual([]);
 });
 
-test("wrong → repair without key → feedback with key → transfer → saved; survives reload", async ({ page }) => {
+test("wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload", async ({ page }) => {
   await startMission(page);
   await expect(page.locator(".prompt[lang=fi]")).toContainText("kirjasto");
   await expect(page.getByText("Чернетка: ще не перевірено S2-викладачем.")).toBeVisible();
@@ -56,6 +56,8 @@ test("wrong → repair without key → feedback with key → transfer → saved;
   await page.getByLabel("Впиши пропущену форму фінською").fill(KEY);
   await page.getByRole("button", { name: "Перевірити ще раз" }).click();
   await expect(page.locator(".learning-cue")).toHaveText(KEY);          // key only in feedback
+  await expect(page.getByTestId("mission-key")).toHaveText(`Huomenna menen ${KEY}.`);   // …in its own sentence, the hint gone
+  await expect(page.getByTestId("mission-own")).toHaveText(`Твоя перша спроба: kirjasto · друга: ${KEY}`);
   await expect(page.getByText(/керована підказка/)).toBeVisible();
   expect(await axe(page)).toEqual([]);
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
@@ -65,6 +67,29 @@ test("wrong → repair without key → feedback with key → transfer → saved;
   await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
   await page.reload();
   await expect(page.getByText("Виконано місій:")).toContainText("1");
+  // nothing due today, but the missed task is planned for tomorrow: «Сьогодні» says when, never «nothing planned»
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.getByTestId("next-review")).toHaveText(/^Сьогодні повторювати нічого\. Наступне повторення — завтра \(\d\d\.\d\d\.\d{4}\): 1 завдання\./);
+  await expect(page.getByText(/Немає запланованих повторень|Запланованих повторень немає/)).toHaveCount(0);
+});
+
+test("AC-47 first answer frozen: past it there is no discard that would restart the same task — not in repair, not after the key; leaving and coming back keeps the step", async ({ page }) => {
+  await startMission(page);
+  await page.getByLabel("Впиши пропущену форму фінською").fill("kirjasto");
+  await expect(page.getByRole("button", { name: "Відкинути чернетку та почати заново" })).toBeVisible();   // nothing frozen yet
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByRole("heading", { name: "Спробуй виправити сам(а)" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Відкинути/ })).toHaveCount(0);
+  await expect(page.getByTestId("no-discard")).toContainText("Перша відповідь уже зафіксована");
+  await page.getByLabel("Впиши пропущену форму фінською").fill(KEY);
+  await page.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(page.locator(".learning-cue")).toHaveText(KEY);
+  await expect(page.getByRole("button", { name: /Відкинути/ })).toHaveCount(0);                            // the key is on screen
+  await page.goto("./");                                                                                    // leave…
+  await openLearn(page);                                                                                    // …and come back
+  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await expect(page.getByTestId("mission-own")).toHaveText(`Твоя перша спроба: kirjasto · друга: ${KEY}`);
+  await expect(page.getByRole("button", { name: /Відкинути/ })).toHaveCount(0);
 });
 
 test("empty answer is refused with an accessible error; keyboard-only flow works", async ({ page }) => {
@@ -237,4 +262,23 @@ test("LE-11: without a mark nothing changes — no note, no calibration block", 
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.getByTestId("calibration")).toHaveCount(0);
+});
+
+test("a fresh mission on a phone: the Finnish task comes before the save notice; nothing to discard → no discard button; a typed answer brings it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await startMission(page);
+  const discard = page.getByRole("button", { name: "Відкинути чернетку та почати заново" });
+  await expect(discard).toHaveCount(0);
+  const prompt = await page.locator(".prompt[lang=fi]").first().boundingBox();
+  const notice = await page.getByTestId("mission-save-state").boundingBox();
+  const submit = await page.getByRole("button", { name: "Перевірити" }).boundingBox();
+  expect(prompt!.y).toBeLessThan(notice!.y);
+  expect(submit!.y).toBeLessThan(notice!.y);                                                     // the notice sits under the buttons
+  expect(prompt!.y + prompt!.height).toBeLessThan(844);                                          // the task is on the first screen
+  await page.getByLabel("Впиши пропущену форму фінською").fill("kirjast");
+  await expect(discard).toBeVisible();
+  await expect(page.getByTestId("mission-save-state")).toContainText("Чернетку збережено на цьому пристрої");
+  await discard.click();
+  await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("");
+  await expect(discard).toHaveCount(0);
 });

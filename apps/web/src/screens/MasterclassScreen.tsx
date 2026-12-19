@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, masterclassEvidence, masterclassReducer, masterclassView, startMasterclass, masterclassDraft, restoreMasterclassDraft, MASTERCLASS_MAX_CHARS,
+import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, masterclassEvidence, masterclassReducer, masterclassView, startMasterclass, masterclassDraft, restoreMasterclassDraft, MASTERCLASS_MAX_CHARS,
   type LearnerState, type Masterclass, type MasterclassEvent, type MasterclassJudgement, type MasterclassSession } from "@hospodar/domain";
 import { MASTERCLASS_SKILL_UK, masterclasses, recordingLessonFor } from "../content/masterclasses.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -8,6 +8,7 @@ import { masterclassDrafts } from "../storage/practiceDrafts.ts";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<MasterclassJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -38,7 +39,7 @@ export function MasterclassScreen({ repository, snapshot, onSaved, onHome, onLis
         {masterclasses.map((m, i) => (
           <li key={m.id}><button type="button" className="choice" onClick={() => setOpen(m)}>
             <span lang="fi">{i + 1}. {m.title_fi}</span>
-            <small>{MASTERCLASS_SKILL_UK[m.skill]} · {m.goal_uk} · {m.id in masterclassDrafts.read() ? "незавершений — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
+            <small>{MASTERCLASS_SKILL_UK[m.skill]} · <UkWithFi text={m.goal_uk} /> · {m.id in masterclassDrafts.read() ? "незавершений — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
           </button></li>
         ))}
       </ul>
@@ -52,6 +53,8 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
 }) {
   // COG-11: an unfinished lesson continues where it was left; a frozen answer is never re-opened by a reload.
   const [kept] = useState(() => restoreMasterclassDraft(masterclassDrafts.read()[m.id], m));
+  // LE-01: a lesson finished before had its keys shown — its two questions are now practice, not first answers.
+  const [repeat] = useState(() => m.questions.some(q => hasDiagnosticEvidence(snapshot.state, `${m.id}-${q.id}`)));
   const [s, setS] = useState<MasterclassSession>(() => kept?.session ?? startMasterclass(m));
   const [value, setValue] = useState(kept?.value ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -86,7 +89,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
     busy.current = true; setSaving(true); setError(null);
     try {
       let next = snapshot.state;
-      for (const ev of masterclassEvidence(finished, m)) next = addDiagnostic(next, ev);
+      for (const ev of keepFirstAttempts(next, masterclassEvidence(finished, m))) next = addDiagnostic(next, ev);
       const committed = await repository.commit(next, snapshot.revision);
       const verified = await repository.read();                          // success only after a fresh, exact readback
       if (verified.revision !== committed.revision || JSON.stringify(verified.state) !== JSON.stringify(next))
@@ -106,7 +109,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
       <TrustNote />
       {kept && !saved && <p className="feedback" role="status" data-testid="lesson-restored">Незавершений урок відновлено з цього пристрою — з того самого кроку; дані відповіді не змінюються.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
-      <p className="muted">{m.goal_uk}. Орієнтовно {m.minutes} хв, без таймера.</p>
+      <p className="muted"><UkWithFi text={m.goal_uk} />. Орієнтовно {m.minutes} хв, без таймера.</p>
 
       {s.phase === "check" && recording && (
         <p className="feedback" data-testid="mc-recording">Запис до цієї теми має власний урок аудіювання: його питання перевіряють слухання. Пройди його спершу, якщо хочеш.{" "}
@@ -115,7 +118,10 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
       {v.input_fi && (
         <div className="mc-input">
           <p className="muted">{recording ? "Навчальний текст (не транскрипт запису)" : "Текст"}</p>
-          <p className="prompt" lang="fi">{v.input_fi}</p>
+          {/* With the keys, the place of each answer is marked in the text itself, as in reading and listening (FEED: evidence where it is). */}
+          <p className="prompt" lang="fi">{(v.segments ?? [{ text: v.input_fi, questionNumber: null }]).map((seg, i) => seg.questionNumber === null
+            ? <span key={i}>{seg.text}</span>
+            : <mark key={i} className="learning-cue evidence-span">{seg.text}<span className="cue-label" lang="uk"> ← питання {seg.questionNumber}</span></mark>)}</p>
         </div>
       )}
 
@@ -129,6 +135,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
           </fieldset>
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Відповісти</button></div>
+          {repeat && <p className="muted" data-testid="mc-repeat">Ти вже проходив(ла) цей урок: відповіді на питання цього разу — повторення, без балу.</p>}
           <p className="muted">Відповідь фіксується. Ключі з'являться після обох питань. Можна зробити перерву: незавершений урок збережеться на цьому пристрої й продовжиться з того самого місця.</p>
         </form>
       )}
@@ -138,9 +145,9 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
           <ol className="skill-lines" aria-label="Твої відповіді й ключі">
             {v.results.map((r, i) => (
               <li key={i}><span lang="fi">{r.question_fi}</span>
-                <p><strong>{r.correct ? "Правильно з першої спроби" : "Ще не так"}</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi}</span>
+                <p><strong>{r.correct ? (repeat ? "Збігається з ключем · повторення" : "Правильно з першої спроби") : "Ще не так"}</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi}</span>
                   {!r.correct && <> · ключ: <span lang="fi">{r.key_fi}</span></>}</p>
-                <p className="muted">Де це в тексті: <span lang="fi">«{r.evidence_fi}»</span></p></li>
+                <p className="muted">Де це в тексті{v.segments?.some(x => x.questionNumber === i + 1) ? " (підсвічено вище)" : ""}: <span lang="fi">«{r.evidence_fi}»</span></p></li>
             ))}
           </ol>
           <div className="actions"><button type="button" className="btn" onClick={() => step({ type: "CONTINUE" })}>Далі</button></div>
@@ -159,9 +166,11 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
       )}
       {s.phase === "repaired" && (
         <>
+          {/* the weak answer stays: the explanation below talks about it, and the learner compares three versions */}
+          {v.bad_fi && <p data-testid="mc-bad-again"><span className="muted">Невдала відповідь: </span><span lang="fi">{v.bad_fi}</span></p>}
           <p><strong>Твоя версія:</strong> <span lang="fi">{v.ownRepair}</span></p>
           <p className="feedback" role="status" data-testid="mc-corrected"><strong>Краща версія:</strong> <span lang="fi">{v.corrected_fi}</span></p>
-          <p>{v.why_uk}</p>
+          <p><UkWithFi text={v.why_uk} /></p>
           <div className="actions"><button type="button" className="btn" onClick={() => step({ type: "CONTINUE" })}>Далі</button></div>
         </>
       )}
@@ -177,17 +186,22 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
       )}
       {s.phase === "model" && (
         <>
+          {/* the task stays: the comparison points below («чи названо…») are about what it asked for */}
+          {v.prompt_fi && <p data-testid="mc-task-again"><span className="muted">Завдання: </span><span lang="fi">{v.prompt_fi}</span></p>}
           <p><strong>Твоя відповідь:</strong> <span lang="fi">{v.ownResponse}</span></p>
           <p className="feedback" role="status" data-testid="mc-model"><strong>Зразок:</strong> <span lang="fi">{v.model_fi}</span></p>
           {v.compare_uk && v.compare_uk.length > 0 && (
             <div data-testid="mc-compare"><p className="muted">Порівняй за цими ознаками (це не бал і не шкала YKI):</p>
               <ul>{v.compare_uk.map(c => <li key={c}>{c}</li>)}</ul></div>
           )}
-          <div className="actions" role="group" aria-label="Порівняй свою відповідь зі зразком">
+          <fieldset className="choices-set judge-set">
+              <legend>Твоя відповідь передає те саме, що й зразок? <span className="muted">(оцінюєш ти — це не бал)</span></legend>
+              <div className="actions">
             {(Object.keys(JUDGE_UK) as MasterclassJudgement[]).map(j => (
               <button key={j} type="button" className="btn secondary" aria-pressed={v.judged === j} onClick={() => step({ type: "JUDGE", judgement: j })}>{JUDGE_UK[j]}</button>
             ))}
           </div>
+            </fieldset>
           <p className="muted">Це самооцінка, не автоматична перевірка: правильних варіантів фінською буває кілька.</p>
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="button" className="btn" onClick={() => step({ type: "CONTINUE" })}>Далі: нова ситуація</button></div>
@@ -205,7 +219,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
         </form>
       )}
 
-      {saved && <p className="feedback" role="status"><Icon name="ok" /> Урок збережено на цьому пристрої. Два питання до тексту зараховано як читання; власні тексти — без оцінки.</p>}
+      {saved && <p className="feedback" role="status"><Icon name="ok" /> Урок збережено на цьому пристрої. {repeat ? "Це повторення: відповіді на питання збережено без балу, перші лишаються такими, як були" : "Два питання до тексту зараховано як читання"}; власні тексти — без оцінки.</p>}
       <div className="actions">
         {saved && <button type="button" className="btn" onClick={onNext}>Наступний майстер-клас</button>}
         <button type="button" className="btn secondary" disabled={saving} onClick={onList}>До списку майстер-класів</button>

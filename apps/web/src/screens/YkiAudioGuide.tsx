@@ -1,5 +1,6 @@
 import type { ExamSkill, YkiAudioBand } from "@hospodar/domain";
 import { audioGuide } from "../content/ykiAudioGuide.ts";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 const BANDS: { id: YkiAudioBand; title_uk: string }[] = [
   { id: "warmup", title_uk: "Розминка (рівні A2)" },
@@ -35,7 +36,7 @@ export function YkiAudioGuide({ skills }: { skills: ExamSkill[] | null }) {
                 <li key={l.id}>
                   <a href={l.url} target="_blank" rel="noopener noreferrer"><span lang="fi">{l.title_fi}</span> ↗</a>
                   <p className="muted">{[l.provider, l.level, l.host].filter(Boolean).join(" · ")}</p>
-                  <p>{l.note_uk}</p>
+                  <p><UkWithFi text={l.note_uk} /></p>
                 </li>
               ))}
             </ul>

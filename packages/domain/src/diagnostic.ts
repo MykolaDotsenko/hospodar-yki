@@ -9,7 +9,7 @@
  * Listening is not probed here: the baseline listening item is script-only (no recording), so it is
  * NOT valid for diagnosis; the learner is pointed to the recorded listening missions instead.
  */
-import type { Skill } from "./learner.ts";
+import { hasDiagnosticEvidence, type LearnerState, type Skill } from "./learner.ts";
 
 export interface DiagnosticReadingQuestion { id: string; prompt_fi: string; options: string[]; correct_index: number; explanation_uk?: string }
 export interface DiagnosticProductionTask { id: string; kind: string; prompt_fi: string; required_points_fi: string[] }
@@ -140,6 +140,21 @@ export function diagnosticEvidence(s: DiagnosticSession, b: DiagnosticBaseline, 
   const voice = s.speaking.voiceRecorded ? "Voice recorded this session (not retained). " : "";
   return [{ skill: "speaking" as const, taskId: t.id, status: "ungraded" as const,
     response: `[self-check ${s.speakingChecked.length}/${t.required_points_fi.length}] ${voice}${s.speaking.text}`.trim() }];
+}
+
+/**
+ * LE-01: a re-run of the diagnostic («ще раз») repeats reading questions whose keys were shown in an earlier run — its
+ * answers are practice, not first answers (keepFirstAttempts stores them as «[repeat: …]»). Before this run's reading is
+ * saved, any earlier answer makes it a repeat; from the writing step on, this run's own saved answer tells.
+ */
+export function diagnosticReadingRepeat(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, s: Pick<DiagnosticSession, "step">, b: DiagnosticBaseline): boolean {
+  const ids = b.reading.questions.map(q => q.id);
+  if (s.step === "reading" || s.step === "reading_feedback") return ids.some(id => hasDiagnosticEvidence(state, id));
+  const all = state.diagnostics ?? [];
+  return ids.some(id => {
+    for (let i = all.length - 1; i >= 0; i--) if (all[i]!.taskId === id) return all[i]!.status === "ungraded" && all[i]!.response.startsWith("[repeat:");
+    return false;
+  });
 }
 
 /** Next steps from what was actually observed — never a level or percentage. */

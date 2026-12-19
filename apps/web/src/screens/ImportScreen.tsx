@@ -2,6 +2,7 @@ import { useState } from "react";
 import { inspectLegacyProgress, LEGACY_REASON_UK, STORAGE_KEY, type LearnerState, type LegacyInspection } from "@hospodar/domain";
 import type { ImportReceipt, LearnerRepository } from "../storage/learnerRepository.ts";
 import { Icon } from "../ui/icons.tsx";
+import { countUk } from "../ui/formatUk.ts";
 
 /**
  * G2-b: explicit, consented import of legacy LEARN V1 progress (R11 rules).
@@ -85,14 +86,15 @@ export function ImportScreen({ repository, current, onImported, onHome }: {
       {status.kind !== "done" && !hasProgress && (
         <>
           <h2>1. Звідки перенести</h2>
-          <div className="actions">
-            {oldOnDevice !== null && (
+          {/* «Або …» only when there is a first way; otherwise say plainly that nothing was found here */}
+          {oldOnDevice !== null ? (
+            <div className="actions">
               <button type="button" className="btn secondary" onClick={() => choose({ kind: "legacy_v1_this_device", raw: oldOnDevice, label: "попередня версія на цьому пристрої" })}>
                 Знайдено на цьому пристрої — перевірити
               </button>
-            )}
-          </div>
-          <label className="field" htmlFor="import-file">Або обери файл резервної копії (.json) з попередньої версії</label>
+            </div>
+          ) : <p className="muted" data-testid="import-none-here">У цьому браузері даних попередньої версії не знайдено.</p>}
+          <label className="field" htmlFor="import-file">{oldOnDevice !== null ? "Або обери" : "Обери"} файл резервної копії (.json) з попередньої версії</label>
           <input id="import-file" type="file" accept="application/json,.json" onChange={e => void onFile(e.target.files?.[0])} />
 
           {check && (
@@ -120,7 +122,7 @@ export function ImportScreen({ repository, current, onImported, onHome }: {
               <h2>3. Збережи оригінал</h2>
               <p>Спершу завантаж точну копію оригінальних даних — так у тебе завжди буде шлях назад.</p>
               <div className="actions"><button type="button" className="btn secondary" onClick={downloadOriginal}>Завантажити копію оригіналу</button></div>
-              <label className="radio"><input type="checkbox" checked={backedUp} onChange={e => setBackedUp(e.target.checked)} /> <span>Я зберіг(-ла) копію оригіналу</span></label>
+              <label className="radio"><input type="checkbox" checked={backedUp} onChange={e => setBackedUp(e.target.checked)} /> <span>У мене вже є копія оригіналу</span></label>
               <div className="actions">
                 <button type="button" className="btn" disabled={!backedUp || status.kind === "working"} onClick={() => void runImport()}>
                   {status.kind === "working" ? "Переношу…" : "Перенести прогрес"}
@@ -134,7 +136,7 @@ export function ImportScreen({ repository, current, onImported, onHome }: {
       {status.kind === "error" && <p className="feedback error" role="alert">{status.message}</p>}
       {status.kind === "done" && (
         <div className="feedback" role="status">
-          <p><Icon name="ok" /> Перенесено й перевірено: {status.receipt.counts.attempts} місій, {status.receipt.counts.cards} карток повторення, {status.receipt.counts.diagnostics} діагностик.</p>
+          <p><Icon name="ok" /> Перенесено й перевірено: {countUk(status.receipt.counts.attempts, ["місія", "місії", "місій"])}, {countUk(status.receipt.counts.cards, ["картка", "картки", "карток"])} повторення, {countUk(status.receipt.counts.diagnostics, ["діагностика", "діагностики", "діагностик"])}.</p>
           <p className="muted">Квитанція: SHA-256 оригіналу {status.receipt.originalSha256.slice(0, 12)}…, {new Date(status.receipt.importedAt).toLocaleString("uk-UA")}.</p>
         </div>
       )}

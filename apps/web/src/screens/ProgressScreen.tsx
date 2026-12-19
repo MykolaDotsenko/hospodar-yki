@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
-import { calibrationSummary, delayedTransferQueue, dueCards, independentCheckTimeline, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
+import { calibrationSummary, delayedTransferQueue, dueCards, externalRecallsDue, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextReviewDay, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { exercises } from "../content/cloze.ts";
 import { practiceCards } from "../content/practice.ts";
 import { transferBank } from "../content/transfer.ts";
+import { externalMissions } from "../content/externalMissions.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import { ExamHistoryList } from "./ExamHistoryList.tsx";
 import { YkiMap } from "./YkiMap.tsx";
+import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
 
 const SKILLS: Array<{ id: Skill; uk: string; fi: string }> = [
   { id: "reading", uk: "Читання", fi: "Tekstin ymmärtäminen" }, { id: "listening", uk: "Аудіювання", fi: "Puheen ymmärtäminen" },
@@ -18,7 +20,8 @@ const SKILLS: Array<{ id: Skill; uk: string; fi: string }> = [
 const START_IDS: Partial<Record<Skill, readonly string[]>> = {
   reading: baseline.reading.questions.map(q => q.id), writing: [DIAGNOSTIC_PRODUCTION_IDS.writing], speaking: [DIAGNOSTIC_PRODUCTION_IDS.speaking],
 };
-const shortDate = (d?: string) => (d ? ` (${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)})` : "");
+const dmy = dateUk;
+const shortDate = (d?: string) => (d ? ` (${dmy(d)})` : "");
 /** One separate point of the unseen-check line — counts of first answers only, no %, no trend, no level. */
 function pointText(p: TimelinePoint, objective: boolean): string {
   const name = p.point === "start" ? "Початкова діагностика" : `День ${p.point}, нове завдання`;
@@ -32,12 +35,12 @@ function pointText(p: TimelinePoint, objective: boolean): string {
     case "missed": return `${name}: пропущено — не зараховується заднім числом`;
     case "due": return `${name}: відкрита зараз`;
     case "unavailable": return `${name}: вікно відкрите, але нового завдання для тебе вже немає`;
-    case "upcoming": return `${name}: ще попереду`;
+    case "upcoming": return `${name}: ще попереду${p.opens ? ` — відкриється ${dmy(p.opens)}` : ""}`;
   }
 }
 
 /** UX-05 / UIO-08 / IV-REQ-09: separate signals per skill, actionable next steps, no %, no level. */
-export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace }: { state: LearnerState; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void }) {
+export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace, onExternal = () => {} }: { state: LearnerState; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void; onExternal?: () => void }) {
   const [tab, setTab] = useState<"learn" | "exam">("learn");
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   useEffect(() => { examRepository.history().then(setHistory, () => setHistory([])); }, [examRepository]);
@@ -53,11 +56,18 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const timeline = independentCheckTimeline(state, skillQueue, START_IDS);
   const reviews = dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length;
   const practiceReviews = practiceDue(state, practiceCards).length;
+  const today = localDate();
+  const recallsDue = externalRecallsDue(externalMissions, state, today).length;
+  // The nearest scheduled day of any kind: a card review or an external mission's own recall (same day → counted together).
+  const next = [nextReviewDay(state, id => exercises.some(e => e.id === id) || practiceCards.some(c => c.id === id && isSpacedKind(c)), today),
+    nextExternalRecallDay(externalMissions, state, today)].filter((x): x is { day: string; count: number } => x !== null)
+    .reduce<{ day: string; count: number } | null>((m, x) => !m || x.day < m.day ? x : x.day === m.day ? { day: m.day, count: m.count + x.count } : m, null);
   const actions = [
-    ...(reviews ? [{ text: `Повторити ${reviews} заплановане(-их) завдання`, go: onLearn }] : []),
+    ...(reviews ? [{ text: `Повторити ${countUk(reviews, ["заплановане завдання", "заплановані завдання", "запланованих завдань"])}`, go: onLearn }] : []),
     ...(practiceReviews ? [{ text: `Повторити практику: ${practiceReviews} (фрази, форми, час)`, go: onPractice }] : []),
     ...(retDue ? [{ text: "Пройти відкладену перевірку (нова ситуація)", go: onRetention }] : []),
-  ].slice(0, 3);
+    ...(recallsDue ? [{ text: `Відповісти з пам'яті: ${countUk(recallsDue, ["місія", "місії", "місій"])} із зовнішнім джерелом`, go: onExternal }] : []),
+  ].slice(0, 4);
   return (
     <section className="panel" aria-labelledby="prog-title">
       <p className="eyebrow">Мій прогрес</p>
@@ -75,7 +85,8 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
         <div role="tabpanel">
           <h2>Сьогодні</h2>
           {actions.length ? <ul className="choices">{actions.map(x => <li key={x.text}><button type="button" className="choice" onClick={x.go}>{x.text}</button></li>)}</ul>
-            : <p>Немає запланованих повторень. Можна почати нову місію.</p>}
+            : next ? <p data-testid="next-review">Сьогодні повторювати нічого. Наступне повторення — {whenUk(next.day, today)}: {countUk(next.count, ["завдання", "завдання", "завдань"])}. Можна почати нову місію.</p>
+            : <p>Запланованих повторень немає. Можна почати нову місію.</p>}
           <h2>Граматика в контексті</h2>
           <ul>
             <li>Самостійно правильно з першої спроби: <strong>{independent}</strong> з {a.length}</li>
@@ -108,9 +119,16 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
                   {xs.length === 0 ? "Ще не тренувалося в цій версії." :
                     s.id === "writing" || s.id === "speaking" ? `${xs.length} без оцінки — відповіді збережено; оцінити може лише людина (викладач).` :
                     `${scored.filter(d => d.correct).length} з ${scored.length} перевірених відповідей правильні; ${xs.length - scored.length} без оцінки.`}
-                  <ol className="check-line" aria-label={`${s.uk}: перевірки на нових завданнях`} data-testid={`check-line-${s.id}`}>
-                    {timeline.find(t => t.skill === s.id)!.points.map(p => <li key={String(p.point)}>{pointText(p, s.id === "reading" || s.id === "listening")}</li>)}
-                  </ol>
+                  {(() => {
+                    const points = timeline.find(t => t.skill === s.id)!.points;
+                    // Nothing in this skill yet: one calm sentence instead of four «ще попереду» lines (COG-07).
+                    const empty = !skillQueue.find(q => q.skill === s.id)?.anchorDate && points[0]!.state !== "done";
+                    return empty
+                      ? <p className="muted" data-testid={`check-line-${s.id}`}>Перевірки на нових завданнях — через 7, 14 і 30 днів після першої відповіді в цій навичці.</p>
+                      : <ol className="check-line" aria-label={`${s.uk}: перевірки на нових завданнях`} data-testid={`check-line-${s.id}`}>
+                          {points.map(p => <li key={String(p.point)}>{pointText(p, s.id === "reading" || s.id === "listening")}</li>)}
+                        </ol>;
+                  })()}
                 </li>
               );
             })}

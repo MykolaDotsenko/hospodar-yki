@@ -21,6 +21,7 @@ import type { LearnerState, RetentionEntry, Skill } from "./learner.ts";
 import { addDiagnostic, HISTORY_LIMIT } from "./learner.ts";
 import { TRANSFER_DAYS, type TransferDay } from "./retention.ts";
 import type { ListeningSupport } from "./listening.ts";
+import { shownChoices } from "./media.ts";
 
 export interface CheckQuestion {
   id: string; type: "single_choice" | "true_false" | "open"; prompt_fi: string;
@@ -187,7 +188,9 @@ export function skillCheckView(s: SkillCheckSession, check: SkillCheckItem) {
   const q = check.kind === "objective" && s.phase === "answer" ? check.item.questions[s.index] : undefined;
   return {
     question: q ? { id: q.id, type: q.type, n: s.index + 1, of: (check.item as ObjectiveCheckItem).questions.length, prompt_fi: q.prompt_fi,
-      options_fi: q.type === "single_choice" ? q.options_fi! : q.type === "true_false" ? ["Oikein", "Väärin"] : null } : null,
+      options_fi: q.type === "single_choice" ? q.options_fi! : q.type === "true_false" ? ["Oikein", "Väärin"] : null,
+      // As shown: a fixed per-question order; `index` is the place in the file (true/false: 0 = Oikein).
+      choices: q.type === "single_choice" ? shownChoices(q.id, q.options_fi!) : q.type === "true_false" ? shownChoices(q.id, ["Oikein", "Väärin"]) : null } : null,
     canAnswer: s.skill !== "listening" || s.audioStarts > 0 || s.support.includes("transcript"),
     showReadingText: s.skill === "reading" && s.phase === "answer",
     showTranscript: s.skill === "listening" && s.support.includes("transcript"),
@@ -296,6 +299,8 @@ export interface TimelinePoint {
   point: TimelinePointKey; state: TimelineState;
   /** Local date of the saved attempt (done points only). */
   date?: string;
+  /** Local day the window opens (upcoming points with a known start day): a date a learner can plan for, not «ще попереду». */
+  opens?: string;
   /** Objective skills, scored answers only. */
   scored?: number; correct?: number;
   /** Listening with text or slower speed before answering: saved, ungraded. */
@@ -348,7 +353,7 @@ export function independentCheckTimeline(state: Pick<LearnerState, "diagnostics"
       if (status?.missed.includes(day)) return { point: day, state: "missed" };
       if (status?.due?.day === day) return { point: day, state: "due" };
       if (status?.unavailable === day) return { point: day, state: "unavailable" };
-      return { point: day, state: "upcoming" };
+      return { point: day, state: "upcoming", ...(status?.anchorDate ? { opens: fromOrdinal(ordinal(status.anchorDate) + day) } : {}) };
     });
     return { skill, points: [start, ...days] };
   });

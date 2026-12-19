@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /** DESIGN-04/08/10, UIO-01, UX-02/07, COLOR-11, A10-07/08, SENS-05/12 — checked on every mission step. */

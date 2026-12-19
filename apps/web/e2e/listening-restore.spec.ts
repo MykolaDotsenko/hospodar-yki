@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const PREDICTION = "Luulen, että puhutaan vesikatkosta ja korjaustöistä.";
 async function choose(page: Page) {
@@ -39,7 +39,7 @@ test("LEARN Listening: exact prediction survives reload; no first answer or key 
   await expect(page.getByRole("alert")).toContainText("Спершу прослухай");
   const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
   expect(a11y.violations.filter(v => ["serious", "critical"].includes(v.impact ?? ""))).toEqual([]);
-  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("play")));
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
   await page.getByRole("button", { name: "До питань" }).click();
   await expect(page.getByRole("heading", { name: "Головне: про що це?" })).toBeVisible();
   await expect(page.locator(".learning-cue")).toHaveCount(0);
@@ -102,7 +102,7 @@ test("LEARN Listening: slow-speed support persists and cannot be reclassified as
   await resume(page);
   await expect(page.getByRole("button", { name: "0,75× (підтримка)" })).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => page.locator("audio").evaluate(a => (a as HTMLAudioElement).playbackRate)).toBe(0.75);
-  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("play")));
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
   await page.getByRole("button", { name: "До питань" }).click();
   await answerAll(page);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
@@ -133,8 +133,8 @@ test("LEARN Listening: data inventory and typed LEARN erase account for paused a
   await page.getByLabel(/Твій прогноз/).fill(PREDICTION);
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.getByText(/незавершених вправ аудіювання 1/)).toBeVisible();
-  await expect(page.getByText(/не експортуються незавершені чернетки місій LEARN/)).toBeVisible();
+  await expect(page.getByTestId("stored-drafts").getByText(/1 вправа аудіювання/)).toBeVisible();
+  await expect(page.getByText(/не експортуються незавершені чернетки місій навчання/)).toBeVisible();
   await page.getByLabel("Увесь прогрес навчання").check();
   await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("ВИДАЛИТИ");
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();

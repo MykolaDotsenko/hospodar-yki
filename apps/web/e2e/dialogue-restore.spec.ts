@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { readFileSync } from "node:fs";
 
 const FIRST = "Hei, haluan harjoitella suomea uudessa kielikahvilassa.";
@@ -61,8 +61,8 @@ test("Dialogue v7 privacy inventory: unfinished text omitted from export and era
   await page.getByLabel(/Твоя репліка фінською/).fill(DRAFT);
   await saveExit(page);
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("незавершених діалогів 1");
-  await expect(page.getByText(/не експортуються незавершені чернетки місій LEARN/)).toContainText("діалогів");
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("Незавершене в навчанні: 1 діалог");
+  await expect(page.getByText(/не експортуються незавершені чернетки місій навчання/)).toContainText("діалогів");
   const [dl] = await Promise.all([
     page.waitForEvent("download"), page.getByRole("button", { name: "Завантажити мої дані (JSON)" }).click(),
   ]);

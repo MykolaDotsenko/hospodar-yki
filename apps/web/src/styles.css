@@ -20,6 +20,10 @@
 /* Finnish — the language being learned — always speaks in its own typeface, wherever it appears. Finlandica tells
    capital I, lowercase l and 1 apart ("Illalla", "Ilta"), which most system fonts do not. */
 [lang="fi"] { font-family: "Finlandica", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+/* …and Ukrainian keeps its own face even inside a Finnish line (a label, a gloss): Finlandica has no Cyrillic, so without
+   this the words fell to whatever fallback the device has (WCAG 3.1.2 marks the language; this keeps the look). */
+[lang="fi"] [lang="uk"] { font-family: "Arsenal", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+:root[data-font="system"] [lang="fi"] [lang="uk"] { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
 /* The learner's own choice (UIO-07): the device's familiar font for both languages. Readers differ in which face they
    read best, and no typeface is claimed to improve learning. */
 :root[data-font="system"], :root[data-font="system"] [lang="fi"] { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
@@ -51,7 +55,7 @@ main .pill { white-space: normal; }   /* R10-16: the native file picker never wi
 main { padding: var(--space-lg) var(--space-base) var(--space-xl); }
 main:focus { outline: none; }
 h1 { font-size: clamp(1.7rem, 4.6vw, 2.4rem); font-weight: 700; line-height: 1.15; margin: 0 0 var(--space-base); }
-h1:focus { outline: none; }
+h1:focus, [tabindex="-1"]:is(h2, h3, p, li, .question-focus):focus { outline: none; }   /* a heading focused by script for screen readers is not a control: no ring */
 .eyebrow { margin: 0 0 var(--space-xs); font-size: .95rem; font-weight: 700; color: var(--forest); display: flex; align-items: center; gap: 6px; }
 .icon { flex: none; }
 /* One constant colour per skill, always together with its icon and name (DESIGN-03, COLOR-01: orientation, not a memory claim).
@@ -70,7 +74,8 @@ h2 { font-size: 1.25rem; line-height: 1.25; margin: var(--space-lg) 0 var(--spac
 /* Home sections open like ledger sections: a heading hung from an ink rule. */
 nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top: 2px solid var(--ink); }
 .btn:disabled { opacity: 1; cursor: not-allowed; background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); }
-.radio { display: flex; gap: var(--space-sm); align-items: center; min-height: 44px; }
+.radio { display: flex; gap: var(--space-sm); align-items: flex-start; min-height: 44px; padding-block: 9px; }
+.radio > input { flex: none; margin-block: 6px 0; }   /* the box sits on the FIRST line of a long label (consent, options), not in its middle; one-line rows look as before */
 .qualification, .footer p { color: var(--muted); font-size: .88rem; }
 .footer { padding-bottom: var(--space-xl); }
 .theme-choice select, .font-choice select { min-height: 44px; max-width: 100%; padding: 0 var(--space-md); border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); }
@@ -117,6 +122,10 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 .plan-start > span { flex: 1 1 100%; color: var(--muted); }
 .plan-choice { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); margin-top: var(--space-md); max-width: 30em; }
 .plan-choice select { min-height: 44px; max-width: 100%; padding: 0 var(--space-md); border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); }
+.list-filter { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); margin: var(--space-md) 0; max-width: 30em; }
+.list-filter select { min-height: 44px; max-width: 100%; padding: 0 var(--space-md); border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); }
+.choice .card-preview { font-weight: 450; }
+.choice .choice-uk { font-weight: 450; color: var(--ink); }
 .plan-blocks { list-style: none; margin: var(--space-base) 0 0; padding: 0; }
 .plan-blocks li { padding: var(--space-md) 0; border-top: 1px solid var(--stroke); }
 .plan-blocks li[data-done="yes"] .today-title { color: var(--muted); }
@@ -180,6 +189,10 @@ html[data-mode="exam"] .panel, .panel.review-unit { clip-path: none; border: 1px
 /* Finnish first (brand §3.4, PSY-03): the Finnish task is the largest, calmest text on the screen and carries the
    rule above it in the skill's colour; Ukrainian helper text steps back. Long Finnish compounds hyphenate on narrow screens. */
 main [lang="fi"] { hyphens: auto; -webkit-hyphens: auto; }
+/* Ukrainian inside a Finnish block (the exam's system notices) inherits that, and the browser's Ukrainian hyphenation
+   breaks «кно-пки», «тай-мером»: Ukrainian prose wraps whole words. */
+main [lang="uk"] { hyphens: manual; -webkit-hyphens: manual; }
+.radio .muted[lang="fi"] { hyphens: manual; -webkit-hyphens: manual; }   /* a short Finnish name next to its Ukrainian one wraps whole, never «tau-stani» */
 .prompt[lang="fi"] { color: var(--ink); font-weight: 450; }
 .panel[data-accent="reading"] .prompt[lang="fi"] { border-top-color: var(--skill-reading); }
 .panel[data-accent="listening"] .prompt[lang="fi"] { border-top-color: var(--skill-listening); }
@@ -187,17 +200,19 @@ main [lang="fi"] { hyphens: auto; -webkit-hyphens: auto; }
 .panel[data-accent="speaking"] .prompt[lang="fi"] { border-top-color: var(--skill-speaking); }
 textarea.answer[lang="fi"], input.answer[lang="fi"] { font-size: 1.2rem; line-height: 1.55; }
 .radio > [lang="fi"]:not(.muted), .choices-set legend [lang="fi"], legend[lang="fi"] { font-size: 1.1rem; }   /* Finnish answers, not secondary Finnish names */
-.dialogue .line p[lang="fi"] { font-size: 1.1rem; }
+.dialogue .line p[lang="fi"], .dialogue .line p > [lang="fi"] { font-size: 1.1rem; }
+.feedback .key-sentence { font-size: 1.1rem; }   /* the key in its Finnish sentence after a mission (FEED) */
 .field { color: var(--ink); }
 .panel[data-accent] .field { font-weight: 700; font-size: .95rem; }
 .skill-lines dt { font-size: .9rem; font-weight: 700; color: var(--muted); }
 .field { display: block; font-weight: 700; margin: var(--space-base) 0 var(--space-sm); }
+.field > p { font-weight: 400; }   /* help and status lines under a field read as prose, not as a second label */
 textarea.answer, input.answer { width: 100%; padding: 12px 14px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1.1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-base); }
 .btn { min-height: 44px; padding: 10px 22px; border: 1.5px solid var(--navy); background: var(--navy); color: var(--white); font-weight: 700; font-size: 1.05rem; cursor: pointer; }
 .btn.secondary { background: var(--white); color: var(--navy); }
 .btn.danger { background: var(--red); border-color: var(--red); color: var(--white); }
-.btn.danger:disabled { background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); }
+.btn.danger:disabled, .btn.secondary:disabled { background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); }
 code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .feedback { border-top: 3px solid var(--forest); background: var(--learn-tint); padding: 14px 16px; margin: var(--space-base) 0; }
 .feedback.warn { border-top-color: var(--gold); background: var(--warn-tint); }
@@ -241,7 +256,7 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .audio-box audio { width: 100%; }
 .audio-label { margin: 0 0 var(--space-sm); font-weight: 700; color: var(--skill-listening); }
 .btn.secondary[aria-pressed="true"] { border-bottom-width: 5px; padding-bottom: 6.5px; }   /* the chosen option stands on a thicker rule; same height as its neighbours */
-.transcript { white-space: pre-wrap; font-size: 1rem; }
+.transcript { white-space: pre-wrap; font-size: 1rem; max-width: 30em; }   /* ~70 characters a line, like .reading-text (brand §9) */
 code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 
 @media (max-width: 560px) {
@@ -285,6 +300,9 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 .dialogue .line { padding: var(--space-sm) 0; border-top: 1px solid var(--stroke); }
 .dialogue .line.mine { margin-left: clamp(16px, 8%, 56px); }
 .dialogue .line p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.situation { margin: var(--space-base) 0 0; padding: var(--space-sm) 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); }
+.situation p { margin: 0; max-width: 70ch; }
+.turn-goal { margin: var(--space-xs) 0 var(--space-sm); max-width: 70ch; }
 .dialogue .line .npc-aside { margin-top: var(--space-sm); padding-top: var(--space-xs); border-top: 1px dashed var(--stroke); }
 .dialogue .who { font-size: .9rem; font-weight: 700; color: var(--muted); }
 .dialogue .line.npc .who { color: var(--navy); }
@@ -315,6 +333,23 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 /* Long Finnish text: one step above the options, regular weight, and a measure of about 65–70 characters
    (31em in Finlandica) — medium lines support comprehension better than full-width ones. */
 .reading-text { font-size: clamp(1.1rem, 2.4vw, 1.2rem); line-height: 1.75; max-width: 31em; }
+/* Reading on a wide screen (IV2-10): text left, question or check right, both in view; the phone keeps one column. */
+@media (min-width: 1100px) {
+  body:has(.panel[data-layout="split"]) .wrap { max-width: 1240px; }   /* top bar, page and footer stay one width */
+  .split { display: grid; grid-template-columns: minmax(0, 36em) minmax(20em, 1fr); gap: var(--space-lg); align-items: start; }
+  .split-source { position: sticky; top: var(--space-base); max-height: calc(100vh - 2 * var(--space-base)); overflow-y: auto; }
+  .split-task > form, .split-task > ol:first-child { margin-top: 0; }
+  .split-source > .picture-figure { margin-top: 0; }
+  .split-task > form > .prompt:first-child { margin-top: 0; }
+}
+/* Word gloss on demand (IV2-01): an inline word, dotted, no button chrome; one meaning shown at a time below the text. */
+.gloss-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.gloss-term[aria-expanded="true"] { background: var(--surface-subtle); text-decoration-style: solid; }
+.gloss-box { max-width: 31em; margin: var(--space-sm) 0; padding: var(--space-sm) 0; border-top: 1px solid var(--stroke); }
+.gloss-box p { margin: 0; }
+.gloss-box[data-open="true"] { position: sticky; bottom: 0; z-index: 2; padding: var(--space-sm) var(--space-md); background: var(--white); border: 1px solid var(--stroke); }
+.gloss-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); margin-top: var(--space-xs); }
+.gloss-actions .link-btn { min-height: 44px; }
 .prompt.reading-text[lang="fi"] { font-weight: 400; }
 .evidence-span { text-decoration: underline; text-decoration-thickness: 2px; }
 /* EXAM: neutral, no learning cues or semantic highlight colours (EXAM-05, MULTI-10, UIO-10).
@@ -433,11 +468,22 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .argument-map li { padding: var(--space-xs) 0; }
 textarea.plan-notes { width: 100%; padding: 12px 14px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1.1rem; }   /* any language: no lang="fi" */
 /* YKI preparation map: 9 themes × 4 skills (counts only, no colour-coded judgement) */
-.yki-map-scroll { max-width: 100%; overflow-x: auto; }
+.yki-map-scroll, .table-scroll { max-width: 100%; overflow-x: auto; position: relative; }   /* holds the table's visually hidden labels too */
 .yki-map-table { border-collapse: collapse; width: 100%; font-size: .95rem; }
 .yki-map-table th, .yki-map-table td { border-bottom: 1px solid var(--stroke); padding: var(--space-xs) var(--space-sm); text-align: left; vertical-align: top; }
 .yki-map-table thead th { font-size: .85rem; }
 .yki-map-table td[data-cell="gap"] { color: var(--muted); }
+/* Table cells never break a word mid-letter («Пис/ьмо»): `main` allows breaking anywhere, which let the table squeeze its columns. */
+.yki-map-table th, .yki-map-table td { overflow-wrap: normal; hyphens: manual; }
+.yki-map-table .col-short, .col-legend { display: none; }
+.yki-map-table .cell-keys { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; white-space: nowrap; }
+@media (max-width: 560px) {
+  .yki-map-table { font-size: .9rem; }
+  .yki-map-table th, .yki-map-table td { padding: var(--space-xs) 6px; }
+  .yki-map-table .col-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .yki-map-table .col-short { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .col-legend { display: block; }
+}
 .linkish { background: none; border: 0; padding: 0; min-height: 24px; color: var(--navy); text-decoration: underline; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 /* «Ціла справа»: ordered whole-task steps */
 .scenario { border-top: 2px solid var(--ink); padding-top: var(--space-sm); margin: var(--space-lg) 0; }
@@ -454,7 +500,8 @@ textarea.plan-notes { width: 100%; padding: 12px 14px; border: 1.5px solid var(-
 input.plan-notes { width: 100%; padding: 8px 12px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1rem; }
 .keyboard-check input { width: 100%; max-width: 100%; padding: 8px 12px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1.1rem; }
 /* Dictogloss: shared word forms are marked quietly (not a score) */
-mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bottom: 2px solid var(--stroke); padding: 0 1px; }
+/* a shared word is told by its underline alone: the listening accent (≥6:1 on the box), not the hairline stroke (1.3:1, WCAG 1.4.11) */
+mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bottom: 2px solid var(--skill-listening); padding: 0 1px; }
 /* S2 reviewer workspace (docs/29 stage 1): every stored field is readable; keys, variants and models stand out. */
 .review-fields { display: grid; gap: var(--space-xs); margin: 0 0 var(--space-base); padding-top: var(--space-sm); border-top: 1px solid var(--stroke); }
 .review-fields div { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: var(--space-sm); align-items: baseline; }
@@ -480,11 +527,24 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .location-table caption { text-align: left; color: var(--muted); padding-bottom: var(--space-xs); }
 .location-table th, .location-table td { text-align: left; padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: 1px solid var(--stroke); vertical-align: top; }
 .location-table tr[aria-current="true"] { background: var(--surface-subtle); }
+.location-table th, .location-table td { overflow-wrap: normal; hyphens: manual; }   /* never «mih/in?», «kirjasto/on» */
+/* …nor a hyphenated «kirjas-toon» (Firefox has a Finnish dictionary): a form here is shown whole; beats `main [lang="fi"]`. */
+.location-table [lang="fi"] { hyphens: manual; -webkit-hyphens: manual; }
+.location-table .ending { white-space: nowrap; }
+.level-range { white-space: nowrap; }   /* «B1–B2» never splits at its dash */
+@media (max-width: 560px) { .location-table { font-size: .92rem; } }
 @media (forced-colors: active) { .location-scheme svg { color: CanvasText; } }
 
 /* The rules of this attempt with their status (EXAM-06): a closed system notice, no colour, no decoration (exam skin). */
 .exam-rules { margin: var(--space-sm) 0; border-top: 1px solid var(--stroke); padding-top: var(--space-xs); color: var(--muted); }
 .exam-rules summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+/* A flex <summary> loses the browser's disclosure triangle, and a closed section then reads as a plain line. The same
+   triangle is drawn back (hidden from screen readers, which announce the expanded state themselves). */
+.location-scheme > summary::before, .exam-rules > summary::before { content: "▶"; content: "▶" / ""; font-size: .7em; margin-right: .6em; }
+.location-scheme[open] > summary::before, .exam-rules[open] > summary::before { content: "▼"; content: "▼" / ""; }
+.exam-conditions { margin: var(--space-base) 0; padding: var(--space-xs) 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); }
+.exam-conditions > summary { cursor: pointer; min-height: 44px; padding: var(--space-xs) 0; font-weight: 700; }
+.exam-conditions > summary [data-testid="exam-conditions-now"] { font-weight: 400; }
 .exam-rules ul { margin: var(--space-xs) 0 0; padding-left: var(--space-md); }
 .exam-rules li { margin-bottom: var(--space-xs); color: var(--ink); }
 

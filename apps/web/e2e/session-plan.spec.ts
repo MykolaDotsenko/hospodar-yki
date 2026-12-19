@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 /** «План заняття» on 10, 20 or 30 minutes (docs/29 stage 3; DEC-01; UIO-07; R6-04; R6-10; MOT-02/04/11). */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -95,9 +95,9 @@ test("manual choice: a chosen skill that does not fit the time is said honestly;
   await expect(blocks(page)).toHaveCount(0);
   await page.getByRole("group", { name: "Скільки часу на заняття" }).getByRole("button", { name: "20 хв" }).click();
   await expect(blocks(page).first()).toContainText("Нова справа · Письмо · ≈ 15 хв");
-  await expect(blocks(page).first()).toContainText("ти обрав(-ла) цю навичку");
+  await expect(blocks(page).first()).toContainText("ти обрав(ла) цю навичку");
   await page.getByLabel("Місце").selectOption({ label: "Робота та навчання" });
-  await expect(blocks(page).first()).toContainText("ти обрав(-ла) це місце");
+  await expect(blocks(page).first()).toContainText("ти обрав(ла) це місце");
   await expect(blocks(page).first().locator(".today-title small")).toContainText("Робота та навчання");
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Закрити план" }).click();

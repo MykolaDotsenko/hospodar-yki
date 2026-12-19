@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, completePractice, dueCards, interleaveByGroup, nextPracticeCard, practiceDue, chunkCard, opinionCard, paraphraseCard, practiceEvidence, practiceReducer, practiceView,
-  reactionCard, rektioCard, startPractice, validatePracticeCard, PracticeError, type PracticeCard } from "../src/index.ts";
+import { addDiagnostic, blankState, completePractice, dueCards, interleaveByGroup, nextPracticeCard, practiceDue, chunkCard, opinionCard, paraphraseCard, practiceEvidence, practiceReducer, practicePreview, practiceView,
+  reactionCard, rektioCard, rektioPatternName, startPractice, validatePracticeCard, PracticeError, type PracticeCard } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, root), "utf8"));
@@ -19,6 +19,15 @@ describe("practice without a hint: existing content now playable (research #26 G
     expect(new Set(all.map(c => c.id)).size).toBe(all.length);
     expect(all.some(c => c.reviewStatus === "published")).toBe(false);
     expect(validatePracticeCard({ ...chunks[0]!, reviewStatus: "published" })).toBe(false);
+  });
+  it("rektio: the revealed pattern is its Finnish name, never the file key; a pattern that depends on the sentence says so in Ukrainian", () => {
+    const patterns = rektio.map(c => c.reveal.find(l => l.label_uk === "Відмінок / модель")!.text);
+    expect(patterns.filter(t => /_/.test(t))).toEqual([]);                                // no «partitiivi_context», «MA_infinitiivi_illatiivi»
+    expect(new Set(patterns)).toEqual(new Set(["partitiivi", "elatiivi", "illatiivi", "allatiivi", "ablatiivi", "MA-infinitiivi (illatiivi)"]));
+    const context = rektio.filter(c => c.group === "partitiivi_context");
+    expect(context).toHaveLength(2);
+    for (const c of context) expect(c.reveal).toContainEqual({ label_uk: "Зверни увагу", text: "Відмінок тут залежить від змісту речення.", lang: "uk" });
+    expect(rektio.filter(c => c.group !== "partitiivi_context").every(c => !c.reveal.some(l => l.label_uk === "Зверни увагу"))).toBe(true);
   });
   it("refuses a card whose first screen already prints the expected Finnish answer", () => {
     const c = chunks[0]!;
@@ -139,6 +148,10 @@ describe("pre-task planning on opinion cards (methods pre-task-planning, learner
     expect(interleaveByGroup([g("a", "ela"), g("b", "ill"), g("c", "ela")], "ela").map(x => x.id)).toEqual(["b", "a", "c"]);   // after an elatiivi task
     expect(interleaveByGroup([g("a", "ela"), g("b", "ela")], "ela").map(x => x.id)).toEqual(["a", "b"]);   // nothing else left: order kept
     expect(interleaveByGroup([g("a", "ela"), g("b", "ill")], "par").map(x => x.id)).toEqual(["a", "b"]);   // a different form before: R06 order kept
+    // one case under two file keys is still one case for the learner: partitiivi is not followed by partitiivi_context
+    expect(interleaveByGroup([g("a", "partitiivi"), g("b", "partitiivi_context"), g("c", "elatiivi")], undefined, rektioPatternName).map(x => x.id)).toEqual(["a", "c", "b"]);
+    const card1 = rektio.find(c => c.group === "partitiivi")!;
+    expect(rektioPatternName(nextPracticeCard(rektio, card1, () => false)!.group)).not.toBe("partitiivi");
     const byCase = new Map<string, PracticeCard[]>();
     for (const r of rektio) byCase.set(r.group, [...(byCase.get(r.group) ?? []), r]);
     const ela = byCase.get("elatiivi")!, ill = byCase.get("illatiivi")!;
@@ -173,5 +186,32 @@ describe("argument map before a monologue (learner-concept-map)", () => {
     expect(readArgumentMap("pääajatus: hyvä · syy 1")).toBeNull();                          // an old free-text plan
     expect(readArgumentMap("Моя думка: a\nМоя думка: b")).toBeNull();
     expect(readArgumentMap("")).toBeNull();
+  });
+});
+
+describe("card list shows what a card is about, never its answer (UIO-08 actionable navigation)", () => {
+  it("every real card has a preview taken from what the learner reads before answering", () => {
+    for (const c of all) {
+      const p = practicePreview(c)!;
+      expect(p, c.id).not.toBeNull();
+      expect(p.text.length, c.id).toBeLessThanOrEqual(61);
+      const answers = [...c.reveal.map(l => l.text), ...(c.choice ? [c.choice.options_fi[c.choice.correct_index]!] : [])]
+        .map(t => t.trim()).filter(t => t.length >= 4 && !c.prompt.some(l => l.text.includes(t)));
+      for (const a of answers) expect(p.text.includes(a), `${c.id} preview shows the answer «${a}»`).toBe(false);
+    }
+  });
+  it("prefers the learner's own language, else the first Finnish line, cut at a word", () => {
+    expect(practicePreview(chunks[0]!)!.lang).toBe("uk");
+    const op = practicePreview(opinions[0]!)!;
+    expect(op.lang).toBe("uk");
+    expect(op.text).toBe(opinions[0]!.prompt.find(l => l.lang === "uk")!.text);
+    const long: PracticeCard = { ...paraphrase[0]!, prompt: [{ label_uk: "Ситуація", lang: "fi", text: "Soitat hammashoitolaan ja vastaanottaja kertoo, että vapaa aika olisi vasta tiistaina kello kahdeksan aamulla." }] };
+    const cut = practicePreview(long)!;
+    expect(cut.lang).toBe("fi");
+    expect(cut.text.endsWith("…")).toBe(true);
+    expect(cut.text.length).toBeLessThanOrEqual(61);
+    expect(long.prompt[0]!.text.startsWith(cut.text.slice(0, -1))).toBe(true);
+    expect(cut.text.slice(0, -1).endsWith(" ")).toBe(false);
+    expect(practicePreview({ ...paraphrase[0]!, prompt: [] })).toBeNull();
   });
 });

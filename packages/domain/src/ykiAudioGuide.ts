@@ -15,7 +15,11 @@ import { CATALOG_LINK_HOSTS } from "./media.ts";
 export const YKI_AUDIO_GUIDE_HOSTS = Object.freeze([...CATALOG_LINK_HOSTS, "www.sitra.fi", "selkosanomat.fi", "papunet.net"]);
 
 export interface YkiAudioCandidate {
-  id: string; name: string; provider: string; level: string; format?: string; page: string; license?: string; notes?: string;
+  id: string; name: string; provider: string; level: string; format?: string; page: string; license?: string;
+  /** Curator notes (rights, download attempts, catalog history) — never shown to the learner. */
+  notes?: string;
+  /** What the learner reads under the link. */
+  learner_note_uk?: string;
   not_exam_simulation?: boolean; is_official_yki_sample?: boolean;
 }
 export type YkiAudioBand = "warmup" | "b1" | "stretch";
@@ -40,8 +44,9 @@ export function ykiAudioGuide(candidates: readonly YkiAudioCandidate[]): { links
     const host = m[1]!.toLowerCase();
     if (!YKI_AUDIO_GUIDE_HOSTS.includes(host)) { no(`host not allowed: ${host}`); continue; }
     if (/\/download\/|\.(pdf|mp3|ogg|wav|docx?)(\?|$)/i.test(m[2] ?? "")) { no("a direct file download, not a publisher page"); continue; }
-    if (typeof c.name !== "string" || !c.name.trim() || typeof c.notes !== "string" || !c.notes.trim()) { no("no title or note"); continue; }
-    links.push({ id: c.id, title_fi: c.name, provider: c.provider, level: c.level, band: audioBand(c.level), note_uk: c.notes, url: c.page, host });
+    // The learner reads only the learner note; curator notes («автоматична спроба дала 403», «не зараховувати як імпорт») stay in the catalog.
+    if (typeof c.name !== "string" || !c.name.trim() || typeof c.learner_note_uk !== "string" || !c.learner_note_uk.trim()) { no("no title or learner note"); continue; }
+    links.push({ id: c.id, title_fi: c.name, provider: c.provider, level: c.level, band: audioBand(c.level), note_uk: c.learner_note_uk, url: c.page, host });
   }
   const order: YkiAudioBand[] = ["warmup", "b1", "stretch"];
   return { links: links.sort((a, b) => order.indexOf(a.band) - order.indexOf(b.band)), refused };

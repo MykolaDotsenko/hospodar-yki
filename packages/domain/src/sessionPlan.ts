@@ -4,7 +4,7 @@
  *
  * One deterministic, explainable plan from what is already saved on this device, in the order docs/29 sets:
  *   1. Повторення — what is due today: delayed 7/14/30 checks, then phrases not recalled last time, then scheduled
- *      grammar (the same evidence order as «Сьогодні»). At most 10 minutes; what does not fit waits for another day —
+ *      grammar, then the later own recalls of external-source missions (the same evidence order as «Сьогодні»). At most 10 minutes; what does not fit waits for another day —
  *      never a catch-up quota (MOT-04).
  *   2. Слабке місце — the «Майстерня» set of a grammar family with repeated first-answer errors (re-test first).
  *   3. Нова справа — a task the learner has never tried, ranked by the parity-tested R06 ranker over the four YKI skills
@@ -19,8 +19,8 @@ import { rankR06Tasks, type R06Task } from "./r06.ts";
 
 export const SESSION_MINUTES = Object.freeze([10, 20, 30] as const);
 export type SessionMinutes = typeof SESSION_MINUTES[number];
-/** Editorial estimates in minutes (not measured): one delayed check, one phrase card, one grammar task. */
-export const REVIEW_COST = Object.freeze({ delayed: 5, phrase: 2, grammar: 3 } as const);
+/** Editorial estimates in minutes (not measured): one delayed check, one phrase card, one grammar task, one short answer from memory. */
+export const REVIEW_COST = Object.freeze({ delayed: 5, phrase: 2, grammar: 3, recall: 3 } as const);
 export const REVIEW_BLOCK_MAX = 10;
 export const WEAK_SPOT_MINUTES = 10;
 /** From 20 minutes on, this much stays free for a new task. */
@@ -33,7 +33,7 @@ export type EvidenceStore = "attempts" | "diagnostics" | "retention";
  * learner saves evidence for `done` in `store` after the plan was made — the FINAL step, so a task paused after its first
  * part (e.g. a writing draft saved before the model, rewrite and new situation) is never shown as done.
  */
-export interface PlanItem { kind: "delayed" | "phrase" | "grammar" | "weak" | "task"; id: string; store: EvidenceStore; prefix: string; done: string }
+export interface PlanItem { kind: "delayed" | "phrase" | "grammar" | "recall" | "weak" | "task"; id: string; store: EvidenceStore; prefix: string; done: string }
 export interface SessionTask {
   id: string; skill: YkiSkill; place: PlaceId | null; minutes: number;
   /** Evidence task ids of this task start with this (listening questions share one prefix). */
@@ -45,7 +45,9 @@ export interface SessionTask {
   examOnly?: boolean;
 }
 export interface SessionCandidates {
-  review: { delayed: { id: string; prefix: string }[]; phrases: string[]; grammar: string[] };
+  review: { delayed: { id: string; prefix: string }[]; phrases: string[]; grammar: string[];
+    /** External-source missions whose later own recall is open today (externalRecallsDue); done = its `-later` record. */
+    recalls?: string[] };
   /** The «Майстерня» family to work on, if any: its never-seen interleaved set. */
   weakSpot: { family: string; retestDue: boolean; set: string[] } | null;
   tasks: SessionTask[];
@@ -56,7 +58,7 @@ export interface SessionChoice {
   goals?: readonly PlaceId[];
 }
 export type SessionReason =
-  | "DELAYED_CHECK_DUE" | "PHRASES_DUE" | "GRAMMAR_DUE" | "WEAK_SPOT_RETEST_DUE" | "WEAK_SPOT"
+  | "DELAYED_CHECK_DUE" | "PHRASES_DUE" | "GRAMMAR_DUE" | "RECALL_DUE" | "WEAK_SPOT_RETEST_DUE" | "WEAK_SPOT"
   | "NEW_TASK" | "NEVER_PRACTISED_SKILL" | "LEAST_PRACTISED_SKILL" | "CHOSEN_SKILL" | "CHOSEN_PLACE" | "GOAL_PLACE";
 export interface SessionBlock {
   kind: "review" | "weak_spot" | "new_task";
@@ -103,11 +105,12 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
   let remaining: number = choice.minutes;
   const reserve = choice.minutes >= 20 ? NEW_TASK_RESERVE : 0;
 
-  // 1. Повторення: delayed checks → phrases → grammar, within the review budget.
+  // 1. Повторення: delayed checks → phrases → grammar → own recalls, within the review budget.
   const queue: PlanItem[] = [
     ...candidates.review.delayed.map(d => ({ kind: "delayed" as const, id: d.id, store: "retention" as const, prefix: d.prefix, done: d.prefix })),
     ...candidates.review.phrases.map(id => ({ kind: "phrase" as const, id, store: "diagnostics" as const, prefix: id, done: id })),
     ...candidates.review.grammar.map(id => ({ kind: "grammar" as const, id, store: "attempts" as const, prefix: id, done: id })),
+    ...(candidates.review.recalls ?? []).map(id => ({ kind: "recall" as const, id, store: "diagnostics" as const, prefix: `${id}-later`, done: `${id}-later` })),
   ];
   const seenReview = new Set<string>();
   const reviewQueue = queue.filter(i => !seenReview.has(`${i.kind}:${i.id}`) && seenReview.add(`${i.kind}:${i.id}`));
@@ -123,7 +126,7 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
       const kinds = new Set(taken.map(i => i.kind));
       blocks.push({ kind: "review", minutes, items: taken, skill: null, place: null, family: null, later: reviewQueue.length - taken.length, exposure: null,
         reasons: [...(kinds.has("delayed") ? ["DELAYED_CHECK_DUE" as const] : []), ...(kinds.has("phrase") ? ["PHRASES_DUE" as const] : []),
-          ...(kinds.has("grammar") ? ["GRAMMAR_DUE" as const] : [])] });
+          ...(kinds.has("grammar") ? ["GRAMMAR_DUE" as const] : []), ...(kinds.has("recall") ? ["RECALL_DUE" as const] : [])] });
       remaining -= minutes;
     }
   }

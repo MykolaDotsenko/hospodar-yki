@@ -141,7 +141,7 @@ export function profileAvailability(p: ExamProfile, file: Pick<ExamProfileFile, 
   if (p.kind === "PRACTICE") return { selectable: true, stale: false, verified: 0, total, reason_uk: null };
   if (p.kind === "OPH_DEMO_OBSERVED")
     return verified > 0 ? { selectable: true, stale, verified, total, reason_uk: stale ? `Спостереження старші за ${file.stale_after_days} днів — потрібна повторна перевірка.` : null }
-      : { selectable: false, stale, verified, total, reason_uk: "Ще немає жодного спостереження демо OPH (потрібен ручний перегляд, TZ-EXAM-01)." };
+      : { selectable: false, stale, verified, total, reason_uk: "Ще немає жодного спостереження демо OPH: людина має вручну пройти демо й записати, що там відбувається." }   // TZ-EXAM-01;
   return verified === total && !stale ? { selectable: true, stale, verified, total, reason_uk: null }
     : { selectable: false, stale, verified, total, reason_uk: `Підтверджено ${verified} з ${total} критичних параметрів першоджерелом OPH/JYU і тестом. Режим вимкнено, доки не підтверджено всі.` };
 }

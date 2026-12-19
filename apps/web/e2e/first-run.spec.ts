@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 /** «Перший запуск» (docs/29 stage 3, code queue 8; MOT-02, MOT-11; R08-MOT §3). A truly new learner: nothing stored. */
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -97,6 +97,20 @@ test("320 px first run: no horizontal scroll, every goal and both buttons reacha
     expect(box.height).toBeGreaterThanOrEqual(44);
     expect(box.x + box.width).toBeLessThanOrEqual(320);
   }
+  // A label flows as one line of text: no word of the Ukrainian or Finnish name is split across two lines
+  // (the label is a flex row; separate flex items once broke «Yhteiskunta» into «Yhteiskunt» + «a»).
+  const splitWords = await welcome(page).locator(".goal-choice label").evaluateAll(labels => labels.flatMap(label => {
+    const out: string[] = [];
+    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      for (const m of (n.textContent ?? "").matchAll(/[\p{L}]+/gu)) {
+        const r = document.createRange(); r.setStart(n, m.index!); r.setEnd(n, m.index! + m[0].length);
+        if (new Set([...r.getClientRects()].map(x => Math.round(x.top))).size > 1) out.push(m[0]);
+      }
+    }
+    return out;
+  }));
+  expect(splitWords).toEqual([]);
   expect(await serious(page)).toEqual([]);
 });
 

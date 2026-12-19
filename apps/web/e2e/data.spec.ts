@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /** Reports the failing element too, so a browser-specific violation is diagnosable from the CI log alone. */
@@ -30,6 +30,8 @@ async function speakingSubtest(page: Page) {
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await page.getByRole("button", { name: /Aloita/ }).click();
+  // Wait for the task screen: until it renders, the set-up screen (with its own text fields) is still the page.
+  await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await page.getByRole("textbox").fill("Sopisiko perjantai?");
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
@@ -52,8 +54,9 @@ test("LEARN-16/WEB-07: my data — verified JSON export, then separate typed-con
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
   await expect(page.getByRole("heading", { name: "Мої дані" })).toBeVisible();
   const stored = page.getByRole("list", { name: "Збережені дані" });
-  await expect(stored).toContainText("місій 1");
-  await expect(stored).toContainText("завершених репетицій 1");
+  await expect(stored).toContainText("Навчання: 1 місія");
+  await expect(stored).toContainText("Пробні іспити (окремо від навчання): 1 завершена репетиція");
+  await expect(stored).not.toContainText(/ 0\b/);                                  // only what is there, no row of zeros
   expect(await serious(page)).toEqual([]);
 
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Завантажити мої дані (JSON)" }).click()]);
@@ -73,8 +76,8 @@ test("LEARN-16/WEB-07: my data — verified JSON export, then separate typed-con
   await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("ВИДАЛИТИ");
   await page.getByRole("button", { name: "Видалити пробні іспити" }).click();
   await expect(page.getByText(/Пробні іспити видалено й перевірено/)).toBeVisible();
-  await expect(stored).toContainText("завершених репетицій 0");
-  await expect(stored).toContainText("місій 1");                              // LEARN untouched
+  await expect(page.getByTestId("stored-exam")).toContainText("ще нічого не збережено");
+  await expect(stored).toContainText("Навчання: 1 місія");                    // LEARN untouched
   await expect(page.getByLabel(/Усі пробні іспити.*\(порожньо\)/)).toBeDisabled();
 
   await page.reload();                                                        // durable, not just UI state
@@ -117,9 +120,9 @@ test("LEARN-16: an unfinished mission is erasable but never falsely exported as 
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
   const stored = page.getByRole("list", { name: "Збережені дані" });
-  await expect(stored).toContainText("місій 0");
-  await expect(stored).toContainText("незавершених місій 1");
-  await expect(page.getByText(/не експортуються незавершені чернетки місій LEARN/)).toContainText("фото-місій");
+  await expect(page.getByTestId("stored-learn")).toContainText("Навчання: ще нічого не збережено");
+  await expect(page.getByTestId("stored-drafts")).toContainText("Незавершене в навчанні: 1 місія");
+  await expect(page.getByText(/не експортуються незавершені чернетки місій навчання/)).toContainText("фото-місій");
   await expect(page.getByLabel("Увесь прогрес навчання")).toBeEnabled();
   const [dl] = await Promise.all([
     page.waitForEvent("download"), page.getByRole("button", { name: "Завантажити мої дані (JSON)" }).click(),
@@ -144,7 +147,7 @@ test("LEARN-16: stale data screen cannot erase a draft modified in a second tab"
   await page.getByLabel("Впиши пропущену форму фінською").fill("Minä menen.");
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("незавершених місій 1");
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("Незавершене в навчанні: 1 місія");
   const second = await context.newPage();
   await second.goto("./");
   await openLearn(second);

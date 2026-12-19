@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -56,10 +56,67 @@ test("home follows the learner: after first practice the next step names the ski
   await expect(page.getByRole("heading", { name: "Читання з доказами" })).toBeVisible();
 });
 
+test("Home appears whole once the progress is read: on a slow device it says «Відкриваю…», and then no tile moves under the learner's finger", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  // A slow device: every IndexedDB open answers 1.2 s late (the open request's success handler is deferred).
+  await page.addInitScript(() => {
+    const open = IDBFactory.prototype.open;
+    const onsuccess = Object.getOwnPropertyDescriptor(IDBRequest.prototype, "onsuccess")!;
+    IDBFactory.prototype.open = function (this: IDBFactory, name: string, version?: number) {
+      const req = version === undefined ? open.call(this, name) : open.call(this, name, version);
+      Object.defineProperty(req, "onsuccess", { configurable: true, get: () => null,
+        set: (fn: ((e: Event) => unknown) | null) => onsuccess.set!.call(req, fn ? (e: Event) => { setTimeout(() => fn.call(req, e), 1200); } : null) });
+      return req;
+    };
+  });
+  await page.goto("./");
+  await expect(page.getByText("Відкриваю…")).toBeVisible();
+  await expect(page.getByTestId("nav-media")).toHaveCount(0);                    // nothing to tap that will still move
+  const tile = page.getByTestId("nav-media");
+  await expect(tile).toBeVisible({ timeout: 10_000 });
+  const first = await tile.boundingBox();
+  await page.waitForTimeout(1500);
+  expect(await tile.boundingBox()).toEqual(first);
+  await tile.click();
+  await expect(page.getByRole("tab", { name: "Ілюстрації" })).toBeVisible();
+});
+
 test("320 px home: no horizontal scroll, tiles stack, utility links stay reachable", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   await expect(page.getByRole("button", { name: "Мої дані: копія й видалення" })).toBeVisible();
   expect(await serious(page)).toEqual([]);
+});
+
+test("a screen opened from low on Home starts at its top with its heading focused; returning to Home starts at the top too (phone)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await expect(page.locator(".today")).toBeVisible();
+  const atTop = async (heading: string | RegExp) => {
+    const h = page.locator("main h1");
+    await expect(h).toHaveText(heading);
+    await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
+    await expect(h).toBeInViewport();
+    await expect(h).toBeFocused();                                                 // a screen reader hears the new screen
+  };
+  const openFromLow = async (name: RegExp | string, heading: string | RegExp) => {
+    const target = page.getByRole("button", { name });
+    await target.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(400);              // the learner really is low on Home
+    await target.click();
+    await atTop(heading);
+  };
+  await openFromLow("Мої дані: копія й видалення", "Мої дані");
+  await page.getByRole("button", { name: "На головну" }).first().click();
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
+  await openFromLow(/Місії із зовнішніми джерелами/, "Місії із зовнішніми джерелами");
+  await page.getByRole("button", { name: "На головну" }).first().click();
+  await openFromLow("Мій прогрес", "Що вже вмієш і що далі");
+  await page.getByRole("button", { name: "На головну" }).first().click();
+  const place = page.locator("[data-testid^=place-]").first();
+  await place.scrollIntoViewIfNeeded();
+  await place.click();
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
+  await expect(page.locator("main h1")).toBeFocused();
 });

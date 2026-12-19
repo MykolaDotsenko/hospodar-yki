@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 async function open(page: Page, kind: RegExp) {
   await page.goto("./");
@@ -218,6 +218,20 @@ test("pre-task planning (opinion): optional own plan as an argument map (learner
   await expect(page.getByRole("button", { name: "Скласти план (за бажанням)" })).toHaveCount(0);
 });
 
+test("graduated task sequencing stopped before the first step says nothing was saved (no «Тексти збережено» for 0 of 3)", async ({ page }) => {
+  await open(page, /Реакція в ситуації/);
+  await page.getByRole("textbox").fill("Anteeksi, voisitteko auttaa?");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Частково" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Hei, voisitko auttaa minua hetken?");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено/)).toBeVisible();
+  await page.getByRole("button", { name: "Ускладнити (за бажанням)" }).click();
+  await page.getByRole("button", { name: "Досить на сьогодні" }).click();
+  await expect(page.getByTestId("stepup-done")).toHaveText("Ускладнення пропущено — нічого не збережено.");
+});
+
 test("graduated task sequencing: after a saved reaction card, the same situation again with one more constraint per step; ungraded self-check; stoppable", async ({ page }) => {
   await open(page, /Реакція в ситуації/);
   await page.getByRole("textbox").fill("Anteeksi, voisitteko auttaa?");
@@ -256,6 +270,21 @@ test("graduated task sequencing: after a saved reaction card, the same situation
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("без оцінки");
+});
+
+test("interlocutor change stopped before the first save says nothing was saved and names the typed reply it did not keep; the section does not just vanish", async ({ page }) => {
+  await open(page, /Реакція в ситуації/);
+  await page.getByRole("textbox").fill("Anteeksi, voisitteko auttaa?");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Частково" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Hei, voisitko auttaa minua hetken?");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено/)).toBeVisible();
+  await page.getByRole("button", { name: "Різні співрозмовники (за бажанням)" }).click();
+  await page.getByLabel(/Твоя відповідь фінською для цієї людини/).fill("Moi, autatko mua?");
+  await page.getByRole("button", { name: "Досить на сьогодні" }).click();
+  await expect(page.getByTestId("register-skipped")).toHaveText("Різні співрозмовники пропущено — нічого не збережено. Текст останньої відповіді не збережено: «Зберегти й далі» не натиснуто.");
 });
 
 test("interlocutor change (pragmatic-speech-acts): after a saved reaction card, the same situation for a friend, a neighbour and an official; separate appropriateness self-check; own replies side by side; ungraded", async ({ page }) => {
@@ -342,16 +371,20 @@ test("repeated telling 4/3/2 after an opinion card: three rounds aloud with shri
   await expect(page.getByTestId("fluency-done")).toContainText("Мовлення не записувалося");
 });
 
-test("corpus form card (CURATED-09): write the form, then the source form, the whole sentence and the CC BY attribution; self-compared, never scored", async ({ page }) => {
+test("corpus form card (CURATED-09): write the form, then the source form, the whole sentence and the CC BY attribution; self-compared, never scored; the case named only after", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-practice").click();
   await page.getByRole("button", { name: /Форма слова в реченні/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await expect(page.getByText(/muutti ___\. \(mieli\)/)).toBeVisible();
   await expect(page.getByText("mielensä")).toHaveCount(0);                                         // the form is not shown before the attempt
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Форму вирішуєш сам(а)");       // nor its case, in the heading
+  await expect(page.locator("main")).not.toContainText("genetiivi");
   await page.getByRole("textbox").fill("mielen");
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("mielensä", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("genetiivi");
+  await expect(page.getByRole("heading", { level: 1 }).locator("[lang=fi]")).toHaveText("genetiivi");
   await expect(page.getByText(/UD Finnish FTB.*CC BY 4\.0.*адаптовано/)).toBeVisible();
   await expect(page.getByText(/інша природна форма теж може бути правильною/)).toBeVisible();
   await expect(page.getByText(/Правильно|Неправильно/)).toHaveCount(0);                           // never a score
@@ -380,12 +413,22 @@ test("clock card (CURATED-09): choose the time first; the clock face that shows 
   await expect(page.getByText(/Картку збережено/)).toBeVisible();
 });
 
-test("rektio interleaving (interleaving-grammar): after a finished rektio card the next card asks for a different case", async ({ page }) => {
-  await open(page, /Керування дієслів/);
+test("rektio interleaving (interleaving-grammar): after a finished rektio card the next card asks for a different case; the case is named only after the own answer, never in the heading or the list", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-practice").click();
+  await page.getByRole("button", { name: /Керування дієслів/ }).click();
+  const list = page.getByRole("list", { name: "Керування дієслів (rektio)" });
+  await expect(list.getByRole("listitem")).toHaveCount(40);
+  await expect(list).not.toContainText(/iivi/);                                           // the case is the answer: not beside the card
+  await expect(page.getByLabel(/Один відмінок/)).toHaveValue("");                         // all cases mixed unless the learner picks one
+  await page.getByRole("button", { name: /^Картка 1 / }).click();
   const caseOf = async () => {                                                            // the pattern is revealed after the answer
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Відмінок вирішуєш сам(а)");
+    await expect(page.locator("main")).not.toContainText(/iivi/);                         // nothing names the case before the own answer
     await page.getByRole("textbox").fill("Ajattelen sinua.");
     await page.getByRole("button", { name: "Відповісти" }).click();
     const value = await page.locator("dt", { hasText: "Відмінок / модель" }).locator("xpath=following-sibling::dd[1]").innerText();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(value.trim().split(" (")[0]!);   // named after it
     await page.getByRole("button", { name: "Інакше" }).click();
     await page.getByRole("button", { name: "Далі" }).click();
     await page.getByRole("textbox").fill("Uusi lause.");
@@ -433,9 +476,45 @@ test("pause and resume (COG-11): an unfinished card survives a reload at the sam
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.goto("./");
   await page.getByRole("button", { name: /Мої дані: копія й видалення/ }).click();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("незавершених практичних карток 1");
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("Незавершене в навчанні: 1 практична картка");
   await page.getByLabel(/Увесь прогрес навчання/).check();
   await page.getByLabel(/Щоб підтвердити/).fill("ВИДАЛИТИ");
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("hospodar-yki:web:practice-drafts:v1"))).toBeNull();
+});
+
+test("card list (UIO-08): each row says what the card is about — its prompt, never the answer; a long list filters by theme and by not yet done, numbers stay", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-practice").click();
+  await page.getByRole("button", { name: /Фрази для життя/ }).click();
+  const first = page.getByRole("button", { name: /^Картка 1 / });
+  await expect(first).toContainText("переїхати до Фінляндії");
+  await expect(first.locator(".card-preview")).toHaveAttribute("lang", "uk");
+  await expect(page.getByText("muuttaa Suomeen")).toHaveCount(0);                          // the expected phrase is not in the list
+  await expect(page.getByRole("list", { name: "Фрази для життя" }).getByRole("listitem")).toHaveCount(132);
+  await page.getByLabel("Тема карток").selectOption({ label: "Робота (12)" });
+  await expect(page.getByTestId("card-count")).toHaveText("Показано 12 з 132.");
+  await expect(page.getByRole("list", { name: "Фрази для життя" }).getByRole("listitem")).toHaveCount(12);
+  await expect(page.getByRole("button", { name: /^Картка 73 · подаватися на роботу/ })).toBeVisible();   // its place in the whole list
+  await axe(page);
+  await page.getByRole("button", { name: "Інші види практики" }).click();
+
+  await page.getByRole("button", { name: /Час дієслова й годинник/ }).click();             // 11 cards: no theme filter
+  await expect(page.getByLabel("Тема карток")).toHaveCount(0);
+  await expect(page.getByLabel("Лише ще не пройдені")).toHaveCount(0);                      // nothing done yet
+  const tense = page.getByRole("button", { name: /^Картка 1 / });
+  await expect(tense.locator(".card-preview")).toHaveAttribute("lang", "fi");
+  await expect(tense).toContainText("Minä ___ suomea joka päivä.");
+  await tense.click();
+  await page.getByLabel("opiskelen", { exact: true }).check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Opiskelen suomea joka ilta.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено на цьому пристрої/)).toBeVisible();
+  await page.getByRole("button", { name: "До списку карток" }).click();
+  await page.getByLabel("Лише ще не пройдені").check();
+  await expect(page.getByTestId("card-count")).toHaveText("Показано 10 з 11.");
+  await expect(page.getByRole("button", { name: /^Картка 1 / })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Картка 2 / })).toBeVisible();
 });

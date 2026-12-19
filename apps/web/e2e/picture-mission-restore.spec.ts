@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { readFileSync } from "node:fs";
 
 const FIRST = "Tässä on tori ja monia ihmisiä. He ostavat ruokaa.";
@@ -33,11 +33,11 @@ test("Picture v8: independent first text/phase, support and unguided transfer su
   await expect(page.getByText("Torilla voi ostaa ruokaa.")).toHaveCount(0);
   await expect(page.getByText(/Переклад \(лише на цьому кроці\)/)).toHaveCount(0);
   await page.getByRole("button", { name: "Готово" }).click();
-  await expect(page.getByRole("heading", { name: "Приклади й переклад" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Приклади й опис фото" })).toBeVisible();
   await expect(page.getByText("Torilla voi ostaa ruokaa.")).toBeVisible();
   await saveExit(page);
   await resume(page);
-  await expect(page.getByRole("heading", { name: "Приклади й переклад" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Приклади й опис фото" })).toBeVisible();
   await expect(page.getByText(FIRST)).toBeVisible();
   const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
   expect(a11y.violations.filter(v => ["serious", "critical"].includes(v.impact ?? ""))).toEqual([]);
@@ -46,11 +46,11 @@ test("Picture v8: independent first text/phase, support and unguided transfer su
   await expect(page.locator(".picture-figure")).toHaveCount(0);
   await expect(page.getByText("Torilla voi ostaa ruokaa.")).toHaveCount(0);
   await expect(page.getByText(/Переклад \(лише на цьому кроці\)/)).toHaveCount(0);
-  await page.getByLabel(/без фото й перекладу/).fill(TRANSFER);
+  await page.getByLabel(/без фото й підказок/).fill(TRANSFER);
   await saveExit(page);
   await resume(page);
   await expect(page.getByRole("heading", { name: "Нова ситуація — без фото" })).toBeVisible();
-  await expect(page.getByLabel(/без фото й перекладу/)).toHaveValue(TRANSFER);
+  await expect(page.getByLabel(/без фото й підказок/)).toHaveValue(TRANSFER);
   await expect(page.locator(".picture-figure")).toHaveCount(0);
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
@@ -70,12 +70,12 @@ test("Picture v8: second tab stale checkpoint cannot overwrite or reveal newer p
   await stale.goto("./"); await open(stale);
   await expect(stale.getByLabel(/Твоя відповідь фінською \(без підказок\)/)).toHaveValue(FIRST);
   await page.getByRole("button", { name: "Готово" }).click();
-  await expect(page.getByRole("heading", { name: "Приклади й переклад" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Приклади й опис фото" })).toBeVisible();
   await stale.getByRole("button", { name: "Готово" }).click();
   await expect(stale.getByRole("alert")).toContainText("REVISION_CONFLICT");
   await expect(stale.getByRole("heading", { name: "Що на фото?" })).toBeVisible();
   await stale.reload(); await open(stale);
-  await expect(stale.getByRole("heading", { name: "Приклади й переклад" })).toBeVisible();
+  await expect(stale.getByRole("heading", { name: "Приклади й опис фото" })).toBeVisible();
 });
 
 test("Picture v8: unpublished unfinished text is excluded from export, counted and erased with confirmation", async ({ page }) => {
@@ -83,7 +83,7 @@ test("Picture v8: unpublished unfinished text is excluded from export, counted a
   await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill(PRIVATE);
   await saveExit(page);
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("незавершених фото-місій 1");
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("Незавершене в навчанні: 1 фото-місія");
   await expect(page.getByText(/не експортуються незавершені чернетки/)).toBeVisible();
   const [dl] = await Promise.all([
     page.waitForEvent("download"), page.getByRole("button", { name: "Завантажити мої дані (JSON)" }).click(),

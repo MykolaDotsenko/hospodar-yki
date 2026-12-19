@@ -73,7 +73,20 @@ export function missionView(state: MissionState) {
     showRepairHint: state.phase === "repair",
     showTransfer: state.phase === "transfer",
     firstAnswerLocked: state.phase !== "answer",
+    /** A draft may be thrown away only while nothing is frozen: a discard after the first answer would restart the same
+     *  task and let a retry — even one made after the key — stand as the first attempt (AC-47, R7-02, MOT-07). */
+    discardable: state.phase === "answer",
   };
+}
+
+/**
+ * The task sentence with the key in its gap and the base-form hint gone, for the feedback step (FEED: the form is seen
+ * in its sentence, not alone): «Huomenna menen ___ (kirjasto).» → «Huomenna menen | kirjastoon | .». Null when the
+ * prompt has no gap, so a screen falls back to the bare key.
+ */
+export function completedSentence(prompt: string, answer: string): { before: string; answer: string; after: string } | null {
+  const gap = /___(?:\s*\([^)]*\))?/.exec(prompt);
+  return gap ? { before: prompt.slice(0, gap.index), answer, after: prompt.slice(gap.index + gap[0].length) } : null;
 }
 
 /** Convert a finished mission into the persisted record (input to completeMission). */

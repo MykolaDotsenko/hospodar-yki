@@ -1,16 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createActor, type SnapshotFrom } from "xstate";
-import { remainingSeconds, scoreSession, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses , speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
+import { remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
 import { audioUrlFor, examBlueprints, examContentVersion, itemsFor } from "../content/exam.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { ExamVoice, useVerifiedClip } from "./ExamVoice.tsx";
 import { ExamFidelity } from "./ExamFidelity.tsx";
+import { countUk } from "../ui/formatUk.ts";
 import { ExamDeviceCheck } from "./ExamDeviceCheck.tsx";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
+import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
 import { examProfileFile, examProfiles, pinOf, profileById } from "../content/examProfiles.ts";
+import { shownChoices } from "@hospodar/domain";
 import { endsPart, examProfileHash, isPartClosed, partRemainingSeconds, PART_MINUTES_OPTIONS, playsUsed, profileAvailability, resolveExamRules, ruleValueUk, PRACTICE_PLAY_OPTIONS, type ExamProfile, type ExamRules, type PracticeChoices } from "@hospodar/domain";
 import { ExamLook } from "./ExamLook.tsx";
 import { ExamHistoryList, SKILL_UK } from "./ExamHistoryList.tsx";
@@ -21,6 +24,12 @@ import { YkiAudioGuide } from "./YkiAudioGuide.tsx";
 
 /** EXAM practice rehearsal UI. Neutral, Finnish instructions, no learning cues, hints or feedback before a durable finish. */
 const SKILL_FI: Record<ExamItem["skill"], string> = { reading: "Tekstin ymmärtäminen", listening: "Puheen ymmärtäminen", writing: "Kirjoittaminen", speaking: "Puhuminen" };
+/** R11-13: why a listening answer was not counted (after finish, in the results). */
+const UNHEARD_UK: Record<RecordingProblemState, string> = {
+  unsupported: "браузер на цьому пристрої не відтворює формат запису",
+  offline_missing: "не було мережі, а запис не збережений на пристрої",
+  failed: "запис не завантажився",
+};
 const newId = () => "sess-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 type Machine = ReturnType<typeof createExamMachine>;
 
@@ -34,6 +43,25 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, [snap.value, session?.index]);
   const [, force] = useState(0);
+  // R11-13: what the device did with each recording of this attempt. Kept here and handed to the machine whenever it is
+  // ready for it (a `playing` event can arrive while the counted play is still being saved), so no observation is lost.
+  const observed = useRef<{ sessionId: string | null; states: Record<string, RecordingObservation> }>({ sessionId: null, states: {} });
+  const [observedTick, setObservedTick] = useState(0);
+  const observe = (sourceId: string, state: RecordingObservation) => {
+    const id = snap.context.session?.sessionId ?? null;
+    if (observed.current.sessionId !== id) observed.current = { sessionId: id, states: {} };
+    const known = observed.current.states[sourceId];
+    if (known === "heard" || known === state) return;
+    observed.current.states[sourceId] = state;
+    setObservedTick(t => t + 1);
+  };
+  useEffect(() => {
+    if (!session || session.finishedAt || observed.current.sessionId !== session.sessionId || !(snap.matches("active") || snap.matches("autosaving"))) return;
+    for (const [sourceId, state] of Object.entries(observed.current.states)) {
+      const stored = audioStateOf(session, sourceId);
+      if (stored !== "heard" && stored !== state) actor.send({ type: "AUDIO_STATE", sourceId, state, now: Date.now() });
+    }
+  }, [actor, snap, session, observedTick]);
   useEffect(() => {                                                       // practice clock: observe elapsed time once per second
     if (!snap.matches("active") || !session || (!session.timeLimitMinutes && !Object.keys(session.practiceChoices?.partMinutes ?? {}).length && !session.partClock)) return;
     const t = setInterval(() => { actor.send({ type: "TICK", now: Date.now(), elapsedMs: Date.now() - Date.parse(session.startedAt) }); force(x => x + 1); }, 1000);
@@ -62,37 +90,44 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
   const busy = snap.matches("saving") || snap.matches("finishing") || snap.matches("clearing") || snap.matches("loading");
   const navBusy = busy || snap.matches("autosaving") || recording || snap.context.composingItemId !== null;
 
-  if (snap.matches("loading")) return <section className="panel exam" aria-busy="true"><p>Ladataan…</p></section>;
+  if (snap.matches("loading")) return <section className="panel exam" aria-busy="true"><p lang="fi">Ladataan…</p></section>;
   if (snap.matches("setup")) return <ExamSetup error={error} repository={repository} onStart={(blueprintId, minutes, skills, profile, practiceChoices) => actor.send({ type: "START", blueprintId, minutes, skills, now: Date.now(), sessionId: newId(), profile: pinOf(profile), practiceChoices })} onHome={onHome} />;
 
   if (snap.matches("finished") || snap.matches("clearing")) {
-    const r = scoreSession(items, session!);
+    const r = scoreAttempt(items, session!);
     const used = profileById(session!.profileId);
     return (
       <section className="panel exam" aria-labelledby="ex-res">
-        <p className="eyebrow">02 · Симуляція YKI · harjoituskoe</p>
-        <h1 id="ex-res" ref={heading} tabIndex={-1}>Tulokset · Результати</h1>
+        <p className="eyebrow">02 · Симуляція YKI · <span lang="fi">harjoituskoe</span></p>
+        <h1 id="ex-res" ref={heading} tabIndex={-1}><span lang="fi">Tulokset</span> · Результати</h1>
         <p className="qualification">Лише точність завдань із ключем. Письмо й говоріння не оцінюються автоматично. Це не офіційний YKI і не прогноз рівня.</p>
         <ul className="skill-lines">
-          {(Object.keys(r.bySkill) as ExamItem["skill"][]).map(k => {
+          {/* only the parts of this attempt: a listening-only subtest is not four lines with three dashes */}
+          {(Object.keys(r.bySkill) as ExamItem["skill"][]).filter(k => items.some(i => i.skill === k)).map(k => {
             const b = r.bySkill[k];
             return <li key={k}><strong>{SKILL_UK[k]}</strong> <span lang="fi" className="muted">· {SKILL_FI[k]}</span><br />
-              {b.objective ? `${b.correct} з ${b.objective} із ключем правильні` : ""}{b.ungraded ? `${b.objective ? "; " : ""}${b.ungraded} без оцінки` : ""}{b.unanswered ? `${b.objective || b.ungraded ? "; " : ""}${b.unanswered} без відповіді` : ""}{!b.objective && !b.ungraded && !b.unanswered ? "—" : ""}</li>;
+              {b.objective ? `${b.correct} з ${b.objective} із ключем правильні` : ""}{b.ungraded ? `${b.objective ? "; " : ""}${b.ungraded} без оцінки` : ""}{b.unanswered ? `${b.objective || b.ungraded ? "; " : ""}${b.unanswered} без відповіді` : ""}{b.unheard ? `${b.objective || b.ungraded || b.unanswered ? "; " : ""}${b.unheard} не враховано` : ""}{!b.objective && !b.ungraded && !b.unanswered && !b.unheard ? "—" : ""}</li>;
           })}
         </ul>
+        {r.details.some(d => d.status === "unheard") && <p className="muted" data-testid="exam-unheard-note">Не враховано — відповіді на аудіювання, коли запис на цьому пристрої так і не прозвучав. Без прослуховування вони не показують розуміння, тому не входять у підсумок; ключ є в переліку нижче.</p>}
         <h2>Відповіді по завданнях</h2>
         <ol className="skill-lines">
           {r.details.map(d => {
             const it = items.find(x => x.id === d.id)!;
-            const key = it.options && d.correct !== undefined ? (it.kind === "boolean" ? (d.correct === "true" ? "Oikein" : "Väärin") : it.options[Number(d.correct)]) : null;
+            const shown = (v: string | number | undefined) => it.options && v !== undefined ? (it.kind === "boolean" ? (String(v) === "true" ? "Oikein" : "Väärin") : it.options[Number(v)]) : null;
+            const key = shown(d.correct), mine = d.status === "incorrect" || d.status === "unheard" ? shown(session!.answers[d.id]) : null;
             return <li key={d.id}><span lang="fi">{it.prompt}</span><br />
-              <strong>{{ correct: "Правильно", incorrect: "Неправильно", ungraded: "Без оцінки", unanswered: "Без відповіді" }[d.status]}</strong>
+              <strong>{{ correct: "Правильно", incorrect: "Неправильно", ungraded: "Без оцінки", unanswered: "Без відповіді", unheard: "Не враховано" }[d.status]}</strong>
+              {d.problem && <> · {UNHEARD_UK[d.problem]}</>}
+              {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
+              {mine && <> · твоя відповідь: <span lang="fi">{mine}</span></>}
               {key && <> · ключ: <span lang="fi">{key}</span></>}
               {d.voice === "stored" && <StoredVoice receipt={session!.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => actor.send({ type: "VOICE_UNVERIFIED", itemId: d.id })} />}</li>;
           })}
         </ol>
         <RaterPackageButton items={items} session={session!} />
-        <NextSteps bySkill={r.bySkill} repository={repository} onLearn={onLearn} />
+        <NextSteps bySkill={r.bySkill} repository={repository} onLearn={onLearn}
+          problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]} />
         {error && <p className="feedback error" role="alert">Не вдалося очистити ({error}).</p>}
         {used && <ExamFidelity profile={used} compact />}
         <div className="actions">
@@ -118,7 +153,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
   const partEnded = (session!.closedParts ?? []).find(p => p !== item.skill && session!.partClock?.[p] &&
     partRemainingSeconds(session!, p, (rules.partMinutes as Record<string, number | undefined>)[p], new Date()) === 0);
   return (
-    <section className="panel exam" aria-labelledby="ex-item" translate="no" data-exam-attempt>
+    <section className="panel exam" aria-labelledby="ex-item" translate="no" data-exam-attempt lang="fi">
       <div className="exam-bar">
         <span className="pill">{snap.context.skills ? `Osakoeharjoitus: ${snap.context.skills.map(k => SKILL_FI[k]).join(", ")}` : "Harjoituskoe"} · epävirallinen</span>
         <span className="pill" data-testid="exam-profile">Profiili: {pinned?.title_fi ?? "Harjoitus"}</span>
@@ -131,7 +166,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
       {resumed.current && resumed.current.sessionId === session!.sessionId && resumed.current.index === session!.index &&
         <p className="exam-resumed" role="status" lang="fi">Jatkat keskeytynyttä harjoitusta. Vastauksesi on tallennettu.</p>}
       {partEnded && parts.indexOf(item.skill) === session!.index && <p className="exam-resumed" role="status" lang="fi" data-testid="part-ended">Osan {SKILL_FI[partEnded]} aika päättyi. Osaan ei voi enää palata.</p>}
-      {changed && <p className="muted" data-system-notice>Профіль оновився після початку цієї спроби; вона лишається на версії, з якою почалася.</p>}
+      {changed && <p className="muted" data-system-notice lang="uk">Профіль оновився після початку цієї спроби; вона лишається на версії, з якою почалася.</p>}
       <ExamRulesList rules={rules} />
       {snap.matches("expired") ? (
         <div role="alert" className="exam-notice">
@@ -164,6 +199,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
           <ExamItemView key={item.id} item={item} answer={answer} onAnswer={set} rules={rules}
             playsLeft={rules.playsAllowed === "unlimited" ? null : Math.max(0, rules.playsAllowed - playsUsed(session!, item.sourceId))}
             onPlayed={() => actor.send({ type: "AUDIO_PLAYED", sourceId: item.sourceId, allowed: rules.playsAllowed, now: Date.now() })}
+            onAudioState={state => observe(item.sourceId, state)}
             onComposeStart={() => actor.send({ type: "COMPOSE_START", itemId: item.id })}
             onComposeEnd={value => actor.send({ type: "COMPOSE_END", itemId: item.id, value, now: Date.now() })}
             disabled={busy || snap.matches("saveError")} />
@@ -172,9 +208,9 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
         </>
       )}
       <p className="muted exam-save" aria-live="polite">{snap.context.composingItemId ? "Syöttö kesken — viimeistele teksti ennen tallennusta." : snap.matches("saving") ? "Tallennetaan siirtymää…" : snap.matches("saveError") ? "Tallennus epäonnistui." : snap.matches("autosaving") ? "Tallennetaan luonnosta…" : snap.context.dirty ? "Luonnos tallentuu pian." : "Tallennettu."}</p>
-      {snap.context.autosaveError && <p className="feedback error" role="alert" data-system-notice>Чернетку НЕ збережено ({snap.context.autosaveError}). Наступний перехід спробує ще раз — не закривай вкладку.</p>}
+      {snap.context.autosaveError && <p className="feedback error" role="alert" data-system-notice lang="uk">Чернетку НЕ збережено ({snap.context.autosaveError}). Наступний перехід спробує ще раз — не закривай вкладку.</p>}
       {snap.matches("saveError") && (
-        <div className="feedback error" role="alert" data-system-notice><p>НЕ збережено ({error}). Твоя відповідь лишилася тут.</p>
+        <div className="feedback error" role="alert" data-system-notice lang="uk"><p>НЕ збережено ({error}). Твоя відповідь лишилася тут.</p>
           <button type="button" className="btn" onClick={() => actor.send({ type: "RETRY" })}>Спробувати ще раз</button></div>
       )}
       {rules.sectionLock && endsPart(parts, session!.index) && (snap.matches("active") || snap.matches("autosaving")) && (
@@ -194,8 +230,10 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
   );
 }
 
-function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, disabled, rules, playsLeft, onPlayed }: {
+function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, disabled, rules, playsLeft, onPlayed, onAudioState }: {
   item: ExamItem; answer: string; onAnswer: (v: string) => void; rules: ExamRules; playsLeft: number | null; onPlayed: () => void;
+  /** R11-13: the recording sounded on this device, or a problem was shown under its player. */
+  onAudioState?: (state: RecordingObservation) => void;
   onComposeStart: () => void; onComposeEnd: (v: string) => void; disabled: boolean;
 }) {
   // Keep IME interim text *only* in the editor. It is not a submitted answer and must not
@@ -215,19 +253,22 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
       {item.skill === "listening" && (
         <div className="exam-audio">
           {/* Media rules: no speed aid in the exam (not an OPH-verified feature); any change goes back to 1×. */}
-          {!audio ? <p>Äänitettä ei löydy.</p>
-            : rules.playsAllowed === "unlimited" && rules.pauseSeek ? <TaskAudio context="exam" src={audio} label={`Äänite: ${item.heading ?? ""}`} />
-            : <CountedAudio src={audio} label={`Äänite: ${item.heading ?? ""}`} playsLeft={playsLeft} pauseAllowed={rules.pauseSeek} disabled={disabled} onPlayed={onPlayed} />}
-          <p className="muted">{rules.playsAllowed === "unlimited" ? "Kuuntelukertoja ei rajoiteta" : `Kuuntelukertoja: ${rules.playsAllowed}`}
+          {!audio ? <p lang="fi">Äänitettä ei löydy.</p>
+            : rules.playsAllowed === "unlimited" && rules.pauseSeek ? <TaskAudio context="exam" src={audio} label={`Äänite: ${item.heading ?? ""}`}
+                onStarted={() => onAudioState?.("heard")} onProblem={p => { if (p) onAudioState?.(p); }} />
+            : <CountedAudio src={audio} label={`Äänite: ${item.heading ?? ""}`} playsLeft={playsLeft} pauseAllowed={rules.pauseSeek} disabled={disabled} onPlayed={onPlayed} onAudioState={onAudioState} />}
+          <p className="muted" lang="fi">{rules.playsAllowed === "unlimited" ? "Kuuntelukertoja ei rajoiteta" : `Kuuntelukertoja: ${rules.playsAllowed}`}
             {rules.rules.find(r => r.parameter === "listening.plays_allowed")!.status === "practice" ? " · harjoitussääntö (virallista 2027-sääntöä ei ole vahvistettu)." : "."}</p>
         </div>
       )}
       {item.options ? (
         <fieldset className="choices-set" disabled={disabled}>
           <legend lang="fi">{item.prompt}</legend>
-          {item.options.map((o, i) => {
-            const val = item.kind === "boolean" ? (i === 0 ? "true" : "false") : String(i);
-            return <label key={`${item.id}-${i}`} className="radio"><input type="radio" name={`ex-${item.id}`} checked={answer === val} onChange={() => onAnswer(val)} /> <span lang="fi">{o}</span></label>;
+          {/* A fixed per-item order (the authored items put the key first in 6 of 10 choice items; never third); the answer
+              keeps the option's place in the file, so checkpoints and scoring do not move. Oikein / Väärin keep their order. */}
+          {shownChoices(item.id, item.options).map(({ index, text_fi }) => {
+            const val = item.kind === "boolean" ? (index === 0 ? "true" : "false") : String(index);
+            return <label key={`${item.id}-${index}`} className="radio"><input type="radio" name={`ex-${item.id}`} checked={answer === val} onChange={() => onAnswer(val)} /> <span lang="fi">{text_fi}</span></label>;
           })}
         </fieldset>
       ) : (
@@ -281,6 +322,8 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
   const chosen = statuses.find(st => st.blueprintId === blueprint);
   const repeat = chosen ? skills.filter(k => chosen.seen.includes(k)) : [];
   const plan = history ? retestPlan(history, ids, localDate()) : null;
+  // TZ-EXAM-19: the re-check needs unseen tasks — say so before the last unseen set is spent early (never blocked).
+  const spendsRetest = history ? usesUpRetest(history, ids, blueprint, skills, localDate()) : false;
   const titleOf = (id: string | null) => examBlueprints.find(b => b.id === id)?.title_uk ?? "";
   // TZ-EXAM-17: headphone and microphone check before the start (advisory; never blocks — the typed plan remains).
   const [devices, setDevices] = useState<DeviceResults>({ headphones: "unchecked", microphone: "unchecked" });
@@ -295,17 +338,6 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
       {plan && !plan.due && plan.retestOn && !plan.noneLeft && <p className="muted" data-testid="exam-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів після останньої репетиції.</p>}
       {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна репетиція покаже знайомі завдання; нові набори з'являться разом із банком завдань, перевіреним S2-викладачами.</p>}
       <fieldset className="choices-set">
-        <legend>Режим точності</legend>
-        {examProfiles.map(p => {
-          const a = profileAvailability(p, examProfileFile, now);
-          return <label key={p.id} className="radio"><input type="radio" name="profile" disabled={!a.selectable} checked={profileId === p.id}
-            onChange={() => setProfileId(p.id)} />
-            <span>{p.title_uk} <span lang="fi" className="muted">· {p.title_fi}</span>
-              {a.reason_uk && <small className="muted radio-note">{a.reason_uk}</small>}</span></label>;
-        })}
-      </fieldset>
-      <ExamFidelity profile={profile} />
-      <fieldset className="choices-set">
         <legend>Набір завдань</legend>
         {examBlueprints.map(b => {
           const st = statuses.find(x => x.blueprintId === b.id);
@@ -314,53 +346,71 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
         })}
         <ExamCoverage blueprintId={blueprint} />
         {repeat.length > 0 && <p className="feedback warn" role="status">Ці завдання ({repeat.map(k => SKILL_UK[k]).join(", ")}) ти вже бачив(ла). Результат покаже повторення знайомого, а не нову перевірку.</p>}
+        {spendsRetest && plan?.retestOn && <p className="feedback warn" role="status" data-testid="exam-spends-retest">Це останній незнайомий набір для цих навичок. Якщо пройти його зараз, для повторної перевірки з {uaDate(plan.retestOn)} нових завдань не залишиться. Знайомий набір можна повторити будь-коли — результат покаже повторення, а не нову перевірку.</p>}
       </fieldset>
       <fieldset className="choices-set">
         <legend>Навички (усі 4 — повна репетиція; частина — окремий тренувальний субтест)</legend>
         {all.map(k => (
           <label key={k} className="radio"><input type="checkbox" checked={skills.includes(k)}
-            onChange={e => setSkills(s => e.target.checked ? all.filter(x => s.includes(x) || x === k) : s.filter(x => x !== k))} /> {SKILL_UK[k]} <span lang="fi" className="muted">· {SKILL_FI[k]}</span></label>
+            onChange={e => setSkills(s => e.target.checked ? all.filter(x => s.includes(x) || x === k) : s.filter(x => x !== k))} /> <span>{SKILL_UK[k]} <span lang="fi" className="muted">·{"\u00a0"}{SKILL_FI[k]}</span></span></label>
         ))}
         {partial && <p className="muted">Це тренувальний субтест, не «офіційний частковий YKI» (такий можливий лише для підтверджених OPH днів).</p>}
       </fieldset>
-      <fieldset className="choices-set">
-        <legend>Тренувальний таймер (не офіційний)</legend>
-        {PRACTICE_LIMITS_MINUTES.map(m => <label key={m} className="radio"><input type="radio" name="tm" checked={minutes === m} onChange={() => setMinutes(m)} /> {m === 0 ? "Без таймера" : `${m} хв`}</label>)}
-      </fieldset>
-      {profile.kind === "PRACTICE" && (
-        <fieldset className="choices-set" data-testid="practice-choices">
-          <legend>Тренувальні правила (обираєш ти; про справжній іспит нічого не стверджують)</legend>
-          <fieldset className="choices-set">
-            <legend>Скільки разів можна слухати запис</legend>
-            {PRACTICE_PLAY_OPTIONS.map(o => <label key={String(o)} className="radio"><input type="radio" name="plays" checked={choices.plays === o}
-              onChange={() => setChoices(c => ({ ...c, plays: o }))} /> {o === "unlimited" ? "Без обмеження" : o === 1 ? "1 раз" : `${o} рази`}</label>)}
-          </fieldset>
-          <label className="radio"><input type="checkbox" checked={choices.backAllowed} onChange={e => setChoices(c => ({ ...c, backAllowed: e.target.checked }))} /> Можна повертатися до попередніх завдань</label>
-          <label className="radio"><input type="checkbox" checked={choices.reviewScreen} onChange={e => setChoices(c => ({ ...c, reviewScreen: e.target.checked }))} /> Перед завершенням — екран огляду всіх відповідей</label>
-          <label className="radio"><input type="checkbox" checked={choices.sectionLock === true} onChange={e => setChoices(c => ({ ...c, sectionLock: e.target.checked }))} /> Завершену частину закрито: після переходу до наступної частини до неї не повернутися</label>
-          <fieldset className="choices-set part-minutes" data-testid="part-minutes">
-            <legend>Окремий час на частину (тренувальний; коли він спливає, частина закривається й починається наступна)</legend>
-            {skills.map(k => (
-              <label key={k} className="field">{SKILL_UK[k]}{" "}
-                <select value={choices.partMinutes?.[k] ?? 0} onChange={e => setChoices(c => {
-                  const v = Number(e.target.value), next = { ...(c.partMinutes ?? {}) };
-                  if (v) next[k] = v; else delete next[k];
-                  const { partMinutes: _old, ...rest } = c;
-                  return Object.keys(next).length ? { ...rest, partMinutes: next } : rest;
-                })}>
-                  <option value={0}>без окремого часу</option>
-                  {PART_MINUTES_OPTIONS.map(m => <option key={m} value={m}>{m} хв</option>)}
-                </select>
-              </label>
-            ))}
-          </fieldset>
+      <details className="exam-conditions" data-testid="exam-conditions">
+        {/* The usual practice conditions need no decision: the learner opens this only to change them (start stays near). */}
+        <summary>Умови репетиції: <span data-testid="exam-conditions-now">{[profile.title_uk, minutes ? `таймер ${minutes} хв` : "без таймера",
+          ...(profile.kind === "PRACTICE" ? [choices.plays === "unlimited" ? "запис без обмеження" : choices.plays === 1 ? "запис 1 раз" : `запис ${choices.plays} рази`,
+            choices.backAllowed ? "можна повертатися" : "без повернення"] : [])].join(" · ")}</span> <span className="muted">(змінити)</span></summary>
+        <fieldset className="choices-set">
+          <legend>Режим точності</legend>
+          {examProfiles.map(p => {
+            const a = profileAvailability(p, examProfileFile, now);
+            return <label key={p.id} className="radio"><input type="radio" name="profile" disabled={!a.selectable} checked={profileId === p.id}
+              onChange={() => setProfileId(p.id)} />
+              <span>{p.title_uk} <span lang="fi" className="muted">· {p.title_fi}</span>
+                {a.reason_uk && <small className="muted radio-note">{a.reason_uk}</small>}</span></label>;
+          })}
         </fieldset>
-      )}
+        <fieldset className="choices-set">
+          <legend>Тренувальний таймер (не офіційний)</legend>
+          {PRACTICE_LIMITS_MINUTES.map(m => <label key={m} className="radio"><input type="radio" name="tm" checked={minutes === m} onChange={() => setMinutes(m)} /> {m === 0 ? "Без таймера" : `${m} хв`}</label>)}
+        </fieldset>
+        {profile.kind === "PRACTICE" && (
+          <fieldset className="choices-set" data-testid="practice-choices">
+            <legend>Тренувальні правила (обираєш ти; про справжній іспит нічого не стверджують)</legend>
+            <fieldset className="choices-set">
+              <legend>Скільки разів можна слухати запис</legend>
+              {PRACTICE_PLAY_OPTIONS.map(o => <label key={String(o)} className="radio"><input type="radio" name="plays" checked={choices.plays === o}
+                onChange={() => setChoices(c => ({ ...c, plays: o }))} /> {o === "unlimited" ? "Без обмеження" : o === 1 ? "1 раз" : `${o} рази`}</label>)}
+            </fieldset>
+            <label className="radio"><input type="checkbox" checked={choices.backAllowed} onChange={e => setChoices(c => ({ ...c, backAllowed: e.target.checked }))} /> Можна повертатися до попередніх завдань</label>
+            <label className="radio"><input type="checkbox" checked={choices.reviewScreen} onChange={e => setChoices(c => ({ ...c, reviewScreen: e.target.checked }))} /> Перед завершенням — екран огляду всіх відповідей</label>
+            <label className="radio"><input type="checkbox" checked={choices.sectionLock === true} onChange={e => setChoices(c => ({ ...c, sectionLock: e.target.checked }))} /> Завершену частину закрито: після переходу до наступної частини до неї не повернутися</label>
+            <fieldset className="choices-set part-minutes" data-testid="part-minutes">
+              <legend>Окремий час на частину (тренувальний; коли він спливає, частина закривається й починається наступна)</legend>
+              {skills.map(k => (
+                <label key={k} className="field">{SKILL_UK[k]}{" "}
+                  <select value={choices.partMinutes?.[k] ?? 0} onChange={e => setChoices(c => {
+                    const v = Number(e.target.value), next = { ...(c.partMinutes ?? {}) };
+                    if (v) next[k] = v; else delete next[k];
+                    const { partMinutes: _old, ...rest } = c;
+                    return Object.keys(next).length ? { ...rest, partMinutes: next } : rest;
+                  })}>
+                    <option value={0}>без окремого часу</option>
+                    {PART_MINUTES_OPTIONS.map(m => <option key={m} value={m}>{m} хв</option>)}
+                  </select>
+                </label>
+              ))}
+            </fieldset>
+          </fieldset>
+        )}
+      </details>
+      <ExamFidelity profile={profile} />
       {skills.length > 0 && <ExamDeviceCheck skills={partial ? skills : null} results={devices} onResults={setDevices} />}
       {skills.length > 0 && <ExamKeyboardCheck skills={partial ? skills : null} />}
       {pending.length > 0 && <p className="muted" data-testid="device-pending">Ще не підтверджено: {pending.map(d => d === "headphones" ? "навушники" : "мікрофон").join(", ")}. Почати можна й так, але перевірка вбереже від технічної проблеми посеред завдання.</p>}
       <div className="actions">
-        <button type="button" className="btn" disabled={skills.length === 0} onClick={() => onStart(blueprint, minutes, partial ? skills : null, profile, profile.kind === "PRACTICE" ? choices : null)}>Aloita · Почати</button>
+        <button type="button" className="btn" disabled={skills.length === 0} onClick={() => onStart(blueprint, minutes, partial ? skills : null, profile, profile.kind === "PRACTICE" ? choices : null)}><span lang="fi">Aloita</span> · Почати</button>
         <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
       </div>
       {skills.length === 0 && <p className="feedback error" role="alert">Обери хоча б одну навичку.</p>}
@@ -385,7 +435,9 @@ const uaDate = (d: string) => d.split("-").reverse().join(".");
  * TZ-EXAM-19, AC-20: after a rehearsal, review happens in LEARN on other material (exam tasks never appear there), and
  * 14 days later an unseen set is the delayed re-check. Counts only — never a level, a grade or a pass prediction.
  */
-function NextSteps({ bySkill, repository, onLearn }: { bySkill: Parameters<typeof learnFocus>[0]; repository: ExamRepository; onLearn?: (skill: ExamSkill) => void }) {
+function NextSteps({ bySkill, repository, onLearn, problems = [] }: { bySkill: Parameters<typeof learnFocus>[0]; repository: ExamRepository; onLearn?: (skill: ExamSkill) => void;
+  /** R11-13: recording problems behind «не враховано», for the next-time advice. */
+  problems?: RecordingProblemState[] }) {
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   useEffect(() => { repository.history().then(setHistory, () => setHistory([])); }, [repository]);
   const focus = learnFocus(bySkill);
@@ -394,17 +446,21 @@ function NextSteps({ bySkill, repository, onLearn }: { bySkill: Parameters<typeo
   return (
     <section className="exam-next" aria-labelledby="ex-next">
       <h2 id="ex-next">Що далі</h2>
-      {focus.length === 0 ? <p>У завданнях із ключем помилок і пропусків немає. Письмо й говоріння тут не оцінювалися.</p> : (
+      {focus.length === 0 ? <p>У завданнях із ключем помилок і пропусків немає. Письмо й говоріння тут не оцінювалися.</p> : (<>
+        <p>Тренуй у Навчанні на інших завданнях: ці завдання іспиту там не з'являються.</p>
         <ul className="skill-lines" aria-label="Розбір у Навчанні">
           {focus.map(f => (
             <li key={f.skill}><strong>{SKILL_UK[f.skill]}</strong>{" — "}
-              {[f.wrong ? `неправильно: ${f.wrong}` : "", f.unanswered ? `без відповіді: ${f.unanswered}` : "", f.ungraded ? `без оцінки: ${f.ungraded}` : ""].filter(Boolean).join(", ")}.
-              {" "}Тренуй у Навчанні на інших завданнях: ці завдання іспиту там не з'являються.
+              {[f.wrong ? countUk(f.wrong, ["неправильна відповідь", "неправильні відповіді", "неправильних відповідей"]) : "",
+                f.unanswered ? countUk(f.unanswered, ["завдання без відповіді", "завдання без відповіді", "завдань без відповіді"]) : "",
+                f.ungraded ? countUk(f.ungraded, ["відповідь без оцінки", "відповіді без оцінки", "відповідей без оцінки"]) : "",
+                f.unheard ? `${countUk(f.unheard, ["відповідь", "відповіді", "відповідей"])} не враховано: запис не прозвучав` : ""].filter(Boolean).join(", ")}.
+              {f.unheard > 0 && problems.map(p => recordingNextTimeUk(p)).filter(Boolean).map(t => <p key={t} className="muted">{t}</p>)}
               {onLearn && <div className="actions"><button type="button" className="btn secondary" onClick={() => onLearn(f.skill)}>Тренувати: {SKILL_UK[f.skill].toLowerCase()}</button></div>}
             </li>
           ))}
         </ul>
-      )}
+      </>)}
       {plan?.retestOn && !plan.noneLeft && <p data-testid="exam-next-retest">Повторна перевірка на незнайомому наборі ({title}) — з {uaDate(plan.retestOn)}, через 14 днів.</p>}
       {plan?.noneLeft && <p className="muted" data-testid="exam-next-retest">Незнайомих наборів для цих навичок більше немає; повторна репетиція покаже знайомі завдання.</p>}
     </section>
@@ -418,7 +474,7 @@ function NextSteps({ bySkill, repository, onLearn }: { bySkill: Parameters<typeo
  */
 function ExamRulesList({ rules }: { rules: ExamRules }) {
   return (
-    <details className="exam-rules" data-system-notice data-testid="exam-rules">
+    <details className="exam-rules" data-system-notice lang="uk" data-testid="exam-rules">
       <summary>Правила цієї спроби: {rules.verified} з {rules.rules.length} підтверджено, {rules.practice} тренувальних</summary>
       <ul>
         {rules.rules.map(r => (
@@ -436,24 +492,34 @@ function ExamRulesList({ rules }: { rules: ExamRules }) {
 /**
  * A recording played only by the learner's own button: plays are counted per recording and persisted before the play is
  * kept (rules: listening.plays_allowed, listening.pause_seek). No seeking; pausing only if the rules allow it.
+ * A recording known not to play here — a format this browser lacks, or offline without the audio saved on the device —
+ * keeps its button off with a system notice, so no listen is spent on it (R7-10, R11-13). A load that fails after the
+ * start is still counted (the count comes first, so a reload never gives a listen back); the notice says so.
  */
-function CountedAudio({ src, label, playsLeft, pauseAllowed, disabled, onPlayed }: {
+function CountedAudio({ src, label, playsLeft, pauseAllowed, disabled, onPlayed, onAudioState }: {
   src: string; label: string; playsLeft: number | null; pauseAllowed: boolean; disabled: boolean; onPlayed: () => void;
+  onAudioState?: (state: RecordingObservation) => void;
 }) {
   const ref = useRef<HTMLAudioElement>(null);
   const [state, setState] = useState<"idle" | "playing" | "paused">("idle");
+  const rec = useRecordingProblem(src);
+  const report = useRef(onAudioState);
+  report.current = onAudioState;
+  useEffect(() => { if (rec.problem) report.current?.(rec.problem); }, [rec.problem]);
+  const blocked = rec.problem === "unsupported" || rec.problem === "offline_missing";
   const start = () => {
     const a = ref.current;
-    if (!a || state !== "idle" || playsLeft === 0) return;
+    if (!a || state !== "idle" || playsLeft === 0 || blocked) return;
     onPlayed();                                                           // counted first: a refused or failed play is still used
     a.currentTime = 0;
     setState("playing");
     void a.play().catch(() => setState("idle"));
   };
-  return (
+  return (<>
     <div className="actions" role="group" aria-label={label}>
-      <TaskAudio context="exam" bare src={src} label={label} audioRef={ref} onEnded={() => setState("idle")} />
-      <button type="button" className="btn secondary" disabled={disabled || state !== "idle" || playsLeft === 0} onClick={start} lang="fi">
+      <TaskAudio context="exam" bare src={src} label={label} audioRef={ref} onEnded={() => setState("idle")} onError={() => { setState("idle"); rec.failed(); }}
+        onStarted={() => onAudioState?.("heard")} />
+      <button type="button" className="btn secondary" disabled={disabled || blocked || state !== "idle" || playsLeft === 0} onClick={start} lang="fi">
         {state !== "idle" ? "Äänite soi…" : "Kuuntele äänite"}{playsLeft !== null ? ` (jäljellä ${playsLeft})` : ""}</button>
       {pauseAllowed && state !== "idle" && (
         <button type="button" className="btn secondary" lang="fi" onClick={() => {
@@ -462,5 +528,14 @@ function CountedAudio({ src, label, playsLeft, pauseAllowed, disabled, onPlayed 
         }}>{state === "playing" ? "Tauko" : "Jatka"}</button>
       )}
     </div>
-  );
+    {rec.problem && (
+      <div className="feedback warn" role={rec.problem === "failed" ? "alert" : "status"} data-testid="recording-problem" data-problem={rec.problem} data-system-notice lang="uk">
+        <p>{recordingProblemUk(rec.problem, src)} {rec.problem === "offline_missing" ? "Прослуховування не витрачено: кнопка запрацює, щойно з'явиться мережа."
+          : rec.problem === "unsupported" ? "Прослуховування не витрачено."
+          : "Цей запуск уже зараховано — у тренуванні кожен запуск рахується одразу, тож перезавантаження не дає зайвих прослуховувань."}</p>
+        {recordingNextTimeUk(rec.problem) && <p className="muted">{recordingNextTimeUk(rec.problem)}</p>}
+        {rec.problem === "failed" && playsLeft !== 0 && <button type="button" className="btn secondary" onClick={() => { ref.current?.load(); rec.recheck(); }}>Спробувати ще раз</button>}
+      </div>
+    )}
+  </>);
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { clearDeedNote, deedDoneOn, deedNote, everTried, hospodarAtPlace, localDate, markDeed, placeProgress, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
+import { clearDeedNote, deedDoneOn, deedNote, everTried, externalRecall, hospodarAtPlace, localDate, markDeed, placeProgress, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
 import { onDeedsChanged, readDeeds, updateDeeds } from "../storage/deeds.ts";
 import { readScenarioChecks, updateScenarioChecks } from "../storage/scenarioChecks.ts";
 import { scenarioScriptFor } from "../content/scenarioScripts.ts";
@@ -9,6 +9,9 @@ import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { WarmUpBox } from "./WarmUp.tsx";
+import { countUk, whenUk } from "../ui/formatUk.ts";
+import { externalMissions } from "../content/externalMissions.ts";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 /**
  * One place of «Моє господарство»: what being "господар" here means in real life, the real missions
@@ -29,12 +32,22 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
   const lastTime = deedNote(deeds, id);
   const progress = placeProgress(state, placeIndex).find(p => p.place === id)!;
   const tried = (prefix: string) => everTried(state, prefix);
+  const today = localDate();
+  /** An external-source mission's later own recall (externalMission.ts): its day, and the place opens it directly. */
+  const recallOf = (q: Quest) => {
+    const m = q.view === "external" ? externalMissions.find(x => x.id === q.itemId) : undefined;
+    return m ? externalRecall(m, state, today) : null;
+  };
   const status = (q: Quest) => {
+    const r = recallOf(q);
+    if (r?.state === "due") return "ти вже пробував(ла) · сьогодні — з пам'яті, без зразка";
+    if (r?.state === "upcoming") return `ти вже пробував(ла) · з пам'яті — ${whenUk(r.opens, today)}`;
     if (q.view !== "practice") return tried(q.taskPrefix ?? q.itemId) ? "ти вже пробував(ла)" : "ще не пробував(ла)";
     const ids = practiceIdsOf(id, q.practiceKind!);
-    return `карток: ${ids.length} · пройдено ${ids.filter(tried).length}`;
+    return `${countUk(ids.length, ["картка", "картки", "карток"])} · пройдено ${ids.filter(tried).length}`;
   };
   const go = (q: Quest) => {
+    if (recallOf(q)?.state === "due") return open("external", `${q.itemId}-later`);
     if (q.view !== "practice") return open(q.view, q.itemId);
     const ids = practiceIdsOf(id, q.practiceKind!);
     open("practice", ids.find(c => !tried(c)) ?? ids[0]!);
@@ -63,7 +76,7 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
           <p className="place-fi" lang="fi">{place.title_fi}</p>
         </div>
       </div>
-      <p className="place-goal"><strong>Бути тут господарем:</strong> {place.goal_uk}</p>
+      <p className="place-goal"><strong>Бути тут господарем:</strong> <UkWithFi text={place.goal_uk} /></p>
       <TrustNote many>Письмо й говоріння не оцінюються автоматично.</TrustNote>
       {lastTime && (lastTime.next_uk || lastTime.went !== "well") && (
         <p className="plan-back" data-testid="deed-last-time"><strong>Минулого разу в житті — {WENT_UK[lastTime.went].toLowerCase()}.</strong>
@@ -88,8 +101,8 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
           {run && script && (
             <div className="scenario-role" data-testid="scenario-role">
               <p><strong>Твоя роль:</strong> {script.role_uk}</p>
-              <p><strong>Мета:</strong> {script.goal_uk}</p>
-              <p className="muted">Орієнтовно {script.minutes} хвилин, без таймера. Перед кожним кроком умова трохи змінюється — як у житті. Після кроку перевір себе за критеріями: це твоя самооцінка, не оцінка.</p>
+              <p><strong>Мета:</strong> <UkWithFi text={script.goal_uk} /></p>
+              <p className="muted">Орієнтовно {countUk(script.minutes, ["хвилина", "хвилини", "хвилин"])}, без таймера. Перед кожним кроком умова трохи змінюється — як у житті. Після кроку перевір себе за критеріями: це твоя самооцінка, не оцінка.</p>
             </div>
           )}
           <ol className="scenario-steps">
@@ -120,14 +133,14 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
       <ul className="choices" aria-label={`Справи: ${place.title_uk}`}>
         {place.quests.map(q => (
           <li key={`${q.view}-${q.itemId}`}><button type="button" className="choice" onClick={() => go(q)}>
-            <span>{q.kindUk} · <span lang={q.titleLang}>{q.title}</span></span>
+            <span>{q.kindUk} · <span lang={q.titleLang}>{q.titleLang === "uk" ? <UkWithFi text={q.title} /> : q.title}</span></span>
             <small>{status(q)}</small>
           </button></li>
         ))}
       </ul>
 
       <h2>Справа в реальному житті</h2>
-      <p>{place.deed_uk}</p>
+      <p><UkWithFi text={place.deed_uk} /></p>
       <WarmUpBox place={place.id} state={state} lastTimeNext={lastTime?.next_uk || null} />
       <DeedMark place={place.id} log={deeds} save={saveDeeds} error={deedError} />
 

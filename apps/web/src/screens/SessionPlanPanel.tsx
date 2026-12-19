@@ -6,10 +6,11 @@ import { familyInfo } from "../content/workshop.ts";
 import { places } from "../content/places.ts";
 import { SKILL_UK } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 /** A plan lives only in memory for this page visit (MOT-11: nothing about it is stored without consent). */
 export interface ActiveSession { plan: SessionPlan; choice: SessionChoice }
-export type PlanTarget = "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop";
+export type PlanTarget = "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external";
 
 const KIND_UK: Record<SessionBlock["kind"], string> = { review: "Повторення", weak_spot: "Слабке місце", new_task: "Нова справа" };
 const placeTitle = (id: PlaceId | null) => (id ? places.find(p => p.id === id)?.title_uk ?? null : null);
@@ -22,9 +23,11 @@ export function makeSession(state: LearnerState, choice: SessionChoice, now: Dat
 function describe(b: SessionBlock): { title: string; titleLang?: "fi"; place: string | null; why: string } {
   if (b.kind === "review") {
     const n = (k: string) => b.items.filter(i => i.kind === k).length;
-    const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, n("phrase") && `фрази — ${n("phrase")}`, n("grammar") && `граматика — ${n("grammar")}`].filter(Boolean);
+    const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, n("phrase") && `фрази — ${n("phrase")}`, n("grammar") && `граматика — ${n("grammar")}`,
+      n("recall") && `відповідь з пам'яті — ${n("recall")}`].filter(Boolean);
     const why = [b.reasons.includes("DELAYED_CHECK_DUE") ? "минуло 7, 14 або 30 днів — так видно, що справді залишилося в пам'яті" : null,
-      b.reasons.includes("PHRASES_DUE") || b.reasons.includes("GRAMMAR_DUE") ? "настав запланований день повторення" : null].filter(Boolean).join("; ");
+      b.reasons.includes("PHRASES_DUE") || b.reasons.includes("GRAMMAR_DUE") ? "настав запланований день повторення" : null,
+      b.reasons.includes("RECALL_DUE") ? "настав день, який назвало завдання місії із зовнішнім джерелом" : null].filter(Boolean).join("; ");
     return { title: `Повтори: ${parts.join(", ")}`, place: null,
       why: `Чому зараз: ${why}.${b.later > 0 ? ` Ще ${b.later} — іншим разом, надолужувати не треба.` : ""}` };
   }
@@ -36,12 +39,12 @@ function describe(b: SessionBlock): { title: string; titleLang?: "fi"; place: st
         : "Чому: тут перша відповідь була неправильною щонайменше у двох різних завданнях. Нові завдання — впереміш." };
   }
   const t = taskInfo(b.items[0]!.id);
-  const why = [b.reasons.includes("CHOSEN_SKILL") ? "ти обрав(-ла) цю навичку" : null,
-    b.reasons.includes("CHOSEN_PLACE") ? "ти обрав(-ла) це місце" : null,
+  const why = [b.reasons.includes("CHOSEN_SKILL") ? "ти обрав(ла) цю навичку" : null,
+    b.reasons.includes("CHOSEN_PLACE") ? "ти обрав(ла) це місце" : null,
     b.reasons.includes("GOAL_PLACE") ? "це місце — твоя мета" : null,
     b.reasons.includes("NEVER_PRACTISED_SKILL") ? "з цієї навички ще немає жодної твоєї відповіді" : null,
     b.reasons.includes("LEAST_PRACTISED_SKILL") ? `тут найменше практики серед чотирьох навичок (збережено відповідей: ${b.exposure})` : null,
-    "ти ще не пробував(-ла) це завдання"].filter(Boolean);
+    "ти ще не пробував(ла) це завдання"].filter(Boolean);
   return { title: t ? t.title_fi : b.items[0]!.id, titleLang: "fi", place: placeTitle(b.place), why: `Чому: ${why.join("; ")}.` };
 }
 export function SessionPlanPanel({ state, session, onSession, go }: {
@@ -61,6 +64,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
     if (next.kind === "delayed") return go("retention", null);
     if (next.kind === "phrase") return go("practice", next.id);
     if (next.kind === "grammar") return go("mission", next.id);
+    if (next.kind === "recall") return go("external", next.done);              // `<mission>-later`: straight into the recall
     const t = taskInfo(next.id);
     if (t) go(t.view, t.id);
   }
@@ -95,7 +99,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
           return (
             <li key={`${b.kind}-${i}`} data-testid="plan-block" data-kind={b.kind} data-done={p.complete ? "yes" : "no"}>
               <p className="plan-kind">{KIND_UK[b.kind]}{b.skill ? ` · ${SKILL_UK[b.skill]}` : ""} · ≈ {b.minutes} хв</p>
-              <p className="today-title"><span {...(d.titleLang ? { lang: d.titleLang } : {})}>{d.title}</span>{d.place && <small className="muted"> · {d.place}</small>}</p>
+              <p className="today-title"><span {...(d.titleLang ? { lang: d.titleLang } : {})}>{d.titleLang === "fi" ? d.title : <UkWithFi text={d.title} />}</span>{d.place && <small className="muted"> · {d.place}</small>}</p>
               <p className="today-why">{d.why}</p>
               <p className="muted" aria-live="polite">{p.complete ? <><Icon name="ok" size={16} /> Зроблено</> : p.of > 1 ? `Зроблено ${p.done} з ${p.of}` : "Ще не почато"}</p>
               {!p.complete && <div className="actions"><button type="button" className={main ? "btn" : "btn secondary"} onClick={() => open(b, i)}>{p.done > 0 ? "Продовжити" : "Почати"}</button></div>}

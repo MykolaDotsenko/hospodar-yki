@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => `${v.id}: ${v.nodes.map(n => n.target.join(" ")).join(", ")}`);
@@ -66,11 +66,11 @@ test("E06: without consent a recording is page-only and does not survive reload;
 
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("голосових записів 1");
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("1 голосовий запис");
   await page.getByLabel(/Усі пробні іспити, їхню історію, голосові записи/).check();
   await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("ВИДАЛИТИ");
   await page.getByRole("button", { name: "Видалити пробні іспити" }).click();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("голосових записів 0");
+  await expect(page.getByRole("list", { name: "Збережені дані" })).not.toContainText("голосов");
 });
 
 test("E06: a stored recording can be deleted, and a recording whose bytes vanished is dropped with a clear message", async ({ page }) => {

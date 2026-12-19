@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasInterlocutorLadder, interlocutorEvidence, INTERLOCUTOR_LADDER, REGISTER_NOTE_UK, SAME_ACT_UK } from "../src/index.ts";
+import { hasInterlocutorLadder, interlocutorEvidence, INTERLOCUTOR_LADDER, REGISTER_NOTE_UK, SAME_ACT_DIALOGUE_UK, SAME_ACT_UK, sameActUk } from "../src/index.ts";
 
 const reaction = { id: "react-01", kind: "reaction" as const, attemptSkill: "speaking" as const };
 
@@ -16,6 +16,12 @@ describe("interlocutor change in speech acts (pragmatic-speech-acts)", () => {
     const all = INTERLOCUTOR_LADDER.flatMap(s => [s.cue_uk, ...s.checks_uk]).join(" ");
     expect(all).not.toMatch(/прохання|попроси|що тобі потрібно|причин/i);         // no goal smuggled into a register check
     expect(SAME_ACT_UK).toMatch(/вибачення.*відмова.*пояснення/);
+  });
+  it("the same-act note names where the ladder opens: the card after a reaction card, the own conversation after a dialogue (there is no card there)", () => {
+    expect(sameActUk("reaction")).toBe(SAME_ACT_UK);
+    expect(sameActUk("dialogue")).toBe(SAME_ACT_DIALOGUE_UK);
+    expect(SAME_ACT_DIALOGUE_UK).not.toMatch(/картц/);
+    expect(SAME_ACT_DIALOGUE_UK).toMatch(/розмов/);
   });
   it("only reaction cards have the ladder", () => {
     expect(hasInterlocutorLadder({ kind: "reaction" })).toBe(true);

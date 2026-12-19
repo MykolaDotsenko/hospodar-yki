@@ -22,6 +22,14 @@ describe("missions with an external source (CURATED-09): link only, own words fi
     expect(toExternalMission({ ...dialogues[0]!, mission: { ...dialogues[0]!.mission, reflection_uk: "" } })).toBeNull();
   });
 
+  it("external mission: every mission names its situation in Ukrainian, without a skill word the app already shows", () => {
+    for (const m of all as ExternalMission[]) {
+      expect(m.title_uk, m.id).toBeTruthy();
+      expect(m.title_uk!, m.id).not.toMatch(/^(Слухання|Аудіювання|Читання|Говоріння|Письмо)\b/u);
+      expect(m.title_uk!, m.id).not.toMatch(/[äöÄÖ]/);                                            // a Ukrainian name, not a Finnish phrase
+    }
+    expect((all as ExternalMission[]).find(m => m.id === "oph-everyday-course-booking")!.title_uk).toBe("запис на курс");
+  });
   it("external mission: where the publisher's teacher page shows the answers, only the audio index is linked before the own answer; the teacher page appears after it", () => {
     const m = toExternalMission(oph[0]!)!;
     expect(m.firstUrl).toBe(oph[0]!.audio_index_url);
@@ -45,6 +53,26 @@ describe("missions with an external source (CURATED-09): link only, own words fi
     expect(externalView(s, m).later_fi).toBe(m.later_fi);
     const verifiedMission = toExternalMission(verified[0]!)!;
     expect(verifiedMission.afterUrl).toBeNull();                           // no teacher answer page to hold back
+  });
+
+  it("external mission: a task that asks the learner to write is writing, not the source's skill — label and ungraded evidence alike", () => {
+    const ms = all as ExternalMission[];
+    const writing = ms.filter(m => m.responseSkill === "writing").map(m => m.id);
+    expect(writing).toEqual(["oph-messages-write-contact", "vierko2-interaction-fix", "vierko2-write-email", "health-need-verbs", "health-transitivity",
+      "civic-service-question", "civic-consumer-return"]);
+    for (const m of ms) {
+      const asksToWrite = /^(?:[^.]*\.\s*)?Kirjoita\b/.test(m.prompt_fi);                     // the first or second sentence says «Kirjoita…»
+      const aboutTheSource = /^Kuuntele\b/.test(m.prompt_fi);
+      if (asksToWrite && !aboutTheSource) expect(m.responseSkill, m.id).toBe("writing");
+      if (m.responseSkill !== "writing") expect(m.responseSkill, m.id).toBe(m.skill);
+    }
+    const email = ms.find(m => m.id === "oph-messages-write-contact")!;
+    expect(email.skill).toBe("listening");                                                        // the source stays a recording
+    let s = startExternal(email);
+    s = externalReducer(s, email, { type: "ANSWER", text: "Hei, laskussani on virhe." });
+    s = externalReducer(s, email, { type: "CONTINUE" });
+    s = externalReducer(s, email, { type: "SUBMIT_TRANSFER", text: "Voisitteko toistaa?" });
+    expect(externalEvidence(s, email).map(e => [e.skill, e.status])).toEqual([["writing", "ungraded"], ["speaking", "ungraded"]]);
   });
 
   it("external mission: nothing is scored; a track that was not found ends the mission with nothing saved", () => {

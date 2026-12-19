@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -123,3 +123,18 @@ test("typeface is the learner's choice: the device font for both languages, kept
   expect(await px(page, "h1", "font-family")).toMatch(/^"?Arsenal/);
 });
 
+
+test("a tick box sits on the first line of a long statement (consent, erase choices), not in its middle; every choice row stays ≥ 44 px", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });                  // a phone: long statements wrap to several lines
+  await page.goto("./");
+  await page.getByRole("button", { name: /Мої дані/ }).click();
+  await expect(page.getByRole("heading", { name: "Мої дані", level: 1 })).toBeVisible();
+  const rows = await page.locator("main label.radio").evaluateAll(ls => ls.map(l => {
+    const r = l.getBoundingClientRect(), i = l.querySelector("input")!.getBoundingClientRect(), cs = getComputedStyle(l);
+    return { height: r.height, centre: i.top + i.height / 2 - r.top, firstLineEnd: parseFloat(cs.paddingTop) + parseFloat(cs.lineHeight), lineHeight: parseFloat(cs.lineHeight) };
+  }));
+  const long = rows.filter(r => r.height > 2 * r.lineHeight);              // two lines or more
+  expect(long.length).toBeGreaterThan(2);                                   // the research consent statements and an erase choice
+  for (const r of long) expect(r.centre).toBeLessThan(r.firstLineEnd);     // the box belongs to the first line
+  for (const r of rows) expect(r.height).toBeGreaterThanOrEqual(44);
+});

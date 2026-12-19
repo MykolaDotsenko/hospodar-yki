@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
-  completeMission, confidenceNote, type Confidence, locationSchemeFor, missionReducer, missionResult, missionView, startMission,
+  completeMission, completedSentence, confidenceNote, type Confidence, locationSchemeFor, missionReducer, missionResult, missionView, startMission,
   type LearnerState, type MissionPhase, type MissionState, MissionError,
 } from "@hospodar/domain";
 import { exercises, isDraft, type ClozeExercise } from "../content/cloze.ts";
@@ -13,6 +13,7 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { LocationScheme } from "../ui/LocationScheme.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 const STEPS: Array<{ phase: MissionPhase; label: string }> = [
   { phase: "answer", label: "Спроба" },
@@ -28,7 +29,7 @@ const STEPS: Array<{ phase: MissionPhase; label: string }> = [
 const CONFIDENCE_UK: Record<Confidence, string> = { sure: "Знаю", unsure: "Не впевнений(а)", guess: "Вгадую" };
 const CONFIDENCE_NOTE_UK: Record<NonNullable<ReturnType<typeof confidenceNote>>, string> = {
   confident_miss: "Ти був(ла) упевнений(а), а форма інша. Такі несподіванки добре запам'ятовуються, якщо зараз спокійно порівняти обидві форми.",
-  lucky: "Правильно, хоча ти не був(ла) певен(на): наступне повторення покаже, чи знання вже твоє.",
+  lucky: "Правильно, хоча впевненості не було: наступне повторення покаже, чи знання вже твоє.",
   sure_right: "Ти був(ла) упевнений(а) — і відповідь правильна.",
   unsure_miss: "Ти й сам(а) відчував(ла), що тут ще не певно. Повторимо завтра.",
 };
@@ -270,13 +271,6 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
       <ThresholdRoute steps={steps.map(x => x.label)} current={current < 0 ? steps.length : current} accent="grammar" label="Кроки місії" />
       {isDraft(task) && <TrustNote />}
       {recovered && mission.phase !== "done" && <p className="feedback" role="status">Продовжуємо незавершену місію з останньої підтвердженої чернетки.</p>}
-      {mission.phase !== "done" && <p className="muted" role="status">
-        {draftStatus === "saving" ? "Зберігаю чернетку…" :
-          draftStatus === "saved" ? "Чернетку збережено на цьому пристрої." :
-          draftStatus === "error" ? "Останні зміни не підтверджено. Використай «Зберегти та вийти»." :
-          "Зміни в полі автоматично зберігаються після короткої паузи. Для негайного збереження — «Зберегти та вийти»."}
-        Чернетка не вважається завершеною місією.
-      </p>}
 
       {view.showPrompt && <p className="prompt" lang="fi">{task.prompt_fi}</p>}
       {view.showRepairHint && (
@@ -287,8 +281,15 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
           <p>{mission.firstCorrect ? "Правильно з першої спроби." : mission.repairCorrect ? "Друга спроба правильна — це керована підказка, тому повторимо завтра." : "Ось правильна форма. Повторимо завтра."}</p>
           {task.meaning_uk && <p className="meaning-first"><span className="meaning-label">Зміст</span><span className="meaning-text">{task.meaning_uk}</span></p>}
           {task.semantic_relation_uk && <p className="meaning-first"><span className="meaning-label">Значення форми</span><span className="meaning-text">{task.semantic_relation_uk}</span></p>}
-          <p lang="fi"><span className="learning-cue">{task.answer_fi}</span></p>
-          {task.explanation_uk && <p>{task.explanation_uk}</p>}
+          {(() => {                                                            // the form in its sentence, not alone
+            const c = completedSentence(task.prompt_fi, task.answer_fi);
+            return <p className="key-sentence" lang="fi" data-testid="mission-key">{c ? <>{c.before}<span className="learning-cue">{c.answer}</span>{c.after}</> : <span className="learning-cue">{task.answer_fi}</span>}</p>;
+          })()}
+          {mission.firstCorrect === false && (                               // the own tries beside it, so the difference can be seen
+            <p className="muted" data-testid="mission-own">Твоя перша спроба: <span lang="fi">{mission.firstAnswer}</span>
+              {mission.secondAnswer && <> · друга: <span lang="fi">{mission.secondAnswer}</span></>}</p>
+          )}
+          {task.explanation_uk && <p><UkWithFi text={task.explanation_uk} /></p>}
           {mission.firstCorrect !== null && (() => {                          // LE-11: the own mark and the answer, one calm sentence
             const note = confidenceNote(mission.confidence, mission.firstCorrect);
             return note && <p className="muted" data-testid="confidence-note">{CONFIDENCE_NOTE_UK[note]}</p>;
@@ -325,6 +326,14 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
             <button type="submit" className="btn" disabled={working}>{cta}</button>
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
           </div>
+          {/* Below the task and its buttons: the Finnish task comes first on a phone, the save state next to «Зберегти та вийти». */}
+          <p className="muted" role="status" data-testid="mission-save-state">
+            {draftStatus === "saving" ? "Зберігаю чернетку…" :
+              draftStatus === "saved" ? "Чернетку збережено на цьому пристрої." :
+              draftStatus === "error" ? "Останні зміни не підтверджено. Використай «Зберегти та вийти»." :
+              "Зміни в полі автоматично зберігаються після короткої паузи. Для негайного збереження — «Зберегти та вийти»."}
+            {" "}Чернетка не вважається завершеною місією.
+          </p>
         </form>
       )}
 
@@ -347,12 +356,17 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
         </details>
       )}
 
-      {mission.phase !== "done" && (
+      {/* Only when there is something to discard (a kept draft or a typed answer) and nothing is frozen yet: past the first
+          answer a restart of the same task would let a retry — even one after the key — stand as the first attempt. */}
+      {view.discardable && (draftRevision.current > 0 || input.trim() !== "") && (
         <div className="actions">
           <button className="btn secondary" type="button" disabled={working} onClick={() => void discard()}>
             Відкинути чернетку та почати заново
           </button>
         </div>
+      )}
+      {!view.discardable && mission.phase !== "done" && (
+        <p className="muted" data-testid="no-discard">Перша відповідь уже зафіксована — її не відкидають і не переписують. Можна піти й повернутися: місія чекатиме тут.</p>
       )}
 
       {mission.phase === "done" && (

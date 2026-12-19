@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -35,6 +35,10 @@ test("research mode (R01 readiness): opt-in with a study code and consent; activ
   const panel = page.getByTestId("research-panel");
   const start = panel.getByRole("button", { name: "Почати участь" });
   await expect(start).toBeDisabled();
+  // A disabled secondary button must also LOOK disabled (it once kept the active white/navy look).
+  const look = (l: typeof start) => l.evaluate(b => [getComputedStyle(b).backgroundColor, getComputedStyle(b).color].join(" "));
+  const active = page.getByRole("button", { name: "На головну" });
+  expect(await look(start)).not.toBe(await look(active));
   await panel.getByLabel("Код учасника від дослідника").fill("olena@example.fi");
   for (const box of await panel.getByRole("checkbox").all()) await box.check();
   await expect(start).toBeDisabled();                                       // an e-mail is not a study code
@@ -70,15 +74,16 @@ test("research mode (R01 readiness): opt-in with a study code and consent; activ
     x.skill === "writing" && !x.scored && x.before_enrollment === true && x.day_index === 0)).toBe(true);
   expect(data.history).toMatchObject({ may_be_trimmed: false });
   await expect(page.getByTestId("research-made")).toContainText("Передай його досліднику сам(а)");
+  await expect(page.getByTestId("research-made")).toContainText(/Файл створено: \d+ перш(а|і|их) відповід(ь|і|ей), /);   // count first, agreeing noun
 
   await panel.getByRole("button", { name: "Вийти з дослідження" }).click();
   await panel.getByRole("button", { name: "Так, вийти й видалити облік" }).click();
-  await expect(panel).toContainText("Ти вийшов(ла) з дослідження");
+  await expect(panel).toContainText("Участь у дослідженні завершено");
   expect(await page.evaluate(() => Object.keys(localStorage).filter(k => k.includes("research")))).toEqual([]);
   await page.reload();
   await openData(page);
   await expect(panel.getByRole("button", { name: "Почати участь" })).toBeVisible();
-  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("місій");   // learning progress is untouched
+  await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText(/Навчання: \d/);   // learning progress is untouched
 });
 
 test("research mode: erasing LEARN data also removes the enrolment and the time log", async ({ page }) => {

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00");
 const DAY7 = new Date("2026-11-10T09:00:00+02:00");
@@ -26,7 +26,7 @@ async function openChecks(page: Page) {
   await expect(page.getByRole("heading", { name: "Відкладені перевірки за навичками" })).toBeVisible();
 }
 
-test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable", async ({ page }) => {
+test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys only after a durable save; not repeatable; alone on the screen; a wrong answer names the key as «ключ»", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await page.goto("./");
   await paraphraseCard(page);
@@ -36,8 +36,16 @@ test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys 
   await page.clock.setFixedTime(DAY7);
   await openChecks(page);
   expect(await serious(page)).toEqual([]);
+  // Untried skills (listening, speaking here) share one line, not one identical line each.
+  await expect(page.getByTestId("skill-checks-untried")).toContainText("Аудіювання, говоріння");
+  await expect(page.getByText(/Почнеться через 7 днів|почнеться через 7 днів/)).toHaveCount(1);
+  // Nothing is due in grammar: its empty note sits below the due skill checks, not above them.
+  const order = await page.evaluate(() => { const hs = [...document.querySelectorAll("main h2")].map(h => h.textContent); return [hs.indexOf("Відкладені перевірки за навичками"), hs.indexOf("Граматика в новій ситуації")]; });
+  expect(order[0]).toBeGreaterThanOrEqual(0);
+  expect(order[0]).toBeLessThan(order[1]!);
   await page.getByRole("button", { name: "Пройти перевірку дня 7" }).first().click();
   await expect(page.getByText("Korjaustyö ja kulku porraskäytävässä")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Граматика в новій ситуації" })).toHaveCount(0);   // one task on the screen
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);
   await page.getByLabel("Pääovesta").check();                                             // wrong on purpose
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -53,6 +61,7 @@ test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys 
   await expect(page.getByText("Перевірку збережено на цьому пристрої.")).toBeVisible();
   await expect(page.getByText("Ще не так").first()).toBeVisible();
   await expect(page.getByText("Sisäpihan ovesta")).toBeVisible();
+  await expect(page.locator(".skill-lines li").first()).toContainText(/Твоя відповідь: Pääovesta\s*Ще не так · ключ: Sisäpihan ovesta/);  // the key is named as the key
   await page.getByRole("button", { name: "Готово" }).click();
   await page.reload();
   await page.getByRole("button", { name: "Пройти" }).click();
@@ -84,7 +93,7 @@ test("GL-03 listening: audio first, a lesson never met before; text support save
   await page.getByTestId("nav-listening").click();
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
-  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("play")));
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
   await page.getByRole("button", { name: "До питань" }).click();
   for (let i = 0; i < 4; i++) {
     await expect(page.getByText(`Питання ${i + 1} з 4`)).toBeVisible();
@@ -126,9 +135,11 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   const reading = page.getByTestId("check-line-reading");
   await expect(reading).toContainText("Початкова діагностика (03.11.2026): 1 з 2 перших відповідей правильні");
-  await expect(reading).toContainText("День 7, нове завдання: ще попереду");
-  await expect(page.getByTestId("check-line-writing")).toContainText("Початкова діагностика: ще не пройдена");
-  await expect(page.getByTestId("check-line-listening")).toContainText("Початкова діагностика: для цієї навички її немає");
+  await expect(reading).toContainText("День 7, нове завдання: ще попереду — відкриється 10.11.2026");   // a day to plan for
+  await expect(reading).toContainText("День 30, нове завдання: ще попереду — відкриється 03.12.2026");
+  // A skill with no answer yet: one sentence, not four «ще попереду» lines.
+  await expect(page.getByTestId("check-line-writing")).toHaveText("Перевірки на нових завданнях — через 7, 14 і 30 днів після першої відповіді в цій навичці.");
+  await expect(page.getByTestId("check-line-listening")).toHaveText(/^Перевірки на нових завданнях — через 7, 14 і 30 днів/);
 
   await page.clock.setFixedTime(DAY7);
   await openChecks(page);
@@ -147,7 +158,7 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(reading).toContainText("Початкова діагностика (03.11.2026): 1 з 2 перших відповідей правильні");   // the start point is untouched
   await expect(reading).toContainText("День 7, нове завдання (10.11.2026): 2 з 3 перших відповідей правильні");
-  await expect(reading).toContainText("День 14, нове завдання: ще попереду");
+  await expect(reading).toContainText("День 14, нове завдання: ще попереду — відкриється 17.11.2026");
   await expect(page.getByText(/точки не складаються в лінію рівня/)).toBeVisible();
   const panel = await page.getByRole("tabpanel").innerText();
   expect(panel).not.toMatch(/\d\s*%/);

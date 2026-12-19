@@ -12,13 +12,16 @@ import { StepUp } from "./StepUp.tsx";
 import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { isPublishedItem } from "../content/release.ts";
+import { countUk } from "../ui/formatUk.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: DialogueDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null }) {
+export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+  /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
+  back?: { label: string; go: () => void } }) {
   const [selected, setSelected] = useState<DialogueItem | null>(() => dialogues.find(d => d.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -69,7 +72,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Dialogue key={item.id} item={item} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={clear} onHome={onHome} />;
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
   const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="dl-title">
@@ -80,7 +83,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
       <ul className="choices" aria-label="Діалоги">
         {dialogues.map(d => (
           <li key={d.id}><button type="button" className="choice" onClick={() => setSelected(d)}>
-            <span lang="fi">{d.title_fi}</span><small>{done.has(`${d.id}-roleplay`) ? "уже пройдено" : `${d.turns.length} реплік · ${d.questions.length} питання`}</small>
+            <span lang="fi">{d.title_fi}</span><small>{done.has(`${d.id}-roleplay`) ? "уже пройдено" : `${countUk(d.turns.length, ["репліка", "репліки", "реплік"])} · ${countUk(d.questions.length, ["питання", "питання", "питань"])}`}</small>
           </button></li>
         ))}
       </ul>
@@ -89,10 +92,12 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   );
 }
 
-function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome }: {
+function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
   item: DialogueItem; repository: LearnerRepository; snapshot: Snap; initialDraft: DialogueDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
 }) {
+  // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
+  const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<DialogueSession>(() => initialDraft?.session ?? startDialogue(item));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -131,7 +136,14 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   );
   const planHiddenNote = s.phase === production && ownPlan && <p className="muted" data-testid="dialogue-plan-hidden">Твій план сховано, поки відповідаєш. Він повернеться після твоєї відповіді.</p>;
   const planBack = ownPlan && <p className="plan-back" data-testid="dialogue-plan"><strong>Твій план:</strong> {ownPlan}<br /><span className="muted">Порівняй: що з плану ти сказав(ла), а що можна додати?</span></p>;
-  useEffect(() => { heading.current?.focus(); }, [s.phase, s.turn, s.qIndex, s.repair, s.repairJudged]);
+  // A new phase starts at its heading; inside the conversation the newest line takes the focus, so on a phone the learner
+  // stays next to the reply field instead of jumping above the growing list of lines at every turn.
+  const lastPhase = useRef<string | null>(null);
+  useEffect(() => {
+    const samePhase = lastPhase.current === s.phase; lastPhase.current = s.phase;
+    const newest = samePhase && s.phase === "turns" ? document.querySelector<HTMLElement>(".dialogue .line:last-child") : null;
+    if (newest) { newest.tabIndex = -1; newest.focus(); } else heading.current?.focus();
+  }, [s.phase, s.turn, s.qIndex, s.repair, s.repairJudged]);
 
   function checkpoint(state: DialogueSession, input: string) {
     const payload = dialoguePayload(state, input, item);
@@ -235,20 +247,24 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
       <ThresholdRoute steps={item.negotiation ? ["Розмова", "Що ти зрозумів(ла)", "Твоя ситуація", "Зміна умови"] : ["Розмова", "Що ти зрозумів(ла)", "Твоя ситуація"]}
         current={item.negotiation ? { turns: 0, questions: 1, roleplay: 2, transfer: 3, done: 4 }[s.phase] : { turns: 0, questions: 1, roleplay: 2, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
       {!isPublishedItem(item) && <TrustNote />}
-      {initialDraft && s.phase !== "done" && <p className="feedback" role="status">Незавершений діалог відновлено з цього пристрою.</p>}
+      {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершений діалог відновлено з цього пристрою.</p>}
 
+      {v.situation_uk && (                                             // task-based: role and goal before the first own word
+        <div className="situation" data-testid="dialogue-situation"><p><strong>Ситуація.</strong> {v.situation_uk}</p></div>
+      )}
       {s.phase !== "roleplay" && s.phase !== "transfer" && s.phase !== "done" && (
         <ol className="dialogue" aria-label="Репліки">
           {v.lines.map(l => (
             <li key={l.index} className={`line ${l.mine ? "mine" : "npc"}${l.evidence ? " evidence" : ""}`}>
               <span className="who">{l.mine ? "Ти" : "Співрозмовник"}</span>
-              {l.mine && l.reply !== null && <p lang="fi">{l.reply || <span className="muted">(пропущено)</span>}</p>}
+              {l.mine && l.reply !== null && (l.reply ? <p lang="fi">{l.reply}</p> : <p className="muted">(пропущено)</p>)}
+              {l.mine && l.reply === null && l.text_fi === null && <p className="muted">твоя черга — нижче</p>}
               {l.clarification_fi && <p className="npc-aside"><span className="who">Співрозмовник не зрозумів: </span><span lang="fi">{l.clarification_fi}</span></p>}
-              {l.repair && <p lang="fi"><span className="muted" lang="uk">Ти іншими словами: </span>{l.repair}</p>}
+              {l.repair && <p><span className="muted">Ти іншими словами: </span><span lang="fi">{l.repair}</span></p>}
               {l.text_fi !== null && (
-                <p lang="fi" className={l.mine ? "script" : undefined}>
+                <p className={l.mine ? "script" : undefined}>
                   {l.mine && <span className="muted">У сценарії: </span>}
-                  {l.evidence ? <span className="learning-cue">{l.text_fi}</span> : l.text_fi}
+                  <span lang="fi">{l.evidence ? <span className="learning-cue">{l.text_fi}</span> : l.text_fi}</span>
                   {l.evidence && <span className="cue-label"> ← тут це сказано</span>}
                 </p>
               )}
@@ -260,7 +276,9 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
       {s.phase === "turns" && (v.awaitingReply ? (
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition({ type: "REPLY", text: inputRef.current }); }} noValidate>
           <label className="field" htmlFor="dlg-reply">Твоя репліка фінською — що ти скажеш?</label>
-          <input id="dlg-reply" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)} />
+          {v.intent_uk && <p className="turn-goal" id="dlg-goal" data-testid="dialogue-goal"><span className="muted">Твоє завдання в цій репліці:</span> {v.intent_uk}</p>}
+          <input id="dlg-reply" className="answer" lang="fi" autoComplete="off" disabled={working} maxLength={DIALOGUE_MAX_CHARS} value={text} onChange={e => changeText(e.target.value)}
+            {...(v.intent_uk ? { "aria-describedby": "dlg-goal" } : {})} />
           <div className="actions">
             <button type="submit" className="btn" disabled={working}>Сказати</button>
             <button type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "SKIP_REPLY" })}>Пропустити й подивитися сценарій</button>
@@ -303,7 +321,9 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           <div className="actions"><button type="submit" className="btn" disabled={working}>Відповісти</button></div>
         </form>
       ) : (
-        <div className="feedback" role="status">
+        <div className="feedback" role="status" data-testid="dlg-q-compare">
+          {/* the question stays: «means the same?» is judged against what was asked, not only against the model */}
+          <p><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></p>
           <p><strong>Твоя відповідь:</strong> <span lang="fi">{v.question.answer}</span></p>
           <p><strong>Приклад відповіді:</strong> <span lang="fi">{v.question.model_fi}</span></p>
           <fieldset className="choices-set">
@@ -340,7 +360,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
             status === "saved" ? "Чернетка збережена на цьому пристрої." : status === "error" ? "Чернетку не підтверджено." : "Збереження почнеться після першої відповіді."}</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>
+            {status !== "idle" && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
           </div>
         </>
       )}
@@ -348,7 +368,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої без оцінки: відповіді на питання з твоєю самооцінкою{item.negotiation ? ", повторення іншими словами, твій план розмови і відповідь на змінену умову" : " і твій план розмови"}.</p>
           {!item.negotiation && planBack}
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку діалогів</button></div>
+          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку діалогів"}</button></div>
         </div>
       )}
       {s.phase === "done" && (                                         // graduated-task-sequencing: the role-play grows by one move each step

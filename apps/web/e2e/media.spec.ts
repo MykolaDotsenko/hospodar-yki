@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -16,6 +16,11 @@ test("media library: licensed voices with credit, learner-started, same text in 
   await expect(page.getByRole("heading", { name: /Laulu tulipunaisesta kukasta/ })).toBeVisible();
   await expect(page.getByText("Той самий текст читають 2 різні голоси")).toBeVisible();
   await expect(page.getByRole("heading", { name: /Tapaaminen metroasemalla/ })).toBeVisible();
+  // Recording titles are Finnish, not the English file names, and keep their ä («Artjarvi» → «Artjärvi»).
+  const titles = await page.locator("h3[lang=fi]").allInnerTexts();
+  expect(titles).toContain("Murrenäyte: Artjärvi");
+  expect(titles).toContain("Luvut 1–24");
+  expect(titles.filter(t => /Numbers|Finnish dialogue|Artjarvi/.test(t))).toEqual([]);
   expect(await noAutoplay(page)).toBe(true);
   const credits = page.locator(".credit");
   expect(await credits.count()).toBeGreaterThan(10);
@@ -24,6 +29,31 @@ test("media library: licensed voices with credit, learner-started, same text in 
   await page.getByLabel(/Про що текст\? Своїми словами/).first().fill("Tekstissä puhutaan rautatiestä.");
   await page.getByRole("button", { name: "Зберегти нотатку" }).first().click();
   await expect(page.getByText("Збережено без оцінки.")).toBeVisible();
+});
+
+test("open recordings (COG-04): easiest first, dialect samples as their own group after them, ranges never written «+-»; every recording has a task — repeat a phrase aloud, a gist note for talk", async ({ page }) => {
+  await open(page, "Живі голоси");
+  const everyday = page.getByTestId("open-recordings");
+  const dialects = page.getByTestId("dialect-recordings");
+  await expect(dialects.locator("h3")).toHaveCount(6);
+  expect(await dialects.locator("h3").allInnerTexts()).toContain("Murrenäyte: Artjärvi");
+  expect((await everyday.locator("h3").allInnerTexts()).filter(t => /Murrenäyte/.test(t))).toEqual([]);
+  await expect(page.getByRole("heading", { name: "Діалекти", level: 2 })).toBeVisible();
+  expect(await everyday.evaluate(a => Boolean(a.compareDocumentPosition(document.querySelector("[data-testid=dialect-recordings]")!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  // Easiest first: the lower bound of each level never drops down the list.
+  const rank: Record<string, number> = { A1: 1, A2: 2, B1: 3, "B1+": 3.5, B2: 4 };
+  const levels = await everyday.locator(".level-range").allInnerTexts();
+  const ranks = levels.map(l => rank[/^([ABC][12]\+?)/.exec(l)![1]!]!);
+  expect(levels[0]).toMatch(/^A1–/);
+  expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+  expect(await page.locator("main").innerText()).not.toMatch(/[ABC][12]\+?-[ABC]/);
+  // A short phrase is said aloud (nothing recorded); a conversation gets an ungraded note of what it was about.
+  await expect(page.getByTestId("repeat-aloud-en_tieda")).toContainText("Послухай і повтори вголос");
+  const metro = page.getByTestId("recording-metro_dialogue");
+  await metro.getByLabel(/Про що запис\? Своїми словами/).fill("Kaksi ihmistä tapaa metroasemalla.");
+  await metro.getByRole("button", { name: "Зберегти нотатку" }).click();
+  await expect(metro.getByText("Збережено без оцінки.")).toBeVisible();
+  expect(await serious(page)).toEqual([]);
 });
 
 test("pictures: alt text, credit + licence link, ungraded description; uncaptioned video never playable (A11Y-03); illustrations credited", async ({ page }) => {

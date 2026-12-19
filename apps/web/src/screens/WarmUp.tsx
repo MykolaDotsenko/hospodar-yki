@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { startWarmUp, warmUpCards, warmUpReducer, warmUpView, WARM_UP_MAX_CHARS, WarmUpError, type LearnerState, type PlaceId, type WarmUp as WarmUpState } from "@hospodar/domain";
 import { practiceCards } from "../content/practice.ts";
+import { countUk } from "../ui/formatUk.ts";
 
 /**
  * «Перед справою» (mobile-contextual-micropractice): an optional 2-minute warm-up right before the real deed of this place.
@@ -22,7 +23,7 @@ export function WarmUpBox({ place, state, lastTimeNext }: { place: PlaceId; stat
   if (!run) return (
     <div className="warm-up" data-testid="warm-up">
       <button type="button" className="btn secondary" onClick={() => setRun(startWarmUp(place, cards.map(c => c.id)))}>Іду зараз — розминка на 2 хвилини</button>
-      <p className="muted">{cards.length === 1 ? "Одна фраза" : `${cards.length} фрази`} цього місця й твоє перше речення там. Нічого не зберігається й не оцінюється.</p>
+      <p className="muted">{cards.length === 1 ? "Одна фраза" : countUk(cards.length, ["фраза", "фрази", "фраз"])} цього місця й твоє перше речення там. Нічого не зберігається й не оцінюється.</p>
     </div>
   );
 

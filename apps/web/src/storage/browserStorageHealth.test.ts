@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  LOW_HEADROOM_BYTES, formatStorageMiB, inspectBrowserStorage, isQuotaFailure,
+  LOW_HEADROOM_BYTES, inspectBrowserStorage, isQuotaFailure,
   requestPersistentStorage, writeFailureAdvice, type StorageHost,
 } from "./browserStorageHealth.ts";
 
@@ -29,8 +29,6 @@ describe("read-only browser storage inspection", () => {
       headroomBytes: 128 * mib, lowHeadroom: false });
     expect(persist).not.toHaveBeenCalled();
     expect(persisted).toHaveBeenCalledTimes(1);
-    expect(formatStorageMiB(report.usageBytes)).toContain("128");
-    expect(formatStorageMiB(null)).toBeNull();
     expect(LOW_HEADROOM_BYTES).toBe(64 * mib);
   });
   it("flags only a known low-headroom estimate, not unknown, impossible or negative numbers", async () => {
@@ -96,7 +94,7 @@ describe("browser quota failures and actionable error UX", () => {
     expect(isQuotaFailure(null)).toBe(false);
   });
   it("never advises that incomplete drafts are in the JSON backup", () => {
-    expect(writeFailureAdvice({ code: "QUOTA_OR_DISK_FULL" })).toContain("не входять у JSON-копію");
+    expect(writeFailureAdvice({ code: "QUOTA_OR_DISK_FULL" })).toContain("не входять у копію даних («Мої дані»)");
     expect(writeFailureAdvice({ code: "REVISION_CONFLICT" })).toContain("іншій вкладці");
     expect(writeFailureAdvice({ code: "READBACK_MISMATCH" })).toContain("міг відбутися");
     expect(writeFailureAdvice({ code: "SAVE_FAILED" })).toContain("не підтверджене");

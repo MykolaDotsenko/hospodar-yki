@@ -24,8 +24,10 @@ import dialogueMissions from "../../../../sources/audio/authentic-dialogues-2026
 import dialogues from "../../../../learning/exercises/b1/contextual/dialogues-v1.json";
 import moves from "../../../../learning/exercises/b1/contextual/negotiation-moves-v1.json";
 import reading from "../../../../learning/exercises/b1/contextual/reading-pack-v1.json";
+import readingGlosses from "../../../../learning/exercises/b1/contextual/reading-glosses-v1.json";
 import clinic from "../../../../learning/exercises/b1/high-yield/writing-repair-clinic.json";
 import listening from "../../../../learning/exercises/b1/audio-long/lessons.json";
+import listeningGlosses from "../../../../learning/exercises/b1/audio-long/listening-glosses-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
 import { heldOutReading } from "./listening.ts";
 import stories from "../../../../learning/exercises/b1/audio-long/human-stories.json";
@@ -35,10 +37,13 @@ import transfer from "../../../../learning/exercises/b1/grammar/delayed-transfer
 import inference from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
 import librivox from "../../../../learning/exercises/b1/audio-training/librivox-human.json";
 import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.json";
+import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
 export type WalkScreen = "mission" | "r08" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
-export interface ReviewUnit { file: string; id: string; item: Json; label: string }
+export interface ReviewUnit { file: string; id: string; item: Json; label: string;
+  /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
+  labelLang?: "fi" | "uk" }
 export interface ReviewBank {
   id: string; title_uk: string; skills: ReviewSkill[]; audio: boolean;
   /** Where a learner meets it; `walk` opens that real screen in the reviewer sandbox (perItem: straight at this unit). */
@@ -65,11 +70,15 @@ export const REVIEWABLE_SOURCE_CATALOGS = ["sources/audio/oph-adult-spoken-finni
 export const unitId = (item: Json) => String(item.id ?? item.lesson_id ?? item.task_id ?? "");
 const LABEL_KEYS = ["prompt_fi", "title_fi", "expression_fi", "construction_fi", "question_fi", "stimulus_fi", "source_fi", "initial_prompt_fi",
   "fi", "first_task_fi", "name", "title_uk", "work"];
-const labelOf = (item: Json) => {
-  for (const k of LABEL_KEYS) if (typeof item[k] === "string" && (item[k] as string).trim()) return (item[k] as string).trim();
-  return unitId(item);
+const labelOf = (item: Json): { label: string; labelLang?: "fi" | "uk" } => {
+  for (const k of LABEL_KEYS) if (typeof item[k] === "string" && (item[k] as string).trim()) {
+    const label = (item[k] as string).trim();
+    if (/[\u0400-\u04FF]/.test(label)) return { label, labelLang: "uk" };
+    return k.endsWith("_fi") || k === "fi" ? { label, labelLang: "fi" } : { label };
+  }
+  return { label: unitId(item) };
 };
-const unit = (file: string) => (item: Json): ReviewUnit => ({ file, id: unitId(item), item, label: labelOf(item) });
+const unit = (file: string) => (item: Json): ReviewUnit => ({ file, id: unitId(item), item, ...labelOf(item) });
 /** True when the item or anything nested in it is an EXAM item — such a unit would expose it, so it is held out whole. */
 export function containsExamItem(v: unknown): boolean {
   if (Array.isArray(v)) return v.some(containsExamItem);
@@ -99,7 +108,7 @@ const themeUnits = Object.entries(themeFiles).sort(([a], [b]) => a.localeCompare
 });
 
 export const reviewBanks: ReviewBank[] = [
-  { id: "cloze", title_uk: "Граматика в контексті (cloze)", skills: ["grammar"], audio: false, source: ORIGINAL,
+  { id: "cloze", title_uk: "Граматика в контексті (пропуск у реченні)", skills: ["grammar"], audio: false, source: ORIGINAL,
     where_uk: "Навчання → місія; майстерня слабких місць", walk: { screen: "mission", perItem: true },
     ...rows(cloze, "exercises", `${B1}/grammar/contextual-cloze.json`) },
   { id: "r08", title_uk: "Значення → форма (R08, чернетки)", skills: ["grammar"], audio: false, source: ORIGINAL,
@@ -129,12 +138,21 @@ export const reviewBanks: ReviewBank[] = [
   { id: "reading", title_uk: "Тексти для читання", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Читання", walk: { screen: "reading", perItem: true },
     ...rows(reading, "items", `${B1}/contextual/reading-pack-v1.json`) },
+  { id: "reading-glosses", title_uk: "Переклад слова на дотик у текстах для читання", skills: ["reading", "vocabulary"], audio: false, source: ORIGINAL,
+    where_uk: "Читання: позначені слова тексту; одне значення за раз, відповідь після нього — з підтримкою, без балу", walk: { screen: "reading", perItem: false },
+    ...rows(readingGlosses, "items", `${B1}/contextual/reading-glosses-v1.json`) },
   { id: "clinic", title_uk: "Майстерня письма", skills: ["writing"], audio: false, source: ORIGINAL,
     where_uk: "Майстерня письма", walk: { screen: "writing", perItem: true },
     ...rows(clinic, "items", `${B1}/high-yield/writing-repair-clinic.json`) },
+  { id: "peer-review", title_uk: "Питання для партнера, який читає текст учня", skills: ["writing"], audio: false, source: ORIGINAL,
+    where_uk: "Майстерня письма: після того як власний текст зафіксовано, учень сам надсилає його партнерові чи викладачеві з цими питаннями", walk: { screen: "writing", perItem: false },
+    ...root(peerPrompts, `${B1}/high-yield/peer-review-prompts-v1.json`) },
   { id: "listening", title_uk: "Аудіювання: довгі записи (синтетичний голос)", skills: ["listening"], audio: true, source: ORIGINAL,
     where_uk: "Аудіювання", walk: { screen: "listening", perItem: true },
     ...rows(listening, "lessons", `${B1}/audio-long/lessons.json`) },
+  { id: "listening-glosses", title_uk: "Переклад слова на дотик у транскриптах аудіювання", skills: ["listening", "vocabulary"], audio: false, source: ORIGINAL,
+    where_uk: "Аудіювання: позначені слова транскрипту, лише після власних відповідей; одне значення за раз", walk: { screen: "listening", perItem: false },
+    ...rows(listeningGlosses, "items", `${B1}/audio-long/listening-glosses-v1.json`) },
   { id: "tenses", title_uk: "Часи дієслова: вибір форми й пояснення", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Практика → «Час дієслова й годинник»: вибір, потім пояснення часу й часова шкала; відкрите завдання стає новою ситуацією",
     walk: { screen: "practice", perItem: false },

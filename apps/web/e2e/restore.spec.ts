@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /** User-level recovery of a NEW Web export, never a legacy V1 file. */
@@ -30,7 +30,7 @@ async function eraseLearn(page: Page) {
   await expect(page.getByText(/Прогрес навчання видалено й перевірено/)).toBeVisible();
 }
 const upload = (page: Page, content: string) =>
-  page.getByLabel(/Резервна копія нової Web-версії/).setInputFiles({
+  page.getByLabel(/Копія даних з цієї версії/).setInputFiles({
     name: "my-data.json", mimeType: "application/json", buffer: Buffer.from(content, "utf8"),
   });
 
@@ -40,9 +40,9 @@ test("WEB-07: restore LEARN after explicit empty-profile check; preserve indepen
   const backup = await exportText(page);
   await eraseLearn(page);
   await upload(page, backup);
-  await expect(page.getByText(/Копію прочитано без втрати записів: місій 1/)).toBeVisible();
+  await expect(page.getByText(/Копію прочитано без втрати записів: 1 місія/)).toBeVisible();
   await expect(page.getByText(/Пробні іспити та голосові записи з файлу не відновлюються/)).toBeVisible();
-  const label = page.getByLabel(/Підтверджую відновлення тільки LEARN/);
+  const label = page.getByLabel(/Підтверджую: відновлюю лише навчання/);
   await expect(page.getByRole("button", { name: "Відновити навчання" })).toBeDisabled();
   await label.check();
   const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
@@ -79,7 +79,7 @@ test("keyword-mnemonic-retrieval: a problem phrase's own memory cue is exported,
   expect(cards).toEqual([expect.objectContaining({ ownCue: "мітла мете до Суомі", stage: 0 })]);
   await eraseLearn(page);
   await upload(page, backup);
-  await page.getByLabel(/Підтверджую відновлення тільки LEARN/).check();
+  await page.getByLabel(/Підтверджую: відновлюю лише навчання/).check();
   await page.getByRole("button", { name: "Відновити навчання" }).click();
   await expect(page.getByText(/Навчання відновлено та перечитано зі сховища/)).toBeVisible();
   await page.reload();
@@ -92,7 +92,7 @@ test("rejects tampered and foreign files; refuses silent merge with existing lea
   await oneMission(page);
   const raw = JSON.parse(await exportText(page));
   await upload(page, JSON.stringify(raw));
-  await expect(page.getByText(/Для відновлення потрібен порожній профіль LEARN/)).toBeVisible();
+  await expect(page.getByText(/Для відновлення потрібен порожній профіль навчання/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Відновити навчання" })).toHaveCount(0);
   await eraseLearn(page);
   raw.learn.state.attempts[0].firstCorrect = "maybe";
@@ -114,7 +114,7 @@ test("a second tab wins the race: restore is refused without overwriting its fir
   const backup = await exportText(page);
   await eraseLearn(page);
   await upload(page, backup);
-  await page.getByLabel(/Підтверджую відновлення тільки LEARN/).check();
+  await page.getByLabel(/Підтверджую: відновлюю лише навчання/).check();
   const other = await context.newPage();
   await other.goto("./");
   await oneMission(other);

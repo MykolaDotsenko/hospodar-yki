@@ -145,13 +145,13 @@ export function ExamVoice({ item, session, revision, voiceStore, send, disabled,
   const playUrl = storedUrl ?? ephemeralUrl;
   return (
     <div className="exam-voice">
-      <p className="muted" data-system-notice>Можна відповісти вголос. Мікрофон вмикається лише після твоєї дії: кнопки запису або старту завдання з таймером (тоді — сам, коли мине час на підготовку). Голос <strong>ніколи не надсилається</strong> на сервер і не оцінюється автоматично.</p>
-      <label className="radio" data-system-notice>
+      <p className="muted" data-system-notice lang="uk">Можна відповісти вголос. Мікрофон вмикається лише після твоєї дії: кнопки запису або старту завдання з таймером (тоді — сам, коли мине час на підготовку). Голос <strong>ніколи не надсилається</strong> на сервер і не оцінюється автоматично.</p>
+      <label className="radio" data-system-notice lang="uk">
         <input type="checkbox" checked={session.voiceConsent} disabled={disabled || recording || (session.voiceConsent && hasStored)}
           onChange={e => send({ type: "CONSENT", consent: e.target.checked, now: Date.now() })} />
         <span>Зберігати мої голосові записи в цьому браузері, доки я їх не видалю або не почну нову репетицію.</span>
       </label>
-      {session.voiceConsent && hasStored && <p className="muted" data-system-notice>Щоб відкликати згоду, спершу видали збережені записи.</p>}
+      {session.voiceConsent && hasStored && <p className="muted" data-system-notice lang="uk">Щоб відкликати згоду, спершу видали збережені записи.</p>}
       {windows && !recording && timedStart === null && (
         <p className="muted" lang="fi">{windows.source === "practice"
           ? `Ajastettu harjoitus: valmistautuminen ${windows.prepSeconds} s, vastaus ${windows.responseSeconds} s. Harjoitusajat — virallisia vuoden 2027 aikoja ei ole vahvistettu.`
@@ -177,7 +177,7 @@ export function ExamVoice({ item, session, revision, voiceStore, send, disabled,
         </>}
       </div>
       {recording && <p className="voice-status warn" role="status" lang="fi">Nauhoitus käynnissä. Lopeta se ennen kuin siirryt toiseen tehtävään.</p>}
-      {message && <p className={message.tone === "error" ? "feedback error" : `voice-status${message.tone === "warn" ? " warn" : ""}`} role={message.tone === "error" ? "alert" : "status"} data-system-notice>{message.text}</p>}
+      {message && <p className={message.tone === "error" ? "feedback error" : `voice-status${message.tone === "warn" ? " warn" : ""}`} role={message.tone === "error" ? "alert" : "status"} data-system-notice lang="uk">{message.text}</p>}
       {playUrl && !recording && <figure className="player"><figcaption lang="fi">{storedUrl ? "Tallennettu nauhoitteesi" : "Nauhoitteesi (vain tällä sivulla)"}</figcaption>
         <audio controls src={playUrl} aria-label="Kuuntele vastauksesi" /></figure>}
     </div>

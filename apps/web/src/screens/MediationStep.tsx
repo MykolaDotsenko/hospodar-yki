@@ -22,9 +22,16 @@ export function MediationStep({ itemId, title_fi, text_fi, source = "reading", r
   const checks = mediationChecks(source);
   const heard = source === "listening";
   const talk = source === "dialogue";
+  // after a dialogue the learner tells a story («розповідь»); after a text or a recording they explain it («пояснення»)
+  const word = talk ? { acc: "розповідь", loc: "у твоїй розповіді", nom: "Розповідь" } : { acc: "пояснення", loc: "у твоєму поясненні", nom: "Пояснення" };
   const [mode, setMode] = useState<MediationMode | null>(null);
-  const [text, setText] = useState("");
-  const [checked, setChecked] = useState<number[]>([]);
+  // each listener keeps its own unsaved text and self-check: choosing the other one and coming back loses nothing
+  const [texts, setTexts] = useState<Partial<Record<MediationMode, string>>>({});
+  const [checkedBy, setCheckedBy] = useState<Partial<Record<MediationMode, number[]>>>({});
+  const text = mode ? texts[mode] ?? "" : "";
+  const checked = mode ? checkedBy[mode] ?? [] : [];
+  const setText = (t: string) => { if (mode) setTexts(x => ({ ...x, [mode]: t })); };
+  const setChecked = (f: (c: number[]) => number[]) => { if (mode) setCheckedBy(x => ({ ...x, [mode]: f(x[mode] ?? []) })); };
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -32,7 +39,7 @@ export function MediationStep({ itemId, title_fi, text_fi, source = "reading", r
   async function save(e: FormEvent) {
     e.preventDefault();
     if (!mode || saving) return;
-    if (!text.trim()) { setError("Спершу напиши пояснення."); return; }
+    if (!text.trim()) { setError(`Спершу напиши ${word.acc}.`); return; }
     setSaving(true); setError(null);
     try {
       const next = addDiagnostic(snapshot.state, mediationEvidence(itemId, mode, text, checked, source));
@@ -45,10 +52,10 @@ export function MediationStep({ itemId, title_fi, text_fi, source = "reading", r
     finally { setSaving(false); }
   }
 
-  if (saved) return <p className="voice-status" role="status" data-testid="mediation-done">Пояснення збережено без оцінки.</p>;
+  if (saved) return <p className="voice-status" role="status" data-testid="mediation-done">{word.nom} збережено без оцінки.</p>;
   return (
     <section className="stepup" aria-labelledby="med-title">
-      <h2 id="med-title">{heard ? "Поясни комусь, що ти почув(-ла)" : talk ? "Розкажи комусь, про що була розмова" : "Поясни комусь, що тут написано"}</h2>
+      <h2 id="med-title">{heard ? "Поясни комусь, що ти почув(ла)" : talk ? "Розкажи комусь, про що була розмова" : "Поясни комусь, що тут написано"}</h2>
       <p>{heard
         ? "За бажанням: так буває в житті — людина поруч не зрозуміла, що сказали. Запис можна прослухати ще раз вище. Без зразка й без оцінки."
         : talk
@@ -69,7 +76,7 @@ export function MediationStep({ itemId, title_fi, text_fi, source = "reading", r
           <textarea id="med-text" className={modes[mode].lang === "fi" ? "answer" : "plan-notes"} lang={modes[mode].lang} rows={4}
             maxLength={MEDIATION_MAX_CHARS} disabled={saving} value={text} onChange={e => setText(e.target.value)} />
           <fieldset className="choices-set">
-            <legend>Чи є це у твоєму поясненні? <span className="muted">(самоперевірка — не оцінка)</span></legend>
+            <legend>Чи є це {word.loc}? <span className="muted">(самоперевірка — не оцінка)</span></legend>
             {checks.map((q, i) => (
               <label key={q} className="radio"><input type="checkbox" checked={checked.includes(i)}
                 onChange={e => setChecked(c => e.target.checked ? [...c, i] : c.filter(x => x !== i))} /> {q}</label>
@@ -77,8 +84,8 @@ export function MediationStep({ itemId, title_fi, text_fi, source = "reading", r
           </fieldset>
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions">
-            <button type="submit" className="btn" disabled={saving}>{saving ? "Зберігаю…" : "Зберегти пояснення"}</button>
-            <button type="button" className="btn secondary" disabled={saving} onClick={() => { setMode(null); setText(""); setChecked([]); }}>Інший співрозмовник</button>
+            <button type="submit" className="btn" disabled={saving}>{saving ? "Зберігаю…" : `Зберегти ${word.acc}`}</button>
+            <button type="button" className="btn secondary" disabled={saving} onClick={() => { setMode(null); setError(null); }}>{talk ? "Розповісти іншій людині" : "Пояснити іншій людині"}</button>
           </div>
         </form>
       )}

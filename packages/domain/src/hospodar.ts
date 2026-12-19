@@ -57,7 +57,7 @@ export function hospodarTeaching(now: Date): string {
 export function hospodarHome(moment: HospodarMoment, now: Date): string {
   switch (moment) {
     case "first_visit": return "Вітаю. Я Господар — майстер своєї справи. Колись і я стояв на цьому порозі учнем, а тепер владаю своїм життям у Фінляндії. Шлях покажу, а пройдеш його ти сам(а). Обери, з якого місця почнемо.";
-    case "welcome_back": return "Ти повернувся(лася) — це головне. Майстер не рахує пропущених днів: усе, що ти здобув(ла), на місці. Почнімо з того, що потрібно саме тобі.";
+    case "welcome_back": return "Ти знову тут — це головне. Майстер не рахує пропущених днів: усе, що ти здобув(ла), на місці. Почнімо з того, що потрібно саме тобі.";
     case "regular": return hospodarTeaching(now);
   }
 }

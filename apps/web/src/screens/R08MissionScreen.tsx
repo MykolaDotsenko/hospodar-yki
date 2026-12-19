@@ -73,7 +73,7 @@ export function R08MissionScreen({ task, preview, onExit }: { task: R08Task; pre
             <p><strong>Перша форма:</strong> {view.formCorrect === null ? "з підказкою (не оцінюється)" : view.formCorrect ? "правильна з першої спроби" : "ще не та"}.</p>
             {view.repair && "answer" in view.repair && <p><strong>Самовиправлення:</strong> {view.repair.matchesKey ? "вийшло — це керована спроба, не самостійна" : "ще не та"}.</p>}
             <p lang="fi"><span className="learning-cue">{view.answerFi}</span></p>
-            {view.stemCue && <p lang="fi" className="muted">Основа: {view.stemCue}</p>}
+            {view.stemCue && <p className="muted">Основа: <span lang="fi">{view.stemCue}</span></p>}
             <p>{view.explanationUk}</p>
           </div>
           <div className="actions"><button type="submit" className="btn">Далі: нова ситуація</button></div>
@@ -82,7 +82,7 @@ export function R08MissionScreen({ task, preview, onExit }: { task: R08Task; pre
 
       {view.phase === "transfer" && (
         <form onSubmit={submit} noValidate>
-          <p className="prompt" lang="fi">{view.transferPromptFi}</p>
+          <p className="prompt" lang={/[\u0400-\u04FF]/.test(view.transferPromptFi) ? "uk" : "fi"}>{view.transferPromptFi}</p>   {/* the 14 S2-pending drafts ask this in Ukrainian */}
           <label className="field" htmlFor="r08-transfer">Твоє речення фінською (без зразка, не оцінюється автоматично)</label>
           <textarea id="r08-transfer" className="answer" lang="fi" rows={3} maxLength={1600} value={input} onChange={e => setInput(e.target.value)} />
           {error && <p className="feedback error" role="alert">{error}</p>}

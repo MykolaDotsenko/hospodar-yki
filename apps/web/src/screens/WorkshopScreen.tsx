@@ -4,6 +4,8 @@ import { FAMILIES, familyInfo, tagLabel, workshopItems } from "../content/worksh
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { countUk } from "../ui/formatUk.ts";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 const uaDate = (d: string) => d.split("-").reverse().join(".");
 const tagOf = (id: string) => exercises.find(e => e.id === id)?.grammar_tag ?? "";
@@ -49,11 +51,11 @@ function Family({ s, primary, open }: { s: FamilyStatus; primary: boolean; open:
   const cta = s.retestDue ? "Пройти перевірку на новому завданні" : s.isBottleneck ? "Почати набір" : "Потренувати";
   return (
     <li className="workshop-family" data-family={s.family} data-bottleneck={s.isBottleneck ? "yes" : "no"}>
-      <h2>{info.title_uk}</h2>
+      <h2><UkWithFi text={info.title_uk} /></h2>
       {s.isBottleneck && <p className="workshop-flag"><strong>Твоє слабке місце</strong> — перша відповідь неправильна у {s.wrongFirst} різних завданнях.</p>}
       <p className="muted"><Forms tags={[...info.tags]} sep=" · " /></p>
       {s.attempted > 0 && <p>Твоїх перших відповідей тут: {s.attempted}, з них неправильних: {s.wrongFirst}.</p>}
-      <p className="muted">{info.why_uk}</p>
+      <p className="muted"><UkWithFi text={info.why_uk} /></p>
       {s.retestDue && <p className="feedback warn" role="status">Сьогодні — відкладена перевірка: минуло 7 днів після останньої практики. Підказок не буде до твоєї першої відповіді.</p>}
       {!s.retestDue && s.retestOn && <p>Перевірка на новому завданні — з {uaDate(s.retestOn)} (7 днів після останньої практики).</p>}
       {s.delayed.length > 0 && (
@@ -63,7 +65,8 @@ function Family({ s, primary, open }: { s: FamilyStatus; primary: boolean; open:
       )}
       {s.set.length > 0 ? (
         <>
-          <p>У наборі: {s.set.length} {s.set.length === 1 ? "нове завдання" : "нових завдань"} — <Forms tags={s.set.map(tagOf)} sep=" → " />.
+          {/* the set's own order of forms would say which form each next task wants — the decision interleaving trains */}
+          <p>У наборі: {countUk(s.set.length, ["нове завдання", "нові завдання", "нових завдань"])} упереміш ({countUk(new Set(s.set.map(tagOf)).size, ["форма", "форми", "форм"])} цієї родини) — яку де вжити, вирішуєш сам(а).
             {s.thin && " Нових завдань цієї родини майже не лишилося; більше з'явиться після рецензії S2-викладача."}</p>
           <div className="actions"><button type="button" className={primary ? "btn" : "btn secondary"} data-testid={`workshop-${s.family}`} onClick={() => open(s.set[0]!)}>{cta}</button></div>
         </>

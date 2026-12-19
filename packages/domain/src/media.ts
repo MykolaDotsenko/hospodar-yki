@@ -7,6 +7,8 @@
  *  - admitExternalLink: YouTube/Yle/OPH items are link cards only — https, allow-listed host, no local
  *    transcript/media copy, LEARN only, never official YKI material.
  *  - shuffleOptions: deterministic per-question order so a key is not always in the same position.
+ *  - shownChoices: the order a keyed choice is SHOWN in, per question id; the learner's answer keeps the option's
+ *    place in the file, so drafts, evidence and reviewer views do not move.
  */
 export interface MediaEntry {
   id: string; path: string; license?: string; rights?: string; author?: string; creator?: string; narrator?: string;
@@ -88,7 +90,21 @@ function hash(s: string): number {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
   return h;
 }
+const hashedOrder = (salt: string, n: number): number[] =>
+  Array.from({ length: n }, (_, i) => i).sort((a, b) => hash(`${salt}:${a}`) - hash(`${salt}:${b}`) || a - b);
 export function shuffleOptions<T>(id: string, options: T[], correctIndex: number): { options: T[]; correct_index: number } {
-  const order = options.map((_, i) => i).sort((a, b) => hash(`${id}:${a}`) - hash(`${id}:${b}`) || a - b);
+  const order = hashedOrder(id, options.length);
   return { options: order.map(i => options[i]!), correct_index: order.indexOf(correctIndex) };
+}
+
+/**
+ * The order a learner SEES the options of a keyed choice in: fixed per question id, independent of the file order.
+ * Several authored banks put the key first in most questions (long listening 20 of 24, tenses 6 of 8, clock 3 of 3),
+ * so «always the first one» passed as independent evidence. `index` is the option's place in the file: the answer
+ * stores it, so a saved draft, the evidence and the S2 reviewer's view keep their meaning.
+ * «Oikein / Väärin» keep their usual order (a fixed scale, as in the exam and the delayed checks).
+ */
+export function shownChoices(id: string, options: readonly string[]): { index: number; text_fi: string }[] {
+  const fixed = options.length === 2 && options[0] === "Oikein" && options[1] === "Väärin";
+  return (fixed ? [0, 1] : hashedOrder(`shown:${id}`, options.length)).map(i => ({ index: i, text_fi: options[i]! }));
 }

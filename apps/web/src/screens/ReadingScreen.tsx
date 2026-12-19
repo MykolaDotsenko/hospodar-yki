@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, readingEvidence, readingReducer, readingView, startReading, ReadingError,
+import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, readingEvidence, readingReducer, readingView, startReading, ReadingError,
   type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession } from "@hospodar/domain";
-import { readingItems } from "../content/reading.ts";
+import { readingGlossesDraft, readingItems } from "../content/reading.ts";
+import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import { readingPayload, validReadingDraft } from "../storage/readingDraft.ts";
 import type { LearnerRepository, ReadingDraftRow } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -9,14 +10,17 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { countUk } from "../ui/formatUk.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
 const JUDGE_UK: Record<ReadingJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId }: {
+export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+  /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
+  back?: { label: string; go: () => void };
 }) {
   // A place in «Моє господарство» may open one text directly; an unfinished draft still wins below.
   const [selected, setSelected] = useState<ReadingItem | null>(() => readingItems.find(i => i.id === initialId) ?? null);
@@ -71,7 +75,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Reading key={item.id} item={item} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={clear} onHome={onHome} />;
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
   const done = new Set(snapshot.state.diagnostics.map(d => d.taskId));
   return (
     <section className="panel" data-accent="reading" aria-labelledby="rd-title">
@@ -83,7 +87,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
         {readingItems.map(i => (
           <li key={i.id}><button type="button" className="choice" onClick={() => setSelected(i)}>
             <span lang="fi">{i.title_fi}</span>
-            <small>{i.questions.length} питання{done.has(`${i.id}-transfer`) ? " · уже прочитано" : ""}</small>
+            <small>{countUk(i.questions.length, ["питання", "питання", "питань"])}{done.has(`${i.id}-transfer`) ? " · уже прочитано" : ""}</small>
           </button></li>
         ))}
       </ul>
@@ -92,10 +96,15 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   );
 }
 
-function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome }: {
+function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
   item: ReadingItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ReadingDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
 }) {
+  // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
+  const [restoredAtOpen] = useState(() => Boolean(initialDraft));
+  // LE-01: questions answered in an earlier reading of this text had their keys shown then — this run repeats them as
+  // practice. Fixed at open (the state before this run), so the labels do not flip once this run is saved.
+  const [answeredBefore] = useState(() => new Set(item.questions.filter(q => q.type !== "open" && hasDiagnosticEvidence(snapshot.state, q.id)).map(q => q.id)));
   const [s, setS] = useState<ReadingSession>(() => initialDraft?.session ?? startReading(item));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -111,7 +120,29 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   const [error, setError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const v = readingView(s, item);
-  useEffect(() => { heading.current?.focus(); }, [s.phase, s.index]);
+  /**
+   * Open a word's meaning. It is recorded in the session and written to the device draft at once, so a reload cannot
+   * turn the answers after it back into independent ones; an answer is only accepted after that write (transition()).
+   */
+  const glossUi = useWordGlosses(item.text_fi, v.glosses, term => {
+    if (busy.current) return false;
+    let next: ReadingSession;
+    try { next = readingReducer(latest.current, item, { type: "GLOSS", term }); } catch { return false; }
+    const changed = JSON.stringify(next) !== JSON.stringify(latest.current);
+    latest.current = next; setS(next);
+    if (changed) void checkpoint(next, inputRef.current).catch(handleError);
+    return true;
+  });
+  const withGlosses = glossUi.withGlosses;
+  // A new phase starts at its heading; the next question of the same phase gets the focus itself, so on a phone the
+  // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).
+  const questionRef = useRef<HTMLSpanElement>(null);
+  const lastPhase = useRef<string | null>(null);               // null until the first render: the screen opens at its heading
+  useEffect(() => {
+    const samePhase = lastPhase.current === s.phase; lastPhase.current = s.phase;
+    if (samePhase && s.phase === "questions" && questionRef.current) questionRef.current.focus();
+    else heading.current?.focus();
+  }, [s.phase, s.index]);
 
   function checkpoint(state: ReadingSession, input: string) {
     const payload = readingPayload(state, input, item);
@@ -179,7 +210,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
       await queue.current;
       await checkpoint(latest.current, exact);
       let state = snap.current.state;
-      for (const ev of readingEvidence(next, item)) state = addDiagnostic(state, ev);
+      for (const ev of keepFirstAttempts(state, readingEvidence(next, item))) state = addDiagnostic(state, ev);
       const saved = await repository.finishReadingDraft(state, snap.current.revision, draftRevision.current, item.id, exact);
       snap.current = saved; onSaved(saved);
       draftRevision.current = 0; lastWritten.current = "";
@@ -217,74 +248,103 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   const title = { questions: "Прочитай і відповідай", feedback: "Що вийшло і де це в тексті",
     transfer: "Нове завдання — без тексту", done: "Готово" }[s.phase];
   return (
-    <section className="panel" data-accent="reading" aria-labelledby="rdm-title">
+    <section className="panel" data-accent="reading" data-layout="split" aria-labelledby="rdm-title">
       <Eyebrow accent="reading">Навчання · читання · <span lang="fi">{item.title_fi}</span></Eyebrow>
       <h1 id="rdm-title" ref={heading} tabIndex={-1}>{title}</h1>
       <ThresholdRoute steps={["Питання", "Перевірка", "Нова ситуація"]} current={{ questions: 0, feedback: 1, transfer: 2, done: 3 }[s.phase]} accent="reading" />
       <TrustNote />
-      {initialDraft && s.phase !== "done" && <p className="feedback" role="status">Незавершене читання відновлено з цього пристрою.</p>}
-      {v.showText && (
-        <div className="prompt reading-text" lang="fi">
-          {v.segments.map((seg, i) => seg.questionNumber === null ? <span key={i}>{seg.text}</span> : (
-            <mark key={i} className="learning-cue evidence-span">{seg.text}<span className="cue-label" lang="uk"> ← питання {seg.questionNumber}</span></mark>
-          ))}
-        </div>
-      )}
-      {s.phase === "questions" && v.question && (
-        <form onSubmit={e => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, value: inputRef.current }); }} noValidate>
-          {v.question.options_fi ? (
-            <fieldset className="choices-set" disabled={working}>
-              <legend><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></legend>
-              {v.question.options_fi.map((o, i) => {
-                const val = v.question!.type === "true_false" ? (i === 0 ? "true" : "false") : String(i);
-                return <label key={`${v.question!.id}-${i}`} className="radio">
-                  <input type="radio" name="rq" checked={value === val} onChange={() => changeValue(val)} /> <span lang="fi">{o}</span>
-                </label>;
+      {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене читання відновлено з цього пристрою.</p>}
+      {/* Wide screens: the text on the left, the question or the check on the right (IV2-10 screen-fit proximity); one column on a phone. */}
+      <div className={v.showText ? "split" : undefined} data-testid="reading-layout">
+        <div className="split-source">
+          {v.showText && (() => {
+            let offset = 0;
+            return <div className="prompt reading-text" lang="fi">
+              {v.segments.map((seg, i) => {
+                const start = offset; offset += seg.text.length;
+                return seg.questionNumber === null ? <span key={i}>{withGlosses(seg.text, start)}</span> : (
+                  <mark key={i} className="learning-cue evidence-span">{withGlosses(seg.text, start)}<span className="cue-label" lang="uk"> ← питання {seg.questionNumber}</span></mark>
+                );
               })}
-            </fieldset>
-          ) : (
+            </div>;
+          })()}
+          {v.showText && v.glosses && (
+            <GlossBox g={glossUi} draft={readingGlossesDraft(item.id)}>
+              {s.phase === "questions" && <p className="muted" data-testid="gloss-rule">{v.supportedFrom
+                ? `Ти відкрив(ла) переклад слова: відповіді з питання ${v.supportedFrom} збережуться як «з підтримкою», без балу.`
+                : "Переклад — це підтримка: якщо відкриєш його, відповідь на це й наступні питання збережеться як «з підтримкою», без балу."}</p>}
+            </GlossBox>
+          )}
+        </div>
+        <div className="split-task">
+          {s.phase === "questions" && answeredBefore.size > 0 && <p className="muted" data-testid="rd-repeat">Ти вже читав(ла) цей текст: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
+          {s.phase === "questions" && v.question && (
+            <form onSubmit={e => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, value: inputRef.current }); }} noValidate>
+              {v.question.options_fi ? (
+                <fieldset className="choices-set" disabled={working}>
+                  <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
+                  {v.question.options_fi.map((o, i) => {
+                    const val = v.question!.type === "true_false" ? (i === 0 ? "true" : "false") : String(i);
+                    return <label key={`${v.question!.id}-${i}`} className="radio">
+                      <input type="radio" name="rq" checked={value === val} onChange={() => changeValue(val)} /> <span lang="fi">{o}</span>
+                    </label>;
+                  })}
+                </fieldset>
+              ) : (
+                <>
+                  <label className="field" htmlFor="rq-open"><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></label>
+                  <input id="rq-open" className="answer" lang="fi" autoComplete="off" maxLength={600} disabled={working}
+                    value={value} onInput={e => { inputRef.current = e.currentTarget.value; }}
+                    onChange={e => changeValue(e.target.value)} />
+                </>
+              )}
+              {error && <p className="feedback error" role="alert">{error}</p>}
+              <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Відповісти"}</button></div>
+              <p className="muted">Перша відповідь фіксується; ключі й місце в тексті — після всіх питань.</p>
+            </form>
+          )}
+          {s.phase === "feedback" && v.results && (
             <>
-              <label className="field" htmlFor="rq-open"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></label>
-              <input id="rq-open" className="answer" lang="fi" autoComplete="off" maxLength={600} disabled={working}
-                value={value} onInput={e => { inputRef.current = e.currentTarget.value; }}
-                onChange={e => changeValue(e.target.value)} />
+              <ol className="skill-lines">
+                {v.results.map(r => (
+                  <li key={r.id}><span className="muted">Питання {r.n}: </span><span lang="fi">{r.prompt_fi}</span><br />
+                    {r.type === "open" ? (
+                      <>
+                        <strong>Твоя відповідь:</strong> <span lang="fi">{r.answer}</span><br /><strong>Приклад:</strong> <span lang="fi">{r.key_fi}</span>
+                        {/* the self-check asks its question on screen, as in dialogues and practice — not three bare buttons */}
+                        <fieldset className="choices-set" data-testid={`rd-judge-${r.n}`}>
+                          <legend>Твоя відповідь означає те саме, що й приклад? <span className="muted">(оцінюєш ти — це не бал)</span></legend>
+                          <div className="actions">
+                            {(Object.keys(JUDGE_UK) as ReadingJudgement[]).map(j => (
+                              <button key={j} type="button" className="btn secondary" disabled={working}
+                                aria-pressed={r.judged === j} onClick={() => void transition({ type: "JUDGE", questionId: r.id, judgement: j })}>{JUDGE_UK[j]}</button>
+                            ))}
+                          </div>
+                        </fieldset>
+                      </>
+                    ) : answeredBefore.has(r.id) ? (
+                      <><Verdict correct={r.correct === true} right="Збігається з ключем" chosen_fi={r.chosen_fi} key_fi={r.key_fi} />
+                        <br /><span className="muted" data-testid={`repeat-${r.n}`}>Повторення: на це питання ти вже відповідав(ла) — без балу.</span></>
+                    ) : v.supportedFrom !== null && r.n >= v.supportedFrom ? (
+                      <><Verdict correct={r.correct === true} right="Збігається з ключем" chosen_fi={r.chosen_fi} key_fi={r.key_fi} />
+                        <br /><span className="muted" data-testid={`supported-${r.n}`}>Після перекладу слова — з підтримкою, без балу.</span></>
+                    ) : (
+                      <Verdict correct={r.correct === true} right="Правильно з першої спроби" chosen_fi={r.chosen_fi} key_fi={r.key_fi} />
+                    )}
+                  </li>
+                ))}
+              </ol>
+              {error && <p className="feedback error" role="alert">{error}</p>}
+              <div className="actions">
+                <button type="button" className="btn" disabled={working}
+                  onClick={() => void transition({ type: "TO_TRANSFER", kind: "writing" })}>Далі: написати</button>
+                <button type="button" className="btn secondary" disabled={working}
+                  onClick={() => void transition({ type: "TO_TRANSFER", kind: "speaking" })}>Далі: сказати (план)</button>
+              </div>
             </>
           )}
-          {error && <p className="feedback error" role="alert">{error}</p>}
-          <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Відповісти"}</button></div>
-          <p className="muted">Перша відповідь фіксується; ключі й місце в тексті — після всіх питань.</p>
-        </form>
-      )}
-      {s.phase === "feedback" && v.results && (
-        <>
-          <ol className="skill-lines">
-            {v.results.map(r => (
-              <li key={r.id}><span className="muted">Питання {r.n}: </span><span lang="fi">{r.prompt_fi}</span><br />
-                {r.type === "open" ? (
-                  <>
-                    <strong>Твоя відповідь:</strong> <span lang="fi">{r.answer}</span><br /><strong>Приклад:</strong> <span lang="fi">{r.key_fi}</span>
-                    <div className="actions" role="group" aria-label={`Порівняння, питання ${r.n}`}>
-                      {(Object.keys(JUDGE_UK) as ReadingJudgement[]).map(j => (
-                        <button key={j} type="button" className="btn secondary" disabled={working}
-                          aria-pressed={r.judged === j} onClick={() => void transition({ type: "JUDGE", questionId: r.id, judgement: j })}>{JUDGE_UK[j]}</button>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <><strong>{r.correct ? "Правильно з першої спроби" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span></>
-                )}
-              </li>
-            ))}
-          </ol>
-          {error && <p className="feedback error" role="alert">{error}</p>}
-          <div className="actions">
-            <button type="button" className="btn" disabled={working}
-              onClick={() => void transition({ type: "TO_TRANSFER", kind: "writing" })}>Далі: написати</button>
-            <button type="button" className="btn secondary" disabled={working}
-              onClick={() => void transition({ type: "TO_TRANSFER", kind: "speaking" })}>Далі: сказати (план)</button>
-          </div>
-        </>
-      )}
+        </div>
+      </div>
       {s.phase === "transfer" && (
         <form onSubmit={e => void finish(e)} noValidate>
           <p className="prompt" lang="fi">{v.transfer_fi}</p>
@@ -306,17 +366,25 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           }</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>
+            {status !== "idle" && v.discardable && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
           </div>
+          {!v.discardable && <p className="muted" data-testid="no-discard">Ключі вже показано, тому перші відповіді лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>}
         </>
       )}
       {s.phase === "done" && (
         <div className="feedback" role="status">
-          <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — з першої спроби; відкриті відповіді й нове завдання — без оцінки.</p>
+          <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — {answeredBefore.size > 0 ? "повторення, без балу (перші лишаються такими, як були)" : <>з першої спроби{s.glossFrom !== undefined ? " (після перекладу слова — з підтримкою, без балу)" : ""}</>}; відкриті відповіді й нове завдання — без оцінки.</p>
           <MediationStep itemId={item.id} title_fi={item.title_fi} text_fi={item.text_fi} repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку текстів</button></div>
+          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку текстів"}</button></div>
         </div>
       )}
     </section>
   );
+}
+
+/** Name both after a miss: a bare key after «Ще не так» reads as the learner's own answer (as in the diagnostic and master classes). */
+function Verdict({ correct, right, chosen_fi, key_fi }: { correct: boolean; right: string; chosen_fi: string | null; key_fi: string }) {
+  return correct
+    ? <><strong>{right}</strong> · <span lang="fi">{key_fi}</span></>
+    : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{chosen_fi ?? "—"}</span> · ключ: <span lang="fi">{key_fi}</span></>;
 }

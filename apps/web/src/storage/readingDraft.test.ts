@@ -55,4 +55,23 @@ describe("LEARN Reading checkpoint replay / safe reveal", () => {
     expect(validReadingDraft({ ...readingPayload(t, "", item), session: { ...t, judged: {} } }, item)).toBe(false);
     expect(validReadingDraft({ ...readingPayload(t, "", item), session: { ...t, answers: {} } }, item)).toBe(false);
   });
+  it("a paused reading keeps the opened word glosses and from which question answers are supported; an impossible support record is refused", () => {
+    expect(item.glosses?.length).toBeGreaterThan(0);                                                  // beta build: draft glosses joined
+    const [g1, g2] = [item.glosses![0]!.term_fi, item.glosses![1]!.term_fi];
+    const q0 = item.questions[0]!;
+    const a0 = q0.type === "single_choice" ? String(q0.correct_index) : q0.type === "true_false" ? "true" : shortText;
+    let s = readingReducer(startReading(item), item, { type: "ANSWER", questionId: q0.id, value: a0 });
+    s = readingReducer(readingReducer(s, item, { type: "GLOSS", term: g1 }), item, { type: "GLOSS", term: g2 });
+    expect(validReadingDraft(readingPayload(s, "", item), item)).toBe(true);                         // glossed while question 2 was open
+    expect(validReadingDraft(readingPayload({ ...s, glossFrom: s.index + 1 }, "", item), item)).toBe(false); // support «from» a question not reached
+    const { glossed: _gl, ...noTerms } = s;
+    expect(validReadingDraft(readingPayload(noTerms as ReadingSession, "", item), item)).toBe(false);     // support without any opened word
+    expect(validReadingDraft(readingPayload({ ...s, glossed: ["ei tekstissä"] }, "", item), item)).toBe(false);
+    const { glossFrom: _f, glossed: _g, ...old } = s;                                                 // a draft from before glosses existed
+    expect(validReadingDraft(readingPayload(old as ReadingSession, "", item), item)).toBe(true);
+    let after = answerAll(item);
+    after = readingReducer(after, item, { type: "GLOSS", term: g1 });                                  // after the answers: no support
+    expect(after.glossFrom).toBeUndefined();
+    expect(validReadingDraft(readingPayload(after, "", item), item)).toBe(true);
+  });
 });

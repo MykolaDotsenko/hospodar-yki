@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   itemReviewStatus, R08_CHOICE_UK, RETURN_CATEGORIES, RETURN_CATEGORY_UK, REDISTRIBUTABLE_LICENSES, REVIEW_LEVELS, REVIEW_SKILLS, REVIEW_SKILL_UK,
   REVIEW_SOURCE_KINDS, reviewDecisionErrors, reviewDecisionsFile, parseReviewDecisionsFile, upsertDecision, validReviewerId,
@@ -22,6 +22,8 @@ import { DiagnosticScreen } from "./DiagnosticScreen.tsx";
 import { MasterclassScreen } from "./MasterclassScreen.tsx";
 import { ExternalMissionScreen } from "./ExternalMissionScreen.tsx";
 import { MediaScreen } from "./MediaScreen.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { declaredLevel, isKeyField, resolveKey, type ResolvedKey } from "./reviewFields.ts";
 
 /**
  * S2 reviewer workspace (docs/29 stage 1, QL-01, CURATED, LE-13). For every LEARN bank: walk a task on the real learner
@@ -84,10 +86,31 @@ function Workspace({ onHome }: { onHome: () => void }) {
   const decisionFor = (u: ReviewUnit) => session.decisions.find(d => d.file === u.file && d.item_id === u.id);
   const statusOf = (u: ReviewUnit): ItemReviewStatus => ready ? itemReviewStatus(u.item, ready.get(key(u.file, u.id))!) : "unreviewed";
   const bank = "bank" in view ? reviewBanks.find(b => b.id === view.bank)! : null;
+  // Each view starts at its top with its heading focused, like a screen of the app (App.tsx). The page used to keep the
+  // offset of the view it came from: «Наступна одиниця», pressed below a long unit, opened the next unit at its decision
+  // form — the new task's text and keys off-screen above it, focus left on the button. Back in a bank or in the list of
+  // banks, the row the reviewer came from takes the focus instead, so a 132-unit bank continues where they were.
+  const returnTo = useRef<string | null>(null);
+  const shown = useRef<string | null>(null);
+  const viewKey = JSON.stringify(view);
+  useLayoutEffect(() => {
+    if (shown.current === null || shown.current === viewKey) { shown.current = viewKey; return; }
+    shown.current = viewKey;
+    const back = returnTo.current;
+    returnTo.current = null;
+    const row = back ? document.querySelector<HTMLElement>(back) : null;
+    if (row) { row.scrollIntoView({ block: "center" }); row.focus({ preventScroll: true }); return; }
+    window.scrollTo(0, 0);
+    const heading = document.querySelector<HTMLElement>("#main h1");
+    if (!heading) return;
+    if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+  }, [viewKey]);
+  const go = (next: View, back: string | null = null) => { returnTo.current = back; setView(next); };
 
   if (view.kind === "walk" && bank) {
     const u = view.index === null ? null : bank.units[view.index]!;
-    return <Walk bank={bank} unit={u} onExit={() => setView(view.index === null ? { kind: "bank", bank: bank.id } : { kind: "unit", bank: bank.id, index: view.index })} />;
+    return <Walk bank={bank} unit={u} onExit={() => go(view.index === null ? { kind: "bank", bank: bank.id } : { kind: "unit", bank: bank.id, index: view.index })} />;
   }
   const banner = (
     <>
@@ -98,11 +121,15 @@ function Workspace({ onHome }: { onHome: () => void }) {
   );
   if (view.kind === "unit" && bank) {
     const u = bank.units[view.index]!;
+    // After a decision, the next unit of this bank without one (onwards, then from the start), so a bank is worked
+    // through without returning to its list; when none is left, the step that moves decisions into the repository.
+    const undecided = bank.units.map((x, i) => ({ x, i })).filter(({ x }) => !decisionFor(x));
+    const nextOpen = undecided.find(({ i }) => i > view.index) ?? undecided.find(({ i }) => i < view.index);
     return (
       <section className="panel review-unit" aria-labelledby="unit-title">
         {banner}
-        <p className="eyebrow">{bank.title_uk} · {view.index + 1} з {bank.units.length}</p>
-        <h1 id="unit-title" tabIndex={-1}>{u.label}</h1>
+        <p className="eyebrow"><UkWithFi text={bank.title_uk} /> · {view.index + 1} з {bank.units.length}</p>
+        <h1 id="unit-title" tabIndex={-1} lang={u.labelLang}>{u.label}</h1>
         <dl className="place-status">
           <div><dt>Ідентифікатор</dt><dd><code>{u.id}</code></dd></div>
           <div><dt>Файл</dt><dd><code>{u.file}</code></dd></div>
@@ -111,7 +138,7 @@ function Workspace({ onHome }: { onHome: () => void }) {
         </dl>
         <div className="actions">
           {bank.walk
-            ? <button type="button" className="btn" onClick={() => setView({ kind: "walk", bank: bank.id, index: bank.walk!.perItem ? view.index : null })}>
+            ? <button type="button" className="btn" onClick={() => go({ kind: "walk", bank: bank.id, index: bank.walk!.perItem ? view.index : null })}>
                 Пройти як учень{bank.walk.perItem ? "" : " (екран банку)"}</button>
             : <p className="muted">Учень бачить цю одиницю лише як відкладену перевірку або в старому застосунку — нижче її повний вміст.</p>}
         </div>
@@ -121,10 +148,13 @@ function Workspace({ onHome }: { onHome: () => void }) {
         <DecisionForm key={key(u.file, u.id)} bank={bank} unit={u} hash={ready?.get(key(u.file, u.id)) ?? null} existing={decisionFor(u)}
           reviewerId={session.reviewerId} onSubmit={d => persist({ ...session, decisions: upsertDecision(session.decisions, d) })}
           onWithdraw={() => persist({ ...session, decisions: session.decisions.filter(d => !(d.file === u.file && d.item_id === u.id)) })} />
+        {decisionFor(u) && !nextOpen && <p className="muted" data-testid="bank-all-decided">У цьому банку кожна одиниця має твоє рішення. У репозиторій вони потраплять через файл рецензій — він на сторінці всіх банків.</p>}
         <div className="actions">
-          {view.index > 0 && <button type="button" className="btn secondary" onClick={() => setView({ ...view, index: view.index - 1 })}>Попередня одиниця</button>}
-          {view.index < bank.units.length - 1 && <button type="button" className="btn secondary" onClick={() => setView({ ...view, index: view.index + 1 })}>Наступна одиниця</button>}
-          <button type="button" className="btn secondary" onClick={() => setView({ kind: "bank", bank: bank.id })}>До банку</button>
+          {decisionFor(u) && nextOpen && <button type="button" className="btn" onClick={() => go({ ...view, index: nextOpen.i })}>Далі: одиниця без твого рішення (лишилось {undecided.length})</button>}
+          {view.index > 0 && <button type="button" className="btn secondary" onClick={() => go({ ...view, index: view.index - 1 })}>Попередня одиниця</button>}
+          {view.index < bank.units.length - 1 && <button type="button" className="btn secondary" onClick={() => go({ ...view, index: view.index + 1 })}>Наступна одиниця</button>}
+          <button type="button" className="btn secondary" onClick={() => go({ kind: "bank", bank: bank.id }, `.review-units > li:nth-child(${view.index + 1}) > button`)}>До банку</button>
+          {decisionFor(u) && !nextOpen && <button type="button" className="btn secondary" onClick={() => go({ kind: "banks" }, `tr[data-bank="${CSS.escape(bank.id)}"] button`)}>До всіх банків</button>}
         </div>
       </section>
     );
@@ -133,27 +163,28 @@ function Workspace({ onHome }: { onHome: () => void }) {
     <section className="panel" aria-labelledby="bank-title">
       {banner}
       <p className="eyebrow">Банк контенту</p>
-      <h1 id="bank-title">{bank.title_uk}</h1>
+      <h1 id="bank-title"><UkWithFi text={bank.title_uk} /></h1>
       <p>Де бачить учень: {bank.where_uk}. Навички за замовчуванням: {bank.skills.map(s => REVIEW_SKILL_UK[s]).join(", ")}.{bank.audio ? " Є аудіо: перевір його разом із транскриптом." : ""}</p>
+      <p data-testid="bank-progress">Твоїх рішень у цьому банку: <strong>{bank.units.filter(x => decisionFor(x)).length}</strong> з {bank.units.length}.</p>
       {bank.heldOutForExam > 0 && <p className="muted">Ще {bank.heldOutForExam} одиниці цього файлу входять у пробний іспит, тому тут не показуються.</p>}
-      {bank.walk && !bank.walk.perItem && <div className="actions"><button type="button" className="btn" onClick={() => setView({ kind: "walk", bank: bank.id, index: null })}>Пройти банк як учень</button></div>}
+      {bank.walk && !bank.walk.perItem && <div className="actions"><button type="button" className="btn" onClick={() => go({ kind: "walk", bank: bank.id, index: null })}>Пройти банк як учень</button></div>}
       <ul className="choices review-units" aria-label="Одиниці банку">
         {bank.units.map((u, i) => {
           const d = decisionFor(u);
           return (
             <li key={key(u.file, u.id)} data-unit={u.id} data-file={u.file} data-hash={ready?.get(key(u.file, u.id)) ?? ""}>
-              <button type="button" className="choice" onClick={() => setView({ kind: "unit", bank: bank.id, index: i })}>
-                <span>{u.label}</span>
+              <button type="button" className="choice" onClick={() => go({ kind: "unit", bank: bank.id, index: i })}>
+                <span lang={u.labelLang}>{u.label}</span>
                 <small>{u.id} · {STATUS_UK[statusOf(u)]}{d ? ` · твоє рішення: ${d.decision === "approve" ? "схвалити" : "повернути"}` : ""}</small>
               </button>
             </li>
           );
         })}
       </ul>
-      <div className="actions"><button type="button" className="btn secondary" onClick={() => setView({ kind: "banks" })}>До всіх банків</button></div>
+      <div className="actions"><button type="button" className="btn secondary" onClick={() => go({ kind: "banks" }, `tr[data-bank="${CSS.escape(bank.id)}"] button`)}>До всіх банків</button></div>
     </section>
   );
-  return <Banks banner={banner} session={session} ready={ready} statusOf={statusOf} persist={persist} open={id => setView({ kind: "bank", bank: id })} onHome={onHome} />;
+  return <Banks banner={banner} session={session} ready={ready} statusOf={statusOf} persist={persist} open={id => go({ kind: "bank", bank: id })} onHome={onHome} />;
 }
 
 function Banks({ banner, session, ready, statusOf, persist, open, onHome }: {
@@ -216,7 +247,7 @@ function Banks({ banner, session, ready, statusOf, persist, open, onHome }: {
           <tbody>
             {reviewBanks.map(b => (
               <tr key={b.id} data-bank={b.id}>
-                <th scope="row"><button type="button" className="linkish" onClick={() => open(b.id)}>{b.title_uk}</button></th>
+                <th scope="row"><button type="button" className="linkish" onClick={() => open(b.id)}><UkWithFi text={b.title_uk} /></button></th>
                 <td>{b.units.length}</td>
                 <td>{b.units.filter(u => statusOf(u) === "approved").length}</td>
                 <td>{session.decisions.filter(d => b.units.some(u => u.file === d.file && u.id === d.item_id)).length}</td>
@@ -241,8 +272,7 @@ function Banks({ banner, session, ready, statusOf, persist, open, onHome }: {
   );
 }
 
-const KEY_FIELD = /answer|correct|accept|key|model|variant|solution|expected|scaffold|explanation|feedback/i;
-/** Every field of the stored item; keys, accepted variants and models are marked so a reviewer cannot miss them. */
+/** Every field of the stored item; keys, accepted variants and models are marked so a reviewer cannot miss them (reviewFields.ts). */
 function ItemFields({ value }: { value: Record<string, unknown> }) {
   const { review_card: card, ...rest } = value;
   return (
@@ -252,17 +282,30 @@ function ItemFields({ value }: { value: Record<string, unknown> }) {
     </>
   );
 }
+/** A field named Finnish that holds Ukrainian is a content slip the reviewer should see, not read aloud as Finnish. */
+const CYRILLIC = /[\u0400-\u04FF]/;
 function FieldList({ value }: { value: Record<string, unknown> }) {
   return (
     <dl className="review-fields">
-      {Object.entries(value).map(([k, v]) => (
-        <div key={k} className={KEY_FIELD.test(k) ? "review-key" : undefined}>
-          <dt>{k}{KEY_FIELD.test(k) && <span className="draft-note">ключ / зразок</span>}</dt>
-          <dd lang={/_fi$|^fi$/.test(k) ? "fi" : undefined}><FieldValue v={v} /></dd>
-        </div>
-      ))}
+      {Object.entries(value).map(([k, v]) => {
+        const keyField = isKeyField(k, v), resolved = resolveKey(value, k);
+        return (
+          <div key={k} className={keyField ? "review-key" : undefined}>
+            <dt>{k}{keyField && <span className="draft-note">ключ / зразок</span>}</dt>
+            {/_fi$|^fi$/.test(k) && typeof v === "string" && CYRILLIC.test(v)
+              ? <dd><FieldValue v={v} /> <span className="draft-note" data-testid="review-uk-in-fi">поле фінське, а текст український — поверни з причиною або підтверди свідомо</span></dd>
+              : <dd lang={/_fi$|^fi$/.test(k) ? "fi" : undefined}><FieldValue v={v} />{resolved && <KeyTarget r={resolved} />}</dd>}
+          </div>
+        );
+      })}
     </dl>
   );
+}
+/** Where a key points: the option's own words beside a 0-based number, or the reason it points nowhere. */
+function KeyTarget({ r }: { r: NonNullable<ResolvedKey> }) {
+  return "option" in r
+    ? <span className="review-key-target" data-testid="review-key-option"> → «<span lang="fi">{r.option}</span>»</span>
+    : <span className="draft-note" data-testid="review-key-problem" lang="uk">{r.problem} — поверни з причиною</span>;
 }
 function FieldValue({ v }: { v: unknown }) {
   if (v === null || v === undefined) return <span className="muted">—</span>;
@@ -277,6 +320,7 @@ function DecisionForm({ bank, unit, hash, existing, reviewerId, onSubmit, onWith
   onSubmit: (d: ReviewDecision) => void; onWithdraw: () => void;
 }) {
   const card = unit.item.review_card as { content_version?: number; status?: string } | undefined;
+  const declared = declaredLevel(unit.item);
   const prior = existing?.approval;
   const [kind, setKind] = useState<"" | "approve" | "return">(existing?.decision ?? "");
   const [level, setLevel] = useState<ReviewLevel | "">(prior?.level ?? "");
@@ -329,9 +373,10 @@ function DecisionForm({ bank, unit, hash, existing, reviewerId, onSubmit, onWith
         <fieldset className="choices-set">
           <legend>Картка рецензії</legend>
           <div className="field"><label htmlFor="rv-level">Рівень</label>
-            <select id="rv-level" value={level} onChange={e => setLevel(e.target.value as ReviewLevel | "")}>
+            <select id="rv-level" value={level} onChange={e => setLevel(e.target.value as ReviewLevel | "")} aria-describedby={declared ? "rv-level-file" : undefined}>
               <option value="">— обери —</option>{REVIEW_LEVELS.map(l => <option key={l} value={l}>{l}</option>)}
-            </select></div>
+            </select>
+            {declared && <p className="muted" id="rv-level-file">У файлі: <code>{declared.field}</code> = <code>{declared.value}</code>. Це припущення автора — рівень обираєш ти.</p>}</div>
           <fieldset className="choices-set"><legend>Навички</legend>
             {REVIEW_SKILLS.map(s => <label key={s} className="radio"><input type="checkbox" checked={skills.includes(s)} onChange={() => setSkills(toggle(skills, s))} /> {REVIEW_SKILL_UK[s]}</label>)}
           </fieldset>

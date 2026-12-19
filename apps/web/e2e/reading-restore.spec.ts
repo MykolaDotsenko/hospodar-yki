@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const FIRST_TEXT = "He tutustuvat toisiinsa.";
 const TRANSFER = "Hei! Haluaisin tulla kielikahvilaan keskiviikkona, koska haluan puhua enemmän.";
@@ -87,7 +87,7 @@ test("Reading: privacy inventory, fail-closed restore and explicit erasure inclu
   await page.getByLabel("Ei tarvitse").check();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.getByText(/незавершених вправ читання 1/)).toBeVisible();
+  await expect(page.getByTestId("stored-drafts").getByText(/1 вправа читання/)).toBeVisible();
   await expect(page.getByText(/не експортуються незавершені чернетки/)).toBeVisible();
   await page.getByRole("radio", { name: /Увесь прогрес навчання/ }).check();
   await page.getByLabel(/Щоб підтвердити/).fill("ВИДАЛИТИ");

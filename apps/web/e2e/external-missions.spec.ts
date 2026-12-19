@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const serious = async (page: import("@playwright/test").Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -37,7 +37,7 @@ test("external mission (CURATED-09): a track that cannot be found ends the missi
   await page.goto("./");
   await page.getByTestId("nav-external").click();
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
-  await page.getByRole("button", { name: "Не знайшов(ла) запису чи матеріалу" }).click();
+  await page.getByRole("button", { name: "Не можу знайти запис чи матеріал" }).click();
   await expect(page.getByTestId("ext-not-found")).toContainText("нічого не збережено");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
@@ -45,6 +45,7 @@ test("external mission (CURATED-09): a track that cannot be found ends the missi
 });
 
 test("external missions in their places (docs/29 queue 10): a place lists its source missions; one opens straight into that mission; a done mission says so in its place", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await page.goto("./");
   await page.getByTestId("place-health").click();
   const quests = page.getByRole("list", { name: /^Справи:/ });
@@ -62,8 +63,18 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
   await expect(page.getByText(/Місію збережено на цьому пристрої — без оцінки/)).toBeVisible();
   await page.goto("./");
   await page.getByTestId("place-health").click();
-  await expect(page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ })).toContainText("ти вже пробував(ла)");
+  const done = () => page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ });
+  // «Kerro seuraavalla viikolla …»: the place names the day of the own recall …
+  await expect(done()).toContainText("ти вже пробував(ла) · з пам'яті — через 7 днів (08.12.2026)");
   expect(await serious(page)).toEqual([]);
+  // … and on that day the same row opens the recall itself, not the source mission again.
+  await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
+  await page.goto("./");
+  await page.getByTestId("place-health").click();
+  await expect(done()).toContainText("сьогодні — з пам'яті, без зразка");
+  await done().click();
+  await expect(page.getByTestId("ext-recall-when")).toContainText("Місію пройдено 01.12.2026 — 7 днів тому.");
+  await expect(page.getByTestId("ext-source")).toHaveCount(0);
 });
 
 test("pause and resume (COG-11): an unfinished external mission keeps the own answer after a reload; the teacher page stays after-only; «not found» keeps nothing", async ({ page }) => {
@@ -84,7 +95,110 @@ test("pause and resume (COG-11): an unfinished external mission keeps the own an
   await page.goto("./");
   await page.getByTestId("nav-external").click();
   await page.getByRole("button", { name: /Terveyskeskuksessa/ }).click();
-  await page.getByRole("button", { name: /Не знайшов|не знайш/i }).click();
+  await page.getByRole("button", { name: /Не можу знайти/ }).click();
   const drafts = await page.evaluate(() => JSON.parse(localStorage.getItem("hospodar-yki:web:external-drafts:v1") ?? "{}"));
   expect(Object.keys(drafts)).toEqual(["oph-everyday-course-booking"]);                              // «not found» left nothing
+});
+
+test("external mission list: each row says the situation in Ukrainian; a group of one publisher names it once, not in every row", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-external").click();
+  const row = page.getByRole("button", { name: /^Kurssivaraus/ });
+  await expect(row).toContainText("запис на курс");
+  await expect(row).not.toContainText("Слухання");
+  await expect(row).not.toContainText("Opetushallitus");                                            // said once under the heading
+  const oph = page.getByRole("region", { name: /Päivää!/ });
+  await expect(oph.getByText(/^Видавець: Opetushallitus/)).toHaveCount(1);
+  const mixed = page.getByRole("list", { name: /VIERKO/ });
+  await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("Opetushallitus");   // mixed group keeps it per row
+  await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("головна думка побутового запису");
+  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(27);
+  const email = page.getByRole("button", { name: /^Asiakaspalvelun yhteydenottoviesti/ });               // «Kirjoita noin 70 sanan viesti…»
+  await expect(email).toContainText("Письмо · джерело: запис");
+  await expect(email).not.toContainText("Аудіювання");
+  await email.click();
+  await expect(page.getByText(/Місія із зовнішнім джерелом · Письмо · джерело: запис/)).toBeVisible();
+});
+
+/** Finish «Kurssivaraus» on 01.12.2026 (its later task: «Muodosta kolmen päivän päästä …» = 3 days). */
+async function finishKurssivaraus(page: import("@playwright/test").Page) {
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
+  await page.goto("./");
+  await page.getByTestId("nav-external").click();
+  await page.getByRole("button", { name: /Kurssivaraus/ }).click();
+  await page.getByLabel(/Твоя відповідь фінською/).fill("Asiakas haluaa varata paikan kurssilta.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/Скажи вголос/).fill("Hei! Verkkolomake ei toimi. Voitteko auttaa?");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Місію збережено на цьому пристрої — без оцінки/)).toBeVisible();
+}
+
+test("external recall (spaced retrieval, MEM-01): on the day the task names, the mission comes back without source, model or earlier answer; ungraded, once; the earlier text only after saving", async ({ page }) => {
+  await finishKurssivaraus(page);
+  // «Muodosta kolmen päivän päästä …» — the task names three days, so the app says the day instead of «через кілька днів».
+  await expect(page.getByTestId("ext-later")).toContainText("Відповісти ще раз, з пам'яті — через 3 дні (04.12.2026)");
+  await page.getByRole("button", { name: "До списку місій" }).click();
+  await expect(page.getByTestId("ext-recalls-due")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toContainText("уже пройдено · без зразка — через 3 дні (04.12.2026)");
+  await page.goto("./");
+  await expect(page.getByRole("button", { name: "Відповісти з пам'яті" })).toHaveCount(0);           // nothing before the day
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.getByTestId("next-review")).toContainText("Наступне повторення — через 3 дні (04.12.2026): 1 завдання.");
+
+  await page.clock.setFixedTime(new Date("2026-12-04T09:00:00"));
+  await page.goto("./");
+  await expect(page.locator(".today-title")).toContainText("Відповідай з пам'яті, без джерела й зразка: 1 місія із зовнішнім джерелом.");
+  await page.getByRole("button", { name: "Мій прогрес" }).click();                                 // progress no longer says «nothing today»
+  await expect(page.getByTestId("next-review")).toHaveCount(0);
+  await page.getByRole("button", { name: "Відповісти з пам'яті: 1 місія із зовнішнім джерелом" }).click();
+  await page.getByTestId("ext-recalls-due").getByRole("button", { name: /Kurssivaraus/ }).click();
+  await expect(page.getByTestId("ext-recall-when")).toContainText("Місію пройдено 01.12.2026 — 3 дні тому.");
+  await expect(page.locator(".prompt[lang=fi]")).toHaveText("Muodosta kolmen päivän päästä uusi ilmoittautumiskysymys ilman mallia.");
+  // From memory: no source link, no teacher page, no model, not even the learner's own earlier texts.
+  await expect(page.getByTestId("ext-source")).toHaveCount(0);
+  await expect(page.locator('a[href*="oph.fi"]')).toHaveCount(0);
+  await expect(page.getByText(/Verkkolomake ei toimi|varata paikan/)).toHaveCount(0);
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(page.getByRole("alert")).toContainText("Спершу напиши");
+  await page.getByLabel(/Скажи вголос і запиши/).fill("Voinko vielä ilmoittautua");
+  await page.reload();                                                                             // a break keeps the text
+  await page.getByTestId("nav-external").click();
+  await expect(page.getByTestId("ext-recalls-due")).toContainText("незавершена відповідь — продовжиться");
+  await page.getByTestId("ext-recalls-due").getByRole("button", { name: /Kurssivaraus/ }).click();
+  await expect(page.getByTestId("ext-recall-restored")).toBeVisible();
+  await expect(page.getByLabel(/Скажи вголос і запиши/)).toHaveValue("Voinko vielä ilmoittautua");
+  await page.getByLabel(/Скажи вголос і запиши/).fill("Voinko vielä ilmoittautua iltakurssille? Mitä kurssi maksaa?");
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(page.getByTestId("ext-recall-saved")).toContainText("без оцінки");
+  await expect(page.getByTestId("ext-recall-now")).toHaveText("Voinko vielä ilmoittautua iltakurssille? Mitä kurssi maksaa?");
+  await expect(page.getByTestId("ext-recall-earlier")).toHaveText("Hei! Verkkolomake ei toimi. Voitteko auttaa?");
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "До списку місій" }).click();
+  await expect(page.getByTestId("ext-recalls-due")).toHaveCount(0);                                // once only
+  await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toContainText("уже пройдено · з пам'яті — зроблено");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Відповісти з пам'яті" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.locator(".skill-lines li", { hasText: "Говоріння" })).toContainText("2 без оцінки");
+});
+
+test("external recall in «План заняття»: the review block names it after grammar; «Почати» opens the recall itself; saving it marks the block done", async ({ page }) => {
+  await finishKurssivaraus(page);
+  await page.clock.setFixedTime(new Date("2026-12-04T09:00:00"));
+  await page.goto("./");
+  await expect(page.locator(".today")).toBeVisible();
+  await page.getByRole("group", { name: "Або склади план заняття:" }).getByRole("button", { name: "10 хв" }).click();
+  const review = page.getByTestId("plan-block").filter({ hasText: "Повторення" });
+  await expect(review).toContainText("Повтори: відповідь з пам'яті — 1");
+  await expect(review).toContainText("настав день, який назвало завдання місії із зовнішнім джерелом");
+  await review.getByRole("button", { name: "Почати" }).click();
+  await expect(page.getByTestId("ext-recall-when")).toContainText("3 дні тому");                // straight into the recall, not the list
+  await page.getByLabel(/Скажи вголос і запиши/).fill("Voinko vielä ilmoittautua iltakurssille?");
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(page.getByTestId("ext-recall-saved")).toBeVisible();
+  await page.getByRole("button", { name: "До списку місій" }).click();
+  await page.getByRole("button", { name: "На головну" }).click();
+  await expect(page.getByTestId("plan-block").filter({ hasText: "Повторення" })).toHaveAttribute("data-done", "yes");
 });

@@ -28,8 +28,15 @@ describe("listening mission (IV-REQ-04)", () => {
     const fb = listeningView(s, L);
     expect(fb.phase).toBe("feedback");
     expect(fb.results![0]).toMatchObject({ isCorrect: true, key_fi: L.questions[0]!.options_fi[0] });
+    // The own choice is named beside the key: a bare key after «Ще не так» reads as the learner's own answer.
+    for (const [i, r] of fb.results!.entries()) expect(r.chosen_fi).toBe(L.questions[i]!.options_fi[r.chosen!]);
+    expect(fb.results!.filter(r => !r.isCorrect).every(r => r.chosen_fi !== r.key_fi)).toBe(true);
     expect(fb.showTranscript).toBe(false);
+    // discard only before the keys: after them a restart would score answers given with the keys known
+    expect(listeningView(run([{ type: "SKIP_PREDICTION" }, { type: "AUDIO_STARTED" }, { type: "BEGIN_QUESTIONS" }]), L).discardable).toBe(true);
+    expect(fb.discardable).toBe(false);
     const review = listeningReducer(s, L, { type: "OPEN_REVIEW" });
+    expect(listeningView(review, L).discardable).toBe(false);
     expect(listeningView(review, L)).toMatchObject({ showTranscript: true, allowSubtitles: true });
     const ev = listeningEvidence(listeningReducer(review, L, { type: "FINISH" }), L);
     expect(ev.every(x => x.status === "scored")).toBe(true);

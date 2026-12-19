@@ -424,6 +424,7 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
+        "response_skill": "writing",
         "independent_prompt_fi": "Kirjoita noin 70 sanan viesti puhelinoperaattorille. Selitä laskutusongelma, pyydä tarkistusta ja kerro, miten sinuun voi vastata. Käytä keksittyjä tietoja.",
         "reflection_uk": "Після своєї спроби перевір структуру: причина контакту → факти → чітке прохання → завершення. Не вводь реальних номерів, імен чи банківських даних.",
         "transfer_prompt_fi": "Operaattori vastaa, mutta selitys on epäselvä. Kirjoita asiallinen jatkokysymys ja ehdota ratkaisua.",

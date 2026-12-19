@@ -1,5 +1,6 @@
 import { coverageMap, SKILL_CAN_DO_UK, YKI_SKILLS, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
+import { Icon } from "../ui/icons.tsx";
 
 /**
  * YKI preparation map (yki-constructive-alignment): nine YKI themes × four skills.
@@ -7,6 +8,8 @@ import { placeIndex, places } from "../content/places.ts";
  * pass prediction. An empty cell is the app's missing material, said plainly; exam tasks are never counted here.
  */
 const SKILL_UK: Record<YkiSkill, string> = { reading: "Читання", listening: "Аудіювання", writing: "Письмо", speaking: "Говоріння" };
+/** On a phone the four skill columns do not fit full names; the short form sits under the skill's icon (full name for screen readers). */
+const SKILL_SHORT_UK: Record<YkiSkill, string> = { reading: "Чит.", listening: "Ауд.", writing: "Пис.", speaking: "Гов." };
 
 export function YkiMap({ state, onPlace }: { state: LearnerState; onPlace?: (id: PlaceId) => void }) {
   const m = coverageMap(state, placeIndex);
@@ -19,7 +22,11 @@ export function YkiMap({ state, onPlace }: { state: LearnerState; onPlace?: (id:
       <div className="yki-map-scroll">
         <table className="yki-map-table">
           <caption className="visually-hidden">Спробувані завдання за темами YKI й навичками</caption>
-          <thead><tr><th scope="col">Тема</th>{YKI_SKILLS.map(s => <th key={s} scope="col">{SKILL_UK[s]}</th>)}</tr></thead>
+          <thead><tr><th scope="col">Тема</th>{YKI_SKILLS.map(s => (
+            <th key={s} scope="col" data-skill={s}>
+              <span className="col-full">{SKILL_UK[s]}</span>
+              <span className="col-short" aria-hidden="true"><Icon name={s} size={18} />{SKILL_SHORT_UK[s]}</span>
+            </th>))}</tr></thead>
           <tbody>
             {places.map(p => (
               <tr key={p.id} data-place={p.id}>
@@ -33,7 +40,7 @@ export function YkiMap({ state, onPlace }: { state: LearnerState; onPlace?: (id:
                     <td key={s} data-cell={c.itemsTried ? "tried" : "untried"}>
                       <span aria-hidden="true">{c.itemsTried}/{c.itemsTotal}</span>
                       <span className="visually-hidden">спробувано {c.itemsTried} з {c.itemsTotal}</span>
-                      {c.keys > 0 && <small className="muted"> · ключів {c.keys}</small>}
+                      {c.keys > 0 && <small className="muted cell-keys"><Icon name="key" size={14} /><span aria-hidden="true">{c.keys}</span><span className="visually-hidden">, ключів: {c.keys}</span></small>}
                     </td>
                   );
                 })}
@@ -42,6 +49,7 @@ export function YkiMap({ state, onPlace }: { state: LearnerState; onPlace?: (id:
           </tbody>
         </table>
       </div>
+      <p className="muted col-legend" aria-hidden="true">{YKI_SKILLS.map(s => `${SKILL_SHORT_UK[s]} — ${SKILL_UK[s].toLowerCase()}`).join(", ")}.</p>
       <h3>Що означає кожна навичка</h3>
       <dl className="place-status">
         {YKI_SKILLS.map(s => <div key={s}><dt>{SKILL_UK[s]}</dt><dd>{SKILL_CAN_DO_UK[s]}</dd></div>)}

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /**
@@ -53,6 +53,9 @@ async function visit(page: Page, s: Screen) {
   await page.goto("./");
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await s.open(page);
+  // The screen itself, not a lazy chunk's «Відкриваю…» placeholder (exam, media and reviewer screens load on demand).
+  await expect(page.getByText("Відкриваю…", { exact: true })).toHaveCount(0);
+  await expect(page.locator("main h1").first()).toBeVisible();
   await page.waitForTimeout(50);
 }
 
@@ -70,6 +73,9 @@ const tooWide = (page: Page) => page.evaluate(() => {
 
 /** Engagement theatre the research rejects (R7-08, MOT-05, COG-12, GAM): streaks, XP, standings, loss framing. */
 const THEATRE = /стрік|streak|днів поспіль|\bXP\b|очки досвіду|рейтинг|лідерборд|leaderboard|бейдж|badge|нагород|медал|ти втратиш|не втрать|🔥/i;
+/** Internal requirement ids («TZ-EXAM-01», «QL-06», «IV-REQ-04») are for the team; CEFR ranges («A2-B1») and «SHA-256» are not ids. */
+const internalIds = (text: string) => [...text.matchAll(/\b(?:[A-Z][A-Z0-9]*-)+[A-Z]*\d{1,3}\b/g)].map(m => m[0])
+  .filter(id => !/^[ABC][12](\.\d)?-[ABC][12](\.\d)?$/.test(id) && id !== "SHA-256");
 
 test("R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 px reflow and 200 % text, focus never hidden; no engagement theatre, notification prompts or tracking", async ({ page, browserName }) => {
   test.setTimeout(240_000);
@@ -111,9 +117,18 @@ test("R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 
         return out;
       });
       expect(small, `${s.name}: targets too small`).toEqual([]);
+      // A collapsed section looks openable: every <summary> keeps the browser's triangle or draws one back.
+      const bare = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("main summary")].filter(e => e.getBoundingClientRect().height > 0)
+        .filter(e => { const cs = getComputedStyle(e), mark = getComputedStyle(e, "::before").content;
+          return !(cs.display === "list-item" && cs.listStyleType !== "none") && ["none", "normal", '""'].includes(mark); })
+        .map(e => (e.textContent ?? "").trim().slice(0, 50)));
+      expect(bare, `${s.name}: a <summary> without a disclosure marker`).toEqual([]);
 
       // COG-05/07/12, MOT-05, R7-08: no streaks, XP, standings or loss framing; no toast or running animation on arrival.
       expect(await page.locator("body").innerText()).not.toMatch(THEATRE);
+      // A learner reads plain words: no internal requirement id anywhere in the screen's text — collapsed sections and
+      // screen-reader-only text included (textContent, not innerText).
+      expect(internalIds(await page.locator("main").evaluate(m => m.textContent ?? "")), `${s.name}: internal requirement id shown to the learner`).toEqual([]);
       await expect(page.locator("[role=alert]")).toHaveCount(0);
       // Only token micro-transitions (≤ --motion-max 250 ms, finite) may run; no keyframe animation or loop.
       expect(await page.evaluate(() => document.getAnimations().filter(a => {
@@ -251,4 +266,33 @@ test("AC-43 / COG-05: after feedback the single form cue never borrows a skill c
     for (const c of colours) expect(skills).not.toContain(c);
   }
   await expect(page.locator("[data-trust-note]")).toHaveCount(1);
+});
+
+test("A10-12 page titled (WCAG 2.4.2): every screen names itself in the tab title, never the bare app name; a place adds its own name; one h1 and no skipped heading level", async ({ page }) => {
+  test.setTimeout(120_000);
+  const expected: Record<string, string> = {
+    "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання",
+    "writing item": "Письмо", "dialogue item": "Говоріння", "practice card": "Практика без підказки", "picture mission": "Фото-місії",
+    "media library": "Медіатека", "place (Моє господарство)": "Житло та побут · Моє господарство", "workshop (слабкі місця)": "Майстерня слабких місць",
+    "diagnostic": "Стартова діагностика", "progress": "Мій прогрес", "my data": "Мої дані", "offline": "Офлайн-доступ",
+    "exam setup": "Симуляція YKI", "exam item": "Симуляція YKI",
+  };
+  const titles = new Map<string, string>();
+  for (const s of SCREENS) {
+    await visit(page, s);
+    const title = await page.title();
+    expect(title, `${s.name}: tab title`).toMatch(/^.+ — Hospodar YKI$/);
+    if (expected[s.name]) expect(title, s.name).toBe(`${expected[s.name]} — Hospodar YKI`);
+    titles.set(s.name, title);
+    // WCAG 1.3.1 / 2.4.6: one h1 per screen and an outline without jumps (h2 → h4), so a heading list reads as the page's map.
+    const levels = await page.locator("main").evaluate(m => [...m.querySelectorAll("h1, h2, h3, h4, h5, h6")]
+      .filter(h => (h as HTMLElement).offsetParent !== null || getComputedStyle(h).position === "fixed").map(h => `${h.tagName}:${(h.textContent ?? "").trim().slice(0, 30)}`));
+    expect(levels.filter(l => l.startsWith("H1")).length, `${s.name}: h1 count ${levels.join(" | ")}`).toBe(1);
+    const jumps = levels.map(l => Number(l[1])).flatMap((n, i, a) => i > 0 && n > a[i - 1]! + 1 ? [`${levels[i - 1]} → ${levels[i]}`] : []);
+    expect(jumps, `${s.name}: skipped heading level`).toEqual([]);
+  }
+  // Screens of different kinds never share a title (only a list and its own item, or the exam set-up and its task, may).
+  expect(new Set(titles.values()).size).toBeGreaterThanOrEqual(15);
+  await page.goto("./");                                                  // back on Home after a reload: its own title again
+  await expect(page).toHaveTitle("Головна — Hospodar YKI");
 });

@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { recordSkillCheck, skillCheckReducer, skillCheckReveal, skillCheckView, skillRetentionQueue, startSkillCheck, NORMAL_RATE, SKILL_CHECK_MAX_CHARS, SUPPORT_RATE,
   type LearnerState, type Skill, type SkillCheckEvent, type SkillCheckItem, type SkillCheckSession, type SkillRetentionStatus } from "@hospodar/domain";
 import { listeningMediaFor, skillRetentionBank } from "../content/skillRetention.ts";
@@ -8,31 +8,38 @@ import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const SKILL_UK: Record<Skill, string> = { reading: "Читання", listening: "Аудіювання", writing: "Письмо", speaking: "Говоріння" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 /** GL-03: one delayed 7/14/30 check per skill, on a NEW withheld item; saved before anything is revealed. */
-export function SkillChecks({ repository, snapshot, onSaved }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void }) {
+export function SkillChecks({ repository, snapshot, onSaved, onRunning }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void;
+  /** A check is open: the screen around it hides what is not this check (one task per screen). */
+  onRunning?: (running: boolean) => void }) {
   const queue = skillRetentionQueue(snapshot.state, skillRetentionBank);
   const [open, setOpen] = useState<{ skill: Skill; day: 7 | 14 | 30; check: SkillCheckItem } | null>(null);
+  useEffect(() => { onRunning?.(open !== null); }, [open, onRunning]);
   if (open) return <SkillCheckRun key={`${open.skill}-${open.day}`} {...open} repository={repository} snapshot={snapshot} onSaved={onSaved} onClose={() => setOpen(null)} />;
   return (
     <section aria-labelledby="sk-title">
       <h2 id="sk-title">Відкладені перевірки за навичками</h2>
       <p>Через 7, 14 і 30 днів після першого заняття з навички — <strong>нове</strong> завдання, якого ти ще не бачив(ла), без підказок. Відповідь зберігається до того, як з'являться ключі.</p>
       <ul className="skill-lines">
-        {queue.map(q => <li key={q.skill}><strong>{SKILL_UK[q.skill]}</strong><br />{line(q)}
+        {queue.filter(q => q.anchorDate).map(q => <li key={q.skill}><strong>{SKILL_UK[q.skill]}</strong><br />{line(q)}
           {q.due && <> <button type="button" className="btn" onClick={() => setOpen({ skill: q.skill, day: q.due!.day, check: q.due!.check })}>Пройти перевірку дня {q.due.day}</button></>}
         </li>)}
+        {/* Untried skills share one line instead of four identical «Почнеться через 7 днів…». */}
+        {queue.some(q => !q.anchorDate) && <li data-testid="skill-checks-untried">
+          <strong>{queue.filter(q => !q.anchorDate).map((q, i) => i === 0 ? SKILL_UK[q.skill] : SKILL_UK[q.skill].toLowerCase()).join(", ")}</strong><br />
+          {queue.every(q => !q.anchorDate) ? "Почнеться через 7 днів після першого заняття з навички." : "Ще не тренувалися: перевірка почнеться через 7 днів після першого заняття з навички."}</li>}
       </ul>
     </section>
   );
 }
 
 function line(q: SkillRetentionStatus): string {
-  if (!q.anchorDate) return "Почнеться через 7 днів після першого заняття з цієї навички.";
   const parts = [`Виконано: ${q.completed.length ? q.completed.map(d => `день ${d}`).join(", ") : "ще нічого"}`];
   if (q.missed.length) parts.push(`пропущено: ${q.missed.map(d => `день ${d}`).join(", ")} (не зараховується заднім числом)`);
   if (q.unavailable) parts.push(q.skill === "listening"
@@ -108,8 +115,9 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
           {media.audio ? (
             <>
               <TaskAudio context="learn-task" src={media.audio} audioRef={audioRef}
+                hint={!v.ready && !s.support.includes("transcript") ? "Зараз можна відкрити текст — кнопка «Показати текст» нижче; тоді відповідь збережеться без оцінки." : undefined}
                 supportRecorded={() => latest.current.support.includes("slow")} onSlower={() => speed(SUPPORT_RATE)}
-                onPlay={() => { if (latest.current.phase === "answer") step({ type: "AUDIO_STARTED" }); }} />
+                onStarted={() => { if (latest.current.phase === "answer") step({ type: "AUDIO_STARTED" }); }} />
               {!v.ready && (
                 <div className="actions" role="group" aria-label="Швидкість і текст">
                   <button type="button" className="btn secondary" aria-pressed={rate === NORMAL_RATE} onClick={() => speed(NORMAL_RATE)}>1×</button>
@@ -129,12 +137,12 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
         <form onSubmit={e => { e.preventDefault(); const qId = v.question!.id; const val = value;
           try { const next = skillCheckReducer(latest.current, check, { type: "ANSWER", questionId: qId, value: val }); latest.current = next; setS(next); setValue(""); if (next.phase === "ready") void save(next); }
           catch (err) { const c = code(err); setError(c === "AUDIO_NOT_STARTED" ? "Спершу ввімкни запис." : c === "EMPTY" ? "Спершу дай відповідь." : "Обери варіант."); } }} noValidate>
-          {v.question.options_fi ? (
+          {v.question.choices ? (
             <fieldset className="choices-set" disabled={!v.canAnswer}>
               <legend><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></legend>
-              {v.question.options_fi.map((o, i) => {
-                const val = v.question!.type === "true_false" ? (i === 0 ? "true" : "false") : String(i);
-                return <label key={`${v.question!.id}-${i}`} className="radio"><input type="radio" name="skq" checked={value === val} onChange={() => setValue(val)} /> <span lang="fi">{o}</span></label>;
+              {v.question.choices.map(({ index, text_fi }) => {
+                const val = v.question!.type === "true_false" ? (index === 0 ? "true" : "false") : String(index);
+                return <label key={`${v.question!.id}-${index}`} className="radio"><input type="radio" name="skq" checked={value === val} onChange={() => setValue(val)} /> <span lang="fi">{text_fi}</span></label>;
               })}
             </fieldset>
           ) : (
@@ -173,8 +181,11 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
               {skill === "listening" && <AudioNotesBack notes={notes} />}
               <ol className="skill-lines">{reveal.results.map(r => (
                 <li key={r.n}><span lang="fi">{r.prompt_fi}</span><br /><strong>Твоя відповідь:</strong> <span lang="fi">{r.answer}</span><br />
-                  {r.correct === null ? <><strong>Приклад:</strong> <span lang="fi">{r.key_fi}</span></> : <><strong>{r.correct ? "Правильно з першої спроби" : "Ще не так"}</strong> · <span lang="fi">{r.key_fi}</span></>}
-                  {r.why_uk && <><br /><span className="muted">{r.why_uk}</span></>}</li>
+                  {/* the own answer is on the line above: a right one needs no repeat, a wrong one names the key as the key */}
+                  {r.correct === null ? <><strong>Приклад:</strong> <span lang="fi">{r.key_fi}</span></>
+                    : r.correct ? <strong>Правильно з першої спроби</strong>
+                    : <><strong>Ще не так</strong> · ключ: <span lang="fi">{r.key_fi}</span></>}
+                  {r.why_uk && <><br /><span className="muted"><UkWithFi text={r.why_uk} /></span></>}</li>
               ))}</ol>
               {skill === "listening" && media?.transcript && <details><summary>Текст запису</summary><div className="prompt transcript" lang="fi">{media.transcript}</div></details>}
             </>

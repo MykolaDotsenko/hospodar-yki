@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
+import { openConditions } from "./helpers.ts";
 
 /** docs/29 stage 4: the exam runs by rules from its pinned profile, each with its status on screen; focused mode. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -8,7 +9,7 @@ async function start(page: Page, only?: string, choose?: (page: Page) => Promise
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   if (only) for (const s of ["Читання", "Аудіювання", "Письмо", "Говоріння"].filter(x => x !== only)) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  if (choose) await choose(page);
+  if (choose) { await openConditions(page); await choose(page); }
   await page.getByRole("button", { name: /Aloita/ }).click();
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
 }
@@ -115,6 +116,7 @@ test("practice choices: no going back, and a review screen of every task before 
 
   await page.getByRole("button", { name: "Нова репетиція" }).click();
   for (const s of ["Аудіювання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await openConditions(page);
   await page.getByLabel("Перед завершенням — екран огляду всіх відповідей").check();       // going back stays on
   await page.getByRole("button", { name: /Aloita/ }).click();
   for (let i = 1; i < total; i++) await page.getByRole("button", { name: "Seuraava" }).click();
@@ -185,6 +187,7 @@ test("section lock (TZ-EXAM-08): with the practice choice on, moving on to the n
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await openConditions(page);
   await page.getByLabel(/Завершену частину закрито/).check();
   await page.getByLabel("Перед завершенням — екран огляду всіх відповідей").check();
   await page.getByRole("button", { name: /Aloita/ }).click();
@@ -224,6 +227,7 @@ test("part timers (TZ-EXAM-07): a part's own practice time is shown; when it run
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await openConditions(page);
   await page.getByTestId("part-minutes").getByLabel(/Читання/).selectOption("10");
   await page.getByRole("button", { name: /Aloita/ }).click();
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
@@ -252,6 +256,8 @@ test("keyboard check (digital-task-literacy): on the set-up screen one sample se
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   const box = page.getByTestId("keyboard-check");
+  await expect(box.getByLabel("Набери це речення")).toBeHidden();                               // optional: collapsed until opened
+  await box.locator("summary").first().click();
   const before = await page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
   const typed = box.getByLabel("Набери це речення");
   await typed.fill("Hyvaa paivaa, soin jaateloa.");
@@ -330,4 +336,22 @@ test("exam reading passage keeps a readable measure at desktop width (about 65�
   });
   expect(perLine).toBeGreaterThan(45);
   expect(perLine).toBeLessThanOrEqual(75);
+});
+
+test("set-up on a phone: the usual practice conditions are one summary line (open to change), so «Aloita» is within three screens; the fidelity strip stays visible", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  const now = page.getByTestId("exam-conditions-now");
+  await expect(now).toHaveText("Тренувальний · без таймера · запис без обмеження · можна повертатися");
+  await expect(page.getByTestId("practice-choices")).toBeHidden();                          // collapsed until the learner opens it
+  await expect(page.locator(".exam-fidelity [data-dimension]")).toHaveCount(6);               // honesty about fidelity stays in view
+  const top = await page.getByRole("button", { name: /Aloita/ }).evaluate(e => e.getBoundingClientRect().top + scrollY);
+  expect(top).toBeLessThanOrEqual(3 * 844);
+  await openConditions(page);
+  await page.getByRole("radio", { name: "15 хв" }).check();
+  await page.getByLabel("2 рази").check();
+  await page.getByLabel("Можна повертатися до попередніх завдань").uncheck();
+  await expect(now).toHaveText("Тренувальний · таймер 15 хв · запис 2 рази · без повернення");
+  expect(await serious(page)).toEqual([]);
 });

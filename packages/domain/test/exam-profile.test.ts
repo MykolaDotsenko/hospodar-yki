@@ -48,8 +48,15 @@ describe("TZ-EXAM-02: every critical exam parameter is a record with its source;
 describe("TZ-EXAM-03: three profiles; LIVE_2027_VERIFIED cannot be switched on with an unknown critical field", () => {
   it("today: practice selectable; OPH demo profile not selectable (no observation yet); live 2027 disabled", () => {
     expect(profileAvailability(byKind("PRACTICE"), file, NOW)).toMatchObject({ selectable: true });
-    expect(profileAvailability(byKind("OPH_DEMO_OBSERVED"), file, NOW)).toMatchObject({ selectable: false, verified: 0, reason_uk: expect.stringContaining("TZ-EXAM-01") });
+    expect(profileAvailability(byKind("OPH_DEMO_OBSERVED"), file, NOW)).toMatchObject({ selectable: false, verified: 0, reason_uk: expect.stringContaining("вручну пройти демо") });
     expect(profileAvailability(byKind("LIVE_2027_VERIFIED"), file, NOW)).toMatchObject({ selectable: false, verified: 0, total: CRITICAL_PARAMETERS.length });
+  });
+  it("a learner reads the reason in plain words: no internal requirement id («TZ-EXAM-01») in any profile's reason", () => {
+    const o = { ...put(byKind("OPH_DEMO_OBSERVED"), observed("navigation.back_allowed")), last_checked: "2026-11-10" };
+    const reasons = [byKind("PRACTICE"), byKind("OPH_DEMO_OBSERVED"), byKind("LIVE_2027_VERIFIED"), o]
+      .flatMap(p => [NOW, new Date("2027-06-01T12:00:00Z")].map(d => profileAvailability(p, file, d).reason_uk)).filter(Boolean);
+    expect(reasons.length).toBeGreaterThan(1);
+    for (const r of reasons) expect(r).not.toMatch(/\b(?:[A-Z][A-Z0-9]*-)+[A-Z]*\d{1,3}\b/);
   });
   it("one real observation makes the OPH demo profile selectable; it turns stale after 30 days without a recheck", () => {
     const o = { ...put(byKind("OPH_DEMO_OBSERVED"), observed("navigation.back_allowed")), last_checked: "2026-11-10" };

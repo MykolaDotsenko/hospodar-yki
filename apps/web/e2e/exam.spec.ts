@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
+import { openConditions } from "./helpers.ts";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -16,6 +17,7 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeVisible();
   await expect(page.getByText(/Не офіційний YKI/).first()).toBeVisible();
   await expect(page.locator(".pill", { hasText: "02 · Симуляція YKI" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Aloita/ }).locator('[lang="fi"]')).toHaveText("Aloita");   // WCAG 3.1.2: «Aloita · Почати»
   await page.getByRole("button", { name: /Aloita/ }).click();
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   await expect(page.getByText("Harjoituskoe · epävirallinen")).toBeVisible();
@@ -44,8 +46,16 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   await noLearningAids(page);
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Tulokset/ }).locator('[lang="fi"]')).toHaveText("Tulokset");
+  await expect(page.locator(".eyebrow [lang=\"fi\"]", { hasText: "harjoituskoe" })).toBeVisible();
   await expect(page.getByText(/не оцінюються автоматично/)).toBeVisible();
   await expect(page.locator(".skill-lines li", { hasText: "Говоріння" }).first()).toContainText("1 без оцінки");
+  // Each answered item says what the learner chose: a wrong one names the own answer next to the key; an empty one has none.
+  const rows = await page.locator("ol.skill-lines > li").allInnerTexts();
+  expect(rows.filter(t => /Неправильно/.test(t) && !/твоя відповідь: .+ · ключ:/.test(t))).toEqual([]);
+  expect(rows.filter(t => /Без відповіді/.test(t) && /твоя відповідь/.test(t))).toEqual([]);
+  expect(rows.filter(t => /Правильно|Неправильно/.test(t))).toHaveLength(1);           // only the first item was answered
+  expect(rows.find(t => /Неправильно/.test(t))).toContain("твоя відповідь: Pihalla · ключ: Kellarissa");   // its first shown option is wrong
   await expect(page.getByText(/%|B1|taitotaso 3/)).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
   await page.reload();
@@ -58,6 +68,7 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
 test("EXAM practice timer is labelled unofficial and visible; LEARN progress is untouched by the rehearsal", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openConditions(page);
   await page.getByRole("radio", { name: "15 хв" }).check();
   await page.getByRole("button", { name: /Aloita/ }).click();
   await expect(page.locator(".pill", { hasText: /Harjoitusaika 1[45]:/ })).toBeVisible();
@@ -149,6 +160,7 @@ test("E07: unfinished IME composition cannot finish writing; exact Finnish Unico
 test("TZ-EXAM-03/04: three exam profiles with honest availability, six separate fidelity statuses, profile shown on every exam screen", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openConditions(page);
   await expect(page.getByRole("radio", { name: /Тренувальний/ })).toBeChecked();
   await expect(page.getByRole("radio", { name: /За спостереженням демо OPH/ })).toBeDisabled();
   await expect(page.getByRole("radio", { name: /Підтверджений іспит 2027/ })).toBeDisabled();

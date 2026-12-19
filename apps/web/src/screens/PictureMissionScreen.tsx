@@ -74,12 +74,12 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome }: 
     <section className="panel" data-accent="speaking" aria-labelledby="pm-title">
       <Eyebrow accent="speaking">Навчання · фото-місії</Eyebrow>
       <h1 id="pm-title">Фото-місії</h1>
-      <p>Спершу сам(а) описуєш фото фінською. Потім бачиш приклади й український переклад. Наостанок — нова ситуація без фото й перекладу.</p>
+      <p>Спершу сам(а) описуєш фото фінською. Потім бачиш приклади речень і опис фото українською. Наостанок — нова ситуація без фото й підказок.</p>
       <TrustNote many>Відповіді не оцінюються автоматично.</TrustNote>
       <ul className="choices" aria-label="Фото-місії">
         {pictureMissions.map(x => (
           <li key={x.lesson.lesson_id}><button type="button" className="choice" onClick={() => setSelected(x)}>
-            <span>{x.picture.alt_uk}</span>
+            <span>{x.picture.alt_uk.replace(/\.\s*$/, "")}</span>
             <small>{x.lesson.level} · {done.has(`${x.lesson.lesson_id}-transfer`) ? "уже пройдено" : "фото → нова ситуація"}</small>
           </button></li>
         ))}
@@ -94,6 +94,8 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
 }) {
   const { lesson, picture } = m;
+  // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
+  const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<PictureSession>(() => initialDraft?.session ?? startPicture(lesson));
   const latest = useRef(s); latest.current = s;
   const snap = useRef(snapshot); snap.current = snapshot;
@@ -207,26 +209,31 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
     } catch (e) { failed(e); }
     finally { busy.current = false; setWorking(false); }
   }
-  const title = { look: "Що на фото?", support: "Приклади й переклад", transfer: "Нова ситуація — без фото", done: "Готово" }[s.phase];
+  const title = { look: "Що на фото?", support: "Приклади й опис фото", transfer: "Нова ситуація — без фото", done: "Готово" }[s.phase];
   return (
-    <section className="panel" data-accent="speaking" aria-labelledby="pmm-title">
+    <section className="panel" data-accent="speaking" aria-labelledby="pmm-title" data-layout={v.showPicture ? "split" : undefined}>
       <Eyebrow accent="speaking">Навчання · фото-місія · {lesson.level}</Eyebrow>
       <h1 id="pmm-title" ref={heading} tabIndex={-1}>{title}</h1>
       <ThresholdRoute steps={["Твій опис", "Приклади", "Нова ситуація"]} current={{ look: 0, support: 1, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
       <TrustNote />
-      {initialDraft && s.phase !== "done" && <p className="feedback" role="status">Незавершену фото-місію відновлено з цього пристрою.</p>}
+      {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершену фото-місію відновлено з цього пристрою.</p>}
+      {/* Wide screen (IV2-10): the photo stays in view on the left while the learner writes about it on the right. */}
+      <div className={v.showPicture ? "split" : undefined} data-testid="picture-layout">
       {v.showPicture && (
+        <div className="split-source">
         <figure className="media-card picture-figure">
           <img src={picture.url} alt={picture.alt_fi} lang="fi" width={picture.width} height={picture.height} className="media-img" />
           <figcaption className="credit">{picture.credit.credit} · {picture.credit.licenceUrl
             ? <a href={picture.credit.licenceUrl} target="_blank" rel="noopener noreferrer">{picture.credit.licence}</a> : picture.credit.licence}
             {picture.credit.source && <> · <a href={picture.credit.source} target="_blank" rel="noopener noreferrer">джерело</a></>}</figcaption>
         </figure>
+        </div>
       )}
+      <div className="split-task">
       {(s.phase === "look" || s.phase === "transfer") && (
         <form onSubmit={e => { e.preventDefault(); if (s.phase === "look") void nextStage({ type: "SUBMIT_FIRST", text: inputRef.current }); else void finish(); }} noValidate>
           <p className="prompt" lang="fi">{v.prompt_fi}</p>
-          <label className="field" htmlFor="pm-text">{s.phase === "look" ? "Твоя відповідь фінською (без підказок)" : "Твоя відповідь фінською (без фото й перекладу; без оцінки)"}</label>
+          <label className="field" htmlFor="pm-text">{s.phase === "look" ? "Твоя відповідь фінською (без підказок)" : "Твоя відповідь фінською (без фото й підказок; без оцінки)"}</label>
           <textarea id="pm-text" className="answer" lang="fi" rows={3} maxLength={PICTURE_MAX_CHARS} disabled={working}
             value={text} onChange={e => changeText(e.target.value)} />
           <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : s.phase === "look" ? "Готово" : "Зберегти й завершити"}</button></div>
@@ -238,13 +245,15 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
           <div className="feedback">
             <p><strong>Як можна сказати:</strong></p>
             <ul lang="fi">{v.models_fi.map(x => <li key={x}>{x}</li>)}</ul>
-            <p><strong>Переклад (лише на цьому кроці):</strong> {picture.alt_uk}</p>
+            <p><strong>Що на фото, українською (лише на цьому кроці):</strong> {picture.alt_uk}</p>
           </div>
-          <p className="muted">Це приклади, не єдина правильна відповідь. Далі буде нова ситуація — без фото й перекладу.</p>
+          <p className="muted">Це приклади, не єдина правильна відповідь. Далі буде нова ситуація — без фото й опису.</p>
           <div className="actions"><button type="button" className="btn" disabled={working}
             onClick={() => void nextStage({ type: "CONTINUE" })}>Далі: нова ситуація</button></div>
         </>
       )}
+      </div>
+      </div>
       {s.phase !== "done" && (
         <>
           {error && <p className="feedback error" role="alert">{error}</p>}
@@ -253,7 +262,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
             "Збереження почнеться після першої відповіді."}</p>
           <div className="actions">
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>
+            {status !== "idle" && <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
           </div>
         </>
       )}

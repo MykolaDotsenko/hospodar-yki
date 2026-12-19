@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { addDiagnostic, diagnosticEvidence, diagnosticReducer, diagnosticSummary, diagnosticView, startDiagnostic,
+import { addDiagnostic, diagnosticEvidence, diagnosticReadingRepeat, diagnosticReducer, diagnosticSummary, diagnosticView, keepFirstAttempts, startDiagnostic,
   DiagnosticError, PRODUCTION_MAX_CHARS, type DiagnosticEvent, type DiagnosticSession, type LearnerState } from "@hospodar/domain";
 import { baseline as B } from "../content/diagnostic.ts";
 import { diagnosticPayload, validDiagnosticDraft } from "../storage/diagnosticDraft.ts";
@@ -8,6 +8,7 @@ import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const NEXT_UK = {
@@ -45,6 +46,8 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
   const queue = useRef<Promise<void>>(Promise.resolve());
   const heading = useRef<HTMLHeadingElement>(null);
   const v = diagnosticView(s, B);
+  // LE-01: «ще раз» repeats reading questions whose keys were shown before — practice, never new first answers.
+  const repeat = diagnosticReadingRepeat(snapshot.state, s, B);
   useEffect(() => {
     let alive = true;
     void repository.readDiagnosticDraft().then(row => {
@@ -64,7 +67,15 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
     }).catch(e => { if (alive) { setLoadError(code(e)); setLoaded({ kind: "ready", draft: null, blocked: "Не вдалося прочитати чернетку. Дані не змінено." }); } });
     return () => { alive = false; };
   }, [repository]);
-  useEffect(() => { if (loaded.kind === "ready" && !loaded.blocked) heading.current?.focus(); }, [loaded.kind, s.step, s.readingIndex]);
+  // A step starts at its heading; the next reading question takes the focus in place (no jump above the text on a phone).
+  const questionRef = useRef<HTMLSpanElement>(null);
+  const lastStep = useRef<string | null>(null);
+  useEffect(() => {
+    if (loaded.kind !== "ready" || loaded.blocked) return;
+    const sameStep = lastStep.current === s.step; lastStep.current = s.step;
+    if (sameStep && s.step === "reading" && questionRef.current) questionRef.current.focus();
+    else heading.current?.focus();
+  }, [loaded.kind, s.step, s.readingIndex]);
   const setTyped = (t: string) => { textRef.current = t; setText(t); generation.current++; setMessage(null); setSaveStatus("dirty"); };
   const setChoice = (p: number) => { pickRef.current = p; setPick(p); generation.current++; setMessage(null); setSaveStatus("dirty"); };
   const failure = (e: unknown) => { setSaveStatus("error"); setMessage("Збереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e)); };
@@ -92,24 +103,35 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
     }, 650);
     return () => clearTimeout(timer);
   }, [loaded.kind, s, text, pick]);
+  // A voice clip lives only in this tab: the durable draft keeps the typed plan, or returns to the speaking step.
+  const durableOf = (next: DiagnosticSession): DiagnosticSession => {
+    const voice = next.step === "speaking_check" && next.speaking.voiceRecorded;
+    return voice ? (next.speaking.text ? { ...next, speaking: { ...next.speaking, voiceRecorded: false } }
+      : { ...next, step: "speaking" as const, speaking: { text: "", voiceRecorded: false }, speakingChecked: [] }) : next;
+  };
+  // Self-check is a private tick, not a correctness key or completed evidence. It changes at once, like typing, and the
+  // queued checkpoint saves it (CAS + readback; the status stays «dirty» until then). It is NOT gated on the save in
+  // flight: that dropped a second quick tick, the box sprang back, and the summary then said it was not ticked.
+  // Each tick toggles one point against the latest state, so two ticks between renders cannot undo each other.
+  function selfCheck(point: number, on: boolean) {
+    if (busy.current || loaded.kind !== "ready" || loaded.blocked) return;           // a step change is saving: boxes are disabled
+    const latest = current.current;
+    const had = latest.step === "writing_check" ? latest.writingChecked : latest.speakingChecked;
+    let next: DiagnosticSession;
+    try { next = diagnosticReducer(latest, B, { type: "SELF_CHECK", points: on ? [...had, point] : had.filter(x => x !== point) }); }
+    catch (e) { setMessage(e instanceof DiagnosticError ? ERR_UK[e.code] ?? "Цей крок недоступний." : "Цей крок недоступний."); return; }
+    current.current = next; setS(next); generation.current++; setMessage(null); setSaveStatus("dirty");
+    void checkpoint(durableOf(next), "", null).catch(failure);
+  }
   async function advance(event: DiagnosticEvent) {
     if (busy.current || loaded.kind !== "ready" || loaded.blocked) return;
     let next: DiagnosticSession;
     try { next = diagnosticReducer(current.current, B, event); }
     catch (e) { setMessage(e instanceof DiagnosticError ? ERR_UK[e.code] ?? "Цей крок недоступний." : "Цей крок недоступний."); return; }
     busy.current = true; setWorking(true); generation.current++; setMessage(null);
-    // Self-check is a private checkbox, not a correctness key or completed evidence.
-    // Update the controlled input synchronously for keyboard/Playwright accessibility;
-    // leave persistence status dirty until IndexedDB CAS + readback finishes.
-    if (event.type === "SELF_CHECK") {
-      current.current = next; setS(next); setSaveStatus("dirty");
-    }
     try {
       await queue.current;
-      const voice = next.step === "speaking_check" && next.speaking.voiceRecorded;
-      const durable = voice ? (next.speaking.text ? { ...next, speaking: { ...next.speaking, voiceRecorded: false } }
-        : { ...next, step: "speaking" as const, speaking: { text: "", voiceRecorded: false }, speakingChecked: [] }) : next;
-      await checkpoint(durable, "", null);
+      await checkpoint(durableOf(next), "", null);
       current.current = next; setS(next); textRef.current = ""; setText(""); pickRef.current = null; setPick(null);
     } catch (e) { failure(e); }
     finally { busy.current = false; setWorking(false); }
@@ -124,7 +146,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
     try {
       await queue.current;
       let history = snap.current.state;
-      for (const ev of diagnosticEvidence(before, B, skill)) history = addDiagnostic(history, ev);
+      for (const ev of keepFirstAttempts(history, diagnosticEvidence(before, B, skill))) history = addDiagnostic(history, ev);
       if (skill === "reading" || skill === "writing") {
         await checkpoint(before, "", null);
         const result = await repository.commitDiagnosticDraftStep(history,
@@ -210,6 +232,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
       <TrustNote>Це не рівень CEFR чи YKI.</TrustNote>
       {loaded.draft && s.step !== "summary" && <p className="feedback" role="status">Відновлено незавершену діагностику з цього пристрою.</p>}
 
+      {(s.step === "reading" || s.step === "reading_feedback") && repeat && <p className="muted" data-testid="dg-repeat">Ці питання вже були в твоїй діагностиці: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
       {s.step === "reading" && v.question && (
         <>
           <h2 lang="fi">{v.text.title_fi}</h2>
@@ -217,7 +240,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           <form onSubmit={(e: FormEvent) => { e.preventDefault(); if (pick === null) { setMessage(ERR_UK.INVALID_ANSWER!); return; }
             void advance({ type: "ANSWER_READING", questionId: v.question!.id, optionIndex: pick }); }}>
             <fieldset className="choices-set">
-              <legend><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></legend>
+              <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
               {v.question.options.map((o, i) => (
                 <label key={`${v.question!.id}-${i}`} className="radio"><input type="radio" name="dq" checked={pick === i} onChange={() => setChoice(i)} /> <span lang="fi">{o}</span></label>
               ))}
@@ -234,8 +257,11 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           <ol className="skill-lines">
             {v.reading.map(r => (
               <li key={r.id}><span lang="fi">{r.prompt_fi}</span><br />
-                <strong>{r.isCorrect ? "Правильно з першої спроби" : "Ще не так"}</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span>
-                {r.explanation_uk && <><br /><span className="muted">{r.explanation_uk}</span></>}
+                {/* Name both: a bare form after «Ще не так» read as the learner's own answer. */}
+                {r.isCorrect
+                  ? <><strong>{repeat ? "Збігається з ключем · повторення" : "Правильно з першої спроби"}</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
+                  : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi ?? "—"}</span> · ключ: <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>}
+                {r.explanation_uk && <><br /><span className="muted"><UkWithFi text={r.explanation_uk} /></span></>}
               </li>
             ))}
           </ol>
@@ -255,7 +281,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
       )}
 
       {s.step === "writing_check" && (
-        <SelfCheck points={v.writingTask.points_fi} checked={v.writingChecked} onChange={p => void advance({ type: "SELF_CHECK", points: p })}
+        <SelfCheck points={v.writingTask.points_fi} checked={v.writingChecked} onToggle={selfCheck} disabled={working}
           own={<div className="prompt transcript" lang="fi">{v.writing}</div>} legend="Що з цього є у твоєму тексті?">
           <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void saveSkill("writing")}>{working ? "Зберігаю…" : "Зберегти без оцінки й далі: говоріння"}</button></div>
         </SelfCheck>
@@ -265,7 +291,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
         onSubmit={voiceRecorded => void advance({ type: "SUBMIT_SPEAKING", text: textRef.current, voiceRecorded })} />}
 
       {s.step === "speaking_check" && (
-        <SelfCheck points={v.speakingTask.points_fi} checked={v.speakingChecked} onChange={p => void advance({ type: "SELF_CHECK", points: p })}
+        <SelfCheck points={v.speakingTask.points_fi} checked={v.speakingChecked} onToggle={selfCheck} disabled={working}
           own={v.speaking.text ? <div className="prompt transcript" lang="fi">{v.speaking.text}</div> : <p className="muted">Голосовий запис зроблено (лише в цій вкладці, не зберігається).</p>}
           legend="Що з цього ти сказав(ла)?">
           <div className="actions"><button type="button" className="btn" disabled={working} onClick={() => void saveSkill("speaking")}>{working ? "Зберігаю…" : "Зберегти без оцінки й завершити"}</button></div>
@@ -281,27 +307,33 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onList
           <p className="muted">Аудіо тимчасове: якщо вийти, голосову відповідь доведеться повторити. Аудіофайли не зберігаються.</p>}
         <div className="actions">
           <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-          <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>
+          {/* Nothing typed, picked or saved yet → nothing to discard. With the reading keys on screen a restart would let the
+              same questions be first-answered with the keys known (MOT-07, as in reading and listening): no discard there. */}
+          {(saveStatus !== "idle" || revision.current > 0) && s.step !== "reading_feedback" &&
+            <button type="button" className="btn danger" disabled={working} onClick={() => void discard()}>Відкинути чернетку</button>}
         </div>
-        <p className="muted">Відкидання чернетки не видаляє вже записані результати попередніх кроків. Для повного видалення відкрий «Мої дані».</p>
+        {s.step === "reading_feedback"
+          ? <p className="muted" data-testid="no-discard">Ключі вже показано, тому відповіді з читання лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>
+          : (saveStatus !== "idle" || revision.current > 0) &&
+            <p className="muted">Відкидання чернетки не видаляє вже записані результати попередніх кроків. Для повного видалення відкрий «Мої дані».</p>}
       </>}
-      {s.step === "summary" && <Summary s={s} onHome={onHome} onListening={onListening} />}
+      {s.step === "summary" && <Summary s={s} repeat={repeat} onHome={onHome} onListening={onListening} />}
     </section>
   );
 }
 
-function SelfCheck({ points, checked, onChange, own, legend, children }: {
-  points: string[]; checked: number[]; onChange: (p: number[]) => void; own: ReactNode; legend: string; children: ReactNode;
+function SelfCheck({ points, checked, onToggle, disabled, own, legend, children }: {
+  points: string[]; checked: number[]; onToggle: (point: number, on: boolean) => void; disabled: boolean; own: ReactNode; legend: string; children: ReactNode;
 }) {
   return (
     <>
       <p>Твоя відповідь (зафіксована):</p>
       {own}
-      <fieldset className="choices-set">
+      <fieldset className="choices-set" disabled={disabled}>
         <legend>{legend} <span className="muted">(самоперевірка — не оцінка)</span></legend>
         {points.map((p, i) => (
           <label key={p} className="radio"><input type="checkbox" checked={checked.includes(i)}
-            onChange={e => onChange(e.target.checked ? [...checked, i] : checked.filter(x => x !== i))} /> <span lang="fi">{p}</span></label>
+            onChange={e => onToggle(i, e.target.checked)} /> <span lang="fi">{p}</span></label>
         ))}
       </fieldset>
       {children}
@@ -354,12 +386,14 @@ function Speaking({ task, text, setText, error, onSubmit }: {
   );
 }
 
-function Summary({ s, onHome, onListening }: { s: DiagnosticSession; onHome: () => void; onListening: () => void }) {
+function Summary({ s, repeat, onHome, onListening }: { s: DiagnosticSession; repeat: boolean; onHome: () => void; onListening: () => void }) {
   const sum = diagnosticSummary(s, B);
   return (
     <div role="status">
       <ul className="skill-lines">
-        <li><strong>Читання:</strong> {sum.reading.correct} з {sum.reading.total} з першої спроби{sum.reading.tooFewForConclusion ? " — замало питань для висновку" : ""}.</li>
+        <li><strong>Читання:</strong> {repeat
+          ? <>{sum.reading.correct} з {sum.reading.total} збіглися з ключем — це повторення тих самих питань, без балу; перші відповіді лишаються такими, як були.</>
+          : <>{sum.reading.correct} з {sum.reading.total} з першої спроби{sum.reading.tooFewForConclusion ? " — замало питань для висновку" : ""}.</>}</li>
         <li><strong>Письмо:</strong> збережено без оцінки.{sum.writingMissing_fi.length ? <> Ти не позначив(ла): <span lang="fi">{sum.writingMissing_fi.join(", ")}</span>.</> : " Ти позначив(ла) всі пункти завдання."}</li>
         <li><strong>Говоріння:</strong> {sum.speakingMode === "voice" ? "голосом (запис не збережено)" : "текстовий план"}, без оцінки.{sum.speakingMissing_fi.length ? <> Не позначено: <span lang="fi">{sum.speakingMissing_fi.join(", ")}</span>.</> : ""}</li>
         <li><strong>Аудіювання:</strong> не перевірялося — для цієї діагностики ще немає запису.</li>

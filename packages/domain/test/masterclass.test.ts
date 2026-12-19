@@ -86,4 +86,21 @@ describe("masterclasses (CURATED-09): the saved lessons as a lesson type with th
     }
     expect(() => masterclassEvidence(startMasterclass(all[0]!), all[0]!)).toThrow(/Not finished/);
   });
+
+  it("masterclass: with the keys, the text marks where each answer is (both quotes in all 12 lessons); before both own answers the text is plain", () => {
+    for (const m of all.map(x => x!)) {
+      const w = walk(m);
+      const plain = masterclassView(w.s, m).segments!;
+      expect(plain).toEqual([{ text: m.input_fi, questionNumber: null }]);           // no mark while the learner still answers
+      w.go({ type: "ANSWER", index: w.answers[0]! });
+      expect(masterclassView(w.s, m).segments!.some(x => x.questionNumber !== null)).toBe(false);
+      const v = w.go({ type: "ANSWER", index: w.answers[1]! });
+      expect(v.phase).toBe("checked");
+      expect(v.segments!.map(x => x.text).join("")).toBe(m.input_fi);                 // the text itself, nothing added or lost
+      for (const [i, q] of m.questions.entries())
+        expect(v.segments!.filter(x => x.questionNumber === i + 1).map(x => x.text)).toEqual([q.evidence_fi]);
+      const next = w.go({ type: "CONTINUE" });
+      expect(next.segments!.every(x => x.questionNumber === null)).toBe(true);          // the mark goes with the keys
+    }
+  });
 });

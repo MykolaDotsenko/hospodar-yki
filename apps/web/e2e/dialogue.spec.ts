@@ -1,11 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 const A1 = "Hei! Onko tässä kielikahvila?";
 
-test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded", async ({ page }) => {
+test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded; the question stays beside the model while the learner compares", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-speaking").click();
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
@@ -32,6 +32,8 @@ test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only a
   await page.getByLabel(/Miksi Oksana tuli/).fill("Hän haluaa puhua suomea.");
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("Hän haluaa harjoitella puhumista.")).toBeVisible();
+  // «means the same?» is judged against the question, so it stays above the learner's answer and the model
+  await expect(page.getByTestId("dlg-q-compare")).toContainText("Питання 1 з 2 · Miksi Oksana tuli kielikahvilaan?");
   await expect(page.locator(".learning-cue")).toContainText("Haluaisin harjoitella puhumista");
   await expect(page.getByText("← тут це сказано")).toBeVisible();
   expect(await serious(page)).toEqual([]);
@@ -52,7 +54,7 @@ test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only a
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("2 без оцінки");
 });
 
-test("graduated task sequencing in a dialogue: after the dialogue is saved, the own role-play again with one more move per step; ungraded self-check, stoppable", async ({ page }) => {
+test("graduated task sequencing in a dialogue: after the dialogue is saved, the own role-play again with one more move per step; ungraded self-check, stoppable; stopping says exactly what was and was not saved", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-speaking").click();
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
@@ -84,8 +86,9 @@ test("graduated task sequencing in a dialogue: after the dialogue is saved, the 
   await expect(page.getByRole("heading", { name: "Ускладнення 2 з 3" })).toBeVisible();
   await expect(constraints.nth(1)).toContainText("Запитай партнера");
   expect(await serious(page)).toEqual([]);
+  await page.getByLabel(/Твоя відповідь фінською/).fill("Hei! Mikä sinun nimesi on?");          // typed, never saved
   await page.getByRole("button", { name: "Досить на сьогодні" }).click();
-  await expect(page.getByTestId("stepup-done")).toContainText("Ускладнень пройдено: 1 з 3");
+  await expect(page.getByTestId("stepup-done")).toHaveText("Ускладнень пройдено: 1 з 3. Текст збережено без оцінки; перевіряв(ла) ти сам(а). Текст останнього кроку не збережено: «Зберегти крок» не натиснуто.");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("3 без оцінки");
@@ -188,7 +191,7 @@ test("pre-task planning before the role-play: optional own plan with a repair mo
   await expect(page.getByRole("button", { name: /скласти план/ })).toHaveCount(0);          // offered once, before the first reply
 });
 
-test("interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role-play for a friend, a neighbour and an official; separate self-checks; replies side by side; ungraded", async ({ page }) => {
+test("interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role-play for a friend, a neighbour and an official; separate self-checks; replies side by side; ungraded; the note names the conversation, not a card", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-speaking").click();
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
@@ -213,6 +216,8 @@ test("interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role
 
   await page.getByRole("button", { name: "Різні співрозмовники (за бажанням)" }).click();
   await expect(page.getByRole("heading", { name: "Співрозмовник 1 з 3: Друг або подруга" })).toBeVisible();
+  await expect(page.getByText(/Ситуація та сама, що у твоїй розмові/)).toBeVisible();       // a dialogue has no «картка»
+  await expect(page.getByText(/що в картці/)).toHaveCount(0);
   const reply = page.getByLabel(/Твоя відповідь фінською для цієї людини/);
   await reply.fill("Moi! Puhutko vähän hitaammin?");
   await page.getByLabel("Звертаєшся на «sinä»?").check();
@@ -255,23 +260,75 @@ async function finishCafeDialogue(page: import("@playwright/test").Page) {
   await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
 }
 
-test("mediation after a dialogue (cefr-mediation-paraphrase): tell a friend who was not there, in Ukrainian, what was agreed; dialogue checks; the conversation on request; ungraded reading", async ({ page }) => {
+test("mediation after a dialogue (cefr-mediation-paraphrase): tell a friend who was not there, in Ukrainian, what was agreed; dialogue checks; the conversation on request; ungraded reading; the field names the listener and switching listeners keeps each text", async ({ page }) => {
   await finishCafeDialogue(page);
   const med = page.locator("section", { has: page.getByRole("heading", { name: "Розкажи комусь, про що була розмова" }) });
   await med.getByRole("button", { name: "Українською — другові, якого там не було" }).click();
   await expect(med.getByLabel("Хто з ким говорив і навіщо?")).toBeVisible();
   await expect(med.getByLabel("Про що домовилися?")).toBeVisible();
+  await expect(med.locator("legend")).toContainText("Чи є це у твоїй розповіді?");          // one word for it: a story, not an «пояснення»
   await expect(med.locator(".transcript")).toBeHidden();                                 // the conversation only on request
   await med.locator("summary").click();
   await expect(med.locator(".transcript")).toContainText("Oksana");
-  await med.getByRole("button", { name: "Зберегти пояснення" }).click();
+  await med.getByRole("button", { name: "Зберегти розповідь" }).click();
   await expect(med.getByRole("alert")).toContainText("Спершу напиши");
-  await med.getByLabel("Твоя розповідь українською").fill("Оксана вперше прийшла в мовне кафе і попросила говорити повільніше.");
+  await med.getByLabel("Твоя розповідь українською — другові, якого там не було").fill("Оксана вперше прийшла в мовне кафе і попросила говорити повільніше.");
   await med.getByLabel("Хто з ким говорив і навіщо?").check();
+  // choosing the other listener and coming back loses nothing; each listener has its own field
+  await med.getByRole("button", { name: "Розповісти іншій людині" }).click();
+  await med.getByRole("button", { name: "Простішою фінською — сусідові" }).click();
+  await expect(med.getByLabel("Твоя розповідь фінською — сусідові, простіше, ніж у розмові")).toHaveValue("");
+  await expect(med.getByLabel("Хто з ким говорив і навіщо?")).not.toBeChecked();
+  await med.getByRole("button", { name: "Розповісти іншій людині" }).click();
+  await med.getByRole("button", { name: "Українською — другові, якого там не було" }).click();
+  await expect(med.getByLabel("Твоя розповідь українською — другові, якого там не було")).toHaveValue(/^Оксана вперше прийшла/);
+  await expect(med.getByLabel("Хто з ким говорив і навіщо?")).toBeChecked();
   expect(await serious(page)).toEqual([]);
-  await med.getByRole("button", { name: "Зберегти пояснення" }).click();
+  await med.getByRole("button", { name: "Зберегти розповідь" }).click();
   await expect(page.getByTestId("mediation-done")).toContainText("без оцінки");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("3 без оцінки");   // 2 dialogue questions + the relay
+});
+
+test("task-based: before the first own word the learner sees who they are, whom they talk to and what they want; a goal for each own turn, never the Finnish line; no discard button before there is a draft", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-speaking").click();
+  await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
+  await expect(page.getByTestId("dialogue-situation")).toContainText("Ти вперше в мовному кафе");
+  await expect(page.getByTestId("dialogue-situation")).toContainText("Мета:");
+  await expect(page.getByTestId("dialogue-goal")).toContainText("Привітайся, запитай, чи тут мовне кафе");
+  await expect(page.getByLabel(/Твоя репліка фінською/)).toHaveAttribute("aria-describedby", "dlg-goal");
+  await expect(page.getByText(A1)).toHaveCount(0);                                   // the goal is not the line
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);   // nothing to discard yet
+  expect(await serious(page)).toEqual([]);
+  await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Onko tämä kielikahvila?");
+  await page.getByRole("button", { name: "Сказати" }).click();
+  await expect(page.getByText(A1)).toBeVisible();
+  // the label is Ukrainian in the Ukrainian face; the scenario line beside it is Finnish in the Finnish one
+  const label = page.locator(".dialogue .script > .muted").first();
+  await expect(label).toHaveText(/У сценарії:/);
+  expect(await label.evaluate(e => [e.closest("[lang]")!.getAttribute("lang"), getComputedStyle(e).fontFamily])).toEqual(["uk", expect.stringMatching(/^"?Arsenal/)]);
+  expect(await page.getByText(A1).evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"?Finlandica/);
+  await expect(page.getByTestId("dialogue-goal")).toHaveCount(0);                    // after the own reply: the script line instead
+  await expect(page.getByTestId("dialogue-situation")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();
+});
+
+test("on a phone each new line of the conversation takes the focus where it is; the screen does not jump back to its heading at every turn", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("nav-speaking").click();
+  await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
+  await expect(page.getByRole("heading", { name: "Розмова" })).toBeFocused();
+  await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Onko tämä kielikahvila?");
+  await page.getByRole("button", { name: "Сказати" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();                             // the partner's line appears
+  const newest = page.locator(".dialogue .line").last();
+  await expect(newest).toBeFocused();
+  await expect(newest).toContainText("Kyllä on, tervetuloa!");
+  await expect(page.getByRole("heading", { name: "Розмова" })).not.toBeFocused();
+  const top = await newest.evaluate(e => e.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(0);
+  expect(top).toBeLessThan(844);
 });

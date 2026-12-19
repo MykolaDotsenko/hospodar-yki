@@ -16,12 +16,17 @@
  *   Items without `negotiation` behave exactly as before.
  *
  * Scripts only (no recording): this is reading/interaction practice, NOT listening assessment.
+ *
+ * Situation and turn goals (task-based, R07 meaning first; optional, Ukrainian editorial drafts pending S2): before the
+ * learner speaks they see who they are, who the partner is and what they want (`situation_uk`), and at each own turn
+ * WHAT to do in it (`intent_uk`: «запитай, чи…»), never the Finnish words — a guard refuses an item whose situation or
+ * turn goal already prints a Finnish word of the learner's scripted line.
  */
-export interface DialogueTurn { speaker: string; text_fi: string }
+export interface DialogueTurn { speaker: string; text_fi: string; intent_uk?: string }
 export interface DialogueQuestion { id: string; type: string; prompt_fi: string; model_answer_fi: string; evidence_fi: string }
 export interface DialogueNegotiation { repairTurn: number; clarification_fi: string; condition_change_fi: string }
 export interface DialogueItem {
-  id: string; title_fi: string; turns: DialogueTurn[]; questions: DialogueQuestion[]; roleplay_transfer_fi: string;
+  id: string; title_fi: string; situation_uk?: string; turns: DialogueTurn[]; questions: DialogueQuestion[]; roleplay_transfer_fi: string;
   audio_status: string; quality_status: string; negotiation?: DialogueNegotiation;
 }
 export type DialoguePhase = "turns" | "questions" | "roleplay" | "transfer" | "done";
@@ -44,11 +49,24 @@ export class DialogueError extends Error {
   constructor(public readonly code: "NOT_ALLOWED" | "EMPTY" | "NOT_JUDGED", m: string) { super(m); this.name = "DialogueError"; }
 }
 
+const finnishWords = (t: string) => t.normalize("NFC").toLocaleLowerCase("fi-FI").match(/[\p{L}]{5,}/gu) ?? [];
+/** True when a situation or a turn goal already shows a Finnish word (5+ letters) of a line the learner must say. */
+function leaksLearnerLine(d: DialogueItem): boolean {
+  const lower = (t: string | undefined) => (t ?? "").normalize("NFC").toLocaleLowerCase("fi-FI");
+  const situation = lower(d.situation_uk);
+  return d.turns.some(t => t.speaker === LEARNER_SPEAKER &&
+    finnishWords(t.text_fi).some(w => situation.includes(w) || lower(t.intent_uk).includes(w)));
+}
+
 export function validateDialogue(x: unknown): x is DialogueItem {
   const d = x as DialogueItem;
   if (!d || typeof d.id !== "string" || !/^[a-z\d_-]{1,80}$/i.test(d.id) || !Array.isArray(d.turns) || d.turns.length < 2 ||
       !d.turns.some(t => t.speaker === LEARNER_SPEAKER) || !d.turns.every(t => t && typeof t.text_fi === "string" && t.text_fi) ||
       !Array.isArray(d.questions) || typeof d.roleplay_transfer_fi !== "string" || !d.roleplay_transfer_fi) return false;
+  if (d.situation_uk !== undefined && (typeof d.situation_uk !== "string" || !d.situation_uk.trim() || d.situation_uk.length > 400)) return false;
+  if (!d.turns.every(t => t.intent_uk === undefined ||
+      (t.speaker === LEARNER_SPEAKER && typeof t.intent_uk === "string" && t.intent_uk.trim() !== "" && t.intent_uk.length <= 300))) return false;
+  if (leaksLearnerLine(d)) return false;
   const n = d.negotiation;
   if (n !== undefined && (!n || !Number.isInteger(n.repairTurn) || d.turns[n.repairTurn]?.speaker !== LEARNER_SPEAKER ||
       typeof n.clarification_fi !== "string" || !n.clarification_fi.trim() ||
@@ -135,6 +153,10 @@ export function dialogueView(s: DialogueSession, d: DialogueItem) {
     awaitingRephrase: repairState(s, d) === "rephrase",
     awaitingRepairConfirm: repairState(s, d) === "confirm",
     awaitingReply: s.phase === "turns" && d.turns[s.turn]?.speaker === LEARNER_SPEAKER && !(s.turn in s.replies),
+    /** Who you are, whom you talk to, what you want — visible while the conversation and its questions run. */
+    situation_uk: s.phase === "turns" || s.phase === "questions" ? d.situation_uk ?? null : null,
+    /** What to do in the turn the learner is about to say (never its Finnish words); only before the own reply. */
+    intent_uk: s.phase === "turns" && d.turns[s.turn]?.speaker === LEARNER_SPEAKER && !(s.turn in s.replies) ? d.turns[s.turn]!.intent_uk ?? null : null,
     question: q ? { id: q.id, prompt_fi: q.prompt_fi, n: s.qIndex + 1, of: d.questions.length,
       answer: s.answers[q.id] ?? null, model_fi: answered ? q.model_answer_fi : null } : null,
     transfer_fi: s.phase === "roleplay" || s.phase === "transfer" || s.phase === "done" ? d.roleplay_transfer_fi : null,

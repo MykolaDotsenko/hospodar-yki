@@ -204,6 +204,49 @@ describe("EXAM machine (XState) over the parity-tested domain policies", () => {
     await waitFor(b, s => s.matches("finished"));
     expect((await repo.history())[0]).toMatchObject({ sessionId: "sess-prof1", profileId: "practice", profileHash: "0a1b2c3d" });
   });
+  it("R11-13: a recording observation is autosaved and survives a reload; a listening answer to a recording that never sounded is out of the keyed count", async () => {
+    const name = db(); const repo = createExamRepository(name);
+    const a = await boot(repo);
+    a.send({ type: "START", blueprintId: ids[0]!, minutes: 0, now: T0, sessionId: "sess-r1113", skills: ["listening"] });
+    await settled(a);
+    const listening = a.getSnapshot().context.items;
+    const src = listening[0]!.sourceId;
+    const before = a.getSnapshot().context.session;
+    a.send({ type: "AUDIO_STATE", sourceId: "not-in-this-attempt", state: "failed", now: T0 + 500 });   // another recording: ignored
+    expect(a.getSnapshot().context.session).toBe(before);
+    a.send({ type: "AUDIO_STATE", sourceId: src, state: "failed", now: T0 + 1000 });
+    expect(a.getSnapshot().context.dirty).toBe(true);
+    for (const it of listening) a.send({ type: "ANSWER", itemId: it.id, value: String(it.correct), now: T0 + 1500 });
+    a.send({ type: "AUTOSAVE" });
+    await waitFor(a, s => s.matches("active") && !s.context.dirty);
+    expect((await repo.read())!.session.audio).toEqual({ [src]: "failed" });
+    const b = await boot(createExamRepository(name));                           // reload: the mark is part of the checkpoint
+    expect(b.getSnapshot().context.session!.audio).toEqual({ [src]: "failed" });
+    b.send({ type: "REQUEST_FINISH" });
+    b.send({ type: "CONFIRM_FINISH", now: T0 + 3000 });
+    await waitFor(b, s => s.matches("finished"));
+    const [h] = await repo.history();
+    expect(h!.bySkill.listening).toEqual({ correct: 0, objective: 0, ungraded: 0, unanswered: 0, unheard: listening.length });
+  });
+  it("R11-13: «heard» is final — a later problem is not recorded, and the answers count as usual", async () => {
+    const repo = createExamRepository(db());
+    const a = await boot(repo);
+    a.send({ type: "START", blueprintId: ids[0]!, minutes: 0, now: T0, sessionId: "sess-r1113b", skills: ["listening"] });
+    await settled(a);
+    const listening = a.getSnapshot().context.items;
+    const src = listening[0]!.sourceId;
+    a.send({ type: "AUDIO_STATE", sourceId: src, state: "offline_missing", now: T0 + 500 });
+    a.send({ type: "AUDIO_STATE", sourceId: src, state: "heard", now: T0 + 1000 });
+    const heard = a.getSnapshot().context.session;
+    a.send({ type: "AUDIO_STATE", sourceId: src, state: "failed", now: T0 + 1500 });
+    expect(a.getSnapshot().context.session).toBe(heard);
+    for (const it of listening) a.send({ type: "ANSWER", itemId: it.id, value: String(it.correct), now: T0 + 2000 });
+    a.send({ type: "REQUEST_FINISH" });
+    a.send({ type: "CONFIRM_FINISH", now: T0 + 3000 });
+    await waitFor(a, s => s.matches("finished"));
+    expect((await repo.read())!.session.audio).toEqual({ [src]: "heard" });
+    expect((await repo.history())[0]!.bySkill.listening).toEqual({ correct: listening.length, objective: listening.length, ungraded: 0, unanswered: 0 });
+  });
   it("a failed finish writes neither the checkpoint nor history; RETRY finishes once", async () => {
     const real = createExamRepository(db());
     let fail = true;

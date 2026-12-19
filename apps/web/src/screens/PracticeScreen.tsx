@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, fluencyEvidence, fluencySecondsLeft, FLUENCY_ROUNDS_SECONDS, type FluencyFeel, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
+import { addDiagnostic, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, fluencyEvidence, fluencySecondsLeft, FLUENCY_ROUNDS_SECONDS, type FluencyFeel, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
   type LearnerState, type PracticeCard, type PracticeEvent, type PracticeJudgement, type PracticeKind, type PracticeLine, type PracticeSession } from "@hospodar/domain";
-import { PRACTICE_KINDS, groupLabel, practiceCards } from "../content/practice.ts";
+import { PRACTICE_KINDS, groupLabel, groupName, groupNote, practiceCards } from "../content/practice.ts";
 import { illustrations } from "../content/media.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -11,6 +11,7 @@ import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { StepUp } from "./StepUp.tsx";
+import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<PracticeJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -30,6 +31,9 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   const due = practiceDue(snapshot.state, practiceCards);
   const drafts = readPracticeDrafts();                                     // COG-11: unfinished cards on this device
   const [runId, setRunId] = useState(0);                                  // a due card may be the same card again
+  const [theme, setTheme] = useState("");                                 // learner's own filter of a long list (by learner-facing theme name)
+  const [onlyNew, setOnlyNew] = useState(false);
+  const chooseKind = (k: PracticeKind | null) => { setKind(k); setTheme(""); setOnlyNew(false); };
   const open = (c: PracticeCard | null) => { setCard(c); setRunId(n => n + 1); };
 
   if (card) return <PracticeRun key={`${card.id}-${runId}`} card={card} review={practiceSeenBefore(snapshot.state, card)} repository={repository} snapshot={snapshot} onSaved={onSaved}
@@ -40,7 +44,7 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   return (
     <section className="panel" data-accent="grammar" aria-labelledby="pr-title">
       <Eyebrow accent="grammar">Навчання · практика без підказки</Eyebrow>
-      <h1 id="pr-title">{meta ? meta.title : "Практика без підказки"}</h1>
+      <h1 id="pr-title">{meta ? <UkWithFi text={meta.title} /> : "Практика без підказки"}</h1>
       <p>Спершу твоя власна відповідь. Лише потім — зразок і пояснення. Наостанок — нова ситуація без зразка.</p>
       <TrustNote many>Тексти не оцінюються автоматично.</TrustNote>
       {!meta && due.length > 0 && (
@@ -52,31 +56,73 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
           {PRACTICE_KINDS.map(k => {
             const pool = practiceCards.filter(c => c.kind === k.kind);
             const finished = pool.filter(c => done.has(`${c.id}-transfer`)).length;
-            return <li key={k.kind}><button type="button" className="choice" onClick={() => setKind(k.kind)}>
-              <span>{k.title}</span><small>{k.about} · пройдено {finished} з {pool.length}</small>
+            return <li key={k.kind}><button type="button" className="choice" onClick={() => chooseKind(k.kind)}>
+              <span><UkWithFi text={k.title} /></span><small><UkWithFi text={k.about} /> · пройдено {finished} з {pool.length}</small>
             </button></li>;
           })}
         </ul>
       ) : (
-        <>
-          <p className="muted">{meta.about}</p>
-          <ul className="choices" aria-label={meta.title}>
-            {practiceCards.filter(c => c.kind === kind).map((c, i) => (
-              <li key={c.id}><button type="button" className="choice" onClick={() => open(c)}>
-                <span>Картка {i + 1}</span>
-                <small>{groupLabel(c.group)} · {c.id in drafts ? "незавершена — продовжиться з того самого місця" : done.has(`${c.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
-              </button></li>
-            ))}
-          </ul>
-        </>
+        <CardList title={meta.title} about={meta.about} pool={practiceCards.filter(c => c.kind === kind)} theme={theme} onTheme={setTheme} onlyNew={onlyNew} onOnlyNew={setOnlyNew}
+          status={c => c.id in drafts ? "незавершена — продовжиться з того самого місця" : done.has(`${c.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}
+          finished={c => done.has(`${c.id}-transfer`)} onOpen={open} />
       )}
       <div className="actions">
-        {meta && <button type="button" className="btn secondary" onClick={() => setKind(null)}>Інші види практики</button>}
+        {meta && <button type="button" className="btn secondary" onClick={() => chooseKind(null)}>Інші види практики</button>}
         <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
       </div>
     </section>
   );
 }
+
+/**
+ * One kind's cards as ruled rows. Each row names what the card is about (its prompt — never the answer). A long list
+ * (over 12 cards in more than one theme) gets the learner's own filters: theme and «лише ще не пройдені». Numbers stay
+ * the card's place in the whole kind, so «Картка 7» is the same card whatever the filter.
+ */
+function CardList({ title, about, pool, theme, onTheme, onlyNew, onOnlyNew, status, finished, onOpen }: { title: string; about: string; pool: PracticeCard[]; theme: string; onTheme: (t: string) => void;
+  onlyNew: boolean; onOnlyNew: (v: boolean) => void; status: (c: PracticeCard) => string; finished: (c: PracticeCard) => boolean; onOpen: (c: PracticeCard) => void }) {
+  const themes = [...new Set(pool.map(c => groupLabel(c.group)))];
+  const byCase = pool.length > 0 && pool.every(namesTheCase);                  // the «theme» of these cards is their answer
+  const filterable = themes.length > 1 && pool.length > 12;
+  const numbered = pool.map((c, i) => ({ c, n: i + 1 }));
+  const shown = numbered.filter(({ c }) => (!filterable || !theme || groupLabel(c.group) === theme) && (!onlyNew || !finished(c)));
+  const filtered = shown.length !== pool.length;
+  return (
+    <>
+      <p className="muted"><UkWithFi text={about} /></p>
+      {(filterable || pool.some(finished)) && (
+        <div className="list-filter" role="group" aria-label="Які картки показати">
+          {filterable && <><label className="field" htmlFor="pr-theme">{byCase ? "Один відмінок (за бажанням; інакше — вперемішку)" : "Тема карток"}</label>
+            <select id="pr-theme" value={theme} onChange={e => onTheme(e.target.value)}>
+              <option value="">{byCase ? "Усі вперемішку" : "Усі теми"} ({pool.length})</option>
+              {themes.map(t => <option key={t} value={t}>{t} ({pool.filter(c => groupLabel(c.group) === t).length})</option>)}
+            </select></>}
+          <label className="radio"><input type="checkbox" checked={onlyNew} onChange={e => onOnlyNew(e.target.checked)} /> Лише ще не пройдені</label>
+        </div>
+      )}
+      {filtered && <p className="muted" role="status" data-testid="card-count">Показано {shown.length} з {pool.length}.</p>}
+      {shown.length === 0 ? <p data-testid="card-list-empty">Тут усі картки вже пройдено. Зніми позначку «Лише ще не пройдені», щоб повторити будь-яку.</p> : (
+        <ul className="choices" aria-label={title}>
+          {shown.map(({ c, n }) => {
+            const preview = practicePreview(c);                                  // what the card is about — its prompt, never the answer
+            return <li key={c.id}><button type="button" className="choice" onClick={() => onOpen(c)}>
+              <span>Картка {n}{preview && <> ·{"\u00a0"}<span className="card-preview" lang={preview.lang}>{preview.lang === "uk" ? <UkWithFi text={preview.text} /> : preview.text}</span></>}</span>
+              <small>{namesTheCase(c) ? status(c) : `${groupLabel(c.group)} · ${status(c)}`}</small>
+            </button></li>;
+          })}
+        </ul>
+      )}
+    </>
+  );
+}
+
+/**
+ * Rektio and corpus-form cards are grouped by their case, and the case is what the learner has to decide: it is named
+ * only after the own answer — not in the heading, not beside the card in the list — or the first try is no longer
+ * independent and interleaving (interleaving-grammar) has nothing left to discriminate. A learner may still choose to
+ * practise one case on purpose with the filter.
+ */
+const namesTheCase = (c: PracticeCard) => c.kind === "rektio" || c.kind === "form";
 
 /** The own plan back next to the model: drawn as the argument map when it is one, else as the learner wrote it. */
 function PlanBack({ plan }: { plan: string }) {
@@ -98,7 +144,7 @@ function PlanBack({ plan }: { plan: string }) {
 
 function Lines({ lines }: { lines: PracticeLine[] }) {
   return <dl className="skill-lines">{lines.map((l, i) => (
-    <div key={i}><dt className="muted">{l.label_uk}</dt><dd className={l.lang === "fi" ? "prompt" : undefined} lang={l.lang}>{l.text}</dd></div>
+    <div key={i}><dt className="muted">{l.label_uk}</dt><dd className={l.lang === "fi" ? "prompt" : undefined} lang={l.lang}>{l.lang === "uk" ? <UkWithFi text={l.text} /> : l.text}</dd></div>
   ))}</dl>;
 }
 
@@ -170,8 +216,11 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
 
   return (
     <section className="panel" data-accent={card.attemptSkill} aria-labelledby="pr-run">
-      <Eyebrow accent={card.attemptSkill}>Практика без підказки · {meta.title}</Eyebrow>
-      <h1 id="pr-run"{...(card.kind === "rektio" ? { lang: "fi" } : {})}>{groupLabel(card.group)}</h1>
+      <Eyebrow accent={card.attemptSkill}>Практика без підказки · <UkWithFi text={meta.title} /></Eyebrow>
+      <h1 id="pr-run">{!namesTheCase(card) ? groupLabel(card.group)
+        : s.phase === "plan" || s.phase === "attempt"                         // the case IS the answer: named only after the own one
+          ? (card.kind === "rektio" ? "Відмінок вирішуєш сам(а)" : "Форму вирішуєш сам(а)")
+          : <><span lang="fi">{groupName(card.group)}</span>{groupNote(card.group) && ` (${groupNote(card.group)})`}</>}</h1>
       <ThresholdRoute steps={routeSteps} current={routeIndex} accent={card.attemptSkill} />
       <TrustNote />
       {kept && !saved && <p className="feedback" role="status" data-testid="practice-restored">Незавершену картку відновлено з цього пристрою{kept.session.phase !== "attempt" ? " — твоя перша відповідь лишилася такою, як була" : ""}.</p>}
@@ -217,11 +266,11 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
 
       {s.phase === "attempt" && (
         <form onSubmit={e => { e.preventDefault(); step({ type: "ANSWER", value }); }} noValidate>
-          {v.options_fi ? (
+          {v.choices ? (
             <fieldset className="choices-set">
               <legend>{card.kind === "time" ? "Обери варіант" : "Обери речення з тим самим значенням"}</legend>
-              {v.options_fi.map((o, i) => (
-                <label key={i} className="radio"><input type="radio" name="pr-choice" checked={value === String(i)} onChange={() => setValue(String(i))} /> <span lang="fi">{o}</span></label>
+              {v.choices.map(({ index, text_fi }) => (
+                <label key={index} className="radio"><input type="radio" name="pr-choice" checked={value === String(index)} onChange={() => setValue(String(index))} /> <span lang="fi">{text_fi}</span></label>
               ))}
             </fieldset>
           ) : (
@@ -257,11 +306,14 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
             return text && <p className="muted">{text}</p>;
           })()}
           {v.needsJudgement && (
-            <div className="actions" role="group" aria-label="Порівняй свою відповідь зі зразком">
+            <fieldset className="choices-set judge-set">
+              <legend>Твоя відповідь передає те саме, що й зразок? <span className="muted">(оцінюєш ти — це не бал)</span></legend>
+              <div className="actions">
               {(Object.keys(JUDGE_UK) as PracticeJudgement[]).map(j => (
                 <button key={j} type="button" className="btn secondary" aria-pressed={v.judged === j} onClick={() => step({ type: "JUDGE", judgement: j })}>{JUDGE_UK[j]}</button>
               ))}
             </div>
+            </fieldset>
           )}
           {v.needsJudgement && <p className="muted">Це самооцінка, не автоматична перевірка: правильних варіантів фінською буває кілька.{isSpacedKind(card) && ` Якщо «частково» чи «інакше» — ${hasOwnCue(card) ? "фраза повернеться" : "завдання повернеться"} на повторення (1, 3, 7, 14, 30 днів).`}</p>}
           {offerCue && (
@@ -290,7 +342,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
       {s.phase === "transfer" && v.transfer && (
         <form onSubmit={e => void finish(e)} noValidate>
           <p className="muted">{v.transfer.label_uk}</p>
-          <p className={v.transfer.lang === "fi" ? "prompt" : undefined} lang={v.transfer.lang}>{v.transfer.text}</p>
+          <p className={v.transfer.lang === "fi" ? "prompt" : undefined} lang={v.transfer.lang}>{v.transfer.lang === "uk" ? <UkWithFi text={v.transfer.text} /> : v.transfer.text}</p>
           <label className="field" htmlFor="pr-transfer">{speaking ? "Твої репліки фінською (можна сказати вголос; без оцінки)" : "Твій текст фінською (без оцінки)"}</label>
           <textarea id="pr-transfer" className="answer" lang="fi" rows={3} maxLength={PRACTICE_MAX_CHARS} disabled={saving} value={value} onChange={e => setValue(e.target.value)} />
           {error && <p className="feedback error" role="alert">{error}</p>}

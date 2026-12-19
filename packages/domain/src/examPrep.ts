@@ -16,11 +16,12 @@ export const EXAM_RETEST_AFTER_DAYS = 14;
 
 export interface PrepAttempt {
   sessionId: string; blueprintId: string; skills: PrepSkill[] | null; finishedAt: string;
-  bySkill: Record<PrepSkill, { correct: number; objective: number; ungraded: number; unanswered: number }>;
+  bySkill: Record<PrepSkill, { correct: number; objective: number; ungraded: number; unanswered: number; unheard?: number }>;
 }
 export interface SetStatus { blueprintId: string; seen: PrepSkill[]; unseenForChoice: boolean }
 export interface RetestPlan { lastOn: string | null; retestOn: string | null; due: boolean; unseenBlueprint: string | null; noneLeft: boolean }
-export interface LearnFocus { skill: PrepSkill; wrong: number; unanswered: number; ungraded: number }
+/** `unheard`: listening answers not counted because the recording never sounded on the device (R11-13, examAudio.ts). */
+export interface LearnFocus { skill: PrepSkill; wrong: number; unanswered: number; ungraded: number; unheard: number }
 
 const skillsOf = (a: { skills: PrepSkill[] | null }): PrepSkill[] => a.skills ?? [...EXAM_SKILLS];
 const localDay = (iso: string) => {
@@ -76,10 +77,25 @@ export function retestPlan(history: readonly PrepAttempt[], blueprintIds: readon
   return { lastOn, retestOn, due: Boolean(unseen) && dayNumber(today) >= dayNumber(retestOn), unseenBlueprint: unseen, noneLeft: !unseen };
 }
 
+/**
+ * TZ-EXAM-19: the delayed re-check runs on tasks the learner has not seen. Starting `blueprintId` now — while a
+ * re-check is planned but not yet due — uses up that check when no OTHER set stays unseen for the same skills.
+ * The learner is told before choosing; nothing is blocked (a learner may want the new set today). A repeat of a
+ * familiar set uses nothing up, and a due re-check is exactly what the unseen set is for.
+ */
+export function usesUpRetest(history: readonly PrepAttempt[], blueprintIds: readonly string[], blueprintId: string, skills: readonly PrepSkill[], today: string): boolean {
+  if (!skills.length) return false;
+  const plan = retestPlan(history, blueprintIds, today);
+  if (!plan.retestOn || plan.due) return false;
+  const statuses = setStatuses(history, blueprintIds, skills);
+  if (!statuses.find(s => s.blueprintId === blueprintId)?.unseenForChoice) return false;
+  return !statuses.some(s => s.blueprintId !== blueprintId && s.unseenForChoice);
+}
+
 /** What to review in LEARN after a rehearsal, per skill — counts, never a level or a grade. */
 export function learnFocus(bySkill: PrepAttempt["bySkill"]): LearnFocus[] {
   return EXAM_SKILLS.map(skill => {
     const b = bySkill[skill];
-    return { skill, wrong: Math.max(0, b.objective - b.correct), unanswered: b.unanswered, ungraded: b.ungraded };   // unanswered is not part of objective
-  }).filter(f => f.wrong + f.unanswered + f.ungraded > 0);
+    return { skill, wrong: Math.max(0, b.objective - b.correct), unanswered: b.unanswered, ungraded: b.ungraded, unheard: b.unheard ?? 0 };   // unanswered is not part of objective
+  }).filter(f => f.wrong + f.unanswered + f.ungraded + f.unheard > 0);
 }

@@ -1,9 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
+import { charsPerLine } from "./helpers.ts";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
-const startedPlaying = (page: Page) => page.locator("audio").evaluate(a => a.dispatchEvent(new Event("play")));
+const startedPlaying = (page: Page) => page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
 async function open(page: Page) {
   await page.goto("./");
   await page.getByTestId("nav-listening").click();
@@ -32,10 +33,17 @@ test("IV-REQ-04: learner-started audio first; no text or key before answering; k
   await expect(page.getByRole("heading", { name: "Головне: про що це?" })).toBeVisible();
   await expect(page.locator(".transcript")).toHaveCount(0);
   await expect(page.locator(".learning-cue")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();                     // no key seen yet: may discard
   expect(await serious(page)).toEqual([]);
   await answerAll(page);
   await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
   await expect(page.locator(".learning-cue").first()).toHaveText("Takin väri");
+  // a miss names the own choice beside the key; a hit names only the key
+  const rows = await page.locator("ol.skill-lines > li").allInnerTexts();
+  expect(rows.some(r => r.includes("Ще не так"))).toBe(true);
+  for (const r of rows) expect(r.includes("Ще не так") ? /твоя відповідь: \S.* · ключ: \S/.test(r) : !r.includes("твоя відповідь")).toBe(true);
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);                    // keys shown: no restart
+  await expect(page.getByTestId("no-discard")).toBeVisible();
   await expect(page.locator("audio track")).toHaveCount(0);
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   await expect(page.locator(".transcript")).toContainText("Sofia oli tilannut");
@@ -46,6 +54,39 @@ test("IV-REQ-04: learner-started audio first; no text or key before answering; k
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
+});
+
+test("a recording listened to again is practice: no second «Правильно» first answer, a repeat note, and the scored count stays the first listen (LE-01)", async ({ page }) => {
+  const listenOnce = async () => {
+    await open(page);
+    await startedPlaying(page);
+    await page.getByRole("button", { name: "До питань" }).click();
+    await answerAll(page);
+    await page.getByRole("button", { name: "Зберегти результат" }).click();
+  };
+  const listeningLine = async () => {
+    await page.goto("./");
+    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    return page.locator(".skill-lines li", { hasText: "Аудіювання" });
+  };
+  await listenOnce();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
+  const first = (await (await listeningLine()).innerText()).match(/(\d+) з 4 перевірених відповідей правильні; 0 без оцінки/);
+  expect(first).not.toBeNull();
+
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await startedPlaying(page);
+  await page.getByRole("button", { name: "До питань" }).click();
+  await expect(page.getByTestId("ls-repeat")).toContainText("цього разу відповіді — повторення, без балу");
+  await answerAll(page);
+  await expect(page.locator("ol.skill-lines > li strong", { hasText: /^Правильно$/ })).toHaveCount(0);
+  await expect(page.locator("ol.skill-lines > li").first()).toContainText("Повторення: на це питання ти вже відповідав(ла) — без балу.");
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Це повторення: відповіді збережено без балу/)).toBeVisible();
+  await expect(await listeningLine()).toContainText(`${first![1]} з 4 перевірених відповідей правильні; 4 без оцінки`);
 });
 
 test("mediation after listening: explain what you heard to a friend without Finnish; recording stays to replay, no transcript, no model, ungraded", async ({ page }) => {
@@ -77,6 +118,55 @@ test("mediation after listening: explain what you heard to a friend without Finn
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   // The relay is kept as ungraded listening evidence; the four checked answers stay exactly as they were.
   await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 1 без оцінки");
+});
+
+test("glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  await expect(page.locator(".gloss-term")).toHaveCount(0);
+  await startedPlaying(page);
+  await page.getByRole("button", { name: "До питань" }).click();
+  await expect(page.locator(".gloss-term")).toHaveCount(0);
+  await answerAll(page);
+  await expect(page.locator(".gloss-term")).toHaveCount(0);                                        // the keys first, the words with the text
+  await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
+  const terms = page.locator(".transcript .gloss-term");
+  await expect(terms).toHaveCount(8);
+  await expect(page.getByTestId("gloss-box")).toHaveAttribute("data-open", "false");
+  await expect(page.getByText("Переклади слів — чернетка, ще не перевірена викладачем фінської (S2).")).toBeVisible();
+  // A word high in the long transcript: its meaning shows at once at the bottom of the phone screen.
+  await terms.first().click();
+  const box = page.getByTestId("gloss-box");
+  await expect(box).toHaveAttribute("data-open", "true");
+  await expect(box.getByRole("status")).toHaveText("kokotaulukon — таблицю розмірів");
+  const rect = (await box.boundingBox())!;
+  expect(rect.y + rect.height).toBeLessThanOrEqual(844 + 1);
+  expect(rect.y).toBeGreaterThan(0);
+  await box.getByRole("button", { name: "Словникова форма" }).click();
+  await expect(box).toContainText("Словникова форма: kokotaulukko — таблиця розмірів");
+  await terms.nth(3).click();                                                                       // one meaning at a time
+  await expect(box.getByRole("status")).toHaveText("varastossa — на складі");
+  await expect(box).not.toContainText("Словникова форма:");                                        // the next word opens without its form
+  await expect(terms.first()).toHaveAttribute("aria-expanded", "false");
+  await expect(terms.nth(3)).toHaveAttribute("aria-expanded", "true");
+  expect(await serious(page)).toEqual([]);
+  await terms.nth(3).click();
+  await expect(box).toHaveAttribute("data-open", "false");
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();          // a gloss after the answers changes none of them
+  await page.goto("./");
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
+
+  // The transcript as support before the answers carries no glosses: the words come only after the own answers.
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Muuttunut bussireitti/ }).click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await page.getByRole("button", { name: "Показати текст (підтримка)" }).click();
+  await expect(page.locator(".transcript")).toBeVisible();
+  await expect(page.locator(".gloss-term")).toHaveCount(0);
+  await expect(page.getByTestId("gloss-box")).toHaveCount(0);
 });
 
 test("support before answering (transcript) is allowed for accessibility but saved ungraded", async ({ page }) => {
@@ -167,6 +257,8 @@ test("evidence-guided-listening: only in the review after the answers, the trans
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   const marks = page.getByTestId("answer-places").locator("mark");
   await expect(marks).toHaveCount(3);
+  // At desktop width the transcript keeps the measure of long Finnish text (~70 characters a line), not the panel's full width.
+  expect(await charsPerLine(page, ".prompt.transcript")).toBeLessThanOrEqual(75);
   expect((await marks.allInnerTexts()).map(t => /питання (\d)/.exec(t)![1]).sort()).toEqual(["1", "2", "3"]);
   const replay = page.getByRole("button", { name: /Послухати, де це сказано \(приблизно з \d+ с\)/ });
   await expect(replay).toHaveCount(3);
@@ -182,4 +274,41 @@ test("evidence-guided-listening: only in the review after the answers, the trans
   await replay.nth(2).click();
   expect(Math.round(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).currentTime))).toBe(sec);
   expect(await serious(page)).toEqual([]);
+});
+
+test("listening list: a clip length a learner can picture («24 с», «2 хв 24 с»), never a decimal minute; the noun agrees with the number", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  const list = page.getByRole("list").filter({ has: page.getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }) }).first();
+  const rows = await list.locator("small").allInnerTexts();
+  expect(rows.length).toBeGreaterThan(5);
+  for (const r of rows) {
+    expect(r).not.toMatch(/\d\.\d\s*хв/);                                                       // no «0.4 хв»
+    expect(r).toMatch(/(\d+ хв( \d+ с)?|\d+ с) · \d+ (питання|питань)/);
+    const n = Number(/(\d+) (питання|питань)/.exec(r)![1]);
+    expect(r).toContain(n >= 5 && n <= 20 ? `${n} питань` : `${n} питання`);
+  }
+});
+
+test("first answers are honest evidence: the options are shown in a fixed per-question order, not the file order — «always the first option» is no longer «always right»; the key counts wherever it stands; the player says how long the recording is", async ({ page }) => {
+  await open(page);
+  // The player loads nothing ahead (preload="none"), so its own clock reads 0:00 until played: the length is said beside it.
+  await expect(page.getByTestId("audio-length")).toHaveText("2 хв 23 с");
+  await startedPlaying(page);
+  await page.getByRole("button", { name: "До питань" }).click();
+  // In the file the key of every question of this lesson is its first option.
+  const shownFirst: string[] = [];
+  for (let i = 0; i < 4; i++) {
+    await expect(page.getByText(`Питання ${i + 1} з 4`)).toBeVisible();
+    shownFirst.push(await page.locator('input[name="lq"]').first().locator("xpath=..").innerText());
+    await page.locator('input[name="lq"]').first().check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  const verdicts = await page.locator(".skill-lines li strong").allInnerTexts();
+  expect(verdicts).toHaveLength(4);
+  expect(verdicts.filter(v => v === "Правильно").length).toBeLessThan(4);                  // the old «all right» is gone
+  // Each verdict follows the TEXT chosen: «Правильно» exactly where the first shown option is the key.
+  const keys = await page.locator(".skill-lines li .learning-cue").allInnerTexts();
+  shownFirst.forEach((chosen, i) => expect(verdicts[i]).toBe(chosen.trim() === keys[i]!.trim() ? "Правильно" : "Ще не так"));
 });

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -7,11 +7,17 @@ async function throughReading(page: Page) {
   await page.goto("./");
   await page.getByRole("button", { name: "Стартова діагностика" }).click();
   await expect(page.locator(".learning-cue")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);   // nothing to discard yet
   await page.getByLabel("Tapaamispäivä").check();
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Täydellinen kielitaito").check();       // wrong on purpose
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
+  // A wrong answer names both the learner's own choice and the key — a bare form read as «my answer».
+  const lines = page.locator("ol.skill-lines li");
+  await expect(lines.nth(0)).toContainText("Правильно з першої спроби · Tapaamispäivä");
+  await expect(lines.nth(1)).toContainText("Ще не так · твоя відповідь: Täydellinen kielitaito · ключ: Ei kumpaakaan näistä");
   await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
 }
 async function throughWriting(page: Page) {
@@ -78,4 +84,18 @@ test("speaking voice needs explicit consent; recording stays in the tab and only
   }));
   expect(stored).toContain("Voice recorded this session (not retained)");
   expect(stored).not.toMatch(/blob:|data:audio/);
+});
+
+test("on a phone the second reading question takes the focus in place; the step still opens at its heading", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Стартова діагностика" }).click();
+  await expect(page.getByRole("heading", { name: "Читання" })).toBeFocused();
+  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  const next = page.locator(".question-focus", { hasText: "Питання 2 з" });
+  await expect(next).toBeFocused();
+  const top = await next.evaluate(e => e.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(0);
+  expect(top).toBeLessThan(844);
 });

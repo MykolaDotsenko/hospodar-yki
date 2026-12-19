@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -18,6 +18,8 @@ async function toTransfer(page: Page) {
   await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
   await expect(page.getByRole("heading", { name: "Знайди проблеми в чужій чернетці" })).toBeVisible();
   await expect(page.locator(".learning-cue")).toHaveCount(0);
+  // the other person's draft is judged against the task, so the task and its points stay in view
+  await expect(page.getByTestId("clinic-task-again")).toContainText(/Завдання: Kirjoita isännöitsijälle.*що має бути в тексті: paikka · ajankohta/);
   await page.getByLabel(/Minulla on huono seinä kylpyhuone/).check();
   await page.getByRole("button", { name: "Показати, що варто змінити" }).click();
   await expect(page.getByText("Ти це помітив(ла).")).toHaveCount(1);
@@ -26,7 +28,9 @@ async function toTransfer(page: Page) {
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Далі: зразок" }).click();
   await expect(page.getByText(MODEL_START)).toBeVisible();
+  await expect(page.getByTestId("clinic-task-again")).toContainText("Kirjoita isännöitsijälle");
   await page.getByRole("button", { name: "Переписати свій текст" }).click();
+  await expect(page.getByTestId("clinic-task-again")).toContainText("Kirjoita isännöitsijälle");   // rewriting to the task
   const rewrite = page.getByLabel(/Твій переписаний текст/);
   await expect(rewrite).toHaveValue(DRAFT);
   // CURATED-09: the rubric's criteria as a wider self-check — labels only, never a weight, score or YKI scale.
@@ -39,6 +43,7 @@ async function toTransfer(page: Page) {
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
   await expect(page.getByRole("heading", { name: "Нова ситуація — без зразка" })).toBeVisible();
   await expect(page.getByText(MODEL_START)).toHaveCount(0);
+  await expect(page.getByTestId("clinic-task-again")).toHaveCount(0);                              // the new task has its own prompt
   await expect(page.getByText(DRAFT)).toHaveCount(0);
 }
 
@@ -47,7 +52,7 @@ test("writing criteria (CURATED-09): the rewrite step offers the rubric's criter
   await expect(page.getByTestId("writing-criteria")).toHaveCount(0);   // the new situation has no criteria list (no model, no scale)
 });
 
-test("IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded", async ({ page }) => {
+test("IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded; the task stays in view while judging and rewriting", async ({ page }) => {
   await toTransfer(page);
   await page.getByLabel(/Твій новий текст/).fill("Hei! Keittiön ikkunasta vetää kylmää. Sopiiko huolto tiistaina tai torstaina?");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
@@ -140,4 +145,124 @@ test("planning is optional: 'Без плану' goes straight to writing with no
   await expect(page.getByLabel(/Твій текст фінською/)).toBeVisible();
   await expect(page.getByTestId("clinic-plan")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /скласти план/ })).toHaveCount(0);           // offered once
+});
+
+test("«відновлено» only after a real return: saving the own draft and going on does not claim the workshop was restored; a reload does", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.locator("main ul button.choice").first().click();
+  await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneessa on kosteutta. Huomasin sen viime viikolla. Voisitteko tulla katsomaan?");
+  await page.getByRole("button", { name: /Готово — перевірити себе/ }).click();
+  await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
+  await expect(page.getByRole("heading", { name: "Знайди проблеми в чужій чернетці" })).toBeVisible();
+  await expect(page.getByText(/відновлено з перевіреної чернетки/)).toHaveCount(0);       // nothing was restored
+  await page.reload();
+  await page.getByTestId("nav-writing").click();
+  await expect(page.getByText(/відновлено з перевіреної чернетки/)).toBeVisible();        // now it was
+});
+
+test("a neutral word count under the own text: no target, no score", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.locator("main ul button.choice").first().click();
+  await expect(page.getByTestId("word-count")).toHaveText("Слів: 0");
+  await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneessa on kosteutta, ja se on huono asia. Yhteys-tiedot alla.");
+  await expect(page.getByTestId("word-count")).toHaveText("Слів: 11");
+  expect(await page.getByTestId("word-count").innerText()).not.toMatch(/%|з \d|мінімум|максимум|YKI/);
+});
+
+test("a fresh workshop: the Finnish task comes before the save notice; nothing to discard → no discard button; own text brings it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  const discard = page.getByRole("button", { name: "Відкинути незавершену чернетку" });
+  await expect(discard).toHaveCount(0);
+  const prompt = await page.locator(".prompt[lang=fi]").first().boundingBox();
+  const notice = await page.getByTestId("clinic-save-state").boundingBox();
+  expect(prompt!.y).toBeLessThan(notice!.y);
+  expect(prompt!.y + prompt!.height).toBeLessThan(844);                                        // the task is on the first screen
+  await page.getByLabel(/Твій текст фінською/).fill(DRAFT);
+  await expect(discard).toBeVisible();
+  await expect(page.getByTestId("clinic-save-state")).toContainText("Чернетку збережено на цьому пристрої");
+});
+
+test("peer-writing-with-prompts: once the own text is frozen, the learner may send it with the partner's questions themselves — task, own text, questions, never the model; the partner's answer sits beside the rewrite for the session only", async ({ page }) => {
+  await page.addInitScript(() => {                           // the OS share sheet and clipboard, observed instead of used
+    const w = window as unknown as { __sent: string[] };
+    w.__sent = [];
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (t: string) => { w.__sent.push(`copy:${t}`); } } });
+    Object.defineProperty(navigator, "share", { configurable: true, value: async (d: { text: string }) => { w.__sent.push(`share:${d.text}`); } });
+  });
+  const sent = () => page.evaluate(() => (window as unknown as { __sent: string[] }).__sent);
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  await expect(page.getByTestId("peer-share")).toHaveCount(0);                                   // the first attempt is the learner's own
+  await page.getByLabel(/Твій текст фінською/).fill(DRAFT);
+  await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
+  await expect(page.getByRole("heading", { name: "Перевір себе" })).toBeVisible();
+
+  const share = page.getByTestId("peer-share");
+  await share.locator("summary").click();
+  await expect(share.locator(".peer-questions li")).toHaveCount(6);
+  await expect(share).toContainText("редакторська чернетка");                                    // beta: S2-pending questions are labelled
+  const sheet = await page.getByTestId("peer-sheet").inputValue();
+  expect(sheet).toContain(DRAFT);
+  expect(sheet).toContain("Kirjoita isännöitsijälle");
+  expect(sheet).toContain("paikka · ajankohta");
+  expect(sheet).toContain("Mitä puuttuu?");
+  expect(sheet).toContain("не виправляй — виправлю сам(а)");
+  expect(sheet).not.toContain(MODEL_START);
+  expect(sheet).not.toMatch(/Olena|@|hospodar-yki:/);                                            // no name, address or device data
+  await share.getByRole("button", { name: "Скопіювати лист" }).click();
+  await expect(share.getByRole("status")).toContainText("Скопійовано");
+  await share.getByRole("button", { name: "Поділитися" }).click();
+  await expect(share.getByRole("status")).toContainText("Передано");
+  expect(await sent()).toEqual([`copy:${sheet}`, `share:${sheet}`]);                             // exactly the sheet shown, only on the learner's press
+  expect(await serious(page)).toEqual([]);
+
+  // waiting for the partner: the workshop keeps the frozen text, and the model stays closed
+  await page.getByRole("button", { name: "Зберегти та вийти" }).click();
+  await page.reload();
+  await page.getByTestId("nav-writing").click();
+  await expect(page.getByRole("heading", { name: "Перевір себе" })).toBeVisible();
+  await expect(page.getByText(MODEL_START)).toHaveCount(0);
+  await page.getByLabel("paikka").check();
+  await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
+  await page.getByRole("button", { name: "Показати, що варто змінити" }).click();
+  await page.getByRole("button", { name: "Далі: зразок" }).click();
+  await page.getByRole("button", { name: "Переписати свій текст" }).click();
+
+  const feedback = page.getByTestId("peer-feedback");
+  await feedback.locator("summary").first().click();
+  const note = "Rivi 2: mikä seinä? Kerro myös, milloin olet kotona.";
+  await feedback.getByLabel(/Встав відповідь партнера/).fill(note);
+  await expect(feedback).toContainText("Партнер теж може помилятися");
+  await expect(page.getByLabel(/Твій переписаний текст/)).toHaveValue(DRAFT);                   // the author revises — nothing is applied for them
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Зберегти та вийти" }).click();
+  await page.reload();
+  await page.getByTestId("nav-writing").click();
+  await expect(page.getByRole("heading", { name: "Перепиши свій текст" })).toBeVisible();
+  await page.getByTestId("peer-feedback").locator("summary").first().click();
+  await expect(page.getByTestId("peer-feedback").getByLabel(/Встав відповідь партнера/)).toHaveValue("");   // never stored
+  const stored = await page.evaluate(async () => {                                            // every store of every database, and localStorage
+    const out: string[] = [JSON.stringify(Object.entries(localStorage))];
+    for (const { name } of await indexedDB.databases()) {
+      if (!name) continue;
+      const db = await new Promise<IDBDatabase>((ok, fail) => { const r = indexedDB.open(name); r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error); });
+      for (const store of Array.from(db.objectStoreNames)) out.push(JSON.stringify(await new Promise((ok, fail) => {
+        const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error);
+      })));
+      db.close();
+    }
+    return out.join("\n");
+  });
+  expect(stored).toContain("Kylpyhuoneen seinässä");                                             // the own draft is kept…
+  expect(stored).not.toContain("Rivi 2");                                                        // …the partner's answer never is
+  await page.getByLabel(/Твій переписаний текст/).fill(DRAFT + " Olen kotona arkisin kello 17 jälkeen.");
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await expect(page.getByTestId("peer-feedback")).toHaveCount(0);                                // the new situation is independent
+  await expect(page.getByTestId("peer-share")).toHaveCount(0);
 });

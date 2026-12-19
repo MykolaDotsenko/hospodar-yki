@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 /** Майстерня слабких місць (error-bottleneck-deliberate, interleaving-grammar; PSY-06, COG-10, GL-03). */
 const T0 = new Date("2026-11-03T09:00:00+02:00");
@@ -31,7 +31,7 @@ async function wrongMission(page: Page) {
   await expect(page.getByRole("heading", { name: "Майстерня слабких місць", level: 1 })).toBeVisible();
 }
 
-test("workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms; a delayed check comes after 7 days", async ({ page }) => {
+test("workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms without naming which form comes next; a delayed check comes after 7 days", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await openWorkshop(page);
   await expect(page.getByText(/Ще немає твоїх відповідей у граматичних місіях/)).toBeVisible();
@@ -40,7 +40,9 @@ test("workshop: two wrong FIRST answers make a family a weak spot; the set mixes
   expect(await serious(page)).toEqual([]);
 
   const location = page.locator(".workshop-family[data-family=location]");
-  await expect(location).toContainText("inessiivi → elatiivi → illatiivi → adessiivi → allatiivi");   // interleaved, not blocked
+  await expect(location).toContainText("У наборі: 5 нових завдань упереміш (5 форм цієї родини) — яку де вжити, вирішуєш сам(а).");
+  await expect(location).not.toContainText(" → ");                                         // the order of forms would name each next answer
+  await expect(page.locator(".workshop-family[data-family=rektio]")).toContainText("У наборі: 3 нові завдання упереміш (2 форми цієї родини)");   // nouns agree with numbers
   await page.getByTestId("workshop-location").click();
   await wrongMission(page);
   await expect(location).toHaveAttribute("data-bottleneck", "no");                           // one wrong answer is not a pattern
@@ -52,7 +54,7 @@ test("workshop: two wrong FIRST answers make a family a weak spot; the set mixes
   await expect(location.locator(".workshop-flag")).toContainText("Твоє слабке місце — перша відповідь неправильна у 2 різних завданнях");
   await expect(page.locator(".workshop-family").first()).toHaveAttribute("data-family", "location");   // weak spots first
   await expect(location).toContainText("Перевірка на новому завданні — з 10.11.2026");
-  await expect(location).not.toContainText("inessiivi → elatiivi →");                      // seen tasks never come back in the set
+  await expect(location).not.toContainText(" → ");                                         // seen tasks never come back in the set (domain test); no form order
   expect(await page.locator("main").innerText()).not.toMatch(/рівень \d|\d\s*%|опанован|mastered/i);   // no level, percentage or mastery claim
   expect(await serious(page)).toEqual([]);
   await page.goto("./");

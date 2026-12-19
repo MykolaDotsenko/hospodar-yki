@@ -130,6 +130,21 @@ export function hasDiagnosticEvidence(state: Pick<LearnerState, "diagnostics" | 
   return (state.archivedDiagnosticIds ?? []).includes(taskId) || (state.diagnostics ?? []).some(d => d.taskId === taskId);
 }
 
+/** One entry for addDiagnostic, as the evidence functions of the missions return it. */
+export interface DiagnosticEvidence { skill: Skill; taskId: string; status: "scored" | "ungraded"; correct?: boolean; response?: string }
+/**
+ * LE-01, IV-REQ-03: a keyed answer to an item the learner has answered before — its key was shown then — is not a new
+ * first attempt. Reading a text again, listening again, repeating a masterclass or re-running the diagnostic keeps such
+ * answers as ungraded practice with the match noted, so counts of checked answers stay first exposures only (the
+ * practice cards do the same, see practiceEvidence). `state` is the state BEFORE this save; ungraded entries pass as they are.
+ */
+export function keepFirstAttempts(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, evidence: readonly DiagnosticEvidence[]): DiagnosticEvidence[] {
+  return evidence.map(e => e.status === "scored" && hasDiagnosticEvidence(state, e.taskId)
+    ? { skill: e.skill, taskId: e.taskId, status: "ungraded" as const,
+        response: `[repeat: answered before with its key shown; matched the key: ${e.correct === true ? "yes" : "no"}]${e.response ? " " + e.response : ""}` }
+    : e);
+}
+
 /** Same tolerant V1 reader as the legacy app (filters + caps are audited by R11 preflight). */
 export function readState(raw: string | null | undefined): { state: LearnerState; recovered: boolean } {
   if (!raw) return { state: blankState(), recovered: false };
@@ -228,6 +243,16 @@ export function dueCards(state: LearnerState, today: LocalDate = localDate()): A
     .filter(([, c]) => c && typeof c.due === "string" && c.due <= today)
     .sort((a, b) => a[1].due.localeCompare(b[1].due))
     .map(([id, card]) => ({ id, ...card }));
+}
+
+/**
+ * The nearest day after `today` with planned reviews, and how many fall on it — so «nothing due today» is never said as
+ * «nothing planned» when a review waits tomorrow. Only cards the caller still has content for (`known`) count.
+ */
+export function nextReviewDay(state: LearnerState, known: (id: string) => boolean, today: LocalDate = localDate()): { day: LocalDate; count: number } | null {
+  const days = Object.entries(state.cards)
+    .filter(([id, c]) => known(id) && c && typeof c.due === "string" && c.due > today).map(([, c]) => c.due).sort();
+  return days.length ? { day: days[0]!, count: days.filter(d => d === days[0]).length } : null;
 }
 
 export interface MissionResult {

@@ -7,25 +7,40 @@
  *   transfer   writing or speaking task on the same topic without the text → ungraded
  *   done
  *
+ * Word glosses on demand (method glosses, IV2-01): a few marked words of the text open ONE Ukrainian meaning at a time
+ * (its dictionary form on request). Support, not a key: from the question being answered when the first gloss was
+ * opened, every later answer is saved as `supported` and ungraded — never independent evidence (IV2-AC-14).
+ *
  * Exam isolation (EXAM-11, YKI-FID-07): items used by an EXAM blueprint are never offered in LEARN.
  */
 export interface ReadingQuestion {
   id: string; type: "single_choice" | "true_false" | "open"; prompt_fi?: string; statement_fi?: string;
   options_fi?: string[]; correct_index?: number; answer?: boolean; model_answer_fi?: string; evidence_fi: string;
 }
+/** One word or short phrase of the text and its contextual Ukrainian meaning; `base_uk` names the dictionary form. */
+export interface ReadingGloss { term_fi: string; gloss_uk: string; base_uk?: string }
+/** Anti-overload: at most this many glossed words per text (IV2-01). */
+export const READING_GLOSS_MAX = 8;
 export interface ReadingItem {
   id: string; title_fi: string; text_fi: string; questions: ReadingQuestion[];
   speaking_transfer_fi: string; writing_transfer_fi: string; quality_status: string; is_official_exam: boolean;
+  /** Draft glosses joined from their own bank (reading-glosses-v1.json); absent = no glosses. */
+  glosses?: ReadingGloss[];
 }
 export type ReadingPhase = "questions" | "feedback" | "transfer" | "done";
 export type ReadingJudgement = "same" | "partly" | "different";
 export interface ReadingSession {
   itemId: string; phase: ReadingPhase; index: number; answers: Record<string, string>;
   judged: Record<string, ReadingJudgement>; transferKind: "writing" | "speaking"; transfer: string;
+  /** Index of the question being answered when the first gloss was opened; it and every later answer are supported. */
+  glossFrom?: number;
+  /** Glossed words opened, in order, once each (gloss exposure; kept only in the session and its draft). */
+  glossed?: string[];
 }
 export type ReadingEvent =
   | { type: "ANSWER"; questionId: string; value: string } | { type: "JUDGE"; questionId: string; judgement: ReadingJudgement }
-  | { type: "TO_TRANSFER"; kind: "writing" | "speaking" } | { type: "SUBMIT_TRANSFER"; text: string };
+  | { type: "TO_TRANSFER"; kind: "writing" | "speaking" } | { type: "SUBMIT_TRANSFER"; text: string }
+  | { type: "GLOSS"; term: string };
 
 export class ReadingError extends Error {
   constructor(public readonly code: "NOT_ALLOWED" | "EMPTY" | "INVALID" | "NOT_JUDGED", m: string) { super(m); this.name = "ReadingError"; }
@@ -43,6 +58,53 @@ export function evidenceSpans(item: Pick<ReadingItem, "text_fi" | "questions">):
   return sorted.map(({ questionId, start, end }) => ({ questionId, start, end }));
 }
 
+const wordAt = (term: string) => new RegExp(`(?<![\\p{L}\\p{N}])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
+
+/** Where each glossed term is marked: its first whole-word occurrence, in text order; null if missing or overlapping. */
+export function glossMarks(text: string, glosses: readonly ReadingGloss[]): { term: string; start: number; end: number }[] | null {
+  const hits = glosses.map(g => { const m = wordAt(g.term_fi).exec(text); return m ? { term: g.term_fi, start: m.index, end: m.index + g.term_fi.length } : null; });
+  if (hits.some(h => h === null)) return null;
+  const sorted = (hits as { term: string; start: number; end: number }[]).sort((a, b) => a.start - b.start);
+  for (let i = 1; i < sorted.length; i++) if (sorted[i]!.start < sorted[i - 1]!.end) return null;
+  return sorted;
+}
+
+/**
+ * The text split into runs, the FIRST whole-word occurrence of each glossed term marked (one mark per word keeps the
+ * page calm). Null when a term is missing from the text or two marks would overlap.
+ */
+export function glossRuns(text: string, glosses: readonly ReadingGloss[]): { text: string; term: string | null }[] | null {
+  const sorted = glossMarks(text, glosses);
+  if (!sorted) return null;
+  const runs: { text: string; term: string | null }[] = [];
+  let pos = 0;
+  for (const h of sorted) {
+    if (h.start > pos) runs.push({ text: text.slice(pos, h.start), term: null });
+    runs.push({ text: text.slice(h.start, h.end), term: h.term });
+    pos = h.end;
+  }
+  if (pos < text.length) runs.push({ text: text.slice(pos), term: null });
+  return runs;
+}
+
+/**
+ * A gloss set fits its text: at most READING_GLOSS_MAX, each a short Ukrainian meaning (no Finnish letters) of a whole
+ * word that occurs in the text, no word twice, no two marks overlapping. Absent = valid (no glosses). Used for reading
+ * texts and listening transcripts alike.
+ */
+export function validWordGlosses(g: unknown, text: string): boolean {
+  if (g === undefined) return true;
+  if (!Array.isArray(g) || g.length > READING_GLOSS_MAX) return false;
+  const terms = new Set<string>();
+  for (const x of g as ReadingGloss[]) {
+    if (!x || typeof x.term_fi !== "string" || !x.term_fi.trim() || x.term_fi.length > 40 || terms.has(x.term_fi) ||
+        typeof x.gloss_uk !== "string" || x.gloss_uk.length > 80 || !/\p{Script=Cyrillic}/u.test(x.gloss_uk) || /[äöåÄÖÅ]/.test(x.gloss_uk) ||
+        (x.base_uk !== undefined && (typeof x.base_uk !== "string" || !x.base_uk.trim() || x.base_uk.length > 120))) return false;
+    terms.add(x.term_fi);
+  }
+  return glossRuns(text, g as ReadingGloss[]) !== null;
+}
+
 export function validateReadingItem(x: unknown): x is ReadingItem {
   const i = x as ReadingItem;
   if (!i || !/^[a-z\d_-]{1,90}$/i.test(String(i.id)) || typeof i.text_fi !== "string" || !Array.isArray(i.questions) || i.questions.length < 1 ||
@@ -51,7 +113,7 @@ export function validateReadingItem(x: unknown): x is ReadingItem {
     (q.type === "single_choice" && Array.isArray(q.options_fi) && Number.isInteger(q.correct_index) && q.correct_index! >= 0 && q.correct_index! < q.options_fi.length) ||
     (q.type === "true_false" && typeof q.answer === "boolean" && typeof q.statement_fi === "string") ||
     (q.type === "open" && typeof q.model_answer_fi === "string")));
-  return okQ && evidenceSpans(i) !== null;
+  return okQ && evidenceSpans(i) !== null && validWordGlosses(i.glosses, i.text_fi);
 }
 
 /** LEARN pool = reading items minus anything an EXAM blueprint uses (held-out isolation). */
@@ -89,6 +151,13 @@ export function readingReducer(s: ReadingSession, item: ReadingItem, e: ReadingE
       if (item.questions.some(q => q.type === "open" && !(q.id in s.judged))) throw new ReadingError("NOT_JUDGED", "Compare your open answers first");
       return { ...s, phase: "transfer", transferKind: e.kind === "speaking" ? "speaking" : "writing" };
     }
+    case "GLOSS": {
+      const g = item.glosses?.find(x => x.term_fi === e.term);
+      if (!g || (s.phase !== "questions" && s.phase !== "feedback")) return no();
+      const glossed = s.glossed?.includes(g.term_fi) ? s.glossed : [...(s.glossed ?? []), g.term_fi];
+      const glossFrom = s.glossFrom ?? (s.phase === "questions" ? s.index : undefined);    // after the answers a gloss supports nothing
+      return { ...s, glossed, ...(glossFrom !== undefined ? { glossFrom } : {}) };
+    }
     case "SUBMIT_TRANSFER": {
       if (s.phase !== "transfer") return no();
       const t = e.text.trim();
@@ -100,6 +169,9 @@ export function readingReducer(s: ReadingSession, item: ReadingItem, e: ReadingE
 
 const correctOf = (q: ReadingQuestion, v: string | undefined) =>
   q.type === "single_choice" ? v === String(q.correct_index) : q.type === "true_false" ? v === String(q.answer) : null;
+/** The learner's own choice in Finnish, as it was on screen: a bare key after «Ще не так» reads as the learner's own answer. */
+const chosenOf = (q: ReadingQuestion, v: string | undefined): string | null =>
+  v === undefined ? null : q.type === "single_choice" ? q.options_fi![Number(v)] ?? null : q.type === "true_false" ? (v === "true" ? "Oikein" : "Väärin") : v;
 
 /** Visibility: text always; keys, model answers and evidence highlight only in feedback; the text is hidden in transfer. */
 export function readingView(s: ReadingSession, item: ReadingItem) {
@@ -123,11 +195,18 @@ export function readingView(s: ReadingSession, item: ReadingItem) {
     question: q ? { id: q.id, type: q.type, n: s.index + 1, of: item.questions.length, prompt_fi: q.prompt_fi ?? q.statement_fi ?? "",
       options_fi: q.type === "single_choice" ? q.options_fi! : q.type === "true_false" ? ["Oikein", "Väärin"] : null } : null,
     results: reveal ? item.questions.map((x, i) => ({ id: x.id, n: i + 1, type: x.type, prompt_fi: x.prompt_fi ?? x.statement_fi ?? "",
-      answer: s.answers[x.id] ?? null, correct: correctOf(x, s.answers[x.id]),
+      answer: s.answers[x.id] ?? null, chosen_fi: chosenOf(x, s.answers[x.id]), correct: correctOf(x, s.answers[x.id]),
       key_fi: x.type === "single_choice" ? x.options_fi![x.correct_index!]! : x.type === "true_false" ? (x.answer ? "Oikein" : "Väärin") : x.model_answer_fi!,
       judged: s.judged[x.id] ?? null })) : null,
     transfer_fi: s.phase === "transfer" ? (s.transferKind === "speaking" ? item.speaking_transfer_fi : item.writing_transfer_fi) : null,
     transferKind: s.transferKind,
+    /** Discard only before the keys: after them a restart would score answers given with the keys known (MOT-07 keys, R7-02). */
+    discardable: s.phase === "questions",
+    /** Glossable words exist and the text is on screen (questions and feedback). */
+    glosses: (s.phase === "questions" || s.phase === "feedback") && item.glosses?.length ? item.glosses : null,
+    glossed: s.glossed ?? [],
+    /** Question numbers (1-based) whose answers are saved as supported because a gloss was opened before them. */
+    supportedFrom: s.glossFrom === undefined ? null : s.glossFrom + 1,
   };
 }
 
@@ -135,9 +214,14 @@ export function readingView(s: ReadingSession, item: ReadingItem) {
 export function readingEvidence(s: ReadingSession, item: ReadingItem) {
   if (s.phase !== "done") throw new ReadingError("NOT_ALLOWED", "Not finished");
   return [
-    ...item.questions.map(q => q.type === "open"
-      ? { skill: "reading" as const, taskId: q.id, status: "ungraded" as const, response: `[open; self-judged ${s.judged[q.id] ?? "none"}] ${s.answers[q.id] ?? ""}` }
-      : { skill: "reading" as const, taskId: q.id, status: "scored" as const, correct: correctOf(q, s.answers[q.id]) === true, response: s.answers[q.id] ?? "" }),
+    ...item.questions.map((q, i) => {
+      const supported = s.glossFrom !== undefined && i >= s.glossFrom;                    // a gloss was open before this answer
+      return q.type === "open"
+        ? { skill: "reading" as const, taskId: q.id, status: "ungraded" as const, response: `[open; self-judged ${s.judged[q.id] ?? "none"}${supported ? "; after a word gloss" : ""}] ${s.answers[q.id] ?? ""}` }
+        : supported
+          ? { skill: "reading" as const, taskId: q.id, status: "ungraded" as const, response: `supported:gloss; ${s.answers[q.id] ?? ""}` }
+          : { skill: "reading" as const, taskId: q.id, status: "scored" as const, correct: correctOf(q, s.answers[q.id]) === true, response: s.answers[q.id] ?? "" };
+    }),
     { skill: s.transferKind, taskId: `${item.id}-transfer`, status: "ungraded" as const, response: `[new task, no text shown] ${s.transfer}` },
   ];
 }
