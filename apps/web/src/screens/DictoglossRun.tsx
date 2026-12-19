@@ -59,6 +59,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
     const a = audio.current;
     if (!a || player !== "idle" || blocked || v.listensLeft === 0) return;
     if (a.error) { a.load(); rec.recheck(); }                        // after a failed load the same button tries again
+    else if (a.readyState === HTMLMediaElement.HAVE_NOTHING) a.load(); // preload="none": WebKit stalls a play() that was never loaded
     asked.current = true; setPlayer("starting"); setCutShort(false); setError(null);
     a.currentTime = cue.start;
     void a.play().catch(() => { asked.current = false; setPlayer("idle"); });
