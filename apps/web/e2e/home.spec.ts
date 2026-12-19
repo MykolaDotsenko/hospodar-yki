@@ -81,6 +81,24 @@ test("Home appears whole once the progress is read: on a slow device it says «�
   await expect(page.getByRole("tab", { name: "Ілюстрації" })).toBeVisible();
 });
 
+test("before the app's script has arrived the page already shows the brand and «Відкриваю…», not a blank screen; the app then takes over in the same place", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  let arrive!: () => void;
+  const gate = new Promise<void>(r => { arrive = r; });
+  await page.route(/\/assets\/index-[^/]*\.js$/, async route => { await gate; await route.continue(); });   // a slow connection
+  await page.goto("./", { waitUntil: "commit" });
+  await expect(page.getByRole("status")).toHaveText("Відкриваю…");
+  await expect(page.locator("header .brand")).toContainText("Hospodar YKI");
+  const shell = await page.locator("header .brand").boundingBox();
+  expect(shell?.x).toBeLessThan(40);                                          // at the left, where the app draws it
+  arrive();
+  await expect(page.locator(".today")).toBeVisible();
+  expect(await page.locator("header .brand").boundingBox()).toEqual(shell);   // nothing moves when the app takes over
+  await expect(page.locator("main")).toHaveCount(1);
+  await expect(page.locator("header")).toHaveCount(1);
+  expect(await serious(page)).toEqual([]);
+});
+
 test("320 px home: no horizontal scroll, tiles stack, utility links stay reachable", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");

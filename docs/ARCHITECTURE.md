@@ -891,6 +891,7 @@ Kept after checking: Finlandica for Finnish, because it tells I, l and 1 apart (
 - Measured on a beta build: the entry script went from 2.05 MB (484 KB gzip) to 1.54 MB (354 KB gzip; about 400 KB gzip with the shared React chunk) before the first screen.
 - The offline shell still precaches every chunk (`offline-manifest.json`), so the exam opens offline after one online visit.
 - **Tests:** `e2e/offline.spec.ts` «the first screen does not load the exam, media or reviewer code; the exam still opens offline». Not measured: real-device load time (R7-14 stays NOT_YET).
+- **19.12.2026 — no blank first screen.** On an emulated slow phone connection (1.6 Mbit/s, 150 ms, 4× CPU slowdown) the first visit was a blank page for about 3 s (first paint 3.06 s) while the entry script (378 KB gzip) arrived and ran. `index.html` now carries the same header and «Відкриваю…» the app draws while it reads the progress; React replaces it in place (a lone brand stays left: `.topbar-inner > :last-child:not(:first-child)`). First paint 0.54 s on the same profile; Home itself still appears at about 3.6 s — the entry script is unchanged. Test: `e2e/home.spec.ts` «before the app's script has arrived the page already shows the brand…» (the shell, no shift when the app takes over, one `main`). A learner's stored light/dark choice applies when the app starts; until then the shell follows the system theme. Still not measured on a real device.
 
 ## 2026-11-27 — own confidence mark before the first answer (LE-11, AC-57)
 

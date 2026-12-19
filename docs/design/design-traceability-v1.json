@@ -3158,7 +3158,7 @@
       "source": "research/ux/21-r07-meaningful-interactive-finnish-ux-2026-10.md",
       "summary": "Heavy art fallback; p95 interaction performance on mid-range Android offline",
       "status": "NOT_YET",
-      "plan": "Measure only on a real Android build (G5/G6); no fixed budget without a baseline."
+      "plan": "Measure only on a real Android build (G5/G6); no fixed budget without a baseline. Web first paint only (emulated, not a device baseline): the static shell shows the brand and «Відкриваю…» at about 0.5 s instead of a blank page for about 3 s (e2e/home.spec.ts)."
     },
     {
       "id": "R7-15",

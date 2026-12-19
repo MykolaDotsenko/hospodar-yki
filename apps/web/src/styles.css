@@ -269,7 +269,7 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 /* Calm / low-stimulation appearance: same content, labels and states; fewer fills and no motion. */
 .toggle { cursor: pointer; min-height: 44px; color: var(--ink); background: none; }
 .toggle[aria-pressed="true"] { background: var(--navy); color: var(--white); border-color: var(--navy); }
-.topbar-inner > :last-child { margin-left: auto; }
+.topbar-inner > :last-child:not(:first-child) { margin-left: auto; }   /* a lone brand (the static shell in index.html) stays left */
 .topbar-inner { flex-wrap: wrap; }
 [data-appearance="calm"] .mode-entry::after { display: none; }
 [data-appearance="calm"] .prompt { background: var(--white); }
