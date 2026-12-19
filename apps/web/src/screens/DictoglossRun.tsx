@@ -7,7 +7,7 @@ import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
-import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
+import { recordingAttemptUrl, recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
 import { backToRow } from "../ui/stepStart.ts";
 
 type Snap = { state: LearnerState; revision: number };
@@ -35,6 +35,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
   /** «starting»: pressed, not yet audible; «sounding»: the segment is heard. */
   const [player, setPlayer] = useState<"idle" | "starting" | "sounding">("idle");
   const asked = useRef(false);                 // a press that has not been counted yet
+  const attempts = useRef(0);
   const [cutShort, setCutShort] = useState(false);   // the load failed after this listen had started to sound (and was counted)
   const rec = useRecordingProblem(audioUrl);
   const blocked = rec.problem === "unsupported" || rec.problem === "offline_missing";
@@ -58,8 +59,12 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
   function play() {
     const a = audio.current;
     if (!a || player !== "idle" || blocked || v.listensLeft === 0) return;
-    if (a.error) { a.load(); rec.recheck(); }                        // after a failed load the same button tries again
-    else if (a.seeking) a.load();                                  // cancel an outstanding seek before a new learner-started listen
+    const attempt = attempts.current++;
+    // A replay/retry must not reuse a decoder or partial request left behind by the earlier listen (notably Gecko).
+    if (attempt > 0 || a.error || a.seeking) {
+      a.src = recordingAttemptUrl(audioUrl, document.baseURI, attempt + 1);
+      rec.recheck();
+    }
     asked.current = true; setPlayer("starting"); setCutShort(false); setError(null);
     if (a.currentTime !== cue.start) a.currentTime = cue.start;      // don't seek an unloaded first segment to zero again
     void a.play().catch(() => { asked.current = false; setPlayer("idle"); });
@@ -101,7 +106,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
       <p className="muted">Уривок {cueIndex + 1} з {cueCount}, близько {Math.round(cue.end - cue.start)} с. Синтетичний голос, один диктор.</p>
       <audio ref={audio} preload="none" src={audioUrl} onPlaying={sounds} onError={failed}
         onTimeUpdate={e => stopAtBoundary(e.currentTarget)} onSeeked={e => stopAtBoundary(e.currentTarget)}
-        onPause={() => setPlayer("idle")} onEnded={() => setPlayer("idle")} />
+        onPause={() => { if (!asked.current) setPlayer("idle"); }} onEnded={() => { if (!asked.current) setPlayer("idle"); }} />
 
       {s.phase === "listen" && (
         <>

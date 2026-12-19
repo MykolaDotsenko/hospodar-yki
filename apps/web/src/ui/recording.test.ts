@@ -1,11 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { audioMime, formatName, recordingNextTimeUk, recordingProblem, recordingProblemUk, type RecordingEnv } from "./recording.ts";
+import { audioMime, formatName, recordingAttemptUrl, recordingNextTimeUk, recordingProblem, recordingProblemUk, type RecordingEnv } from "./recording.ts";
 
 const env = (over: Partial<RecordingEnv> = {}): RecordingEnv => ({
   canPlayType: () => "maybe", online: true, cached: async () => false, ...over,
 });
 
 describe("a recording that cannot play here is named, never counted or replaced (R7-10, R11-13)", () => {
+  it("a fresh retry addresses the same local file, changes only the attempt parameter, and never rewrites an external URL", () => {
+    const base = "https://app.test/course/";
+    const first = recordingAttemptUrl("./assets/talk.ogg?v=2", base, 1);
+    const second = recordingAttemptUrl(first, base, 2);
+    expect(first).toBe("https://app.test/course/assets/talk.ogg?v=2&hyk-listen=1");
+    expect(second).toBe("https://app.test/course/assets/talk.ogg?v=2&hyk-listen=2");
+    expect(audioMime(second)).toBe("audio/ogg; codecs=vorbis");
+    expect(recordingAttemptUrl("https://example.test/talk.ogg", base, 1)).toBe("https://example.test/talk.ogg");
+  });
   it("asks the browser about the file's own format, also behind a hashed name or a query", () => {
     expect(audioMime("/assets/b1long-01-vesikatko-Ab12Cd.ogg")).toBe("audio/ogg; codecs=vorbis");
     expect(audioMime("./assets/skn_eurajoki-9f.mp3?v=2")).toBe("audio/mpeg");

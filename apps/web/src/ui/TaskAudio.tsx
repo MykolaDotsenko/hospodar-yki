@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode, type Ref } from "react";
 import { mediaRules, NORMAL_RATE, rateVerdict, type MediaContext } from "@hospodar/domain";
-import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem, type RecordingProblem } from "./recording.ts";
+import { recordingAttemptUrl, recordingNextTimeUk, recordingProblemUk, useRecordingProblem, type RecordingProblem } from "./recording.ts";
 import { focusQuietly } from "./stepStart.ts";
 
 /**
@@ -37,6 +37,7 @@ export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, 
   const own = useRef<HTMLAudioElement | null>(null);
   const { problem, failed, recheck } = useRecordingProblem(bare ? null : src);
   const retrying = useRef(false);
+  const retries = useRef(0);
   const reported = useRef(onProblem);
   reported.current = onProblem;
   useEffect(() => {
@@ -53,7 +54,7 @@ export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, 
     if (!a) return;
     retrying.current = true;
     recheck();
-    a.load();
+    a.src = recordingAttemptUrl(src, document.baseURI, ++retries.current); // reset the media resource, not just its old failed load
     void a.play().finally(() => { retrying.current = false; }).catch(() => undefined);  // media error reports a failed start
     a.focus({ preventScroll: true });
     if (document.activeElement !== a) focusQuietly(a);                  // an engine whose player takes no focus by itself
