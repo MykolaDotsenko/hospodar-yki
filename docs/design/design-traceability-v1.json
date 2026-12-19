@@ -2555,6 +2555,10 @@
         {
           "file": "packages/domain/test/skill-retention.test.ts",
           "contains": "the first known skill day survives history eviction before any delayed check"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "a lesson met in a delayed listening check is a repeat in LEARN: its keys were shown, so a later answer is never a new first attempt (LE-01)"
         }
       ],
       "gap": "All four skills now have day 7/14/30 checks on new items (reading: 3 withheld texts; writing/speaking: 3 withheld theme prompts each; listening: the first lesson this learner has not met, EXAM lessons excluded), missed/late recorded. Gaps: speaking is a typed plan, not a recorded voice; the listening pool is small (5 lessons, synthetic single voice + 1 human story) and runs out; all items S2-pending; no baseline-vs-delayed comparison per skill. The earliest known ordinary LEARN day per skill survives diagnostic eviction and Web restore (no scores or text retained); delayed answers never create an anchor."
@@ -5334,6 +5338,10 @@
         {
           "file": "packages/domain/test/diagnostic.test.ts",
           "contains": "a second run is a repeat from its first question to its summary, and its answers are stored as ungraded repeats"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "LE-01 after a delayed listening check showed its keys, the same recording opened in «Аудіювання» is a repeat: no new first answers, no new key"
         }
       ]
     },
@@ -6684,6 +6692,14 @@
         {
           "file": "apps/web/e2e/masterclass.spec.ts",
           "contains": "a masterclass done again is practice: its two questions are no new first answers"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "a lesson met in a delayed listening check is a repeat in LEARN: its keys were shown, so a later answer is never a new first attempt (LE-01)"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "LE-01 after a delayed listening check showed its keys, the same recording opened in «Аудіювання» is a repeat: no new first answers, no new key"
         }
       ]
     },

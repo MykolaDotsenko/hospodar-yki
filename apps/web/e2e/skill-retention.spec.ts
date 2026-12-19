@@ -126,6 +126,65 @@ test("GL-03 listening: audio first, a lesson never met before; text support save
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);
 });
 
+test("LE-01 after a delayed listening check showed its keys, the same recording opened in «Аудіювання» is a repeat: no new first answers, no new key", async ({ page }) => {
+  await page.clock.install({ time: T0 });
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  await page.getByRole("button", { name: "До питань" }).click();
+  for (let i = 0; i < 4; i++) {
+    await expect(page.getByText(`Питання ${i + 1} з 4`)).toBeVisible();
+    await page.locator('input[name="lq"]').first().check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
+
+  // Day 7: the check takes a recording never met before, answered without help — scored, then its keys are shown.
+  await page.clock.setFixedTime(DAY7);
+  await openChecks(page);
+  await page.locator(".skill-lines li", { hasText: "Аудіювання" }).getByRole("button", { name: "Пройти перевірку дня 7" }).click();
+  const title = (await page.locator('section[aria-labelledby="skc-title"] p[lang="fi"] strong').innerText()).trim();
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  const n = Number((await page.getByText(/Питання 1 з \d+/).innerText()).match(/Питання 1 з (\d+)/)![1]);
+  for (let i = 0; i < n; i++) {
+    await expect(page.getByText(`Питання ${i + 1} з ${n}`)).toBeVisible();
+    await page.locator('input[name="skq"]').first().check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await expect(page.getByText("Перевірку збережено на цьому пристрої.")).toBeVisible();
+  await expect(page.getByText(/Правильно з першої спроби|Ще не так/).first()).toBeVisible();   // the keys are now known
+  await page.getByRole("button", { name: "Готово" }).click();
+  const line = async () => {
+    await page.goto("./");
+    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    return (await page.locator(".skill-lines li", { hasText: "Аудіювання" }).first().innerText()).match(/(\d+) з (\d+) перевірених відповідей правильні/)?.slice(1);
+  };
+  const before = await line();
+  expect(before).toBeDefined();
+
+  // The same recording in LEARN: said to be a repeat before the first answer; saved without points.
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: title }).first().click();
+  const skip = page.getByRole("button", { name: "Пропустити й слухати" });
+  if (await skip.count()) await skip.click();
+  await page.locator("audio").first().evaluate(a => a.dispatchEvent(new Event("playing")));
+  await page.getByRole("button", { name: "До питань" }).click();
+  await expect(page.getByTestId("ls-repeat")).toContainText("цього разу відповіді — повторення, без балу");
+  for (let i = 0; i < n; i++) {
+    await expect(page.getByText(`Питання ${i + 1} з ${n}`)).toBeVisible();
+    await page.locator('input[name="lq"]').first().check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await expect(page.locator("ol.skill-lines > li strong", { hasText: /^Правильно$/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Це повторення: відповіді збережено без балу/)).toBeVisible();
+  expect(await line()).toEqual(before);                     // first-answer counts unchanged by the repeat
+});
+
 test("unseen-diagnostics: per-skill line in progress — the start and each new-task check are separate points, no %, no level", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await page.goto("./");

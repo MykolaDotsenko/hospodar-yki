@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, buildSkillRetentionBank, recordSkillCheck, skillCheckReducer, skillCheckReveal, skillCheckView,
+import { addDiagnostic, blankState, buildSkillRetentionBank, hasDiagnosticEvidence, keepFirstAttempts, recordSkillCheck, skillCheckReducer, skillCheckReveal, skillCheckView,
   skillRetentionQueue, startSkillCheck, validateSkillRetentionBank, skillSummary, delayedTransferQueue, readState, HISTORY_LIMIT, SkillCheckError,
   type LearnerState, type SkillCheckItem, type SkillRetentionBank } from "../src/index.ts";
 
@@ -104,6 +104,28 @@ describe("delayed 7/14/30 checks for all four skills (GL-03)", () => {
     // every remaining lesson already met → unavailable, never a re-run of a known lesson
     for (const l of bank.listening) s = addDiagnostic(s, { skill: "listening", taskId: l.questions[0]!.id, status: "scored", correct: true }, at(D0));
     expect(due(s, "listening", when)).toMatchObject({ due: null, unavailable: 7 });
+  });
+  it("a lesson met in a delayed listening check is a repeat in LEARN: its keys were shown, so a later answer is never a new first attempt (LE-01)", () => {
+    const s = learned(["listening"], D0, "b1long-3-q1");
+    const { next, check } = finish(s, "listening", "2026-11-08T12:00:00+02:00", { wrong: true });
+    const lesson = check.kind === "objective" ? check.item : null;
+    expect(next.diagnostics.filter(d => d.taskId.startsWith("d7-")).every(d => d.status === "scored")).toBe(true);
+    // The same lesson opened in the LEARN listening mission afterwards: every keyed answer is stored as a repeat.
+    const learn = lesson!.questions.map(q => ({ skill: "listening" as const, taskId: q.id, status: "scored" as const, correct: true, response: String(q.correct_index) }));
+    for (const q of lesson!.questions) expect(hasDiagnosticEvidence(next, q.id)).toBe(true);
+    const kept = keepFirstAttempts(next, learn);
+    expect(kept.every(e => e.status === "ungraded" && e.response!.startsWith("[repeat: answered before with its key shown"))).toBe(true);
+    let after = next;
+    for (const e of kept) after = addDiagnostic(after, e, at("2026-11-09T12:00:00+02:00"));
+    expect(skillSummary(after).listening).toMatchObject({ scored: skillSummary(next).listening.scored,   // no new first answers counted
+      correct: skillSummary(next).listening.correct, ungraded: skillSummary(next).listening.ungraded + learn.length });
+    // Known only from the archive (the check's answers left the bounded history): still a repeat.
+    const archived = { ...blankState(), archivedDiagnosticIds: [`d14-${lesson!.questions[0]!.id}`] };
+    expect(keepFirstAttempts(archived, learn.slice(0, 1))[0]).toMatchObject({ status: "ungraded" });
+    // Exact matching otherwise: a check's own id is not another task's, and an unrelated «d-…» id is no check.
+    expect(hasDiagnosticEvidence(next, `d7-${lesson!.questions[0]!.id}`)).toBe(true);
+    expect(hasDiagnosticEvidence(next, `d30-${lesson!.questions[0]!.id}`)).toBe(false);
+    expect(hasDiagnosticEvidence({ ...blankState(), diagnostics: [], archivedDiagnosticIds: ["d-r1"] }, "r1")).toBe(false);
   });
   it("previously answered listening lessons remain excluded after history eviction", () => {
     const first = bank.listening[0]!;

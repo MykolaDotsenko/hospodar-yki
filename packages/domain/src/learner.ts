@@ -125,9 +125,16 @@ export function isArchivedSkillStartDates(value: unknown): value is Partial<Reco
     return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === day;
   });
 }
-/** A saved answer remains known after its response leaves the recent-history window. */
+/** A delayed check saves its answers as `d7-<id>`, `d14-<id>` or `d30-<id>` of the very item it used (skillRetention.ts). */
+const DELAYED_CHECK = /^d(?:7|14|30)-/;
+/**
+ * A saved answer remains known after its response leaves the recent-history window. An answer given in a delayed check
+ * is an answer to the same task: the check shows its keys at the end, and a listening check uses a LEARN lesson the
+ * learner had not met — so that lesson, opened later in LEARN, is a repeat, never a new first attempt (LE-01, GL-03).
+ */
 export function hasDiagnosticEvidence(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, taskId: string): boolean {
-  return (state.archivedDiagnosticIds ?? []).includes(taskId) || (state.diagnostics ?? []).some(d => d.taskId === taskId);
+  const same = (id: string) => id === taskId || (DELAYED_CHECK.test(id) && id.replace(DELAYED_CHECK, "") === taskId);
+  return (state.archivedDiagnosticIds ?? []).some(same) || (state.diagnostics ?? []).some(d => same(d.taskId));
 }
 
 /** One entry for addDiagnostic, as the evidence functions of the missions return it. */
