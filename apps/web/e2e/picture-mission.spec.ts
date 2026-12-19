@@ -7,6 +7,8 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 test("IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-pictures").click();
+  // The row names the place only: the rest of the Ukrainian description says what to look for, so it waits for the step after the own answer.
+  await expect(page.getByRole("list", { name: "Фото-місії" })).not.toContainText("Тут можна робити покупки");
   await page.getByRole("button", { name: /Ринкова площа Турку/ }).click();
   await expect(page.getByRole("img", { name: /Turun kauppatori/ })).toBeVisible();
   await expect(page.getByText("Torilla voi ostaa ruokaa.")).toHaveCount(0);
@@ -18,7 +20,7 @@ test("IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only
   await page.getByRole("button", { name: "Готово" }).click();
   await expect(page.getByText("Torilla voi ostaa ruokaa.")).toBeVisible();
   // the Ukrainian line describes the photo — it is not a translation of the example sentences, and says so
-  await expect(page.getByText(/Що на фото, українською \(лише на цьому кроці\): Ринкова площа Турку просто неба\./)).toBeVisible();
+  await expect(page.getByText(/Що на фото, українською \(лише на цьому кроці\): Ринкова площа Турку просто неба\. Тут можна робити покупки\./)).toBeVisible();
   await expect(page.getByText(/^Переклад/)).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
@@ -213,4 +215,41 @@ test("voice mission recall in «План заняття»: the review block name
   await page.getByRole("button", { name: "До списку фото-місій" }).click();
   await page.getByRole("button", { name: "На головну" }).click();
   await expect(page.getByTestId("plan-block").filter({ hasText: "Повторення" })).toHaveAttribute("data-done", "yes");
+});
+
+test("a voice mission lives in its place: «Магазини та послуги» lists it with its level and opens it; the own answers open the door without any YKI map cell; on the named day the same row opens the recall", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
+  await page.goto("./");
+  await expect(page.getByTestId("place-services")).toHaveAttribute("data-door", "closed");
+  await page.getByTestId("place-services").click();
+  const row = () => page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Голос і фото A1\.3 · Ринок: числа й ціни/ });
+  await expect(row()).toContainText("ще не пробував(ла)");
+  await expect(page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Фото-місія A1\.3 · Ринкова площа Турку/ })).toBeVisible();
+  expect(await serious(page)).toEqual([]);
+  await row().click();
+  await expect(page.getByRole("heading", { name: "Послухай і відповідай" })).toBeVisible();             // straight into the mission
+  await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill("Kaksi euroa.");
+  await page.getByRole("button", { name: "Готово" }).click();
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/без фото й підказок/).fill("Paljonko omenat maksavat?");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
+  await page.goto("./");
+  const tile = page.getByTestId("place-services");
+  await expect(tile).toHaveAttribute("data-door", "open");
+  await expect(tile).toContainText("ключів: 0 · спроб фінською: 2");                                    // own answers, never keys
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.getByTestId("yki-map-summary")).toContainText("Спробувано поєднань тема-навичка: 0 з");  // no YKI cell from an A1.3 mission
+  await page.goto("./");
+  await page.getByTestId("place-services").click();
+  await expect(page.getByTestId("place-door")).toContainText("відчинені");
+  await expect(row()).toContainText("ти вже пробував(ла) · з пам'яті — завтра (02.12.2026)");          // «Keksi huomenna …»
+  await page.clock.setFixedTime(new Date("2026-12-02T09:00:00"));
+  await page.goto("./");
+  await page.getByTestId("place-services").click();
+  await expect(row()).toContainText("сьогодні — з пам'яті, без фото, запису й зразка");
+  await row().click();
+  await expect(page.getByTestId("voice-recall-when")).toContainText("Місію пройдено 01.12.2026 — 1 день тому.");
+  await expect(page.locator("audio")).toHaveCount(0);
+  await expect(page.locator("img")).toHaveCount(1);                                                     // only the brand mark: no photo
 });

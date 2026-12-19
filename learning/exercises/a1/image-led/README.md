@@ -4,6 +4,8 @@
 
 A learner first independently describes the picture in Finnish. Next, the app may show an example sentence, and then a new scenario requires actual production. No official YKI grade is computed for open speaking/writing responses. Captions must not silently reveal a task's answer. For accessibility, use meaningful bilingual alt with an alternative text-only prompt.
 
+**In `apps/web` (19.12.2026):** every mission is listed under «Фото-місії» and in the «Моє господарство» place its photo shows ([editorial map](../../../../apps/web/src/content/pictureMissionPlaces.ts)); its answers open that door as own practice, never as keys or a YKI map cell. A list row names the place in the photo only (first sentence of `alt_uk`); the rest of the Ukrainian description appears after the learner's own first answer.
+
 Attribution to source authors, CC BY-SA 4.0 license and resized-thumbnail derivative notices must accompany photos in all Web/Android displays. [Picture source and rights](../../../../assets/images/pictures/SOURCES-AND-LICENSES.md). 
 
 ## Wave 2 — curated additional A1.3–B1.1 situations

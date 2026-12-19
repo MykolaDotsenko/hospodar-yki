@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { addDiagnostic, localDate, pictureEarlierTransfer, pictureEvidence, pictureRecall, pictureRecallEvidence, pictureRecallSkill, pictureRecallSubject,
   pictureReducer, pictureView, recallsOpenToday, startPicture, NORMAL_RATE, PICTURE_MAX_CHARS, SUPPORT_RATE,
   type LearnerState, type MissionRecall, type PictureSession, type PictureEvent } from "@hospodar/domain";
-import { pictureMissions } from "../content/pictureMissions.ts";
+import { missionTitle, pictureMissions } from "../content/pictureMissions.ts";
 import { picturePayload, validPictureDraft } from "../storage/pictureDraft.ts";
 import type { LearnerRepository, PictureDraftRow } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -29,8 +29,9 @@ function recallNote(r: MissionRecall, today: string): string {
 }
 
 export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, initialId = null }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
-  /** From «Сьогодні» or «План заняття»: `<mission>-later` opens that mission's later recall (the screen itself says when it is not open). */ initialId?: string | null }) {
-  const [selected, setSelected] = useState<Mission | null>(null);
+  /** From «Сьогодні», «План заняття» or a place: `<mission>-later` opens that mission's later recall (the screen itself says
+   *  when it is not open); a mission's own id opens the mission (an unfinished draft of another one still comes first). */ initialId?: string | null }) {
+  const [selected, setSelected] = useState<Mission | null>(() => pictureMissions.find(x => x.lesson.lesson_id === initialId) ?? null);
   const [recall, setRecall] = useState<Mission | null>(() => pictureMissions.find(x => `${x.lesson.lesson_id}-later` === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -66,7 +67,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
   }
 
   if (recall) return <LaterRecallRun key={recall.lesson.lesson_id} id={recall.lesson.lesson_id} testId="voice" kind={recall.audio ? "Голос і фото" : "Фото-місія"}
-    skill={pictureRecallSkill(recall.lesson)} title={recall.lesson.title_uk ?? recall.picture.alt_uk} laterFi={recall.lesson.later_fi ?? ""}
+    skill={pictureRecallSkill(recall.lesson)} title={missionTitle(recall)} laterFi={recall.lesson.later_fi ?? ""}
     away={recall.audio ? "без фото, запису, прикладів і без своєї тодішньої відповіді" : "без фото, прикладів і без своєї тодішньої відповіді"}
     earlierAfter={recall.audio ? "одразу після фото й запису" : "одразу після фото"}
     recallOf={(st, day) => pictureRecall(recall.lesson, st, day)} evidence={(st, answer, day) => pictureRecallEvidence(recall.lesson, st, answer, day)}
@@ -98,7 +99,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
   const photoOnly = pictureMissions.filter(x => !x.audio), withVoice = pictureMissions.filter(x => x.audio);
   const row = (x: Mission) => (
     <li key={x.lesson.lesson_id}><button type="button" className="choice" onClick={() => setSelected(x)}>
-      <span>{x.audio ? x.lesson.title_uk : x.picture.alt_uk.replace(/\.\s*$/, "")}</span>
+      <span>{missionTitle(x)}</span>
       <small>{x.lesson.level} · {done.has(`${x.lesson.lesson_id}-transfer`) ? `уже пройдено${recallNote(pictureRecall(x.lesson, snapshot.state, today), today)}` : x.audio ? "голос і фото → нова ситуація" : "фото → нова ситуація"}</small>
     </button></li>
   );
@@ -116,7 +117,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
         <ul className="choices" aria-label="Сьогодні — з пам'яті, без фото й запису">
           {due.map(({ item: x, finished }) => (
             <li key={x.lesson.lesson_id}><button type="button" className="choice" onClick={() => setRecall(x)}>
-              <span>{x.lesson.title_uk ?? x.picture.alt_uk.replace(/\.\s*$/, "")}</span>
+              <span>{missionTitle(x)}</span>
               <small>{x.lesson.level} · місію пройдено {dateUk(finished)} · {readPictureRecallDraft(x.lesson.lesson_id) ? "незавершена відповідь — продовжиться" : "відповісти з пам'яті"}</small>
             </button></li>
           ))}

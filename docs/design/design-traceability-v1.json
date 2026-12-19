@@ -1480,9 +1480,17 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "voice mission recall (spaced retrieval, MEM-01): on the day its Finnish later task names, the mission comes back without photo, recording, model or earlier answer; ungraded, once; the earlier text only after saving"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "a voice mission lives in its place: «Магазини та послуги» lists it with its level and opens it; the own answers open the door without any YKI map cell; on the named day the same row opens the recall"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "a row names the mission by its own title or by the place its photo shows, never by what the description says to look for"
         }
       ],
-      "gap": "8 image-led missions (a1/image-led, S2-pending) on rights-admitted photos. The Ukrainian gloss is scene-level (photo alt_uk), not per chunk; the 7–14-day repeat with a different unseen image is not built; no effect claim from pictures. Since 19.12.2026 the five A1.3–A2.2 audio-visual lessons (a1/audio-visual, S2-pending drafts) run in apps/web «Фото-місії → З живим голосом» on four admitted human recordings and five rights-admitted photos: the learner starts the voice and answers the listening question before any model (a slower voice before the answer is help, saved durably before it slows and named beside the answer), models, a self-check question and the solution illustration only after the first answer, then a new situation without photo, recording or translation; a Ukrainian line says how the recording relates to the photo (it is not always the same scene); the later task only at the end: when it names its day («huomenna», «viikon päästä/kuluttua» — 3 of the 5 lessons) the mission comes back on that day as an own recall without photo, recording, model or the earlier answer (shared with external-source missions), otherwise it stays a suggestion; no reminder outside the app. Release builds show none until S2 publishes them."
+      "gap": "8 image-led missions (a1/image-led, S2-pending) on rights-admitted photos. The Ukrainian gloss is scene-level (photo alt_uk), not per chunk; the 7–14-day repeat with a different unseen image is not built; no effect claim from pictures. Since 19.12.2026 the five A1.3–A2.2 audio-visual lessons (a1/audio-visual, S2-pending drafts) run in apps/web «Фото-місії → З живим голосом» on four admitted human recordings and five rights-admitted photos: the learner starts the voice and answers the listening question before any model (a slower voice before the answer is help, saved durably before it slows and named beside the answer), models, a self-check question and the solution illustration only after the first answer, then a new situation without photo, recording or translation; a Ukrainian line says how the recording relates to the photo (it is not always the same scene); the later task only at the end: when it names its day («huomenna», «viikon päästä/kuluttua» — 3 of the 5 lessons) the mission comes back on that day as an own recall without photo, recording, model or the earlier answer (shared with external-source missions), otherwise it stays a suggestion; no reminder outside the app. Release builds show none until S2 publishes them. Since 19.12.2026 each mission is also listed in its life place, and a row names the mission by its title or by the place its photo shows — the rest of the Ukrainian description (what to look for) waits for the step after the own answer."
     },
     {
       "id": "IV-REQ-07",
@@ -11017,9 +11025,13 @@
         {
           "file": "apps/web/src/storage/pictureDraft.test.ts",
           "contains": "all five audio-visual lessons are offered in a beta build, each with an admitted human recording and photo"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "a voice mission lives in its place: «Магазини та послуги» lists it with its level and opens it; the own answers open the door without any YKI map cell; on the named day the same row opens the recall"
         }
       ],
-      "gap": "A1.3 picture missions + B1 content exist; no level route or placement. Since 19.12.2026 the five A1.3–A2.2 live-voice + photo lessons also run (beta, S2-pending), labelled with their level; still no level route or placement."
+      "gap": "A1.3 picture missions + B1 content exist; no level route or placement. Since 19.12.2026 the five A1.3–A2.2 live-voice + photo lessons also run (beta, S2-pending), labelled with their level; still no level route or placement. Since 19.12.2026 the A1.3–B1.1 photo and live-voice missions are also met in their life places, labelled with their level."
     },
     {
       "id": "RANGE-02",
@@ -14883,9 +14895,17 @@
         {
           "file": "packages/domain/test/places.test.ts",
           "contains": "no decay, streak or level: the same evidence gives the same result whatever the date (MOT-04/06)"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "a voice mission lives in its place: «Магазини та послуги» lists it with its level and opens it; the own answers open the door without any YKI map cell; on the named day the same row opens the recall"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "the YKI map (keskitaso themes × skills) does not count them: its cells are the same with or without them"
         }
       ],
-      "gap": "«Моє господарство»: nine never-locked life places, a door per own attempt and a key per correct first independent answer; no XP, streak, level, rank, mascot or sound. Effect on delayed Finnish outcomes not measured."
+      "gap": "«Моє господарство»: nine never-locked life places, a door per own attempt and a key per correct first independent answer; no XP, streak, level, rank, mascot or sound. Effect on delayed Finnish outcomes not measured. Since 19.12.2026 the 13 photo and live-voice missions (A1.3–B1.1) also sit in the place their photo shows (services, housing, travel, culture, health): their own answers open that door and count as own Finnish practice, never keys, and they add no cell to the YKI map; the row names the level and opens the mission, or its recall on the named day."
     },
     {
       "id": "contrast-uk-fi",

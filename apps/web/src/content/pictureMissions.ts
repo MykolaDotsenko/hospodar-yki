@@ -39,3 +39,11 @@ const voiceMissions = learnerPool((voiced as unknown as { items: VoiceLesson[] }
 });
 
 export const pictureMissions = [...photoMissions, ...voiceMissions];
+
+/**
+ * The row title of a mission: a live-voice lesson's own title, or the first sentence of the photo's Ukrainian description
+ * — the place it shows. The rest of that description says what to look for («Тут можна робити покупки»), so it waits for
+ * the step after the learner's own first answer, as the mission's intro promises.
+ */
+export const missionTitle = (m: { lesson: PictureLesson; picture: { alt_uk: string } }) =>
+  m.lesson.title_uk || m.picture.alt_uk.split(/\.\s/)[0]!.replace(/\.\s*$/, "");
