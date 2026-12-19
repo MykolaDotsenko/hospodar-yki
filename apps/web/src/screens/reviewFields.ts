@@ -37,6 +37,37 @@ export function resolveKey(record: Record<string, unknown>, name: string): Resol
   return null;
 }
 
+/** The text a unit's questions are about: a reading text, a transcript held in the item, or a lesson's input. */
+const STIMULUS_FIELDS = ["text_fi", "transcript_fi", "input_fi", "teaching_input_fi"] as const;
+export function stimulusOf(item: Record<string, unknown>): string | null {
+  for (const field of STIMULUS_FIELDS) if (typeof item[field] === "string" && (item[field] as string).trim()) return item[field] as string;
+  return null;
+}
+const words = (s: string) => ` ${s.toLowerCase().replace(/[.,!?;:«»"()]/g, " ").replace(/\s+/g, " ").trim()} `;
+/**
+ * Item-writing cues (Haladyna, Downing & Rodriguez 2002, multiple-choice item-writing guidelines): ways a test-wise
+ * learner picks the key without understanding the text, so «correct first time» says less than it seems. Shown beside
+ * a key for the S2 reviewer — a cue, not an error: the reviewer decides, nothing is changed or blocked.
+ *  - the key is clearly the longest option (at least a quarter and 5 characters longer than every other option);
+ *  - the key's words stand in the text as they are and no other option's do (found by scanning, not by reading).
+ */
+export function keyCues(record: Record<string, unknown>, name: string, stimulus: string | null): string[] {
+  if (name !== "correct_index") return [];
+  const options = OPTION_LISTS.map(k => record[k])
+    .find((v): v is string[] => Array.isArray(v) && v.length >= 3 && v.every(x => typeof x === "string"));
+  const k = record[name];
+  if (!options || typeof k !== "number" || !Number.isInteger(k) || k < 0 || k >= options.length) return [];
+  const key = options[k]!, others = options.filter((_, i) => i !== k);
+  const cues: string[] = [];
+  if (others.every(o => key.length >= 1.25 * o.length && key.length - o.length >= 5))
+    cues.push("ключ помітно найдовший із варіантів — уважний учень може вгадати за довжиною");
+  if (stimulus) {
+    const text = words(stimulus), inText = (o: string) => o.trim() !== "" && text.includes(words(o));
+    if (inText(key) && !others.some(inText)) cues.push("ключ дослівно є в тексті, а інших варіантів там немає — його можна знайти пошуком слова, не розуміючи");
+  }
+  return cues;
+}
+
 const LEVEL_FIELDS = ["level", "level_hint", "level_target", "level_estimate", "cefr_suggested"] as const;
 /** The level the author wrote into the file, shown beside the reviewer's own choice — never chosen for them. */
 export function declaredLevel(item: Record<string, unknown>): { field: string; value: string } | null {

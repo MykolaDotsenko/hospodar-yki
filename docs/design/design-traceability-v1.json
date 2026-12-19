@@ -4533,9 +4533,17 @@
         {
           "file": "apps/web/src/screens/reviewFields.test.ts",
           "contains": "keys, accepted variants, models, scaffolds and feedback are marked; settings and flags about keys are not"
+        },
+        {
+          "file": "apps/web/src/screens/reviewFields.test.ts",
+          "contains": "item-writing cues beside a key: clearly the longest option, or the only option found word for word in the text; a cue, never a verdict"
+        },
+        {
+          "file": "apps/web/e2e/reviewer.spec.ts",
+          "contains": "item-writing cues beside a key: «clearly the longest» and «only option word for word in the text» are named for the reviewer to judge; a key without them gets none"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately."
+      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice, and item-writing cues beside a key for the reviewer to judge — the key clearly the longest option, or the only option found word for word in the text); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately."
     },
     {
       "id": "QL-02",
