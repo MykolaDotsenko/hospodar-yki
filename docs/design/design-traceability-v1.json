@@ -6328,7 +6328,7 @@
       "id": "LEARN-03",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Skill Focus: one chosen skill; mission stays within it",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/listening.spec.ts",
@@ -6341,9 +6341,17 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)"
         }
       ],
-      "gap": "Per-skill missions exist as separate entries; no Skill Focus mode switch."
+      "gap": "A focus steers new practice (Home's next step, the skill tile, a new session plan's «Нова справа» with every new task in that skill); reviews and delayed checks of all four skills still come first, by design (spaced retrieval), and each skill mission stays within its skill."
     },
     {
       "id": "LEARN-04",
@@ -6566,7 +6574,7 @@
       "id": "LEARN-14",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Switch between mix and single module and back without losing progress",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
@@ -6575,9 +6583,12 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
         }
-      ],
-      "gap": "Progress is shared across missions; no explicit mode switch exists to test."
+      ]
     },
     {
       "id": "LEARN-15",
@@ -7090,9 +7101,13 @@
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
           "contains": "manual choice: a chosen skill that does not fit the time is said honestly; a longer session offers it; a chosen place filters"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
         }
       ],
-      "gap": "The session plan offers a mix (default) or a chosen skill or place for one session; there is no stored mode switch and no structured course."
+      "gap": "The recommended mix is the default; one skill can be chosen and kept as «Фокус навчання» (MODE-05), and the session plan still lets the learner pick a skill or place for one session. Not built: a structured course for all four skills (LEARN-02, waits for S2-published content) and a custom mix of two or three skills."
     },
     {
       "id": "MODE-03",
@@ -7135,14 +7150,26 @@
       "id": "MODE-05",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Chosen mode/skills persist; focus can change without losing progress",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "stale writer (second tab) gets REVISION_CONFLICT and nothing is overwritten"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
+        },
+        {
+          "file": "packages/domain/test/goals.test.ts",
+          "contains": "a learning focus is one of the four YKI skills or none (all four in turn); unknown values read as none, an older record without one stays valid (MODE-05, LEARN-03)"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)"
         }
       ],
-      "gap": "No mode/skill preference is stored yet."
+      "gap": "The stored choice is «Фокус навчання» in «Моя мета»: all four skills in turn (default) or one skill, kept on this device with the goals (erased with LEARN data, not in the JSON copy) and changed only by the learner. A custom mix of two or three skills and a structured course (MODE-02) are not built."
     },
     {
       "id": "MODE-06",
@@ -8923,9 +8950,13 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
         }
       ],
-      "gap": "Separate per-skill missions; no single-skill mode selector."
+      "gap": "A stored focus makes new practice on Home and in a new plan come from one skill, and each skill mission trains only its skill; reviews and delayed checks of the other skills still come first by design, so a focus is not a pure single-skill mode."
     },
     {
       "id": "AC-08",
@@ -8943,14 +8974,21 @@
       "id": "AC-09",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Switching scope mid-day keeps history; next mission respects the new choice",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "stale writer (second tab) gets REVISION_CONFLICT and nothing is overwritten"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)"
         }
-      ],
-      "gap": "No scope selector exists yet."
+      ]
     },
     {
       "id": "AC-10",

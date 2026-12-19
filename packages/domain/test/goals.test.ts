@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, goalPlaces, goalRecord, LEARNER_GOAL_IDS, parseGoalRecord, planSession, shouldWelcome,
+import { addDiagnostic, blankState, focusSkill, goalPlaces, goalRecord, LEARNER_GOAL_IDS, parseGoalRecord, planSession, shouldWelcome,
   type SessionCandidates, type SessionTask } from "../src/index.ts";
 
 const NOW = new Date("2026-11-16T09:00:00+02:00");
@@ -20,6 +20,19 @@ describe("learner goals and the first run (MOT-02, MOT-11; docs/29 stage 3)", ()
     for (const bad of [null, "x", { version: 2, goals: [], seen: "2026-11-16" }, { version: 1, goals: "work", seen: "2026-11-16" }, { version: 1, goals: [], seen: "yesterday" }])
       expect(parseGoalRecord(bad)).toBeNull();
     expect(parseGoalRecord({ version: 1, goals: ["work", "mars"], seen: "2026-11-16" })).toEqual({ version: 1, goals: ["work"], seen: "2026-11-16" });
+  });
+  it("a learning focus is one of the four YKI skills or none (all four in turn); unknown values read as none, an older record without one stays valid (MODE-05, LEARN-03)", () => {
+    expect(goalRecord(["work"], "2026-11-16", "writing")).toEqual({ version: 1, goals: ["work"], seen: "2026-11-16", focus: "writing" });
+    expect(goalRecord(["work"], "2026-11-16")).toEqual({ version: 1, goals: ["work"], seen: "2026-11-16" });            // no key at all: all four
+    for (const bad of [null, "grammar", "Writing", 3, {}]) expect(goalRecord([], "2026-11-16", bad)).not.toHaveProperty("focus");
+    const stored = goalRecord(["yki"], "2026-11-16", "speaking");
+    expect(parseGoalRecord(JSON.parse(JSON.stringify(stored)))).toEqual(stored);                                      // survives a round trip
+    expect(parseGoalRecord({ version: 1, goals: ["yki"], seen: "2026-11-16", focus: "exam" })).toEqual({ version: 1, goals: ["yki"], seen: "2026-11-16" });
+    expect(parseGoalRecord({ version: 1, goals: [], seen: "2026-11-16" })).toEqual({ version: 1, goals: [], seen: "2026-11-16" });
+    expect(focusSkill(stored)).toBe("speaking");
+    expect(focusSkill(goalRecord([], "2026-11-16"))).toBeNull();
+    expect(focusSkill(null)).toBeNull();
+    expect(JSON.stringify(stored)).not.toMatch(/level|cefr|score|weak/i);                                             // a choice, never a judgement
   });
   it("the first run is only for a learner with nothing saved and no record; never again once closed or once anything is saved", () => {
     expect(shouldWelcome(blankState(), null)).toBe(true);

@@ -8,13 +8,14 @@
  *   3. grammar items scheduled for today
  *   4. a later own recall the learner was given at the end of a mission — external source or live voice + photo (the day it named has come)
  *   5. brand-new learner → the short starting diagnostic
- *   6. a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity)
+ *   6. the skill the learner chose as «фокус навчання» (MODE-05, LEARN-03: an explicit choice, changeable any time);
+ *      without a focus, a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity)
  * Deterministic, explainable, never a level or readiness estimate. The learner can always choose something else.
  */
 import type { LearnerState, Skill } from "./learner.ts";
 
 export type TodayKind = "delayed_check" | "phrase_review" | "grammar_review" | "own_recall" | "diagnostic" | "skill_practice";
-export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "start_here" | "never_practised" | "least_practised";
+export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "start_here" | "never_practised" | "least_practised" | "chosen_focus";
 export interface TodayAction { kind: TodayKind; reason: TodayReason; count: number; skill: Skill | null }
 export interface TodayInput {
   delayedDue: number; phrasesDue: number; grammarDue: number;
@@ -23,6 +24,8 @@ export interface TodayInput {
   /** Any saved LEARN evidence at all (missions, practice, diagnostic). */
   hasAnyEvidence: boolean;
   practice: Record<Skill, number>;
+  /** The learner's own skill focus (goals.ts focusSkill): new practice comes from it instead of the least practised skill. */
+  focus?: Skill | null;
 }
 const SKILL_ORDER: Skill[] = ["reading", "listening", "writing", "speaking"];
 const count = (n: number) => (Number.isInteger(n) && n > 0 ? n : 0);
@@ -62,6 +65,8 @@ export function todayPlan(input: TodayInput): TodayAction[] {
   if (count(input.grammarDue)) plan.push({ kind: "grammar_review", reason: "scheduled_today", count: count(input.grammarDue), skill: null });
   if (count(input.recallsDue ?? 0)) plan.push({ kind: "own_recall", reason: "named_day", count: count(input.recallsDue ?? 0), skill: null });
   if (!input.hasAnyEvidence) plan.push({ kind: "diagnostic", reason: "start_here", count: 0, skill: null });
+  else if (input.focus && SKILL_ORDER.includes(input.focus))
+    plan.push({ kind: "skill_practice", reason: "chosen_focus", count: count(input.practice[input.focus]), skill: input.focus });
   else {
     const never = SKILL_ORDER.find(s => count(input.practice[s]) === 0);
     const least = [...SKILL_ORDER].sort((a, b) => count(input.practice[a]) - count(input.practice[b]) || SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b))[0]!;

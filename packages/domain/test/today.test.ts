@@ -17,6 +17,15 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     expect(todayPlan({ ...base, practice: { reading: 5, listening: 0, writing: 0, speaking: 2 } })[0]).toEqual({ kind: "skill_practice", reason: "never_practised", count: 0, skill: "listening" });
     expect(todayPlan({ ...base, practice: { reading: 5, listening: 3, writing: 7, speaking: 3 } })[0]).toEqual({ kind: "skill_practice", reason: "least_practised", count: 3, skill: "listening" });
   });
+  it("a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)", () => {
+    const practice = { reading: 5, listening: 0, writing: 7, speaking: 3 };
+    expect(todayPlan({ ...base, practice, focus: "writing" })[0]).toEqual({ kind: "skill_practice", reason: "chosen_focus", count: 7, skill: "writing" });
+    expect(todayPlan({ ...base, practice, focus: null })[0]).toEqual({ kind: "skill_practice", reason: "never_practised", count: 0, skill: "listening" });   // back to all four: the next step follows at once
+    expect(todayPlan({ ...base, practice, focus: "grammar" as never })[0]).toMatchObject({ reason: "never_practised" });                                     // not a skill: ignored
+    expect(todayPlan({ ...base, practice, delayedDue: 1, focus: "writing" }).map(a => a.kind)).toEqual(["delayed_check", "skill_practice"]);
+    expect(todayPlan({ ...base, hasAnyEvidence: false, practice: { reading: 0, listening: 0, writing: 0, speaking: 0 }, focus: "speaking" }))
+      .toEqual([{ kind: "diagnostic", reason: "start_here", count: 0, skill: null }]);
+  });
   it("is deterministic and never produces a level, percentage or readiness claim; bad counts are treated as zero", () => {
     const input = { ...base, delayedDue: -1, phrasesDue: Number.NaN, grammarDue: 1.5 };
     expect(todayPlan(input)).toEqual(todayPlan(structuredClone(input)));

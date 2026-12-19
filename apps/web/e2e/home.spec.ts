@@ -56,6 +56,53 @@ test("home follows the learner: after first practice the next step names the ski
   await expect(page.getByRole("heading", { name: "Читання з доказами" })).toBeVisible();
 });
 
+test("MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-practice").click();                                               // one phrase card: writing evidence
+  await page.getByRole("button", { name: /Фрази для життя/ }).click();
+  await page.getByRole("button", { name: /^Картка 1 / }).click();
+  await page.getByRole("textbox").fill("muuttaa Suomeen");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Те саме за змістом" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Muutin Suomeen viime vuonna.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено/)).toBeVisible();
+  await page.goto("./");
+  const today = page.locator(".today");
+  await expect(today).toContainText("Потренуй читання.");                                      // all four in turn: a never-practised skill
+  await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: усі чотири навички по черзі.");
+
+  await page.getByRole("button", { name: "Змінити мету" }).click();
+  await expect(page.getByRole("radio", { name: /^Усі чотири навички по черзі/ })).toBeChecked();
+  await page.getByRole("radio", { name: /^Говоріння/ }).check();
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: говоріння.");
+  await expect(today).toContainText("Потренуй говоріння.");
+  await expect(today).toContainText("Чому це: це твій фокус навчання. Змінити його можна в «Моя мета».");
+  await expect(page.getByTestId("nav-speaking")).toContainText("Твій фокус · Ще не тренувалося");
+  await expect(page.getByTestId("nav-reading")).not.toContainText("Твій фокус");
+
+  await page.reload();                                                                           // kept on this device
+  await expect(today).toContainText("Потренуй говоріння.");
+  await page.getByRole("group", { name: "Або склади план заняття:" }).getByRole("button", { name: "20 хв" }).click();
+  await expect(page.locator("#plan-skill")).toHaveValue("speaking");                            // a new plan starts from the focus…
+  const newTasks = page.locator("[data-testid=plan-block][data-kind=new_task]");
+  await expect(newTasks.first()).toBeVisible();
+  for (const text of await newTasks.locator(".plan-kind").allInnerTexts()) expect(text).toContain("Нова справа · Говоріння");
+  await page.locator("#plan-skill").selectOption("");                                           // …and can be changed for this session only
+  await page.getByRole("button", { name: "Закрити план" }).click();
+  await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: говоріння.");
+
+  await page.getByRole("button", { name: "Змінити мету" }).click();
+  await page.getByRole("radio", { name: /^Усі чотири навички по черзі/ }).check();
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(today).toContainText("Потренуй читання.");                                      // the next step follows the new choice at once
+  await expect(page.getByTestId("nav-writing")).toContainText("Збережено відповідей: 2");      // no answer lost by either change
+  await expect(page.getByTestId("nav-speaking")).not.toContainText("Твій фокус");
+});
+
 test("Home appears whole once the progress is read: on a slow device it says «Відкриваю…», and then no tile moves under the learner's finger", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   // A slow device: every IndexedDB open answers 1.2 s late (the open request's success handler is deferred).

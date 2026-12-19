@@ -12,7 +12,7 @@
  * evidence and no record sees it; anyone who has saved anything never does.
  */
 import type { LearnerState } from "./learner.ts";
-import { PLACE_IDS, type PlaceId } from "./places.ts";
+import { PLACE_IDS, YKI_SKILLS, type PlaceId, type YkiSkill } from "./places.ts";
 
 export const LEARNER_GOAL_IDS = Object.freeze([...PLACE_IDS, "yki"] as const);
 export type LearnerGoal = typeof LEARNER_GOAL_IDS[number];
@@ -22,6 +22,12 @@ export interface GoalRecord {
   goals: LearnerGoal[];
   /** Local date the learner closed the first-run screen. */
   seen: string;
+  /**
+   * «Фокус навчання» (MODE-05, LEARN-03): the one skill whose new tasks come first on Home and in a new session plan,
+   * chosen and changed only by the learner. Absent = all four skills in turn (recommended, MODE-02). Reviews and the
+   * delayed checks of every skill come as before; no answer is ever hidden or lost by a change (LEARN-14, AC-09).
+   */
+  focus?: YkiSkill;
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -33,13 +39,20 @@ export function parseGoalRecord(raw: unknown): GoalRecord | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as { version?: unknown; goals?: unknown; seen?: unknown };
   if (r.version !== 1 || !Array.isArray(r.goals) || typeof r.seen !== "string" || !DATE.test(r.seen)) return null;
-  return { version: 1, goals: ordered(r.goals), seen: r.seen };
+  return { version: 1, goals: ordered(r.goals), seen: r.seen, ...focusOf((r as { focus?: unknown }).focus) };
 }
 
-export function goalRecord(goals: readonly unknown[], today: string): GoalRecord {
+/** A focus is kept only when it is one of the four YKI skills; anything else reads as «all four» (tolerant, never throws). */
+const focusOf = (focus: unknown): { focus?: YkiSkill } =>
+  (YKI_SKILLS as readonly unknown[]).includes(focus) ? { focus: focus as YkiSkill } : {};
+
+export function goalRecord(goals: readonly unknown[], today: string, focus: unknown = null): GoalRecord {
   if (!DATE.test(today)) throw new TypeError("Invalid local date");
-  return { version: 1, goals: ordered(goals), seen: today };
+  return { version: 1, goals: ordered(goals), seen: today, ...focusOf(focus) };
 }
+
+/** The learner's chosen skill focus, or null for all four skills in turn. */
+export const focusSkill = (record: GoalRecord | null): YkiSkill | null => record?.focus ?? null;
 
 /** The life places among the goals (YKI is a goal, not a place). */
 export const goalPlaces = (record: GoalRecord | null): PlaceId[] =>

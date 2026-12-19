@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { goalRecord, localDate, LEARNER_GOAL_IDS, type GoalRecord, type LearnerGoal } from "@hospodar/domain";
+import { goalRecord, localDate, LEARNER_GOAL_IDS, YKI_SKILLS, type GoalRecord, type LearnerGoal, type YkiSkill } from "@hospodar/domain";
 import { places } from "../content/places.ts";
 import { writeGoals } from "../storage/goals.ts";
+import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
 
 const GOAL_LABEL = (g: LearnerGoal) => {
   if (g === "yki") return { uk: "Скласти іспит YKI", fi: "YKI-testi" };
@@ -22,6 +23,27 @@ function GoalChoice({ value, onChange, legend }: { value: LearnerGoal[]; onChang
             onChange={e => onChange(e.target.checked ? [...value, g] : value.filter(x => x !== g))} /> <span>{l.uk} <span lang="fi" className="muted">·{"\u00a0"}{l.fi}</span></span></label>
         );
       })}
+    </fieldset>
+  );
+}
+
+/** The focus as said in a sentence («Фокус навчання: письмо»). */
+const FOCUS_NAME: Record<YkiSkill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
+
+/**
+ * «Фокус навчання» (MODE-02, MODE-05, LEARN-03): all four skills in turn (recommended) or one skill whose new tasks come
+ * first. Only «Моя мета» asks it, never the first run: one more question there would delay the first task.
+ */
+function FocusChoice({ value, onChange }: { value: YkiSkill | null; onChange: (v: YkiSkill | null) => void }) {
+  return (
+    <fieldset className="choices-set focus-choice">
+      <legend>Фокус навчання: з якої навички пропонувати нові завдання</legend>
+      <label className="radio"><input type="radio" name="learn-focus" checked={value === null} onChange={() => onChange(null)} />{" "}
+        <span>Усі чотири навички по черзі <span className="muted">— рекомендовано: YKI перевіряє всі чотири</span></span></label>
+      {YKI_SKILLS.map(k => (
+        <label key={k} className="radio"><input type="radio" name="learn-focus" checked={value === k} onChange={() => onChange(k)} />{" "}
+          <span>{SKILL_UK[k]} <span lang="fi" className="muted">·{"\u00a0"}{SKILL_FI[k]}</span></span></label>
+      ))}
     </fieldset>
   );
 }
@@ -64,24 +86,28 @@ export function Welcome({ onDone }: { onDone: (record: GoalRecord, next: "diagno
   );
 }
 
-/** «Моя мета» on Home: see, change or clear the goals; stored only when «Зберегти» is pressed. */
+/** «Моя мета» on Home: see, change or clear the goals and the learning focus; stored only when «Зберегти» is pressed. */
 export function MyGoals({ record, onSaved }: { record: GoalRecord | null; onSaved: (r: GoalRecord) => void }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<LearnerGoal[]>(record?.goals ?? []);
+  const [focus, setFocus] = useState<YkiSkill | null>(record?.focus ?? null);
   const [error, setError] = useState<string | null>(null);
   const names = goalNames(record?.goals ?? []);
   function save() {
-    const next = goalRecord(draft, record?.seen ?? localDate());
+    const next = goalRecord(draft, record?.seen ?? localDate(), focus);
     try { writeGoals(next); onSaved(next); setEditing(false); setError(null); }
     catch { setError("Не вдалося зберегти на цьому пристрої. Попередній вибір не змінено."); }
   }
   return (
     <div className="my-goals">
       <p><strong>Моя мета:</strong> {names.length ? names.join(", ") : "ще не обрано"}.{" "}
-        {!editing && <button type="button" className="link-btn" onClick={() => { setDraft(record?.goals ?? []); setEditing(true); }}>Змінити мету</button>}</p>
+        <span data-testid="learn-focus"><strong>Фокус навчання:</strong> {record?.focus ? FOCUS_NAME[record.focus] : "усі чотири навички по черзі"}.</span>{" "}
+        {!editing && <button type="button" className="link-btn" onClick={() => { setDraft(record?.goals ?? []); setFocus(record?.focus ?? null); setEditing(true); }}>Змінити мету</button>}</p>
       {editing && (
         <>
           <GoalChoice value={draft} onChange={setDraft} legend="Що тобі треба робити фінською? Можна кілька або жодного" />
+          <FocusChoice value={focus} onChange={setFocus} />
+          <p className="muted">Повторення й відкладені перевірки приходять з усіх навичок, як і раніше. Фокус можна змінити будь-коли: жодна відповідь не зникає.</p>
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions">
             <button type="button" className="btn secondary" onClick={save}>Зберегти</button>

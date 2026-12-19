@@ -1,4 +1,4 @@
-import { delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+import { delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
   type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
@@ -58,7 +58,8 @@ function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external
     case "diagnostic": return { title: "Почни з короткого знайомства: по одному завданню на читання, письмо й говоріння.", go: "diagnostic", cta: "Почати діагностику",
       why: "Чому з цього: так застосунок побачить твої перші відповіді. Рівень чи оцінку він не визначає." };
     case "skill_practice": return { title: `Потренуй ${ACCUSATIVE[a.skill!]}.`, go: SKILL_VIEW[a.skill!], cta: `Тренувати ${ACCUSATIVE[a.skill!]}`,
-      why: a.reason === "never_practised" ? "Чому це: з цієї навички ще немає жодної твоєї відповіді."
+      why: a.reason === "chosen_focus" ? "Чому це: це твій фокус навчання. Змінити його можна в «Моя мета»."
+        : a.reason === "never_practised" ? "Чому це: з цієї навички ще немає жодної твоєї відповіді."
         : `Чому це: тут найменше практики серед чотирьох навичок — збережено відповідей: ${a.count}.` };
   }
 }
@@ -79,6 +80,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
     ykiGoal: goals?.goals.includes("yki") ?? false, unfinished: examCycle.unfinished }) : null;
   const examLine = examStatus ? examCycleLine(examStatus, localDate()) : null;
   const goalPlaceIds = goalPlaces(goals);
+  const focus = focusSkill(goals);                       // MODE-05 / LEARN-03: the learner's own skill focus, or null
   const done = state?.attempts.length ?? 0;
   // Grammar missions only, each counted once and past the bounded history (missionsFinished): photo, external and other
   // work is counted on its own tiles, so the line names what it counts instead of «Виконано місій: 0» after them.
@@ -97,14 +99,14 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const recallsDue = externalDue.length + pictureDue.length;
   const recalls: RecallsDue = { external: externalDue.length, pictures: pictureDue.length,
     first: pictureDue.length > 0 && (externalDue.length === 0 || pictureDue[0]!.opens < externalDue[0]!.opens) ? "pictures" : "external" };
-  const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, recallsDue, practice,
+  const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, recallsDue, practice, focus,
     hasAnyEvidence: state.attempts.length > 0 || state.diagnostics.length > 0 }) : [];
   const [first, ...rest] = plan.map(a => describe(a, wordsDue, recalls, checkDays));
   const tileState = (skill: Skill) => {
     const q = skillQueue.find(x => x.skill === skill);
     const saved = practice[skill] ? `Збережено відповідей: ${practice[skill]}` : "Ще не тренувалося";
     const later = q?.due ? " · відкладена перевірка сьогодні" : q?.anchorDate && q.nextDay ? ` · перевірка через ${daysUk(q.nextDay - q.ageDays)}` : "";
-    return saved + later;
+    return (skill === focus ? "Твій фокус · " : "") + saved + later;
   };
   const estate = state ? placeProgress(state, placeIndex) : [];
   const doors = estate.filter(p => p.doorOpen).length, keys = estate.reduce((n, p) => n + p.keys, 0);
@@ -138,7 +140,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
               {rest.map(r => <li key={r.cta}><span><UkWithFi text={r.title} /></span> <button type="button" className="btn secondary" onClick={() => go(r.go)}>{r.cta}</button></li>)}
             </ul>
           )}
-          {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds }))} />}
+          {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds, skill: focus }))} />}
           {exercises.length > 0 && <p className="muted today-count" aria-live="polite" data-testid="grammar-count">Граматичні місії: пройдено <strong>{finished}</strong> з {exercises.length} · на повторення сьогодні: <strong>{grammarDue}</strong></p>}
         </section>
       )}
