@@ -6337,9 +6337,17 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/own-voice.spec.ts",
+          "contains": "LEARN-10: a spoken practice answer can be recorded after consent, heard again beside the model and in the new situation; the microphone is released, nothing is stored"
+        },
+        {
+          "file": "apps/web/e2e/own-voice.spec.ts",
+          "contains": "LEARN-10 in a dialogue: the own role-play can be recorded, is heard again when the condition changes, and the changed reply gets its own take; nothing stored"
         }
       ],
-      "gap": "Consent + text fallback + role-play plan exist; turn-taking with audio replies not built; no ASR."
+      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Still missing: turn-taking with audio replies from the partner, any feedback on the recording (no ASR, no human listener — R04: no raw-audio access, no assessment), and real-device microphone tests."
     },
     {
       "id": "LEARN-11",
@@ -9358,6 +9366,14 @@
         {
           "file": "app/tests/e06-speaking-evidence-policy.test.mjs",
           "contains": "Typed notes alone are not speaking evidence and no official grade is emitted"
+        },
+        {
+          "file": "apps/web/e2e/own-voice.spec.ts",
+          "contains": "LEARN-10: a spoken practice answer can be recorded after consent, heard again beside the model and in the new situation; the microphone is released, nothing is stored"
+        },
+        {
+          "file": "apps/web/e2e/own-voice.spec.ts",
+          "contains": "LEARN-10: withdrawing the consent removes the take at once; a refused microphone says so and the text answer works the same"
         }
       ]
     },
@@ -10476,6 +10492,10 @@
         {
           "file": "apps/web/e2e/exam-voice.spec.ts",
           "contains": "E06: a denied microphone is reported honestly; the text plan remains the answer path and nothing is claimed"
+        },
+        {
+          "file": "apps/web/e2e/own-voice.spec.ts",
+          "contains": "LEARN-10: withdrawing the consent removes the take at once; a refused microphone says so and the text answer works the same"
         }
       ],
       "gap": "Stubbed recorder in 3 CI engines; no real device or iOS Safari test."

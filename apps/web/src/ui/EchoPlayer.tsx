@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ECHO_LONG_SECONDS, echoIndex, type EchoCue } from "@hospodar/domain";
 import { Icon } from "./icons.tsx";
+import { OwnTakeRecorder, useTakeUrl } from "./OwnTake.tsx";
 
 /** Only one echo player sounds at a time: starting a phrase stops the phrase of any other player on the page. */
 let stopOther: (() => void) | null = null;
@@ -82,45 +83,10 @@ export function EchoPlayer({ src, cues, title, reviewed }: { src: string; cues: 
   );
 }
 
-/** The learner's own take of one phrase: only after consent, only in this tab, gone with the phrase. */
+/** The learner's own take of one phrase: only after consent, only in this tab, gone with the phrase (keyed by it). */
 function OwnTake({ phrase, consent, onConsent }: { phrase: number; consent: boolean; onConsent: (v: boolean) => void }) {
-  const supported = typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
-  const [state, setState] = useState<"idle" | "recording" | "done" | "denied">("idle");
-  const [url, setUrl] = useState<string | null>(null);
-  const recorder = useRef<MediaRecorder | null>(null);
-  const stream = useRef<MediaStream | null>(null);
-  const timer = useRef<number | undefined>(undefined);
-  const release = () => { window.clearTimeout(timer.current); stream.current?.getTracks().forEach(t => t.stop()); stream.current = null; };
-  useEffect(() => () => { if (recorder.current?.state === "recording") recorder.current.stop(); release(); }, []);
-  useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
-  if (!supported) return null;
-
-  async function start() {
-    try {
-      const s = await navigator.mediaDevices.getUserMedia({ audio: true });
-      stream.current = s;
-      const r = new MediaRecorder(s); const chunks: Blob[] = [];
-      r.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-      r.onstop = () => { release(); setUrl(URL.createObjectURL(new Blob(chunks, { type: r.mimeType || "audio/webm" }))); setState("done"); };
-      recorder.current = r; r.start(); setState("recording");
-      timer.current = window.setTimeout(() => { if (r.state === "recording") r.stop(); }, OWN_TAKE_MAX_MS);
-    } catch { release(); setState("denied"); }
-  }
-  return (
-    <div className="audio-box">
-      <label className="radio"><input type="checkbox" checked={consent} disabled={state === "recording"} onChange={e => onConsent(e.target.checked)} />
-        За бажанням: дозволяю записати мій голос лише в цій вкладці. Запис ніде не зберігається і нікуди не надсилається.</label>
-      <div className="actions">
-        {state === "recording"
-          ? <button type="button" className="btn secondary" onClick={() => recorder.current?.stop()}><Icon name="stop" /> Зупинити запис</button>
-          : <button type="button" className="btn secondary" disabled={!consent} onClick={() => void start()}><Icon name="mic" /> {state === "done" ? "Записати себе ще раз" : "Записати себе"}</button>}
-      </div>
-      {state === "recording" && <p role="status">Іде запис…</p>}
-      {state === "denied" && <p className="feedback warn" role="alert">Мікрофон недоступний або доступ не дозволено. Повторюй уголос без запису.</p>}
-      {url && state === "done" && <>
-        <p className="muted">Послухай себе, потім фразу ще раз: що звучить інакше — довжина звуків, наголос на першому складі, мелодія? Запис зникне, щойно перейдеш до іншої фрази.</p>
-        <audio controls preload="none" src={url} aria-label={`Твій запис фрази ${phrase}`} />
-      </>}
-    </div>
-  );
+  const [url, setUrl] = useTakeUrl();
+  return <OwnTakeRecorder consent={consent} onConsent={onConsent} url={url} onUrl={setUrl} maxMs={OWN_TAKE_MAX_MS}
+    audioLabel={`Твій запис фрази ${phrase}`} deniedHint="Повторюй уголос без запису."
+    hint="Послухай себе, потім фразу ще раз: що звучить інакше — довжина звуків, наголос на першому складі, мелодія? Запис зникне, щойно перейдеш до іншої фрази." />;
 }

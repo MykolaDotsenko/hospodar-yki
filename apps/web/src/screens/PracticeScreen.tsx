@@ -15,10 +15,13 @@ import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { StepUp } from "./StepUp.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<PracticeJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
+/** An own spoken answer to a practice card: a short reaction or opinion, cut off after two minutes. */
+const OWN_ANSWER_MAX_MS = 120_000;
 
 /**
  * Practice without a hint (packages/domain/src/practice.ts). Own answer first, then the model,
@@ -39,10 +42,12 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   const [runId, setRunId] = useState(0);                                  // a due card may be the same card again
   const [theme, setTheme] = useState("");                                 // learner's own filter of a long list (by learner-facing theme name)
   const [onlyNew, setOnlyNew] = useState(false);
+  const [voiceConsent, setVoiceConsent] = useState(false);              // own-voice consent: stays from card to card; takes do not
   const chooseKind = (k: PracticeKind | null) => { setKind(k); setTheme(""); setOnlyNew(false); };
   const open = (c: PracticeCard | null) => { setCard(c); setRunId(n => n + 1); };
 
   if (card) return <PracticeRun key={`${card.id}-${runId}`} card={card} review={practiceSeenBefore(snapshot.state, card)} repository={repository} snapshot={snapshot} onSaved={onSaved}
+    voiceConsent={voiceConsent} onVoiceConsent={setVoiceConsent}
     onNext={card.kind === "word" && !due.some(c => c.id !== card.id) ? null                // a word not yet due is never pushed
       : () => open(due.find(c => c.id !== card.id) ?? nextPracticeCard(practiceCards, card, id => done.has(`${id}-transfer`)))}   // rektio: next case differs (interleaving-grammar)
     onList={() => open(null)} />;
@@ -175,7 +180,9 @@ function WithMark({ text, mark }: { text: string; mark: string }) {
   return <>{text.slice(0, m.start)}<strong className="word-asked">{text.slice(m.start, m.end)}</strong>{text.slice(m.end)}</>;
 }
 
-function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onList }: { card: PracticeCard; review: boolean; repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null; onList: () => void }) {
+function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onList, voiceConsent, onVoiceConsent }: { card: PracticeCard; review: boolean; repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null; onList: () => void; voiceConsent: boolean; onVoiceConsent: (v: boolean) => void }) {
+  const [take, setTake] = useTakeUrl();                                   // the own spoken answer, heard again beside the model
+  const [transferTake, setTransferTake] = useTakeUrl();                   // …and in the new situation; both only in this tab
   // COG-11: an unfinished card continues where it was left (and a reload never gives a first answer back).
   const [kept] = useState(() => restorePracticeDraft(readPracticeDrafts()[card.id], card));
   const [s, setS] = useState<PracticeSession>(() => kept?.session ?? startPractice(card));
@@ -310,6 +317,11 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
                 : card.attemptSkill === "speaking" ? "Скажи вголос і запиши свої репліки фінською (без оцінки)" : "Твоя відповідь фінською (без зразка, без оцінки)"}</label>
               <textarea id="pr-first" className="answer" lang={word ? "uk" : "fi"} rows={3} maxLength={PRACTICE_MAX_CHARS} value={value} onChange={e => setValue(e.target.value)} />
               {!word && <FinnishLetters target="pr-first" />}
+              {card.attemptSkill === "speaking" && (
+                <OwnTakeRecorder consent={voiceConsent} onConsent={onVoiceConsent} url={take} onUrl={setTake} maxMs={OWN_ANSWER_MAX_MS}
+                  audioLabel="Твій запис відповіді" deniedHint="Скажи вголос без запису й запиши текстом."
+                  hint="Послухай себе: чи сказав(ла) ти все, що треба в цій ситуації? Допиши або виправ текст, якщо хочеш. Після відповіді запис буде поруч зі зразком; він зникне, коли закриєш картку." />
+              )}
             </>
           )}
           {error && <p className="feedback error" role="alert">{error}</p>}
@@ -324,6 +336,12 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           {v.plan && <PlanBack plan={v.plan} />}
           {v.key_fi !== null && <p className="feedback" role="status"><strong>{v.correct ? (review ? "Згадано на повторенні" : "Правильно з першої спроби") : "Ще не так"}</strong> · <span lang="fi">{v.key_fi}</span></p>}
           <Lines lines={v.reveal} />
+          {take && (                                                       // the own voice beside the model: hear the difference
+            <div className="audio-box" data-testid="own-take-beside-model">
+              <p className="muted">Твій запис — послухай його ще раз поруч зі зразком: що ти сказав(ла) так само, а що інакше? Що варто додати?</p>
+              <audio controls preload="none" src={take} aria-label="Твій запис відповіді" />
+            </div>
+          )}
           {illustration && (                                               // shows the answer, so only after the first attempt
             <figure className="practice-figure">
               <img src={illustration.url} alt={illustration.alt_uk} width={240} height={240} />
@@ -381,6 +399,11 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           <label className="field" htmlFor="pr-transfer">{speaking ? "Твої репліки фінською (можна сказати вголос; без оцінки)" : "Твій текст фінською (без оцінки)"}</label>
           <textarea id="pr-transfer" className="answer" lang="fi" rows={3} maxLength={PRACTICE_MAX_CHARS} disabled={saving} value={value} onChange={e => setValue(e.target.value)} />
           <FinnishLetters target="pr-transfer" disabled={saving} />
+          {speaking && (
+            <OwnTakeRecorder consent={voiceConsent} onConsent={onVoiceConsent} url={transferTake} onUrl={setTransferTake} maxMs={OWN_ANSWER_MAX_MS}
+              audioLabel="Твій запис у новій ситуації" deniedHint="Скажи вголос без запису й запиши текстом."
+              hint="Послухай себе: чи зрозуміла б тебе людина в цій ситуації? Запис зникне, коли закриєш картку; зберігається лише текст." />
+          )}
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn" disabled={saving}>{saving ? "Зберігаю…" : "Зберегти й завершити"}</button></div>
         </form>
