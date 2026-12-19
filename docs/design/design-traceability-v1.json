@@ -14598,9 +14598,13 @@
         {
           "file": "packages/domain/test/echo.test.ts",
           "contains": "refuses empty, unordered, overlapping, too short, too long, outside or malformed cues"
+        },
+        {
+          "file": "apps/web/e2e/echo.spec.ts",
+          "contains": "echo player from the speaking area: «Діалоги» → «Вимова» opens the media library at the first echo player — card title in view, phrases open, focus on them; back returns to the dialogues"
         }
       ],
-      "gap": "Since 19.12.2026 an echo player in the media library («Повторювати за голосом — фраза за фразою») on two licensed human open recordings (numbers 1–24, 24 phrases; a metro-station dialogue, 10 phrases): one phrase at a time from the learner's own button, as often as wanted, no time pressure; a long phrase is marked to be spoken along with the voice; an optional own take only after consent, only in the tab, gone with the phrase — nothing stored or scored. Phrase boundaries are found automatically at pauses ≥ 0.35 s (scripts/build_echo_cues.py, tied to the file's sha256) and the player says they are unchecked; the two read-aloud monologues are left out (10 s without a pause; a shorter gap may be a double consonant). Gaps: no S2-checked boundaries or transcripts, one voice per recording, no multi-talker licensed set (R05), no own-take comparison beyond the learner's ear, and no expert intelligibility measure on new phrases (the method's measurement; needs raters)."
+      "gap": "Since 19.12.2026 an echo player in the media library («Повторювати за голосом — фраза за фразою») on two licensed human open recordings (numbers 1–24, 24 phrases; a metro-station dialogue, 10 phrases): one phrase at a time from the learner's own button, as often as wanted, no time pressure; a long phrase is marked to be spoken along with the voice; an optional own take only after consent, only in the tab, gone with the phrase — nothing stored or scored. The speaking area points to it: «Діалоги» (text only) has a «Вимова» row that opens the library at the first echo player, phrases unfolded and focused, with a way back to the dialogues. Phrase boundaries are found automatically at pauses ≥ 0.35 s (scripts/build_echo_cues.py, tied to the file's sha256) and the player says they are unchecked; the two read-aloud monologues are left out (10 s without a pause; a shorter gap may be a double consonant). Gaps: no S2-checked boundaries or transcripts, one voice per recording, no multi-talker licensed set (R05), no own-take comparison beyond the learner's ear, and no expert intelligibility measure on new phrases (the method's measurement; needs raters)."
     },
     {
       "id": "gamification",

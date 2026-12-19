@@ -94,3 +94,31 @@ test("echo player: a long phrase may be spoken along with the voice; a recording
   await expect(box.getByRole("alert")).toHaveText("Цей браузер не відтворив запис. Спробуй інший браузер або послухай увесь запис вище.");
   await expect(box.getByRole("button", { name: "Слухати ще раз" })).toBeVisible();
 });
+
+test("echo player from the speaking area: «Діалоги» → «Вимова» opens the media library at the first echo player — card title in view, phrases open, focus on them; back returns to the dialogues", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("nav-speaking").click();
+  await expect(page.getByRole("heading", { name: "Діалоги: твоя репліка" })).toBeVisible();
+  const row = page.getByRole("list", { name: "Вимова" }).getByRole("button", { name: /Повторювати за живим голосом — фраза за фразою/ });
+  await row.click();
+
+  await expect(page.getByRole("heading", { level: 1, name: "Медіатека" })).toBeAttached();
+  const box = page.locator('[data-testid^="echo-"]').first();
+  await expect(box).toHaveAttribute("open", "");
+  await expect(box.locator("summary")).toBeFocused();
+  await expect(box.getByTestId("echo-status")).toHaveText(/^Фраза 1 з \d+/);
+  const id = (await box.getAttribute("data-testid"))!.replace(/^echo-/, "");
+  await expect(page.getByTestId(`recording-${id}`).locator("h3")).toBeInViewport();                                          // the recording's title, not the middle of a card
+  await expect(box.getByRole("button", { name: "Слухати фразу" })).toBeInViewport();
+  expect(await box.locator("audio").first().evaluate(a => (a as HTMLAudioElement).paused)).toBe(true);   // opening plays nothing
+  expect(await serious(page)).toEqual([]);
+
+  await page.getByRole("button", { name: "Назад до діалогів" }).click();
+  await expect(page.getByRole("heading", { name: "Діалоги: твоя репліка" })).toBeVisible();
+  // From Home the library opens as before: at its top, nothing unfolded.
+  await page.getByRole("button", { name: "На головну" }).click();
+  await page.getByTestId("nav-media").click();
+  await expect(page.locator('[data-testid^="echo-"][open]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Назад до діалогів" })).toHaveCount(0);
+});

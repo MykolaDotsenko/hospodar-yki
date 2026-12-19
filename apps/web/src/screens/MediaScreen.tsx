@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { addDiagnostic, type LearnerState, type Skill } from "@hospodar/domain";
 import { dialectRecordings, everydayRecordings, illustrations, librivoxWorks, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions, type Credit } from "../content/media.ts";
 import { externalLinks } from "../content/externalLinks.ts";
@@ -23,8 +23,20 @@ type OpenRecording = (typeof everydayRecordings)[number];
 const PICTURE_PROMPT_FI = "Kuvaile kuvaa: Missä paikka on? Mitä siellä voi tehdä? Mitä sinä tekisit siellä?";
 
 /** Licensed repo media. Every item: learner-started playback, visible credit + licence + source; notes saved ungraded. */
-export function MediaScreen({ repository, snapshot, onSaved, onHome }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void }) {
+export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
+  /** «echo»: opened from the speaking area — the first recording with an echo player, its phrases open, focus on them. */
+  focus?: "echo" | null;
+  back?: { label: string; go: () => void } }) {
   const [tab, setTab] = useState<Tab>("voices");
+  // After the App's own scroll-to-top and heading focus (a layout effect): the card's title stays in view above the player.
+  useEffect(() => {
+    if (focus !== "echo") return;
+    const box = document.querySelector<HTMLDetailsElement>('[data-testid^="echo-"]');
+    if (!box) return;
+    box.open = true;
+    box.closest("li")?.scrollIntoView({ block: "start" });
+    box.querySelector("summary")?.focus({ preventScroll: true });
+  }, [focus]);
   const note = (taskId: string, skill: Skill, label: string, prompt?: string) =>
     <NoteForm key={taskId} taskId={taskId} skill={skill} label={label} prompt={prompt} repository={repository} snapshot={snapshot} onSaved={onSaved} />;
   /** One whole open recording with a task of its own: a gist note for talk, «repeat aloud» for a short phrase or numbers. */
@@ -188,7 +200,10 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome }: { reposit
           </>
         )}
       </div>
-      <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
+      <div className="actions">
+        {back && <button type="button" className="btn secondary" onClick={back.go}>{back.label}</button>}
+        <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
+      </div>
     </section>
   );
 }

@@ -19,9 +19,11 @@ const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за зм
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: DialogueDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back, onEcho }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
-  back?: { label: string; go: () => void } }) {
+  back?: { label: string; go: () => void };
+  /** shadowing: the dialogues are text only, so the speaking area points to a live voice — the echo player of the media library. */
+  onEcho?: () => void }) {
   const [selected, setSelected] = useState<DialogueItem | null>(() => dialogues.find(d => d.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -87,6 +89,14 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
           </button></li>
         ))}
       </ul>
+      {onEcho && <>
+        <h2>Вимова</h2>
+        <ul className="choices" aria-label="Вимова">
+          <li><button type="button" className="choice" onClick={onEcho} data-testid="to-echo">
+            <span>Повторювати за живим голосом — фраза за фразою</span><small>Справжні записи з медіатеки · нічого не записується без твого дозволу й не оцінюється</small>
+          </button></li>
+        </ul>
+      </>}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );
