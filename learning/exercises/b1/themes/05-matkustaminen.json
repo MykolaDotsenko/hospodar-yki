@@ -39,7 +39,12 @@
       }
     ],
     "id": "05-matkustaminen-reading-01",
-    "kind": "reading_comprehension"
+    "kind": "reading_comprehension",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:abb595a15c89ef82189d9008c63b0dc105bd0f727811775b8e41fdddffc81c04"
+    }
   },
   "listening": {
     "title_fi": "Bussipysäkillä",
@@ -79,7 +84,7 @@
           "Se lähtee huomenna"
         ],
         "correct_index": 1,
-        "explanation_uk": "Bussi numero kuusi on nopeampi keskustaan.",
+        "explanation_uk": "Автобусом номер шість до центру можна дістатися швидше.",
         "id": "05-matkustaminen-l-q1"
       },
       {
@@ -91,7 +96,7 @@
           "Rautatieaseman sisään"
         ],
         "correct_index": 0,
-        "explanation_uk": "B kertoo: «torin lähellä».",
+        "explanation_uk": "У розмові сказано, що шостий автобус зупиняється «torin lähellä» — біля ринкової площі.",
         "id": "05-matkustaminen-l-q2"
       }
     ],
@@ -99,7 +104,12 @@
     "kind": "script_based_listening",
     "audio_status": "script_only_no_recording_yet",
     "recommended_voice_locale": "fi-FI",
-    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified"
+    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:681c1212e1cc1c66f52af64e3db49a700e87ee9a7b0dd5c4046c659e76ea96f9"
+    }
   },
   "speaking": [
     {
@@ -110,9 +120,14 @@
         "jatkoyhteys",
         "uusi vaihtoehto"
       ],
-      "hint_fi": "Kysy esimerkiksi ehtiikö seuraavaan junaan.",
+      "hint_fi": "Kysy esimerkiksi, ehtiikö seuraavaan junaan.",
       "training_timing_only": true,
-      "id": "05-matkustaminen-speaking-01"
+      "id": "05-matkustaminen-speaking-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:fe551bb6472fc4b7c45c7b0824da3a4781b1f76e7916561f707fbaf9f22e3a5d"
+      }
     },
     {
       "kind": "opinion",
@@ -124,7 +139,12 @@
       ],
       "hint_fi": "Kerro esimerkki arjestasi ilman oikeita henkilötietoja.",
       "training_timing_only": true,
-      "id": "05-matkustaminen-speaking-02"
+      "id": "05-matkustaminen-speaking-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6ce143b87c9e1a41238c857445389215e3f16c0f5a4323bf32ab48db78340ae1"
+      }
     }
   ],
   "writing": [
@@ -138,7 +158,12 @@
       ],
       "hint_fi": "Älä oleta korvausoikeutta, vaan kysy sitä.",
       "training_timing_only": true,
-      "id": "05-matkustaminen-writing-01"
+      "id": "05-matkustaminen-writing-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d642cb42c9d54bfbe303e4f7e130e1de9bb33d4fc2ffadd2e70679448027b255"
+      }
     },
     {
       "kind": "informal_message",
@@ -151,7 +176,12 @@
       ],
       "hint_fi": "Käytä tulevaisuuden ilmaisua: aion...",
       "training_timing_only": true,
-      "id": "05-matkustaminen-writing-02"
+      "id": "05-matkustaminen-writing-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:54e9f7679f77c18917ec1b2a519555765455f1da8098a3b7a98c6e413f5add2e"
+      }
     }
   ],
   "chunks": [
@@ -159,37 +189,67 @@
       "fi": "Juna on myöhässä.",
       "uk": "Потяг запізнюється.",
       "example_fi": "Juna on viisitoista minuuttia myöhässä.",
-      "id": "05-matkustaminen-chunk-01"
+      "id": "05-matkustaminen-chunk-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:210bb86bb3845234118532e8aa64ccdcd06e5c5c4d52728d2c816dc5de33fff6"
+      }
     },
     {
       "fi": "Miltä raiteelta juna lähtee?",
       "uk": "З якої колії відправляється потяг?",
       "example_fi": "Miltä raiteelta Tampereen juna lähtee?",
-      "id": "05-matkustaminen-chunk-02"
+      "id": "05-matkustaminen-chunk-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7ef8be9da015426340090c48caed4bf20bb511911dd13ce4ff97f624c4d6f68c"
+      }
     },
     {
       "fi": "Ehdinkö jatkoyhteyteen?",
       "uk": "Чи встигну на пересадку?",
       "example_fi": "Ehdinkö vielä jatkoyhteyteen?",
-      "id": "05-matkustaminen-chunk-03"
+      "id": "05-matkustaminen-chunk-03",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2306f2352f3230de1fc14f206aed3586f2b078077ebe2e3bd88760ef573ec7d9"
+      }
     },
     {
       "fi": "Mikä bussi menee keskustaan?",
       "uk": "Який автобус їде в центр?",
       "example_fi": "Mikä bussi menee suoraan keskustaan?",
-      "id": "05-matkustaminen-chunk-04"
+      "id": "05-matkustaminen-chunk-04",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8583be629266fe6e4c68a792fb37a166ab61069548cc47b5c7b68bf311172c75"
+      }
     },
     {
       "fi": "Missä minun pitää vaihtaa?",
       "uk": "Де мені потрібно пересідати?",
       "example_fi": "Missä minun pitää vaihtaa junaa?",
-      "id": "05-matkustaminen-chunk-05"
+      "id": "05-matkustaminen-chunk-05",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:39372c394a927c99032208d2cc13455a5fb47e9b51ced0ad5e03d39d3cfd7f7e"
+      }
     },
     {
       "fi": "Kiitos neuvosta.",
       "uk": "Дякую за пораду.",
       "example_fi": "Kiitos neuvosta, se auttoi paljon.",
-      "id": "05-matkustaminen-chunk-06"
+      "id": "05-matkustaminen-chunk-06",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6f5e3b72472ee23ef7140b06a5b3de1b90673c4dd25c9bee0fc85ac5c8b2a7d8"
+      }
     }
   ]
 }

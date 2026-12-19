@@ -120,7 +120,7 @@ test("mediation after listening: explain what you heard to a friend without Finn
   await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 1 без оцінки");
 });
 
-test("glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent", async ({ page }) => {
+test("glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label only while unchecked, and the answers stay independent", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page);
   await expect(page.locator(".gloss-term")).toHaveCount(0);
@@ -133,7 +133,7 @@ test("glosses in a listening transcript: none before the own answers, not even i
   const terms = page.locator(".transcript .gloss-term");
   await expect(terms).toHaveCount(8);
   await expect(page.getByTestId("gloss-box")).toHaveAttribute("data-open", "false");
-  await expect(page.getByText("Переклади слів — чернетка, ще не перевірена викладачем фінської (S2).")).toBeVisible();
+  await expect(page.getByText(/Переклади слів — чернетка/)).toHaveCount(0);                    // editor-checked glosses (owner decision 19.12.2026): no draft label
   // A word high in the long transcript: its meaning shows at once at the bottom of the phone screen.
   await terms.first().click();
   const box = page.getByTestId("gloss-box");

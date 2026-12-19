@@ -27,7 +27,7 @@
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Missä lajitteluillan tilaisuus pidetään?",
+        "prompt_fi": "Missä lajitteluilta pidetään?",
         "options": [
           "Kerhohuoneessa",
           "Kirjastossa",
@@ -39,7 +39,12 @@
       }
     ],
     "id": "08-ymparisto-reading-01",
-    "kind": "reading_comprehension"
+    "kind": "reading_comprehension",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:3db434219c612958ef725fb31a51701ff68594e0710b168084fa0d0d56fd5356"
+    }
   },
   "listening": {
     "title_fi": "Pihan siivoustalkoot",
@@ -91,7 +96,7 @@
           "Kello 12"
         ],
         "correct_index": 0,
-        "explanation_uk": "Початок о 10; B прийде об 11.",
+        "explanation_uk": "Початок о 10; другий співрозмовник прийде приблизно об 11.",
         "id": "08-ymparisto-l-q2"
       }
     ],
@@ -99,12 +104,17 @@
     "kind": "script_based_listening",
     "audio_status": "script_only_no_recording_yet",
     "recommended_voice_locale": "fi-FI",
-    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified"
+    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:0feada6735f68d8adddb9c3fac4e9862ee414e60b2a9e6e3139854e4b4c7fa08"
+    }
   },
   "speaking": [
     {
       "kind": "interaction",
-      "prompt_fi": "Ehdota naapurille yhteisiä pihatalkoita. Kerro mitä tehdään ja kysy, voiko hän osallistua.",
+      "prompt_fi": "Ehdota naapurille yhteisiä pihatalkoita. Kerro, mitä tehdään, ja kysy, voiko hän osallistua.",
       "required_points_fi": [
         "ehdotus",
         "tehtävät",
@@ -112,7 +122,12 @@
       ],
       "hint_fi": "Tarjoa käytännön apua.",
       "training_timing_only": true,
-      "id": "08-ymparisto-speaking-01"
+      "id": "08-ymparisto-speaking-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:de45d7be3f409130f4acdaee78f5dbf21faea20f7c243a65a9ae3326caabcf05"
+      }
     },
     {
       "kind": "opinion",
@@ -124,7 +139,12 @@
       ],
       "hint_fi": "Voit puhua ostamisesta ja lajittelusta.",
       "training_timing_only": true,
-      "id": "08-ymparisto-speaking-02"
+      "id": "08-ymparisto-speaking-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4c3fc668acfed061432cd8438b2669b26b68f9078aea8b70ff775856e24843bf"
+      }
     }
   ],
   "writing": [
@@ -138,11 +158,16 @@
       ],
       "hint_fi": "Jäsennä viesti lyhyiksi kappaleiksi.",
       "training_timing_only": true,
-      "id": "08-ymparisto-writing-01"
+      "id": "08-ymparisto-writing-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:dbf0cbb5abacc974b3bf2860d7a3475954e7f52ccc10f1523a229389a9484974"
+      }
     },
     {
       "kind": "opinion",
-      "prompt_fi": "Kannattaako tavaroita korjata vai ostaa uusia? Kerro oma kanta ja esimerkki.",
+      "prompt_fi": "Kannattaako tavaroita korjata vai ostaa uusia? Kerro oma kantasi ja anna esimerkki.",
       "required_points_fi": [
         "kanta",
         "perustelu",
@@ -150,7 +175,12 @@
       ],
       "hint_fi": "Käytä vertailua: halvempi, kestävämpi.",
       "training_timing_only": true,
-      "id": "08-ymparisto-writing-02"
+      "id": "08-ymparisto-writing-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:64d442b8af093f05a019a59ceea962cf8e5d345a584ff0f0756be7dbb6d91eed"
+      }
     }
   ],
   "chunks": [
@@ -158,37 +188,67 @@
       "fi": "Mihin tämä kuuluu?",
       "uk": "Куди це слід викидати/відносити?",
       "example_fi": "Mihin tämä muovipakkaus kuuluu?",
-      "id": "08-ymparisto-chunk-01"
+      "id": "08-ymparisto-chunk-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:444478394907742ae4dffb3bd583673d460c12f98a2fafd3d2a240f15d314aee"
+      }
     },
     {
       "fi": "Lajittelen jätteet kotona.",
       "uk": "Я сортую сміття вдома.",
       "example_fi": "Lajittelen jätteet kotona joka päivä.",
-      "id": "08-ymparisto-chunk-02"
+      "id": "08-ymparisto-chunk-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:acab7f938b47b9f2e2bdff44841a7965265f5950ac26f0fc255b5a6dcee048ca"
+      }
     },
     {
       "fi": "Se kannattaa korjata.",
       "uk": "Це варто відремонтувати.",
       "example_fi": "Vanha tuoli kannattaa korjata.",
-      "id": "08-ymparisto-chunk-03"
+      "id": "08-ymparisto-chunk-03",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c95b1209c42d129a9ef9bc6cb7e15d2e1af0bb5e84ebfc64f0c6f89767396b08"
+      }
     },
     {
       "fi": "Voisitko osallistua talkoisiin?",
       "uk": "Чи міг/могла б ти взяти участь у толоці?",
       "example_fi": "Voisitko osallistua lauantain talkoisiin?",
-      "id": "08-ymparisto-chunk-04"
+      "id": "08-ymparisto-chunk-04",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ea45191c641d0fa9eaf108322c2f1d7a1a61463232c7177f39673ad34866c19d"
+      }
     },
     {
       "fi": "Ota hanskat mukaan.",
       "uk": "Візьми рукавички з собою.",
       "example_fi": "Ota hanskat mukaan pihatalkoisiin.",
-      "id": "08-ymparisto-chunk-05"
+      "id": "08-ymparisto-chunk-05",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7c674cadb3c72c82bf6f508fd9765f558494ef094a718bb269ff1cae91cb829c"
+      }
     },
     {
       "fi": "Ympäristön kannalta se on parempi.",
       "uk": "Для довкілля це краще.",
       "example_fi": "Ympäristön kannalta korjaaminen on parempi.",
-      "id": "08-ymparisto-chunk-06"
+      "id": "08-ymparisto-chunk-06",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:35b80915b474aeb4b30d884d5b4d0eba0d47253c5db8d7e8c621dca02f58068d"
+      }
     }
   ]
 }

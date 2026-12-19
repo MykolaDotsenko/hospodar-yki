@@ -51,7 +51,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3286e20cf19b89b63588081b351d7b285c1477abe18bea721429ff4a90a1bf08"
+      }
     },
     {
       "id": "gloss-b1long-04-muuttunut-bussireitti",
@@ -99,7 +104,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a69836744ea3b7c75a19ee5eafca9263bad7682f29b5c8b627530438937a78d4"
+      }
     },
     {
       "id": "gloss-b1long-05-taloyhtion-pihatalkoot",
@@ -147,7 +157,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e1d44114ddf82cc46ad252db5a60f701751ff327d32a48196bad1c1c99054355"
+      }
     },
     {
       "id": "gloss-b1long-06-uimahallin-uusi-ryhma",
@@ -161,7 +176,7 @@
         {
           "term_fi": "vesiliikuntaryhmää",
           "gloss_uk": "групу занять у воді",
-          "base_uk": "vesiliikunta — фізичні вправи у воді"
+          "base_uk": "vesiliikuntaryhmä — група занять у воді (vesiliikunta — фізичні вправи у воді)"
         },
         {
           "term_fi": "osallistumismaksu",
@@ -195,7 +210,12 @@
         }
       ],
       "provenance": "project_original_editorial_draft",
-      "quality_status": "pending_S2_teacher_review"
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9d0cd9f9bcf2b6833957f0c8ce735f252dc0da4f12dd00c24b57629a4089c12f"
+      }
     }
   ]
 }

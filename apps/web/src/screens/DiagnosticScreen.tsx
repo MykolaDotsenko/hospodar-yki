@@ -246,7 +246,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen
       <Eyebrow accent={dgAccent}>Навчання · стартова діагностика · крок {v.stepNumber} з {v.stepCount}</Eyebrow>
       <h1 id="dg-title" ref={heading} tabIndex={-1}>{titles[s.step]}</h1>
       <ThresholdRoute steps={route} current={v.stepNumber - 1} accent={dgAccent} />
-      <TrustNote>Це не рівень CEFR чи YKI.</TrustNote>
+      <TrustNote of={[B.reading, B.writing[0], B.speaking[0], ...(L ? [L.lessonId] : [])]}>Це не рівень CEFR чи YKI.</TrustNote>
       {loaded.draft && s.step !== "summary" && <p className="feedback" role="status">Відновлено незавершену діагностику з цього пристрою.</p>}
 
       {(s.step === "reading" || s.step === "reading_feedback") && repeat && <p className="muted" data-testid="dg-repeat">Ці питання вже були в твоїй діагностиці: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}

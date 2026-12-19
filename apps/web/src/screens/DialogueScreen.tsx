@@ -11,7 +11,6 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { StepUp } from "./StepUp.tsx";
 import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { MediationStep } from "./MediationStep.tsx";
-import { isPublishedItem } from "../content/release.ts";
 import { countUk } from "../ui/formatUk.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
@@ -92,7 +91,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
       <Eyebrow accent="speaking">Навчання · розмова</Eyebrow>
       <h1 id="dl-title">Діалоги: твоя репліка</h1>
       <p>Ти — один зі співрозмовників. Спершу пишеш свою репліку, потім бачиш, як сказано в сценарії — це один із можливих варіантів, не «правильна відповідь». Одного разу співрозмовник тебе не зрозуміє й попросить сказати інакше, а наприкінці умова ситуації зміниться.</p>
-      <TrustNote many>Лише текст, запису ще немає. Без автоматичної оцінки.</TrustNote>
+      <TrustNote many of={dialogues}>Лише текст, запису ще немає. Без автоматичної оцінки.</TrustNote>
       <ul className="choices" aria-label="Діалоги">
         {dialogues.map(d => (
           <li key={d.id}><button type="button" className="choice" data-opens={`dialogue:${d.id}`} onClick={() => setSelected(d)}>
@@ -281,7 +280,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
       <h1 id="dlg-title" ref={heading} tabIndex={-1}>{title}</h1>
       <ThresholdRoute steps={item.negotiation ? ["Розмова", "Що ти зрозумів(ла)", "Твоя ситуація", "Зміна умови"] : ["Розмова", "Що ти зрозумів(ла)", "Твоя ситуація"]}
         current={item.negotiation ? { turns: 0, questions: 1, roleplay: 2, transfer: 3, done: 4 }[s.phase] : { turns: 0, questions: 1, roleplay: 2, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
-      {!isPublishedItem(item) && <TrustNote />}
+      <TrustNote of={item} />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершений діалог відновлено з цього пристрою.</p>}
 
       {/* Wide screens, with the questions (IV2-10): the conversation on the left, the question beside it and following it

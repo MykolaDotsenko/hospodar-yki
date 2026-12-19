@@ -27,7 +27,7 @@
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Mitä vialliselle tuotteelle pitää ensin tehdä?",
+        "prompt_fi": "Mitä asiakkaan pitää tehdä ensin, jos tuote on viallinen?",
         "options": [
           "Olla yhteydessä asiakaspalveluun",
           "Heittää pakkaus pois",
@@ -83,7 +83,7 @@
           "Kengät"
         ],
         "correct_index": 1,
-        "explanation_uk": "Tilauksessa oli koko M.",
+        "explanation_uk": "У замовленні був розмір M, а в посилці — L.",
         "id": "03-kaupat-ja-palvelut-l-q1"
       },
       {
@@ -92,10 +92,10 @@
         "options": [
           "Tekstiviestillä ilman koodia",
           "Postitse tulevalla kirjeellä",
-          "Sähköpostin seurantakoodilla"
+          "Sähköpostiin tulevalla seurantakoodilla"
         ],
         "correct_index": 2,
-        "explanation_uk": "Asiakaspalvelu lupasi seurantakoodin sähköpostiin.",
+        "explanation_uk": "Служба підтримки пообіцяла надіслати код відстеження на електронну пошту.",
         "id": "03-kaupat-ja-palvelut-l-q2"
       }
     ],
@@ -103,7 +103,12 @@
     "kind": "script_based_listening",
     "audio_status": "script_only_no_recording_yet",
     "recommended_voice_locale": "fi-FI",
-    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified"
+    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:60a06dc8a1f7e1af048ece27b7ef8c150358e0e90eaaf9a9cb800501f76cf568"
+    }
   },
   "speaking": [
     {
@@ -114,9 +119,14 @@
         "toivottu ratkaisu",
         "kysymys toimituksesta"
       ],
-      "hint_fi": "Kerro mitä tilasit ja mitä sait.",
+      "hint_fi": "Kerro, mitä tilasit ja mitä sait.",
       "training_timing_only": true,
-      "id": "03-kaupat-ja-palvelut-speaking-01"
+      "id": "03-kaupat-ja-palvelut-speaking-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d1af4192043a3135bb4299b3add23cfd7c894618b35d7505a3d7f6c51e4cd81f"
+      }
     },
     {
       "kind": "opinion",
@@ -128,7 +138,12 @@
       ],
       "hint_fi": "Yhdistä: yhtäältä ... toisaalta ...",
       "training_timing_only": true,
-      "id": "03-kaupat-ja-palvelut-speaking-02"
+      "id": "03-kaupat-ja-palvelut-speaking-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:23230c17134cbfa7d51b7d20139c20fc03bf67b34b1e371e4446c59caa9632a9"
+      }
     }
   ],
   "writing": [
@@ -142,7 +157,12 @@
       ],
       "hint_fi": "Aloita: Hei, sain tilaukseni tänään, mutta...",
       "training_timing_only": true,
-      "id": "03-kaupat-ja-palvelut-writing-01"
+      "id": "03-kaupat-ja-palvelut-writing-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2dad90c2e9e2cb9dd9f0a3cc6ea98bd960f69ef38e8660663f40ae3f65491797"
+      }
     },
     {
       "kind": "informal_message",
@@ -154,45 +174,80 @@
       ],
       "hint_fi": "Käytä mennyttä aikaa.",
       "training_timing_only": true,
-      "id": "03-kaupat-ja-palvelut-writing-02"
+      "id": "03-kaupat-ja-palvelut-writing-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f9f5676b3f8c12ee447b8e60f6ec78a0d9d2a66039c51edbc53940f248c987f8"
+      }
     }
   ],
   "chunks": [
     {
       "fi": "Tilasin koon M.",
       "uk": "Я замовив/ла розмір M.",
-      "example_fi": "Tilasin koon M mutta sain L:n.",
-      "id": "03-kaupat-ja-palvelut-chunk-01"
+      "example_fi": "Tilasin koon M, mutta sain L:n.",
+      "id": "03-kaupat-ja-palvelut-chunk-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:aeb0d33c16f959dbab4bb36606bfc0e5e29ab288ff1a1ccfec5cd1f897bf23c3"
+      }
     },
     {
       "fi": "Tuote on viallinen.",
       "uk": "Товар несправний.",
       "example_fi": "Tuote on viallinen, eikä se toimi.",
-      "id": "03-kaupat-ja-palvelut-chunk-02"
+      "id": "03-kaupat-ja-palvelut-chunk-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:863da12358ed804536abe91d26c8c6bf22e8c544660eec991a8824819359c497"
+      }
     },
     {
       "fi": "Haluaisin vaihtaa tuotteen.",
       "uk": "Я хотів/ла би обміняти товар.",
       "example_fi": "Haluaisin vaihtaa tuotteen oikeaan kokoon.",
-      "id": "03-kaupat-ja-palvelut-chunk-03"
+      "id": "03-kaupat-ja-palvelut-chunk-03",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a504c226f96bef08582a25a91eb26a1b26950e4eb373514399fc49100c8f07dd"
+      }
     },
     {
       "fi": "Voinko saada rahat takaisin?",
       "uk": "Чи можу я отримати гроші назад?",
       "example_fi": "Voinko saada rahat takaisin tässä tilanteessa?",
-      "id": "03-kaupat-ja-palvelut-chunk-04"
+      "id": "03-kaupat-ja-palvelut-chunk-04",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:794d49abd36362e6244d8b1d273d61f5ee95fdc36bb52743f1152af1fddba073"
+      }
     },
     {
       "fi": "Otan yhteyttä asiakaspalveluun.",
       "uk": "Я зв'яжуся з підтримкою.",
       "example_fi": "Otan yhteyttä asiakaspalveluun tänään.",
-      "id": "03-kaupat-ja-palvelut-chunk-05"
+      "id": "03-kaupat-ja-palvelut-chunk-05",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3e1ad6a3200f1c3b5fefab5abe131f0ebb781681830715791220731b0ec4e40c"
+      }
     },
     {
       "fi": "Milloin uusi paketti lähetetään?",
       "uk": "Коли надішлють нову посилку?",
       "example_fi": "Milloin uusi paketti lähetetään minulle?",
-      "id": "03-kaupat-ja-palvelut-chunk-06"
+      "id": "03-kaupat-ja-palvelut-chunk-06",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:16195678f81bd69ecd61db8b449c63bcf9e78da9a48e568196b3b5b4313f71ff"
+      }
     }
   ]
 }

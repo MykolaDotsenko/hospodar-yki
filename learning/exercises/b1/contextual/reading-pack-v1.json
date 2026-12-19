@@ -49,7 +49,12 @@
       "provenance": "project_original",
       "license_note": "Original educational text, no third party copying",
       "quality_status": "pending_S2_teacher_review",
-      "is_official_exam": false
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:417d52e6782214294fb56f7b380a449f5f87b27a0509f7e25b6f3d0e75523cfa"
+      }
     },
     {
       "id": "ctx-reading-02-housing",
@@ -97,7 +102,7 @@
     },
     {
       "id": "ctx-reading-03-services",
-      "title_fi": "Vastaus rikkoutuneesta tuotteesta",
+      "title_fi": "Vastaus reklamaatioon",
       "genre": "email",
       "level_hint": "A2.2-B1 (uncalibrated)",
       "text_fi": "Hei! Kiitos viestistäsi ja kuvista, jotka lähetit meille. Olemme pahoillamme, ettei tilaamasi kahvinkeitin toiminut normaalisti. Tuotteen takuu on edelleen voimassa. Voit palauttaa laitteen maksutta käyttämällä palautuskoodia, joka on tämän viestin liitteenä. Kun olemme saaneet tuotteen takaisin, voit valita uuden laitteen tai rahojen palautuksen. Uuden laitteen toimitus kestää tavallisesti noin viikon, mutta varastotilanne voi pidentää toimitusaikaa. Säilytä palautuskuitti, kunnes asia on käsitelty loppuun. Vastaa tähän viestiin ja kerro, kumman vaihtoehdon valitset. Jos jokin asia on epäselvä, voit ottaa yhteyttä asiakaspalveluun. Ystävällisin terveisin, Asiakaspalvelu.",
@@ -132,7 +137,7 @@
           "scoring": "semantic"
         }
       ],
-      "speaking_transfer_fi": "Kirjoitat asiakaspalveluun ja pyydät rahojen palautusta, koska tarvitset laitteen pian.",
+      "speaking_transfer_fi": "Soitat asiakaspalveluun ja pyydät rahojen palautusta, koska tarvitset laitteen pian.",
       "writing_transfer_fi": "Kirjoita oma viesti tästä aiheesta ja perustele pyyntösi.",
       "provenance": "project_original",
       "license_note": "Original educational text, no third party copying",
@@ -181,7 +186,12 @@
       "provenance": "project_original",
       "license_note": "Original educational text, no third party copying",
       "quality_status": "pending_S2_teacher_review",
-      "is_official_exam": false
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0cd8a54ff5f766dea86d160e7be5d9edd6f62a48b8facbf71c92aec7a3d03347"
+      }
     },
     {
       "id": "ctx-reading-05-travel",
@@ -225,7 +235,12 @@
       "provenance": "project_original",
       "license_note": "Original educational text, no third party copying",
       "quality_status": "pending_S2_teacher_review",
-      "is_official_exam": false
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e2af86c98d0f97ed32eb5b02e87f8aa53b76153c0138752405b623dc63d2792f"
+      }
     },
     {
       "id": "ctx-reading-06-health",
@@ -269,7 +284,12 @@
       "provenance": "project_original",
       "license_note": "Original educational text, no third party copying",
       "quality_status": "pending_S2_teacher_review",
-      "is_official_exam": false
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d122b247d6a708aff693aeabbd7cca27cdb103911f482b62c4fa907fcab14f46"
+      }
     },
     {
       "id": "ctx-reading-07-work",
@@ -313,7 +333,12 @@
       "provenance": "project_original",
       "license_note": "Original educational text, no third party copying",
       "quality_status": "pending_S2_teacher_review",
-      "is_official_exam": false
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:bedfd8187392c88a0e58fed09fff9bd93fc9cb499a9abd6cfef952b787f30c41"
+      }
     },
     {
       "id": "ctx-reading-08-environment",
@@ -357,14 +382,19 @@
       "provenance": "project_original",
       "license_note": "Original educational text, no third party copying",
       "quality_status": "pending_S2_teacher_review",
-      "is_official_exam": false
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2d6c76ec6dc6d77b97c17b34c2d03058023cdf2febefc262ea644eda49583ddf"
+      }
     },
     {
       "id": "ctx-reading-09-society",
       "title_fi": "Kansalaisopiston verkkopalvelu",
       "genre": "service_instructions",
       "level_hint": "A2.2-B1 (uncalibrated)",
-      "text_fi": "Kansalaisopiston uudessa verkkopalvelussa voi ilmoittautua kursseille ja tarkistaa omia tietojaan. Palvelun käyttöä varten tarvitaan sähköpostiosoite. Kurssipaikka ei kuitenkaan varmistu heti lomakkeen lähettämisen jälkeen. Saat erillisen vahvistusviestin, kun ilmoittautuminen on käsitelty. Suosituimmat kurssit voivat täyttyä nopeasti. Jos vahvistusta ei tule viikon kuluessa, ota yhteyttä opiston neuvontaan puhelimitse tai sähköpostitse. Kurssin hinta näkyy verkkopalvelussa, mutta mahdollisista alennuksista saa lisätietoa neuvonnasta. Kurssimaksua ei pidä maksaa ennen kuin saat maksua koskevat ohjeet. Jos et voi käyttää verkkopalvelua, voit ilmoittautua myös puhelimitse. Näin kaikilla on mahdollisuus osallistua.",
+      "text_fi": "Kansalaisopiston uudessa verkkopalvelussa voi ilmoittautua kursseille ja tarkistaa omia tietojaan. Palvelun käyttöä varten tarvitaan sähköpostiosoite. Kurssipaikka ei kuitenkaan varmistu heti lomakkeen lähettämisen jälkeen. Saat erillisen vahvistusviestin, kun ilmoittautuminen on käsitelty. Suosituimmat kurssit voivat täyttyä nopeasti. Jos vahvistusta ei tule viikon kuluessa, ota yhteyttä opiston neuvontaan puhelimitse tai sähköpostitse. Kurssin hinta näkyy verkkopalvelussa, mutta mahdollisista alennuksista saa lisätietoa neuvonnasta. Kurssimaksua ei pidä maksaa, ennen kuin saat maksua koskevat ohjeet. Jos et voi käyttää verkkopalvelua, voit ilmoittautua myös puhelimitse. Näin kaikilla on mahdollisuus osallistua.",
       "questions": [
         {
           "id": "ctx-reading-09-society-q1",
@@ -396,12 +426,17 @@
           "scoring": "semantic"
         }
       ],
-      "speaking_transfer_fi": "Kirjoitat opistolle ja kysyt, onko ilmoittautumisesi käsitelty.",
+      "speaking_transfer_fi": "Soitat opiston neuvontaan ja kysyt, onko ilmoittautumisesi käsitelty.",
       "writing_transfer_fi": "Kirjoita oma viesti tästä aiheesta ja perustele pyyntösi.",
       "provenance": "project_original",
       "license_note": "Original educational text, no third party copying",
       "quality_status": "pending_S2_teacher_review",
-      "is_official_exam": false
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4422003ba6f8597649aa34031d10601169e7d7ccde5cf0df23a2bf1174075f6e"
+      }
     }
   ]
 }

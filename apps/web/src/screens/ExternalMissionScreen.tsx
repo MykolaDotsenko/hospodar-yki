@@ -42,7 +42,7 @@ export function ExternalMissionScreen({ repository, snapshot, onSaved, onHome, i
   const done = knownTaskIds(snapshot.state);
   const today = localDate();
   const due = externalRecallsDue(externalMissions, snapshot.state, today);
-  if (recall) return <LaterRecallRun key={recall.id} id={recall.id} testId="ext" kind="Місія із зовнішнім джерелом" skill={laterRecallSkill(recall)}
+  if (recall) return <LaterRecallRun of={recall} key={recall.id} id={recall.id} testId="ext" kind="Місія із зовнішнім джерелом" skill={laterRecallSkill(recall)}
     title={recall.title_fi} titleLang="fi" subtitle={recall.title_uk} laterFi={recall.later_fi ?? ""}
     away="без джерела, без зразка і без своєї тодішньої відповіді" earlierAfter="одразу після джерела"
     recallOf={(st, day) => externalRecall(recall, st, day)} evidence={(st, answer, day) => externalRecallEvidence(recall, st, answer, day)}
@@ -55,7 +55,7 @@ export function ExternalMissionScreen({ repository, snapshot, onSaved, onHome, i
       <Eyebrow accent="listening">Навчання · місії із зовнішніми джерелами</Eyebrow>
       <h1 id="ext-title">Місії із зовнішніми джерелами</h1>
       <p>Запис чи текст відкривається на сайті видавця: OPH, Kielibuusti, aoe.fi. Застосунок нічого не копіює. Він дає завдання, підказує, як перевірити себе, і пропонує нову ситуацію.</p>
-      <TrustNote many>Застосунок не чує запису, який ти обрав(ла), тому нічого не оцінює.</TrustNote>
+      <TrustNote many of={externalMissions}>Застосунок не чує запису, який ти обрав(ла), тому нічого не оцінює.</TrustNote>
       {due.length > 0 && <section aria-labelledby="ext-recall" data-testid="ext-recalls-due">
         <h2 id="ext-recall">Сьогодні — без джерела й без зразка</h2>
         <p className="muted">Наприкінці цих місій завдання назвало день, щоб відповісти ще раз — з пам'яті. Цей день настав.</p>
@@ -142,7 +142,7 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
       <h1 id="ext-run" lang="fi">{m.title_fi}</h1>
       {m.title_uk && <p className="muted">{m.title_uk}</p>}
       <ThresholdRoute steps={STEPS} current={STEP_INDEX[s.phase]} accent={m.responseSkill} />
-      <TrustNote />
+      <TrustNote of={m} />
       {kept && !saved && <p className="feedback" role="status" data-testid="lesson-restored">Незавершену місію відновлено з цього пристрою — з того самого кроку; дана відповідь не змінюється.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 

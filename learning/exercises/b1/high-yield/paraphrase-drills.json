@@ -17,9 +17,14 @@
         "Liike on kokonaan kiinni ensi viikolla."
       ],
       "correct_index": 0,
-      "explanation_uk": "Muuttaa aukioloaikoja ei tarkoita sulkea liikettä.",
+      "explanation_uk": "«Aukioloajat muuttuvat» означає, що змінюються години роботи, а не що заклад зачиняється.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:03afebc59afdc02e8abc8beba668cccc209a0bc29a159eccf9017080b6ae7ac7"
+      }
     },
     {
       "id": "b1-par-002",
@@ -32,9 +37,14 @@
         "Voit osallistua ilman ennakkoilmoittautumista."
       ],
       "correct_index": 1,
-      "explanation_uk": "Ei tarvitse = osallistuminen ilman ilmoittautumista.",
+      "explanation_uk": "«Ei tarvitse» = не обов'язково: взяти участь можна й без попереднього запису.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:eecaa4514af60f54995c7edecad110727d76b9c0e32cc17f006810ed80474f13"
+      }
     },
     {
       "id": "b1-par-003",
@@ -47,24 +57,34 @@
         "Hakemus käsitellään varmasti perjantaina."
       ],
       "correct_index": 0,
-      "explanation_uk": "Viimeistään kertoo takarajan, ei käsittelypäivää.",
+      "explanation_uk": "«Viimeistään» називає останній день подання, а не день розгляду заяви.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6b9d0d8f106ee51924a2e3ef87c8192a73b761ddda570b6e758872af810cd24b"
+      }
     },
     {
       "id": "b1-par-004",
       "level": "B1",
       "domain": "services",
-      "source_fi": "Voitte perua varauksen maksutta kaksi päivää ennen tapahtumaa.",
+      "source_fi": "Voitte perua varauksen maksutta viimeistään kaksi päivää ennen tapahtumaa.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
         "Varauksen voi perua maksutta vain tapahtumapäivänä.",
         "Peruutuksesta ei tule maksua, jos teette sen vähintään kaksi päivää aikaisemmin."
       ],
       "correct_index": 1,
-      "explanation_uk": "Maksuton peruutus vaatii riittävän aikaisen toiminnan.",
+      "explanation_uk": "Безкоштовне скасування можливе лише тоді, коли зробити це достатньо завчасно.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6fbdab317bcb522b8f1aaf6f9977ec88c41a35cf06a49615830a190fa7d39fc9"
+      }
     },
     {
       "id": "b1-par-005",
@@ -77,9 +97,14 @@
         "Bussi kulkee aina pysäkin viisi kautta."
       ],
       "correct_index": 0,
-      "explanation_uk": "Poikkeuksellisesti = ei tavalliseen tapaan.",
+      "explanation_uk": "«Poikkeuksellisesti» = як виняток, не так, як зазвичай.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3d0239b218f0f7049431280d101cf6ed127b9c0f4a1453af636f732a1d5ba79f"
+      }
     },
     {
       "id": "b1-par-006",
@@ -92,9 +117,14 @@
         "Kuitin mukaan ottaminen on suositeltavaa."
       ],
       "correct_index": 1,
-      "explanation_uk": "Kannattaa on suositus, ei ehdoton velvollisuus.",
+      "explanation_uk": "«Kannattaa» — це порада («варто»), а не суворий обов'язок.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9f856b06c04619f70aa128760c0fb1ddc00f6c75939715e23c6c0a73e9d4f2d4"
+      }
     },
     {
       "id": "b1-par-007",
@@ -107,9 +137,14 @@
         "Tapaaminen päättyy puoli tuntia aikaisemmin."
       ],
       "correct_index": 0,
-      "explanation_uk": "Siirretty myöhemmäksi tarkoittaa uuden aloituksen olevan myöhemmin.",
+      "explanation_uk": "«Siirretty myöhemmäksi» означає, що початок перенесли на пізніший час.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6b9a661ec84c02e57309cdbad25bf088f6f44744bb102cc5e9af5f7254584816"
+      }
     },
     {
       "id": "b1-par-008",
@@ -122,9 +157,14 @@
         "Koulutus toteutuu, mikäli ilmoittautuneita on tarpeeksi."
       ],
       "correct_index": 1,
-      "explanation_uk": "Jos / mikäli ilmaisee ehtoa.",
+      "explanation_uk": "«Jos» і «mikäli» виражають умову.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:68c1503affc368cf281e1791c88aa2b360462ccd7a9e21fae68859b559cf67cd"
+      }
     },
     {
       "id": "b1-par-009",
@@ -137,9 +177,14 @@
         "Laite alkoi toimia paremmin ensimmäisen kerran jälkeen."
       ],
       "correct_index": 0,
-      "explanation_uk": "Ilmeni vika = havaittiin ongelma.",
+      "explanation_uk": "«Ilmeni vika» = виявилася несправність, тобто помітили проблему.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:00d2e37ebd7996dcc84e386dfca74a79e7604b5ea4348e08070dfde89aa60b9e"
+      }
     },
     {
       "id": "b1-par-010",
@@ -152,9 +197,14 @@
         "Vuoron vaihto on mahdollista, jos esihenkilö hyväksyy sen."
       ],
       "correct_index": 1,
-      "explanation_uk": "-n luvalla asettaa ehdon.",
+      "explanation_uk": "Конструкція «-n luvalla» (з чийогось дозволу) ставить умову.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:1abf7843a199f9bf1cff966134840a37f109855595cab0876b9f2e0bd1cc225b"
+      }
     },
     {
       "id": "b1-par-011",
@@ -167,9 +217,14 @@
         "Asukkaita pyydetään käyttämään tavallista enemmän vettä."
       ],
       "correct_index": 0,
-      "explanation_uk": "Välttää = pyrkiä olemaan tekemättä; ei välttämättä täydellinen kielto.",
+      "explanation_uk": "«Välttää» = намагатися не робити чогось; це не обов'язково повна заборона.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9ff47abfd29c3fac11074ab83ddfac83c2437eb4405857d1adba2184ba1011c7"
+      }
     },
     {
       "id": "b1-par-012",
@@ -182,9 +237,14 @@
         "Asiakaspalveluun kannattaa olla yhteydessä, mikäli vahvistusta ei tule."
       ],
       "correct_index": 1,
-      "explanation_uk": "Ehto: vahvistusta ei saada, toiminta: yhteydenotto.",
+      "explanation_uk": "Умова: підтвердження не надійшло; дія: звернутися до служби підтримки.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:be86bc9ca744d4ab14485027f16b57cdef86ac118bdb7b562317f8c2bcf5f601"
+      }
     },
     {
       "id": "b1-par-013",
@@ -197,9 +257,14 @@
         "Uimahalli on avoinna koko remontin ajan."
       ],
       "correct_index": 0,
-      "explanation_uk": "Remontin ajaksi ilmaisee ajallista sulkemista.",
+      "explanation_uk": "«Remontin ajaksi» означає тимчасове закриття — на час ремонту.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:466569b6f50ab766350ad4cc4e762c53ab792be0e99eb701a4d0f6b6814cd5c4"
+      }
     },
     {
       "id": "b1-par-014",
@@ -212,9 +277,14 @@
         "Vastaanotolle pitää varata aika etukäteen."
       ],
       "correct_index": 1,
-      "explanation_uk": "Vain ajanvarauksella = ilman varattua aikaa ei pääse.",
+      "explanation_uk": "«Vain ajanvarauksella» = без попереднього запису не приймуть.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:71f69b186573c3e747296699ffaa9e6d35cdf9b6f710edc3834c3fb33a8665b2"
+      }
     },
     {
       "id": "b1-par-015",
@@ -227,9 +297,14 @@
         "Paketti saapuu varmasti tasan viidentenä kalenteripäivänä."
       ],
       "correct_index": 0,
-      "explanation_uk": "Arviolta on arvio, arkipäivä ei ole sama kuin kalenteripäivä.",
+      "explanation_uk": "«Arviolta» — це приблизна оцінка, а «arkipäivä» (будній день) — не те саме, що календарний день.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c3a41417b33dc23c6539f5a340c4a838d3569f5cdcd793bd593add11ce493d27"
+      }
     },
     {
       "id": "b1-par-016",
@@ -242,9 +317,14 @@
         "Jos jokin muuttuu, lähetämme siitä tiedon sähköpostilla."
       ],
       "correct_index": 1,
-      "explanation_uk": "Mahdollisista muutoksista kertoo vain toteutuvista muutoksista.",
+      "explanation_uk": "«Mahdollisista muutoksista» — ідеться лише про зміни, які справді відбудуться.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6e41cbcd070f000db57b3776f66b2a132d6be040e65c7c69bf62cf707d65eb48"
+      }
     },
     {
       "id": "b1-par-017",
@@ -257,9 +337,14 @@
         "Saat maksun takaisin aina, jos päätät itse olla tulematta."
       ],
       "correct_index": 0,
-      "explanation_uk": "Järjestäjän toimesta tarkoittaa järjestäjän tekemää peruutusta.",
+      "explanation_uk": "«Järjestäjän toimesta» означає, що захід скасовує сам організатор.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b7dcc6b2bbf3bf0d5f52c6b25c39408eebb1267b9e4013681543770fe116918d"
+      }
     },
     {
       "id": "b1-par-018",
@@ -272,9 +357,14 @@
         "Tekninen ongelma aiheuttaa luennon myöhästymisen."
       ],
       "correct_index": 1,
-      "explanation_uk": "Vuoksi ilmaisee syytä.",
+      "explanation_uk": "«Vuoksi» вказує на причину.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:be1a9326f4acab84dcd8bab21532647854b11e8da9ce42e30f29a905713e2928"
+      }
     },
     {
       "id": "b1-par-019",
@@ -287,9 +377,14 @@
         "Tietokonetta pitää käyttää vähintään tunnin."
       ],
       "correct_index": 0,
-      "explanation_uk": "Korkeintaan = enintään, ei vähintään.",
+      "explanation_uk": "«Korkeintaan» = «enintään» (щонайбільше), а не «vähintään» (щонайменше).",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0e52f64421a8728c365461d3759da69cc2915868e57bcaf84455cf099e891263"
+      }
     },
     {
       "id": "b1-par-020",
@@ -302,9 +397,14 @@
         "Huoneisto tarkastetaan vasta sen jälkeen, kun asukas on muuttanut pois."
       ],
       "correct_index": 1,
-      "explanation_uk": "Jälkeen ilmaisee myöhemmän ajankohdan.",
+      "explanation_uk": "«Jälkeen» вказує на пізніший момент — після події.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0d04c9de6cffd0bc466c4a2ba73632e288ec74d592d7b78d1bdbf7842af95ee2"
+      }
     },
     {
       "id": "b1-par-021",
@@ -317,9 +417,14 @@
         "Kurssi sopii vain täysin aloittelijoille."
       ],
       "correct_index": 0,
-      "explanation_uk": "Perustiedot = vähän osaamista ennestään.",
+      "explanation_uk": "«Perustiedot» = базові знання: дещо вже треба вміти.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2f041d542a29c73acecd85664e57f2494fb54679b5838967d081eadd020e4a6e"
+      }
     },
     {
       "id": "b1-par-022",
@@ -332,9 +437,14 @@
         "Paikan saamiseen vaikuttaa se, kuinka aikaisin ilmoittauduit."
       ],
       "correct_index": 1,
-      "explanation_uk": "Ilmoittautumisjärjestys = aikaisemmat ennen myöhempiä.",
+      "explanation_uk": "«Ilmoittautumisjärjestys» = хто записався раніше, той раніше й отримує місце.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:097941b516d1e062b42899899a68f741277805346ccf5958c06dead8381bbf3c"
+      }
     },
     {
       "id": "b1-par-023",
@@ -347,9 +457,14 @@
         "Varatkaa uusi aika vain, jos oireet loppuvat."
       ],
       "correct_index": 0,
-      "explanation_uk": "Jatkuvat = eivät lopu.",
+      "explanation_uk": "«Jatkuvat» = тривають, не минають.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2c14d117812caa6ba3517b55a6fc9271b58ee6d1d96cade97e0184c977d7cdb6"
+      }
     },
     {
       "id": "b1-par-024",
@@ -362,9 +477,14 @@
         "Muutosta voi hakea kirjallisesti kuukauden määräajassa."
       ],
       "correct_index": 1,
-      "explanation_uk": "Valittaa kirjallisesti määräajassa ei tarkoita rajoittamatonta suullista valitusta.",
+      "explanation_uk": "Оскаржити письмово у визначений строк — не те саме, що скаржитися усно будь-коли.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
-      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä."
+      "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4016b43f45e6e6aa75ab2fd6312ef1bb5a045d7d65995f3a413e7dd0b755273c"
+      }
     }
   ]
 }

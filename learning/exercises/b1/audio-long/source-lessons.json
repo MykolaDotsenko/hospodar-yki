@@ -47,8 +47,8 @@
         {
           "prompt_fi": "Milloin veden arvioitiin palaavan?",
           "options_fi": [
-            "Kello kahdeksaan",
-            "Kello kahteen",
+            "Kello kahdeksaan mennessä",
+            "Kello kahteen mennessä",
             "Vasta seuraavana aamuna"
           ],
           "correct_index": 1,
@@ -57,7 +57,7 @@
           "format": "single_choice"
         },
         {
-          "prompt_fi": "Mitä Liisa teki ystävien tapaamisen kanssa?",
+          "prompt_fi": "Miten Liisa ratkaisi ystävien tapaamisen?",
           "options_fi": [
             "Perui tapaamisen",
             "Siirsi tapaamisen kahvilaan",
@@ -128,7 +128,7 @@
           "prompt_fi": "Mitä opettaja sanoi poissaoloista?",
           "options_fi": [
             "Kaikki poissaolot olivat kiellettyjä",
-            "Tehtävät ja yhteenveto sai jälkikäteen",
+            "Tehtävät ja yhteenvedon sai jälkikäteen",
             "Kurssi loppui heti poissaolon jälkeen"
           ],
           "correct_index": 1,
@@ -149,7 +149,7 @@
           "format": "single_choice"
         },
         {
-          "prompt_fi": "Mikä auttoi Markusta eniten?",
+          "prompt_fi": "Mikä auttoi Markusta onnistumaan paremmin?",
           "options_fi": [
             "Virheiden välttäminen kokonaan",
             "Palautteen jälkeinen uusi yritys",
@@ -224,7 +224,7 @@
             "Hän ei halunnut kuittia"
           ],
           "correct_index": 0,
-          "why_uk": "Пальто було потрібне наступного тижня.",
+          "why_uk": "Куртка була потрібна наступного тижня.",
           "id": "b1long-3-q3",
           "format": "single_choice"
         },
@@ -287,7 +287,7 @@
         {
           "prompt_fi": "Mitä kuljettaja suositteli?",
           "options_fi": [
-            "Jäämään suurella pysäkillä ja kävelemään",
+            "Jäämään pois suurella pysäkillä ja kävelemään",
             "Odottamaan seuraavaa päivää",
             "Ostamaan uuden lipun"
           ],
@@ -449,10 +449,10 @@
           "options_fi": [
             "Ohjauksen, muttei sisäänpääsyä",
             "Kaikki ostettavat varusteet",
-            "Koko uimahallin käyttö vuodeksi"
+            "Koko uimahallin käytön vuodeksi"
           ],
           "correct_index": 0,
-          "why_uk": "Оплата курсу покривала інструктаж, але не вхід.",
+          "why_uk": "Оплата курсу покривала заняття з інструктором, але не вхід.",
           "id": "b1long-6-q2",
           "format": "single_choice"
         },

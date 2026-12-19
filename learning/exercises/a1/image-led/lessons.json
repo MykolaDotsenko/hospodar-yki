@@ -30,7 +30,12 @@
       ],
       "transfer_prompt_fi": "Olet torilla. Kysy, paljonko yksi omena maksaa.",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e215e42192bf909f0cb61a737a26036aa5ca9990383e9189f9cb23c62948049b"
+      }
     },
     {
       "lesson_id": "a1-picture-shop",
@@ -44,11 +49,16 @@
       "initial_prompt_fi": "Missä olet? Mitä siellä voi ostaa?",
       "scaffold_after_attempt_fi": [
         "Olen kaupassa.",
-        "Haluan maksaa kassalla."
+        "Kaupasta voi ostaa maitoa ja leipää."
       ],
       "transfer_prompt_fi": "Pyydä myyjältä apua: missä maito on?",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:57ab1c955c4b968c45a213e125abed16254e826345bb411ef9c91d0e2384d5fd"
+      }
     },
     {
       "lesson_id": "a1-picture-housing",
@@ -66,7 +76,12 @@
       ],
       "transfer_prompt_fi": "Kerro omasta asunnostasi tai unelma-asunnostasi.",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c9324b7deb9675f1da96a9d78208e8aa73447120a4e7065774419fade2ae208b"
+      }
     },
     {
       "lesson_id": "a1-picture-bus",
@@ -84,7 +99,12 @@
       ],
       "transfer_prompt_fi": "Bussi on myöhässä. Soita ystävälle ja selitä tilanne.",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:94fb573f5bd37a6b42f088588fc94674eee22482a77295ad474796d3fc44e11c"
+      }
     },
     {
       "lesson_id": "a2-picture-library",
@@ -102,7 +122,12 @@
       "transfer_prompt_fi": "Kirjaston kirja on myöhässä. Kysy ystävällisesti, voiko laina-aikaa jatkaa.",
       "image_id": "turku-paakirjasto",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8930a4be2e7a6ebd2476ed99b37a3bace944fddf63f5d27b913dff68c6b7bbbf"
+      }
     },
     {
       "lesson_id": "a2-picture-train",
@@ -120,7 +145,12 @@
       "transfer_prompt_fi": "Juna on myöhässä 20 minuuttia. Kirjoita lyhyt viesti henkilölle, joka odottaa sinua asemalla.",
       "image_id": "intercity-junassa",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:59afa64581fe4c57eadcc5de395b05c3549e7a51105ed4cf8e7d2137f83a85a0"
+      }
     },
     {
       "lesson_id": "a2-picture-health-centre",
@@ -130,7 +160,7 @@
         "speaking",
         "writing"
       ],
-      "initial_prompt_fi": "Mitä rakennusta kuvassa esitetään? Miksi sinne mennään?",
+      "initial_prompt_fi": "Mikä rakennus kuvassa on? Miksi sinne mennään?",
       "scaffold_after_attempt_fi": [
         "Tämä on terveysasema.",
         "Minulla on ollut kuumetta kolme päivää. Haluaisin varata ajan."
@@ -138,7 +168,12 @@
       "transfer_prompt_fi": "Sinun täytyy siirtää lääkäriaika. Jätä ystävällinen puhelinviesti ja ehdota uutta aikaa.",
       "image_id": "maunula-terveysasema",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:01f10f93fafd734ac3420d10f986cba2632f5790f439f454c1c595e0154fcc20"
+      }
     },
     {
       "lesson_id": "a1-picture-cafe",
@@ -156,7 +191,12 @@
       "transfer_prompt_fi": "Tilauksesta puuttuu tee. Kerro siitä kohteliaasti kahvilan työntekijälle.",
       "image_id": "qwensel-kahvila-turku",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7e2eec865c93856f916afb39ced2576a7e374ed9c9e190eff11d09f07afc173b"
+      }
     }
   ],
   "method": {

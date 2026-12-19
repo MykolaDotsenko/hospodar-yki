@@ -69,6 +69,8 @@ const PLAY_CALLS: Record<string, RegExp> = {
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,
   // evidence-guided-listening: «Послухати, де це сказано» in the review after the answers
   "screens/ListeningScreen.tsx": /const playFrom = \(sec: number\) => \{[\s\S]*?a\.play\(\)/,
+  // «Спробувати ще раз» after a recording that failed to load: the learner asked for the recording, so it starts (R11-13)
+  "ui/TaskAudio.tsx": /const retry = \(\) => \{[\s\S]*?a\.play\(\)/,
 };
 
 describe("media rules on every screen with audio or video (docs/29 stage 3)", () => {
@@ -98,13 +100,15 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
     for (const f of files) {
       const src = read(f);
       expect(/\bautoPlay\b|\bautoplay\b/.test(code(src)), `${f}: autoplay`).toBe(false);
-      // .play() only where a learner's button starts it: one dictogloss segment, or a counted exam play
+      // .play() only where a learner's button starts it: a dictogloss or echo segment, a counted exam play, the place of an
+      // answer in the review, or «Спробувати ще раз» after a failed load
       if (/\.play\(/.test(code(src))) { expect(Object.keys(PLAY_CALLS)).toContain(f); expect(src).toMatch(PLAY_CALLS[f]!); }
     }
     expect(read("screens/DictoglossRun.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("ui/EchoPlayer.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("screens/ListeningScreen.tsx")).toMatch(/s\.phase === "review"[\s\S]*?onClick=\{\(\) => playFrom\(/);   // only a button, only after the answers
     expect(read("screens/ExamScreen.tsx")).toMatch(/onClick=\{start\}/);
+    expect(read("ui/TaskAudio.tsx")).toMatch(/problem === "failed" && <button[^>]*onClick=\{retry\}>Спробувати ще раз/);   // only that button, only after a failed load
     expect(tags(read("screens/ExamScreen.tsx"), "TaskAudio").filter(t => /\bbare\b/.test(t))).toHaveLength(1);
     const player = tags(read("ui/TaskAudio.tsx"), "audio")[0]!;
     expect(player).toContain('preload="none"');

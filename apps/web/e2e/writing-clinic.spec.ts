@@ -237,7 +237,7 @@ test("peer-writing-with-prompts: once the own text is frozen, the learner may se
   const share = page.getByTestId("peer-share");
   await share.locator("summary").click();
   await expect(share.locator(".peer-questions li")).toHaveCount(6);
-  await expect(share).toContainText("редакторська чернетка");                                    // beta: S2-pending questions are labelled
+  await expect(share).not.toContainText("редакторська чернетка");                                // editor-checked questions (owner decision 19.12.2026): no draft label
   const sheet = await page.getByTestId("peer-sheet").inputValue();
   expect(sheet).toContain(DRAFT);
   expect(sheet).toContain("Kirjoita isännöitsijälle");

@@ -44,8 +44,8 @@
         {
           "prompt_fi": "Milloin veden arvioitiin palaavan?",
           "options_fi": [
-            "Kello kahdeksaan",
-            "Kello kahteen",
+            "Kello kahdeksaan mennessä",
+            "Kello kahteen mennessä",
             "Vasta seuraavana aamuna"
           ],
           "correct_index": 1,
@@ -54,7 +54,7 @@
           "format": "single_choice"
         },
         {
-          "prompt_fi": "Mitä Liisa teki ystävien tapaamisen kanssa?",
+          "prompt_fi": "Miten Liisa ratkaisi ystävien tapaamisen?",
           "options_fi": [
             "Perui tapaamisen",
             "Siirsi tapaamisen kahvilaan",
@@ -141,7 +141,7 @@
           "prompt_fi": "Mitä opettaja sanoi poissaoloista?",
           "options_fi": [
             "Kaikki poissaolot olivat kiellettyjä",
-            "Tehtävät ja yhteenveto sai jälkikäteen",
+            "Tehtävät ja yhteenvedon sai jälkikäteen",
             "Kurssi loppui heti poissaolon jälkeen"
           ],
           "correct_index": 1,
@@ -162,7 +162,7 @@
           "format": "single_choice"
         },
         {
-          "prompt_fi": "Mikä auttoi Markusta eniten?",
+          "prompt_fi": "Mikä auttoi Markusta onnistumaan paremmin?",
           "options_fi": [
             "Virheiden välttäminen kokonaan",
             "Palautteen jälkeinen uusi yritys",
@@ -253,7 +253,7 @@
             "Hän ei halunnut kuittia"
           ],
           "correct_index": 0,
-          "why_uk": "Пальто було потрібне наступного тижня.",
+          "why_uk": "Куртка була потрібна наступного тижня.",
           "id": "b1long-3-q3",
           "format": "single_choice"
         },
@@ -289,7 +289,12 @@
       "subtitle_license": "original_project_script",
       "teacher_audio_review": "pending",
       "cefr_level_verified": false,
-      "exam_like_not_official": true
+      "exam_like_not_official": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6c0e3f3c260552ac8f5b7bfabaf1b93afbb8a5f06ff869e7c5ef39d5c1ec3803"
+      }
     },
     {
       "id": "b1long-04-muuttunut-bussireitti",
@@ -332,7 +337,7 @@
         {
           "prompt_fi": "Mitä kuljettaja suositteli?",
           "options_fi": [
-            "Jäämään suurella pysäkillä ja kävelemään",
+            "Jäämään pois suurella pysäkillä ja kävelemään",
             "Odottamaan seuraavaa päivää",
             "Ostamaan uuden lipun"
           ],
@@ -385,7 +390,12 @@
       "subtitle_license": "original_project_script",
       "teacher_audio_review": "pending",
       "cefr_level_verified": false,
-      "exam_like_not_official": true
+      "exam_like_not_official": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:485d5455e5c80c90464f689f8e71973c5b6aea2797e7083a40c4c1c79035e470"
+      }
     },
     {
       "id": "b1long-05-taloyhtion-pihatalkoot",
@@ -526,10 +536,10 @@
           "options_fi": [
             "Ohjauksen, muttei sisäänpääsyä",
             "Kaikki ostettavat varusteet",
-            "Koko uimahallin käyttö vuodeksi"
+            "Koko uimahallin käytön vuodeksi"
           ],
           "correct_index": 0,
-          "why_uk": "Оплата курсу покривала інструктаж, але не вхід.",
+          "why_uk": "Оплата курсу покривала заняття з інструктором, але не вхід.",
           "id": "b1long-6-q2",
           "format": "single_choice"
         },
@@ -577,7 +587,12 @@
       "subtitle_license": "original_project_script",
       "teacher_audio_review": "pending",
       "cefr_level_verified": false,
-      "exam_like_not_official": true
+      "exam_like_not_official": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:043fff9751ef8f0f88c34ae5e100273d8847d43341847fcfe9a68545b199d427"
+      }
     }
   ],
   "count": 6,

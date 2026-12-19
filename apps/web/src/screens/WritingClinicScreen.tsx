@@ -84,7 +84,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
       <Eyebrow accent="writing">Навчання · письмо</Eyebrow>
       <h1 id="wc-title">Майстерня письма</h1>
       <p>Спершу пишеш сам(а), потім шукаєш проблеми в слабкій чернетці, бачиш зразок, переписуєш свій текст і пишеш новий — уже без зразка.</p>
-      <TrustNote many>Письмо автоматично не оцінюється.</TrustNote>
+      <TrustNote many of={clinicItems}>Письмо автоматично не оцінюється.</TrustNote>
       <ul className="choices" aria-label="Завдання з письма">
         {clinicItems.map(i => (
           <li key={i.id}><button type="button" className="choice" data-opens={`task:${i.id}`} onClick={() => setSelected(i)}>
@@ -280,7 +280,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       <h1 id="cl-title" ref={heading} tabIndex={-1}>{titles[s.phase]}</h1>
       <ThresholdRoute steps={["Твій текст", "Розбір", "Переписування", "Нова ситуація"]}
         current={{ write: 0, selfcheck: 0, spot: 1, issues: 1, model: 1, rewrite: 2, transfer: 3, done: 4 }[s.phase]} accent="writing" />
-      <TrustNote>Без автоматичної оцінки.</TrustNote>
+      <TrustNote of={item}>Без автоматичної оцінки.</TrustNote>
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершену майстерню відновлено з перевіреної чернетки на цьому пристрої.</p>}
       {error && <p className="feedback error" role="alert">{error}</p>}
 

@@ -14,7 +14,7 @@
     "Зразок і ключі приховувати до самостійної спроби.",
     "Для записів TTS застосовувати питання саме їхніх первинних аудіоманіфестів, бо текст демонстрації може відрізнятися.",
     "Тривалість і орієнтири відповіді — педагогічні, не офіційний таймінг тесту.",
-    "Оцінювати незалежний перенос на нову ситуацію, а не завчені моделі."
+    "Оцінювати самостійне перенесення на нову ситуацію, а не завчені моделі."
   ],
   "lessons": [
     {
@@ -111,10 +111,15 @@
         {
           "id": "transfer",
           "kind": "new_unseen_task",
-          "prompt_fi": "Uusi työpaja: ilmoittautuminen perjantaihin, tapahtuma sunnuntaina, peruutus torstaina. Selitä ero.",
+          "prompt_fi": "Uusi työpaja: ilmoittautuminen perjantaihin asti, tapahtuma sunnuntaina, peruutus torstaina. Selitä ero.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0897d22fa991b23bcaea79352c31f1704ec24730f41e78920def92f9de7e7b00"
+      }
     },
     {
       "id": "yki-masterclass-02-reading-conditions",
@@ -190,7 +195,7 @@
           "kind": "self_correction",
           "bad_example_fi": "Varaus on heti valmis, ja jokaisesta myöhästymisestä tulee sakko.",
           "corrected_fi": "Varaus vahvistuu sähköpostilla. Myöhästymisestä voidaan periä maksu, mutta se ei ole automaattinen.",
-          "explanation_uk": "Vasta і voidaan — різні логічні оператори.",
+          "explanation_uk": "«Vasta, kun saat sähköpostin» — бронювання підтверджене лише тоді, коли прийде лист; «voidaan periä maksu» — плату можуть стягнути, але не завжди.",
           "correct_answer_hidden_until_attempt": true
         },
         {
@@ -212,7 +217,12 @@
           "prompt_fi": "Uusi ehto: huoltokäynti tehdään vain, jos asukas vahvistaa ajan. Muotoile ohje.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:fc22cdc507a0019ccb3b4c640cbdc139b2cc814455fa78c27395de80778947b9"
+      }
     },
     {
       "id": "yki-masterclass-03-listening-gist",
@@ -289,13 +299,13 @@
           "kind": "self_correction",
           "bad_example_fi": "Ymmärsin vain kellonajan, joten en voi kertoa aiheesta mitään.",
           "corrected_fi": "Ymmärsin, että talossa on vesikatko. Kuuntelen uudelleen tarkistaakseni kellonajat.",
-          "explanation_uk": "Перша спроба — gist, друга — деталі. Демотекст НЕ є точною транскрипцією прикріпленого TTS.",
+          "explanation_uk": "Перше прослуховування — суть, друге — деталі. Демотекст НЕ є точною транскрипцією прикріпленого TTS.",
           "correct_answer_hidden_until_attempt": true
         },
         {
           "id": "response",
           "kind": "productive",
-          "prompt_fi": "Kuuntele liitetty alkuperäinen äänite ilman tekstiä ja kerro pääasia. Käytä äänitteen omia kysymyksiä äänen ymmärtämisen mittaamiseen.",
+          "prompt_fi": "Kuuntele liitetty alkuperäinen äänite ilman tekstiä ja kerro pääasia. Käytä äänitteen omia kysymyksiä puheen ymmärtämisen mittaamiseen.",
           "model_fi": "Talossa on tilapäinen vesikatko huoltotöiden vuoksi, ja asukkaiden pitää varautua.",
           "model_hidden_until_attempt": true,
           "feedback_dimensions": [
@@ -308,10 +318,15 @@
         {
           "id": "transfer",
           "kind": "new_unseen_task",
-          "prompt_fi": "Kuuntele tuntematon kirjaston aukioloaikamuutos ja kerro yksi tärkeä toimintaohje.",
+          "prompt_fi": "Kuuntele sinulle uusi ilmoitus kirjaston aukioloaikojen muutoksesta ja kerro yksi tärkeä toimintaohje.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:44a51f9a9d4b6f60c5d70f019364777e4ae0784776448153b6abff5dc72869d9"
+      }
     },
     {
       "id": "yki-masterclass-04-listening-purpose",
@@ -325,7 +340,7 @@
         "JYU-listening",
         "Yle-2024"
       ],
-      "goal_uk": "Визначити проблему, запропоноване рішення і відкриту потребу",
+      "goal_uk": "Визначити проблему, запропоноване рішення і питання, що лишилося без відповіді",
       "teaching_input_fi": "Asiakas: Hei, sain tänään takin, mutta tilasin koon M ja paketissa oli koko L. Myyjä: Olen pahoillani. Lähetämme oikean koon huomenna. Asiakas: Kiitos. Miten palautan väärän takin? Myyjä: Saat maksuttoman palautustarran sähköpostiin.",
       "audio_lesson_id": "03-kaupat-ja-palvelut-dialogue",
       "audio_instructions": "The teaching input is not a verbatim audio transcript; use original linked audio's own questions for listening scoring.",
@@ -393,7 +408,7 @@
         {
           "id": "response",
           "kind": "productive",
-          "prompt_fi": "Kerro kuulemasi alkuperäisen äänitteen ongelma ja ratkaisu. Älä käytä tämän demon MCQ-kysymyksiä äänitepisteisiin.",
+          "prompt_fi": "Kerro kuulemasi alkuperäisen äänitteen ongelma ja ratkaisu. Tämän esimerkkitekstin monivalintakysymykset eivät mittaa äänitteen ymmärtämistä.",
           "model_fi": "Asiakas sai vääränkokoisen takin, ja asiakaspalvelu ehdotti vaihtoa.",
           "model_hidden_until_attempt": true,
           "feedback_dimensions": [
@@ -409,7 +424,12 @@
           "prompt_fi": "Uusi puhelu: tilauksesta puuttuu virtajohto. Kysy, miten ongelma ratkaistaan.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:244eb989e2b93adfcda8c794f92b9e100c926e72ca525bd7ecd4746b7c1289f6"
+      }
     },
     {
       "id": "yki-masterclass-05-speaking-negotiation",
@@ -484,7 +504,7 @@
           "id": "repair",
           "kind": "self_correction",
           "bad_example_fi": "Ei käy. Minä työ. Heippa.",
-          "corrected_fi": "Kiitos viestistä! Olen töissä kuuteen asti. Voisimmeko tavata seitsemältä tai perjantai-iltapäivällä?",
+          "corrected_fi": "Kiitos viestistä! Olen töissä kuuteen asti. Voisimmeko tavata seitsemältä tai perjantai-iltapäivänä?",
           "explanation_uk": "Відмовляйся ввічливо та одразу пропонуй новий варіант.",
           "correct_answer_hidden_until_attempt": true
         },
@@ -492,7 +512,7 @@
           "id": "response",
           "kind": "productive",
           "prompt_fi": "Vastaa opettajalle ääneen: kiitä, kerro este, ehdota kaksi vaihtoehtoa ja kysy vahvistusta.",
-          "model_fi": "Kiitos tiedosta! Torstai viideltä ei valitettavasti sovi, mutta seitsemältä ehtisin. Vai sopisiko perjantai-iltapäivä?",
+          "model_fi": "Kiitos tiedosta! Olen torstaina töissä kuuteen asti, joten viideltä en valitettavasti pääse, mutta seitsemältä ehtisin. Vai sopisiko perjantai-iltapäivä?",
           "model_hidden_until_attempt": true,
           "feedback_dimensions": [
             "task_goal",
@@ -507,7 +527,12 @@
           "prompt_fi": "Huoltoyhtiö tarjoaa aamukäyntiä, mutta pääset kotiin illalla. Sovi aika omilla sanoillasi.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3120f8c9291c56b4f76244378294d865c04818700305d7149afa914f59ab5a93"
+      }
     },
     {
       "id": "yki-masterclass-06-speaking-narrative",
@@ -521,7 +546,7 @@
         "JYU-speaking",
         "Video-YKI-full"
       ],
-      "goal_uk": "Пов'язана історія: план, перешкода, рішення, результат",
+      "goal_uk": "Зв'язна розповідь: план, перешкода, рішення, результат",
       "teaching_input_fi": "Puhumistehtävä: Kerro päivästä, jolloin jouduit muuttamaan suunnitelmaasi. Mitä aioit tehdä? Mikä muuttui? Miten ratkaisit tilanteen? Kerro lopuksi, mitä opit. Yritä puhua yhtenäisesti.",
       "audio_lesson_id": null,
       "audio_instructions": "The teaching input is not a verbatim audio transcript; use original linked audio's own questions for listening scoring.",
@@ -589,7 +614,7 @@
         {
           "id": "response",
           "kind": "productive",
-          "prompt_fi": "Kerro kokonainen oma tarinasi harjoitusaikana noin 60–90 sekuntia. Tämä aika ei ole virallinen yleispätevä koeraja.",
+          "prompt_fi": "Kerro oma tarinasi alusta loppuun. Harjoitusaika on noin 60–90 sekuntia; se ei ole kokeen virallinen aikaraja.",
           "model_fi": "Aioin mennä uimahalliin, mutta se oli suljettu. Kävelin sen sijaan puistossa ja opin tarkistamaan aukioloajat.",
           "model_hidden_until_attempt": true,
           "feedback_dimensions": [
@@ -605,7 +630,12 @@
           "prompt_fi": "Kerro eri tarina matkasta, joka ei mennyt suunnitelmien mukaan.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f1014d91a7b89e7a24c9579ccc61470be173d8b9c6dd2ca508e0a8d2ee2b73c7"
+      }
     },
     {
       "id": "yki-masterclass-07-speaking-opinion",
@@ -666,7 +696,7 @@
         {
           "id": "check-2",
           "kind": "multiple_choice",
-          "question_fi": "Mikä on sopiva vastanäkökulma?",
+          "question_fi": "Mikä on sopiva vastaväite?",
           "options_fi": [
             "Kaikki ovat aina samaa mieltä",
             "Sunnuntaiaukiolo voi lisätä henkilöstökuluja",
@@ -688,7 +718,7 @@
           "id": "response",
           "kind": "productive",
           "prompt_fi": "Esitä mielipiteesi ääneen, anna kaksi perustelua ja vastaa yhteen vastaväitteeseen.",
-          "model_fi": "Minusta kirjaston pitäisi olla auki sunnuntaisin. Se auttaisi työssäkäyviä ja opiskelijoita. Toisaalta henkilöstökulut voivat nousta.",
+          "model_fi": "Minusta kirjaston pitäisi olla auki sunnuntaisin. Ensinnäkin työssä käyvät ihmiset ehtisivät silloin kirjastoon. Lisäksi opiskelijat saisivat rauhallisen lukupaikan. Henkilöstökulut voivat tosin nousta, mutta aukioloaika voisi olla sunnuntaisin lyhyempi.",
           "model_hidden_until_attempt": true,
           "feedback_dimensions": [
             "task_goal",
@@ -703,7 +733,12 @@
           "prompt_fi": "Uusi aihe: pitäisikö bussien kulkea useammin viikonloppuna? Anna kaksi syytä ja haitta.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:88d1f6de0339a35125fdea78a2f6b93b4683f6db4302570578a60a1117464af0"
+      }
     },
     {
       "id": "yki-masterclass-08-writing-formal",
@@ -785,8 +820,8 @@
         {
           "id": "response",
           "kind": "productive",
-          "prompt_fi": "Kirjoita alkuperäinen huoltopyyntö omilla sanoilla, sisällytä neljä pakollista kohtaa. Sanaohje on vain harjoittelua varten.",
-          "model_fi": "Hei! Talon ulko-ovi ei ole sulkeutunut kunnolla viikonlopun jälkeen. Voisitteko järjestää korjauksen ja kertoa aikataulusta? Vastaan sähköpostitse. Kiitos!",
+          "prompt_fi": "Kirjoita huoltopyyntö alkuperäisestä tilanteesta omin sanoin ja käsittele kaikki neljä pakollista kohtaa.",
+          "model_fi": "Hei! Talon ulko-ovi ei ole sulkeutunut kunnolla viikonlopun jälkeen. Voisitteko järjestää korjauksen ja kertoa aikataulusta? Minut tavoittaa sähköpostitse. Kiitos!",
           "model_hidden_until_attempt": true,
           "feedback_dimensions": [
             "task_goal",
@@ -801,12 +836,17 @@
           "prompt_fi": "Uusi tilanne: kylpyhuoneen tuuletin ei toimi. Kirjoita eri viesti ilman mallia.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:aa9cd7e539a6b414f363a31987b4c46a344e957587a547bba09f09dd087850f5"
+      }
     },
     {
       "id": "yki-masterclass-09-writing-informal",
       "skill": "writing",
-      "title_fi": "Viestin uusi aika ystävälle",
+      "title_fi": "Viesti ystävälle: uusi tapaamisaika",
       "level_target": "A2.2-B1+",
       "not_official_yki": true,
       "teacher_review": "pending",
@@ -885,7 +925,7 @@
           "id": "response",
           "kind": "productive",
           "prompt_fi": "Kirjoita ystävälle selkeä viesti. Pahoittele ja kysy, kumpi uusista ajoista sopii.",
-          "model_fi": "Moi! En valitettavasti ehdi tavata lauantaina, koska autan muutossa. Nähdäänkö sunnuntaina kolmelta tai maanantaina illalla?",
+          "model_fi": "Moi! En valitettavasti ehdi tavata lauantaina, koska autan muutossa. Nähdäänkö sunnuntaina kolmelta vai maanantaina illalla?",
           "model_hidden_until_attempt": true,
           "feedback_dimensions": [
             "task_goal",
@@ -900,7 +940,12 @@
           "prompt_fi": "Uusi tilanne: et pääse elokuviin tänään, koska työvuorosi vaihtui. Ehdota kahta vaihtoehtoa.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0df110268c0abcd77ff1fc8ce410a101765bce0ea4fe4bf53280e8da4fc511c5"
+      }
     },
     {
       "id": "yki-masterclass-10-puhekieli-register",
@@ -948,7 +993,7 @@
         {
           "id": "check-1",
           "kind": "multiple_choice",
-          "question_fi": "Mitä mä en kerkee tarkoittaa?",
+          "question_fi": "Mitä ”mä en kerkee” tarkoittaa?",
           "options_fi": [
             "Minä en ehdi",
             "Minä en keksi",
@@ -983,7 +1028,7 @@
           "id": "response",
           "kind": "productive",
           "prompt_fi": "Selitä ystävän viesti yleiskielellä ja vastaa luontevasti itse.",
-          "model_fi": "Ystävä ei ehdi kuudeksi, koska on vielä töissä. Hän ehdottaa tapaamista vasta seitsemän jälkeen.",
+          "model_fi": "Ystävä ei ehdi kuudeksi, koska hänellä on vielä töitä. Hän ehdottaa tapaamista vasta seitsemän jälkeen.",
           "model_hidden_until_attempt": true,
           "feedback_dimensions": [
             "task_goal",
@@ -998,7 +1043,12 @@
           "prompt_fi": "Uusi lause: En mä tänään jaksa lähtee, mut huomenna ois aikaa. Selitä ja vastaa.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f354bfab600fb04e3a51d63de0d972a04b9d23939f4055465d32f029a1714720"
+      }
     },
     {
       "id": "yki-masterclass-11-digital-typing",
@@ -1080,7 +1130,7 @@
         {
           "id": "response",
           "kind": "productive",
-          "prompt_fi": "Kirjoita palautteesi tietokoneella tai puhelimen näppäimistöllä. Tarkista oikeinkirjoitus itse. Tämä on simulaatio, ei vahvistettu oikean digitestin UI.",
+          "prompt_fi": "Kirjoita palautteesi tietokoneella tai puhelimen näppäimistöllä. Tarkista oikeinkirjoitus itse. Tämä on simulaatio, ei oikean digitaalisen kokeen käyttöliittymä.",
           "model_fi": "Hei! Kieliryhmä on hyödyllinen, koska saan harjoitella suomea. Luokan löytäminen on kuitenkin vaikeaa. Voisitteko lisätä selkeät opasteet?",
           "model_hidden_until_attempt": true,
           "feedback_dimensions": [
@@ -1096,7 +1146,12 @@
           "prompt_fi": "Uusi tilanne: opiskelutila kirjastossa on meluisa. Kirjoita palaute ja kaksi ratkaisua.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:96127f337233c7fdcd79b70d3a1452d47fabc3385730f3dc8d70aacbbd5707a3"
+      }
     },
     {
       "id": "yki-masterclass-12-integrated-mission",
@@ -1196,7 +1251,12 @@
           "prompt_fi": "Uusi tilanne: varaa liikuntaryhmään paikka verkossa ja kerro ystävälle, mistä saa apua.",
           "automatic_yki_grade": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e7b999b7c1ccd1e6a48005643d338f824fa79b0f6dcebc21cfd181ce7fe45c82"
+      }
     }
   ]
 }

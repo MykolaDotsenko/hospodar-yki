@@ -109,9 +109,9 @@ test("video questions (CURATED-09): each open video has its gist/detail/opinion 
   const q = page.getByTestId("video-questions-jenni-puhekieli");
   await expect(q.locator("ol").first().locator("li")).toHaveCount(3);
   await expect(q).toContainText("Mitä Jenni kertoo suomalaisista ja amerikkalaisista?");
-  await expect(q.getByText("Що Дженні розповідає про фінів та американців?")).toBeHidden();      // translation only on request
+  await expect(q.getByText("Що Єнні розповідає про фінів та американців?")).toBeHidden();      // translation only on request
   await q.locator("summary").click();
-  await expect(q.getByText("Що Дженні розповідає про фінів та американців?")).toBeVisible();
+  await expect(q.getByText("Що Єнні розповідає про фінів та американців?")).toBeVisible();
   await expect(page.getByTestId("video-questions-claes-esittely")).toBeVisible();
   await expect(page.getByText(/Правильна відповідь|Ключ/)).toHaveCount(0);
   expect(await serious(page)).toEqual([]);

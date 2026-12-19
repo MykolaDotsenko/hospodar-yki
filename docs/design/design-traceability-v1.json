@@ -2496,7 +2496,7 @@
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "every unpublished task a learner opens carries the draft label"
+          "contains": "an editor-checked task carries no draft label, a task left unchecked keeps it, and Home says who checked"
         },
         {
           "file": "scripts/tests/test_validate_publish_reviewed.py",
@@ -3271,6 +3271,10 @@
         {
           "file": "apps/web/src/ui/recording.test.ts",
           "contains": "a format the browser cannot decode is «unsupported», whatever the network"
+        },
+        {
+          "file": "apps/web/e2e/dictogloss.spec.ts",
+          "contains": "dictogloss counts a listen only when the segment sounds: a recording that failed to load spends none, says so and keeps the writing step closed; the same button tries again; a double tap spends one listen (R7-10, R11-13)"
         }
       ]
     },
@@ -4702,7 +4706,7 @@
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "every unpublished task a learner opens carries the draft label"
+          "contains": "an editor-checked task carries no draft label, a task left unchecked keeps it, and Home says who checked"
         },
         {
           "file": "scripts/tests/test_validate_publish_reviewed.py",
@@ -4731,9 +4735,17 @@
         {
           "file": "apps/web/e2e/reviewer.spec.ts",
           "contains": "item-writing cues beside a key: «clearly the longest» and «only option word for word in the text» are named for the reviewer to judge; a key without them gets none"
+        },
+        {
+          "file": "apps/web/src/content/editor-check.test.ts",
+          "contains": "every LEARN unit is either editor-checked or listed as unchecked with a reason — never both, never neither"
+        },
+        {
+          "file": "scripts/tests/test_validate_content_publication.py",
+          "contains": "def test_edit_after_the_check_fails"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice, and item-writing cues beside a key for the reviewer to judge — the key clearly the longest option, or the only option found word for word in the text); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately."
+      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice, and item-writing cues beside a key for the reviewer to judge — the key clearly the longest option, or the only option found word for word in the text); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately. Owner decision 19.12.2026: an owner-accepted AI language-editor round (learning/editor-checks.json, 266 logged fixes, 636 units marked, 18 left as drafts with reasons) drops only the beta per-task draft note; it is not an S2 review and no item is s2_reviewed/published — the S2 gate is unchanged."
     },
     {
       "id": "QL-02",
@@ -5112,9 +5124,17 @@
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
           "contains": "R11-13: a recording observation is autosaved and survives a reload; a listening answer to a recording that never sounded is out of the keyed count"
+        },
+        {
+          "file": "apps/web/e2e/recording-problem.spec.ts",
+          "contains": "R11-13 exam, counted listens: after a load that failed the learner's own button loads the recording anew — the next listen is heard, not spent on silence"
+        },
+        {
+          "file": "apps/web/e2e/dictogloss.spec.ts",
+          "contains": "dictogloss counts a listen only when the segment sounds: a recording that failed to load spends none, says so and keeps the writing step closed; the same button tries again; a double tap spends one listen (R7-10, R11-13)"
         }
       ],
-      "gap": "Build time: unadmitted or missing media is never offered. Runtime (tested): a recording that cannot play here — a format the browser lacks, offline without the audio saved, a failed load — is named under the player; in LEARN a ▶ that never sounded does not count as heard, so the questions open only with the transcript as support, ungraded; in the EXAM rehearsal no listen is spent on a recording known not to play, and an answer given while its recording never sounded is «не враховано» — out of the keyed count and the attempt history (persisted with the checkpoint). Not yet: a hash mismatch or a right revoked after install is checked only for offline packs, not before each play."
+      "gap": "Build time: unadmitted or missing media is never offered. Runtime (tested): a recording that cannot play here — a format the browser lacks, offline without the audio saved, a failed load — is named under the player; in LEARN a ▶ that never sounded does not count as heard, so the questions open only with the transcript as support, ungraded; in the EXAM rehearsal no listen is spent on a recording known not to play, and an answer given while its recording never sounded is «не враховано» — out of the keyed count and the attempt history (persisted with the checkpoint). After a load that failed, the learner's own counted button loads the recording anew (before, the browser refused that press at once and the next listen was spent on silence unless «Спробувати ще раз» was pressed first). Dictogloss counts a listen only when its segment really sounds: a recording that cannot play spends none, is named, and keeps the writing step closed; a double tap spends one listen, not two. Not yet: a hash mismatch or a right revoked after install is checked only for offline packs, not before each play."
     },
     {
       "id": "R11-14",
@@ -7635,6 +7655,14 @@
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
           "contains": "C-04: navigation is persisted first; reload resumes the same item with the typed answer"
+        },
+        {
+          "file": "apps/web/e2e/exam-rules.spec.ts",
+          "contains": "a double tap on «Seuraava» moves one task, never two: the second tap does not act on the task that appeared under it"
+        },
+        {
+          "file": "apps/web/e2e/exam-rules.spec.ts",
+          "contains": "two quick touches on the same spot of «Seuraava» move one task; a later touch moves on"
         }
       ]
     },
@@ -8062,7 +8090,7 @@
         },
         {
           "file": "apps/web/e2e/listening.spec.ts",
-          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent"
+          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label only while unchecked, and the answers stay independent"
         }
       ],
       "gap": "Built for LEARN reading texts and, since 18.12.2026, the transcripts of the 4 long LEARN listening lessons (review only, after the own answers); glossaries are S2-pending drafts (release shows none); no gloss_exposure analytics beyond the local session/draft; combined-gloss variant (IV2-AC-01) not built."
@@ -8577,7 +8605,7 @@
         },
         {
           "file": "apps/web/e2e/listening.spec.ts",
-          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent"
+          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label only while unchecked, and the answers stay independent"
         },
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
@@ -9042,7 +9070,7 @@
           "contains": "the focus rule never puts the focus on a button: a form opens at its question and closes on the line it belongs to"
         }
       ],
-      "gap": "A data table that scrolls inside its own box (320 px or 200 % text) is then a named, focusable region the arrow keys scroll (WCAG 2.1.1, apps/web/src/ui/ScrollRegion.tsx); the calm-mode switch stays in the header on a phone. Focus order (WCAG 2.4.3): after an in-page action the keyboard focus moves to what the action brought, to the heading of a new (sub-)screen or back to the row of a list instead of falling to <body>. Measured by a slow sweep of the E2E suite at 390 px (each click followed for 220 ms): 671 such events over 214 actions before, 16 over 10 after — ten while the pressed control is still switched off by its own action, six still open (a grammar mission restarted by «Так, відкинути» in its first step, «Спробувати ще раз» after a recording that failed to load, «Попросити постійне зберігання», «Оновити зараз» before the reload). The sweep covers the states the E2E suite walks, not every state of the app. Screen reader (TalkBack/VoiceOver) and real devices not tested."
+      "gap": "A data table that scrolls inside its own box (320 px or 200 % text) is then a named, focusable region the arrow keys scroll (WCAG 2.1.1, apps/web/src/ui/ScrollRegion.tsx); the calm-mode switch stays in the header on a phone. Focus order (WCAG 2.4.3): after an in-page action the keyboard focus moves to what the action brought, to the heading of a new (sub-)screen or back to the row of a list instead of falling to <body>. Measured by a slow sweep of the E2E suite at 390 px (each click followed for 220 ms): 671 such events over 214 actions before, 13 over 7 on 19.12 — each while the pressed button is still switched off by its own action (test sound, microphone check, saving for offline, a counted recording, a dictogloss segment) or before the reload after «Оновити зараз»; the focus is back on the button or on the player's row when the action ends. The sweep covers the states the E2E suite walks, not every state of the app. Screen reader (TalkBack/VoiceOver) and real devices not tested."
     },
     {
       "id": "A11Y-06",
@@ -9688,6 +9716,10 @@
         {
           "file": "packages/domain/test/mission.test.ts",
           "contains": "a draft can be thrown away only before the first answer"
+        },
+        {
+          "file": "apps/web/src/ui/doubleTapGuard.test.ts",
+          "contains": "a second tap that lands on a step which arrived after the first is swallowed — double click or same-spot touch"
         }
       ]
     },
@@ -14102,6 +14134,10 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "voice mission recall in «План заняття»: the review block names a live-voice mission; «Почати» opens the recall itself; saving it marks the block done"
+        },
+        {
+          "file": "packages/domain/test/form-cue.test.ts",
+          "contains": "every conditional and passive line of the bank says which form it needs, on a line of its own"
         }
       ],
       "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured."
@@ -14133,9 +14169,13 @@
         {
           "file": "packages/domain/test/coverage.test.ts",
           "contains": "MOT-04 a theme trained before the recent history still counts on the map: archived first outcomes keep their keys and practice, an id alone is tried but no key, and a later replay adds nothing"
+        },
+        {
+          "file": "apps/web/src/content/places.test.ts",
+          "contains": "YKI preparation map: 9 themes × 4 skills is checked; content gaps are an explicit register that may only shrink"
         }
       ],
-      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink (4 of 36 cells, all writing: identity/culture/health/environment; the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, S2-pending) — filling them needs S2-authored material. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs the held-out S2 bank), and speaking cells count typed role-play/reactions, not recorded speech."
+      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round — so they keep the beta draft label, carry no editor-check marker and a release build (S2-published only) still has every cell empty until an S2 teacher reviews them. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs the held-out S2 bank), and speaking cells count typed role-play/reactions, not recorded speech."
     },
     {
       "id": "human-anchor-calibration",
@@ -14202,9 +14242,13 @@
         {
           "file": "packages/domain/test/scenario.test.ts",
           "contains": "whole task: the story fits the tasks its steps open"
+        },
+        {
+          "file": "apps/web/e2e/scenario.spec.ts",
+          "contains": "since every place has something to understand, say AND write, each offers its whole task"
         }
       ],
-      "gap": "«Ціла справа» per place: one life situation as understand (reading/listening) → say (dialogue) → write (clinic), built from existing S2-pending LEARN items in 5 places (housing, services, travel, work, society); a step is done after an own attempt, text-supported listening is shown as supported, success = done yourself, never a grade. The run is now a 20-minute scenario in all 5 places: a role and goal, a purpose before each understanding step, a changed condition before each own production (carried as a note above the task screen) and 2–3 explicit task-success criteria per step that the learner checks after it (self-report, kept on this device, never a grade; scripts are Ukrainian editorial drafts). Since 18.12.2026 every one of the 9 dialogues also opens with a Ukrainian situation (who you are, whom you talk to, «Мета: …») and a goal for each own turn (what to do, never the Finnish words; a guard refuses a leak) — editorial drafts pending S2. Still missing: the changed condition is not built into the item itself (the partner's lines and prompts stay as authored), no human check of task success, and writing/speaking stay ungraded until human raters. Archived step identities preserve attempted status without reconstructing independence; completed steps can be revisited with their original scenario condition, including supported listening. Completion reports attempts, not proof of task success or a newly completed run. Leaving a step (done, save and exit, discard) now returns to its place, where the step's self-check and the next step wait; outside a whole task the same lesson still ends with its own list. The housing story now names all three problems its steps are about (the tap in the recording, the draughty window in the dialogue, the damp in the writing task) instead of only the damp, the listening purpose asks only what the recording says, and the travel and work writing conditions ask what their writing tasks ask; the scripts stay editorial drafts pending S2."
+      "gap": "«Ціла справа» per place: one life situation as understand (reading/listening) → say (dialogue) → write (clinic), built from existing S2-pending LEARN items, since 19.12.2026 in all 9 places (identity, culture, health and environment got their writing step from the new clinic drafts b1-clinic-007…010 and a scripted run each); a step is done after an own attempt, text-supported listening is shown as supported, success = done yourself, never a grade. The run is now a 20-minute scenario in all 9 places: a role and goal, a purpose before each understanding step, a changed condition before each own production (carried as a note above the task screen) and 2–3 explicit task-success criteria per step that the learner checks after it (self-report, kept on this device, never a grade; scripts are Ukrainian editorial drafts). Since 18.12.2026 every one of the 9 dialogues also opens with a Ukrainian situation (who you are, whom you talk to, «Мета: …») and a goal for each own turn (what to do, never the Finnish words; a guard refuses a leak) — editorial drafts pending S2. Still missing: the changed condition is not built into the item itself (the partner's lines and prompts stay as authored), no human check of task success, and writing/speaking stay ungraded until human raters. Archived step identities preserve attempted status without reconstructing independence; completed steps can be revisited with their original scenario condition, including supported listening. Completion reports attempts, not proof of task success or a newly completed run. Leaving a step (done, save and exit, discard) now returns to its place, where the step's self-check and the next step wait; outside a whole task the same lesson still ends with its own list. The housing story now names all three problems its steps are about (the tap in the recording, the draughty window in the dialogue, the damp in the writing task) instead of only the damp, the listening purpose asks only what the recording says, and the travel and work writing conditions ask what their writing tasks ask; the scripts stay editorial drafts pending S2."
     },
     {
       "id": "error-bottleneck-deliberate",
@@ -14981,7 +15025,7 @@
         },
         {
           "file": "apps/web/e2e/listening.spec.ts",
-          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent"
+          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label only while unchecked, and the answers stay independent"
         },
         {
           "file": "apps/web/src/content/listeningGlosses.test.ts",
@@ -15111,9 +15155,13 @@
         {
           "file": "packages/domain/test/dictogloss.test.ts",
           "contains": "the transcript stays hidden until the own reconstruction; at most two listens; writing needs a listen first"
+        },
+        {
+          "file": "apps/web/e2e/dictogloss.spec.ts",
+          "contains": "dictogloss counts a listen only when the segment sounds: a recording that failed to load spends none, says so and keeps the writing step closed; the same button tries again; a double tap spends one listen (R7-10, R11-13)"
         }
       ],
-      "gap": "Dictogloss on the LEARN listening lessons' own subtitle cues (~10 s segments): at most two listens, reconstruction in Finnish from memory, transcript only after, identical word forms marked as process feedback (a different valid form is not marked — never a score), saved ungraded with the learner's own judgement; next time the next segment. Individual only (classic dictogloss reconstructs in pairs/groups), synthetic single-voice audio, no teacher feedback on the reconstruction."
+      "gap": "Dictogloss on the LEARN listening lessons' own subtitle cues (~10 s segments): at most two listens — each counted only when the segment really sounds, so a failed load or a double tap spends none or one —, reconstruction in Finnish from memory, transcript only after, identical word forms marked as process feedback (a different valid form is not marked — never a score), saved ungraded with the learner's own judgement; next time the next segment. Individual only (classic dictogloss reconstructs in pairs/groups), synthetic single-voice audio, no teacher feedback on the reconstruction."
     },
     {
       "id": "fluency-432",

@@ -132,7 +132,7 @@ test("Negotiation: partner asks to clarify → second wording before the script 
   }
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByRole("button", { name: "Далі" }).click();
-  for (const q of [/Mikä asunnossa on vialla/, /Milloin käynti lopulta sovittiin/]) {
+  for (const q of [/Mikä asunnossa on vialla/, /Milloin huoltomies lopulta tulee/]) {
     await page.getByLabel(q).fill("Vastaus.");
     await page.getByRole("button", { name: "Відповісти" }).click();
     await page.getByRole("button", { name: "Те саме за змістом" }).click();

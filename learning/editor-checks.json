@@ -1,0 +1,174 @@
+{
+  "schema": "hospodar-editor-checks-v1",
+  "about_uk": "Раунди перевірки мовним редактором. Це НЕ рецензія викладача S2: позначка editor_check у завданні прибирає з бета-версії напис «Чернетка» лише для цього завдання. У релізі учні й далі отримують тільки завдання зі статусом published після рецензії S2. Будь-яка зміна тексту завдання робить позначку недійсною (validate_content_publication.py).",
+  "rounds": [
+    {
+      "id": "2026-12-19",
+      "checked_at": "2026-12-19",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-19",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-19.md",
+      "not_checked_uk": "Звук записів не прослуховувався (лише текст). Завдання пробних іспитів (EXAM) і чернетки R08 позначок не мають.",
+      "files": [
+        "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+        "knowledge/dictionaries/b1/rektio-v1.json",
+        "learning/exercises/a1/audio-visual/lessons.json",
+        "learning/exercises/a1/image-led/lessons.json",
+        "learning/exercises/b1/audio-long/human-stories.json",
+        "learning/exercises/b1/audio-long/lessons.json",
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+        "learning/exercises/b1/audio-training/index.json",
+        "learning/exercises/b1/audio-training/librivox-human.json",
+        "learning/exercises/b1/contextual/dialogues-v1.json",
+        "learning/exercises/b1/contextual/negotiation-moves-v1.json",
+        "learning/exercises/b1/contextual/reading-glosses-v1.json",
+        "learning/exercises/b1/contextual/reading-pack-v1.json",
+        "learning/exercises/b1/diagnostics/baseline-v1.json",
+        "learning/exercises/b1/grammar/contextual-cloze.json",
+        "learning/exercises/b1/grammar/delayed-transfer-v1.json",
+        "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+        "learning/exercises/b1/high-yield/opinion-argumentation-v1.json",
+        "learning/exercises/b1/high-yield/paraphrase-drills.json",
+        "learning/exercises/b1/high-yield/peer-review-prompts-v1.json",
+        "learning/exercises/b1/high-yield/reading-inference-bank.json",
+        "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+        "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+        "learning/exercises/b1/masterclasses/lessons.json",
+        "learning/exercises/b1/themes/01-mina-ja-taustani.json",
+        "learning/exercises/b1/themes/02-koti-ja-asuminen.json",
+        "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+        "learning/exercises/b1/themes/04-kulttuuri.json",
+        "learning/exercises/b1/themes/05-matkustaminen.json",
+        "learning/exercises/b1/themes/06-terveys-ja-hyvinvointi.json",
+        "learning/exercises/b1/themes/07-tyo.json",
+        "learning/exercises/b1/themes/08-ymparisto.json",
+        "learning/exercises/b1/themes/09-yhteiskunta.json",
+        "learning/exercises/grammar/tenses/lessons.json",
+        "learning/exercises/grammar/time-and-clock/lessons.json",
+        "learning/exercises/video/exercises.json",
+        "sources/audio/authentic-dialogues-2026-10.json",
+        "sources/audio/oph-adult-spoken-finnish-2026-10.json",
+        "sources/learning/a2-b1-verified-source-missions-2026-10.json"
+      ],
+      "unchecked": [
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-002",
+          "reason_uk": "Рядок корпусу починається посеред речення (уривок). Учням не пропонується."
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-004",
+          "reason_uk": "Рядок корпусу починається посеред речення (уривок). Учням не пропонується."
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-052",
+          "reason_uk": "Рядок корпусу починається посеред речення (уривок). Учням не пропонується."
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-054",
+          "reason_uk": "Рядок корпусу починається посеред речення (уривок). Учням не пропонується."
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-084",
+          "reason_uk": "Рядок корпусу починається посеред речення (уривок). Учням не пропонується."
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-105",
+          "reason_uk": "Рядок корпусу починається посеред речення (уривок). Учням не пропонується."
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-113",
+          "reason_uk": "Рядок корпусу починається посеред речення (уривок). Учням не пропонується."
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-117",
+          "reason_uk": "Рядок корпусу починається посеред речення (уривок). Учням не пропонується."
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-044",
+          "reason_uk": "Речення з корпусу «juhlaviikot keskittyy» — розмовна узгодженість; S2 має вирішити, чи показувати."
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-085",
+          "reason_uk": "Речення з корпусу «kaikki aiemmin vierailijat» — незвичне формулювання; S2 має вирішити."
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-099",
+          "reason_uk": "Рідкісне дієслово «parata»; S2 має вирішити, чи воно годиться для рівня."
+        },
+        {
+          "file": "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+          "id": "03-kaupat-ja-palvelut-reading-01",
+          "reason_uk": "У тексті «lomake, jonka jälkeen» (краще «minkä jälkeen»); текст озвучено, тому не змінено без нового запису."
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "03-kaupat-ja-palvelut-notice",
+          "reason_uk": "Той самий текст у записі: потрібен новий запис після виправлення."
+        },
+        {
+          "file": "learning/exercises/b1/themes/07-tyo.json",
+          "id": "07-tyo-reading-01",
+          "reason_uk": "«alkaa … ja jatkuu kolmena maanantai-iltapäivänä» можна прочитати як чотири заняття, а ключ — три; текст озвучено."
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "07-tyo-notice",
+          "reason_uk": "Той самий текст у записі: потрібен новий запис після виправлення."
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-05-taloyhtion-pihatalkoot",
+          "reason_uk": "У записі речення «jakoivat tehtävät pieniin ryhmiin» (за змістом — «jakautuivat pieniin ryhmiin»); змінити можна лише з новим записом."
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-stories.json",
+          "id": "human-prinsessa-complete",
+          "reason_uk": "Літературний текст 1900-х років: у заголовку друкованого джерела «PRINSESA»; текст джерела не змінюємо, рішення — за S2."
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-003",
+          "reason_uk": "У тексті «Pakettia noutaessa tarvitaan» (правильно «noudettaessa») і «käytettävyydestä» (краще «käyttöajoista»); текст озвучено, тому виправлення — разом із новим записом."
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-007",
+          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-008",
+          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-009",
+          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-010",
+          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
+        }
+      ]
+    }
+  ]
+}

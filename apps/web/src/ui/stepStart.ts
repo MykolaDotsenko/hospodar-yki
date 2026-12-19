@@ -49,6 +49,20 @@ export function focusQuietly(el: HTMLElement): void {
 }
 
 /**
+ * After a recording the learner started has played, its button was off for longer than a moment and the browser let the
+ * focus go (or left it on the button). The button's row takes it: the learner is where they were, the button is the
+ * next Tab, and a Space meant to scroll starts no further listen. Does nothing when the learner has moved on — the
+ * focus is on anything but the page itself or that button. (<main> is the page itself: a second tap on the
+ * switched-off button puts the focus there.)
+ */
+export function backToRow(row: HTMLElement | null, pressed: HTMLElement | null): void {
+  if (!row?.isConnected) return;
+  const at = document.activeElement;
+  if (at && at !== document.body && at !== pressed && at !== row.closest("main")) return;
+  focusQuietly(row);
+}
+
+/**
  * Where reading starts in what an action brought: the first line of the block, not the whole of it (a form focused as
  * one block is read in one breath). Never a control and never a field: a control is reached through its row, and a
  * control that stands alone in a larger block gives no place to start (null).

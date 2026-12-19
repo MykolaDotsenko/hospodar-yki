@@ -24,6 +24,7 @@ test("best-effort storage is disclosed; persistence is requested only on an expl
   expect(await page.evaluate(() => (window as unknown as { __storageProbe: { calls: number } }).__storageProbe.calls)).toBe(0);
   await page.getByRole("button", { name: "Попросити постійне зберігання" }).click();
   await expect(page.getByText(/Браузер підтвердив постійний режим зберігання/)).toBeVisible();
+  await expect(page.getByText(/Браузер підтвердив постійний режим зберігання/)).toBeFocused();   // the button left: its answer has the focus, not <body>
   expect(await page.evaluate(() => (window as unknown as { __storageProbe: { calls: number } }).__storageProbe.calls)).toBe(1);
   await expect(page.getByRole("button", { name: "Попросити постійне зберігання" })).toHaveCount(0);
   await page.reload();

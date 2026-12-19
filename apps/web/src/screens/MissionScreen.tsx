@@ -3,7 +3,7 @@ import {
   completeMission, completedSentence, confidenceNote, type Confidence, locationSchemeFor, missionReducer, missionResult, missionView, onlyDotsDiffer, startMission,
   type LearnerState, type MissionPhase, type MissionState, MissionError,
 } from "@hospodar/domain";
-import { exercises, isDraft, type ClozeExercise } from "../content/cloze.ts";
+import { exercises, type ClozeExercise } from "../content/cloze.ts";
 import { repairQuestionFor } from "../content/repairCues.ts";
 import { recommend, type Recommendation } from "../content/selection.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -87,7 +87,10 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
   const steps = useMemo(() => STEPS.filter(s => s.phase !== "repair" || reachedRepair || mission.phase === "answer"), [reachedRepair, mission.phase]);
   const current = steps.findIndex(s => s.phase === mission.phase);
 
-  useEffect(() => { if (ready && !blocked) heading.current?.focus(); }, [ready, blocked, mission.phase, task.id]);
+  // A mission restarted by «Так, відкинути» in its first step shows the same heading, task and field again: it starts
+  // at its heading like any other start, instead of leaving the keyboard on <body> where the button was (A11Y-05).
+  const [restarts, setRestarts] = useState(0);
+  useEffect(() => { if (ready && !blocked) heading.current?.focus(); }, [ready, blocked, mission.phase, task.id, restarts]);
 
   useEffect(() => {
     let alive = true;
@@ -230,7 +233,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
       lastWritten.current = "";
       setBlocked(null); setRecovered(false);
       setMission(startMission(task.id)); setConfidence(null); inputRef.current = ""; setInput(""); setDraftStatus("idle");
-      setError(null); setChoosing(false);
+      setError(null); setChoosing(false); setRestarts(n => n + 1);
     } catch (e) {
       setError("Не вдалося відкинути чернетку (" + String((e as { code?: string })?.code ?? "SAVE_FAILED") + ").");
     } finally { busy.current = false; setWorking(false); }
@@ -271,7 +274,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
         {{ answer: "Твоя відповідь", repair: "Спробуй виправити сам(а)", feedback: "Що вийшло", transfer: "Скажи це про себе", done: "Місію завершено" }[mission.phase]}
       </h1>
       <ThresholdRoute steps={steps.map(x => x.label)} current={current < 0 ? steps.length : current} accent="grammar" label="Кроки місії" />
-      {isDraft(task) && <TrustNote />}
+      <TrustNote of={task} />
       {recovered && mission.phase !== "done" && <p className="feedback" role="status">Продовжуємо незавершену місію з останньої підтвердженої чернетки.</p>}
 
       {view.showPrompt && <p className="prompt" lang="fi">{task.prompt_fi}</p>}

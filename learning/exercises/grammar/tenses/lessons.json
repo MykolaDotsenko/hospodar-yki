@@ -32,7 +32,12 @@
           "uk": "Завтра піду на курс."
         }
       ],
-      "contrast": "There is no separate mandatory morphological future tense in Finnish"
+      "contrast": "There is no separate mandatory morphological future tense in Finnish",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a03f018d92fab83a80ad0f1fb99f5e15585baa86beb5d66dcc80b9dc47672774"
+      }
     },
     {
       "id": "tenses-imperfekti",
@@ -54,12 +59,17 @@
           "uk": "Минулого тижня я був у лікаря."
         }
       ],
-      "contrast": "Differentiate a completed past narration from a past experience relevant to the present"
+      "contrast": "Differentiate a completed past narration from a past experience relevant to the present",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f3d9a36fb5c0fa0871db70c98b966691032dfc5c7daf943aa3d8654c6c89bb44"
+      }
     },
     {
       "id": "tenses-perfekti",
       "tense": "perfekti",
-      "label_uk": "Минулий із зв'язком із теперішнім",
+      "label_uk": "Минулий час, пов'язаний із теперішнім",
       "levels": [
         "A2.2",
         "B1.1"
@@ -76,7 +86,12 @@
           "uk": "Ти вже надіслав повідомлення?"
         }
       ],
-      "contrast": "The aspect depends on context; do not oversimplify all imperfect/perfect cases to one Ukrainian equivalent"
+      "contrast": "The aspect depends on context; do not oversimplify all imperfect/perfect cases to one Ukrainian equivalent",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:1cea40026555789a10bdd59f735fbd793ecd932238ad80e36be604805c50545b"
+      }
     },
     {
       "id": "tenses-pluskvamperfekti",
@@ -98,7 +113,12 @@
           "uk": "Він/вона отримав(ла) відповідь до наради."
         }
       ],
-      "contrast": "Anchor two events relative to each other in the past"
+      "contrast": "Anchor two events relative to each other in the past",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c37e6e2a256aab9d512f52ab43d205b37b5048ebbdd660b09fe711429dc4f022"
+      }
     }
   ],
   "exercises": [
@@ -106,7 +126,7 @@
       "id": "time-ex-001",
       "level": "A1.3",
       "type": "controlled_choice",
-      "prompt_fi": "Minä ___ suomea joka päivä.",
+      "prompt_fi": "Nykyään minä ___ suomea joka päivä.",
       "choices": [
         "opiskelen",
         "opiskelin",
@@ -114,7 +134,12 @@
       ],
       "answer": "opiskelen",
       "tense": "preesens",
-      "learning_only": true
+      "learning_only": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:207234c066cd1d4abbeb58664f5f521206d42bad8ffdc5b503749e6a0f9f447a"
+      }
     },
     {
       "id": "time-ex-002",
@@ -128,7 +153,12 @@
       ],
       "answer": "menen",
       "tense": "preesens",
-      "learning_only": true
+      "learning_only": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c07bb3cc18f477a509b40e02d92bd904992096b7c96e1a9e1961a85c4a876da6"
+      }
     },
     {
       "id": "time-ex-003",
@@ -142,7 +172,12 @@
       ],
       "answer": "kävin",
       "tense": "imperfekti",
-      "learning_only": true
+      "learning_only": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a0c6a5e6952bc083aa821ef742514a7d231f43c8363af7e0a30bba7c63178a2d"
+      }
     },
     {
       "id": "time-ex-004",
@@ -156,7 +191,12 @@
       ],
       "answer": "osti",
       "tense": "imperfekti",
-      "learning_only": true
+      "learning_only": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:07bcd437931ebd3ff69ab0bc7b75a30844814c3e211a75bca3a42a8b112decb5"
+      }
     },
     {
       "id": "time-ex-005",
@@ -170,7 +210,12 @@
       ],
       "answer": "olen asunut",
       "tense": "perfekti",
-      "learning_only": true
+      "learning_only": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a2190154f233d9651f3c9d64b95f92ac1c31c2b8107a18977610952f2bb9b31e"
+      }
     },
     {
       "id": "time-ex-006",
@@ -184,7 +229,12 @@
       ],
       "answer": "maksanut",
       "tense": "perfekti",
-      "learning_only": true
+      "learning_only": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9e5c38004fb458356234f0d6f7358ee6dc2e0f5f92cc36ecb55f49b0c854cb56"
+      }
     },
     {
       "id": "time-ex-007",
@@ -198,7 +248,12 @@
       ],
       "answer": "oli",
       "tense": "pluskvamperfekti",
-      "learning_only": true
+      "learning_only": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ffa299155390974b37d1d70e14258127d411f244b6963cf0bb931423ecfdb9d0"
+      }
     },
     {
       "id": "time-ex-008",
@@ -212,7 +267,12 @@
       ],
       "answer": "olimme",
       "tense": "pluskvamperfekti",
-      "learning_only": true
+      "learning_only": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6f810d11c56dc257a8a324a97368ee14a85833dc5d5c0fac009be719f6ce60e4"
+      }
     },
     {
       "id": "time-ex-009",
@@ -222,7 +282,12 @@
       "answer": null,
       "assessment_status": "ungraded",
       "tense": "pluskvamperfekti",
-      "learning_only": true
+      "learning_only": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:efba7792bb39319d21ab33d475eecdc009ee839d1cc27386b62ac67bd5805668"
+      }
     }
   ],
   "instructional_visual": {
