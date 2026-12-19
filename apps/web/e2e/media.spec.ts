@@ -77,11 +77,20 @@ test("pictures: alt text, credit + licence link, ungraded description; uncaption
 test("external sources are link-only cards: https, new tab, noopener, no iframe/embed", async ({ page }) => {
   await open(page, "Зовнішні джерела");
   const links = page.getByRole("link", { name: /Відкрити на/ });
-  expect(await links.count()).toBe(64);
+  expect(await links.count()).toBe(68);
   for (const h of await links.evaluateAll(as => as.map(a => [a.getAttribute("href"), a.getAttribute("target"), a.getAttribute("rel")])))
     expect(h).toEqual([expect.stringMatching(/^https:\/\/(www\.)?youtube\.com\//), "_blank", "noopener noreferrer"]);
   await expect(page.locator("iframe, embed, object")).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
+});
+
+test("new YouTube chapter links (CURATED-09): publisher offsets open externally and draft tasks are labelled", async ({ page }) => {
+  await open(page, "Зовнішні джерела");
+  const card = page.locator(".media-card").filter({ has: page.getByRole("heading", { name: /First Day at Finnish University/ }) });
+  await expect(card).toContainText("Питання до перегляду (чернетки)");
+  await card.getByText("Розділи за описом автора (ще не перевірені)").click();
+  await expect(card.getByRole("link", { name: /Luento/ })).toHaveAttribute("href", "https://www.youtube.com/watch?v=Xvc3o_bSuVE&t=396s");
+  await expect(page.locator("iframe, embed, object")).toHaveCount(0);
 });
 
 test("human-voiced story is a listening mission with credit; options are not always in the first position", async ({ page }) => {

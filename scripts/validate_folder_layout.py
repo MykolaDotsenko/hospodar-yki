@@ -88,7 +88,7 @@ def check_local_media_ownership(root: Path):
     """
     problems = []
     specs = (
-        ("assets/audio/library.json", "entries", "assets/audio", {".ogg", ".mp3"}),
+        ("assets/audio/library.json", "entries", "assets/audio", {".ogg", ".oga", ".mp3"}),
         ("assets/video/open/available.json", "assets", "assets/video/open", {".webm"}),
     )
     discovered_audio_suffixes = {".ogg", ".oga", ".mp3", ".m4a", ".aac", ".wav", ".flac", ".opus", ".aiff"}

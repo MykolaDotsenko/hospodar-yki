@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate *present* audio assets for the app and distinguish from link-only candidates."""
 from __future__ import annotations
+import hashlib
 import json
 import pathlib
 import sys
@@ -19,6 +20,8 @@ for x in manifest['items']:
     verify(p.is_file(),'Missing actual audio '+x['path'])
     data=p.read_bytes()
     verify(len(data)==x['bytes'],'Changed bytes '+x['path'])
+    if x.get('sha256'):
+        verify(hashlib.sha256(data).hexdigest()==x['sha256'],'Changed SHA-256 '+x['path'])
     verify(data.startswith(b'OggS') if p.suffix in ('.ogg','.oga') else (data.startswith(b'ID3') or data[0:1]==b'\xff'), 'Invalid audio header '+x['path'])
     verify(x.get('license') and x.get('source_page') and x.get('author'),'Missing credit '+x['path'])
     if x['kind']=='derived_excerpt':
@@ -27,6 +30,10 @@ for x in manifest['items']:
         verify(x['transcript_verified'] is False,'Unverified transcript mislabelled')
     else:
         verify(x['path'] in sources,'Uncatalogued original '+x['path'])
+        source=sources[x['path']]
+        if source.get('commons_sha1'):
+            verify(hashlib.sha1(data).hexdigest()==source['commons_sha1'],'Commons SHA-1 mismatch '+x['path'])
+            verify(len(data)==source['commons_size_bytes'],'Commons size mismatch '+x['path'])
 verify(sum(x['kind']=='original_recording' for x in manifest['items'])==manifest['counts']['original'],'Original total mismatch')
 verify(sum(x['kind']=='derived_excerpt' for x in manifest['items'])==manifest['counts']['derived'],'Excerpt total mismatch')
 verify(len(manifest['items'])==manifest['counts']['total'],'Total mismatch')

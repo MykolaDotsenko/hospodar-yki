@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "reviewed_on": "2026-10-23",
-  "rights_policy": "Eight specifically reviewed Wikimedia Commons files all CC BY-SA 4.0; verified publisher description, photographer and reuse license. New source record ≠ physical import.",
+  "reviewed_on": "2026-12-20",
+  "rights_policy": "Eleven specifically reviewed Wikimedia Commons files all CC BY-SA 4.0; verified source metadata, photographer and reuse license. New source record ≠ physical import.",
   "status": "source_allowlist_not_binary_proof",
   "import_instructions": "Run scripts/import_licensed_pictures.py; local readiness is exclusively assets/images/pictures/available.json plus a committed matching JPG and SHA256. Never count source URLs as local pictures.",
   "items": [
@@ -248,6 +248,88 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_medium": "photo",
       "download_max_width": 640,
+      "teacher_review": "pending",
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "karkola-apteekki",
+      "title": "Apteekki ja kioski",
+      "filename": "Apteekki & R-kioski - Kärkölä.jpg",
+      "author": "Abel111222",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Apteekki_&_R-kioski_-_Kärkölä.jpg",
+      "path": "assets/images/pictures/karkola-apteekki.jpg",
+      "levels": [
+        "A1.3"
+      ],
+      "topics": [
+        "health",
+        "services"
+      ],
+      "alt_fi": "Apteekki ja kioski Kärkölässä.",
+      "alt_uk": "Аптека та кіоск у Кяркьоля",
+      "prompt_fi": "Mitä paikkoja kuvassa näkyy? Mitä tekisit apteekissa?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "teacher_review": "pending",
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "seinajoki-kela",
+      "title": "Kelan toimitalo",
+      "filename": "Kela welfare authority palace in Seinäjoki Finland.jpg",
+      "author": "Kotivalo",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kela_welfare_authority_palace_in_Seinäjoki_Finland.jpg",
+      "path": "assets/images/pictures/seinajoki-kela.jpg",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "society",
+        "services"
+      ],
+      "alt_fi": "Kelan toimitalo Seinäjoella.",
+      "alt_uk": "Будівля Kela у Сейняйокі",
+      "prompt_fi": "Mitä asioita haluaisit selvittää Kelassa? Kerro omin sanoin.",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "teacher_review": "pending",
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "voisalmi-palvelut",
+      "title": "Voisalmen palvelut",
+      "filename": "Voisalmi.jpg",
+      "author": "Mtspts",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Voisalmi.jpg",
+      "path": "assets/images/pictures/voisalmi-palvelut.jpg",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "services",
+        "environment",
+        "city"
+      ],
+      "alt_fi": "Palveluita Voisalmessa: kauppa, huoltoasema ja apteekki.",
+      "alt_uk": "Магазини та заправка у районі Войсалмі",
+      "prompt_fi": "Miten kuvan palvelut helpottavat arkea? Mitä palveluja alueelta mielestäsi puuttuu?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_medium": "photo",
+      "download_max_width": 960,
       "teacher_review": "pending",
       "playback_status": "not_applicable",
       "offline_ready": false

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strict Wikimedia Commons allowlist import for 8 Finnish A1.3–B1.1 photos.
+"""Strict Wikimedia Commons allowlist import for 11 Finnish A1.3–B1.1 photos.
 
 DO NOT copy arbitrary YouTube/Yle image assets. Offline manifest is generated
 only for JPEGs whose bytes and dimensions were genuinely inspected.
@@ -20,8 +20,8 @@ SOURCES=ROOT/"assets/images/pictures/sources.json"
 AVAILABLE=ROOT/"assets/images/pictures/available.json"
 COMMONS="https://commons.wikimedia.org/wiki/File:"
 MAX_BYTES=2_500_000
-MAX_IMAGES=8
-EXPECTED_IDS={"kauppatori-turku","s-market-kauppa","kerava-kerrostalo","espoo-bussipysakki","turku-paakirjasto","intercity-junassa","maunula-terveysasema","qwensel-kahvila-turku"}
+MAX_IMAGES=11
+EXPECTED_IDS={"kauppatori-turku","s-market-kauppa","kerava-kerrostalo","espoo-bussipysakki","turku-paakirjasto","intercity-junassa","maunula-terveysasema","qwensel-kahvila-turku","karkola-apteekki","seinajoki-kela","voisalmi-palvelut"}
 ALLOWED_LICENSE="CC BY-SA 4.0"
 UA="HospodarYKI-educational-media-import/1.0 (https://github.com/MykolaDotsenko/hospodar-yki; Wikimedia Commons licensed thumbnail)";
 
@@ -120,7 +120,7 @@ def main():
     AVAILABLE.write_text(json.dumps({"schema_version":"1.0.0","verified_count":len(ready),
                        "source_count":len(items),"assets":ready,"failures":errors,
                        "status":"binary_sha256_validated" if len(ready)==len(items) else "partial_import_needs_review",
-                       "imported_on":"2026-10-23","teacher_review":"pending"},
+                       "imported_on":"2026-12-20","teacher_review":"pending"},
                       ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if errors or len(ready)!=len(items):
         raise RuntimeError(f"Refusing completed import claim: {len(ready)}/{len(items)} verified")

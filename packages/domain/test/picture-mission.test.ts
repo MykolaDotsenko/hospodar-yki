@@ -10,8 +10,8 @@ const pictures: { id: string }[] = JSON.parse(readFileSync(new URL("assets/image
 const L = lessons[0]!;
 
 describe("picture mission: photo + gloss only while learning, then production without them (IV-REQ-06)", () => {
-  it("all 8 real lessons are valid and each points at a verified local photo", () => {
-    expect(lessons).toHaveLength(8);
+  it("all 11 real lessons are valid and each points at a verified local photo", () => {
+    expect(lessons).toHaveLength(11);
     for (const l of lessons) {
       expect(validatePictureLesson(l)).toBe(true);
       expect(pictures.some(p => p.id === l.image_id), l.image_id).toBe(true);

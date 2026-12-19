@@ -18,7 +18,7 @@ type Snap = { state: LearnerState; revision: number };
 type Tab = "voices" | "video" | "pictures" | "illustrations" | "links";
 const TABS: [Tab, string][] = [["voices", "Живі голоси"], ["video", "Відео"], ["pictures", "Фото-ситуації"], ["illustrations", "Ілюстрації"], ["links", "Зовнішні джерела"]];
 const TOPIC_UK: Record<string, string> = { dialects: "діалект", travel_social: "розмова в місті", services_travel_time: "числа й час", culture_society: "суспільство й культура",
-  interaction: "взаємодія", speaking_repair: "перепитування", communication: "спілкування" };
+  interaction: "взаємодія", speaking_repair: "перепитування", communication: "спілкування", politeness: "ввічливість", follow_up_questions: "уточнення", travel_city: "місто", pronunciation: "вимова", everyday: "щоденне життя", shopping: "покупки", health: "здоров’я", shopping_health: "покупки й здоров’я", politeness_services: "ввічливе обслуговування", greetings_services: "привітання", greetings_daily_routine: "привітання", food_dietary_preferences: "харчові вподобання", refusing_strongly_politeness: "відмова" };
 /** Short phrases and counting: the task is to say it aloud, not to summarise it. */
 const REPEAT_ALOUD = new Set(["interaction", "speaking_repair", "communication", "services_travel_time"]);
 type OpenRecording = (typeof everydayRecordings)[number];
@@ -64,7 +64,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
           </details>
         )}
         <CreditLine c={r.credit} />
-        {REPEAT_ALOUD.has(r.topic ?? "")
+        {REPEAT_ALOUD.has(r.topic ?? "") || (r.approx_duration_seconds !== undefined && r.approx_duration_seconds <= 20)
           ? <p data-testid={`repeat-aloud-${r.id}`}>Послухай і повтори вголос — так само, як у записі. {cues ? "Нічого не оцінюється." : "Нічого не записується й не оцінюється."}</p>
           : note(`media-${r.id}`, "listening", "Про що запис? Своїми словами (фінською, без оцінки)")}
       </li>
@@ -195,6 +195,15 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
                   {l.original_question_seeds?.length && !IN_RELEASE ? (                 /* draft Finnish questions: beta builds only */
                     <><p>Питання до перегляду (чернетки):</p><ul lang="fi">{l.original_question_seeds.map(q => <li key={q.id}>{q.prompt_fi}</li>)}</ul></>
                   ) : null}
+                  {l.chapters?.some(c => c.title_fi && Number.isSafeInteger(c.start_seconds) && c.start_seconds >= 0) && (
+                    <details><summary>Розділи за описом автора (ще не перевірені)</summary>
+                      <ul>{l.chapters.filter(c => c.title_fi && Number.isSafeInteger(c.start_seconds) && c.start_seconds >= 0).map(c => (
+                        <li key={c.start_seconds}><a href={`${l.url}&t=${c.start_seconds}s`} target="_blank" rel="noopener noreferrer">
+                          {Math.floor(c.start_seconds / 60)}:{String(c.start_seconds % 60).padStart(2, "0")} · <span lang="fi">{c.title_fi}</span> ↗
+                        </a></li>
+                      ))}</ul>
+                    </details>
+                  )}
                   <p><a className="btn secondary" href={l.url} target="_blank" rel="noopener noreferrer">Відкрити на {l.host} ↗</a></p>
                 </li>
               ))}

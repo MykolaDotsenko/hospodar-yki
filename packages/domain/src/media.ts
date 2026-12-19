@@ -16,8 +16,8 @@ export interface MediaEntry {
 }
 export type Admission = { ok: true; licence: string; credit: string; source: string | null } | { ok: false; reason: string };
 
-const LICENCE = /^(cc0(\s*1\.0)?|cc[- ]by(-sa)?[- ]\d\.\d|pd-self|public domain\b.*|project_original)$/i;
-const SAFE_PATH = /^assets\/(audio|video|images)\/[a-z0-9_./-]+\.(ogg|mp3|webm|jpg|jpeg|png|svg)$/i;
+const LICENCE = /^(cc0([- ]?1\.0)?|cc[- ]by(-sa)?[- ]\d\.\d|pd-self|public domain\b.*|project_original)$/i;
+const SAFE_PATH = /^assets\/(audio|video|images)\/[a-z0-9_./-]+\.(ogg|oga|mp3|webm|jpg|jpeg|png|svg)$/i;
 
 export function admitMedia(e: MediaEntry): Admission {
   const licence = String(e.license ?? e.rights ?? "").trim();

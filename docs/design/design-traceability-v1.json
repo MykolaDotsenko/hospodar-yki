@@ -5769,6 +5769,10 @@
       "status": "ENFORCED",
       "evidence": [
         {
+          "file": "apps/web/e2e/media.spec.ts",
+          "contains": "new YouTube chapter links (CURATED-09): publisher offsets open externally and draft tasks are labelled"
+        },
+        {
           "file": "scripts/tests/test_validate_material_usage.py",
           "contains": "test_material_usage_an_unused_saved_file_must_be_used_or_registered_with_a_reason"
         },

@@ -13,7 +13,7 @@ import videoExercises from "../../../../learning/exercises/video/exercises.json"
 import { learnerPool } from "./release.ts";
 
 const files = import.meta.glob([
-  "../../../../assets/audio/open/**/*.{ogg,mp3}", "../../../../assets/audio/segments/**/*.ogg", "../../../../assets/audio/human/librivox/**/*.ogg",
+  "../../../../assets/audio/open/**/*.{ogg,oga,mp3}", "../../../../assets/audio/segments/**/*.ogg", "../../../../assets/audio/human/librivox/**/*.ogg",
   "../../../../assets/video/open/*.webm", "../../../../assets/video/open/*.vtt", "../../../../assets/images/pictures/*.jpg", "../../../../assets/images/illustrations/*.svg",
 ], { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const urlOf = (repoPath: string) => Object.entries(files).find(([k]) => k.endsWith("/" + repoPath))?.[1] ?? null;
@@ -35,7 +35,7 @@ export const sourceTitle = (source: string | null, fallback: string) => {
   const s = source ? decodeURIComponent(source) : "";
   const skn = /\/SKN\w*?_([A-Za-zÅÄÖåäö]+)_\d+\.mp3$/.exec(s);
   if (skn) return `Murrenäyte: ${skn[1]}`;
-  const m = /File:(?:Fi-)?([^/?#]+)\.(ogg|mp3|webm|jpg)$/i.exec(s);
+  const m = /File:(?:Fi-)?([^/?#]+)\.(ogg|oga|mp3|webm|jpg)$/i.exec(s);
   return m ? m[1]!.replace(/_/g, " ") : fallback;
 };
 

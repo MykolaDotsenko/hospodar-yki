@@ -5,7 +5,7 @@ import { admitCatalogLink, admitExternalLink, admitMedia, admitVideo, normaliseL
 
 const root = new URL("../../../", import.meta.url);
 const json = (p: string) => JSON.parse(readFileSync(new URL(p, root), "utf8"));
-const audio: MediaEntry[] = json("assets/audio/available.json").items;
+const audio: (MediaEntry & { sha256?: string })[] = json("assets/audio/available.json").items;
 const video: (MediaEntry & { sha256: string })[] = json("assets/video/open/available.json").assets;
 const pictures: (MediaEntry & { sha256: string })[] = json("assets/images/pictures/available.json").assets;
 const illustrations: MediaEntry[] = json("assets/images/illustrations/library.json").items;
@@ -17,11 +17,12 @@ const sha = (p: string) => createHash("sha256").update(readFileSync(new URL(p, r
 describe("media rights gate (AGENTS media rule)", () => {
   it("every repo media entry used by apps/web is admitted, exists on disk, and hashes match where recorded", () => {
     const all = [...audio, ...video, ...pictures, ...illustrations, ...librivox, { ...story, path: story.audio_path }];
-    expect(all).toHaveLength(26 + 3 + 8 + 6 + 15 + 1);
+    expect(all).toHaveLength(45 + 3 + 11 + 6 + 15 + 1);
     for (const e of all) {
       expect(admitMedia(e), e.id).toMatchObject({ ok: true });
       expect(existsSync(new URL(e.path, root)), e.path).toBe(true);
     }
+    for (const e of audio.filter(a => a.sha256)) expect(sha(e.path), e.path).toBe(e.sha256);
     for (const e of [...video, ...pictures, ...librivox, { ...story, path: story.audio_path }]) expect(sha(e.path), e.path).toBe(e.sha256);
   });
   it("refuses NC/ND, unknown licences, missing credit/source and unsafe paths", () => {

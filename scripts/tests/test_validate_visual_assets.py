@@ -18,7 +18,7 @@ class VisualAssetTests(unittest.TestCase):
                 target=self.root/p.relative_to(ROOT)
                 target.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy2(p,target)
-    def test_real_svg_and_eight_photo_sources_valid(self):
+    def test_real_svg_and_eleven_photo_sources_valid(self):
         self.assertEqual(check(self.root),[])
     def test_photo_source_is_not_photo_binary(self):
         self.assertTrue(any("not all" in e.lower() or "missing" in e.lower()
@@ -36,8 +36,8 @@ class VisualAssetTests(unittest.TestCase):
     def test_all_new_photo_ids_have_ungraded_lessons(self):
         data=json.loads((self.root/"assets/images/pictures/sources.json").read_text())
         lessons=json.loads((self.root/"learning/exercises/a1/image-led/lessons.json").read_text())
-        self.assertEqual(len(data["items"]),8)
-        self.assertEqual(len(lessons["items"]),8)
+        self.assertEqual(len(data["items"]),11)
+        self.assertEqual(len(lessons["items"]),11)
         self.assertEqual(set(x["id"] for x in data["items"]),
                          set(x["image_id"] for x in lessons["items"]))
         self.assertTrue(all(x["response_status"]=="ungraded" for x in lessons["items"]))
