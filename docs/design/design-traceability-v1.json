@@ -7034,8 +7034,22 @@
       "id": "MODE-03",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "exam offers full_exam, each module separately and optional practice_subset",
-      "status": "NOT_YET",
-      "plan": "Same plan as EXAM-03/04."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "EXAM-03 subtest (speaking only) + draft autosave survives reload without navigation + EXAM-09 history after finish"
+        },
+        {
+          "file": "apps/web/src/exam/examMachine.test.ts",
+          "contains": "EXAM-03: a chosen subset (speaking only) contains exactly those items and survives a reload"
+        },
+        {
+          "file": "apps/web/src/exam/examMachine.test.ts",
+          "contains": "all four skills selected (or none) means the full rehearsal, never a partial claim"
+        }
+      ],
+      "note": "The rehearsal offers all four skills (full), any single skill and any practice subset; an official partial profile is offered for no date, because OPH has published no allowedSkills per date (AC-16, EXAM-14)."
     },
     {
       "id": "MODE-04",
@@ -8320,8 +8334,26 @@
       "id": "IV-11",
       "source": "research/ux/18-interactive-visual-learning-evidence-2026-10.md",
       "summary": "On-demand context gloss after the own attempt",
-      "status": "NOT_YET",
-      "plan": "With IV2-01."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary form on request; answers after it are saved as supported, kept over a reload; no gloss in the new task"
+        },
+        {
+          "file": "packages/domain/test/reading.test.ts",
+          "contains": "a gloss opened before an answer makes that and every later objective answer supported and ungraded; earlier answers stay scored"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+        }
+      ],
+      "note": "Gloss on request, one meaning at a time; an answer after a gloss is saved as supported, never as an uncued success; listening and picture glosses only after the own answers. Glossaries are S2-pending drafts (release shows none); the combined-gloss variant (IV2-AC-01) is separate."
     },
     {
       "id": "IV-12",
@@ -9325,8 +9357,22 @@
       "id": "AC-45",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Automatic policy check separates 'colour alone' from 'signalling ensemble'; no g as %",
-      "status": "NOT_YET",
-      "plan": "Add to the research/doc validators."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "scripts/tests/test_validate_color_memory_policy.py",
+          "contains": "def test_the_visual_cue_effect_g_0_261_is_never_26_percent"
+        },
+        {
+          "file": "scripts/tests/test_validate_color_memory_policy.py",
+          "contains": "def test_a_signalling_ensemble_effect_must_not_read_as_colour_alone"
+        },
+        {
+          "file": "scripts/validate_color_memory_policy.py",
+          "contains": "scope_problems=cue_scope_errors(data[\"sources\"],extra[\"science_constraints\"][\"data_sources\"])"
+        }
+      ],
+      "note": "Since 19.12.2026: every colour/cue source with effect sizes declares cue_scope (signaling_ensemble or color_alone) and says so in its finding/scope and policy note; a repository-wide scan of docs, research, brand, learning, sources, knowledge, app and apps/web/src fails on an effect size retold as a percentage near a colour/cue/memory claim unless the sentence negates it. A static guard on wording, not evidence about colour."
     },
     {
       "id": "AC-46",

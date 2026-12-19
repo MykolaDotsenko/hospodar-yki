@@ -21,6 +21,7 @@
         "retention_hedges_g": 0.53,
         "transfer_hedges_g": 0.33
       },
+      "cue_scope": "signaling_ensemble",
       "scope": "multimedia signal not Finnish-specific",
       "evidenceFit100": 96
     },
@@ -37,7 +38,8 @@
       "quantitative": {
         "effect_r": 0.17
       },
-      "scope": "text-picture pairing",
+      "cue_scope": "signaling_ensemble",
+      "scope": "text-picture pairing; signalling of all kinds, not hue alone",
       "evidenceFit100": 92
     },
     {
@@ -53,6 +55,7 @@
       "quantitative": {
         "effect_d": 0.38
       },
+      "cue_scope": "signaling_ensemble",
       "scope": "multimedia signals not hue alone",
       "evidenceFit100": 90
     },
@@ -94,6 +97,7 @@
           10
         ]
       },
+      "cue_scope": "color_alone",
       "scope": "image recognition memory",
       "evidenceFit100": 72
     },
@@ -133,6 +137,7 @@
       "quantitative": {
         "retention_d": 0.387
       },
+      "cue_scope": "signaling_ensemble",
       "scope": "combined emotional design",
       "evidenceFit100": 78
     },
@@ -226,6 +231,7 @@
           0.016
         ]
       },
+      "cue_scope": "signaling_ensemble",
       "scope": "online teaching mainly videos, mixed cues; not exact hue or Finnish YKI effect",
       "evidenceFit100": 94
     },
@@ -243,6 +249,7 @@
         "meaning_processing_d": -0.26,
         "samples": 20
       },
+      "cue_scope": "signaling_ensemble",
       "scope": "foreign language input enhancement; not Finnish, highlights may include bold/typographic cues",
       "evidenceFit100": 98
     },
