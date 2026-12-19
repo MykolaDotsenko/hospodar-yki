@@ -9,6 +9,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { daysUk } from "../ui/formatUk.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const SKILL_UK: Record<Skill, string> = { reading: "Читання", listening: "Аудіювання", writing: "Письмо", speaking: "Говоріння" };
@@ -45,7 +46,7 @@ function line(q: SkillRetentionStatus): string {
   if (q.unavailable) parts.push(q.skill === "listening"
     ? `вікно дня ${q.unavailable} відкрите, але нових записів, яких ти не чув(ла), більше немає — перевірку не підмінюємо знайомим`
     : `вікно дня ${q.unavailable} відкрите, але перевіреного викладачем S2 завдання для нього поки немає — чернетку не підставляємо`);
-  else if (!q.due && q.nextDay) parts.push(`наступна — через ${q.nextDay - q.ageDays} дн.`);
+  else if (!q.due && q.nextDay) parts.push(`наступна — через ${daysUk(q.nextDay - q.ageDays)}`);
   else if (!q.due && !q.nextDay && !q.unavailable) parts.push("усі три перевірки пройдено або їхні вікна минули");
   return parts.join(" · ");
 }

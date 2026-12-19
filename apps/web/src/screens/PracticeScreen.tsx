@@ -3,7 +3,7 @@ import { addDiagnostic, glossMarks, localDate, markedWord, myWords, argumentMapP
   type LearnerState, type PracticeCard, type PracticeEvent, type PracticeJudgement, type PracticeKind, type PracticeLine, type PracticeSession } from "@hospodar/domain";
 import { PRACTICE_KINDS, groupLabel, groupName, groupNote, practiceCards } from "../content/practice.ts";
 import { spacedCards, WORD_KIND } from "../content/words.ts";
-import { dateUk } from "../ui/formatUk.ts";
+import { dateUk, daysUk } from "../ui/formatUk.ts";
 import { illustrations } from "../content/media.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -333,7 +333,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
             const text = o.kind === "back_tomorrow" ? "Це завдання повернеться на повторення (1, 3, 7, 14, 30 днів), бо вибір не збігся з ключем."
               : o.kind === "not_scheduled" ? (review ? null : "Це завдання не піде на повторення: ти обрав(ла) правильно з першої спроби.")
               : o.kind === "not_due" ? "Це завдання ще не на черзі: розклад повторень не зміниться."
-              : o.kind === "next_in" ? `Наступне повторення — через ${o.days} дн.` : null;
+              : o.kind === "next_in" ? `Наступне повторення — через ${daysUk(o.days)}.` : null;
             return text && <p className="muted">{text}</p>;
           })()}
           {v.needsJudgement && (
@@ -391,7 +391,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           : word ? " Це слово повторимо завтра: ти позначив(ла), що значення ще не згадуєш точно."
           : hasOwnCue(card) ? " Цю фразу повторимо завтра: ти позначив(ла), що ще не згадуєш її точно."
           : " Це завдання повторимо завтра: ти позначив(ла), що твоя відповідь відрізняється.")}
-        {outcome?.kind === "next_in" && ` Наступне повторення — через ${outcome.days} дн.`}
+        {outcome?.kind === "next_in" && ` Наступне повторення — через ${daysUk(outcome.days)}.`}
         {outcome?.kind === "not_due" && (word ? " Це слово ще не було на черзі, тож розклад повторень не змінився." : " Це завдання ще не було на черзі, тож розклад повторень не змінився.")}
         {cueNote === "saved" && (word ? " Твою зачіпку збережено разом зі словом." : " Твою зачіпку збережено разом із фразою.")}
         {cueNote === "removed" && " Зачіпку прибрано."}

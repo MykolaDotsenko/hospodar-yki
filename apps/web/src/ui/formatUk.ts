@@ -25,6 +25,9 @@ export function countUk(n: number, forms: readonly [one: string, few: string, ma
   return `${n} ${c === "one" ? forms[0] : c === "few" ? forms[1] : forms[2]}`;
 }
 
+/** «1 день», «3 дні», «7 днів», «21 день» — a count of days as a learner says it, never «7 дн.». */
+export const daysUk = (n: number) => countUk(n, ["день", "дні", "днів"]);
+
 /** The first CEFR level or range in a note, written as the app writes ranges: «B1+-B2» → «B1+–B2», «A2 - B1» → «A2–B1».
  * null when the note names no level. */
 export function levelRange(note: string): string | null {
@@ -52,5 +55,5 @@ export const daysBetween = (from: string, to: string) => dayNo(to) - dayNo(from)
 /** «завтра (19.12.2026)», «через 3 дні (21.12.2026)» — a day the learner can plan for. */
 export function whenUk(day: string, today: string): string {
   const n = daysBetween(today, day);
-  return `${n === 1 ? "завтра" : `через ${countUk(n, ["день", "дні", "днів"])}`} (${dateUk(day)})`;
+  return `${n === 1 ? "завтра" : `через ${daysUk(n)}`} (${dateUk(day)})`;
 }

@@ -88,7 +88,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   await expect(page.locator("form [lang=uk]").first()).toContainText("Склади власне речення фінською з «kokoontua»");
   await page.getByRole("textbox").fill("Meidän kuoro kokoontuu joka torstai.");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByText(/Наступне повторення — через 1 дн\./)).toBeVisible();
+  await expect(page.getByText("Наступне повторення — через 1 день.")).toBeVisible();
   await expect(page.getByRole("status").filter({ hasText: "Інших слів на повторення сьогодні немає." })).toBeVisible();
   await expect(page.getByRole("button", { name: "Наступна картка" })).toHaveCount(0);               // nothing not yet due is pushed
   await page.getByRole("button", { name: "До списку карток" }).click();

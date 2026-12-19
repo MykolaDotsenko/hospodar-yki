@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countUk, dateUk, daysBetween, durationUk, levelRange, levelUk, sizeUk, whenUk } from "./formatUk.ts";
+import { countUk, dateUk, daysBetween, daysUk, durationUk, levelRange, levelUk, sizeUk, whenUk } from "./formatUk.ts";
 
 describe("Ukrainian lengths and counts for learner labels", () => {
   it("a clip length is minutes and seconds, never a decimal minute", () => {
@@ -26,6 +26,9 @@ describe("Ukrainian lengths and counts for learner labels", () => {
       ["1 питання", "2 питання", "4 питання", "5 питань", "11 питань", "12 питань", "21 питання", "22 питання", "25 питань"]);
     expect(countUk(1, ["хвилина", "хвилини", "хвилин"])).toBe("1 хвилина");
     expect(countUk(3, ["хвилина", "хвилини", "хвилин"])).toBe("3 хвилини");
+  });
+  it("days of a schedule read as words, never «дн.»: 1 день, 3 дні, 7 днів, 21 день", () => {
+    expect([1, 3, 7, 14, 21, 22, 30].map(daysUk)).toEqual(["1 день", "3 дні", "7 днів", "14 днів", "21 день", "22 дні", "30 днів"]);
   });
 });
 

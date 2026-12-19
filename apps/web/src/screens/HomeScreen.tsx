@@ -15,7 +15,7 @@ import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type Plan
 import { MyGoals, Welcome } from "./Welcome.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { countUk } from "../ui/formatUk.ts";
+import { countUk, daysUk } from "../ui/formatUk.ts";
 
 export type HomeTarget = "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
@@ -76,7 +76,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const tileState = (skill: Skill) => {
     const q = skillQueue.find(x => x.skill === skill);
     const saved = practice[skill] ? `Збережено відповідей: ${practice[skill]}` : "Ще не тренувалося";
-    const later = q?.due ? " · відкладена перевірка сьогодні" : q?.anchorDate && q.nextDay ? ` · перевірка через ${q.nextDay - q.ageDays} дн.` : "";
+    const later = q?.due ? " · відкладена перевірка сьогодні" : q?.anchorDate && q.nextDay ? ` · перевірка через ${daysUk(q.nextDay - q.ageDays)}` : "";
     return saved + later;
   };
   const estate = state ? placeProgress(state, placeIndex) : [];

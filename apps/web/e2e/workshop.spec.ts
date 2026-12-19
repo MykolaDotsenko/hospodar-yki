@@ -66,7 +66,7 @@ test("workshop: two wrong FIRST answers make a family a weak spot; the set mixes
   await expect(location.getByRole("status")).toContainText("Сьогодні — відкладена перевірка");
   await page.getByRole("button", { name: "Пройти перевірку на новому завданні" }).click();
   await wrongMission(page);
-  await expect(location.getByRole("list", { name: "Відкладені перевірки" })).toContainText("Через 7 дн. на новому завданні");
+  await expect(location.getByRole("list", { name: "Відкладені перевірки" })).toContainText("Через 7 днів на новому завданні");
   await expect(location.getByRole("list", { name: "Відкладені перевірки" })).toContainText("ще не так");
 });
 
