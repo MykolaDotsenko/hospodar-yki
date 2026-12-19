@@ -80,7 +80,10 @@ export function GlossBox({ g, draft, mark, children }: {
           {o.base_uk && (g.showBase
             ? <p className="muted">Словникова форма: <span lang="fi">{base}</span>{meaning.length ? ` — ${meaning.join(" — ")}` : ""}</p>
             : <button type="button" className="link-btn" onClick={g.revealBase}>Словникова форма</button>)}
-          <button type="button" className="link-btn" onClick={g.close}>Сховати</button>
+          <button type="button" className="link-btn" onClick={() => {      // closing returns to the word that opened it (the button itself goes away)
+            const word = document.querySelector<HTMLElement>('.gloss-term[aria-expanded="true"]');
+            g.close(); word?.focus({ preventScroll: true });
+          }}>Сховати</button>
         </div>}
         {o && mark && <label className="radio"><input type="checkbox" checked={marked} disabled={mark.disabled} data-testid="mark-word"
           onChange={() => mark.toggle(o.term_fi)} /> Повторити це слово згодом</label>}

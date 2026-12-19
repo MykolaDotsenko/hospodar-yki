@@ -20,6 +20,7 @@ import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx"
 import { wordCards } from "../content/words.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
 /** The transcript words a review may mark for later: the lesson's glossed words in this build. */
@@ -43,6 +44,10 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
   const [dicto, setDicto] = useState<{ lesson: ListeningLesson; cue: number } | null>(null);
+  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  const shownId = listeningLessons.find(l => l.id === openDraft?.session.lessonId)?.id ?? selected?.id;
+  useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked"       // a recording starts at its top; the list returns to its row
+    : shownId ? `lesson:${shownId}` : dicto ? `dicto:${dicto.lesson.id}` : "list");
   useEffect(() => {
     let alive = true;
     void repository.readListeningDraft().then(row => {
@@ -107,7 +112,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
       <p className="muted">Більшість записів синтезовано одним голосом (Piper TTS); «живий голос» — читання людиною (LibriVox, суспільне надбання). Ніщо ще не перевірено S2-викладачем і не є автентичним мовленням YKI.</p>
       <ul className="choices" aria-label="Аудіозаписи">
         {listeningLessons.map(l => (
-          <li key={l.id}><button type="button" className="choice" onClick={() => setSelected(l)}>
+          <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
             <span lang="fi">{l.title_fi}</span>
             <small>{/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{l.questions.every(q => hasDiagnosticEvidence(snapshot.state, q.id)) ? " · уже прослухано" : ""}</small>
           </button></li>
@@ -119,7 +124,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
         {dictoLessons.map(l => {
           const n = cuesFor(l).length, next = nextDictoglossCue(done, l.id, n);
           return (
-            <li key={l.id}><button type="button" className="choice" disabled={next === null} onClick={() => next !== null && setDicto({ lesson: l, cue: next })}>
+            <li key={l.id}><button type="button" className="choice" data-opens={`dicto:${l.id}`} disabled={next === null} onClick={() => next !== null && setDicto({ lesson: l, cue: next })}>
               <span lang="fi">{l.title_fi}</span>
               <small>{next === null ? `усі ${n} уривків відтворено` : `уривок ${next + 1} з ${n}`}</small>
             </button></li>

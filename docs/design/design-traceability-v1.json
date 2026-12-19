@@ -6263,6 +6263,10 @@
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade",
           "note": "A choice (radio) is saved at once on the tap, without the 1.2 s typing pause: the test freezes the page timers and still sees «Tallennettu.»."
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "EXAM rehearsal keeps the focus with the learner's work: a thinking pause does not stop the typing and a choice low on a long task does not throw it back to its top"
         }
       ]
     },
@@ -8160,9 +8164,13 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "wide screen (IV2-10): the photo on the left stays in view while the learner writes about it on the right"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "wide screen (IV2-10): while the dialogue's questions are answered the conversation stays beside the question"
         }
       ],
-      "gap": "Reflow tested; LEARN reading and the photo mission keep the source (text, photo) and the task side by side on a wide screen (one column on a phone). No diagrams yet to test text+diagram proximity."
+      "gap": "Reflow tested; LEARN reading, the photo mission and a dialogue's questions keep the source (text, photo, conversation) and the task side by side on a wide screen (one column on a phone). No diagrams yet to test text+diagram proximity."
     },
     {
       "id": "IV2-11",
@@ -9020,9 +9028,21 @@
         {
           "file": "apps/web/e2e/places.spec.ts",
           "contains": "«Перед справою» at 320 px and 200 % text: the own-try and first-line fields are full-width answer fields"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "inside a step the focus follows what the action brought: the own answer → its comparison, the next step → its first line, the next question → the question, a closed word meaning → the word"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "a card, a lesson or a mission opened from the end of a long list starts at its top with its heading in focus, and the list comes back at the row it was opened from (R10-02)"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "the focus rule never puts the focus on a button: a form opens at its question and closes on the line it belongs to"
         }
       ],
-      "gap": "A data table that scrolls inside its own box (320 px or 200 % text) is then a named, focusable region the arrow keys scroll (WCAG 2.1.1, apps/web/src/ui/ScrollRegion.tsx); the calm-mode switch stays in the header on a phone. Screen reader (TalkBack/VoiceOver) and real devices not tested."
+      "gap": "A data table that scrolls inside its own box (320 px or 200 % text) is then a named, focusable region the arrow keys scroll (WCAG 2.1.1, apps/web/src/ui/ScrollRegion.tsx); the calm-mode switch stays in the header on a phone. Focus order (WCAG 2.4.3): after an in-page action the keyboard focus moves to what the action brought, to the heading of a new (sub-)screen or back to the row of a list instead of falling to <body>. Measured by a slow sweep of the E2E suite at 390 px (each click followed for 220 ms): 671 such events over 214 actions before, 16 over 10 after — ten while the pressed control is still switched off by its own action, six still open (a grammar mission restarted by «Так, відкинути» in its first step, «Спробувати ще раз» after a recording that failed to load, «Попросити постійне зберігання», «Оновити зараз» before the reload). The sweep covers the states the E2E suite walks, not every state of the app. Screen reader (TalkBack/VoiceOver) and real devices not tested."
     },
     {
       "id": "A11Y-06",
@@ -12575,9 +12595,33 @@
         {
           "file": "apps/web/src/ui/useAppHistory.test.ts",
           "contains": "an entry that does not fit this build is invalid — never a screen it cannot show"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "a card, a lesson or a mission opened from the end of a long list starts at its top with its heading in focus, and the list comes back at the row it was opened from (R10-02)"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "inside a step the focus follows what the action brought: the own answer → its comparison, the next step → its first line, the next question → the question, a closed word meaning → the word"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "EXAM rehearsal keeps the focus with the learner's work: a thinking pause does not stop the typing and a choice low on a long task does not throw it back to its top"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "dialogue questions on a phone: the comparison takes the focus after an answer and the next question after the self-check"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "the focus rule never puts the focus on a button: a form opens at its question and closes on the line it belongs to"
+        },
+        {
+          "file": "apps/web/e2e/exam-voice.spec.ts",
+          "contains": "E06: a stored recording can be deleted, and a recording whose bytes vanished is dropped with a clear message"
         }
       ],
-      "gap": "The browser's and the phone's Back/Forward move between the app's own screens (each screen change is a history entry that names only the screen — no learner text; Back returns to where the learner left a screen, focus on its heading). Inside one screen Back does not step back through its own states: from a text opened from a list it returns to the screen before the list, not to the list. Screen reader (TalkBack/VoiceOver) and real devices not tested."
+      "gap": "The browser's and the phone's Back/Forward move between the app's own screens (each screen change is a history entry that names only the screen — no learner text; Back returns to where the learner left a screen, focus on its heading). Inside one screen Back does not step back through its own states: from a text opened from a list it returns to the screen before the list, not to the list. Where the learner is after an action is one rule (apps/web/src/ui/stepStart.ts, useSubScreen.ts): a card, lesson, mission, text or recording opened from a list starts at its top with its heading in focus, and the list comes back at the row it was opened from; inside a step the focus follows what the action brought (the comparison, the next step's first line, the next question) without moving the page, instead of falling to <body> — and never onto a control, so a second Enter or Space starts nothing (a control that came instead is one Tab away, through its row; only the pressed control itself, switched off for under five seconds, gets the focus back); a screen whose heading arrives after its content loads still gets the focus on it. In the EXAM rehearsal saving never takes the focus: before, the heading took it at every autosave, so typing stopped after each thinking pause in a writing task and a choice low on a long task threw the page to its top. The exam's «delete the recording?» opens with the focus on «Peruuta» and the notice takes it after a deletion. Screen reader (TalkBack/VoiceOver) and real devices not tested."
     },
     {
       "id": "R10-03",

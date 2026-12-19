@@ -44,6 +44,7 @@ import type { StudyArea } from "@hospodar/domain";
 import { useStudyMeter } from "./ui/useStudyMeter.ts";
 import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
 import { flushOnLeave } from "./ui/leaveFlush.ts";
+import { watchSteps } from "./ui/stepStart.ts";
 import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readFont, readGuide, readLetters, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
 
 type View = "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
@@ -145,16 +146,22 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   // on <body>. The heading also takes the focus (screen readers announce the new screen) unless the screen already put
   // it somewhere inside <main> itself (its own heading or field). Not on the first render: a reload keeps its place.
   const shownScreen = useRef<string | null>(null);
+  // A screen that first loads its content has no heading yet when this looks for it: the step watcher gives it the focus
+  // when it arrives. The watcher also keeps the focus with what an action brought, on every screen (ui/stepStart.ts).
+  const awaitingHeading = useRef(false);
+  useEffect(() => { const main = document.getElementById("main"); return main ? watchSteps(main, awaitingHeading) : undefined; }, []);
   useLayoutEffect(() => {
     const key = `${view}|${place ?? ""}|${startId ?? ""}`;
     if (shownScreen.current === null || shownScreen.current === key) { shownScreen.current = key; return; }
     shownScreen.current = key;
     window.scrollTo(0, appHistory.startY(screenKey(nav)));                // after Back/Forward: where the learner left it
+    awaitingHeading.current = true;
     const frame = requestAnimationFrame(() => {
       const main = document.getElementById("main"), active = document.activeElement;
-      if (!main || (active && active !== document.body && active !== main && main.contains(active))) return;
-      const heading = main.querySelector<HTMLElement>("h1");
-      if (!heading) return;
+      const heading = main?.querySelector<HTMLElement>("h1");
+      if (!main || !heading) return;                                      // not there yet: the watcher waits for it
+      awaitingHeading.current = false;
+      if (active && active !== document.body && active !== main && main.contains(active)) return;
       if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
       heading.focus({ preventScroll: true });
     });

@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, dictoglossEvidence, dictoglossReducer, dictoglossView, startDictogloss, DICTOGLOSS_MAX_CHARS,
   type DictoglossEvent, type DictoglossJudgement, type DictoglossSession, type LearnerState, type ListeningLesson, type VttCue } from "@hospodar/domain";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -25,6 +25,8 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { heading.current?.focus(); }, [s.phase]);            // each step starts at its heading, like every other run
   const v = dictoglossView(s, cue);
 
   function step(e: DictoglossEvent) {
@@ -62,7 +64,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
   return (
     <section className="panel" data-accent="listening" aria-labelledby="dg-title">
       <Eyebrow accent="listening">Навчання · диктоглос · <span lang="fi">{lesson.title_fi}</span></Eyebrow>
-      <h1 id="dg-title">{{ listen: "Послухай уривок", write: "Відтвори, що почув(ла)", compare: "Порівняй з оригіналом", done: "Готово" }[s.phase]}</h1>
+      <h1 id="dg-title" ref={heading} tabIndex={-1}>{{ listen: "Послухай уривок", write: "Відтвори, що почув(ла)", compare: "Порівняй з оригіналом", done: "Готово" }[s.phase]}</h1>
       <TrustNote>Без автоматичної оцінки.</TrustNote>
       <p className="muted">Уривок {cueIndex + 1} з {cueCount}, близько {Math.round(cue.end - cue.start)} с. Синтетичний голос, один диктор.</p>
       {audioUrl && <audio ref={audio} preload="auto" src={audioUrl} />}

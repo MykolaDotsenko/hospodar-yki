@@ -15,6 +15,7 @@ import { countUk } from "../ui/formatUk.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
@@ -31,6 +32,9 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
+  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  const shownId = readingItems.find(i => i.id === openDraft?.session.itemId)?.id ?? selected?.id;
+  useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked" : shownId ? `text:${shownId}` : "list");   // the list returns to the row of the text just left
   useEffect(() => {
     let alive = true;
     void repository.readReadingDraft().then(row => {
@@ -89,7 +93,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
       <TrustNote many>Тексти, що є в симуляції YKI, тут не показуються.</TrustNote>
       <ul className="choices" aria-label="Тексти">
         {readingItems.map(i => (
-          <li key={i.id}><button type="button" className="choice" onClick={() => setSelected(i)}>
+          <li key={i.id}><button type="button" className="choice" data-opens={`text:${i.id}`} onClick={() => setSelected(i)}>
             <span lang="fi">{i.title_fi}</span>
             <small>{countUk(i.questions.length, ["питання", "питання", "питань"])}{done.has(`${i.id}-transfer`) ? " · уже прочитано" : ""}</small>
           </button></li>

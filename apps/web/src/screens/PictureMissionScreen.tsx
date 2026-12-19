@@ -18,6 +18,7 @@ import { LaterRecallRun } from "../ui/LaterRecallRun.tsx";
 import { pictureRecallTexts, readPictureRecallDraft } from "../storage/practiceDrafts.ts";
 import { dateUk, whenUk } from "../ui/formatUk.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Mission = (typeof pictureMissions)[number];
@@ -37,6 +38,10 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
+  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  const shownId = pictureMissions.find(x => x.lesson.lesson_id === openDraft?.session.lessonId)?.lesson.lesson_id ?? selected?.lesson.lesson_id;
+  useSubScreen(recall ? `recall:${recall.lesson.lesson_id}` : loaded.kind === "loading" ? null : loaded.blocked ? "blocked"   // the list returns to the row of the mission just left
+    : shownId ? `mission:${shownId}` : "list");
   useEffect(() => {
     let active = true;
     void repository.readPictureDraft().then(row => {
@@ -99,7 +104,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
   const due = recallsOpenToday(pictureMissions, x => pictureRecallSubject(x.lesson), snapshot.state, today);
   const photoOnly = pictureMissions.filter(x => !x.audio), withVoice = pictureMissions.filter(x => x.audio);
   const row = (x: Mission) => (
-    <li key={x.lesson.lesson_id}><button type="button" className="choice" onClick={() => setSelected(x)}>
+    <li key={x.lesson.lesson_id}><button type="button" className="choice" data-opens={`mission:${x.lesson.lesson_id}`} onClick={() => setSelected(x)}>
       <span>{missionTitle(x)}</span>
       <small>{x.lesson.level} · {done.has(`${x.lesson.lesson_id}-transfer`) ? `уже пройдено${recallNote(pictureRecall(x.lesson, snapshot.state, today), today)}` : x.audio ? "голос і фото → нова ситуація" : "фото → нова ситуація"}</small>
     </button></li>
@@ -117,7 +122,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
         <p className="muted">Наприкінці цих місій завдання назвало день, щоб відповісти ще раз — з пам'яті. Цей день настав.</p>
         <ul className="choices" aria-label="Сьогодні — з пам'яті, без фото й запису">
           {due.map(({ item: x, finished }) => (
-            <li key={x.lesson.lesson_id}><button type="button" className="choice" onClick={() => setRecall(x)}>
+            <li key={x.lesson.lesson_id}><button type="button" className="choice" data-opens={`recall:${x.lesson.lesson_id}`} onClick={() => setRecall(x)}>
               <span>{missionTitle(x)}</span>
               <small>{x.lesson.level} · місію пройдено {dateUk(finished)} · {readPictureRecallDraft(x.lesson.lesson_id) ? "незавершена відповідь — продовжиться" : "відповісти з пам'яті"}</small>
             </button></li>

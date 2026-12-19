@@ -13,6 +13,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -28,6 +29,9 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
+  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  const shownId = clinicItems.find(i => i.id === openDraft?.session.itemId)?.id ?? selected?.id;
+  useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked" : shownId ? `task:${shownId}` : "list");   // the list returns to the row of the task just left
   useEffect(() => {
     let alive = true;
     void repository.readClinicDraft().then(row => {
@@ -83,7 +87,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
       <TrustNote many>Письмо автоматично не оцінюється.</TrustNote>
       <ul className="choices" aria-label="Завдання з письма">
         {clinicItems.map(i => (
-          <li key={i.id}><button type="button" className="choice" onClick={() => setSelected(i)}>
+          <li key={i.id}><button type="button" className="choice" data-opens={`task:${i.id}`} onClick={() => setSelected(i)}>
             <span lang="fi">{i.title_fi}</span>
             <small>{done.has(i.id + "-transfer") ? "уже пройдено" : String(i.required.length) + " пункти завдання"}</small>
           </button></li>

@@ -16,6 +16,7 @@ import { StepUp } from "./StepUp.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<PracticeJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -45,6 +46,7 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   const [voiceConsent, setVoiceConsent] = useState(false);              // own-voice consent: stays from card to card; takes do not
   const chooseKind = (k: PracticeKind | null) => { setKind(k); setTheme(""); setOnlyNew(false); };
   const open = (c: PracticeCard | null) => { setCard(c); setRunId(n => n + 1); };
+  useSubScreen(card ? `card:${card.id}` : kind ? `kind:${kind}` : "kinds", card ? runId : 0);   // a card starts at its top; the list returns to its row
 
   if (card) return <PracticeRun key={`${card.id}-${runId}`} card={card} review={practiceSeenBefore(snapshot.state, card)} repository={repository} snapshot={snapshot} onSaved={onSaved}
     voiceConsent={voiceConsent} onVoiceConsent={setVoiceConsent}
@@ -71,11 +73,11 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
           {PRACTICE_KINDS.map(k => {
             const pool = practiceCards.filter(c => c.kind === k.kind);
             const finished = pool.filter(c => done.has(`${c.id}-transfer`)).length;
-            return <li key={k.kind}><button type="button" className="choice" onClick={() => chooseKind(k.kind)}>
+            return <li key={k.kind}><button type="button" className="choice" data-opens={`kind:${k.kind}`} onClick={() => chooseKind(k.kind)}>
               <span><UkWithFi text={k.title} /></span><small><UkWithFi text={k.about} /> · пройдено {finished} з {pool.length}</small>
             </button></li>;
           })}
-          {mine.length > 0 && <li><button type="button" className="choice" onClick={() => chooseKind("word")} data-testid="my-words">
+          {mine.length > 0 && <li><button type="button" className="choice" data-opens="kind:word" onClick={() => chooseKind("word")} data-testid="my-words">
             <span>{WORD_KIND.title}</span><small>{WORD_KIND.about} · позначено {mine.length}{dueWords ? `, сьогодні на повторення ${dueWords}` : ""}</small>
           </button></li>}
         </ul>
@@ -126,7 +128,7 @@ function CardList({ title, about, pool, theme, onTheme, onlyNew, onOnlyNew, stat
         <ul className="choices" aria-label={title}>
           {shown.map(({ c, n }) => {
             const preview = practicePreview(c);                                  // what the card is about — its prompt, never the answer
-            return <li key={c.id}><button type="button" className="choice" onClick={() => onOpen(c)}>
+            return <li key={c.id}><button type="button" className="choice" data-opens={`card:${c.id}`} onClick={() => onOpen(c)}>
               {markedWord(c)                                                   // a learner's own word list: the word is its name, no number
                 ? <span lang="fi">{markedWord(c)}</span>
                 : <span>Картка {n}{preview && <> ·{"\u00a0"}<span className="card-preview" lang={preview.lang}>{preview.lang === "uk" ? <UkWithFi text={preview.text} /> : preview.text}</span></>}</span>}

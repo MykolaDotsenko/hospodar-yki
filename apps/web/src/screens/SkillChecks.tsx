@@ -72,6 +72,15 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
   const busy = useRef(false);
   const v = skillCheckView(s, check);
   const media = skill === "listening" ? listeningMediaFor(check.item.id) : null;
+  // The next question is drawn into the same form: it takes the focus at its own start, or the focus stays on the
+  // «Відповісти» of the question before — under the new options, with nothing said about a new question.
+  const questionRef = useRef<HTMLSpanElement>(null);
+  const asked = useRef(v.question?.id ?? null);
+  useEffect(() => {
+    const id = v.question?.id ?? null, before = asked.current;
+    asked.current = id;
+    if (id !== null && before !== null && id !== before) questionRef.current?.focus();
+  }, [v.question?.id]);
 
   function step(e: SkillCheckEvent) {
     setError(null);
@@ -146,7 +155,7 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
           catch (err) { const c = code(err); setError(c === "AUDIO_NOT_STARTED" ? "Спершу ввімкни запис." : c === "EMPTY" ? "Спершу дай відповідь." : "Обери варіант."); } }} noValidate>
           {v.question.choices ? (
             <fieldset className="choices-set" disabled={!v.canAnswer}>
-              <legend><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></legend>
+              <legend><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></legend>
               {v.question.choices.map(({ index, text_fi }) => {
                 const val = v.question!.type === "true_false" ? (index === 0 ? "true" : "false") : String(index);
                 return <label key={`${v.question!.id}-${index}`} className="radio"><input type="radio" name="skq" checked={value === val} onChange={() => setValue(val)} /> <span lang="fi">{text_fi}</span></label>;
@@ -154,7 +163,7 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
             </fieldset>
           ) : (
             <>
-              <label className="field" htmlFor="skq-open"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></label>
+              <label className="field" htmlFor="skq-open"><span ref={questionRef} tabIndex={-1} className="question-focus"><span className="muted">Питання {v.question.n} з {v.question.of} · </span><span lang="fi">{v.question.prompt_fi}</span></span></label>
               <input id="skq-open" className="answer" lang="fi" autoComplete="off" maxLength={600} value={value} onChange={e => setValue(e.target.value)} />
               <FinnishLetters target="skq-open" />
             </>

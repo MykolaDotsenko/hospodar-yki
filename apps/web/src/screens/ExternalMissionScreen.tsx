@@ -13,6 +13,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { dateUk, whenUk } from "../ui/formatUk.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { useSubScreen } from "../ui/useSubScreen.ts";
 
 /** What the learner does: «Аудіювання», or «Письмо · джерело: запис» when the task is to write with the source as model. */
 const skillLabel = (m: ExternalMission) => m.responseSkill === m.skill ? SKILL_UK[m.skill] : `${SKILL_UK[m.responseSkill]} · джерело: ${m.skill === "listening" ? "запис" : "текст"}`;
@@ -37,6 +38,7 @@ export function ExternalMissionScreen({ repository, snapshot, onSaved, onHome, i
   const [open, setOpen] = useState<ExternalMission | null>(() => externalMissions.find(m => m.id === initialId) ?? null);
   // From «План заняття»: `<mission>-later` opens that mission's recall (the screen itself says when it is not open).
   const [recall, setRecall] = useState<ExternalMission | null>(() => externalMissions.find(m => `${m.id}-later` === initialId) ?? null);
+  useSubScreen(recall ? `recall:${recall.id}` : open ? `mission:${open.id}` : "list");   // a mission starts at its top; the list returns to its row
   const done = knownTaskIds(snapshot.state);
   const today = localDate();
   const due = externalRecallsDue(externalMissions, snapshot.state, today);
@@ -59,7 +61,7 @@ export function ExternalMissionScreen({ repository, snapshot, onSaved, onHome, i
         <p className="muted">Наприкінці цих місій завдання назвало день, щоб відповісти ще раз — з пам'яті. Цей день настав.</p>
         <ul className="choices" aria-label="Сьогодні — без джерела й без зразка">
           {due.map(({ mission: m, finished }) => (
-            <li key={m.id}><button type="button" className="choice" onClick={() => setRecall(m)}>
+            <li key={m.id}><button type="button" className="choice" data-opens={`recall:${m.id}`} onClick={() => setRecall(m)}>
               <span lang="fi">{m.title_fi}</span>
               {m.title_uk && <span className="choice-uk">{m.title_uk}</span>}
               <small>місію пройдено {dateUk(finished)} · {readRecallDraft(m.id) ? "незавершена відповідь — продовжиться" : "відповісти з пам'яті"}</small>
@@ -76,7 +78,7 @@ export function ExternalMissionScreen({ repository, snapshot, onSaved, onHome, i
           {onePublisher && <p className="muted">Видавець: {onePublisher}</p>}
           <ul className="choices" aria-label={g.title_uk}>
             {g.missions.map(m => (
-              <li key={m.id}><button type="button" className="choice" onClick={() => setOpen(m)}>
+              <li key={m.id}><button type="button" className="choice" data-opens={`mission:${m.id}`} onClick={() => setOpen(m)}>
                 <span lang="fi">{m.title_fi}</span>
                 {m.title_uk && <span className="choice-uk">{m.title_uk}</span>}
                 <small>{skillLabel(m)}{m.level ? ` · ${m.level}` : ""}{onePublisher ? "" : ` · ${m.publisher}`} · {m.id in externalDrafts.read() ? "незавершена — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? `уже пройдено${laterNote(externalRecall(m, snapshot.state, today), today)}` : "ще не пройдено"}</small>

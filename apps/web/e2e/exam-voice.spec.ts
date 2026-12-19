@@ -79,9 +79,15 @@ test("E06: a stored recording can be deleted, and a recording whose bytes vanish
   await expect(page.getByText("Tallennettu.", { exact: true })).toBeVisible();
   await record(page);
   await expect(page.getByText(/Запис збережено лише на цьому пристрої/)).toBeVisible();
-  await page.getByRole("button", { name: "Poista nauhoite" }).click();
+  const ask = page.getByRole("button", { name: "Poista nauhoite", exact: true });
+  await ask.click();
+  await expect(page.getByRole("button", { name: "Peruuta", exact: true })).toBeFocused();   // the way out, not the deleting button (WCAG 3.3.4)
+  await page.keyboard.press("Enter");                                                       // so Enter pressed twice keeps the recording
+  await expect(ask).toBeFocused();
+  await expect(page.getByText(/Запис збережено лише на цьому пристрої/)).toBeVisible();
+  await ask.click();
   await page.getByRole("button", { name: "Kyllä, poista nauhoite" }).click();
-  await expect(page.getByText("Запис видалено з цього пристрою.")).toBeVisible();
+  await expect(page.getByText("Запис видалено з цього пристрою.")).toBeFocused();          // what happened — not the recording button beside it
   await expect(consent(page)).toBeEnabled();
 
   await record(page);

@@ -45,7 +45,20 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
   useEffect(() => { const sub = actor.subscribe(setSnap); actor.start(); return () => { sub.unsubscribe(); actor.stop(); }; }, [actor]);
   const { session, items, error } = snap.context;
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { heading.current?.focus(); }, [snap.value, session?.index]);
+  const notice = useRef<HTMLDivElement>(null), finishButton = useRef<HTMLButtonElement>(null);
+  // Where the learner is: a task, the finish question, the end of time, the results. Only arriving somewhere new moves
+  // the focus. Saving in between (active ⇄ saving ⇄ autosaving) is the same place: taking the focus then stopped the
+  // typing in a writing task after every thinking pause and threw a long reading task back to its top after a choice.
+  const place = snap.matches("finished") || snap.matches("clearing") ? "finished"
+    : snap.matches("confirming") || snap.matches("expired") || snap.matches("setup") || snap.matches("loading") ? String(snap.value)
+    : `task-${session?.index}`;
+  const cameFrom = useRef(place);
+  useEffect(() => {
+    const from = cameFrom.current; cameFrom.current = place;
+    // «Jatka» closes the finish question: back to the button that asked it, like any dialog
+    if (from === "confirming" && place.startsWith("task-") && finishButton.current && !finishButton.current.disabled) finishButton.current.focus();
+    else (notice.current ?? heading.current)?.focus();                    // the question or the notice itself, else the heading
+  }, [place]);
   const [, force] = useState(0);
   // R11-13: what the device did with each recording of this attempt. Kept here and handed to the machine whenever it is
   // ready for it (a `playing` event can arrive while the counted play is still being saved), so no observation is lost.
@@ -202,12 +215,12 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
       {changed && <p className="muted" data-system-notice lang="uk">Профіль оновився після початку цієї спроби; вона лишається на версії, з якою почалася.</p>}
       <ExamRulesList rules={rules} />
       {snap.matches("expired") ? (
-        <div role="alert" className="exam-notice">
+        <div role="alert" className="exam-notice" ref={notice} tabIndex={-1}>
           <p lang="fi">{left === 0 || left === null && !partEnded && partLeft !== 0 ? "Harjoitusaika päättyi." : "Viimeisen osan aika päättyi."} Vastauksia ei voi enää muuttaa.</p>
           <div className="actions"><button type="button" className="btn" onClick={() => actor.send({ type: "CONFIRM_FINISH", now: Date.now() })}>Lopeta ja näytä tulokset</button></div>
         </div>
       ) : snap.matches("confirming") ? (
-        <div role="alertdialog" aria-labelledby="ex-confirm" className="exam-notice">
+        <div role="alertdialog" aria-labelledby="ex-confirm" className="exam-notice" ref={notice} tabIndex={-1}>
           {rules.reviewScreen && (                                        // review screen before finishing (navigation.review_screen)
             <>
               <h2 lang="fi">Tarkista vastauksesi</h2>
@@ -254,7 +267,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
           {rules.backAllowed && <button type="button" className="btn secondary" disabled={navBusy || session!.index === 0 || isPartClosed(session!, parts, session!.index - 1)} onClick={() => go(session!.index - 1)}>Edellinen</button>}
           {session!.index < items.length - 1
             ? <button type="button" className="btn" disabled={navBusy} onClick={() => go(session!.index + 1)}>{busy ? "Tallennetaan…" : "Seuraava"}</button>
-            : <button type="button" className="btn" disabled={navBusy} onClick={() => actor.send({ type: "REQUEST_FINISH" })}>Lopeta koe</button>}
+            : <button type="button" className="btn" ref={finishButton} disabled={navBusy} onClick={() => actor.send({ type: "REQUEST_FINISH" })}>Lopeta koe</button>}
           {/* Focused mode has no app navigation: this is the way out. Everything is already saved; the attempt resumes later (EXAM-10). */}
           <button type="button" className="btn secondary" disabled={navBusy || snap.context.dirty} onClick={onHome}>Keskeytä ja jatka myöhemmin</button>
         </div>
