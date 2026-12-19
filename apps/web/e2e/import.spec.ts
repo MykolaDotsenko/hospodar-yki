@@ -49,6 +49,8 @@ test("a backup file with unknown fields or truncation risk is blocked with a cle
   await expect(page.getByTestId("import-none-here")).toHaveText("У цьому браузері даних попередньої версії не знайдено.");
   await expect(page.getByText("Обери файл резервної копії (.json) з попередньої версії", { exact: true })).toBeVisible();
   await expect(page.getByText(/Або обери файл/)).toHaveCount(0);
+  // the browser's own file button is a 44 px target like every other button, not a small grey pill (WCAG 2.5.8)
+  expect((await page.getByLabel(/(?:Або о|О)бери файл резервної копії/).boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await page.getByLabel(/(?:Або о|О)бери файл резервної копії/).setInputFiles({ name: "old.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ ...JSON.parse(V1), extra: 1 })) });
   await expect(page.getByRole("alert")).toHaveText(/невідомі дані/);
   await expect(page.getByRole("button", { name: "Перенести прогрес" })).toHaveCount(0);
