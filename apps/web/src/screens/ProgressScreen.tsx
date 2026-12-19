@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, dueCards, externalRecallsDue, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextPictureRecallDay, nextReviewDay, pictureRecallsDue, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
+import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, dueCards, externalRecallsDue, homeExamStatus, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextPictureRecallDay, nextReviewDay, pictureRecallsDue, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { exercises } from "../content/cloze.ts";
@@ -9,6 +9,8 @@ import { externalMissions } from "../content/externalMissions.ts";
 import { pictureMissions } from "../content/pictureMissions.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import { ExamHistoryList } from "./ExamHistoryList.tsx";
+import { examBlueprints } from "../content/exam.ts";
+import { examCycleLine } from "../ui/examCycle.ts";
 import { YkiMap } from "./YkiMap.tsx";
 import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
 
@@ -41,10 +43,14 @@ function pointText(p: TimelinePoint, objective: boolean): string {
 }
 
 /** UX-05 / UIO-08 / IV-REQ-09: separate signals per skill, actionable next steps, no %, no level. */
-export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace, onExternal = () => {}, onPictures = () => {} }: { state: LearnerState; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void; onExternal?: () => void; onPictures?: () => void }) {
+export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace, onExternal = () => {}, onPictures = () => {}, onExam }: { state: LearnerState; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void; onExternal?: () => void; onPictures?: () => void; onExam?: () => void }) {
   const [tab, setTab] = useState<"learn" | "exam">("learn");
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
-  useEffect(() => { examRepository.history().then(setHistory, () => setHistory([])); }, [examRepository]);
+  const [unfinished, setUnfinished] = useState(false);
+  useEffect(() => {
+    examRepository.history().then(setHistory, () => setHistory([]));
+    examRepository.read().then(c => setUnfinished(!!c && !c.session.finishedAt), () => setUnfinished(false));
+  }, [examRepository]);
   const a = state.attempts;
   const independent = a.filter(x => x.firstCorrect).length;
   const guided = a.filter(x => !x.firstCorrect && x.repairCorrect).length;
@@ -60,6 +66,11 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const practiceReviews = practiceDueNow.length;
   const wordReviews = practiceDueNow.filter(c => c.kind === "word").length;
   const today = localDate();
+  // TZ-EXAM-19: the same rehearsal-cycle line as Home's «02» entry — an open rehearsal or the re-check today gets a row
+  // to the exam; a planned date or «no unseen set left» is only said. No goal here: with no rehearsal there is no line.
+  const examStatus = history ? homeExamStatus({ history, blueprintIds: examBlueprints.map(b => b.id), today, ykiGoal: false, unfinished }) : null;
+  const examLine = examStatus ? examCycleLine(examStatus, today) : null;
+  const examRow = onExam && (examStatus?.kind === "due" || examStatus?.kind === "unfinished");
   const recallsDue = externalRecallsDue(externalMissions, state, today).length;
   const pictureLessons = pictureMissions.map(m => m.lesson);
   const voiceRecallsDue = pictureRecallsDue(pictureLessons, state, today).length;
@@ -85,6 +96,12 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
       {tab === "exam" ? (
         <div role="tabpanel">
           <p>Завершені тренувальні репетиції. Вони зберігаються окремо від навчання й не змішуються з ним: тут лише кількість відповідей із ключем, без оцінки й без прогнозу YKI.</p>
+          {examLine && <>
+            <h2>Далі</h2>
+            <p data-testid="progress-exam-next">{examLine.text}</p>
+            {examRow && <ul className="choices"><li><button type="button" className="choice" onClick={onExam}>{examLine.cta}</button></li></ul>}
+            <h2>Історія репетицій</h2>
+          </>}
           <ExamHistoryList history={history} />
         </div>
       ) : (
@@ -123,7 +140,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
               const scored = xs.filter(d => d.status === "scored");
               return (
                 <li key={s.id}><strong>{s.uk}</strong> <span lang="fi" className="muted">· {s.fi}</span><br />
-                  {xs.length === 0 ? "Ще не тренувалося в цій версії." :
+                  {xs.length === 0 ? "Ще не тренувалося в навчанні." :
                     s.id === "writing" || s.id === "speaking" ? `${xs.length} без оцінки — відповіді збережено; оцінити може лише людина (викладач).` :
                     `${scored.filter(d => d.correct).length} з ${scored.length} перевірених відповідей правильні; ${xs.length - scored.length} без оцінки.`}
                   {(() => {

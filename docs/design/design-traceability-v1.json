@@ -1014,6 +1014,10 @@
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
           "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
         }
       ]
     },
@@ -6141,9 +6145,13 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
         }
       ],
-      "gap": "History records date, set, scope, content version and per-skill objective counts, and labels repeats of familiar material; there is no unseen item bank yet beyond the two mini sets."
+      "gap": "History records date, set, scope, content version and per-skill objective counts with the skipped tasks of each part (a skipped task is never hidden behind «0/1 із ключем»), and labels repeats of familiar material; there is no unseen item bank yet beyond the two mini sets."
     },
     {
       "id": "EXAM-10",
@@ -6170,6 +6178,11 @@
         {
           "file": "apps/web/e2e/exam.spec.ts",
           "contains": "EXAM-10: writing typed just before the page is hidden (another app, the phone locks) is saved at once — the attempt resumes with it after the tab is discarded"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade",
+          "note": "A choice (radio) is saved at once on the tap, without the 1.2 s typing pause: the test freezes the page timers and still sees «Tallennettu.»."
         }
       ]
     },
@@ -13611,9 +13624,13 @@
         {
           "file": "packages/domain/test/examPrep.test.ts",
           "contains": "Home names the rehearsal cycle: an unfinished rehearsal first, then the last rehearsal with its re-check date, the re-check today, or no unseen set left; with no rehearsal only the YKI goal gets a start line — never a grade"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
         }
       ],
-      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Home's «02» entry names the cycle (an open rehearsal to continue, the last rehearsal with its re-check date, «Пройти повторну перевірку» from day 14 with the days since, or no unseen set left), and the results of the latest rehearsal say on that day where the re-check starts. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built."
+      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Home's «02» entry names the cycle (an open rehearsal to continue, the last rehearsal with its re-check date, «Пройти повторну перевірку» from day 14 with the days since, or no unseen set left), and the results of the latest rehearsal say on that day where the re-check starts. «Мій прогрес» → «Пробні іспити» says the same under «Далі», with a row to the exam only when a rehearsal is open or the re-check is due. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built."
     },
     {
       "id": "TZ-EXAM-20",

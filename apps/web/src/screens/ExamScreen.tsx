@@ -155,7 +155,12 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
   const answer = session!.answers[item.id] ?? "";
   const left = remainingSeconds(session!, new Date());
   const go = (index: number) => actor.send({ type: "GOTO", index, now: Date.now() });
-  const set = (value: string) => actor.send({ type: "ANSWER", itemId: item.id, value, now: Date.now() });
+  const set = (value: string) => {
+    actor.send({ type: "ANSWER", itemId: item.id, value, now: Date.now() });
+    // A choice is one tap, not typing: it is saved at once instead of after the 1.2 s typing pause, so closing the tab
+    // or the phone dying right after the tap never loses it (EXAM-10, C-04). A tap while that save runs waits for the pause.
+    if (item.kind === "choice" || item.kind === "boolean") actor.send({ type: "AUTOSAVE" });
+  };
   const unanswered = items.filter(x => !(session!.answers[x.id] ?? "").trim() && !voiceEvidenceOf(session!, x.id)).length;
   const pinned = profileById(session!.profileId);
   const subtests = items.map(x => x.skill).filter((k, i, a) => a.indexOf(k) === i);         // order of this session

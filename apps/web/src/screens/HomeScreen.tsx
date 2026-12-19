@@ -1,4 +1,4 @@
-import { delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, homeExamStatus, type HomeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+import { delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
   type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
@@ -16,7 +16,8 @@ import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type Plan
 import { MyGoals, Welcome } from "./Welcome.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { checkDaysUk, countUk, dateUk, daysBetween, daysUk } from "../ui/formatUk.ts";
+import { checkDaysUk, countUk, daysUk } from "../ui/formatUk.ts";
+import { examCycleLine } from "../ui/examCycle.ts";
 import { examBlueprints } from "../content/exam.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 
@@ -63,16 +64,6 @@ function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external
 }
 
 /** What the learner's rehearsals so far mean today (domain homeExamStatus), as the line and the action of the «02» entry. */
-function examCycleLine(s: HomeExamStatus, today: string): { text: string; cta: string } {
-  switch (s.kind) {
-    case "unfinished": return { text: "Репетицію не завершено — відповіді збережено на цьому пристрої.", cta: "Продовжити репетицію" };
-    case "start": return { text: "Твоя мета — YKI: на екрані репетиції спершу подивись, як виглядає іспит, а потім спробуй одну навичку.", cta: "Почати репетицію" };
-    case "planned": return { text: `Остання репетиція — ${dateUk(s.lastOn)}. Повторна перевірка на незнайомому наборі — з ${dateUk(s.retestOn)}.`, cta: "Почати репетицію" };
-    case "due": return { text: `Сьогодні — повторна перевірка на незнайомому наборі: від репетиції ${dateUk(s.lastOn)} минуло ${daysUk(daysBetween(s.lastOn, today))}.`, cta: "Пройти повторну перевірку" };
-    case "none_left": return { text: `Остання репетиція — ${dateUk(s.lastOn)}. Незнайомих наборів більше немає: повторна репетиція покаже знайомі завдання.`, cta: "Почати репетицію" };
-  }
-}
-
 export function HomeScreen({ state, go, openPlace, guide = false, session = null, onSession = () => {}, start = () => {}, goals = null, onGoals = () => {}, examCycle = null }: {
   state: LearnerState | null; go: (v: HomeTarget) => void; openPlace: (id: PlaceId) => void; guide?: boolean;
   /** «План заняття» (DEC-01 10/20/30): kept by App in memory only; when present it replaces the next-step card (one main action). */
