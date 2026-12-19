@@ -1,4 +1,4 @@
-import { delayedTransferQueue, dueCards, externalRecallsDue, goalPlaces, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+import { delayedTransferQueue, dueCards, externalRecallsDue, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
   type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
@@ -9,6 +9,7 @@ import { spacedCards } from "../content/words.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
 import { externalMissions } from "../content/externalMissions.ts";
+import { pictureMissions } from "../content/pictureMissions.ts";
 import { Icon, type IconName } from "../ui/icons.tsx";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
 import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type PlanTarget } from "./SessionPlanPanel.tsx";
@@ -28,9 +29,12 @@ const SKILL_WHAT: Record<Skill, string> = {
 };
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
 
+/** Later own recalls open today, by kind of mission; `first` is where the oldest one waits. */
+type RecallsDue = { external: number; pictures: number; first: "external" | "pictures" };
+
 /** What the learner reads for each recommended step: the action, why now, and the button. Never a level or a score. */
 /** `wordsDue`: how many of the due practice cards are words the learner marked in texts (named as words, not phrases). */
-function describe(a: TodayAction, wordsDue = 0): { title: string; why: string; cta: string; go: HomeTarget } {
+function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }): { title: string; why: string; cta: string; go: HomeTarget } {
   switch (a.kind) {
     case "delayed_check": return { title: "Сьогодні є відкладена перевірка: нове завдання без підказки.", go: "retention", cta: "Пройти",
       why: "Чому зараз: минуло 7, 14 або 30 днів після заняття. Так видно, що справді залишилося в пам'яті." };
@@ -42,7 +46,10 @@ function describe(a: TodayAction, wordsDue = 0): { title: string; why: string; c
     }
     case "grammar_review": return { title: `Повтори граматичні завдання, заплановані на сьогодні: ${a.count}.`, go: "mission", cta: "Повторити граматику",
       why: "Чому зараз: настав запланований день повторення цих завдань." };
-    case "own_recall": return { title: `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} із зовнішнім джерелом.`, go: "external", cta: "Відповісти з пам'яті",
+    case "own_recall": return { go: recalls.first, cta: "Відповісти з пам'яті",
+      title: recalls.pictures === 0 ? `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} із зовнішнім джерелом.`
+        : recalls.external === 0 ? `Відповідай з пам'яті, без фото, запису й зразка: ${countUk(a.count, ["фото-місія", "фото-місії", "фото-місій"])} з живим голосом.`
+        : `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} — ${recalls.external} із зовнішнім джерелом і ${recalls.pictures} з живим голосом.`,
       why: "Чому зараз: наприкінці місії завдання саме назвало цей день. Відповідь через кілька днів без підказок показує, що справді залишилося в пам'яті." };
     case "diagnostic": return { title: "Почни з короткого знайомства: по одному завданню на читання, письмо й говоріння.", go: "diagnostic", cta: "Почати діагностику",
       why: "Чому з цього: так застосунок побачить твої перші відповіді. Рівень чи оцінку він не визначає." };
@@ -69,10 +76,14 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const skillQueue = state ? skillRetentionQueue(state, skillRetentionBank) : [];
   const delayedDue = state ? delayedTransferQueue(state, transferBank).filter(q => q.due).length + skillQueue.filter(q => q.due).length : 0;
   const practice = state ? skillPracticeCounts(state) : { reading: 0, listening: 0, writing: 0, speaking: 0 };
-  const recallsDue = state ? externalRecallsDue(externalMissions, state).length : 0;
+  const externalDue = state ? externalRecallsDue(externalMissions, state) : [];
+  const pictureDue = state ? pictureRecallsDue(pictureMissions.map(m => m.lesson), state) : [];
+  const recallsDue = externalDue.length + pictureDue.length;
+  const recalls: RecallsDue = { external: externalDue.length, pictures: pictureDue.length,
+    first: pictureDue.length > 0 && (externalDue.length === 0 || pictureDue[0]!.opens < externalDue[0]!.opens) ? "pictures" : "external" };
   const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, recallsDue, practice,
     hasAnyEvidence: state.attempts.length > 0 || state.diagnostics.length > 0 }) : [];
-  const [first, ...rest] = plan.map(a => describe(a, wordsDue));
+  const [first, ...rest] = plan.map(a => describe(a, wordsDue, recalls));
   const tileState = (skill: Skill) => {
     const q = skillQueue.find(x => x.skill === skill);
     const saved = practice[skill] ? `Збережено відповідей: ${practice[skill]}` : "Ще не тренувалося";
@@ -88,8 +99,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
       note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
     { id: "practice", icon: "practice", label: `Практика без підказки${phrasesDue > 0 ? ` · повторити ${phrasesDue}` : ""}`, note: "Фрази, реакції, власна думка", to: "practice" },
     { id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" },
-    { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${recallsDue > 0 ? ` · з пам'яті сьогодні: ${recallsDue}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
-    { id: "pictures", icon: "photo", label: "Фото-місії", note: "Справжні місця у Фінляндії, деякі — з живим голосом", to: "pictures" },
+    { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${externalDue.length > 0 ? ` · з пам'яті сьогодні: ${externalDue.length}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
+    { id: "pictures", icon: "photo", label: `Фото-місії${pictureDue.length > 0 ? ` · з пам'яті сьогодні: ${pictureDue.length}` : ""}`, note: "Справжні місця у Фінляндії, деякі — з живим голосом", to: "pictures" },
     { id: "media", icon: "media", label: "Медіатека", note: "Живі голоси й відео з джерелами", to: "media" },
     { id: "diagnostic", icon: "start", label: state?.diagnostics.some(d => d.skill === "writing") ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" },
   ];

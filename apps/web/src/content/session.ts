@@ -2,7 +2,7 @@
  * Candidates for «План заняття» (packages/domain/src/sessionPlan.ts), built only from LEARN pools that already exclude
  * EXAM items and, in a release build, unpublished items (learnerPool). Nothing here is stored.
  */
-import { delayedTransferQueue, dueCards, externalRecallsDue, localDate, placeOfTask, practiceDue, skillRetentionQueue, skillRetentionTaskId, workshopStatus,
+import { delayedTransferQueue, dueCards, externalRecallsDue, localDate, pictureRecallsDue, placeOfTask, practiceDue, skillRetentionQueue, skillRetentionTaskId, workshopStatus,
   type LearnerState, type SessionCandidates, type SessionTask, type YkiSkill } from "@hospodar/domain";
 import { exercises } from "./cloze.ts";
 import { spacedCards } from "./words.ts";
@@ -15,6 +15,7 @@ import { clinicItems } from "./writingClinic.ts";
 import { dialogues } from "./dialogues.ts";
 import { placeIndex } from "./places.ts";
 import { externalMissions } from "./externalMissions.ts";
+import { pictureMissions } from "./pictureMissions.ts";
 import { IN_RELEASE, isPublishedItem } from "./release.ts";
 
 /** Editorial estimates in minutes, shown as «≈» (not measured): a reading text or a recording with its questions, a
@@ -56,7 +57,10 @@ export function sessionCandidates(state: LearnerState, now: Date = new Date()): 
   ];
   const phrases = practiceDue(state, spacedCards, today).map(c => c.id);         // practice cards and marked words
   const grammar = dueCards(state, today).filter(c => exercises.some(e => e.id === c.id)).map(c => c.id);
-  const recalls = externalRecallsDue(externalMissions, state, today).map(r => r.mission.id);
+  // Later own recalls of external-source and live-voice picture missions, oldest first (laterRecall.ts).
+  const recalls = [...externalRecallsDue(externalMissions, state, today).map(r => ({ id: r.mission.id, opens: r.opens })),
+    ...pictureRecallsDue(pictureMissions.map(m => m.lesson), state, today).map(r => ({ id: r.lesson.lesson_id, opens: r.opens }))]
+    .sort((a, b) => a.opens.localeCompare(b.opens) || a.id.localeCompare(b.id)).map(r => r.id);
   const weak = workshopStatus(state, FAMILIES, workshopItems, today).filter(w => w.isBottleneck && w.set.length > 0);
   const pick = weak.find(w => w.retestDue) ?? weak[0];
   return {

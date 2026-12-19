@@ -858,6 +858,14 @@
         {
           "file": "packages/domain/test/external-recall.test.ts",
           "contains": "external recall: the nearest day a recall opens is named with how many open then; an open or answered one is not «next»"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "picture recall: due recalls oldest first; the next day with how many open then; «Kirjoita» is writing, «Kerro»/«Keksi» speaking; the earlier text only without the app's tag"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "voice mission recall (spaced retrieval, MEM-01): on the day its Finnish later task names, the mission comes back without photo, recording, model or earlier answer; ungraded, once; the earlier text only after saving"
         }
       ]
     },
@@ -1456,9 +1464,13 @@
         {
           "file": "packages/domain/test/picture-mission.test.ts",
           "contains": "new situation: no photo, no voice, no listening question, no model; its own Ukrainian instruction; the idea for another day only when done"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "voice mission recall (spaced retrieval, MEM-01): on the day its Finnish later task names, the mission comes back without photo, recording, model or earlier answer; ungraded, once; the earlier text only after saving"
         }
       ],
-      "gap": "8 image-led missions (a1/image-led, S2-pending) on rights-admitted photos. The Ukrainian gloss is scene-level (photo alt_uk), not per chunk; the 7–14-day repeat with a different unseen image is not built; no effect claim from pictures. Since 19.12.2026 the five A1.3–A2.2 audio-visual lessons (a1/audio-visual, S2-pending drafts) run in apps/web «Фото-місії → З живим голосом» on four admitted human recordings and five rights-admitted photos: the learner starts the voice and answers the listening question before any model (a slower voice before the answer is help, saved durably before it slows and named beside the answer), models, a self-check question and the solution illustration only after the first answer, then a new situation without photo, recording or translation; a Ukrainian line says how the recording relates to the photo (it is not always the same scene); an idea for another day only at the end, no reminder. Release builds show none until S2 publishes them."
+      "gap": "8 image-led missions (a1/image-led, S2-pending) on rights-admitted photos. The Ukrainian gloss is scene-level (photo alt_uk), not per chunk; the 7–14-day repeat with a different unseen image is not built; no effect claim from pictures. Since 19.12.2026 the five A1.3–A2.2 audio-visual lessons (a1/audio-visual, S2-pending drafts) run in apps/web «Фото-місії → З живим голосом» on four admitted human recordings and five rights-admitted photos: the learner starts the voice and answers the listening question before any model (a slower voice before the answer is help, saved durably before it slows and named beside the answer), models, a self-check question and the solution illustration only after the first answer, then a new situation without photo, recording or translation; a Ukrainian line says how the recording relates to the photo (it is not always the same scene); the later task only at the end: when it names its day («huomenna», «viikon päästä/kuluttua» — 3 of the 5 lessons) the mission comes back on that day as an own recall without photo, recording, model or the earlier answer (shared with external-source missions), otherwise it stays a suggestion; no reminder outside the app. Release builds show none until S2 publishes them."
     },
     {
       "id": "IV-REQ-07",
@@ -2209,6 +2221,14 @@
         {
           "file": "packages/domain/test/external-recall.test.ts",
           "contains": "external recall: the delay is read only from an unambiguous Finnish phrase; a text without one stays a suggestion"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "picture recall: the day comes only from each lesson's own Finnish later task; «myöhemmin» or no day stays a suggestion; photo missions have none"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "voice mission recall (spaced retrieval, MEM-01): on the day its Finnish later task names, the mission comes back without photo, recording, model or earlier answer; ungraded, once; the earlier text only after saving"
         }
       ]
     },
@@ -13654,9 +13674,25 @@
         {
           "file": "packages/domain/test/words.test.ts",
           "contains": "a newly marked word comes back the next day and counts no review and no failure; marking it again brings it back to day 1"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "picture recall: closed before the named day, open from it until answered once; the record names the days and that photo, recording and model were away"
+        },
+        {
+          "file": "packages/domain/test/picture-mission.test.ts",
+          "contains": "picture recall: a mission whose record left the bounded history is not scheduled (no reminder rather than a wrong day); an archived recall counts as answered"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "voice mission recall (spaced retrieval, MEM-01): on the day its Finnish later task names, the mission comes back without photo, recording, model or earlier answer; ungraded, once; the earlier text only after saving"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "voice mission recall in «План заняття»: the review block names a live-voice mission; «Почати» opens the recall itself; saving it marks the block done"
         }
       ],
-      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured."
+      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured."
     },
     {
       "id": "yki-constructive-alignment",

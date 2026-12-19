@@ -44,6 +44,7 @@ export * from "./locationCases.ts";
 export * from "./examRules.ts";
 export * from "./masterclass.ts";
 export * from "./externalMission.ts";
+export * from "./laterRecall.ts";
 export * from "./examLook.ts";
 export * from "./studyPlan.ts";
 export * from "./videoExposure.ts";

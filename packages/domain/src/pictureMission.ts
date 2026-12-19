@@ -11,9 +11,15 @@
  * A lesson may also carry a live human voice (learning/exercises/a1/audio-visual, A1.3–A2.2): the learner starts the
  * recording in `look` and may replay it in `support`; it is gone in `transfer` with the photo. A Ukrainian line says
  * what the task asks (an instruction, never a model); a self-check question and an explanatory illustration that shows
- * a solution come only with the models; an idea for trying again on a later day comes only when done — nothing is
- * scheduled or reminded.
+ * a solution come only with the models; the later task comes only when done. When it names its day («huomenna», «viikon
+ * päästä»), the mission comes back on that day for an own recall without photo, recording, model or the earlier answer
+ * (laterRecall.ts, the same rule as external-source missions); otherwise it stays a suggestion. Nothing is reminded
+ * outside the app.
  */
+import { localDate, type Diagnostic, type LearnerState, type LocalDate } from "./learner.ts";
+import { laterRecallDays, laterRecallId, laterRecallSkill, missionRecall, nextRecallDay, recallDaysSince, recallsOpenToday,
+  type MissionRecall, type RecallSubject } from "./laterRecall.ts";
+
 export interface PictureLesson {
   lesson_id: string; image_id: string; level: string; topic: string; skills: string[];
   initial_prompt_fi: string; scaffold_after_attempt_fi: string[]; transfer_prompt_fi: string; response_status: string;
@@ -25,7 +31,7 @@ export interface PictureLesson {
   task_uk?: string; transfer_uk?: string;
   /** Finnish self-check question shown with the models, after the first attempt only. */
   repair_fi?: string;
-  /** Finnish idea for another day, shown only when done; nothing is scheduled. */
+  /** Finnish later task, shown only when done; when it names its day the mission comes back then (pictureRecall), else a suggestion. */
   later_fi?: string;
   /** Illustration that shows a solution: after the first attempt only. */
   scaffold_illustration_id?: string | null;
@@ -110,4 +116,37 @@ export function pictureEvidence(s: PictureSession, l: PictureLesson) {
         : `[picture, unassisted first attempt] ${s.first}` },
     { skill, taskId: `${l.lesson_id}-transfer`, status: "ungraded" as const, response: `[new situation, no picture${l.audio_id ? ", recording" : ""} or translation] ${s.transfer}` },
   ];
+}
+
+/**
+ * The later own recall of a picture mission whose later task names its day (laterRecall.ts): open from that day until
+ * answered once — the photo, the recording, the models and the earlier answer stay away; saved ungraded.
+ */
+export const pictureRecallSubject = (l: PictureLesson): RecallSubject =>
+  ({ id: l.lesson_id, later_fi: l.later_fi ?? null, laterDays: laterRecallDays(l.later_fi) });
+export const pictureRecall = (l: PictureLesson, state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, today: LocalDate = localDate()): MissionRecall =>
+  missionRecall(pictureRecallSubject(l), state, today);
+
+/** Picture missions whose later recall is open today, oldest first. */
+export function pictureRecallsDue(lessons: readonly PictureLesson[], state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, today: LocalDate = localDate()) {
+  return recallsOpenToday(lessons, pictureRecallSubject, state, today).map(({ item, opens, finished }) => ({ lesson: item, opens, finished }));
+}
+export const nextPictureRecallDay = (lessons: readonly PictureLesson[], state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, today: LocalDate = localDate()) =>
+  nextRecallDay(lessons, pictureRecallSubject, state, today);
+
+/** What the later recall asks for: written («Kirjoita …») or said and typed, like the new situation. */
+export const pictureRecallSkill = (l: PictureLesson) => laterRecallSkill(pictureRecallSubject(l));
+
+/** The learner's earlier text in the new situation, for comparing AFTER the recall is saved (never before). */
+export function pictureEarlierTransfer(l: Pick<PictureLesson, "lesson_id">, diagnostics: readonly Diagnostic[]): string | null {
+  const d = diagnostics.find(x => x.taskId === `${l.lesson_id}-transfer`);
+  return d ? d.response.replace(/^\[new situation, no picture(?:, recording)? or translation\]\s*/, "") : null;
+}
+
+/** The recall's own text: ungraded, once; refused unless the recall is open today. */
+export function pictureRecallEvidence(l: PictureLesson, state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, answer: string, today: LocalDate = localDate()) {
+  const r = pictureRecall(l, state, today);
+  if (r.state !== "due") throw new PictureError("NOT_ALLOWED", `Recall is ${r.state}`);
+  return { skill: pictureRecallSkill(l), taskId: laterRecallId(pictureRecallSubject(l)), status: "ungraded" as const,
+    response: `[own recall ${recallDaysSince(r.finished, today)} days after the mission, no photo${l.audio_id ? ", recording" : ""} or model] ${clean(answer)}` };
 }

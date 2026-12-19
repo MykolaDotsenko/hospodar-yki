@@ -4,7 +4,7 @@
  *
  * One deterministic, explainable plan from what is already saved on this device, in the order docs/29 sets:
  *   1. Повторення — what is due today: delayed 7/14/30 checks, then phrases not recalled last time, then scheduled
- *      grammar, then the later own recalls of external-source missions (the same evidence order as «Сьогодні»). At most 10 minutes; what does not fit waits for another day —
+ *      grammar, then the later own recalls of finished missions — external-source and live-voice picture missions (the same evidence order as «Сьогодні»). At most 10 minutes; what does not fit waits for another day —
  *      never a catch-up quota (MOT-04).
  *   2. Слабке місце — the «Майстерня» set of a grammar family with repeated first-answer errors (re-test first).
  *   3. Нова справа — a task the learner has never tried, ranked by the parity-tested R06 ranker over the four YKI skills
@@ -46,7 +46,7 @@ export interface SessionTask {
 }
 export interface SessionCandidates {
   review: { delayed: { id: string; prefix: string }[]; phrases: string[]; grammar: string[];
-    /** External-source missions whose later own recall is open today (externalRecallsDue); done = its `-later` record. */
+    /** Missions whose later own recall is open today (laterRecall.ts: external-source and live-voice picture missions), oldest first; done = its `-later` record. */
     recalls?: string[] };
   /** The «Майстерня» family to work on, if any: its never-seen interleaved set. */
   weakSpot: { family: string; retestDue: boolean; set: string[] } | null;

@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, pictureEvidence, pictureReducer, pictureView, startPicture, validatePictureLesson,
-  PictureError, type PictureLesson } from "../src/index.ts";
+import { addDiagnostic, blankState, nextPictureRecallDay, pictureEarlierTransfer, pictureEvidence, pictureRecall, pictureRecallEvidence,
+  pictureRecallSkill, pictureRecallsDue, pictureReducer, pictureView, startPicture, validatePictureLesson,
+  PictureError, type LearnerState, type PictureLesson } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
 const lessons: PictureLesson[] = JSON.parse(readFileSync(new URL("learning/exercises/a1/image-led/lessons.json", root), "utf8")).items;
@@ -91,5 +92,70 @@ describe("live voice + photo (A1.3–A2.2 audio-visual lessons): the voice is in
     expect(pictureEvidence(plain, V)[0]!.response).toMatch(/^\[voice \+ picture, first attempt before any model\]/);
     expect(pictureEvidence(pictureReducer(pictureReducer(pictureReducer(startPicture(L), L, { type: "SUBMIT_FIRST", text: "Tori." }), L,
       { type: "CONTINUE" }), L, { type: "SUBMIT_TRANSFER", text: "Omena?" }), L)[0]!.response).toBe("[picture, unassisted first attempt] Tori.");
+  });
+});
+
+/** Finish a picture mission at local noon of `day`, as the screen does: both ungraded records. */
+function finishPicture(state: LearnerState, l: PictureLesson, day: string, transfer = "Anteeksi, voitko sanoa sen uudelleen?"): LearnerState {
+  let s = pictureReducer(startPicture(l), l, { type: "SUBMIT_FIRST", text: "Anteeksi, en ymmärrä." });
+  s = pictureReducer(pictureReducer(s, l, { type: "CONTINUE" }), l, { type: "SUBMIT_TRANSFER", text: transfer });
+  for (const e of pictureEvidence(s, l)) state = addDiagnostic(state, e, new Date(`${day}T12:00:00`));
+  return state;
+}
+const byId = (id: string) => asPicture(voiced.find(v => v.lesson_id === id)!);
+
+describe("later own recall of a live-voice mission (spaced retrieval, MEM-01): back on the day its Finnish later task names, without photo, recording or model", () => {
+  it("picture recall: the day comes only from each lesson's own Finnish later task; «myöhemmin» or no day stays a suggestion; photo missions have none", () => {
+    const days = Object.fromEntries(voiced.map(v => { const l = asPicture(v); return [l.lesson_id, finishPicture(blankState(), l, "2026-12-01")] as const; })
+      .map(([id, st]) => [id, pictureRecall(byId(id), st, "2026-12-31")]));
+    expect(Object.fromEntries(Object.entries(days).map(([id, r]) => [id, r.state === "due" ? r.opens : r.state]))).toEqual({
+      "av-a13-market-numbers": "2026-12-02",          // «Keksi huomenna …»
+      "av-a13-shop-repair": "2026-12-08",             // «Kerro viikon päästä …»
+      "av-a21-bus-metro-transfer": "none",            // «Kerro myöhemmin …»: no day named, no guess
+      "av-a21-library-clarify": "none",               // no day at all
+      "av-a22-train-new-plan": "2026-12-08",          // «Kirjoita … viikon kuluttua …»
+    });
+    for (const l of lessons) expect(pictureRecall(l, finishPicture(blankState(), l, "2026-12-01"), "2026-12-31")).toEqual({ state: "none" });
+  });
+
+  it("picture recall: closed before the named day, open from it until answered once; the record names the days and that photo, recording and model were away", () => {
+    const l = byId("av-a13-shop-repair");
+    expect(pictureRecall(l, blankState(), "2026-12-20")).toEqual({ state: "none" });           // not finished: nothing to recall
+    const s = finishPicture(blankState(), l, "2026-12-01");
+    expect(pictureRecall(l, s, "2026-12-07")).toEqual({ state: "upcoming", opens: "2026-12-08", finished: "2026-12-01" });
+    expect(pictureRecall(l, s, "2026-12-08")).toEqual({ state: "due", opens: "2026-12-08", finished: "2026-12-01" });
+    expect(() => pictureRecallEvidence(l, s, "Voitko puhua hitaammin?", "2026-12-07")).toThrow(/upcoming/);
+    expect(() => pictureRecallEvidence(l, s, "   ", "2026-12-09")).toThrow(PictureError);
+    const ev = pictureRecallEvidence(l, s, "  Voitko puhua hitaammin, kiitos?  ", "2026-12-09");
+    expect(ev).toEqual({ skill: "speaking", taskId: "av-a13-shop-repair-later", status: "ungraded",
+      response: "[own recall 8 days after the mission, no photo, recording or model] Voitko puhua hitaammin, kiitos?" });
+    const after = addDiagnostic(s, ev, new Date("2026-12-09T12:00:00"));
+    expect(pictureRecall(l, after, "2026-12-10")).toEqual({ state: "answered" });              // once only
+    expect(() => pictureRecallEvidence(l, after, "uudestaan", "2026-12-10")).toThrow(/answered/);
+    expect(JSON.stringify(after.diagnostics)).not.toMatch(/"correct"|score|level/i);
+  });
+
+  it("picture recall: due recalls oldest first; the next day with how many open then; «Kirjoita» is writing, «Kerro»/«Keksi» speaking; the earlier text only without the app's tag", () => {
+    const all = voiced.map(asPicture);
+    const market = byId("av-a13-market-numbers"), shop = byId("av-a13-shop-repair"), train = byId("av-a22-train-new-plan");
+    let s = finishPicture(blankState(), shop, "2026-12-01");
+    s = finishPicture(s, train, "2026-12-01", "Juna on myöhässä, tulen kotiin kello kuusi.");
+    s = finishPicture(s, market, "2026-12-06");
+    expect(nextPictureRecallDay(all, s, "2026-12-06")).toEqual({ day: "2026-12-07", count: 1 });
+    expect(pictureRecallsDue(all, s, "2026-12-07").map(x => x.lesson.lesson_id)).toEqual(["av-a13-market-numbers"]);
+    expect(nextPictureRecallDay(all, s, "2026-12-07")).toEqual({ day: "2026-12-08", count: 2 });
+    expect(pictureRecallsDue(all, s, "2026-12-08").map(x => [x.lesson.lesson_id, x.opens])).toEqual([
+      ["av-a13-market-numbers", "2026-12-07"], ["av-a13-shop-repair", "2026-12-08"], ["av-a22-train-new-plan", "2026-12-08"]]);
+    expect(nextPictureRecallDay(all, s, "2026-12-08")).toBeNull();
+    expect([pictureRecallSkill(train), pictureRecallSkill(shop), pictureRecallSkill(market)]).toEqual(["writing", "speaking", "speaking"]);
+    expect(pictureEarlierTransfer(train, s.diagnostics)).toBe("Juna on myöhässä, tulen kotiin kello kuusi.");
+    expect(pictureEarlierTransfer(train, [])).toBeNull();
+  });
+
+  it("picture recall: a mission whose record left the bounded history is not scheduled (no reminder rather than a wrong day); an archived recall counts as answered", () => {
+    const l = byId("av-a22-train-new-plan");
+    const s = finishPicture(blankState(), l, "2026-12-01");
+    expect(pictureRecall(l, { ...s, diagnostics: [], archivedDiagnosticIds: [l.lesson_id, `${l.lesson_id}-transfer`] }, "2026-12-20")).toEqual({ state: "none" });
+    expect(pictureRecall(l, { ...s, archivedDiagnosticIds: [`${l.lesson_id}-later`] }, "2026-12-20")).toEqual({ state: "answered" });
   });
 });

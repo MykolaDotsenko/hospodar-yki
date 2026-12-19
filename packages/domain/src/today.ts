@@ -6,7 +6,7 @@
  *   1. a delayed 7/14/30 check that is due (independent delayed transfer is the outcome that matters)
  *   2. phrases the learner did not recall last time (spaced retrieval of confirmed problem items)
  *   3. grammar items scheduled for today
- *   4. a later own recall the learner was given at the end of an external-source mission (the day it named has come)
+ *   4. a later own recall the learner was given at the end of a mission — external source or live voice + photo (the day it named has come)
  *   5. brand-new learner → the short starting diagnostic
  *   6. a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity)
  * Deterministic, explainable, never a level or readiness estimate. The learner can always choose something else.
@@ -18,7 +18,7 @@ export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" |
 export interface TodayAction { kind: TodayKind; reason: TodayReason; count: number; skill: Skill | null }
 export interface TodayInput {
   delayedDue: number; phrasesDue: number; grammarDue: number;
-  /** Later own recalls of external-source missions open today (externalRecallsDue). */
+  /** Later own recalls open today (externalRecallsDue + pictureRecallsDue; laterRecall.ts). */
   recallsDue?: number;
   /** Any saved LEARN evidence at all (missions, practice, diagnostic). */
   hasAnyEvidence: boolean;
