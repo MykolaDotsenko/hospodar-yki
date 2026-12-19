@@ -563,7 +563,7 @@
       "id": "COLOR-14",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Semantic correspondence cue only after attempt, with text labels",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
@@ -576,9 +576,17 @@
         {
           "file": "apps/web/e2e/reading.spec.ts",
           "contains": "IV-REQ-05 reading: answer first; keys + exact evidence span with label only after; EXAM texts excluded; saved honestly"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "evidence-guided-listening: only in the review after the answers, the transcript marks where each answer is said and a button replays from about that place"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "EXAM rehearsal (XState): no aids before finish, persisted navigation survives reload, results only after a durable finish"
         }
       ],
-      "gap": "Correspondence cue (evidence highlighted with a text label) only after the learner's answer — in dialogues and reading texts. Not yet in listening transcripts."
+      "note": "The correspondence cue (the same restrained cue colour + a text label «← питання N» / «← тут це сказано») appears only after the learner's own answer: in dialogues, reading texts and, since the evidence-guided listening review, listening transcripts; never during an EXAM attempt (the exam firewall finds no .learning-cue/.evidence-span). A cue between a verified VTT and the current line is not used: subtitle timing is not editorially verified (AUD-02)."
     },
     {
       "id": "COLOR-15",
@@ -1693,8 +1701,22 @@
       "id": "A10-06",
       "source": "research/ux/22-r10-accessibility-mobile-qa-2026-10.md",
       "summary": "Focused element not entirely obscured",
-      "status": "NOT_YET",
-      "plan": "add Playwright check when sticky UI appears"
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "A10-06 (WCAG 2.4.11): with a word's meaning open — pinned to the bottom of the screen or of the text's column — nothing the keyboard moves to is hidden under it; closed, the page keeps no reserved space"
+        },
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "a tapped word's meaning opens in view: on a laptop the text's own column no longer leaves it below the screen, on a phone it is pinned to the bottom; the tapped word stays in view"
+        },
+        {
+          "file": "apps/web/e2e/research-design.spec.ts",
+          "contains": "R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 px reflow and 200 % text, focus never hidden; no engagement theatre, notification prompts or tracking"
+        }
+      ],
+      "note": "The sticky UI that appeared is the open word meaning (pinned to the bottom of the screen on a phone, of the text's own column on a wide screen). While it is open the page and that column keep its height free at the bottom (scroll-padding), so focus never lands under it (the walk found a word entirely hidden at 390 px and at 1024 px before the fix); opening a meaning brings it into view (on a 1280×800 laptop it used to open below the screen). The wide-screen source column is sticky beside the task, never over it. WebKit skips the keyboard walk (it does not tab to buttons by default)."
     },
     {
       "id": "A10-07",
@@ -14660,6 +14682,10 @@
         {
           "file": "apps/web/src/content/words.test.ts",
           "contains": "every glossed word of a LEARN reading text or long listening lesson makes exactly one valid, unpublished card"
+        },
+        {
+          "file": "apps/web/e2e/reading.spec.ts",
+          "contains": "a tapped word's meaning opens in view: on a laptop the text's own column no longer leaves it below the screen, on a phone it is pinned to the bottom; the tapped word stays in view"
         }
       ],
       "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; since 18.12.2026 an on-demand word gloss in all 9 LEARN reading texts (57 glosses, at most 8 per text, one meaning at a time, the dictionary form only on request; answers given after a gloss are saved as supported and ungraded, also over a reload); since 18.12.2026 also in the transcripts of the 4 long LEARN listening lessons (32 glosses), only in the review after the learner's own answers, so no answer changes (never in the support transcript before the answers, never in a lesson an EXAM rehearsal uses). Since 19.12.2026 a word whose meaning is open can be marked «Повторити це слово згодом» (a checkbox; in reading while the text is shown, in listening only in the review after the own answers); marking is not support and changes no answer, survives a pause, and the text's final save schedules the word: it comes back in «Практика» the next day as its own sentence from that text, the meaning first from memory, the gloss only after, then an own new Finnish sentence (spaced-retrieval). Gaps: the glosses are an S2-pending editorial draft (so are the word cards built from them) (a release build shows none until published); no glosses in the short training transcripts, the human-voiced stories or dialogues; single vs combined gloss not compared as controlled variants (IV2-AC-01); no delayed vocabulary outcome measured."

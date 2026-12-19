@@ -186,6 +186,62 @@ test("word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary 
   await expect(page.getByText(/після перекладу слова — з підтримкою, без балу/)).toBeVisible();
 });
 
+test("A10-06 (WCAG 2.4.11): with a word's meaning open — pinned to the bottom of the screen or of the text's column — nothing the keyboard moves to is hidden under it; closed, the page keeps no reserved space", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "WebKit does not tab to buttons by default (a platform setting), as in the R10-03 focus walk");
+  await page.goto("./");
+  await page.getByTestId("nav-reading").click();
+  await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
+  for (const [width, height] of [[1024, 600], [390, 844], [320, 640]] as const) {
+    await page.setViewportSize({ width, height });
+    const first = page.locator(".reading-text .gloss-term").first();
+    await first.click();
+    const box = page.getByTestId("gloss-box");
+    await expect(box).toHaveAttribute("data-open", "true");
+    expect(await box.evaluate(b => getComputedStyle(b).position)).toBe("sticky");          // the case this guards
+    await first.focus();
+    let visited = 0;
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press("Tab");
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));   // scrolled into view
+      const r = await page.evaluate(() => {
+        const el = document.activeElement, b = document.getElementById("gloss-box");
+        if (!el || el === document.body || !b || b.dataset.open !== "true") return null;
+        if (b.contains(el)) return { name: "", covered: 0 };
+        const e = el.getBoundingClientRect(), g = b.getBoundingClientRect();
+        const w = Math.max(0, Math.min(e.right, g.right) - Math.max(e.left, g.left)), h = Math.max(0, Math.min(e.bottom, g.bottom) - Math.max(e.top, g.top));
+        return { name: `${el.tagName} ${el.textContent?.trim().slice(0, 30)}`, covered: (w * h) / Math.max(1, e.width * e.height) };
+      });
+      if (!r) break;
+      visited++;
+      expect(r.covered, `${width}px: «${r.name}» under the open meaning`).toBe(0);
+    }
+    expect(visited).toBeGreaterThan(8);                                                    // past the text into the questions
+    await box.getByRole("button", { name: "Сховати" }).click();
+    expect(await page.evaluate(() => document.documentElement.style.scrollPaddingBottom)).toBe("");
+  }
+});
+
+test("a tapped word's meaning opens in view: on a laptop the text's own column no longer leaves it below the screen, on a phone it is pinned to the bottom; the tapped word stays in view", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("./");
+  await page.getByTestId("nav-reading").click();
+  await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
+  const terms = page.locator(".reading-text .gloss-term");
+  const box = page.getByTestId("gloss-box");
+  for (const [width, height] of [[1280, 800], [1024, 600], [390, 844], [320, 640]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => scrollTo(0, 0));
+    for (const i of [0, 5]) {                                                                // the first and the last word of the text
+      await terms.nth(i).click();
+      await expect(box).toHaveAttribute("data-open", "true");
+      const r = await box.evaluate(b => { const x = b.getBoundingClientRect(); return { top: x.top, bottom: x.bottom, h: innerHeight }; });
+      expect(r.top >= 0 && r.bottom <= r.h, `${width}×${height}, word ${i + 1}: meaning at ${Math.round(r.top)}–${Math.round(r.bottom)} of ${r.h}`).toBe(true);
+      await expect(terms.nth(i)).toBeInViewport();
+    }
+    await box.getByRole("button", { name: "Сховати" }).click();
+  }
+});
+
 test("wide screen (IV2-10): the text on the left and the question on the right are both in view; a phone keeps one column without sideways scroll", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("./");
