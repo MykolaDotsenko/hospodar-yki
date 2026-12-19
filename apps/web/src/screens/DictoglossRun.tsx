@@ -94,7 +94,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
       <h1 id="dg-title" ref={heading} tabIndex={-1}>{{ listen: "Послухай уривок", write: "Відтвори, що почув(ла)", compare: "Порівняй з оригіналом", done: "Готово" }[s.phase]}</h1>
       <TrustNote of={lesson}>Без автоматичної оцінки.</TrustNote>
       <p className="muted">Уривок {cueIndex + 1} з {cueCount}, близько {Math.round(cue.end - cue.start)} с. Синтетичний голос, один диктор.</p>
-      <audio ref={audio} preload="auto" src={audioUrl} onPlaying={sounds} onError={failed}
+      <audio ref={audio} preload="none" src={audioUrl} onPlaying={sounds} onError={failed}
         onTimeUpdate={e => { if (e.currentTarget.currentTime >= cue.end) e.currentTarget.pause(); }}
         onPause={() => setPlayer("idle")} onEnded={() => setPlayer("idle")} />
 

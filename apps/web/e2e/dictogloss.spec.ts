@@ -67,12 +67,12 @@ test.describe("a listen is one that was heard", () => {
     await page.getByRole("list", { name: "Диктоглос" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
     await expect(page.getByRole("heading", { name: "Послухай уривок" })).toBeVisible();
     const notice = page.getByTestId("recording-problem");
-    await expect(notice).toHaveAttribute("data-problem", "failed");
-    await expect(notice).toHaveText("Запис не завантажився. Прослуховування не витрачено. Та сама кнопка спробує ще раз.");
+    await expect(notice).toHaveCount(0);                                           // the recording loads on the press, not before
     const first = page.getByRole("button", { name: "Прослухати уривок" });
     await first.click();                                                           // nothing sounds …
-    await expect(first).toBeEnabled();                                             // … so both listens are still there
     await expect(notice).toHaveAttribute("data-problem", "failed");
+    await expect(notice).toHaveText("Запис не завантажився. Прослуховування не витрачено. Та сама кнопка спробує ще раз.");
+    await expect(first).toBeEnabled();                                             // … so both listens are still there
     await page.getByRole("button", { name: "До письма" }).click();                 // and nothing heard is nothing to write down
     await expect(page.getByRole("alert").filter({ hasText: "Спершу прослухай уривок." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Послухай уривок" })).toBeVisible();
