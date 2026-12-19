@@ -72,7 +72,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
     finally { setDiscarding(false); }
   }
 
-  if (recall) return <LaterRecallRun key={recall.lesson.lesson_id} id={recall.lesson.lesson_id} testId="voice" kind={recall.audio ? "Голос і фото" : "Фото-місія"}
+  if (recall) return <LaterRecallRun of={recall} key={recall.lesson.lesson_id} id={recall.lesson.lesson_id} testId="voice" kind={recall.audio ? "Голос і фото" : "Фото-місія"}
     skill={pictureRecallSkill(recall.lesson)} title={missionTitle(recall)} laterFi={recall.lesson.later_fi ?? ""}
     away={recall.audio ? "без фото, запису, прикладів і без своєї тодішньої відповіді" : "без фото, прикладів і без своєї тодішньої відповіді"}
     earlierAfter={recall.audio ? "одразу після фото й запису" : "одразу після фото"}
@@ -116,7 +116,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
       <p>{withVoice.length > 0
         ? "Спершу сам(а) відповідаєш фінською — про фото або на почутий запис. Потім бачиш приклади речень і опис фото українською. Наостанок — нова ситуація без фото, запису й підказок."
         : "Спершу сам(а) описуєш фото фінською. Потім бачиш приклади речень і опис фото українською. Наостанок — нова ситуація без фото й підказок."}</p>
-      <TrustNote many>Відповіді не оцінюються автоматично.</TrustNote>
+      <TrustNote many of={pictureMissions}>Відповіді не оцінюються автоматично.</TrustNote>
       {due.length > 0 && <section aria-labelledby="pm-recall" data-testid="voice-recalls-due">
         <h2 id="pm-recall">Сьогодні — з пам'яті, без фото й запису</h2>
         <p className="muted">Наприкінці цих місій завдання назвало день, щоб відповісти ще раз — з пам'яті. Цей день настав.</p>
@@ -308,7 +308,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
       <h1 id="pmm-title" ref={heading} tabIndex={-1}>{title}</h1>
       {audio && lesson.title_uk && s.phase !== "transfer" && <p className="muted">{lesson.title_uk}</p>}
       <ThresholdRoute steps={[audio ? "Твоя відповідь" : "Твій опис", "Приклади", "Нова ситуація"]} current={{ look: 0, support: 1, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
-      <TrustNote />
+      <TrustNote of={m} />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершену фото-місію відновлено з цього пристрою.</p>}
       {/* Wide screen (IV2-10): the photo stays in view on the left while the learner writes about it on the right. */}
       <div className={v.showPicture ? "split" : undefined} data-testid="picture-layout">

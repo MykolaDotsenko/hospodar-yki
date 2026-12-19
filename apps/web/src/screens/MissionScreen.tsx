@@ -3,7 +3,7 @@ import {
   completeMission, completedSentence, confidenceNote, type Confidence, locationSchemeFor, missionReducer, missionResult, missionView, onlyDotsDiffer, startMission,
   type LearnerState, type MissionPhase, type MissionState, MissionError,
 } from "@hospodar/domain";
-import { exercises, isDraft, type ClozeExercise } from "../content/cloze.ts";
+import { exercises, type ClozeExercise } from "../content/cloze.ts";
 import { repairQuestionFor } from "../content/repairCues.ts";
 import { recommend, type Recommendation } from "../content/selection.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -274,7 +274,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
         {{ answer: "Твоя відповідь", repair: "Спробуй виправити сам(а)", feedback: "Що вийшло", transfer: "Скажи це про себе", done: "Місію завершено" }[mission.phase]}
       </h1>
       <ThresholdRoute steps={steps.map(x => x.label)} current={current < 0 ? steps.length : current} accent="grammar" label="Кроки місії" />
-      {isDraft(task) && <TrustNote />}
+      <TrustNote of={task} />
       {recovered && mission.phase !== "done" && <p className="feedback" role="status">Продовжуємо незавершену місію з останньої підтвердженої чернетки.</p>}
 
       {view.showPrompt && <p className="prompt" lang="fi">{task.prompt_fi}</p>}

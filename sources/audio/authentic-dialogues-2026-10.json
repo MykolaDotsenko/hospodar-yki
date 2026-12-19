@@ -50,10 +50,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Kuuntele yksi kuudesta äänitteestä julkisesta liikenteestä. Kerro kahdella lauseella, mistä siinä puhutaan. Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Знайди у почутому одну корисну фразу та поясни, у якому контексті її використають. Порівняй із текстом викладача тільки після власної спроби.",
-        "transfer_prompt_fi": "Bussi on myöhässä ja et tiedä, kelpaako lippusi. Kysy kuljettajalta kohteliaasti.",
+        "independent_prompt_fi": "Kuuntele yksi kuudesta julkista liikennettä käsittelevästä äänitteestä. Kerro kahdella lauseella, mistä siinä puhutaan. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Знайди у почутому одну корисну фразу та поясни, у якому контексті її вживають. Порівняй із текстом викладача тільки після власної спроби.",
+        "transfer_prompt_fi": "Bussi on myöhässä, etkä tiedä, kelpaako lippusi. Kysy kuljettajalta kohteliaasti.",
         "delayed_recall_prompt_fi": "Muistele huomenna kolmea hyödyllistä ilmaisua ja tee niillä uusi lyhyt dialogi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:516b6d814d6fdea9beb8e322d5270a1675d40bf42988a4d6d6f74a8e16b8464a"
       }
     },
     {
@@ -89,6 +94,11 @@
         "reflection_uk": "Перевір після відповіді, хто говорить і з якою метою. У Thinglink текст доступний окремо; не дивись його перед прослуховуванням.",
         "transfer_prompt_fi": "Soitat hammashoitolaan ja pyydät uutta aikaa, koska et pääse sovittuna päivänä.",
         "delayed_recall_prompt_fi": "Muistele huomenna kolmea hyödyllistä ilmaisua ja tee niillä uusi lyhyt dialogi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5c19a10a9183e97f53902942757f7d12c5ba2d09c071c787e772d264792091e5"
       }
     },
     {
@@ -123,8 +133,13 @@
       "mission": {
         "independent_prompt_fi": "Katso yksi hotellin vastaanoton video ilman tekstityksiä, jos se on mahdollista. Mitä asiakas pyytää? Mitä työntekijä vastaa?",
         "reflection_uk": "Після власної спроби переглянь ще раз і порівняй не окремі слова, а зміст прохання та відповіді. Відео CC BY-ND — не обрізай і не перевидавай.",
-        "transfer_prompt_fi": "Saavut hotelliin ja huoneesi varaus ei näy. Selitä tilanne kohteliaasti ja kysy ratkaisua.",
+        "transfer_prompt_fi": "Saavut hotelliin, mutta huonevaraustasi ei löydy. Selitä tilanne kohteliaasti ja kysy ratkaisua.",
         "delayed_recall_prompt_fi": "Muistele huomenna kolmea hyödyllistä ilmaisua ja tee niillä uusi lyhyt dialogi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:24b91b5cf89018b31efcd0532b270e7f4c5d33d73c2383302040b7a16c766441"
       }
     },
     {
@@ -157,9 +172,14 @@
       "ui_status": "external_task_usable_now",
       "mission": {
         "independent_prompt_fi": "Katso yksi puhekielen video. Poimi kaksi eroa yleiskielen ja puhekielen välillä. Kerro erot itse.",
-        "reflection_uk": "Запиши два помічені скорочення чи розмовні конструкції. Не вигадуй прикладів зі звуку; якщо незрозуміло — переглянь повторно.",
+        "reflection_uk": "Запиши два помічені скорочення чи розмовні конструкції. Не вигадуй прикладів, яких не було у відео; якщо незрозуміло — переглянь повторно.",
         "transfer_prompt_fi": "Selitä kaverille puhekielellä, miksi myöhästyit tapaamisesta, ja sano sama asia yleiskielellä.",
         "delayed_recall_prompt_fi": "Muistele huomenna kolmea hyödyllistä ilmaisua ja tee niillä uusi lyhyt dialogi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d293150db42e2c99265111c39530fb7cd93f5248cbaa2907eb245932c006c48f"
       }
     },
     {
@@ -195,6 +215,11 @@
         "reflection_uk": "Це письмовий сценарій для рольової гри, не аудіозапис; спочатку відреагуй на репліку партнера, потім перечитай.",
         "transfer_prompt_fi": "Ystäväsi on pettynyt työpäivään. Kysy, mikä fiilis hänellä on, ja vastaa myötätuntoisesti.",
         "delayed_recall_prompt_fi": "Muistele huomenna kolmea hyödyllistä ilmaisua ja tee niillä uusi lyhyt dialogi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:029cafee041402b1b6d0f2e35e017824081c3e6bae9aca464bae032f791f8d2e"
       }
     },
     {
@@ -230,6 +255,11 @@
         "reflection_uk": "Це 8 текстових діалогів із словничками, а не 8 аудіотреків. Працюй із партнером або озвуч ролі самостійно.",
         "transfer_prompt_fi": "Potilas ei ymmärrä ohjetta. Kerro se uudelleen selkeällä suomella ja kysy, ymmärsikö hän.",
         "delayed_recall_prompt_fi": "Muistele huomenna kolmea hyödyllistä ilmaisua ja tee niillä uusi lyhyt dialogi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:dbdf829a1023645486de817ca6016055ac31f980e33df78928a869df602c73e9"
       }
     },
     {
@@ -266,6 +296,11 @@
         "reflection_uk": "Не обов'язково слухати довгий епізод повністю; B1 достатньо спершу визначити тему та один аргумент. Тексти епізодів відкривай після першої спроби.",
         "transfer_prompt_fi": "Kerro ystävälle, mistä kuuntelemasi kulttuurikeskustelu kertoo, ja kerro myös oma mielipiteesi.",
         "delayed_recall_prompt_fi": "Muistele huomenna kolmea hyödyllistä ilmaisua ja tee niillä uusi lyhyt dialogi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:259aa8a628ef2b34f4a6a467cbe16ca5ed245d18ec0c4e62233a528c81086732"
       }
     }
   ]

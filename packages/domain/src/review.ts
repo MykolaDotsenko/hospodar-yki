@@ -140,14 +140,14 @@ export function parseReviewDecisionsFile(raw: unknown): ReviewDecision[] | null 
 }
 
 /**
- * Canonical JSON of an item without its review_card and review-status markers — byte-identical to
+ * Canonical JSON of an item without its review_card, its editor_check marker and review-status markers — byte-identical to
  * `json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":"))` in
  * scripts/validate_content_publication.py (which also writes integral floats as integers). Numbers whose text differs
  * between the two languages (non-integers below 1e-4) are refused on both sides, so a hash can never silently disagree.
  */
 export function canonicalReviewJson(item: Record<string, unknown>): string {
   const body: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(item)) if (k !== "review_card" && !(REVIEW_MARKER_KEYS as readonly string[]).includes(k)) body[k] = v;
+  for (const [k, v] of Object.entries(item)) if (k !== "review_card" && k !== "editor_check" && !(REVIEW_MARKER_KEYS as readonly string[]).includes(k)) body[k] = v;
   return canonical(body);
 }
 /**

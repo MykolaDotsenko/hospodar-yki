@@ -92,3 +92,6 @@ export interface VideoQuestion { id: string; type: string; prompt_fi: string; pr
 const videoQuestionsById = new Map(learnerPool((videoExercises as unknown as { items: { id: string; questions: VideoQuestion[] }[] }).items)
   .map(i => [i.id, i.questions.filter(q => q.prompt_fi?.trim())]));
 export const videoQuestions = (videoId: string): VideoQuestion[] => videoQuestionsById.get(videoId) ?? [];
+const videoExerciseItems = learnerPool((videoExercises as unknown as { items: { id: string }[] }).items);
+/** The stored units the media screen shows text of (LibriVox excerpt questions, video questions): its draft note follows them. */
+export const mediaUnits: readonly unknown[] = [...librivox, ...videoExerciseItems];

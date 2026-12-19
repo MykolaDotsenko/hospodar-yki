@@ -16,7 +16,11 @@ Fails when:
     matches the item (edited after review -> must be re-reviewed);
   * a card says published while a field on the same item still says pending / script-only /
     not valid for assessment;
-  * a draft card records a reviewer's return without the reviewer, date, category or reason.
+  * a draft card records a reviewer's return without the reviewer, date, category or reason;
+  * an item carries an `editor_check` marker (owner decision 19.12.2026: an AI language editor's pass, accepted by the
+    owner — NOT an S2 review) whose round is not registered in learning/editor-checks.json with the role
+    `ai_language_editor`, or whose content_hash no longer matches the item (edited after the check -> check it again
+    or remove the marker). An editor check never backs an approval claim and never makes an item reviewed or published.
 Static only: it cannot prove that the named reviewer exists or that the Finnish is correct.
 """
 from __future__ import annotations
@@ -46,6 +50,13 @@ CLAIM = re.compile(r"(^|_)(approved|published|s2_reviewed|s2_approved|teacher_ap
 NEGATION = re.compile(r"pending|not|never|unverified|draft|needs|without|until", re.I)
 BLOCKING_VALUES = re.compile(r"pending|script_only|not_valid|unverified|needs_|draft", re.I)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# Editor check (owner decision 19.12.2026): see learning/editor-checks.json and docs/guides/CONTENT-AUTHORING.md.
+EDITOR_CHECK_SCHEMA = "hospodar-editor-check-v1"
+EDITOR_ROUNDS_SCHEMA = "hospodar-editor-checks-v1"
+EDITOR_ROUNDS_FILE = "learning/editor-checks.json"
+EDITOR_ROLE = "ai_language_editor"
+EDITOR_SCOPES = {"finnish", "answer_keys", "ukrainian", "audio_text_match"}
+EDITOR_ROUND_ID = re.compile(r"^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)?$")
 RETURN_CATEGORIES = {"key", "finnish", "meaning", "level", "ukrainian", "audio", "rights", "other"}
 REVIEWER_ID = re.compile(r"[A-Za-z0-9_.-]{2,64}")
 
@@ -77,7 +88,8 @@ REVIEW_MARKER_KEYS = ("teacher_review", "teacher_audio_review", "linguistic_revi
 
 
 def content_hash(item: dict) -> str:
-    body = _shared_numbers({k: v for k, v in item.items() if k != "review_card" and k not in REVIEW_MARKER_KEYS})
+    body = _shared_numbers({k: v for k, v in item.items()
+                            if k not in ("review_card", "editor_check") and k not in REVIEW_MARKER_KEYS})
     canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
@@ -150,22 +162,75 @@ def card_errors(item: dict) -> list[str]:
     return e
 
 
+def editor_rounds(root: Path = ROOT) -> tuple[dict[str, dict], list[str]]:
+    """The registered editor-check rounds and what is wrong with the registry. No file -> no rounds (and no error)."""
+    path = root / EDITOR_ROUNDS_FILE
+    if not path.is_file():
+        return {}, []
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        return {}, [f"{EDITOR_ROUNDS_FILE}: not JSON ({exc})"]
+    errors: list[str] = []
+    if not isinstance(doc, dict) or doc.get("schema") != EDITOR_ROUNDS_SCHEMA or not isinstance(doc.get("rounds"), list):
+        return {}, [f"{EDITOR_ROUNDS_FILE}: schema must be {EDITOR_ROUNDS_SCHEMA} with a rounds list"]
+    rounds: dict[str, dict] = {}
+    for r in doc["rounds"]:
+        rid = str(r.get("id", "")) if isinstance(r, dict) else ""
+        label = f"{EDITOR_ROUNDS_FILE} round {rid or '?'}"
+        if not isinstance(r, dict) or not EDITOR_ROUND_ID.fullmatch(rid) or rid in rounds:
+            errors.append(f"{label}: id must be a unique YYYY-MM-DD[-suffix]"); continue
+        if r.get("checker_role") != EDITOR_ROLE or r.get("human_s2_review") is not False:
+            errors.append(f"{label}: checker_role must be {EDITOR_ROLE} and human_s2_review false — "
+                          "an editor check is never a teacher's review (use the review_card for that)")
+        if not DATE.match(str(r.get("checked_at", ""))):
+            errors.append(f"{label}: checked_at must be YYYY-MM-DD")
+        if r.get("accepted_by") != "owner" or not DATE.match(str(r.get("accepted_at", ""))):
+            errors.append(f"{label}: accepted_by owner and accepted_at YYYY-MM-DD are required")
+        scope = r.get("scope")
+        if not isinstance(scope, list) or not scope or not set(scope) <= EDITOR_SCOPES:
+            errors.append(f"{label}: scope must be a non-empty list from {sorted(EDITOR_SCOPES)}")
+        log = r.get("log")
+        if not isinstance(log, str) or ".." in log or not (root / log).is_file():
+            errors.append(f"{label}: log must be an existing file with every change of the round")
+        rounds[rid] = r
+    return rounds, errors
+
+
+def editor_check_errors(item: dict, rounds: dict[str, dict]) -> list[str]:
+    m = item.get("editor_check")
+    if not isinstance(m, dict):
+        return ["editor_check must be an object"]
+    e: list[str] = []
+    if m.get("schema") != EDITOR_CHECK_SCHEMA:
+        e.append(f"editor_check.schema must be {EDITOR_CHECK_SCHEMA}")
+    if m.get("round") not in rounds:
+        e.append(f"editor_check.round {m.get('round')!r} is not registered in {EDITOR_ROUNDS_FILE}")
+    if set(m) - {"schema", "round", "content_hash"}:
+        e.append("editor_check holds only schema, round and content_hash (no reviewer, status or approval fields)")
+    if m.get("content_hash") != content_hash(item):
+        e.append("editor_check.content_hash does not match the item (edited after the check → check again or remove the marker)")
+    return e
+
+
 def walk(node, path, out):
     if isinstance(node, dict):
-        yield_item = "review_card" in node or any(is_claim(k, v) for k, v in node.items())
+        yield_item = "review_card" in node or "editor_check" in node or any(is_claim(k, v) for k, v in node.items())
         if yield_item:
             out.append((path, node))
         for k, v in node.items():
-            if k != "review_card":
+            if k not in ("review_card", "editor_check"):
                 walk(v, f"{path}.{k}", out)
     elif isinstance(node, list):
         for i, v in enumerate(node):
             walk(v, f"{path}[{i}]", out)
 
 
-def check(files: dict[str, object]) -> tuple[list[str], dict]:
+def check(files: dict[str, object], rounds: dict[str, dict] | None = None) -> tuple[list[str], dict]:
     errors: list[str] = []
-    stats = {"files": len(files), "cards": 0, "reviewed": 0, "published": 0}
+    if rounds is None:
+        rounds, errors = editor_rounds()
+    stats = {"files": len(files), "cards": 0, "reviewed": 0, "published": 0, "editor_checked": 0}
     for name, data in files.items():
         found: list = []
         walk(data, "$", found)
@@ -178,10 +243,15 @@ def check(files: dict[str, object]) -> tuple[list[str], dict]:
                 stats["published"] += card.get("status") == "published"
             claims = [f"{k}={v!r}" for k, v in item.items() if is_claim(k, v)]
             if claims and not (isinstance(card, dict) and card.get("status") in REVIEWED):
-                errors.append(f"{label}: claims review/publication ({', '.join(claims)}) without an s2_reviewed/published review_card")
+                errors.append(f"{label}: claims review/publication ({', '.join(claims)}) without an s2_reviewed/published review_card"
+                              + (" — an editor_check is not a review" if "editor_check" in item else ""))
                 continue
             if isinstance(card, dict):
                 errors.extend(f"{label}: {m}" for m in card_errors(item))
+            if "editor_check" in item:
+                problems = editor_check_errors(item, rounds)
+                errors.extend(f"{label}: {m}" for m in problems)
+                stats["editor_checked"] += not problems
     return errors, stats
 
 
@@ -200,7 +270,7 @@ def items_with_id(node, item_id, out=None):
         if any(node.get(k) == item_id for k in ID_KEYS):
             out.append(node)
         for k, v in node.items():
-            if k != "review_card":
+            if k not in ("review_card", "editor_check"):
                 items_with_id(v, item_id, out)
     elif isinstance(node, list):
         for v in node:
@@ -235,7 +305,8 @@ def main(argv: list[str]) -> int:
     if errors:
         print("FAIL content publication gate:\n  " + "\n  ".join(errors)); return 1
     print(f"PASS: {s['files']} content files; {s['cards']} review cards, {s['reviewed']} S2-reviewed, "
-          f"{s['published']} published; no unreviewed item claims approval (static check — "
+          f"{s['published']} published; {s['editor_checked']} editor-checked (AI language editor, owner-accepted — "
+          "not an S2 review); no unreviewed item claims approval (static check — "
           "does not prove Finnish quality or reviewer identity)")
     return 0
 

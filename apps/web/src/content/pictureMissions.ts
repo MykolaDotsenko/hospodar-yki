@@ -7,7 +7,7 @@ import { validatePictureLesson, type PictureLesson } from "@hospodar/domain";
 import data from "../../../../learning/exercises/a1/image-led/lessons.json";
 import voiced from "../../../../learning/exercises/a1/audio-visual/lessons.json";
 import { illustrations, openRecordings, pictures } from "./media.ts";
-import { learnerPool } from "./release.ts";
+import { builtFrom, learnerPool } from "./release.ts";
 
 interface VoiceLesson {
   lesson_id: string; level: string; title_uk: string; image_id: string; audio_id: string; audio_relation_uk: string;
@@ -26,7 +26,7 @@ export const voiceAsPicture = (v: VoiceLesson): PictureLesson => ({
 
 const photoMissions = learnerPool((data as unknown as { items: PictureLesson[] }).items).flatMap(l => {
   const picture = pictures.find(p => p.id === l.image_id);
-  return validatePictureLesson(l) && picture ? [{ lesson: l, picture, audio: null, illustration: null }] : [];
+  return validatePictureLesson(l) && picture ? [builtFrom({ lesson: l, picture, audio: null, illustration: null }, l)] : [];
 });
 
 /** Live voice first heard by the learner's own play; an illustration that shows a solution comes only after the first answer. */
@@ -35,7 +35,7 @@ const voiceMissions = learnerPool((voiced as unknown as { items: VoiceLesson[] }
   const picture = pictures.find(p => p.id === lesson.image_id);
   const audio = openRecordings.find(r => r.id === lesson.audio_id);
   const illustration = lesson.scaffold_illustration_id ? illustrations.find(i => i.id === lesson.scaffold_illustration_id) ?? null : null;
-  return validatePictureLesson(lesson) && picture && audio ? [{ lesson, picture, audio, illustration }] : [];
+  return validatePictureLesson(lesson) && picture && audio ? [builtFrom({ lesson, picture, audio, illustration }, v)] : [];
 });
 
 export const pictureMissions = [...photoMissions, ...voiceMissions];

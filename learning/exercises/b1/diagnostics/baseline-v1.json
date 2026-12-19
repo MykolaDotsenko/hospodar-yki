@@ -33,7 +33,12 @@
         "correct_index": 2,
         "explanation_uk": "Не вимагається ні реєстрація, ні ідеальна фінська."
       }
-    ]
+    ],
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:2007e83b256cdc7f6c524ef7c6473dd1f072d2621c4a56c5f682be829f4f8cc7"
+    }
   },
   "listening": {
     "id": "b1-diagnostic-v1-listening",
@@ -66,7 +71,7 @@
     "questions": [
       {
         "id": "d-l1",
-        "prompt_fi": "Mitä soittaja haluaa?",
+        "prompt_fi": "Mitä asiakas haluaa?",
         "options": [
           "Varata huoneen",
           "Lainata kirjan",
@@ -86,7 +91,12 @@
         "correct_index": 1,
         "explanation_uk": "Працівник просить ім'я й email."
       }
-    ]
+    ],
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:02d2d4ee8406d5739ec7781c0632c3da6b53ebd817bd6a51414979b8c9672c24"
+    }
   },
   "speaking": [
     {

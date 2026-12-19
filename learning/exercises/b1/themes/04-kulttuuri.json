@@ -39,7 +39,12 @@
       }
     ],
     "id": "04-kulttuuri-reading-01",
-    "kind": "reading_comprehension"
+    "kind": "reading_comprehension",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:0df23c70ae89569371f1d0747b84412001cb4ceb14658c7b846c193ec0241de8"
+    }
   },
   "listening": {
     "title_fi": "Suunnitelmia viikonlopuksi",
@@ -83,7 +88,7 @@
           "Elokuva on loppuunmyyty"
         ],
         "correct_index": 1,
-        "explanation_uk": "Työvuoro päättyy seitsemältä, näytös alkaa kuudelta.",
+        "explanation_uk": "Робоча зміна закінчується о сьомій, а сеанс починається о шостій.",
         "id": "04-kulttuuri-l-q1"
       },
       {
@@ -95,7 +100,7 @@
           "Sunnuntaina kello 19"
         ],
         "correct_index": 0,
-        "explanation_uk": "Sunnuntain näytös on viideltä.",
+        "explanation_uk": "Недільний сеанс починається о п'ятій (17:00).",
         "id": "04-kulttuuri-l-q2"
       }
     ],
@@ -103,7 +108,12 @@
     "kind": "script_based_listening",
     "audio_status": "script_only_no_recording_yet",
     "recommended_voice_locale": "fi-FI",
-    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified"
+    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:c539eea43e544a52572d4a5dc7579b2cc95137a33679532c7ba8593f71a0724c"
+    }
   },
   "speaking": [
     {
@@ -116,7 +126,12 @@
       ],
       "hint_fi": "Tarjoa toinen vaihtoehto, jos ensimmäinen ei sovi.",
       "training_timing_only": true,
-      "id": "04-kulttuuri-speaking-01"
+      "id": "04-kulttuuri-speaking-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:35c59e24973b56711b331700bb600545005c37348b6a1c92c80bdcfa5d4c58b0"
+      }
     },
     {
       "kind": "opinion",
@@ -128,7 +143,12 @@
       ],
       "hint_fi": "Voit pohtia maksuttomuutta ja yhteisöllisyyttä.",
       "training_timing_only": true,
-      "id": "04-kulttuuri-speaking-02"
+      "id": "04-kulttuuri-speaking-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c0b1223fdf6dae46c3c7fe22327bc8ce6b95e68fd135b8c3eac5dec3e97d4637"
+      }
     }
   ],
   "writing": [
@@ -142,7 +162,12 @@
       ],
       "hint_fi": "Käytä kysymyslausetta lopussa.",
       "training_timing_only": true,
-      "id": "04-kulttuuri-writing-01"
+      "id": "04-kulttuuri-writing-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:184ed0c15e047c2f6311bddd171eab2dcbb9d40b81c97392966232104bff66ff"
+      }
     },
     {
       "kind": "opinion",
@@ -154,7 +179,12 @@
       ],
       "hint_fi": "Molemmat voivat olla tärkeitä; kerro silti oma painotuksesi.",
       "training_timing_only": true,
-      "id": "04-kulttuuri-writing-02"
+      "id": "04-kulttuuri-writing-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:78e6c41356509b9bfe427dd17b7f7197da185e4146a864ab81906e68b293aa0a"
+      }
     }
   ],
   "chunks": [
@@ -162,37 +192,67 @@
       "fi": "Näyttelyyn on vapaa pääsy.",
       "uk": "Вхід на виставку безкоштовний.",
       "example_fi": "Näyttelyyn on vapaa pääsy tänään.",
-      "id": "04-kulttuuri-chunk-01"
+      "id": "04-kulttuuri-chunk-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5584bcd1bc93badd961dcae4c4d78917305ce9e74e79e1f53503e61880bee58c"
+      }
     },
     {
       "fi": "Ilmoittautuminen päättyy torstaina.",
       "uk": "Реєстрація завершується в четвер.",
       "example_fi": "Ilmoittautuminen päättyy torstaina illalla.",
-      "id": "04-kulttuuri-chunk-02"
+      "id": "04-kulttuuri-chunk-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8c7d9ca829a61d8032588e2a84f160deb9a65257bc2a0ec3759645d725cf349d"
+      }
     },
     {
       "fi": "Olisiko sinulla aikaa lauantaina?",
       "uk": "Чи мав/ла б ти час у суботу?",
       "example_fi": "Olisiko sinulla aikaa lauantaina iltapäivällä?",
-      "id": "04-kulttuuri-chunk-03"
+      "id": "04-kulttuuri-chunk-03",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a10e30fc5021c09082ffb5e77eeb432a827ec178033401de30dc61f226e881c0"
+      }
     },
     {
       "fi": "Minulle sopii sunnuntai paremmin.",
       "uk": "Мені більше підходить неділя.",
       "example_fi": "Minulle sopii sunnuntai paremmin kuin lauantai.",
-      "id": "04-kulttuuri-chunk-04"
+      "id": "04-kulttuuri-chunk-04",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e81b1a0992e5bbb3b9a3067a0ec4e2966675ddbeb28ce9af2b8ce4cd48040232"
+      }
     },
     {
       "fi": "Pidän elokuvista, koska...",
       "uk": "Мені подобаються фільми, тому що...",
       "example_fi": "Pidän elokuvista, koska ne rentouttavat.",
-      "id": "04-kulttuuri-chunk-05"
+      "id": "04-kulttuuri-chunk-05",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0c0163c9c7b647600ad60e6d89c272e720755fb6a23986cc18c04a2b5b1db5f8"
+      }
     },
     {
       "fi": "Varataan liput etukäteen.",
       "uk": "Забронюймо квитки заздалегідь.",
       "example_fi": "Varataan liput etukäteen verkosta.",
-      "id": "04-kulttuuri-chunk-06"
+      "id": "04-kulttuuri-chunk-06",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6adc656a3fd8930806d1e23279721bb2d4114b4e4e58fb6903080f596e32c9ec"
+      }
     }
   ]
 }

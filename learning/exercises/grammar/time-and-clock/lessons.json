@@ -9,46 +9,76 @@
     {
       "fi": "Kello on kolme.",
       "time": "15:00",
-      "uk": "Третя година."
+      "uk": "Третя година.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d00ff19656e1b14b0787cef84f19a6b7cc5bf9bbc27d73a9224abc17e6f54b0b"
+      }
     },
     {
       "fi": "Kello on puoli neljä.",
       "time": "15:30",
-      "uk": "Пів на четверту."
+      "uk": "Пів на четверту.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b619915b55db4da95e3adf5539552368819a85186371c41f0e21ef50295bebb2"
+      }
     },
     {
       "fi": "Kello on varttia yli neljä.",
       "time": "16:15",
-      "uk": "Чверть на п'яту (16:15)."
+      "uk": "Чверть на п'яту (16:15).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ffb0965f58602070b7ab43982aabc653fffe7379c9b16194fdb2eab3e31bfb36"
+      }
     },
     {
       "fi": "Kello on varttia vaille seitsemän.",
       "time": "18:45",
-      "uk": "Без чверті сьома (18:45)."
+      "uk": "Без чверті сьома (18:45).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c17d8810d3589816ecd8d4c398ea7fb8e4ef6b922be63921b03a829a4c313511"
+      }
     }
   ],
   "exercises": [
     {
       "id": "clock-001",
       "level": "A1.3",
-      "prompt_fi": "Kello on puoli neljä. Mikä aika on?",
+      "prompt_fi": "Kello on puoli neljä. Mikä kellonaika se on?",
       "choices": [
         "15:30",
         "16:30",
         "15:15"
       ],
-      "answer": "15:30"
+      "answer": "15:30",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a74c7b346096875677cb3a7ecfc2f2840113fedcb445546a1abb66d110af7146"
+      }
     },
     {
       "id": "clock-002",
       "level": "A1.3",
-      "prompt_fi": "Kello on varttia yli neljä. Mikä aika on?",
+      "prompt_fi": "Kello on varttia yli neljä. Mikä kellonaika se on?",
       "choices": [
         "16:15",
         "16:45",
         "15:15"
       ],
-      "answer": "16:15"
+      "answer": "16:15",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7cdab082ad5c05888d1d80950d4c5b1216026ca4ea489f09da659ee9ff7dabfd"
+      }
     },
     {
       "id": "clock-003",
@@ -59,7 +89,12 @@
         "varttia yli yhdeksän",
         "puoli kymmenen"
       ],
-      "answer": "varttia vaille kymmenen"
+      "answer": "varttia vaille kymmenen",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:05a8de51c77600d3512f5711ddc7fe94d586c757d7efaa87411d3647da6f7929"
+      }
     }
   ],
   "instructional_visuals": [

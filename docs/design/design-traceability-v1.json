@@ -2496,7 +2496,7 @@
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "every unpublished task a learner opens carries the draft label"
+          "contains": "an editor-checked task carries no draft label, a task left unchecked keeps it, and Home says who checked"
         },
         {
           "file": "scripts/tests/test_validate_publish_reviewed.py",
@@ -4706,7 +4706,7 @@
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "every unpublished task a learner opens carries the draft label"
+          "contains": "an editor-checked task carries no draft label, a task left unchecked keeps it, and Home says who checked"
         },
         {
           "file": "scripts/tests/test_validate_publish_reviewed.py",
@@ -4735,9 +4735,17 @@
         {
           "file": "apps/web/e2e/reviewer.spec.ts",
           "contains": "item-writing cues beside a key: «clearly the longest» and «only option word for word in the text» are named for the reviewer to judge; a key without them gets none"
+        },
+        {
+          "file": "apps/web/src/content/editor-check.test.ts",
+          "contains": "every LEARN unit is either editor-checked or listed as unchecked with a reason — never both, never neither"
+        },
+        {
+          "file": "scripts/tests/test_validate_content_publication.py",
+          "contains": "def test_edit_after_the_check_fails"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice, and item-writing cues beside a key for the reviewer to judge — the key clearly the longest option, or the only option found word for word in the text); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately."
+      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice, and item-writing cues beside a key for the reviewer to judge — the key clearly the longest option, or the only option found word for word in the text); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately. Owner decision 19.12.2026: an owner-accepted AI language-editor round (learning/editor-checks.json, 266 logged fixes, 636 units marked, 18 left as drafts with reasons) drops only the beta per-task draft note; it is not an S2 review and no item is s2_reviewed/published — the S2 gate is unchanged."
     },
     {
       "id": "QL-02",
@@ -8074,7 +8082,7 @@
         },
         {
           "file": "apps/web/e2e/listening.spec.ts",
-          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent"
+          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label only while unchecked, and the answers stay independent"
         }
       ],
       "gap": "Built for LEARN reading texts and, since 18.12.2026, the transcripts of the 4 long LEARN listening lessons (review only, after the own answers); glossaries are S2-pending drafts (release shows none); no gloss_exposure analytics beyond the local session/draft; combined-gloss variant (IV2-AC-01) not built."
@@ -8589,7 +8597,7 @@
         },
         {
           "file": "apps/web/e2e/listening.spec.ts",
-          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent"
+          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label only while unchecked, and the answers stay independent"
         },
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
@@ -14114,6 +14122,10 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "voice mission recall in «План заняття»: the review block names a live-voice mission; «Почати» opens the recall itself; saving it marks the block done"
+        },
+        {
+          "file": "packages/domain/test/form-cue.test.ts",
+          "contains": "every conditional and passive line of the bank says which form it needs, on a line of its own"
         }
       ],
       "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured."
@@ -14993,7 +15005,7 @@
         },
         {
           "file": "apps/web/e2e/listening.spec.ts",
-          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label, and the answers stay independent"
+          "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label only while unchecked, and the answers stay independent"
         },
         {
           "file": "apps/web/src/content/listeningGlosses.test.ts",

@@ -34,7 +34,7 @@
             "Perheensä vuoksi"
           ],
           "correct_index": 1,
-          "explanation_uk": "Leo sanoo «työn takia» — työn vuoksi.",
+          "explanation_uk": "Лео каже «työn takia» — тобто через роботу (те саме, що «työn vuoksi»).",
           "id": "01-mina-ja-taustani-l-q1"
         },
         {
@@ -46,7 +46,7 @@
             "Koulun ruokalassa"
           ],
           "correct_index": 0,
-          "explanation_uk": "Sanna mainitsee kirjaston.",
+          "explanation_uk": "Санна каже, що група збирається в бібліотеці («kirjastossa»).",
           "id": "01-mina-ja-taustani-l-q2"
         }
       ],
@@ -77,7 +77,12 @@
           "sha256": "6b8eea6f2c1c30e96999ac987324b9abc2189b11807c9618599dd7a7fbaa3a07",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:da0825bc1a911ac0d968dd087d02d1ce3bfacc3fb7a9272733524ab784a08883"
+      }
     },
     {
       "id": "01-mina-ja-taustani-notice",
@@ -146,7 +151,12 @@
           "sha256": "fe7e9bd85be0e4ba9382b4f0802838271a1e68369fbbf8e2d6630dc889eb79dc",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7e161f34e499a535f8b0969dd35501b0edd38c962c79b2231b3b9c575a8252ee"
+      }
     },
     {
       "id": "02-koti-ja-asuminen-dialogue",
@@ -163,7 +173,7 @@
             "Ikkuna ei mene kiinni"
           ],
           "correct_index": 1,
-          "explanation_uk": "Asukas sanoo «Hana vuotaa edelleen».",
+          "explanation_uk": "Мешканець каже: «Hana vuotaa edelleen» — кран досі протікає.",
           "id": "02-koti-ja-asuminen-l-q1"
         },
         {
@@ -175,7 +185,7 @@
             "Kello 16"
           ],
           "correct_index": 2,
-          "explanation_uk": "Aika muutettiin neljään iltapäivällä.",
+          "explanation_uk": "Час перенесли на четверту дня (16:00), бо о десятій мешканець на роботі.",
           "id": "02-koti-ja-asuminen-l-q2"
         }
       ],
@@ -206,7 +216,12 @@
           "sha256": "663291e31269ddf76d8bd84234a94ccfdd69e8dc91f8df7c8e3233f215d5bf6c",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4d6b99804223fe414194fbfbcdf2a46dbab0dc6fd7f6b29bdc36b21ee36e01d0"
+      }
     },
     {
       "id": "02-koti-ja-asuminen-notice",
@@ -275,7 +290,12 @@
           "sha256": "6a22fef4bb1ac60f272870b798c6c5e70c23dd5f3d7e23461dc767fd6ad5d3e1",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:734e686d858e0bd9d32f3e6b072318d0e7cb0990d3299aff26240379f796b794"
+      }
     },
     {
       "id": "03-kaupat-ja-palvelut-dialogue",
@@ -292,7 +312,7 @@
             "Kengät"
           ],
           "correct_index": 1,
-          "explanation_uk": "Tilauksessa oli koko M.",
+          "explanation_uk": "У замовленні був розмір M, а в посилці — L.",
           "id": "03-kaupat-ja-palvelut-l-q1"
         },
         {
@@ -301,10 +321,10 @@
           "options": [
             "Tekstiviestillä ilman koodia",
             "Postitse tulevalla kirjeellä",
-            "Sähköpostin seurantakoodilla"
+            "Sähköpostiin tulevalla seurantakoodilla"
           ],
           "correct_index": 2,
-          "explanation_uk": "Asiakaspalvelu lupasi seurantakoodin sähköpostiin.",
+          "explanation_uk": "Служба підтримки пообіцяла надіслати код відстеження на електронну пошту.",
           "id": "03-kaupat-ja-palvelut-l-q2"
         }
       ],
@@ -335,7 +355,12 @@
           "sha256": "cc049119a3980eba809506f7297fedc0af66dcb6740487122516ce177ee628fc",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d7a1c71d48cc754c1d12c863f1e0156aee444986cb1be856251a08fc0005dcb6"
+      }
     },
     {
       "id": "03-kaupat-ja-palvelut-notice",
@@ -357,7 +382,7 @@
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Mitä vialliselle tuotteelle pitää ensin tehdä?",
+          "prompt_fi": "Mitä asiakkaan pitää tehdä ensin, jos tuote on viallinen?",
           "options": [
             "Olla yhteydessä asiakaspalveluun",
             "Heittää pakkaus pois",
@@ -421,7 +446,7 @@
             "Elokuva on loppuunmyyty"
           ],
           "correct_index": 1,
-          "explanation_uk": "Työvuoro päättyy seitsemältä, näytös alkaa kuudelta.",
+          "explanation_uk": "Робоча зміна закінчується о сьомій, а сеанс починається о шостій.",
           "id": "04-kulttuuri-l-q1"
         },
         {
@@ -433,7 +458,7 @@
             "Sunnuntaina kello 19"
           ],
           "correct_index": 0,
-          "explanation_uk": "Sunnuntain näytös on viideltä.",
+          "explanation_uk": "Недільний сеанс починається о п'ятій (17:00).",
           "id": "04-kulttuuri-l-q2"
         }
       ],
@@ -464,7 +489,12 @@
           "sha256": "33e1689467311aa67dbbd1e40a1e0582a3277564ae262fb4fc3d912fab3dfeab",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e7e0ae1f2a1e00bcda905ec860e9de0ed95036b4a6533d211cf857564be337bf"
+      }
     },
     {
       "id": "04-kulttuuri-notice",
@@ -533,7 +563,12 @@
           "sha256": "671e86a4a25d4d38a3d4d2371eaebfbe9d6d0f31188f420be928ec3d4acb8c1f",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:058860b9125b44c5a2a5feeddf417836c4f27c9c773c5c808953027fd46e951b"
+      }
     },
     {
       "id": "05-matkustaminen-dialogue",
@@ -550,7 +585,7 @@
             "Se lähtee huomenna"
           ],
           "correct_index": 1,
-          "explanation_uk": "Bussi numero kuusi on nopeampi keskustaan.",
+          "explanation_uk": "Автобусом номер шість до центру можна дістатися швидше.",
           "id": "05-matkustaminen-l-q1"
         },
         {
@@ -562,7 +597,7 @@
             "Rautatieaseman sisään"
           ],
           "correct_index": 0,
-          "explanation_uk": "B kertoo: «torin lähellä».",
+          "explanation_uk": "У розмові сказано, що шостий автобус зупиняється «torin lähellä» — біля ринкової площі.",
           "id": "05-matkustaminen-l-q2"
         }
       ],
@@ -593,7 +628,12 @@
           "sha256": "4efb336f40735b1b9c4ddd6cabf9703d8e3980874f02350e45810d593a3a745f",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7e4007d628c218bb184c874e031249da4a9f4e427410e5f9da2cd6636228110e"
+      }
     },
     {
       "id": "05-matkustaminen-notice",
@@ -662,7 +702,12 @@
           "sha256": "7d407ac9aadb3ec7208b6ecbf0f71e18ba2a4dd7090715b69319933650ec4efd",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ffc724245eb2a94176f856548b3b7d0649894534d70ac4794a0633f4fa264761"
+      }
     },
     {
       "id": "06-terveys-ja-hyvinvointi-dialogue",
@@ -722,7 +767,12 @@
           "sha256": "c44851a1584a9efc4260d8a1944edfc2403db79b2d279fd72bbd102f3572eabb",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:e2085a5bb67436929399f15967aa164652ae3069c62d1d914943c22e7b15ffb2"
+      }
     },
     {
       "id": "06-terveys-ja-hyvinvointi-notice",
@@ -791,7 +841,12 @@
           "sha256": "9316e5c9436c31d04c8db16c00fbb2b897d44e4a30a3861142cfcaac35efc6ff",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:169730b193fdb7af11e47ddbb09c5ceda819247b81c1440c28c02049dcbdaba7"
+      }
     },
     {
       "id": "07-tyo-dialogue",
@@ -801,26 +856,26 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Kumman vuoron A haluaa vaihtaa?",
+          "prompt_fi": "Minkä vuoron ensimmäinen puhuja haluaa vaihtaa?",
           "options": [
             "Aamuvuoron",
             "Iltavuoron",
             "Yövuoron"
           ],
           "correct_index": 1,
-          "explanation_uk": "A sanoo olevansa iltavuorossa klo 14–22.",
+          "explanation_uk": "Той, хто просить помінятися, каже, що має вечірню зміну з 14 до 22.",
           "id": "07-tyo-l-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Mitä B tekee ennen päätöstä?",
+          "prompt_fi": "Mitä toinen puhuja tekee ennen päätöstä?",
           "options": [
             "Kysyy esihenkilöltä",
             "Varaa lomamatkan",
             "Lopettaa vuoronsa aikaisemmin"
           ],
           "correct_index": 0,
-          "explanation_uk": "B:n pitää kysyä esihenkilöltä.",
+          "explanation_uk": "Колега спершу має запитати керівника («esihenkilö»).",
           "id": "07-tyo-l-q2"
         }
       ],
@@ -851,7 +906,12 @@
           "sha256": "c7c7c1252a96c37bcf8bab614c3893342eab11a4353169b416836bd1763fbf75",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:65aaa6341bc1424b7165aac8b81e1da50a341bc79515534cdf22a0f1cb9b5240"
+      }
     },
     {
       "id": "07-tyo-notice",
@@ -949,7 +1009,7 @@
             "Kello 12"
           ],
           "correct_index": 0,
-          "explanation_uk": "Початок о 10; B прийде об 11.",
+          "explanation_uk": "Початок о 10; другий співрозмовник прийде приблизно об 11.",
           "id": "08-ymparisto-l-q2"
         }
       ],
@@ -980,7 +1040,12 @@
           "sha256": "431dd1e7cad39477fb8bd18a11d3d99f8fb2c4835d12a21310de988c7b7d5777",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a6ab87efbba23b76db4d3d252021e710d057ded68672667faae6001c810c9cdd"
+      }
     },
     {
       "id": "08-ymparisto-notice",
@@ -1002,7 +1067,7 @@
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Missä lajitteluillan tilaisuus pidetään?",
+          "prompt_fi": "Missä lajitteluilta pidetään?",
           "options": [
             "Kerhohuoneessa",
             "Kirjastossa",
@@ -1049,7 +1114,12 @@
           "sha256": "c0490b9b8f1525017e2a89d586b3f17e5c68fd824dc29bd466f68268f3c64f9d",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:956eb536f56177a97ca79622ddfdcd6ac5a1118be42c1926d06fc2345fdbc0bd"
+      }
     },
     {
       "id": "09-yhteiskunta-dialogue",
@@ -1109,7 +1179,12 @@
           "sha256": "eb6cb896d4fa057196b64ca31d09a04631244fe470cefa4a0eeb923d0ad9eaf0",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:25a9b4858b082e7b25f00f5badc4d9627d45304bc05287eaef499b0b200f2a65"
+      }
     },
     {
       "id": "09-yhteiskunta-notice",
@@ -1133,9 +1208,9 @@
           "type": "single_choice",
           "prompt_fi": "Mitä vapaaehtoiset eivät tee?",
           "options": [
-            "Neuvo sähköpostin käytössä",
-            "Selitä sähköisiä lomakkeita",
-            "Hoida asiakkaan pankkiasioita"
+            "He eivät neuvo sähköpostin käytössä",
+            "He eivät selitä sähköisiä lomakkeita",
+            "He eivät hoida asiakkaan pankkiasioita"
           ],
           "correct_index": 2,
           "explanation_uk": "Банківські операції не виконуються.",
@@ -1178,7 +1253,12 @@
           "sha256": "60a046732076347538db25c7fe3ae9da14b1e5816aa48994f9db8e715cb2ace9",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:63f39b5ddf76f17d66294646a33013eee5f826a36934a01fbeaea02215af73e7"
+      }
     },
     {
       "id": "b1-read-inference-001-audio",
@@ -1212,7 +1292,7 @@
           "prompt_fi": "Mihin mennessä apua tarvitsevan asukkaan pitää ottaa yhteyttä huoltoyhtiöön?",
           "model_answer_fi": "Viimeistään perjantaina.",
           "evidence_fi": "viimeistään perjantaina",
-          "explanation_uk": "У відкритій відповіді достатньо часу з правильним значенням.",
+          "explanation_uk": "У відкритій відповіді достатньо назвати день (термін) із правильним значенням.",
           "scoring": "semantic_manual_or_reviewed_AI_only_no_exact_string_match",
           "id": "b1-read-inference-001-q3"
         },
@@ -1261,7 +1341,12 @@
           "sha256": "add48168907ed00bd2fbf57bce6c705c79bb69a7e005c28063b9be2a380291ab",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:32ea486cb796f5a01ba7bd906b01166b501929cffbb023d38807e8ffaf7d5f2c"
+      }
     },
     {
       "id": "b1-read-inference-002-audio",
@@ -1301,10 +1386,10 @@
         },
         {
           "type": "true_false",
-          "statement_fi": "Kaikista työvuorolistan muutoksista ilmoitetaan työntekijöille erikseen.",
+          "statement_fi": "Julkaisun jälkeen tehdyistä työvuorolistan muutoksista ilmoitetaan työntekijöille erikseen.",
           "answer": true,
           "evidence_fi": "tällaisista muutoksista ilmoitetaan työntekijöille erikseen",
-          "explanation_uk": "Далі після публікації зміни повідомлятимуть окремо.",
+          "explanation_uk": "Про зміни після публікації повідомляють окремо.",
           "id": "b1-read-inference-002-q4"
         }
       ],
@@ -1344,7 +1429,12 @@
           "sha256": "3278f9b0699466308943be7e703d1afc041a00400cecef6f3aaa57f3f5a4cac6",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:184dabb675316cd2f6f0f654220ead1f843977db555e5407095efad06827e22e"
+      }
     },
     {
       "id": "b1-read-inference-003-audio",
@@ -1427,7 +1517,12 @@
           "sha256": "736790cf02634a99ceb9d0d6404627b9e354d840f1a54b3cd1ae8eec5709287e",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c7efb6d50192f8186888383478e985f0c52280f525abb7d4c217304ad80c31ba"
+      }
     },
     {
       "id": "b1-read-inference-004-audio",
@@ -1510,7 +1605,12 @@
           "sha256": "69adc79179b3f2aa9754cc5c66aa2d1cf9f46d1a8dc45355454ce3c45f66d1a4",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:349602a32f7c10732638aa7b242eac0deb4c7ac1a38061a1950ee907b1c93f45"
+      }
     },
     {
       "id": "b1-read-inference-005-audio",
@@ -1593,7 +1693,12 @@
           "sha256": "f1ba0ded82ec2ced8b3fa0bc6fce21ac1c4b13f88f7018f9e8a414ccedeb8fbc",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:77f93162bdeec3b2b254ad933710ffacf88506aa2bdc6bd7a0f32509453dbed9"
+      }
     }
   ]
 }

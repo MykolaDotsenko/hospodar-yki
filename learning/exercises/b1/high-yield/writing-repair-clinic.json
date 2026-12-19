@@ -39,7 +39,7 @@
       ],
       "model_fi": "Hei!\n\nHuomasin kylpyhuoneen seinässä tumman läikän viime viikolla. Läikkä ei ole hävinnyt, ja epäilen, että seinässä voi olla kosteutta. Voisitteko järjestää tarkastuksen mahdollisimman pian? Olen kotona arkisin kello 17 jälkeen. Voitte ottaa minuun yhteyttä sähköpostitse.\n\nYstävällisin terveisin\nAsukas",
       "transfer_fi": "Kirjoita uusi viesti, jossa kerrot, että keittiön ikkunasta vetää. Pyydä huoltokäyntiä ja ehdota sopivia aikoja.",
-      "feedback_uk": "Оцінюємо зміст і всі три умови завдання перед виправленням граматики.",
+      "feedback_uk": "Оцінюємо зміст і всі умови завдання перед виправленням граматики.",
       "model_visibility": "after_attempt",
       "draft_status": "deliberately_incomplete_with_errors",
       "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
@@ -49,7 +49,12 @@
         "Чи відповідає стиль ситуації?",
         "Чи є зрозумілі логічні зв'язки?",
         "Чи можеш написати новий текст без підказок?"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:1a1144729b4d9be32d68290ae7a057bff6684adb8352fce933df1daba145393a"
+      }
     },
     {
       "id": "b1-clinic-002",
@@ -57,7 +62,7 @@
       "topic": "courses",
       "genre": "formal_enquiry",
       "title_fi": "Kurssin aikataulu on epäselvä",
-      "prompt_fi": "Kirjoita kurssin järjestäjälle. Kerro, mitä kurssia harkitset, kysy ajasta ja hinnasta sekä siitä, saako tehtäviin palautetta.",
+      "prompt_fi": "Kirjoita kurssin järjestäjälle. Kerro, mitä kurssia harkitset, kysy ajasta ja hinnasta sekä siitä, saako tehtävistä palautetta.",
       "required": [
         "kurssin nimi tai aihe",
         "aikataulu",
@@ -94,7 +99,12 @@
         "Чи відповідає стиль ситуації?",
         "Чи є зрозумілі логічні зв'язки?",
         "Чи можеш написати новий текст без підказок?"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c392affafa92b0b842a0ed3ec9469d0a5704dd5634e09c6a04be826619a75100"
+      }
     },
     {
       "id": "b1-clinic-003",
@@ -127,7 +137,7 @@
           "focus": "register"
         }
       ],
-      "model_fi": "Hei!\n\nTilasin verkkokaupastanne valaisimen viime viikolla. Paketti saapui tänään, mutta siinä ei ollut virtajohtoa. Tarkistin pakkauksen vielä kerran, eikä johtoa löytynyt. Voisitteko lähettää puuttuvan osan tai kertoa, miten asia voidaan ratkaista? Voin toimittaa tilausnumeron tarvittaessa.\n\nKiitos avustanne!\n\nYstävällisin terveisin\nAsiakas",
+      "model_fi": "Hei!\n\nTilasin verkkokaupastanne valaisimen viime viikolla. Paketti saapui tänään, mutta siinä ei ollut virtajohtoa. Tarkistin pakkauksen vielä kerran, eikä johtoa löytynyt. Voisitteko lähettää puuttuvan osan tai kertoa, miten asia voidaan ratkaista? Voin toimittaa tilausnumeron tarvittaessa. Minut tavoittaa parhaiten sähköpostitse.\n\nKiitos avustanne!\n\nYstävällisin terveisin\nAsiakas",
       "transfer_fi": "Kirjoita uusi reklamaatio: tilasit kaksi tyynyä, mutta sait vain yhden. Pyydä puuttuva tuote.",
       "feedback_uk": "Комунікативна точність: що замовлено, що отримано, чого бракує, який наступний крок.",
       "model_visibility": "after_attempt",
@@ -139,7 +149,12 @@
         "Чи відповідає стиль ситуації?",
         "Чи є зрозумілі логічні зв'язки?",
         "Чи можеш написати новий текст без підказок?"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a484a9210f3d0abccce0fe7eb3b9a1abcb53e552e3106bea9d0da8a5e3f7ab22"
+      }
     },
     {
       "id": "b1-clinic-004",
@@ -172,7 +187,7 @@
           "focus": "relevance"
         }
       ],
-      "model_fi": "Hei!\n\nMinulle tuli este perjantaiaamuksi, enkä valitettavasti pääse sovittuun aamuvuoroon. Voisinko tehdä vuoron torstai-iltana tai vaihtaa sen seuraavan maanantain aamuvuoroon? Voin myös sopia vaihdosta työkaverin kanssa, jos se käy teille.\n\nKiitos, kun harkitsette asiaa!\n\nTerveisin\nTyöntekijä",
+      "model_fi": "Hei!\n\nMinulla on perjantaiaamuna lääkäriaika, enkä valitettavasti pääse sovittuun aamuvuoroon. Voisinko tehdä vuoron torstai-iltana tai vaihtaa sen seuraavan maanantain aamuvuoroon? Voin myös sopia vaihdosta työkaverin kanssa, jos se käy teille.\n\nKiitos, kun harkitsette asiaa!\n\nTerveisin\nTyöntekijä",
       "transfer_fi": "Pyydä siirtämään työpaikan koulutuspäivää, koska sinulla on jo sovittu asiakastapaaminen.",
       "feedback_uk": "Практика ввічливого прохання, а не копіювання однієї фрази.",
       "model_visibility": "after_attempt",
@@ -184,7 +199,12 @@
         "Чи відповідає стиль ситуації?",
         "Чи є зрозумілі логічні зв'язки?",
         "Чи можеш написати новий текст без підказок?"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:d060976d8ff77f48bf705c17ef8e58460a14c6c8b9fb65974667128dc422ca68"
+      }
     },
     {
       "id": "b1-clinic-005",
@@ -203,7 +223,7 @@
       "issues": [
         {
           "fragment_fi": "tykkään kirjasto",
-          "why_uk": "Tykkään + mistä? «kirjastosta».",
+          "why_uk": "Дієслово tykätä вимагає елатива (mistä?): «tykkään kirjastosta».",
           "focus": "rektio"
         },
         {
@@ -229,7 +249,12 @@
         "Чи відповідає стиль ситуації?",
         "Чи є зрозумілі логічні зв'язки?",
         "Чи можеш написати новий текст без підказок?"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:74dd1621c4bd5cdef3f550ab2a1fbddf85f5f8e7a79f0f79bece719bdf866582"
+      }
     },
     {
       "id": "b1-clinic-006",
@@ -274,7 +299,12 @@
         "Чи відповідає стиль ситуації?",
         "Чи є зрозумілі логічні зв'язки?",
         "Чи можеш написати новий текст без підказок?"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9ad7fd95f81e335316a5a14fddc985632203c6dd9918d53e7ef75e13fbcdf1d1"
+      }
     }
   ]
 }

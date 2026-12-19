@@ -400,7 +400,7 @@ test("clock card (CURATED-09): choose the time first; the clock face that shows 
   await page.getByTestId("nav-practice").click();
   await page.getByRole("button", { name: /Час дієслова й годинник/ }).click();
   await page.getByRole("button", { name: /^Картка 9 .*Годинник і час/ }).click();                    // the first clock card, after 8 tense cards
-  await expect(page.getByText("Kello on puoli neljä. Mikä aika on?")).toBeVisible();
+  await expect(page.getByText("Kello on puoli neljä. Mikä kellonaika se on?")).toBeVisible();
   await expect(page.locator(".practice-figure")).toHaveCount(0);                               // the picture shows the answer: not yet
   await page.getByLabel("15:30").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -504,7 +504,7 @@ test("card list (UIO-08): each row says what the card is about — its prompt, n
   await expect(page.getByLabel("Лише ще не пройдені")).toHaveCount(0);                      // nothing done yet
   const tense = page.getByRole("button", { name: /^Картка 1 / });
   await expect(tense.locator(".card-preview")).toHaveAttribute("lang", "fi");
-  await expect(tense).toContainText("Minä ___ suomea joka päivä.");
+  await expect(tense).toContainText("Nykyään minä ___ suomea joka päivä.");
   await tense.click();
   await page.getByLabel("opiskelen", { exact: true }).check();
   await page.getByRole("button", { name: "Відповісти" }).click();

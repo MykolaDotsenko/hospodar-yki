@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { addDiagnostic, type LearnerState, type Skill } from "@hospodar/domain";
-import { dialectRecordings, everydayRecordings, illustrations, librivoxWorks, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions } from "../content/media.ts";
+import { mediaUnits, dialectRecordings, everydayRecordings, illustrations, librivoxWorks, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions } from "../content/media.ts";
 import { externalLinks } from "../content/externalLinks.ts";
 import { learnMore } from "../content/learnMore.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -75,7 +75,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
       <p className="eyebrow">Навчання · медіатека</p>
       <h1 id="md-title">Медіатека</h1>
       <p>Лише матеріали з перевіреними правами: автор і ліцензія вказані біля кожного. Нічого не вмикається само — ти запускаєш відтворення.</p>
-      <TrustNote many>Нотатки зберігаються без оцінки.</TrustNote>
+      <TrustNote many of={mediaUnits}>Нотатки зберігаються без оцінки.</TrustNote>
       <div className="tabs media-tabs" role="tablist" aria-label="Тип матеріалу">
         {TABS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className="tab" onClick={() => setTab(id)}>{label}</button>)}
       </div>

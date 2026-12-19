@@ -39,7 +39,12 @@
       }
     ],
     "id": "01-mina-ja-taustani-reading-01",
-    "kind": "reading_comprehension"
+    "kind": "reading_comprehension",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:f63a3e094f75617801f895cee8aa571c7e510cb1542fc9e54da396a1e009d0e8"
+    }
   },
   "listening": {
     "title_fi": "Ensimmäinen päivä kurssilla",
@@ -79,7 +84,7 @@
           "Perheensä vuoksi"
         ],
         "correct_index": 1,
-        "explanation_uk": "Leo sanoo «työn takia» — työn vuoksi.",
+        "explanation_uk": "Лео каже «työn takia» — тобто через роботу (те саме, що «työn vuoksi»).",
         "id": "01-mina-ja-taustani-l-q1"
       },
       {
@@ -91,7 +96,7 @@
           "Koulun ruokalassa"
         ],
         "correct_index": 0,
-        "explanation_uk": "Sanna mainitsee kirjaston.",
+        "explanation_uk": "Санна каже, що група збирається в бібліотеці («kirjastossa»).",
         "id": "01-mina-ja-taustani-l-q2"
       }
     ],
@@ -99,7 +104,12 @@
     "kind": "script_based_listening",
     "audio_status": "script_only_no_recording_yet",
     "recommended_voice_locale": "fi-FI",
-    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified"
+    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:d00eeff3f87938a25c16cde3f547b2500d9f1cbac4c59898459e9ba270de9d68"
+    }
   },
   "speaking": [
     {
@@ -112,7 +122,12 @@
       ],
       "hint_fi": "Käytä sanoja ensin, nykyään ja tulevaisuudessa.",
       "training_timing_only": true,
-      "id": "01-mina-ja-taustani-speaking-01"
+      "id": "01-mina-ja-taustani-speaking-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0a50ad485b577658054924d81c15d59cef2c530055a0658c230cf219556490cf"
+      }
     },
     {
       "kind": "interaction",
@@ -122,9 +137,14 @@
         "kysymys toiselle",
         "luonteva jatkokysymys"
       ],
-      "hint_fi": "Kysy esimerkiksi kuinka usein toinen harrastaa.",
+      "hint_fi": "Kysy esimerkiksi, kuinka usein toinen harrastaa.",
       "training_timing_only": true,
-      "id": "01-mina-ja-taustani-speaking-02"
+      "id": "01-mina-ja-taustani-speaking-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0c0e5683fd793c199bcfac0c7bfb8175651a5b8639d6dea9a8ec44882481764d"
+      }
     }
   ],
   "writing": [
@@ -138,7 +158,12 @@
       ],
       "hint_fi": "Aloita ystävällisesti ja lopeta selkeään kysymykseen.",
       "training_timing_only": true,
-      "id": "01-mina-ja-taustani-writing-01"
+      "id": "01-mina-ja-taustani-writing-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:86f31240f219a3e18810a2f7d68ef5211911980718f769a364b6f7fc02deaa95"
+      }
     },
     {
       "kind": "opinion",
@@ -150,7 +175,12 @@
       ],
       "hint_fi": "Yhdistä ajatukset sanoilla koska ja lisäksi.",
       "training_timing_only": true,
-      "id": "01-mina-ja-taustani-writing-02"
+      "id": "01-mina-ja-taustani-writing-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:285066704fe34a67049f1e857771b2493b385b6de2ac7fe4d8c0a3ff9b26c1a8"
+      }
     }
   ],
   "chunks": [
@@ -158,37 +188,67 @@
       "fi": "Muutin tänne viime syksynä.",
       "uk": "Я переїхав/ла сюди минулої осені.",
       "example_fi": "Muutin Suomeen viime syksynä.",
-      "id": "01-mina-ja-taustani-chunk-01"
+      "id": "01-mina-ja-taustani-chunk-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:090fd4899b42d308c4789c820aabaff23fbea4fabfdfe5ce6edd65e1d5364054"
+      }
     },
     {
       "fi": "Olen opiskellut suomea jo vuoden.",
       "uk": "Я вивчаю фінську вже рік.",
       "example_fi": "Olen opiskellut suomea jo vuoden.",
-      "id": "01-mina-ja-taustani-chunk-02"
+      "id": "01-mina-ja-taustani-chunk-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:97ed43f7d2a731a30bfb06d7453ef4a5c012333b6c32663123e06f080dbb23c3"
+      }
     },
     {
       "fi": "Haluaisin tutustua uusiin ihmisiin.",
       "uk": "Я хотів/ла би познайомитися з новими людьми.",
       "example_fi": "Haluaisin tutustua uusiin ihmisiin kurssilla.",
-      "id": "01-mina-ja-taustani-chunk-03"
+      "id": "01-mina-ja-taustani-chunk-03",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a58218eece9c5f2dd424e0204a58504013964cae1d69637a3ea9076473b18890"
+      }
     },
     {
       "fi": "Vapaa-ajallani käyn uimassa.",
       "uk": "У вільний час я ходжу плавати.",
       "example_fi": "Vapaa-ajallani käyn uimassa kerran viikossa.",
-      "id": "01-mina-ja-taustani-chunk-04"
+      "id": "01-mina-ja-taustani-chunk-04",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ee21c80e0201ac9cdc9390b07b5b772f2e2056fa689f9cec42d8fd717534cfb3"
+      }
     },
     {
       "fi": "Aluksi se oli vaikeaa.",
       "uk": "Спочатку це було складно.",
       "example_fi": "Aluksi puhuminen oli vaikeaa.",
-      "id": "01-mina-ja-taustani-chunk-05"
+      "id": "01-mina-ja-taustani-chunk-05",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:065158766b6f8a5f4a8ad4a1f2a26e9def8b9627bdcab05ccc115982f1f2c4ea"
+      }
     },
     {
       "fi": "Nykyään uskallan puhua enemmän.",
       "uk": "Зараз я наважуюся говорити більше.",
       "example_fi": "Nykyään uskallan puhua suomea kaupassa.",
-      "id": "01-mina-ja-taustani-chunk-06"
+      "id": "01-mina-ja-taustani-chunk-06",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6a9538571ac536888fcf42ff1ac3b5c9d8863a6eac01a2af96b038b7178c88d0"
+      }
     }
   ]
 }

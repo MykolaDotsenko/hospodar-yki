@@ -84,7 +84,7 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
         </div>
       </div>
       <p className="place-goal"><strong>Бути тут господарем:</strong> <UkWithFi text={place.goal_uk} /></p>
-      <TrustNote many>Письмо й говоріння не оцінюються автоматично.</TrustNote>
+      <TrustNote many of={place.quests.map(q => q.itemId)}>Письмо й говоріння не оцінюються автоматично.</TrustNote>
       {lastTime && (lastTime.next_uk || lastTime.went !== "well") && (
         <p className="plan-back" data-testid="deed-last-time"><strong>Минулого разу в житті — {WENT_UK[lastTime.went].toLowerCase()}.</strong>
           {lastTime.next_uk && <> Твоя нотатка на наступний раз: «{lastTime.next_uk}»</>}

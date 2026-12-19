@@ -39,7 +39,12 @@
       }
     ],
     "id": "06-terveys-ja-hyvinvointi-reading-01",
-    "kind": "reading_comprehension"
+    "kind": "reading_comprehension",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:8f69da4d62ba68879db7484a935a3499ab0510198afb8055576973bceed204e1"
+    }
   },
   "listening": {
     "title_fi": "Ajan siirtäminen",
@@ -103,7 +108,12 @@
     "kind": "script_based_listening",
     "audio_status": "script_only_no_recording_yet",
     "recommended_voice_locale": "fi-FI",
-    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified"
+    "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-19",
+      "content_hash": "sha256:34b2bec877109ee690391f20a87c5ad791ffc57285b98b07c7a54f874baf709c"
+    }
   },
   "speaking": [
     {
@@ -116,7 +126,12 @@
       ],
       "hint_fi": "Voisitko sanoa: Haluaisin siirtää aikaani...?",
       "training_timing_only": true,
-      "id": "06-terveys-ja-hyvinvointi-speaking-01"
+      "id": "06-terveys-ja-hyvinvointi-speaking-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a6397e8354f042bee2ffef65dccd9580ea00ec896a29d3c681e6d8f5ade9812a"
+      }
     },
     {
       "kind": "opinion",
@@ -128,7 +143,12 @@
       ],
       "hint_fi": "Tavoitteena on arkikieli, ei lääketieteellinen neuvonta.",
       "training_timing_only": true,
-      "id": "06-terveys-ja-hyvinvointi-speaking-02"
+      "id": "06-terveys-ja-hyvinvointi-speaking-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3adf0933c41d9f0cad96b8c4c8541c4a62c49ae0a82542e346c4888a3ed5a595"
+      }
     }
   ],
   "writing": [
@@ -142,7 +162,12 @@
       ],
       "hint_fi": "Pidä viesti kohteliaana ja selkeänä.",
       "training_timing_only": true,
-      "id": "06-terveys-ja-hyvinvointi-writing-01"
+      "id": "06-terveys-ja-hyvinvointi-writing-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:1adb719f87f2114141dd96d69cf4f137702dc2c488ac74b176e86648f771c79e"
+      }
     },
     {
       "kind": "opinion",
@@ -154,7 +179,12 @@
       ],
       "hint_fi": "Vertaa levon ja keskittymisen merkitystä.",
       "training_timing_only": true,
-      "id": "06-terveys-ja-hyvinvointi-writing-02"
+      "id": "06-terveys-ja-hyvinvointi-writing-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:a3dfa53e55d454975eeebeeb0f3f99b2da9c1052ad76b4d3ffbbacb789734cf3"
+      }
     }
   ],
   "chunks": [
@@ -162,37 +192,67 @@
       "fi": "Haluaisin siirtää aikaani.",
       "uk": "Я хотів/ла б перенести свій запис.",
       "example_fi": "Haluaisin siirtää aikaani ensi viikolle.",
-      "id": "06-terveys-ja-hyvinvointi-chunk-01"
+      "id": "06-terveys-ja-hyvinvointi-chunk-01",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:db58eddc7fe6b6bf751a6e94459bd0769b13d1925827d4beda1a732f549e4f61"
+      }
     },
     {
       "fi": "En pääse silloin tulemaan.",
       "uk": "Я не зможу прийти в той час.",
       "example_fi": "En pääse torstaina tulemaan.",
-      "id": "06-terveys-ja-hyvinvointi-chunk-02"
+      "id": "06-terveys-ja-hyvinvointi-chunk-02",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:5932bc607858f713d7c1caf3be51513d7cf285daa5367cba0f6ad35ec003315a"
+      }
     },
     {
       "fi": "Onko perjantaina vapaita aikoja?",
       "uk": "Чи є вільні записи на п'ятницю?",
       "example_fi": "Onko perjantaina vapaita aikoja iltapäivällä?",
-      "id": "06-terveys-ja-hyvinvointi-chunk-03"
+      "id": "06-terveys-ja-hyvinvointi-chunk-03",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8f272d726fe6cd7f3043a694a837e7b7acdb60bd8d00b048c57ca4a3c4e08e45"
+      }
     },
     {
       "fi": "Minulla on ollut kiireinen viikko.",
       "uk": "У мене був напружений тиждень.",
       "example_fi": "Minulla on ollut kiireinen viikko töissä.",
-      "id": "06-terveys-ja-hyvinvointi-chunk-04"
+      "id": "06-terveys-ja-hyvinvointi-chunk-04",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:edaaf03c3fd6a8349dc8a79a4a38cb235c14b5252cb96cd919c8da2c05e5048b"
+      }
     },
     {
       "fi": "Yritän nukkua riittävästi.",
       "uk": "Я стараюся достатньо спати.",
       "example_fi": "Yritän nukkua riittävästi joka yö.",
-      "id": "06-terveys-ja-hyvinvointi-chunk-05"
+      "id": "06-terveys-ja-hyvinvointi-chunk-05",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0b20dc17e096e6abd8773284b601d376fd79f60abe79e8b277cf427aec1a08e6"
+      }
     },
     {
       "fi": "Käyn kävelyllä lähes joka päivä.",
       "uk": "Я гуляю майже щодня.",
       "example_fi": "Käyn kävelyllä lähes joka päivä.",
-      "id": "06-terveys-ja-hyvinvointi-chunk-06"
+      "id": "06-terveys-ja-hyvinvointi-chunk-06",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:bf0d8313b28f9c1cfeaf1704f2cab48aad3d0d699a738ea6c421cee616b689f3"
+      }
     }
   ]
 }

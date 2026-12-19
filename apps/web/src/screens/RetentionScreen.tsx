@@ -8,6 +8,7 @@ import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { countUk } from "../ui/formatUk.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { IN_RELEASE, draftCount } from "../content/release.ts";
 
 /**
  * LE-10 / IV-REQ-03: independent 7/14/30-day retrieval, then optional
@@ -76,7 +77,7 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
     <>
       <h2>Граматика в новій ситуації</h2>
       <p>Нова ситуація без підказки на ту саму тему, що й твоя місія. Відповідь зберігається, але <strong>автоматично не оцінюється</strong>.</p>
-      <p className="muted">Навчальні завдання — чернетки, ще не схвалені викладачем фінської як другої мови (S2). Це не іспит YKI.</p>
+      <p className="muted">{IN_RELEASE ? "Завдання перевірив і опублікував викладач фінської як другої мови (S2)." : draftCount(transferBank.items) > 0 ? "Навчальні завдання — чернетки, ще не схвалені викладачем фінської як другої мови (S2)." : "Завдання перевірив мовний редактор-ШІ; викладач фінської як другої мови (S2) їх ще не перевіряв."} Це не іспит YKI.</p>
 
       {status === "saved" && (
         <>

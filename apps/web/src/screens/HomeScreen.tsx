@@ -21,6 +21,7 @@ import { examCycleLine } from "../ui/examCycle.ts";
 import { examBlueprints } from "../content/exam.ts";
 import { DIAGNOSTIC_SKILLS_UK, diagnosticFinished } from "../content/diagnostic.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
+import { contentStatusUk } from "../content/release.ts";
 
 export type HomeTarget = "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
@@ -219,7 +220,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
         <button type="button" className="link-btn" onClick={() => go("offline")}>Офлайн-доступ</button>
         <button type="button" className="link-btn" onClick={() => go("import")}>Перенести прогрес з попередньої версії</button>
       </nav>
-      <p className="qualification">Навчання дозволяє підказки після твоєї відповіді — симуляція їх приховує. Вправи — чернетки, ще не перевірені викладачем фінської як другої мови (S2).</p>
+      <p className="qualification">Навчання дозволяє підказки після твоєї відповіді — симуляція їх приховує. {contentStatusUk()}</p>
     </section>
   );
 }

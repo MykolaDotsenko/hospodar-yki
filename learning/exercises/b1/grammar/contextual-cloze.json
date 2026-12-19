@@ -18,7 +18,12 @@
       "level": "A2.2-B1",
       "meaning_uk": "Завтра я піду до бібліотеки.",
       "semantic_relation_uk": "рух до місця: куди?",
-      "meaning_review_status": "editorial_draft_pending_S2_review"
+      "meaning_review_status": "editorial_draft_pending_S2_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9889224facc5c39c7e44220289397490ad6adb37dded6c845ccb23fbc10999af"
+      }
     },
     {
       "prompt_fi": "Tulin juuri ___ (kauppa).",
@@ -32,7 +37,12 @@
       "level": "A2.2-B1",
       "meaning_uk": "Я щойно прийшов із магазину.",
       "semantic_relation_uk": "рух із місця: звідки?",
-      "meaning_review_status": "editorial_draft_pending_S2_review"
+      "meaning_review_status": "editorial_draft_pending_S2_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:cc7d92473174d7f566660a319a2fe0bd01e120c65baec65a226161bc80a53cd4"
+      }
     },
     {
       "prompt_fi": "Olen nyt ___ (koulu).",
@@ -46,7 +56,12 @@
       "level": "A2.2-B1",
       "meaning_uk": "Я зараз у школі.",
       "semantic_relation_uk": "перебування в місці: де?",
-      "meaning_review_status": "editorial_draft_pending_S2_review"
+      "meaning_review_status": "editorial_draft_pending_S2_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2000ff1fe026acb6c9ab426313dc21ccfe8169f0eb8c3aff6c8afbe294af62ef"
+      }
     },
     {
       "prompt_fi": "Soitan huomenna ___ (lääkäri).",
@@ -57,18 +72,28 @@
       "transfer_task_fi": "Kenelle soitat ensi viikolla?",
       "id": "b1-g-004",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:afb503535c399ab472295e41d8a094eff1e2cfae9e508ea06f1a00c6a80e04db"
+      }
     },
     {
       "prompt_fi": "Odotan ___ (bussi).",
       "answer_fi": "bussia",
       "accepted_alternatives_fi": [],
-      "explanation_uk": "Odott​aa + partitiivi: odotan bussia.",
+      "explanation_uk": "Odottaa + partitiivi: odotan bussia.",
       "grammar_tag": "rektio_partitiivi",
       "transfer_task_fi": "Kerro, mitä odotat tänään.",
       "id": "b1-g-005",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:125605085531c2701a6d4e3e1caab8fc521c7b83d03d4af80c392487f1126276"
+      }
     },
     {
       "prompt_fi": "Minulla ei ole ___ (aika).",
@@ -79,7 +104,12 @@
       "transfer_task_fi": "Kerro, mihin sinulla ei ole aikaa.",
       "id": "b1-g-006",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:9ae6aed1b884981dac9381246b4534455ad75b6c4f8e31733f8e1791196a1474"
+      }
     },
     {
       "prompt_fi": "Eilen ___ (mennä, minä) töihin bussilla.",
@@ -90,7 +120,12 @@
       "transfer_task_fi": "Miten menit töihin eilen?",
       "id": "b1-g-007",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2dcaad5146b1ef57c35f3321088f3e0ac9248825414b66a2913a253c1433f033"
+      }
     },
     {
       "prompt_fi": "Viime viikolla me ___ (käydä) museossa.",
@@ -101,7 +136,12 @@
       "transfer_task_fi": "Missä kävitte viime viikolla?",
       "id": "b1-g-008",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2bd47789e285ec74e7c037606eb16f0ddb3f8066bd033ed532d9c52ad2f6e86a"
+      }
     },
     {
       "prompt_fi": "Hän ___ (asua) Suomessa jo kolme vuotta.",
@@ -112,10 +152,15 @@
       "transfer_task_fi": "Kerro, kuinka kauan olet asunut nykyisessä kaupungissasi.",
       "id": "b1-g-009",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:db559484e1413c60c70b8a8c4627e185f8ce19fb5c345c8b0db2c07d6e3f5b40"
+      }
     },
     {
-      "prompt_fi": "En ___ (ymmärtää) tätä ohjetta.",
+      "prompt_fi": "En ___ (ymmärtää, preesens) tätä ohjetta.",
       "answer_fi": "ymmärrä",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Заперечення теперішнього часу: en ymmärrä.",
@@ -123,7 +168,12 @@
       "transfer_task_fi": "Kerro, mitä et vielä ymmärrä hyvin.",
       "id": "b1-g-010",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3b5d730b66308e39b32761789d1d9c40be53926404259fad8f872d94b15ab2cc"
+      }
     },
     {
       "prompt_fi": "Jos minulla olisi enemmän aikaa, ___ (opiskella, minä) suomea päivittäin.",
@@ -134,7 +184,12 @@
       "transfer_task_fi": "Mitä tekisit, jos sinulla olisi enemmän aikaa?",
       "id": "b1-g-011",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:cd2de43714ebe56c0154924429621aa61964dd1e3f31f134a0d3f5fc3e174d6d"
+      }
     },
     {
       "prompt_fi": "___ (voida, te, konditionaali) auttaa minua?",
@@ -145,7 +200,12 @@
       "transfer_task_fi": "Pyydä kohteliaasti toista henkilöä toistamaan ohje.",
       "id": "b1-g-012",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8bd06cbaabd44a3ea952def78db2edaa9267213eb96ae6747322197af220f195"
+      }
     },
     {
       "prompt_fi": "Olen kiinnostunut ___ (suomen kieli).",
@@ -156,7 +216,12 @@
       "transfer_task_fi": "Mistä muusta olet kiinnostunut?",
       "id": "b1-g-013",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:2b588091114c23d65b1818ae22485cd9260be73aa4fa65ebda3acee30339c7c7"
+      }
     },
     {
       "prompt_fi": "Matkustan töihin ___ (bussi).",
@@ -167,7 +232,12 @@
       "transfer_task_fi": "Millä matkustat yleensä töihin?",
       "id": "b1-g-014",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:1e766eb5d1ef4e4d0dc96fe2d2c3b930e33f0d2369cb02e54ecb24d8f9325c01"
+      }
     },
     {
       "prompt_fi": "Näen ___ (ystävä) huomenna.",
@@ -178,29 +248,44 @@
       "transfer_task_fi": "Kerro, kenet aiot tavata viikonloppuna.",
       "id": "b1-g-015",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:c7104306f797ba5a1baf757b1d3aa7df7e30cf39c04ea1260f511785de82cafa"
+      }
     },
     {
       "prompt_fi": "Ostin kaksi ___ (omena).",
       "answer_fi": "omenaa",
       "accepted_alternatives_fi": [],
-      "explanation_uk": "Після числівника kaksi іменник у partitiivi singular.",
+      "explanation_uk": "Після числівника kaksi іменник стоїть у partitiivi однини.",
       "grammar_tag": "numerals",
       "transfer_task_fi": "Kerro, mitä ostit eilen ja kuinka monta.",
       "id": "b1-g-016",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:b4cdb35794cf6cd27f514dc6dea022c05b9f0de2124ecbaa4710c396008bc7f5"
+      }
     },
     {
       "prompt_fi": "Nämä ___ (uusi kirja) ovat kiinnostavia.",
       "answer_fi": "uudet kirjat",
       "accepted_alternatives_fi": [],
-      "explanation_uk": "Множина означеного прикметника й іменника: uudet kirjat.",
+      "explanation_uk": "Прикметник та іменник разом — у називному відмінку множини: uudet kirjat.",
       "grammar_tag": "plural",
       "transfer_task_fi": "Kuvaile kaksi uutta asiaa huoneessa.",
       "id": "b1-g-017",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6e6a9d289ee24f671a44bc96dc5f89499d71b66cbd4896175cd718fbfaf5328f"
+      }
     },
     {
       "prompt_fi": "Meidän täytyy ___ (lähteä) pian.",
@@ -211,7 +296,12 @@
       "transfer_task_fi": "Mitä sinun täytyy tehdä huomenna?",
       "id": "b1-g-018",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:f187d94934b621eb905314ba8452507ad099373792a859a4e7d37cf4ecbf4a92"
+      }
     },
     {
       "prompt_fi": "Työt ___ (tehdä, passiivi, imperfekti) eilen.",
@@ -222,7 +312,12 @@
       "transfer_task_fi": "Kerro, mitä viime viikolla tehtiin koulussa.",
       "id": "b1-g-019",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:77771591339e254b72023acd91954b1d52793c0dbfdf43f9aa3581c00b7671f7"
+      }
     },
     {
       "prompt_fi": "Hän ___ (ei, olla, imperfekti) kotona eilen.",
@@ -233,10 +328,15 @@
       "transfer_task_fi": "Kerro, mitä et tehnyt eilen.",
       "id": "b1-g-020",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:352fe2bc6d133b9fdb0d11b4ddaf180a7ed74aa9988da3e8962e87b9a0520d8a"
+      }
     },
     {
-      "prompt_fi": "Tulen ___ (työ) yleensä kello viisi.",
+      "prompt_fi": "Tulen ___ (työ) kotiin yleensä kello viisi.",
       "answer_fi": "töistä",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Прийти з роботи: tulla töistä (elatiivi множинної лексикалізованої форми).",
@@ -244,7 +344,12 @@
       "transfer_task_fi": "Mihin aikaan tulet yleensä töistä?",
       "id": "b1-g-021",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:622db9e9d99e45f9a827c4693b3db545a8ecb377c7a9a962724cca10f0497824"
+      }
     },
     {
       "prompt_fi": "Puhun huomenna ___ (opettaja) kanssa.",
@@ -255,10 +360,15 @@
       "transfer_task_fi": "Kenen kanssa haluaisit harjoitella suomea?",
       "id": "b1-g-022",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:63ae823ace8c57fbade04f721a2d3f436c308032cf875df35138129c6237f6ee"
+      }
     },
     {
-      "prompt_fi": "Minä ___ (haluta) tehdä ilmoituksen.",
+      "prompt_fi": "Minä ___ (haluta, preesens) tehdä ilmoituksen.",
       "answer_fi": "haluan",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Дієслово haluta — тип 4; minä haluan.",
@@ -266,10 +376,15 @@
       "transfer_task_fi": "Kerro, mitä haluat tehdä ensi viikonloppuna.",
       "id": "b1-g-023",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:35f3b307648567a5f929fb0f189974ad4e71f2bf36292a20839e9c6ebf25484c"
+      }
     },
     {
-      "prompt_fi": "Kaverini ___ (lukea) kirjaa juuri nyt.",
+      "prompt_fi": "Kaverini ___ (lukea, hän) kirjaa juuri nyt.",
       "answer_fi": "lukee",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Тип 1: lukea → hän lukee; тривалий процес із partitiivi kirjaa.",
@@ -277,10 +392,15 @@
       "transfer_task_fi": "Kerro, mitä joku perheenjäsen tekee juuri nyt.",
       "id": "b1-g-024",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:bb22beaf9861f38dc60ec07f165229c0a10dc31a7acb0705075e1f6e54fb01dc"
+      }
     },
     {
-      "prompt_fi": "Sinä ___ (tietää) vastauksen.",
+      "prompt_fi": "Sinä ___ (tietää, preesens) vastauksen.",
       "answer_fi": "tiedät",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Дієслово tietää має KPT: tiedän, tiedät.",
@@ -288,18 +408,28 @@
       "transfer_task_fi": "Kerro, mitä tiedät kaupungistasi.",
       "id": "b1-g-025",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:4a8809b66ef59334106d985468ce584bf3f688d83fe33a006897ec5a5063e6db"
+      }
     },
     {
       "prompt_fi": "Lapset ___ (leikkiä) pihalla.",
       "answer_fi": "leikkivät",
       "accepted_alternatives_fi": [],
-      "explanation_uk": "Тип 1: monikon 3. persoona leikkivät.",
+      "explanation_uk": "Тип 1: 3-тя особа множини — leikkivät.",
       "grammar_tag": "plural_verb",
       "transfer_task_fi": "Kerro, mitä naapurit tekevät viikonloppuna.",
       "id": "b1-g-026",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:6ea35003ba62fcdaea943e3718b2e9c6bcb3d8701d63afa4c82ad11a2098bfea"
+      }
     },
     {
       "prompt_fi": "En pidä ___ (melu).",
@@ -310,7 +440,12 @@
       "transfer_task_fi": "Kerro, mistä pidät asunnossasi.",
       "id": "b1-g-027",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ad8d47d1ef2d692fbf1ffb9ca7b7f4a640462484271a15684286011dc9f7e77a"
+      }
     },
     {
       "prompt_fi": "Olemme ___ (asua) tässä talossa vuoden.",
@@ -321,7 +456,12 @@
       "transfer_task_fi": "Kerro, mitä olette harjoitelleet viime aikoina.",
       "id": "b1-g-028",
       "type": "contextual_cloze",
-      "level": "A2.2-B1"
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:29a2a40965d6a442f92fe99add00decc6fbb5e4b147b9daa12fed253920c2ddb"
+      }
     }
   ]
 }

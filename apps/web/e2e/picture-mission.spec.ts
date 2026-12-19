@@ -79,7 +79,7 @@ test("A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts 
   await expect(voice.getByLabel("Запис живого голосу")).toHaveAttribute("preload", "none");
   await expect(voice).toContainText("Jyri Leskinen · суспільне надбання");                    // who speaks, under which licence
   await expect(voice).toContainText("У записі — лише фраза «En ymmärrä» живим голосом, а не розмова в магазині.");
-  await expect(page.getByText("Продавця не зрозуміло: спочатку самостійно відповідай.")).toBeVisible();   // the task in Ukrainian, not a model
+  await expect(page.getByText("Ти не розумієш продавця: спершу відповідай самостійно та ввічливо.")).toBeVisible();   // the task in Ukrainian, not a model
   await expect(page.getByText("Voisitko sanoa uudelleen, kiitos?")).toHaveCount(0);
   await expect(page.getByTestId("voice-self-check")).toHaveCount(0);
   await expect(page.getByTestId("voice-illustration")).toHaveCount(0);

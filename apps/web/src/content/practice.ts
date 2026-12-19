@@ -3,7 +3,7 @@
  * (learning/exercises/b1/high-yield, knowledge/dictionaries/b1). All cards are S2-pending drafts.
  * EXAM-11 isolation: any id an EXAM blueprint uses is never offered here.
  */
-import { chunkCard, clockCard, formCard, opinionCard, tenseCard, paraphraseCard, reactionCard, rektioCard, rektioPatternName, rektioPatternNote, validatePracticeCard, type PracticeCard, type PracticeKind,
+import { chunkCard, clockCard, formCard, formLineIsSentence, opinionCard, tenseCard, paraphraseCard, reactionCard, rektioCard, rektioPatternName, rektioPatternNote, validatePracticeCard, type PracticeCard, type PracticeKind,
   type ChunkItem, type ClockExample, type FormItem, type TenseLesson, type TimeChoiceItem, type OpinionItem, type ParaphraseItem, type ReactionItem, type RektioItem } from "@hospodar/domain";
 import paraphrase from "../../../../learning/exercises/b1/high-yield/paraphrase-drills.json";
 import reactions from "../../../../learning/exercises/b1/high-yield/speaking-reaction-bank.json";
@@ -14,7 +14,7 @@ import forms from "../../../../learning/exercises/b1/grammar/ftb-frequency-cloze
 import tenses from "../../../../learning/exercises/grammar/tenses/lessons.json";
 import clock from "../../../../learning/exercises/grammar/time-and-clock/lessons.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
-import { learnerPool } from "./release.ts";
+import { builtFrom, learnerPool } from "./release.ts";
 
 const items = <T,>(x: unknown) => learnerPool((x as { items: T[] }).items);          // release builds: S2-published only
 const cards: PracticeCard[] = [
@@ -24,23 +24,26 @@ const cards: PracticeCard[] = [
   ...items<ChunkItem>(chunks).map(chunkCard),
   ...items<RektioItem>(rektio).map(rektioCard),
   // Corpus sentences: a card whose answer would already be visible in the prompt (the leak guard) is left out, not thrown.
-  ...items<FormItem>(forms).map(formCard).filter(c => validatePracticeCard(c)),
+  // A corpus line that starts mid-sentence is a fragment, not offered (language-editor check 19.12.2026).
+  ...items<FormItem>(forms).filter(i => formLineIsSentence(i.context_fi)).map(formCard).filter(c => validatePracticeCard(c)),
   ...timeCards(),
 ];
 /** Tense and clock choices (CURATED-09): explanation and picture after the attempt; an open item becomes the transfer. */
 function timeCards(): PracticeCard[] {
   const t = tenses as unknown as { lessons: TenseLesson[]; exercises: TimeChoiceItem[] };
   const c = clock as unknown as { examples: ClockExample[]; exercises: TimeChoiceItem[]; instructional_visuals: { image_id: string; time: string }[] };
-  const openFor = (tense?: string) => t.exercises.find(e => e.type === "open_transfer" && e.tense === tense)?.prompt_fi ?? null;
+  const openOf = (tense?: string) => t.exercises.find(e => e.type === "open_transfer" && e.tense === tense) ?? null;
+  // A card shows its exercise, the tense's explanation (or the clock example) and the open task: its draft note follows all of them.
   const tenseCards = learnerPool(t.exercises).flatMap(e => {
     const lesson = t.lessons.find(l => l.tense === e.tense);
-    const card = lesson && e.type !== "open_transfer" ? tenseCard(e, lesson, openFor(e.tense)) : null;
-    return card ? [card] : [];
+    const open = openOf(e.tense);
+    const card = lesson && e.type !== "open_transfer" ? tenseCard(e, lesson, open?.prompt_fi ?? null) : null;
+    return card ? [builtFrom(card, e, lesson, ...(open ? [open] : []))] : [];
   });
   const clockCards = learnerPool(c.exercises).flatMap(e => {
     const example = c.examples.find(x => x.time === e.answer) ?? null;
     const card = clockCard(e, example, c.instructional_visuals.find(v => v.time === e.answer)?.image_id ?? null);
-    return card ? [card] : [];
+    return card ? [builtFrom(card, e, ...(example ? [example] : []))] : [];
   });
   return [...tenseCards, ...clockCards];
 }

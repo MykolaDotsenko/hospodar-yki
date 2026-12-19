@@ -20,8 +20,10 @@ const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAIL
  * saving is the earlier text shown beside it, for the learner's own comparison. External-source and live-voice missions
  * share it, so both behave the same.
  */
-export function LaterRecallRun({ id, testId, kind, skill, title, titleLang, subtitle, laterFi, away, earlierAfter, recallOf, evidence, earlier,
+export function LaterRecallRun({ of, id, testId, kind, skill, title, titleLang, subtitle, laterFi, away, earlierAfter, recallOf, evidence, earlier,
   drafts, maxChars, listLabel, onList, repository, snapshot, onSaved }: {
+  /** The stored mission this recall belongs to: its draft note follows that unit. */
+  of?: unknown;
   /** Mission id: the draft key. */ id: string;
   /** Prefix of the screen's test ids and element ids («ext», «voice»). */ testId: string;
   /** What kind of mission, for the eyebrow («Місія із зовнішнім джерелом»). */ kind: string;
@@ -79,7 +81,7 @@ export function LaterRecallRun({ id, testId, kind, skill, title, titleLang, subt
       <Eyebrow accent={skill}>{kind} · з пам'яті · {writing ? "Письмо" : "Говоріння"}</Eyebrow>
       <h1 id={`${testId}-recall-run`} lang={titleLang}>{title}</h1>
       {subtitle && <p className="muted">{subtitle}</p>}
-      <TrustNote />
+      <TrustNote of={of} />
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
       {!saved && r.state === "due" && (
         <form onSubmit={e => void save(e)} noValidate>

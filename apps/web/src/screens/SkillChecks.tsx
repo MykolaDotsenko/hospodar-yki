@@ -123,7 +123,7 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
   return (
     <section className="feedback" aria-labelledby="skc-title">
       <h2 id="skc-title">{SKILL_UK[skill]} · перевірка дня {day}</h2>
-      <TrustNote>Не іспит YKI.</TrustNote>
+      <TrustNote of={check}>Не іспит YKI.</TrustNote>
       {check.kind === "objective" && <p lang="fi"><strong>{check.item.title_fi}</strong></p>}
       {v.showReadingText && check.kind === "objective" && <div className="prompt reading-text" lang="fi">{check.item.text_fi}</div>}
       {skill === "listening" && media && !saved && (

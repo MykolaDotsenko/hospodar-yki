@@ -46,7 +46,7 @@ test("home: two modes, honest exam status, no serious axe violations", async ({ 
 test("wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload", async ({ page }) => {
   await startMission(page);
   await expect(page.locator(".prompt[lang=fi]")).toContainText("kirjasto");
-  await expect(page.getByText("Чернетка: ще не перевірено S2-викладачем.")).toBeVisible();
+  await expect(page.locator(".draft-note")).toHaveCount(0);                     // editor-checked task: no per-task draft note (owner decision 19.12.2026)
   expect(await axe(page)).toEqual([]);
   await page.getByLabel("Впиши пропущену форму фінською").fill("kirjasto");
   await page.getByRole("button", { name: "Перевірити" }).click();

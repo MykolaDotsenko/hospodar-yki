@@ -24,7 +24,12 @@
           "day": 30,
           "prompt_fi": "Kerro uudelle ystävälle, minne menet harrastamaan ja miten pääset perille."
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:7c8e39757b5c02ef32469b62c4cd99f40e257d3449ba09882bd40810845f8bf9"
+      }
     },
     {
       "task_id": "b1-g-002",
@@ -41,9 +46,14 @@
         },
         {
           "day": 30,
-          "prompt_fi": "Naapuri kysyy, mistä haet yleensä ruokaa. Kerro, mistä tulet usein ostosten jälkeen."
+          "prompt_fi": "Naapuri näkee sinut ostoskassien kanssa ja kysyy, mistä tulet. Vastaa kokonaisella lauseella."
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:35d0c87e1aed33ca8753bfb5bd9750c8513455ad2a75f96b07546c2cf5e3da12"
+      }
     },
     {
       "task_id": "b1-g-003",
@@ -62,7 +72,12 @@
           "day": 30,
           "prompt_fi": "Kirjoita lyhyt viesti: missä olet nyt ja milloin palaat kotiin."
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:0047a244765c5585a35f12d5ede8c82a33192d0f8b4038759df895bb3df09f1a"
+      }
     },
     {
       "task_id": "b1-g-004",
@@ -81,7 +96,12 @@
           "day": 30,
           "prompt_fi": "Ystävä tarvitsee apua uudessa kaupungissa. Kirjoita, kenelle hän voisi soittaa ja miksi."
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:8f415d5bdcfe9747d27afbb4ee9d1f34c3216101345f58987dbc3a6ebd86704b"
+      }
     }
   ]
 }

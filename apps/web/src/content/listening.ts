@@ -6,7 +6,7 @@ import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsal
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
 import inferenceBank from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
 import glossBank from "../../../../learning/exercises/b1/audio-long/listening-glosses-v1.json";
-import { isPublishedItem, learnerPool } from "./release.ts";
+import { builtFrom, knownUnits, learnerPool, showsDraft } from "./release.ts";
 
 type Story = { id: string; title_fi: string; audio_path: string; transcript_path: string; duration_seconds: number; narrator: string;
   rights: string; audio_source: string; teacher_review: string; questions: { prompt_fi: string; options_fi: string[]; correct_index: number }[]; review_card?: unknown };
@@ -42,20 +42,23 @@ export type TrainingListening = ListeningLesson & { topic?: string; transcript_t
 const THEME_PLACE: Record<string, string> = { "01": "identity", "02": "housing", "03": "services", "04": "culture", "05": "travel",
   "06": "health", "07": "work", "08": "environment", "09": "society" };
 const themeFiles = import.meta.glob("../../../../learning/exercises/b1/themes/*.json", { eager: true, import: "default" }) as
-  Record<string, { id: string; reading: { title_fi: string }; listening: { title_fi: string } }>;
+  Record<string, { id: string; reading: { title_fi: string }; listening: { title_fi: string }; speaking: object[]; writing: object[]; chunks: object[] }>;
+// Theme units are stored apart from the recordings made of them: known here, so a recording's lesson can be tied to its title's unit.
+for (const f of Object.values(themeFiles)) knownUnits(f.reading, f.listening, ...f.speaking, ...f.writing, ...f.chunks);
 type InferenceItem = { id: string; title_fi: string };
 const inferenceItems = (inferenceBank as unknown as { items: InferenceItem[] }).items;
 export const heldOutReading = new Set(heldOutReadingIds(inferenceItems, [...examIds]));
-const trainingTitle = (t: TrainingLesson): string | null => {
-  if (t.original_content_path.endsWith("reading-inference-bank.json")) return inferenceItems.find(i => `${i.id}-audio` === t.id)?.title_fi ?? null;
+/** The stored unit a training recording takes its Finnish title from (its text is the lesson's own transcript). */
+const trainingTitleUnit = (t: TrainingLesson): { title_fi: string } | null => {
+  if (t.original_content_path.endsWith("reading-inference-bank.json")) return inferenceItems.find(i => `${i.id}-audio` === t.id) ?? null;
   const theme = Object.values(themeFiles).find(f => t.original_content_path.endsWith(`/${f.id}.json`));
-  return theme ? (t.category === "one_voice_dialogue_script" ? theme.listening.title_fi : theme.reading.title_fi) : null;
+  return theme ? (t.category === "one_voice_dialogue_script" ? theme.listening : theme.reading) : null;
 };
 export const trainingLessons: TrainingListening[] = learnerPool((training as unknown as { lessons: TrainingLesson[] }).lessons).flatMap(t => {
   if (heldOutReading.has(t.id.replace(/-audio$/, ""))) return [];                      // a withheld check text, never in LEARN
   const normal = t.audio_versions.find(v => v.variant === "normal");
-  const title = trainingTitle(t);
-  if (!normal || !title) return [];
+  const titleUnit = trainingTitleUnit(t), title = titleUnit?.title_fi ?? null;
+  if (!normal || !titleUnit || !title) return [];
   const theme = /^(\d{2})-/.exec(t.id)?.[1];
   const lesson: TrainingListening = {
     id: t.id, title_fi: title, path: normal.path, duration_seconds: normal.duration_seconds, narrators_type: "single_finnish_tts",
@@ -73,7 +76,7 @@ export const trainingLessons: TrainingListening[] = learnerPool((training as unk
       .map(v => ({ variant: v.variant as AltRecording["variant"], path: v.path, tempo: v.tempo_multiplier })),
     ...(theme && THEME_PLACE[theme] ? { topic: THEME_PLACE[theme] } : {}),
   };
-  return validateListeningLesson(lesson) ? [lesson] : [];
+  return validateListeningLesson(lesson) ? [builtFrom(lesson, t, titleUnit)] : [];
 });
 
 /** Every lesson, incl. those an EXAM blueprint uses (for banks that exclude exam ids themselves). */
@@ -116,5 +119,5 @@ const glossSets = learnerPool((glossBank as unknown as { items: GlossSet[] }).it
 });
 export const glossesFor = (l: ListeningLesson): { id: string; glosses: ReadingGloss[]; draft: boolean; status: string } | null => {
   const g = glossSets.find(x => x.lesson_id === l.id);
-  return g ? { id: g.id, glosses: g.glosses, draft: !isPublishedItem(g), status: g.quality_status } : null;
+  return g ? { id: g.id, glosses: g.glosses, draft: showsDraft(g), status: g.quality_status } : null;
 };

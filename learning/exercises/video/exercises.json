@@ -34,7 +34,7 @@
           "id": "jenni-puhekieli-q1",
           "type": "gist",
           "prompt_fi": "Mitä Jenni kertoo suomalaisista ja amerikkalaisista?",
-          "prompt_uk": "Що Дженні розповідає про фінів та американців?",
+          "prompt_uk": "Що Єнні розповідає про фінів та американців?",
           "answer_key": null,
           "review_status": "pending"
         },
@@ -54,7 +54,12 @@
           "answer_key": null,
           "review_status": "pending"
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:04be8963b179ea4e052ac44ad237b9a29d727890c367c22b66f06a72e9089619"
+      }
     },
     {
       "id": "kinola-helsinki",
@@ -105,7 +110,12 @@
           "answer_key": null,
           "review_status": "pending"
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:3955c2d73bdff2e381f281c8959b46e3212a070ba4080752c82fa81b8e142763"
+      }
     },
     {
       "id": "claes-esittely",
@@ -156,7 +166,12 @@
           "answer_key": null,
           "review_status": "pending"
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19",
+        "content_hash": "sha256:ce62a6559c30883b596e2a09beeef50ae58687aeea7b9c143098f8d2a8612bac"
+      }
     }
   ]
 }

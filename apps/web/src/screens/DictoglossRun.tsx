@@ -92,7 +92,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
     <section className="panel" data-accent="listening" aria-labelledby="dg-title">
       <Eyebrow accent="listening">Навчання · диктоглос · <span lang="fi">{lesson.title_fi}</span></Eyebrow>
       <h1 id="dg-title" ref={heading} tabIndex={-1}>{{ listen: "Послухай уривок", write: "Відтвори, що почув(ла)", compare: "Порівняй з оригіналом", done: "Готово" }[s.phase]}</h1>
-      <TrustNote>Без автоматичної оцінки.</TrustNote>
+      <TrustNote of={lesson}>Без автоматичної оцінки.</TrustNote>
       <p className="muted">Уривок {cueIndex + 1} з {cueCount}, близько {Math.round(cue.end - cue.start)} с. Синтетичний голос, один диктор.</p>
       <audio ref={audio} preload="auto" src={audioUrl} onPlaying={sounds} onError={failed}
         onTimeUpdate={e => { if (e.currentTarget.currentTime >= cue.end) e.currentTarget.pause(); }}
