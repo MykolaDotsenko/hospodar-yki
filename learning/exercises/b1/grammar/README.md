@@ -4,7 +4,7 @@
 
 | Файл | Для чого | Правовий статус |
 |---|---|---|
-| [contextual-cloze.json](contextual-cloze.json) | Наші оригінальні YKI-подібні граматичні вправи | `project_original`, перевірка викладачем потрібна |
+| [contextual-cloze.json](contextual-cloze.json) | Наші оригінальні YKI-подібні граматичні вправи | `project_original`; вичитано мовним редактором-ШІ (раунди 19.12 і 20.12.2026, `learning/editor-checks.json`) |
 | [rektio-v1.json](../../../../knowledge/dictionaries/b1/rektio-v1.json) | 40 наші моделі дієслівного керування і речень | `project_original`, teacher pending |
 | [ftb-frequency-cloze-v1.json](ftb-frequency-cloze-v1.json) | 120 справжніх корпусних речень/пропусків із граматичними тегами | **FIN-CLARIN, CC BY 4.0**, див. нижче; teacher pending |
 

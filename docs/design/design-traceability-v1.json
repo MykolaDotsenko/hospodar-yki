@@ -1889,6 +1889,10 @@
         {
           "file": "apps/web/e2e/research-design.spec.ts",
           "contains": "AC-43 / COG-05: after feedback the single form cue never borrows a skill colour, and only one cue and one status note show"
+        },
+        {
+          "file": "apps/web/src/content/repairCues.test.ts",
+          "contains": "each cue was read against every task of its tag; a new task of a tag fails until its cue is read again"
         }
       ]
     },
@@ -14401,9 +14405,13 @@
         {
           "file": "packages/domain/test/bottleneck.test.ts",
           "contains": "a first answer given ≥ 7 days after the previous practice is reported as delayed evidence — not as mastery"
+        },
+        {
+          "file": "apps/web/src/content/workshop.test.ts",
+          "contains": "every family holds at least 9 proofread tasks, so a weak-spot set and its day-7 check on a new task do not run out after the first round"
         }
       ],
-      "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. The families draw on 28 cloze tasks (3–8 per family), so new tasks run out fast — more proofread tasks per family are needed."
+      "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 20.12.2026 the families draw on 63 cloze tasks (9–16 per family; 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
     },
     {
       "id": "prompted-self-repair",
@@ -14495,6 +14503,10 @@
         {
           "file": "packages/domain/test/r08-learner.test.ts",
           "contains": "R08 learner route: every proofread R08 task is open to learners; meaning and form are kept as separate first evidence; repair guided, transfer ungraded"
+        },
+        {
+          "file": "apps/web/src/content/repairCues.test.ts",
+          "contains": "each cue was read against every task of its tag; a new task of a tag fails until its cue is read again"
         }
       ],
       "gap": "Contextual cloze with tag-specific repair. Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row, apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Still missing: 14 tasks are a small bank (A2.2–B1 cases, stems, rektio); no delayed unseen R08 test; no measured learning effect."
@@ -15255,9 +15267,13 @@
         {
           "file": "packages/domain/test/practice.test.ts",
           "contains": "rektio: the revealed pattern is its Finnish name, never the file key"
+        },
+        {
+          "file": "apps/web/src/content/workshop.test.ts",
+          "contains": "every family holds at least 9 proofread tasks, so a weak-spot set and its day-7 check on a new task do not run out after the first round"
         }
       ],
-      "gap": "Interleaving across confusable forms is built into the workshop sets (cloze families); the rektio practice cards are interleaved by case — due problem phrases and the next new card switch case (elatiivi / illatiivi / partitiivi …) instead of repeating one case in a block; chunks are deliberately not interleaved (research #27: forced interleaving of plain word lists did not help). Ordinary R06 cloze missions are now interleaved by grammar form too: the R06 order is kept, except that the next mission is never a second block of the form just finished today (the R06 top task moves one place and the learner sees why); a new day starts with the plain R06 order. Limits: the cloze bank has only 1–2 tasks per form, so such blocks are rare; no comparison with blocked order has been run (research #27 counter-evidence applies)."
+      "gap": "Interleaving across confusable forms is built into the workshop sets (cloze families); the rektio practice cards are interleaved by case — due problem phrases and the next new card switch case (elatiivi / illatiivi / partitiivi …) instead of repeating one case in a block; chunks are deliberately not interleaved (research #27: forced interleaving of plain word lists did not help). Ordinary R06 cloze missions are now interleaved by grammar form too: the R06 order is kept, except that the next mission is never a second block of the form just finished today (the R06 top task moves one place and the learner sees why); a new day starts with the plain R06 order. Limits: the cloze bank has 2–5 tasks per form (63 tasks since 20.12.2026), so such blocks stay rare; no comparison with blocked order has been run (research #27 counter-evidence applies)."
     },
     {
       "id": "yki-mock",
