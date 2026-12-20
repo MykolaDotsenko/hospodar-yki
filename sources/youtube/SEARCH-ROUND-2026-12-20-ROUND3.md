@@ -43,6 +43,12 @@ downloaded. Candidates seen in the one answer that came back (not imported): his
 a CC0 photo of the sauna and laundry building on Vallisaari, Helsinki. The 97 catalogued Commons recordings stay in
 [commons-finnish-audio-candidates-2026-12-19.json](../audio/commons-finnish-audio-candidates-2026-12-19.json).
 
+## Second download attempt (later on 20.12.2026)
+
+A file-server thumbnail answered 200 again, so the 89 catalogued recordings not yet in the app (8 of the 97 are already
+imported) were requested one by one with pauses of 1.5–15 s and a generic client name. Every original and every
+transcoded copy answered HTTP 429; nothing was downloaded, and the attempt was stopped rather than retried in a loop.
+
 ## Next round
 
 Photos for identity, work, culture and housing (a laundry room, a taloyhtiö sauna, an office, a construction site,
