@@ -74,6 +74,26 @@ test("video mission: a video that does not open ends the mission honestly — sa
   await expect(page.getByTestId("ext-not-found")).toContainText("Відео на YouTube іноді прибирають");
 });
 
+test("video mission (chapters and time codes): a long video names its part with player times; the link opens at that part, before and after the own answer", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-external").click();
+  await page.getByRole("list", { name: /Відео на YouTube/ }).getByRole("button", { name: /Yhteisöllisyys Suomessa/ }).click();
+  await expect(page.getByTestId("ext-segment")).toHaveText("Дивись лише розділ «Maaseutu ja Helsinki»: 7:32–10:00. Посилання відкриває відео одразу з 7:32.");
+  await expect(page.getByTestId("ext-segment").locator("span[lang=fi]")).toHaveText("«Maaseutu ja Helsinki»");
+  await expect(page.getByTestId("ext-source")).toHaveAttribute("href", "https://www.youtube.com/watch?v=dKVH9RdVWe4&t=452s");
+  await expect(page.locator(".prompt")).toContainText("Katso jakso «Maaseutu ja Helsinki»");
+  await page.getByLabel(/Твоя відповідь фінською/).fill("Maalla naapurit tuntevat toisensa.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  // The self-check asks to watch again: the same part and the same link are right there, no going back.
+  await expect(page.getByTestId("ext-reflection")).toBeVisible();
+  await expect(page.getByTestId("ext-segment")).toContainText("7:32–10:00");
+  await expect(page.getByTestId("ext-source-again")).toHaveAttribute("href", "https://www.youtube.com/watch?v=dKVH9RdVWe4&t=452s");
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: /Далі: нова ситуація/ }).click();
+  await expect(page.getByTestId("ext-source-again")).toHaveCount(0);                            // the new situation has no video
+  await expect(page.getByTestId("ext-segment")).toHaveCount(0);
+});
+
 test("external mission (CURATED-09): a track that cannot be found ends the mission honestly — nothing saved, nothing invented", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-external").click();

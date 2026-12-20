@@ -223,7 +223,12 @@
       "material_kind": "youtube_video",
       "publisher": "Suomen kurssi",
       "source_page": "https://www.youtube.com/watch?v=n0KT2aXbfF4",
-      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "segment": {
+        "start_seconds": 71,
+        "end_seconds": 275,
+        "label_fi": "Hitaampi kerronta"
+      },
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці одразу з початку потрібного розділу; застосунок його не копіює й не вбудовує. Подивися лише цей розділ один раз без субтитрів, потім відповідай.",
       "license": "youtube_link_only_no_redistribution_license_assumed",
       "access": "external_link_only",
       "media_binaries_imported": 0,
@@ -233,15 +238,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin, mitä Laura tekee päivän aikana: ainakin kolme asiaa oikeassa järjestyksessä. Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Подивися відео ще раз; субтитри, якщо вони є, — лише тепер. Перевір порядок подій. Випиши два вирази часу, які ти почув(ла) (час на годиннику чи частину дня).",
+        "independent_prompt_fi": "Katso jakso «Hitaampi kerronta» ilman tekstitystä. Kirjoita omin sanoin, mitä Laura tekee päivän aikana: ainakin kolme asiaa oikeassa järjestyksessä. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися той самий розділ ще раз; субтитри, якщо вони є, — лише тепер. Перевір порядок подій. Випиши два вирази часу, які ти почув(ла) (час на годиннику чи частину дня).",
         "transfer_prompt_fi": "Uusi naapurisi kysyy, millainen tavallinen arkipäiväsi on. Kerro hänelle päivästäsi aamusta iltaan.",
         "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, mitä Laura tekee päivän aikana. Kerro sitten, mitä sinä teit eilen aamusta iltaan. Käytä mennyttä aikamuotoa."
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-video",
-        "content_hash": "sha256:3dc87dc40a764b818aef795cb82b16f1eb7b25552130387e84cb4f77401ea613"
+        "round": "2026-12-20-segments",
+        "content_hash": "sha256:06075598fc6995c85c3d4798daddbdf66c297b03ac6a3b4e9a991f57f568470b"
       }
     },
     {
@@ -553,7 +558,12 @@
       "material_kind": "youtube_video",
       "publisher": "Finnish Flow",
       "source_page": "https://www.youtube.com/watch?v=cJmmKAmAslw",
-      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Відео довге: подивися лише частину, яку називає завдання, один раз без субтитрів, потім відповідай.",
+      "segment": {
+        "start_seconds": 0,
+        "end_seconds": 185,
+        "label_fi": "Kaupungin esittely ja haastattelun alku"
+      },
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці одразу з початку потрібного розділу; застосунок його не копіює й не вбудовує. Подивися лише цей розділ один раз без субтитрів, потім відповідай.",
       "license": "youtube_link_only_no_redistribution_license_assumed",
       "access": "external_link_only",
       "media_binaries_imported": 0,
@@ -563,15 +573,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Katso videon alusta noin kolme minuuttia ilman tekstitystä. Kirjoita omin sanoin: mitä puhujat kertovat elämästä Jyväskylässä? Kirjoita kaksi asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Подивися ту саму частину ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові вирази, якими мовці описують місто, і речення, у якому вони звучать.",
+        "independent_prompt_fi": "Katso jakso «Kaupungin esittely ja haastattelun alku» ilman tekstitystä. Kirjoita omin sanoin: mitä jaksossa kerrotaan Jyväskylästä ja puhujista? Kirjoita kaksi asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися ту саму частину ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові вирази, якими в цьому розділі описують місто, і речення, у якому вони звучать.",
         "transfer_prompt_fi": "Uusi työkaverisi muuttaa kotikaupunkiisi. Kerro hänelle kaupungin hyvistä ja huonoista puolista ja anna yksi neuvo.",
-        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä puhujat kertoivat Jyväskylästä ja miten se eroaa kotikaupungistasi."
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä jaksossa kerrottiin Jyväskylästä ja miten se eroaa kotikaupungistasi."
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-video2",
-        "content_hash": "sha256:6b381031f2a42604ade5d929437f36356b539db9862bb22d99acf38af4ed685b"
+        "round": "2026-12-20-segments",
+        "content_hash": "sha256:33a611d2f8283d66399cec5fc449dfc3fc1c60893ea5e3854e7ca7e029a902cf"
       }
     },
     {
@@ -583,7 +593,12 @@
       "material_kind": "youtube_video",
       "publisher": "Learn Finnish with Finking Cap",
       "source_page": "https://www.youtube.com/watch?v=dKVH9RdVWe4",
-      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Відео довге: подивися лише частину, яку називає завдання, один раз без субтитрів, потім відповідай.",
+      "segment": {
+        "start_seconds": 452,
+        "end_seconds": 600,
+        "label_fi": "Maaseutu ja Helsinki"
+      },
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці одразу з початку потрібного розділу; застосунок його не копіює й не вбудовує. Подивися лише цей розділ один раз без субтитрів, потім відповідай.",
       "license": "youtube_link_only_no_redistribution_license_assumed",
       "access": "external_link_only",
       "media_binaries_imported": 0,
@@ -593,15 +608,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Katso videon alusta noin kolme minuuttia ilman tekstitystä. Kirjoita omin sanoin: mitä puhujat sanovat yhteisöllisyydestä maalla ja kaupungissa? Kirjoita yksi asia kummastakin, jos kuulit ne. Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Подивися ту саму частину ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові вирази про спільноту й сусідів і речення, у якому вони звучать.",
+        "independent_prompt_fi": "Katso jakso «Maaseutu ja Helsinki» ilman tekstitystä. Kirjoita omin sanoin: mitä puhujat sanovat elämästä maaseudulla ja Helsingissä? Kirjoita yksi asia kummastakin, jos kuulit ne. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися ту саму частину ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові вирази про життя в селі чи в місті та речення, у якому вони звучать.",
         "transfer_prompt_fi": "Olet muuttanut uuteen taloyhtiöön. Kirjoita ilmoitustaululle viesti naapureille: ehdota yhteistä tekemistä, kerro aika ja paikka ja perustele, miksi se on hyvä idea.",
-        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, miten puhujat kuvasivat yhteisöllisyyttä ja mitä mieltä itse olet."
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä puhujat sanoivat maaseudusta ja Helsingistä. Kerro sitten, missä itse asuisit mieluummin ja miksi."
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-video2",
-        "content_hash": "sha256:886c7b4e29582aae96ec0c4299fc5a06c49548c422e011751421f433fccc5cee"
+        "round": "2026-12-20-segments",
+        "content_hash": "sha256:aca776b43ab4f8921582e3659e5865cb92f1e80cebe4c27264ef387ee2ed51ad"
       }
     },
     {
@@ -643,7 +658,12 @@
       "material_kind": "youtube_video",
       "publisher": "YKI test & beyond - Adan ja Vickyn kielikerho",
       "source_page": "https://www.youtube.com/watch?v=aUZZsKLXSLk",
-      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Відео довге: подивися лише частину, яку називає завдання, один раз без субтитрів, потім відповідай.",
+      "segment": {
+        "start_seconds": 25,
+        "end_seconds": 216,
+        "label_fi": "Lupiinit ja vieraslajit"
+      },
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці одразу з початку потрібного розділу; застосунок його не копіює й не вбудовує. Подивися лише цей розділ один раз без субтитрів, потім відповідай.",
       "license": "youtube_link_only_no_redistribution_license_assumed",
       "access": "external_link_only",
       "media_binaries_imported": 0,
@@ -653,15 +673,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Katso videosta uutinen lupiineista ilman tekstitystä. Kirjoita omin sanoin: miksi lupiinit ovat ongelma? Jos uutisessa kerrotaan, mitä asialle voi tehdä, kirjoita sekin. Mainitse vain kuulemasi tiedot.",
+        "independent_prompt_fi": "Katso jakso «Lupiinit ja vieraslajit» ilman tekstitystä. Kirjoita omin sanoin: miksi lupiinit ovat ongelma? Jos jaksossa kerrotaan, mitä asialle voi tehdä, kirjoita sekin. Mainitse vain kuulemasi tiedot.",
         "reflection_uk": "Подивися ту саму частину ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові вирази про природу і речення, у якому вони звучать.",
         "transfer_prompt_fi": "Taloyhtiösi pihalla kasvaa paljon lupiineja. Kirjoita isännöitsijälle: kerro, miksi ne ovat ongelma, ja ehdota, mitä asukkaat voisivat tehdä yhdessä.",
-        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä uutisessa kerrottiin lupiineista ja mitä mieltä olet asiasta."
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä jaksossa kerrottiin lupiineista ja mitä mieltä olet asiasta."
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-video2",
-        "content_hash": "sha256:88f94975dc09c71cf9b60999fa34d116c6b59efb77ca4597128ed2bd4c41ad63"
+        "round": "2026-12-20-segments",
+        "content_hash": "sha256:76eb4bc90ce47a7901901f56693338a04415b2e3fd575fb2875e9baaa377641f"
       }
     },
     {
@@ -673,7 +693,12 @@
       "material_kind": "youtube_video",
       "publisher": "Suomen kurssi",
       "source_page": "https://www.youtube.com/watch?v=bT3h2epCG64",
-      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "segment": {
+        "start_seconds": 40,
+        "end_seconds": 319,
+        "label_fi": "Hitaampi kerronta"
+      },
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці одразу з початку потрібного розділу; застосунок його не копіює й не вбудовує. Подивися лише цей розділ один раз без субтитрів, потім відповідай.",
       "license": "youtube_link_only_no_redistribution_license_assumed",
       "access": "external_link_only",
       "media_binaries_imported": 0,
@@ -683,15 +708,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä Laura tekee päivän aikana? Kirjoita kolme asiaa siinä järjestyksessä kuin kuulit ne. Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй: чи правильний порядок подій у твоїй відповіді? Випиши два вирази розмовної фінської з відео і їхні відповідники літературною мовою.",
+        "independent_prompt_fi": "Katso jakso «Hitaampi kerronta» ilman tekstitystä. Kirjoita omin sanoin: mitä Laura tekee päivän aikana? Kirjoita kolme asiaa siinä järjestyksessä kuin kuulit ne. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися той самий розділ ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй: чи правильний порядок подій у твоїй відповіді? Потім подивися наступний розділ — швидшу версію розмовною мовою — і випиши з нього два вирази розмовної фінської та їхні відповідники літературною мовою.",
         "transfer_prompt_fi": "Kirjoita ystävälle viesti eilisestä päivästäsi: mitä teit aamulla, päivällä ja illalla sekä mikä oli päivän paras hetki.",
         "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, mitä Laura teki, ja vertaa hänen päiväänsä omaasi."
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-video2",
-        "content_hash": "sha256:2a88a9c9df071704295e787f1a324d11d16456e52b0e00fedbc9ac5a6ce72da2"
+        "round": "2026-12-20-segments",
+        "content_hash": "sha256:ee24b12caccd9050a3f11817002466297cf2928092757a66f0b3a667d29161d7"
       }
     },
     {
@@ -763,7 +788,12 @@
       "material_kind": "youtube_video",
       "publisher": "Daily Finnish",
       "source_page": "https://www.youtube.com/watch?v=3DvxBATpolI",
-      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "segment": {
+        "start_seconds": 212,
+        "end_seconds": 466,
+        "label_fi": "Raitiovaunu"
+      },
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці одразу з початку потрібного розділу; застосунок його не копіює й не вбудовує. Подивися лише цей розділ один раз без субтитрів, потім відповідай.",
       "license": "youtube_link_only_no_redistribution_license_assumed",
       "access": "external_link_only",
       "media_binaries_imported": 0,
@@ -773,15 +803,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: missä paikoissa henkilö käy ensimmäisenä päivänään? Kirjoita kaksi paikkaa ja mitä hän niissä tekee. Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши з відео два нові слова про перші справи в новій країні і речення, у якому вони звучать.",
+        "independent_prompt_fi": "Katso jakso «Raitiovaunu» ilman tekstitystä. Kirjoita omin sanoin: mitä henkilö tekee raitiovaunussa ja mitä hän kysyy tai sanoo? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися той самий розділ ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши з цього розділу два нові слова і речення, у якому вони звучать.",
         "transfer_prompt_fi": "Olet juuri saapunut uuteen kaupunkiin. Kysy hotellin vastaanotossa, mistä saat bussilipun ja missä on lähin ruokakauppa.",
-        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä henkilö teki ensimmäisenä päivänään Suomessa."
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä raitiovaunussa tapahtui."
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-video2",
-        "content_hash": "sha256:8331f13f2f5661a331623b628a5c46c9c27395daa5457c3aa99a4765e1c1277c"
+        "round": "2026-12-20-segments",
+        "content_hash": "sha256:8ee958f852791129075e941dabfbb4288501b1b987c8bf3d2babbcbc171b9c07"
       }
     },
     {
@@ -883,7 +913,12 @@
       "material_kind": "youtube_video",
       "publisher": "Simple Finnish Stories",
       "source_page": "https://www.youtube.com/watch?v=BaQDWfmSCr8",
-      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "segment": {
+        "start_seconds": 68,
+        "end_seconds": 435,
+        "label_fi": "Aamun valmistelut ja IT-tuki"
+      },
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці одразу з початку потрібного розділу; застосунок його не копіює й не вбудовує. Подивися лише цей розділ один раз без субтитрів, потім відповідай.",
       "license": "youtube_link_only_no_redistribution_license_assumed",
       "access": "external_link_only",
       "media_binaries_imported": 0,
@@ -893,15 +928,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: miten Matin etätyöpäivä sujuu? Kirjoita kaksi asiaa, jotka tapahtuvat. Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про роботу з дому з відео і речення, у якому вони звучать.",
+        "independent_prompt_fi": "Katso jakso «Aamun valmistelut ja IT-tuki» ilman tekstitystä. Kirjoita omin sanoin: mitä Matti tekee aamulla ja mistä hän puhuu IT-tuen kanssa? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися той самий розділ ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши з цього розділу два нові слова про роботу з дому і речення, у якому вони звучать.",
         "transfer_prompt_fi": "Verkkoyhteytesi ei toimi etätyöpäivänä. Kirjoita esihenkilöllesi puhelimella viesti: kerro ongelmasta, mitä olet jo kokeillut ja miten hoidat päivän työt.",
-        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä Matin etätyöpäivänä tapahtui."
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä Matti teki aamulla ja mistä hän puhui IT-tuen kanssa."
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-video2",
-        "content_hash": "sha256:cd872580a5a7ea4461ed6c7b2a80da9b83d9dbb60c7fd3f3f9eda6d88771bbe7"
+        "round": "2026-12-20-segments",
+        "content_hash": "sha256:ffa127d52c848e37e51663a045a22c7a59ab3b96f1fba6dc3bb32cec3080f121"
       }
     },
     {
@@ -913,7 +948,12 @@
       "material_kind": "youtube_video",
       "publisher": "Daily Finnish",
       "source_page": "https://www.youtube.com/watch?v=Xvc3o_bSuVE",
-      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "segment": {
+        "start_seconds": 0,
+        "end_seconds": 396,
+        "label_fi": "Ilmoittautuminen"
+      },
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці одразу з початку потрібного розділу; застосунок його не копіює й не вбудовує. Подивися лише цей розділ один раз без субтитрів, потім відповідай.",
       "license": "youtube_link_only_no_redistribution_license_assumed",
       "access": "external_link_only",
       "media_binaries_imported": 0,
@@ -923,15 +963,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä opiskelija tekee ensimmäisenä päivänään yliopistossa ja mitä hän kysyy? Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про навчання з відео і речення, у якому вони звучать.",
+        "independent_prompt_fi": "Katso jakso «Ilmoittautuminen» ilman tekstitystä. Kirjoita omin sanoin: mitä opiskelija tekee, kun hän ilmoittautuu, ja mitä hän kysyy? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися той самий розділ ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши з цього розділу два нові слова про навчання і речення, у якому вони звучать.",
         "transfer_prompt_fi": "Aloitat kurssin aikuisopistossa. Kysy toimistossa, missä luokka on, mihin aikaan opetus alkaa ja mistä saat kurssikirjan.",
-        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä opiskelija teki ensimmäisenä päivänään."
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, miten opiskelija ilmoittautui."
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-video2",
-        "content_hash": "sha256:fd95ab21d053f24b0d05405f8e1a6e432504108709316d3cd1681ee2ffa0ba50"
+        "round": "2026-12-20-segments",
+        "content_hash": "sha256:c05ecd1bff22a176434a9b26b03c4268b1e369c199d4a56c77db240b55259cb5"
       }
     },
     {
@@ -973,7 +1013,12 @@
       "material_kind": "youtube_video",
       "publisher": "DailyFinnish",
       "source_page": "https://www.youtube.com/watch?v=y8RshBFnOac",
-      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "segment": {
+        "start_seconds": 3,
+        "end_seconds": 207,
+        "label_fi": "Puhelu"
+      },
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці одразу з початку потрібного розділу; застосунок його не копіює й не вбудовує. Подивися лише цей розділ один раз без субтитрів, потім відповідай.",
       "license": "youtube_link_only_no_redistribution_license_assumed",
       "access": "external_link_only",
       "media_binaries_imported": 0,
@@ -983,15 +1028,15 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä arjen tilanteita videolla on? Kirjoita kaksi tilannetta ja mitä niissä tapahtuu. Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про повсякденні справи з відео і речення, у якому вони звучать.",
+        "independent_prompt_fi": "Katso videon ensimmäinen tilanne, «Puhelu», ilman tekstitystä. Kirjoita omin sanoin: kuka soittaa ja mistä puhelussa puhutaan? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися той самий розділ ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши з цього розділу два нові слова і речення, у якому вони звучать.",
         "transfer_prompt_fi": "Lipuntarkastaja pyytää bussissa näyttämään lipun, mutta lippusovelluksesi ei aukea. Selitä tilanne ja kysy, mitä voit tehdä.",
-        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota kahdesta videon tilanteesta ja siitä, mitä niissä sanottiin."
+        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, mistä puhelussa puhuttiin."
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-video2",
-        "content_hash": "sha256:b9857abcc866ea8bf9aaced21693dd21a931b3a658cf4f2f919518eaf8b167f3"
+        "round": "2026-12-20-segments",
+        "content_hash": "sha256:9da420504611ca73c21263045d5cd3f78f0b72c50b886f6ccbaf0c4c92bfe2a4"
       }
     }
   ]

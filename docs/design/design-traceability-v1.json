@@ -5964,9 +5964,21 @@
         {
           "file": "apps/web/src/content/release.test.ts",
           "contains": "both media intakes reach release: every photo and video mission the editor did not withhold"
+        },
+        {
+          "file": "apps/web/e2e/external-missions.spec.ts",
+          "contains": "video mission (chapters and time codes): a long video names its part with player times; the link opens at that part, before and after the own answer"
+        },
+        {
+          "file": "packages/domain/test/external-mission.test.ts",
+          "contains": "video mission (chapters and time codes): a long video names one part by its catalog time; the link opens at that part; a wrong time refuses the mission"
+        },
+        {
+          "file": "scripts/validate_youtube_video_catalog.py",
+          "contains": "is not a chapter start"
         }
       ],
-      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). Since 20.12.2026, 16 Finnish-titled situational YouTube videos of the catalog are learning missions in their life places (own answer about what was heard → self-check after a second viewing → new situation without the video → recall in 1/3/7 days; ungraded; link only; tasks written from title, channel and topic tags — the task author did not watch the videos; separate AI-editor check); the other 71 catalog links stay in the media library. The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication. The second intake of 20.12.2026 added three further S2-pending photo missions, six CC BY transport voice missions and six link-only videos, including two publisher-described interviews; verified source metadata and chapter starts are not a playback or S2 review. No automatic recurring search is claimed."
+      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). Since 20.12.2026, 33 Finnish-language situational YouTube videos (17 added in media round 3 for culture, environment, society and identity, which had few) of the catalog are learning missions in their life places (own answer about what was heard → self-check after a second viewing → new situation without the video → recall in 1/3/7 days; ungraded; link only; tasks written from title, channel and topic tags — the task author did not watch the videos; separate AI-editor check); the other 54 catalog links stay in the media library (four Daily Finnish videos answered 401 on oEmbed and were left out). Nine long videos name one part by the catalog's chapter time (publisher chapter titles where the description gives them, otherwise an editorial label); the link opens the watch page at that time with YouTube's own «t» parameter, and the self-check offers the same part again; the times come from the catalog, not from playback — a person must confirm them. The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication. The second intake of 20.12.2026 added three further photo missions, six CC BY transport voice missions and six link-only videos, including two publisher-described interviews; verified source metadata and chapter starts are not a playback or S2 review. No automatic recurring search is claimed."
     },
     {
       "id": "EXAM-PILLAR-01",

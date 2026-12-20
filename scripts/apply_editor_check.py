@@ -163,8 +163,11 @@ def main() -> int:
     # A round may name the units it checked (a later round over a few new units of a file an earlier round covered);
     # then only those are marked and the earlier round's markers in the same file stay as they are.
     only = {(u["file"], u["id"]) for u in r["units"]} if isinstance(r.get("units"), list) else None
-    # Units a later round names belong to that round: re-running a whole-file round never relabels them.
-    claimed = {(u["file"], u["id"]) for rid, o in rounds.items() if rid != a.round and isinstance(o.get("units"), list) for u in o["units"]}
+    # Units a later round names belong to that round: re-running an earlier round never relabels them. A later round
+    # (lower in the file) that names a unit again — a re-check after an edit — takes the unit over.
+    order = list(rounds)
+    later = order[order.index(a.round) + 1:]
+    claimed = {(u["file"], u["id"]) for rid in later for o in [rounds[rid]] if isinstance(o.get("units"), list) for u in o["units"]}
     themes = theme_texts()
     inference = {x["id"]: x for x in load(f"{B1}/high-yield/reading-inference-bank.json")["items"]}
     files = sorted(set(ROWS) | set(themes))

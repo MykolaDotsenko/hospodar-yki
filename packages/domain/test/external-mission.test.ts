@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, externalEvidence, externalReducer, externalView, startExternal, toExternalMission, ExternalMissionError,
+import { addDiagnostic, blankState, externalEvidence, externalReducer, externalView, startExternal, toExternalMission, videoClock, ExternalMissionError,
   type ExternalMission, type ExternalSourceItem } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
@@ -101,12 +101,31 @@ describe("video missions (sources/youtube/youtube-video-missions-2026-12.json): 
     for (const m of ms as ExternalMission[]) {
       expect(m.skill, m.id).toBe("listening");
       expect(m.video, m.id).toBe(true);
-      expect(m.firstUrl, m.id).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/);
+      expect(m.firstUrl, m.id).toMatch(m.segment && m.segment.start > 0 ? /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}&t=\d+s$/ : /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/);
       expect(m.firstHost).toBe("www.youtube.com");
       expect(m.afterUrl, m.id).toBeNull();
       expect([1, 3, 7], m.id).toContain(m.laterDays);
     }
     expect((all as ExternalMission[]).every(m => !m.video)).toBe(true);                 // publisher recordings stay «запис»
+  });
+  it("video mission (chapters and time codes): a long video names one part by its catalog time; the link opens at that part; a wrong time refuses the mission", () => {
+    const withPart = (ms as ExternalMission[]).filter(m => m.segment);
+    expect(withPart.length).toBe(9);
+    const y = (ms as ExternalMission[]).find(m => m.id === "ytm-yhteisollisyys")!;
+    expect(y.segment).toEqual({ start: 452, end: 600, label_fi: "Maaseutu ja Helsinki" });
+    expect(y.firstUrl).toBe("https://www.youtube.com/watch?v=dKVH9RdVWe4&t=452s");
+    expect(y.prompt_fi).toContain("«Maaseutu ja Helsinki»");
+    const u = (ms as ExternalMission[]).find(m => m.id === "ytm-ensimmainen-paiva-yliopistossa")!;
+    expect(u.segment?.start).toBe(0);
+    expect(u.firstUrl).toMatch(/watch\?v=[A-Za-z0-9_-]{11}$/);                                  // a part from 0:00 needs no «t»
+    const v = videos.find(x => x.id === "ytm-yhteisollisyys")!;
+    for (const bad of [{ start_seconds: -1, end_seconds: 600, label_fi: "X" }, { start_seconds: 1.5, end_seconds: 600, label_fi: "X" },
+      { start_seconds: 452, end_seconds: 455, label_fi: "X" }, { start_seconds: 452, end_seconds: 600, label_fi: " " },
+      { start_seconds: "452", end_seconds: 600, label_fi: "X" }, { start_seconds: 452, end_seconds: 99999999, label_fi: "X" }])
+      expect(toExternalMission({ ...v, segment: bad }), JSON.stringify(bad)).toBeNull();
+    expect(toExternalMission({ ...v, segment: { start_seconds: 452, end_seconds: null, label_fi: "X" } })?.segment?.end).toBeNull();
+    expect(toExternalMission({ ...oph[0]!, segment: { start_seconds: 10, end_seconds: 60, label_fi: "X" } })).toBeNull();   // only a video has a timeline
+    expect([videoClock(0), videoClock(212), videoClock(466), videoClock(3725)]).toEqual(["0:00", "3:32", "7:46", "1:02:05"]);
   });
   it("video mission: only a plain watch page of a learning video is linked — no other YouTube address, no official YKI, no teacher-page trick", () => {
     const v = videos[0]!;
