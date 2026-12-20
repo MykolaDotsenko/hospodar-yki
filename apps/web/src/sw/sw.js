@@ -6,6 +6,9 @@
  *  - A new version installs and then WAITS. It activates only when the page sends SKIP_WAITING, which the app does
  *    only on the learner's click outside an active exam (update guard: an exam is never reloaded underneath them).
  *  - Cached media answers Range requests with 206 so <audio> seeking works offline.
+ *  - A Range request that goes to the network is sent with its Range header spelled out: passing the request object
+ *    through lost the header in Firefox and WebKit, the server answered 200 with the whole file where the player
+ *    expected 206, and a seek in a long recording broke (Firefox: media error mid-segment; WebKit: play() never sounded).
  *  - Never touches IndexedDB/localStorage (learner data), never caches cross-origin requests.
  */
 /* global MANIFEST */
@@ -22,6 +25,13 @@ function parseRange(header, size) {
   else { start = Number(m[1]); end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1); }
   if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= size) return "invalid";
   return { start, end };
+}
+
+/** The network request for a fetch the shell cache and media packs cannot answer. */
+function toNetwork(request) {
+  const range = request.headers.get("range");
+  if (!range) return request;
+  return new Request(request.url, { headers: { Range: range }, credentials: "same-origin", cache: "no-store" });
 }
 
 async function withRange(request, response) {
@@ -82,8 +92,8 @@ self.addEventListener("fetch", event => {
     if (shell) return shell;
     const media = await (await caches.open(MEDIA_CACHE)).match(url.href, { ignoreSearch: true, ignoreVary: true });
     if (media) return withRange(req, media);
-    return fetch(req);
+    return fetch(toNetwork(req));
   })());
 });
 
-if (typeof module !== "undefined") module.exports = { parseRange, withRange };   // unit tests only (never in the browser)
+if (typeof module !== "undefined") module.exports = { parseRange, withRange, toNetwork };   // unit tests only (never in the browser)
