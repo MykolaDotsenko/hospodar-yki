@@ -35,6 +35,7 @@ import training from "../../../../learning/exercises/b1/audio-training/index.jso
 import { heldOutReading } from "./listening.ts";
 import stories from "../../../../learning/exercises/b1/audio-long/human-stories.json";
 import pictures from "../../../../learning/exercises/a1/image-led/lessons.json";
+import photoWords from "../../../../learning/exercises/a1/image-led/photo-words-v1.json";
 import baseline from "../../../../learning/exercises/b1/diagnostics/baseline-v1.json";
 import transfer from "../../../../learning/exercises/b1/grammar/delayed-transfer-v1.json";
 import inference from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
@@ -213,6 +214,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "picture", title_uk: "Місії з фото", skills: ["writing", "vocabulary"], audio: false, source: ORIGINAL,
     where_uk: "Місії з фото (лише ті, для яких є допущене фото)", walk: { screen: "pictures", perItem: false },
     ...rows(pictures, "items", "learning/exercises/a1/image-led/lessons.json") },
+  { id: "photo-words", title_uk: "Слова з фото (після власного опису фото)", skills: ["vocabulary", "reading"], audio: false, source: ORIGINAL,
+    where_uk: "Місії з фото: крок «Приклади» після власного опису; позначені слова — у «Практиці» (без фото й перекладу)", walk: { screen: "pictures", perItem: false },
+    ...rows(photoWords, "items", "learning/exercises/a1/image-led/photo-words-v1.json") },
   { id: "diagnostic", title_uk: "Стартова діагностика: читання й аудіювання", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Діагностика: читання (письмо й говоріння діагностики — завдання з банку «Теми YKI»; власні d-w/d-s цього файлу належать пробному іспиту)", walk: { screen: "diagnostic", perItem: false },
     ...parts(baseline, ["reading", "listening", "writing", "speaking"], `${B1}/diagnostics/baseline-v1.json`) },

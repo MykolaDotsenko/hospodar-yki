@@ -2,10 +2,11 @@
  * Words met in a text come back for review (methods glosses, spaced-retrieval, keyword-mnemonic-retrieval; research #27
  * COG-01 retrieval practice, COG-08 spacing, PSY-04; registry «isolated-word-lists-only»: never a bare list of words).
  *
- * After a word gloss has shown a meaning — in a LEARN reading text, or in a listening transcript after the own answers —
- * the learner may mark the word «Повторити це слово згодом» (MARK_WORD in reading.ts / listening.ts). The final save of
- * that text schedules each marked word for the next day (scheduleMarkedWords). On its day the word comes back in
- * «Практика» as a card (practice.ts runs it like every other card):
+ * After a word gloss has shown a meaning — in a LEARN reading text, in a listening transcript after the own answers, or
+ * among the words of a photo after the own description (photoWords.ts) — the learner may mark the word «Повторити це
+ * слово згодом» (MARK_WORD in reading.ts / listening.ts / pictureMission.ts). The final save of that text schedules each
+ * marked word for the next day (scheduleMarkedWords). On its day the word comes back in «Практика» as a card
+ * (practice.ts runs it like every other card):
  *
  *   attempt   the word in ITS sentence of the text (context, not a list); the learner writes what it means there, in
  *             Ukrainian, in own words — no gloss on screen (registry glosses: «не залишати переклад видимим під час recall»)
@@ -70,8 +71,13 @@ export function glossBaseParts(base: string | undefined): { fi: string; uk: stri
     ? parts as { fi: string; uk: string }[] : null;
 }
 
-/** Where the word was met: a reading text or a listening transcript (the card says which). */
-export interface WordSource { id: string; title_fi: string; text: string; kind: "reading" | "listening" }
+/** Where the word was met: a reading text, a listening transcript or the sentences about a photo (the card says which). */
+export interface WordSource { id: string; title_fi: string; text: string; kind: "reading" | "listening" | "photo" }
+const SOURCE_LINE: Record<WordSource["kind"], string> = {
+  reading: "Речення з тексту, який ти читав(ла)",
+  listening: "Речення із запису, який ти слухав(ла)",
+  photo: "Речення про фото, яке ти описував(ла)",
+};
 
 /** The review card of one glossed word of one text; null when the word is not a whole word of the text. */
 export function wordCard(src: WordSource, g: ReadingGloss, reviewStatus: string): PracticeCard | null {
@@ -83,7 +89,7 @@ export function wordCard(src: WordSource, g: ReadingGloss, reviewStatus: string)
   return {
     id: wordCardId(src.id, g.term_fi), kind: "word", group: src.title_fi, attemptSkill: "reading", transferSkill: "writing", reviewStatus,
     prompt: [
-      { label_uk: src.kind === "reading" ? "Речення з тексту, який ти читав(ла)" : "Речення із запису, який ти слухав(ла)", text: sentence, lang: "fi", mark: g.term_fi },
+      { label_uk: SOURCE_LINE[src.kind], text: sentence, lang: "fi", mark: g.term_fi },
     ],
     reveal: [
       { label_uk: "Значення в цьому реченні", text: g.gloss_uk, lang: "uk" },

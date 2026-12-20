@@ -56,7 +56,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   await expect(page.getByText(/Сьогодні на повторення/)).toHaveCount(0);
   await expect(page.getByTestId("my-words")).toContainText("позначено 1");
   await page.getByTestId("my-words").click();
-  const row = page.getByRole("list", { name: "Мої слова з текстів" }).getByRole("button");
+  const row = page.getByRole("list", { name: "Мої слова" }).getByRole("button");
   await expect(row).toHaveCount(1);                                                                    // «Ohjaaja» was unmarked
   await expect(row).toContainText("kokoontuu");
   await expect(row).toContainText("наступне повторення 21.12.2026");
@@ -64,9 +64,9 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   // The next day: due on Home and in «Практика»; the card itself.
   await page.clock.setFixedTime(DAY2);
   await page.goto("./");
-  await expect(page.getByText("Повтори слова, які ти позначив(ла) в текстах: 1.")).toBeVisible();
+  await expect(page.getByText("Повтори слова, які ти позначив(ла): 1.")).toBeVisible();
   await page.getByTestId("nav-practice").click();
-  await expect(page.getByRole("status").filter({ hasText: "Сьогодні на повторення" })).toContainText("1 — слова, які ти позначив(ла) в текстах.");
+  await expect(page.getByRole("status").filter({ hasText: "Сьогодні на повторення" })).toContainText("1 — слова, які ти позначив(ла).");
   await page.getByRole("button", { name: "Повторити" }).click();
   await expect(page.locator("#pr-run [lang=fi]")).toHaveText("Kirjaston kielikahvila");
   await expect(page.locator(".word-asked")).toHaveText("kokoontuu");
@@ -94,7 +94,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   await page.getByRole("button", { name: "До списку карток" }).click();
   await expect(page.getByText(/Сьогодні на повторення/)).toHaveCount(0);
   await page.getByTestId("my-words").click();
-  await expect(page.getByRole("list", { name: "Мої слова з текстів" }).getByRole("button")).toContainText("наступне повторення 22.12.2026");
+  await expect(page.getByRole("list", { name: "Мої слова" }).getByRole("button")).toContainText("наступне повторення 22.12.2026");
 });
 
 test("a word met in a listening transcript: marked in the review after the own answers, kept over a reload, back the next day as a sentence from the recording", async ({ page }) => {

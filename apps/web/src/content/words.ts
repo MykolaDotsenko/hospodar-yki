@@ -1,6 +1,7 @@
 /**
  * Words the learner marked in a text come back for review (domain words.ts; methods glosses, spaced-retrieval,
- * keyword-mnemonic-retrieval). One review card per glossed word of a LEARN reading text or long listening lesson, built
+ * keyword-mnemonic-retrieval). One review card per glossed word of a LEARN reading text or long listening lesson and per
+ * word of a photo (content/photoWords.ts), built
  * from the gloss sets this build already shows (content/reading.ts, content/listening.ts): a release build keeps only
  * published sets, so it has none today, and a text an EXAM rehearsal uses carries no glosses at all. A card is served
  * only once the learner has marked its word (it is in their schedule); the cards are never a list to drill.
@@ -10,6 +11,7 @@ import { readingGlossSet, readingGlossStatus, readingItems } from "./reading.ts"
 import { builtFrom } from "./release.ts";
 import { glossesFor, listeningLessons, mediaFor } from "./listening.ts";
 import { practiceCards } from "./practice.ts";
+import { photoWordCardsAll } from "./photoWords.ts";
 
 /** A word card shows a sentence of its text and the gloss: its draft note follows both units. */
 const traced = <T extends object | null>(card: T, ...stored: unknown[]): T => (card ? builtFrom(card, ...stored) : card);
@@ -20,6 +22,7 @@ const built = [
     const set = glossesFor(l), text = mediaFor(l).transcript;
     return set && text ? set.glosses.map(g => traced(wordCard({ id: l.id, title_fi: l.title_fi, text, kind: "listening" }, g, set.status), l.id, set.id)) : [];
   }),
+  ...photoWordCardsAll,
 ];
 if (built.some(c => c === null || !validatePracticeCard(c))) throw new Error("a glossed word does not make a valid review card");
 /** Review cards of every glossed word in this build (served only when the learner marked the word). */
@@ -28,5 +31,5 @@ export const wordCards = built as PracticeCard[];
 export const spacedCards: PracticeCard[] = [...practiceCards, ...wordCards];
 if (new Set(spacedCards.map(c => c.id)).size !== spacedCards.length) throw new Error("two review cards share an id");
 /** How «Практика» names the learner's own marked words (not a bank of its own: listed only once a word is marked). */
-export const WORD_KIND = { kind: "word" as const, title: "Мої слова з текстів",
-  about: "Слова, які ти позначив(ла) в перекладі під час читання чи аудіювання: згадай значення в реченні, потім ужий слово у власному реченні." };
+export const WORD_KIND = { kind: "word" as const, title: "Мої слова",
+  about: "Слова, які ти позначив(ла) під час читання, аудіювання чи фото-місії: згадай значення в реченні, потім ужий слово у власному реченні." };

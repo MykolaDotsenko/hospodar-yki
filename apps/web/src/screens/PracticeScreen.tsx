@@ -56,8 +56,8 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
 
   const meta = kind === "word" ? WORD_KIND : PRACTICE_KINDS.find(k => k.kind === kind);
   const dueWhat = dueWords === 0 ? "фрази й завдання, які ти минулого разу не згадав(ла)"
-    : dueWords === due.length ? "слова, які ти позначив(ла) в текстах"
-    : "фрази й завдання, які ти минулого разу не згадав(ла), і слова, позначені в текстах";
+    : dueWords === due.length ? "слова, які ти позначив(ла)"
+    : "фрази й завдання, які ти минулого разу не згадав(ла), і позначені слова";
   return (
     <section className="panel" data-accent="grammar" aria-labelledby="pr-title">
       <Eyebrow accent="grammar">Навчання · практика без підказки</Eyebrow>

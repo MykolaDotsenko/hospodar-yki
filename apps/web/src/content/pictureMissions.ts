@@ -8,6 +8,7 @@ import data from "../../../../learning/exercises/a1/image-led/lessons.json";
 import voiced from "../../../../learning/exercises/a1/audio-visual/lessons.json";
 import { illustrations, openRecordings, pictures } from "./media.ts";
 import { builtFrom, learnerPool } from "./release.ts";
+import { photoWordsFor } from "./photoWords.ts";
 
 interface VoiceLesson {
   lesson_id: string; level: string; title_uk: string; image_id: string; audio_id: string; audio_relation_uk: string;
@@ -26,7 +27,7 @@ export const voiceAsPicture = (v: VoiceLesson): PictureLesson => ({
 
 const photoMissions = learnerPool((data as unknown as { items: PictureLesson[] }).items).flatMap(l => {
   const picture = pictures.find(p => p.id === l.image_id);
-  return validatePictureLesson(l) && picture ? [builtFrom({ lesson: l, picture, audio: null, illustration: null }, l)] : [];
+  return validatePictureLesson(l) && picture ? [builtFrom({ lesson: l, picture, audio: null, illustration: null, words: photoWordsFor(picture.id) }, l)] : [];
 });
 
 /** Live voice first heard by the learner's own play; an illustration that shows a solution comes only after the first answer. */
@@ -35,7 +36,7 @@ const voiceMissions = learnerPool((voiced as unknown as { items: VoiceLesson[] }
   const picture = pictures.find(p => p.id === lesson.image_id);
   const audio = openRecordings.find(r => r.id === lesson.audio_id);
   const illustration = lesson.scaffold_illustration_id ? illustrations.find(i => i.id === lesson.scaffold_illustration_id) ?? null : null;
-  return validatePictureLesson(lesson) && picture && audio ? [builtFrom({ lesson, picture, audio, illustration }, v)] : [];
+  return validatePictureLesson(lesson) && picture && audio ? [builtFrom({ lesson, picture, audio, illustration, words: photoWordsFor(picture.id) }, v)] : [];
 });
 
 /** Photo missions in order of level (A1.3 first), so a learner finds the easy ones at the top of a growing list. */

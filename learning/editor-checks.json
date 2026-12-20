@@ -1367,6 +1367,130 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-20-photowords",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-photowords.md",
+      "not_checked_uk": "Новий банк «Слова з цього фото»: 26 фото, 130 слів у реченнях про фото і 26 коротких фінських назв. Редактор переглянув кожне фото й перевірив правдивість речень, фінську мову, переклади й словникові форми. Чи запам'ятовує учень слова без фото — не виміряно.",
+      "files": [
+        "learning/exercises/a1/image-led/photo-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-kauppatori-turku"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-s-market-kauppa"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-kerava-kerrostalo"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-espoo-bussipysakki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-turku-paakirjasto"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-intercity-junassa"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-maunula-terveysasema"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-qwensel-kahvila-turku"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tampere-kaupin-kampus-pysakki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tampere-raitiovaunu-hameenkatu"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-raitiovaunu-13"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-oulu-apteekki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-turku-pullonpalautus"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-vuosaari-hyvinvointikeskus-kela"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-jyvaskyla-nova-paivystys"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tampere-taloyhtion-jatepiste"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-jyvaskyla-lajittelupiste"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-ekopiste-pysakointihalli"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-rovaniemi-lentoasema-ekopiste"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-malmin-poliisitalo"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-oulu-aanestyspaikka"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-vantaa-ilolan-koulu"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-karkola-apteekki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-seinajoki-kela"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-voisalmi-palvelut"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tampere-isolammen-koirapuisto"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

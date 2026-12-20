@@ -49,7 +49,7 @@ function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external
       why: `Чому зараз: ${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"}. Так видно, що справді залишилося в пам'яті.` };
     case "phrase_review": {
       const words = Math.min(wordsDue, a.count), onlyWords = words === a.count;
-      return { title: `Повтори ${words === 0 ? "фрази, які минулого разу не вдалося згадати" : onlyWords ? "слова, які ти позначив(ла) в текстах" : "фрази, які минулого разу не вдалося згадати, і слова з текстів"}: ${a.count}.`,
+      return { title: `Повтори ${words === 0 ? "фрази, які минулого разу не вдалося згадати" : onlyWords ? "слова, які ти позначив(ла)" : "фрази, які минулого разу не вдалося згадати, і позначені слова"}: ${a.count}.`,
         go: "practice", cta: onlyWords ? "Повторити слова" : "Повторити фрази",
         why: `Чому зараз: настав запланований день повторення саме ${words === 0 ? "цих фраз" : onlyWords ? "цих слів" : "цих фраз і слів"}.` };
     }
