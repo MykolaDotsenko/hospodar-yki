@@ -42,7 +42,7 @@ export function PeerShare({ taskFi, requiredFi, ownTextFi, summary = "Попро
         <p>Партнер позначає місця й відповідає на питання, а виправляєш ти сам(а) — на кроці «Перепиши свій текст». Щоб дочекатися відповіді, натисни «Зберегти та вийти»: майстерня чекатиме тут, а зразок не відкриється, доки не продовжиш.</p>
         <p>Партнера спитають:</p>
         <ol className="peer-questions">{prompts.questions.map(q => <li key={q.id}>{q.question_uk}</li>)}</ol>
-        {peerPromptsDraft && <p className="muted">Питання — редакторська чернетка, ще не перевірена викладачем S2.</p>}
+        {peerPromptsDraft && <p className="muted">Питання ще не вичитав мовний редактор.</p>}
         {(canShare || canCopy) && (
           <div className="actions">
             {canShare && <button type="button" className="btn secondary" onClick={() => void share()}>Поділитися</button>}

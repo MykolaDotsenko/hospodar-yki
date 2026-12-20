@@ -40,7 +40,7 @@ export interface SessionTask {
   prefix: string;
   /** Evidence written only when the whole task is finished (e.g. `<id>-transfer`); defaults to `prefix`. */
   donePrefix?: string;
-  /** S2-published or editor-checked (release.ts isReleasableItem); drafts are planned only where the build already shows labelled drafts. */
+  /** Proofread or published (release.ts isReleasableItem); a not-yet-proofread task is planned when the build allows it, with its note. */
   releasable: boolean;
   examOnly?: boolean;
 }

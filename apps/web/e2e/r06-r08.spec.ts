@@ -51,7 +51,7 @@ test("R03/R08 reviewer preview: meaning → form → editor-tagged cause; learne
   await expect(page.getByRole("note")).toContainText("не показуються учням");
   expect(await axe(page)).toEqual([]);
   await walkR08(page, /Olen ___ \(kauppa\)/);
-  await expect(page.getByRole("note")).toContainText("не для учнів");
+  await expect(page.getByRole("note")).toContainText("Перегляд для рецензента. Відповіді не зберігаються.");
   await expect(page.locator("body")).not.toContainText("kaupassa");                 // key hidden before feedback
   await page.getByRole("button", { name: /куди\?/ }).click();                         // wrong meaning on purpose
   await expect(page.getByRole("heading", { name: "Тепер форма" })).toBeVisible();

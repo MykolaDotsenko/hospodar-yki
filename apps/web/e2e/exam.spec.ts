@@ -90,7 +90,7 @@ test("an answered open reading question shows its authored example after the fin
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
-  const open = page.locator("ol.skill-lines > li", { hasText: "Mitä pitää tehdä, jos asukas huomaa vuodon?" });
+  const open = page.locator("ol.skill-lines > li", { hasText: "Mitä asukkaan pitää tehdä, jos hän huomaa töiden jälkeen vesivuodon?" });
   await expect(open).toContainText("Без оцінки · приклад відповіді: Ilmoittaa huoltoyhtiölle mahdollisimman pian.");
   await expect(open.getByTestId("exam-example")).toHaveAttribute("lang", "fi");
   await expect(open.getByTestId("exam-own-text").locator("summary")).toHaveText("Твоя відповідь · 3 слова");   // own words stay beside it

@@ -15,7 +15,7 @@ const dataURL = path => new URL("../" + path, import.meta.url).href;
 const info = msg => { notice.textContent = msg || ""; };
 const btn = (label, act, cls="secondary") =>
   `<button type="button" class="btn ${cls}" data-action="${h(act)}">${h(label)}</button>`;
-const note = `<p class="qualification">Незалежні навчальні завдання, не офіційний YKI. Рівень і природність фінської ще потребують S2-рецензування; лише відкриті/структуровані відповіді з ключем можуть бути автоматично перевірені.</p>`;
+const note = `<p class="qualification">Незалежні навчальні завдання, не офіційний YKI. Фінську вичитав мовний редактор-ШІ; лише відкриті/структуровані відповіді з ключем можуть бути автоматично перевірені.</p>`;
 const lessonLabel = {reading:"Читання",listening:"Аудіювання",writing:"Письмо",speaking:"Говоріння"};
 const app = {view:"mission", sources:null, mission:null, diag:{index:0,played:false},
   audio:{pick:0,played:false,answer:null}, sim:{index:0,answers:[],played:false,finished:false},
@@ -261,7 +261,7 @@ function renderDelayedTransfer() {
       '<textarea id="delayed-response" name="response" lang="fi" required maxlength="1600" placeholder="Kirjoita tähän…"></textarea>'+
       '<input type="hidden" name="taskId" value="'+h(task.taskId)+'">'+
       '<input type="hidden" name="day" value="'+task.day+'">',"delayed-transfer")+
-    '<p class="muted">Перевірка іншою людиною/S2-викладачем поки не підключена. Пропущені дні не позначаються успішно виконаними заднім числом.</p>'+note);
+    '<p class="muted">Перевірка іншою людиною поки не підключена. Пропущені дні не позначаються успішно виконаними заднім числом.</p>'+note);
 }
 
 function render() {

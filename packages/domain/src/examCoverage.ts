@@ -6,7 +6,7 @@
  *  - families are derived from the form's own item and question ids through the E03 family mapping (never guessed);
  *  - topics and functions count only when the form declares them (`topic_ids`, `function_ids`); undeclared = not covered;
  *  - a form may be called a FULL exam only when every family, topic and function is covered — anything else is a
- *    practice subset and must be labelled so. Coverage is structural: it says nothing about S2 quality or 2027 fidelity.
+ *    practice subset and must be labelled so. Coverage is structural: it says nothing about content quality or 2027 fidelity.
  */
 export interface CoverageTaxonomy { families: string[]; topics: string[]; functions: string[] }
 export interface FamilyMappingRow { pattern_id: string; example_internal_ids: string[] }

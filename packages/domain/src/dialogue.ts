@@ -17,7 +17,7 @@
  *
  * Scripts only (no recording): this is reading/interaction practice, NOT listening assessment.
  *
- * Situation and turn goals (task-based, R07 meaning first; optional, Ukrainian editorial drafts pending S2): before the
+ * Situation and turn goals (task-based, R07 meaning first; optional, Ukrainian editorial texts): before the
  * learner speaks they see who they are, who the partner is and what they want (`situation_uk`), and at each own turn
  * WHAT to do in it (`intent_uk`: «запитай, чи…»), never the Finnish words — a guard refuses an item whose situation or
  * turn goal already prints a Finnish word of the learner's scripted line.

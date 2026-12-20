@@ -34,11 +34,11 @@
           "correct_index": 0
         },
         {
-          "prompt_fi": "Millaista sää oli, kun prinsessa tuli kaupungin portille?",
+          "prompt_fi": "Millainen sää oli, kun prinsessa tuli kaupungin portille?",
           "options_fi": [
             "Kova ukkosmyrsky",
-            "Aurinkoista ja lämmintä",
-            "Pakkasta ja lunta"
+            "Aurinkoinen ja lämmin päivä",
+            "Kova pakkanen ja lumisade"
           ],
           "correct_index": 0
         },
@@ -60,7 +60,12 @@
           ],
           "correct_index": 0
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:42fd193b2ea96fc747e0b8569c0dff2a4065594972b893234f5976a07ba55dc7"
+      }
     }
   ],
   "count": 1

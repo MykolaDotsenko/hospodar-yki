@@ -5,7 +5,6 @@ import { externalLinks } from "../content/externalLinks.ts";
 import { learnMore } from "../content/learnMore.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { TrustNote } from "../ui/TrustNote.tsx";
-import { IN_RELEASE } from "../content/release.ts";
 import { durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { EchoPlayer } from "../ui/EchoPlayer.tsx";
@@ -181,7 +180,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
                       <a href={l.url} target="_blank" rel="noopener noreferrer"><span lang="fi">{l.title}</span> ↗</a>
                       <p className="muted">{[l.by, l.level, l.host].filter(Boolean).join(" · ")}</p>
                       <p><UkWithFi text={l.why_uk} /></p>
-                      {l.prompt_fi && !IN_RELEASE && <p>Після перегляду спробуй сам(а) (чернетка): <span lang="fi">{l.prompt_fi}</span></p>}
+                      {l.prompt_fi && <p>Після перегляду спробуй сам(а) (завдання ще не вичитано): <span lang="fi">{l.prompt_fi}</span></p>}
                     </li>
                   ))}
                 </ul>
@@ -196,8 +195,8 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
                   {l.model_answer_shown_in_video && (               /* own attempt first, the model only after (LE-01) */
                     <p data-testid="model-answer-note">У відео є зразкова відповідь. Спершу виконай завдання сам(а), потім дивись, як відповіли там.</p>
                   )}
-                  {l.original_question_seeds?.length && !IN_RELEASE ? (                 /* draft Finnish questions: beta builds only */
-                    <><p>Питання до перегляду (чернетки):</p><ul lang="fi">{l.original_question_seeds.map(q => <li key={q.id}>{q.prompt_fi}</li>)}</ul></>
+                  {l.original_question_seeds?.length ? (                 /* Finnish questions not proofread yet: labelled, every build */
+                    <><p>Питання до перегляду (ще не вичитано):</p><ul lang="fi">{l.original_question_seeds.map(q => <li key={q.id}>{q.prompt_fi}</li>)}</ul></>
                   ) : null}
                   {l.chapters?.some(c => c.title_fi && Number.isSafeInteger(c.start_seconds) && c.start_seconds >= 0) && (
                     <details><summary>Розділи за описом автора (ще не перевірені)</summary>

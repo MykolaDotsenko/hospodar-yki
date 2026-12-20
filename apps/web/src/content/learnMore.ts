@@ -2,7 +2,7 @@
  * «Де вчитися далі» (CURATED-09): saved link catalogs as link cards in the media library — publisher series, single
  * Yle Areena episodes and open materials. Nothing is downloaded, copied or embedded. Each link passes admitCatalogLink
  * (https, reviewed learning host, not official YKI); competitor platforms kept for product comparison never reach learners.
- * Draft Finnish prompts (S2-pending) are shown only in beta builds.
+ * Draft Finnish prompts (not yet proofread) are shown only in beta builds.
  */
 import { admitCatalogLink } from "@hospodar/domain";
 import series from "../../../../sources/publishers/publisher-series-catalog.json";

@@ -133,7 +133,7 @@ function mapError(e: unknown): StorageError {
   return new StorageError(isQuotaFailure(e) ? "QUOTA_OR_DISK_FULL" : "SAVE_FAILED", String((e as Error)?.message ?? e));
 }
 
-/** `close()` releases the connection — the S2 reviewer sandbox closes its throwaway database before deleting it. */
+/** `close()` releases the connection — the reviewer sandbox closes its throwaway database before deleting it. */
 export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRepository & { close(): void } {
   const db = new WebDb(dbName);
   return {

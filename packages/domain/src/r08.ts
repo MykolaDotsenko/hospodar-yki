@@ -10,9 +10,12 @@
  * `feedback` afterwards. This intentionally differs from the order in app/r08-grammar-core.mjs;
  * first-attempt evidence (meaning, form, error family) stays identical to the reference.
  *
- * Learner use requires S2-approved items. `reviewerPreview` lets an S2 reviewer walk a draft
+ * Learner use requires an item cleared for learners: `approved_S2` in the stored schema or a valid language-editor check
+ * (owner decision 20.12.2026). `reviewerPreview` lets a reviewer walk any draft
  * in the real UI; such sessions are marked and are never learner evidence.
  */
+import { isEditorCheckedItem } from "./release.ts";
+
 export const R08_CHOICES = ["location", "toward", "from", "negated_object", "completed_object", "valency", "change_state"] as const;
 export type R08Choice = typeof R08_CHOICES[number];
 export type R08ErrorFamily = "case_selection" | "stem_allomorphy" | "valency" | "object_boundedness";
@@ -61,7 +64,7 @@ export function validateR08Task(task: unknown, { requireApproved = false } = {})
   if (!t || typeof t !== "object" || !/^r08-g-\d{3}$/.test(t.id || "") ||
     t.mode !== "LEARN" || t.examOnly === true || t.heldOut === true ||
     t.origin !== "original_draft" || !["editorial_draft_pending_S2_review", "approved_S2"].includes(t.review_status) ||
-    (requireApproved && t.review_status !== "approved_S2") ||
+    (requireApproved && t.review_status !== "approved_S2" && !isEditorCheckedItem(t)) ||
     t.answerKeyReviewed !== (t.review_status === "approved_S2") ||
     typeof t.prompt_fi !== "string" || !t.prompt_fi.includes("___") ||
     typeof t.lemma_fi !== "string" || !str(t.lemma_fi) ||
@@ -83,7 +86,7 @@ export function validateR08Task(task: unknown, { requireApproved = false } = {})
 
 export function createR08Trial(task: R08Task, { reviewerPreview = false }: { reviewerPreview?: boolean } = {}): R08Session {
   if (!validateR08Task(task, { requireApproved: !reviewerPreview }))
-    throw new TypeError(reviewerPreview ? "Invalid R08 task" : "R08 requires S2-approved, original, LEARN-only task");
+    throw new TypeError(reviewerPreview ? "Invalid R08 task" : "R08 requires a checked, original, LEARN-only task");
   return Object.freeze({ version: 1, taskId: task.id, phase: "meaning", preview: reviewerPreview, supportUsed: [],
     firstMeaning: null, firstForm: null, formEvidence: null, feedback: null, repair: null, transfer: null });
 }

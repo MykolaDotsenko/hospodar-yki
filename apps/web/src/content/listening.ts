@@ -29,7 +29,7 @@ const examIds = new Set((exam as unknown as { blueprints: { skill_blocks: { item
 
 /**
  * Short synthetic recordings of the nine theme situations (a dialogue and a notice each) and of two inference texts
- * (CURATED-09: they were saved but unused). One synthetic voice; S2-pending like every draft. The notice's slower and
+ * (CURATED-09: they were saved but unused). One synthetic voice; like every lesson. The notice's slower and
  * the inference text's faster recording are offered only after the answers, to replay at another tempo.
  * The inference texts withheld for the delayed reading checks are never turned into LEARN listening.
  */
@@ -103,7 +103,7 @@ export const cuesFor = (l: ListeningLesson): VttCue[] => {
 };
 
 /**
- * Word glosses in a transcript (method glosses), from their own S2-pending bank: shown only in the review after the
+ * Word glosses in a transcript (method glosses), from their own gloss bank: shown only in the review after the
  * learner's own answers, so they change no answer. A release build keeps only published sets. A set that does not fit
  * its transcript, or that targets a lesson an EXAM rehearsal uses, fails at load (and every test with it) instead of
  * reaching a learner.

@@ -52,6 +52,6 @@ export function peerReviewSheet({ taskFi, requiredFi, ownTextFi, prompts, draft 
     `${uk.questions_intro_uk}`, `${fi.questions_intro_fi}`,
     ...prompts.questions.flatMap((q, i) => ["", `${i + 1}. ${q.question_uk}`, `   ${q.question_fi}`]),
   ];
-  if (draft) lines.push("", "Питання — редакторська чернетка, ще не перевірена викладачем фінської (S2).");
+  if (draft) lines.push("", "Питання ще не вичитав мовний редактор.");
   return lines.join("\n") + "\n";
 }

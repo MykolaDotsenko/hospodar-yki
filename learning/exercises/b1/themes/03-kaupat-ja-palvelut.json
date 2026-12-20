@@ -39,7 +39,12 @@
       }
     ],
     "id": "03-kaupat-ja-palvelut-reading-01",
-    "kind": "reading_comprehension"
+    "kind": "reading_comprehension",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-20-final",
+      "content_hash": "sha256:8ca463d3ccfa02cc90006c9bb9a2454a5a22b3e65419a9c8af86f95ad6b6a635"
+    }
   },
   "listening": {
     "title_fi": "Paketti on väärä",

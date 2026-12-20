@@ -18,8 +18,8 @@ Fourteen new missions on open-licensed Commons photos of Finnish everyday places
 
 ## Wave 4 — search round 20.12.2026
 
-Three further missions (Kärkölä pharmacy/kiosk, Seinäjoki Kela, Voisalmi local services) are unreviewed and beta-only. All 25 photo missions have matching, verified local JPEG files, with no official YKI score. The separate six transport voice missions use local publisher-licensed recordings after the learner starts playback, and remain beta-only pending independent editor/S2 review.
+Three further missions (Kärkölä pharmacy/kiosk, Seinäjoki Kela, Voisalmi local services) and the separate six transport voice missions were subsequently proofread in the owner-accepted 2026-12-20-final editor round. All 25 photos at that stage had matching verified JPEG files; output remains ungraded.
 
 ## Wave 5 — outdoor interaction (20.12.2026)
 
-One B2.1 mission adds argumentation about shared outdoor areas, with a real Tampere dog-park photo (DaysBrief205, CC BY-SA 4.0), a source-free new residents’ meeting situation and named seven-day recall. Total: 26 verified photos and 26 independent picture missions. This new task is an unchecked draft and beta-only. [Media search report](../../../../sources/audio/SEARCH-ROUND-2026-12-20-OUTDOORS.md).
+One B2.1 mission adds argumentation about shared outdoor areas, with a real Tampere dog-park photo (DaysBrief205, CC BY-SA 4.0), a source-free new residents’ meeting situation and named seven-day recall. Total: 26 verified photos and 26 independent picture missions. This new task is not yet proofread and reaches release with that explicit note under the owner decision 20.12.2026. [Media search report](../../../../sources/audio/SEARCH-ROUND-2026-12-20-OUTDOORS.md).

@@ -429,7 +429,12 @@
           "sha256": "94a142f8ab5d9d3a0b44e62f6885d7ff43bfb70401f322927476495a78f24757",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:36f34863ea046fdc94275f5106ed596cde43f45d5d55e64d052304762427a4bc"
+      }
     },
     {
       "id": "04-kulttuuri-dialogue",
@@ -921,14 +926,14 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Kuinka monena päivänä koulutus järjestetään?",
+          "prompt_fi": "Milloin koulutus järjestetään?",
           "options": [
-            "Kolmena maanantaina",
-            "Kolmena perjantaina",
+            "Maanantaisin iltapäivällä",
+            "Perjantaisin aamupäivällä",
             "Joka arkipäivä"
           ],
           "correct_index": 0,
-          "explanation_uk": "У тексті «kolmena maanantai-iltapäivänä».",
+          "explanation_uk": "Навчання відбувається по понеділках після обіду, з 15 до 17 («maanantai-iltapäivänä kello 15–17»).",
           "id": "07-tyo-r-q1"
         },
         {
@@ -980,7 +985,12 @@
           "sha256": "64fa5c95197e02595b00cbc328ad10dc2b2f46d847268aca30472b38ff274721",
           "contains_human_voices": false
         }
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:0a7dc132f564cba2ba125ccacd8a0f06f18c9db834999f2beb3dfb27994dc323"
+      }
     },
     {
       "id": "08-ymparisto-dialogue",

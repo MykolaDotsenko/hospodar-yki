@@ -5,7 +5,7 @@
  * the end the three own replies are shown side by side, so the learner notices what changed.
  *
  *  - cues and checks are Ukrainian instructions over the existing situation: no Finnish model, no key (editorial draft,
- *    S2 review pending — e.g. how often Finns use «sinä» with officials);
+ *    not settled — e.g. how often Finns use «sinä» with officials);
  *  - replies are the learner's own Finnish, saved ungraded; the self-check is a report, never a score;
  *  - optional and stoppable after any listener; nothing locks or counts as a level.
  */
@@ -29,7 +29,7 @@ export const SAME_ACT_DIALOGUE_UK = "Ситуація та сама, що у т�
 export const sameActUk = (kind: string) => (kind === "dialogue" ? SAME_ACT_DIALOGUE_UK : SAME_ACT_UK);
 
 /** Shown with the ladder: register in Finland is not a fixed rule, and this is practice for when a situation asks for it. */
-export const REGISTER_NOTE_UK = "У Фінляндії багато хто й в установах звертається на «sinä». Тут ти тренуєш, як звучати ввічливіше, коли ситуація цього вимагає. Підказки — редакційна чернетка, їх ще перевірить викладач S2.";
+export const REGISTER_NOTE_UK = "У Фінляндії багато хто й в установах звертається на «sinä». Тут ти тренуєш, як звучати ввічливіше, коли ситуація цього вимагає.";
 
 export const REGISTER_MAX_CHARS = 800;
 

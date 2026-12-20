@@ -7,7 +7,6 @@ import type { LearnerRepository } from "./storage/learnerRepository.ts";
 import type { ExamHistoryRecord, ExamRepository } from "./storage/examRepository.ts";
 import type { VoiceStore } from "./storage/voiceStore.ts";
 import { MissionScreen } from "./screens/MissionScreen.tsx";
-import { learnerR08Tasks } from "./content/r08.ts";
 import { ImportScreen } from "./screens/ImportScreen.tsx";
 import { RetentionScreen } from "./screens/RetentionScreen.tsx";
 import { ProgressScreen } from "./screens/ProgressScreen.tsx";
@@ -50,7 +49,7 @@ import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readA
 type View = "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
 /**
  * Screens most learners do not open on every visit load on demand, so the first screen starts faster: the exam engine
- * (XState, exam screens), the media library (with its link catalog) and the S2 reviewer workspace (beta only). The
+ * (XState, exam screens), the media library (with its link catalog) and the reviewer workspace (beta only). The
  * offline app shell still precaches every chunk, so they open offline too (WEB-05).
  */
 const ExamScreen = lazy(() => import("./screens/ExamScreen.tsx").then(m => ({ default: m.ExamScreen })));
@@ -58,17 +57,17 @@ const MediaScreen = lazy(() => import("./screens/MediaScreen.tsx").then(m => ({ 
 const ReviewerScreen = lazy(() => import("./screens/ReviewerScreen.tsx").then(m => ({ default: m.ReviewerScreen })));
 const loadingScreen = <p className="muted" role="status">Відкриваю…</p>;
 
-/** The S2 reviewer workspace exists only in beta builds: a release build never shows keys or drafts. */
+/** The reviewer workspace exists only in beta builds. */
 const initialView = (): View => (location.hash === "#review" && !IN_RELEASE ? "review" : "home");
 /** Leaving the reviewer: a new entry without #review (a reload stays on Home; Back returns to the workspace). */
 const leaveReview = () => { try { history.pushState(null, "", location.pathname + location.search); } catch { /* stays one entry */ } };
-/** Release build: a learner screen whose pool has no S2-published or editor-checked item shows «Ще не перевірено» instead. */
+/** Release build: a learner screen whose pool is empty (everything withheld by the editor) shows «Тут ще порожньо» instead. */
 const EMPTY_IN_RELEASE: Partial<Record<View, boolean>> = IN_RELEASE ? {
   mission: exercises.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
   reading: readingItems.length === 0, writing: clinicItems.length === 0, listening: listeningLessons.length === 0,
   pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, exam: examBlueprints.length === 0,
 } : {};
-/** Release build: what a skill with no checked task already offers — licensed human recordings, nothing to grade. */
+/** Release build: what a skill with no task left already offers — licensed human recordings, nothing to grade. */
 const MEANWHILE: Partial<Record<View, { label: string; note: string }>> = {
   dialogue: { label: "Вимова: повторювати за живим голосом — фраза за фразою", note: "Справжні записи з медіатеки · нічого не оцінюється" },
   listening: { label: "Живі голоси в медіатеці", note: "Справжні записи з автором і ліцензією · нотатки без оцінки" },
@@ -84,7 +83,7 @@ const STUDY_AREA: Partial<Record<View, StudyArea>> = {
  */
 const VIEW_TITLE: Record<View, string> = {
   home: "Головна", mission: "Граматика в контексті", workshop: "Майстерня слабких місць", place: "Моє господарство",
-  review: "Робоче місце рецензента S2", import: "Перенесення прогресу", retention: "Відкладені перевірки", progress: "Мій прогрес",
+  review: "Робоче місце рецензента", import: "Перенесення прогресу", retention: "Відкладені перевірки", progress: "Мій прогрес",
   listening: "Аудіювання", diagnostic: "Стартова діагностика", writing: "Письмо", dialogue: "Говоріння", media: "Медіатека",
   pictures: "Фото-місії", reading: "Читання", practice: "Практика без підказки", masterclass: "Майстер-класи",
   external: "Місії із зовнішніми джерелами", exam: "Симуляція YKI", data: "Мої дані", offline: "Офлайн-доступ",
@@ -93,7 +92,7 @@ const VIEWS = Object.keys(VIEW_TITLE) as View[];
 const HOME: Nav<View, PlaceId> = { view: "home", place: null, startId: null, workshop: false, note: null };
 const screenTitle = (view: View, placeTitle?: string | null) =>
   `${view === "place" && placeTitle ? `${placeTitle} · ${VIEW_TITLE.place}` : VIEW_TITLE[view]} — Hospodar YKI`;
-/** Release build: how many checked learner tasks (S2-published or editor-checked) this build carries — shown on Home, so an empty build says so. */
+/** Release build: how many learner tasks this build carries — shown on Home, so an empty build says so. */
 const RELEASED_TASKS = exercises.length + practiceCards.length + dialogues.length + readingItems.length + clinicItems.length + listeningLessons.length + pictureMissions.length + masterclasses.length + externalMissions.length;
 
 export function App({ repository, examRepository, voiceStore, markUrl }: { repository: LearnerRepository; examRepository: ExamRepository; voiceStore: VoiceStore; markUrl: string }) {
@@ -134,7 +133,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
     document.addEventListener("visibilitychange", hidden); addEventListener("pagehide", flushOnLeave);
     return () => { document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", flushOnLeave); };
   }, []);
-  // #review opens the S2 reviewer workspace (beta). Any other #fragment is not a route: the «Перейти до змісту» skip link
+  // #review opens the reviewer workspace (beta). Any other #fragment is not a route: the «Перейти до змісту» skip link
   // (#main) used to send the learner Home from any screen, mid-task included. Leaving #review is a history step (popstate).
   useEffect(() => {
     const f = () => { if (initialView() === "review") setView("review"); };
@@ -225,7 +224,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
           )}
           {!focused && <button type="button" className="pill toggle" aria-pressed={appearance === "calm"}
             onClick={() => setAppearance(a => (a === "calm" ? "standard" : "calm"))}>Спокійний режим</button>}
-          <span className="pill" aria-live="polite">{view === "exam" ? "02 · Симуляція YKI" : view === "mission" ? "01 · Навчання" : view === "review" ? "Рецензент S2" : view === "import" || view === "progress" ? "Прогрес" : view === "data" ? "Мої дані" : view === "offline" ? "Офлайн" : view === "place" ? "Моє господарство" : view === "workshop" ? "01 · Навчання" : view === "retention" || view === "listening" || view === "diagnostic" || view === "writing" || view === "dialogue" || view === "media" || view === "pictures" || view === "reading" || view === "practice" || view === "masterclass" || view === "external" ? "01 · Навчання" : "Головна"}</span>
+          <span className="pill" aria-live="polite">{view === "exam" ? "02 · Симуляція YKI" : view === "mission" ? "01 · Навчання" : view === "review" ? "Рецензент" : view === "import" || view === "progress" ? "Прогрес" : view === "data" ? "Мої дані" : view === "offline" ? "Офлайн" : view === "place" ? "Моє господарство" : view === "workshop" ? "01 · Навчання" : view === "retention" || view === "listening" || view === "diagnostic" || view === "writing" || view === "dialogue" || view === "media" || view === "pictures" || view === "reading" || view === "practice" || view === "masterclass" || view === "external" ? "01 · Навчання" : "Головна"}</span>
         </div>
       </header>
       <main id="main" className="wrap" tabIndex={-1}>
@@ -244,8 +243,8 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         )}
         {loadError && <p className="feedback error" role="alert">Не вдалося прочитати локальний прогрес ({loadError}). Навчання працює, але нічого не буде збережено.</p>}
         {view === "home" && IN_RELEASE && (
-          <p className="feedback" role="status" data-testid="release-notice">Збірка випуску: тут лише перевірені завдання (зараз {RELEASED_TASKS}), чернеток немає.
-            {RELEASED_TASKS === 0 && " Поки що жодного — розділи покажуть «Ще не перевірено»."}</p>
+          <p className="feedback" role="status" data-testid="release-notice">Збірка випуску: завдань у ній зараз {RELEASED_TASKS}.
+            {RELEASED_TASKS === 0 && " Поки що жодного — розділи покажуть «Тут ще порожньо»."}</p>
         )}
         {/* Home appears whole once the progress is read: drawn before, its tiles slid down under the learner's finger as the
             plan, the guide and the goal arrived above them (a tap meant for one tile hit another, or nothing). */}
@@ -294,8 +293,8 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         <p className="guide-choice"><label><input type="checkbox" checked={guide} onChange={e => setGuide(e.target.checked)} /> Показувати Господаря</label></p>
         <p className="guide-choice"><label><input type="checkbox" checked={letters} onChange={e => setLetters(e.target.checked)} /> <span>Кнопки <span lang="fi">ä ö</span> під полями для фінської</span></label></p>
         {IN_RELEASE
-          ? <p data-channel="release">Збірка випуску: лише перевірені завдання, без чернеток.</p>
-          : <p><a href="#review">Режим рецензента S2 (для викладачів)</a>{learnerR08Tasks.length === 0 && " · завдання «значення → форма» з'являться після рецензії"}</p>}
+          ? <p data-channel="release">Збірка випуску.</p>
+          : <p><a href="#review">Режим рецензента (для редакторів і викладачів)</a></p>}
         </>}
       </footer>
     </>

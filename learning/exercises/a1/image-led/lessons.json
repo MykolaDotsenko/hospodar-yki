@@ -545,14 +545,19 @@
         "speaking",
         "writing"
       ],
-      "initial_prompt_fi": "Mitä paikkoja kuvassa näkyy? Mitä tekisit apteekissa?",
+      "initial_prompt_fi": "Mitä paikkoja kuvassa näkyy? Mitä apteekista voi ostaa?",
       "scaffold_after_attempt_fi": [
         "Kuvassa on apteekki ja kioski.",
         "Apteekista voi ostaa lääkkeitä."
       ],
-      "transfer_prompt_fi": "Olet apteekissa. Kysy, onko lääke saatavilla.",
+      "transfer_prompt_fi": "Olet apteekissa. Kysy, onko heillä särkylääkettä.",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:1ae4266963dd96842c9ac20121d1e8b713c536dbc3f1e702f9a0711f4c7ab600"
+      }
     },
     {
       "lesson_id": "a2-picture-kela",
@@ -568,9 +573,14 @@
         "Haluaisin kysyä hakemuksestani.",
         "Tarvitsen neuvoa lomakkeen täyttämisessä."
       ],
-      "transfer_prompt_fi": "Soitat Kelaan. Kerro, että tarvitset apua hakemuksen kanssa, ja kysy, miten saat ajan.",
+      "transfer_prompt_fi": "Soitat Kelaan. Kerro, että tarvitset apua hakemuksen tekemisessä, ja kysy, miten voit varata ajan.",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:e78e5f8c7bac17f1f41ccef8e305c91a215073645e1007523c34013d9a3bb031"
+      }
     },
     {
       "lesson_id": "b1-picture-local-services",
@@ -586,9 +596,14 @@
         "Lähellä sijaitsevat palvelut säästävät aikaa.",
         "Alueella olisi hyvä olla myös muita palveluja."
       ],
-      "transfer_prompt_fi": "Kerro kaupungin palautepalveluun, mitä palvelua omalle asuinalueellesi tarvitaan ja perustele ehdotuksesi.",
+      "transfer_prompt_fi": "Kirjoita kaupungin palautepalveluun, mitä palvelua omalle asuinalueellesi tarvitaan, ja perustele ehdotuksesi.",
       "response_status": "ungraded",
-      "availability_source": "assets/images/pictures/available.json"
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:9080662e2597d58454ba1b6013b316b51e3f140c5b2f598709685ed3d374b2ce"
+      }
     },
     {
       "lesson_id": "b2-picture-shared-outdoor-spaces",

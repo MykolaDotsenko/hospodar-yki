@@ -14,7 +14,7 @@
  *
  * Only the two keyed questions are scored, as reading: the learner reads the text even in the listening lessons, where
  * the text is a teaching text, not a transcript of the recording (the file says so), so it is never listening evidence.
- * Nothing is a YKI grade; every lesson is a draft pending S2 review.
+ * Nothing is a YKI grade; every lesson is original editorial content.
  */
 import type { Skill } from "./learner.ts";
 import { answerPlaceSegments } from "./listening.ts";

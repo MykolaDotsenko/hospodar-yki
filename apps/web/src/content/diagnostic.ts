@@ -5,7 +5,7 @@
  *
  * Listening candidates (DIAGNOSTIC_LISTENING_IDS, in order): long everyday recordings with four choice questions whose
  * themes the other parts do not use (reading: a language café; writing: language courses; speaking: moving an
- * appointment) and which no EXAM blueprint uses. One synthetic voice, S2-pending like every LEARN lesson — the screen
+ * appointment) and which no EXAM blueprint uses. One synthetic voice, like every LEARN lesson — the screen
  * says so. A run takes the first one the learner has not met (listeningProbeFor), so «ще раз» meets a new recording.
  *
  * EXAM-11: the baseline file's own production tasks (d-w1/d-w2, d-s1/d-s2) are the writing and speaking parts of the
@@ -16,7 +16,7 @@
 import { hasDiagnosticEvidence, validateBaseline, type DiagnosticBaseline, type DiagnosticListeningProbe, type DiagnosticProductionTask, type LearnerState } from "@hospodar/domain";
 import data from "../../../../learning/exercises/b1/diagnostics/baseline-v1.json";
 import { listeningLessons, mediaFor } from "./listening.ts";
-import { knownUnits, learnerPool } from "./release.ts";
+import { containerPool, knownUnits } from "./release.ts";
 
 const themeFiles = import.meta.glob("../../../../learning/exercises/b1/themes/*.json", { eager: true, import: "default" }) as
   Record<string, { writing: DiagnosticProductionTask[]; speaking: DiagnosticProductionTask[] }>;
@@ -52,8 +52,8 @@ export const probeMedia = (lessonId: string) => {
   return l ? mediaFor(l) : { audio: null, subtitles: null, transcript: null };
 };
 /** The parts the starting diagnostic shows: its reading block, the writing and the speaking task. A release build offers
- *  it only when all of them are published. */
-export const diagnosticAvailable = learnerPool([b], x => [x.reading, x.writing[0], x.speaking[0]]).length === 1;
+ *  it unless the editor withheld one of them. */
+export const diagnosticAvailable = containerPool([b], x => [x.reading, x.writing[0], x.speaking[0]]).length === 1;
 
 /**
  * Has this learner finished a starting diagnostic? Its last step is speaking: today's theme task, or «d-s1» in the

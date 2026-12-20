@@ -2,43 +2,37 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
 
 /**
- * Release build (docs/29 stage 1, code queue 2; QL-01; owner decision 19.12.2026): learners get only checked content —
- * S2-published or carrying the owner-accepted language-editor check — never an unchecked draft. No draft label may
- * appear, a section with nothing checked says «Ще не перевірено», and the reviewer workspace (keys to every task) must
- * not be reachable. Served by the second web server (port 4174).
+ * Release build (docs/29 stage 1, code queue 2; QL-01; owner decision 20.12.2026): no teacher-review gate. Learners get
+ * every task except the few a language editor withheld for a named defect; nothing mentions a teacher review; the reviewer
+ * workspace (keys to every task) is not reachable. Served by the second web server (port 4174).
  */
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   return r.violations.filter(v => v.impact === "serious" || v.impact === "critical").map(v => `${v.id}: ${v.nodes.length}`);
 }
-const draftLabels = (page: Page) => page.locator("[data-trust-note]:not([data-trust-note='release'])");
+const draftLabels = (page: Page) => page.locator("[data-trust-note]:not([data-trust-note='checked'])");
 async function home(page: Page) {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
 }
 
 test.describe("beta build (today's default)", () => {
-  test("an editor-checked task carries no draft label, a task left unchecked keeps it, and Home says who checked", async ({ page }) => {
+  test("a proofread task carries no note, Home says an AI language editor proofread and corrected the content, and no teacher review is mentioned", async ({ page }) => {
     await home(page);
-    // One honest sentence on Home: an AI language editor checked the exercises; an S2 teacher has not (owner decision 19.12.2026).
-    await expect(page.locator(".qualification")).toContainText("перевірив мовний редактор-ШІ; викладач фінської як другої мови (S2) їх ще не перевіряв");
-    await expect(page.locator(".qualification")).toContainText("Завдання, які цю перевірку не пройшли, позначено як чернетки.");
+    await expect(page.locator(".qualification")).toContainText("вичитав і виправив мовний редактор-ШІ");
+    await expect(page.locator("body")).not.toContainText("S2");
     const checked: [string, RegExp][] = [["nav-listening", /Kun verkkokaupan tilaus meni pieleen/], ["nav-speaking", /Ensimmäinen kerta kielikahvilassa/],
-      ["nav-reading", /Kirjaston kielikahvila/], ["nav-writing", /Kosteusvaurio epäilyttää/]];
+      ["nav-reading", /Kirjaston kielikahvila/], ["nav-writing", /Kosteusvaurio epäilyttää/], ["nav-listening", /Yhteinen piha, yhteinen päätös/]];
     for (const [nav, item] of checked) {
       await home(page);
       await page.getByTestId(nav).click();
       await page.getByRole("button", { name: item }).first().click();
-      await expect(page.locator(".draft-note"), nav).toHaveCount(0);
+      await expect(page.locator(".draft-note"), String(item)).toHaveCount(0);
+      await expect(page.locator("body"), String(item)).not.toContainText("S2");
     }
     await home(page);
     await page.getByRole("button", { name: /Почати місію/ }).click();
     await expect(page.locator(".draft-note")).toHaveCount(0);
-    // b1long-05: a doubtful sentence is spoken in its recording, so it stays a labelled draft until it is re-recorded.
-    await home(page);
-    await page.getByTestId("nav-listening").click();
-    await page.getByRole("button", { name: /Yhteinen piha, yhteinen päätös/ }).first().click();
-    await expect(draftLabels(page).first()).toContainText("Чернетка: ще не перевірено S2-викладачем.");
   });
 });
 
@@ -65,42 +59,40 @@ test.describe("release build", () => {
     await expect(draftLabels(page)).toHaveCount(0);
   });
 
-  test("release build: Home says how many checked tasks it carries and who checked them — an AI language editor, not an S2 teacher", async ({ page }) => {
+  test("release build: Home says how many tasks it carries and who proofread them — an AI language editor; no teacher review is mentioned", async ({ page }) => {
     await home(page);
-    await expect(page.getByTestId("release-notice")).toContainText(/Збірка випуску: тут лише перевірені завдання \(зараз [1-9]\d*\), чернеток немає\./);
-    await expect(page.locator(".qualification")).toContainText("перевірив мовний редактор-ШІ; викладач фінської як другої мови (S2) їх ще не перевіряв");
-    await expect(page.locator(".qualification")).toContainText("Завдання, які цю перевірку не пройшли, у цій збірці не показано.");
-    await expect(page.locator("footer")).toContainText("Збірка випуску: лише перевірені завдання, без чернеток.");
+    await expect(page.getByTestId("release-notice")).toContainText(/Збірка випуску: завдань у ній зараз [1-9]\d*\./);
+    await expect(page.locator(".qualification")).toContainText("вичитав і виправив мовний редактор-ШІ");
+    await expect(page.locator(".qualification")).toContainText("Кілька завдань із невиправленою помилкою в цій збірці не показано.");
+    await expect(page.locator(".qualification")).toContainText("Завдання, які ще не вичитано, позначено.");
+    await expect(page.locator("footer")).toContainText("Збірка випуску.");
     await expect(page.locator("footer").getByRole("link", { name: /рецензента/ })).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText("S2");
     await expect(draftLabels(page)).toHaveCount(0);
     expect(await axe(page)).toEqual([]);
   });
 
-  test("release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked", async ({ page }) => {
-    const entries = [/Почати місію/, /Майстерня слабких місць/, /Практика без підказки/, /Фото-місії/, /Майстер-класи/, /^Читання/, /^Аудіювання/, /^Письмо/, /^Говоріння/];
+  test("release build: every learning section and the YKI rehearsal open with tasks — no section is empty, no teacher review mentioned", async ({ page }) => {
+    const entries = [/Почати місію/, /Майстерня слабких місць/, /Практика без підказки/, /Фото-місії/, /Майстер-класи/, /^Читання/, /^Аудіювання/, /^Письмо/, /^Говоріння/, /Почати репетицію/];
     for (const name of entries) {
       await home(page);
       await page.locator("main button").filter({ hasText: name }).first().click();
       await expect(page.locator("main h1, main h2").first(), String(name)).toBeVisible();
-      await expect(page.getByRole("heading", { name: "Ще не перевірено" }), String(name)).toHaveCount(0);
-      await expect(draftLabels(page), String(name)).toHaveCount(0);
+      await expect(page.getByRole("heading", { name: "Тут ще порожньо" }), String(name)).toHaveCount(0);
+      await expect(page.locator("body"), String(name)).not.toContainText("S2");
     }
     expect(await axe(page)).toEqual([]);
-    await home(page);
-    await page.locator("main button").filter({ hasText: /Почати репетицію/ }).first().click();
-    await expect(page.getByRole("heading", { name: "Ще не перевірено" })).toBeVisible();
-    await expect(draftLabels(page)).toHaveCount(0);
   });
 
-  test("release build: a unit the editor rounds left unchecked is not offered — a recording with a doubtful sentence; a writing task written after round 1 is offered once a separate editor checked it", async ({ page }) => {
+  test("release build: units proofread in the last round reach learners — a recording once held back, the new writing tasks", async ({ page }) => {
     await home(page);
     await page.getByTestId("nav-listening").click();
     await expect(page.getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).first()).toBeVisible();
-    await expect(page.getByRole("button", { name: /Yhteinen piha, yhteinen päätös/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Yhteinen piha, yhteinen päätös/ }).first()).toBeVisible();
     await home(page);
     await page.getByTestId("nav-writing").click();
     await expect(page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).first()).toBeVisible();
-    await expect(page.getByRole("button", { name: /Ensimmäinen viesti uudelle ystävälle/ }).first()).toBeVisible();   // round 2026-12-19-media
+    await expect(page.getByRole("button", { name: /Ensimmäinen viesti uudelle ystävälle/ }).first()).toBeVisible();
     await expect(draftLabels(page)).toHaveCount(0);
   });
 
@@ -114,18 +106,32 @@ test.describe("release build", () => {
     expect(await axe(page)).toEqual([]);
   });
 
-  test("release build: the reviewer workspace is not reachable and the media library hides draft questions", async ({ page }) => {
+  test("release build: the reviewer workspace is not reachable; the media library shows its questions with their note", async ({ page }) => {
     await page.goto("./#review");
     await expect(page.locator(".today")).toBeVisible();
     await expect(page.locator("body")).not.toContainText("Робоче місце рецензента");
     await home(page);
     await page.locator("main button").filter({ hasText: "Медіатека" }).click();
     await expect(page.getByRole("heading", { name: "Медіатека" })).toBeVisible();
-    await expect(page.locator("body")).not.toContainText("Питання до перегляду");
-    await expect(draftLabels(page)).toHaveCount(0);
+    await page.getByRole("tab", { name: "Зовнішні джерела" }).click();
+    await expect(page.locator("body")).toContainText("Питання до перегляду (ще не вичитано)");
+    // Publisher titles may name the subject «S2» (suomi toisena kielenä, e.g. the VIERKO S2 textbook); no teacher review is mentioned.
+    await expect(page.locator("body")).not.toContainText(/S2-викладач|викладач\S* S2|рецензі/);
     await home(page);
     await page.locator("main button").filter({ hasText: "Я і моє життя" }).click();
     await expect(page.getByRole("heading", { name: "Я і моє життя" })).toBeVisible();
     await expect(draftLabels(page)).toHaveCount(0);
+  });
+});
+
+test.describe("release build outdoor intake", () => {
+  test.use({ baseURL: "http://127.0.0.1:4174/" });
+  test("new licensed media mission reaches release with an honest not-yet-proofread note", async ({ page }) => {
+    await home(page);
+    await page.getByTestId("nav-pictures").click();
+    await page.getByRole("button", { name: /Невимушена розмова: погода/ }).click();
+    await expect(page.getByTestId("voice-source").locator("audio")).toHaveAttribute("src", /koirasuomea-3/);
+    await expect(page.locator(".draft-note")).toContainText("ще не вичитано мовним редактором");
+    await expect(page.locator("body")).not.toContainText("S2");
   });
 });

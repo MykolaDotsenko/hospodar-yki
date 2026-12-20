@@ -178,7 +178,7 @@ export function validateExamProfileFile(f: ExamProfileFile): string[] {
   for (const d of f.dimensions) {
     if (!["F1", "F2", "F3", "F6"].includes(d.dimension)) errors.push(`DIMENSION_NOT_DECLARABLE:${d.dimension}`);
     if (!["verified", "partial", "unverified"].includes(d.status) || !d.basis_uk?.trim()) errors.push(`INVALID_DIMENSION:${d.dimension}`);
-    // Prompt realism and scoring are only verifiable by people (S2 review, calibrated raters); there is no such evidence field yet.
+    // Prompt realism and scoring are only verifiable by people (calibrated raters); there is no such evidence field yet.
     if ((d.dimension === "F3" || d.dimension === "F6") && d.status === "verified") errors.push(`NEEDS_HUMAN_EVIDENCE:${d.dimension}`);
   }
   for (const k of KINDS) if (f.profiles.filter(p => p.kind === k).length !== 1) errors.push(`PROFILE_KIND_COUNT:${k}`);

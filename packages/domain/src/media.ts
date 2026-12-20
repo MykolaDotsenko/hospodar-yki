@@ -102,7 +102,7 @@ export function shuffleOptions<T>(id: string, options: T[], correctIndex: number
  * The order a learner SEES the options of a keyed choice in: fixed per question id, independent of the file order.
  * Several authored banks put the key first in most questions (long listening 20 of 24, tenses 6 of 8, clock 3 of 3),
  * so «always the first one» passed as independent evidence. `index` is the option's place in the file: the answer
- * stores it, so a saved draft, the evidence and the S2 reviewer's view keep their meaning.
+ * stores it, so a saved draft, the evidence and the reviewer's view keep their meaning.
  * «Oikein / Väärin» keep their usual order (a fixed scale, as in the exam and the delayed checks).
  */
 export function shownChoices(id: string, options: readonly string[]): { index: number; text_fi: string }[] {

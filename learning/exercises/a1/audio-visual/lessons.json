@@ -196,7 +196,7 @@
         "Tulee halvemmaksi."
       ],
       "transfer_task_fi": "Työkaveri kysyy, miksi kuljet nykyään pyörällä. Selitä valintasi ja kysy hänen työmatkastaan.",
-      "transfer_task_uk": "Колега питає, чому ти їздиш велосипедом: поясни й постав зустрічне питання.",
+      "transfer_task_uk": "Колега питає, чому ти тепер їздиш на роботу велосипедом: поясни свій вибір і запитай, як він добирається на роботу.",
       "delayed_prompt_fi": "Kirjoita huomenna lyhyt keskustelu työmatkasta ilman mallia.",
       "scaffold_illustration_id": null,
       "review_days": [
@@ -206,7 +206,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:12513258e1fc92f2bf98c3c50c38515ff8c26d214392b4e25f49c0397c4b3481"
+      }
     },
     {
       "lesson_id": "av-a21-julkiset-2",
@@ -224,8 +229,8 @@
         "Hei, mahtuuko vielä yhdet vaunut?",
         "Joo, jos me tiivistetään vähän."
       ],
-      "transfer_task_fi": "Bussi on täynnä ja sinulla on iso laukku. Kysy kohteliaasti, onko laukulle tilaa.",
-      "transfer_task_uk": "Автобус повний: ввічливо запитай, чи є місце для великої сумки.",
+      "transfer_task_fi": "Bussi on täynnä, ja sinulla on iso laukku. Kysy kohteliaasti, onko laukullesi tilaa.",
+      "transfer_task_uk": "Автобус переповнений, а в тебе велика сумка: ввічливо запитай, чи є для неї місце.",
       "delayed_prompt_fi": "Kirjoita huomenna uusi kohtelias kysymys tilasta.",
       "scaffold_illustration_id": null,
       "review_days": [
@@ -235,7 +240,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:f7217691c37d881e8c29242ed55cbb8a3f90eb024947f1bba24ea69657d00d3b"
+      }
     },
     {
       "lesson_id": "av-a21-julkiset-3",
@@ -254,7 +264,7 @@
         "Joo."
       ],
       "transfer_task_fi": "Olet junassa ikkunapaikalla ja jäät pois. Pyydä vieressä istuvaa päästämään sinut ohi.",
-      "transfer_task_uk": "Ти біля вікна у вагоні: попроси сусіда пропустити тебе.",
+      "transfer_task_uk": "Ти сидиш біля вікна в поїзді й виходиш: попроси сусіда пропустити тебе.",
       "delayed_prompt_fi": "Kirjoita huomenna pyyntö, jolla pääset pois ruuhkaisesta junasta.",
       "scaffold_illustration_id": null,
       "review_days": [
@@ -264,7 +274,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:0eda23f29177732cfdcf8d81d4a46cac824ce6e0b6ceff5f8ce5d60a1e9bf298"
+      }
     },
     {
       "lesson_id": "av-a21-julkiset-4",
@@ -274,7 +289,7 @@
       "audio_id": "julkiset-4",
       "audio_relation": "Publisher-authored public-transport listening; photo is illustrative, not the recording location; excerpts from publisher teacher script, alignment pending",
       "audio_relation_uk": "Навчальний запис про громадський транспорт від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
-      "listen_fi": "Kuuntele lyhyt ilmaus.",
+      "listen_fi": "Kuuntele lyhyt puheenvuoro.",
       "first_task_fi": "Mitä puhuja haluaa tehdä ja milloin?",
       "first_task_uk": "Що й коли хоче зробити мовець?",
       "repair_task_fi": "Kuuntele uudelleen ja huomaa, miten pyyntö ilmaistaan.",
@@ -284,7 +299,7 @@
       ],
       "transfer_task_fi": "Haluat jäädä pois vasta kahden pysäkin päästä. Kerro siitä vieressä olevalle matkustajalle.",
       "transfer_task_uk": "Тобі виходити через дві зупинки: скажи про це пасажиру поруч.",
-      "delayed_prompt_fi": "Kirjoita huomenna, mitä sanot, kun jäät pois seuraavalla asemalla.",
+      "delayed_prompt_fi": "Kirjoita huomenna, mitä sanot, kun haluat jäädä pois seuraavalla asemalla.",
       "scaffold_illustration_id": null,
       "review_days": [
         1,
@@ -293,7 +308,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:71492360ab9256f6b5f6dceb574395ef607239de48262f7f1a71b29356c0ff6e"
+      }
     },
     {
       "lesson_id": "av-a21-julkiset-5",
@@ -311,8 +331,8 @@
         "Pääsisinkö mä tästä?",
         "Joo totta kai."
       ],
-      "transfer_task_fi": "Kirjastossa joku seisoo hyllyn edessä. Pyydä kohteliaasti päästä hyllylle.",
-      "transfer_task_uk": "У бібліотеці хтось стоїть перед потрібною полицею: ввічливо попроси доступ.",
+      "transfer_task_fi": "Kirjastossa joku seisoo juuri sen hyllyn edessä, jota tarvitset. Pyydä kohteliaasti, että pääset hyllylle.",
+      "transfer_task_uk": "У бібліотеці хтось стоїть перед потрібною тобі полицею: ввічливо попроси пропустити тебе до неї.",
       "delayed_prompt_fi": "Kirjoita huomenna uusi kohtelias pyyntö päästä ohi.",
       "scaffold_illustration_id": null,
       "review_days": [
@@ -322,7 +342,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:d23214dcc261a76ae315dd0c9c599d334b286612265e4ffbda3ddc9ae9ab1e19"
+      }
     },
     {
       "lesson_id": "av-a22-julkiset-6",
@@ -333,7 +358,7 @@
       "audio_relation": "Publisher-authored public-transport listening; photo is illustrative, not the recording location; excerpts from publisher teacher script, alignment pending",
       "audio_relation_uk": "Навчальний запис про громадський транспорт від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
       "listen_fi": "Kuuntele lyhyt keskustelu.",
-      "first_task_fi": "Mitä toinen matkustaja tarjoaa ja miksi toinen ei ota sitä vastaan?",
+      "first_task_fi": "Mitä ensimmäinen matkustaja tarjoaa ja miksi toinen ei ota tarjousta vastaan?",
       "first_task_uk": "Що пропонує один пасажир і чому інший відмовляється?",
       "repair_task_fi": "Mieti, miten tarjoukseen vastataan ja perustellaan vastaus.",
       "model_after_attempt_fi": [
@@ -341,7 +366,7 @@
         "Eiku mä jään tossa seuraavalla."
       ],
       "transfer_task_fi": "Tarjoat paikkaa toiselle matkustajalle. Hän kieltäytyy. Kirjoita molempien lyhyet puheenvuorot.",
-      "transfer_task_uk": "Запропонуй місце іншому пасажиру, який відмовляється: напиши обидві репліки.",
+      "transfer_task_uk": "Ти пропонуєш місце іншому пасажирові, а він відмовляється: напиши короткі репліки обох.",
       "delayed_prompt_fi": "Kirjoita viikon päästä uusi dialogi avun tarjoamisesta ja kohteliaasta kieltäytymisestä.",
       "scaffold_illustration_id": null,
       "review_days": [
@@ -351,7 +376,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:7471b1a7fe13d5cddc1a4f02530f59c494dc6fdbc95a55436086f0f0e63ae29e"
+      }
     },
     {
       "lesson_id": "av-a21-koirasuomea-1",
