@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "verified_count": 8,
-  "source_count": 8,
+  "verified_count": 11,
+  "source_count": 11,
   "assets": [
     {
       "id": "kauppatori-turku",
@@ -241,10 +241,89 @@
       "download_method": "Wikimedia Commons JPEG 960px thumbnail",
       "derivative_note": "Commons JPEG thumbnail; portrait files may be proportionally downsampled with Pillow to <=1200px; CC BY-SA 4.0 applies; no other edits",
       "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Qwenselin_kahvila.jpg?width=640"
+    },
+    {
+      "id": "karkola-apteekki",
+      "path": "assets/images/pictures/karkola-apteekki.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Apteekki_&_R-kioski_-_Kärkölä.jpg",
+      "author": "Abel111222",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Apteekki ja kioski Kärkölässä.",
+      "alt_uk": "Аптека та кіоск у Кяркьоля",
+      "levels": [
+        "A1.3"
+      ],
+      "topics": [
+        "health",
+        "services"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 159252,
+      "sha256": "3c9d541f8acb33ef227bdfb99d5291b5257df0a32114e979703711a3fdc7031b",
+      "width": 960,
+      "height": 671,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG thumbnail; no other edits; CC BY-SA 4.0 applies",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Apteekki_%26_R-kioski_-_K%C3%A4rk%C3%B6l%C3%A4.jpg?width=960"
+    },
+    {
+      "id": "seinajoki-kela",
+      "path": "assets/images/pictures/seinajoki-kela.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kela_welfare_authority_palace_in_Seinäjoki_Finland.jpg",
+      "author": "Kotivalo",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Kelan toimitalo Seinäjoella.",
+      "alt_uk": "Будівля Kela у Сейняйокі",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "society",
+        "services"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 186205,
+      "sha256": "071bb24867f0f49c592f34523e94f1e181a15cc66726d61e22cea7b648ec0bc5",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG thumbnail; no other edits; CC BY-SA 4.0 applies",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Kela_welfare_authority_palace_in_Sein%C3%A4joki_Finland.jpg?width=960"
+    },
+    {
+      "id": "voisalmi-palvelut",
+      "path": "assets/images/pictures/voisalmi-palvelut.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Voisalmi.jpg",
+      "author": "Mtspts",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Palveluita Voisalmessa: kauppa, huoltoasema ja apteekki.",
+      "alt_uk": "Магазини та заправка у районі Войсалмі",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "services",
+        "environment",
+        "city"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 177902,
+      "sha256": "744bfb6acf3c63410519b084564db247f855bd400bb69dcc5ac3817b0d8cf6ad",
+      "width": 960,
+      "height": 542,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons JPEG thumbnail; no other edits; CC BY-SA 4.0 applies",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Voisalmi.jpg?width=960"
     }
   ],
   "failures": [],
   "status": "binary_sha256_validated",
-  "imported_on": "2026-10-23",
+  "imported_on": "2026-12-20",
   "teacher_review": "pending"
 }

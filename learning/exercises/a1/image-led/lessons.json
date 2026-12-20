@@ -197,6 +197,60 @@
         "round": "2026-12-19",
         "content_hash": "sha256:7e2eec865c93856f916afb39ced2576a7e374ed9c9e190eff11d09f07afc173b"
       }
+    },
+    {
+      "lesson_id": "a1-picture-pharmacy",
+      "image_id": "karkola-apteekki",
+      "level": "A1.3",
+      "topic": "health",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä paikkoja kuvassa näkyy? Mitä tekisit apteekissa?",
+      "scaffold_after_attempt_fi": [
+        "Kuvassa on apteekki ja kioski.",
+        "Apteekista voi ostaa lääkkeitä."
+      ],
+      "transfer_prompt_fi": "Olet apteekissa. Kysy, onko lääke saatavilla.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json"
+    },
+    {
+      "lesson_id": "a2-picture-kela",
+      "image_id": "seinajoki-kela",
+      "level": "A2.2",
+      "topic": "society",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä asioita haluaisit selvittää Kelassa? Kerro omin sanoin.",
+      "scaffold_after_attempt_fi": [
+        "Haluaisin kysyä hakemuksestani.",
+        "Tarvitsen neuvoa lomakkeen täyttämisessä."
+      ],
+      "transfer_prompt_fi": "Soitat Kelaan. Kerro, että tarvitset apua hakemuksen kanssa, ja kysy, miten saat ajan.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json"
+    },
+    {
+      "lesson_id": "b1-picture-local-services",
+      "image_id": "voisalmi-palvelut",
+      "level": "B1.1",
+      "topic": "services",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Miten kuvan palvelut helpottavat arkea? Mitä palveluja alueelta mielestäsi puuttuu?",
+      "scaffold_after_attempt_fi": [
+        "Lähellä sijaitsevat palvelut säästävät aikaa.",
+        "Alueella olisi hyvä olla myös muita palveluja."
+      ],
+      "transfer_prompt_fi": "Kerro kaupungin palautepalveluun, mitä palvelua omalle asuinalueellesi tarvitaan ja perustele ehdotuksesi.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json"
     }
   ],
   "method": {

@@ -37,8 +37,8 @@ test("E05 audit is a dated 2026 source/repository snapshot, NOT certified audio"
  assert.equal(E05_STAGE,"REFERENCE_ONLY_NOT_LIVE");
 });
 test("Library and six B1 long lessons have real pending synthetic provenance",()=>{
- assert.equal(library.entries.length,85);
- assert.equal(library.counts.total_files,85);
+ assert.ok(library.entries.length>=85, "preserve the October historical inventory floor");
+ assert.equal(library.counts.total_files,library.entries.length);
  assert.equal(lessons.lessons.length,6);
  assert.equal(manifest.blueprints.length,2);
  assert.equal(audit.baseline.long_b1_lessons,6);

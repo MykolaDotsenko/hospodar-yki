@@ -70,7 +70,7 @@ test("A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts 
   await page.goto("./");
   await page.getByTestId("nav-pictures").click();
   const voiced = page.getByRole("list", { name: "Місії з живим голосом" });
-  await expect(voiced.getByRole("button")).toHaveCount(5);
+  await expect(voiced.getByRole("button")).toHaveCount(11);
   await voiced.getByRole("button", { name: /Магазин: попросити повторити/ }).click();
   await expect(page.getByRole("heading", { name: "Послухай і відповідай" })).toBeVisible();
   await expect(page.getByRole("img", { name: /S-market|kassat|Kassa/i })).toBeVisible();
@@ -254,4 +254,22 @@ test("a voice mission lives in its place: «Магазини та послуги
   await expect(page.getByTestId("voice-recall-when")).toContainText("Місію пройдено 01.12.2026 — 1 день тому.");
   await expect(page.locator("audio")).toHaveCount(0);
   await expect(page.locator("img")).toHaveCount(1);                                                     // only the brand mark: no photo
+});
+
+test("Kielibuusti transport: local audio, publisher examples and credit only after first answer, then source-free transfer", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-pictures").click();
+  await page.getByRole("button", { name: /Поїздка на роботу: розмова/ }).click();
+  const audio = page.getByTestId("voice-source").locator("audio");
+  await expect(audio).toHaveAttribute("src", /julkiset-1/);
+  await expect(page.getByTestId("publisher-script-credit")).toHaveCount(0);
+  await expect(page.getByText("Onks sulla kuukausilippu?")).toHaveCount(0);
+  await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill("He puhuvat työmatkasta.");
+  await page.getByRole("button", { name: "Готово" }).click();
+  await expect(page.getByText("Onks sulla kuukausilippu?")).toBeVisible();
+  await expect(page.getByTestId("publisher-script-credit")).toContainText("Emmi Pollari");
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await expect(page.locator("audio")).toHaveCount(0);
+  await expect(page.getByTestId("publisher-script-credit")).toHaveCount(0);
+  await expect(page.getByText("Onks sulla kuukausilippu?")).toHaveCount(0);
 });

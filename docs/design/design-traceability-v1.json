@@ -4908,6 +4908,10 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "discarding a draft asks first (WCAG 3.3.4): «Залишити» keeps the text and gives focus back to the button; «Так, відкинути» removes it from the device, also after a reload"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "Kielibuusti transport: six local rights-admitted recordings, one ungraded travel mission each, publisher examples only after first answer"
         }
       ],
       "gap": "Deleting the learner's own words is confirmed: every LEARN «Відкинути чернетку» (next to «Зберегти та вийти») only asks first, and the exam's «Нова репетиція» asks when the finished rehearsal holds own texts or voice (WCAG 3.3.4), so a mis-tap no longer loses them. Screen reader (TalkBack/VoiceOver) and real devices not tested."
@@ -5789,6 +5793,10 @@
       "status": "ENFORCED",
       "evidence": [
         {
+          "file": "apps/web/e2e/media.spec.ts",
+          "contains": "new YouTube chapter links (CURATED-09): publisher offsets open externally and draft tasks are labelled"
+        },
+        {
           "file": "scripts/tests/test_validate_material_usage.py",
           "contains": "test_material_usage_an_unused_saved_file_must_be_used_or_registered_with_a_reason"
         },
@@ -5907,6 +5915,10 @@
         {
           "file": "packages/domain/test/yki-audio-guide.test.ts",
           "contains": "the learner reads a learner note, never the curator's"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "Kielibuusti transport: six local rights-admitted recordings, one ungraded travel mission each, publisher examples only after first answer"
         }
       ],
       "gap": "The rule is guarded (CI fails on an unregistered unused material or a stale entry). Connected 16.11.2026: 31 of 37 synthetic recordings (18 theme lessons in their places + 2 inference texts; slower/faster versions as after-answer replays); 6 recordings of the withheld delayed-check texts are HELD_OUT. The 120 corpus form items (UD Finnish FTB, CC BY 4.0) are practice cards «Форма слова в реченні» (self-compared, never scored, source named). Tense and clock lessons are practice cards «Час дієслова й годинник» with the timeline and clock pictures after the attempt. The video exercises are each open video's questions in the media library (Finnish, Ukrainian on request, no key); the writing rubric's criteria labels (no weights) are a wider self-check on the rewrite step. The 12 masterclasses are a lesson type «Майстер-класи» (two keyed questions as reading, then own repair, own answer before the model, new situation without either; listening masterclasses open their recording's own lesson). «Де вчитися далі» in the media library: publisher series, Yle Areena episodes and open materials as link rows (admitCatalogLink: https, reviewed learning hosts, not official YKI; the competitor platforms in independent-sources.json are comparison-only and never shown). The 27 saved missions with an external source (OPH Päivää!, Helppoa suomea, VIERKO, Kielibuusti) are a lesson type «Місії із зовнішніми джерелами»: link only, own words first, the publisher's teacher answer page only after, a new situation, nothing scored; their Finnish task drafts are reviewable (REVIEWABLE_SOURCE_CATALOGS: three reviewer banks; apply and publish scripts accept these three sources/ files and no other) and reach a release build only once published. «Як виглядає іспит» on the rehearsal set-up screen (never inside an attempt): OPH pages, SOLKI organizer examples and practice videos with the time their model answers start; the A1–A2 story videos are left out. External-source missions also appear in their life places (21 of 27; 6 general ones stay in the missions list only): an editorial place map kept in apps/web so the catalogs' review hashes do not change; they never count as a door, key or YKI map cell. The YKI listening audio guide is connected too: on the rehearsal set-up screen (only with listening chosen, never inside an attempt) 14 publisher pages (VIERKO/aoe.fi, Kielibuusti, Yle, Sitra, Selkosanomat, Papunet), link-only, grouped warm-up / B1 / stretch by their level label, each labelled not an exam simulation, with the catalog's listening routine (first without text → gist and details → again → text on the publisher page → a new recording); the two script downloads are refused. Still registered: 2 logo variants (not for learners), 3 link catalogs (recording lists, S2-pending exercises, a research index), 1 synthesis source."
@@ -5920,9 +5932,13 @@
         {
           "file": "scripts/tests/test_validate_material_usage.py",
           "contains": "test_material_search_is_logged_with_a_record_and_reported_when_due_never_failing_ci_for_time"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "Kielibuusti transport: six local rights-admitted recordings, one ungraded travel mission each, publisher examples only after first answer"
         }
       ],
-      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. The rounds themselves are recurring work for an AI assistant outside the app (a scheduled task) plus a person for rights, Finnish and publication."
+      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. The rounds themselves are recurring work for an AI assistant outside the app (a scheduled task) plus a person for rights, Finnish and publication. The follow-up round of 20.12.2026 connected six transport recordings and two external interviews; no automated recurring search is claimed."
     },
     {
       "id": "EXAM-PILLAR-01",
@@ -11338,7 +11354,7 @@
         },
         {
           "file": "apps/web/src/storage/pictureDraft.test.ts",
-          "contains": "all five audio-visual lessons are offered in a beta build, each with an admitted human recording and photo"
+          "contains": "all eleven audio-visual lessons are offered in a beta build, each with an admitted human recording and photo"
         },
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
@@ -14138,9 +14154,13 @@
         {
           "file": "packages/domain/test/form-cue.test.ts",
           "contains": "every conditional and passive line of the bank says which form it needs, on a line of its own"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "Kielibuusti transport: six local rights-admitted recordings, one ungraded travel mission each, publisher examples only after first answer"
         }
       ],
-      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured."
+      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; pending S2 and outcome research."
     },
     {
       "id": "yki-constructive-alignment",
@@ -14521,9 +14541,13 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "media library: licensed voices with credit, learner-started, same text in two voices; axe clean"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "Kielibuusti transport: six local rights-admitted recordings, one ungraded travel mission each, publisher examples only after first answer"
         }
       ],
-      "gap": "One puhekieli video and dialect voices in the media library; no paired kirjakieli/puhekieli items with register tags.",
+      "gap": "One puhekieli video and dialect voices in the media library; no paired kirjakieli/puhekieli items with register tags. Six publisher-described A2 transport recordings with colloquial Finnish and post-attempt source examples now run in LEARN; acoustic/S2 review and paired standard-language bank remain pending.",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
@@ -14537,6 +14561,10 @@
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
           "contains": "A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "Kielibuusti transport: six local rights-admitted recordings, one ungraded travel mission each, publisher examples only after first answer"
         }
       ]
     },
@@ -14638,9 +14666,13 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "evidence-guided-listening: only in the review after the answers, the transcript marks where each answer is said and a button replays from about that place"
+        },
+        {
+          "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
+          "contains": "Kielibuusti transport: six local rights-admitted recordings, one ungraded travel mission each, publisher examples only after first answer"
         }
       ],
-      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE: it maps the sentence's share of the transcript onto the recording, because the recordings have no word timing. Only lessons whose questions carry evidence get this (today the two LEARN inference-text recordings; theme dialogues/notices and long lessons have no evidence spans). Not yet: exact audio alignment (needs forced alignment or timed cues checked by a human), and evidence for the other lessons (needs S2-authored spans)."
+      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE: it maps the sentence's share of the transcript onto the recording, because the recordings have no word timing. Only lessons whose questions carry evidence get this (today the two LEARN inference-text recordings; theme dialogues/notices and long lessons have no evidence spans). Not yet: exact audio alignment (needs forced alignment or timed cues checked by a human), and evidence for the other lessons (needs S2-authored spans). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys."
     },
     {
       "id": "finnish-quantity-dual-track",
