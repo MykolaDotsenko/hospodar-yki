@@ -91,3 +91,42 @@ describe("missions with an external source (CURATED-09): link only, own words fi
     expect(() => externalEvidence(lost, m)).toThrow(/Not finished/);
   });
 });
+
+describe("video missions (sources/youtube/youtube-video-missions-2026-12.json): a YouTube watch page as the source, link only", () => {
+  const videos = items("sources/youtube/youtube-video-missions-2026-12.json");
+  const ms = videos.map(toExternalMission);
+  it("video mission: all 16 load as listening missions on www.youtube.com — a video, own answer first, a new situation, a later recall the app can date", () => {
+    expect(ms).toHaveLength(16);
+    expect(ms.every(m => m !== null)).toBe(true);
+    for (const m of ms as ExternalMission[]) {
+      expect(m.skill, m.id).toBe("listening");
+      expect(m.video, m.id).toBe(true);
+      expect(m.firstUrl, m.id).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/);
+      expect(m.firstHost).toBe("www.youtube.com");
+      expect(m.afterUrl, m.id).toBeNull();
+      expect([1, 3, 7], m.id).toContain(m.laterDays);
+    }
+    expect((all as ExternalMission[]).every(m => !m.video)).toBe(true);                 // publisher recordings stay «запис»
+  });
+  it("video mission: only a plain watch page of a learning video is linked — no other YouTube address, no official YKI, no teacher-page trick", () => {
+    const v = videos[0]!;
+    expect(toExternalMission({ ...v, source_page: "https://www.youtube.com/watch?v=WKFxiNRFOrg&list=PL1" })).toBeNull();
+    expect(toExternalMission({ ...v, source_page: "https://youtu.be/WKFxiNRFOrg" })).toBeNull();
+    expect(toExternalMission({ ...v, source_page: "https://www.youtube.com/embed/WKFxiNRFOrg" })).toBeNull();
+    expect(toExternalMission({ ...v, is_official_yki: true })).toBeNull();
+    expect(toExternalMission({ ...v, first_attempt_url_policy: "audio_index_only_hide_teacher_answer_page_until_attempt", audio_index_url: v.source_page })).toBeNull();
+    expect(toExternalMission({ ...oph[0]!, audio_index_url: "https://www.youtube.com/watch?v=WKFxiNRFOrg" })).toBeNull();   // a publisher mission stays on its host list
+  });
+  it("video mission: the first answer is about what was heard; reflection only after it; the new situation has no video; both texts ungraded", () => {
+    const m = ms[0]!;
+    let s = startExternal(m);
+    expect(externalView(s, m).reflection_uk).toBeNull();
+    s = externalReducer(s, m, { type: "ANSWER", text: "Videossa puhutaan vuokrasta ja sähköstä." });
+    expect(externalView(s, m).reflection_uk).toBe(m.reflection_uk);
+    s = externalReducer(s, m, { type: "CONTINUE" });
+    expect(externalView(s, m).firstUrl).toBeNull();
+    s = externalReducer(s, m, { type: "SUBMIT_TRANSFER", text: "Vuokran lisäksi maksat sähköstä ja vedestä." });
+    expect(externalEvidence(s, m).map(e => [e.skill, e.status])).toEqual([["listening", "ungraded"], ["speaking", "ungraded"]]);
+    expect(externalEvidence(s, m)[0]!.response).toContain("www.youtube.com");
+  });
+});

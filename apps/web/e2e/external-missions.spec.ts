@@ -8,7 +8,7 @@ test("external mission (CURATED-09): the publisher's audio index first; own word
   await page.goto("./");
   await page.getByTestId("nav-external").click();
   await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toBeVisible();
-  expect(await page.locator("section ul.choices > li").count()).toBe(27);
+  expect(await page.locator("section ul.choices > li").count()).toBe(43);                         // 27 publisher missions + 16 video missions
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
   const source = page.getByTestId("ext-source");
@@ -33,6 +33,47 @@ test("external mission (CURATED-09): the publisher's audio index first; own word
   await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("1 без оцінки");
 });
 
+test("video mission (CURATED-10): a YouTube video in its life place — opened only as a link, own answer about what was heard first, self-check after, a new situation without the video, a recall in a week; nothing scored", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
+  await page.goto("./");
+  await page.getByTestId("place-housing").click();
+  const row = page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Місія з джерелом · Kuuntelu \(B1\/B2\): Asumiskustannukset/ });
+  await expect(row).toBeVisible();
+  await row.click();
+  const source = page.getByTestId("ext-source");
+  await expect(source).toHaveText("Відкрити відео на YouTube ↗");
+  expect(await source.evaluate(a => getComputedStyle(a).display)).toBe("inline-block");              // one box on a phone, not two pieces
+  await expect(source).toHaveAttribute("href", /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/);
+  await expect(source).toHaveAttribute("target", "_blank");
+  await expect(page.locator("audio, video, iframe, embed")).toHaveCount(0);                         // link only, never embedded
+  await expect(page.getByText(/Відео відкривається на YouTube у новій вкладці/)).toBeVisible();
+  await expect(page.getByText("Чернетка", { exact: false })).toHaveCount(0);                        // editor-checked, like every learner text
+  await expect(page.getByTestId("ext-reflection")).toHaveCount(0);                                  // the self-check comes after the own answer
+  expect(await serious(page)).toEqual([]);
+  await page.getByLabel(/Твоя відповідь фінською/).fill("Videossa puhutaan vuokrasta, sähköstä ja vedestä.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.getByTestId("ext-reflection")).toContainText("Подивися відео ще раз");
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await expect(page.getByTestId("ext-source")).toHaveCount(0);                                      // the new situation has no video
+  await expect(page.locator(".prompt[lang=fi]")).toContainText("Ystäväsi muuttaa");
+  await page.getByLabel(/Скажи вголос/).fill("Vuokran lisäksi maksat sähköstä, vedestä ja kotivakuutuksesta.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Місію збережено на цьому пристрої — без оцінки/)).toBeVisible();
+  await expect(page.getByTestId("ext-later")).toContainText("через 7 днів");
+  expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|бал:|рівень B/);
+  await page.goto("./");
+  await page.getByTestId("place-housing").click();
+  await expect(row).toContainText("з пам'яті — через 7 днів (08.12.2026)");
+});
+
+test("video mission: a video that does not open ends the mission honestly — said in its own words, nothing saved", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-external").click();
+  await page.getByRole("list", { name: /Відео на YouTube/ }).getByRole("button", { name: /Työvuoron vaihtaminen/ }).click();
+  await page.getByRole("button", { name: "Відео не відкривається" }).click();
+  await expect(page.getByTestId("ext-not-found")).toContainText("Відео на YouTube іноді прибирають");
+});
+
 test("external mission (CURATED-09): a track that cannot be found ends the mission honestly — nothing saved, nothing invented", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-external").click();
@@ -51,7 +92,7 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
   const quests = page.getByRole("list", { name: /^Справи:/ });
   const mission = quests.getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ });
   await expect(mission).toContainText("ще не пробував(ла)");
-  await expect(quests.getByRole("button", { name: /Місія з джерелом/ })).toHaveCount(6);       // the six health missions
+  await expect(quests.getByRole("button", { name: /Місія з джерелом/ })).toHaveCount(9);       // six publisher + three video missions
   await mission.click();
   await expect(page.getByTestId("ext-source")).toBeVisible();                                    // straight into the mission
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Terveyskeskuksessa");
@@ -112,7 +153,7 @@ test("external mission list: each row says the situation in Ukrainian; a group o
   const mixed = page.getByRole("list", { name: /VIERKO/ });
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("Opetushallitus");   // mixed group keeps it per row
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("головна думка побутового запису");
-  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(27);
+  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(43);
   const email = page.getByRole("button", { name: /^Asiakaspalvelun yhteydenottoviesti/ });               // «Kirjoita noin 70 sanan viesti…»
   await expect(email).toContainText("Письмо · джерело: запис");
   await expect(email).not.toContainText("Аудіювання");

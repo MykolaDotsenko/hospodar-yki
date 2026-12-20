@@ -243,6 +243,90 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-20-video",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-video.md",
+      "not_checked_uk": "Перевірено лише тексти 16 відеомісій. Самих відео ніхто не дивився: чи відео містить те, про що питає завдання, і чи воно доступне, має перевірити людина. Рецензія викладача S2 не проводилась.",
+      "files": [
+        "sources/youtube/youtube-video-missions-2026-12.json"
+      ],
+      "units": [
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-asumiskustannukset"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-palkasta-palkkaan"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-hotellihuoneen-varaus"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-hotellin-pyykinpesu"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kahvihuoneen-fraasit"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-sairaana"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-veeran-tyohaastattelu"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-lauran-paiva"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tapaamisen-sopiminen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kerro-itsestasi"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-janetin-flunssa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tyovuoron-vaihtaminen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-toista-myohastyminen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-hammashuolto"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-selkosanomat"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-miten-se-kirjoitetaan"
+        }
+      ],
+      "unchecked": []
     }
   ]
 }

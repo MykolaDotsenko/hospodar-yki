@@ -225,6 +225,7 @@ textarea.answer, input.answer { width: 100%; padding: 12px 14px; border: 1.5px s
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-base); }
 .btn { min-height: 44px; padding: 10px 22px; border: 1.5px solid var(--navy); background: var(--navy); color: var(--white); font-weight: 700; font-size: 1.05rem; cursor: pointer; }
 .btn.secondary { background: var(--white); color: var(--navy); }
+a.btn { display: inline-block; max-width: 100%; }   /* a link styled as a button stays one box when its label wraps on a phone */
 .btn.danger { background: var(--red); border-color: var(--red); color: var(--white); }
 .btn.danger:disabled, .btn.secondary:disabled { background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); }
 code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }

@@ -5932,9 +5932,21 @@
         {
           "file": "scripts/tests/test_validate_visual_assets.py",
           "contains": "test_photo_license_url_must_match_its_licence"
+        },
+        {
+          "file": "apps/web/e2e/external-missions.spec.ts",
+          "contains": "video mission (CURATED-10): a YouTube video in its life place — opened only as a link, own answer about what was heard first, self-check after, a new situation without the video, a recall in a week; nothing scored"
+        },
+        {
+          "file": "packages/domain/test/external-mission.test.ts",
+          "contains": "video mission: only a plain watch page of a learning video is linked — no other YouTube address, no official YKI, no teacher-page trick"
+        },
+        {
+          "file": "scripts/validate_youtube_video_catalog.py",
+          "contains": "a video that shows a model answer is not a mission source"
         }
       ],
-      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication."
+      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). Since 20.12.2026, 16 Finnish-titled situational YouTube videos of the catalog are learning missions in their life places (own answer about what was heard → self-check after a second viewing → new situation without the video → recall in 1/3/7 days; ungraded; link only; tasks written from title, channel and topic tags — the task author did not watch the videos; separate AI-editor check); the other 65 catalog links stay in the media library. The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication."
     },
     {
       "id": "EXAM-PILLAR-01",

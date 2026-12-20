@@ -1,7 +1,7 @@
 /**
  * Missions with an external source (CURATED-09; sources/audio/oph-adult-spoken-finnish, sources/learning/a2-b1-verified-
- * source-missions, sources/audio/authentic-dialogues). The recording or text stays on the publisher's site (OPH,
- * Kielibuusti, aoe.fi): nothing is downloaded, copied or embedded. The app gives only an original task around it:
+ * source-missions, sources/audio/authentic-dialogues, sources/youtube/youtube-video-missions). The recording, video or
+ * text stays on the publisher's site (OPH, Kielibuusti, aoe.fi, a YouTube watch page): nothing is downloaded, copied or embedded. The app gives only an original task around it:
  *
  *   open      the source link and the task; the learner listens or reads THERE, then answers in own words
  *             (or says honestly that the track was not found — then nothing is saved, nothing is invented)
@@ -35,6 +35,8 @@ export interface ExternalMission {
   responseSkill: Extract<Skill, "listening" | "reading" | "writing">;
   /** The only link before the attempt. */
   firstUrl: string; firstHost: string;
+  /** The source is a video (a YouTube watch page): the app says «відео», not «запис». */
+  video: boolean;
   /** The publisher page with the answers: shown only after the own attempt (null when the first link is that page). */
   afterUrl: string | null;
   note_uk: string | null; prompt_fi: string; reflection_uk: string; transfer_fi: string; later_fi: string | null;
@@ -47,6 +49,13 @@ export interface ExternalMission {
 const READ = /not_audio|pdf|slide|docx|written/i;
 const LISTEN = /audio|mp3|podcast|video|spoken/i;
 const str = (x: unknown): x is string => typeof x === "string" && x.trim().length > 0;
+/** A YouTube video is linked only as its plain watch page (sources/youtube: link-only, never embedded or copied). */
+const YOUTUBE_WATCH = /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/;
+const admitSource = (url: unknown, official: unknown, kind: string): ReturnType<typeof admitCatalogLink> =>
+  kind !== "youtube_video" ? admitCatalogLink({ url, official_yki: official })
+    : official === true ? { ok: false, reason: "official YKI material is not linked from LEARN" }
+    : YOUTUBE_WATCH.test(String(url ?? "")) ? { ok: true, url: String(url), host: "www.youtube.com" }
+    : { ok: false, reason: "a YouTube mission links only a plain https://www.youtube.com/watch?v=… page" };
 
 /** The catalog's Ukrainian title names the situation; a leading skill word («Слухання · …») is dropped — the app says the skill itself. */
 const situationUk = (t: string) => t.replace(/^(?:Слухання|Аудіювання|Читання|Говоріння|Письмо)\s*·\s*/u, "").trim();
@@ -58,7 +67,8 @@ export function toExternalMission(x: ExternalSourceItem): ExternalMission | null
   const skill = READ.test(x.material_kind) ? "reading" : LISTEN.test(x.material_kind) ? "listening" : null;
   if (!skill) return null;
   const hideTeacherPage = x.first_attempt_url_policy === "audio_index_only_hide_teacher_answer_page_until_attempt";
-  const first = admitCatalogLink({ url: hideTeacherPage ? x.audio_index_url : x.source_page, official_yki: x.is_official_yki });
+  if (hideTeacherPage && x.material_kind === "youtube_video") return null;
+  const first = admitSource(hideTeacherPage ? x.audio_index_url : x.source_page, x.is_official_yki, x.material_kind);
   if (!first.ok) return null;
   let afterUrl: string | null = null;
   if (hideTeacherPage) {
@@ -68,7 +78,7 @@ export function toExternalMission(x: ExternalSourceItem): ExternalMission | null
   }
   return {
     id: x.id, title_fi: x.title_fi, title_uk: str(x.title_uk) ? situationUk(x.title_uk) : null, level: str(x.cefr_suggested) ? x.cefr_suggested : null,
-    publisher: x.publisher, skill, responseSkill: m.response_skill === "writing" ? "writing" : skill, firstUrl: first.url, firstHost: first.host, afterUrl, note_uk: str(x.source_note_uk) ? x.source_note_uk : null,
+    publisher: x.publisher, skill, responseSkill: m.response_skill === "writing" ? "writing" : skill, firstUrl: first.url, firstHost: first.host, video: x.material_kind === "youtube_video", afterUrl, note_uk: str(x.source_note_uk) ? x.source_note_uk : null,
     prompt_fi: m.independent_prompt_fi, reflection_uk: m.reflection_uk, transfer_fi: m.transfer_prompt_fi,
     later_fi: str(m.delayed_recall_prompt_fi) ? m.delayed_recall_prompt_fi : null,
     laterDays: str(m.delayed_recall_prompt_fi) ? laterRecallDays(m.delayed_recall_prompt_fi) : null,

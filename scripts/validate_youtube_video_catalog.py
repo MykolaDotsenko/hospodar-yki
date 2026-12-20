@@ -130,6 +130,41 @@ def main() -> int:
         assert len(set(s["url"] for s in mock["official_organizer_samples"])) == 5
         assert mock["implementation_rules"]
         print(f"OK: {len(linked)} classified timed/section YKI video mocks; 5 distinct SOLKI official sample page URLs; no full-digital-2027 claims")
+    missions_path = ROOT / "sources/youtube/youtube-video-missions-2026-12.json"
+    if missions_path.is_file():
+        # Video missions (apps/web «Місії із зовнішніми джерелами»): an original task around a catalog video, link only.
+        missions = json.loads(missions_path.read_text(encoding="utf-8"))
+        assert missions["schema_version"] == "hospodar-youtube-video-missions-v1"
+        by_id = {i["id"]: i for i in data["items"]}
+        later = re.compile(r"\b(huomenna|kolmen päivän päästä|viikon kuluttua)\b", re.IGNORECASE)
+        seen_missions, seen_videos = set(), set()
+        for m in missions["items"]:
+            mid = m["id"]
+            assert re.fullmatch(r"ytm-[a-z0-9-]{3,60}", mid), mid
+            assert mid not in seen_missions, f"duplicate mission id {mid}"
+            seen_missions.add(mid)
+            v = by_id.get(m["youtube_catalog_id"])
+            assert v is not None, f"{mid}: video not in the catalog"
+            assert m["youtube_catalog_id"] not in seen_videos, f"{mid}: one mission per video"
+            seen_videos.add(m["youtube_catalog_id"])
+            assert m["source_page"] == v["watch_url"], f"{mid}: the link must be the catalog's plain watch page"
+            assert m["publisher"] == v["creator"], f"{mid}: publisher must be the channel"
+            assert m["material_kind"] == "youtube_video" and m["access"] == "external_link_only", mid
+            assert m["license"] == v["license"] and m["media_binaries_imported"] == 0, mid
+            assert m["is_official_yki"] is False and v["official_yki_material"] is False, mid
+            assert m["graded"] is False and m["teaching_review"] == "pending", mid
+            assert not v.get("model_answer_shown_in_video") and not v.get("mock_classification"), \
+                f"{mid}: a video that shows a model answer is not a mission source (the learner would see an answer first)"
+            assert "did not watch" in m["task_written_from"], f"{mid}: say honestly what the task was written from"
+            t = m["mission"]
+            for k in ("independent_prompt_fi", "reflection_uk", "transfer_prompt_fi", "delayed_recall_prompt_fi"):
+                assert t[k].strip(), f"{mid}: {k}"
+            assert "Mainitse vain" in t["independent_prompt_fi"], f"{mid}: the first task asks only for what was heard"
+            assert len(set(x.lower() for x in later.findall(t["delayed_recall_prompt_fi"]))) == 1, \
+                f"{mid}: the later recall names exactly one delay the app reads"
+            for k in ("independent_prompt_fi", "transfer_prompt_fi", "delayed_recall_prompt_fi"):
+                assert "http" not in t[k], f"{mid}: no link inside a Finnish task"
+        print(f"OK: {len(seen_missions)} video missions, one per catalog video, link only, no model-answer videos")
     print(f"OK: {len(item_ids)} distinct YouTube watch links, " +
           f"{sum(len(i['chapters']) for i in data['items'])} chapter markers; " +
           "all study items correctly labeled pending external/player review")
