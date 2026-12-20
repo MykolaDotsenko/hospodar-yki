@@ -825,6 +825,66 @@
       "unchecked": []
     },
     {
+      "id": "2026-12-20-video4",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-video-4.md",
+      "not_checked_uk": "Перевірено лише тексти 10 нових відеомісій раунду медіа 4. Самих відео ніхто не дивився: чи відео містить те, про що питає завдання, і чи воно доступне, має перевірити людина. Відео про оренду, неуволу й вибори — не юридична, медична чи виборча порада; дати виборів — на vaalit.fi.",
+      "files": [
+        "sources/youtube/youtube-video-missions-2026-12.json"
+      ],
+      "units": [
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-vuokralla-asuminen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-neuvola-4-vuotias"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-ruokapaiva-paivakodissa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-aanestys-vaalipaivana"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-ennakkoaanestys"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-jokamiehenoikeudet"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kuuntelu-behm"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tyokaverit-tasavertaisesti"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-selkokieli-sairaalassa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-puhumisen-oppiminen"
+        }
+      ],
+      "unchecked": []
+    },
+    {
       "id": "2026-12-20-cloze",
       "checked_at": "2026-12-20",
       "checker_role": "ai_language_editor",

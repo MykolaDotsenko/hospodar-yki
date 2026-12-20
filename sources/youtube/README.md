@@ -12,4 +12,6 @@ Related research: [sources/youtube/YOUTUBE-LEARNING-CATALOG.md](YOUTUBE-LEARNING
 
 **Round 7 (2026-12-20):** 68 unique links and 211 chapter markers. Four new scripted scenario videos; 29 source-described offsets linked externally in the media library. Playback, speaker provenance and subtitles not independently verified; original draft questions only.
 
+**Media round 4 (2026-12-20):** [record](SEARCH-ROUND-2026-12-20-ROUND4.md) — 106 catalog links; 56 ungraded learning missions (renting, child health clinic, daycare, voting, everyman's rights added). Title and channel confirmed by YouTube oEmbed; no video watched, downloaded or embedded.
+
 **Media round 3 (2026-12-20):** [record](SEARCH-ROUND-2026-12-20-ROUND3.md) — 98 catalog links; 44 of them are ungraded learning missions in the life places ([missions](youtube-video-missions-2026-12.json)), nine of which name one chapter part with its time code. Title and channel of new links confirmed by YouTube oEmbed; no video watched, downloaded or embedded.
