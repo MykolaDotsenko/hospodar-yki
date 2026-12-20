@@ -192,6 +192,26 @@
           "file": "learning/exercises/a1/audio-visual/lessons.json",
           "id": "av-a22-julkiset-6",
           "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b2-picture-shared-outdoor-spaces",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-koirasuomea-1",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a22-koirasuomea-2",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-b11-koirasuomea-3",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
         }
       ]
     },
@@ -371,7 +391,18 @@
           "id": "ytm-miten-se-kirjoitetaan"
         }
       ],
-      "unchecked": []
+      "unchecked": [
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-luontosuhde",
+          "reason_uk": "Нове відеозавдання після окремого раунду 20.12.2026; відео, субтитри та мовні завдання не перевірені."
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-koti-ja-naapurit",
+          "reason_uk": "Нове відеозавдання після окремого раунду 20.12.2026; відео, субтитри та мовні завдання не перевірені."
+        }
+      ]
     }
   ]
 }

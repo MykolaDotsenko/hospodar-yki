@@ -352,6 +352,93 @@
       "review_status": "suggested_only",
       "teacher_review": "pending",
       "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a21-koirasuomea-1",
+      "level": "A2.1",
+      "title_uk": "На прогулянці: дозвіл познайомитися",
+      "image_id": "tampere-isolammen-koirapuisto",
+      "audio_id": "koirasuomea-1",
+      "audio_relation": "Publisher-authored dog-owner conversation; photo is illustrative, not the recording location; short publisher-script excerpts, alignment pending",
+      "audio_relation_uk": "Навчальний діалог від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "listen_fi": "Kuuntele keskustelu.",
+      "first_task_fi": "Saako toinen koira tervehtiä? Miksi?",
+      "first_task_uk": "Чи дозволяє власник собакам познайомитися? Чому?",
+      "repair_task_fi": "Tarkista, miten lupaa pyydetään ja miten puhuja perustelee vastauksensa.",
+      "model_after_attempt_fi": [
+        "Saako moikata?",
+        "Tää ei oikeen tykkää toisista uroksista."
+      ],
+      "transfer_task_fi": "Olet lapsen kanssa pihalla. Naapuri kysyy, saako hänen koiransa tervehtiä lasta. Kerro, että lapsi pelkää koiria, ja ehdota toista tapaa tervehtiä.",
+      "transfer_task_uk": "Ти з дитиною у дворі. Сусід хоче, щоб його собака привітався з дитиною. Поясни, що дитина боїться собак, і запропонуй інший спосіб привітання.",
+      "delayed_prompt_fi": "Huomenna: pyydä lupa tervehtiä toisen koiraa ja vastaa kieltävästi kohteliaalla tavalla.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a22-koirasuomea-2",
+      "level": "A2.2",
+      "title_uk": "Знайомство: характер і вік собаки",
+      "image_id": "tampere-isolammen-koirapuisto",
+      "audio_id": "koirasuomea-2",
+      "audio_relation": "Publisher-authored dog-owner conversation; photo is illustrative, not the recording location; short publisher-script excerpts, alignment pending",
+      "audio_relation_uk": "Навчальний діалог від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "listen_fi": "Kuuntele keskustelu.",
+      "first_task_fi": "Miksi toinen puhuja varoittaa koirastaan? Mitä hän kertoo koiran iästä?",
+      "first_task_uk": "Чому один співрозмовник попереджає про собаку? Що він каже про його вік?",
+      "repair_task_fi": "Huomaa, miten puhuja kertoo koiran luonteesta ja iästä.",
+      "model_after_attempt_fi": [
+        "Joo, tää on vaan vähän liian innokas.",
+        "Joo, vasta puoli vuotta."
+      ],
+      "transfer_task_fi": "Tapaat uuden naapurin. Hän kysyy harrastuksestasi. Kerro, kuinka kauan olet harrastanut sitä ja millainen harrastus se on.",
+      "transfer_task_uk": "Зустрічаєш нового сусіда: він питає про твоє хобі. Розкажи, скільки часу ним займаєшся і що це за заняття.",
+      "delayed_prompt_fi": "Huomenna: kuvaile tuttua eläintä ja kerro sen ikä ilman äänitettä.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-b11-koirasuomea-3",
+      "level": "B1.1",
+      "title_uk": "Невимушена розмова: погода, вік і припущення",
+      "image_id": "tampere-isolammen-koirapuisto",
+      "audio_id": "koirasuomea-3",
+      "audio_relation": "Publisher-authored dog-owner conversation; photo is illustrative, not the recording location; short publisher-script excerpts, alignment pending",
+      "audio_relation_uk": "Навчальний діалог від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "listen_fi": "Kuuntele keskustelu.",
+      "first_task_fi": "Miten puhujat siirtyvät säästä koirien ikään? Mitä he päättelevät toisistaan tai koirista? Kerro omin sanoin.",
+      "first_task_uk": "Як співрозмовники переходять від погоди до віку собак? Які припущення вони висловлюють? Відповідай своїми словами.",
+      "repair_task_fi": "Kiinnitä huomiota taitaa-rakenteeseen: puhuja esittää arvion, jota toinen voi täydentää tai korjata.",
+      "model_after_attempt_fi": [
+        "Onpa tuulinen päivä.",
+        "Taitaa olla vielä pentu?"
+      ],
+      "transfer_task_fi": "Tapaat uuden työkaverin tauolla. Aloita keskustelu säästä, kysy hänen harrastuksestaan ja esitä varovainen oletus, johon hän voi vastata.",
+      "transfer_task_uk": "Зустрічаєш нового колегу на перерві. Почни з погоди, запитай про хобі та вислови обережне припущення, на яке він може відповісти.",
+      "delayed_prompt_fi": "Viikon kuluttua: aloita uusi keskustelu tutusta aiheesta ja muotoile kaksi kohteliasta oletusta.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
     }
   ],
   "source_only_practice_drafts": [

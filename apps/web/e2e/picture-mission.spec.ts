@@ -70,7 +70,7 @@ test("A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts 
   await page.goto("./");
   await page.getByTestId("nav-pictures").click();
   const voiced = page.getByRole("list", { name: "Місії з живим голосом" });
-  await expect(voiced.getByRole("button")).toHaveCount(11);
+  await expect(voiced.getByRole("button")).toHaveCount(14);
   await voiced.getByRole("button", { name: /Магазин: попросити повторити/ }).click();
   await expect(page.getByRole("heading", { name: "Послухай і відповідай" })).toBeVisible();
   await expect(page.getByRole("img", { name: /S-market|kassat|Kassa/i })).toBeVisible();
@@ -291,4 +291,22 @@ test("Kielibuusti transport: local audio, publisher examples and credit only aft
   await expect(page.locator("audio")).toHaveCount(0);
   await expect(page.getByTestId("publisher-script-credit")).toHaveCount(0);
   await expect(page.getByText("Onks sulla kuukausilippu?")).toHaveCount(0);
+});
+
+test("Kielibuusti outdoors: B1 local voice and real Finnish photo, licensed publisher model after first answer, source hidden in transfer", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-pictures").click();
+  await page.getByRole("button", { name: /Невимушена розмова: погода/ }).click();
+  await expect(page.getByRole("img", { name: /Aidattu koirapuisto/ })).toBeVisible();
+  await expect(page.getByTestId("voice-source").locator("audio")).toHaveAttribute("src", /koirasuomea-3/);
+  await expect(page.getByTestId("publisher-script-credit")).toHaveCount(0);
+  await expect(page.getByText("Taitaa olla vielä pentu?")).toHaveCount(0);
+  await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill("He puhuvat säästä ja koirista.");
+  await page.getByRole("button", { name: "Готово" }).click();
+  await expect(page.getByText("Taitaa olla vielä pentu?")).toBeVisible();
+  await expect(page.getByTestId("publisher-script-credit")).toContainText("Taija Udd");
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await expect(page.locator("main audio")).toHaveCount(0);
+  await expect(page.getByRole("img", { name: /Aidattu koirapuisto/ })).toHaveCount(0);
+  await expect(page.getByText("Taitaa olla vielä pentu?")).toHaveCount(0);
 });

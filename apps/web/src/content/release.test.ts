@@ -76,15 +76,17 @@ describe("release mode: learners get only checked content (S2-published or edito
     const [pictures, external, exam] = await Promise.all([import("./pictureMissions.ts"), import("./externalMissions.ts"), import("./exam.ts")]);
     const ids = pictures.pictureMissions.map(m => m.lesson.lesson_id);
     expect(ids).toContain("a2-picture-pharmacy");
-    for (const id of ["a1-picture-pharmacy", "a2-picture-kela", "b1-picture-local-services", "av-a22-julkiset-1"])
+    for (const id of ["a1-picture-pharmacy", "a2-picture-kela", "b1-picture-local-services", "av-a22-julkiset-1", "b2-picture-shared-outdoor-spaces", "av-a21-koirasuomea-1", "av-a22-koirasuomea-2", "av-b11-koirasuomea-3"])
       expect(ids).not.toContain(id);
     expect(external.externalMissionGroups.find(g => g.id === "videos")?.missions).toHaveLength(16);
     expect(exam.examBlueprints).toEqual([]); // currently unchecked; not promoted by the LEARN editor round
     vi.resetModules();
     vi.stubEnv("VITE_HOSPODAR_CHANNEL", "beta");
     const beta = await import("./pictureMissions.ts");
-    expect(beta.pictureMissions.filter(m => !m.audio)).toHaveLength(25);
+    expect(beta.pictureMissions.filter(m => !m.audio)).toHaveLength(26);
     expect(beta.pictureMissions.filter(m => m.lesson.lesson_id.includes("-julkiset-"))).toHaveLength(6);
+    expect(beta.pictureMissions.filter(m => m.lesson.lesson_id.includes("-koirasuomea-"))).toHaveLength(3);
+    expect((await import("./externalMissions.ts")).externalMissionGroups.find(g => g.id === "videos")?.missions).toHaveLength(18);
   });
   it("the beta build keeps every draft as well (labelled), so it holds more than the release build", async () => {
     const p = await pools("beta");

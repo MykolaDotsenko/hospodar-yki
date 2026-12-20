@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate licensed, committed human-audio/photo A1.3–A2.2 LEARN lessons."""
+"""Validate licensed, committed human-audio/photo A1.3–B1.1 LEARN lessons."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -27,11 +27,12 @@ def check(root:Path=ROOT)->list[str]:
     ids=set();audio_ids=set();picture_ids=set()
     for row in rows:
         rid=row.get("lesson_id")
-        if not isinstance(rid,str) or not re.fullmatch(r"av-a(?:13|21|22)-[a-z0-9-]+",rid):
+        match=re.fullmatch(r"av-(a13|a21|a22|b11)-[a-z0-9-]+",rid) if isinstance(rid,str) else None
+        if not match:
             errors.append("Invalid stable id "+str(rid))
         if rid in ids:errors.append("Duplicate lesson "+str(rid))
         ids.add(rid)
-        if row.get("level") not in ("A1.3","A2.1","A2.2"):
+        if not match or row.get("level") != {"a13":"A1.3","a21":"A2.1","a22":"A2.2","b11":"B1.1"}[match.group(1)]:
             errors.append("Unsupported sublevel "+str(rid))
         if row.get("teacher_review")!="pending" or row.get("response_status")!="ungraded":
             errors.append("Open-response grading must remain ungraded "+str(rid))

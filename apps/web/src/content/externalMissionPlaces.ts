@@ -51,4 +51,6 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-hammashuolto": "health",
   "ytm-selkosanomat": "society",
   "ytm-miten-se-kirjoitetaan": "services",
+  "ytm-luontosuhde": "environment",
+  "ytm-koti-ja-naapurit": "housing",
 });
