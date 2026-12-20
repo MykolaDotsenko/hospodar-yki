@@ -2837,9 +2837,21 @@
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
+        },
+        {
+          "file": "apps/web/e2e/r08-learner.spec.ts",
+          "contains": "R08 learner route: meaning first, then the form; the key only after an own repair attempt; an unfinished run resumes after a reload; saved with a 1/3/7 review; meaning and form shown apart"
+        },
+        {
+          "file": "packages/domain/test/r08-learner.test.ts",
+          "contains": "R08 learner route: every proofread R08 task is open to learners; meaning and form are kept as separate first evidence; repair guided, transfer ungraded"
+        },
+        {
+          "file": "packages/domain/test/r08-learner.test.ts",
+          "contains": "R08 learner route: a reviewer preview or an unfinished run never becomes learner evidence"
         }
       ],
-      "gap": "Order enforced in the domain and reviewer preview; learners get R08 items only after S2 publication (currently 0)."
+      "gap": "Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row, apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Still missing: Android; delayed unseen R08 outcome; real-user study."
     },
     {
       "id": "R09",
@@ -4100,9 +4112,21 @@
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R03/R08 reviewer preview: meaning → form → editor-tagged cause; learner progress untouched"
+        },
+        {
+          "file": "apps/web/e2e/r08-learner.spec.ts",
+          "contains": "R08 learner route: meaning first, then the form; the key only after an own repair attempt; an unfinished run resumes after a reload; saved with a 1/3/7 review; meaning and form shown apart"
+        },
+        {
+          "file": "apps/web/e2e/r08-learner.spec.ts",
+          "contains": "R08 learner route: a task done today comes back the next day — first in the list and counted on Home — and a right first form is said as such; the same word in another meaning appears beside the key only once that task is done"
+        },
+        {
+          "file": "packages/domain/test/r08-learner.test.ts",
+          "contains": "R08 learner route: an unfinished run resumes at the same step with the first answers unchanged; a forged or finished draft is refused"
         }
       ],
-      "gap": "Reviewer-only preview in Web; learners get none until S2 publication; Android build (Gradle/Room/PAD) not built or device-tested."
+      "gap": "Web learner route built and tested in a real browser at phone width (Chromium; Firefox/WebKit in CI); a revert removes only the route (records stay valid grammar missions). Android build (Gradle/Room/PAD) not built or device-tested."
     },
     {
       "id": "R4-01",
@@ -9665,9 +9689,13 @@
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R03/R08 reviewer preview: meaning → form → editor-tagged cause; learner progress untouched"
+        },
+        {
+          "file": "apps/web/e2e/r08-learner.spec.ts",
+          "contains": "R08 learner route: meaning first, then the form; the key only after an own repair attempt; an unfinished run resumes after a reload; saved with a 1/3/7 review; meaning and form shown apart"
         }
       ],
-      "gap": "Meaning-first order in R08 reviewer preview; learners get no R08 items until S2 publication."
+      "gap": "Meaning-first order in the R08 learner route and reviewer preview (meaning choice before the form, meaning shown in Ukrainian before the highlighted key). Not yet in every other example screen."
     },
     {
       "id": "AC-40",
@@ -14451,9 +14479,17 @@
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R03/R08 reviewer preview: meaning → form → editor-tagged cause; learner progress untouched"
+        },
+        {
+          "file": "apps/web/e2e/r08-learner.spec.ts",
+          "contains": "R08 learner route: meaning first, then the form; the key only after an own repair attempt; an unfinished run resumes after a reload; saved with a 1/3/7 review; meaning and form shown apart"
+        },
+        {
+          "file": "packages/domain/test/r08-learner.test.ts",
+          "contains": "R08 learner route: every proofread R08 task is open to learners; meaning and form are kept as separate first evidence; repair guided, transfer ungraded"
         }
       ],
-      "gap": "Contextual cloze with tag-specific repair; R08 meaning→form reaches learners only through the reviewer preview until a learner route is built."
+      "gap": "Contextual cloze with tag-specific repair. Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row, apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Still missing: 14 tasks are a small bank (A2.2–B1 cases, stems, rektio); no delayed unseen R08 test; no measured learning effect."
     },
     {
       "id": "metacognitive-listening",
@@ -14840,9 +14876,17 @@
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R03/R08 reviewer preview: meaning → form → editor-tagged cause; learner progress untouched"
+        },
+        {
+          "file": "apps/web/e2e/r08-learner.spec.ts",
+          "contains": "R08 learner route: meaning first, then the form; the key only after an own repair attempt; an unfinished run resumes after a reload; saved with a 1/3/7 review; meaning and form shown apart"
+        },
+        {
+          "file": "packages/domain/test/r08-learner.test.ts",
+          "contains": "R08 learner route: every proofread R08 task is open to learners; meaning and form are kept as separate first evidence; repair guided, transfer ungraded"
         }
       ],
-      "gap": "R08 meaning-before-form flow is built and reviewer-previewable; no learner route yet."
+      "gap": "Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row, apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Still missing: input-processing sets that need the meaning without a form cue (only one meaning question per task); a small bank; no measured effect."
     },
     {
       "id": "extensive-reading",
@@ -14856,9 +14900,25 @@
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R03/R08 reviewer preview: meaning → form → editor-tagged cause; learner progress untouched"
+        },
+        {
+          "file": "apps/web/e2e/r08-learner.spec.ts",
+          "contains": "R08 learner route: meaning first, then the form; the key only after an own repair attempt; an unfinished run resumes after a reload; saved with a 1/3/7 review; meaning and form shown apart"
+        },
+        {
+          "file": "packages/domain/test/r08-learner.test.ts",
+          "contains": "R08 learner route: every proofread R08 task is open to learners; meaning and form are kept as separate first evidence; repair guided, transfer ungraded"
+        },
+        {
+          "file": "packages/domain/test/r08-learner.test.ts",
+          "contains": "R08 contrast: after the key the same word appears in its other meanings only from tasks already finished; untried ones are only counted"
+        },
+        {
+          "file": "apps/web/e2e/r08-learner.spec.ts",
+          "contains": "R08 learner route: a task done today comes back the next day — first in the list and counted on Home — and a right first form is said as such; the same word in another meaning appears beside the key only once that task is done"
         }
       ],
-      "gap": "R08 separates case meaning, stem and rektio causes; contrast sets not yet offered to learners."
+      "gap": "R08 separates case meaning, stem and rektio causes. In «Значення → форма» (since 20.12.2026) learners meet the same word in contrasting cases as separate tasks (kauppa: kaupassa/kauppaan/kaupasta; laukku: laukussa/laukkuun/laukusta; vesi: vedessä/vedeksi; ovi: ovea/oven), and after each key the forms of that word from tasks they already finished stand beside it with their meaning; untried ones are only counted, so no key is shown before an own answer. Still missing: contrast sets for more words (a small 14-task bank), a delayed unseen contrast check, a measured effect."
     },
     {
       "id": "real-world-interaction",

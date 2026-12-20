@@ -1,0 +1,96 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "./fixtures";
+
+/** «Значення → форма» for learners (explicit-context-grammar, structured-input-grammar, finnish-morph-contrast; R03/R08). */
+const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
+  .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
+
+async function openList(page: Page) {
+  await page.goto("./");
+  await expect(page.locator(".today")).toBeVisible();
+  await page.getByTestId("nav-meaning").click();
+  await expect(page.getByRole("heading", { name: "Значення → форма", level: 1 })).toBeVisible();
+}
+
+test("R08 learner route: meaning first, then the form; the key only after an own repair attempt; an unfinished run resumes after a reload; saved with a 1/3/7 review; meaning and form shown apart", async ({ page }) => {
+  await openList(page);
+  await expect(page).toHaveTitle("Значення → форма — Hospodar YKI");
+  const rows = page.getByRole("list", { name: "Завдання «значення → форма»" }).getByRole("button");
+  await expect(rows).toHaveCount(14);
+  await expect(page.locator("[data-trust-note]")).not.toContainText("ще не вичитано");     // every task proofread
+  expect(await serious(page)).toEqual([]);
+  await rows.filter({ hasText: "Olen ___ (kauppa)." }).click();
+
+  await expect(page.getByRole("heading", { name: "Що означає ця ситуація?" })).toBeFocused();
+  await expect(page.locator("main")).not.toContainText("kaupassa");                          // no key before the answers
+  await page.getByRole("button", { name: /де\? — перебування/ }).click();
+  await page.getByLabel(/Впиши форму слова/).fill("kaupasta");
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByRole("heading", { name: "Спробуй виправити сам(а)" })).toBeVisible();
+  await expect(page.getByText("Обрано не той відмінок для цього значення.", { exact: true })).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("(M0");                                 // research codes are for reviewers
+  await expect(page.locator("main")).not.toContainText("kaupassa");                          // the cause, still no key
+
+  // A reload mid-run: Home, then the same task continues at the repair step with the first answers kept.
+  await page.reload();
+  await page.getByTestId("nav-meaning").click();
+  await expect(rows.filter({ hasText: "Olen ___ (kauppa)." })).toContainText("незавершене — продовжиться з того самого кроку");
+  await rows.filter({ hasText: "Olen ___ (kauppa)." }).click();
+  await expect(page.getByTestId("lesson-restored")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Спробуй виправити сам(а)" })).toBeVisible();
+
+  await page.getByLabel(/Ще раз форма слова/).fill("kaupassa");
+  await page.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await expect(page.getByText("Значення: правильно з першої спроби", { exact: false })).toBeVisible();
+  await expect(page.getByText(/Перша форма:.*ще не та/)).toBeVisible();
+  await expect(page.getByText(/Самовиправлення:.*керована спроба, не самостійна/)).toBeVisible();
+  // finnish-morph-contrast: nothing of kauppa is finished yet, so the other meanings are only counted, never shown.
+  await expect(page.getByTestId("r08-contrast")).toContainText("Це слово є ще в 2 завданнях з іншим значенням — порівняєш, коли пройдеш їх.");
+  await expect(page.getByTestId("r08-contrast")).not.toContainText("kauppaan");
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/Твоє речення фінською/).fill("Odotan ystävää kahvilassa.");
+  await page.getByRole("button", { name: "Завершити" }).click();
+  await expect(page.getByTestId("r08-done")).toContainText("Збережено на цьому пристрої. Перша форма: ще не та.");
+  await expect(page.getByTestId("r08-next-review")).toContainText("завтра");
+  expect(await serious(page)).toEqual([]);
+
+  // Saved for real: after a reload the row tells meaning and form apart, and no draft is left.
+  await page.reload();
+  await page.getByTestId("nav-meaning").click();
+  await expect(rows.filter({ hasText: "Olen ___ (kauppa)." })).toContainText("уже пройдено · значення: так · форма: ще не та");
+  expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:r08-drafts:v1"))).toBeNull();
+});
+
+test("R08 learner route: a task done today comes back the next day — first in the list and counted on Home — and a right first form is said as such; the same word in another meaning appears beside the key only once that task is done", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-21T09:00:00+02:00") });
+  await openList(page);
+  const rows = page.getByRole("list", { name: "Завдання «значення → форма»" }).getByRole("button");
+  await rows.filter({ hasText: "Olen ___ (kauppa)." }).click();
+  await page.getByRole("button", { name: /де\? — перебування/ }).click();
+  await page.getByLabel(/Впиши форму слова/).fill("Kaupassa");                                  // capital letter: the same form
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByText(/Перша форма:.*правильна з першої спроби/)).toBeVisible();
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/Твоє речення фінською/).fill("Odotan kahvilassa.");
+  await page.getByRole("button", { name: "Завершити" }).click();
+  await expect(page.getByTestId("r08-next-review")).toContainText("завтра (22.12");
+  await expect(page.getByTestId("r08-next-review")).not.toContainText("першу форму");
+  await expect(page.getByRole("button", { name: "Наступне завдання" })).toBeVisible();
+
+  await page.clock.setFixedTime(new Date("2026-12-22T09:00:00+02:00"));
+  await page.reload();
+  await expect(page.getByTestId("nav-meaning")).toContainText("Значення → форма · повторити 1");
+  await page.getByTestId("nav-meaning").click();
+  await expect(rows.first()).toContainText("Olen ___ (kauppa).");
+  await expect(rows.first()).toContainText("повторити сьогодні");
+  // The next kauppa task: after its key, the finished one stands beside it — the same word, another meaning.
+  await rows.filter({ hasText: "Tulen ___ (kauppa)." }).click();
+  await page.getByRole("button", { name: /звідки\? — рух від/ }).click();
+  await page.getByLabel(/Впиши форму слова/).fill("kaupasta");
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  const contrast = page.getByTestId("r08-contrast");
+  await expect(contrast.getByRole("list", { name: "Те саме слово в інших значеннях" })).toContainText("kaupassa — де? — перебування (missä?) Olen ___ (kauppa).");
+  await expect(contrast).toContainText("І ще в 1 завданні з іншим значенням — порівняєш, коли пройдеш його.");
+  await expect(contrast).not.toContainText("kauppaan");
+});

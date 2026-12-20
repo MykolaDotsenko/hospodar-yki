@@ -209,7 +209,7 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
         <ul className="skill-lines" aria-label="Збережені дані">
           {(() => {
             const done = present([[c!.attempts, F.mission], [c!.diagnostics, F.answer], [c!.retention, F.check], [c!.cards, F.card], [c!.imports, F.receipt]]);
-            const drafts = present([[draftPresent ? 1 : 0, F.mission], [loaded.clinicDraftPresent ? 1 : 0, F.clinic], [loaded.readingDraftPresent ? 1 : 0, F.reading],
+            const drafts = present([[(draftPresent ? 1 : 0) + lessonDraftCounts().r08, F.mission], [loaded.clinicDraftPresent ? 1 : 0, F.clinic], [loaded.readingDraftPresent ? 1 : 0, F.reading],
               [loaded.listeningDraftPresent ? 1 : 0, F.listening], [loaded.dialogueDraftPresent ? 1 : 0, F.dialogue], [(loaded.pictureDraftPresent ? 1 : 0) + lessonDraftCounts().pictureRecall, F.picture],
               [loaded.diagnosticDraftPresent ? 1 : 0, F.diagnostic], [lessonDraftCounts().practice, F.practice], [lessonDraftCounts().masterclass, F.masterclass],
               [lessonDraftCounts().external, F.external]]);

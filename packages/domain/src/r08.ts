@@ -174,3 +174,73 @@ export const R08_FAMILY_UK: Record<R08ErrorFamily | "unclassified", string> = {
   object_boundedness: "Форма об'єкта залежить від заперечення чи завершеності дії (M03).",
   unclassified: "Цю помилку не класифіковано: порівняй свою форму з правильною.",
 };
+
+/**
+ * A finished learner run as a grammar mission record (explicit-context-grammar, structured-input-grammar). The form is the
+ * first answer (scored only when given without support); the MEANING decision is separate first-attempt evidence and is
+ * kept in the record's form tag — `r08 <relation> m:<ok|other|help>` — so the stored V1 attempt schema does not change.
+ * Self-repair stays guided and the new sentence stays ungraded. A reviewer preview or an unfinished run has no record.
+ */
+export function r08MissionResult(session: R08Session, task: R08Task): { taskId: string; grammarTag: string; firstAnswer: string;
+  firstCorrect: boolean; secondAnswer: string; repairCorrect: boolean | null; transferText: string } {
+  ensure(session, task);
+  if (session.preview) throw new TypeError("A reviewer preview is never learner evidence");
+  if (session.phase !== "done" || !session.firstMeaning || !session.firstForm || !session.transfer) throw new TypeError("R08 run is not finished");
+  const m = session.firstMeaning.correct === null ? "help" : session.firstMeaning.correct ? "ok" : "other";
+  const repair = session.repair && "answer" in session.repair ? session.repair : null;
+  return {
+    taskId: task.id, grammarTag: `r08 ${task.semantic_relation} m:${m}`,
+    firstAnswer: session.firstForm.answer, firstCorrect: session.firstForm.correct === true,
+    secondAnswer: repair?.answer ?? "", repairCorrect: repair ? repair.matchesKey : null,
+    transferText: session.transfer.answer,
+  };
+}
+/** The meaning decision a stored R08 record carries (null: not an R08 record). */
+export function r08MeaningOf(grammarTag: string): { relation: R08Choice; meaning: "ok" | "other" | "help" } | null {
+  const m = /^r08 ([a-z_]+) m:(ok|other|help)$/.exec(grammarTag);
+  return m && (R08_CHOICES as readonly string[]).includes(m[1]!) ? { relation: m[1] as R08Choice, meaning: m[2] as "ok" | "other" | "help" } : null;
+}
+
+/**
+ * An unfinished learner run kept on this device (COG-11 pause/resume): the learner's own events, replayed through the
+ * same machine on restore, so a reload continues at the same step with the first answers unchanged — it can never
+ * reopen a frozen answer or skip a step. A reviewer preview, an untouched run and a finished run have no draft.
+ */
+export interface R08Draft { taskId: string; events: R08Event[]; value: string; savedAt: string }
+const LEARNER_EVENTS = ["CHOOSE_MEANING", "SUBMIT_FORM", "SUBMIT_REPAIR", "SKIP_REPAIR", "CONTINUE", "SUBMIT_TRANSFER"];
+export function r08Draft(task: R08Task, events: R08Event[], value: string, now: Date = new Date()): R08Draft | null {
+  const s = replayR08(task, events);
+  if (!s || s.preview || s.phase === "meaning" || s.phase === "done") return null;
+  return { taskId: task.id, events: events.map(e => ({ ...e })), value: String(value ?? "").slice(0, MAX_TEXT), savedAt: now.toISOString() };
+}
+/** The session the events lead to, or null when any event is not a learner step allowed at that point. */
+export function replayR08(task: R08Task, events: unknown): R08Session | null {
+  if (!Array.isArray(events) || events.length > 8) return null;
+  try {
+    let s = createR08Trial(task);
+    for (const e of events) {
+      if (!e || typeof e !== "object" || !LEARNER_EVENTS.includes(String((e as R08Event).type))) return null;
+      s = advanceR08(s, task, e as R08Event);
+    }
+    return s;
+  } catch { return null; }
+}
+export function restoreR08Draft(raw: unknown, task: R08Task): { draft: R08Draft; session: R08Session } | null {
+  const d = raw as R08Draft | null;
+  if (!d || typeof d !== "object" || d.taskId !== task.id || typeof d.value !== "string" || d.value.length > MAX_TEXT ||
+      typeof d.savedAt !== "string" || !Number.isFinite(Date.parse(d.savedAt))) return null;
+  const session = replayR08(task, d.events);
+  if (!session || session.phase === "meaning" || session.phase === "done") return null;
+  return { draft: { taskId: d.taskId, events: d.events.map(e => ({ ...e })), value: d.value, savedAt: d.savedAt }, session };
+}
+
+/**
+ * finnish-morph-contrast: after the key, the same word in its other meanings — only from tasks the learner has already
+ * finished, so no key of an untried task is shown (answer first). `waiting` counts the untried ones, without their forms.
+ */
+export function r08ContrastSet(task: R08Task, tasks: readonly R08Task[], finishedIds: ReadonlySet<string>):
+  { shown: Array<{ taskId: string; relation: R08Choice; promptFi: string; formFi: string }>; waiting: number } {
+  const siblings = tasks.filter(t => t.id !== task.id && t.lemma_fi === task.lemma_fi && t.semantic_relation !== task.semantic_relation);
+  const done = siblings.filter(t => finishedIds.has(t.id));
+  return { shown: done.map(t => ({ taskId: t.id, relation: t.semantic_relation, promptFi: t.prompt_fi, formFi: t.answer_fi })), waiting: siblings.length - done.length };
+}
