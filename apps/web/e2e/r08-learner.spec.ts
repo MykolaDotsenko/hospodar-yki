@@ -94,3 +94,31 @@ test("R08 learner route: a task done today comes back the next day — first in 
   await expect(contrast).toContainText("І ще в 1 завданні з іншим значенням — порівняєш, коли пройдеш його.");
   await expect(contrast).not.toContainText("kauppaan");
 });
+
+test("R08 learner route: when the browser keeps a run's draft after the run was saved, the next opening starts a new run — the same answers are never saved twice", async ({ page }) => {
+  await openList(page);
+  const rows = page.getByRole("list", { name: "Завдання «значення → форма»" }).getByRole("button");
+  await rows.filter({ hasText: "Olen ___ (kauppa)." }).click();
+  await page.getByRole("button", { name: /де\? — перебування/ }).click();
+  await page.getByLabel(/Впиши форму слова/).fill("kaupassa");
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/Твоє речення фінською/).fill("Odotan kahvilassa.");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("hospodar-yki:web:r08-drafts:v1") ?? "")).toContain("Odotan kahvilassa.");
+  // From now on this browser refuses to change the draft store: the clean-up after the save fails.
+  await page.evaluate(() => {
+    const key = "hospodar-yki:web:r08-drafts:v1";
+    const set = Storage.prototype.setItem, remove = Storage.prototype.removeItem;
+    Storage.prototype.setItem = function (k: string, v: string) { if (k === key) throw new Error("blocked"); return set.call(this, k, v); };
+    Storage.prototype.removeItem = function (k: string) { if (k === key) throw new Error("blocked"); return remove.call(this, k); };
+  });
+  await page.getByRole("button", { name: "Завершити" }).click();
+  await expect(page.getByTestId("r08-done")).toContainText("Збережено на цьому пристрої");
+  await page.reload();
+  expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:r08-drafts:v1") ?? "")).toContain("Odotan kahvilassa.");   // left behind
+  await page.getByTestId("nav-meaning").click();
+  await expect(rows.filter({ hasText: "Olen ___ (kauppa)." })).toContainText("уже пройдено · значення: так · форма: з першої спроби");
+  await rows.filter({ hasText: "Olen ___ (kauppa)." }).click();
+  await expect(page.getByRole("heading", { name: "Що означає ця ситуація?" })).toBeVisible();    // a new run, not the saved one
+  await expect(page.getByTestId("lesson-restored")).toHaveCount(0);
+});

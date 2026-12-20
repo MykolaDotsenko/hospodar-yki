@@ -2849,6 +2849,14 @@
         {
           "file": "packages/domain/test/r08-learner.test.ts",
           "contains": "R08 learner route: a reviewer preview or an unfinished run never becomes learner evidence"
+        },
+        {
+          "file": "packages/domain/test/r08-learner.test.ts",
+          "contains": "R08 learner route: a draft left behind by a run that was already saved is refused, so the same answers are never recorded twice"
+        },
+        {
+          "file": "apps/web/e2e/r08-learner.spec.ts",
+          "contains": "R08 learner route: when the browser keeps a run's draft after the run was saved, the next opening starts a new run — the same answers are never saved twice"
         }
       ],
       "gap": "Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row, apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Still missing: Android; delayed unseen R08 outcome; real-user study."

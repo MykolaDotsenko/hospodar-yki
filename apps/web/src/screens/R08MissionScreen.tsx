@@ -28,8 +28,10 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId }: 
   // A finished run is a grammar mission: its card (kept beyond the recent history) or its record marks it as done.
   const known = new Set([...Object.keys(snapshot.state.cards), ...snapshot.state.attempts.map(a => a.taskId)]);
   const due = new Set(dueCards(snapshot.state, today).map(c => c.id));
-  const drafts = r08Drafts.read();
-  const rank = (t: R08Task) => t.id in drafts ? 0 : due.has(t.id) ? 1 : !known.has(t.id) ? 2 : 3;
+  // Only a draft that would really be restored counts as unfinished (not one left behind by a run already saved).
+  const stored = r08Drafts.read();
+  const unfinished = new Set(learnerR08Tasks.filter(t => restoreR08Draft(stored[t.id], t, snapshot.state.attempts)).map(t => t.id));
+  const rank = (t: R08Task) => unfinished.has(t.id) ? 0 : due.has(t.id) ? 1 : !known.has(t.id) ? 2 : 3;
   const ordered = [...learnerR08Tasks].sort((a, b) => rank(a) - rank(b));
   if (open) {
     const next = ordered.find(t => t.id !== open.id && rank(t) < 3) ?? null;
@@ -47,7 +49,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId }: 
           <li key={t.id}><button type="button" className="choice" data-opens={`r08:${t.id}`} onClick={() => setOpen(t)}>
             <span lang="fi">{t.prompt_fi}</span>
             <span className="choice-uk">{t.semantic_question_uk}</span>
-            <small>{t.level ? `${t.level} · ` : ""}{t.id in drafts ? "незавершене — продовжиться з того самого кроку" : due.has(t.id) ? "повторити сьогодні" : known.has(t.id) ? lastNote(snapshot.state, t.id) : "ще не пройдено"}</small>
+            <small>{t.level ? `${t.level} · ` : ""}{unfinished.has(t.id) ? "незавершене — продовжиться з того самого кроку" : due.has(t.id) ? "повторити сьогодні" : known.has(t.id) ? lastNote(snapshot.state, t.id) : "ще не пройдено"}</small>
           </button></li>
         ))}
       </ul>
@@ -67,7 +69,7 @@ function lastNote(state: LearnerState, id: string): string {
 /** R03/R08 meaning → form mission. In `preview` (reviewer) nothing is persisted; a learner run is saved at its end. */
 export function R08MissionScreen({ task, preview, onExit, saving }: { task: R08Task; preview: boolean; onExit: () => void; saving?: R08Saving }) {
   // COG-11: an unfinished learner run continues where it was left; the replay keeps every first answer as it was.
-  const [kept] = useState(() => (preview || !saving ? null : restoreR08Draft(r08Drafts.read()[task.id], task)));
+  const [kept] = useState(() => (preview || !saving ? null : restoreR08Draft(r08Drafts.read()[task.id], task, saving.snapshot.state.attempts)));
   const [session, setSession] = useState<R08Session>(() => kept?.session ?? createR08Trial(task, { reviewerPreview: preview }));
   const [events, setEvents] = useState<R08Event[]>(() => kept?.draft.events ?? []);
   const [input, setInput] = useState(kept?.draft.value ?? "");
@@ -113,7 +115,7 @@ export function R08MissionScreen({ task, preview, onExit, saving }: { task: R08T
       if (verified.revision !== committed.revision || JSON.stringify(verified.state) !== JSON.stringify(next))
         throw Object.assign(new Error("Stored progress differs"), { code: "READBACK_MISMATCH" });
       onSaved(verified); setSession(done); setEvents(e => [...e, ev]); setInput(""); setSaveState("saved");
-      try { r08Drafts.clear(task.id); } catch { /* saved; a leftover draft of a finished run is refused on restore */ }
+      try { r08Drafts.clear(task.id); } catch { /* saved; a leftover draft older than this record is refused on restore */ }
     } catch (err) {
       setSaveState("idle");
       setError(`Не збережено (${code(err)}). Твоє речення залишилося в полі. ${writeFailureAdvice(err)}`);
