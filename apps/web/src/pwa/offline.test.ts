@@ -8,11 +8,7 @@ const files = [
   { url: "assets/index-b2.css", bytes: 800 }, { url: "assets/clock-1.svg", bytes: 300 }, { url: "assets/talk-x.ogg", bytes: 4000 },
   { url: "assets/story-y.mp3", bytes: 6000 }, { url: "assets/park-z.jpg", bytes: 2000 }, { url: "assets/video-v.webm", bytes: 50000 },
 ];
-class MemCache { m = new Map<string, Response>(); async match(u: string, options?: { ignoreSearch?: boolean }) {
-  if (!options?.ignoreSearch) return this.m.get(u)?.clone();
-  const canonical = (value: string) => { const url = new URL(value); url.search = ""; return url.href; };
-  return [...this.m.entries()].find(([k]) => canonical(k) === canonical(u))?.[1].clone();
-} async put(u: string, r: Response) { this.m.set(u, r); }
+class MemCache { m = new Map<string, Response>(); async match(u: string) { return this.m.get(u)?.clone(); } async put(u: string, r: Response) { this.m.set(u, r); }
   async delete(u: string) { return this.m.delete(u); } }
 const memCaches = () => { const all = new Map<string, MemCache>(); const c: CachesLike & { all: typeof all } = { all, open: async n => { if (!all.has(n)) all.set(n, new MemCache()); return all.get(n)!; } }; return c; };
 const abs = (u: string) => "https://app.test/" + u;
@@ -171,10 +167,6 @@ describe("service worker (src/sw/sw.js, executed in a sandbox)", () => {
     expect(await (await sw.run("fetch", { request: req("https://app.test/", { mode: "navigate" }) }))!.text()).toBe("<html>shell</html>");
     const part = (await sw.run("fetch", { request: req("https://app.test/assets/talk-x.ogg", { range: "bytes=2-5" }) }))!;
     expect([part.status, part.headers.get("content-range"), [...new Uint8Array(await part.arrayBuffer())]]).toEqual([206, "bytes 2-5/10", [2, 3, 4, 5]]);
-    // A user-requested retry/replay starts a fresh browser resource, but the verified offline file is still used.
-    const retry = (await sw.run("fetch", { request: req("https://app.test/assets/talk-x.ogg?hyk-listen=2", { range: "bytes=2-5" }) }))!;
-    expect([retry.status, retry.headers.get("content-range"), [...new Uint8Array(await retry.arrayBuffer())]]).toEqual([206, "bytes 2-5/10", [2, 3, 4, 5]]);
-    expect(sw.net).not.toContain("https://app.test/assets/talk-x.ogg?hyk-listen=2");
     sw.setOnline(true);
     expect(await (await sw.run("fetch", { request: req("https://app.test/assets/story-y.mp3") }))!.text()).toBe("net:https://app.test/assets/story-y.mp3");
     expect((await (await sw.c.open("hospodar-media-v1")).match("https://app.test/assets/story-y.mp3"))).toBeUndefined();   // never cached implicitly

@@ -15,6 +15,8 @@ The repository contains the legacy local Web MVP **and** a buildable React/Vite 
 
 **GitHub Actions filters must point to real tracked paths.** Changes in `learning/exercises/`, `assets/audio/`, `sources/` and contract packages must trigger the corresponding tests; [documentation integrity validator](../../scripts/validate_doc_integrity.py) checks path filters and rejects extinct content roots, duplicate/nonmatching filters and unpinned external actions. Web source filters are now active (not a future scaffold); retain only explicit, documented path exceptions in validators. Update this safeguard in the same PR if a new approved future build path is added.
 
+**Firefox audio on headless Linux:** the E2E job provisions a PulseAudio software output device before running the unchanged browser suite. The [isolated diagnostic](https://github.com/MykolaDotsenko/hospodar-yki/actions/runs/50557545753) showed a complete valid HTTP 206 response, loaded metadata and a `playing` event, followed by Firefox `OnMediaSinkAudioError` (code 3). The [same three audio scenarios with the software sink](https://github.com/MykolaDotsenko/hospodar-yki/actions/runs/50580827958) passed (3/3), using canonical recording URLs. This is a runner dependency, not an audio codec or source replacement, not a bypass of playback assertions, and not proof of audible output on a physical learner device.
+
 ## Future deployment and release — blocked until implemented
 
 - React/Vite Web: lockfile reproducibility, TypeScript typecheck/build, unit, Playwright all three browser engines, a11y, PWA cache/version lifecycle and IndexedDB migration/restore, mobile microphone and offline checks.
