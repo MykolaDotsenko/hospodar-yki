@@ -31,10 +31,20 @@ export const PICTURE_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = O
   "b1-picture-police": "society",         // poliisi
   "b1-picture-polling-station": "society", // äänestyspaikka
   "a2-picture-school": "work",            // koulu: opiskelu ja työ
+
+  "a1-picture-pharmacy": "health",
+  "a2-picture-kela": "society",
+  "b1-picture-local-services": "services",
   // learning/exercises/a1/audio-visual/lessons.json — live voice and photo
   "av-a13-market-numbers": "services",
   "av-a13-shop-repair": "services",
   "av-a21-bus-metro-transfer": "travel",
   "av-a21-library-clarify": "culture",
   "av-a22-train-new-plan": "travel",
+  "av-a22-julkiset-1": "travel",
+  "av-a21-julkiset-2": "travel",
+  "av-a21-julkiset-3": "travel",
+  "av-a21-julkiset-4": "travel",
+  "av-a21-julkiset-5": "travel",
+  "av-a22-julkiset-6": "travel",
 });

@@ -36,8 +36,8 @@ class VisualAssetTests(unittest.TestCase):
     def test_all_new_photo_ids_have_ungraded_lessons(self):
         data=json.loads((self.root/"assets/images/pictures/sources.json").read_text())
         lessons=json.loads((self.root/"learning/exercises/a1/image-led/lessons.json").read_text())
-        self.assertEqual(len(data["items"]),22)
-        self.assertEqual(len(lessons["items"]),22)
+        self.assertEqual(len(data["items"]),25)
+        self.assertEqual(len(lessons["items"]),25)
         self.assertEqual(set(x["id"] for x in data["items"]),
                          set(x["image_id"] for x in lessons["items"]))
         self.assertTrue(all(x["response_status"]=="ungraded" for x in lessons["items"]))

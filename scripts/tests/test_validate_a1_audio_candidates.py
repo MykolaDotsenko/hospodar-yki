@@ -17,6 +17,11 @@ class CandidateTests(unittest.TestCase):
             path=self.root/relative
             path.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(ROOT/relative,path)
+        for row in json.loads((ROOT/SOURCE).read_text())["open_licensed_downloads"]:
+            if row.get("source_type")=="individual_recorded_phrase_not_dialogue":
+                path=self.root/row["relative_path"]
+                path.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copy2(ROOT/row["relative_path"],path)
     def change(self,relative,mutate):
         path=self.root/relative
         value=json.loads(path.read_text(encoding="utf8"))

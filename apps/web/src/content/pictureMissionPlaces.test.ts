@@ -46,3 +46,24 @@ describe("photo and live-voice missions in their life places (a door opens where
     for (const m of pictureMissions) expect(missionTitle(m)).not.toMatch(/\.\s|\.$/);
   });
 });
+
+it("Kielibuusti transport: six local rights-admitted recordings, one ungraded travel mission each, publisher examples only after first answer", async () => {
+  const { pictureReducer, pictureView, startPicture, pictureEvidence } = await import("@hospodar/domain");
+  const items = pictureMissions.filter(m => m.lesson.lesson_id.includes("-julkiset-"));
+  expect(items).toHaveLength(6);
+  expect(new Set(items.map(m => m.audio?.id)).size).toBe(6);
+  for (const m of items) {
+    expect(m.audio?.credit.licence).toBe("CC BY 4.0");
+    expect(m.audio?.credit.credit).toContain("Emmi Pollari");
+    expect(m.audio?.model_source_note_uk).toContain("ще не перевірена");
+    expect(PICTURE_MISSION_PLACE[m.lesson.lesson_id]).toBe("travel");
+    const initial = startPicture(m.lesson);
+    expect(pictureView(initial, m.lesson).models_fi).toBeNull();
+    const support = pictureReducer(initial, m.lesson, { type: "SUBMIT_FIRST", text: "Oma vastaus" });
+    expect(pictureView(support, m.lesson).models_fi).toEqual(m.lesson.scaffold_after_attempt_fi);
+    const transfer = pictureReducer(support, m.lesson, { type: "CONTINUE" });
+    expect(pictureView(transfer, m.lesson)).toMatchObject({ showPicture: false, audio_id: null, models_fi: null });
+    const done = pictureReducer(transfer, m.lesson, { type: "SUBMIT_TRANSFER", text: "Uusi vastaus" });
+    expect(pictureEvidence(done, m.lesson).every(e => e.status === "ungraded")).toBe(true);
+  }
+});

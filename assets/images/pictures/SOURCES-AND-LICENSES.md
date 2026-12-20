@@ -51,3 +51,14 @@
 | B1.1 | [Poliisitalo Malmilla, Helsinki / Police station in Malmi, Helsinki](https://commons.wikimedia.org/wiki/File:Malmin_poliisitalo_Malminkaarelta_2026.jpg) | Kotivalo, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Цегляний будинок у Мальмі: Mikä rakennus kuvassa on? Mitä asioita poliisiasemalla voi hoitaa? |
 | B1.2 | [Äänestyspaikka päiväkodissa, Oulu / Polling station, Oulu](https://commons.wikimedia.org/wiki/File:Polling_station_Allitie_3_Oulu_20230402.jpg) | Estormiz, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Табличка біля воріт: Mihin kyltti neuvoo? Mitä tässä rakennuksessa tapahtuu vaalipäivänä? |
 | A2.2 | [Ilolan koulu, Vantaa / Ilola school, Vantaa](https://commons.wikimedia.org/wiki/File:Ilola_school_main_building_in_Ilola,_Vantaa,_Finland,_2022_May.jpg) | Ximonic (Simo Räsänen), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Школа: Millainen rakennus kuvassa on? Missä sinä olet opiskellut? |
+
+
+## Партія 4 — 20.12.2026 (три джерела)
+
+| Фото | Автор | Ліцензія |
+| --- | --- | --- |
+| [Apteekki ja kioski](https://commons.wikimedia.org/wiki/File:Apteekki_&_R-kioski_-_Kärkölä.jpg) | Abel111222 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Kelan toimitalo](https://commons.wikimedia.org/wiki/File:Kela_welfare_authority_palace_in_Seinäjoki_Finland.jpg) | Kotivalo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Voisalmen palvelut](https://commons.wikimedia.org/wiki/File:Voisalmi.jpg) | Mtspts | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+Загалом 25 фізичних JPEG, перевірених за маніфестом `available.json` (SHA-256, розмір, автор і ліцензія), по одному неоціненому фотоуроку на джерело. Три нові уроки ще не перевірені AI-редактором або S2.

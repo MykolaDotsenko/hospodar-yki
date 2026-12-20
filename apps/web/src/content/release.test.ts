@@ -70,6 +70,22 @@ describe("release mode: learners get only checked content (S2-published or edito
     expect(p.peerSheet).toBe(true);                                      // the sheet for a writing partner: its questions are editor-checked
     expect(p.words).toBeGreaterThan(0);
   });
+  it("both media intakes survive the merge: checked photo and video missions reach release; unchecked photos and transport recordings remain beta-only", async () => {
+    vi.resetModules();
+    vi.stubEnv("VITE_HOSPODAR_CHANNEL", "release");
+    const [pictures, external, exam] = await Promise.all([import("./pictureMissions.ts"), import("./externalMissions.ts"), import("./exam.ts")]);
+    const ids = pictures.pictureMissions.map(m => m.lesson.lesson_id);
+    expect(ids).toContain("a2-picture-pharmacy");
+    for (const id of ["a1-picture-pharmacy", "a2-picture-kela", "b1-picture-local-services", "av-a22-julkiset-1"])
+      expect(ids).not.toContain(id);
+    expect(external.externalMissionGroups.find(g => g.id === "videos")?.missions).toHaveLength(16);
+    expect(exam.examBlueprints).toEqual([]); // currently unchecked; not promoted by the LEARN editor round
+    vi.resetModules();
+    vi.stubEnv("VITE_HOSPODAR_CHANNEL", "beta");
+    const beta = await import("./pictureMissions.ts");
+    expect(beta.pictureMissions.filter(m => !m.audio)).toHaveLength(25);
+    expect(beta.pictureMissions.filter(m => m.lesson.lesson_id.includes("-julkiset-"))).toHaveLength(6);
+  });
   it("the beta build keeps every draft as well (labelled), so it holds more than the release build", async () => {
     const p = await pools("beta");
     expect(p.channel).toBe("beta");

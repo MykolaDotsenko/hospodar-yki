@@ -77,6 +77,18 @@ jobs:
         working-directory: apps/web
         run: |
           pnpm exec playwright install --with-deps ${{ matrix.browser }}
+          # A headless Ubuntu runner has no physical audio output. Firefox otherwise reports
+          # OnMediaSinkAudioError (code 3) even after a valid full 206 response and decoding.
+          # Give the actual decoder/player a software sink; keep all playback assertions enabled.
+          if [ "$E2E_BROWSERS" = firefox ]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+            if ! pactl info; then pulseaudio --start --exit-idle-time=-1; fi
+            pactl load-module module-null-sink sink_name=hospodar_yki_ci
+            pactl set-default-sink hospodar_yki_ci
+            pactl list short sinks
+            export PULSE_SINK=hospodar_yki_ci
+          fi
           pnpm exec playwright test
         env:
           CI: 'true'

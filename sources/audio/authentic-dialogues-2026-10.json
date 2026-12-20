@@ -3,7 +3,7 @@
   "curated_on": "2026-10-23",
   "purpose": "Real publisher-listed multi-speaker or situation-based Finnish speech for external LEARN missions A2.1–B2.1, with supplementary text-only roleplays",
   "source_scope": "Kielibuusti publisher landing pages",
-  "editorial_integrity": "Source metadata and course descriptions verified on publisher pages; media bytes/durations, individual transcripts, speaker acoustics, per-asset redistribution permissions NOT verified. No embedded or offline audio. Prompts do not presume particular utterances.",
+  "editorial_integrity": "Source metadata and course descriptions verified on publisher pages; media bytes/durations, individual transcripts, speaker acoustics, per-asset redistribution permissions NOT verified. This catalog is the external-link mission bank, with no embedded binaries of its own. Six independent local recordings of the transport resource are separately tracked in recording-sources.json and assets/audio/available.json (20.12.2026); the original link-only mission remains available. Prompts do not presume particular utterances.",
   "counts": {
     "sources": 7,
     "publisher_reported_mp3_transport": 6,

@@ -44,6 +44,20 @@
       "found": 128,
       "added": 31,
       "record": "sources/audio/SEARCH-ROUND-2026-12-19.md"
+    },
+    {
+      "date": "2026-12-20",
+      "scope_uk": "Медіа: Wikimedia — 19 записів і 3 фото, YouTube — 4 відео, кандидати на відео й корпуси; права і контроль цілісності.",
+      "found": 30,
+      "added": 26,
+      "record": "sources/audio/SEARCH-ROUND-2026-12-20.md"
+    },
+    {
+      "date": "2026-12-20",
+      "scope_uk": "Раунд 2: шість відкритих навчальних записів Kielibuusti, два подкасти Finking Cap B1–B2, три неімпортовані джерела; джерело фраз та SHA-256.",
+      "found": 11,
+      "added": 8,
+      "record": "sources/audio/SEARCH-ROUND-2026-12-20-TRANSPORT.md"
     }
   ],
   "items": [
@@ -89,9 +103,8 @@
     },
     {
       "path": "sources/audio/recording-sources.json",
-      "reason": "TO_CONNECT",
-      "note_uk": "Старий перелік джерел записів (23.10.2026). Стан на 22.11.2026: 14 з 33 відкрито ліцензованих записів уже в застосунку через assets/audio/available.json (медіатека); офіційні сторінки зразків SOLKI вже в «Як виглядає іспит» (sources/official/yki-mock-simulation-sources.json), а прямі MP3 свідомо не посилаються — лише сторінка видавця; платне джерело — лише згадка. Не завантажено 19 коротких записів Wikimedia Commons (CC0 / CC BY / CC BY-SA / PD): з контейнера агента Commons недоступний. 19.12.2026: ліцензії й авторів 19 записів перевірено заново через API Commons (усі відкриті: CC BY-SA 3.0/4.0, CC BY 3.0, CC0, суспільне надбання); у перелік додано очікувані SHA-1 і розміри, виправлено автора hei_hei (Vassilik). Самі файли не завантажено: upload.wikimedia.org і API відповідали 429 (обмеження запитів) понад 30 хвилин.",
-      "plan_uk": "Етап 2: завантажити 19 записів Commons у assets/audio/open/ з автором і ліцензією, додати в assets/audio/available.json із SHA-256 і підключити до карток фраз; після цього файл стає NOT_LEARNER_MATERIAL (історичний перелік). Завантажити з комп'ютера зі звичайним доступом до Commons і звірити SHA-1 з переліком; для numero_1_10 спершу назвати автора (обліковий запис, що завантажив файл)."
+      "reason": "NOT_LEARNER_MATERIAL",
+      "note_uk": "Усі 39 відкритих оригіналів підключено через assets/audio/available.json; 19 Commons перевірено за SHA-1, 6 Kielibuusti за джерельним і локальним SHA-256 та декодуванням. Цей перелік зберігає походження, права та зовнішні кандидатські/офіційні джерела; не є окремою бібліотекою для учня."
     },
     {
       "path": "sources/learning/10-yki-resources-machine-index.json",

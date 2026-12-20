@@ -147,6 +147,51 @@
           "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
           "id": "b1-read-inference-003",
           "reason_uk": "У тексті «Pakettia noutaessa tarvitaan» (правильно «noudettaessa») і «käytettävyydestä» (краще «käyttöajoista»); текст озвучено, тому виправлення — разом із новим записом."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a1-picture-pharmacy",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-kela",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-local-services",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a22-julkiset-1",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-julkiset-2",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-julkiset-3",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-julkiset-4",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-julkiset-5",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a22-julkiset-6",
+          "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
         }
       ]
     },

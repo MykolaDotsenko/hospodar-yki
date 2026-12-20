@@ -36,11 +36,12 @@ export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, 
   const rules = mediaRules(context);
   const own = useRef<HTMLAudioElement | null>(null);
   const { problem, failed, recheck } = useRecordingProblem(bare ? null : src);
+  const retrying = useRef(false);
   const reported = useRef(onProblem);
   reported.current = onProblem;
   useEffect(() => {
     reported.current?.(problem);
-    if (problem === null && own.current?.error) own.current.load();          // the network is back: let the next ▶ load again
+    if (problem === null && own.current?.error && !retrying.current) own.current.load();  // network back; never interrupt the learner's retry
   }, [problem]);
   /**
    * «Спробувати ще раз» does what it says: the recording is loaded anew and started — the learner's own press starts it,
@@ -49,10 +50,11 @@ export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, 
    */
   const retry = () => {
     const a = own.current;
-    recheck();
     if (!a) return;
+    retrying.current = true;
+    recheck();
     a.load();
-    void a.play().catch(() => undefined);                               // a refused or failed start is reported by the media error
+    void a.play().finally(() => { retrying.current = false; }).catch(() => undefined);  // media error reports a failed start
     a.focus({ preventScroll: true });
     if (document.activeElement !== a) focusQuietly(a);                  // an engine whose player takes no focus by itself
   };

@@ -7,7 +7,7 @@ import youtube from "../../../../sources/youtube/youtube-catalog.json";
 import { refused } from "./media.ts";
 
 type LinkEntry = Parameters<typeof admitExternalLink>[0] & { creator: string; title: string; cefr_estimate?: string; skills?: string[];
-  why_useful?: string; original_question_seeds?: { id: string; prompt_fi: string }[]; model_answer_shown_in_video?: boolean };
+  why_useful?: string; chapters?: { title_fi?: string; start_seconds: number }[]; original_question_seeds?: { id: string; prompt_fi: string }[]; model_answer_shown_in_video?: boolean };
 export const externalLinks = (youtube as unknown as { items: LinkEntry[] }).items.flatMap(l => {
   const g = admitExternalLink(l);
   if (!g.ok) { refused.push({ id: l.id, reason: g.reason }); return []; }

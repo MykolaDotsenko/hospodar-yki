@@ -1,4 +1,4 @@
-# A1.3–B1.1 image-led Finnish situation missions
+# A1.3–B1.2 image-led Finnish situation missions
 
 [Eight original practical missions](lessons.json): supermarket/shop, bus stop, housing and Turku market. These are **LEARN draft tasks**, awaiting **teacher review**. All eight local photos **are now verified binaries** in [available.json](../../../../assets/images/pictures/available.json), but the lessons are still editorial drafts, not released/official graded exam items.
 
@@ -6,7 +6,7 @@ A learner first independently describes the picture in Finnish. Next, the app ma
 
 **In `apps/web` (19.12.2026):** every mission is listed under «Фото-місії» and in the «Моє господарство» place its photo shows ([editorial map](../../../../apps/web/src/content/pictureMissionPlaces.ts)); its answers open that door as own practice, never as keys or a YKI map cell. A list row names the place in the photo only: the lesson's short `title_uk` (chosen so it never answers the first task) or else the first sentence of `alt_uk`; the rest of the Ukrainian description appears after the learner's own first answer. Rows are ordered by level.
 
-Attribution to source authors, CC BY-SA 4.0 license and resized-thumbnail derivative notices must accompany photos in all Web/Android displays. [Picture source and rights](../../../../assets/images/pictures/SOURCES-AND-LICENSES.md). 
+Attribution to source authors, the exact per-photo open licence and resized-thumbnail derivative notices must accompany photos in all Web/Android displays. [Picture source and rights](../../../../assets/images/pictures/SOURCES-AND-LICENSES.md).
 
 ## Wave 2 — curated additional A1.3–B1.1 situations
 
@@ -15,3 +15,7 @@ Four new original image-led missions (library, train, health centre, café) have
 ## Wave 3 — search round 19.12.2026 (A1.3–B1.2)
 
 Fourteen new missions on open-licensed Commons photos of Finnish everyday places (stops and trams, pharmacy, bottle return, Kela, päivystys, waste sorting, police, polling station, school), one per photo, each mapped to a life place. Written by one AI and proofread by a separate AI language editor (round `2026-12-19-media`, owner-accepted; not an S2 review), so they carry an `editor_check` marker and reach release builds. Production stays `ungraded`.
+
+## Wave 4 — search round 20.12.2026
+
+Three further missions (Kärkölä pharmacy/kiosk, Seinäjoki Kela, Voisalmi local services) are unreviewed and beta-only. All 25 photo missions have matching, verified local JPEG files, with no official YKI score. The separate six transport voice missions use local publisher-licensed recordings after the learner starts playback, and remain beta-only pending independent editor/S2 review.

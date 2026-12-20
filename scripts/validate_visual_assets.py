@@ -18,7 +18,9 @@ EXPECTED_IDS={"kauppatori-turku","s-market-kauppa","kerava-kerrostalo","espoo-bu
     # search round 19.12.2026
     "tampere-kaupin-kampus-pysakki","tampere-raitiovaunu-hameenkatu","helsinki-raitiovaunu-13","oulu-apteekki","turku-pullonpalautus","vuosaari-hyvinvointikeskus-kela",
     "jyvaskyla-nova-paivystys","tampere-taloyhtion-jatepiste","jyvaskyla-lajittelupiste","helsinki-ekopiste-pysakointihalli","rovaniemi-lentoasema-ekopiste",
-    "helsinki-malmin-poliisitalo","oulu-aanestyspaikka","vantaa-ilolan-koulu"}
+    "helsinki-malmin-poliisitalo","oulu-aanestyspaikka","vantaa-ilolan-koulu",
+    # search round 20.12.2026
+    "karkola-apteekki","seinajoki-kela","voisalmi-palvelut"}
 def check(root:Path=ROOT,require_pictures:bool=False)->list[str]:
     errors=[]
     def load(rel):

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Protect source-only Finnish phrase discoveries from fictitious local/graded claims."""
+"""Protect Finnish phrase discoveries from fictitious local/graded claims."""
 from __future__ import annotations
+import hashlib
 import json
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -64,10 +65,19 @@ def check(root:Path=ROOT)->list[str]:
         path=row.get("relative_path","")
         if not path.startswith("assets/audio/open/phrases/") or ".." in Path(path).parts or not path.endswith(".ogg"):
             problems.append("Unsafe prospective local filename "+sid)
-        if row.get("local_file_exists") is not False or row.get("binary_checked") is not False or row.get("offline_ready") is not False:
+        # Catalog provenance is not an offline receipt; physical readiness requires both manifests and bytes.
+        if row.get("offline_ready") is not False or row.get("local_file_exists") is not True or row.get("binary_checked") is not True:
             problems.append("Unverified candidate masquerades as local "+sid)
-        if sid in known_ids or sid in ready_ids or path in known_paths or (root/path).exists():
-            problems.append("Source-only candidate referenced as actual local audio "+sid)
+        lib_rows=[p for p in player if p.get("id")==sid]
+        ready_rows=[p for p in offline if p.get("id")==sid]
+        local=root/path
+        if len(lib_rows)!=1 or len(ready_rows)!=1 or not local.is_file():
+            problems.append("Invalid or duplicate candidate referenced as actual local audio "+sid)
+        else:
+            raw=local.read_bytes()
+            digest=hashlib.sha256(raw).hexdigest()
+            if any(p.get("path")!=path or p.get("sha256")!=digest or p.get("license")!=license_name or p.get("author")!=author for p in [lib_rows[0],ready_rows[0]]) or hashlib.sha1(raw).hexdigest()!=row.get("commons_sha1") or len(raw)!=row.get("commons_size_bytes"):
+                problems.append("Wrong bytes or provenance referenced as actual local audio "+sid)
         if row.get("teacher_review")!="pending" or row.get("acoustic_review")!="pending" or row.get("source_type")!="individual_recorded_phrase_not_dialogue":
             problems.append("Unreviewed single phrase presented as mastered dialogue "+sid)
         if row.get("is_official_yki") is not False:
@@ -79,7 +89,7 @@ def check(root:Path=ROOT)->list[str]:
         sid=item.get("audio_candidate_id")
         if not item.get("exercise_id") or item.get("photo_id") not in known_photos:
             problems.append("Missing draft task or verified photo "+str(sid))
-        if item.get("asset_status")!="source_link_only_not_in_web_player" or item.get("mode")!="LEARN_draft_not_shipped":
+        if item.get("asset_status")!="verified_local_audio_draft_mission_not_shipped" or item.get("mode")!="LEARN_draft_not_shipped":
             problems.append("Unshipped candidate misrepresented as playable "+str(sid))
         if item.get("response_status")!="ungraded" or item.get("auto_feedback") is not False or item.get("delayed_review_automation") is not False or item.get("teacher_review")!="pending":
             problems.append("Unsafe grading or automatic review "+str(sid))
@@ -97,4 +107,4 @@ if __name__=="__main__":
     errors=check()
     for error in errors:print("FAIL:",error)
     if errors:raise SystemExit(1)
-    print("PASS five uniquely sourced, rights-verified, source-only Finnish listening draft activities (0 local files)")
+    print("PASS five uniquely sourced Finnish phrases with verified local bytes and unshipped S2-pending activities")

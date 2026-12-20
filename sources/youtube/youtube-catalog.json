@@ -4785,9 +4785,609 @@
       ],
       "title_is_editorial_summary": false,
       "round": 7
+    },
+    {
+      "id": "yt-r7-3DvxBATpolI",
+      "provider": "youtube",
+      "youtube_video_id": "3DvxBATpolI",
+      "watch_url": "https://www.youtube.com/watch?v=3DvxBATpolI",
+      "creator": "Daily Finnish",
+      "title": "First Day in Finland – Easy Finnish Conversation & Listening Practice for Beginners (A2 - subtitles)",
+      "publication_date": "2026-04-09",
+      "cefr_estimate": "A1-A2",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "services",
+        "travel",
+        "culture"
+      ],
+      "product_fit_score_100": 81,
+      "why_useful": "Scripted daily scenarios; voice provenance not verified. Choose one situation and produce a different request.",
+      "source_verification": "watch_page_title_description_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Kahvila",
+          "start_seconds": 0,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Raitiovaunu",
+          "start_seconds": 212,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Kauppatori",
+          "start_seconds": 466,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Lautta",
+          "start_seconds": 693,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Suomenlinna",
+          "start_seconds": 910,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Ateneum",
+          "start_seconds": 1145,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Sauna",
+          "start_seconds": 1388,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Kahvila",
+          "start_seconds": 1656,
+          "end_seconds": null
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-3DvxBATpolI-draft-1",
+          "prompt_fi": "Mitä henkilö yrittää saada aikaan valitsemassasi kohtauksessa?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r7-3DvxBATpolI-draft-2",
+          "prompt_fi": "Olet toisessa kahvilassa. Tilaa juoma ja kysy hintaa.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false
+    },
+    {
+      "id": "yt-r7-Xvc3o_bSuVE",
+      "provider": "youtube",
+      "youtube_video_id": "Xvc3o_bSuVE",
+      "watch_url": "https://www.youtube.com/watch?v=Xvc3o_bSuVE",
+      "creator": "Daily Finnish",
+      "title": "First Day at Finnish University – Daily Finnish Conversation & Listening Practice (A2 - subtitles)",
+      "publication_date": "2026-04-14",
+      "cefr_estimate": "A2",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "education",
+        "services",
+        "social"
+      ],
+      "product_fit_score_100": 83,
+      "why_useful": "Publisher-described study situations; scripted and unverified voices, not authentic conversation evidence.",
+      "source_verification": "watch_page_title_description_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Ilmoittautuminen",
+          "start_seconds": 0,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Luento",
+          "start_seconds": 396,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Opiskelijaravintola",
+          "start_seconds": 639,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Uusi opiskelukaveri",
+          "start_seconds": 870,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Kirjasto",
+          "start_seconds": 1081,
+          "end_seconds": null
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-Xvc3o_bSuVE-draft-1",
+          "prompt_fi": "Mitä opiskelija tarvitsee valitsemassasi kohtauksessa?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r7-Xvc3o_bSuVE-draft-2",
+          "prompt_fi": "Kuvittele, että tarvitset kirjastokortin. Kysy, miten saat sen.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false
+    },
+    {
+      "id": "yt-r7-BaQDWfmSCr8",
+      "provider": "youtube",
+      "youtube_video_id": "BaQDWfmSCr8",
+      "watch_url": "https://www.youtube.com/watch?v=BaQDWfmSCr8",
+      "creator": "Simple Finnish Stories",
+      "title": "Finnish Listening Practice: Matti’s Remote Work Day 💻 (B1-B2)",
+      "publication_date": "2026-05-26",
+      "cefr_estimate": "B1-B2",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "technology",
+        "health"
+      ],
+      "product_fit_score_100": 86,
+      "why_useful": "Slow story-based workplace Finnish; practice problem description and changed-situation transfer. Human voice not verified.",
+      "source_verification": "watch_page_title_description_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Aamun valmistelut ja IT-tuki",
+          "start_seconds": 68,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Videokokous",
+          "start_seconds": 435,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Puhelu ja esimies",
+          "start_seconds": 819,
+          "end_seconds": null
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-BaQDWfmSCr8-draft-1",
+          "prompt_fi": "Mitä työssä tapahtuu valitsemassasi osassa? Kerro kaksi yksityiskohtaa.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r7-BaQDWfmSCr8-draft-2",
+          "prompt_fi": "Kuvittele, että verkkoyhteytesi ei toimi. Selitä ongelma IT-tuelle ja kysy neuvoa.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false
+    },
+    {
+      "id": "yt-r7-0GH96AugGQ0",
+      "provider": "youtube",
+      "youtube_video_id": "0GH96AugGQ0",
+      "watch_url": "https://www.youtube.com/watch?v=0GH96AugGQ0",
+      "creator": "Simple Finnish Stories",
+      "title": "Learn Finnish | Hospital & Emergency Vocabulary | Slow Finnish (B1-B2)",
+      "publication_date": "2026-05-23",
+      "cefr_estimate": "B1-B2",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health",
+        "work"
+      ],
+      "product_fit_score_100": 85,
+      "why_useful": "Slow scripted story for language practice about healthcare and notifying work; not health advice; voice not verified.",
+      "source_verification": "watch_page_title_description_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Sieniretki",
+          "start_seconds": 76,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Tapaturma",
+          "start_seconds": 271,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Hätäpuhelu",
+          "start_seconds": 334,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Ensihoitajat",
+          "start_seconds": 432,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Päivystys",
+          "start_seconds": 520,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Hoidon tarpeen arviointi",
+          "start_seconds": 567,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Lääkäri",
+          "start_seconds": 757,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Röntgen",
+          "start_seconds": 820,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Diagnoosi",
+          "start_seconds": 837,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Kotiutus",
+          "start_seconds": 877,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Kotihoito-ohjeet",
+          "start_seconds": 949,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Sairausloma",
+          "start_seconds": 1005,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Puhelu työpaikalle",
+          "start_seconds": 1033,
+          "end_seconds": null
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r7-0GH96AugGQ0-draft-1",
+          "prompt_fi": "Mitä henkilö kertoo tapahtuneesta valitsemassasi osassa?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r7-0GH96AugGQ0-draft-2",
+          "prompt_fi": "Kuvittele, että et pääse töihin. Kerro työnantajalle poissaolostasi ja kysy, mitä sinun pitää tehdä.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false
+    },
+    {
+      "id": "yt-r8-dKVH9RdVWe4",
+      "provider": "youtube",
+      "youtube_video_id": "dKVH9RdVWe4",
+      "watch_url": "https://www.youtube.com/watch?v=dKVH9RdVWe4",
+      "creator": "Learn Finnish with Finking Cap",
+      "title": "Community and sense of community in Finland (another Finking Cap Pocast chat with Veera!)",
+      "publication_date": "2026-04-13",
+      "cefr_estimate": "B1.2–B2.1",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "society",
+        "culture"
+      ],
+      "product_fit_score_100": 90,
+      "why_useful": "Publisher describes two friends discussing community, contrasting countryside and city, at slow/occasionally faster Finnish pace. Useful for comparing views.",
+      "source_verification": "watch_page_title_description_seen",
+      "publisher_source_page": "https://finkingcap.com/blog/podcast-finnish-sense-of-community-finland/",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Johdanto",
+          "start_seconds": 0,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Vieraan esittely",
+          "start_seconds": 35,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Välipala",
+          "start_seconds": 71,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Letut",
+          "start_seconds": 225,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Maaseutu ja Helsinki",
+          "start_seconds": 452,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Lasten turvallisuus",
+          "start_seconds": 600,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Naapureihin tutustuminen",
+          "start_seconds": 716,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Saunatarina",
+          "start_seconds": 872,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Talkoot",
+          "start_seconds": 1040,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Yhteisöllisyys maaseudulla",
+          "start_seconds": 1249,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Paikkakunnan koko ja ystävät",
+          "start_seconds": 1560,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Juhannus ja kyläjuhlat",
+          "start_seconds": 1786,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Sana huikka",
+          "start_seconds": 2035,
+          "end_seconds": null
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r8-dKVH9RdVWe4-draft-1",
+          "prompt_fi": "Kuuntele valitsemasi osuus yhteisöllisyydestä. Miten puhujien kokemukset eroavat?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r8-dKVH9RdVWe4-draft-2",
+          "prompt_fi": "Kuvittele, että muutat uuteen taloyhtiöön. Ehdota naapurille yhteistä toimintaa ja perustele ehdotuksesi.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false
+    },
+    {
+      "id": "yt-r8-yg-GhYaz8_g",
+      "provider": "youtube",
+      "youtube_video_id": "yg-GhYaz8_g",
+      "watch_url": "https://www.youtube.com/watch?v=yg-GhYaz8_g",
+      "creator": "Learn Finnish with Finking Cap",
+      "title": "Want to work for yourself in Finland? Liisa Hanén talked to me about micropreneurship (in Finnish)",
+      "publication_date": "2026-03-12",
+      "cefr_estimate": "B2.1",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "society"
+      ],
+      "product_fit_score_100": 90,
+      "why_useful": "Publisher describes an interview with an expert on microentrepreneurship. Practice explaining and comparing viewpoints in Finnish; not current legal or financial advice.",
+      "source_verification": "watch_page_title_description_seen",
+      "publisher_source_page": "https://finkingcap.com/blog/start-business-in-finland/",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Johdanto",
+          "start_seconds": 0,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Vieraan esittely",
+          "start_seconds": 137,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Työn merkitys",
+          "start_seconds": 274,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Pienyrittäjyys",
+          "start_seconds": 366,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Suomi ja muut maat",
+          "start_seconds": 499,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Vinkkejä yrittäjyyteen",
+          "start_seconds": 791,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Ajankohtaiset aiheet",
+          "start_seconds": 946,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "YEL keskustelussa",
+          "start_seconds": 1180,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "YEL:n tausta",
+          "start_seconds": 1291,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Tulevaisuuden näkymä",
+          "start_seconds": 1804,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Tukea yrittäjälle",
+          "start_seconds": 2143,
+          "end_seconds": null
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r8-yg-GhYaz8_g-draft-1",
+          "prompt_fi": "Kuuntele yksi osuus. Millaisen haasteen vieras kuvaa ja miten hän perustelee näkökulmansa?",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r8-yg-GhYaz8_g-draft-2",
+          "prompt_fi": "Ystäväsi pohtii yrittäjyyttä ja palkkatyötä. Vertaa vaihtoehtoja yleisellä tasolla ja perustele oma näkemyksesi.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false
     }
   ],
-  "last_curated_update": "2026-12-19",
+  "last_curated_update": "2026-12-20",
   "priority_note_round2": "Practical multi-speaker A2-B1 audio-only dialogues, YKI email self-production, Finnish Flow two-person conversations and natural Puhekieli take precedence over passive long grammar videos. Guide YKI 2026 not authoritative 2027 format.",
   "round3_update": "8 added with publisher watch-page URLs; six/seven are publisher described A1-A2 slow scenario stories best used as bridging material, not substitute for B1+ naturally spoken exam prep. One authentic Kielibuusti working-life interview. All remain pending playback and S2 verification.",
   "round4_update": "Quality-gated +6 video URLs (44 total). B1/B2 explicit listening, 2 independent productive YKI-style lessons, native workplace coffee phrases, natural-speed KatChats and two news discussion examples; no generic A1/A2 video dumps. All checked against 38 unique previous IDs, no duplicate.",
@@ -4795,5 +5395,7 @@
   "yki_mock_index": "sources/official/yki-mock-simulation-sources.json",
   "mock_classification_warning": "3 preexisting YouTube records tagged. Timed speaking mock is not complete official 4-skill YKI nor faithful digital 2027 UX. Video sample-answer leakage invalidates held-out exam scoring.",
   "round6_update": "17 unique publisher-sourced University of Turku YouTube watch IDs added for puhekieli, pronunciation, active interaction, imperfekti and clock/time. Direct outbound YouTube ID verified by clicking university lesson links; playback/embeddability/transcript/teacher review remain pending.",
-  "round7_update": "19.12.2026: 17 new link-only watch IDs (Suomen kurssi B1 puhekieli; YKI Harjoitus speaking/opinion-writing practice with model answers; Laurea «Opi työelämän suomea» work-life dialogues; Mateas plain-Finnish health care; Selkotuubi/Selkosanomat easy-language speakers; Kielibuusti ä/y/ö pronunciation). Title and channel confirmed through YouTube oEmbed; playback, captions, embeddability and teacher review pending. Four Kata B1 videos returned HTTP 401 on oEmbed and stay out. Record: sources/audio/SEARCH-ROUND-2026-12-19.md."
+  "round7_update": "19.12.2026: 17 new link-only watch IDs (Suomen kurssi B1 puhekieli; YKI Harjoitus speaking/opinion-writing practice with model answers; Laurea «Opi työelämän suomea» work-life dialogues; Mateas plain-Finnish health care; Selkotuubi/Selkosanomat easy-language speakers; Kielibuusti ä/y/ö pronunciation). Title and channel confirmed through YouTube oEmbed; playback, captions, embeddability and teacher review pending. Four Kata B1 videos returned HTTP 401 on oEmbed and stay out. Record: sources/audio/SEARCH-ROUND-2026-12-19.md.",
+  "round8_update": "Four publisher-described scenario videos with source-described chapter starts, original ungraded draft prompts; audio provenance, live playback and captions remain unverified.",
+  "round9_update": "Two publisher-described conversations/interviews aimed at intermediate and advanced learners, 24 publisher chapter starts cross-checked against the publisher blog, four original prompts; full playback and caption review pending."
 }

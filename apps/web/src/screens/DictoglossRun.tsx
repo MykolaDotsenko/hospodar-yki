@@ -60,9 +60,9 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
     const a = audio.current;
     if (!a || player !== "idle" || blocked || v.listensLeft === 0) return;
     if (a.error) { a.load(); rec.recheck(); }                        // after a failed load the same button tries again
-    else if (a.readyState === HTMLMediaElement.HAVE_NOTHING) a.load(); // preload="none": WebKit stalls a play() that was never loaded
+    else if (a.seeking || a.readyState === HTMLMediaElement.HAVE_NOTHING) a.load(); // cancel pending seek or initialize WebKit's preload=none
     asked.current = true; startedAt.current = cue.start; setPlayer("starting"); setCutShort(false); setError(null);
-    a.currentTime = cue.start;
+    if (a.currentTime !== cue.start) a.currentTime = cue.start; // don't seek an unloaded first segment to zero again
     void a.play().catch(() => { asked.current = false; setPlayer("idle"); });
   }
   /** The segment is audible: this press is a listen now. Later «playing» events (after buffering) count nothing. */
@@ -74,6 +74,10 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
   function failed() {
     setCutShort(player === "sounding");
     asked.current = false; setPlayer("idle"); rec.failed();
+  }
+  function stopAtBoundary(a: HTMLAudioElement) {
+    // A timeupdate may arrive during a seek; do not pause a new play on the previous position.
+    if (!a.seeking && !a.paused && a.currentTime >= cue.end) a.pause();
   }
   async function finish() {
     let done: DictoglossSession;
@@ -101,8 +105,8 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
           const el = e.currentTarget;
           // Some engines (WebKit after a pause and a seek) play without a second «playing» event: time that moves is sound.
           if (asked.current && !el.paused && !el.seeking && el.currentTime > startedAt.current + 0.2) sounds();
-          if (el.currentTime >= cue.end) el.pause();
-        }}
+          stopAtBoundary(el);
+        }} onSeeked={e => stopAtBoundary(e.currentTarget)}
         onPause={() => setPlayer("idle")} onEnded={() => setPlayer("idle")} />
 
       {s.phase === "listen" && (

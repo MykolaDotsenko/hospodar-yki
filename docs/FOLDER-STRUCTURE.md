@@ -8,8 +8,8 @@ hospodar-yki/
 ├── apps/web/                    # Новий React 19 + Vite 8 + TypeScript застосунок (G2-a)
 ├── assets/
 │   ├── images/brand/            # Справжні SVG логотипи
-│   ├── images/illustrations/    # 5 справжніх навчальних SVG + маніфест
-│   ├── images/pictures/         # 8 ліцензованих JPEG + SHA256 маніфест
+│   ├── images/illustrations/    # 6 справжніх навчальних SVG + маніфест
+│   ├── images/pictures/         # 11 ліцензованих JPEG + SHA256 маніфест
 │   ├── audio/{human,long,open,segments}/  # OGG/MP3, субтитри, записи
 │   └── video/open/              # Ліцензовані локальні WebM
 ├── learning/

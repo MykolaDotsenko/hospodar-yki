@@ -86,6 +86,8 @@ def main() -> int:
                 validate(path.read_bytes(), entry["format"])
                 print(f"EXISTS {path.relative_to(ROOT)} ({path.stat().st_size} bytes)")
                 continue
+            if entry["download"]["type"] == "publisher_mp3_transcoded":
+                raise ValueError("Restore committed transcoded bytes from Git; do not overwrite with source MP3")
             data = fetch_bytes(original_url(entry))
             validate(data, entry["format"])
             path.parent.mkdir(parents=True, exist_ok=True)

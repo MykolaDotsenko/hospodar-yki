@@ -5,7 +5,7 @@ import { admitCatalogLink, admitExternalLink, admitMedia, admitVideo, normaliseL
 
 const root = new URL("../../../", import.meta.url);
 const json = (p: string) => JSON.parse(readFileSync(new URL(p, root), "utf8"));
-const audio: MediaEntry[] = json("assets/audio/available.json").items;
+const audio: (MediaEntry & { sha256?: string })[] = json("assets/audio/available.json").items;
 const video: (MediaEntry & { sha256: string })[] = json("assets/video/open/available.json").assets;
 const pictures: (MediaEntry & { sha256: string })[] = json("assets/images/pictures/available.json").assets;
 const illustrations: MediaEntry[] = json("assets/images/illustrations/library.json").items;
@@ -17,11 +17,12 @@ const sha = (p: string) => createHash("sha256").update(readFileSync(new URL(p, r
 describe("media rights gate (AGENTS media rule)", () => {
   it("every repo media entry used by apps/web is admitted, exists on disk, and hashes match where recorded", () => {
     const all = [...audio, ...video, ...pictures, ...illustrations, ...librivox, { ...story, path: story.audio_path }];
-    expect(all).toHaveLength(26 + 3 + 22 + 6 + 15 + 1);
+    expect(all).toHaveLength(51 + 3 + 25 + 6 + 15 + 1);
     for (const e of all) {
       expect(admitMedia(e), e.id).toMatchObject({ ok: true });
       expect(existsSync(new URL(e.path, root)), e.path).toBe(true);
     }
+    for (const e of audio.filter(a => a.sha256)) expect(sha(e.path), e.path).toBe(e.sha256);
     for (const e of [...video, ...pictures, ...librivox, { ...story, path: story.audio_path }]) expect(sha(e.path), e.path).toBe(e.sha256);
   });
   it("refuses NC/ND, unknown licences, missing credit/source and unsafe paths", () => {
@@ -34,6 +35,8 @@ describe("media rights gate (AGENTS media rule)", () => {
     expect(admitMedia({ ...ok, path: "assets/../secret.jpg" })).toMatchObject({ ok: false });
     expect(admitMedia({ ...illustrations[0]!, source_page: undefined })).toMatchObject({ ok: true, source: null });
     expect(["CC-BY-SA-3.0", "CC BY-SA 3.0", "cc-by-4.0"].map(normaliseLicence)).toEqual(["CC BY-SA 3.0", "CC BY-SA 3.0", "CC BY 4.0"]);
+    expect(["CC0-1.0", "CC0 1.0", "cc01.0"].map(normaliseLicence)).toEqual(["CC0 1.0", "CC0 1.0", "CC0 1.0"]);
+    expect(admitMedia({ ...ok, license: "CC0-1.0" })).toMatchObject({ ok: true, licence: "CC0 1.0" });
   });
   it("A11Y-03: a video is admitted only with a reviewed WebVTT caption file; the 3 open videos have none", () => {
     for (const v of video) expect(admitVideo(v, (v as { captions_path?: string }).captions_path)).toMatchObject({ ok: false, reason: expect.stringContaining("WCAG 1.2.2") });

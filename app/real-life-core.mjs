@@ -6,6 +6,7 @@ export function visibleStage(lesson,session){
   const p=session.phase;
   return {
     phase:p,
+    showSource:p==="attempt"||p==="repair",
     prompt:p==="attempt"?lesson.first_task_fi:p==="repair"?lesson.repair_task_fi:p==="transfer"?lesson.transfer_task_fi:lesson.delayed_prompt_fi,
     models:p==="repair"?lesson.model_after_attempt_fi:[],
     illustration_id:p==="repair"?lesson.scaffold_illustration_id:null,

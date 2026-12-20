@@ -1,6 +1,6 @@
 /**
  * Missions with an external source (CURATED-09): the saved mission catalogs in sources/. Original task drafts around a
- * publisher's recording, text or YouTube video (OPH, Kielibuusti, aoe.fi, sources/youtube), link only. S2-pending: a release build keeps only published ones.
+ * publisher's recording, text or YouTube video (OPH, Kielibuusti, aoe.fi, sources/youtube), link only. S2-pending: a release build keeps S2-published or owner-accepted editor-checked units.
  */
 import { toExternalMission, type ExternalMission, type ExternalSourceItem } from "@hospodar/domain";
 import oph from "../../../../sources/audio/oph-adult-spoken-finnish-2026-10.json";

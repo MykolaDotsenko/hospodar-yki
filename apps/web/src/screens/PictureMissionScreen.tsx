@@ -339,8 +339,9 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
         <>
           <p><strong>Твоя відповідь:</strong> <span lang="fi">{v.first}</span></p>
           <div className="feedback">
-            <p><strong>Як можна сказати:</strong></p>
+            <p><strong>{audio?.model_source_note_uk ? "Фрази з матеріалу автора:" : "Як можна сказати:"}</strong></p>
             <ul lang="fi">{v.models_fi.map(x => <li key={x}>{x}</li>)}</ul>
+            {audio?.model_source_note_uk && <div data-testid="publisher-script-credit"><p className="muted">{audio.model_source_note_uk}</p><CreditLine c={audio.credit} /></div>}
             {v.repair_fi && <p data-testid="voice-self-check"><strong>Перевір свою відповідь:</strong> <span lang="fi">{v.repair_fi}</span></p>}
             <p><strong>Що на фото, українською (лише на цьому кроці):</strong> {picture.alt_uk}</p>
           </div>
