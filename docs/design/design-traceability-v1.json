@@ -14804,7 +14804,7 @@
     {
       "id": "finnish-quantity-dual-track",
       "status": "NOT_YET",
-      "plan": "Quantity minimal pairs (tuli/tuuli/tulli) perception + separate production. Needs S2-approved multi-talker human recordings with cleared rights (R05).",
+      "plan": "Quantity minimal pairs (tuli/tuuli/tulli) perception + separate production. Needs multi-talker human recordings with cleared rights (R05). Recording brief for people (20.12.2026): sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — 30 pairs/triplets from 4–6 adult native speakers under CC BY 4.0 or CC0; open sources searched on 20.12.2026 hold no multi-speaker pair set (sources/audio/SEARCH-ROUND-2026-12-20-AUDIO.md).",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
@@ -14859,7 +14859,7 @@
     {
       "id": "high-variability-phonetics",
       "status": "NOT_YET",
-      "plan": "Identification training across several human voices with feedback (R05). Needs licensed multi-talker audio.",
+      "plan": "Identification training across several human voices with feedback (R05). Needs licensed multi-talker audio. Recording brief for people (20.12.2026): sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — 30 pairs/triplets from 4–6 adult native speakers under CC BY 4.0 or CC0; open sources searched on 20.12.2026 hold no multi-speaker pair set (sources/audio/SEARCH-ROUND-2026-12-20-AUDIO.md).",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
@@ -15164,7 +15164,7 @@
     {
       "id": "phonemic-minimal-pairs",
       "status": "NOT_YET",
-      "plan": "Depends on finnish-quantity-dual-track audio.",
+      "plan": "Depends on finnish-quantity-dual-track audio. Recording brief for people (20.12.2026): sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — 30 pairs/triplets from 4–6 adult native speakers under CC BY 4.0 or CC0; open sources searched on 20.12.2026 hold no multi-speaker pair set (sources/audio/SEARCH-ROUND-2026-12-20-AUDIO.md).",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
