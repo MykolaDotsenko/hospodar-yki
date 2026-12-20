@@ -113,7 +113,7 @@ test("inside an exam attempt Back does not leave: the task stays, a marked Ukrai
 test("the reviewer workspace: «На головну» leaves #review (a reload stays on Home), Back returns to the workspace", async ({ page }) => {
   await page.goto("./#review");
   await page.getByRole("button", { name: "Я рецензент(ка) — відкрити" }).click();
-  await expect(page.getByRole("heading", { name: "Робоче місце рецензента S2" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Робоче місце рецензента" })).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).first().click();
   await expect(page.locator(".today")).toBeVisible();
   expect(new URL(page.url()).hash).toBe("");

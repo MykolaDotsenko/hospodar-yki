@@ -1,5 +1,5 @@
 /**
- * A package for a human S2 rater after an EXAM rehearsal (TZ-EXAM-16; R04 research №31, R04-E01/E02). The learner may
+ * A package for a human teacher or rater after an EXAM rehearsal (TZ-EXAM-16; R04 research №31, R04-E01/E02). The learner may
  * download their own writing and typed speaking answers with the prompts, the OPH criterion dimensions (names as in the
  * official PDFs, with links) and an empty rating form. The app never fills the rating: no level, no score, no estimate.
  *

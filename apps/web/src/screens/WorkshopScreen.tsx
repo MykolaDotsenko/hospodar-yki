@@ -67,11 +67,11 @@ function Family({ s, primary, open }: { s: FamilyStatus; primary: boolean; open:
         <>
           {/* the set's own order of forms would say which form each next task wants — the decision interleaving trains */}
           <p>У наборі: {countUk(s.set.length, ["нове завдання", "нові завдання", "нових завдань"])} упереміш ({countUk(new Set(s.set.map(tagOf)).size, ["форма", "форми", "форм"])} цієї родини) — яку де вжити, вирішуєш сам(а).
-            {s.thin && " Нових завдань цієї родини майже не лишилося; більше з'явиться після рецензії S2-викладача."}</p>
+            {s.thin && " Нових завдань цієї родини майже не лишилося."}</p>
           <div className="actions"><button type="button" className={primary ? "btn" : "btn secondary"} data-testid={`workshop-${s.family}`} onClick={() => open(s.set[0]!)}>{cta}</button></div>
         </>
       ) : (
-        <p className="muted">Нових завдань цієї родини більше немає: ти бачив(ла) всі. Нові з'являться після рецензії S2-викладача; повторення — у звичайних місіях за розкладом.</p>
+        <p className="muted">Нових завдань цієї родини більше немає: ти бачив(ла) всі. Повторення — у звичайних місіях за розкладом.</p>
       )}
     </li>
   );

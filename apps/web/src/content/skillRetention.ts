@@ -1,7 +1,7 @@
 /**
  * Delayed 7/14/30 checks for all four skills (GL-03). Items are WITHHELD: the inference texts and the
  * theme prompts are loaded by no LEARN screen; listening uses a lesson this learner has not met (first
- * exposure) and never an EXAM item. All items are S2-pending drafts.
+ * exposure) and never an EXAM item. All items are editorial drafts.
  */
 import { buildSkillRetentionBank, validateSkillRetentionBank } from "@hospodar/domain";
 import inference from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";

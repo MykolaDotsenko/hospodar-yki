@@ -108,7 +108,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     <section className="panel" data-accent="listening" aria-labelledby="lst-title">
       <Eyebrow accent="listening">Навчання · аудіювання</Eyebrow>
       <h1 id="lst-title">Обери запис</h1>
-      <p className="muted">Більшість записів синтезовано одним голосом (Piper TTS); «живий голос» — читання людиною (LibriVox, суспільне надбання). Ніщо ще не перевірено S2-викладачем і не є автентичним мовленням YKI.</p>
+      <p className="muted">Більшість записів синтезовано одним голосом (Piper TTS); «живий голос» — читання людиною (LibriVox, суспільне надбання). Синтезовані записи не є автентичним мовленням YKI.</p>
       <ul className="choices" aria-label="Аудіозаписи">
         {listeningLessons.map(l => (
           <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>

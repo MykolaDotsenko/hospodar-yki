@@ -1,6 +1,6 @@
 /**
  * The 12 saved masterclasses (learning/exercises/b1/masterclasses/lessons.json; CURATED-09): original project lessons,
- * drafts pending S2 review. Release builds keep only S2-published or editor-checked lessons.
+ * drafts; release builds keep every lesson the editor did not withhold.
  */
 import { toMasterclass, type Masterclass, type MasterclassLesson } from "@hospodar/domain";
 import data from "../../../../learning/exercises/b1/masterclasses/lessons.json";

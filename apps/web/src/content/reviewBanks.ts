@@ -1,5 +1,5 @@
 /**
- * Every LEARN content bank a learner can meet, as review units for the S2 reviewer workspace (docs/29 stage 1).
+ * Every LEARN content bank a learner can meet, as review units for the reviewer workspace (docs/29 stage 1).
  * A unit is the raw item exactly as stored in its physical owner file — the bytes the content hash covers — plus how a
  * reviewer can walk it on the real learner screen. Items an EXAM blueprint uses are never listed (EXAM-11): exam forms
  * are reviewed in their own sealed process (docs/29 stage 4), so this page cannot expose them.
@@ -59,7 +59,7 @@ export const EXAM_ITEM_IDS = new Set((exam as unknown as { blueprints: { skill_b
 /** Content files that hold only EXAM configuration or forms: reviewed in the sealed exam process, not here. */
 export const EXAM_ONLY_FILES = ["learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json", "learning/exercises/b1/exam-patterns/exam-profiles-v1.json"];
 /** Files a LEARN screen loads that hold no authored Finnish (Ukrainian criteria labels; a list of outbound links whose
- *  titles are the publishers' own; Ukrainian scenario roles, conditions and criteria): nothing for an S2 reviewer. */
+ *  titles are the publishers' own; Ukrainian scenario roles, conditions and criteria): nothing for an reviewer. */
 export const NO_FINNISH_FILES = ["learning/exercises/b1/feedback-rubrics.json", "learning/exercises/b1/high-yield/independent-sources.json",
   "learning/exercises/b1/scenarios/whole-task-v1.json"];
 
@@ -189,7 +189,7 @@ export const reviewBanks: ReviewBank[] = [
     ...rows(videoMissions, "items", "sources/youtube/youtube-video-missions-2026-12.json") },
   { id: "forms", title_uk: "Форма слова в реченні (корпус UD Finnish FTB, CC BY 4.0)", skills: ["writing"], audio: false,
     source: { kind: "licensed", license: "CC BY 4.0" },
-    where_uk: "Практика → «Форма слова в реченні»: самопорівняння, без оцінки; речення з корпусу, потрібне редагування S2 (архаїчний чи літературний контекст)",
+    where_uk: "Практика → «Форма слова в реченні»: самопорівняння, без оцінки; речення з корпусу, потрібне редагування (архаїчний чи літературний контекст)",
     walk: { screen: "practice", perItem: false },
     ...rows(forms, "items", `${B1}/grammar/ftb-frequency-cloze-v1.json`) },
   { id: "training-listening", title_uk: "Аудіювання: короткі записи тем і текстів (синтетичний голос)", skills: ["listening"], audio: true, source: ORIGINAL,

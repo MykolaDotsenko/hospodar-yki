@@ -15,14 +15,14 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Kuinka monena päivänä koulutus järjestetään?",
+        "prompt_fi": "Milloin koulutus järjestetään?",
         "options": [
-          "Kolmena maanantaina",
-          "Kolmena perjantaina",
+          "Maanantaisin iltapäivällä",
+          "Perjantaisin aamupäivällä",
           "Joka arkipäivä"
         ],
         "correct_index": 0,
-        "explanation_uk": "У тексті «kolmena maanantai-iltapäivänä».",
+        "explanation_uk": "Навчання відбувається по понеділках після обіду, з 15 до 17 («maanantai-iltapäivänä kello 15–17»).",
         "id": "07-tyo-r-q1"
       },
       {
@@ -39,7 +39,12 @@
       }
     ],
     "id": "07-tyo-reading-01",
-    "kind": "reading_comprehension"
+    "kind": "reading_comprehension",
+    "editor_check": {
+      "schema": "hospodar-editor-check-v1",
+      "round": "2026-12-20-final",
+      "content_hash": "sha256:bbf3b090a4fc634a75e09eec05739282173bb9b2de4960a5702bf0f477521193"
+    }
   },
   "listening": {
     "title_fi": "Työvuoron vaihtaminen",

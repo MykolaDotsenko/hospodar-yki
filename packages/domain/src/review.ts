@@ -1,5 +1,5 @@
 /**
- * S2 reviewer workspace (docs/29 stage 1, QL-01, CURATED, LE-13): a human reviewer's decision about one content item.
+ * Reviewer workspace (docs/29 stage 1, QL-01, CURATED, LE-13): a human reviewer's decision about one content item.
  *
  * The reviewer either approves an item (with every field the repository's publication gate requires) or returns it with
  * a reason. Decisions leave the browser only as a downloaded file; `scripts/apply_review_decisions.py` writes them into
@@ -123,7 +123,7 @@ export function reviewDecisionsFile(decisions: readonly ReviewDecision[], create
   return {
     schema: REVIEW_DECISIONS_SCHEMA,
     created_at: createdAt,
-    note_uk: "Рішення людини-рецензента S2. Застосувати: python3 scripts/apply_review_decisions.py ФАЙЛ. Скрипт перевіряє, що кожна одиниця не змінилася після рецензії.",
+    note_uk: "Рішення рецензента. Застосувати: python3 scripts/apply_review_decisions.py ФАЙЛ. Скрипт перевіряє, що кожна одиниця не змінилася після рецензії.",
     decisions: [...decisions].sort((a, b) => (a.file + a.item_id).localeCompare(b.file + b.item_id)),
   };
 }
@@ -152,7 +152,7 @@ export function canonicalReviewJson(item: Record<string, unknown>): string {
 }
 /**
  * An item's own review-status markers: metadata about the review, not content a learner sees. They are not hashed, so
- * publishing (pending → approved value) keeps the hash the S2 reviewer approved. Mirrors REVIEW_MARKER_KEYS in
+ * publishing (pending → approved value) keeps the hash the reviewer approved. Mirrors REVIEW_MARKER_KEYS in
  * scripts/validate_content_publication.py.
  */
 export const REVIEW_MARKER_KEYS = ["teacher_review", "teacher_audio_review", "linguistic_review", "quality_status", "review_status",

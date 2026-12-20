@@ -4,7 +4,7 @@
  *
  * Only for a task whose grammar tag is an inner location case AND whose editor wrote a spatial meaning
  * (`semantic_relation_uk`): an elative of a topic or an adessive of means ("bussilla") is not a place, and a picture
- * of a house would teach the wrong meaning. The Finnish form shown is the task's own key (S2 review status as the
+ * of a house would teach the wrong meaning. The Finnish form shown is the task's own key (review status as the
  * task's); the question words and endings are grammar metadata, not new answer keys.
  */
 export type InnerLocation = "in" | "from" | "into";

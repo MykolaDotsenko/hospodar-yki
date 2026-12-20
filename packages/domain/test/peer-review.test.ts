@@ -25,9 +25,9 @@ describe("peer review of an own text (peer-writing-with-prompts, peerwrite25 / s
     expect(sheet).toContain(own);
     for (const q of prompts.questions) { expect(sheet).toContain(q.question_uk); expect(sheet).toContain(q.question_fi); }
     expect(sheet).toContain(prompts.sheet_uk.questions_intro_uk);                     // «не виправляй — виправлю сам(а)»
-    expect(sheet).toContain("редакторська чернетка");
+    expect(sheet).toContain("Питання ще не вичитав мовний редактор.");
     for (const it of clinic) expect(sheet.includes(it.model_fi.slice(0, 40)), it.id).toBe(false);
-    expect(peerReviewSheet({ taskFi: item.prompt_fi, requiredFi: [], ownTextFi: own, prompts, draft: false })).not.toContain("чернетка");
+    expect(peerReviewSheet({ taskFi: item.prompt_fi, requiredFi: [], ownTextFi: own, prompts, draft: false })).not.toContain("не вичитав");
   });
 
   it("there is no sheet without an own text, and a question file missing a language or a form question is refused", () => {

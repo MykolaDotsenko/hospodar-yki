@@ -33,7 +33,7 @@
       "accepted_alternatives_fi": [],
       "semantic_relation": "location",
       "semantic_question_uk": "Де перебуває людина?",
-      "explanation_uk": "Перебування всередині магазину → missä? → inessiivi.",
+      "explanation_uk": "Перебування всередині магазину → missä? → inessiivi; основа kaupa- (pp → p): kaupassa.",
       "learning_focus": "case_choice",
       "stem_transparency": "semitransparent",
       "transfer_prompt_fi": "Напиши, де ти зараз чекаєш друга, використай слово kahvila.",
@@ -43,7 +43,12 @@
           "error_family": "case_selection"
         }
       ],
-      "stem_visual_after_answer": "kauppa → kaupassa"
+      "stem_visual_after_answer": "kauppa → kaupassa",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:b425589dff8d23ad4fde25898868f8b3f055ccaaa9651b877f4b35de91613893"
+      }
     },
     {
       "id": "r08-g-002",
@@ -65,8 +70,8 @@
       "answer_fi": "kauppaan",
       "accepted_alternatives_fi": [],
       "semantic_relation": "toward",
-      "semantic_question_uk": "Людина рухається куди?",
-      "explanation_uk": "Рух до магазину → mihin? → illatiivi.",
+      "semantic_question_uk": "Куди рухається людина?",
+      "explanation_uk": "Рух до магазину → mihin? → illatiivi; в ілятиві сильний ступінь pp зберігається: kauppaan.",
       "learning_focus": "case_choice",
       "stem_transparency": "transparent",
       "transfer_prompt_fi": "Скажи, куди підеш після роботи, використай інший пункт призначення.",
@@ -76,7 +81,12 @@
           "error_family": "case_selection"
         }
       ],
-      "stem_visual_after_answer": null
+      "stem_visual_after_answer": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:30ce4f88bf4089034ce283d1b50c2ec79163344dea6fbcc8d163df3ad9000dfb"
+      }
     },
     {
       "id": "r08-g-003",
@@ -98,7 +108,7 @@
       "answer_fi": "kaupasta",
       "accepted_alternatives_fi": [],
       "semantic_relation": "from",
-      "semantic_question_uk": "Звідки повертається людина?",
+      "semantic_question_uk": "Звідки йде людина?",
       "explanation_uk": "Рух із магазину → mistä? → elatiivi; основа kaupa-.",
       "learning_focus": "stem_change",
       "stem_transparency": "semitransparent",
@@ -113,7 +123,12 @@
           "error_family": "case_selection"
         }
       ],
-      "stem_visual_after_answer": "kauppa → kaupasta"
+      "stem_visual_after_answer": "kauppa → kaupasta",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:5cf1ad9880d778cfcbafed2295a4192e7f1847def66eba86d5d59dce57e05f05"
+      }
     },
     {
       "id": "r08-g-004",
@@ -133,10 +148,12 @@
       "prompt_fi": "Puhelin on ___ (käsi).",
       "lemma_fi": "käsi",
       "answer_fi": "kädessä",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "kädessäni"
+      ],
       "semantic_relation": "location",
       "semantic_question_uk": "Де зараз телефон?",
-      "explanation_uk": "Місце у руці → missä?; käsi змінює основу на käde- у формі kädessä.",
+      "explanation_uk": "Місце в руці → missä? → inessiivi; käsi змінює основу на käde-: kädessä (з присвійним суфіксом — kädessäni).",
       "learning_focus": "stem_change",
       "stem_transparency": "semitransparent",
       "transfer_prompt_fi": "Скажи, де зараз твій квиток, використавши інше слово для місця.",
@@ -146,7 +163,12 @@
           "error_family": "stem_allomorphy"
         }
       ],
-      "stem_visual_after_answer": "käsi → kädessä"
+      "stem_visual_after_answer": "käsi → kädessä",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:013aabcea5f1ad41ee69fd5040402107c71939c44e6992ebec31c835323102f5"
+      }
     },
     {
       "id": "r08-g-005",
@@ -168,17 +190,22 @@
       "accepted_alternatives_fi": [],
       "semantic_relation": "location",
       "semantic_question_uk": "Де знаходиться камінь?",
-      "explanation_uk": "Місце у воді → missä?; vesi → vede- → vedessä.",
+      "explanation_uk": "Місце у воді → missä? → inessiivi; vesi → vede- → vedessä.",
       "learning_focus": "stem_change",
       "stem_transparency": "semitransparent",
-      "transfer_prompt_fi": "Опиши, де є монета, використай слово tasku.",
+      "transfer_prompt_fi": "Опиши, де лежить монета, використай слово tasku.",
       "known_wrong_forms": [
         {
           "form": "vesessä",
           "error_family": "stem_allomorphy"
         }
       ],
-      "stem_visual_after_answer": "vesi → vedessä"
+      "stem_visual_after_answer": "vesi → vedessä",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:6ab9418710eb4574768423bf75cfe6791052c6c7b256a8c02dca7c3a4c129e59"
+      }
     },
     {
       "id": "r08-g-006",
@@ -201,7 +228,7 @@
       "accepted_alternatives_fi": [],
       "semantic_relation": "location",
       "semantic_question_uk": "Де зараз книга?",
-      "explanation_uk": "Laukku → laukussa: слабка основа k, коли йдеться про перебування в сумці.",
+      "explanation_uk": "Перебування в сумці → missä? → inessiivi; основа слабшає (kk → k): laukussa.",
       "learning_focus": "stem_change",
       "stem_transparency": "semitransparent",
       "transfer_prompt_fi": "Опиши, де лежать ключі, використай слово laatikko.",
@@ -215,7 +242,12 @@
           "error_family": "case_selection"
         }
       ],
-      "stem_visual_after_answer": "laukku → laukussa"
+      "stem_visual_after_answer": "laukku → laukussa",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:6cd660c70a2ef41b73acdfcab9393900f193e6f32f96cad00ec8fcddd1877a7b"
+      }
     },
     {
       "id": "r08-g-007",
@@ -238,7 +270,7 @@
       "accepted_alternatives_fi": [],
       "semantic_relation": "toward",
       "semantic_question_uk": "Куди кладу книгу?",
-      "explanation_uk": "Напрямок усередину → illatiivi: laukkuun.",
+      "explanation_uk": "Напрямок усередину → mihin? → illatiivi; в ілятиві сильний ступінь kk зберігається: laukkuun.",
       "learning_focus": "case_choice",
       "stem_transparency": "transparent",
       "transfer_prompt_fi": "Поясни, куди покладеш телефон, використай інше місце, у яке можна щось покласти (наприклад, tasku або laatikko).",
@@ -248,7 +280,12 @@
           "error_family": "case_selection"
         }
       ],
-      "stem_visual_after_answer": null
+      "stem_visual_after_answer": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:9b87704c653042fcee3c0a45277d4f0f3f0f5de6635b402f249adb9fefb507ea"
+      }
     },
     {
       "id": "r08-g-008",
@@ -271,13 +308,13 @@
       "accepted_alternatives_fi": [],
       "semantic_relation": "from",
       "semantic_question_uk": "Звідки забираю книгу?",
-      "explanation_uk": "Джерело руху → elatiivi: laukusta; kk → k.",
+      "explanation_uk": "Джерело руху → mistä? → elatiivi; основа слабшає (kk → k): laukusta.",
       "learning_focus": "stem_change",
       "stem_transparency": "semitransparent",
       "transfer_prompt_fi": "Скажи, звідки візьмеш окуляри; вибери інше місце.",
       "known_wrong_forms": [
         {
-          "form": "laukkuista",
+          "form": "laukkusta",
           "error_family": "stem_allomorphy"
         },
         {
@@ -285,7 +322,12 @@
           "error_family": "case_selection"
         }
       ],
-      "stem_visual_after_answer": "laukku → laukusta"
+      "stem_visual_after_answer": "laukku → laukusta",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:8affc3c45c79b9dfb581f673aad1481f9849ce4b150175d1ee54b530fe263f4d"
+      }
     },
     {
       "id": "r08-g-009",
@@ -307,7 +349,7 @@
       "answer_fi": "ovea",
       "accepted_alternatives_fi": [],
       "semantic_relation": "negated_object",
-      "semantic_question_uk": "Що відбувається з об’єктом запереченої дії?",
+      "semantic_question_uk": "У якій формі стоїть додаток, коли дію заперечено?",
       "explanation_uk": "Після en avaa заперечений об'єкт у partitiivi: ovea; ovi → ove-.",
       "learning_focus": "object_case",
       "stem_transparency": "semitransparent",
@@ -318,7 +360,12 @@
           "error_family": "object_boundedness"
         }
       ],
-      "stem_visual_after_answer": "ovi → ovea"
+      "stem_visual_after_answer": "ovi → ovea",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:f310425fbf0b725dc1e271559be6d732413b86907bf38cbb3f8f3183ea042ee3"
+      }
     },
     {
       "id": "r08-g-010",
@@ -341,7 +388,7 @@
       "accepted_alternatives_fi": [],
       "semantic_relation": "completed_object",
       "semantic_question_uk": "Чи дію завершено стосовно цілого об'єкта?",
-      "explanation_uk": "Avasin ... kokonaan: завершена дія над дверима → повний (тотальний) об'єкт: oven.",
+      "explanation_uk": "Avasin ... kokonaan: дію над дверима завершено → тотальний об'єкт; в однині він має форму на -n (як genetiivi): oven.",
       "learning_focus": "object_case",
       "stem_transparency": "semitransparent",
       "transfer_prompt_fi": "Скажи одним реченням про завершену дію з іншим предметом.",
@@ -351,7 +398,12 @@
           "error_family": "object_boundedness"
         }
       ],
-      "stem_visual_after_answer": "ovi → oven"
+      "stem_visual_after_answer": "ovi → oven",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:bf5239c79b38703a5736d4695b07e01d239789edb9932bce11cfd67e174bf967"
+      }
     },
     {
       "id": "r08-g-011",
@@ -384,7 +436,12 @@
           "error_family": "valency"
         }
       ],
-      "stem_visual_after_answer": null
+      "stem_visual_after_answer": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:247aa9fdd1f1daf85f3d6b3f0ed73bb52aecfe19039ddc6847a9cc2c15a8ab54"
+      }
     },
     {
       "id": "r08-g-012",
@@ -416,7 +473,12 @@
           "error_family": "valency"
         }
       ],
-      "stem_visual_after_answer": null
+      "stem_visual_after_answer": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:7ac9195fd2cabea127d08a1e6e924c7260facb0906de9e85901013506e16913d"
+      }
     },
     {
       "id": "r08-g-013",
@@ -449,7 +511,12 @@
           "error_family": "valency"
         }
       ],
-      "stem_visual_after_answer": null
+      "stem_visual_after_answer": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:5d80cd684e39cb1129ad7cec620e7449b8e848b4176c52f751d785b703a51ac2"
+      }
     },
     {
       "id": "r08-g-014",
@@ -482,7 +549,12 @@
           "error_family": "stem_allomorphy"
         }
       ],
-      "stem_visual_after_answer": "vesi → vedeksi"
+      "stem_visual_after_answer": "vesi → vedeksi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:f2680182a90169b1474c50d8e964bc1f6260849139b3c2d391e4b89fbe20752a"
+      }
     }
   ]
 }

@@ -97,7 +97,12 @@
       "subtitle_license": "original_project_script",
       "teacher_audio_review": "pending",
       "cefr_level_verified": false,
-      "exam_like_not_official": true
+      "exam_like_not_official": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:1b490a41b3d254c7761bb44ccbb488188ef10c7223d257bb4cc04fce0df39130"
+      }
     },
     {
       "id": "b1long-02-kurssi-ja-tyovuorot",
@@ -193,7 +198,12 @@
       "subtitle_license": "original_project_script",
       "teacher_audio_review": "pending",
       "cefr_level_verified": false,
-      "exam_like_not_official": true
+      "exam_like_not_official": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:a4a9f68db23af8979b60a9a97e29e07cc5c10db461781e381882ca38ddce71c9"
+      }
     },
     {
       "id": "b1long-03-verkkokaupan-palautus",
@@ -491,7 +501,12 @@
       "subtitle_license": "original_project_script",
       "teacher_audio_review": "pending",
       "cefr_level_verified": false,
-      "exam_like_not_official": true
+      "exam_like_not_official": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:836abc42f9282a032f8d83bcbaa71cc07933344ee0e2585b4c4e4293b5f75e03"
+      }
     },
     {
       "id": "b1long-06-uimahallin-uusi-ryhma",

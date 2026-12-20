@@ -290,7 +290,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen
       {(s.step === "listening" || s.step === "listening_feedback") && L && media && (
         <>
           <h2 lang="fi">{L.title_fi}</h2>
-          {s.step === "listening" && <p className="muted">Запис синтезовано одним голосом, ще не перевірено S2-викладачем; це не автентичне мовлення YKI. Слухай скільки треба. Текст запису — лише після відповідей.</p>}
+          {s.step === "listening" && <p className="muted">Запис синтезовано одним голосом; це не автентичне мовлення YKI. Слухай скільки треба. Текст запису — лише після відповідей.</p>}
           {/* One player for the task and, after the answers, for listening again with the text (media rules). */}
           {media.audio
             ? <TaskAudio context={s.step === "listening" ? "learn-task" : "learn-after"} src={media.audio} label={`Äänite: ${L.title_fi}`} onProblem={setRecProblem}

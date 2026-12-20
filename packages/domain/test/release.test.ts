@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isEditorCheckedItem, isPublishedItem, isReleasableItem, needsDraftNote, releaseChannelOf, releasePool } from "../src/index.ts";
+import { isEditorCheckedItem, isPublishedItem, isReleasableItem, isWithdrawnItem, needsDraftNote, releaseChannelOf, releasePool } from "../src/index.ts";
 
 const card = (status: string) => ({ review_card: { schema: "hospodar-review-card-v1", status } });
 const items = [
@@ -8,14 +8,18 @@ const items = [
 ];
 
 describe("release channel (docs/29 stage 1, QL-01)", () => {
-  it("a release pool holds only published (or editor-checked) items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out", () => {
-    expect(releasePool(items, "release").map(i => i.id)).toEqual(["pub"]);
+  it("a release pool keeps every item but the withdrawn and the editor-withheld ones (owner decision 20.12.2026: no review gate)", () => {
+    expect(releasePool(items, "release").map(i => i.id)).toEqual(["pub", "rev", "draft", "none", "claim"]);
+    const withheld = (x: unknown) => (x as { id?: string }).id === "none";
+    expect(releasePool(items, "release", undefined, withheld).map(i => i.id)).toEqual(["pub", "rev", "draft", "claim"]);
+    expect(isWithdrawnItem(items[3])).toBe(true);
+    expect(isWithdrawnItem(items[0])).toBe(false);
   });
-  it("beta keeps every item (screens label drafts)", () => {
-    expect(releasePool(items, "beta").map(i => i.id)).toEqual(items.map(i => i.id));
+  it("beta keeps every item, withheld and withdrawn included (screens label what is not proofread)", () => {
+    expect(releasePool(items, "beta", undefined, () => true).map(i => i.id)).toEqual(items.map(i => i.id));
   });
-  it("an entry built from several stored items is releasable only when all of them are published", () => {
-    const entries = [{ id: "a", parts: [items[0], items[0]] }, { id: "b", parts: [items[0], items[1]] }, { id: "c", parts: [] }];
+  it("an entry built from several stored items is kept unless one of them is withheld or withdrawn", () => {
+    const entries = [{ id: "a", parts: [items[0], items[2]] }, { id: "b", parts: [items[0], items[3]] }, { id: "c", parts: [] }, { id: "d", parts: [items[0], null] }];
     expect(releasePool(entries, "release", e => e.parts).map(e => e.id)).toEqual(["a"]);
   });
   it("only the exact word 'release' makes a release build; the card must be an object with status published", () => {
@@ -26,18 +30,15 @@ describe("release channel (docs/29 stage 1, QL-01)", () => {
   });
 
   const check = (over: Record<string, unknown> = {}) => ({ editor_check: { schema: "hospodar-editor-check-v1", round: "2026-12-19", content_hash: "sha256:" + "a".repeat(64), ...over } });
-  it("an editor-checked item reaches a release pool and loses the draft note, yet is never «published» (owner decision 19.12.2026)", () => {
+  it("an editor-checked item loses the «ще не вичитано» note, yet is never «published»", () => {
     const checked = { id: "checked", ...check() };
     expect(isEditorCheckedItem(checked)).toBe(true);
     expect(isPublishedItem(checked)).toBe(false);
     expect(isReleasableItem(checked)).toBe(true);
-    expect(releasePool([checked, items[0]!, items[1]!, { id: "plain" }], "release").map(i => i.id)).toEqual(["checked", "pub"]);
-    // An entry built from several items is released only when every part is checked or published.
-    expect(releasePool([{ id: "pair" }], "release", () => [checked, { id: "plain" }])).toEqual([]);
-    expect(releasePool([{ id: "pair" }], "release", () => [checked, items[0]])).toHaveLength(1);
     expect(needsDraftNote([checked])).toBe(false);
-    expect(needsDraftNote([items[0]])).toBe(false);                 // S2-published needs no note either
+    expect(needsDraftNote([items[0]])).toBe(false);
     expect(needsDraftNote([checked, items[0]])).toBe(false);
+    expect(needsDraftNote([checked, { id: "plain" }])).toBe(true);    // shown in a release build too, with its note
   });
   it("the draft note stays for anything not fully checked: an unchecked part, an S2-approved but unpublished card, nothing to check", () => {
     expect(needsDraftNote([{ id: "plain" }])).toBe(true);

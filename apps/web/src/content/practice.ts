@@ -1,6 +1,6 @@
 /**
  * "Практика без підказки": existing banks read from their single physical owners
- * (learning/exercises/b1/high-yield, knowledge/dictionaries/b1). All cards are S2-pending drafts.
+ * (learning/exercises/b1/high-yield, knowledge/dictionaries/b1). All cards are editorial drafts.
  * EXAM-11 isolation: any id an EXAM blueprint uses is never offered here.
  */
 import { chunkCard, clockCard, formCard, formLineIsSentence, opinionCard, tenseCard, paraphraseCard, reactionCard, rektioCard, rektioPatternName, rektioPatternNote, validatePracticeCard, type PracticeCard, type PracticeKind,
@@ -16,7 +16,7 @@ import clock from "../../../../learning/exercises/grammar/time-and-clock/lessons
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import { builtFrom, learnerPool } from "./release.ts";
 
-const items = <T,>(x: unknown) => learnerPool((x as { items: T[] }).items);          // release builds: S2-published or editor-checked only
+const items = <T,>(x: unknown) => learnerPool((x as { items: T[] }).items);          // release builds: all but the editor-withheld
 const cards: PracticeCard[] = [
   ...items<ParaphraseItem>(paraphrase).map(paraphraseCard),
   ...items<ReactionItem>(reactions).map(reactionCard),

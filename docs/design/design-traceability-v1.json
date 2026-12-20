@@ -628,7 +628,7 @@
         },
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
-          "contains": "learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked"
+          "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         }
       ]
     },
@@ -2472,7 +2472,7 @@
         },
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
-          "contains": "learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked"
+          "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         },
         {
           "file": "apps/web/e2e/media.spec.ts",
@@ -2480,23 +2480,23 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
+          "contains": "in a release build no pool holds a withheld unit, and every section — R08, the diagnostic and the YKI rehearsal included — has tasks"
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "a published or editor-checked item reaches the release pool; an S2-approved-but-unpublished one and a bare draft do not"
+          "contains": "a release pool keeps published, reviewed, editor-checked and plain items; only a withdrawn card takes one out"
         },
         {
           "file": "packages/domain/test/release.test.ts",
-          "contains": "a release pool holds only published (or editor-checked) items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out"
+          "contains": "a release pool keeps every item but the withdrawn and the editor-withheld ones (owner decision 20.12.2026: no review gate)"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
+          "contains": "release build: every learning section and the YKI rehearsal open with tasks — no section is empty, no teacher review mentioned"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "an editor-checked task carries no draft label, a task left unchecked keeps it, and Home says who checked"
+          "contains": "a proofread task carries no note, Home says an AI language editor proofread and corrected the content, and no teacher review is mentioned"
         },
         {
           "file": "scripts/tests/test_validate_publish_reviewed.py",
@@ -2738,7 +2738,7 @@
         },
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
-          "contains": "learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked"
+          "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         }
       ],
       "gap": "Reviewer preview + error families exist; 0/14 S2-approved; no Ukrainian-L1 error ranking claimed."
@@ -2836,7 +2836,7 @@
         },
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
-          "contains": "learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked"
+          "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         }
       ],
       "gap": "Order enforced in the domain and reviewer preview; learners get R08 items only after S2 publication (currently 0)."
@@ -3612,11 +3612,11 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
+          "contains": "in a release build no pool holds a withheld unit, and every section — R08, the diagnostic and the YKI rehearsal included — has tasks"
         },
         {
           "file": "packages/domain/test/release.test.ts",
-          "contains": "a release pool holds only published (or editor-checked) items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out"
+          "contains": "a release pool keeps every item but the withdrawn and the editor-withheld ones (owner decision 20.12.2026: no review gate)"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
@@ -3859,7 +3859,7 @@
       "evidence": [
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
-          "contains": "learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked"
+          "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         },
         {
           "file": "scripts/tests/test_validate_content_publication.py",
@@ -3969,7 +3969,7 @@
       "evidence": [
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
-          "contains": "learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked"
+          "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         },
         {
           "file": "packages/domain/test/parity.test.ts",
@@ -4280,7 +4280,7 @@
       "evidence": [
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
-          "contains": "learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked"
+          "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         },
         {
           "file": "scripts/tests/test_validate_content_publication.py",
@@ -4670,7 +4670,7 @@
         },
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
-          "contains": "learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked"
+          "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         },
         {
           "file": "apps/web/e2e/reviewer.spec.ts",
@@ -4698,15 +4698,15 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
+          "contains": "in a release build no pool holds a withheld unit, and every section — R08, the diagnostic and the YKI rehearsal included — has tasks"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
+          "contains": "release build: every learning section and the YKI rehearsal open with tasks — no section is empty, no teacher review mentioned"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "an editor-checked task carries no draft label, a task left unchecked keeps it, and Home says who checked"
+          "contains": "a proofread task carries no note, Home says an AI language editor proofread and corrected the content, and no teacher review is mentioned"
         },
         {
           "file": "scripts/tests/test_validate_publish_reviewed.py",
@@ -4738,7 +4738,7 @@
         },
         {
           "file": "apps/web/src/content/editor-check.test.ts",
-          "contains": "every LEARN unit is either editor-checked or listed as unchecked with a reason — never both, never neither"
+          "contains": "every LEARN unit — R08 included — is proofread or withheld by the editor with a reason (owner decision 20.12.2026); never both"
         },
         {
           "file": "scripts/tests/test_validate_content_publication.py",
@@ -5963,7 +5963,7 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "both media intakes survive the merge: checked photo and video missions reach release; unchecked photos and transport recordings remain beta-only"
+          "contains": "both media intakes reach release: every photo and video mission the editor did not withhold"
         }
       ],
       "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). Since 20.12.2026, 16 Finnish-titled situational YouTube videos of the catalog are learning missions in their life places (own answer about what was heard → self-check after a second viewing → new situation without the video → recall in 1/3/7 days; ungraded; link only; tasks written from title, channel and topic tags — the task author did not watch the videos; separate AI-editor check); the other 71 catalog links stay in the media library. The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication. The second intake of 20.12.2026 added three further S2-pending photo missions, six CC BY transport voice missions and six link-only videos, including two publisher-described interviews; verified source metadata and chapter starts are not a playback or S2 review. No automatic recurring search is claimed."
@@ -9409,12 +9409,12 @@
       "status": "ENFORCED",
       "evidence": [
         {
-          "file": "apps/web/src/App.tsx",
-          "contains": "завдання «значення → форма» з'являться після рецензії"
+          "file": "apps/web/src/screens/NotReviewedYet.tsx",
+          "contains": "Для цього розділу в цій збірці поки немає завдань."
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
+          "contains": "release build: every learning section and the YKI rehearsal open with tasks — no section is empty, no teacher review mentioned"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
@@ -9674,7 +9674,7 @@
         },
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
-          "contains": "learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked"
+          "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         },
         {
           "file": "apps/web/e2e/reviewer.spec.ts",
@@ -9982,7 +9982,7 @@
         },
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
-          "contains": "learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked"
+          "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         }
       ]
     },
@@ -11236,11 +11236,11 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
+          "contains": "in a release build no pool holds a withheld unit, and every section — R08, the diagnostic and the YKI rehearsal included — has tasks"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
+          "contains": "release build: every learning section and the YKI rehearsal open with tasks — no section is empty, no teacher review mentioned"
         }
       ],
       "gap": "A release build offers an EXAM form only when every task it uses is S2-published (none today); EXAM forms are reviewed outside the LEARN workspace, and that sealed review process does not exist yet."
@@ -14331,8 +14331,7 @@
           "contains": "a first answer given ≥ 7 days after the previous practice is reported as delayed evidence — not as mastery"
         }
       ],
-      "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. The families draw on 28 S2-pending cloze tasks (3–8 per family), so new tasks run out fast — more S2-reviewed tasks are needed.",
-      "blocked_by": "S2_REVIEW"
+      "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. The families draw on 28 cloze tasks (3–8 per family), so new tasks run out fast — more proofread tasks per family are needed."
     },
     {
       "id": "prompted-self-repair",
@@ -14361,8 +14360,7 @@
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
         }
       ],
-      "gap": "Small pool of texts/audio (S2-pending); no graded A2.2→B1+ library.",
-      "blocked_by": "S2_REVIEW"
+      "gap": "Small pool of texts/audio; no graded A2.2→B1+ library yet."
     },
     {
       "id": "feedback-uptake-not-rewriting",
@@ -14419,8 +14417,7 @@
           "contains": "R03/R08 reviewer preview: meaning → form → editor-tagged cause; learner progress untouched"
         }
       ],
-      "gap": "Contextual cloze with tag-specific repair; R08 meaning→form has 0 published items (14 drafts await S2).",
-      "blocked_by": "S2_REVIEW"
+      "gap": "Contextual cloze with tag-specific repair; R08 meaning→form reaches learners only through the reviewer preview until a learner route is built."
     },
     {
       "id": "metacognitive-listening",
@@ -14558,8 +14555,7 @@
     {
       "id": "guided-corpus-discovery",
       "status": "NOT_YET",
-      "plan": "3–5 licensed contexts → learner hypothesis → rule → new situation. Needs licensed, S2-checked example sets.",
-      "blocked_by": "S2_REVIEW"
+      "plan": "3–5 contexts → learner hypothesis → rule → new situation. Needs original or licensed, proofread example sets."
     },
     {
       "id": "hybrid-ai-teacher-loop",
@@ -14618,10 +14614,10 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "the sheet for a writing partner: its questions are editor-checked"
+          "contains": "p.negotiation > 0 && p.peerSheet"
         }
       ],
-      "gap": "Mechanism built in the LEARN writing clinic (apps/web/src/screens/PeerReview.tsx, packages/domain/src/peerReview.ts): once the own text is frozen, the learner may send a plain-text sheet — the task, its points, the own text and six questions in Ukrainian and Finnish (content → form → strength; mark places, do not correct, no score) — to a partner or teacher of their choice through the device's share sheet or clipboard; the app sends nothing, and the sheet carries no model, key or name. While waiting, the workshop keeps the frozen text and the model stays closed. At the rewrite the partner's answer can be pasted beside the own text for that session only (never stored), with a reminder that peer advice can be wrong; the author revises, and the new situation stays independent. Not built / not possible in code: the partner is a real person the app cannot provide; the questions (learning/exercises/b1/high-yield/peer-review-prompts-v1.json) are an S2-pending editorial draft, so a release build offers no sheet until they are published; no moderation of the partner's accuracy beyond comparing with the model; the method's measure — a new text 7–14 days later rated independently — needs human raters. No learning effect is claimed.",
+      "gap": "Mechanism built in the LEARN writing clinic (apps/web/src/screens/PeerReview.tsx, packages/domain/src/peerReview.ts): once the own text is frozen, the learner may send a plain-text sheet — the task, its points, the own text and six questions in Ukrainian and Finnish (content → form → strength; mark places, do not correct, no score) — to a partner or teacher of their choice through the device's share sheet or clipboard; the app sends nothing, and the sheet carries no model, key or name. While waiting, the workshop keeps the frozen text and the model stays closed. At the rewrite the partner's answer can be pasted beside the own text for that session only (never stored), with a reminder that peer advice can be wrong; the author revises, and the new situation stays independent. Not built / not possible in code: the partner is a real person the app cannot provide; the questions (learning/exercises/b1/high-yield/peer-review-prompts-v1.json) are proofread by the AI language editor; no moderation of the partner's accuracy beyond comparing with the model; the method's measure — a new text 7–14 days later rated independently — needs human raters. No learning effect is claimed.",
       "blocked_by": "OTHER_LEARNERS_OR_TEACHER"
     },
     {
@@ -14676,8 +14672,7 @@
           "contains": "Spaced retrieval: a phrase judged 'partly' returns the next day; a recalled one is never scheduled"
         }
       ],
-      "gap": "132 chunks + 40 rektio items playable as retrieval → example → new sentence, scheduled after self-reported failure; all S2-pending.",
-      "blocked_by": "S2_REVIEW"
+      "gap": "132 chunks + 40 rektio items playable as retrieval → example → new sentence, scheduled after self-reported failure."
     },
     {
       "id": "evidence-guided-listening",
@@ -14803,14 +14798,12 @@
           "contains": "R03/R08 reviewer preview: meaning → form → editor-tagged cause; learner progress untouched"
         }
       ],
-      "gap": "R08 meaning-before-form flow is built and reviewer-previewable; 0 items published to learners.",
-      "blocked_by": "S2_REVIEW"
+      "gap": "R08 meaning-before-form flow is built and reviewer-previewable; no learner route yet."
     },
     {
       "id": "extensive-reading",
       "status": "NOT_YET",
-      "plan": "Graded reading-for-meaning library. Needs licensed, levelled, S2-reviewed texts.",
-      "blocked_by": "S2_REVIEW"
+      "plan": "Graded reading-for-meaning library. Needs original or licensed, levelled, proofread texts."
     },
     {
       "id": "finnish-morph-contrast",
@@ -14821,8 +14814,7 @@
           "contains": "R03/R08 reviewer preview: meaning → form → editor-tagged cause; learner progress untouched"
         }
       ],
-      "gap": "R08 separates case meaning, stem and rektio causes; contrast sets not published.",
-      "blocked_by": "S2_REVIEW"
+      "gap": "R08 separates case meaning, stem and rektio causes; contrast sets not yet offered to learners."
     },
     {
       "id": "real-world-interaction",
@@ -14958,8 +14950,7 @@
     {
       "id": "corpus-collocation-noticing",
       "status": "NOT_YET",
-      "plan": "Sorting licensed examples by collocation. Needs licensed corpus examples.",
-      "blocked_by": "S2_REVIEW"
+      "plan": "Sorting examples by collocation. Needs licensed or original corpus examples."
     },
     {
       "id": "holdout-item-bank-and-calibration",
@@ -15044,8 +15035,7 @@
     {
       "id": "information-gap-decisions",
       "status": "NOT_YET",
-      "plan": "Scenario with hidden information and a consequence. Needs new S2-authored scenarios.",
-      "blocked_by": "S2_REVIEW"
+      "plan": "Scenario with hidden information and a consequence. Needs new original, proofread scenarios."
     },
     {
       "id": "phonemic-minimal-pairs",

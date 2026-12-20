@@ -160,7 +160,7 @@ class MethodCoverageTests(unittest.TestCase):
 
     def test_blocker_must_be_known_and_only_on_open_methods(self):
         method(self.doc, "keyword-mnemonic-retrieval")["blocked_by"] = "LAZINESS"
-        method(self.doc, "prompted-self-repair")["blocked_by"] = "S2_REVIEW"
+        method(self.doc, "prompted-self-repair")["blocked_by"] = "LICENSED_HUMAN_AUDIO"
         self.assertEqual(sum("blocked_by must be" in e for e in check_methods(self.doc, REGISTRY)), 2)
 
     def test_next_lists_buildable_gaps_by_priority_and_hides_done_or_excluded(self):
@@ -178,10 +178,9 @@ class MethodCoverageTests(unittest.TestCase):
 
     def test_human_queue_names_what_only_people_can_close(self):
         text = human_queue(self.doc, REGISTRY)
-        self.assertIn("S2 teacher review", text)
-        self.assertIn("knowledge/dictionaries/b1/contextual-chunks-v1.json", text)   # learners already see it
-        self.assertNotIn("audio-long/source-lessons.json", text)                     # not loaded → not in the review queue
-        self.assertNotIn("feedback-rubrics.json", text)                              # loaded, but holds no Finnish → nothing for S2
+        self.assertNotIn("teacher review", text)                                     # owner decision 20.12.2026: no teacher-review gate
+        self.assertFalse(any("S2" in line for line in text.splitlines() if re.match(r"\d\. ", line)), text[:300])
+        self.assertNotIn("contextual-chunks-v1.json", text)                          # proofreading content is not human-only work
         self.assertIn("finnish-quantity-dual-track", text)                           # waits for human recordings
         self.assertNotIn("interleaving-grammar", text)                               # buildable by code → not a human task
         self.assertIn("Human studies not run", text)

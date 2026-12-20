@@ -102,45 +102,65 @@
     {
       "id": "d-s1",
       "kind": "interaction",
-      "prompt_fi": "Sinun pitää muuttaa sovittua tapaamisaikaa. Selitä tilanne ja ehdota kaksi uutta aikaa.",
+      "prompt_fi": "Sinun pitää muuttaa sovittua tapaamisaikaa. Selitä tilanne, ehdota kaksi uutta aikaa ja kysy kohteliaasti, kumpi sopii paremmin.",
       "required_points_fi": [
         "selitys",
         "ensimmäinen ehdotus",
         "toinen ehdotus",
         "kohtelias kysymys"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:9bd24a4d4dd269afbb2a18e9dae45adb7e5dbe2c3e9a2e775a05238f67af5492"
+      }
     },
     {
       "id": "d-s2",
       "kind": "opinion",
-      "prompt_fi": "Pitäisikö kaikkien opetella käyttämään digitaalisia palveluita? Kerro mielipiteesi ja kaksi perustelua.",
+      "prompt_fi": "Pitäisikö kaikkien opetella käyttämään digitaalisia palveluita? Kerro mielipiteesi ja perustele se kahdella syyllä. Anna myös konkreettinen esimerkki.",
       "required_points_fi": [
         "mielipide",
         "kaksi perustelua",
         "konkreettinen esimerkki"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:15100e0924cc6b2cc9a4cb78a4dca6cc968505452b8c048507672ff7d8341152"
+      }
     }
   ],
   "writing": [
     {
       "id": "d-w1",
       "kind": "formal_message",
-      "prompt_fi": "Kirjoita kurssin järjestäjälle viesti, jossa kysyt kurssista. Kerro nykyinen kielitaitosi, sopiva aikataulu ja kaksi kysymystä.",
+      "prompt_fi": "Kirjoita kurssin järjestäjälle viesti, jossa kysyt kurssista. Kerro, millainen kielitaitosi on nyt ja millainen aikataulu sinulle sopii. Esitä myös kaksi kysymystä.",
       "required_points_fi": [
         "kielitaito",
         "aikataulu",
         "kaksi kysymystä"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:1a11b97a3a48d754baf879ceab339271474a2f46f74bd4a68153f8337db5bbda"
+      }
     },
     {
       "id": "d-w2",
       "kind": "opinion",
-      "prompt_fi": "Kirjoita mielipiteesi: onko rauhallinen asuinalue parempi lapsiperheille kuin kaupungin keskusta? Perustele kaksi näkökulmaa.",
+      "prompt_fi": "Kirjoita mielipiteesi: onko rauhallinen asuinalue parempi lapsiperheille kuin kaupungin keskusta? Käsittele vähintään kahta näkökulmaa ja kirjoita lopuksi perusteltu johtopäätös.",
       "required_points_fi": [
         "selkeä kanta",
         "vähintään kaksi näkökulmaa",
         "perusteltu lopetus"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:de9ff7a772633f240b1fa151541fb6f2031247832029a007d35cd81eb12d039a"
+      }
     }
   ],
   "rubric_ref": "learning/exercises/b1/feedback-rubrics.json"

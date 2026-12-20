@@ -164,7 +164,12 @@
       "level": "B1",
       "genre": "public_notice",
       "answers_visible_after_submission": true,
-      "authorship": "original_non_official"
+      "authorship": "original_non_official",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:7019f6d5bdeaf9522b44a2b51a36e630d8ab3228bbee8e6ef932697fc0b221bb"
+      }
     },
     {
       "topic": "transport",

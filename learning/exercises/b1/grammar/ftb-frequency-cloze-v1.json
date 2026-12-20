@@ -149,7 +149,12 @@
       "app_task_type": "single_form_retrieval_with_full_context_and_self_repair",
       "model_visibility": "only_after_first_attempt",
       "feedback_note_uk": "Завдання з корпусу: віднови форму слова за лемою і контекстом. Точна відповідь наведена в анотованому джерелі; можливі альтернативні природні варіанти слід розглядати окремо.",
-      "origin_selection": "frequency_aware_structural_candidate_not_human_curated"
+      "origin_selection": "frequency_aware_structural_candidate_not_human_curated",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:77c4e621d4bf70b25e833de3a5d235a527cda043e1572c526925ef623611e7e2"
+      }
     },
     {
       "id": "ftb-cloze-005",
@@ -1579,7 +1584,12 @@
       "app_task_type": "single_form_retrieval_with_full_context_and_self_repair",
       "model_visibility": "only_after_first_attempt",
       "feedback_note_uk": "Завдання з корпусу: віднови форму слова за лемою і контекстом. Точна відповідь наведена в анотованому джерелі; можливі альтернативні природні варіанти слід розглядати окремо.",
-      "origin_selection": "frequency_aware_structural_candidate_not_human_curated"
+      "origin_selection": "frequency_aware_structural_candidate_not_human_curated",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:6559e77551ed8d616bf273b1eb953140edf7232e3e8f132a066205b5e1ce4c09"
+      }
     },
     {
       "id": "ftb-cloze-053",
@@ -1634,7 +1644,12 @@
       "app_task_type": "single_form_retrieval_with_full_context_and_self_repair",
       "model_visibility": "only_after_first_attempt",
       "feedback_note_uk": "Завдання з корпусу: віднови форму слова за лемою і контекстом. Точна відповідь наведена в анотованому джерелі; можливі альтернативні природні варіанти слід розглядати окремо.",
-      "origin_selection": "frequency_aware_structural_candidate_not_human_curated"
+      "origin_selection": "frequency_aware_structural_candidate_not_human_curated",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:c4296d2485147bdefa15a89923442e6c78721101bb274bc297aec40101bcaee5"
+      }
     },
     {
       "id": "ftb-cloze-055",
@@ -2529,7 +2544,12 @@
       "app_task_type": "single_form_retrieval_with_full_context_and_self_repair",
       "model_visibility": "only_after_first_attempt",
       "feedback_note_uk": "Завдання з корпусу: віднови форму слова за лемою і контекстом. Точна відповідь наведена в анотованому джерелі; можливі альтернативні природні варіанти слід розглядати окремо.",
-      "origin_selection": "frequency_aware_structural_candidate_not_human_curated"
+      "origin_selection": "frequency_aware_structural_candidate_not_human_curated",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:accf1a564134350a4a066781b5dc53bd5c35f7f6bfe2425c979c0660e78ebdad"
+      }
     },
     {
       "id": "ftb-cloze-085",
@@ -3144,7 +3164,12 @@
       "app_task_type": "single_form_retrieval_with_full_context_and_self_repair",
       "model_visibility": "only_after_first_attempt",
       "feedback_note_uk": "Завдання з корпусу: віднови форму слова за лемою і контекстом. Точна відповідь наведена в анотованому джерелі; можливі альтернативні природні варіанти слід розглядати окремо.",
-      "origin_selection": "frequency_aware_structural_candidate_not_human_curated"
+      "origin_selection": "frequency_aware_structural_candidate_not_human_curated",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:f391b9ffcd259d5fcdb28de729e7772518874c79fc0f77f414a6c35df87fd893"
+      }
     },
     {
       "id": "ftb-cloze-106",
@@ -3379,7 +3404,12 @@
       "app_task_type": "single_form_retrieval_with_full_context_and_self_repair",
       "model_visibility": "only_after_first_attempt",
       "feedback_note_uk": "Завдання з корпусу: віднови форму слова за лемою і контекстом. Точна відповідь наведена в анотованому джерелі; можливі альтернативні природні варіанти слід розглядати окремо.",
-      "origin_selection": "frequency_aware_structural_candidate_not_human_curated"
+      "origin_selection": "frequency_aware_structural_candidate_not_human_curated",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:951758b8a7042c159515ff85b4718713b6618dcfb32972e1904d7e1347e58029"
+      }
     },
     {
       "id": "ftb-cloze-114",
@@ -3494,7 +3524,12 @@
       "app_task_type": "single_form_retrieval_with_full_context_and_self_repair",
       "model_visibility": "only_after_first_attempt",
       "feedback_note_uk": "Завдання з корпусу: віднови форму слова за лемою і контекстом. Точна відповідь наведена в анотованому джерелі; можливі альтернативні природні варіанти слід розглядати окремо.",
-      "origin_selection": "frequency_aware_structural_candidate_not_human_curated"
+      "origin_selection": "frequency_aware_structural_candidate_not_human_curated",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:f4a8ccf7f9b3dd61e9874a6499ca4e6605d56ec592691a20a51ac783d9ba1aff"
+      }
     },
     {
       "id": "ftb-cloze-118",

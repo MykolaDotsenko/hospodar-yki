@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { advanceR08, createR08Trial, r08View, R08_CHOICE_UK, R08_FAMILY_UK, type R08Session, type R08Task } from "@hospodar/domain";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 
-/** R03/R08 meaning → form mission. In `preview` (S2 reviewer) nothing is persisted. */
+/** R03/R08 meaning → form mission. In `preview` (reviewer) nothing is persisted. */
 export function R08MissionScreen({ task, preview, onExit }: { task: R08Task; preview: boolean; onExit: () => void }) {
   const [session, setSession] = useState<R08Session>(() => createR08Trial(task, { reviewerPreview: preview }));
   const [input, setInput] = useState("");
@@ -27,7 +27,7 @@ export function R08MissionScreen({ task, preview, onExit }: { task: R08Task; pre
 
   return (
     <section className="panel" aria-labelledby="r08-title">
-      {preview && <p className="reviewer-banner" role="note">Перегляд для S2-рецензента — чернетка, не для учнів. Відповіді не зберігаються.</p>}
+      {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow">Навчання · значення → форма</p>
       <h1 id="r08-title" ref={heading} tabIndex={-1}>{title}</h1>
 
@@ -85,7 +85,7 @@ export function R08MissionScreen({ task, preview, onExit }: { task: R08Task; pre
 
       {view.phase === "transfer" && (
         <form onSubmit={submit} noValidate>
-          <p className="prompt" lang={/[\u0400-\u04FF]/.test(view.transferPromptFi) ? "uk" : "fi"}>{view.transferPromptFi}</p>   {/* the 14 S2-pending drafts ask this in Ukrainian */}
+          <p className="prompt" lang={/[\u0400-\u04FF]/.test(view.transferPromptFi) ? "uk" : "fi"}>{view.transferPromptFi}</p>   {/* the 14 editorial drafts ask this in Ukrainian */}
           <label className="field" htmlFor="r08-transfer">Твоє речення фінською (без зразка, не оцінюється автоматично)</label>
           <textarea id="r08-transfer" className="answer" lang="fi" rows={3} maxLength={1600} value={input} onChange={e => setInput(e.target.value)} />
           <FinnishLetters target="r08-transfer" />

@@ -6,7 +6,7 @@
  * Two explicit, default-off extensions (parity holds when unused):
  *  - `skills`: the skill set used for exposure balance (default: the four YKI skills);
  *  - `allowLabelledDrafts`: accept items with reviewStatus "labelled_draft" — content that the
- *    product already shows to learners clearly marked as not S2-reviewed (legacy cloze).
+ *    product already shows to learners clearly marked as drafts (legacy cloze).
  * "editor_checked" (owner decision 19.12.2026: an owner-accepted AI language-editor check) is accepted like
  * "s2_approved"; the legacy reference never produces it, so parity holds.
  */

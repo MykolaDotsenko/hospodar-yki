@@ -90,7 +90,7 @@ export function GlossBox({ g, draft, mark, children }: {
         {marked && <p className="muted" data-testid="word-marked">Позначено: слово повернеться в «Практику» завтра, коли збережеш це завдання.</p>}
       </div>
       {children}
-      {draft && <p className="muted">Переклади слів — чернетка, ще не перевірена викладачем фінської (S2).</p>}
+      {draft && <p className="muted">Переклади слів ще не вичитав мовний редактор.</p>}
     </>
   );
 }

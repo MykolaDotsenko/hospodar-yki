@@ -4,18 +4,18 @@ import mini from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsal
 import reading from "../../../../learning/exercises/b1/contextual/reading-pack-v1.json";
 import listening from "../../../../learning/exercises/b1/audio-long/lessons.json";
 import baseline from "../../../../learning/exercises/b1/diagnostics/baseline-v1.json";
-import { learnerPool } from "./release.ts";
+import { containerPool } from "./release.ts";
 
 const content = { reading, listening, baseline } as unknown as ExamContent;
 type StoredBlock = { skill: string; item_id: string };
-/** The stored items a form uses: a release build offers a form only when every one of them is S2-published or editor-checked. */
+/** The stored items a form uses: a release build offers a form unless the editor withheld one of them. */
 const storedItemsOf = (b: { skill_blocks: StoredBlock[] }): unknown[] => b.skill_blocks.map(s => {
   const c = content as unknown as { reading: { items: { id: string }[] }; listening: { lessons: { id: string }[] }; baseline: Record<string, { id: string }[]> };
   return s.skill === "reading" ? c.reading.items.find(i => i.id === s.item_id)
     : s.skill === "listening" ? c.listening.lessons.find(i => i.id === s.item_id)
     : c.baseline[s.skill]?.find(i => i.id === s.item_id);
 });
-export const examBlueprints = learnerPool((mini as unknown as { blueprints: (ExamBlueprint & { id: string; title_uk: string; audience: string; skill_blocks: StoredBlock[] })[] }).blueprints, storedItemsOf);
+export const examBlueprints = containerPool((mini as unknown as { blueprints: (ExamBlueprint & { id: string; title_uk: string; audience: string; skill_blocks: StoredBlock[] })[] }).blueprints, storedItemsOf);
 /** Items of a blueprint, optionally restricted to a subset of skills (single-subtest practice, EXAM-03). */
 export const itemsFor = (blueprintId: string, skills: ExamSkill[] | null = null): ExamItem[] => {
   const b = examBlueprints.find(x => x.id === blueprintId);
@@ -23,7 +23,7 @@ export const itemsFor = (blueprintId: string, skills: ExamSkill[] | null = null)
   const items = buildItems(b, content);
   return skills ? items.filter(i => skills.includes(i.skill)) : items;
 };
-/** The authored example answer of an open reading question (S2-pending like every key), or null. Shown only in the results
+/** The authored example answer of an open reading question (not a grade, like every key), or null. Shown only in the results
  * of a finished attempt, beside «Без оцінки», as a choice shows its key: an example to compare with, never a mark (TZ-EXAM-16). */
 export const exampleAnswerFor = (itemId: string): string | null => {
   for (const text of (content as unknown as { reading: { items: { questions: { id: string; type: string; model_answer_fi?: unknown }[] }[] } }).reading.items) {

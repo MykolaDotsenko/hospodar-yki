@@ -28,13 +28,14 @@ from validate_content_publication import EDITOR_CHECK_SCHEMA, EDITOR_ROUNDS_FILE
 ROOT = Path(__file__).resolve().parents[1]
 B1 = "learning/exercises/b1"
 EXAM_FILE = f"{B1}/exam-patterns/mini-rehearsals-v1.json"
-NEVER = {f"{B1}/grammar/r08-meaning-stems-original-drafts.json"}          # published-only in every build
+NEVER: set[str] = set()          # owner decision 20.12.2026: every LEARN file may be proofread, R08 included
 TRAINING = f"{B1}/audio-training/index.json"
 
 # Mirrors the banks of apps/web/src/content/reviewBanks.ts (editor-check.test.ts checks that every LEARN unit there is
 # either marked or listed as unchecked, so a drift between the two lists fails a test).
 ROWS: dict[str, object] = {
     f"{B1}/grammar/contextual-cloze.json": "exercises",
+    f"{B1}/grammar/r08-meaning-stems-original-drafts.json": "exercises",
     f"{B1}/high-yield/paraphrase-drills.json": "items",
     f"{B1}/high-yield/speaking-reaction-bank.json": "items",
     f"{B1}/high-yield/opinion-argumentation-v1.json": "items",
@@ -92,24 +93,26 @@ def has_exam(v) -> bool:
     return any(has_exam(x) for x in v.values())
 
 
-def units_of(rel: str, doc) -> list[tuple[str, dict]]:
-    """(label, node) of every stored unit of a file — label is the unit id, or key[index] for an id-free node."""
+def units_of(rel: str, doc, keep_exam: bool = False) -> list[tuple[str, dict]]:
+    """(label, node) of every stored unit of a file — label is the unit id, or key[index] for an id-free node. EXAM
+    rehearsal items are left out unless `keep_exam` (a round marks them only when its `units` names them)."""
+    skip = (lambda x: False) if keep_exam else has_exam
     if "/themes/" in rel:
         cands = [doc[k] if not isinstance(doc[k], list) else None for k in ("reading", "listening")]
         out = [x for x in cands if x]
         for k in ("speaking", "writing", "chunks"):
             out += doc[k]
-        return [(unit_id(x), x) for x in out if isinstance(x, dict) and unit_id(x) and not has_exam(x)]
+        return [(unit_id(x), x) for x in out if isinstance(x, dict) and unit_id(x) and not skip(x)]
     key = ROWS[rel]
     keys = [key] if isinstance(key, str) else key if isinstance(key, list) else []
     out: list[tuple[str, dict]] = []
     if key is None:
-        return [(unit_id(doc), doc)] if not has_exam(doc) else []
+        return [(unit_id(doc), doc)] if not skip(doc) else []
     for k in keys:
         v = doc.get(k)
         rows = v if isinstance(v, list) else [v]
         for i, x in enumerate(rows):
-            if not isinstance(x, dict) or has_exam(x):
+            if not isinstance(x, dict) or skip(x):
                 continue
             label = unit_id(x) or (f"{k}[{i}]" if k in ID_FREE_KEYS else "")
             if label:
@@ -171,8 +174,10 @@ def main() -> int:
             continue
         doc = load(rel)
         changed = False
-        for label, node in units_of(rel, doc):
-            want = rel in covered and (only is None or (rel, label) in only) and (rel, label) not in claimed and (rel, label) not in unchecked and (rel != TRAINING or training_matches(node, themes, inference))
+        for label, node in units_of(rel, doc, keep_exam=True):
+            # An EXAM rehearsal item is marked only by a round that names it (never by a whole-file round).
+            exam_ok = not has_exam(node) or (only is not None and (rel, label) in only)
+            want = exam_ok and rel in covered and (only is None or (rel, label) in only) and (rel, label) not in claimed and (rel, label) not in unchecked and (rel != TRAINING or training_matches(node, themes, inference))
             mine = isinstance(node.get("editor_check"), dict) and node["editor_check"].get("round") == a.round
             if want:
                 mark = {"schema": EDITOR_CHECK_SCHEMA, "round": a.round, "content_hash": content_hash(node)}

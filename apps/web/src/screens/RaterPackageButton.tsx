@@ -6,7 +6,7 @@ type Session = Parameters<typeof voiceEvidenceOf>[0] & { answers: Record<string,
 
 /**
  * TZ-EXAM-16: after a finished rehearsal the learner may download their writing and typed speaking answers as a package
- * for a human S2 rater — prompts, answers, OPH criterion names with sources and an empty rating form. The app never rates.
+ * for a human teacher or rater — prompts, answers, OPH criterion names with sources and an empty rating form. The app never rates.
  * Voice recordings stay on the device. Shown only when there is something to rate.
  */
 export function RaterPackageButton({ items, session }: { items: ExamItem[]; session: Session }) {
@@ -28,7 +28,7 @@ export function RaterPackageButton({ items, session }: { items: ExamItem[]; sess
   }
   return (
     <div className="rater-package" data-testid="rater-package">
-      <h2>Для викладача S2</h2>
+      <h2>Для викладача</h2>
       <p>Письмо й говоріння застосунок не оцінює. Можеш завантажити свої відповіді з завданнями й критеріями OPH і віддати викладачеві: оцінку ставить лише людина.
         Файл створюється на цьому пристрої й нікуди не надсилається; записи голосу в нього не входять.</p>
       <div className="actions"><button type="button" className="btn secondary" onClick={download}>Завантажити пакет для викладача</button></div>
