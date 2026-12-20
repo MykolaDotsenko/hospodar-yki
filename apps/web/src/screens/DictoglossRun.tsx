@@ -35,6 +35,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
   /** «starting»: pressed, not yet audible; «sounding»: the segment is heard. */
   const [player, setPlayer] = useState<"idle" | "starting" | "sounding">("idle");
   const asked = useRef(false);                 // a press that has not been counted yet
+  const startedAt = useRef(0);                 // where the pressed segment starts (to see the time move)
   const [cutShort, setCutShort] = useState(false);   // the load failed after this listen had started to sound (and was counted)
   const rec = useRecordingProblem(audioUrl);
   const blocked = rec.problem === "unsupported" || rec.problem === "offline_missing";
@@ -60,7 +61,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
     if (!a || player !== "idle" || blocked || v.listensLeft === 0) return;
     if (a.error) { a.load(); rec.recheck(); }                        // after a failed load the same button tries again
     else if (a.readyState === HTMLMediaElement.HAVE_NOTHING) a.load(); // preload="none": WebKit stalls a play() that was never loaded
-    asked.current = true; setPlayer("starting"); setCutShort(false); setError(null);
+    asked.current = true; startedAt.current = cue.start; setPlayer("starting"); setCutShort(false); setError(null);
     a.currentTime = cue.start;
     void a.play().catch(() => { asked.current = false; setPlayer("idle"); });
   }
@@ -96,7 +97,12 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
       <TrustNote of={lesson}>Без автоматичної оцінки.</TrustNote>
       <p className="muted">Уривок {cueIndex + 1} з {cueCount}, близько {Math.round(cue.end - cue.start)} с. Синтетичний голос, один диктор.</p>
       <audio ref={audio} preload="none" src={audioUrl} onPlaying={sounds} onError={failed}
-        onTimeUpdate={e => { if (e.currentTarget.currentTime >= cue.end) e.currentTarget.pause(); }}
+        onTimeUpdate={e => {
+          const el = e.currentTarget;
+          // Some engines (WebKit after a pause and a seek) play without a second «playing» event: time that moves is sound.
+          if (asked.current && !el.paused && !el.seeking && el.currentTime > startedAt.current + 0.2) sounds();
+          if (el.currentTime >= cue.end) el.pause();
+        }}
         onPause={() => setPlayer("idle")} onEnded={() => setPlayer("idle")} />
 
       {s.phase === "listen" && (

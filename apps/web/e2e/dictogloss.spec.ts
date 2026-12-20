@@ -9,7 +9,11 @@ const SEG1 = "Sofia oli tilannut verkkokaupasta uuden takin";
 /** Presses the listen button, waits until the segment really sounds, then jumps past its end (a test need not sit through ~10 s). */
 async function hearSegment(page: Page, button: string) {
   await page.getByRole("button", { name: button }).click();
-  await expect(page.getByRole("button", { name: "Уривок звучить…" })).toBeDisabled();
+  // On failure, say what the player was doing (CI engines differ in their media events).
+  const state = () => page.locator("audio").evaluate(a => { const m = a as HTMLAudioElement;
+    return JSON.stringify({ t: m.currentTime, paused: m.paused, seeking: m.seeking, ready: m.readyState, net: m.networkState, err: m.error?.code ?? null, ended: m.ended }); });
+  await expect(page.getByRole("button", { name: "Уривок звучить…" })).toBeDisabled({ timeout: 10_000 })
+    .catch(async e => { throw new Error(`${(e as Error).message}\naudio after wait: ${await state()}`); });
   await page.locator("audio").evaluate(a => { (a as HTMLAudioElement).currentTime = 30; });
   await expect(page.getByRole("button", { name: "Уривок звучить…" })).toHaveCount(0);
 }
