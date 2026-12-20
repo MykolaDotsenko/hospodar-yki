@@ -35,6 +35,7 @@ export const PICTURE_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = O
   "a1-picture-pharmacy": "health",
   "a2-picture-kela": "society",
   "b1-picture-local-services": "services",
+  "b2-picture-shared-outdoor-spaces": "environment",
   // learning/exercises/a1/audio-visual/lessons.json — live voice and photo
   "av-a13-market-numbers": "services",
   "av-a13-shop-repair": "services",
@@ -47,4 +48,7 @@ export const PICTURE_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = O
   "av-a21-julkiset-4": "travel",
   "av-a21-julkiset-5": "travel",
   "av-a22-julkiset-6": "travel",
+  "av-a21-koirasuomea-1": "environment",
+  "av-a22-koirasuomea-2": "environment",
+  "av-b11-koirasuomea-3": "environment",
 });

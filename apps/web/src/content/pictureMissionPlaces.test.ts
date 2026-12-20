@@ -67,3 +67,30 @@ it("Kielibuusti transport: six local rights-admitted recordings, one ungraded tr
     expect(pictureEvidence(done, m.lesson).every(e => e.status === "ungraded")).toBe(true);
   }
 });
+
+it("outdoors intake: three local recordings and a B2.1 photo mission use answer-first, source-free transfer and named delayed recall", async () => {
+  const { pictureReducer, pictureView, startPicture, pictureEvidence, pictureRecallSubject } = await import("@hospodar/domain");
+  const items = pictureMissions.filter(m => m.picture.id === "tampere-isolammen-koirapuisto");
+  expect(items.map(m => m.lesson.level).sort()).toEqual(["A2.1", "A2.2", "B1.1", "B2.1"]);
+  expect(new Set(items.flatMap(m => m.audio ? [m.audio.id] : [])).size).toBe(3);
+  for (const m of items) {
+    expect(m.picture.credit.licence).toBe("CC BY-SA 4.0");
+    expect(m.picture.credit.credit).toContain("DaysBrief205");
+    expect(PICTURE_MISSION_PLACE[m.lesson.lesson_id]).toBe("environment");
+    if (m.audio) {
+      expect(m.audio.credit.licence).toBe("CC BY 4.0");
+      expect(m.audio.credit.credit).toContain("Taija Udd");
+      expect(m.audio.model_source_note_uk).toContain("ще не перевірена");
+      expect(m.lesson.audio_relation_uk).toContain("не місце запису");
+    }
+    const first = startPicture(m.lesson);
+    expect(pictureView(first, m.lesson).models_fi).toBeNull();
+    const support = pictureReducer(first, m.lesson, { type: "SUBMIT_FIRST", text: "Oma vastaus" });
+    expect(pictureView(support, m.lesson).models_fi).toEqual(m.lesson.scaffold_after_attempt_fi);
+    const transfer = pictureReducer(support, m.lesson, { type: "CONTINUE" });
+    expect(pictureView(transfer, m.lesson)).toMatchObject({ showPicture: false, audio_id: null, models_fi: null });
+    const done = pictureReducer(transfer, m.lesson, { type: "SUBMIT_TRANSFER", text: "Uusi vastaus" });
+    expect(pictureEvidence(done, m.lesson).map(e => e.status)).toEqual(["ungraded", "ungraded"]);
+    expect(pictureRecallSubject(m.lesson).laterDays).toBe(m.lesson.level.startsWith("A2") ? 1 : 7);
+  }
+});

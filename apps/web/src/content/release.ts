@@ -102,7 +102,7 @@ export function contentStatusUk(): string {
     + (drafts > 0 ? " Завдання, які ще не вичитано, позначено." : "")
     + (IN_RELEASE && WITHHELD.size > 0 ? " Кілька завдань із невиправленою помилкою в цій збірці не показано." : "");
 }
-/** Test hook: the registered unit ids that still need the note and are not withheld (none after the 20.12.2026 round). */
+/** Test hook: the registered unit ids that still need the note and are not withheld (only explicitly pending new tasks after the 20.12.2026 round). */
 export const unproofreadIds = (): string[] => [...draftById].filter(([id, d]) => d && !WITHHELD.has(id)).map(([id]) => id);
 /** How many of the things shown still need the draft note. */
 export const draftCount = (shown: readonly unknown[]): number => shown.filter(x => showsDraft(x)).length;

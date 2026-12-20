@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0.0",
   "status": "original_visual_tasks_with_verified_local_photos_teacher_review_pending_after_import",
-  "goal": "Progressive real-life image-led Finnish missions, A1.3 to B1.2; unreviewed learner production is always ungraded",
+  "goal": "Progressive real-life image-led Finnish missions, A1.3 to B2.1; unreviewed learner production is always ungraded",
   "levels": [
     "A1.3",
     "A2.1",
     "A2.2",
     "B1.1",
-    "B1.2"
+    "B1.2",
+    "B2.1"
   ],
   "mode": "LEARN",
   "review": "pending",
@@ -603,6 +604,25 @@
         "round": "2026-12-20-final",
         "content_hash": "sha256:9080662e2597d58454ba1b6013b316b51e3f140c5b2f598709685ed3d374b2ce"
       }
+    },
+    {
+      "lesson_id": "b2-picture-shared-outdoor-spaces",
+      "image_id": "tampere-isolammen-koirapuisto",
+      "level": "B2.1",
+      "topic": "environment",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Miten yhteisiä ulkoilualueita voisi kehittää niin, että sekä koiranomistajat että muut asukkaat viihtyisivät alueella? Perustele ja huomioi eri näkökulmat.",
+      "scaffold_after_attempt_fi": [
+        "Toisaalta aidattu alue voi helpottaa koirien ulkoilutusta, toisaalta myös muiden asukkaiden tarpeet on otettava huomioon.",
+        "Yhteisten tilojen suunnittelussa olisi tärkeää kuulla eri käyttäjäryhmiä."
+      ],
+      "transfer_prompt_fi": "Kaupungin asukaskokouksessa keskustellaan uuden liikuntapaikan sijoittamisesta. Esitä ratkaisu, joka huomioi sekä aktiivisten käyttäjien että lähialueen asukkaiden tarpeet.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: ehdota yhtä parannusta uuteen yhteiseen tilaan, perustele se ja huomioi mahdollinen vastaväite."
     }
   ],
   "method": {

@@ -19,3 +19,18 @@ describe("external-source missions in their life places (docs/29 queue 10)", () 
     for (const p of places) expect((p.scenario ?? []).some(s => ext.some(q => q.itemId === s.itemId))).toBe(false);
   });
 });
+
+it("outdoor video intake: both link-only learning missions resolve, only publisher chapter starts are offered", async () => {
+  const { externalLinks } = await import("./externalLinks.ts");
+  const nature = externalLinks.find(l => l.id === "yt-r10-zXbGZRreviQ")!;
+  const home = externalLinks.find(l => l.id === "yt-r10-b5vRd_mewAA")!;
+  expect(nature.url).toBe("https://www.youtube.com/watch?v=zXbGZRreviQ");
+  expect(nature.chapters).toEqual([]); // missing metadata is not invented
+  expect(home.url).toBe("https://www.youtube.com/watch?v=b5vRd_mewAA");
+  expect(home.chapters?.map(c => c.start_seconds)).toEqual([0, 292, 609, 922, 1488]);
+  for (const id of ["ytm-luontosuhde", "ytm-koti-ja-naapurit"]) {
+    const m = externalMissions.find(x => x.id === id);
+    expect(m).toBeDefined();
+    expect(EXTERNAL_MISSION_PLACE[id]).toBe(id === "ytm-luontosuhde" ? "environment" : "housing");
+  }
+});

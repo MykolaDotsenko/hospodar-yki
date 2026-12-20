@@ -779,6 +779,37 @@
       "teacher_review": "pending",
       "playback_status": "not_applicable",
       "offline_ready": false
+    },
+    {
+      "id": "tampere-isolammen-koirapuisto",
+      "path": "assets/images/pictures/tampere-isolammen-koirapuisto.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Koirapuisto_Isolammenpuisto.jpg",
+      "author": "DaysBrief205",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Aidattu koirapuisto Isolammenpuistossa Tampereella; portit, ilmoitustaulu ja puita.",
+      "alt_uk": "Майданчик для собак у Тампере. Огорожа, ворота, дошка оголошень і дерева.",
+      "levels": [
+        "A2.1",
+        "A2.2",
+        "B1.1",
+        "B2.1"
+      ],
+      "topics": [
+        "environment",
+        "leisure",
+        "society"
+      ],
+      "teacher_review": "pending",
+      "title": "Koirapuisto Isolammenpuistossa",
+      "filename": "Koirapuisto Isolammenpuisto.jpg",
+      "prompt_fi": "Miten yhteisiä ulkoilualueita voisi kehittää niin, että sekä koiranomistajat että muut asukkaat viihtyisivät alueella? Perustele ja huomioi eri näkökulmat.",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 1280,
+      "playback_status": "not_applicable",
+      "offline_ready": false
     }
   ]
 }

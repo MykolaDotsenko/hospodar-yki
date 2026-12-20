@@ -64,6 +64,7 @@ test.describe("release build", () => {
     await expect(page.getByTestId("release-notice")).toContainText(/Збірка випуску: завдань у ній зараз [1-9]\d*\./);
     await expect(page.locator(".qualification")).toContainText("вичитав і виправив мовний редактор-ШІ");
     await expect(page.locator(".qualification")).toContainText("Кілька завдань із невиправленою помилкою в цій збірці не показано.");
+    await expect(page.locator(".qualification")).toContainText("Завдання, які ще не вичитано, позначено.");
     await expect(page.locator("footer")).toContainText("Збірка випуску.");
     await expect(page.locator("footer").getByRole("link", { name: /рецензента/ })).toHaveCount(0);
     await expect(page.locator("body")).not.toContainText("S2");
@@ -120,5 +121,17 @@ test.describe("release build", () => {
     await page.locator("main button").filter({ hasText: "Я і моє життя" }).click();
     await expect(page.getByRole("heading", { name: "Я і моє життя" })).toBeVisible();
     await expect(draftLabels(page)).toHaveCount(0);
+  });
+});
+
+test.describe("release build outdoor intake", () => {
+  test.use({ baseURL: "http://127.0.0.1:4174/" });
+  test("new licensed media mission reaches release with an honest not-yet-proofread note", async ({ page }) => {
+    await home(page);
+    await page.getByTestId("nav-pictures").click();
+    await page.getByRole("button", { name: /Невимушена розмова: погода/ }).click();
+    await expect(page.getByTestId("voice-source").locator("audio")).toHaveAttribute("src", /koirasuomea-3/);
+    await expect(page.locator(".draft-note")).toContainText("ще не вичитано мовним редактором");
+    await expect(page.locator("body")).not.toContainText("S2");
   });
 });

@@ -32,6 +32,9 @@ class AudioVisualTests(unittest.TestCase):
         path.write_text(json.dumps(data,ensure_ascii=False))
     def test_live_assets_resolve(self):
         self.assertEqual(check(self.root),[])
+    def test_sublevel_must_match_stable_id(self):
+        self.change(lambda x:next(row for row in x["items"] if row["lesson_id"]=="av-b11-koirasuomea-3").update(level="B2.1"))
+        self.assertTrue(any("Unsupported sublevel" in x for x in check(self.root)))
     def test_unknown_audio_rejected(self):
         self.change(lambda x:x["items"][0].update(audio_id="imaginary"))
         self.assertTrue(any("audio" in x.lower() for x in check(self.root)))

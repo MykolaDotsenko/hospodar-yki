@@ -10,8 +10,8 @@ const pictures: { id: string }[] = JSON.parse(readFileSync(new URL("assets/image
 const L = lessons[0]!;
 
 describe("picture mission: photo + gloss only while learning, then production without them (IV-REQ-06)", () => {
-  it("all 25 real lessons are valid and each points at a verified local photo", () => {
-    expect(lessons).toHaveLength(25);
+  it("all 26 real lessons are valid and each points at a verified local photo", () => {
+    expect(lessons).toHaveLength(26);
     for (const l of lessons) {
       expect(validatePictureLesson(l)).toBe(true);
       expect(pictures.some(p => p.id === l.image_id), l.image_id).toBe(true);
@@ -50,8 +50,8 @@ const asPicture = (v: Record<string, unknown>) => ({
 const V = asPicture(voiced.find(v => v.scaffold_illustration_id)!);
 
 describe("live voice + photo (A1.3–A2.2 audio-visual lessons): the voice is input before the own answer, never in the new situation", () => {
-  it("all eleven lessons are valid with a Ukrainian line on how the recording relates to the photo; a half-described voice is refused", () => {
-    expect(voiced).toHaveLength(11);
+  it("all fourteen lessons are valid with a Ukrainian line on how the recording relates to the photo; a half-described voice is refused", () => {
+    expect(voiced).toHaveLength(14);
     for (const v of voiced) expect(validatePictureLesson(asPicture(v)), String(v.lesson_id)).toBe(true);
     expect(validatePictureLesson({ ...V, listen_fi: undefined })).toBe(false);                 // a recording needs its listening question
     expect(validatePictureLesson({ ...V, audio_id: undefined, listen_fi: undefined })).toBe(false); // a relation note without a recording
@@ -105,7 +105,7 @@ function finishPicture(state: LearnerState, l: PictureLesson, day: string, trans
 const byId = (id: string) => asPicture(voiced.find(v => v.lesson_id === id)!);
 
 describe("later own recall of a live-voice mission (spaced retrieval, MEM-01): back on the day its Finnish later task names, without photo, recording or model", () => {
-  it("picture recall: the day comes only from each lesson's own Finnish later task; «myöhemmin» or no day stays a suggestion; photo missions have none", () => {
+  it("picture recall: the day comes only from each lesson's own Finnish later task; «myöhemmin» or no day stays a suggestion; photo missions without a named day have none", () => {
     const days = Object.fromEntries(voiced.map(v => { const l = asPicture(v); return [l.lesson_id, finishPicture(blankState(), l, "2026-12-01")] as const; })
       .map(([id, st]) => [id, pictureRecall(byId(id), st, "2026-12-31")]));
     expect(Object.fromEntries(Object.entries(days).map(([id, r]) => [id, r.state === "due" ? r.opens : r.state]))).toEqual({
@@ -119,9 +119,12 @@ describe("later own recall of a live-voice mission (spaced retrieval, MEM-01): b
       "av-a21-julkiset-4": "2026-12-02",
       "av-a21-julkiset-5": "2026-12-02",
       "av-a22-julkiset-6": "2026-12-08",
+      "av-a21-koirasuomea-1": "2026-12-02",
+      "av-a22-koirasuomea-2": "2026-12-02",
+      "av-b11-koirasuomea-3": "2026-12-08",
       "av-a22-train-new-plan": "2026-12-08",          // «Kirjoita … viikon kuluttua …»
     });
-    for (const l of lessons) expect(pictureRecall(l, finishPicture(blankState(), l, "2026-12-01"), "2026-12-31")).toEqual({ state: "none" });
+    for (const l of lessons) expect(pictureRecall(l, finishPicture(blankState(), l, "2026-12-01"), "2026-12-31")).toEqual(l.lesson_id === "b2-picture-shared-outdoor-spaces" ? { state: "due", opens: "2026-12-08", finished: "2026-12-01" } : { state: "none" });
   });
 
   it("picture recall: closed before the named day, open from it until answered once; the record names the days and that photo, recording and model were away", () => {

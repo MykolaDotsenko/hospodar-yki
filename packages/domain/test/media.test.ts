@@ -17,7 +17,7 @@ const sha = (p: string) => createHash("sha256").update(readFileSync(new URL(p, r
 describe("media rights gate (AGENTS media rule)", () => {
   it("every repo media entry used by apps/web is admitted, exists on disk, and hashes match where recorded", () => {
     const all = [...audio, ...video, ...pictures, ...illustrations, ...librivox, { ...story, path: story.audio_path }];
-    expect(all).toHaveLength(51 + 3 + 25 + 6 + 15 + 1);
+    expect(all).toHaveLength(54 + 3 + 26 + 6 + 15 + 1);
     for (const e of all) {
       expect(admitMedia(e), e.id).toMatchObject({ ok: true });
       expect(existsSync(new URL(e.path, root)), e.path).toBe(true);
