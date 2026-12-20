@@ -1,5 +1,5 @@
 /**
- * How the S2 reviewer workspace (ReviewerScreen, docs/29 stage 1, QL-01) reads a stored item. Pure, so it is tested
+ * How the reviewer workspace (ReviewerScreen, docs/29 stage 1, QL-01) reads a stored item. Pure, so it is tested
  * against every bank: what is marked as a key, which option a key points at, and which level the author wrote down.
  */
 
@@ -47,7 +47,7 @@ const words = (s: string) => ` ${s.toLowerCase().replace(/[.,!?;:«»"()]/g, " "
 /**
  * Item-writing cues (Haladyna, Downing & Rodriguez 2002, multiple-choice item-writing guidelines): ways a test-wise
  * learner picks the key without understanding the text, so «correct first time» says less than it seems. Shown beside
- * a key for the S2 reviewer — a cue, not an error: the reviewer decides, nothing is changed or blocked.
+ * a key for the reviewer — a cue, not an error: the reviewer decides, nothing is changed or blocked.
  *  - the key is clearly the longest option (at least a quarter and 5 characters longer than every other option);
  *  - the key's words stand in the text as they are and no other option's do (found by scanning, not by reading).
  */

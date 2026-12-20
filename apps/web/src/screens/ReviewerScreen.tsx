@@ -27,7 +27,7 @@ import { ScrollRegion } from "../ui/ScrollRegion.tsx";
 import { declaredLevel, isKeyField, keyCues, resolveKey, stimulusOf, type ResolvedKey } from "./reviewFields.ts";
 
 /**
- * S2 reviewer workspace (docs/29 stage 1, QL-01, CURATED, LE-13). For every LEARN bank: walk a task on the real learner
+ * reviewer workspace (docs/29 stage 1, QL-01, CURATED, LE-13). For every LEARN bank: walk a task on the real learner
  * screen inside a throwaway sandbox (learner progress is never opened), read the item with its keys and variants, then
  * approve it with a complete review card or return it with a reason. Decisions stay in this browser until downloaded;
  * scripts/apply_review_decisions.py writes them into the repository after checking each item is unchanged.
@@ -37,7 +37,7 @@ const key = (file: string, id: string) => `${file}#${id}`;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const STATUS_UK: Record<ItemReviewStatus, string> = {
   unreviewed: "Не рецензовано", returned: "Повернуто автору", returned_changed: "Виправлено після повернення — перевір знову",
-  approved: "Схвалено S2", approved_changed: "Змінено після схвалення — перевір знову", withdrawn: "Знято",
+  approved: "Схвалено", approved_changed: "Змінено після схвалення — перевір знову", withdrawn: "Знято",
 };
 
 type View = { kind: "banks" } | { kind: "bank"; bank: string } | { kind: "unit"; bank: string; index: number } | { kind: "walk"; bank: string; index: number | null };
@@ -46,7 +46,7 @@ export function ReviewerScreen({ onHome }: { onHome: () => void }) {
   const [entered, setEntered] = useState(false);
   if (!entered) return (
     <section className="panel" aria-labelledby="review-gate-title">
-      <p className="reviewer-banner" role="note">Режим рецензента S2 — для викладачів. Ці завдання ще не показуються учням як перевірені.</p>
+      <p className="reviewer-banner" role="note">Режим рецензента — для редакторів і викладачів. Ці завдання ще не показуються учням як перевірені.</p>
       <h1 id="review-gate-title">Робоче місце рецензента</h1>
       <p>Тут видно ключі, прийнятні варіанти й зразки до всіх навчальних завдань. <strong>Якщо ти вчишся з цим застосунком, не відкривай цей режим:</strong> побачиш відповіді, і твої перші спроби вже не будуть самостійними.</p>
       <p className="muted">Рецензія не змінює прогрес учня на цьому пристрої: завдання проходяться в окремій тимчасовій пісочниці, яка видаляється після виходу.</p>
@@ -115,7 +115,7 @@ function Workspace({ onHome }: { onHome: () => void }) {
   }
   const banner = (
     <>
-      <p className="reviewer-banner" role="note">Режим рецензента S2. Прогрес учня тут не змінюється. Рішення стають змінами в репозиторії лише після завантаження файлу та скрипту застосування.</p>
+      <p className="reviewer-banner" role="note">Режим рецензента. Прогрес учня тут не змінюється. Рішення стають змінами в репозиторії лише після завантаження файлу та скрипту застосування.</p>
       {hashes === "unavailable" && <p className="feedback error" role="alert">Цей браузер не дає порахувати хеш одиниць (потрібне захищене з'єднання https або localhost). Рішення записати не можна.</p>}
       {saveError && <p className="feedback error" role="alert">{saveError}</p>}
     </>
@@ -229,7 +229,7 @@ function Banks({ banner, session, ready, statusOf, persist, open, onHome }: {
   return (
     <section className="panel" aria-labelledby="review-title">
       {banner}
-      <h1 id="review-title">Робоче місце рецензента S2</h1>
+      <h1 id="review-title">Робоче місце рецензента</h1>
       <p>Пройди завдання так, як його бачить учень, перевір ключ, варіанти й зразок, тоді <strong>схвали</strong> з повною карткою рецензії або <strong>поверни з причиною</strong>. Схвалення без обов'язкових полів картки не приймається.</p>
       <p className="muted">Схвалене отримує картку зі статусом <code>s2_reviewed</code>; учням у збірці випуску його покаже наступний крок — режим «лише опубліковане». Будь-яка зміна одиниці після рецензії вимагає нової рецензії.</p>
       <div className="field">

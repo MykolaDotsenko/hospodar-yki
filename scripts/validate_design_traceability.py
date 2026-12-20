@@ -19,7 +19,7 @@ learning effectiveness cannot silently stay unused. `--next` prints what an AI a
     python3 scripts/validate_design_traceability.py            # check (CI)
     python3 scripts/validate_design_traceability.py --report   # print coverage table
     python3 scripts/validate_design_traceability.py --next     # research not yet used: what to build next
-    python3 scripts/validate_design_traceability.py --human    # work only people can do: S2 review, audio, raters, studies
+    python3 scripts/validate_design_traceability.py --human    # work only people can do: recordings, raters, studies
 Static only: it proves that tests exist and are referenced, not that the design teaches better.
 """
 from __future__ import annotations
@@ -166,7 +166,8 @@ def check(doc: dict, root: Path = ROOT) -> list[str]:
 
 
 METHOD_STATUSES = {"ENFORCED", "PARTIAL", "NOT_YET", "EXCLUDED"}
-BLOCKERS = {"S2_REVIEW", "LICENSED_HUMAN_AUDIO", "HUMAN_RATERS_OR_STUDY", "OTHER_LEARNERS_OR_TEACHER"}
+# Owner decision 20.12.2026: a teacher (S2) review is no longer a gate — an AI language-editor round proofreads content.
+BLOCKERS = {"LICENSED_HUMAN_AUDIO", "HUMAN_RATERS_OR_STUDY", "OTHER_LEARNERS_OR_TEACHER"}
 EXAM_FAMILIES = re.compile(r"^(TZ-EXAM|EXAM(-PILLAR)?|EXV|YKI-FID|SIM|G-EX|E0[3567]-G|MOCK-VID)-?\d")
 CONTENT_GLOBS = ("learning/exercises/**/*.json", "knowledge/dictionaries/**/*.json")
 CONTENT_USERS = ("apps/web/src/content/*.ts", "app/*.mjs", "app/*.html")
@@ -253,17 +254,17 @@ def next_steps(doc: dict, registry: list[dict], root: Path = ROOT) -> str:
     return "\n".join(out)
 
 
-HUMAN_GATE = re.compile(r"\bS2\b|human|manual|reviewer|rater|consent|legal|recording|walkthrough", re.I)
+HUMAN_GATE = re.compile(r"human|manual|rater|consent|legal|recording|walkthrough", re.I)
 
 
 # Loaded files with no authored Finnish (Ukrainian criteria labels; outbound links titled by their publishers): nothing for
-# an S2 teacher. Mirrors NO_FINNISH_FILES in apps/web/src/content/reviewBanks.ts (scripts/tests checks they agree).
+# a language editor. Mirrors NO_FINNISH_FILES in apps/web/src/content/reviewBanks.ts (scripts/tests checks they agree).
 NO_FINNISH_FILES = ("learning/exercises/b1/feedback-rubrics.json", "learning/exercises/b1/high-yield/independent-sources.json",
                     "learning/exercises/b1/scenarios/whole-task-v1.json")
 
 
 def loaded_content(root: Path = ROOT) -> list[tuple[str, int]]:
-    """Exercise/dictionary JSON that learners can already meet, with its item count (all of it is S2-pending today)."""
+    """Exercise/dictionary JSON that learners can already meet, with its item count."""
     unused, out = set(unused_content(root)), []
     for g in CONTENT_GLOBS:
         for f in sorted(root.glob(g)):
@@ -281,21 +282,18 @@ def loaded_content(root: Path = ROOT) -> list[tuple[str, int]]:
 def human_queue(doc: dict, registry: list[dict], root: Path = ROOT) -> str:
     """Everything code cannot close. The product cannot be called effective before these are done (docs/28, R12)."""
     reg = {m["id"]: m for m in registry}
-    content = loaded_content(root)
-    out = [f"1. S2 teacher review — content learners already see, none approved yet ({sum(n for _, n in content)} items in {len(content)} files):"]
-    out += [f"   {n:>4}  {f}" for f, n in content]
-    labels = {"S2_REVIEW": "2. Methods that need S2-reviewed or licensed content",
-              "LICENSED_HUMAN_AUDIO": "3. Methods that need licensed recordings of several human Finnish speakers",
-              "HUMAN_RATERS_OR_STUDY": "4. Methods that need calibrated human raters",
-              "OTHER_LEARNERS_OR_TEACHER": "5. Methods that need a partner or teacher"}
+    out: list[str] = []
+    labels = {"LICENSED_HUMAN_AUDIO": "1. Methods that need licensed recordings of several human Finnish speakers",
+              "HUMAN_RATERS_OR_STUDY": "2. Methods that need calibrated human raters",
+              "OTHER_LEARNERS_OR_TEACHER": "3. Methods that need a partner or teacher"}
     for b, label in labels.items():
         rows = sorted((m for m in doc.get("methods", []) if m.get("blocked_by") == b), key=lambda m: -reg[m["id"]]["score"])
         out += [f"{label} ({len(rows)}):"] + [f"   {reg[m['id']]['priority']} {reg[m['id']]['score']:>3} {m['id']}: {m.get('gap') or m.get('plan')}" for m in rows]
     exam = [r for r in doc["requirements"] if EXAM_FAMILIES.match(r["id"]) and r["status"] in ("PARTIAL", "NOT_YET")
             and HUMAN_GATE.search(str(r.get("gap") or r.get("plan")))]
-    out += [f"6. EXAM simulator gates that need a person ({len(exam)}):"] + [f"   {r['id']}: {r.get('gap') or r.get('plan')}" for r in exam]
+    out += [f"4. EXAM simulator gates that need a person ({len(exam)}):"] + [f"   {r['id']}: {r.get('gap') or r.get('plan')}" for r in exam]
     studies = [r for r in doc["requirements"] if r["status"] == "STUDY_NOT_RUN"]
-    out += [f"7. Human studies not run: {len(studies)}. Until a consented, equal-time study with blind S2 scoring on day 14/30 exists, "
+    out += [f"5. Human studies not run: {len(studies)}. Until a consented, equal-time study with blind scoring by Finnish raters on day 14/30 exists, "
             "no claim of better learning than competitors is allowed (R12, docs/28)."]
     return "\n".join(out)
 

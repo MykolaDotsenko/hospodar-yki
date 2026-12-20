@@ -7,7 +7,10 @@ import * as refR08 from "../../../app/r08-grammar-core.mjs";
 import * as refR06 from "../../../app/adaptation-core.mjs";
 import * as d from "../src/index.ts";
 
-const drafts: d.R08Task[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json", import.meta.url), "utf8")).exercises;
+// The stored tasks carry a language-editor check (owner decision 20.12.2026), which the legacy reference does not know:
+// parity is tested on the tasks without it; the check's own effect has its test below.
+const stored: (d.R08Task & { editor_check?: unknown })[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json", import.meta.url), "utf8")).exercises;
+const drafts: d.R08Task[] = stored.map(({ editor_check: _mark, ...t }) => t as d.R08Task);
 const approve = (t: d.R08Task): d.R08Task => ({ ...t, review_status: "approved_S2", answerKeyReviewed: true });
 
 describe("R08 meaning → form parity", () => {
@@ -21,12 +24,20 @@ describe("R08 meaning → form parity", () => {
       }
     }
   });
-  it("learner trials refuse drafts (S2 gate); reviewer preview is explicit and marked", () => {
-    for (const t of drafts) {
+  it("learner trials refuse a draft nobody checked; reviewer preview is explicit and marked", () => {
+    for (const checked of drafts) {
+      const { editor_check: _mark, ...t } = checked as typeof checked & { editor_check?: unknown };
       expect(() => refR08.createR08Trial(t)).toThrow();
-      expect(() => d.createR08Trial(t)).toThrow(/S2-approved/);
-      expect(d.createR08Trial(t, { reviewerPreview: true }).preview).toBe(true);
+      expect(() => d.createR08Trial(t as never)).toThrow(/checked, original, LEARN-only/);
+      expect(d.createR08Trial(t as never, { reviewerPreview: true }).preview).toBe(true);
     }
+  });
+  it("a proofread task (language-editor check, owner decision 20.12.2026) runs for learners; a broken check does not count", () => {
+    expect(stored.every(t => t.editor_check)).toBe(true);
+    for (const t of stored) expect(d.createR08Trial(t).preview, t.id).toBe(false);
+    const t = { ...drafts[0]!, editor_check: { schema: "hospodar-editor-check-v1", round: "2026-12-20-final", content_hash: "sha256:" + "b".repeat(64) } };
+    expect(d.createR08Trial(t as never).preview).toBe(false);
+    expect(() => d.createR08Trial({ ...t, editor_check: { ...t.editor_check, schema: "x" } } as never)).toThrow();
   });
   it("first-attempt evidence (meaning, form, error family) is identical to the reference", () => {
     for (const raw of drafts) {

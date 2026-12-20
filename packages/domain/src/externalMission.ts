@@ -13,7 +13,7 @@
  *             and the learner's new text is saved beside the old one (ungraded). Otherwise the text is only a suggestion.
  *
  * Nothing is scored: the app never heard the recording the learner chose, so it cannot check the answer.
- * The task texts are original drafts pending S2 review; a release build shows only S2-published or owner-accepted editor-checked units.
+ * The task texts are original; a release build shows every unit the language editor did not withhold.
  */
 import { admitCatalogLink } from "./media.ts";
 import { localDate, type Diagnostic, type LearnerState, type LocalDate, type Skill } from "./learner.ts";

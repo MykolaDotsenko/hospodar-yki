@@ -110,7 +110,7 @@ export function skillRetentionQueue(state: Pick<LearnerState, "diagnostics" | "r
     let check: SkillCheckItem | null = null;
     if (open) {
       const idx = TRANSFER_DAYS.indexOf(open);
-      // A bank without an item for this window (e.g. a release build with too few S2-published items) means the
+      // A bank without an item for this window (e.g. a release build where the editor withheld items) means the
       // check is unavailable — never a check object without an item.
       const objective = skill === "reading" ? bank.reading[idx] : undefined;
       const production = skill === "writing" ? bank.writing[idx] : skill === "speaking" ? bank.speaking[idx] : undefined;

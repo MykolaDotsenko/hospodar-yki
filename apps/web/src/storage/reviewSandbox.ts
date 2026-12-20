@@ -1,5 +1,5 @@
 /**
- * S2 reviewer sandbox: the real LEARN repository on a separate, throwaway IndexedDB database. A reviewer walks a task on
+ * reviewer sandbox: the real LEARN repository on a separate, throwaway IndexedDB database. A reviewer walks a task on
  * the very screen a learner uses, every save lands here, and the database is deleted when the walk ends. The learner's
  * own database (WEB_DB_NAME) is never opened by the workspace, so reviewing cannot change learner progress.
  * Each walk gets its own database name, so ending one walk can never delete another's.

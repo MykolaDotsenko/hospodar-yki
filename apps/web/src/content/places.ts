@@ -5,7 +5,7 @@
  * speaking prompts stay withheld for the delayed 7/14/30 checks (GL-03).
  *
  * Life goals and real-life deeds are Ukrainian editorial drafts (no Finnish answer keys); the app never
- * tracks the deeds (MOT-03). Status: draft, not S2-reviewed.
+ * tracks the deeds (MOT-03). Status: draft, editorial.
  */
 import { buildPlaceIndex, buildScenario, placeOfTheme, PLACE_IDS, type ScenarioStep, type PlaceId, type PlaceItem, type PracticeKind, type YkiSkill } from "@hospodar/domain";
 import { readingItems } from "./reading.ts";

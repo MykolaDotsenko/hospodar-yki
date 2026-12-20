@@ -55,7 +55,7 @@ export const segmentsOf = (parentPath: string) => audio.filter(a => a.kind === "
 
 type LibriVoxEntry = MediaEntry & { work: string; writer: string; duration_seconds: number; boundary_start: string; boundary_end: string; level_hint: string;
   questions: { kind: string; prompt_fi: string }[] };
-const librivox = admit(learnerPool((librivoxManifest as unknown as { items: LibriVoxEntry[] }).items));   // release: S2-published or editor-checked excerpts only
+const librivox = admit(learnerPool((librivoxManifest as unknown as { items: LibriVoxEntry[] }).items));   // release: all but the editor-withheld
 /** Grouped by work → narrator → parts (parts cut at detected pauses in read speech). */
 export const librivoxWorks = [...new Set(librivox.map(l => l.work))].map(work => {
   const parts = librivox.filter(l => l.work === work);
@@ -86,7 +86,7 @@ export const illustrations = admit((illustrationManifest as unknown as { items: 
 
 /**
  * Questions to the open videos (learning/exercises/video/exercises.json, CURATED-09): gist, detail, opinion — no answer
- * key exists, so the learner's answer is an ungraded note. S2-pending; release builds keep only published items.
+ * key exists, so the learner's answer is an ungraded note. Release builds keep every item the editor did not withhold.
  */
 export interface VideoQuestion { id: string; type: string; prompt_fi: string; prompt_uk: string }
 const videoQuestionsById = new Map(learnerPool((videoExercises as unknown as { items: { id: string; questions: VideoQuestion[] }[] }).items)

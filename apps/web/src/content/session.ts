@@ -16,7 +16,7 @@ import { dialogues } from "./dialogues.ts";
 import { placeIndex } from "./places.ts";
 import { externalMissions } from "./externalMissions.ts";
 import { pictureMissions } from "./pictureMissions.ts";
-import { IN_RELEASE, showsDraft } from "./release.ts";
+import { showsDraft } from "./release.ts";
 
 /** Editorial estimates in minutes, shown as «≈» (not measured): a reading text or a recording with its questions, a
  *  dialogue with role-play, a writing-clinic message with its rewrite and new situation. */
@@ -48,8 +48,8 @@ export const sessionTasks: SessionTaskInfo[] = [
   ...dialogues.map(d => info(d, d.id, "speaking", "dialogue", d.title_fi, d.id)),
 ];
 export const taskInfo = (id: string) => sessionTasks.find(t => t.id === id) ?? null;
-/** A build that shows labelled drafts may plan them; a release build plans only S2-published or editor-checked tasks. */
-export const PLAN_DRAFTS = !IN_RELEASE;
+/** Not-yet-proofread tasks are planned in every build: they carry their note, and a release build no longer hides them. */
+export const PLAN_DRAFTS = true;
 
 export function sessionCandidates(state: LearnerState, now: Date = new Date()): SessionCandidates {
   const today = localDate(now);

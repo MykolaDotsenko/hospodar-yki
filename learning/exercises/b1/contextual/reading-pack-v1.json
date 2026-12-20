@@ -87,18 +87,23 @@
         {
           "id": "ctx-reading-02-housing-q3",
           "type": "open",
-          "prompt_fi": "Mitä pitää tehdä, jos asukas huomaa vuodon?",
+          "prompt_fi": "Mitä asukkaan pitää tehdä, jos hän huomaa töiden jälkeen vesivuodon?",
           "model_answer_fi": "Ilmoittaa huoltoyhtiölle mahdollisimman pian.",
           "evidence_fi": "hänen pitää ilmoittaa siitä huoltoyhtiölle mahdollisimman pian",
           "scoring": "semantic"
         }
       ],
       "speaking_transfer_fi": "Soitat huoltoyhtiöön ja kysyt, mistä saat ajantasaiset tiedot viivästyksestä.",
-      "writing_transfer_fi": "Kirjoita oma viesti tästä aiheesta ja perustele pyyntösi.",
+      "writing_transfer_fi": "Kirjoita huoltoyhtiölle lyhyt viesti: ilmoita puhelinnumerosi, jotta saat tiedon mahdollisesta viivästyksestä, ja kerro, miksi tieto on sinulle tärkeä.",
       "provenance": "project_original",
       "license_note": "Original educational text, no third party copying",
       "quality_status": "pending_S2_teacher_review",
-      "is_official_exam": false
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:38e727335e8e5bc98bf71ba8bc4c7b54209201b46d688b4cda035dca8bba42ce"
+      }
     },
     {
       "id": "ctx-reading-03-services",
@@ -110,7 +115,7 @@
         {
           "id": "ctx-reading-03-services-q1",
           "type": "single_choice",
-          "prompt_fi": "Mitä asiakkaan pitää valita?",
+          "prompt_fi": "Mitä vaihtoehtoja asiakkaalla on, kun palautettu tuote on saapunut?",
           "options_fi": [
             "Uusi laite tai rahat takaisin",
             "Vain uusi laite",
@@ -137,12 +142,17 @@
           "scoring": "semantic"
         }
       ],
-      "speaking_transfer_fi": "Soitat asiakaspalveluun ja pyydät rahojen palautusta, koska tarvitset laitteen pian.",
-      "writing_transfer_fi": "Kirjoita oma viesti tästä aiheesta ja perustele pyyntösi.",
+      "speaking_transfer_fi": "Soitat asiakaspalveluun, koska viestin liitteenä ei ollut palautuskoodia. Kerrot ongelmasta ja kysyt, mitä sinun pitää tehdä.",
+      "writing_transfer_fi": "Vastaa asiakaspalvelun viestiin: kerro, kumman vaihtoehdon valitset, ja perustele valintasi.",
       "provenance": "project_original",
       "license_note": "Original educational text, no third party copying",
       "quality_status": "pending_S2_teacher_review",
-      "is_official_exam": false
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-final",
+        "content_hash": "sha256:60321e8d4d5a50980936a0c8fb2d1e25aaaefc8d00d57e896f1b5b2349a1bca8"
+      }
     },
     {
       "id": "ctx-reading-04-culture",

@@ -386,7 +386,7 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
       {error && <p className="feedback error" role="alert">Не вдалося прочитати збережену репетицію ({error}).</p>}
       {plan?.due && <p className="feedback warn" role="status" data-testid="exam-retest">Сьогодні — повторна перевірка: минуло 14 днів після репетиції {uaDate(plan.lastOn!)}. Незнайомий набір: {titleOf(plan.unseenBlueprint)}.</p>}
       {plan && !plan.due && plan.retestOn && !plan.noneLeft && <p className="muted" data-testid="exam-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів після останньої репетиції.</p>}
-      {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна репетиція покаже знайомі завдання; нові набори з'являться разом із банком завдань, перевіреним S2-викладачами.</p>}
+      {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна репетиція покаже знайомі завдання; нові набори з'являться, коли банк завдань поповниться.</p>}
       <fieldset className="choices-set">
         <legend>Набір завдань</legend>
         {examBlueprints.map(b => {

@@ -231,6 +231,36 @@ def walk(node, path, out):
             walk(v, f"{path}[{i}]", out)
 
 
+def withheld_errors(files: dict[str, object], root: Path = ROOT) -> list[str]:
+    """Owner decision 20.12.2026: a release build shows every LEARN unit except the ones a language editor withheld for a
+    named defect (learning/editor-checks.json `withheld`). Each entry names an existing unit of a content file, gives a
+    reason, and the unit carries no editor check (withheld and checked at once would contradict each other)."""
+    path = root / EDITOR_ROUNDS_FILE
+    if not path.is_file():
+        return []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    entries = doc.get("withheld", [])
+    if not isinstance(entries, list):
+        return [f"{EDITOR_ROUNDS_FILE}: withheld must be a list"]
+    errors: list[str] = []
+    seen: set[tuple[str, str]] = set()
+    for w in entries:
+        f, i = (w.get("file"), w.get("id")) if isinstance(w, dict) else (None, None)
+        label = f"{EDITOR_ROUNDS_FILE} withheld {f}#{i}"
+        if not isinstance(f, str) or not isinstance(i, str) or (f, i) in seen:
+            errors.append(f"{label}: needs a unique file and id"); continue
+        seen.add((f, i))
+        reason = w.get("reason_uk")
+        if not isinstance(reason, str) or len(reason.strip()) < 25:
+            errors.append(f"{label}: reason_uk must say why (at least 25 characters)")
+        hits = items_with_id(files[f], i) if f in files else []
+        if not hits:
+            errors.append(f"{label}: no such unit in the content files")
+        elif any("editor_check" in h for h in hits):
+            errors.append(f"{label}: a withheld unit must not carry an editor check")
+    return errors
+
+
 def check(files: dict[str, object], rounds: dict[str, dict] | None = None) -> tuple[list[str], dict]:
     errors: list[str] = []
     if rounds is None:
@@ -306,13 +336,14 @@ def main(argv: list[str]) -> int:
             out.append({"file": req["file"], "id": req["id"], "matches": len(hits),
                         "hash": content_hash(hits[0]) if len(hits) == 1 else None})
         print(json.dumps(out, ensure_ascii=False)); return 0
-    errors, s = check(load_files())
+    files = load_files()
+    errors, s = check(files)
+    errors += withheld_errors(files)
     if errors:
         print("FAIL content publication gate:\n  " + "\n  ".join(errors)); return 1
-    print(f"PASS: {s['files']} content files; {s['cards']} review cards, {s['reviewed']} S2-reviewed, "
-          f"{s['published']} published; {s['editor_checked']} editor-checked (AI language editor, owner-accepted — "
-          "not an S2 review); no unreviewed item claims approval (static check — "
-          "does not prove Finnish quality or reviewer identity)")
+    print(f"PASS: {s['files']} content files; {s['cards']} review cards, {s['reviewed']} reviewed, "
+          f"{s['published']} published; {s['editor_checked']} editor-checked (AI language editor, owner-accepted); "
+          "no unchecked item claims approval (static check — does not prove Finnish quality)")
     return 0
 
 

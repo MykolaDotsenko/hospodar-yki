@@ -1,7 +1,7 @@
 /**
  * Майстерня слабких місць: families of confusable forms over the LEARN cloze bank (contextual-cloze.json).
  * The grouping is editorial (Ukrainian explanations, Finnish grammar terms); it adds no Finnish answer keys —
- * every task and key comes from the existing bank, which is still an S2-pending draft.
+ * every task and key comes from the existing bank, which is still an editorial draft.
  */
 import type { GrammarFamily, WorkshopItem } from "@hospodar/domain";
 import { exercises } from "./cloze.ts";

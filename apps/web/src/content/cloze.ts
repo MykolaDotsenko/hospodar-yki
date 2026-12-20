@@ -15,7 +15,7 @@ export interface ClozeExercise extends ClozeTask {
   teacher_review?: string;
   review_card?: { status?: string };
 }
-/** Release builds keep only S2-published or editor-checked tasks (content/release.ts). */
+/** Release builds keep every task the editor did not withhold (content/release.ts). */
 export const exercises = learnerPool((cloze as { exercises: ClozeExercise[] }).exercises);
-/** A draft: neither S2-published nor editor-checked (validate_content_publication.py). */
+/** Not proofread yet: no editor check and no published card (validate_content_publication.py). */
 export const isDraft = (e: ClozeExercise) => !isReleasableItem(e);

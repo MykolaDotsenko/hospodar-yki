@@ -97,7 +97,7 @@ test("external sources are link-only cards: https, new tab, noopener, no iframe/
 test("new YouTube chapter links (CURATED-09): publisher offsets open externally and draft tasks are labelled", async ({ page }) => {
   await open(page, "Зовнішні джерела");
   const card = page.locator(".media-card").filter({ has: page.getByRole("heading", { name: /First Day at Finnish University/ }) });
-  await expect(card).toContainText("Питання до перегляду (чернетки)");
+  await expect(card).toContainText("Питання до перегляду (ще не вичитано)");
   await card.getByText("Розділи за описом автора (ще не перевірені)").click();
   await expect(card.getByRole("link", { name: /Luento/ })).toHaveAttribute("href", "https://www.youtube.com/watch?v=Xvc3o_bSuVE&t=396s");
   await expect(page.locator("iframe, embed, object")).toHaveCount(0);
@@ -146,7 +146,7 @@ test("where to learn next (CURATED-09): publisher series, Yle Areena episodes an
       expect(h).toEqual([expect.stringMatching(/^https:\/\/(yle\.fi|areena\.yle\.fi|www\.kielibuusti\.fi|www\.finna\.fi|www\.suomikoulut\.fi)\//), "_blank", "noopener noreferrer"]);
   }
   await expect(page.locator('a[href*="ykimock"], a[href*="ykitestprep"], a[href*="ykiprep"]')).toHaveCount(0);   // comparison only, never for learners
-  await expect(page.getByTestId("learn-more-episodes")).toContainText("Після перегляду спробуй сам(а) (чернетка)");  // beta build: draft prompt labelled
+  await expect(page.getByTestId("learn-more-episodes")).toContainText("Після перегляду спробуй сам(а) (завдання ще не вичитано)");  // beta build: draft prompt labelled
   await expect(page.locator("iframe, embed, object")).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
 });

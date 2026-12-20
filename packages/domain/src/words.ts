@@ -13,7 +13,7 @@
  *   transfer  an own new Finnish sentence with the word, in any form (delayed productive use) → ungraded
  *
  * «same» moves the word one step up the 1/3/7/14/30 schedule, anything else brings it back the next day. Only the words
- * the learner chose (not every glossed word), never from an EXAM text, and the glosses stay an S2-pending draft.
+ * the learner chose (not every glossed word), never from an EXAM text, and the glosses carry their own proofreading state.
  * Marking is not a review: a newly marked word counts no review and no failure.
  */
 import { plusLocalDays, type LearnerState } from "./learner.ts";

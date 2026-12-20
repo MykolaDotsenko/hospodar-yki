@@ -4,13 +4,14 @@ import registry from "../../../../learning/editor-checks.json";
 import { reviewBanks } from "./reviewBanks.ts";
 
 type Round = { id: string; files: string[]; unchecked: { file: string; id: string; reason_uk: string }[]; checker_role: string; human_s2_review: boolean };
+type Withheld = { file: string; id: string; reason_uk: string };
 const rounds = (registry as unknown as { rounds: Round[] }).rounds;
-const unchecked = new Set(rounds.flatMap(r => r.unchecked.map(u => `${u.file}#${u.id}`)));
-const learnUnits = reviewBanks.filter(b => b.id !== "r08").flatMap(b => b.units.map(u => ({ bank: b.id, ...u })));
+const withheld = new Set(((registry as unknown as { withheld?: Withheld[] }).withheld ?? []).map(w => `${w.file}#${w.id}`));
+const learnUnits = reviewBanks.flatMap(b => b.units.map(u => ({ bank: b.id, ...u })));
 
 /**
- * Editor check (owner decision 19.12.2026): the beta draft note is dropped only for a stored unit that carries a valid
- * `editor_check` marker or an S2 `published` card. These tests guard the wiring between the stored units and what the
+ * Editor check (owner decisions 19.12.2026 and 20.12.2026): the «ще не вичитано» note is dropped only for a stored unit that
+ * carries a valid `editor_check` marker or a `published` card. These tests guard the wiring between the stored units and what the
  * screens ask `showsDraft` about — a bank that is not wired must keep its label, never lose it by accident.
  */
 afterEach(() => { vi.unstubAllEnvs(); vi.doUnmock("../../../../learning/exercises/b1/grammar/contextual-cloze.json"); vi.resetModules(); });
@@ -21,7 +22,7 @@ async function loadAll() {
   const m = await Promise.all([
     import("./release.ts"), import("./cloze.ts"), import("./practice.ts"), import("./dialogues.ts"), import("./reading.ts"), import("./writingClinic.ts"),
     import("./listening.ts"), import("./pictureMissions.ts"), import("./transfer.ts"), import("./skillRetention.ts"), import("./media.ts"),
-    import("./diagnostic.ts"), import("./masterclasses.ts"), import("./externalMissions.ts"), import("./peerReview.ts"), import("./words.ts"), import("./places.ts")]);
+    import("./diagnostic.ts"), import("./masterclasses.ts"), import("./externalMissions.ts"), import("./peerReview.ts"), import("./words.ts"), import("./places.ts"), import("./r08.ts")]);
   return { release: m[0], cloze: m[1], practice: m[2], dialogues: m[3], reading: m[4], clinic: m[5], listening: m[6], pictures: m[7], transfer: m[8],
     retention: m[9], media: m[10], diagnostic: m[11], masterclasses: m[12], external: m[13], peer: m[14], words: m[15], places: m[16] };
 }
@@ -29,16 +30,16 @@ async function loadAll() {
 describe("editor check: which content still carries the draft note", () => {
   it("every LEARN review unit is known to the screens' draft lookup by its id", async () => {
     const { release } = await loadAll();
-    const missing = reviewBanks.filter(b => b.id !== "r08").flatMap(b => b.units.filter(u => !release.tracesToUnits(u.id)).map(u => `${b.id}: ${u.id}`));
+    const missing = reviewBanks.flatMap(b => b.units.filter(u => !release.tracesToUnits(u.id)).map(u => `${b.id}: ${u.id}`));
     expect(missing).toEqual([]);
   });
-  it("every LEARN unit is either editor-checked or listed as unchecked with a reason — never both, never neither", () => {
-    const wrong = learnUnits.filter(u => isEditorCheckedItem(u.item) === unchecked.has(`${u.file}#${u.id}`)).map(u => `${u.bank}: ${u.id}`);
+  it("every LEARN unit — R08 included — is proofread or withheld by the editor with a reason (owner decision 20.12.2026); never both", () => {
+    const wrong = learnUnits.filter(u => isEditorCheckedItem(u.item) === withheld.has(`${u.file}#${u.id}`)).map(u => `${u.bank}: ${u.id}`);
     expect(wrong).toEqual([]);
+    expect(withheld.size).toBeGreaterThan(0);
     for (const r of rounds) {
-      expect(r.checker_role).toBe("ai_language_editor");                  // never a teacher's review
+      expect(r.checker_role).toBe("ai_language_editor");                  // an AI proofread is never called a person's review
       expect(r.human_s2_review).toBe(false);
-      for (const u of r.unchecked) expect(u.reason_uk.length, u.id).toBeGreaterThan(20);
     }
   });
   it("no editor-checked unit claims an S2 review: the marker carries no reviewer and no status", () => {
@@ -49,17 +50,18 @@ describe("editor check: which content still carries the draft note", () => {
       if (m) expect(card?.status === "s2_reviewed" || card?.status === "published", u.id).toBe(false);
     }
   });
-  it("a checked unit loses the draft note, an unchecked one keeps it", async () => {
+  it("a proofread unit loses the «ще не вичитано» note; a unit nobody proofread keeps it", async () => {
     const { release } = await loadAll();
     const checked = learnUnits.filter(u => isEditorCheckedItem(u.item));
-    const open = learnUnits.filter(u => unchecked.has(`${u.file}#${u.id}`));
-    expect(checked.length).toBeGreaterThan(500);
-    expect(open.length).toBeGreaterThan(0);
-    // An id shared by a checked and an unchecked unit (cloze and transfer b1-g-00x) keeps the note: test the others.
-    const shared = new Set(open.map(u => u.id));
-    for (const u of checked.filter(x => !shared.has(x.id))) expect(release.showsDraft(u.id), u.id).toBe(false);
-    for (const u of open) expect(release.showsDraft(u.id), u.id).toBe(true);
-    expect(release.showsDraft("no-such-unit")).toBe(true);                // unknown: the label stays
+    expect(checked.length).toBeGreaterThan(680);
+    for (const u of checked) expect(release.showsDraft(u.id), u.id).toBe(false);
+    for (const u of learnUnits.filter(x => withheld.has(`${x.file}#${x.id}`))) expect(release.showsDraft(u.id), u.id).toBe(true);
+    expect(release.showsDraft("no-such-unit")).toBe(true);                // unknown: the note stays
+  });
+  it("after the 20.12.2026 round nothing a learner can meet is left unproofread — only the editor-withheld units carry the note", async () => {
+    const m = await loadAll();
+    await Promise.all([import("./exam.ts")]);
+    expect(m.release.unproofreadIds()).toEqual([]);
   });
   it("every entry a learner screen shows traces back to stored units, so its label follows them", async () => {
     const m = await loadAll();

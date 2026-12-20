@@ -13,7 +13,7 @@
  *
  * Nothing here is a grade: only the paraphrase choice (single key, editor-authored) is scored; free
  * Finnish answers are never string-matched because valid variants exist (R03: never punish valid forms).
- * Every card is an editorial draft pending S2 review and must be shown as such.
+ * A card no language editor has proofread yet must be shown as such.
  */
 import { shownChoices } from "./media.ts";
 import { addDiagnostic, dueCards, hasDiagnosticEvidence, INTERVAL_DAYS, localDate, updateCard, withOwnCue, OWN_CUE_MAX_CHARS, type LearnerState, type LocalDate, type Skill } from "./learner.ts";
@@ -37,7 +37,7 @@ export interface PracticeCard {
   reveal: PracticeLine[];
   recall_uk?: string;
   transfer: PracticeLine;
-  reviewStatus: string;                 // never "published" today: S2 review pending
+  reviewStatus: string;                 // the stored item's own status value
   /** An illustration (assets/images/illustrations library id) shown only with the reveal: it shows the answer. */
   illustrationId?: string;
 }
@@ -421,7 +421,7 @@ export function formCard(i: FormItem): PracticeCard {
   };
 }
 
-/** tenses/lessons.json and time-and-clock/lessons.json (project-original drafts, S2-pending). */
+/** tenses/lessons.json and time-and-clock/lessons.json (project-original). */
 export interface TenseLesson { tense: string; label_uk: string; form: string; examples: { fi: string; uk: string }[] }
 export interface TimeChoiceItem { id: string; prompt_fi: string; choices: string[]; answer: string | null; tense?: string; type?: string }
 export interface ClockExample { fi: string; time: string; uk: string }

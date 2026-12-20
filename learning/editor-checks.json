@@ -1,6 +1,6 @@
 {
   "schema": "hospodar-editor-checks-v1",
-  "about_uk": "Раунди перевірки мовним редактором. Це НЕ рецензія викладача S2 і ніколи не позначається як вона. Позначка editor_check у завданні прибирає напис «Чернетка» для цього завдання, і за рішенням власника 19.12.2026 таке завдання отримують учні й у збірці випуску; неперевірені завдання до неї не потрапляють. Будь-яка зміна тексту завдання робить позначку недійсною (validate_content_publication.py).",
+  "about_uk": "Раунди перевірки мовним редактором-ШІ, які прийняв власник. Позначка editor_check у завданні прибирає напис «ще не вичитано». За рішенням власника 20.12.2026 рецензія викладача не потрібна: учні отримують усі завдання, крім тих, що редактор відклав через названу помилку (список withheld). Будь-яка зміна тексту завдання робить позначку недійсною (validate_content_publication.py) — таке завдання вичитують знову.",
   "rounds": [
     {
       "id": "2026-12-19",
@@ -372,6 +372,240 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-20-final",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian",
+        "answer_keys"
+      ],
+      "log": "learning/editor-check-2026-12-20-final.md",
+      "not_checked_uk": "Вичитано всі одиниці, які ще не мали перевірки: нові фото- й аудіозавдання, 14 завдань «значення → форма» (R08), завдання пробного іспиту та одиниці, відкладені раундом 19.12.2026. Звук записів ніхто не слухав: помилки, що звучать у записі, описано в журналі й не виправлено без нового запису.",
+      "files": [
+        "learning/exercises/a1/audio-visual/lessons.json",
+        "learning/exercises/a1/image-led/lessons.json",
+        "learning/exercises/b1/audio-long/human-stories.json",
+        "learning/exercises/b1/audio-long/lessons.json",
+        "learning/exercises/b1/audio-training/index.json",
+        "learning/exercises/b1/contextual/reading-pack-v1.json",
+        "learning/exercises/b1/diagnostics/baseline-v1.json",
+        "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+        "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+        "learning/exercises/b1/high-yield/reading-inference-bank.json",
+        "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+        "learning/exercises/b1/themes/07-tyo.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a1-picture-pharmacy"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-kela"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-local-services"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a22-julkiset-1"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-julkiset-2"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-julkiset-3"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-julkiset-4"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-julkiset-5"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a22-julkiset-6"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-001"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-002"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-003"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-004"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-005"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-006"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-007"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-008"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-009"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-010"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-011"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-012"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-013"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-014"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-02-housing"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-03-services"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-01-vesikatko-ja-huoltokaynti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-02-kurssi-ja-tyovuorot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-05-taloyhtion-pihatalkoot"
+        },
+        {
+          "file": "learning/exercises/b1/diagnostics/baseline-v1.json",
+          "id": "d-s1"
+        },
+        {
+          "file": "learning/exercises/b1/diagnostics/baseline-v1.json",
+          "id": "d-s2"
+        },
+        {
+          "file": "learning/exercises/b1/diagnostics/baseline-v1.json",
+          "id": "d-w1"
+        },
+        {
+          "file": "learning/exercises/b1/diagnostics/baseline-v1.json",
+          "id": "d-w2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-004"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-052"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-054"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-084"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-105"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-113"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+          "id": "ftb-cloze-117"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-003"
+        },
+        {
+          "file": "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+          "id": "03-kaupat-ja-palvelut-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "03-kaupat-ja-palvelut-notice"
+        },
+        {
+          "file": "learning/exercises/b1/themes/07-tyo.json",
+          "id": "07-tyo-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "07-tyo-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-stories.json",
+          "id": "human-prinsessa-complete"
+        }
+      ],
+      "unchecked": []
+    }
+  ],
+  "withheld": [
+    {
+      "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+      "id": "ftb-cloze-044",
+      "reason_uk": "Речення корпусу має нестандартне узгодження «juhlaviikot keskittyy» (множинний підмет, дієслово в однині); учень бачив би його як зразок."
+    },
+    {
+      "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+      "id": "ftb-cloze-085",
+      "reason_uk": "У реченні корпусу «kaikki aiemmin vierailijat» бракує слова, речення неграматичне й незрозуміле; змінювати корпус не можна."
+    },
+    {
+      "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+      "id": "ftb-cloze-099",
+      "reason_uk": "Рідкісне неповне дієслово «parata» (paranisi = 'варто було б') без пояснення легко сплутати з parantua; для рівня B1 не корисне."
+    },
+    {
+      "file": "learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json",
+      "id": "ftb-cloze-002",
+      "reason_uk": "Уривок без діяча: «olot … siirsivät kisan iltaan» читається як «умови перенесли змагання», тобто зміст речення вводить учня в оману."
     }
   ]
 }
