@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-20",
+  "method_ids": [
+    "information-gap-decisions",
+    "task-based",
+    "yki-constructive-alignment"
+  ],
+  "purpose_uk": "Фото як ситуація YKI: на справжньому фото є факт, потрібний для рішення (табличка, напис, номер). Учень спершу знаходить його сам (перша відповідь фіксується), потім пише повідомлення з трьома пунктами, як у письмовому завданні YKI, — фото видно. Далі сам відмічає, які пункти покрив, і лише тоді бачить зразок. Наостанок ситуація змінюється, фото й зразка вже немає — нова коротка відповідь. Письмо без оцінки.",
+  "provenance": "project_original — situations written by the project after looking at each photo of assets/images/pictures; every notice question is answered only by what the photo shows; people's names are invented",
+  "is_official_exam": false,
+  "items": [
+    {
+      "id": "ps-helsinki-ekopiste-pysakointihalli",
+      "image_id": "helsinki-ekopiste-pysakointihalli",
+      "level": "A2.1",
+      "title_uk": "Екопункт у паркінгу: що куди нести",
+      "role_uk": "У тебе вдома старі батарейки, картонні коробки після переїзду і куртка, з якої виріс син. У паркінгу біля дому є екопункт.",
+      "photo_text_fi": "Luukkujen yläpuolella on vihreät kyltit. Niissä lukee vasemmalta oikealle: «Paristot», «Metalli», «Kartonki», «Paperi», «Vaatteet (UFF)» ja «Lasi».",
+      "notice": {
+        "question_fi": "Mihin luukkuun laitat vanhan takin?",
+        "options_fi": [
+          "Vaatteet",
+          "Kartonki",
+          "Metalli"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Luukkujen yläpuolella lukee: Paristot, Metalli, Kartonki, Paperi, Vaatteet ja Lasi.",
+        "evidence_uk": "Над кожним люком написано, що туди кладуть: батарейки, метал, картон, папір, одяг і скло."
+      },
+      "task": {
+        "prompt_fi": "Uusi naapurisi kysyy, minne hän voi viedä kierrätettäviä jätteitä. Kirjoita hänelle viesti. Kerro, missä ekopiste on, mitä sinne voi viedä ja mitä jätettä sinne ei voi viedä.",
+        "points_uk": [
+          "Де екопункт",
+          "Що туди можна віднести",
+          "Чого туди віднести не можна"
+        ],
+        "model_fi": "Hei! Pysäköintihallissa on ekopiste. Sinne voi viedä paristoja, metallia, kartonkia, paperia, vaatteita ja lasia. Jokaisen luukun yläpuolella lukee, mitä siihen laitetaan. Biojätettä ja sekajätettä sinne ei voi viedä, koska niille ei ole luukkua. Terveisin Iryna"
+      },
+      "consequence": {
+        "change_fi": "Naapuri vastaa: «Kiitos! Minulla on myös vanha lamppu ja rikkinäinen puhelin.»",
+        "change_uk": "Ситуація змінилася: у сусіда є речі, для яких на фото немає люка.",
+        "prompt_fi": "Vastaa naapurille: tiedätkö, minne ne viedään? Jos et tiedä, kerro, mistä voi kysyä."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-photosituations",
+        "content_hash": "sha256:c2746b30f8e81ed56b583cfa92e58ce8cbe0c20fbefe9fdf217e60aa49079018"
+      }
+    },
+    {
+      "id": "ps-turku-pullonpalautus",
+      "image_id": "turku-pullonpalautus",
+      "level": "A2.2",
+      "title_uk": "Повернення пляшок: довга черга",
+      "role_uk": "Ти в магазині, у тебе з собою два пакети порожніх пляшок і банок. Перш ніж ставати в чергу, подивись на автомати для повернення тари.",
+      "photo_text_fi": "Seinällä on kyltti «K-Citymarket Pullonpalautus» ja sen alla neljä pullonpalautusautomaattia. Kahdessa vasemmanpuoleisessa automaatissa näyttö on päällä, eikä niissä ole lappua. Kahdessa oikeanpuoleisessa automaatissa on näytön kohdalla lappu, jossa lukee «EPÄKUNNOSSA».",
+      "notice": {
+        "question_fi": "Kuinka moni pullonpalautusautomaatti toimii?",
+        "options_fi": [
+          "Kaksi",
+          "Kolme",
+          "Neljä"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Kahdessa oikeanpuoleisessa automaatissa on lappu «EPÄKUNNOSSA».",
+        "evidence_uk": "На двох правих автоматах наклеєно папірець із написом «не працює». Працюють лише два ліві."
+      },
+      "task": {
+        "prompt_fi": "Jonotit pullonpalautuksessa pitkään, koska kaksi automaattia oli epäkunnossa. Kirjoita lyhyt palaute kaupan asiakaspalveluun. Kerro, mikä ongelma oli, milloin kävit kaupassa ja mitä toivot kaupalta.",
+        "points_uk": [
+          "Що не працювало",
+          "Коли ти був(ла) в магазині",
+          "Чого ти просиш у магазину"
+        ],
+        "model_fi": "Hei! Pullonpalautuksessanne kaksi automaattia neljästä oli epäkunnossa. Kävin kaupassa tiistaina noin kello 17, ja jono oli niin pitkä, että jouduin odottamaan noin puoli tuntia. Toivon, että automaatit korjataan pian. Ystävällisin terveisin Olena Kovalenko"
+      },
+      "consequence": {
+        "change_fi": "Kauppa vastaa: «Kiitos palautteesta. Automaatit korjataan vasta ensi viikolla.»",
+        "change_uk": "Ситуація змінилася: автомати полагодять лише наступного тижня, а пляшки вдома вже займають багато місця.",
+        "prompt_fi": "Kirjoita ystävälle lyhyt viesti: mitä teet pulloille nyt ja miksi?"
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-photosituations",
+        "content_hash": "sha256:2b98ce54ef9021129ff62e50d5beca8528a3bf562bf3d2fcbc156d9d7b69f2ea"
+      }
+    },
+    {
+      "id": "ps-tampere-kaupin-kampus-pysakki",
+      "image_id": "tampere-kaupin-kampus-pysakki",
+      "level": "A2.2",
+      "title_uk": "Зупинка «Kaupin kampus»: автобус чи трамвай",
+      "role_uk": "Твій друг уперше їде на курси в кампус Kauppi і просить пояснити, де виходити. На зупинці висять дві таблички.",
+      "photo_text_fi": "Pysäkillä on kaksi kylttiä. Kyltissä, jossa on raitiovaunun kuva, lukee «Kaupin kampus A 0907». Kyltissä, jossa on bussin kuva, lukee «Kaupin kampus C 5105».",
+      "notice": {
+        "question_fi": "Mikä tunnus on raitiovaunupysäkin kyltissä?",
+        "options_fi": [
+          "A 0907",
+          "C 5105",
+          "A 5105"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Raitiovaunun kuvan alla lukee «Kaupin kampus A 0907». Bussin kuvan alla on tunnus «C 5105».",
+        "evidence_uk": "Під знаком трамвая (права табличка) написано A 0907, під знаком автобуса (ліва табличка) — C 5105. Назва зупинки на обох однакова."
+      },
+      "task": {
+        "prompt_fi": "Ystäväsi tulee ensimmäistä kertaa Kaupin kampukselle. Kirjoita hänelle viesti. Kerro, millä hän voi tulla, millä pysäkillä hän jää pois ja mistä hän tunnistaa oikean pysäkin.",
+        "points_uk": [
+          "Яким транспортом можна доїхати",
+          "На якій зупинці виходити",
+          "Як упізнати потрібну зупинку"
+        ],
+        "model_fi": "Hei Mikko! Voit tulla kampukselle raitiovaunulla tai bussilla. Jää pois pysäkillä Kaupin kampus. Pysäkillä on mustat kyltit, joissa on keltainen kuva ja teksti. Raitiovaunupysäkin kyltissä lukee A 0907 ja bussipysäkin kyltissä C 5105. Odotan sinua pysäkillä! Terveisin Anna"
+      },
+      "consequence": {
+        "change_fi": "Ystäväsi kirjoittaa: «Raitiovaunu ei kulje tänään huoltotöiden takia.»",
+        "change_uk": "Ситуація змінилася: сьогодні трамвай не ходить.",
+        "prompt_fi": "Vastaa ystävälle: mitä hänen kannattaa tehdä nyt?"
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-photosituations",
+        "content_hash": "sha256:f43bf0139e280e5d7424c9b485e027fe0ba6ee9ad731119cc463cc81b29e14fb"
+      }
+    },
+    {
+      "id": "ps-tampere-raitiovaunu-hameenkatu",
+      "image_id": "tampere-raitiovaunu-hameenkatu",
+      "level": "A2.2",
+      "title_uk": "Трамвай № 3 і запізнення на співбесіду",
+      "role_uk": "У тебе співбесіда в районі Hervanta. Ти стоїш на зупинці в центрі Тампере, і під'їжджає трамвай.",
+      "photo_text_fi": "Raitiovaunun etuosassa ylhäällä on näyttö, jossa lukee «3 Hervanta».",
+      "notice": {
+        "question_fi": "Mihin tämä raitiovaunu on menossa?",
+        "options_fi": [
+          "Hervantaan",
+          "Keskustaan",
+          "Lentoasemalle"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Raitiovaunun etuosassa lukee «3 Hervanta»: linja 3, määränpää Hervanta.",
+        "evidence_uk": "На табло спереду — номер лінії 3 і кінцева зупинка Hervanta."
+      },
+      "task": {
+        "prompt_fi": "Myöhästyt työhaastattelusta noin 15 minuuttia, koska raitiovaunu on myöhässä. Kirjoita lyhyt viesti haastattelijalle. Pyydä anteeksi, kerro syy ja kysy, voiko haastattelun aloittaa myöhemmin vai pitääkö sopia uusi aika.",
+        "points_uk": [
+          "Вибачення",
+          "Причина запізнення",
+          "Запитання: чи можна почати пізніше, чи треба домовитися про інший час"
+        ],
+        "model_fi": "Hyvä Laura Virtanen, pyydän anteeksi, mutta myöhästyn haastattelusta noin 15 minuuttia, koska raitiovaunu on myöhässä. Olen nyt matkalla Hervantaan. Voimmeko aloittaa vähän myöhemmin, vai sopisiko teille paremmin uusi aika? Ystävällisin terveisin Dmytro Bondarenko"
+      },
+      "consequence": {
+        "change_fi": "Haastattelija vastaa: «Tänään ei valitettavasti käy. Sopisiko teille torstai kello 9 vai perjantai kello 13?»",
+        "change_uk": "Ситуація змінилася: сьогодні не вийде, тобі пропонують два інші часи.",
+        "prompt_fi": "Vastaa haastattelijalle: valitse aika ja kiitä."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-photosituations",
+        "content_hash": "sha256:2abd0eebb061523d8ba9926e4e5dc3e5d8f82fbc92f82d8703a6baeae0e8ba7b"
+      }
+    },
+    {
+      "id": "ps-vuosaari-hyvinvointikeskus-kela",
+      "image_id": "vuosaari-hyvinvointikeskus-kela",
+      "level": "B1.1",
+      "title_uk": "Будинок послуг у Вуосаарі",
+      "role_uk": "Твоя подруга щойно переїхала у Вуосаарі з дитиною. Вона питає, куди звертатися щодо здоров'я дитини і з питаннями до Kela.",
+      "photo_text_fi": "Talon seinässä lukee «Perhekeskus», «Terveys- ja hyvinvointikeskus» ja «Vuosaaren seurakunta». Kahden ensimmäisen tekstin alla on sama teksti ruotsiksi. Alempana seinässä on kyltti «Kela Fpa».",
+      "notice": {
+        "question_fi": "Minkä palvelun nimi EI näy talon seinässä?",
+        "options_fi": [
+          "Kirjasto",
+          "Perhekeskus",
+          "Terveys- ja hyvinvointikeskus"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Seinässä lukee Perhekeskus, Terveys- ja hyvinvointikeskus ja Vuosaaren seurakunta. Alempana seinässä, ensimmäisen kerroksen yläpuolella, on Kelan kyltti.",
+        "evidence_uk": "На стіні написано: сімейний центр, центр здоров'я та добробуту і парафія Вуосаарі. Бібліотеки серед них немає. Нижче, над першим поверхом, — вивіска Kela."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita ystävälle viesti. Kerro, mitä palveluja talossa on, mitä asioita hän voi siellä hoitaa, ja ehdota, että menette sinne yhdessä.",
+        "points_uk": [
+          "Які служби є в будинку",
+          "Які справи там можна вирішити",
+          "Пропозиція піти разом — день або час"
+        ],
+        "model_fi": "Hei Katja! Vuosaaressa on iso talo, jossa on monta palvelua samassa paikassa: perhekeskus, terveys- ja hyvinvointikeskus ja Kela. Perhekeskuksessa on lastenneuvola, jossa voit kysyä lapsen terveydestä. Kelassa voit hoitaa esimerkiksi lapsilisäasioita. Mennäänkö sinne yhdessä torstaina aamupäivällä? Voin tulla mukaan. Terveisin Oksana"
+      },
+      "consequence": {
+        "change_fi": "Ystävä vastaa: «Torstaina en pääse, ja minua jännittää puhua suomea virkailijan kanssa.»",
+        "change_uk": "Ситуація змінилася: у четвер подруга не може, і вона хвилюється, що доведеться говорити фінською.",
+        "prompt_fi": "Vastaa ystävälle: ehdota toista aikaa ja kerro, miten voit auttaa häntä."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-photosituations",
+        "content_hash": "sha256:f1706bc27363a0f1f720e4f24f39a239036e132748212f3685abec31696c82e1"
+      }
+    },
+    {
+      "id": "ps-oulu-aanestyspaikka",
+      "image_id": "oulu-aanestyspaikka",
+      "level": "B1.1",
+      "title_uk": "Де голосувати: табличка біля воріт",
+      "role_uk": "Скоро вибори. Сусідка голосуватиме вперше і питає, де виборча дільниця. Біля воріт дитсадка ти бачиш табличку.",
+      "photo_text_fi": "Portin vieressä on kyltti, jossa lukee «9. äänestysalueen vaalihuoneisto».",
+      "notice": {
+        "question_fi": "Mikä paikka tämä on vaalipäivänä?",
+        "options_fi": [
+          "Äänestyspaikka",
+          "Päiväkodin ruokala",
+          "Asukaspysäköinti"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Portin vieressä on kyltti: «9. äänestysalueen vaalihuoneisto». Vaalihuoneistossa äänestetään vaalipäivänä.",
+        "evidence_uk": "На табличці біля воріт написано «приміщення для голосування 9-ї виборчої дільниці»: тут голосують у день виборів."
+      },
+      "task": {
+        "prompt_fi": "Naapurisi äänestää ensimmäistä kertaa. Kirjoita hänelle viesti. Kerro, missä äänestyspaikka on, mistä sen tunnistaa ja mitä hänen pitää ottaa mukaan.",
+        "points_uk": [
+          "Де дільниця",
+          "Як її впізнати",
+          "Що взяти з собою"
+        ],
+        "model_fi": "Hei Liisa! Meidän äänestyspaikkamme on päiväkodissa tässä lähellä. Portin vieressä on kyltti, jossa lukee «9. äänestysalueen vaalihuoneisto». Ota mukaan henkilöllisyystodistus, esimerkiksi passi tai ajokortti, koska äänestyspaikalla tarkistetaan henkilöllisyys. Voin lähteä sinne kanssasi! Terveisin Marta"
+      },
+      "consequence": {
+        "change_fi": "Naapuri kirjoittaa: «Äänioikeusilmoituksessa on eri osoite kuin tämä päiväkoti.»",
+        "change_uk": "Ситуація змінилася: у листі-повідомленні про право голосу вказано іншу адресу.",
+        "prompt_fi": "Vastaa naapurille: mitä hänen kannattaa tehdä?"
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-photosituations",
+        "content_hash": "sha256:0cc4571dcb0007ca40b71e9515c2b8dbf4dfc4c80ef6dc479cab9934aff81537"
+      }
+    },
+    {
+      "id": "ps-jyvaskyla-nova-paivystys",
+      "image_id": "jyvaskyla-nova-paivystys",
+      "level": "B1.1",
+      "title_uk": "Дитина захворіла ввечері: вхід до відділення невідкладної допомоги",
+      "role_uk": "Увечері в дитини подруги висока температура, а поліклініка вже зачинена. Подруга питає, що робити і куди йти.",
+      "photo_text_fi": "Punaisessa seinässä lukee «PÄIVYSTYS». Sisäänkäynnin lasissa, ovien vieressä, lukee «G1».",
+      "notice": {
+        "question_fi": "Mikä tunnus näkyy sisäänkäynnin lasissa?",
+        "options_fi": [
+          "G1",
+          "B12",
+          "A3"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Lasioven vieressä lukee «G1», ja punaisessa seinässä lukee «PÄIVYSTYS».",
+        "evidence_uk": "Вхід позначено «G1», а червона стіна поруч показує, що тут відділення невідкладної допомоги."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita ystävälle viesti. Kerro, mihin hänen kannattaa ensin soittaa, mistä hän tunnistaa päivystyksen sisäänkäynnin ja mitä hänen kannattaa ottaa mukaan.",
+        "points_uk": [
+          "Куди спершу зателефонувати — Päivystysapu, номер 116117",
+          "Як упізнати вхід до відділення",
+          "Що взяти з собою"
+        ],
+        "model_fi": "Hei Sanna! Soita ensin Päivystysapuun numeroon 116117. Siellä sinulle kerrotaan, pitääkö lapsen tulla päivystykseen heti. Jos pitää, sisäänkäynnin tunnistaa punaisesta seinästä, jossa lukee PÄIVYSTYS. Oven vieressä lasissa on tunnus G1. Ota mukaan lapsen Kela-kortti ja lista lääkkeistä, joita hän on ottanut. Toivottavasti hän paranee pian! Oksana"
+      },
+      "consequence": {
+        "change_fi": "Ystävä vastaa: «Lapsen olo on jo parempi, mutta hän ei voi mennä huomenna kouluun.»",
+        "change_uk": "Ситуація змінилася: дитині краще, але завтра до школи вона не піде.",
+        "prompt_fi": "Auta ystävää: kirjoita viesti, jonka hän voi lähettää lapsen opettajalle. Kerro, miksi lapsi ei tule huomenna kouluun ja milloin hän luultavasti palaa."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-photosituations",
+        "content_hash": "sha256:c874a1ae3bf33198b65f3a88812629d95da4572af25ca34484aee4566c0603d1"
+      }
+    }
+  ]
+}
