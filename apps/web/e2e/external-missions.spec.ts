@@ -8,7 +8,7 @@ test("external mission (CURATED-09): the publisher's audio index first; own word
   await page.goto("./");
   await page.getByTestId("nav-external").click();
   await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toBeVisible();
-  expect(await page.locator("section ul.choices > li").count()).toBe(60);                         // 27 publisher missions + 33 video missions
+  expect(await page.locator("section ul.choices > li").count()).toBe(71);                         // 27 publisher missions + 44 video missions
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
   const source = page.getByTestId("ext-source");
@@ -112,7 +112,7 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
   const quests = page.getByRole("list", { name: /^Справи:/ });
   const mission = quests.getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ });
   await expect(mission).toContainText("ще не пробував(ла)");
-  await expect(quests.getByRole("button", { name: /Місія з джерелом/ })).toHaveCount(10);      // six publisher + four video missions
+  await expect(quests.getByRole("button", { name: /Місія з джерелом/ })).toHaveCount(11);      // six publisher + five video missions
   await mission.click();
   await expect(page.getByTestId("ext-source")).toBeVisible();                                    // straight into the mission
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Terveyskeskuksessa");
@@ -173,7 +173,7 @@ test("external mission list: each row says the situation in Ukrainian; a group o
   const mixed = page.getByRole("list", { name: /VIERKO/ });
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("Opetushallitus");   // mixed group keeps it per row
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("головна думка побутового запису");
-  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(60);
+  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(71);
   const email = page.getByRole("button", { name: /^Asiakaspalvelun yhteydenottoviesti/ });               // «Kirjoita noin 70 sanan viesti…»
   await expect(email).toContainText("Письмо · джерело: запис");
   await expect(email).not.toContainText("Аудіювання");

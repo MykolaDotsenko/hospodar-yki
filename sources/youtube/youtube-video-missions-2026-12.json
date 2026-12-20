@@ -1038,6 +1038,336 @@
         "round": "2026-12-20-segments",
         "content_hash": "sha256:9da420504611ca73c21263045d5cd3f78f0b72c50b886f6ccbaf0c4c92bfe2a4"
       }
+    },
+    {
+      "id": "ytm-kierratys-selkokieli",
+      "youtube_catalog_id": "yt-r10-daoqPxNkTBc",
+      "title_fi": "Kierrätys – jätteiden lajittelu",
+      "title_uk": "сортування сміття (проста мова)",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Helppoa suomea - Satu Lahtonen",
+      "source_page": "https://www.youtube.com/watch?v=daoqPxNkTBc",
+      "source_note_uk": "Відео простою фінською мовою відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз; якщо субтитри можна вимкнути, вимкни їх, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä jätteitä videossa mainitaan ja mihin ne lajitellaan? Kirjoita kaksi esimerkkiä. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши з відео два нові слова про сортування сміття і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Uusi naapurisi ei tiedä, miten taloyhtiön jätepisteellä lajitellaan. Neuvo häntä: mihin hänen pitää laittaa maitopurkki, lasipurkki ja ruoantähteet?",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä jätteitä videossa mainittiin ja mihin ne lajitellaan."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:4daf0805e36c2027cebc32e0b4ea29ec0f641c463390afb32c8bc2e209c8f336"
+      }
+    },
+    {
+      "id": "ytm-lajittelu-kotona",
+      "youtube_catalog_id": "yt-r10-gZmo6Foc8AY",
+      "title_fi": "Kiitos kun lajittelet kotona!",
+      "title_uk": "сортування вдома (HSY)",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "HSY",
+      "source_page": "https://www.youtube.com/watch?v=gZmo6Foc8AY",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä neuvoja videossa annetaan jätteiden lajitteluun kotona? Kirjoita kaksi neuvoa. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши з відео два нові слова про сортування вдома і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Kirjoita kämppäkaverillesi viesti: ehdota, miten lajittelette jätteet keittiössä ja kuka vie roskat jätepisteelle milläkin viikolla.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota kaksi lajitteluneuvoa, jotka muistat videosta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:12870c220d23c85b628a8133534e357ddeeafb955609ec4508f518358ef11bf2"
+      }
+    },
+    {
+      "id": "ytm-muovin-matka",
+      "youtube_catalog_id": "yt-r10-PS0RI2cYsZY",
+      "title_fi": "Muovin matka – muovipakkausten lajittelu ja kierrätys",
+      "title_uk": "шлях пластику: сортування й переробка упаковок",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Satakunnan Museo",
+      "source_page": "https://www.youtube.com/watch?v=PS0RI2cYsZY",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä muovipakkaukselle tapahtuu, kun se lajitellaan? Kerro vaiheet samassa järjestyksessä kuin kuulit ne. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про переробку з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Taloyhtiösi muovinkeräysastia on aina täynnä. Kirjoita isännöitsijälle viesti: kerro ongelmasta ja ehdota ratkaisua.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä muovipakkaukselle tapahtuu lajittelun jälkeen."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:81eaa3e4b938868d64d13c44311ab6def11531376e1d515f1673c82374c1ac37"
+      }
+    },
+    {
+      "id": "ytm-suomeksi-asuminen",
+      "youtube_catalog_id": "yt-r10-hlYcqHy71Ow",
+      "title_fi": "Suomeksi-podcast: Asuminen",
+      "title_uk": "навчальний подкаст: житло",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "suomeksi",
+      "source_page": "https://www.youtube.com/watch?v=hlYcqHy71Ow",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Відео довге: подивися лише частину, яку називає завдання, один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso videon alusta noin kolme minuuttia ilman tekstitystä. Kirjoita omin sanoin: mitä podcastissa kerrotaan asumisesta? Kirjoita kaksi asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися ту саму частину ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові вирази про житло і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Etsit uutta asuntoa ja näit vuokrailmoituksen. Soita vuokranantajalle: kerro, millaista asuntoa etsit, ja kysy vuokrasta, sijainnista ja muuttopäivästä.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä podcastissa puhuttiin asumisesta, ja kuvaile omaa kotiasi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:229d8eee9911ec83f5fc7b5f2eda287f632f7cbcb73fbe6818a5471dd9aa599b"
+      }
+    },
+    {
+      "id": "ytm-ensimmainen-oma-koti",
+      "youtube_catalog_id": "yt-r10-4MvCBuobrCQ",
+      "title_fi": "Oletko muuttamassa ensimmäiseen omaan kotiin?",
+      "title_uk": "переїзд у перше власне житло",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Tienoo",
+      "source_page": "https://www.youtube.com/watch?v=4MvCBuobrCQ",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä asioita videossa neuvotaan miettimään, kun muuttaa ensimmäiseen omaan kotiin? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про оренду житла з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Nuori sukulaisesi muuttaa ensimmäiseen vuokra-asuntoonsa. Kirjoita hänelle viesti: anna kolme neuvoa ja kerro, mitä itse olisit halunnut tietää ennen ensimmäistä muuttoasi.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota kaksi neuvoa, jotka videossa annettiin ensimmäiseen omaan kotiin muuttavalle."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:f7e0d3adeeedf73d8623d24fa60d9df447b37e3cef8181998b99e637e7bf1d36"
+      }
+    },
+    {
+      "id": "ytm-omaan-kotiin-muuttaminen",
+      "youtube_catalog_id": "yt-r10-N9xCz300xfI",
+      "title_fi": "Sivakka – Omaan kotiin muuttaminen",
+      "title_uk": "переїзд у нове житло (орендодавець Sivakka)",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Sivakka",
+      "source_page": "https://www.youtube.com/watch?v=N9xCz300xfI",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä muuttajan pitää videon mukaan tehdä tai muistaa, kun hän muuttaa uuteen kotiin? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про переїзд з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Muutat ensi kuussa. Kirjoita sähköyhtiölle viesti: kerro, milloin muutat ja mikä on uusi osoitteesi, ja kysy, mitä sähkösopimukselle pitää tehdä.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota kaksi asiaa, jotka muuttajan pitää muistaa Sivakan mukaan."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:4f33a7fefb10cab621ffef91d954a558115f007aac63a4ee96c00f56b69350d0"
+      }
+    },
+    {
+      "id": "ytm-juhannus",
+      "youtube_catalog_id": "yt-r10-rVGhiwqKZUU",
+      "title_fi": "Juhannus – Suomen kurssi",
+      "title_uk": "Іванів день у Фінляндії",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Suomen kurssi",
+      "source_page": "https://www.youtube.com/watch?v=rVGhiwqKZUU",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä juhannuksena tehdään Suomessa? Kirjoita kolme asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про свята з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Suomalainen työkaverisi kysyy, miten kesää juhlitaan kotimaassasi. Kerro yhdestä kesäjuhlasta: milloin se on, mitä silloin tehdään ja mitä syödään.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, miten suomalaiset viettävät juhannusta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:9d8c0b82adf7eedaf6c3e02a49b20979be9b9f3aa31503594d48bab8fde65763"
+      }
+    },
+    {
+      "id": "ytm-ystavanpaiva",
+      "youtube_catalog_id": "yt-r10-UF6I9JNhmJY",
+      "title_fi": "Ystävänpäivä Suomessa (selkokieli)",
+      "title_uk": "День друзів (14 лютого) у Фінляндії",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Ekaterina Andryushina",
+      "source_page": "https://www.youtube.com/watch?v=UF6I9JNhmJY",
+      "source_note_uk": "Відео простою фінською мовою відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз; якщо субтитри можна вимкнути, вимкни їх, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: miten ystävänpäivää vietetään Suomessa? Kirjoita kaksi asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про свята й дружбу з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Kirjoita ystävällesi ystävänpäivän viesti: kiitä häntä jostakin ja ehdota yhteistä tekemistä.",
+        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, miten ystävänpäivää vietetään Suomessa ja miten se eroaa kotimaasi tavoista."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:4664d29d595b28a6e8d40c972f84491833a908864de132f60a4721408342a9e2"
+      }
+    },
+    {
+      "id": "ytm-joulu-suomessa",
+      "youtube_catalog_id": "yt-r10-9hDXrP2sGOo",
+      "title_fi": "Joulu Suomessa",
+      "title_uk": "Різдво у Фінляндії",
+      "cefr_suggested": "A1–A2",
+      "material_kind": "youtube_video",
+      "publisher": "Helppoa suomea - Satu Lahtonen",
+      "source_page": "https://www.youtube.com/watch?v=9hDXrP2sGOo",
+      "source_note_uk": "Відео простою фінською мовою відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз; якщо субтитри можна вимкнути, вимкни їх, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä suomalaiset tekevät jouluna? Kirjoita kaksi asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про Різдво з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Naapurisi kysyy, mitä teet jouluna. Kerro, missä olet, kenen kanssa ja mitä syöt. Jos et vietä joulua, kerro, mitä teet joululomalla.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota kaksi suomalaista joulutapaa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:38b6591ca5de513be7e3187c09cc29a110872beb9838cc311fd3b56227844e4a"
+      }
+    },
+    {
+      "id": "ytm-keliakia-laakarissa",
+      "youtube_catalog_id": "yt-r10-KxoUL4GJEk4",
+      "title_fi": "Selkokieli: Onkohan minulla keliakia? Keliaakikko lääkärissä",
+      "title_uk": "у лікаря: чи в мене целіакія? (проста мова)",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Keliakialiitto",
+      "source_page": "https://www.youtube.com/watch?v=KxoUL4GJEk4",
+      "source_note_uk": "Відео простою фінською мовою відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз; якщо субтитри можна вимкнути, вимкни їх, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä oireita potilas kertoo lääkärille ja mitä lääkäri sanoo? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про здоров'я з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Sinulla on ollut vatsakipuja kaksi viikkoa. Varaa puhelimitse aika terveysasemalta: kerro oireistasi ja kysy, milloin pääset lääkäriin.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä lääkärin vastaanotolla tapahtui."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:3fef0cffe4466d7831b27e6c85407a5828820f65baaa3b50d907114427a4ed3d"
+      }
+    },
+    {
+      "id": "ytm-kela-kuntoutus",
+      "youtube_catalog_id": "yt-r10-aO6c6oyCnis",
+      "title_fi": "Kelan kuntoutuspalvelut (selkokieli)",
+      "title_uk": "реабілітаційні послуги Kela (проста мова)",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Kelakanava",
+      "source_page": "https://www.youtube.com/watch?v=aO6c6oyCnis",
+      "source_note_uk": "Відео простою фінською мовою відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз; якщо субтитри можна вимкнути, вимкни їх, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "video title and channel (YouTube oEmbed, 20.12.2026) and a web-search description; the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä kuntoutus on ja millaisia kuntoutuspalveluja videossa mainitaan? Jos videossa kerrotaan, kuka voi saada kuntoutusta, kirjoita sekin. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про реабілітацію або державні послуги з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Ystäväsi ei pysty tekemään töitä selkäkipujen takia. Neuvo häntä: mistä hän voi hakea apua ja mitä hänen kannattaa kysyä.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: selitä ilman videota, mitä Kelan kuntoutus tarkoittaa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video3",
+        "content_hash": "sha256:30c2c7ce12ca3116b1da067e88074c961d571751a7897f2dead23f69d89a6dbf"
+      }
     }
   ]
 }

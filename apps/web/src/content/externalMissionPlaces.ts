@@ -69,4 +69,16 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-ensimmainen-paiva-yliopistossa": "work", // study belongs with work, like the school photo
   "ytm-aleksei-suomeksi-toissa": "work",
   "ytm-arjen-tilanteet": "services",       // shopping, ticket check, phone call
+  // web search 20.12.2026 for the places with fewest missions (title and channel confirmed by oEmbed)
+  "ytm-kierratys-selkokieli": "environment",
+  "ytm-lajittelu-kotona": "environment",
+  "ytm-muovin-matka": "environment",
+  "ytm-suomeksi-asuminen": "housing",
+  "ytm-ensimmainen-oma-koti": "housing",
+  "ytm-omaan-kotiin-muuttaminen": "housing",
+  "ytm-juhannus": "culture",
+  "ytm-ystavanpaiva": "culture",
+  "ytm-joulu-suomessa": "culture",
+  "ytm-keliakia-laakarissa": "health",
+  "ytm-kela-kuntoutus": "society",
 });

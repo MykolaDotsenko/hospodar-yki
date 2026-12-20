@@ -66,7 +66,7 @@ describe("release mode (owner decision 20.12.2026): no review gate — learners 
     const ids = pictures.pictureMissions.map(m => m.lesson.lesson_id);
     for (const id of ["a2-picture-pharmacy", "a1-picture-pharmacy", "a2-picture-kela", "b1-picture-local-services", "av-a22-julkiset-1"].filter(x => !withheld.includes(x)))
       expect(ids, id).toContain(id);
-    expect(external.externalMissionGroups.find(g => g.id === "videos")?.missions).toHaveLength(33);
+    expect(external.externalMissionGroups.find(g => g.id === "videos")?.missions).toHaveLength(44);
     vi.resetModules();
     vi.stubEnv("VITE_HOSPODAR_CHANNEL", "beta");
     const beta = await import("./pictureMissions.ts");
