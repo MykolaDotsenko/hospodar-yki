@@ -23,6 +23,7 @@ import { ExternalMissionScreen } from "./screens/ExternalMissionScreen.tsx";
 import { R08Screen } from "./screens/R08MissionScreen.tsx";
 import { learnerR08Tasks } from "./content/r08.ts";
 import { DiscoveryScreen } from "./screens/DiscoveryScreen.tsx";
+import { LibraryScreen } from "./screens/LibraryScreen.tsx";
 import { discoverySets } from "./content/corpusDiscovery.ts";
 import { DataScreen } from "./screens/DataScreen.tsx";
 import { OfflineScreen } from "./screens/OfflineScreen.tsx";
@@ -35,7 +36,7 @@ import { practiceCards } from "./content/practice.ts";
 import { masterclasses } from "./content/masterclasses.ts";
 import { externalMissions } from "./content/externalMissions.ts";
 import { dialogues } from "./content/dialogues.ts";
-import { readingItems } from "./content/reading.ts";
+import { libraryTexts, readingItems } from "./content/reading.ts";
 import { clinicItems } from "./content/writingClinic.ts";
 import { listeningLessons } from "./content/listening.ts";
 import { pictureMissions } from "./content/pictureMissions.ts";
@@ -50,7 +51,7 @@ import { flushOnLeave } from "./ui/leaveFlush.ts";
 import { watchSteps } from "./ui/stepStart.ts";
 import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readFont, readGuide, readLetters, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
 
-type View = "meaning" | "discovery" | "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
+type View = "library" | "meaning" | "discovery" | "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
 /**
  * Screens most learners do not open on every visit load on demand, so the first screen starts faster: the exam engine
  * (XState, exam screens), the media library (with its link catalog) and the reviewer workspace (beta only). The
@@ -67,7 +68,7 @@ const initialView = (): View => (location.hash === "#review" && !IN_RELEASE ? "r
 const leaveReview = () => { try { history.pushState(null, "", location.pathname + location.search); } catch { /* stays one entry */ } };
 /** Release build: a learner screen whose pool is empty (everything withheld by the editor) shows «Тут ще порожньо» instead. */
 const EMPTY_IN_RELEASE: Partial<Record<View, boolean>> = IN_RELEASE ? {
-  mission: exercises.length === 0, meaning: learnerR08Tasks.length === 0, discovery: discoverySets.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
+  library: libraryTexts.length === 0, mission: exercises.length === 0, meaning: learnerR08Tasks.length === 0, discovery: discoverySets.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
   reading: readingItems.length === 0, writing: clinicItems.length === 0, listening: listeningLessons.length === 0,
   pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, exam: examBlueprints.length === 0,
 } : {};
@@ -78,7 +79,7 @@ const MEANWHILE: Partial<Record<View, { label: string; note: string }>> = {
 };
 /** Research mode: the study-time area of each LEARN/EXAM screen. Home, places, progress, data and the reviewer are not study time. */
 const STUDY_AREA: Partial<Record<View, StudyArea>> = {
-  mission: "grammar", meaning: "grammar", discovery: "grammar", workshop: "grammar", practice: "practice", reading: "reading", listening: "listening", writing: "writing", dialogue: "dialogue",
+  library: "reading", mission: "grammar", meaning: "grammar", discovery: "grammar", workshop: "grammar", practice: "practice", reading: "reading", listening: "listening", writing: "writing", dialogue: "dialogue",
   pictures: "pictures", masterclass: "masterclass", external: "external", media: "media", diagnostic: "diagnostic", retention: "checks", exam: "exam",
 };
 /**
@@ -86,7 +87,7 @@ const STUDY_AREA: Partial<Record<View, StudyArea>> = {
  * browser history lists — not «Hospodar YKI» for every screen. A place adds its own name.
  */
 const VIEW_TITLE: Record<View, string> = {
-  home: "Головна", mission: "Граматика в контексті", meaning: "Значення → форма", discovery: "Відкрий правило сам(а)", workshop: "Майстерня слабких місць", place: "Моє господарство",
+  home: "Головна", mission: "Граматика в контексті", meaning: "Значення → форма", discovery: "Відкрий правило сам(а)", library: "Бібліотека для читання", workshop: "Майстерня слабких місць", place: "Моє господарство",
   review: "Робоче місце рецензента", import: "Перенесення прогресу", retention: "Відкладені перевірки", progress: "Мій прогрес",
   listening: "Аудіювання", diagnostic: "Стартова діагностика", writing: "Письмо", dialogue: "Говоріння", media: "Медіатека",
   pictures: "Фото-місії", reading: "Читання", practice: "Практика без підказки", masterclass: "Майстер-класи",
@@ -228,7 +229,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
           )}
           {!focused && <button type="button" className="pill toggle" aria-pressed={appearance === "calm"}
             onClick={() => setAppearance(a => (a === "calm" ? "standard" : "calm"))}>Спокійний режим</button>}
-          <span className="pill" aria-live="polite">{view === "exam" ? "02 · Симуляція YKI" : view === "mission" ? "01 · Навчання" : view === "review" ? "Рецензент" : view === "import" || view === "progress" ? "Прогрес" : view === "data" ? "Мої дані" : view === "offline" ? "Офлайн" : view === "place" ? "Моє господарство" : view === "workshop" || view === "meaning" ? "01 · Навчання" : view === "retention" || view === "listening" || view === "diagnostic" || view === "writing" || view === "dialogue" || view === "media" || view === "pictures" || view === "reading" || view === "practice" || view === "masterclass" || view === "external" ? "01 · Навчання" : "Головна"}</span>
+          <span className="pill" aria-live="polite">{view === "exam" ? "02 · Симуляція YKI" : view === "mission" ? "01 · Навчання" : view === "review" ? "Рецензент" : view === "import" || view === "progress" ? "Прогрес" : view === "data" ? "Мої дані" : view === "offline" ? "Офлайн" : view === "place" ? "Моє господарство" : view === "workshop" || view === "meaning" || view === "discovery" || view === "library" ? "01 · Навчання" : view === "retention" || view === "listening" || view === "diagnostic" || view === "writing" || view === "dialogue" || view === "media" || view === "pictures" || view === "reading" || view === "practice" || view === "masterclass" || view === "external" ? "01 · Навчання" : "Головна"}</span>
         </div>
       </header>
       <main id="main" className="wrap" tabIndex={-1}>
@@ -265,6 +266,7 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         {view === "practice" && !EMPTY_IN_RELEASE.practice && snapshot && <PracticeScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialCardId={startId} />}
         {view === "masterclass" && !EMPTY_IN_RELEASE.masterclass && snapshot && <MasterclassScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onListening={id => goTo("listening", id)} />}
         {view === "meaning" && !EMPTY_IN_RELEASE.meaning && snapshot && <R08Screen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
+        {view === "library" && !EMPTY_IN_RELEASE.library && snapshot && <LibraryScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
         {view === "discovery" && !EMPTY_IN_RELEASE.discovery && snapshot && <DiscoveryScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
         {view === "external" && !EMPTY_IN_RELEASE.external && snapshot && <ExternalMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
         {view === "pictures" && !EMPTY_IN_RELEASE.pictures && snapshot && <PictureMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}

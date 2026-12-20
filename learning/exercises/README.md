@@ -12,6 +12,7 @@ These are real authoring files consumed by the Web MVP and validators, not catal
 | Clock, schedules and time expressions from A1.3 | [time-and-clock](grammar/time-and-clock/README.md) |
 | Practical B1 situations across four skills | [themes](b1/themes/) |
 | Dialogues and contextual reading | [contextual](b1/contextual/README.md) |
+| Graded reading library A2.2 → B1.2 (30 texts) | [reading-library](b1/reading-library/README.md) |
 | Grammar, rektio practice and cloze | [grammar](b1/grammar/README.md) |
 | Paraphrasing, speaking reactions, writing repair | [high-yield](b1/high-yield/README.md) |
 | Guided lessons and masterclasses | [masterclasses](b1/masterclasses/README.md) |
