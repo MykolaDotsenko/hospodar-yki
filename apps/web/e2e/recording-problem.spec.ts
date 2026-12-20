@@ -130,8 +130,7 @@ test.describe("failed load", () => {
   test.use({ serviceWorkers: "block" });
 
   test("a load that fails: «Запис не завантажився» as an alert, the questions stay closed, «Спробувати ще раз» loads again", async ({ page }) => {
-    let fail = true;
-    await page.route(/\.ogg(?:\?|$)/, route => fail ? route.abort() : route.continue());
+    await page.route("**/*.ogg", route => route.abort());
     await page.goto("./");
     await openListening(page);
     await page.locator("audio").evaluate(a => (a as HTMLAudioElement).play().catch(() => undefined));
@@ -141,8 +140,7 @@ test.describe("failed load", () => {
     await expect(notice).toContainText("Запис не завантажився.");
     await page.getByRole("button", { name: "До питань" }).click();               // a ▶ that never sounded is not «heard»
     await expect(page.getByRole("alert").filter({ hasText: "Запис тут зараз не грає" })).toBeVisible();
-    const original = await page.locator("audio").evaluate(a => (a as HTMLAudioElement).src);
-    fail = false;
+    await page.unroute("**/*.ogg");
     await notice.getByRole("button", { name: "Спробувати ще раз" }).click();
     // It does what it says: the recording starts, as after ▶, and the player — not <body> — has the focus.
     await expect.poll(() => page.locator("audio").evaluate(a => {
@@ -150,9 +148,6 @@ test.describe("failed load", () => {
       return m.error === null && !m.paused && m.currentTime > 0;
     }), { timeout: 10_000 }).toBe(true);
     await expect(notice).toHaveCount(0);
-    const retried = new URL(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).src));
-    expect(retried.pathname).toBe(new URL(original).pathname);
-    expect(retried.searchParams.get("hyk-listen")).toBe("1");
     await expect(page.locator("audio")).toBeFocused();
   });
 

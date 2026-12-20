@@ -31,11 +31,7 @@ test("dictogloss: listen (max twice) → write from memory → only then the ori
   await page.getByRole("button", { name: "До письма" }).click();
   await expect(page.getByRole("alert")).toContainText("Спершу прослухай");
   await hearSegment(page, "Прослухати уривок");
-  const firstResource = new URL(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).src));
   await hearSegment(page, "Прослухати ще раз (останній)");
-  const replayResource = new URL(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).src));
-  expect(replayResource.pathname).toBe(firstResource.pathname);
-  expect(replayResource.searchParams.get("hyk-listen")).toBe("2");
   await expect(page.getByRole("button", { name: "Прослухано двічі" })).toBeDisabled();
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "До письма" }).click();
@@ -70,7 +66,7 @@ test.describe("a listen is one that was heard", () => {
 
   test("dictogloss counts a listen only when the segment sounds: a recording that failed to load spends none, says so and keeps the writing step closed; the same button tries again; a double tap spends one listen (R7-10, R11-13)", async ({ page }) => {
     let fail = true;
-    await page.route(/\.ogg(?:\?|$)/, route => fail ? route.abort() : route.continue());
+    await page.route("**/*.ogg", route => fail ? route.abort() : route.continue());
     await page.goto("./");
     await page.getByTestId("nav-listening").click();
     await page.getByRole("list", { name: "Диктоглос" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();

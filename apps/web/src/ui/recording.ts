@@ -22,15 +22,6 @@ export function audioMime(src: string): string | null {
 /** «OGG», «MP3» — how the notice names the format. */
 export const formatName = (src: string) => (extension(src) ?? "").toUpperCase();
 
-/** A fresh browser media resource for an explicit retry/replay of the identical local file. The offline SW matches
- * media with ignoreSearch, so a saved recording still uses its verified bytes rather than the network. */
-export function recordingAttemptUrl(src: string, base: string, attempt: number): string {
-  const url = new URL(src, base);
-  if (url.origin !== new URL(base).origin || !/^https?:$/.test(url.protocol)) return src;
-  url.searchParams.set("hyk-listen", String(attempt));
-  return url.href;
-}
-
 export interface RecordingEnv { canPlayType(mime: string): string; online: boolean; cached(url: string): Promise<boolean> }
 
 /**
