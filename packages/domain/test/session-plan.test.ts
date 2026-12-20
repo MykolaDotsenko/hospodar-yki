@@ -4,7 +4,7 @@ import { addDiagnostic, blankState, blockProgress, completeMission, planSession,
 
 const NOW = new Date("2026-11-16T09:00:00+02:00");
 const task = (id: string, skill: SessionTask["skill"], minutes: number, place: SessionTask["place"] = null, extra: Partial<SessionTask> = {}): SessionTask =>
-  ({ id, skill, minutes, place, prefix: id, published: false, ...extra });
+  ({ id, skill, minutes, place, prefix: id, releasable: false, ...extra });
 const TASKS: SessionTask[] = [
   task("read-a", "reading", 8, "services"), task("read-b", "reading", 8, "health"),
   task("listen-a", "listening", 8, "travel"), task("listen-b", "listening", 8, null, { prefix: "b1long-2" }),
@@ -92,7 +92,7 @@ describe("session plan on 10, 20 or 30 minutes (DEC-01; docs/29 stage 3)", () =>
     expect(ids(tried)).toEqual(["listen-a"]);
     expect(ids(blankState(), cands({ tasks: TASKS.map(t => t.id === "listen-a" ? { ...t, examOnly: true } : t) }))).toEqual(["listen-b"]);
     expect(ids(blankState(), cands(), false)).toEqual([]);                                        // release build: nothing published yet
-    expect(ids(blankState(), cands({ tasks: TASKS.map(t => ({ ...t, published: true })) }), false).length).toBeGreaterThan(0);
+    expect(ids(blankState(), cands({ tasks: TASKS.map(t => ({ ...t, releasable: true })) }), false).length).toBeGreaterThan(0);
   });
   it("archived answers never re-enter the new-task plan, including question prefixes", () => {
     const state = { ...blankState(), archivedDiagnosticIds: ["b1long-2-q1", "read-a-transfer", "listen-a-other-task"] };

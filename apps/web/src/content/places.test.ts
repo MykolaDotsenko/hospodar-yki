@@ -30,10 +30,10 @@ describe("«Моє господарство» content (GAM-01, UIO-09, EXAM-11)"
     const m = coverageMap(blankState(), placeIndex);
     expect(m.cells).toHaveLength(36);
     // 16.11.2026: the saved theme recordings (CURATED-09) closed every listening gap. 19.12.2026: four writing-clinic
-    // drafts (b1-clinic-007…010) closed the writing gaps in the beta — authored by the AI editor after its own check round,
-    // so they stay labelled drafts until someone else checks them, and a release build (S2-published only) has none yet.
+    // tasks (b1-clinic-007…010) closed the writing gaps; written by the AI that ran the first check round, they were checked
+    // by a separate AI editor in round 2026-12-19-media, so they carry no draft note and reach release builds.
     expect(m.contentGaps.map(c => `${c.place}:${c.skill}`)).toEqual([]);
-    for (const id of ["b1-clinic-007", "b1-clinic-008", "b1-clinic-009", "b1-clinic-010"]) expect(showsDraft(clinicItems.find(c => c.id === id)), id).toBe(true);
+    for (const id of ["b1-clinic-007", "b1-clinic-008", "b1-clinic-009", "b1-clinic-010"]) expect(showsDraft(clinicItems.find(c => c.id === id)), id).toBe(false);
     for (const p of PLACE_IDS) {
       const row = m.cells.filter(c => c.place === p && c.itemsTotal > 0).map(c => c.skill);
       expect(row.some(s => s === "reading" || s === "listening"), `${p}: receptive`).toBe(true);

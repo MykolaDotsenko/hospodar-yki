@@ -185,6 +185,16 @@ class EditorCheckTests(unittest.TestCase):
                 _, errors = registry(tmp, {**ROUND, **over})
                 self.assertTrue(any(needle in e for e in errors), (over, errors))
 
+    def test_a_later_round_may_name_its_units_only_in_its_own_files(self):
+        later = {**ROUND, "id": "2026-12-19-media", "files": ["a.json"], "units": [{"file": "a.json", "id": "x"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            rounds, errors = registry(tmp, ROUND, later)
+            self.assertEqual((sorted(rounds), errors), (["2026-12-19", "2026-12-19-media"], []))
+        for units in ([], [{"file": "b.json", "id": "x"}], [{"file": "a.json"}], "x"):
+            with tempfile.TemporaryDirectory() as tmp:
+                _, errors = registry(tmp, {**later, "units": units})
+                self.assertTrue(any("units, when given" in e for e in errors), (units, errors))
+
     def test_registry_needs_its_change_log_and_a_known_schema(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertTrue(any("log must be an existing file" in e for e in registry(tmp, ROUND, log=False)[1]))

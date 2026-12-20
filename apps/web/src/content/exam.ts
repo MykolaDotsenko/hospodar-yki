@@ -8,7 +8,7 @@ import { learnerPool } from "./release.ts";
 
 const content = { reading, listening, baseline } as unknown as ExamContent;
 type StoredBlock = { skill: string; item_id: string };
-/** The stored items a form uses: a release build offers a form only when every one of them is S2-published. */
+/** The stored items a form uses: a release build offers a form only when every one of them is S2-published or editor-checked. */
 const storedItemsOf = (b: { skill_blocks: StoredBlock[] }): unknown[] => b.skill_blocks.map(s => {
   const c = content as unknown as { reading: { items: { id: string }[] }; listening: { lessons: { id: string }[] }; baseline: Record<string, { id: string }[]> };
   return s.skill === "reading" ? c.reading.items.find(i => i.id === s.item_id)

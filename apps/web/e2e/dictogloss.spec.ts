@@ -9,7 +9,11 @@ const SEG1 = "Sofia oli tilannut verkkokaupasta uuden takin";
 /** Hear the real segment twice without a forced seek racing the next press in Firefox/WebKit. */
 async function hearSegment(page: Page, button: string) {
   await page.getByRole("button", { name: button }).click();
-  await expect(page.getByRole("button", { name: "Уривок звучить…" })).toBeDisabled({ timeout: 10_000 });
+  // On failure, say what the player was doing (CI engines differ in their media events).
+  const state = () => page.locator("audio").evaluate(a => { const m = a as HTMLAudioElement;
+    return JSON.stringify({ t: m.currentTime, paused: m.paused, seeking: m.seeking, ready: m.readyState, net: m.networkState, err: m.error?.code ?? null, ended: m.ended }); });
+  await expect(page.getByRole("button", { name: "Уривок звучить…" })).toBeDisabled({ timeout: 10_000 })
+    .catch(async e => { throw new Error(`${(e as Error).message}\naudio after wait: ${await state()}`); });
   await expect.poll(() => page.locator("audio").evaluate(a => {
     const m = a as HTMLAudioElement;
     return m.paused && !m.seeking && m.currentTime >= 10.7; // cue 1 ends at 10.703 s

@@ -193,6 +193,9 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
                 <li key={l.id} className="media-card">
                   <h3 lang="fi">{l.title}</h3>
                   <p className="muted">{l.creator}{l.cefr_estimate ? ` · ${levelUk(l.cefr_estimate)}` : ""}</p>
+                  {l.model_answer_shown_in_video && (               /* own attempt first, the model only after (LE-01) */
+                    <p data-testid="model-answer-note">У відео є зразкова відповідь. Спершу виконай завдання сам(а), потім дивись, як відповіли там.</p>
+                  )}
                   {l.original_question_seeds?.length && !IN_RELEASE ? (                 /* draft Finnish questions: beta builds only */
                     <><p>Питання до перегляду (чернетки):</p><ul lang="fi">{l.original_question_seeds.map(q => <li key={q.id}>{q.prompt_fi}</li>)}</ul></>
                   ) : null}

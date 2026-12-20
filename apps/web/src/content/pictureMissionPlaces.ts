@@ -16,6 +16,22 @@ export const PICTURE_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = O
   "a2-picture-train": "travel",           // junamatka
   "a2-picture-health-centre": "health",   // terveysasema
   "a1-picture-cafe": "services",          // «Mitä itse tilaisit?» — ordering
+  // search round 19.12.2026: open-licensed Commons photos of Finnish everyday places
+  "a2-picture-tram-stop": "travel",       // raitiovaunu- ja bussipysäkki
+  "a2-picture-tram-winter": "travel",     // raitiovaunu talvella
+  "a1-picture-tram-13": "travel",         // raitiovaunu 13
+  "a2-picture-pharmacy": "health",        // apteekki
+  "a2-picture-bottle-return": "environment", // pullonpalautus
+  "b1-picture-kela-centre": "services",   // Kela, perhekeskus
+  "b1-picture-emergency": "health",       // päivystys
+  "a2-picture-waste-yard": "housing",     // taloyhtiön jätepiste
+  "a2-picture-recycling-bins": "environment", // lajittelupiste
+  "a2-picture-ecopoint": "environment",   // ekopiste
+  "b1-picture-airport-recycling": "environment", // ekopiste lentoasemalla
+  "b1-picture-police": "society",         // poliisi
+  "b1-picture-polling-station": "society", // äänestyspaikka
+  "a2-picture-school": "work",            // koulu: opiskelu ja työ
+
   "a1-picture-pharmacy": "health",
   "a2-picture-kela": "society",
   "b1-picture-local-services": "services",

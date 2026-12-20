@@ -2,11 +2,12 @@
 """Write (or refresh) the editor-check markers of one round (owner decision 19.12.2026, learning/editor-checks.json).
 
 An editor check is a language editor's proofreading round that the owner accepted — never an S2 teacher's review. Its
-marker on a stored unit is only {schema, round, content_hash}: the beta build then drops the per-task draft note for that
-unit, a release build still shows only S2-`published` items, and any later edit of the unit makes the hash stale
+marker on a stored unit is only {schema, round, content_hash}: the unit then has no draft note and reaches release builds
+(owner decisions 19.12.2026), it never becomes `s2_reviewed`/`published`, and any later edit of the unit makes the hash stale
 (scripts/validate_content_publication.py fails until the unit is checked again or the marker is removed).
 
-A unit gets the marker when its file is in the round's `files`, it is not in the round's `unchecked` list, it is not an
+A unit gets the marker when its file is in the round's `files` (and, if the round lists `units`, it is one of them), it
+is not in the round's `unchecked` list, it is not an
 EXAM item and it is not an R08 draft (those reach learners only after S2 publication). Units of the synthetic training
 recordings get it only when their transcript and questions are word for word the theme or reading-bank text that was
 checked. Markers of this round on units that no longer qualify are removed.
@@ -54,6 +55,7 @@ ROWS: dict[str, object] = {
     "sources/audio/oph-adult-spoken-finnish-2026-10.json": "items",
     "sources/learning/a2-b1-verified-source-missions-2026-10.json": "items",
     "sources/audio/authentic-dialogues-2026-10.json": "items",
+    "sources/youtube/youtube-video-missions-2026-12.json": "items",
     f"{B1}/grammar/ftb-frequency-cloze-v1.json": "items",
     TRAINING: "lessons",
     f"{B1}/audio-long/human-stories.json": "items",
@@ -155,6 +157,11 @@ def main() -> int:
     r = rounds[a.round]
     covered = set(r.get("files", []))
     unchecked = {(u["file"], u["id"]) for u in r.get("unchecked", [])}
+    # A round may name the units it checked (a later round over a few new units of a file an earlier round covered);
+    # then only those are marked and the earlier round's markers in the same file stay as they are.
+    only = {(u["file"], u["id"]) for u in r["units"]} if isinstance(r.get("units"), list) else None
+    # Units a later round names belong to that round: re-running a whole-file round never relabels them.
+    claimed = {(u["file"], u["id"]) for rid, o in rounds.items() if rid != a.round and isinstance(o.get("units"), list) for u in o["units"]}
     themes = theme_texts()
     inference = {x["id"]: x for x in load(f"{B1}/high-yield/reading-inference-bank.json")["items"]}
     files = sorted(set(ROWS) | set(themes))
@@ -165,7 +172,7 @@ def main() -> int:
         doc = load(rel)
         changed = False
         for label, node in units_of(rel, doc):
-            want = rel in covered and (rel, label) not in unchecked and (rel != TRAINING or training_matches(node, themes, inference))
+            want = rel in covered and (only is None or (rel, label) in only) and (rel, label) not in claimed and (rel, label) not in unchecked and (rel != TRAINING or training_matches(node, themes, inference))
             mine = isinstance(node.get("editor_check"), dict) and node["editor_check"].get("round") == a.round
             if want:
                 mark = {"schema": EDITOR_CHECK_SCHEMA, "round": a.round, "content_hash": content_hash(node)}

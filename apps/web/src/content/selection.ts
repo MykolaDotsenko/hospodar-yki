@@ -1,12 +1,12 @@
 /** R06-ranked cloze selection with human-readable reasons (research/pedagogy/33). */
 import { explainR06, interleaveByGroup, localDate, rankR06Tasks, type LearnerState, type R06Ranked, type R06Task } from "@hospodar/domain";
 import { exercises, isDraft, type ClozeExercise } from "./cloze.ts";
-import { IN_RELEASE } from "./release.ts";
+import { IN_RELEASE, isPublishedItem } from "./release.ts";
 
 export interface Recommendation { exercise: ClozeExercise; ranked: R06Ranked; why: string[] }
 
 const asR06 = (e: ClozeExercise): R06Task => ({
-  id: e.id, skill: "grammar", reviewStatus: isDraft(e) ? "labelled_draft" : "s2_approved",
+  id: e.id, skill: "grammar", reviewStatus: isDraft(e) ? "labelled_draft" : isPublishedItem(e) ? "s2_approved" : "editor_checked",
   redistributionCleared: true, offlineAvailable: true, estimatedMinutes: 3, // project-original, bundled
   ...(e.grammar_tag ? { topic: e.grammar_tag } : {}),
 });

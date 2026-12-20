@@ -150,7 +150,7 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
         <form onSubmit={e => { e.preventDefault(); step({ type: "ANSWER", text: value }); }} noValidate>
           {m.note_uk && <p>{m.note_uk}</p>}
           <p><a className="btn secondary" href={v.firstUrl!} target="_blank" rel="noopener noreferrer" data-testid="ext-source">
-            {m.skill === "listening" ? "Відкрити запис" : "Відкрити матеріал"} на {m.firstHost} ↗</a></p>
+            {m.video ? "Відкрити відео на YouTube" : `${m.skill === "listening" ? "Відкрити запис" : "Відкрити матеріал"} на ${m.firstHost}`} ↗</a></p>
           <p className="prompt" lang="fi">{v.prompt_fi}</p>
           <label className="field" htmlFor="ext-answer">Твоя відповідь фінською, своїми словами (без оцінки)</label>
           <textarea id="ext-answer" className="answer" lang="fi" rows={4} maxLength={EXTERNAL_MAX_CHARS} value={value} onChange={e => setValue(e.target.value)} />
@@ -158,13 +158,13 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions">
             <button type="submit" className="btn">Відповісти</button>
-            <button type="button" className="btn secondary" onClick={() => step({ type: "NOT_FOUND" })}>Не можу знайти запис чи матеріал</button>
+            <button type="button" className="btn secondary" onClick={() => step({ type: "NOT_FOUND" })}>{m.video ? "Відео не відкривається" : "Не можу знайти запис чи матеріал"}</button>
           </div>
           <p className="muted">Відповідай лише про те, що справді почув(ла) чи прочитав(ла). Можна зробити перерву: незавершена місія збережеться на цьому пристрої й продовжиться з того самого місця.</p>
         </form>
       )}
       {s.phase === "not_found" && (
-        <p className="feedback" role="status" data-testid="ext-not-found">Гаразд, нічого не збережено й нічого не вигадано. Сторінки видавців іноді змінюються: спробуй іншу місію.</p>
+        <p className="feedback" role="status" data-testid="ext-not-found">Гаразд, нічого не збережено й нічого не вигадано. {m.video ? "Відео на YouTube іноді прибирають або обмежують у деяких країнах" : "Сторінки видавців іноді змінюються"}: спробуй іншу місію.</p>
       )}
 
       {s.phase === "reflect" && (

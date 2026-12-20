@@ -36,7 +36,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # reviewed and published like any content file. The publisher material they point to is never copied.
 REVIEWABLE_SOURCE_CATALOGS = ("sources/audio/oph-adult-spoken-finnish-2026-10.json",
                               "sources/learning/a2-b1-verified-source-missions-2026-10.json",
-                              "sources/audio/authentic-dialogues-2026-10.json")
+                              "sources/audio/authentic-dialogues-2026-10.json",
+                              "sources/youtube/youtube-video-missions-2026-12.json")
 CONTENT_GLOBS = ("learning/exercises/**/*.json", "knowledge/dictionaries/**/*.json", *REVIEWABLE_SOURCE_CATALOGS)
 SCHEMA = "hospodar-review-card-v1"
 STATUSES = {"draft", "s2_reviewed", "published", "withdrawn"}
@@ -193,6 +194,10 @@ def editor_rounds(root: Path = ROOT) -> tuple[dict[str, dict], list[str]]:
         log = r.get("log")
         if not isinstance(log, str) or ".." in log or not (root / log).is_file():
             errors.append(f"{label}: log must be an existing file with every change of the round")
+        units = r.get("units")
+        if units is not None and (not isinstance(units, list) or not units or not all(
+                isinstance(u, dict) and u.get("file") in (r.get("files") or []) and isinstance(u.get("id"), str) and u["id"] for u in units)):
+            errors.append(f"{label}: units, when given, list {{file, id}} of the round's own files")
         rounds[rid] = r
     return rounds, errors
 

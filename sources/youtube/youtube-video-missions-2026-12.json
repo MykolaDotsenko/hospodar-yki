@@ -1,0 +1,488 @@
+{
+  "schema_version": "hospodar-youtube-video-missions-v1",
+  "created": "2026-12-20",
+  "about_uk": "Місії до відео з каталогу sources/youtube: відео лише відкривається на YouTube (посилання, без копіювання й вбудовування); застосунок дає оригінальне завдання: власна відповідь про почуте → самоперевірка після повторного перегляду → нова ситуація без відео → пізніше з пам'яті. Нічого не оцінюється: застосунок не бачить, яке відео дивився учень. Відео зі зразковою відповіддю (model_answer_shown_in_video) сюди не беруться.",
+  "selection_rule": "Finnish-titled situational listening videos of the catalog that match a YKI life theme; grammar explainers, pronunciation lessons and YKI model-answer videos are left to the media library.",
+  "items": [
+    {
+      "id": "ytm-asumiskustannukset",
+      "youtube_catalog_id": "yt-b1b2-asumiskustannukset",
+      "title_fi": "Kuuntelu (B1/B2): Asumiskustannukset",
+      "title_uk": "витрати на житло",
+      "cefr_suggested": "B1–B2",
+      "material_kind": "youtube_video",
+      "publisher": "Suomen kurssi (Minna)",
+      "source_page": "https://www.youtube.com/watch?v=SgBhmxJeDsc",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä asumiskustannuksia videossa mainitaan? Kirjoita ne, jotka kuulit, ja yksi asia, joka oli sinulle uutta. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай і текст (якщо автор його дає) відкривай лише тепер. Порівняй зі своєю відповіддю: які витрати ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про житло з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Ystäväsi muuttaa ensimmäiseen vuokra-asuntoonsa Suomessa. Kerro hänelle, mitä kuluja vuokran lisäksi voi tulla ja miten niitä voi pienentää.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä asumiskustannuksia muistat ja mikä niistä on sinulle suurin."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:1e61764143c5e9609ceb04be8f59342bab9bea9264245f9a2abf7c934711b0eb"
+      }
+    },
+    {
+      "id": "ytm-palkasta-palkkaan",
+      "youtube_catalog_id": "yt-r5-9Ec6inVRHRg",
+      "title_fi": "Kuuntelu (B1/B2): Palkasta palkkaan",
+      "title_uk": "від зарплати до зарплати",
+      "cefr_suggested": "B1–B2",
+      "material_kind": "youtube_video",
+      "publisher": "Suomen kurssi",
+      "source_page": "https://www.youtube.com/watch?v=9Ec6inVRHRg",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mistä videossa puhutaan ja mitä neuvoja tai kokemuksia rahan riittämisestä kuulit? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз; субтитри, якщо вони є, — лише тепер. Порівняй: чи правильно ти зрозумів(ла) головну думку? Знайди один вислів про гроші чи бюджет і запиши речення, у якому він звучить.",
+        "transfer_prompt_fi": "Työkaverisi sanoo, että hänen rahansa loppuvat aina ennen palkkapäivää. Anna hänelle kaksi neuvoa ja perustele ne.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä muistat videosta rahan riittämisestä ja miten sinä suunnittelet kuukauden menosi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:97abfc472628a907618acb3caf82fbaef2b066e0a1dbef21d5349ba56706a386"
+      }
+    },
+    {
+      "id": "ytm-hotellihuoneen-varaus",
+      "youtube_catalog_id": "yt-kielibuusti-hotelli-booking",
+      "title_fi": "Hotellihuoneen varaaminen – Asiakaspalvelutilanteita hotellin vastaanotossa",
+      "title_uk": "бронювання номера в готелі",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Kielibuusti Språkboost / Haaga-Helia",
+      "source_page": "https://www.youtube.com/watch?v=QdHK7uiDLTI",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä asiakas haluaa varata, mitä tietoja virkailija kysyy ja mistä he lopulta sopivat? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз і порівняй: чи всі запитання працівника рецепції ти почув(ла)? Випиши одне ввічливе прохання клієнта й одне запитання працівника так, як вони звучать у відео.",
+        "transfer_prompt_fi": "Soitat ravintolaan ja haluat varata pöydän neljälle hengelle lauantaiksi. Yksi teistä ei syö gluteenia. Mitä sanot?",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: tee ilman videota lyhyt dialogi, jossa varaat hotellihuoneen kahdeksi yöksi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:535b84225e97a6bced131ade9cdce342c3ff63d0dd593c65b1f4bc1afabc2c87"
+      }
+    },
+    {
+      "id": "ytm-hotellin-pyykinpesu",
+      "youtube_catalog_id": "yt-kielibuusti-hotelli-laundry",
+      "title_fi": "Pyykinpesu – Asiakaspalvelutilanteita hotellin vastaanotossa",
+      "title_uk": "прання в готелі",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Kielibuusti Språkboost / Haaga-Helia",
+      "source_page": "https://www.youtube.com/watch?v=rs_OtP0xVec",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä asiakas kysyy pyykinpesusta ja mitä vastaanotossa vastataan? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз і порівняй. Випиши одне запитання клієнта й одну відповідь працівника так, як вони звучать у відео. Зверни увагу, як звучить ввічливе прохання.",
+        "transfer_prompt_fi": "Asut kerrostalossa, ja taloyhtiön pesutupa on varattu koko viikoksi. Soita huoltoyhtiöön ja kysy kohteliaasti, miten voit saada pesuvuoron.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kysy ilman videota hotellin vastaanotossa kaksi asiaa, joita tarvitset matkalla."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:adf1b36e7ba97a8ef5a2e313921a8dbe2dc028e24a3f2701d887d874bba2b375"
+      }
+    },
+    {
+      "id": "ytm-kahvihuoneen-fraasit",
+      "youtube_catalog_id": "yt-kielibuusti-coffee-phrases",
+      "title_fi": "Fraaseja työpaikan kahvihuoneeseen",
+      "title_uk": "фрази для кавової перерви на роботі",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Kielibuusti Språkboost",
+      "source_page": "https://www.youtube.com/watch?v=M4grzalraq0",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів і не читай текст на екрані, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita kolme fraasia tai kysymystä, joita videossa käytetään kahvihuoneessa. Mainitse vain ne, jotka kuulit.",
+        "reflection_uk": "Подивися відео ще раз і перевір, чи точно ти записав(ла) фрази. Познач, які з них розмовні (puhekieli), а які звучали б так само в письмовій мові.",
+        "transfer_prompt_fi": "Uusi työkaveri istuu yksin kahvihuoneessa. Aloita juttelu hänen kanssaan: kysy kaksi kysymystä ja kerro jotain itsestäsi.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kirjoita ilman videota viisi fraasia, joilla voi aloittaa juttelun töissä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:765a60787ae6660ac02918209b5f1194a4097591695a26f63eb16631a0ac6bf5"
+      }
+    },
+    {
+      "id": "ytm-sairaana",
+      "youtube_catalog_id": "yt-r5-SEtwic9RjhE",
+      "title_fi": "Lue ja kuuntele: Sairaana (B1/B2)",
+      "title_uk": "коли захворів(ла)",
+      "cefr_suggested": "B1–B2",
+      "material_kind": "youtube_video",
+      "publisher": "Suomen kurssi",
+      "source_page": "https://www.youtube.com/watch?v=SEtwic9RjhE",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Перший раз лише слухай: не дивися на текст на екрані й не вмикай субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä sairastumisesta kerrotaan, mitä oireita mainitaan ja mitä töiden suhteen tehdään? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз; текст на екрані чи субтитри — лише тепер. Порівняй: які симптоми й кроки ти почув(ла)? Випиши, як у відео повідомляють роботодавцю про хворобу.",
+        "transfer_prompt_fi": "Heräät aamulla kuumeisena. Soita esihenkilöllesi: kerro, että olet sairas, kuinka kauan arvelet olevasi poissa ja mitä työtehtäviä pitää siirtää.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, miten ilmoitat töihin, että olet sairas."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:e911a735b4b8a90019ed24f79b3226d0ac4ac8f131a3abe2b37c27ecdf6affcc"
+      }
+    },
+    {
+      "id": "ytm-veeran-tyohaastattelu",
+      "youtube_catalog_id": "yt-veera-interview",
+      "title_fi": "Veera kävi työpaikkahaastattelussa (A2/B1)",
+      "title_uk": "Веера на співбесіді",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Suomen kurssi",
+      "source_page": "https://www.youtube.com/watch?v=Im5e3pvc-Fk",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mihin työhön Veera haki, mitä haastattelussa kysyttiin ja mitä hän kertoo haastattelusta? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз і порівняй. Зверни увагу на минулий час (kävi, kysyttiin…) і на розмовні форми: випиши дві фрази розмовною фінською і як вони звучали б у письмовій мові.",
+        "transfer_prompt_fi": "Olet työhaastattelussa. Haastattelija sanoo: ”Kerro itsestäsi ja siitä, miksi haet tätä työtä.” Vastaa noin minuutin ajan.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä työhaastattelussa usein kysytään ja miten vastaisit yhteen kysymykseen."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:c69289c6a6281200efc88fd9963f1d7cd2687dd87e1e65f900f8146210e5d5c8"
+      }
+    },
+    {
+      "id": "ytm-lauran-paiva",
+      "youtube_catalog_id": "yt-lauran-day-1",
+      "title_fi": "Kuuntele suomea! Lauran päivä Osa 1 (A2/B1)",
+      "title_uk": "день Лаури, частина 1",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Suomen kurssi",
+      "source_page": "https://www.youtube.com/watch?v=n0KT2aXbfF4",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin, mitä Laura tekee päivän aikana: ainakin kolme asiaa oikeassa järjestyksessä. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз; субтитри, якщо вони є, — лише тепер. Перевір порядок подій. Випиши два вирази часу, які ти почув(ла) (час на годиннику чи частину дня).",
+        "transfer_prompt_fi": "Uusi naapurisi kysyy, millainen tavallinen arkipäiväsi on. Kerro hänelle päivästäsi aamusta iltaan.",
+        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, mitä Laura tekee päivän aikana. Kerro sitten, mitä sinä teit eilen aamusta iltaan. Käytä mennyttä aikamuotoa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:3dc87dc40a764b818aef795cb82b16f1eb7b25552130387e84cb4f77401ea613"
+      }
+    },
+    {
+      "id": "ytm-tapaamisen-sopiminen",
+      "youtube_catalog_id": "yt-r6-utu-10",
+      "title_fi": "Tapaamisen sopiminen",
+      "title_uk": "домовитися про зустріч",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Turun yliopisto — Ohjatusti sujuvaan suomeen",
+      "source_page": "https://www.youtube.com/watch?v=ZzL30LReMY8",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: millä fraaseilla tapaamista ehdotetaan ja miten ajasta lopulta sovitaan? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз і порівняй. Випиши по одній фразі: запропонувати час, погодитися і, якщо таке є у відео, відмовитися від запропонованого часу.",
+        "transfer_prompt_fi": "Sinulla on lääkäriaika samaan aikaan kuin työvuorosi. Soita terveysasemalle ja sovi uusi aika.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: sovi ilman videota tapaaminen ystäväsi kanssa ja ehdota kahta vaihtoehtoista aikaa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:7886e38463cb7fab1436360099ad7a2625f19e59a596a01304b5d1cde80b498a"
+      }
+    },
+    {
+      "id": "ytm-kerro-itsestasi",
+      "youtube_catalog_id": "yt-r6-utu-14",
+      "title_fi": "Kerro itsestäsi",
+      "title_uk": "розкажи про себе",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Turun yliopisto — Ohjatusti sujuvaan suomeen",
+      "source_page": "https://www.youtube.com/watch?v=BDoX2eOUn8k",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin, mitä videossa kerrotaan itsestä: työstä, opiskelusta tai muusta, minkä kuulit. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз і порівняй. Випиши одну фразу, якою людина розповідає про роботу чи навчання, і одну реакцію співрозмовника, якщо вона є у відео.",
+        "transfer_prompt_fi": "Olet suomen kurssin ensimmäisellä tunnilla. Esittele itsesi ryhmälle: kuka olet, mitä teet ja miksi opiskelet suomea. Kysy lopuksi vieruskaveriltasi yksi kysymys.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: esittele itsesi ilman videota uudelle työkaverille ja kysy häneltä kaksi kysymystä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:da31c914aeec1f1bc8daaa8b662afc44c77e74e1b8dc9edde79ce0511f732be2"
+      }
+    },
+    {
+      "id": "ytm-janetin-flunssa",
+      "youtube_catalog_id": "yt-janet-flu",
+      "title_fi": "Janetilla oli flunssa (A2)",
+      "title_uk": "Джанет застудилася",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Suomen kurssi",
+      "source_page": "https://www.youtube.com/watch?v=Uz8sAh03k1U",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä oireita Janetilla oli ja mitä hän teki sairaana? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз і порівняй симптоми. Зверни увагу на партитив у реченнях про симптоми (наприклад, «minulla on kuumetta») і випиши два такі речення з відео.",
+        "transfer_prompt_fi": "Olet apteekissa. Kerro farmaseutille oireesi ja kysy, mikä lääke voisi auttaa ja miten sitä otetaan.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä oireita Janetilla oli. Kerro sitten, milloin sinulla oli viimeksi flunssa ja mitä teit silloin."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:63238c6bc51b6be56b3d6eb92c343209cbe97c328e753d2d5eae5e29fdea617c"
+      }
+    },
+    {
+      "id": "ytm-tyovuoron-vaihtaminen",
+      "youtube_catalog_id": "yt-r7-07",
+      "title_fi": "Opi työelämän suomea – Työvuoron vaihtaminen",
+      "title_uk": "обмін робочою зміною",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Laurea - RDI",
+      "source_page": "https://www.youtube.com/watch?v=bJAqrgmjsro",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: kuka haluaa vaihtaa työvuoroa, miksi ja miten asiasta sovitaan? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз і порівняй. Випиши, як ввічливо просять про обмін зміною і як на це відповідають.",
+        "transfer_prompt_fi": "Sinulla on lauantaina aamuvuoro, mutta lapsesi koulussa on juhla. Pyydä työkaveriltasi vuoronvaihtoa ja tarjoa hänelle jotain vastineeksi.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kirjoita ilman videota työkaverillesi lyhyt viesti, jossa pyydät vaihtamaan työvuoroa, ja kerro syy."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:2ac301e4c705216d2d25ac4bf9a43b40ad3c3d278154f43356e834ccbc15b8e8"
+      }
+    },
+    {
+      "id": "ytm-toista-myohastyminen",
+      "youtube_catalog_id": "yt-r7-08",
+      "title_fi": "Opi työelämän suomea – Töistä myöhästyminen",
+      "title_uk": "запізнення на роботу",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Laurea - RDI",
+      "source_page": "https://www.youtube.com/watch?v=TbxZPI9zesI",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: miksi työntekijä myöhästyy, kenen kanssa hän puhuu ja mitä hän sanoo? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз і порівняй. Випиши фразу вибачення і фразу, якою пояснюють причину запізнення.",
+        "transfer_prompt_fi": "Bussivuorosi on peruttu, ja myöhästyt kokouksesta puoli tuntia. Soita tiimisi vetäjälle: pyydä anteeksi, kerro syy ja kerro, milloin olet paikalla.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, miten ilmoitat myöhästymisestä ja mitä sanot, kun tulet töihin."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:0d92dab35046ed0342f852841a9b8da1bd42e53d81902a0e1fd90d3fbb770dc6"
+      }
+    },
+    {
+      "id": "ytm-hammashuolto",
+      "youtube_catalog_id": "yt-r7-11",
+      "title_fi": "Mateas-video: Hammashuolto (selkosuomi)",
+      "title_uk": "стоматологічна допомога",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Mateas App",
+      "source_page": "https://www.youtube.com/watch?v=eJZ7ZFp3V7g",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin kolme asiaa, jotka kuulit hammashuollosta. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз і порівняй. Випиши два слова чи вирази про стоматологію, які ти почув(ла), і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Hammastasi on särkenyt kaksi päivää. Soita hammashoitolaan: kerro, mikä on vialla, ja kysy, milloin pääset vastaanotolle.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, miten varaat ajan hammaslääkärille."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:aed82263ca349ce386721ec70523b4d78b06a58e22c0b9d9135df36b65a19fa0"
+      }
+    },
+    {
+      "id": "ytm-selkosanomat",
+      "youtube_catalog_id": "yt-r7-14",
+      "title_fi": "Selkosanomat – Helppoja uutisia",
+      "title_uk": "прості новини Selkosanomat",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Selkotuubi",
+      "source_page": "https://www.youtube.com/watch?v=2ra6A5wL7JM",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin, mistä videossa puhutaan ja mitä kuulit Selkosanomista. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз і порівняй. Випиши одну думку з відео про те, кому й навіщо потрібні прості новини.",
+        "transfer_prompt_fi": "Ystäväsi opiskelee suomea ja haluaa seurata uutisia. Kerro hänelle, mistä hän voi lukea tai kuunnella helppoja uutisia ja miksi siitä on hyötyä.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mistä voi seurata helppoja uutisia suomeksi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:30291e83839a056b6bace10a964f81ea8b1655df0dd244d44b8876422e5b4bf9"
+      }
+    },
+    {
+      "id": "ytm-miten-se-kirjoitetaan",
+      "youtube_catalog_id": "yt-r6-utu-12",
+      "title_fi": "Dialogi – Miten se kirjoitetaan?",
+      "title_uk": "як це пишеться? (перепитування)",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Turun yliopisto — Ohjatusti sujuvaan suomeen",
+      "source_page": "https://www.youtube.com/watch?v=T4qNkR6melI",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä sanaa tai nimeä dialogissa tarkistetaan ja millä kysymyksillä? Mainitse vain kuulemasi.",
+        "reflection_uk": "Подивися відео ще раз і порівняй. Випиши запитання, яким просять повторити або продиктувати по літерах. Зверни увагу, як вимовляються фінські літери.",
+        "transfer_prompt_fi": "Soitat Kelaan, eikä virkailija ymmärrä sukunimeäsi. Tavaa nimesi ja pyydä häntä toistamaan se, jotta voit varmistaa, että hän kirjoitti sen oikein.",
+        "delayed_recall_prompt_fi": "Huomenna: tavaa ilman videota nimesi ja osoitteesi suomeksi kirjain kirjaimelta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video",
+        "content_hash": "sha256:c18bf7d1060bdf6a18ecbff176c82f2c74a4ac5f9f7a7f605d6408a4c3de8ba7"
+      }
+    }
+  ]
+}

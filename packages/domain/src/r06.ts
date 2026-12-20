@@ -7,6 +7,8 @@
  *  - `skills`: the skill set used for exposure balance (default: the four YKI skills);
  *  - `allowLabelledDrafts`: accept items with reviewStatus "labelled_draft" — content that the
  *    product already shows to learners clearly marked as not S2-reviewed (legacy cloze).
+ * "editor_checked" (owner decision 19.12.2026: an owner-accepted AI language-editor check) is accepted like
+ * "s2_approved"; the legacy reference never produces it, so parity holds.
  */
 export const R06_SKILLS = ["reading", "listening", "writing", "speaking"] as const;
 const MAX_OVERDUE_DAYS = 365;
@@ -72,7 +74,7 @@ export function rankR06Tasks(params: R06Params): R06Ranked[] {
   const counts: Record<string, number> = Object.fromEntries(skills.map(s => [s, 0]));
   for (const e of [...attempts, ...diagnostics]) if (e && skills.includes(e.skill as string)) counts[e.skill as string]! += 1;
   const least = Math.min(...Object.values(counts));
-  const approved = (t: R06Task) => t.reviewStatus === "s2_approved" || (allowLabelledDrafts && t.reviewStatus === "labelled_draft");
+  const approved = (t: R06Task) => t.reviewStatus === "s2_approved" || t.reviewStatus === "editor_checked" || (allowLabelledDrafts && t.reviewStatus === "labelled_draft");
   const valid = (t: R06Task) => {
     if (!t || typeof t.id !== "string" || !/^[a-z0-9_-]{1,100}$/i.test(t.id)) return false;
     if (!skills.includes(t.skill) || !approved(t) || t.redistributionCleared !== true || t.examOnly === true ||

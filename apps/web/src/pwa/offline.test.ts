@@ -122,9 +122,13 @@ describe("service worker (src/sw/sw.js, executed in a sandbox)", () => {
     const net: string[] = [];
     let online = true;
     const sandbox: Record<string, unknown> = {
-      MANIFEST: manifest, module: { exports: {} }, URL, Response, Promise, Number, String, Math,
+      MANIFEST: manifest, module: { exports: {} }, URL, Request, Response, Promise, Number, String, Math,
       caches: { open: c.open, keys: async () => [...c.all.keys()], delete: async (k: string) => c.all.delete(k) },
-      fetch: async (r: Request | string) => { const u = typeof r === "string" ? r : r.url; net.push(u); if (!online) throw new TypeError("offline"); return new Response("net:" + u); },
+      fetch: async (r: Request | string) => {
+        // The event's own request object passed on loses its Range header (as Firefox and WebKit did); a new Request keeps it.
+        const u = typeof r === "string" ? r : r.url, range = r instanceof Request ? r.headers.get("range") : null;
+        net.push(u); if (!online) throw new TypeError("offline"); return new Response("net:" + u + (range ? ` ${range}` : ""));
+      },
       self: { location: { href: "https://app.test/sw.js" }, registration: { scope: "https://app.test/" }, clients: { claim: async () => {} }, skipWaiting: () => { sandbox.skipped = true; },
         addEventListener: (t: string, f: (e: unknown) => void) => { listeners[t] = f; } },
     };
@@ -171,6 +175,12 @@ describe("service worker (src/sw/sw.js, executed in a sandbox)", () => {
     expect(await (await sw.run("fetch", { request: req("https://app.test/assets/story-y.mp3") }))!.text()).toBe("net:https://app.test/assets/story-y.mp3");
     expect((await (await sw.c.open("hospodar-media-v1")).match("https://app.test/assets/story-y.mp3"))).toBeUndefined();   // never cached implicitly
     expect(await sw.run("fetch", { request: req("https://other.test/x.mp3") })).toBeUndefined();                           // cross-origin untouched
+  });
+  it("a seek in a recording that is not saved reaches the server as a Range request (Firefox/WebKit lost the header when the request object was passed on)", async () => {
+    const sw = load();
+    expect(await (await sw.run("fetch", { request: req("https://app.test/assets/long-z.ogg", { range: "bytes=500000-" }) }))!.text())
+      .toBe("net:https://app.test/assets/long-z.ogg bytes=500000-");
+    expect(await (await sw.run("fetch", { request: req("https://app.test/assets/long-z.ogg") }))!.text()).toBe("net:https://app.test/assets/long-z.ogg");
   });
   it("activate removes old shell versions but keeps the learner's media packs", async () => {
     const sw = load();

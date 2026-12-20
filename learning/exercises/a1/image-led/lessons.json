@@ -1,12 +1,13 @@
 {
   "schema_version": "1.0.0",
   "status": "original_visual_tasks_with_verified_local_photos_teacher_review_pending_after_import",
-  "goal": "Progressive real-life image-led Finnish missions, A1.3 to B1.1; unreviewed learner production is always ungraded",
+  "goal": "Progressive real-life image-led Finnish missions, A1.3 to B1.2; unreviewed learner production is always ungraded",
   "levels": [
     "A1.3",
     "A2.1",
     "A2.2",
-    "B1.1"
+    "B1.1",
+    "B1.2"
   ],
   "mode": "LEARN",
   "review": "pending",
@@ -196,6 +197,342 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-19",
         "content_hash": "sha256:7e2eec865c93856f916afb39ced2576a7e374ed9c9e190eff11d09f07afc173b"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-tram-stop",
+      "title_uk": "Зупинка трамвая й автобуса",
+      "level": "A2.1",
+      "topic": "pysäkki",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kylteissä lukee? Millä sinä menet kouluun tai töihin?",
+      "scaffold_after_attempt_fi": [
+        "Kylteissä lukee Kaupin kampus.",
+        "Menen töihin raitiovaunulla, mutta joskus kävelen."
+      ],
+      "transfer_prompt_fi": "Olet uudessa kaupungissa etkä löydä oikeaa pysäkkiä. Kysy ohikulkijalta neuvoa.",
+      "image_id": "tampere-kaupin-kampus-pysakki",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:f1c53c6aadd5ede0cfa8cdb4613f99442e36fa6e54884ac0f82dbee96225cd60"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-tram-winter",
+      "title_uk": "Трамвай узимку",
+      "level": "A2.2",
+      "topic": "raitiovaunu",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Minne raitiovaunu menee? Miten sinä liikut kaupungissa talvella?",
+      "scaffold_after_attempt_fi": [
+        "Raitiovaunu menee Hervantaan.",
+        "Talvella kuljen bussilla, koska on liian liukasta pyöräillä."
+      ],
+      "transfer_prompt_fi": "Raitiovaunut eivät kulje tänään lumimyrskyn takia. Kirjoita esihenkilöllesi lyhyt viesti: kerro, että myöhästyt, ja kerro miksi.",
+      "image_id": "tampere-raitiovaunu-hameenkatu",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:4b3dcea54b65c7c851b04f6ca75370385dc4f724c4505b8e9bd86c6ea19d36f8"
+      }
+    },
+    {
+      "lesson_id": "a1-picture-tram-13",
+      "title_uk": "Трамвай улітку",
+      "level": "A1.3",
+      "topic": "raitiovaunu",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Millainen raitiovaunu on? Mikä sen numero on?",
+      "scaffold_after_attempt_fi": [
+        "Raitiovaunu on värikäs.",
+        "Sen numero on 13."
+      ],
+      "transfer_prompt_fi": "Kysy ystävältä, mikä raitiovaunu menee rautatieasemalle.",
+      "image_id": "helsinki-raitiovaunu-13",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:f213377e524e0b2d10be290bc6d0b15dd2d6315655a7459c1c657be2ccc789d8"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-pharmacy",
+      "title_uk": "Вітрина на вулиці",
+      "level": "A2.2",
+      "topic": "apteekki",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mikä liike kuvassa on? Mitä sieltä voi ostaa?",
+      "scaffold_after_attempt_fi": [
+        "Kuvassa on apteekki.",
+        "Sieltä voi ostaa lääkkeitä, esimerkiksi kipulääkettä ja flunssalääkettä."
+      ],
+      "transfer_prompt_fi": "Lääkäri on kirjoittanut sinulle reseptin. Kysy farmaseutilta, miten lääkettä otetaan ja voiko sen ottaa ruoan kanssa.",
+      "image_id": "oulu-apteekki",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:0cd6c5873081c86b66b98da373dfb53b908bd4b6ad749b857085f524cf0e465a"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-bottle-return",
+      "title_uk": "Автомати в магазині",
+      "level": "A2.1",
+      "topic": "pullonpalautus",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä tällä automaatilla tehdään? Mitä lapussa lukee?",
+      "scaffold_after_attempt_fi": [
+        "Automaattiin palautetaan tyhjiä pulloja ja tölkkejä.",
+        "Lapussa lukee, että automaatti on epäkunnossa."
+      ],
+      "transfer_prompt_fi": "Automaatti ei anna kuittia. Kerro asiasta kaupan kassalla ja kysy, mitä voit tehdä.",
+      "image_id": "turku-pullonpalautus",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:44bf2229f0f80bba82172e40cfc578ac16219f12f172a3c041408103963b93af"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-kela-centre",
+      "title_uk": "Будинок служб у Вуосаарі",
+      "level": "B1.1",
+      "topic": "palvelut",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä palveluja tässä talossa on? Missä asioissa tarvitset niitä?",
+      "scaffold_after_attempt_fi": [
+        "Talossa on perhekeskus, terveys- ja hyvinvointikeskus ja Kelan palvelupiste.",
+        "Kelasta voi hakea esimerkiksi asumistukea tai lapsilisää."
+      ],
+      "transfer_prompt_fi": "Kela pyytää sinulta lisäselvitystä hakemukseesi. Kirjoita lyhyt viesti: kerro, mitä liitteitä lähetät ja milloin.",
+      "image_id": "vuosaari-hyvinvointikeskus-kela",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:0faa8b88b2cf99c7cbb3d26efff5f7c8b0448f4916cb3af2d115b8c928a66cc4"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-emergency",
+      "title_uk": "Біля входу до лікарні",
+      "level": "B1.1",
+      "topic": "päivystys",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mikä paikka tämä on? Milloin menet päivystykseen ja milloin terveysasemalle?",
+      "scaffold_after_attempt_fi": [
+        "Tämä on sairaalan päivystys.",
+        "Jos asia on kiireellinen, soitan ensin Päivystysapuun 116117 ja menen tarvittaessa päivystykseen. Muuten varaan ajan terveysasemalta."
+      ],
+      "transfer_prompt_fi": "Ystäväsi lapsella on yöllä korkea kuume. Neuvo ystävääsi: mihin hänen kannattaa soittaa ensin ja mitä hänen pitää kertoa?",
+      "image_id": "jyvaskyla-nova-paivystys",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:8e553eef51a50e1a6174808b76a3cd2fdb238f61b819b15b84f6bb10905e88ed"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-waste-yard",
+      "title_uk": "Подвір'я багатоквартирного будинку",
+      "level": "A2.2",
+      "topic": "jätteet",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä näet talon pihalla? Mitä jätteitä sinun taloyhtiössäsi lajitellaan?",
+      "scaffold_after_attempt_fi": [
+        "Pihalla on jäteastioita eri jätteille.",
+        "Taloyhtiössämme lajitellaan biojäte, kartonki, lasi ja metalli."
+      ],
+      "transfer_prompt_fi": "Uusi naapuri laittaa biojätteen sekajäteastiaan. Neuvo häntä ystävällisesti.",
+      "image_id": "tampere-taloyhtion-jatepiste",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:1f203a40c5cad2fe8e2c15c2571efde4513db54e4a033a47375e62fca731d734"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-recycling-bins",
+      "title_uk": "Контейнери для сортування",
+      "level": "A2.1",
+      "topic": "kierrätys",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä astioissa lukee? Mihin astiaan laitat vanhan sanomalehden?",
+      "scaffold_after_attempt_fi": [
+        "Astioissa lukee paperi, metalli ja kuivajäte.",
+        "Vanha sanomalehti menee paperinkeräykseen."
+      ],
+      "transfer_prompt_fi": "Sinulla on tyhjä säilyketölkki ja tyhjä lasipurkki. Kerro, mihin viet ne.",
+      "image_id": "jyvaskyla-lajittelupiste",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:b2291e42f005e45676e5de7108b2adff047bb48df98b2cf8b49bf2cf76d4d3fd"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-ecopoint",
+      "title_uk": "Пункт приймання вторсировини",
+      "level": "A2.2",
+      "topic": "kierrätys",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä tähän kierrätyspisteeseen voi viedä? Missä se on?",
+      "scaffold_after_attempt_fi": [
+        "Tänne voi viedä paristoja, metallia, kartonkia, paperia, vaatteita ja lasia.",
+        "Kierrätyspiste on pysäköintihallissa."
+      ],
+      "transfer_prompt_fi": "Muutat pois, ja sinulla on paljon vanhoja vaatteita. Kysy naapurilta, minne ne voi viedä.",
+      "image_id": "helsinki-ekopiste-pysakointihalli",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:61bb5cf3252bf059dfeedbb6aed9044fcca5576e23956fb39bc14fbe3001cc75"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-airport-recycling",
+      "title_uk": "Урни під навісом",
+      "level": "B1.1",
+      "topic": "kierrätys matkalla",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Missä tämä kierrätyspiste on? Miksi siinä on monta roska-astiaa?",
+      "scaffold_after_attempt_fi": [
+        "Kierrätyspiste on lentoaseman edessä.",
+        "Eri jätteet lajitellaan, jotta ne voidaan kierrättää."
+      ],
+      "transfer_prompt_fi": "Ystäväsi tulee Suomeen ensimmäistä kertaa. Kirjoita hänelle lyhyt ohje siitä, miten jätteet lajitellaan Suomessa.",
+      "image_id": "rovaniemi-lentoasema-ekopiste",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:ea852b7b1b8d836d1dbeb42d3d5abe735a0babdee270f96cefab239e88d5a338"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-police",
+      "title_uk": "Цегляний будинок у Мальмі",
+      "level": "B1.1",
+      "topic": "poliisi",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mikä rakennus kuvassa on? Mitä asioita poliisiasemalla voi hoitaa?",
+      "scaffold_after_attempt_fi": [
+        "Kuvassa on Malmin poliisitalo.",
+        "Poliisiasemalla voi esimerkiksi hakea passia tai henkilökorttia."
+      ],
+      "transfer_prompt_fi": "Lompakkosi on kadonnut. Tee katoamisilmoitus: kerro, missä ja milloin lompakko katosi ja mitä siinä oli.",
+      "image_id": "helsinki-malmin-poliisitalo",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:a9f383cbd5e86bc8b4b6530f5e9602c77b064efc8169590252c094ae0e2bcd83"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-polling-station",
+      "title_uk": "Табличка біля воріт",
+      "level": "B1.2",
+      "topic": "vaalit",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mihin kyltti neuvoo? Mitä tässä rakennuksessa tapahtuu vaalipäivänä?",
+      "scaffold_after_attempt_fi": [
+        "Kyltti neuvoo tien äänestysalueen vaalihuoneistoon.",
+        "Vaalipäivänä ihmiset tulevat tänne äänestämään."
+      ],
+      "transfer_prompt_fi": "Työkaverisi kysyy, kuka saa äänestää kuntavaaleissa ja mitä äänestyspaikalle pitää ottaa mukaan. Kerro, mitä tiedät, ja neuvo, mistä hän voi tarkistaa asian.",
+      "image_id": "oulu-aanestyspaikka",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:420d43611c19d04320d3b357f4f9583134f1f4e38158ccaec13438c023e41b21"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-school",
+      "title_uk": "Школа",
+      "level": "A2.2",
+      "topic": "koulu",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Millainen rakennus kuvassa on? Missä sinä olet opiskellut?",
+      "scaffold_after_attempt_fi": [
+        "Kuvassa on koulu, jossa on suuret ikkunat.",
+        "Opiskelin Ukrainassa ammattikoulussa, ja nyt opiskelen suomea."
+      ],
+      "transfer_prompt_fi": "Lapsesi aloittaa koulun Suomessa. Kirjoita opettajalle lyhyt viesti: esittele itsesi ja kysy, mitä lapsen pitää ottaa mukaan ensimmäisenä koulupäivänä.",
+      "image_id": "vantaa-ilolan-koulu",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:c7ae18ba16fa46f66863c1a8d28b1a1e50fcdecb17c6964fd2f9cf9feba8f959"
       }
     },
     {

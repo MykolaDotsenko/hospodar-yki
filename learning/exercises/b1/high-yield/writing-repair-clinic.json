@@ -333,7 +333,7 @@
         },
         {
           "fragment_fi": "Minä tykkään lukea.",
-          "why_uk": "Лист закінчується без пропозиції зустрітися — одна умова завдання не виконана. Кожне речення ще й починається з «Minä»: особа вже видна із закінчення дієслова.",
+          "why_uk": "Лист закінчується без пропозиції зустрітися, і не сказано, що ти зараз робиш у Фінляндії: дві умови завдання не виконані. Кожне речення ще й починається з «Minä»: особа вже видна із закінчення дієслова.",
           "focus": "task_fulfilment"
         }
       ],
@@ -349,7 +349,12 @@
         "Чи відповідає стиль ситуації?",
         "Чи є зрозумілі логічні зв'язки?",
         "Чи можеш написати новий текст без підказок?"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:a92d6cdae3e64e266e10bf357c832d0c627d83d031c41e1675bde11819db8695"
+      }
     },
     {
       "id": "b1-clinic-008",
@@ -373,7 +378,7 @@
         },
         {
           "fragment_fi": "Tule minun kanssa",
-          "why_uk": "Після kanssa займенник має присвійний суфікс: «kanssani» або «minun kanssani». Запрошення ввічливіше як питання: «Tulisitko kanssani?»",
+          "why_uk": "Із займенником minun післяйменник kanssa отримує присвійний суфікс: «minun kanssani» або коротко «kanssani». Запрошення ввічливіше як питання: «Tulisitko kanssani?»",
           "focus": "grammar"
         },
         {
@@ -394,7 +399,12 @@
         "Чи відповідає стиль ситуації?",
         "Чи є зрозумілі логічні зв'язки?",
         "Чи можеш написати новий текст без підказок?"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:6eb57d401013aeca519e5d24f51275292486165b08e730d42fbeb9c772fe212e"
+      }
     },
     {
       "id": "b1-clinic-009",
@@ -429,7 +439,7 @@
       ],
       "model_fi": "Hei!\n\nMinulla on aika hammaslääkärille maanantaina 9.3. kello 10.30. Valitettavasti en pääse tulemaan, koska lapseni sairastui ja hoidan häntä kotona. Voisinko saada uuden ajan? Minulle sopisivat parhaiten aamupäivät ensi viikolla. Minut tavoittaa numerosta 040 123 4567.\n\nYstävällisin terveisin\nOlena Kovalenko",
       "transfer_fi": "Kirjoita terveysasemalle. Kerro, että työnantajasi pyytää lääkärintodistusta sairauslomasta, ja kysy, miten saat sen.",
-      "feedback_uk": "Установа має знайти твій запис і відповісти без уточнень: який час, чому скасовуєш, що просиш і як із тобою зв'язатися.",
+      "feedback_uk": "Установа має знайти твій запис і відповісти без уточнень: який час, чому не можеш прийти, що просиш і як із тобою зв'язатися.",
       "model_visibility": "after_attempt",
       "draft_status": "deliberately_incomplete_with_errors",
       "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
@@ -439,7 +449,12 @@
         "Чи відповідає стиль ситуації?",
         "Чи є зрозумілі логічні зв'язки?",
         "Чи можеш написати новий текст без підказок?"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:f43bcf26e658eeaedf8c415c8528ca5c9591dd104115083b32ac7d0dfd79cef0"
+      }
     },
     {
       "id": "b1-clinic-010",
@@ -468,13 +483,13 @@
         },
         {
           "fragment_fi": "Ihmiset tarvitsee autot",
-          "why_uk": "Дієслово в множині: «ihmiset tarvitsevat autoja». І головне: проблема названа, але без рішення, а завдання його вимагає.",
-          "focus": "coherence"
+          "why_uk": "Дієслово в множині: «ihmiset tarvitsevat», а tarvita завжди керує партитивом: «tarvitsevat autoja». І головне: проблема названа, але без рішення, а завдання його вимагає.",
+          "focus": "task_fulfilment"
         }
       ],
       "model_fi": "Autoton keskusta olisi hyvä ratkaisu\n\nKannatan sitä, että kaupungin keskustasta tehdään autoton alue. Ensinnäkin ilma olisi puhtaampi ja melu vähenisi, koska keskustassa ajaisi vähemmän autoja. Toiseksi kävelijöillä ja pyöräilijöillä olisi enemmän tilaa, ja kadut olisivat turvallisempia esimerkiksi lapsille.\n\nToisaalta autoton keskusta voi olla hankala ihmisille, jotka eivät pysty kävelemään pitkiä matkoja. Siksi keskustaan pitäisi järjestää hyvät bussiyhteydet ja muutama pysäköintipaikka liikuntarajoitteisille.\n\nOlena Kovalenko, Tampere",
-      "transfer_fi": "Kirjoita mielipide siitä, pitäisikö taloyhtiöiden kierrättää enemmän ja miten asukkaita voisi auttaa lajittelemaan jätteet.",
-      "feedback_uk": "Позиція + дві різні причини + чесно названа проблема з рішенням — це повна аргументація для думки в газеті.",
+      "transfer_fi": "Kirjoita mielipidekirjoitus siitä, pitäisikö taloyhtiöiden kierrättää enemmän ja miten asukkaita voisi auttaa lajittelemaan jätteet.",
+      "feedback_uk": "Позиція + дві різні причини + чесно названа проблема з рішенням — це повна аргументація для читацького листа в газету.",
       "model_visibility": "after_attempt",
       "draft_status": "deliberately_incomplete_with_errors",
       "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
@@ -484,7 +499,12 @@
         "Чи відповідає стиль ситуації?",
         "Чи є зрозумілі логічні зв'язки?",
         "Чи можеш написати новий текст без підказок?"
-      ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-19-media",
+        "content_hash": "sha256:31ee37552332e03737f5257150cf7d7946e15e0a719d9c875d3b3db5f1f362fa"
+      }
     }
   ]
 }

@@ -9,7 +9,18 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-LICENSE="CC BY-SA 4.0"
+# Open licences a photo may carry, each with its one canonical deed URL (AGENTS rule 8: CC0, CC BY, CC BY-SA, PD).
+LICENSES={"CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/",
+          "CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/","CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/",
+          "CC0":"https://creativecommons.org/publicdomain/zero/1.0/"}
+# The allowlist: a new photo is added here on purpose, with its source record, binary row and ungraded mission.
+EXPECTED_IDS={"kauppatori-turku","s-market-kauppa","kerava-kerrostalo","espoo-bussipysakki","turku-paakirjasto","intercity-junassa","maunula-terveysasema","qwensel-kahvila-turku",
+    # search round 19.12.2026
+    "tampere-kaupin-kampus-pysakki","tampere-raitiovaunu-hameenkatu","helsinki-raitiovaunu-13","oulu-apteekki","turku-pullonpalautus","vuosaari-hyvinvointikeskus-kela",
+    "jyvaskyla-nova-paivystys","tampere-taloyhtion-jatepiste","jyvaskyla-lajittelupiste","helsinki-ekopiste-pysakointihalli","rovaniemi-lentoasema-ekopiste",
+    "helsinki-malmin-poliisitalo","oulu-aanestyspaikka","vantaa-ilolan-koulu",
+    # search round 20.12.2026
+    "karkola-apteekki","seinajoki-kela","voisalmi-palvelut"}
 def check(root:Path=ROOT,require_pictures:bool=False)->list[str]:
     errors=[]
     def load(rel):
@@ -48,8 +59,7 @@ def check(root:Path=ROOT,require_pictures:bool=False)->list[str]:
     for f in (root/"assets/images/illustrations").glob("*.svg"):
         if f not in files:errors.append("Unlisted learning illustration "+str(f))
     sources=load("assets/images/pictures/sources.json").get("items",[])
-    expected_ids={"kauppatori-turku","s-market-kauppa","kerava-kerrostalo","espoo-bussipysakki","turku-paakirjasto","intercity-junassa","maunula-terveysasema","qwensel-kahvila-turku","karkola-apteekki","seinajoki-kela","voisalmi-palvelut"}
-    if {x.get("id") for x in sources}!=expected_ids or len(sources)!=len(expected_ids):
+    if {x.get("id") for x in sources}!=EXPECTED_IDS or len(sources)!=len(EXPECTED_IDS):
         errors.append("Picture source allowlist drift")
     source_by_id={x.get("id"):x for x in sources}
     by_path=set()
@@ -58,15 +68,15 @@ def check(root:Path=ROOT,require_pictures:bool=False)->list[str]:
         if not p.startswith("assets/images/pictures/") or not p.endswith(".jpg") or ".." in Path(p).parts or p in by_path:
             errors.append("Unsafe or repeated picture path "+p)
         by_path.add(p)
-        if source.get("license")!=LICENSE or source.get("license_url")!="https://creativecommons.org/licenses/by-sa/4.0/":
+        if source.get("license") not in LICENSES or source.get("license_url")!=LICENSES[source.get("license")]:
             errors.append("Unapproved photo license "+p)
         if not all(source.get(k) for k in ("author","source_url","alt_fi","alt_uk","prompt_fi")):
             errors.append("Missing photo attribution/alt "+p)
         if source.get("offline_ready") is not False:
             errors.append("Sources are not a readiness record "+p)
     lessons=load("learning/exercises/a1/image-led/lessons.json").get("items",[])
-    if len(lessons)!=len(expected_ids) or {lesson.get("image_id") for lesson in lessons}!=expected_ids:
-        errors.append("Expected one independent Finnish mission per approved photo")
+    if {x.get("image_id") for x in lessons}!=set(source_by_id) or len(lessons)!=len(source_by_id):
+        errors.append("Expected exactly one image-driven independent Finnish mission per photo")
     seen_lessons=set()
     for lesson in lessons:
         lid=lesson.get("lesson_id")
@@ -101,10 +111,11 @@ def check(root:Path=ROOT,require_pictures:bool=False)->list[str]:
                 errors.append("Bad JPEG header/trailer "+path)
             if len(raw)!=row.get("bytes") or hashlib.sha256(raw).hexdigest()!=row.get("sha256"):
                 errors.append("JPEG byte count/hash mismatch "+path)
-            if row.get("state")!="verified_binary" or row.get("license")!=LICENSE or not row.get("alt_fi") or not row.get("alt_uk"):
+            if (row.get("state")!="verified_binary" or row.get("license")!=original.get("license") or row.get("license_url")!=original.get("license_url")
+                    or not row.get("author") or row.get("author")!=original.get("author") or not row.get("alt_fi") or not row.get("alt_uk")):
                 errors.append("Picture rights/QA incomplete "+path)
-        if require_pictures and (len(ready)!=len(expected_ids) or data.get("status")!="binary_sha256_validated"):
-            errors.append("Not all approved photo binaries committed")
+        if require_pictures and (len(ready)!=len(sources) or data.get("status")!="binary_sha256_validated"):
+            errors.append("Not all photo binaries committed")
     elif require_pictures:
         errors.append("Photo availability missing: no verified pictures")
     actual={p.relative_to(root).as_posix() for p in (root/"assets/images/pictures").glob("*.jpg")}
@@ -121,4 +132,4 @@ if __name__=="__main__":
     problems=check(require_pictures=args.require_pictures)
     for issue in problems:print("FAIL:",issue,file=sys.stderr)
     if problems:raise SystemExit(1)
-    print("PASS visual: 6 local lesson SVGs + attributable picture allowlist; photo bytes checked when present.")
+    print(f"PASS visual: local lesson SVGs + {len(EXPECTED_IDS)} attributable open-licensed photos, one ungraded mission each; photo bytes checked when present.")

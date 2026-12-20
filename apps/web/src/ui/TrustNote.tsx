@@ -10,7 +10,7 @@ import { IN_RELEASE, draftCount } from "../content/release.ts";
  *  19.12.2026; who checked is said once, on Home). Without `of` the note stays — a screen that does not say what it
  *  shows cannot drop its label. */
 export function TrustNote({ many, of, children }: { many?: boolean; of?: unknown; children?: ReactNode }) {
-  // A release build shows only S2-published items, so "draft" would be false there; the rest of the note
+  // A release build shows only S2-published or editor-checked items, so "draft" would be false there; the rest of the note
   // (e.g. "no automatic grading", "not a CEFR level") stays true and is kept.
   if (IN_RELEASE) return children ? <p className="muted" data-trust-note="release">{children}</p> : null;
   const shown: readonly unknown[] | null = of === undefined ? null : Array.isArray(of) ? of : [of];

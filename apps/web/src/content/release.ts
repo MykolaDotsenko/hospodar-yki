@@ -1,9 +1,10 @@
 /**
  * The build's release channel (docs/29 stage 1, code queue 2). `VITE_HOSPODAR_CHANNEL=release` at build time makes a
- * release build: every learner pool keeps only S2-published items, the reviewer workspace is not reachable, and an
- * empty pool is shown as "not reviewed yet". Any other value (or none) is the beta build used today: all drafts, labelled.
+ * release build: every learner pool keeps only S2-published or editor-checked items (owner decision 19.12.2026), the
+ * reviewer workspace is not reachable, and an empty pool is shown as "not checked yet". Any other value (or none) is the
+ * beta build: every item, the unchecked ones labelled as drafts.
  */
-import { isPublishedItem, needsDraftNote, releaseChannelOf, releasePool, type ReleaseChannel } from "@hospodar/domain";
+import { isPublishedItem, isReleasableItem, needsDraftNote, releaseChannelOf, releasePool, type ReleaseChannel } from "@hospodar/domain";
 
 export const CHANNEL: ReleaseChannel = releaseChannelOf(import.meta.env.VITE_HOSPODAR_CHANNEL);
 export const IN_RELEASE = CHANNEL === "release";
@@ -72,16 +73,18 @@ export function contentCheckSummary(): { units: number; drafts: number } {
   return { units: draftById.size, drafts };
 }
 /**
- * The one sentence about who has checked the exercises (Home). Release: only S2-published items reach learners. Beta: the
- * owner-accepted language-editor round is named for what it is — never as a teacher's review (owner decision 19.12.2026).
+ * The one sentence about who has checked the exercises (Home). The owner-accepted language-editor round is named for what
+ * it is — never as a teacher's review (owner decisions 19.12.2026). Release: unchecked drafts are not shown at all.
  */
 export function contentStatusUk(): string {
-  if (IN_RELEASE) return "Вправи перевірив і опублікував викладач фінської як другої мови (S2).";
   const { units, drafts } = contentCheckSummary();
+  if (IN_RELEASE) return units === 0 || drafts === units ? "У цій збірці ще немає перевірених вправ."
+    : "Фінську мову, ключі й переклади у вправах перевірив мовний редактор-ШІ; викладач фінської як другої мови (S2) їх ще не перевіряв."
+      + (drafts > 0 ? " Завдання, які цю перевірку не пройшли, у цій збірці не показано." : "");
   if (units === 0 || drafts === units) return "Вправи — чернетки, ще не перевірені викладачем фінської як другої мови (S2).";
   return "Фінську мову, ключі й переклади у вправах перевірив мовний редактор-ШІ; викладач фінської як другої мови (S2) їх ще не перевіряв."
     + (drafts > 0 ? " Завдання, які цю перевірку не пройшли, позначено як чернетки." : "");
 }
 /** How many of the things shown still need the draft note. */
 export const draftCount = (shown: readonly unknown[]): number => shown.filter(x => showsDraft(x)).length;
-export { isPublishedItem };
+export { isPublishedItem, isReleasableItem };

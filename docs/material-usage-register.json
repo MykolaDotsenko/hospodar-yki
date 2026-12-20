@@ -39,6 +39,13 @@
       "record": "sources/audio/SEARCH-ROUND-2026-12-18.md"
     },
     {
+      "date": "2026-12-19",
+      "scope_uk": "Систематичне наповнення медіа A1.3–B2.1 (рішення власника): реалістичні фото фінських життєвих ситуацій з Commons, живі фінські записи (Commons, Lingua Libre), YouTube-посилання з перевіркою назви й каналу через oEmbed, огляд зовнішніх сервісів перевірки. Глави й субтитри YouTube не прочитано (сторінка згоди на недозволеному хості).",
+      "found": 128,
+      "added": 31,
+      "record": "sources/audio/SEARCH-ROUND-2026-12-19.md"
+    },
+    {
       "date": "2026-12-20",
       "scope_uk": "Медіа: Wikimedia — 19 записів і 3 фото, YouTube — 4 відео, кандидати на відео й корпуси; права і контроль цілісності.",
       "found": 30,
@@ -114,6 +121,12 @@
       "path": "learning/exercises/b1/audio-long/source-lessons.json",
       "reason": "NOT_LEARNER_MATERIAL",
       "note_uk": "Вихідний сценарій для синтезу довгих аудіоуроків; застосунок використовує готовий lessons.json."
+    },
+    {
+      "path": "sources/audio/commons-finnish-audio-candidates-2026-12-19.json",
+      "reason": "TO_CONNECT",
+      "note_uk": "97 живих фінських записів з Commons/Lingua Libre з перевіреними відкритими ліцензіями (40 для пар за довготою, 57 фраз); файли ще не завантажено — Commons обмежував запити (HTTP 429).",
+      "plan_uk": "Етап 2: завантажити в assets/audio/open, прослухати й звірити сказаний текст; пари tällä–täällä, siinä–sinä, jo–joo, päivä–päivää — у тренажер довготи поряд із записами людей, фрази — у картки фраз. Повні пари tuli/tuuli/tulli записують люди."
     }
   ]
 }

@@ -21,6 +21,7 @@ import masterclassLessons from "../../../../learning/exercises/b1/masterclasses/
 import ophMissions from "../../../../sources/audio/oph-adult-spoken-finnish-2026-10.json";
 import verifiedMissions from "../../../../sources/learning/a2-b1-verified-source-missions-2026-10.json";
 import dialogueMissions from "../../../../sources/audio/authentic-dialogues-2026-10.json";
+import videoMissions from "../../../../sources/youtube/youtube-video-missions-2026-12.json";
 import dialogues from "../../../../learning/exercises/b1/contextual/dialogues-v1.json";
 import moves from "../../../../learning/exercises/b1/contextual/negotiation-moves-v1.json";
 import reading from "../../../../learning/exercises/b1/contextual/reading-pack-v1.json";
@@ -65,7 +66,8 @@ export const NO_FINNISH_FILES = ["learning/exercises/b1/feedback-rubrics.json", 
 /** Mission catalogs in sources/ whose original Finnish task texts learners see; mirrors REVIEWABLE_SOURCE_CATALOGS in
  *  scripts/validate_content_publication.py (reviewBanks.test.ts checks they agree). */
 export const REVIEWABLE_SOURCE_CATALOGS = ["sources/audio/oph-adult-spoken-finnish-2026-10.json",
-  "sources/learning/a2-b1-verified-source-missions-2026-10.json", "sources/audio/authentic-dialogues-2026-10.json"];
+  "sources/learning/a2-b1-verified-source-missions-2026-10.json", "sources/audio/authentic-dialogues-2026-10.json",
+  "sources/youtube/youtube-video-missions-2026-12.json"];
 
 export const unitId = (item: Json) => String(item.id ?? item.lesson_id ?? item.task_id ?? "");
 const LABEL_KEYS = ["prompt_fi", "title_fi", "expression_fi", "construction_fi", "question_fi", "stimulus_fi", "source_fi", "initial_prompt_fi",
@@ -181,6 +183,10 @@ export const reviewBanks: ReviewBank[] = [
     where_uk: "Місії із зовнішніми джерелами: власне завдання до діалогів видавця (лише посилання)",
     walk: { screen: "external", perItem: false },
     ...rows(dialogueMissions, "items", "sources/audio/authentic-dialogues-2026-10.json") },
+  { id: "missions-video", title_uk: "Місії: відео на YouTube", skills: ["listening", "speaking", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Місії із зовнішніми джерелами: власне завдання до відео (відео лише за посиланням на YouTube, не копіюється і не вбудовується); перевірити себе після повторного перегляду, нова ситуація, пізніше з пам'яті",
+    walk: { screen: "external", perItem: false },
+    ...rows(videoMissions, "items", "sources/youtube/youtube-video-missions-2026-12.json") },
   { id: "forms", title_uk: "Форма слова в реченні (корпус UD Finnish FTB, CC BY 4.0)", skills: ["writing"], audio: false,
     source: { kind: "licensed", license: "CC BY 4.0" },
     where_uk: "Практика → «Форма слова в реченні»: самопорівняння, без оцінки; речення з корпусу, потрібне редагування S2 (архаїчний чи літературний контекст)",

@@ -1,6 +1,6 @@
 {
   "schema": "hospodar-editor-checks-v1",
-  "about_uk": "Раунди перевірки мовним редактором. Це НЕ рецензія викладача S2: позначка editor_check у завданні прибирає з бета-версії напис «Чернетка» лише для цього завдання. У релізі учні й далі отримують тільки завдання зі статусом published після рецензії S2. Будь-яка зміна тексту завдання робить позначку недійсною (validate_content_publication.py).",
+  "about_uk": "Раунди перевірки мовним редактором. Це НЕ рецензія викладача S2 і ніколи не позначається як вона. Позначка editor_check у завданні прибирає напис «Чернетка» для цього завдання, і за рішенням власника 19.12.2026 таке завдання отримують учні й у збірці випуску; неперевірені завдання до неї не потрапляють. Будь-яка зміна тексту завдання робить позначку недійсною (validate_content_publication.py).",
   "rounds": [
     {
       "id": "2026-12-19",
@@ -149,26 +149,6 @@
           "reason_uk": "У тексті «Pakettia noutaessa tarvitaan» (правильно «noudettaessa») і «käytettävyydestä» (краще «käyttöajoista»); текст озвучено, тому виправлення — разом із новим записом."
         },
         {
-          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
-          "id": "b1-clinic-007",
-          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
-        },
-        {
-          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
-          "id": "b1-clinic-008",
-          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
-        },
-        {
-          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
-          "id": "b1-clinic-009",
-          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
-        },
-        {
-          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
-          "id": "b1-clinic-010",
-          "reason_uk": "Нове завдання, написане після раунду 19.12.2026 тим самим ШІ, що й перевіряв: власний текст не перевіряють самі. Чекає на окрему перевірку."
-        },
-        {
           "file": "learning/exercises/a1/image-led/lessons.json",
           "id": "a1-picture-pharmacy",
           "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
@@ -214,6 +194,184 @@
           "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
         }
       ]
+    },
+    {
+      "id": "2026-12-19-media",
+      "checked_at": "2026-12-19",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-19",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-19-media.md",
+      "not_checked_uk": "Перевірено лише ці 18 нових завдань (14 фото-місій пошукового раунду 19.12.2026 і 4 завдання клініки письма, написані після першого раунду). Рецензія викладача S2 не проводилась.",
+      "files": [
+        "learning/exercises/a1/image-led/lessons.json",
+        "learning/exercises/b1/high-yield/writing-repair-clinic.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-tram-stop"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-tram-winter"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a1-picture-tram-13"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-pharmacy"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-bottle-return"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-kela-centre"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-emergency"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-waste-yard"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-recycling-bins"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-ecopoint"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-airport-recycling"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-police"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-polling-station"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-school"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-007"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-008"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-009"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-010"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-20-video",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-video.md",
+      "not_checked_uk": "Перевірено лише тексти 16 відеомісій. Самих відео ніхто не дивився: чи відео містить те, про що питає завдання, і чи воно доступне, має перевірити людина. Рецензія викладача S2 не проводилась.",
+      "files": [
+        "sources/youtube/youtube-video-missions-2026-12.json"
+      ],
+      "units": [
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-asumiskustannukset"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-palkasta-palkkaan"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-hotellihuoneen-varaus"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-hotellin-pyykinpesu"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kahvihuoneen-fraasit"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-sairaana"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-veeran-tyohaastattelu"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-lauran-paiva"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tapaamisen-sopiminen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kerro-itsestasi"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-janetin-flunssa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tyovuoron-vaihtaminen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-toista-myohastyminen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-hammashuolto"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-selkosanomat"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-miten-se-kirjoitetaan"
+        }
+      ],
+      "unchecked": []
     }
   ]
 }

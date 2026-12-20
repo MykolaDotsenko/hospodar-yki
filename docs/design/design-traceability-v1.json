@@ -1,6 +1,6 @@
 {
   "schema": "hospodar-design-traceability-v1",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "purpose": "Every design/UX requirement from the canonical spec and research has an honest implementation status; ENFORCED and PARTIAL entries point to tests that exist. Checked by scripts/validate_design_traceability.py. Status describes the product, not a learning effect.",
   "sources": [
     "docs/15-two-modes-skill-scopes.md",
@@ -2480,19 +2480,19 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build no pool holds an unpublished item (today nothing is published, so every pool is empty)"
+          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "a published item does reach the release pool, and the draft next to it does not"
+          "contains": "a published or editor-checked item reaches the release pool; an S2-approved-but-unpublished one and a bare draft do not"
         },
         {
           "file": "packages/domain/test/release.test.ts",
-          "contains": "a release pool holds only published items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out"
+          "contains": "a release pool holds only published (or editor-checked) items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section and the YKI rehearsal show «Ще не перевірено» instead of drafts"
+          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
@@ -2507,7 +2507,7 @@
           "contains": "def test_an_item_no_review_can_lift_is_not_published"
         }
       ],
-      "gap": "Release gate built end to end: S2 reviewer workspace → decisions file (apply_review_decisions.py, s2_reviewed) → editor publishes (publish_reviewed.py, published) → a release build (VITE_HOSPODAR_CHANNEL=release) gives learners only published items, EXAM forms only when all their tasks are published; the beta build labels every draft. 0 items are S2-reviewed or published yet: the human S2 review is the open step."
+      "gap": "Release gate built end to end: S2 reviewer workspace → decisions file (apply_review_decisions.py, s2_reviewed) → editor publishes (publish_reviewed.py, published) → a release build (VITE_HOSPODAR_CHANNEL=release) gives learners only S2-published or owner-accepted AI-editor-checked LEARN items; unchecked EXAM tasks remain excluded and the beta build labels unchecked drafts. 0 items are S2-reviewed or published yet: the human S2 review is the open step."
     },
     {
       "id": "GL-02",
@@ -3612,18 +3612,18 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build no pool holds an unpublished item (today nothing is published, so every pool is empty)"
+          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
         },
         {
           "file": "packages/domain/test/release.test.ts",
-          "contains": "a release pool holds only published items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out"
+          "contains": "a release pool holds only published (or editor-checked) items — S2-approved but unpublished, drafts, withdrawn and bare claims stay out"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: a session plan offers no draft — with nothing published it says so instead of planning"
+          "contains": "release build: a session plan offers only checked tasks — none carries a draft label"
         }
       ],
-      "gap": "In a release build the ranker and the session plan get only S2-published tasks (labelled drafts are not allowed); the beta build still ranks labelled drafts via allowLabelledDrafts. 0 items published; rights/offline filters unchanged."
+      "gap": "In a release build the ranker and the session plan get only checked tasks — S2-published or editor-checked (owner decision 19.12.2026; R06 reviewStatus \"editor_checked\") — and no labelled draft; the beta build still ranks labelled drafts via allowLabelledDrafts. Rights/offline filters unchanged."
     },
     {
       "id": "R6-04",
@@ -4698,11 +4698,11 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build no pool holds an unpublished item (today nothing is published, so every pool is empty)"
+          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section and the YKI rehearsal show «Ще не перевірено» instead of drafts"
+          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
@@ -4745,7 +4745,7 @@
           "contains": "def test_edit_after_the_check_fails"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice, and item-writing cues beside a key for the reviewer to judge — the key clearly the longest option, or the only option found word for word in the text); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately. Owner decision 19.12.2026: an owner-accepted AI language-editor round (learning/editor-checks.json, 266 logged fixes, 636 units marked, 18 left as drafts with reasons) drops only the beta per-task draft note; it is not an S2 review and no item is s2_reviewed/published — the S2 gate is unchanged."
+      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice, and item-writing cues beside a key for the reviewer to judge — the key clearly the longest option, or the only option found word for word in the text); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows S2-published or owner-accepted AI-editor-checked LEARN items; no S2-published items yet); EXAM items are reviewed separately. Owner decision 19.12.2026: an owner-accepted AI language-editor round (learning/editor-checks.json, 266 logged fixes, 636 units marked, 18 left as drafts with reasons) removes the draft note and admits the checked LEARN unit to release (owner decision 19.12.2026); it is not an S2 review and no item is s2_reviewed/published."
     },
     {
       "id": "QL-02",
@@ -5640,7 +5640,7 @@
           "contains": "every content file a LEARN screen loads is reviewable here, except EXAM-only files"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately."
+      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows S2-published or owner-accepted AI-editor-checked LEARN items; no S2-published items yet); EXAM items are reviewed separately."
     },
     {
       "id": "CURATED-02",
@@ -5934,11 +5934,39 @@
           "contains": "test_material_search_is_logged_with_a_record_and_reported_when_due_never_failing_ci_for_time"
         },
         {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "search round 19.12.2026 (CURATED-10): a new open-licensed photo lives in its life place with its own mission"
+        },
+        {
+          "file": "scripts/tests/test_validate_visual_assets.py",
+          "contains": "test_photo_without_its_own_mission_is_rejected"
+        },
+        {
+          "file": "scripts/tests/test_validate_visual_assets.py",
+          "contains": "test_photo_license_url_must_match_its_licence"
+        },
+        {
+          "file": "apps/web/e2e/external-missions.spec.ts",
+          "contains": "video mission (CURATED-10): a YouTube video in its life place — opened only as a link, own answer about what was heard first, self-check after, a new situation without the video, a recall in a week; nothing scored"
+        },
+        {
+          "file": "packages/domain/test/external-mission.test.ts",
+          "contains": "video mission: only a plain watch page of a learning video is linked — no other YouTube address, no official YKI, no teacher-page trick"
+        },
+        {
+          "file": "scripts/validate_youtube_video_catalog.py",
+          "contains": "a video that shows a model answer is not a mission source"
+        },
+        {
           "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
           "contains": "Kielibuusti transport: six local rights-admitted recordings, one ungraded travel mission each, publisher examples only after first answer"
+        },
+        {
+          "file": "apps/web/src/content/release.test.ts",
+          "contains": "both media intakes survive the merge: checked photo and video missions reach release; unchecked photos and transport recordings remain beta-only"
         }
       ],
-      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. The rounds themselves are recurring work for an AI assistant outside the app (a scheduled task) plus a person for rights, Finnish and publication. The follow-up round of 20.12.2026 connected six transport recordings and two external interviews; no automated recurring search is claimed."
+      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). Since 20.12.2026, 16 Finnish-titled situational YouTube videos of the catalog are learning missions in their life places (own answer about what was heard → self-check after a second viewing → new situation without the video → recall in 1/3/7 days; ungraded; link only; tasks written from title, channel and topic tags — the task author did not watch the videos; separate AI-editor check); the other 71 catalog links stay in the media library. The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication. The second intake of 20.12.2026 added three further S2-pending photo missions, six CC BY transport voice missions and six link-only videos, including two publisher-described interviews; verified source metadata and chapter starts are not a playback or S2 review. No automatic recurring search is claimed."
     },
     {
       "id": "EXAM-PILLAR-01",
@@ -6812,6 +6840,10 @@
         {
           "file": "apps/web/e2e/restore.spec.ts",
           "contains": "PSY-07 a text done long ago stays «уже прочитано» once its answers left the recent history (archive), and its repeat is still a repeat; Home says «ще раз» only after a finished diagnostic"
+        },
+        {
+          "file": "apps/web/e2e/media.spec.ts",
+          "contains": "a video that shows a model answer says so on its card: own attempt first, the model only after (LE-01)"
         }
       ]
     },
@@ -7038,7 +7070,7 @@
           "contains": "every unit's browser hash equals the repository hash (one file format, one hash, in every engine)"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately."
+      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows S2-published or owner-accepted AI-editor-checked LEARN items; no S2-published items yet); EXAM items are reviewed separately."
     },
     {
       "id": "YKI-FID-01",
@@ -9382,11 +9414,11 @@
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section and the YKI rehearsal show «Ще не перевірено» instead of drafts"
+          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: a session plan offers no draft — with nothing published it says so instead of planning"
+          "contains": "release build: a session plan offers only checked tasks — none carries a draft label"
         }
       ]
     },
@@ -9653,7 +9685,7 @@
           "contains": "def test_approval_without_a_required_card_field_is_refused_and_nothing_is_written"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately."
+      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows S2-published or owner-accepted AI-editor-checked LEARN items; no S2-published items yet); EXAM items are reviewed separately."
     },
     {
       "id": "AC-43",
@@ -10366,7 +10398,7 @@
           "contains": "every content file a LEARN screen loads is reviewable here, except EXAM-only files"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows only S2-published items; none yet); EXAM items are reviewed separately."
+      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows S2-published or owner-accepted AI-editor-checked LEARN items; no S2-published items yet); EXAM items are reviewed separately."
     },
     {
       "id": "REL-01",
@@ -11204,11 +11236,11 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "in a release build no pool holds an unpublished item (today nothing is published, so every pool is empty)"
+          "contains": "in a release build every pool holds only checked items, none of the units left unchecked, and the sections are not empty"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: every learning section and the YKI rehearsal show «Ще не перевірено» instead of drafts"
+          "contains": "release build: every learning section opens its checked tasks without a draft label; the YKI rehearsal stays «Ще не перевірено» while its tasks are unchecked"
         }
       ],
       "gap": "A release build offers an EXAM form only when every task it uses is S2-published (none today); EXAM forms are reviewed outside the LEARN workspace, and that sealed review process does not exist yet."
@@ -14195,7 +14227,7 @@
           "contains": "YKI preparation map: 9 themes × 4 skills is checked; content gaps are an explicit register that may only shrink"
         }
       ],
-      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round — so they keep the beta draft label, carry no editor-check marker and a release build (S2-published only) still has every cell empty until an S2 teacher reviews them. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs the held-out S2 bank), and speaking cells count typed role-play/reactions, not recorded speech."
+      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They may enter release under the owner decision, but are still S2-pending and ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs the held-out S2 bank), and speaking cells count typed role-play/reactions, not recorded speech."
     },
     {
       "id": "human-anchor-calibration",
@@ -14586,7 +14618,7 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "no sheet for a writing partner until its questions are published"
+          "contains": "the sheet for a writing partner: its questions are editor-checked"
         }
       ],
       "gap": "Mechanism built in the LEARN writing clinic (apps/web/src/screens/PeerReview.tsx, packages/domain/src/peerReview.ts): once the own text is frozen, the learner may send a plain-text sheet — the task, its points, the own text and six questions in Ukrainian and Finnish (content → form → strength; mark places, do not correct, no score) — to a partner or teacher of their choice through the device's share sheet or clipboard; the app sends nothing, and the sheet carries no model, key or name. While waiting, the workshop keeps the frozen text and the model stays closed. At the rewrite the partner's answer can be pasted beside the own text for that session only (never stored), with a reminder that peer advice can be wrong; the author revises, and the new situation stays independent. Not built / not possible in code: the partner is a real person the app cannot provide; the questions (learning/exercises/b1/high-yield/peer-review-prompts-v1.json) are an S2-pending editorial draft, so a release build offers no sheet until they are published; no moderation of the partner's accuracy beyond comparing with the model; the method's measure — a new text 7–14 days later rated independently — needs human raters. No learning effect is claimed.",
@@ -15321,7 +15353,7 @@
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: speaking and listening point to what is already usable — licensed live voices, no draft; speaking opens the echo player"
+          "contains": "release build: speaking keeps the echo player of licensed live voices — «Вимова» opens it in the media library, no draft label"
         }
       ],
       "gap": "Since 19.12.2026 an echo player in the media library («Повторювати за голосом — фраза за фразою») on two licensed human open recordings (numbers 1–24, 24 phrases; a metro-station dialogue, 10 phrases): one phrase at a time from the learner's own button, as often as wanted, no time pressure; a long phrase is marked to be spoken along with the voice; an optional own take only after consent, only in the tab, gone with the phrase — nothing stored or scored. The speaking area points to it: «Діалоги» (text only) has a «Вимова» row that opens the library at the first echo player, phrases unfolded and focused, with a way back to the dialogues; in a release build, where speaking has no published task yet, «Ще не перевірено» offers it under «Поки що можна» (listening likewise points to the library's live voices). Phrase boundaries are found automatically at pauses ≥ 0.35 s (scripts/build_echo_cues.py, tied to the file's sha256) and the player says they are unchecked; the two read-aloud monologues are left out (10 s without a pause; a shorter gap may be a double consonant). Gaps: no S2-checked boundaries or transcripts, one voice per recording, no multi-talker licensed set (R05), no own-take comparison beyond the learner's ear, and no expert intelligibility measure on new phrases (the method's measurement; needs raters)."

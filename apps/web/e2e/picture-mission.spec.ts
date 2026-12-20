@@ -256,6 +256,25 @@ test("a voice mission lives in its place: «Магазини та послуги
   await expect(page.locator("img")).toHaveCount(1);                                                     // only the brand mark: no photo
 });
 
+test("search round 19.12.2026 (CURATED-10): a new open-licensed photo lives in its life place with its own mission — author and licence shown, no draft note, the row title does not give the first answer away", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("place-health").click();
+  const list = page.getByRole("list", { name: /^Справи:/ });
+  await expect(list.getByRole("button", { name: /Фото-місія B1\.1 · Біля входу до лікарні/ })).toBeVisible();     // päivystys
+  const row = list.getByRole("button", { name: /Фото-місія A2\.2 · Вітрина на вулиці/ });                       // not «Аптека»: the task asks what shop it is
+  await row.click();
+  await expect(page.getByRole("heading", { name: "Що на фото?" })).toBeVisible();
+  await expect(page.locator("main img").first()).toHaveAttribute("alt", /APTEEKKI/);
+  await expect(page.locator("main figure")).toContainText("Estormiz");
+  await expect(page.getByRole("link", { name: "CC0" })).toHaveAttribute("href", "https://creativecommons.org/publicdomain/zero/1.0/");
+  await expect(page.locator("main")).not.toContainText("Чернетка");                                     // checked by a separate AI editor
+  await expect(page.getByText(/Sieltä voi ostaa lääkkeitä/)).toHaveCount(0);                            // models only after the own answer
+  expect(await serious(page)).toEqual([]);
+  await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill("Se on apteekki.");
+  await page.getByRole("button", { name: "Готово" }).click();
+  await expect(page.getByText(/Sieltä voi ostaa lääkkeitä/)).toBeVisible();
+});
+
 test("Kielibuusti transport: local audio, publisher examples and credit only after first answer, then source-free transfer", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-pictures").click();

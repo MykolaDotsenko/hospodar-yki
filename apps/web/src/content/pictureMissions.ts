@@ -38,10 +38,13 @@ const voiceMissions = learnerPool((voiced as unknown as { items: VoiceLesson[] }
   return validatePictureLesson(lesson) && picture && audio ? [builtFrom({ lesson, picture, audio, illustration }, v)] : [];
 });
 
-export const pictureMissions = [...photoMissions, ...voiceMissions];
+/** Photo missions in order of level (A1.3 first), so a learner finds the easy ones at the top of a growing list. */
+const byLevel = <T extends { lesson: PictureLesson }>(xs: T[]) => [...xs].sort((x, y) => x.lesson.level.localeCompare(y.lesson.level));
+
+export const pictureMissions = [...byLevel(photoMissions), ...voiceMissions];
 
 /**
- * The row title of a mission: a live-voice lesson's own title, or the first sentence of the photo's Ukrainian description
+ * The row title of a mission: the lesson's own short Ukrainian title, or the first sentence of the photo's Ukrainian description
  * — the place it shows. The rest of that description says what to look for («Тут можна робити покупки»), so it waits for
  * the step after the learner's own first answer, as the mission's intro promises.
  */
