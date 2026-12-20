@@ -79,3 +79,17 @@ describe("R08 learner route: contrast", () => {
     expect(d.r08ContrastSet(tasks.find(x => x.id === "r08-g-004")!, tasks, new Set(tasks.map(x => x.id)))).toEqual({ shown: [], waiting: 0 });
   });
 });
+
+describe("R08 learner route: a saved run is never restored", () => {
+  it("R08 learner route: a draft left behind by a run that was already saved is refused, so the same answers are never recorded twice", () => {
+    const events: d.R08Event[] = [{ type: "CHOOSE_MEANING", choice: "location" }, { type: "SUBMIT_FORM", answer: "kaupassa" }, { type: "CONTINUE" }];
+    const draft = d.r08Draft(t, events, "Odotan kahvilassa.", new Date("2026-12-20T10:00:00Z"))!;
+    expect(d.restoreR08Draft(draft, t, [])!.session.phase).toBe("transfer");
+    // the run was saved a moment later, but clearing the draft failed
+    const s1 = d.completeMission(d.blankState(), d.r08MissionResult(run("location", "kaupassa"), t), new Date("2026-12-20T10:00:05Z"));
+    expect(d.restoreR08Draft(draft, t, s1.attempts)).toBeNull();
+    // a record of another task, or an older record of this one (a new run since), does not block it
+    expect(d.restoreR08Draft(draft, t, [{ taskId: "r08-g-002", completedAt: "2026-12-20T11:00:00Z" }])).not.toBeNull();
+    expect(d.restoreR08Draft(draft, t, [{ taskId: "r08-g-001", completedAt: "2026-12-19T10:00:00Z" }])).not.toBeNull();
+  });
+});

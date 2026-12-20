@@ -225,10 +225,17 @@ export function replayR08(task: R08Task, events: unknown): R08Session | null {
     return s;
   } catch { return null; }
 }
-export function restoreR08Draft(raw: unknown, task: R08Task): { draft: R08Draft; session: R08Session } | null {
+/**
+ * `saved` are the learner's stored mission records: a draft written before a saved record of the same task belongs to a
+ * run that was already saved (its clean-up failed) — restoring it would record the same answers twice and move the
+ * review schedule without a new own attempt, so it is refused.
+ */
+export function restoreR08Draft(raw: unknown, task: R08Task, saved: ReadonlyArray<{ taskId: string; completedAt: string }> = []): { draft: R08Draft; session: R08Session } | null {
   const d = raw as R08Draft | null;
   if (!d || typeof d !== "object" || d.taskId !== task.id || typeof d.value !== "string" || d.value.length > MAX_TEXT ||
       typeof d.savedAt !== "string" || !Number.isFinite(Date.parse(d.savedAt))) return null;
+  const draftAt = Date.parse(d.savedAt);
+  if (saved.some(a => a.taskId === task.id && Date.parse(a.completedAt) >= draftAt)) return null;
   const session = replayR08(task, d.events);
   if (!session || session.phase === "meaning" || session.phase === "done") return null;
   return { draft: { taskId: d.taskId, events: d.events.map(e => ({ ...e })), value: d.value, savedAt: d.savedAt }, session };
