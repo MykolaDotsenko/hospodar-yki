@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { exercises } from "./cloze.ts";
-import { coveredRepairTags, repairQuestionFor } from "./repairCues.ts";
+import { coveredRepairTags, CUE_READ_AGAINST, repairQuestionFor } from "./repairCues.ts";
 
 /** Productive Finnish content remains S2_PENDING. Tests validate the release
  * boundary and content-type routing, not linguistic correctness or efficacy. */
@@ -28,6 +28,18 @@ describe("R03 / COG-05 contextual repair prompts", () => {
     expect(repairQuestionFor("rektio_partitiivi")).toContain("керування");
     expect(repairQuestionFor("numerals")).toContain("числівник");
     expect(repairQuestionFor("illatiivi")).toContain("куди");
+  });
+  it("each cue was read against every task of its tag; a new task of a tag fails until its cue is read again", () => {
+    const byTag: Record<string, string[]> = {};
+    for (const t of exercises) (byTag[t.grammar_tag!] ??= []).push(t.id);
+    expect(byTag).toEqual(Object.fromEntries(Object.entries(CUE_READ_AGAINST).map(([k, v]) => [k, [...v]])));
+    // Codex P2 on PR #214: a cue must fit every task of its tag, not only the first one written.
+    expect(repairQuestionFor("adessiivi")).not.toMatch(/транспорт|поїздк/u);          // also «Kirjat ovat ___ (pöytä)»
+    expect(repairQuestionFor("adessiivi")).toMatch(/на чому/u);
+    expect(repairQuestionFor("necessity")).toMatch(/того, хто мусить/u);              // «___ (minä) täytyy soittaa» asks for the person
+    expect(repairQuestionFor("konditionaali")).toMatch(/бажання/u);                   // «Ottaisin mielelläni …» is a wish, not a condition
+    expect(repairQuestionFor("rektio_elatiivi")).toMatch(/вираз/u);                   // «Kiitos ___ (apu)!» depends on a noun
+    expect(repairQuestionFor("plural")).toMatch(/якщо є прикметник/u);                // «Lapset menevät …» has no adjective
   });
   it("never guesses an error type for an unknown, empty or inherited tag", () => {
     const base = repairQuestionFor("unknown-new-tag");
