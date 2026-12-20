@@ -261,6 +261,7 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .choices-set legend { font-weight: 700; margin-bottom: var(--space-base); float: left; width: 100%; padding: 0; }   /* float = not a "rendered legend": WebKit then wraps a long Finnish question instead of widening the page (R10-16) */
 .choice { position: relative; width: 100%; min-height: 44px; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 36px 12px var(--space-sm); border: 1px solid transparent; border-bottom-color: var(--stroke); background: none; color: var(--ink); cursor: pointer; }
 .choice > :first-child { font-weight: 700; color: var(--navy); }
+.choice > .choice-plain { font-weight: 450; color: var(--ink); }   /* an answer option, not a row title */
 /* Every row that opens something says so with the same chevron: a ruled row without a box still has to look
    clickable (weak signifiers cost attention and certainty). */
 .choice::after, .place-tile::after, .more-tile::after, .skill-tile::after { content: ""; position: absolute; right: 14px; top: 50%; width: 9px; height: 9px; margin-top: -5px;
@@ -600,3 +601,12 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 /* An illustration that shows the answer, after the first attempt only (CURATED-04/09). Square, no decoration. */
 .practice-figure { margin: var(--space-sm) 0; }
 .practice-figure img { display: block; width: 100%; max-width: 240px; height: auto; }
+/* «Відкрий правило сам(а)»: corpus sentences as ruled rows; the highlighted form is bold and underlined, not colour only. */
+.discovery-examples { list-style: none; padding: 0; margin: var(--space-sm) 0; display: grid; }
+.discovery-examples li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--stroke); }
+.discovery-examples li p { margin: 0; }
+.discovery-examples li p[lang="fi"] { max-width: 70ch; }
+.fi-affix { white-space: nowrap; }   /* an ending such as «-a/-ä» never breaks at its hyphen */
+mark.discovery-target { background: var(--cue-bg); color: var(--cue-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; }
+[data-appearance="calm"] mark.discovery-target { background: var(--white); }
+@media (forced-colors: active) { mark.discovery-target { background: Canvas; color: CanvasText; } }

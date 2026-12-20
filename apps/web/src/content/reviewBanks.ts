@@ -8,6 +8,7 @@ import type { ReviewSkill, ReviewSourceKind } from "@hospodar/domain";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import cloze from "../../../../learning/exercises/b1/grammar/contextual-cloze.json";
 import r08 from "../../../../learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json";
+import discovery from "../../../../learning/exercises/b1/grammar/corpus-discovery-v1.json";
 import paraphrase from "../../../../learning/exercises/b1/high-yield/paraphrase-drills.json";
 import reactions from "../../../../learning/exercises/b1/high-yield/speaking-reaction-bank.json";
 import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argumentation-v1.json";
@@ -41,7 +42,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "r08" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "r08" | "discovery" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -113,9 +114,13 @@ export const reviewBanks: ReviewBank[] = [
   { id: "cloze", title_uk: "Граматика в контексті (пропуск у реченні)", skills: ["grammar"], audio: false, source: ORIGINAL,
     where_uk: "Навчання → місія; майстерня слабких місць", walk: { screen: "mission", perItem: true },
     ...rows(cloze, "exercises", `${B1}/grammar/contextual-cloze.json`) },
-  { id: "r08", title_uk: "Значення → форма (R08, чернетки)", skills: ["grammar"], audio: false, source: ORIGINAL,
-    where_uk: "Учням не показується, доки не опубліковано", walk: { screen: "r08", perItem: true },
+  { id: "r08", title_uk: "Значення → форма (R08)", skills: ["grammar"], audio: false, source: ORIGINAL,
+    where_uk: "Граматика → «Значення → форма»", walk: { screen: "r08", perItem: true },
     ...rows(r08, "exercises", `${B1}/grammar/r08-meaning-stems-original-drafts.json`) },
+  { id: "discovery", title_uk: "Відкрий правило сам(а): речення з корпусу UD Finnish-FTB (CC BY 4.0)", skills: ["grammar"], audio: false,
+    source: { kind: "licensed", license: "CC BY 4.0" },
+    where_uk: "Граматика → «Відкрий правило сам(а)»: перший прохід (тут); перевірка через 7 днів іде на другому реченні набору", walk: { screen: "discovery", perItem: true },
+    ...rows(discovery, "sets", `${B1}/grammar/corpus-discovery-v1.json`) },
   { id: "paraphrase", title_uk: "Те саме іншими словами", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Практика без підказки", walk: { screen: "practice", perItem: true },
     ...rows(paraphrase, "items", `${B1}/high-yield/paraphrase-drills.json`) },

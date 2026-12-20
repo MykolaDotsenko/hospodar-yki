@@ -983,6 +983,50 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-20-corpus",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-corpus.md",
+      "not_checked_uk": "Перевірено лише 6 нових наборів «Відкрий правило сам(а)» (речення з корпусу UD Finnish-FTB). Речення корпусу не переписувались; складність наборів не вирівняна й не виміряна на учнях.",
+      "files": [
+        "learning/exercises/b1/grammar/corpus-discovery-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-rektio-ela"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-partitive-object"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-kanssa-gen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-numeral-par"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-neg-existential"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-illative-direction"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

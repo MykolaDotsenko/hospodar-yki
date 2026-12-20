@@ -14646,8 +14646,30 @@
     },
     {
       "id": "guided-corpus-discovery",
-      "status": "NOT_YET",
-      "plan": "3–5 contexts → learner hypothesis → rule → new situation. Needs original or licensed, proofread example sets."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/corpus-discovery.test.ts",
+          "contains": "corpus discovery: every set has real corpus examples with the highlighted form, one right hypothesis, and two unseen gap sentences whose keys never appear in the examples or the rule"
+        },
+        {
+          "file": "packages/domain/test/corpus-discovery.test.ts",
+          "contains": "corpus discovery: the hypothesis is frozen before the rule, the first gap answer is frozen before the key, repair is guided and the own sentence ungraded"
+        },
+        {
+          "file": "packages/domain/test/corpus-discovery.test.ts",
+          "contains": "corpus discovery: the first run comes back after 7 days as a check on another unseen sentence, answered before any example or rule; after it the set is done"
+        },
+        {
+          "file": "packages/domain/test/corpus-discovery.test.ts",
+          "contains": "corpus discovery: an unfinished run resumes at the same step, never reopens a frozen answer, and a draft from before a saved run is refused"
+        },
+        {
+          "file": "apps/web/e2e/corpus-discovery.spec.ts",
+          "contains": "corpus discovery: hypothesis frozen before the rule, first answer before the key, resumes after a reload, own sentence ungraded; the check after 7 days asks another sentence before any example"
+        }
+      ],
+      "gap": "Since 20.12.2026 «Відкрий правило сам(а)» (Home row, apps/web view `discovery`): 6 sets, 36 real sentences from UD Finnish-FTB (CC BY 4.0, attribution on screen), proofread by the AI language editor (round 2026-12-20-corpus). Four sentences with the form highlighted → own hypothesis (frozen; «Не знаю — покажи правило» is an honest path) → rule → one gap in an unseen sentence (first answer frozen, exact key + listed alternatives) → guided repair → key → own sentence (ungraded); 7 days later a check on a second unseen sentence before any example or rule — the method's measurement, recorded as `corpus d7`. Partial: only 6 sets (elative rektio, partitive object, kanssa + genitive, numeral + partitive, negative existential, illative); one check per set, no further spacing; the corpus sentences are selected by hand, not levelled; no learner study of whether discovery beats a stated rule for these learners (DDL meta-analyses: benefits with wide heterogeneity, mostly short-term)."
     },
     {
       "id": "hybrid-ai-teacher-loop",
