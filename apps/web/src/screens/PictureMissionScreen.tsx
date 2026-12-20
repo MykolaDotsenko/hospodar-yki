@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { addDiagnostic, localDate, pictureEarlierTransfer, pictureEvidence, pictureRecall, pictureRecallEvidence, pictureRecallSkill, pictureRecallSubject,
   pictureReducer, pictureView, recallsOpenToday, startPicture, NORMAL_RATE, PICTURE_MAX_CHARS, SUPPORT_RATE,
+  glossBaseParts, glossMarks, markedWordIds, scheduleMarkedWords, type PhotoWords,
   type LearnerState, type MissionRecall, type PictureSession, type PictureEvent, knownTaskIds } from "@hospodar/domain";
 import { missionTitle, pictureMissions } from "../content/pictureMissions.ts";
 import { picturePayload, validPictureDraft } from "../storage/pictureDraft.ts";
@@ -19,6 +20,8 @@ import { pictureRecallTexts, readPictureRecallDraft } from "../storage/practiceD
 import { dateUk, whenUk } from "../ui/formatUk.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { WordsScheduled } from "../ui/WordGlosses.tsx";
+import { wordCards } from "../content/words.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Mission = (typeof pictureMissions)[number];
@@ -147,7 +150,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   m: Mission; repository: LearnerRepository; snapshot: Snap; initialDraft: PictureDraftRow | null;
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
 }) {
-  const { lesson, picture, audio, illustration } = m;
+  const { lesson, picture, audio, illustration, words } = m;
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<PictureSession>(() => initialDraft?.session ?? startPicture(lesson));
@@ -237,6 +240,14 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
     } catch (e) { failed(e); }
     finally { busy.current = false; setWorking(false); }
   }
+  /** Mark a word of this photo «повторити згодом» (a toggle): kept in the session and its device draft, scheduled by finish(). */
+  function markWord(term: string) {
+    if (busy.current) return;
+    let next: PictureSession;
+    try { next = pictureReducer(latest.current, lesson, { type: "MARK_WORD", term }); } catch { return; }
+    latest.current = next; setS(next);
+    void checkpoint(next, "").catch(failed);
+  }
   async function finish() {
     if (busy.current) return;
     const exact = inputRef.current;
@@ -249,6 +260,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
       await checkpoint(latest.current, exact);
       let nextState = snap.current.state;
       for (const ev of pictureEvidence(completed, lesson)) nextState = addDiagnostic(nextState, ev);
+      if (words) nextState = scheduleMarkedWords(nextState, markedWordIds(words.id, completed.review, wordCards));   // in the same atomic write
       const saved = await repository.finishPictureDraft(nextState, snap.current.revision, draftRevision.current, lesson.lesson_id, exact);
       snap.current = saved; onSaved(saved);
       draftRevision.current = 0; lastWritten.current = "";
@@ -352,6 +364,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
               <figcaption><p className="figure-text" lang="fi" data-testid="voice-illustration-text">{illustration.alt_fi}</p><CreditLine c={illustration.credit} /></figcaption>
             </figure>
           )}
+          {words && <PhotoWordsList words={words} marked={s.review ?? []} disabled={working} onToggle={markWord} />}
           {voice && <details className="why"><summary>Послухати запис ще раз</summary>{voice}</details>}
           <p className="muted">Це приклади, не єдина правильна відповідь. Далі буде нова ситуація — {audio ? "без фото, запису й опису" : "без фото й опису"}.</p>
           <div className="actions"><button type="button" className="btn" disabled={working}
@@ -375,6 +388,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
       {s.phase === "done" && (
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої без оцінки: перша спроба й відповідь у новій ситуації.</p>
+          {words && <WordsScheduled count={markedWordIds(words.id, s.review, wordCards).length} />}
           {v.later_fi && (() => {
             const r = pictureRecall(lesson, snapshot.state);
             return r.state === "upcoming" || r.state === "due"
@@ -385,6 +399,42 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
           <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку фото-місій</button></div>
         </div>
       )}
+    </section>
+  );
+}
+
+/**
+ * «Слова з цього фото» (domain photoWords.ts): things really visible on the photo, each in a sentence about it, with its
+ * meaning there and the dictionary form — after the own description only, while the photo stays in view. A marked word
+ * comes back in «Практика» from tomorrow, without the photo and without the meaning.
+ */
+function PhotoWordsList({ words, marked, disabled, onToggle }: { words: PhotoWords; marked: readonly string[]; disabled: boolean; onToggle: (term: string) => void }) {
+  const sentence = (text: string, term: string) => {
+    const at = glossMarks(text, [{ term_fi: term, gloss_uk: "-" }])?.[0]?.start ?? -1;
+    return at < 0 ? text : <>{text.slice(0, at)}<mark className="photo-word">{term}</mark>{text.slice(at + term.length)}</>;
+  };
+  return (
+    <section aria-labelledby="pm-words" data-testid="photo-words">
+      <h2 id="pm-words">Слова з цього фото</h2>
+      <p className="muted">Що видно на фото — у реченнях. Познач слова, які хочеш запам'ятати: з завтрашнього дня вони повертатимуться в «Практику» — без фото й без перекладу.</p>
+      <ul className="photo-words" aria-label="Слова з цього фото">
+        {words.words.map(w => {
+          // the dictionary form only when it says something new (another form or another meaning than the line above)
+          const parts = glossBaseParts(w.base_uk);
+          const base = parts && !(parts.length === 1 && parts[0]!.fi === w.term_fi && parts[0]!.uk === w.gloss_uk) ? parts : null;
+          return (
+            <li key={w.term_fi}>
+              <p lang="fi">{sentence(w.sentence_fi, w.term_fi)}</p>
+              <p><strong lang="fi">{w.term_fi}</strong> — {w.gloss_uk}</p>
+              {base && <p className="muted">Словникова форма: {base.map((b, i) => <span key={b.fi}>{i > 0 ? "; " : ""}<span lang="fi">{b.fi}</span> — {b.uk}</span>)}</p>}
+              <label className="radio"><input type="checkbox" checked={marked.includes(w.term_fi)} disabled={disabled} data-testid="mark-photo-word"
+                onChange={() => onToggle(w.term_fi)} /> Повторити згодом</label>
+            </li>
+          );
+        })}
+      </ul>
+      {marked.length > 0 && <p className="muted" role="status" data-testid="photo-words-marked">{marked.length === 1 ? "Позначено 1 слово" : `Позначено слів: ${marked.length}`} — збережеться разом із місією.</p>}
+      <TrustNote of={words} />
     </section>
   );
 }

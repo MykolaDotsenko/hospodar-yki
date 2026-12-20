@@ -38,7 +38,7 @@ function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = []): { ti
     const n = (k: string) => b.items.filter(i => i.kind === k).length;
     // a due practice card is a phrase or task — or a word the learner marked in a text (named as a word)
     const words = b.items.filter(i => i.kind === "phrase" && wordCards.some(c => c.id === i.id)).length, phrases = n("phrase") - words;
-    const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, phrases && `фрази — ${phrases}`, words && `слова з текстів — ${words}`, n("grammar") && `граматика — ${n("grammar")}`,
+    const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, phrases && `фрази — ${phrases}`, words && `мої слова — ${words}`, n("grammar") && `граматика — ${n("grammar")}`,
       n("recall") && `відповідь з пам'яті — ${n("recall")}`].filter(Boolean);
     const why = [b.reasons.includes("DELAYED_CHECK_DUE")
       ? `${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"} — так видно, що справді залишилося в пам'яті` : null,
