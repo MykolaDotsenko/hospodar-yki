@@ -1491,6 +1491,55 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-20-photosituations",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "answer_keys",
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-photosituations.md",
+      "not_checked_uk": "Новий банк «Фото → ситуація YKI»: 7 ситуацій на допущених фото — питання до фото з трьома варіантами, пояснення, завдання з трьома пунктами, зразок повідомлення і зміна ситуації. Редактор переглянув кожне фото, перевірив ключі, фінську, українську й реальні факти. Чи працює офіс Kela у Вуосаарі сьогодні — не перевірено; ефект на учнів не виміряно.",
+      "files": [
+        "learning/exercises/a1/image-led/photo-situations-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-ekopiste-pysakointihalli"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-turku-pullonpalautus"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-tampere-kaupin-kampus-pysakki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-tampere-raitiovaunu-hameenkatu"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-vuosaari-hyvinvointikeskus-kela"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-oulu-aanestyspaikka"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-jyvaskyla-nova-paivystys"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

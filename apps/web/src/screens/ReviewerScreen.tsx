@@ -132,7 +132,7 @@ function Workspace({ onHome }: { onHome: () => void }) {
       <section className="panel review-unit" aria-labelledby="unit-title">
         {banner}
         <p className="eyebrow"><UkWithFi text={bank.title_uk} /> · {view.index + 1} з {bank.units.length}</p>
-        <h1 id="unit-title" tabIndex={-1} lang={u.labelLang}>{u.label}</h1>
+        <h1 id="unit-title" tabIndex={-1} lang={u.labelLang}>{u.labelLang === "uk" ? <UkWithFi text={u.label} /> : u.label}</h1>
         <dl className="place-status">
           <div><dt>Ідентифікатор</dt><dd><code>{u.id}</code></dd></div>
           <div><dt>Файл</dt><dd><code>{u.file}</code></dd></div>
@@ -177,7 +177,7 @@ function Workspace({ onHome }: { onHome: () => void }) {
           return (
             <li key={key(u.file, u.id)} data-unit={u.id} data-file={u.file} data-hash={ready?.get(key(u.file, u.id)) ?? ""}>
               <button type="button" className="choice" onClick={() => go({ kind: "unit", bank: bank.id, index: i })}>
-                <span lang={u.labelLang}>{u.label}</span>
+                <span lang={u.labelLang}>{u.labelLang === "uk" ? <UkWithFi text={u.label} /> : u.label}</span>
                 <small>{u.id} · {STATUS_UK[statusOf(u)]}{d ? ` · твоє рішення: ${d.decision === "approve" ? "схвалити" : "повернути"}` : ""}</small>
               </button>
             </li>
