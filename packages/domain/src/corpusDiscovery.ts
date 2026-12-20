@@ -1,0 +1,182 @@
+/**
+ * Guided corpus discovery (method guided-corpus-discovery, P0 in the canonical 70-method registry; research #26 GL-05
+ * "spelling/grammar in context", R03 morphology): the learner meets four REAL Finnish sentences (UD Finnish-FTB,
+ * CC BY 4.0) with one form highlighted, forms an own hypothesis about why — frozen as the first answer — and only then
+ * reads the rule. Then one gap in a new corpus sentence (first answer frozen, exact key + listed alternatives), an
+ * optional self-repair, the key, and an own sentence (ungraded). Seven days after that first run the set comes back as
+ * a delayed check on another unseen corpus sentence, answered BEFORE any example or rule is shown again: that record
+ * is the method's measurement ("правильний відмінок у незнайомому контексті через 7 днів"). After it the set is done.
+ *
+ * Evidence limits: data-driven learning meta-analyses show benefits with wide heterogeneity and mostly short-term
+ * outcomes; induction can cost more time than an explicit rule for learners with little grammar background, so the rule
+ * always follows the hypothesis and «Не знаю — покажи правило» is an honest, never-penalised path. No learning effect of
+ * this app is claimed or measured here.
+ *
+ * Storage: the ordinary grammar mission record (completeMission) under the set id. The card of the set keeps how many
+ * runs exist (reviews: 1 = discovered, 2 = checked), so the state survives the bounded history; the first run's card is
+ * due 7 days later instead of the 1-day review.
+ */
+import { completeMission, localDate, normalizeFinnish, plusLocalDays, type LearnerState, type LocalDate, type MissionResult } from "./learner.ts";
+
+export const DISCOVERY_CHECK_DAYS = 7;
+const MAX_TEXT = 1600;
+
+export interface DiscoveryExample { source_id: string; text_fi: string; target_fi: string; gloss_uk: string }
+export interface DiscoveryGap {
+  source_id: string; prompt_fi: string; lemma_fi: string; answer_fi: string; accepted_alternatives_fi: string[]; translation_uk: string;
+}
+export interface DiscoverySet {
+  id: string; title_uk: string; focus_uk: string;
+  examples: DiscoveryExample[];
+  hypothesis: { question_uk: string; options_uk: string[]; correct_index: number };
+  rule_uk: string;
+  new_situation: DiscoveryGap;
+  delayed_check: DiscoveryGap;
+  transfer_prompt_uk: string;
+}
+
+export type DiscoveryMode = "discover" | "check";
+export type DiscoveryPhase = "hypothesis" | "rule" | "gap" | "repair" | "feedback" | "transfer" | "done";
+export type DiscoveryEvent =
+  | { type: "CHOOSE_HYPOTHESIS"; index: number | null }      // null: «Не знаю — покажи правило»
+  | { type: "CONTINUE" }
+  | { type: "SUBMIT_GAP"; answer: string }
+  | { type: "SUBMIT_REPAIR"; answer: string }
+  | { type: "SKIP_REPAIR" }
+  | { type: "SUBMIT_TRANSFER"; answer: string };
+
+export interface DiscoverySession {
+  setId: string; mode: DiscoveryMode; phase: DiscoveryPhase; preview: boolean;
+  hypothesis: { index: number | null; correct: boolean | null } | null;
+  first: { answer: string; correct: boolean } | null;
+  repair: { answer: string; correct: boolean } | { skipped: true } | null;
+  transfer: { answer: string } | null;
+}
+
+const clip = (v: unknown) => String(v ?? "").slice(0, MAX_TEXT);
+/** The gap this run asks: the new situation on the first run, the second unseen sentence on the day-7 check. */
+export const discoveryGap = (set: DiscoverySet, mode: DiscoveryMode): DiscoveryGap => mode === "check" ? set.delayed_check : set.new_situation;
+export function checkDiscoveryGap(gap: DiscoveryGap, answer: unknown): boolean {
+  const typed = normalizeFinnish(answer);
+  return !!typed && [gap.answer_fi, ...gap.accepted_alternatives_fi].some(k => normalizeFinnish(k) === typed);
+}
+
+export function createDiscovery(set: DiscoverySet, mode: DiscoveryMode, opts: { reviewerPreview?: boolean } = {}): DiscoverySession {
+  if (!set?.id || !Array.isArray(set.examples) || set.examples.length < 3) throw new TypeError("A discovery set needs at least three examples");
+  // The check starts at the gap: no example, rule or earlier answer before the learner's own first answer.
+  return { setId: set.id, mode, phase: mode === "check" ? "gap" : "hypothesis", preview: !!opts.reviewerPreview,
+    hypothesis: null, first: null, repair: null, transfer: null };
+}
+
+/** One step. Throws on an empty answer or an event that does not belong to the phase (the first answers never change). */
+export function advanceDiscovery(s: DiscoverySession, set: DiscoverySet, ev: DiscoveryEvent): DiscoverySession {
+  if (s.setId !== set.id) throw new TypeError("Session belongs to another set");
+  const gap = discoveryGap(set, s.mode);
+  const next = { ...s };
+  switch (`${s.phase}:${ev.type}`) {
+    case "hypothesis:CHOOSE_HYPOTHESIS": {
+      const index = (ev as { index: number | null }).index;
+      if (index !== null && !(Number.isInteger(index) && index >= 0 && index < set.hypothesis.options_uk.length)) throw new RangeError("No such option");
+      return { ...next, phase: "rule", hypothesis: { index, correct: index === null ? null : index === set.hypothesis.correct_index } };
+    }
+    case "rule:CONTINUE": return { ...next, phase: "gap" };
+    case "gap:SUBMIT_GAP": {
+      const answer = clip((ev as { answer: string }).answer).trim();
+      if (!answer) throw new Error("Empty answer");
+      const correct = checkDiscoveryGap(gap, answer);
+      return { ...next, phase: correct ? "feedback" : "repair", first: { answer, correct } };
+    }
+    case "repair:SUBMIT_REPAIR": {
+      const answer = clip((ev as { answer: string }).answer).trim();
+      if (!answer) throw new Error("Empty answer");
+      return { ...next, phase: "feedback", repair: { answer, correct: checkDiscoveryGap(gap, answer) } };
+    }
+    case "repair:SKIP_REPAIR": return { ...next, phase: "feedback", repair: { skipped: true } };
+    case "feedback:CONTINUE": return { ...next, phase: "transfer" };
+    case "transfer:SUBMIT_TRANSFER": {
+      const answer = clip((ev as { answer: string }).answer).trim();
+      if (!answer) throw new Error("Empty answer");
+      return { ...next, phase: "done", transfer: { answer } };
+    }
+    default: throw new Error(`Event ${ev.type} does not belong to phase ${s.phase}`);
+  }
+}
+
+/** The mission record of a finished learner run. The hypothesis decision is kept in the grammar tag, never as a score. */
+export function discoveryMissionResult(s: DiscoverySession, set: DiscoverySet): MissionResult {
+  if (s.setId !== set.id) throw new TypeError("Session belongs to another set");
+  if (s.preview) throw new TypeError("A reviewer preview is never learner evidence");
+  if (s.phase !== "done" || !s.first || !s.transfer) throw new TypeError("Discovery run is not finished");
+  const h = s.mode === "check" ? "d7" : s.hypothesis?.correct === null ? "h:help" : s.hypothesis?.correct ? "h:ok" : "h:other";
+  const repair = s.repair && "answer" in s.repair ? s.repair : null;
+  return { taskId: set.id, grammarTag: `corpus ${h}`, firstAnswer: s.first.answer, firstCorrect: s.first.correct,
+    secondAnswer: repair?.answer ?? "", repairCorrect: repair ? repair.correct : null, transferText: s.transfer.answer };
+}
+
+/** Saves a finished run: the first run's card comes back for the check after 7 days, the check keeps its own schedule. */
+export function completeDiscovery(state: LearnerState, s: DiscoverySession, set: DiscoverySet, now: Date = new Date()): LearnerState {
+  const next = completeMission(state, discoveryMissionResult(s, set), now);
+  if (s.mode === "discover") next.cards[set.id] = { ...next.cards[set.id]!, due: plusLocalDays(now, DISCOVERY_CHECK_DAYS) };
+  return next;
+}
+
+export type DiscoveryStatus =
+  | { state: "new" }
+  | { state: "waiting"; opens: LocalDate }
+  | { state: "due"; opens: LocalDate }
+  | { state: "done" };
+/** Where a set stands for this learner, from its card (kept beyond the bounded history). */
+export function discoveryStatus(set: Pick<DiscoverySet, "id">, state: Pick<LearnerState, "cards">, today: LocalDate = localDate()): DiscoveryStatus {
+  const card = state.cards[set.id];
+  if (!card || !card.reviews) return { state: "new" };
+  if (card.reviews >= 2) return { state: "done" };
+  return card.due <= today ? { state: "due", opens: card.due } : { state: "waiting", opens: card.due };
+}
+/** The run a set opens now, or null while the check is not open yet / after it was answered. */
+export function discoveryModeNow(status: DiscoveryStatus): DiscoveryMode | null {
+  return status.state === "new" ? "discover" : status.state === "due" ? "check" : null;
+}
+/** The first-run and check outcomes still in the recent history (null when that record has left it). */
+export function discoveryOutcomes(setId: string, attempts: LearnerState["attempts"]): { hypothesis: "ok" | "other" | "help" | null; first: boolean | null; check: boolean | null } {
+  const mine = attempts.filter(a => a.taskId === setId);
+  const run = mine.find(a => /^corpus h:/.test(a.grammarTag));
+  const check = mine.find(a => a.grammarTag === "corpus d7");
+  const h = run ? /^corpus h:(ok|other|help)$/.exec(run.grammarTag)?.[1] as "ok" | "other" | "help" | undefined : undefined;
+  return { hypothesis: h ?? null, first: run ? run.firstCorrect : null, check: check ? check.firstCorrect : null };
+}
+
+/**
+ * An unfinished learner run kept on this device (COG-11): the learner's own events, replayed on restore, so a reload
+ * continues at the same step and can never reopen the frozen hypothesis or first answer. `reviews` is the card's count
+ * when the run started: a draft from before a run that has since been saved (its clean-up failed) is refused, so the
+ * same answers are never recorded twice.
+ */
+export interface DiscoveryDraft { setId: string; mode: DiscoveryMode; reviews: number; events: DiscoveryEvent[]; value: string; savedAt: string }
+const EVENTS = ["CHOOSE_HYPOTHESIS", "CONTINUE", "SUBMIT_GAP", "SUBMIT_REPAIR", "SKIP_REPAIR", "SUBMIT_TRANSFER"];
+export function replayDiscovery(set: DiscoverySet, mode: DiscoveryMode, events: unknown): DiscoverySession | null {
+  if (!Array.isArray(events) || events.length > 8) return null;
+  try {
+    let s = createDiscovery(set, mode);
+    for (const e of events) {
+      if (!e || typeof e !== "object" || !EVENTS.includes(String((e as DiscoveryEvent).type))) return null;
+      s = advanceDiscovery(s, set, e as DiscoveryEvent);
+    }
+    return s;
+  } catch { return null; }
+}
+export function discoveryDraft(set: DiscoverySet, mode: DiscoveryMode, reviews: number, events: DiscoveryEvent[], value: string, now: Date = new Date()): DiscoveryDraft | null {
+  const s = replayDiscovery(set, mode, events);
+  if (!s || s.phase === "done" || events.length === 0) return null;
+  return { setId: set.id, mode, reviews, events: events.map(e => ({ ...e })), value: clip(value), savedAt: now.toISOString() };
+}
+export function restoreDiscoveryDraft(raw: unknown, set: DiscoverySet, state: Pick<LearnerState, "cards">, today: LocalDate = localDate()):
+  { draft: DiscoveryDraft; session: DiscoverySession } | null {
+  const d = raw as DiscoveryDraft | null;
+  if (!d || typeof d !== "object" || d.setId !== set.id || typeof d.value !== "string" || d.value.length > MAX_TEXT ||
+      typeof d.savedAt !== "string" || !Number.isFinite(Date.parse(d.savedAt))) return null;
+  const mode = discoveryModeNow(discoveryStatus(set, state, today));
+  if (!mode || d.mode !== mode || d.reviews !== (state.cards[set.id]?.reviews ?? 0)) return null;
+  const session = replayDiscovery(set, mode, d.events);
+  if (!session || session.phase === "done" || d.events.length === 0) return null;
+  return { draft: { ...d, events: d.events.map(e => ({ ...e })) }, session };
+}

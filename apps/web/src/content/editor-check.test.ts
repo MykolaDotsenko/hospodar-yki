@@ -27,7 +27,7 @@ async function loadAll() {
   const m = await Promise.all([
     import("./release.ts"), import("./cloze.ts"), import("./practice.ts"), import("./dialogues.ts"), import("./reading.ts"), import("./writingClinic.ts"),
     import("./listening.ts"), import("./pictureMissions.ts"), import("./transfer.ts"), import("./skillRetention.ts"), import("./media.ts"),
-    import("./diagnostic.ts"), import("./masterclasses.ts"), import("./externalMissions.ts"), import("./peerReview.ts"), import("./words.ts"), import("./places.ts"), import("./r08.ts")]);
+    import("./diagnostic.ts"), import("./masterclasses.ts"), import("./externalMissions.ts"), import("./peerReview.ts"), import("./words.ts"), import("./places.ts"), import("./r08.ts"), import("./corpusDiscovery.ts")]);
   return { release: m[0], cloze: m[1], practice: m[2], dialogues: m[3], reading: m[4], clinic: m[5], listening: m[6], pictures: m[7], transfer: m[8],
     retention: m[9], media: m[10], diagnostic: m[11], masterclasses: m[12], external: m[13], peer: m[14], words: m[15], places: m[16] };
 }

@@ -11,6 +11,8 @@ import { readReviewSession, writeReviewSession, type ReviewSession } from "../st
 import { cleanupReviewSandboxes, openReviewSandbox, type ReviewSandbox } from "../storage/reviewSandbox.ts";
 import type { LearnerSnapshot } from "../storage/learnerRepository.ts";
 import { R08MissionScreen } from "./R08MissionScreen.tsx";
+import { DiscoveryRun } from "./DiscoveryScreen.tsx";
+import { discoveryAll } from "../content/corpusDiscovery.ts";
 import { MissionScreen } from "./MissionScreen.tsx";
 import { PracticeScreen } from "./PracticeScreen.tsx";
 import { DialogueScreen } from "./DialogueScreen.tsx";
@@ -306,7 +308,7 @@ function FieldList({ value, stimulus = null }: { value: Record<string, unknown>;
 /** Where a key points: the option's own words beside a 0-based number, or the reason it points nowhere. */
 function KeyTarget({ r }: { r: NonNullable<ResolvedKey> }) {
   return "option" in r
-    ? <span className="review-key-target" data-testid="review-key-option"> → «<span lang="fi">{r.option}</span>»</span>
+    ? <span className="review-key-target" data-testid="review-key-option"> → «<span lang={"uk" in r && r.uk ? undefined : "fi"}>{r.option}</span>»</span>
     : <span className="draft-note" data-testid="review-key-problem" lang="uk">{r.problem} — поверни з причиною</span>;
 }
 function FieldValue({ v, stimulus = null }: { v: unknown; stimulus?: string | null }) {
@@ -429,7 +431,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = bank.walk?.screen !== "r08";
+  const needsSandbox = bank.walk?.screen !== "r08" && bank.walk?.screen !== "discovery";
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -443,6 +445,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   if (bank.walk?.screen === "r08") {
     if (!r08Task) return <p className="feedback error" role="alert">Чернетку не знайдено.</p>;
     return <><p className="muted">{r08Task.id} · {R08_CHOICE_UK[r08Task.semantic_relation]}</p><R08MissionScreen key={r08Task.id} task={r08Task} preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "discovery") {
+    const set = discoveryAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><DiscoveryRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (error) return <section className="panel">{note}<p className="feedback error" role="alert">Не вдалося відкрити пісочницю ({error}).</p><button type="button" className="btn secondary" onClick={exit}>Назад</button></section>;
   if (!sandbox || !snapshot) return <section className="panel">{note}<p role="status">Готуємо пісочницю…</p></section>;

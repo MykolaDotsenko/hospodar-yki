@@ -19,20 +19,21 @@ export function isKeyField(name: string, value: unknown): boolean {
   return typeof value !== "boolean" || BOOLEAN_KEY_NAME.test(name);
 }
 
-const OPTION_LISTS = ["options_fi", "choices_fi", "options", "choices"] as const;
-export type ResolvedKey = { option: string } | { problem: string } | null;
+const OPTION_LISTS = ["options_fi", "choices_fi", "options", "choices", "options_uk"] as const;
+export type ResolvedKey = { option: string; uk?: true } | { problem: string } | null;
 /**
  * The option a key points at. A stored `correct_index: 1` counts from 0, so a teacher counting the options from 1 reads
  * the wrong one — and approves a wrong key or returns a right one. The workspace shows «Ei tarvitse» beside the number;
  * a key that points at no option, or an answer that is not among the choices, is named instead of passed.
  */
 export function resolveKey(record: Record<string, unknown>, name: string): ResolvedKey {
-  const options = OPTION_LISTS.map(k => record[k])
-    .find((v): v is string[] => Array.isArray(v) && v.length > 0 && v.every(x => typeof x === "string"));
-  if (!options) return null;
+  const list = OPTION_LISTS.find(k => { const v = record[k]; return Array.isArray(v) && v.length > 0 && v.every(x => typeof x === "string"); });
+  if (!list) return null;
+  const options = record[list] as string[];
   const value = record[name];
+  // `options_uk` (a hypothesis in corpus discovery) are Ukrainian: the workspace must not mark them lang="fi"
   if (name === "correct_index" && typeof value === "number")
-    return Number.isInteger(value) && value >= 0 && value < options.length ? { option: options[value]! } : { problem: "у списку варіантів немає такого номера" };
+    return Number.isInteger(value) && value >= 0 && value < options.length ? { option: options[value]!, ...(list === "options_uk" ? { uk: true as const } : {}) } : { problem: "у списку варіантів немає такого номера" };
   if (name === "answer" && typeof value === "string" && !options.includes(value)) return { problem: "ключа немає серед варіантів" };
   return null;
 }

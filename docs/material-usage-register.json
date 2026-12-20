@@ -79,6 +79,13 @@
       "found": 0,
       "added": 0,
       "record": "sources/audio/SEARCH-ROUND-2026-12-20-AUDIO.md"
+    },
+    {
+      "date": "2026-12-20",
+      "scope_uk": "Корпусні приклади для методу guided-corpus-discovery: UD Finnish-FTB (CC BY 4.0) і UD Finnish-TDT (CC BY-SA 4.0) — структурний пошук за відмінком і залежністю, ручний відбір побутових речень. TDT відкинуто (багато розмовних, Europarl і непридатних тем), узято лише FTB, одна ліцензія.",
+      "found": 390,
+      "added": 36,
+      "record": "learning/exercises/b1/grammar/README.md"
     }
   ],
   "items": [
