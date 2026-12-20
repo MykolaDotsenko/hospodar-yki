@@ -35,6 +35,15 @@ describe("photo as a YKI situation (information-gap-decisions, task-based, yki-c
       expect(i.task.prompt_fi, i.id).not.toContain(key);
     }
   });
+  it("every photo question can be answered from the photo's text alone (screen readers): no blind guess is frozen", () => {
+    for (const i of items) expect(d.photoTextAnswers(i), i.id).toBe(true);
+    const tram = items.find(i => i.id === "ps-tampere-kaupin-kampus-pysakki")!;
+    expect(d.validatePhotoSituation({ ...tram, photo_text_fi: "Pysäkillä on kaksi kylttiä." })).toBe(false);
+    const neg = items.find(i => /\bEI\b/.test(i.notice.question_fi))!;
+    const key = neg.notice.options_fi[neg.notice.correct_index]!;
+    expect(d.photoTextAnswers({ ...neg, photo_text_fi: `${neg.photo_text_fi} Seinässä lukee myös «${key}».` })).toBe(false);
+    expect(d.validatePhotoSituation({ ...tram, photo_text_fi: "Тут кирилиця." })).toBe(false);
+  });
   it("refuses two equal options, a key out of range, Cyrillic in Finnish, a missing point, a short model, an exam flag", () => {
     const n = S.notice;
     expect(d.validatePhotoSituation({ ...S, notice: { ...n, options_fi: [n.options_fi[0]!, n.options_fi[0]!, n.options_fi[2]!] } })).toBe(false);

@@ -4,7 +4,7 @@
 - **Файл:** `learning/exercises/a1/image-led/photo-situations-v1.json`, 7 ситуацій на 7 допущених фото (рівні A2.1–B1.1).
 - **Хто перевіряв:** мовний редактор-ШІ (`ai_language_editor`), окремий від автора. Учителя-людину не залучено (рішення власника 20.12.2026).
 - **Що перевірено:** редактор переглянув кожне фото й перевірив, що відповідь на питання до фото видно лише на фото і правильний лише один варіант; що пояснення «де це на фото» правдиве; що три пункти завдання дослівно збігаються з фінським завданням; граматику й природність фінської (kirjakieli, рівень завдання), зразки повідомлень, зміну ситуації; українські назви, ролі й пояснення; реальні факти (Päivystysapu 116117, документ при голосуванні, lastenneuvola, Kela й lapsilisä).
-- **Результат:** 0 помилок і 16 покращень, усі застосовано; жодної ситуації не відкладено. Ключі всіх 7 питань правильні.
+- **Результат:** перший прогін — 0 помилок і 16 покращень; друга перевірка (написи на фото) — 2 помилки і 4 покращення. Усе застосовано; жодної ситуації не відкладено. Ключі всіх 7 питань правильні.
 - **Не перевірено:** чи працює офіс Kela в будинку у Вуосаарі сьогодні (фото може бути давнім); зразок спирається лише на табличку на фото. Люди й відповіді в ситуаціях вигадані — екран називає це навчальною ситуацією.
 - **Захист від повторення:** тести «every situation is valid…» і «the task text never gives away the fact the photo holds…» (packages/domain/test/photo-situation.test.ts) падають, якщо варіанти повторюються, ключ поза межами, у фінському полі є кирилиця, пунктів не три, зразок закороткий, або ключ стоїть у питанні чи завданні.
 - **Межі:** чи переносить учень уміння знайти потрібний факт на нові фото й реальні місця — не виміряно; рівень — авторська оцінка.
@@ -14,6 +14,19 @@
 | ситуація | поле | нове значення | причина |
 |---|---|---|---|
 | ps-turku-pullonpalautus | `role_uk` | «Ти в магазині, у тебе з собою два пакети порожніх пляшок і банок. …» | Автор прибрав «приніс(ла)»: в інтерфейсі не пишемо «(ла)» після дієслова, у якого жіноча форма змінює основу. Редактор перевірив нове речення окремо й виправив «з тобою» → «у тебе з собою» (про речі, не про людей). |
+
+## Написи на фото текстом (друга перевірка)
+
+Codex (огляд PR) знайшов, що опис фото для екранного читача не містить написів, потрібних для відповіді («A 0907», «G1»). Тому до кожної ситуації додано `photo_text_fi`, текстовий запис написів на фото. Той самий редактор знову переглянув кожне фото і звірив записи: 2 помилки (одну з них, «Raitiovaunun edessä», він пропустив у першому прогоні в `notice.evidence_fi`) і 4 покращення, усі застосовано.
+
+| ситуація | поле | нове значення | причина |
+|---|---|---|---|
+| ps-helsinki-ekopiste-pysakointihalli | `photo_text_fi` | Luukkujen yläpuolella on vihreät kyltit. Niissä lukee vasemmalta oikealle: «Paristot», «Metalli», «Kartonki», «Paperi», «Vaatteet (UFF)» ja «Lasi». | На фото над п'ятим люком написано «Vaatteet (UFF)», а не просто «Vaatteet». Запис має передавати напис повністю. Зелені панелі мають і дрібний текст, але його не прочитає і зрячий учень, тож його можна не згадувати. |
+| ps-turku-pullonpalautus | `photo_text_fi` | Seinällä on kyltti «K-Citymarket Pullonpalautus» ja sen alla neljä pullonpalautusautomaattia. Kahdessa vasemmanpuoleisessa automaatissa näyttö on päällä, eikä niissä ole lappua. Kahdessa oikeanpuoleisessa automaatissa on näytön kohdalla lappu, jossa lukee «EPÄKUNNOSSA». | «Kaksi vasemmanpuoleista automaattia: ei lappua.» — телеграфний стиль, а не природна фінська. Зрячий учень бачить також вивіску «K-Citymarket Pullonpalautus» і те, що на двох лівих автоматах світяться екрани. На двох правих замість екрана наклеєно папірець. |
+| ps-tampere-kaupin-kampus-pysakki | `photo_text_fi` | Pysäkillä on kaksi kylttiä. Kyltissä, jossa on raitiovaunun kuva, lukee «Kaupin kampus A 0907». Kyltissä, jossa on bussin kuva, lukee «Kaupin kampus C 5105». | Дві таблички описано по-різному. Трамвайний напис подано одним рядком «Kaupin kampus A 0907», автобусний розділено на назву й «tunnus «C 5105»». Ця асиметрія виділяє один варіант, а на фото таблички однакові за будовою. Крім того, «Kaksi kylttiä.» — неповне речення. |
+| ps-tampere-raitiovaunu-hameenkatu | `photo_text_fi` | Raitiovaunun etuosassa ylhäällä on näyttö, jossa lukee «3 Hervanta». | «Raitiovaunun edessä» означає «перед трамваєм», тобто на вулиці перед ним. Табло ж розташоване на передній частині самого трамвая, вгорі. |
+| ps-tampere-raitiovaunu-hameenkatu | `notice.evidence_fi` | Raitiovaunun etuosassa lukee «3 Hervanta»: linja 3, määränpää Hervanta. | Та сама помилка в поясненні: «Raitiovaunun edessä lukee» означає «перед трамваєм написано». Я пропустив її в першому раунді. |
+| ps-vuosaari-hyvinvointikeskus-kela | `photo_text_fi` | Talon seinässä lukee «Perhekeskus», «Terveys- ja hyvinvointikeskus» ja «Vuosaaren seurakunta». Kahden ensimmäisen tekstin alla on sama teksti ruotsiksi. Alempana seinässä on kyltti «Kela Fpa». | Під першими двома фінськими написами на фото є шведські, а на вивісці Kela написано «Kela Fpa». Зрячий учень бачить і їх, тож для повноти їх варто згадати. На відповідь це не впливає. |
 
 ## Покращення
 

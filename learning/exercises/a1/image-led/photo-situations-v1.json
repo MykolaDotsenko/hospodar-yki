@@ -16,6 +16,7 @@
       "level": "A2.1",
       "title_uk": "Екопункт у паркінгу: що куди нести",
       "role_uk": "У тебе вдома старі батарейки, картонні коробки після переїзду і куртка, з якої виріс син. У паркінгу біля дому є екопункт.",
+      "photo_text_fi": "Luukkujen yläpuolella on vihreät kyltit. Niissä lukee vasemmalta oikealle: «Paristot», «Metalli», «Kartonki», «Paperi», «Vaatteet (UFF)» ja «Lasi».",
       "notice": {
         "question_fi": "Mihin luukkuun laitat vanhan takin?",
         "options_fi": [
@@ -46,7 +47,7 @@
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-photosituations",
-        "content_hash": "sha256:d66df4e2859018cb754d4afaa221b5bc227d00def7c7b085ee90f56dfb6c51fd"
+        "content_hash": "sha256:c2746b30f8e81ed56b583cfa92e58ce8cbe0c20fbefe9fdf217e60aa49079018"
       }
     },
     {
@@ -55,6 +56,7 @@
       "level": "A2.2",
       "title_uk": "Повернення пляшок: довга черга",
       "role_uk": "Ти в магазині, у тебе з собою два пакети порожніх пляшок і банок. Перш ніж ставати в чергу, подивись на автомати для повернення тари.",
+      "photo_text_fi": "Seinällä on kyltti «K-Citymarket Pullonpalautus» ja sen alla neljä pullonpalautusautomaattia. Kahdessa vasemmanpuoleisessa automaatissa näyttö on päällä, eikä niissä ole lappua. Kahdessa oikeanpuoleisessa automaatissa on näytön kohdalla lappu, jossa lukee «EPÄKUNNOSSA».",
       "notice": {
         "question_fi": "Kuinka moni pullonpalautusautomaatti toimii?",
         "options_fi": [
@@ -85,7 +87,7 @@
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-photosituations",
-        "content_hash": "sha256:0582140c8969f0823056b0a2ad45b66fd5a640d81046ff8658fb902365fa7506"
+        "content_hash": "sha256:2b98ce54ef9021129ff62e50d5beca8528a3bf562bf3d2fcbc156d9d7b69f2ea"
       }
     },
     {
@@ -94,6 +96,7 @@
       "level": "A2.2",
       "title_uk": "Зупинка «Kaupin kampus»: автобус чи трамвай",
       "role_uk": "Твій друг уперше їде на курси в кампус Kauppi і просить пояснити, де виходити. На зупинці висять дві таблички.",
+      "photo_text_fi": "Pysäkillä on kaksi kylttiä. Kyltissä, jossa on raitiovaunun kuva, lukee «Kaupin kampus A 0907». Kyltissä, jossa on bussin kuva, lukee «Kaupin kampus C 5105».",
       "notice": {
         "question_fi": "Mikä tunnus on raitiovaunupysäkin kyltissä?",
         "options_fi": [
@@ -124,7 +127,7 @@
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-photosituations",
-        "content_hash": "sha256:dc385fb1bc6931316ed763c44b874d16942e5f5b30bea9e7f51025c3d1be4c41"
+        "content_hash": "sha256:f43bf0139e280e5d7424c9b485e027fe0ba6ee9ad731119cc463cc81b29e14fb"
       }
     },
     {
@@ -133,6 +136,7 @@
       "level": "A2.2",
       "title_uk": "Трамвай № 3 і запізнення на співбесіду",
       "role_uk": "У тебе співбесіда в районі Hervanta. Ти стоїш на зупинці в центрі Тампере, і під'їжджає трамвай.",
+      "photo_text_fi": "Raitiovaunun etuosassa ylhäällä on näyttö, jossa lukee «3 Hervanta».",
       "notice": {
         "question_fi": "Mihin tämä raitiovaunu on menossa?",
         "options_fi": [
@@ -141,7 +145,7 @@
           "Lentoasemalle"
         ],
         "correct_index": 0,
-        "evidence_fi": "Raitiovaunun edessä lukee «3 Hervanta»: linja 3, määränpää Hervanta.",
+        "evidence_fi": "Raitiovaunun etuosassa lukee «3 Hervanta»: linja 3, määränpää Hervanta.",
         "evidence_uk": "На табло спереду — номер лінії 3 і кінцева зупинка Hervanta."
       },
       "task": {
@@ -163,7 +167,7 @@
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-photosituations",
-        "content_hash": "sha256:9a62563575f29792a0dba731d57de671f1750d0cbc410ffb943f075c4eb199d4"
+        "content_hash": "sha256:2abd0eebb061523d8ba9926e4e5dc3e5d8f82fbc92f82d8703a6baeae0e8ba7b"
       }
     },
     {
@@ -172,6 +176,7 @@
       "level": "B1.1",
       "title_uk": "Будинок послуг у Вуосаарі",
       "role_uk": "Твоя подруга щойно переїхала у Вуосаарі з дитиною. Вона питає, куди звертатися щодо здоров'я дитини і з питаннями до Kela.",
+      "photo_text_fi": "Talon seinässä lukee «Perhekeskus», «Terveys- ja hyvinvointikeskus» ja «Vuosaaren seurakunta». Kahden ensimmäisen tekstin alla on sama teksti ruotsiksi. Alempana seinässä on kyltti «Kela Fpa».",
       "notice": {
         "question_fi": "Minkä palvelun nimi EI näy talon seinässä?",
         "options_fi": [
@@ -202,7 +207,7 @@
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-photosituations",
-        "content_hash": "sha256:02ec15beb98dfc9ff10a386151f916b178cdae6b6219ce0bf491692b2a245120"
+        "content_hash": "sha256:f1706bc27363a0f1f720e4f24f39a239036e132748212f3685abec31696c82e1"
       }
     },
     {
@@ -211,6 +216,7 @@
       "level": "B1.1",
       "title_uk": "Де голосувати: табличка біля воріт",
       "role_uk": "Скоро вибори. Сусідка голосуватиме вперше і питає, де виборча дільниця. Біля воріт дитсадка ти бачиш табличку.",
+      "photo_text_fi": "Portin vieressä on kyltti, jossa lukee «9. äänestysalueen vaalihuoneisto».",
       "notice": {
         "question_fi": "Mikä paikka tämä on vaalipäivänä?",
         "options_fi": [
@@ -241,7 +247,7 @@
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-photosituations",
-        "content_hash": "sha256:669ecede0cbbf8b498feb806593cd4c28e66a68f300cfb8df5750dd05a38d7a0"
+        "content_hash": "sha256:0cc4571dcb0007ca40b71e9515c2b8dbf4dfc4c80ef6dc479cab9934aff81537"
       }
     },
     {
@@ -250,6 +256,7 @@
       "level": "B1.1",
       "title_uk": "Дитина захворіла ввечері: вхід до відділення невідкладної допомоги",
       "role_uk": "Увечері в дитини подруги висока температура, а поліклініка вже зачинена. Подруга питає, що робити і куди йти.",
+      "photo_text_fi": "Punaisessa seinässä lukee «PÄIVYSTYS». Sisäänkäynnin lasissa, ovien vieressä, lukee «G1».",
       "notice": {
         "question_fi": "Mikä tunnus näkyy sisäänkäynnin lasissa?",
         "options_fi": [
@@ -280,7 +287,7 @@
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-photosituations",
-        "content_hash": "sha256:914858fec868ef80ff54e419c6a89fac22dfdf25bd2eb3b59b22476581409950"
+        "content_hash": "sha256:c874a1ae3bf33198b65f3a88812629d95da4572af25ca34484aee4566c0603d1"
       }
     }
   ]

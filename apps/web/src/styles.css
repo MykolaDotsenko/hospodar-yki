@@ -611,3 +611,7 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(--cue-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; }
 [data-appearance="calm"] mark.discovery-target, mark.photo-word { background: var(--white); }
 @media (forced-colors: active) { mark.discovery-target, mark.photo-word { background: Canvas; color: CanvasText; } }
+/* «Фото → ситуація YKI»: the photo's signs as text (WCAG 1.1.1), closed by default so the photo stays the source. */
+.photo-text { margin: var(--space-sm) 0 0; }
+.photo-text summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.photo-text p { margin: var(--space-sm) 0 0; max-width: 70ch; }

@@ -18,6 +18,9 @@ import { addDiagnostic, keepFirstAttempts, type DiagnosticEvidence, type Learner
 
 export interface PhotoSituation {
   id: string; image_id: string; level: string; title_uk: string; role_uk: string;
+  /** The text a sighted learner reads on the photo, as text (screen readers; WCAG 1.1.1): every sign the question needs,
+   *  transcribed without picking the answer. */
+  photo_text_fi: string;
   notice: { question_fi: string; options_fi: string[]; correct_index: number; evidence_fi: string; evidence_uk: string };
   task: { prompt_fi: string; points_uk: string[]; model_fi: string };
   consequence: { change_fi: string; change_uk: string; prompt_fi: string };
@@ -52,12 +55,27 @@ export function validatePhotoSituation(x: unknown): x is PhotoSituation {
       s.is_official_exam !== false || typeof s.quality_status !== "string" || !/^(A1\.3|A2\.[12]|B1\.[12]|B2\.1)$/.test(String(s.level)) ||
       !uk(s.title_uk) || !uk(s.role_uk) || !s.notice || !s.task || !s.consequence) return false;
   const n = s.notice, t = s.task, c = s.consequence;
-  return fi(n.question_fi) && Array.isArray(n.options_fi) && n.options_fi.length === 3 && n.options_fi.every(fi) &&
+  return fi(s.photo_text_fi) && photoTextAnswers(s) && fi(n.question_fi) && Array.isArray(n.options_fi) && n.options_fi.length === 3 && n.options_fi.every(fi) &&
     new Set(n.options_fi).size === 3 && Number.isInteger(n.correct_index) && n.correct_index >= 0 && n.correct_index < 3 &&
     fi(n.evidence_fi) && uk(n.evidence_uk) &&
     fi(t.prompt_fi) && Array.isArray(t.points_uk) && t.points_uk.length === 3 && t.points_uk.every(uk) &&
     fi(t.model_fi) && t.model_fi.length >= 120 && t.model_fi !== t.prompt_fi &&
     fi(c.change_fi) && uk(c.change_uk) && fi(c.prompt_fi);
+}
+
+const QUOTE = /«([^«»]+)»/gu;
+const hasWord = (text: string, w: string) => new RegExp(`(?<![\\p{L}\\d])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d])`, "iu").test(text);
+/**
+ * The question can be answered from the photo's text alone (a learner who cannot see the photo must not guess a frozen
+ * first answer): a question with «EI» names the two options on the photo and not the key; any other one has its key in
+ * the text, or every sign its evidence quotes.
+ */
+export function photoTextAnswers(s: Pick<PhotoSituation, "photo_text_fi" | "notice">): boolean {
+  const n = s.notice, key = n.options_fi[n.correct_index], text = s.photo_text_fi;
+  if (typeof key !== "string" || typeof text !== "string") return false;
+  if (/\bEI\b/.test(n.question_fi)) return !hasWord(text, key) && n.options_fi.every((o, i) => i === n.correct_index || hasWord(text, o));
+  const quotes = [...n.evidence_fi.matchAll(QUOTE)].map(m => m[1]!);
+  return hasWord(text, key) || (quotes.length > 0 && quotes.every(q => text.includes(q)));
 }
 
 export function startSituation(s: PhotoSituation): SituationSession {

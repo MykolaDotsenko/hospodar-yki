@@ -95,11 +95,16 @@ export function PhotoSituationRun({ entry, repository, snapshot, onSaved, onExit
         {v.showPhoto && (
           <div className="split-source">
             <figure className="media-card picture-figure">
-              <img src={picture.url} alt={picture.alt_fi} lang="fi" width={picture.width} height={picture.height} className="media-img" />
+              <img src={picture.url} alt={picture.alt_fi} lang="fi" width={picture.width} height={picture.height} className="media-img" aria-describedby="ps-photo-text" />
               <figcaption className="credit">{picture.credit.credit} · {picture.credit.licenceUrl
                 ? <a href={picture.credit.licenceUrl} target="_blank" rel="noopener noreferrer">{picture.credit.licence}</a> : picture.credit.licence}
                 {picture.credit.source && <> · <a href={picture.credit.source} target="_blank" rel="noopener noreferrer">джерело</a></>}</figcaption>
             </figure>
+            {/* WCAG 1.1.1: the signs the question needs, as text — read with the photo by a screen reader, open on demand for anyone */}
+            <details className="photo-text" data-testid="situation-photo-text">
+              <summary>Написи на фото — текстом</summary>
+              <p id="ps-photo-text" lang="fi">{item.photo_text_fi}</p>
+            </details>
           </div>
         )}
         <div className={v.showPhoto ? "split-task" : undefined}>

@@ -19,6 +19,12 @@ test("photo as a YKI situation: the fact from the photo first (frozen over a rel
 
   await expect(page.getByRole("heading", { name: "Що видно на фото?" })).toBeFocused();
   await expect(page.getByRole("img", { name: /Pysäköintihallin seinällä/ })).toBeVisible();
+  // the signs as text for a screen reader (the image's description), closed by default for everyone else
+  await expect(page.getByRole("img", { name: /Pysäköintihallin seinällä/ })).toHaveAccessibleDescription(/«Vaatteet \(UFF\)»/);
+  const signs = page.getByTestId("situation-photo-text");
+  await expect(signs.getByText(/«Paristot»/)).toBeHidden();
+  await signs.getByText("Написи на фото — текстом").click();
+  await expect(signs.getByText(/«Paristot»/)).toBeVisible();
   await expect(page.getByTestId("situation-evidence")).toHaveCount(0);                            // nothing before the own answer
   await expect(page.getByText(/Pysäköintihallissa on ekopiste/)).toHaveCount(0);                    // no model
   await expect(page.locator('[data-trust-note]:not([data-trust-note="checked"])')).toHaveCount(0);     // proofread: no draft note
