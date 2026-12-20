@@ -1,3 +1,4 @@
+import { diagnoseMedia } from "./diagnose-media";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
 
@@ -102,3 +103,6 @@ test.describe("a listen is one that was heard", () => {
   });
 });
 
+
+
+test.beforeEach(async ({ page }) => { await diagnoseMedia(page); });

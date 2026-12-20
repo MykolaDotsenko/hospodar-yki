@@ -1,3 +1,4 @@
+import { diagnoseMedia } from "./diagnose-media";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
 import { openConditions } from "./helpers.ts";
@@ -231,3 +232,6 @@ test.describe("failed load", () => {
     await expect(page.locator("ol.skill-lines li").filter({ hasText: "Не враховано" })).toHaveCount(0);
   });
 });
+
+
+test.beforeEach(async ({ page }) => { await diagnoseMedia(page); });

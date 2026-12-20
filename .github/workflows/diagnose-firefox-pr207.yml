@@ -1,0 +1,26 @@
+name: Diagnose Firefox audio PR 207
+on:
+  push:
+    branches: ['diagnose/firefox-audio-pr207']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+      - name: Focused Firefox audio
+        working-directory: apps/web
+        run: |
+          pnpm exec playwright install --with-deps firefox
+          pnpm exec playwright test e2e/dictogloss.spec.ts e2e/recording-problem.spec.ts --grep 'dictogloss: listen|dictogloss counts|a load that fails'
+        env:
+          CI: 'true'
+          E2E_BROWSERS: firefox
