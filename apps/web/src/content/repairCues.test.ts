@@ -7,7 +7,7 @@ import { coveredRepairTags, repairQuestionFor } from "./repairCues.ts";
 describe("R03 / COG-05 contextual repair prompts", () => {
   it("provides a non-empty grammar-appropriate prompt for every currently bundled cloze tag", () => {
     const tags = new Set(exercises.map(x => x.grammar_tag));
-    expect(exercises).toHaveLength(28); // review bank changes explicitly
+    expect(exercises).toHaveLength(63); // review bank changes explicitly
     expect(tags.has(undefined)).toBe(false);
     expect(new Set(coveredRepairTags())).toEqual(tags);
     for (const task of exercises) {

@@ -42,7 +42,7 @@ test("workshop: two wrong FIRST answers make a family a weak spot; the set mixes
   const location = page.locator(".workshop-family[data-family=location]");
   await expect(location).toContainText("У наборі: 5 нових завдань упереміш (5 форм цієї родини) — яку де вжити, вирішуєш сам(а).");
   await expect(location).not.toContainText(" → ");                                         // the order of forms would name each next answer
-  await expect(page.locator(".workshop-family[data-family=rektio]")).toContainText("У наборі: 3 нові завдання упереміш (2 форми цієї родини)");   // nouns agree with numbers
+  await expect(page.locator(".workshop-family[data-family=rektio]")).toContainText("У наборі: 5 нових завдань упереміш (2 форми цієї родини)");   // nouns agree with numbers
   await page.getByTestId("workshop-location").click();
   await wrongMission(page);
   await expect(location).toHaveAttribute("data-bottleneck", "no");                           // one wrong answer is not a pattern

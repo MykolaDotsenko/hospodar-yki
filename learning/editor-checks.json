@@ -823,6 +823,166 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-20-cloze",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-cloze.md",
+      "not_checked_uk": "Перевірено лише 35 нових завдань на доповнення речень (b1-g-029…063), написаних для «Майстерні слабких місць». Складність завдань не вирівняна й не виміряна на учнях.",
+      "files": [
+        "learning/exercises/b1/grammar/contextual-cloze.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-029"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-030"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-031"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-032"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-033"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-034"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-035"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-036"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-037"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-038"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-039"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-040"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-041"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-042"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-043"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-044"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-045"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-046"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-047"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-048"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-049"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-050"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-051"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-052"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-053"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-054"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-055"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-056"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-057"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-058"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-059"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-060"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-061"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-062"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-063"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

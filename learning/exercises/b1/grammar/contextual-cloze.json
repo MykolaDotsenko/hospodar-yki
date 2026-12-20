@@ -4,7 +4,7 @@
   "origin": "project_original_generated",
   "is_official_exam_content": false,
   "notes_uk": "Контекстні вправи на форми в реченнях. На реальному YKI окремої таблиці обов'язкових граматичних тем немає. Пілот значення перед формою: три прості meaning_uk/semantic_relation_uk, позначені як редакційні чернетки (pending S2). Не використовувати як калібровані офіційні завдання YKI.",
-  "count": 28,
+  "count": 63,
   "exercises": [
     {
       "prompt_fi": "Huomenna menen ___ (kirjasto).",
@@ -461,6 +461,571 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-19",
         "content_hash": "sha256:29a2a40965d6a442f92fe99add00decc6fbb5e4b147b9daa12fed253920c2ddb"
+      }
+    },
+    {
+      "prompt_fi": "Asun pienessä ___ (asunto) keskustan lähellä.",
+      "answer_fi": "asunnossa",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Inessiivi відповідає на missä? — де, усередині: asunto → asunnossa (nt → nn).",
+      "grammar_tag": "inessiivi",
+      "transfer_task_fi": "Kerro, millaisessa asunnossa asut.",
+      "id": "b1-g-029",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:ac4a580184091d096580c0a21bfce3a5f71795a3327f0c39ea1b3cbdd891a51d"
+      }
+    },
+    {
+      "prompt_fi": "Hain eilen paketin ___ (posti).",
+      "answer_fi": "postista",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Hakea jostakin — звідки? Elatiivi: postista.",
+      "grammar_tag": "elatiivi",
+      "transfer_task_fi": "Kerro, mistä haet yleensä paketit.",
+      "id": "b1-g-030",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:7db2d7165ddb573bd57425c4ec70fcb2ce3d0f8082b468b361d69dc0c434950e"
+      }
+    },
+    {
+      "prompt_fi": "Laitan maidon ___ (jääkaappi).",
+      "answer_fi": "jääkaappiin",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Laittaa johonkin — куди, усередину? Illatiivi: jääkaappiin.",
+      "grammar_tag": "illatiivi",
+      "transfer_task_fi": "Kerro, mihin laitat ostokset, kun tulet kaupasta.",
+      "id": "b1-g-031",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:78036f90cfbcaa44285e7ff187b482b99c25464586cf45da215d28209218b567"
+      }
+    },
+    {
+      "prompt_fi": "Kirjat ovat ___ (pöytä).",
+      "answer_fi": "pöydällä",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "На поверхні — adessiivi -lla: pöytä → pöydällä (t → d).",
+      "grammar_tag": "adessiivi",
+      "transfer_task_fi": "Kerro, mitä keittiösi pöydällä on nyt.",
+      "id": "b1-g-032",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:b199647e75319031f63c2883bdff67833a36d26d73f5c54c274556900f311544"
+      }
+    },
+    {
+      "prompt_fi": "Annoin avaimet ___ (naapuri).",
+      "answer_fi": "naapurille",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Antaa jollekulle — кому? Allatiivi: naapurille.",
+      "grammar_tag": "allatiivi",
+      "transfer_task_fi": "Kerro, kenelle annoit viimeksi lahjan.",
+      "id": "b1-g-033",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:f3fbbf8b034bb8fd8b9ce4055ff93e1cf48e3fa08d5e48be4340ab820aebc116"
+      }
+    },
+    {
+      "prompt_fi": "Työskentelen ___ (sairaala) hoitajana.",
+      "answer_fi": "sairaalassa",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Місце роботи всередині будівлі — missä? Inessiivi: sairaalassa.",
+      "grammar_tag": "inessiivi",
+      "transfer_task_fi": "Kerro, missä haluaisit työskennellä Suomessa.",
+      "id": "b1-g-034",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:d976b700ec9636e2d1c1492c14c8cb8dc76218a27e15efeb4149fd16ae63c638"
+      }
+    },
+    {
+      "prompt_fi": "Muutimme viime kuussa ___ (Oulu).",
+      "answer_fi": "Ouluun",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Muuttaa johonkin — куди? Illatiivi: кінцевий голосний подовжується й додається -n: Oulu → Ouluun.",
+      "grammar_tag": "illatiivi",
+      "transfer_task_fi": "Kerro, mihin suomalaiseen kaupunkiin haluaisit muuttaa ja miksi.",
+      "id": "b1-g-035",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:eb1671c66a9dfb6c2a39e9d6fa11300c48eb643e691f6cf0e166e726f04bb175"
+      }
+    },
+    {
+      "prompt_fi": "Rakastan ___ (musiikki).",
+      "answer_fi": "musiikkia",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Rakastaa + partitiivi: rakastan musiikkia.",
+      "grammar_tag": "rektio_partitiivi",
+      "transfer_task_fi": "Kerro, mitä ruokaa tai musiikkia rakastat ja miksi.",
+      "id": "b1-g-036",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:9d4d9f0c0eae97781a7aea5556bd201e709e461b4edd36f193d3519be54d9d91"
+      }
+    },
+    {
+      "prompt_fi": "Hän puhui kokouksessa ___ (uusi projekti).",
+      "answer_fi": "uudesta projektista",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Puhua jostakin — про що? Elatiivi, і прикметник теж: uudesta projektista.",
+      "grammar_tag": "rektio_elatiivi",
+      "transfer_task_fi": "Kerro, mistä puhuit viimeksi työkaverin kanssa.",
+      "id": "b1-g-037",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:8b69ce3d3de3f98413b461a63d00baf2a3622c19c76b88bf58a906b241697c75"
+      }
+    },
+    {
+      "prompt_fi": "Autan ___ (naapuri) muutossa.",
+      "answer_fi": "naapuria",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Auttaa + partitiivi: autan naapuria.",
+      "grammar_tag": "rektio_partitiivi",
+      "transfer_task_fi": "Kerro, ketä autat usein ja missä asiassa.",
+      "id": "b1-g-038",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:7870bce2f95e3bf930b323afc65ae485ab8ab0b8b23a1caa09eba884d7c9938b"
+      }
+    },
+    {
+      "prompt_fi": "Huolehdin ___ (lapset) iltaisin.",
+      "answer_fi": "lapsista",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Huolehtia jostakin → elatiivi; у множині: lapset → lapsista.",
+      "grammar_tag": "rektio_elatiivi",
+      "transfer_task_fi": "Kerro, mistä huolehdit kotona.",
+      "id": "b1-g-039",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:6540f2c6e977a8918cb0011010f5edeb37ba8ff31a803ca05a7284b73938dca3"
+      }
+    },
+    {
+      "prompt_fi": "Mietin pitkään ___ (vastaus) opettajan kysymykseen.",
+      "answer_fi": "vastausta",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Miettiä — дія без завершеного результату, тому partitiivi: vastaus → vastausta.",
+      "grammar_tag": "rektio_partitiivi",
+      "transfer_task_fi": "Kerro, mitä asiaa mietit paljon tällä hetkellä.",
+      "id": "b1-g-040",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:301d3591f329c0fd17c0a64b87698a5a86896d8ab3201b5aa277d728d7b06542"
+      }
+    },
+    {
+      "prompt_fi": "Kiitos ___ (apu)!",
+      "answer_fi": "avusta",
+      "accepted_alternatives_fi": [
+        "avustasi",
+        "avustanne"
+      ],
+      "explanation_uk": "Kiitos jostakin → elatiivi: apu → avusta (p → v). Можна й з присвійним суфіксом: avustasi, avustanne.",
+      "grammar_tag": "rektio_elatiivi",
+      "transfer_task_fi": "Kirjoita naapurille lyhyt kiitos: mistä kiität häntä?",
+      "id": "b1-g-041",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:3731d42543e00fc8fa56d61e18a6616e579a4627a9bc9fb690f09b33f925b6d9"
+      }
+    },
+    {
+      "prompt_fi": "Viime kesänä ___ (matkustaa, minä) Lappiin.",
+      "answer_fi": "matkustin",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Imperfekti, minä: matkustaa → matkustin (кінцеве a перед i випадає).",
+      "grammar_tag": "imperfekti",
+      "transfer_task_fi": "Kerro, minne matkustit viime vuonna.",
+      "id": "b1-g-042",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:bdccf0b083e461cb85d04b5c530e5e9fe0a5fcedc7440fbaba0d31610e398af0"
+      }
+    },
+    {
+      "prompt_fi": "Eilen lääkäri ___ (antaa) minulle reseptin.",
+      "answer_fi": "antoi",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Imperfekti, hän: antaa → antoi (у дієсловах на -aa з a в першому складі кінцеве a перед i стає o).",
+      "grammar_tag": "imperfekti",
+      "transfer_task_fi": "Kerro, mitä lääkäri tai hoitaja sanoi sinulle viimeksi.",
+      "id": "b1-g-043",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:2bc0b61e337538c80dc43305e9745df3891c191f328520e0e70c6b4adf3b644a"
+      }
+    },
+    {
+      "prompt_fi": "Oletko koskaan ___ (käydä) Helsingissä?",
+      "answer_fi": "käynyt",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Perfekti в питанні про досвід «колись»: oletko käynyt.",
+      "grammar_tag": "perfekti",
+      "transfer_task_fi": "Kerro, missä et ole vielä koskaan käynyt Suomessa.",
+      "id": "b1-g-044",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:c7569f60f597829a5bab8a94b65c2de8432f91c19ab45a4b74c151dd5988ea7f"
+      }
+    },
+    {
+      "prompt_fi": "En ___ (nukkua) hyvin viime yönä.",
+      "answer_fi": "nukkunut",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Заперечення в минулому: en + дієприкметник nukkunut, не imperfekti.",
+      "grammar_tag": "past_negation",
+      "transfer_task_fi": "Kerro, mitä et ehtinyt tehdä eilen.",
+      "id": "b1-g-045",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:3c8227e85a882b3f98d7b02116f0d7b18b85233cda732cdbdf32f2377931308d"
+      }
+    },
+    {
+      "prompt_fi": "Uusi koulu ___ (avata, passiivi, imperfekti) syksyllä.",
+      "answer_fi": "avattiin",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Пасив минулого часу: avata → основа avat- + -tiin → avattiin.",
+      "grammar_tag": "passive_past",
+      "transfer_task_fi": "Kerro, mitä kaupungissasi rakennettiin tai avattiin viime vuonna.",
+      "id": "b1-g-046",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:04ada9db107067b668f69cf1a8d2871868744785dbba44f523c60279e379d93c"
+      }
+    },
+    {
+      "prompt_fi": "Lapset ovat jo ___ (syödä).",
+      "answer_fi": "syöneet",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Перфект, 3-тя особа множини: ovat + syöneet (у множині -neet).",
+      "grammar_tag": "perfect_plural",
+      "transfer_task_fi": "Kerro, mitä sinä ja perheesi olette jo tehneet tänään.",
+      "id": "b1-g-047",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:3aff4a31e2e8c2208602b9ca0f71f53829c3d6d50b87753c111117c4d0d4bb8c"
+      }
+    },
+    {
+      "prompt_fi": "He eivät ___ (tulla) eilen kokoukseen.",
+      "answer_fi": "tulleet",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Заперечення в минулому, множина: eivät + tulleet (після l: -leet).",
+      "grammar_tag": "past_negation",
+      "transfer_task_fi": "Kerro, mitä kaverisi eivät ehtineet tehdä viime viikonloppuna.",
+      "id": "b1-g-048",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:9ddd46657f4e0c47fb851e0c4b5d1ee63f55702050023943938d9bc98299977d"
+      }
+    },
+    {
+      "prompt_fi": "Minä ___ (ottaa, preesens) kahvin ilman maitoa.",
+      "answer_fi": "otan",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Чергування tt → t у закритому складі: ottaa → otan.",
+      "grammar_tag": "kpt",
+      "transfer_task_fi": "Kerro, mitä otat yleensä kahvilassa.",
+      "id": "b1-g-049",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:75db60f780a55580ad82d89ab408d50cac308900881126103697e049c4972e99"
+      }
+    },
+    {
+      "prompt_fi": "Me ___ (tavata, preesens) huomenna kahvilassa.",
+      "answer_fi": "tapaamme",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Тип 4: tavata → основа tapaa- (v → p, t зникає, голосний подвоюється) + -mme → tapaamme.",
+      "grammar_tag": "verb_type_4",
+      "transfer_task_fi": "Kerro, kenet tapaat tällä viikolla ja missä.",
+      "id": "b1-g-050",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:f8ac966896aaa4ef8fb90c9619e2c27d6d9a4248374ecb2f1075fe479958f8f9"
+      }
+    },
+    {
+      "prompt_fi": "Hän ei ___ (puhua, preesens) ruotsia.",
+      "answer_fi": "puhu",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Заперечення: ei + основа дієслова без особового закінчення: ei puhu.",
+      "grammar_tag": "negation",
+      "transfer_task_fi": "Kerro, mitä kieliä et puhu ja mitä haluaisit oppia.",
+      "id": "b1-g-051",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:2118e3ab63275a3c8eb66a1fc1f3cb40cf69d764f1222a3242b6bfd80a72549d"
+      }
+    },
+    {
+      "prompt_fi": "___ (ottaa, minä, konditionaali) mielelläni lisää kahvia.",
+      "answer_fi": "Ottaisin",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Konditionaali, minä: otta + isi + n → ottaisin; так м'яко висловлюють бажання.",
+      "grammar_tag": "konditionaali",
+      "transfer_task_fi": "Kerro, mitä ottaisit mieluiten kahvilassa.",
+      "id": "b1-g-052",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:50e8362633bf4703a020a53d2e64765a643bb3c793d218520a5f760299cbde18"
+      }
+    },
+    {
+      "prompt_fi": "___ (minä) täytyy soittaa Kelaan huomenna.",
+      "answer_fi": "Minun",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "У реченні з täytyy той, хто мусить, стоїть у genetiivi: minun täytyy.",
+      "grammar_tag": "necessity",
+      "transfer_task_fi": "Kerro, mitä sinun täytyy hoitaa tällä viikolla.",
+      "id": "b1-g-053",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:40fe0f4fb2dc59476771aaac215fb10a98a83d11095a5456ac340b71fc60af0e"
+      }
+    },
+    {
+      "prompt_fi": "Naapurit ___ (tehdä, preesens) remonttia koko viikon.",
+      "answer_fi": "tekevät",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "3-тя особа множини від основи teke-: tehdä → tekevät.",
+      "grammar_tag": "plural_verb",
+      "transfer_task_fi": "Kerro, mitä naapurisi tekevät usein.",
+      "id": "b1-g-054",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:f19faa2f9f34d9def5f9e80e6c9da54117e20f479d9e950e93fff57ac16d7334"
+      }
+    },
+    {
+      "prompt_fi": "___ (saada, minä, konditionaali + -ko) lasin vettä?",
+      "answer_fi": "Saisinko",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Ввічливе прохання: saisinko — konditionaali з питальною часткою -ko.",
+      "grammar_tag": "politeness",
+      "transfer_task_fi": "Pyydä kahvilassa kohteliaasti jotakin.",
+      "id": "b1-g-055",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:2879d969bbdd3cf214412666c7411c5bfa3b455926f9442b187a96ad6b770000"
+      }
+    },
+    {
+      "prompt_fi": "Me ___ (asua, preesens) kerrostalossa.",
+      "answer_fi": "asumme",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Тип 1: asua → asumme.",
+      "grammar_tag": "verb_type_1",
+      "transfer_task_fi": "Kerro, millaisessa talossa sinä ja perheesi asutte.",
+      "id": "b1-g-056",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:38961a241b440219e820214719b8f3d631b842bafdc973be0d20fca8ad9a58e5"
+      }
+    },
+    {
+      "prompt_fi": "Juon aamuisin ___ (kahvi), en teetä.",
+      "answer_fi": "kahvia",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Речовина в невизначеній кількості — partitiivi: kahvia.",
+      "grammar_tag": "partitiivi",
+      "transfer_task_fi": "Kerro, mitä juot ja syöt aamulla.",
+      "id": "b1-g-057",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:71d36da981fcfda3d3048703ee9429cb67878b4e16f4cf09be1d21a6b2fb3de4"
+      }
+    },
+    {
+      "prompt_fi": "Luen ___ (kirja) loppuun tänään.",
+      "answer_fi": "kirjan",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Дію буде завершено (loppuun) — повний об'єкт у genetiivi: kirjan.",
+      "grammar_tag": "object",
+      "transfer_task_fi": "Kerro, minkä työn tai tehtävän teet tänään valmiiksi.",
+      "id": "b1-g-058",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:b75f2cc64b17930c1ffa2125884dca458ed3cca964c7ff76f37233a443fb82b5"
+      }
+    },
+    {
+      "prompt_fi": "Luen ___ (kirja) joka ilta.",
+      "answer_fi": "kirjaa",
+      "accepted_alternatives_fi": [
+        "kirjoja"
+      ],
+      "explanation_uk": "Дія триває й не завершується — об'єкт у partitiivi: luen kirjaa.",
+      "grammar_tag": "object",
+      "transfer_task_fi": "Kerro, mitä luet tai katsot iltaisin.",
+      "id": "b1-g-059",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:0ab5aeaf37472bd6209a48c95e82b8e8b827cdc78d29e3a3446ca6614d8060f2"
+      }
+    },
+    {
+      "prompt_fi": "Odotan sinua ___ (asema) edessä.",
+      "answer_fi": "aseman",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Postpositio edessä вимагає genetiivi-форми: aseman edessä.",
+      "grammar_tag": "genetiivi",
+      "transfer_task_fi": "Kerro, missä odotat ystävääsi, kun tapaatte kaupungilla.",
+      "id": "b1-g-060",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:1ee510f0bbf5cb83d0f18475fb9ca35d620481389ac6d652e48dbb5385227815"
+      }
+    },
+    {
+      "prompt_fi": "Asunnossa on kolme ___ (huone).",
+      "answer_fi": "huonetta",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Після числівника kolme — partitiivi однини: huone → huonetta.",
+      "grammar_tag": "numerals",
+      "transfer_task_fi": "Kerro, montako huonetta kodissasi on.",
+      "id": "b1-g-061",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:bd667f5de8820e655e933a5db95e1d9fc63e29bb01fc4bd8053f368579314bd3"
+      }
+    },
+    {
+      "prompt_fi": "___ (lapsi, monikko) menevät kouluun kahdeksalta.",
+      "answer_fi": "Lapset",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Підмет у множині — називний відмінок множини: lapsi → lapset.",
+      "grammar_tag": "plural",
+      "transfer_task_fi": "Kerro, mitä lapset tai nuoret tekevät kaupungissasi.",
+      "id": "b1-g-062",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:59ab251300597e833bd5454a5232ae8b18cab8be781b849123d5ee076fda602c"
+      }
+    },
+    {
+      "prompt_fi": "Kaupassa ei ollut ___ (maito).",
+      "answer_fi": "maitoa",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "У запереченні «чогось немає» — partitiivi: ei ollut maitoa.",
+      "grammar_tag": "partitiivi",
+      "transfer_task_fi": "Kerro, mitä kaupassa ei ollut, kun kävit siellä viimeksi.",
+      "id": "b1-g-063",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-cloze",
+        "content_hash": "sha256:184c8cbe9a6028bea45efb3bc20e7981736b874a344a94ba6e362d319ee756fd"
       }
     }
   ]
