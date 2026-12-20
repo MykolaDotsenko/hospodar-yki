@@ -469,6 +469,122 @@
       "review_status": "suggested_only",
       "teacher_review": "pending",
       "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a13-checkout-price",
+      "level": "A1.3",
+      "title_uk": "Каса: запитання про ціну",
+      "image_id": "tuuri-ruokapuodin-kassat",
+      "audio_id": "kuinka-paljon-2026",
+      "audio_relation": "Individual pronunciation recording, not a dialogue; picture is an illustrative new context, not the recording location; spoken-text alignment pending",
+      "audio_relation_uk": "Окрема записана фраза, а не діалог. Фото ілюструє ситуацію, а не місце запису. Точне звучання ще не звірено.",
+      "listen_fi": "Kuuntele lyhyt ilmaus.",
+      "first_task_fi": "Mitä kuulit? Kirjoita ilmaus ja kysy sitten yhden tuotteen hintaa.",
+      "first_task_uk": "Запиши почутий вислів, а потім спитай ціну одного товару.",
+      "repair_task_fi": "Kuuntele uudelleen. Tarkista kysymyssana.",
+      "model_after_attempt_fi": [
+        "Kuinka paljon",
+        "Kuinka paljon tämä maksaa?"
+      ],
+      "transfer_task_fi": "Olet torilla. Kysy, mitä kaksi omenaa maksavat.",
+      "transfer_task_uk": "На ринку запитай ціну двох яблук.",
+      "delayed_prompt_fi": "Huomenna: kysy uuden tuotteen hintaa.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a13-library-directions",
+      "level": "A1.3",
+      "title_uk": "Бібліотека: коротке запитання",
+      "image_id": "helsinki-herttoniemi-lainausautomaatti",
+      "audio_id": "missa-vessa-2026",
+      "audio_relation": "Individual pronunciation recording, not a dialogue; picture is an illustrative new context, not the recording location; spoken-text alignment pending",
+      "audio_relation_uk": "Окрема записана фраза, а не діалог. Фото ілюструє ситуацію, а не місце запису. Точне звучання ще не звірено.",
+      "listen_fi": "Kuuntele kysymys.",
+      "first_task_fi": "Mitä kuulit? Kirjoita kysymys. Kuvittele, että tarvitset apua kirjastossa. Kysy sama asia kohteliaasti.",
+      "first_task_uk": "Запиши почуте запитання. Уяви, що тобі потрібна допомога в бібліотеці, і спитай ввічливо.",
+      "repair_task_fi": "Kuuntele uudelleen. Lisää kohtelias aloitus.",
+      "model_after_attempt_fi": [
+        "Missä on vessa?",
+        "Anteeksi, missä on vessa?"
+      ],
+      "transfer_task_fi": "Olet juna-asemalla. Kysy, missä lipunmyynti on.",
+      "transfer_task_uk": "На вокзалі запитай, де каса продажу квитків.",
+      "delayed_prompt_fi": "Huomenna: kysy uudessa paikassa, missä jokin palvelu on.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a13-neighbour-smalltalk",
+      "level": "A1.3",
+      "title_uk": "Сусід: коротка розмова",
+      "image_id": "kerava-kerrostalo",
+      "audio_id": "miten-menee-2026",
+      "audio_relation": "Individual pronunciation recording, not a dialogue; picture is an illustrative new context, not the recording location; spoken-text alignment pending",
+      "audio_relation_uk": "Окрема записана фраза, а не діалог. Фото ілюструє ситуацію, а не місце запису. Точне звучання ще не звірено.",
+      "listen_fi": "Kuuntele, mitä toinen sanoo.",
+      "first_task_fi": "Kirjoita, mitä kuulit. Olet kotitalosi pihalla: vastaa ja kysy naapurilta, miten hän voi.",
+      "first_task_uk": "Запиши почуте, відповідай сусідові та поцікався його справами.",
+      "repair_task_fi": "Kuuntele uudelleen. Sopiiko oma vastauksesi arkiseen keskusteluun?",
+      "model_after_attempt_fi": [
+        "Miten menee?",
+        "Ihan hyvin, kiitos. Entä sinulla?"
+      ],
+      "transfer_task_fi": "Tapaat työkaverin aamulla. Tervehdi, kerro lyhyesti päivästäsi ja kysy hänen kuulumisiaan.",
+      "transfer_task_uk": "Привітай колегу зранку, коротко розкажи про свій день і спитай, як його справи.",
+      "delayed_prompt_fi": "Huomenna: aloita lyhyt keskustelu uuden tuttavan kanssa.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
+    },
+    {
+      "lesson_id": "av-a21-cafe-food",
+      "level": "A2.1",
+      "title_uk": "Кафе: запитання про страви",
+      "image_id": "qwensel-kahvila-turku",
+      "audio_id": "kasvisruokaa-2026",
+      "audio_relation": "Individual pronunciation recording, not a dialogue; picture is an illustrative new context, not the recording location; spoken-text alignment pending",
+      "audio_relation_uk": "Окрема записана фраза, а не діалог. Фото ілюструє ситуацію, а не місце запису. Точне звучання ще не звірено.",
+      "listen_fi": "Kuuntele kysymys.",
+      "first_task_fi": "Kirjoita kuulemasi kysymys omin sanoin. Olet kahvilassa: kysy lisäksi, mitä päivän annokseen kuuluu.",
+      "first_task_uk": "Передай почуте запитання своїми словами. У кафе додатково запитай, що входить до страви дня.",
+      "repair_task_fi": "Kuuntele uudelleen. Huomaa kysymyksen rakenne: onko teillä + partitiivi.",
+      "model_after_attempt_fi": [
+        "Onko teillä kasvisruokaa?",
+        "Mitä päivän annokseen kuuluu?"
+      ],
+      "transfer_task_fi": "Olet ravintolassa. Kysy, onko siellä kalaa sisältämätöntä ruokaa ja mitä annos maksaa.",
+      "transfer_task_uk": "У ресторані запитай про страву без риби та її ціну.",
+      "delayed_prompt_fi": "Huomenna: kysy ravintolassa kahdesta ruokavaihtoehdosta.",
+      "scaffold_illustration_id": null,
+      "review_days": [
+        1,
+        7,
+        14
+      ],
+      "review_status": "suggested_only",
+      "teacher_review": "pending",
+      "response_status": "ungraded"
     }
   ],
   "source_only_practice_drafts": [

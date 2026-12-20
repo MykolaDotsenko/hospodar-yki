@@ -62,3 +62,7 @@
 | [Voisalmen palvelut](https://commons.wikimedia.org/wiki/File:Voisalmi.jpg) | Mtspts | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 Загалом 25 фізичних JPEG, перевірених за маніфестом `available.json` (SHA-256, розмір, автор і ліцензія), по одному неоціненому фотоуроку на джерело. Три нові уроки ще не перевірені AI-редактором або S2.
+
+## Партія 5 — побут і культурна спадщина (20.12.2026)
+
+Чотири 960px JPEG, ліцензії CC BY 4.0, CC BY-SA 4.0 та CC BY-SA 3.0. Авторство, точні посилання, SHA-256 та вправи наведено у [пошуковому раунді](../../../sources/audio/SEARCH-ROUND-2026-12-20-EVERYDAY.md), [sources.json](sources.json) і [available.json](available.json).

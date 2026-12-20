@@ -212,6 +212,46 @@
           "file": "learning/exercises/a1/audio-visual/lessons.json",
           "id": "av-b11-koirasuomea-3",
           "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-library-machine",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a1-picture-checkout",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-laundry-reservation",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b2-picture-heritage-reuse",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-checkout-price",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-library-directions",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-neighbour-smalltalk",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-cafe-food",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
         }
       ]
     },
@@ -401,6 +441,26 @@
           "file": "sources/youtube/youtube-video-missions-2026-12.json",
           "id": "ytm-koti-ja-naapurit",
           "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kirjastokortti",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-opiskelijan-arki",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tyopaikan-etasaannot",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-ruokakaupan-keskustelut",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
         }
       ]
     },

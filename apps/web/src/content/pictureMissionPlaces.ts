@@ -51,4 +51,12 @@ export const PICTURE_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = O
   "av-a21-koirasuomea-1": "environment",
   "av-a22-koirasuomea-2": "environment",
   "av-b11-koirasuomea-3": "environment",
+  "a2-picture-library-machine": "culture",
+  "a1-picture-checkout": "services",
+  "b1-picture-laundry-reservation": "housing",
+  "b2-picture-heritage-reuse": "culture",
+  "av-a13-checkout-price": "services",
+  "av-a13-library-directions": "culture",
+  "av-a13-neighbour-smalltalk": "housing",
+  "av-a21-cafe-food": "services",
 });

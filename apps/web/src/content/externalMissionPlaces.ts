@@ -83,4 +83,8 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-kela-kuntoutus": "society",
   "ytm-luontosuhde": "environment",
   "ytm-koti-ja-naapurit": "housing",
+  "ytm-kirjastokortti": "culture",
+  "ytm-opiskelijan-arki": "housing",
+  "ytm-tyopaikan-etasaannot": "work",
+  "ytm-ruokakaupan-keskustelut": "services",
 });

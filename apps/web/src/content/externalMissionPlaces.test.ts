@@ -34,3 +34,14 @@ it("outdoor video intake: both link-only learning missions resolve, only publish
     expect(EXTERNAL_MISSION_PLACE[id]).toBe(id === "ytm-luontosuhde" ? "environment" : "housing");
   }
 });
+
+it("everyday video intake: four distinct link-only missions and a publisher-sourced timed work segment", () => {
+  const ids = ["ytm-kirjastokortti", "ytm-opiskelijan-arki", "ytm-tyopaikan-etasaannot", "ytm-ruokakaupan-keskustelut"];
+  const items = ids.map(id => externalMissions.find(m => m.id === id)!);
+  expect(items.every(m => m && m.video && !m.afterUrl)).toBe(true);
+  expect(new Set(items.map(m => m.firstUrl)).size).toBe(4);
+  expect(items.map(m => EXTERNAL_MISSION_PLACE[m.id])).toEqual(["culture", "housing", "work", "services"]);
+  expect(items[2]?.firstUrl).toBe("https://www.youtube.com/watch?v=Pr8vZqbZI1w&t=875s");
+  expect(items[2]?.segment).toMatchObject({ start: 875, end: 952 });
+  for (const m of items) expect(m.laterDays).toBe(1);
+});

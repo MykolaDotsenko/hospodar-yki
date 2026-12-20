@@ -310,3 +310,20 @@ test("Kielibuusti outdoors: B1 local voice and real Finnish photo, licensed publ
   await expect(page.getByRole("img", { name: /Aidattu koirapuisto/ })).toHaveCount(0);
   await expect(page.getByText("Taitaa olla vielä pentu?")).toHaveCount(0);
 });
+
+test("everyday intake: a locally bundled Commons phrase and photo offer original examples only after first answer", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-pictures").click();
+  await page.getByRole("button", { name: /Каса: запитання про ціну/ }).click();
+  await expect(page.getByRole("img", { name: /Ruokakaupan kassalinja/ })).toBeVisible();
+  const audio = page.getByTestId("voice-source").locator("audio");
+  await expect(audio).toHaveAttribute("src", /kuinka-paljon-2026/);
+  await expect(page.getByText("Kuinka paljon tämä maksaa?")).toHaveCount(0);
+  await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill("Paljonko omena maksaa?");
+  await page.getByRole("button", { name: "Готово" }).click();
+  await expect(page.getByText("Kuinka paljon tämä maksaa?")).toBeVisible();
+  await expect(page.getByTestId("publisher-script-credit")).toHaveCount(0);
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await expect(page.locator("main audio")).toHaveCount(0);
+  await expect(page.getByRole("img", { name: /Ruokakaupan kassalinja/ })).toHaveCount(0);
+});

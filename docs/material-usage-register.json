@@ -72,6 +72,13 @@
       "found": 40,
       "added": 28,
       "record": "sources/youtube/SEARCH-ROUND-2026-12-20-ROUND3.md"
+    },
+    {
+      "date": "2026-12-20",
+      "scope_uk": "Раунд 4: чотири відкриті фото (бібліотека, каси, дві історичні пральні), чотири індивідуальні звукові фрази Commons, чотири YouTube-відео з оEmbed та одним розділом. 12 нових навчальних місій, без оцінки.",
+      "found": 14,
+      "added": 12,
+      "record": "sources/audio/SEARCH-ROUND-2026-12-20-EVERYDAY.md"
     }
   ],
   "items": [
@@ -118,7 +125,7 @@
     {
       "path": "sources/audio/recording-sources.json",
       "reason": "NOT_LEARNER_MATERIAL",
-      "note_uk": "Усі 39 відкритих оригіналів підключено через assets/audio/available.json; 19 Commons перевірено за SHA-1, 6 Kielibuusti за джерельним і локальним SHA-256 та декодуванням. Цей перелік зберігає походження, права та зовнішні кандидатські/офіційні джерела; не є окремою бібліотекою для учня."
+      "note_uk": "Усі 46 відкритих оригіналів підключено через assets/audio/available.json; цей каталог зберігає походження, права, контрольні суми та зовнішні кандидатські/офіційні джерела; не є окремою бібліотекою для учня."
     },
     {
       "path": "sources/learning/10-yki-resources-machine-index.json",

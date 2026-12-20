@@ -1418,6 +1418,111 @@
         "round": "2026-12-20-video3",
         "content_hash": "sha256:30c2c7ce12ca3116b1da067e88074c961d571751a7897f2dead23f69d89a6dbf"
       }
+    },
+    {
+      "id": "ytm-kirjastokortti",
+      "youtube_catalog_id": "yt-r12-7XLIWBEjyVA",
+      "title_fi": "Kirjastossa",
+      "title_uk": "бібліотечна картка",
+      "cefr_suggested": "A2.1",
+      "material_kind": "youtube_video",
+      "publisher": "Daily Finnish",
+      "source_page": "https://www.youtube.com/watch?v=7XLIWBEjyVA",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Перший перегляд без субтитрів, якщо їх можна вимкнути. Походження голосів і точність субтитрів не перевірено.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "YouTube oEmbed title/channel and indexed creator description (20.12.2026); task author did not watch video; first task asks only about what was heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä asioita kirjastossa tehdään? Kirjoita kaksi kuulemaasi asiaa. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Переглянь ще раз, якщо є субтитри — увімкни їх тепер. Випиши одне запитання, яке можеш використати в бібліотеці.",
+        "transfer_prompt_fi": "Haluat lainata kirjan uudesta kirjastosta, mutta sinulla ei ole kirjastokorttia. Pyydä apua.",
+        "delayed_recall_prompt_fi": "Huomenna: kerro, miten pyydät kirjastossa apua."
+      }
+    },
+    {
+      "id": "ytm-opiskelijan-arki",
+      "youtube_catalog_id": "yt-r12-J2v0V4HpBDM",
+      "title_fi": "Opiskelijan arki",
+      "title_uk": "будні студента",
+      "cefr_suggested": "A2.2",
+      "material_kind": "youtube_video",
+      "publisher": "Daily Finnish",
+      "source_page": "https://www.youtube.com/watch?v=J2v0V4HpBDM",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Перший перегляд без субтитрів, якщо їх можна вимкнути. Походження голосів і точність субтитрів не перевірено.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "YouTube oEmbed title/channel and indexed creator description (20.12.2026); task author did not watch video; first task asks only about what was heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Missä paikoissa henkilö käy? Valitse kaksi paikkaa. Mitä hän tekee niissä? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Переглянь обрані епізоди ще раз; субтитри, якщо доступні, лише після першої відповіді. Знайди два вислови про повсякденні справи.",
+        "transfer_prompt_fi": "Kerro uudelle opiskelijalle kolmesta asiasta, jotka hänen kannattaa hoitaa ensimmäisellä viikolla.",
+        "delayed_recall_prompt_fi": "Huomenna: kuvaile omaa päivääsi kolmella lauseella."
+      }
+    },
+    {
+      "id": "ytm-tyopaikan-etasaannot",
+      "youtube_catalog_id": "yt-r12-Pr8vZqbZI1w",
+      "title_fi": "Etätyöstä sopiminen",
+      "title_uk": "домовленість про дистанційну роботу",
+      "cefr_suggested": "A2.2",
+      "material_kind": "youtube_video",
+      "publisher": "Simple Finnish Stories",
+      "source_page": "https://www.youtube.com/watch?v=Pr8vZqbZI1w",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Перший перегляд без субтитрів, якщо їх можна вимкнути. Походження голосів і точність субтитрів не перевірено.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "YouTube oEmbed title/channel and indexed creator description (20.12.2026); task author did not watch video; first task asks only about what was heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso osa «Etätyöstä sopiminen». Mitä työntekijä kysyy ja mitä vastauksesta selviää? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Прослухай цей самий фрагмент ще раз. Якщо доступні субтитри, увімкни їх лише тепер. Випиши одне ввічливе запитання про правила роботи.",
+        "transfer_prompt_fi": "Aloitat uudessa työpaikassa. Kysy, voisitko tehdä perjantaina etätöitä, ja perustele pyyntösi.",
+        "delayed_recall_prompt_fi": "Huomenna: kysy uudessa tilanteessa, milloin työpaikalle pitää tulla."
+      },
+      "segment": {
+        "start_seconds": 875,
+        "end_seconds": 952,
+        "label_fi": "Etätyöstä sopiminen"
+      }
+    },
+    {
+      "id": "ytm-ruokakaupan-keskustelut",
+      "youtube_catalog_id": "yt-r12-iDtj5nGpGwU",
+      "title_fi": "Ruokakaupassa",
+      "title_uk": "розмови в супермаркеті",
+      "cefr_suggested": "A1.3–A2.1",
+      "material_kind": "youtube_video",
+      "publisher": "Daily Finnish",
+      "source_page": "https://www.youtube.com/watch?v=iDtj5nGpGwU",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Перший перегляд без субтитрів, якщо їх можна вимкнути. Походження голосів і точність субтитрів не перевірено.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "YouTube oEmbed title/channel and indexed creator description (20.12.2026); task author did not watch video; first task asks only about what was heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä kaupassa kysytään? Kirjoita yksi kuulemasi kysymys. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Переглянь фрагмент ще раз, лише тепер із субтитрами, якщо вони доступні. Порівняй почуте із своєю відповіддю.",
+        "transfer_prompt_fi": "Et löydä maitoa. Kysy myyjältä, missä se on.",
+        "delayed_recall_prompt_fi": "Huomenna: keksi oma kysymys ruokakaupassa."
+      }
     }
   ]
 }
