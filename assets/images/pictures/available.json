@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "verified_count": 25,
-  "source_count": 25,
+  "verified_count": 26,
+  "source_count": 26,
   "assets": [
     {
       "id": "kauppatori-turku",
@@ -738,6 +738,36 @@
       "download_method": "Wikimedia Commons JPEG 960px thumbnail",
       "derivative_note": "Commons JPEG thumbnail; no other edits; CC BY-SA 4.0 applies",
       "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Voisalmi.jpg?width=960"
+    },
+    {
+      "id": "tampere-isolammen-koirapuisto",
+      "path": "assets/images/pictures/tampere-isolammen-koirapuisto.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Koirapuisto_Isolammenpuisto.jpg",
+      "author": "DaysBrief205",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Aidattu koirapuisto Isolammenpuistossa Tampereella; portit, ilmoitustaulu ja puita.",
+      "alt_uk": "Майданчик для собак у Тампере. Огорожа, ворота, дошка оголошень і дерева.",
+      "levels": [
+        "A2.1",
+        "A2.2",
+        "B1.1",
+        "B2.1"
+      ],
+      "topics": [
+        "environment",
+        "leisure",
+        "society"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 668387,
+      "sha256": "649f0d242d1e191f83da3ffa9b76de76552974381cc11dcd5726aed020197dbe",
+      "width": 1280,
+      "height": 960,
+      "download_method": "Wikimedia Commons JPEG 1280px thumbnail",
+      "derivative_note": "Commons JPEG thumbnail; no other edits; CC BY-SA 4.0 applies",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Koirapuisto_Isolammenpuisto.jpg/1280px-Koirapuisto_Isolammenpuisto.jpg"
     }
   ],
   "failures": [],

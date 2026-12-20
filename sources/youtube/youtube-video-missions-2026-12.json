@@ -490,6 +490,56 @@
       }
     },
     {
+      "id": "ytm-luontosuhde",
+      "youtube_catalog_id": "yt-r10-zXbGZRreviQ",
+      "title_fi": "Keskustelua luonnosta ja jokaisenoikeuksista",
+      "title_uk": "Природа і ставлення до довкілля",
+      "cefr_suggested": "B2",
+      "material_kind": "youtube_video",
+      "publisher": "Learn Finnish with Finking Cap",
+      "source_page": "https://www.youtube.com/watch?v=zXbGZRreviQ",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Таймкоди у відкритому описі не знайдені; обери короткий уривок. Матеріал не є юридичною консультацією.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "Indexed watch-page description and publisher metadata; the task author did not watch the video; subtitles and answers are not independently verified.",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele valitsemasi lyhyt jakso keskustelusta. Miten yksi puhuja kuvailee suhdettaan luontoon? Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Послухай ще раз той самий уривок. Випиши одну думку мовця та одну її підставу, якщо вона прозвучала. Зістав з першою відповіддю.",
+        "transfer_prompt_fi": "Kaupungin asukastilaisuudessa ehdotetaan uuden luontopolun rakentamista. Kerro, mitä hyötyä siitä voisi olla, esitä yksi mahdollinen haitta ja ehdota ratkaisua.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota oma mielipiteesi lähiluonnon merkityksestä ja perustele se kahdella tavalla."
+      }
+    },
+    {
+      "id": "ytm-koti-ja-naapurit",
+      "youtube_catalog_id": "yt-r10-b5vRd_mewAA",
+      "title_fi": "Arjen keskusteluja kotona",
+      "title_uk": "Повсякденні розмови вдома",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Daily Finnish",
+      "source_page": "https://www.youtube.com/watch?v=b5vRd_mewAA",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Навчальна сюжетна розмова. Походження голосів і точність субтитрів не перевірені. Почни з розділу 10:09.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "Indexed watch-page description and publisher metadata; the task author did not watch the video; subtitles and answers are not independently verified.",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso jaksoa, joka alkaa kohdasta 10:09 (heippalappu). Mistä asiasta naapurit ovat huolissaan? Mainitse vain videosta kuulemasi asiat.",
+        "reflection_uk": "Переглянь уривок ще раз. Випиши одну фразу, якою співрозмовники реагують на повідомлення сусіда. Порівняй із власною відповіддю.",
+        "transfer_prompt_fi": "Naapurisi jättää viestin, että musiikkisi kuuluu hänen asuntoonsa. Vastaa kohteliaasti ja ehdota ratkaisua.",
+        "delayed_recall_prompt_fi": "Huomenna: vastaa uuteen naapurin viestiin, jossa pyydetään pitämään rappukäytävä siistinä."
+      }
+    },
+    {
       "id": "ytm-mokkiviikonloppu",
       "youtube_catalog_id": "yt-katchats-cottage",
       "title_fi": "Syntymäpäiväviikonloppu mökillä",

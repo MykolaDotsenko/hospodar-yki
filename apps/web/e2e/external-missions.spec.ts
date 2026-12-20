@@ -8,7 +8,7 @@ test("external mission (CURATED-09): the publisher's audio index first; own word
   await page.goto("./");
   await page.getByTestId("nav-external").click();
   await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toBeVisible();
-  expect(await page.locator("section ul.choices > li").count()).toBe(71);                         // 27 publisher missions + 44 video missions
+  expect(await page.locator("section ul.choices > li").count()).toBe(73);                         // 27 publisher missions + 46 video missions
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
   const source = page.getByTestId("ext-source");
@@ -173,7 +173,7 @@ test("external mission list: each row says the situation in Ukrainian; a group o
   const mixed = page.getByRole("list", { name: /VIERKO/ });
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("Opetushallitus");   // mixed group keeps it per row
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("головна думка побутового запису");
-  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(71);
+  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(73);
   const email = page.getByRole("button", { name: /^Asiakaspalvelun yhteydenottoviesti/ });               // «Kirjoita noin 70 sanan viesti…»
   await expect(email).toContainText("Письмо · джерело: запис");
   await expect(email).not.toContainText("Аудіювання");

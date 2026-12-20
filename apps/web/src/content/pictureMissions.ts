@@ -1,6 +1,6 @@
 /**
  * Image-led missions (learning/exercises/a1/image-led) and live-voice missions (learning/exercises/a1/audio-visual,
- * A1.3–A2.2), joined with rights-admitted local photos and human recordings. No admitted photo or recording → the
+ * A1.3–B1.1), joined with rights-admitted local photos and human recordings. No admitted photo or recording → the
  * mission is not offered. Both run the same flow: own first answer (frozen) → models → a new situation without them.
  */
 import { validatePictureLesson, type PictureLesson } from "@hospodar/domain";

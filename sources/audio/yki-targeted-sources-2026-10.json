@@ -239,7 +239,16 @@
       "is_official_yki_sample": false,
       "not_exam_simulation": true,
       "audio_availability": "publisher_page_links_to_audio_or_player; binary_not_downloaded_or_audio_format_not_verified",
-      "expert_fit_score_0_100": 95
+      "expert_fit_score_0_100": 95,
+      "followup_2026_12_20": {
+        "status": "all_three_recordings_imported_local_verified_bytes_acoustic_review_pending",
+        "recording_ids": [
+          "koirasuomea-1",
+          "koirasuomea-2",
+          "koirasuomea-3"
+        ],
+        "source_report": "sources/audio/SEARCH-ROUND-2026-12-20-OUTDOORS.md"
+      }
     },
     {
       "id": "yle-2024-b1",

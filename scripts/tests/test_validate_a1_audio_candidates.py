@@ -30,13 +30,13 @@ class CandidateTests(unittest.TestCase):
     def test_sources_are_unique_and_source_only(self):
         self.assertEqual(check(self.root),[])
     def test_license_drift_is_caught(self):
-        self.change(SOURCE,lambda x:x["open_licensed_downloads"][-1].update(license="all-rights-reserved"))
+        self.change(SOURCE,lambda x:next(r for r in x["open_licensed_downloads"] if r["id"]=="ei_missaan_tapauksessa_2026").update(license="all-rights-reserved"))
         self.assertTrue(any("licensing drift" in s for s in check(self.root)))
     def test_forged_audio_availability_rejected(self):
-        self.change(SOURCE,lambda x:x["open_licensed_downloads"][-2].update(offline_ready=True))
+        self.change(SOURCE,lambda x:next(r for r in x["open_licensed_downloads"] if r["id"]=="en_syo_elaimesta_2026").update(offline_ready=True))
         self.assertTrue(any("masquerades" in s for s in check(self.root)))
     def test_duplicate_page_rejected(self):
-        self.change(SOURCE,lambda x:x["open_licensed_downloads"][-1].update(source_page=x["open_licensed_downloads"][-2]["source_page"]))
+        self.change(SOURCE,lambda x:next(r for r in x["open_licensed_downloads"] if r["id"]=="ei_missaan_tapauksessa_2026").update(source_page=next(r for r in x["open_licensed_downloads"] if r["id"]=="en_syo_elaimesta_2026")["source_page"]))
         self.assertTrue(any("Duplicate" in s for s in check(self.root)))
     def test_fake_official_score_rejected(self):
         self.change(LESSONS,lambda x:x["source_only_practice_drafts"][0].update(response_status="official_YKI"))

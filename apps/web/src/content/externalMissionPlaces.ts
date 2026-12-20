@@ -81,4 +81,6 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-joulu-suomessa": "culture",
   "ytm-keliakia-laakarissa": "health",
   "ytm-kela-kuntoutus": "society",
+  "ytm-luontosuhde": "environment",
+  "ytm-koti-ja-naapurit": "housing",
 });

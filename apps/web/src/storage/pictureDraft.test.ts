@@ -54,10 +54,10 @@ describe("a voice mission's checkpoint (audio-visual lessons): the slower help s
   const vStart = () => startPicture(voice.lesson);
   const slow = () => pictureReducer(vStart(), voice.lesson, { type: "SLOWER" });
 
-  it("all eleven audio-visual lessons are offered in a beta build, each with an admitted human recording and photo", () => {
+  it("all fourteen audio-visual lessons are offered in a beta build, each with an admitted human recording and photo", () => {
     const voiced = pictureMissions.filter(x => x.audio);
     expect(voiced.map(x => x.lesson.lesson_id).sort()).toEqual(
-      ["av-a13-market-numbers", "av-a13-shop-repair", "av-a21-bus-metro-transfer", "av-a21-julkiset-2", "av-a21-julkiset-3", "av-a21-julkiset-4", "av-a21-julkiset-5", "av-a21-library-clarify", "av-a22-julkiset-1", "av-a22-julkiset-6", "av-a22-train-new-plan"]);
+      ["av-a13-market-numbers", "av-a13-shop-repair", "av-a21-bus-metro-transfer", "av-a21-julkiset-2", "av-a21-julkiset-3", "av-a21-julkiset-4", "av-a21-julkiset-5", "av-a21-koirasuomea-1", "av-a21-library-clarify", "av-a22-julkiset-1", "av-a22-julkiset-6", "av-a22-koirasuomea-2", "av-a22-train-new-plan", "av-b11-koirasuomea-3"]);
     for (const x of voiced) {
       expect(x.audio!.id).toBe(x.lesson.audio_id);
       expect(x.audio!.credit.credit, x.lesson.lesson_id).toBeTruthy();

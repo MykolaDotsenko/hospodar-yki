@@ -5387,6 +5387,132 @@
       "title_is_editorial_summary": false
     },
     {
+      "id": "yt-r10-zXbGZRreviQ",
+      "provider": "youtube",
+      "youtube_video_id": "zXbGZRreviQ",
+      "watch_url": "https://www.youtube.com/watch?v=zXbGZRreviQ",
+      "creator": "Learn Finnish with Finking Cap",
+      "title": "Listen to nature talk in FINNISH  | Relationship with nature and everyman's rights in Finland",
+      "publication_date": "2025-12-16",
+      "cefr_estimate": "B2.1",
+      "skills": [
+        "listening",
+        "speaking",
+        "writing"
+      ],
+      "yki_topics": [
+        "environment",
+        "leisure",
+        "society"
+      ],
+      "product_fit_score_100": 92,
+      "why_useful": "Publisher describes a Finnish conversation with two guests about their experience of nature and says speech is sometimes fairly fast. Language practice, not legal guidance.",
+      "source_verification": "watch_page_title_description_seen",
+      "publisher_source_page": "https://finkingcap.com/blog/podcast-nature-everymans-rights/",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-zXbGZRreviQ-draft-1",
+          "prompt_fi": "Kuuntele valitsemasi lyhyt jakso keskustelusta. Miten yksi puhuja kuvailee suhdettaan luontoon? Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r10-zXbGZRreviQ-draft-2",
+          "prompt_fi": "Kaupungin asukastilaisuudessa ehdotetaan uuden luontopolun rakentamista. Kerro, mitä hyötyä siitä voisi olla, esitä yksi mahdollinen haitta ja ehdota ratkaisua.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false
+    },
+    {
+      "id": "yt-r10-b5vRd_mewAA",
+      "provider": "youtube",
+      "youtube_video_id": "b5vRd_mewAA",
+      "watch_url": "https://www.youtube.com/watch?v=b5vRd_mewAA",
+      "creator": "Daily Finnish",
+      "title": "Daily Finnish at Home – Real Finnish Conversation & Listening Practice for Beginners (Subtitles)",
+      "publication_date": "2026-04-02",
+      "cefr_estimate": "A2.2",
+      "skills": [
+        "listening",
+        "speaking",
+        "writing"
+      ],
+      "yki_topics": [
+        "housing",
+        "daily_life",
+        "environment"
+      ],
+      "product_fit_score_100": 83,
+      "why_useful": "Publisher describes a story-based teaching dialogue about weather, a neighbour note and cooking. Scripted format; speaker identity, synthetic status and caption quality unverified.",
+      "source_verification": "watch_page_title_description_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Työhakemuksen hylkäys",
+          "start_seconds": 0,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Sää ja luonto",
+          "start_seconds": 292,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Heippalappu",
+          "start_seconds": 609,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Lohikeiton valmistus",
+          "start_seconds": 922,
+          "end_seconds": null
+        },
+        {
+          "kind": "publisher_chapter",
+          "title_fi": "Ilta kotona",
+          "start_seconds": 1488,
+          "end_seconds": null
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-b5vRd_mewAA-draft-1",
+          "prompt_fi": "Katso jaksoa, joka alkaa kohdasta 10:09 (heippalappu). Mistä asiasta naapurit ovat huolissaan? Mainitse vain videosta kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        },
+        {
+          "id": "yt-r10-b5vRd_mewAA-draft-2",
+          "prompt_fi": "Naapurisi jättää viestin, että musiikkisi kuuluu hänen asuntoonsa. Vastaa kohteliaasti ja ehdota ratkaisua.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false
+    },
+    {
       "id": "yt-r10-daoqPxNkTBc",
       "provider": "youtube",
       "youtube_video_id": "daoqPxNkTBc",
@@ -5871,5 +5997,10 @@
   "round7_update": "19.12.2026: 17 new link-only watch IDs (Suomen kurssi B1 puhekieli; YKI Harjoitus speaking/opinion-writing practice with model answers; Laurea «Opi työelämän suomea» work-life dialogues; Mateas plain-Finnish health care; Selkotuubi/Selkosanomat easy-language speakers; Kielibuusti ä/y/ö pronunciation). Title and channel confirmed through YouTube oEmbed; playback, captions, embeddability and teacher review pending. Four Kata B1 videos returned HTTP 401 on oEmbed and stay out. Record: sources/audio/SEARCH-ROUND-2026-12-19.md.",
   "round8_update": "Four publisher-described scenario videos with source-described chapter starts, original ungraded draft prompts; audio provenance, live playback and captions remain unverified.",
   "round9_update": "Two publisher-described conversations/interviews aimed at intermediate and advanced learners, 24 publisher chapter starts cross-checked against the publisher blog, four original prompts; full playback and caption review pending.",
-  "round10_update": "20.12.2026 media round 3: eleven link-only videos found by web search for the places with fewest missions (environment, housing, culture, health, society): sorting waste (an easy-Finnish channel, the Helsinki-region waste authority, a museum), housing (a learner podcast, a first-home advice video, a tenant video), midsummer, Friends' Day and Christmas, a plain-language doctor visit and Kela's plain-language rehabilitation video. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. Four further candidates answered 401/403/404 on oEmbed and were left out."
+  "round10_update": {
+    "date": "2026-12-20",
+    "added": 2,
+    "notes": "Two external LEARN video missions: Finking Cap nature conversation (no verified chapter times) and Daily Finnish story-based dialogue (five publisher chapter starts). No audiovisual binaries or captions copied; no playback or human voice claims."
+  },
+  "round11_update": "20.12.2026 media round 3 (round 11 of this catalog): eleven link-only videos found by web search for the places with fewest missions (environment, housing, culture, health, society): sorting waste (an easy-Finnish channel, the Helsinki-region waste authority, a museum), housing (a learner podcast, a first-home advice video, a tenant video), midsummer, Friends' Day and Christmas, a plain-language doctor visit and Kela's plain-language rehabilitation video. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. Four further candidates answered 401/403/404 on oEmbed and were left out."
 }

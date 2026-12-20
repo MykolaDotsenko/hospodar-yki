@@ -59,19 +59,27 @@ describe("release mode (owner decision 20.12.2026): no review gate — learners 
     expect(p.diagnostic && p.skillChecksAvailable && p.negotiation > 0 && p.peerSheet).toBe(true);
     expect(p.words).toBeGreaterThan(0);
   });
-  it("both media intakes reach release: every photo and video mission the editor did not withhold", async () => {
+  it("media intakes reach release: every non-withheld photo and video mission, with unproofread notes on the new ones", async () => {
     vi.resetModules();
     vi.stubEnv("VITE_HOSPODAR_CHANNEL", "release");
-    const [pictures, external] = await Promise.all([import("./pictureMissions.ts"), import("./externalMissions.ts")]);
+    const [pictures, external, release] = await Promise.all([import("./pictureMissions.ts"), import("./externalMissions.ts"), import("./release.ts")]);
     const ids = pictures.pictureMissions.map(m => m.lesson.lesson_id);
     for (const id of ["a2-picture-pharmacy", "a1-picture-pharmacy", "a2-picture-kela", "b1-picture-local-services", "av-a22-julkiset-1"].filter(x => !withheld.includes(x)))
       expect(ids, id).toContain(id);
-    expect(external.externalMissionGroups.find(g => g.id === "videos")?.missions).toHaveLength(44);
+    const videos = external.externalMissionGroups.find(g => g.id === "videos")?.missions ?? [];
+    expect(videos).toHaveLength(46);
+    const newPictures = ["b2-picture-shared-outdoor-spaces", "av-a21-koirasuomea-1", "av-a22-koirasuomea-2", "av-b11-koirasuomea-3"];
+    const newVideos = ["ytm-luontosuhde", "ytm-koti-ja-naapurit"];
+    for (const id of newPictures) expect(ids).toContain(id);
+    for (const id of newVideos) expect(videos.map(v => v.id)).toContain(id);
+    // Not proofread yet is a visible note, not a reason to block release (owner decision 20.12).
+    for (const id of [...newPictures, ...newVideos]) expect(release.showsDraft(id), id).toBe(true);
     vi.resetModules();
     vi.stubEnv("VITE_HOSPODAR_CHANNEL", "beta");
     const beta = await import("./pictureMissions.ts");
-    expect(beta.pictureMissions.filter(m => !m.audio)).toHaveLength(25);
+    expect(beta.pictureMissions.filter(m => !m.audio)).toHaveLength(26);
     expect(beta.pictureMissions.filter(m => m.lesson.lesson_id.includes("-julkiset-"))).toHaveLength(6);
+    expect(beta.pictureMissions.filter(m => m.lesson.lesson_id.includes("-koirasuomea-"))).toHaveLength(3);
   });
   it("the beta build keeps every unit, the withheld ones included, so an editor can see them", async () => {
     const p = await pools("beta");
