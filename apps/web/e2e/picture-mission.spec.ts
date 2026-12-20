@@ -70,7 +70,7 @@ test("A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts 
   await page.goto("./");
   await page.getByTestId("nav-pictures").click();
   const voiced = page.getByRole("list", { name: "Місії з живим голосом" });
-  await expect(voiced.getByRole("button")).toHaveCount(14);
+  await expect(voiced.getByRole("button")).toHaveCount(18);
   await voiced.getByRole("button", { name: /Магазин: попросити повторити/ }).click();
   await expect(page.getByRole("heading", { name: "Послухай і відповідай" })).toBeVisible();
   await expect(page.getByRole("img", { name: /S-market|kassat|Kassa/i })).toBeVisible();
