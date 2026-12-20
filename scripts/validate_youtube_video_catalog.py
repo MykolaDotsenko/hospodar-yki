@@ -138,6 +138,7 @@ def main() -> int:
         by_id = {i["id"]: i for i in data["items"]}
         later = re.compile(r"\b(huomenna|kolmen päivän päästä|viikon kuluttua)\b", re.IGNORECASE)
         seen_missions, seen_videos = set(), set()
+        with_segment = 0
         for m in missions["items"]:
             mid = m["id"]
             assert re.fullmatch(r"ytm-[a-z0-9-]{3,60}", mid), mid
@@ -164,7 +165,21 @@ def main() -> int:
                 f"{mid}: the later recall names exactly one delay the app reads"
             for k in ("independent_prompt_fi", "transfer_prompt_fi", "delayed_recall_prompt_fi"):
                 assert "http" not in t[k], f"{mid}: no link inside a Finnish task"
-        print(f"OK: {len(seen_missions)} video missions, one per catalog video, link only, no model-answer videos")
+            seg = m.get("segment")
+            if seg is not None:
+                # A part of a long video: it starts where a catalog chapter starts and ends where one ends (or the
+                # next one starts), so the time the learner is sent to is the publisher's or the catalog's, not a guess.
+                ch = v["chapters"]
+                starts = {c["start_seconds"] for c in ch}
+                ends = {c["end_seconds"] for c in ch if c.get("end_seconds") is not None} | starts
+                a, b = seg["start_seconds"], seg.get("end_seconds")
+                assert isinstance(a, int) and a in starts, f"{mid}: segment start {a} is not a chapter start"
+                assert b is None or (isinstance(b, int) and b in ends and b >= a + 10), f"{mid}: segment end {b} is not a chapter end"
+                assert seg["label_fi"].strip() and len(seg["label_fi"]) <= 80, mid
+                assert f"«{seg['label_fi']}»" in t["independent_prompt_fi"], f"{mid}: the first task names the part to watch"
+                with_segment += 1
+        print(f"OK: {len(seen_missions)} video missions, one per catalog video, link only, no model-answer videos; "
+              f"{with_segment} name a chapter part by its catalog time")
     print(f"OK: {len(item_ids)} distinct YouTube watch links, " +
           f"{sum(len(i['chapters']) for i in data['items'])} chapter markers; " +
           "all study items correctly labeled pending external/player review")

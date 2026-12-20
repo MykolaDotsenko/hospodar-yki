@@ -65,6 +65,13 @@
       "found": 8,
       "added": 6,
       "record": "sources/audio/SEARCH-ROUND-2026-12-20-OUTDOORS.md"
+    },
+    {
+      "date": "2026-12-20",
+      "scope_uk": "Раунд 3: YouTube для місць із найменшою кількістю місій (культура, довкілля, суспільство, «Я», житло) — 17 відео з каталогу й 11 нових (назву й канал підтверджено через oEmbed), розділи з таймкодами для 9 довгих відео; фото й записи з Commons заблоковано (HTTP 429), Finna — перевірка Cloudflare.",
+      "found": 40,
+      "added": 28,
+      "record": "sources/youtube/SEARCH-ROUND-2026-12-20-ROUND3.md"
     }
   ],
   "items": [

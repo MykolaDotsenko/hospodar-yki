@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, externalEarlierTransfer, externalEvidence, externalRecall, externalRecallEvidence, externalRecallsDue, externalReducer, externalView, laterRecallSkill,
+import { addDiagnostic, videoClock, externalEarlierTransfer, externalEvidence, externalRecall, externalRecallEvidence, externalRecallsDue, externalReducer, externalView, laterRecallSkill,
   startExternal, externalDraft, localDate, restoreExternalDraft, EXTERNAL_MAX_CHARS,
   type ExternalEvent, type ExternalMission, type ExternalRecall, type ExternalSession, type LearnerState, knownTaskIds } from "@hospodar/domain";
 import { externalMissionGroups, externalMissions } from "../content/externalMissions.ts";
@@ -149,6 +149,7 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
       {s.phase === "open" && (
         <form onSubmit={e => { e.preventDefault(); step({ type: "ANSWER", text: value }); }} noValidate>
           {m.note_uk && <p>{m.note_uk}</p>}
+          <SegmentLine m={m} />
           <p><a className="btn secondary" href={v.firstUrl!} target="_blank" rel="noopener noreferrer" data-testid="ext-source">
             {m.video ? "Відкрити відео на YouTube" : `${m.skill === "listening" ? "Відкрити запис" : "Відкрити матеріал"} на ${m.firstHost}`} ↗</a></p>
           <p className="prompt" lang="fi">{v.prompt_fi}</p>
@@ -171,6 +172,10 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
         <>
           <p><strong>Твоя відповідь:</strong> <span lang="fi">{v.ownAnswer}</span></p>
           <p className="feedback" role="status" data-testid="ext-reflection"><UkWithFi text={v.reflection_uk} /></p>
+          {m.video && v.firstUrl && <>
+            <SegmentLine m={m} />
+            <p><a className="btn secondary" href={v.firstUrl} target="_blank" rel="noopener noreferrer" data-testid="ext-source-again">Відкрити відео ще раз ↗</a></p>
+          </>}
           {v.afterUrl && <p data-testid="ext-teacher-page">Тепер можна звірити з матеріалами вчителя на сайті видавця:{" "}
             <a href={v.afterUrl} target="_blank" rel="noopener noreferrer">сторінка з відповідями ↗</a></p>}
           <div className="actions"><button type="button" className="btn" onClick={() => step({ type: "CONTINUE" })}>Далі: нова ситуація</button></div>
@@ -204,5 +209,17 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
         <button type="button" className="btn secondary" disabled={saving} onClick={onList}>До списку місій</button>
       </div>
     </section>
+  );
+}
+
+/** The part of a long video the task is about, with the times a video player shows; the link opens at its start. */
+function SegmentLine({ m }: { m: ExternalMission }) {
+  const g = m.segment;
+  if (!g) return null;
+  return (
+    <p data-testid="ext-segment">
+      Дивись лише розділ <span lang="fi">«{g.label_fi}»</span>: <span className="time-range">{videoClock(g.start)}–{g.end === null ? "до кінця відео" : videoClock(g.end)}</span>.
+      {g.start > 0 && <> Посилання відкриває відео одразу з {videoClock(g.start)}.</>}
+    </p>
   );
 }

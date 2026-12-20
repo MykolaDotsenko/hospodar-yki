@@ -8,7 +8,7 @@ test("external mission (CURATED-09): the publisher's audio index first; own word
   await page.goto("./");
   await page.getByTestId("nav-external").click();
   await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toBeVisible();
-  expect(await page.locator("section ul.choices > li").count()).toBe(45);                         // 27 publisher missions + 18 video missions
+  expect(await page.locator("section ul.choices > li").count()).toBe(73);                         // 27 publisher missions + 46 video missions
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
   const source = page.getByTestId("ext-source");
@@ -74,6 +74,26 @@ test("video mission: a video that does not open ends the mission honestly — sa
   await expect(page.getByTestId("ext-not-found")).toContainText("Відео на YouTube іноді прибирають");
 });
 
+test("video mission (chapters and time codes): a long video names its part with player times; the link opens at that part, before and after the own answer", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-external").click();
+  await page.getByRole("list", { name: /Відео на YouTube/ }).getByRole("button", { name: /Yhteisöllisyys Suomessa/ }).click();
+  await expect(page.getByTestId("ext-segment")).toHaveText("Дивись лише розділ «Maaseutu ja Helsinki»: 7:32–10:00. Посилання відкриває відео одразу з 7:32.");
+  await expect(page.getByTestId("ext-segment").locator("span[lang=fi]")).toHaveText("«Maaseutu ja Helsinki»");
+  await expect(page.getByTestId("ext-source")).toHaveAttribute("href", "https://www.youtube.com/watch?v=dKVH9RdVWe4&t=452s");
+  await expect(page.locator(".prompt")).toContainText("Katso jakso «Maaseutu ja Helsinki»");
+  await page.getByLabel(/Твоя відповідь фінською/).fill("Maalla naapurit tuntevat toisensa.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  // The self-check asks to watch again: the same part and the same link are right there, no going back.
+  await expect(page.getByTestId("ext-reflection")).toBeVisible();
+  await expect(page.getByTestId("ext-segment")).toContainText("7:32–10:00");
+  await expect(page.getByTestId("ext-source-again")).toHaveAttribute("href", "https://www.youtube.com/watch?v=dKVH9RdVWe4&t=452s");
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: /Далі: нова ситуація/ }).click();
+  await expect(page.getByTestId("ext-source-again")).toHaveCount(0);                            // the new situation has no video
+  await expect(page.getByTestId("ext-segment")).toHaveCount(0);
+});
+
 test("external mission (CURATED-09): a track that cannot be found ends the mission honestly — nothing saved, nothing invented", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-external").click();
@@ -92,7 +112,7 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
   const quests = page.getByRole("list", { name: /^Справи:/ });
   const mission = quests.getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ });
   await expect(mission).toContainText("ще не пробував(ла)");
-  await expect(quests.getByRole("button", { name: /Місія з джерелом/ })).toHaveCount(9);       // six publisher + three video missions
+  await expect(quests.getByRole("button", { name: /Місія з джерелом/ })).toHaveCount(11);      // six publisher + five video missions
   await mission.click();
   await expect(page.getByTestId("ext-source")).toBeVisible();                                    // straight into the mission
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Terveyskeskuksessa");
@@ -153,7 +173,7 @@ test("external mission list: each row says the situation in Ukrainian; a group o
   const mixed = page.getByRole("list", { name: /VIERKO/ });
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("Opetushallitus");   // mixed group keeps it per row
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("головна думка побутового запису");
-  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(45);
+  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(73);
   const email = page.getByRole("button", { name: /^Asiakaspalvelun yhteydenottoviesti/ });               // «Kirjoita noin 70 sanan viesti…»
   await expect(email).toContainText("Письмо · джерело: запис");
   await expect(email).not.toContainText("Аудіювання");

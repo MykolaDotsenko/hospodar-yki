@@ -51,6 +51,36 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-hammashuolto": "health",
   "ytm-selkosanomat": "society",
   "ytm-miten-se-kirjoitetaan": "services",
+  // media round 3 (20.12.2026): videos for the places that had few or none (culture, environment, society, identity)
+  "ytm-mokkiviikonloppu": "culture",       // mökkiviikonloppu: Finnish leisure tradition
+  "ytm-paiva-turussa": "culture",          // a day of sights in Turku
+  "ytm-elama-jyvaskylassa": "culture",     // life in a Finnish city
+  "ytm-yhteisollisyys": "society",         // community, countryside vs city
+  "ytm-kela-selkokieli": "society",        // Kela and plain language
+  "ytm-uutinen-lupiinit": "environment",   // news: an invasive plant
+  "ytm-lauran-paiva-2": "identity",        // one person's day
+  "ytm-aamutoimet": "identity",            // own morning routines
+  "ytm-kuka-sa-oot": "identity",           // who are you — introducing oneself
+  "ytm-ensimmainen-paiva-suomessa": "travel",
+  "ytm-hotellin-sisaankirjautuminen": "travel",
+  "ytm-erikoissairaanhoito": "health",
+  "ytm-veera-kertoo-tyostaan": "work",
+  "ytm-etatyopaiva": "work",
+  "ytm-ensimmainen-paiva-yliopistossa": "work", // study belongs with work, like the school photo
+  "ytm-aleksei-suomeksi-toissa": "work",
+  "ytm-arjen-tilanteet": "services",       // shopping, ticket check, phone call
+  // web search 20.12.2026 for the places with fewest missions (title and channel confirmed by oEmbed)
+  "ytm-kierratys-selkokieli": "environment",
+  "ytm-lajittelu-kotona": "environment",
+  "ytm-muovin-matka": "environment",
+  "ytm-suomeksi-asuminen": "housing",
+  "ytm-ensimmainen-oma-koti": "housing",
+  "ytm-omaan-kotiin-muuttaminen": "housing",
+  "ytm-juhannus": "culture",
+  "ytm-ystavanpaiva": "culture",
+  "ytm-joulu-suomessa": "culture",
+  "ytm-keliakia-laakarissa": "health",
+  "ytm-kela-kuntoutus": "society",
   "ytm-luontosuhde": "environment",
   "ytm-koti-ja-naapurit": "housing",
 });

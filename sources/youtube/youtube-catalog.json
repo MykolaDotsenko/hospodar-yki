@@ -5511,6 +5511,479 @@
         }
       ],
       "title_is_editorial_summary": false
+    },
+    {
+      "id": "yt-r10-daoqPxNkTBc",
+      "provider": "youtube",
+      "youtube_video_id": "daoqPxNkTBc",
+      "watch_url": "https://www.youtube.com/watch?v=daoqPxNkTBc",
+      "creator": "Helppoa suomea - Satu Lahtonen",
+      "title": "Kierrätys - Jätteiden lajittelu",
+      "publication_date": null,
+      "cefr_estimate": "A2 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "environment",
+        "recycling",
+        "home",
+        "selkokieli"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Publisher title: a plain-language (selkokieli) video on sorting household waste, from a channel for easy Finnish. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-daoqPxNkTBc-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä jätteitä videossa mainitaan ja mihin ne lajitellaan? Kirjoita kaksi esimerkkiä. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r10-gZmo6Foc8AY",
+      "provider": "youtube",
+      "youtube_video_id": "gZmo6Foc8AY",
+      "watch_url": "https://www.youtube.com/watch?v=gZmo6Foc8AY",
+      "creator": "HSY",
+      "title": "Kiitos kun lajittelet kotona!",
+      "publication_date": null,
+      "cefr_estimate": "A2–B1 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "environment",
+        "recycling",
+        "home",
+        "newcomers"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Publisher (the Helsinki-region waste authority) guidance on sorting at home, aimed at people new to Finland. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-gZmo6Foc8AY-draft-1",
+          "prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä videossa neuvotaan lajittelusta kotona? Kirjoita kaksi neuvoa. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r10-PS0RI2cYsZY",
+      "provider": "youtube",
+      "youtube_video_id": "PS0RI2cYsZY",
+      "watch_url": "https://www.youtube.com/watch?v=PS0RI2cYsZY",
+      "creator": "Satakunnan Museo",
+      "title": "Muovin matka – Muovipakkausten lajittelu ja kierrätys -video",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "environment",
+        "recycling",
+        "plastic",
+        "process"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Museum-made video on how plastic packaging is sorted and recycled; suits a process description. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-PS0RI2cYsZY-draft-1",
+          "prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä muovipakkaukselle tapahtuu, kun se lajitellaan? Kerro vaiheet siinä järjestyksessä kuin kuulit ne. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r10-hlYcqHy71Ow",
+      "provider": "youtube",
+      "youtube_video_id": "hlYcqHy71Ow",
+      "watch_url": "https://www.youtube.com/watch?v=hlYcqHy71Ow",
+      "creator": "suomeksi",
+      "title": "2. Suomeksi -podcast: Asuminen A2/B1+",
+      "publication_date": null,
+      "cefr_estimate": "A2–B1 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "home",
+        "podcast",
+        "everyday"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Learner podcast episode on housing; the publisher's title states A2/B1+ and describes easy, clear but natural Finnish. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-hlYcqHy71Ow-draft-1",
+          "prompt_fi": "Katso videon alusta noin kolme minuuttia ilman tekstitystä. Kirjoita omin sanoin: mitä puhujat kertovat asumisesta? Kirjoita kaksi asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r10-4MvCBuobrCQ",
+      "provider": "youtube",
+      "youtube_video_id": "4MvCBuobrCQ",
+      "watch_url": "https://www.youtube.com/watch?v=4MvCBuobrCQ",
+      "creator": "Tienoo",
+      "title": "Oletko muuttamassa ensimmäiseen omaan kotiin?",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "renting",
+        "moving",
+        "advice"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Advice video on renting a first home and what a household needs. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-4MvCBuobrCQ-draft-1",
+          "prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä asioita videossa neuvotaan miettimään, kun muuttaa ensimmäiseen omaan kotiin? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r10-N9xCz300xfI",
+      "provider": "youtube",
+      "youtube_video_id": "N9xCz300xfI",
+      "watch_url": "https://www.youtube.com/watch?v=N9xCz300xfI",
+      "creator": "Sivakka",
+      "title": "Sivakka - Omaan kotiin muuttaminen",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "moving",
+        "tenant",
+        "instructions"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A rental-housing company's video for tenants on moving into a home. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-N9xCz300xfI-draft-1",
+          "prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä muuttajan pitää videon mukaan tehdä ennen muuttoa tai muuttopäivänä? Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r10-rVGhiwqKZUU",
+      "provider": "youtube",
+      "youtube_video_id": "rVGhiwqKZUU",
+      "watch_url": "https://www.youtube.com/watch?v=rVGhiwqKZUU",
+      "creator": "Suomen kurssi",
+      "title": "Juhannus  - Suomen kurssi",
+      "publication_date": null,
+      "cefr_estimate": "A2–B1 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "culture",
+        "holidays",
+        "summer",
+        "traditions"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Learner video from a Finnish-course channel already in the catalog, explaining Finnish midsummer simply. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-rVGhiwqKZUU-draft-1",
+          "prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä juhannuksena tehdään Suomessa? Kirjoita kolme asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r10-UF6I9JNhmJY",
+      "provider": "youtube",
+      "youtube_video_id": "UF6I9JNhmJY",
+      "watch_url": "https://www.youtube.com/watch?v=UF6I9JNhmJY",
+      "creator": "Ekaterina Andryushina",
+      "title": "Ystävänpäivä Suomessa (selkokieli)",
+      "publication_date": null,
+      "cefr_estimate": "A2 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "culture",
+        "holidays",
+        "friendship",
+        "selkokieli"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Plain-language video about Valentine's/Friends' Day in Finland; the publisher labels it A2.1. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-UF6I9JNhmJY-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: miten ystävänpäivää vietetään Suomessa? Kirjoita kaksi asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r10-9hDXrP2sGOo",
+      "provider": "youtube",
+      "youtube_video_id": "9hDXrP2sGOo",
+      "watch_url": "https://www.youtube.com/watch?v=9hDXrP2sGOo",
+      "creator": "Helppoa suomea - Satu Lahtonen",
+      "title": "Joulu Suomessa",
+      "publication_date": null,
+      "cefr_estimate": "A1–A2 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "culture",
+        "holidays",
+        "christmas",
+        "traditions"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Easy-Finnish video on Christmas in Finland; the publisher tags it level A1. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-9hDXrP2sGOo-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä suomalaiset tekevät jouluna? Kirjoita kaksi asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r10-KxoUL4GJEk4",
+      "provider": "youtube",
+      "youtube_video_id": "KxoUL4GJEk4",
+      "watch_url": "https://www.youtube.com/watch?v=KxoUL4GJEk4",
+      "creator": "Keliakialiitto",
+      "title": "Selkokieli: Onkohan minulla keliakia? Keliaakikko lääkärissä",
+      "publication_date": null,
+      "cefr_estimate": "A2 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health",
+        "doctor",
+        "symptoms",
+        "selkokieli"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Patient association's plain-language video of a doctor's appointment about coeliac disease. Title and channel confirmed by oEmbed; content not watched; not medical advice.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-KxoUL4GJEk4-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä oireita potilas kertoo lääkärille ja mitä lääkäri sanoo? Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r10-aO6c6oyCnis",
+      "provider": "youtube",
+      "youtube_video_id": "aO6c6oyCnis",
+      "watch_url": "https://www.youtube.com/watch?v=aO6c6oyCnis",
+      "creator": "Kelakanava",
+      "title": "Kelan Kuntoutuspalvelut FI selkokieli",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "society",
+        "Kela",
+        "public_services",
+        "selkokieli"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Kela's own plain-language video introducing its rehabilitation services. Title and channel confirmed by oEmbed; content not watched; not benefit advice.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r10-aO6c6oyCnis-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä kuntoutus on ja kuka voi saada sitä Kelasta? Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
     }
   ],
   "last_curated_update": "2026-12-20",
@@ -5528,5 +6001,6 @@
     "date": "2026-12-20",
     "added": 2,
     "notes": "Two external LEARN video missions: Finking Cap nature conversation (no verified chapter times) and Daily Finnish story-based dialogue (five publisher chapter starts). No audiovisual binaries or captions copied; no playback or human voice claims."
-  }
+  },
+  "round11_update": "20.12.2026 media round 3 (round 11 of this catalog): eleven link-only videos found by web search for the places with fewest missions (environment, housing, culture, health, society): sorting waste (an easy-Finnish channel, the Helsinki-region waste authority, a museum), housing (a learner podcast, a first-home advice video, a tenant video), midsummer, Friends' Day and Christmas, a plain-language doctor visit and Kela's plain-language rehabilitation video. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. Four further candidates answered 401/403/404 on oEmbed and were left out."
 }
