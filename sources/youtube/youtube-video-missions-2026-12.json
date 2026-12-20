@@ -2,7 +2,7 @@
   "schema_version": "hospodar-youtube-video-missions-v1",
   "created": "2026-12-20",
   "about_uk": "Місії до відео з каталогу sources/youtube: відео лише відкривається на YouTube (посилання, без копіювання й вбудовування); застосунок дає оригінальне завдання: власна відповідь про почуте → самоперевірка після повторного перегляду → нова ситуація без відео → пізніше з пам'яті. Нічого не оцінюється: застосунок не бачить, яке відео дивився учень. Відео зі зразковою відповіддю (model_answer_shown_in_video) сюди не беруться.",
-  "selection_rule": "Finnish-titled situational listening videos of the catalog that match a YKI life theme; grammar explainers, pronunciation lessons and YKI model-answer videos are left to the media library.",
+  "selection_rule": "Finnish-language situational listening videos of the catalog (the channel's title may be English) that match a YKI life theme and whose watch page still answers oEmbed; grammar explainers, pronunciation lessons and YKI model-answer videos are left to the media library.",
   "items": [
     {
       "id": "ytm-asumiskustannukset",
@@ -482,6 +482,516 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-video",
         "content_hash": "sha256:c18bf7d1060bdf6a18ecbff176c82f2c74a4ac5f9f7a7f605d6408a4c3de8ba7"
+      }
+    },
+    {
+      "id": "ytm-mokkiviikonloppu",
+      "youtube_catalog_id": "yt-katchats-cottage",
+      "title_fi": "Syntymäpäiväviikonloppu mökillä",
+      "title_uk": "день народження на дачі",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "KatChats Finnish",
+      "source_page": "https://www.youtube.com/watch?v=7yP6xzAiYbA",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Відео довге: подивися лише частину, яку називає завдання, один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso videon alusta noin kolme minuuttia ilman tekstitystä. Kirjoita omin sanoin: mitä puhuja kertoo mökkiviikonlopusta? Kirjoita kaksi asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися ту саму частину ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові вирази про відпочинок на природі і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Ystäväsi kutsuu sinut mökille viikonlopuksi. Vastaa hänelle: kiitä kutsusta, kerro, mitä haluaisit mökillä tehdä, ja kysy, mitä sinun pitää ottaa mukaan.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä mökillä tehtiin ja mikä niistä asioista olisi sinusta mukavinta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:7626ad0c02851d3ae289ef50fd0cc6919f30f57776c901cefbabae1348f7d11f"
+      }
+    },
+    {
+      "id": "ytm-paiva-turussa",
+      "youtube_catalog_id": "yt-katchats-turku",
+      "title_fi": "Päivä Turussa",
+      "title_uk": "день у Турку",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "KatChats Finnish",
+      "source_page": "https://www.youtube.com/watch?v=7kMooGRTyqw",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: missä paikoissa puhuja käy Turussa? Kirjoita ainakin kaksi paikkaa ja mitä niissä tehdään. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про місто з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Ystäväsi tulee ensimmäistä kertaa kotikaupunkiisi. Suunnittele hänelle yksi päivä: mihin menette, mitä teette ja missä syötte.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, missä puhuja kävi Turussa ja mihin itse haluaisit mennä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:286e571cdcb10490055a039e4316f34d1c236b11c0119b62babd487d515c27d3"
+      }
+    },
+    {
+      "id": "ytm-elama-jyvaskylassa",
+      "youtube_catalog_id": "yt-r5-cJmmKAmAslw",
+      "title_fi": "Suomen kaupungit: Jyväskylä",
+      "title_uk": "життя в Ювяскюля",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Finnish Flow",
+      "source_page": "https://www.youtube.com/watch?v=cJmmKAmAslw",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Відео довге: подивися лише частину, яку називає завдання, один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso videon alusta noin kolme minuuttia ilman tekstitystä. Kirjoita omin sanoin: mitä puhujat kertovat elämästä Jyväskylässä? Kirjoita kaksi asiaa, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися ту саму частину ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові вирази, якими мовці описують місто, і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Uusi työkaverisi muuttaa kotikaupunkiisi. Kerro hänelle kaupungin hyvistä ja huonoista puolista ja anna yksi neuvo.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä puhujat kertoivat Jyväskylästä ja miten se eroaa kotikaupungistasi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:6b381031f2a42604ade5d929437f36356b539db9862bb22d99acf38af4ed685b"
+      }
+    },
+    {
+      "id": "ytm-yhteisollisyys",
+      "youtube_catalog_id": "yt-r8-dKVH9RdVWe4",
+      "title_fi": "Yhteisöllisyys Suomessa",
+      "title_uk": "почуття спільноти у Фінляндії",
+      "cefr_suggested": "B1–B2",
+      "material_kind": "youtube_video",
+      "publisher": "Learn Finnish with Finking Cap",
+      "source_page": "https://www.youtube.com/watch?v=dKVH9RdVWe4",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Відео довге: подивися лише частину, яку називає завдання, один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso videon alusta noin kolme minuuttia ilman tekstitystä. Kirjoita omin sanoin: mitä puhujat sanovat yhteisöllisyydestä maalla ja kaupungissa? Kirjoita yksi asia kummastakin, jos kuulit ne. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися ту саму частину ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові вирази про спільноту й сусідів і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Olet muuttanut uuteen taloyhtiöön. Kirjoita ilmoitustaululle viesti naapureille: ehdota yhteistä tekemistä, kerro aika ja paikka ja perustele, miksi se on hyvä idea.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, miten puhujat kuvasivat yhteisöllisyyttä ja mitä mieltä itse olet."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:886c7b4e29582aae96ec0c4299fc5a06c49548c422e011751421f433fccc5cee"
+      }
+    },
+    {
+      "id": "ytm-kela-selkokieli",
+      "youtube_catalog_id": "yt-r7-12",
+      "title_fi": "Selkokielen päivä: Kela",
+      "title_uk": "проста мова в Kela",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Selkotuubi",
+      "source_page": "https://www.youtube.com/watch?v=eBybdm7bQUU",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä Kelan työntekijä kertoo selkokielestä ja miksi se on hänen mielestään tärkeää? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про просту мову або державні послуги з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Sait Kelalta kirjeen, jota et ymmärrä. Soita Kelaan: kerro, mistä kirjeestä on kyse ja mikä siinä on vaikeaa, ja pyydä virkailijaa selittämään asia yksinkertaisemmin.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä selkokieli on ja missä tilanteessa tarvitsisit sitä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:12b9e1ba34b40f8c47d5b2e1ac30790c063672a86acd24d4ac8eaeee3f4841fb"
+      }
+    },
+    {
+      "id": "ytm-uutinen-lupiinit",
+      "youtube_catalog_id": "yt-adan-vicky-two-news",
+      "title_fi": "Puhutaan uutisista: lupiinit",
+      "title_uk": "новини: люпин — чужорідна рослина",
+      "cefr_suggested": "B1–B2",
+      "material_kind": "youtube_video",
+      "publisher": "YKI test & beyond - Adan ja Vickyn kielikerho",
+      "source_page": "https://www.youtube.com/watch?v=aUZZsKLXSLk",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Відео довге: подивися лише частину, яку називає завдання, один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso videosta uutinen lupiineista ilman tekstitystä. Kirjoita omin sanoin: miksi lupiinit ovat ongelma? Jos uutisessa kerrotaan, mitä asialle voi tehdä, kirjoita sekin. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися ту саму частину ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові вирази про природу і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Taloyhtiösi pihalla kasvaa paljon lupiineja. Kirjoita isännöitsijälle: kerro, miksi ne ovat ongelma, ja ehdota, mitä asukkaat voisivat tehdä yhdessä.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä uutisessa kerrottiin lupiineista ja mitä mieltä olet asiasta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:88f94975dc09c71cf9b60999fa34d116c6b59efb77ca4597128ed2bd4c41ad63"
+      }
+    },
+    {
+      "id": "ytm-lauran-paiva-2",
+      "youtube_catalog_id": "yt-lauran-day-2",
+      "title_fi": "Kuuntele suomea! Lauran päivä, osa 2",
+      "title_uk": "день Лаури, частина 2",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Suomen kurssi",
+      "source_page": "https://www.youtube.com/watch?v=bT3h2epCG64",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä Laura tekee päivän aikana? Kirjoita kolme asiaa siinä järjestyksessä kuin kuulit ne. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй: чи правильний порядок подій у твоїй відповіді? Випиши два вирази розмовної фінської з відео і їхні відповідники літературною мовою.",
+        "transfer_prompt_fi": "Kirjoita ystävälle viesti eilisestä päivästäsi: mitä teit aamulla, päivällä ja illalla sekä mikä oli päivän paras hetki.",
+        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, mitä Laura teki, ja vertaa hänen päiväänsä omaasi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:2a88a9c9df071704295e787f1a324d11d16456e52b0e00fedbc9ac5a6ce72da2"
+      }
+    },
+    {
+      "id": "ytm-aamutoimet",
+      "youtube_catalog_id": "yt-finnish-flow-mornings",
+      "title_fi": "Aamutoimet",
+      "title_uk": "ранкові справи",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Finnish Flow",
+      "source_page": "https://www.youtube.com/watch?v=cBEekpHQZX4",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä puhujat tekevät aamulla? Kirjoita yksi asia kummastakin puhujasta. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про ранкові справи з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Uusi kämppäkaverisi kysyy, millaisia aamusi ovat. Kerro, mihin aikaan heräät, mitä teet aamulla ja milloin kylpyhuone on vapaana.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, millaisia puhujien aamut olivat ja kumman aamu muistuttaa enemmän omaa aamuasi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:5dcab6cbde075c6c83bfbb9c037c8d2497cb1ce456767eedc8d393123e467c12"
+      }
+    },
+    {
+      "id": "ytm-kuka-sa-oot",
+      "youtube_catalog_id": "yt-r6-utu-13",
+      "title_fi": "Reagointivideo: Kuka sä oot?",
+      "title_uk": "хто ти? (розмовна фінська)",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Turun yliopisto — Ohjatusti sujuvaan suomeen",
+      "source_page": "https://www.youtube.com/watch?v=ivl8mSWyyOs",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä videolla kysytään? Kirjoita kysymykset, jotka kuulit. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй: які питання ти почув(ла) правильно? Зверни увагу на розмовні форми (sä, oot) і запиши ці питання літературною мовою.",
+        "transfer_prompt_fi": "Olet uudella kielikurssilla. Esittele itsesi ryhmälle: kuka olet, mistä tulet, mitä teet ja miksi opiskelet suomea.",
+        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, mitä videolla kysyttiin, ja vastaa itse kahteen kysymykseen."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:fba289a8f56b7a5f513b59f45d88ba391a2d449d538ec12ad4ec72ca1ec974a4"
+      }
+    },
+    {
+      "id": "ytm-ensimmainen-paiva-suomessa",
+      "youtube_catalog_id": "yt-r7-3DvxBATpolI",
+      "title_fi": "Ensimmäinen päivä Suomessa",
+      "title_uk": "перший день у Фінляндії",
+      "cefr_suggested": "A1–A2",
+      "material_kind": "youtube_video",
+      "publisher": "Daily Finnish",
+      "source_page": "https://www.youtube.com/watch?v=3DvxBATpolI",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: missä paikoissa henkilö käy ensimmäisenä päivänään? Kirjoita kaksi paikkaa ja mitä hän niissä tekee. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши з відео два нові слова про перші справи в новій країні і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Olet juuri saapunut uuteen kaupunkiin. Kysy hotellin vastaanotossa, mistä saat bussilipun ja missä on lähin ruokakauppa.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä henkilö teki ensimmäisenä päivänään Suomessa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:8331f13f2f5661a331623b628a5c46c9c27395daa5457c3aa99a4765e1c1277c"
+      }
+    },
+    {
+      "id": "ytm-hotellin-sisaankirjautuminen",
+      "youtube_catalog_id": "yt-kielibuusti-hotelli-checkin1",
+      "title_fi": "Sisäänkirjautuminen hotellin vastaanotossa",
+      "title_uk": "реєстрація в готелі",
+      "cefr_suggested": "A2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "Kielibuusti Språkboost / Haaga-Helia",
+      "source_page": "https://www.youtube.com/watch?v=UMEtGHe6EFc",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä asiakas kysyy vastaanotossa ja mitä hänelle vastataan? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про готель з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Saavut hotelliin myöhään illalla. Kerro vastaanotossa nimesi, kysy, mihin aikaan aamiainen on, ja pyydä hiljaista huonetta.",
+        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, mitä asiakas halusi tietää ja mitä hän sai vastaukseksi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:8628477d0d6ec3cc5e08679888d131909f3b75ac4afacea82b9b1349ac8ea473"
+      }
+    },
+    {
+      "id": "ytm-erikoissairaanhoito",
+      "youtube_catalog_id": "yt-r7-10",
+      "title_fi": "Mateas-video: Erikoissairaanhoito (selkosuomi)",
+      "title_uk": "спеціалізована медична допомога (проста мова)",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Mateas App",
+      "source_page": "https://www.youtube.com/watch?v=F7IGgdoH2UA",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä erikoissairaanhoito on ja miten sinne pääsee? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про лікарню з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Lääkäri kertoo, että sinut lähetetään tutkimuksiin sairaalaan. Kysy häneltä kolme asiaa: mihin menet, milloin ja mitä sinun pitää ottaa mukaan.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: selitä ilman videota ystävälle, miten erikoissairaanhoito toimii Suomessa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:3202a91f5a0b6d82b7bd80abe2eac725f9fac1ec0550e20b5b49f4bc70742eae"
+      }
+    },
+    {
+      "id": "ytm-veera-kertoo-tyostaan",
+      "youtube_catalog_id": "yt-r7-01",
+      "title_fi": "Kuuntele puhekieltä! Veera kertoo työstään",
+      "title_uk": "Веера розповідає про свою роботу",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Suomen kurssi",
+      "source_page": "https://www.youtube.com/watch?v=0D3C1FQNST4",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä Veera tekee työssään ja mitä hän ajattelee työstään? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два вирази розмовної фінської з відео і їхні відповідники літературною мовою.",
+        "transfer_prompt_fi": "Tapaat juhlissa uuden ihmisen, joka kysyy työstäsi. Kerro, mitä teet, missä työskentelet ja mikä työssäsi on parasta tai vaikeinta. Jos et ole nyt töissä, kerro aiemmasta työstäsi.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä Veera tekee työssään."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:78880db0e4248543360e68db4e8fb2da897480ce610c04c1c88c83fe8618f2d1"
+      }
+    },
+    {
+      "id": "ytm-etatyopaiva",
+      "youtube_catalog_id": "yt-r7-BaQDWfmSCr8",
+      "title_fi": "Matin etätyöpäivä",
+      "title_uk": "день віддаленої роботи Матті",
+      "cefr_suggested": "B1–B2",
+      "material_kind": "youtube_video",
+      "publisher": "Simple Finnish Stories",
+      "source_page": "https://www.youtube.com/watch?v=BaQDWfmSCr8",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: miten Matin etätyöpäivä sujuu? Kirjoita kaksi asiaa, jotka tapahtuvat. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про роботу з дому з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Verkkoyhteytesi ei toimi etätyöpäivänä. Kirjoita esihenkilöllesi puhelimella viesti: kerro ongelmasta, mitä olet jo kokeillut ja miten hoidat päivän työt.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä Matin etätyöpäivänä tapahtui."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:cd872580a5a7ea4461ed6c7b2a80da9b83d9dbb60c7fd3f3f9eda6d88771bbe7"
+      }
+    },
+    {
+      "id": "ytm-ensimmainen-paiva-yliopistossa",
+      "youtube_catalog_id": "yt-r7-Xvc3o_bSuVE",
+      "title_fi": "Ensimmäinen päivä yliopistossa",
+      "title_uk": "перший день в університеті",
+      "cefr_suggested": "A2",
+      "material_kind": "youtube_video",
+      "publisher": "Daily Finnish",
+      "source_page": "https://www.youtube.com/watch?v=Xvc3o_bSuVE",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä opiskelija tekee ensimmäisenä päivänään yliopistossa ja mitä hän kysyy? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про навчання з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Aloitat kurssin aikuisopistossa. Kysy toimistossa, missä luokka on, mihin aikaan opetus alkaa ja mistä saat kurssikirjan.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä opiskelija teki ensimmäisenä päivänään."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:fd95ab21d053f24b0d05405f8e1a6e432504108709316d3cd1681ee2ffa0ba50"
+      }
+    },
+    {
+      "id": "ytm-aleksei-suomeksi-toissa",
+      "youtube_catalog_id": "yt-kielibuusti-aleksei-tyo",
+      "title_fi": "Aleksei: suomeksi töissä",
+      "title_uk": "Алексей: фінська на роботі",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Kielibuusti / Aleksei Anisimov",
+      "source_page": "https://www.youtube.com/watch?v=UBrNvJekzzk",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: miten Aleksei alkoi käyttää suomea työpaikallaan ja mikä häntä auttoi? Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про мову на роботі з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Haluat puhua työpaikalla enemmän suomea. Kirjoita työkavereillesi viesti: pyydä heitä puhumaan kanssasi suomea ja kerro, miten he voivat auttaa.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä Aleksei kertoi suomen oppimisesta työssä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:97e3c8fbc10413a2894c42c7d34e4ede2a37fc94d2d1958b448231ea4b72c270"
+      }
+    },
+    {
+      "id": "ytm-arjen-tilanteet",
+      "youtube_catalog_id": "yt-dailyfinnish-real-life-day",
+      "title_fi": "Selviydy päivästä suomeksi",
+      "title_uk": "один день фінською: повсякденні ситуації",
+      "cefr_suggested": "A1–A2",
+      "material_kind": "youtube_video",
+      "publisher": "DailyFinnish",
+      "source_page": "https://www.youtube.com/watch?v=y8RshBFnOac",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці; застосунок його не копіює й не вбудовує. Подивися один раз без субтитрів, потім відповідай.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "catalog title, channel and topic tags (sources/youtube/youtube-catalog.json); the task author did not watch the video, so every first task asks only for what the learner heard",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran ilman tekstitystä. Kirjoita omin sanoin: mitä arjen tilanteita videolla on? Kirjoita kaksi tilannetta ja mitä niissä tapahtuu. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися відео ще раз. Субтитри (якщо вони є) вмикай лише тепер. Порівняй зі своєю відповіддю: що ти почув(ла) правильно, а що пропустив(ла)? Випиши два нові слова про повсякденні справи з відео і речення, у якому вони звучать.",
+        "transfer_prompt_fi": "Lipuntarkastaja pyytää bussissa näyttämään lipun, mutta lippusovelluksesi ei aukea. Selitä tilanne ja kysy, mitä voit tehdä.",
+        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota kahdesta videon tilanteesta ja siitä, mitä niissä sanottiin."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-video2",
+        "content_hash": "sha256:b9857abcc866ea8bf9aaced21693dd21a931b3a658cf4f2f919518eaf8b167f3"
       }
     }
   ]
