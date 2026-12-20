@@ -26,6 +26,7 @@ import videoMissions from "../../../../sources/youtube/youtube-video-missions-20
 import dialogues from "../../../../learning/exercises/b1/contextual/dialogues-v1.json";
 import moves from "../../../../learning/exercises/b1/contextual/negotiation-moves-v1.json";
 import reading from "../../../../learning/exercises/b1/contextual/reading-pack-v1.json";
+import readingLibrary from "../../../../learning/exercises/b1/reading-library/graded-reading-v1.json";
 import readingGlosses from "../../../../learning/exercises/b1/contextual/reading-glosses-v1.json";
 import clinic from "../../../../learning/exercises/b1/high-yield/writing-repair-clinic.json";
 import listening from "../../../../learning/exercises/b1/audio-long/lessons.json";
@@ -145,6 +146,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "reading", title_uk: "Тексти для читання", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Читання", walk: { screen: "reading", perItem: true },
     ...rows(reading, "items", `${B1}/contextual/reading-pack-v1.json`) },
+  { id: "reading-library", title_uk: "Бібліотека для читання (A2.2–B1.2)", skills: ["reading"], audio: false, source: ORIGINAL,
+    where_uk: "Бібліотека для читання: текст разом з його перекладами слів", walk: { screen: "reading", perItem: true },
+    ...rows(readingLibrary, "items", `${B1}/reading-library/graded-reading-v1.json`) },
   { id: "reading-glosses", title_uk: "Переклад слова на дотик у текстах для читання", skills: ["reading", "vocabulary"], audio: false, source: ORIGINAL,
     where_uk: "Читання: позначені слова тексту; одне значення за раз, відповідь після нього — з підтримкою, без балу", walk: { screen: "reading", perItem: false },
     ...rows(readingGlosses, "items", `${B1}/contextual/reading-glosses-v1.json`) },

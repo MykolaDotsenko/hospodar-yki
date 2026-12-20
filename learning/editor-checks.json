@@ -1027,6 +1027,286 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-20-library",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-library.md",
+      "not_checked_uk": "Перевірено лише 30 нових текстів «Бібліотеки для читання» разом з їхніми питаннями, завданнями й перекладами слів. Рівні — авторська оцінка, не виміряна на учнях; дати й факти про фінські установи перевірено за знаннями редактора, не за сторінками DVV/Posti в цей день.",
+      "files": [
+        "learning/exercises/b1/reading-library/graded-reading-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pesutupa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-muuttoapu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-uimahalli"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ensimmainen-talvi"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ajanvaraus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pyorailen"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-kirpputori"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-poissa-kurssilta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-mokkiviikonloppu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-bussireitti"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-tyokalukirjasto"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-etatyo"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-muuttaessa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-harjoittelu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-reklamaatio"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-pihatalkoot"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-havikkiruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kaksi-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kasvisruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-jokamiehenoikeus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuokrat"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-joukkoliikenne"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-ruoka-apu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vesivahinko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-melu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-lukupiiri"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-kellot"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuoropaallikko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-hoitajana"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-sahkonkulutus"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-20-library2",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-library2.md",
+      "not_checked_uk": "Другий раунд тих самих 30 текстів після того, як автор переписав усі 60 хибних варіантів відповіді (щоб правильний варіант не вирізнявся довжиною) і змінив два тексти. Перевірено фінську мову кожного варіанта, те, що кожен хибний варіант спростовує текст, і що лише один варіант можна захистити з тексту. Рівні — авторська оцінка, не виміряна на учнях.",
+      "files": [
+        "learning/exercises/b1/reading-library/graded-reading-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pesutupa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-muuttoapu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-uimahalli"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ensimmainen-talvi"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ajanvaraus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pyorailen"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-kirpputori"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-poissa-kurssilta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-mokkiviikonloppu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-bussireitti"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-tyokalukirjasto"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-etatyo"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-muuttaessa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-harjoittelu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-reklamaatio"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-pihatalkoot"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-havikkiruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kaksi-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kasvisruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-jokamiehenoikeus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuokrat"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-joukkoliikenne"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-ruoka-apu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vesivahinko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-melu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-lukupiiri"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-kellot"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuoropaallikko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-hoitajana"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-sahkonkulutus"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

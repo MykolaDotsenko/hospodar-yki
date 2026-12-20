@@ -14438,9 +14438,13 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+        },
+        {
+          "file": "apps/web/e2e/reading-library.spec.ts",
+          "contains": "reading library: one of three texts at the suggested level, own gist then main idea and why with first answers frozen, keys with their place only after, resumes after a reload, back to the library with the volume counted; a week later a new text of the same kind comes first"
         }
       ],
-      "gap": "Small pool of texts/audio; no graded A2.2→B1+ library yet."
+      "gap": "Graded reading library A2.2→B1.2 (30 texts) and a small pool of listening lessons; no graded audio library yet; levels not calibrated on learners."
     },
     {
       "id": "feedback-uptake-not-rewriting",
@@ -14932,8 +14936,26 @@
     },
     {
       "id": "extensive-reading",
-      "status": "NOT_YET",
-      "plan": "Graded reading-for-meaning library. Needs original or licensed, levelled, proofread texts."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/reading-library.test.ts",
+          "contains": "reading library: thirty original texts on three levels, each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text"
+        },
+        {
+          "file": "packages/domain/test/reading-library.test.ts",
+          "contains": "reading library: the level climbs only after three texts read with both answers right at the first try, a text read with a word gloss does not count, two hard texts suggest the level below, and the learner's own start level is kept"
+        },
+        {
+          "file": "packages/domain/test/reading-library.test.ts",
+          "contains": "reading library: today's choice offers three unread texts of different kinds, and a week after a kind was read a new text of that same kind comes first"
+        },
+        {
+          "file": "apps/web/e2e/reading-library.spec.ts",
+          "contains": "reading library: one of three texts at the suggested level, own gist then main idea and why with first answers frozen, keys with their place only after, resumes after a reload, back to the library with the volume counted; a week later a new text of the same kind comes first"
+        }
+      ],
+      "gap": "30 original texts (10 per level A2.2/B1.1/B1.2); levels are the authors' grading, not calibrated on learners; no audio version of the texts; no B2.1 texts; study R-L04 (graded extensive reading vs time-matched short reading, day-14 unseen inference) NOT RUN."
     },
     {
       "id": "finnish-morph-contrast",

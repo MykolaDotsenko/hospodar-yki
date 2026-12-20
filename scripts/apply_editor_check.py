@@ -8,7 +8,7 @@ marker on a stored unit is only {schema, round, content_hash}: the unit then has
 
 A unit gets the marker when its file is in the round's `files` (and, if the round lists `units`, it is one of them), it
 is not in the round's `unchecked` list, it is not an
-EXAM item and it is not an R08 draft (those reach learners only after S2 publication). Units of the synthetic training
+EXAM item (owner decision 20.12.2026: R08 drafts are proofread like any other LEARN unit). Units of the synthetic training
 recordings get it only when their transcript and questions are word for word the theme or reading-bank text that was
 checked. Markers of this round on units that no longer qualify are removed.
 
@@ -46,6 +46,7 @@ ROWS: dict[str, object] = {
     f"{B1}/contextual/negotiation-moves-v1.json": None,
     f"{B1}/contextual/reading-pack-v1.json": "items",
     f"{B1}/contextual/reading-glosses-v1.json": "items",
+    f"{B1}/reading-library/graded-reading-v1.json": "items",
     f"{B1}/high-yield/writing-repair-clinic.json": "items",
     f"{B1}/high-yield/peer-review-prompts-v1.json": None,
     f"{B1}/audio-long/lessons.json": "lessons",

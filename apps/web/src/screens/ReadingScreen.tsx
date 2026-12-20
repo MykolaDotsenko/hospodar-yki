@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, readingEvidence, readingReducer, readingView, scheduleMarkedWords, startReading, ReadingError,
   type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession, knownTaskIds } from "@hospodar/domain";
-import { readingGlossesDraft, readingItems } from "../content/reading.ts";
+import { evidenceReadingItems, readingGlossesDraft, readingItems } from "../content/reading.ts";
 import { wordCards } from "../content/words.ts";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { readingPayload, validReadingDraft } from "../storage/readingDraft.ts";
@@ -90,9 +90,9 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
       <Eyebrow accent="reading">Навчання · читання</Eyebrow>
       <h1 id="rd-title">Читання з доказами</h1>
       <p>Спершу відповідаєш сам(а). Потім бачиш відповіді й підсвічене місце в тексті, де це сказано.</p>
-      <TrustNote many of={readingItems}>Тексти, що є в симуляції YKI, тут не показуються.</TrustNote>
+      <TrustNote many of={evidenceReadingItems}>Тексти, що є в симуляції YKI, тут не показуються.</TrustNote>
       <ul className="choices" aria-label="Тексти">
-        {readingItems.map(i => (
+        {evidenceReadingItems.map(i => (
           <li key={i.id}><button type="button" className="choice" data-opens={`text:${i.id}`} onClick={() => setSelected(i)}>
             <span lang="fi">{i.title_fi}</span>
             <small>{countUk(i.questions.length, ["питання", "питання", "питань"])}{done.has(`${i.id}-transfer`) ? " · уже прочитано" : ""}</small>
