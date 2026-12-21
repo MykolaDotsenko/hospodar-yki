@@ -14292,6 +14292,14 @@
           "contains": "outdoors intake: three local recordings and a B2.1 photo mission use answer-first, source-free transfer and named delayed recall"
         },
         {
+          "file": "packages/domain/test/photo-words.test.ts",
+          "contains": "a word can be marked only while the models and the photo are shown (after the own answer), as a toggle"
+        },
+        {
+          "file": "apps/web/e2e/photo-words.spec.ts",
+          "contains": "words of this photo: only after the own description, beside the photo; a marked word (kept over a reload) comes back the next day without photo or meaning"
+        },
+        {
           "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
           "contains": "everyday intake: four attributable photos and four individual recordings resolve to ungraded answer-first missions"
         },
@@ -14333,6 +14341,10 @@
         {
           "file": "apps/web/src/content/places.test.ts",
           "contains": "YKI preparation map: 9 themes × 4 skills is checked; content gaps are an explicit register that may only shrink"
+        },
+        {
+          "file": "apps/web/e2e/photo-situation.spec.ts",
+          "contains": "photo as a YKI situation: the fact from the photo first (frozen over a reload), own message, self-check, model, then a changed situation without the photo"
         }
       ],
       "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They may enter release under the owner decision, but are still S2-pending and ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs the held-out S2 bank), and speaking cells count typed role-play/reactions, not recorded speech."
@@ -14406,6 +14418,10 @@
         {
           "file": "apps/web/e2e/scenario.spec.ts",
           "contains": "since every place has something to understand, say AND write, each offers its whole task"
+        },
+        {
+          "file": "apps/web/e2e/photo-situation.spec.ts",
+          "contains": "photo as a YKI situation: the fact from the photo first (frozen over a reload), own message, self-check, model, then a changed situation without the photo"
         }
       ],
       "gap": "«Ціла справа» per place: one life situation as understand (reading/listening) → say (dialogue) → write (clinic), built from existing S2-pending LEARN items, since 19.12.2026 in all 9 places (identity, culture, health and environment got their writing step from the new clinic drafts b1-clinic-007…010 and a scripted run each); a step is done after an own attempt, text-supported listening is shown as supported, success = done yourself, never a grade. The run is now a 20-minute scenario in all 9 places: a role and goal, a purpose before each understanding step, a changed condition before each own production (carried as a note above the task screen) and 2–3 explicit task-success criteria per step that the learner checks after it (self-report, kept on this device, never a grade; scripts are Ukrainian editorial drafts). Since 18.12.2026 every one of the 9 dialogues also opens with a Ukrainian situation (who you are, whom you talk to, «Мета: …») and a goal for each own turn (what to do, never the Finnish words; a guard refuses a leak) — editorial drafts pending S2. Still missing: the changed condition is not built into the item itself (the partner's lines and prompts stay as authored), no human check of task success, and writing/speaking stay ungraded until human raters. Archived step identities preserve attempted status without reconstructing independence; completed steps can be revisited with their original scenario condition, including supported listening. Completion reports attempts, not proof of task success or a newly completed run. Leaving a step (done, save and exit, discard) now returns to its place, where the step's self-check and the next step wait; outside a whole task the same lesson still ends with its own list. The housing story now names all three problems its steps are about (the tap in the recording, the draughty window in the dialogue, the damp in the writing task) instead of only the damp, the listening purpose asks only what the recording says, and the travel and work writing conditions ask what their writing tasks ask; the scripts stay editorial drafts pending S2."
@@ -14470,9 +14486,13 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+        },
+        {
+          "file": "apps/web/e2e/reading-library.spec.ts",
+          "contains": "reading library: one of three texts at the suggested level, own gist then main idea and why with first answers frozen, keys with their place only after, resumes after a reload, back to the library with the volume counted; a week later a new text of the same kind comes first"
         }
       ],
-      "gap": "Small pool of texts/audio; no graded A2.2→B1+ library yet."
+      "gap": "Graded reading library A2.2→B1.2 (30 texts) and a small pool of listening lessons; no graded audio library yet; levels not calibrated on learners."
     },
     {
       "id": "feedback-uptake-not-rewriting",
@@ -14678,8 +14698,30 @@
     },
     {
       "id": "guided-corpus-discovery",
-      "status": "NOT_YET",
-      "plan": "3–5 contexts → learner hypothesis → rule → new situation. Needs original or licensed, proofread example sets."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/corpus-discovery.test.ts",
+          "contains": "corpus discovery: every set has real corpus examples with the highlighted form, one right hypothesis, and two unseen gap sentences whose keys never appear in the examples or the rule"
+        },
+        {
+          "file": "packages/domain/test/corpus-discovery.test.ts",
+          "contains": "corpus discovery: the hypothesis is frozen before the rule, the first gap answer is frozen before the key, repair is guided and the own sentence ungraded"
+        },
+        {
+          "file": "packages/domain/test/corpus-discovery.test.ts",
+          "contains": "corpus discovery: the first run comes back after 7 days as a check on another unseen sentence, answered before any example or rule; after it the set is done"
+        },
+        {
+          "file": "packages/domain/test/corpus-discovery.test.ts",
+          "contains": "corpus discovery: an unfinished run resumes at the same step, never reopens a frozen answer, and a draft from before a saved run is refused"
+        },
+        {
+          "file": "apps/web/e2e/corpus-discovery.spec.ts",
+          "contains": "corpus discovery: hypothesis frozen before the rule, first answer before the key, resumes after a reload, own sentence ungraded; the check after 7 days asks another sentence before any example"
+        }
+      ],
+      "gap": "Since 20.12.2026 «Відкрий правило сам(а)» (Home row, apps/web view `discovery`): 6 sets, 36 real sentences from UD Finnish-FTB (CC BY 4.0, attribution on screen), proofread by the AI language editor (round 2026-12-20-corpus). Four sentences with the form highlighted → own hypothesis (frozen; «Не знаю — покажи правило» is an honest path) → rule → one gap in an unseen sentence (first answer frozen, exact key + listed alternatives) → guided repair → key → own sentence (ungraded); 7 days later a check on a second unseen sentence before any example or rule — the method's measurement, recorded as `corpus d7`. Partial: only 6 sets (elative rektio, partitive object, kanssa + genitive, numeral + partitive, negative existential, illative); one check per set, no further spacing; the corpus sentences are selected by hand, not levelled; no learner study of whether discovery beats a stated rule for these learners (DDL meta-analyses: benefits with wide heterogeneity, mostly short-term)."
     },
     {
       "id": "hybrid-ai-teacher-loop",
@@ -14721,6 +14763,14 @@
         {
           "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
           "contains": "outdoors intake: three local recordings and a B2.1 photo mission use answer-first, source-free transfer and named delayed recall"
+        },
+        {
+          "file": "apps/web/e2e/photo-words.spec.ts",
+          "contains": "words of this photo: only after the own description, beside the photo; a marked word (kept over a reload) comes back the next day without photo or meaning"
+        },
+        {
+          "file": "packages/domain/test/photo-words.test.ts",
+          "contains": "a word card asks for the meaning in the sentence about the photo — no photo, no meaning — and names the photo"
         },
         {
           "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
@@ -14853,7 +14903,7 @@
     {
       "id": "finnish-quantity-dual-track",
       "status": "NOT_YET",
-      "plan": "Quantity minimal pairs (tuli/tuuli/tulli) perception + separate production. Needs S2-approved multi-talker human recordings with cleared rights (R05).",
+      "plan": "Quantity minimal pairs (tuli/tuuli/tulli) perception + separate production. Needs multi-talker human recordings with cleared rights (R05). Recording brief for people (20.12.2026): sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — 30 pairs/triplets from 4–6 adult native speakers under CC BY 4.0 or CC0; open sources searched on 20.12.2026 hold no multi-speaker pair set (sources/audio/SEARCH-ROUND-2026-12-20-AUDIO.md).",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
@@ -14908,7 +14958,7 @@
     {
       "id": "high-variability-phonetics",
       "status": "NOT_YET",
-      "plan": "Identification training across several human voices with feedback (R05). Needs licensed multi-talker audio.",
+      "plan": "Identification training across several human voices with feedback (R05). Needs licensed multi-talker audio. Recording brief for people (20.12.2026): sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — 30 pairs/triplets from 4–6 adult native speakers under CC BY 4.0 or CC0; open sources searched on 20.12.2026 hold no multi-speaker pair set (sources/audio/SEARCH-ROUND-2026-12-20-AUDIO.md).",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
@@ -14959,8 +15009,26 @@
     },
     {
       "id": "extensive-reading",
-      "status": "NOT_YET",
-      "plan": "Graded reading-for-meaning library. Needs original or licensed, levelled, proofread texts."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/reading-library.test.ts",
+          "contains": "reading library: thirty original texts on three levels, each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text"
+        },
+        {
+          "file": "packages/domain/test/reading-library.test.ts",
+          "contains": "reading library: the level climbs only after three texts read with both answers right at the first try, a text read with a word gloss does not count, two hard texts suggest the level below, and the learner's own start level is kept"
+        },
+        {
+          "file": "packages/domain/test/reading-library.test.ts",
+          "contains": "reading library: today's choice offers three unread texts of different kinds, and a week after a kind was read a new text of that same kind comes first"
+        },
+        {
+          "file": "apps/web/e2e/reading-library.spec.ts",
+          "contains": "reading library: one of three texts at the suggested level, own gist then main idea and why with first answers frozen, keys with their place only after, resumes after a reload, back to the library with the volume counted; a week later a new text of the same kind comes first"
+        }
+      ],
+      "gap": "30 original texts (10 per level A2.2/B1.1/B1.2); levels are the authors' grading, not calibrated on learners; no audio version of the texts; no B2.1 texts; study R-L04 (graded extensive reading vs time-matched short reading, day-14 unseen inference) NOT RUN."
     },
     {
       "id": "finnish-morph-contrast",
@@ -15207,13 +15275,35 @@
     },
     {
       "id": "information-gap-decisions",
-      "status": "NOT_YET",
-      "plan": "Scenario with hidden information and a consequence. Needs new original, proofread scenarios."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/photo-situation.spec.ts",
+          "contains": "photo as a YKI situation: the fact from the photo first (frozen over a reload), own message, self-check, model, then a changed situation without the photo"
+        },
+        {
+          "file": "packages/domain/test/photo-situation.test.ts",
+          "contains": "the first answer to the photo is frozen; the evidence appears only after it; the model only after own text and check"
+        },
+        {
+          "file": "packages/domain/test/photo-situation.test.ts",
+          "contains": "the task text never gives away the fact the photo holds: the key is not in the question or the task"
+        },
+        {
+          "file": "packages/domain/test/photo-situation.test.ts",
+          "contains": "evidence: the photo answer scored once, the message and the reply ungraded, with the self-check as a note"
+        },
+        {
+          "file": "packages/domain/test/photo-situation.test.ts",
+          "contains": "the changed situation is answered without the photo or the model"
+        }
+      ],
+      "gap": "7 original situations on admitted real photos (A2.1–B1.1), AI-editor proofread (round 2026-12-20-photosituations). The hidden fact sits on the photo, not with a partner: no two-learner information gap, and the consequence is a fixed scripted change, not a branch chosen by the learner's decision. Transfer to new photos and real places is not measured."
     },
     {
       "id": "phonemic-minimal-pairs",
       "status": "NOT_YET",
-      "plan": "Depends on finnish-quantity-dual-track audio.",
+      "plan": "Depends on finnish-quantity-dual-track audio. Recording brief for people (20.12.2026): sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — 30 pairs/triplets from 4–6 adult native speakers under CC BY 4.0 or CC0; open sources searched on 20.12.2026 hold no multi-speaker pair set (sources/audio/SEARCH-ROUND-2026-12-20-AUDIO.md).",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
@@ -15272,11 +15362,19 @@
         },
         {
           "file": "apps/web/src/content/words.test.ts",
-          "contains": "every glossed word of a LEARN reading text or long listening lesson makes exactly one valid, unpublished card"
+          "contains": "every glossed word of a LEARN reading text or long listening lesson, and every word of a photo, makes exactly one valid, unpublished card"
         },
         {
           "file": "apps/web/e2e/reading.spec.ts",
           "contains": "a tapped word's meaning opens in view: on a laptop the text's own column no longer leaves it below the screen, on a phone it is pinned to the bottom; the tapped word stays in view"
+        },
+        {
+          "file": "packages/domain/test/photo-words.test.ts",
+          "contains": "every photo has its words: each a whole word of its own sentence, first met there, with a Ukrainian meaning"
+        },
+        {
+          "file": "apps/web/e2e/photo-words.spec.ts",
+          "contains": "words of this photo: only after the own description, beside the photo; a marked word (kept over a reload) comes back the next day without photo or meaning"
         }
       ],
       "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; since 18.12.2026 an on-demand word gloss in all 9 LEARN reading texts (57 glosses, at most 8 per text, one meaning at a time, the dictionary form only on request; answers given after a gloss are saved as supported and ungraded, also over a reload); since 18.12.2026 also in the transcripts of the 4 long LEARN listening lessons (32 glosses), only in the review after the learner's own answers, so no answer changes (never in the support transcript before the answers, never in a lesson an EXAM rehearsal uses). Since 19.12.2026 a word whose meaning is open can be marked «Повторити це слово згодом» (a checkbox; in reading while the text is shown, in listening only in the review after the own answers); marking is not support and changes no answer, survives a pause, and the text's final save schedules the word: it comes back in «Практика» the next day as its own sentence from that text, the meaning first from memory, the gloss only after, then an own new Finnish sentence (spaced-retrieval). Gaps: the glosses are an S2-pending editorial draft (so are the word cards built from them) (a release build shows none until published); no glosses in the short training transcripts, the human-voiced stories or dialogues; single vs combined gloss not compared as controlled variants (IV2-AC-01); no delayed vocabulary outcome measured."

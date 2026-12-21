@@ -67,7 +67,7 @@ describe("release mode (owner decision 20.12.2026): no review gate — learners 
     for (const id of ["a2-picture-pharmacy", "a1-picture-pharmacy", "a2-picture-kela", "b1-picture-local-services", "av-a22-julkiset-1"].filter(x => !withheld.includes(x)))
       expect(ids, id).toContain(id);
     const videos = external.externalMissionGroups.find(g => g.id === "videos")?.missions ?? [];
-    expect(videos).toHaveLength(50);
+    expect(videos).toHaveLength(60);
     const newPictures = ["b2-picture-shared-outdoor-spaces", "av-a21-koirasuomea-1", "av-a22-koirasuomea-2", "av-b11-koirasuomea-3", "a2-picture-library-machine", "a1-picture-checkout", "b1-picture-laundry-reservation", "b2-picture-heritage-reuse", "av-a13-checkout-price", "av-a13-library-directions", "av-a13-neighbour-smalltalk", "av-a21-cafe-food"];
     const newVideos = ["ytm-luontosuhde", "ytm-koti-ja-naapurit", "ytm-kirjastokortti", "ytm-opiskelijan-arki", "ytm-tyopaikan-etasaannot", "ytm-ruokakaupan-keskustelut"];
     for (const id of newPictures) expect(ids).toContain(id);

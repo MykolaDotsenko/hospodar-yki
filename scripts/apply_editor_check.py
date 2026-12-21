@@ -8,7 +8,7 @@ marker on a stored unit is only {schema, round, content_hash}: the unit then has
 
 A unit gets the marker when its file is in the round's `files` (and, if the round lists `units`, it is one of them), it
 is not in the round's `unchecked` list, it is not an
-EXAM item and it is not an R08 draft (those reach learners only after S2 publication). Units of the synthetic training
+EXAM item (owner decision 20.12.2026: R08 drafts are proofread like any other LEARN unit). Units of the synthetic training
 recordings get it only when their transcript and questions are word for word the theme or reading-bank text that was
 checked. Markers of this round on units that no longer qualify are removed.
 
@@ -36,6 +36,7 @@ TRAINING = f"{B1}/audio-training/index.json"
 ROWS: dict[str, object] = {
     f"{B1}/grammar/contextual-cloze.json": "exercises",
     f"{B1}/grammar/r08-meaning-stems-original-drafts.json": "exercises",
+    f"{B1}/grammar/corpus-discovery-v1.json": "sets",
     f"{B1}/high-yield/paraphrase-drills.json": "items",
     f"{B1}/high-yield/speaking-reaction-bank.json": "items",
     f"{B1}/high-yield/opinion-argumentation-v1.json": "items",
@@ -45,6 +46,7 @@ ROWS: dict[str, object] = {
     f"{B1}/contextual/negotiation-moves-v1.json": None,
     f"{B1}/contextual/reading-pack-v1.json": "items",
     f"{B1}/contextual/reading-glosses-v1.json": "items",
+    f"{B1}/reading-library/graded-reading-v1.json": "items",
     f"{B1}/high-yield/writing-repair-clinic.json": "items",
     f"{B1}/high-yield/peer-review-prompts-v1.json": None,
     f"{B1}/audio-long/lessons.json": "lessons",
@@ -61,6 +63,8 @@ ROWS: dict[str, object] = {
     TRAINING: "lessons",
     f"{B1}/audio-long/human-stories.json": "items",
     "learning/exercises/a1/image-led/lessons.json": "items",
+    "learning/exercises/a1/image-led/photo-words-v1.json": "items",
+    "learning/exercises/a1/image-led/photo-situations-v1.json": "items",
     f"{B1}/diagnostics/baseline-v1.json": ["reading", "listening", "writing", "speaking"],
     f"{B1}/grammar/delayed-transfer-v1.json": "items",
     f"{B1}/high-yield/reading-inference-bank.json": "items",

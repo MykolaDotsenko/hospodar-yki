@@ -83,4 +83,19 @@ describe("a voice mission's checkpoint (audio-visual lessons): the slower help s
     expect(pictureFingerprint({ ...voice, audio: { ...voice.audio!, url: voice.audio!.url + "?v2" } })).not.toBe(pictureFingerprint(voice));
     expect(pictureFingerprint(m)).toBe(pictureFingerprint({ lesson: m.lesson, picture: m.picture }));
   });
+
+  it("marked words of the photo survive a reload after the own answer; a word the photo lacks, a mark before the answer or a duplicate is refused", () => {
+    const terms = m.words!.words.map(w => w.term_fi);
+    const marked = pictureReducer(pictureReducer(supported(), m.lesson, { type: "MARK_WORD", term: terms[1]! }), m.lesson, { type: "MARK_WORD", term: terms[3]! });
+    expect(validPictureDraft(picturePayload(marked, "", m), m)).toBe(true);
+    const moved = pictureReducer(marked, m.lesson, { type: "CONTINUE" });
+    expect(validPictureDraft(picturePayload(moved, transfer, m), m)).toBe(true);
+    for (const session of [
+      { ...supported(), review: ["eiole"] },                              // not a word of this photo
+      { ...start(), review: [terms[0]!] },                                 // before the own answer
+      { ...supported(), review: [terms[0]!, terms[0]!] },                  // twice
+      { ...supported(), review: [] },                                      // an empty list is no list
+    ]) expect(validPictureDraft(picturePayload(session, "", m), m), JSON.stringify(session.review)).toBe(false);
+    expect(validPictureDraft(picturePayload(marked, "", m), { ...m, words: null })).toBe(false);   // the words are gone from this build
+  });
 });

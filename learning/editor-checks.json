@@ -885,6 +885,66 @@
       "unchecked": []
     },
     {
+      "id": "2026-12-20-video4",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-video-4.md",
+      "not_checked_uk": "Перевірено лише тексти 10 нових відеомісій раунду медіа 4. Самих відео ніхто не дивився: чи відео містить те, про що питає завдання, і чи воно доступне, має перевірити людина. Відео про оренду, неуволу й вибори — не юридична, медична чи виборча порада; дати виборів — на vaalit.fi.",
+      "files": [
+        "sources/youtube/youtube-video-missions-2026-12.json"
+      ],
+      "units": [
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-vuokralla-asuminen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-neuvola-4-vuotias"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-ruokapaiva-paivakodissa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-aanestys-vaalipaivana"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-ennakkoaanestys"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-jokamiehenoikeudet"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kuuntelu-behm"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tyokaverit-tasavertaisesti"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-selkokieli-sairaalassa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-puhumisen-oppiminen"
+        }
+      ],
+      "unchecked": []
+    },
+    {
       "id": "2026-12-20-cloze",
       "checked_at": "2026-12-20",
       "checker_role": "ai_language_editor",
@@ -1040,6 +1100,539 @@
         {
           "file": "learning/exercises/b1/grammar/contextual-cloze.json",
           "id": "b1-g-063"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-20-corpus",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-corpus.md",
+      "not_checked_uk": "Перевірено лише 6 нових наборів «Відкрий правило сам(а)» (речення з корпусу UD Finnish-FTB). Речення корпусу не переписувались; складність наборів не вирівняна й не виміряна на учнях.",
+      "files": [
+        "learning/exercises/b1/grammar/corpus-discovery-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-rektio-ela"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-partitive-object"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-kanssa-gen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-numeral-par"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-neg-existential"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-illative-direction"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-20-library",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-library.md",
+      "not_checked_uk": "Перевірено лише 30 нових текстів «Бібліотеки для читання» разом з їхніми питаннями, завданнями й перекладами слів. Рівні — авторська оцінка, не виміряна на учнях; дати й факти про фінські установи перевірено за знаннями редактора, не за сторінками DVV/Posti в цей день.",
+      "files": [
+        "learning/exercises/b1/reading-library/graded-reading-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pesutupa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-muuttoapu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-uimahalli"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ensimmainen-talvi"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ajanvaraus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pyorailen"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-kirpputori"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-poissa-kurssilta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-mokkiviikonloppu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-bussireitti"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-tyokalukirjasto"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-etatyo"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-muuttaessa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-harjoittelu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-reklamaatio"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-pihatalkoot"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-havikkiruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kaksi-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kasvisruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-jokamiehenoikeus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuokrat"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-joukkoliikenne"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-ruoka-apu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vesivahinko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-melu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-lukupiiri"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-kellot"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuoropaallikko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-hoitajana"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-sahkonkulutus"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-20-library2",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-library2.md",
+      "not_checked_uk": "Другий раунд тих самих 30 текстів після того, як автор переписав усі 60 хибних варіантів відповіді (щоб правильний варіант не вирізнявся довжиною) і змінив два тексти. Перевірено фінську мову кожного варіанта, те, що кожен хибний варіант спростовує текст, і що лише один варіант можна захистити з тексту. Рівні — авторська оцінка, не виміряна на учнях.",
+      "files": [
+        "learning/exercises/b1/reading-library/graded-reading-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pesutupa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-muuttoapu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-uimahalli"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ensimmainen-talvi"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ajanvaraus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pyorailen"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-kirpputori"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-poissa-kurssilta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-mokkiviikonloppu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-bussireitti"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-tyokalukirjasto"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-etatyo"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-muuttaessa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-harjoittelu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-reklamaatio"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-pihatalkoot"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-havikkiruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kaksi-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kasvisruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-jokamiehenoikeus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuokrat"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-joukkoliikenne"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-ruoka-apu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vesivahinko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-melu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-lukupiiri"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-kellot"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuoropaallikko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-hoitajana"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-sahkonkulutus"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-20-photowords",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-photowords.md",
+      "not_checked_uk": "Новий банк «Слова з цього фото»: 26 фото, 130 слів у реченнях про фото і 26 коротких фінських назв. Редактор переглянув кожне фото й перевірив правдивість речень, фінську мову, переклади й словникові форми. Чи запам'ятовує учень слова без фото — не виміряно.",
+      "files": [
+        "learning/exercises/a1/image-led/photo-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-kauppatori-turku"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-s-market-kauppa"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-kerava-kerrostalo"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-espoo-bussipysakki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-turku-paakirjasto"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-intercity-junassa"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-maunula-terveysasema"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-qwensel-kahvila-turku"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tampere-kaupin-kampus-pysakki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tampere-raitiovaunu-hameenkatu"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-raitiovaunu-13"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-oulu-apteekki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-turku-pullonpalautus"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-vuosaari-hyvinvointikeskus-kela"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-jyvaskyla-nova-paivystys"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tampere-taloyhtion-jatepiste"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-jyvaskyla-lajittelupiste"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-ekopiste-pysakointihalli"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-rovaniemi-lentoasema-ekopiste"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-malmin-poliisitalo"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-oulu-aanestyspaikka"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-vantaa-ilolan-koulu"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-karkola-apteekki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-seinajoki-kela"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-voisalmi-palvelut"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tampere-isolammen-koirapuisto"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-20-photosituations",
+      "checked_at": "2026-12-20",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-20",
+      "scope": [
+        "answer_keys",
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-20-photosituations.md",
+      "not_checked_uk": "Новий банк «Фото → ситуація YKI»: 7 ситуацій на допущених фото — питання до фото з трьома варіантами, пояснення, завдання з трьома пунктами, зразок повідомлення і зміна ситуації. Редактор переглянув кожне фото, перевірив ключі, фінську, українську й реальні факти. Чи працює офіс Kela у Вуосаарі сьогодні — не перевірено; ефект на учнів не виміряно.",
+      "files": [
+        "learning/exercises/a1/image-led/photo-situations-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-ekopiste-pysakointihalli"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-turku-pullonpalautus"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-tampere-kaupin-kampus-pysakki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-tampere-raitiovaunu-hameenkatu"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-vuosaari-hyvinvointikeskus-kela"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-oulu-aanestyspaikka"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-jyvaskyla-nova-paivystys"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-21-photowords215",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-photowords215.md",
+      "not_checked_uk": "«Слова з цього фото» для 4 нових фото з PR #215: 20 слів у реченнях про фото і 4 назви. Редактор переглянув кожне фото. Чи запам'ятовує учень слова без фото — не виміряно.",
+      "files": [
+        "learning/exercises/a1/image-led/photo-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-herttoniemi-lainausautomaatti"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tuuri-ruokapuodin-kassat"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-pesutupa-1990"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-fiskars-pesutupa-1860"
         }
       ],
       "unchecked": []

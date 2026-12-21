@@ -1,0 +1,485 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-20",
+  "name": "Guided corpus discovery: real Finnish sentences → own hypothesis → rule → new sentence",
+  "kind": "licensed_third_party_derived_example_bank",
+  "count": 6,
+  "method_id": "guided-corpus-discovery",
+  "provenance": {
+    "title": "Universal Dependencies / UD_Finnish-FTB (FTB1U, derived from FinnTreeBank 1 and VISK)",
+    "publisher": "FIN-CLARIN and contributors",
+    "citation": "FIN-CLARIN (2014), Finnish TreeBank 1, UD Finnish FTB. Grammatical example sentences adapted from Iso suomen kielioppi (VISK; Hakulinen et al., 2004).",
+    "source_url": "https://github.com/UniversalDependencies/UD_Finnish-FTB",
+    "source_commit": "bbf7b93e3af7833d7c03e80044ceb3ef2da6229b",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "copyright_notice_url": "https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/master/LICENSE.txt",
+    "transformations": [
+      "Selection of whole sentences by annotated case and dependency (structural query), then by hand for everyday topics and length 4–11 tokens",
+      "Punctuation whitespace normalized in text_fi; the original tokenized sentence kept in original_text_fi",
+      "In new_situation and delayed_check one word form replaced with ___ and its lemma (and number when needed); the original form is the key",
+      "Ukrainian glosses, hypothesis options and rules written for this app; no corpus text changed apart from the gap"
+    ]
+  },
+  "sets": [
+    {
+      "id": "cd-rektio-ela",
+      "title_uk": "Pitää, puhua, kertoa — і закінчення -sta/-stä",
+      "focus_uk": "Дієслово вимагає елатива",
+      "examples": [
+        {
+          "source_id": "l4l2i-3249",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Pidän sipulista eniten voissa paistettuna .",
+          "text_fi": "Pidän sipulista eniten voissa paistettuna.",
+          "target_fi": "sipulista",
+          "gloss_uk": "Найбільше я люблю цибулю, підсмажену на вершковому маслі."
+        },
+        {
+          "source_id": "mty4g-10021",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Piditkö autoista , kun olit pieni ?",
+          "text_fi": "Piditkö autoista, kun olit pieni?",
+          "target_fi": "autoista",
+          "gloss_uk": "Тобі в дитинстві подобалися машини?"
+        },
+        {
+          "source_id": "wqk04-8508",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Eilen puhuin asiasta varovasti töissä .",
+          "text_fi": "Eilen puhuin asiasta varovasti töissä.",
+          "target_fi": "asiasta",
+          "gloss_uk": "Учора на роботі я обережно говорив(ла) про цю справу."
+        },
+        {
+          "source_id": "rho28-11516",
+          "source_file": "fi_ftb-ud-test.conllu",
+          "original_text_fi": "Kävin lääkärillä ja kerroin ahdistuksesta .",
+          "text_fi": "Kävin lääkärillä ja kerroin ahdistuksesta.",
+          "target_fi": "ahdistuksesta",
+          "gloss_uk": "Я сходив(ла) до лікаря і розповів(ла) про свою тривогу."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Чому виділені слова закінчуються на -sta/-stä?",
+        "options_uk": [
+          "Так вимагає дієслово перед ними: pitää, puhua, kertoa",
+          "Це місце, звідки хтось виходить або щось бере",
+          "Так позначають множину"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "У значеннях, наведених у дужках, ці дієслова вимагають після себе форми на -sta/-stä (елатив), хоча руху «звідки» тут немає: pitää (любити, подобатися), tykätä (розм. подобатися), puhua (говорити про), kertoa (розповідати про), nauttia (насолоджуватися), luopua (відмовлятися від), välittää (дбати про). В українській тут інші конструкції («любити що», «говорити про що»), тож форму треба запам'ятати разом із дієсловом. Основа — як у генетиві, з чергуванням приголосних: ahdistus → ahdistuksen → ahdistuksesta, kauppa → kaupan → kaupasta.",
+      "new_situation": {
+        "source_id": "d17xn-2921",
+        "source_file": "fi_ftb-ud-dev.conllu",
+        "original_text_fi": "Ei ole väärin nauttia hyvästä ruoasta .",
+        "prompt_fi": "Ei ole väärin nauttia hyvästä ___ (ruoka).",
+        "lemma_fi": "ruoka",
+        "answer_fi": "ruoasta",
+        "accepted_alternatives_fi": [
+          "ruuasta"
+        ],
+        "translation_uk": "Немає нічого поганого в тому, щоб насолоджуватися смачною їжею."
+      },
+      "delayed_check": {
+        "source_id": "cn1u0-2423",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Me emme saa luopua toivosta .",
+        "prompt_fi": "Me emme saa luopua ___ (toivo).",
+        "lemma_fi": "toivo",
+        "answer_fi": "toivosta",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Ми не повинні втрачати надію."
+      },
+      "transfer_prompt_uk": "Напиши своє речення: що ти любиш або про що любиш говорити (pitää / puhua + -sta/-stä).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-corpus",
+        "content_hash": "sha256:97fc295772766bdf3df4e8893c24a43dce8b9fa2cb43a29bcbebb5db88a9a5a8"
+      }
+    },
+    {
+      "id": "cd-partitive-object",
+      "title_uk": "Odottaa, pelätä, rakastaa — об'єкт на -a/-ä",
+      "focus_uk": "Партитив після дієслів почуття і дії без кінцевого результату",
+      "examples": [
+        {
+          "source_id": "drknc-16201",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Odotatko sinä bussia ?",
+          "text_fi": "Odotatko sinä bussia?",
+          "target_fi": "bussia",
+          "gloss_uk": "Ти чекаєш на автобус?"
+        },
+        {
+          "source_id": "q3kcm-1644",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "He pelkäsivät kylmyyttä .",
+          "text_fi": "He pelkäsivät kylmyyttä.",
+          "target_fi": "kylmyyttä",
+          "gloss_uk": "Вони боялися холоду."
+        },
+        {
+          "source_id": "tjufs-16041",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Katso tuota ihanaa auringonlaskua .",
+          "text_fi": "Katso tuota ihanaa auringonlaskua.",
+          "target_fi": "auringonlaskua",
+          "gloss_uk": "Подивись на той чудовий захід сонця."
+        },
+        {
+          "source_id": "p1975-9012",
+          "source_file": "fi_ftb-ud-test.conllu",
+          "original_text_fi": "Rakastan puhelinta ainakin yhtä paljon kuin vaimoani .",
+          "text_fi": "Rakastan puhelinta ainakin yhtä paljon kuin vaimoani.",
+          "target_fi": "puhelinta",
+          "gloss_uk": "Я люблю телефон щонайменше так само, як свою дружину."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Чому об'єкт у цих реченнях має закінчення -a/-ä або -ta/-tä?",
+        "options_uk": [
+          "Бо об'єкт у множині",
+          "Так вимагають ці дієслова: їхня дія не має завершеного результату",
+          "Бо речення заперечне"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "Деякі дієслова означають почуття або дію, яка не веде до кінцевого результату: odottaa (чекати), pelätä (боятися), rakastaa (любити), auttaa (допомагати), katsoa (дивитися), ajatella (думати про). Їхній об'єкт стоїть у партитиві: bussia, kylmyyttä, auringonlaskua. Після odottaa, pelätä, rakastaa, auttaa — практично завжди. Після katsoa й ajatella партитив звичайний, але якщо дію доведено до кінця, буває й повний об'єкт: Katsoin koko elokuvan.",
+      "new_situation": {
+        "source_id": "rrfoc-6805",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Oletkohan ajatellut asiaa tarkemmin ?",
+        "prompt_fi": "Oletkohan ajatellut ___ (asia) tarkemmin?",
+        "lemma_fi": "asia",
+        "answer_fi": "asiaa",
+        "accepted_alternatives_fi": [
+          "asioita"
+        ],
+        "translation_uk": "Цікаво, чи ти вже обдумав(ла) цю справу детальніше?"
+      },
+      "delayed_check": {
+        "source_id": "zo4pc-10182",
+        "source_file": "fi_ftb-ud-dev.conllu",
+        "original_text_fi": "Siksi minä en voi tanssia , koska odotan lasta .",
+        "prompt_fi": "Siksi minä en voi tanssia, koska odotan ___ (lapsi).",
+        "lemma_fi": "lapsi",
+        "answer_fi": "lasta",
+        "accepted_alternatives_fi": [
+          "lapsia"
+        ],
+        "translation_uk": "Тому я не можу танцювати: я чекаю дитину."
+      },
+      "transfer_prompt_uk": "Напиши своє речення: на кого або на що ти чекаєш, чого боїшся чи що любиш (odottaa / pelätä / rakastaa + -a/-ä, -ta/-tä).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-corpus",
+        "content_hash": "sha256:ec9101b2f7473bd18371e57d26b8febb2e6ab71201c9a8ac0c93017374b1d75d"
+      }
+    },
+    {
+      "id": "cd-kanssa-gen",
+      "title_uk": "Kanssa — «разом із»",
+      "focus_uk": "Слово перед kanssa стоїть у генетиві",
+      "examples": [
+        {
+          "source_id": "hvhxi-15536",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Ruoan kanssa te kai juotte viiniä ?",
+          "text_fi": "Ruoan kanssa te kai juotte viiniä?",
+          "target_fi": "Ruoan",
+          "gloss_uk": "Ви, мабуть, п'єте вино до їжі?"
+        },
+        {
+          "source_id": "us7yj-2761",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Kättelemme vielä miehen kanssa ja minä kävelen sisälle .",
+          "text_fi": "Kättelemme vielä miehen kanssa ja minä kävelen sisälle.",
+          "target_fi": "miehen",
+          "gloss_uk": "Ми ще тиснемо руку чоловікові, і я заходжу всередину."
+        },
+        {
+          "source_id": "nwui4-10534",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Kuulin , kun kerran juttelit isän kanssa hänen lähdöstään .",
+          "text_fi": "Kuulin, kun kerran juttelit isän kanssa hänen lähdöstään.",
+          "target_fi": "isän",
+          "gloss_uk": "Я чув(ла), як ти одного разу розмовляв(ла) з батьком про його від'їзд."
+        },
+        {
+          "source_id": "t8upn-8709",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Tarjoa kuumana tai kylmänä kermamaidon kanssa .",
+          "text_fi": "Tarjoa kuumana tai kylmänä kermamaidon kanssa.",
+          "target_fi": "kermamaidon",
+          "gloss_uk": "Подавай гарячим або холодним із вершками."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що спільного в словах перед kanssa?",
+        "options_uk": [
+          "Усі мають закінчення -n, бо це об'єкт дії",
+          "Усі мають закінчення -n, бо це місце",
+          "Усі мають закінчення -n: перед kanssa слово стоїть у генетиві"
+        ],
+        "correct_index": 2
+      },
+      "rule_uk": "Kanssa («з, разом із») стоїть після слова, а це слово має форму генетива на -n: isän kanssa, miehen kanssa, ruoan kanssa. Основа та сама, що в генетиві, тож діє чергування приголосних: äiti → äidin kanssa, poika → pojan kanssa. У множині — генетив множини: ystävien kanssa. З особовим займенником у літературній мові додається присвійний суфікс: minun kanssani, hänen kanssaan.",
+      "new_situation": {
+        "source_id": "mofrm-15431",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Jos tilanne pahenee , teidän olisi neuvoteltava psykiatrin kanssa .",
+        "prompt_fi": "Jos tilanne pahenee, teidän olisi neuvoteltava ___ (psykiatri) kanssa.",
+        "lemma_fi": "psykiatri",
+        "answer_fi": "psykiatrin",
+        "accepted_alternatives_fi": [
+          "psykiatrien"
+        ],
+        "translation_uk": "Якщо ситуація погіршиться, вам слід було б порадитися з психіатром."
+      },
+      "delayed_check": {
+        "source_id": "lem60-16245",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Menette tämän lapun kanssa tuonne hoitohuoneelle .",
+        "prompt_fi": "Menette tämän ___ (lappu) kanssa tuonne hoitohuoneelle.",
+        "lemma_fi": "lappu",
+        "answer_fi": "lapun",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Ідіть з цим папірцем он туди, до процедурного кабінету."
+      },
+      "transfer_prompt_uk": "Напиши своє речення: з ким ти любиш проводити час або говорити (… kanssa).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-corpus",
+        "content_hash": "sha256:babd6e79f586e200e75df5ae4c4493f9e1f3fdae5dc385fb8028015110e31d90"
+      }
+    },
+    {
+      "id": "cd-numeral-par",
+      "title_uk": "Kaksi tuntia, kolme kertaa — після числа",
+      "focus_uk": "Після числа від двох (у словниковій формі) іменник стоїть в однині партитива",
+      "examples": [
+        {
+          "source_id": "gznhq-6397",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Tilaisuus kestää kaksi tuntia .",
+          "text_fi": "Tilaisuus kestää kaksi tuntia.",
+          "target_fi": "tuntia",
+          "gloss_uk": "Захід триває дві години."
+        },
+        {
+          "source_id": "byerf-7676",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Meitä oli kolme lasta .",
+          "text_fi": "Meitä oli kolme lasta.",
+          "target_fi": "lasta",
+          "gloss_uk": "Нас було троє дітей."
+        },
+        {
+          "source_id": "desun-2265",
+          "source_file": "fi_ftb-ud-test.conllu",
+          "original_text_fi": "Yhtäkkiä puhuja aivasti kolme kertaa peräkkäin .",
+          "text_fi": "Yhtäkkiä puhuja aivasti kolme kertaa peräkkäin.",
+          "target_fi": "kertaa",
+          "gloss_uk": "Раптом промовець чхнув три рази поспіль."
+        },
+        {
+          "source_id": "ol7un-14455",
+          "source_file": "fi_ftb-ud-test.conllu",
+          "original_text_fi": "Jouluun mennessä olin laihtunut kymmenen kiloa .",
+          "text_fi": "Jouluun mennessä olin laihtunut kymmenen kiloa.",
+          "target_fi": "kiloa",
+          "gloss_uk": "До Різдва моя вага зменшилася на десять кілограмів."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Яку форму має іменник після числа (kaksi, kolme, kymmenen)?",
+        "options_uk": [
+          "Однину з -a/-ä або -ta/-tä (партитив)",
+          "Множину, як в українській «дві години»",
+          "Генетив на -n"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "Коли число від двох і більше стоїть у словниковій формі (kaksi, kolme, kymmenen…), іменник після нього має однину партитива: kaksi tuntia, kolme lasta, kymmenen kiloa. Не множина! Основа може змінюватися: käsi → kaksi kättä, kuukausi → kuusi kuukautta. Якщо саме число стоїть в іншому відмінку, іменник має той самий відмінок: kahdessa tunnissa, kolmen lapsen kanssa.",
+      "new_situation": {
+        "source_id": "w6xzk-488",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Lapseni täytti kolme vuotta .",
+        "prompt_fi": "Lapseni täytti kolme ___ (vuosi).",
+        "lemma_fi": "vuosi",
+        "answer_fi": "vuotta",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Моїй дитині виповнилося три роки."
+      },
+      "delayed_check": {
+        "source_id": "px6e1-2109",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Vierasta kohti Sirpa on varannut neljä perunaa .",
+        "prompt_fi": "Vierasta kohti Sirpa on varannut neljä ___ (peruna).",
+        "lemma_fi": "peruna",
+        "answer_fi": "perunaa",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Сірпа передбачила по чотири картоплини на кожного гостя."
+      },
+      "transfer_prompt_uk": "Напиши своє речення з числом: скільки років, годин чи разів (kaksi, kolme…).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-corpus",
+        "content_hash": "sha256:619369e6f9153124d78f92579dd938892e96bdce1312d0946746dd68ac37bc54"
+      }
+    },
+    {
+      "id": "cd-neg-existential",
+      "title_uk": "Ei ole … — чого немає",
+      "focus_uk": "У заперечному реченні буття те, чого немає, у партитиві",
+      "examples": [
+        {
+          "source_id": "h6i9p-11569",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Tällä hetkellä ei ole avoimia työpaikkoja .",
+          "text_fi": "Tällä hetkellä ei ole avoimia työpaikkoja.",
+          "target_fi": "työpaikkoja",
+          "gloss_uk": "Зараз немає вільних робочих місць."
+        },
+        {
+          "source_id": "ezc35-6172",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Ei tällä nurkalla ole yhtään kukkakauppaa .",
+          "text_fi": "Ei tällä nurkalla ole yhtään kukkakauppaa.",
+          "target_fi": "kukkakauppaa",
+          "gloss_uk": "У цій околиці немає жодної квіткової крамниці."
+        },
+        {
+          "source_id": "rde2b-6062",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Koirien maailmassa ei ole demokratiaa .",
+          "text_fi": "Koirien maailmassa ei ole demokratiaa.",
+          "target_fi": "demokratiaa",
+          "gloss_uk": "У світі собак немає демократії."
+        },
+        {
+          "source_id": "cf8cs-13728",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Ei ole tässä silmälaseja .",
+          "text_fi": "Ei ole tässä silmälaseja.",
+          "target_fi": "silmälaseja",
+          "gloss_uk": "Тут немає окулярів."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Чому виділені слова мають закінчення -a/-ä або -ja/-jä?",
+        "options_uk": [
+          "Бо це об'єкт, на який спрямована дія",
+          "У реченні «ei ole» (немає) те, чого немає, стоїть у партитиві",
+          "Бо всі ці слова в множині"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "У реченні про те, чого десь або в когось немає (ei ole, ei ollut; jos ei ole = jollei ole), відсутня річ стоїть у партитиві: однина — kukkakauppaa, множина — työpaikkoja. Після довгої голосної закінчення -ta/-tä: maa → maata, tee → teetä. Порівняй: Täällä on kauppa. — Täällä ei ole kauppaa. Minulla on auto. — Minulla ei ole autoa. Але конкретна, уже відома річ на початку речення залишається в називному: Kauppa ei ole auki. Auto ei ole pihalla.",
+      "new_situation": {
+        "source_id": "w4bhk-13335",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Mitään syytä huoleen ei ole .",
+        "prompt_fi": "Mitään ___ (syy) huoleen ei ole.",
+        "lemma_fi": "syy",
+        "answer_fi": "syytä",
+        "accepted_alternatives_fi": [
+          "syitä"
+        ],
+        "translation_uk": "Немає жодних підстав для хвилювання."
+      },
+      "delayed_check": {
+        "source_id": "qp81r-10284",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Sämpylöitä ei voi leipoa , jollei ole taikinaa .",
+        "prompt_fi": "Sämpylöitä ei voi leipoa, jollei ole ___ (taikina).",
+        "lemma_fi": "taikina",
+        "answer_fi": "taikinaa",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Булочки не спечеш, якщо немає тіста."
+      },
+      "transfer_prompt_uk": "Напиши своє речення про те, чого немає у твоєму домі, місті чи на роботі (… ei ole …).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-corpus",
+        "content_hash": "sha256:756d2c9a92cb6421003fd6b8375bb4391e86a6c4eec342d6d5cbfffc9dbc3c08"
+      }
+    },
+    {
+      "id": "cd-illative-direction",
+      "title_uk": "Куди? — saunaan, kouluun, terveyskeskukseen",
+      "focus_uk": "Рух усередину місця: ілатив",
+      "examples": [
+        {
+          "source_id": "syb2l-6673",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Ensin mentiin saunaan ja sitten paistettiin makkaraa .",
+          "text_fi": "Ensin mentiin saunaan ja sitten paistettiin makkaraa.",
+          "target_fi": "saunaan",
+          "gloss_uk": "Спершу пішли в сауну, а потім смажили ковбаски."
+        },
+        {
+          "source_id": "a70o2-5349",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Yhtenä aamuna se tuli ihan peloissaan kouluun .",
+          "text_fi": "Yhtenä aamuna se tuli ihan peloissaan kouluun.",
+          "target_fi": "kouluun",
+          "gloss_uk": "Одного ранку дитина прийшла до школи зовсім налякана."
+        },
+        {
+          "source_id": "zi127-13817",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Äiti vei poikansa terveyskeskukseen ja sieltä lääkärikeskukseen .",
+          "text_fi": "Äiti vei poikansa terveyskeskukseen ja sieltä lääkärikeskukseen.",
+          "target_fi": "terveyskeskukseen",
+          "gloss_uk": "Мама відвела сина до поліклініки, а звідти — до медичного центру."
+        },
+        {
+          "source_id": "ye7sq-6889",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Menisit vaikka yliopistoon opiskelemaan , Jan sanoi .",
+          "text_fi": "Menisit vaikka yliopistoon opiskelemaan, Jan sanoi.",
+          "target_fi": "yliopistoon",
+          "gloss_uk": "— А може, тобі піти вчитися, скажімо, до університету? — сказав Ян."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що спільного у виділених словах?",
+        "options_uk": [
+          "Місце, де щось відбувається — де?",
+          "Місце, звідки рух — звідки?",
+          "Рух усередину місця — куди? Закінчення: подовжена голосна + n (-aan, -uun, -oon, -een)"
+        ],
+        "correct_index": 2
+      },
+      "rule_uk": "На питання «куди?» (усередину або до установи) слово має ілатив: остання голосна основи подовжується і додається -n: sauna → saunaan, koulu → kouluun, yliopisto → yliopistoon. В ілативі сильний ступінь, як в основній формі: kauppa → kauppaan (але генетив kaupan), Helsinki → Helsinkiin. Слова на -nen і слова на -us типу keskus мають основу на -se-, тому: toinen → toiseen, keskus → keskukseen. Слова з основою на довгу голосну отримують -seen: huone → huoneeseen, vapaa → vapaaseen. Односкладові слова: h + голосна + n: maa → maahan, työ → työhön.",
+      "new_situation": {
+        "source_id": "xgz8y-4948",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Hän meni vaivihkaa eteiseen , avasi oven hiljaa .",
+        "prompt_fi": "Hän meni vaivihkaa ___ (eteinen), avasi oven hiljaa.",
+        "lemma_fi": "eteinen",
+        "answer_fi": "eteiseen",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Крадькома виходить у передпокій і тихо відчиняє двері."
+      },
+      "delayed_check": {
+        "source_id": "pv7wi-11829",
+        "source_file": "fi_ftb-ud-test.conllu",
+        "original_text_fi": "Hyvillä mielin minä palaan eduskuntaan .",
+        "prompt_fi": "Hyvillä mielin minä palaan ___ (eduskunta).",
+        "lemma_fi": "eduskunta",
+        "answer_fi": "eduskuntaan",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Я з радістю повертаюся до парламенту."
+      },
+      "transfer_prompt_uk": "Напиши своє речення: куди ти йдеш завтра або куди ходиш щотижня.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-20-corpus",
+        "content_hash": "sha256:5c0a3856aa05350d48984d1ed79c0cf103937204df76bd7d1ed6fe2d0386f8e5"
+      }
+    }
+  ]
+}

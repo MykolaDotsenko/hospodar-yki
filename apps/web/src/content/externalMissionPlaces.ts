@@ -83,6 +83,18 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-kela-kuntoutus": "society",
   "ytm-luontosuhde": "environment",
   "ytm-koti-ja-naapurit": "housing",
+  // media round 4 (20.12.2026): housing, family, elections, everyman's rights + four catalog videos that had no mission
+  "ytm-vuokralla-asuminen": "housing",      // Takuusäätiö: renting a flat, lease, rent arrears
+  "ytm-neuvola-4-vuotias": "health",        // child health clinic check-up
+  "ytm-ruokapaiva-paivakodissa": "identity", // family life: meals in daycare
+  "ytm-aanestys-vaalipaivana": "society",   // voting on election day (plain language)
+  "ytm-ennakkoaanestys": "society",         // advance voting (plain language)
+  "ytm-jokamiehenoikeudet": "environment",  // everyman's rights in the forest
+  "ytm-kuuntelu-behm": "culture",           // B1 listening: a story about a person
+  "ytm-tyokaverit-tasavertaisesti": "work", // workplace culture
+  "ytm-selkokieli-sairaalassa": "health",   // a hospital professional on plain language
+  "ytm-puhumisen-oppiminen": null,          // learning to speak and listen: no single place
+  // PR #215 (20.12.2026): everyday video missions
   "ytm-kirjastokortti": "culture",
   "ytm-opiskelijan-arki": "housing",
   "ytm-tyopaikan-etasaannot": "work",

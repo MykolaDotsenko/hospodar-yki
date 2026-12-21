@@ -1,5 +1,5 @@
 /** Unfinished practice cards kept on this device (COG-11; first answer frozen). See draftStore.ts for the rules. */
-import type { ExternalDraft, MasterclassDraft, PracticeDraft, R08Draft } from "@hospodar/domain";
+import type { DiscoveryDraft, ExternalDraft, MasterclassDraft, PracticeDraft, R08Draft, SituationDraft } from "@hospodar/domain";
 import { createDraftStore } from "./draftStore.ts";
 
 export const PRACTICE_DRAFTS_KEY = "hospodar-yki:web:practice-drafts:v1";
@@ -8,12 +8,18 @@ export const EXTERNAL_DRAFTS_KEY = "hospodar-yki:web:external-drafts:v1";
 export const EXTERNAL_RECALL_DRAFTS_KEY = "hospodar-yki:web:external-recall-drafts:v1";
 export const PICTURE_RECALL_DRAFTS_KEY = "hospodar-yki:web:picture-recall-drafts:v1";
 export const R08_DRAFTS_KEY = "hospodar-yki:web:r08-drafts:v1";
+export const DISCOVERY_DRAFTS_KEY = "hospodar-yki:web:discovery-drafts:v1";
+export const SITUATION_DRAFTS_KEY = "hospodar-yki:web:photo-situation-drafts:v1";
 export const PRACTICE_DRAFT_LIMIT = 20;
 const practice = createDraftStore<PracticeDraft>(PRACTICE_DRAFTS_KEY, PRACTICE_DRAFT_LIMIT);
 export const masterclassDrafts = createDraftStore<MasterclassDraft>(MASTERCLASS_DRAFTS_KEY);
 export const externalDrafts = createDraftStore<ExternalDraft>(EXTERNAL_DRAFTS_KEY);
 /** Unfinished «Значення → форма» runs (R08): the learner's own steps, replayed on restore (domain restoreR08Draft). */
 export const r08Drafts = createDraftStore<R08Draft>(R08_DRAFTS_KEY);
+/** Unfinished «Відкрий правило сам(а)» runs (guided corpus discovery): replayed on restore (domain restoreDiscoveryDraft). */
+export const discoveryDrafts = createDraftStore<DiscoveryDraft>(DISCOVERY_DRAFTS_KEY);
+/** Unfinished «Фото → ситуація YKI» runs: replayed on restore (domain restoreSituationDraft); counted with photo missions. */
+export const situationDrafts = createDraftStore<SituationDraft>(SITUATION_DRAFTS_KEY);
 /** The text of a later own recall being typed (no source, no model): kept until it is saved. Keyed by mission id. */
 export interface RecallDraft { text: string; savedAt: string }
 export const recallDrafts = createDraftStore<RecallDraft>(EXTERNAL_RECALL_DRAFTS_KEY);
@@ -39,9 +45,9 @@ export const readPracticeDrafts = practice.read;
 export const writePracticeDraft = (d: PracticeDraft) => practice.write(d.cardId, d);
 export const clearPracticeDraft = practice.clear;
 /** Any unfinished LEARN lesson of these kinds on this device (a later recall counts with its mission's kind). */
-export const hasPracticeDrafts = () => practice.has() || masterclassDrafts.has() || externalDrafts.has() || recallDrafts.has() || pictureRecallDrafts.has() || r08Drafts.has();
+export const hasPracticeDrafts = () => practice.has() || masterclassDrafts.has() || externalDrafts.has() || recallDrafts.has() || pictureRecallDrafts.has() || r08Drafts.has() || discoveryDrafts.has() || situationDrafts.has();
 /** Erases them all; throws when anything is still there afterwards. */
-export function clearPracticeDrafts(): void { practice.clearAll(); masterclassDrafts.clearAll(); externalDrafts.clearAll(); recallDrafts.clearAll(); pictureRecallDrafts.clearAll(); r08Drafts.clearAll(); }
+export function clearPracticeDrafts(): void { practice.clearAll(); masterclassDrafts.clearAll(); externalDrafts.clearAll(); recallDrafts.clearAll(); pictureRecallDrafts.clearAll(); r08Drafts.clearAll(); discoveryDrafts.clearAll(); situationDrafts.clearAll(); }
 /** Count per kind, for «Мої дані». */
 export const lessonDraftCounts = () => ({ practice: Object.keys(practice.read()).length, masterclass: Object.keys(masterclassDrafts.read()).length, external: Object.keys(externalDrafts.read()).length + Object.keys(recallDrafts.read()).length,
-  pictureRecall: Object.keys(pictureRecallDrafts.read()).length, r08: Object.keys(r08Drafts.read()).length });
+  pictureRecall: Object.keys(pictureRecallDrafts.read()).length + Object.keys(situationDrafts.read()).length, r08: Object.keys(r08Drafts.read()).length + Object.keys(discoveryDrafts.read()).length });

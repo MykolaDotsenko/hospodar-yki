@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { glossBaseParts, isSpacedKind, validatePracticeCard, wordCardId } from "@hospodar/domain";
+import { glossBaseParts, isSpacedKind, photoWordsText, validatePracticeCard, wordCardId } from "@hospodar/domain";
 import { readingItems } from "./reading.ts";
 import { allListeningLessons, glossesFor, listeningLessons, mediaFor } from "./listening.ts";
 import { practiceCards } from "./practice.ts";
 import { spacedCards, wordCards } from "./words.ts";
+import { photoWordItems } from "./photoWords.ts";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 
 /**
@@ -15,11 +16,13 @@ const examIds = new Set((exam as unknown as { blueprints: { skill_blocks: { item
 const sources = [
   ...readingItems.flatMap(i => (i.glosses ?? []).map(g => ({ id: i.id, text: i.text_fi, title: i.title_fi, g }))),
   ...listeningLessons.flatMap(l => (glossesFor(l)?.glosses ?? []).map(g => ({ id: l.id, text: mediaFor(l).transcript ?? "", title: l.title_fi, g }))),
+  ...photoWordItems.flatMap(p => p.words.map(g => ({ id: p.id, text: photoWordsText(p), title: p.title_fi, g }))),
 ];
 
 describe("word review cards built from the real gloss banks", () => {
-  it("every glossed word of a LEARN reading text or long listening lesson makes exactly one valid, unpublished card", () => {
-    expect(sources.length).toBeGreaterThan(70);                                   // 76 on 19.12.2026 (texts an EXAM form uses are out)
+  it("every glossed word of a LEARN reading text or long listening lesson, and every word of a photo, makes exactly one valid, unpublished card", () => {
+    expect(sources.length).toBeGreaterThan(400);                                  // 306 text words + 150 photo words on 21.12.2026 (texts an EXAM form uses are out)
+    expect(photoWordItems).toHaveLength(30);                                     // every admitted photo, incl. the 4 of PR #215
     expect(wordCards).toHaveLength(sources.length);
     for (const { id, title, text, g } of sources) {
       const c = wordCards.find(x => x.id === wordCardId(id, g.term_fi))!;

@@ -8,6 +8,9 @@
  *
  * The photo's Finnish alt text stays on the image for screen-reader users; it is a description, not a model answer.
  *
+ * With the models come the words of this photo (photoWords.ts): the learner may mark some «Повторити згодом» (MARK_WORD,
+ * support only); the mission's final save schedules them for review without the photo.
+ *
  * A lesson may also carry a live human voice (learning/exercises/a1/audio-visual, A1.3–A2.2): the learner starts the
  * recording in `look` and may replay it in `support`; it is gone in `transfer` with the photo. A Ukrainian line says
  * what the task asks (an instruction, never a model); a self-check question and an explanatory illustration that shows
@@ -16,6 +19,8 @@
  * (laterRecall.ts, the same rule as external-source missions); otherwise it stays a suggestion. Nothing is reminded
  * outside the app.
  */
+import { toggleMarkedWord, withMarkedWords } from "./reading.ts";
+import { MARKED_WORDS_MAX } from "./words.ts";
 import { localDate, type Diagnostic, type LearnerState, type LocalDate } from "./learner.ts";
 import { laterRecallDays, laterRecallId, laterRecallSkill, missionRecall, nextRecallDay, recallDaysSince, recallsOpenToday,
   type MissionRecall, type RecallSubject } from "./laterRecall.ts";
@@ -42,9 +47,11 @@ export type PicturePhase = "look" | "support" | "transfer" | "done";
  * `slower`: before the first answer the learner chose a slower speed for the live voice — help (media rules, learn-task),
  * on record before the recording slows down and named in the evidence. Absent otherwise, so a photo mission keeps its shape.
  */
-export interface PictureSession { lessonId: string; phase: PicturePhase; first: string; transfer: string; slower?: true }
+export interface PictureSession { lessonId: string; phase: PicturePhase; first: string; transfer: string; slower?: true;
+  /** Words of this photo the learner marked «Повторити згодом» (photoWords.ts) — absent when none. */
+  review?: string[] }
 export type PictureEvent = { type: "SUBMIT_FIRST"; text: string } | { type: "CONTINUE" } | { type: "SUBMIT_TRANSFER"; text: string }
-  | { type: "SLOWER" };
+  | { type: "SLOWER" } | { type: "MARK_WORD"; term: string };
 export const PICTURE_MAX_CHARS = 800;
 
 export class PictureError extends Error {
@@ -79,6 +86,11 @@ export function pictureReducer(s: PictureSession, l: PictureLesson, e: PictureEv
   if (e.type === "SLOWER" && s.phase === "look" && l.audio_id) return s.slower ? s : { ...s, slower: true };
   if (e.type === "SUBMIT_FIRST" && s.phase === "look") return { ...s, first: clean(e.text), phase: "support" };
   if (e.type === "CONTINUE" && s.phase === "support") return { ...s, phase: "transfer" };
+  // The words of the photo are shown with the models only (after the own answer, while the photo is in view): a toggle.
+  if (e.type === "MARK_WORD" && s.phase === "support" && e.term.trim() === e.term && e.term) {
+    const review = toggleMarkedWord(s.review, e.term);
+    if ((review?.length ?? 0) <= MARKED_WORDS_MAX) return withMarkedWords(s, review);
+  }
   if (e.type === "SUBMIT_TRANSFER" && s.phase === "transfer") return { ...s, transfer: clean(e.text), phase: "done" };
   throw new PictureError("NOT_ALLOWED", `${e.type} not allowed in ${s.phase}`);
 }

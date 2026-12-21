@@ -1541,7 +1541,7 @@
       "provider": "youtube",
       "youtube_video_id": "68FH8hq3TDQ",
       "watch_url": "https://www.youtube.com/watch?v=68FH8hq3TDQ",
-      "creator": "Random Finnish Lesson (with S2 teacher Mari Nikonen)",
+      "creator": "Random Finnish Lesson (Hanna Männikkölahti)",
       "title": "Mari Nikonen kertoo puhumisen ja kuuntelemisen oppimisesta",
       "publication_date": "2025-01-16",
       "cefr_estimate": "B1-B2-estimate",
@@ -5986,6 +5986,264 @@
       "learning_role": "supplemental_authentic_or_task_stimulus"
     },
     {
+      "id": "yt-r12-1oFeLZ8SQp4",
+      "provider": "youtube",
+      "youtube_video_id": "1oFeLZ8SQp4",
+      "watch_url": "https://www.youtube.com/watch?v=1oFeLZ8SQp4",
+      "creator": "Takuusäätiö",
+      "title": "Vuokralla asuminen - suomi",
+      "publication_date": null,
+      "cefr_estimate": "A2–B1 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "rental_contract",
+        "rent",
+        "help_services"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "Takuusäätiö's ASTA-project animation (Finnish version; the same channel also has other language versions): finding a rental flat, the lease, help with rent arrears. Title and channel confirmed by oEmbed; content not watched; not legal advice.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r12-1oFeLZ8SQp4-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä videossa kerrotaan vuokralla asumisesta? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r12-JeveJfwJYSQ",
+      "provider": "youtube",
+      "youtube_video_id": "JeveJfwJYSQ",
+      "watch_url": "https://www.youtube.com/watch?v=JeveJfwJYSQ",
+      "creator": "Espoon hyte",
+      "title": "Tervetuloa neuvolaan 4-vuotias!",
+      "publication_date": null,
+      "cefr_estimate": "A2–B1 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health",
+        "family",
+        "neuvola",
+        "children"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "City of Espoo welfare video preparing a family for the 4-year-old's check-up at the child health clinic (neuvola); the search description links it to a project for immigrant families. Title and channel confirmed by oEmbed; content not watched; not health advice.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r12-JeveJfwJYSQ-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä neljävuotiaan lapsen neuvolakäynnillä tehdään? Kirjoita kolme asiaa. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r12-KMIYumlRUUw",
+      "provider": "youtube",
+      "youtube_video_id": "KMIYumlRUUw",
+      "watch_url": "https://www.youtube.com/watch?v=KMIYumlRUUw",
+      "creator": "KUOPIOKANAVA",
+      "title": "Meidän ruokapäivä päiväkodissa",
+      "publication_date": null,
+      "cefr_estimate": "A2 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "family",
+        "children",
+        "daycare",
+        "food"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "City of Kuopio video for families: a day of meals in a Finnish daycare. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r12-KMIYumlRUUw-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä lapset syövät päiväkodissa ja milloin? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r12-uKfmvGHqK08",
+      "provider": "youtube",
+      "youtube_video_id": "uKfmvGHqK08",
+      "watch_url": "https://www.youtube.com/watch?v=uKfmvGHqK08",
+      "creator": "Oikeusministeriö Justitieministeriet",
+      "title": "Näin äänestät vaaleissa vaalipäivänä",
+      "publication_date": null,
+      "cefr_estimate": "A2–B1 (selkokieli per the search description; editorial estimate)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "society",
+        "elections",
+        "voting",
+        "selkokieli"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "Ministry of Justice plain-language voting instructions for election day (under three minutes per the search description). Title and channel confirmed by oEmbed; content not watched; check current election dates at vaalit.fi.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r12-uKfmvGHqK08-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä äänestyspaikalla tehdään vaalipäivänä? Kirjoita vaiheet järjestyksessä. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r12-UQ9fqwpPg80",
+      "provider": "youtube",
+      "youtube_video_id": "UQ9fqwpPg80",
+      "watch_url": "https://www.youtube.com/watch?v=UQ9fqwpPg80",
+      "creator": "Oikeusministeriö Justitieministeriet",
+      "title": "Näin äänestät vaaleissa ennakkoon",
+      "publication_date": null,
+      "cefr_estimate": "A2–B1 (selkokieli per the search description; editorial estimate)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "society",
+        "elections",
+        "advance_voting",
+        "selkokieli"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "Ministry of Justice plain-language instructions for advance voting. Title and channel confirmed by oEmbed; content not watched; check current dates at vaalit.fi.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r12-UQ9fqwpPg80-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: missä voi äänestää ennakkoon ja mitä sinne pitää ottaa mukaan? Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r12-4LxdRgTNtUo",
+      "provider": "youtube",
+      "youtube_video_id": "4LxdRgTNtUo",
+      "watch_url": "https://www.youtube.com/watch?v=4LxdRgTNtUo",
+      "creator": "Mahdollisuuksien Matkalaukut",
+      "title": "Mitä tarkoittaa jokamiehenoikeudet?",
+      "publication_date": null,
+      "cefr_estimate": "A2–B1 (editorial estimate from the title, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "environment",
+        "nature",
+        "everymans_rights",
+        "forest"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "Educational video (made for teaching, per its description) on everyman's rights: guidelines for moving in the forest. Title and channel confirmed by oEmbed; content not watched.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r12-4LxdRgTNtUo-draft-1",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä luonnossa saa tehdä ja mitä ei saa tehdä? Kirjoita kaksi asiaa kummastakin. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
       "id": "yt-r12-7XLIWBEjyVA",
       "provider": "youtube",
       "youtube_video_id": "7XLIWBEjyVA",
@@ -6179,5 +6437,6 @@
     "notes": "Two external LEARN video missions: Finking Cap nature conversation (no verified chapter times) and Daily Finnish story-based dialogue (five publisher chapter starts). No audiovisual binaries or captions copied; no playback or human voice claims."
   },
   "round11_update": "20.12.2026 media round 3 (round 11 of this catalog): eleven link-only videos found by web search for the places with fewest missions (environment, housing, culture, health, society): sorting waste (an easy-Finnish channel, the Helsinki-region waste authority, a museum), housing (a learner podcast, a first-home advice video, a tenant video), midsummer, Friends' Day and Christmas, a plain-language doctor visit and Kela's plain-language rehabilitation video. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. Four further candidates answered 401/403/404 on oEmbed and were left out.",
-  "round12_update": "20.12.2026: four new link-only practical videos, title/channel checked by oEmbed; one creator-described chapter segment; playback, voice source and captions not verified."
+  "round12_update": "20.12.2026 media round 4 (round 12 of this catalog): six link-only videos found by web search for housing, family, society and environment (Takuusäätiö rental housing in Finnish, Espoo child-health-clinic visit, Kuopio daycare meals, two Ministry of Justice plain-language voting videos, an educational everyman's-rights video). Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. The Mari Nikonen interview's channel name was corrected to the one oEmbed returns.",
+  "round13_update": "20.12.2026 (round 13, PR #215): four new link-only practical videos, title/channel checked by oEmbed; one creator-described chapter segment; playback, voice source and captions not verified."
 }
