@@ -13870,6 +13870,10 @@
         {
           "file": "apps/web/e2e/exam-voice.spec.ts",
           "contains": "TZ-EXAM-11: a denied microphone ends the timed task honestly after preparation; nothing is claimed"
+        },
+        {
+          "file": "apps/web/e2e/exam-voice.spec.ts",
+          "contains": "E06 + TZ-EXAM-11 in a dialogue (several speaking tasks in a row): a page-only recording and its notice stay with their turn; a preparation countdown left behind never runs on the next turn or opens the microphone there"
         }
       ],
       "gap": "Timed flow built (apps/web ExamVoice): preparation countdown → signal → recording starts by itself → response window auto-stops; learner may cancel or stop early; denied mic ends it honestly. Windows come from verified profile records speaking.prep_seconds/response_seconds, else labelled practice 30 s/60 s (OPH 2027 values unverified). Still missing: mic/headphone check before start (TZ-EXAM-17), real-device mic test (stubbed recorder in CI)."

@@ -250,7 +250,9 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
             onComposeStart={() => actor.send({ type: "COMPOSE_START", itemId: item.id })}
             onComposeEnd={value => actor.send({ type: "COMPOSE_END", itemId: item.id, value, now: Date.now() })}
             disabled={busy || snap.matches("saveError")} />
-          {item.skill === "speaking" && <ExamVoice item={item} session={session!} revision={snap.context.revision} voiceStore={voiceStore} windows={speakingWindows(pinned)}
+          {/* One recorder per task: a dialogue has several speaking tasks in a row, and a page-only clip, a notice or a
+              running preparation countdown of one turn must never show up under the next (key = remount). */}
+          {item.skill === "speaking" && <ExamVoice key={`voice-${item.id}`} item={item} session={session!} revision={snap.context.revision} voiceStore={voiceStore} windows={speakingWindows(pinned)}
             send={e => actor.send(e)} disabled={busy || snap.matches("autosaving")} onRecording={setRecording} />}
         </>
       )}

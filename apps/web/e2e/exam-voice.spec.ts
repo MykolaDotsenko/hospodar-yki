@@ -195,3 +195,35 @@ test("TZ-EXAM-11: a denied microphone ends the timed task honestly after prepara
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByText(/Vastaamatta: 1/)).toBeVisible();
 });
+
+test("E06 + TZ-EXAM-11 in a dialogue (several speaking tasks in a row): a page-only recording and its notice stay with their turn; a preparation countdown left behind never runs on the next turn or opens the microphone there", async ({ page }) => {
+  await page.clock.install({ time: T_INSTALL });
+  await page.goto("./");
+  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await page.getByLabel(/Міні-репетиція D/).check();
+  for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await page.getByRole("button", { name: /Aloita/ }).click();
+  await expect(page.getByText("Tehtävä 1 / 4")).toBeVisible();
+  await page.clock.pauseAt(T_PAUSE);
+  await page.getByRole("button", { name: /Nauhoita vastaus/ }).click();
+  await expect(page.getByText("Nauhoitus käynnissä.")).toBeVisible();
+  await page.getByRole("button", { name: /Lopeta nauhoitus/ }).click();
+  await page.clock.runFor(1_000);                                                             // the recorder's queued onstop
+  await expect(page.getByText("Nauhoitteesi (vain tällä sivulla)")).toBeVisible();
+  await expect(page.getByText(/Запис НЕ збережено: згоди на збереження немає/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Seuraava" }).click();
+  await expect(page.getByText("Tehtävä 2 / 4")).toBeVisible();
+  await expect(page.getByText("Nauhoitteesi (vain tällä sivulla)")).toHaveCount(0);            // turn 1's clip is not turn 2's answer
+  await expect(page.getByText(/Запис НЕ збережено/)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Nauhoita vastaus" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Aloita ajastettu tehtävä" }).click();              // preparation runs on turn 2 …
+  await expect(page.getByTestId("speaking-timer")).toBeVisible();
+  await page.getByRole("button", { name: "Seuraava" }).click();                               // … and the learner moves on
+  await expect(page.getByText("Tehtävä 3 / 4")).toBeVisible();
+  await expect(page.getByTestId("speaking-timer")).toHaveCount(0);
+  await page.clock.runFor(40_000);
+  await expect(page.getByText("Nauhoitus käynnissä.")).toHaveCount(0);                          // no microphone opened by a countdown of another turn
+  await expect(page.getByRole("button", { name: "Aloita ajastettu tehtävä" })).toBeVisible();
+});
