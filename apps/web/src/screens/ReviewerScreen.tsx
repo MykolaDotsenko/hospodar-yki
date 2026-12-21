@@ -70,13 +70,11 @@ function Workspace({ onHome }: { onHome: () => void }) {
   useEffect(() => {
     let live = true;
     void (async () => {
-      const m = new Map<string, string>();
-      for (const b of reviewBanks) for (const u of b.units) {
-        const h = await reviewHash(u.item);
-        if (!h) { if (live) setHashes("unavailable"); return; }
-        m.set(key(u.file, u.id), h);
-      }
-      if (live) setHashes(m);
+      // All units at once: one after another, the list waited for the whole repository (hundreds of units) before any status showed.
+      const units = reviewBanks.flatMap(b => b.units);
+      const all = await Promise.all(units.map(u => reviewHash(u.item)));
+      if (all.some(h => !h)) { if (live) setHashes("unavailable"); return; }
+      if (live) setHashes(new Map(units.map((u, i) => [key(u.file, u.id), all[i]!])));
     })().catch(() => { if (live) setHashes("unavailable"); });
     return () => { live = false; };
   }, []);
@@ -345,12 +343,14 @@ function DecisionForm({ bank, unit, hash, existing, reviewerId, onSubmit, onWith
   useEffect(() => { if (errors.length) errorRef.current?.focus(); }, [errors]);
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter(x => x !== v) : [...list, v]);
 
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
     setSaved(null);
-    if (!hash) { setErrors(["Хеш одиниці ще не пораховано — зачекай або відкрий сторінку через https чи localhost."]); return; }
+    // A decision never waits for the hashes of the other units: the opened unit's own hash is computed here if the list is still busy.
+    const own = hash ?? await reviewHash(unit.item).catch(() => null);
+    if (!own) { setErrors(["Цей браузер не дає порахувати хеш одиниці — відкрий сторінку через https чи localhost."]); return; }
     if (!kind) { setErrors(["Обери рішення: схвалити або повернути."]); return; }
-    const base = { file: unit.file, item_id: unit.id, content_hash: hash, reviewer_id: reviewerId, reviewed_at: today() };
+    const base = { file: unit.file, item_id: unit.id, content_hash: own, reviewer_id: reviewerId, reviewed_at: today() };
     const d: ReviewDecision = kind === "approve"
       ? { ...base, decision: "approve", approval: {
           level, skills, communicative_outcome_uk: outcome.trim(),
@@ -365,7 +365,7 @@ function DecisionForm({ bank, unit, hash, existing, reviewerId, onSubmit, onWith
   }
 
   return (
-    <form className="review-decision" onSubmit={submit} noValidate aria-labelledby="decision-title">
+    <form className="review-decision" onSubmit={e => void submit(e)} noValidate aria-labelledby="decision-title">
       <h2 id="decision-title">Рішення рецензента</h2>
       {!reviewerId && <p className="feedback warn" role="status">Спершу вкажи свій псевдонімний ідентифікатор на сторінці всіх банків.</p>}
       <fieldset className="choices-set">
