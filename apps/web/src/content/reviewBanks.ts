@@ -64,7 +64,8 @@ export interface ReviewBank {
 export const EXAM_ITEM_IDS = new Set((exam as unknown as { blueprints: { skill_blocks: { item_id: string }[] }[] }).blueprints
   .flatMap(b => b.skill_blocks.map(s => s.item_id)));
 /** Content files that hold only EXAM configuration or forms: reviewed in the sealed exam process, not here. */
-export const EXAM_ONLY_FILES = ["learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json", "learning/exercises/b1/exam-patterns/exam-profiles-v1.json"];
+export const EXAM_ONLY_FILES = ["learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json", "learning/exercises/b1/exam-patterns/exam-profiles-v1.json",
+  "learning/exercises/b1/exam-patterns/practice-forms-v2.json"];
 /** Files a LEARN screen loads that hold no authored Finnish (Ukrainian criteria labels; a list of outbound links whose
  *  titles are the publishers' own; Ukrainian scenario roles, conditions and criteria): nothing for an reviewer. */
 export const NO_FINNISH_FILES = ["learning/exercises/b1/feedback-rubrics.json", "learning/exercises/b1/high-yield/independent-sources.json",

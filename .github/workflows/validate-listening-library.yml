@@ -6,12 +6,18 @@ on:
       - assets/audio/library.json
       - learning/plans/listening-4-weeks.json
       - scripts/validate_listening_library.py
+      - assets/audio/exam/**
+      - learning/exercises/b1/exam-patterns/practice-forms-v2.json
+      - scripts/render_exam_audio.py
       - .github/workflows/validate-listening-library.yml
   pull_request:
     paths:
       - assets/audio/library.json
       - learning/plans/listening-4-weeks.json
       - scripts/validate_listening_library.py
+      - assets/audio/exam/**
+      - learning/exercises/b1/exam-patterns/practice-forms-v2.json
+      - scripts/render_exam_audio.py
 permissions:
   contents: read
 jobs:
@@ -23,3 +29,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 scripts/validate_listening_library.py
+      # Exam-practice recordings: each file matches the bank's hash, bytes and the script it was synthesised from (no audio tools needed).
+      - run: python3 scripts/render_exam_audio.py --check

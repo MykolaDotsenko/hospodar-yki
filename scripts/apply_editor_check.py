@@ -69,6 +69,7 @@ ROWS: dict[str, object] = {
     "learning/exercises/a1/image-led/photo-words-v1.json": "items",
     "learning/exercises/a1/image-led/photo-situations-v1.json": "items",
     f"{B1}/diagnostics/baseline-v1.json": ["reading", "listening", "writing", "speaking"],
+    f"{B1}/exam-patterns/practice-forms-v2.json": ["reading", "listening", "writing", "speaking"],
     f"{B1}/grammar/delayed-transfer-v1.json": "items",
     f"{B1}/high-yield/reading-inference-bank.json": "items",
     f"{B1}/audio-training/librivox-human.json": "items",

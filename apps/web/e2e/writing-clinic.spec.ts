@@ -297,3 +297,39 @@ test("peer-writing-with-prompts: once the own text is frozen, the learner may se
   await expect(page.getByTestId("peer-feedback")).toHaveCount(0);                                // the new situation is independent
   await expect(page.getByTestId("peer-share")).toHaveCount(0);
 });
+
+test("writing list by the YKI kind of text: three groups (personal message, formal message, opinion) with their own progress; every row names its life place and state; an issue's kind is shown in Ukrainian, never as an internal key", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  const groups = { message: "Особисте повідомлення", formal: "Офіційне повідомлення", opinion: "Думка з аргументами" };
+  const placeNames = new Set<string>();
+  for (const title of Object.values(groups)) {
+    await expect(page.getByRole("heading", { level: 2, name: title })).toBeVisible();
+    const rows = page.getByRole("list", { name: title }).getByRole("listitem");
+    expect(await rows.count()).toBeGreaterThanOrEqual(9);
+    const notes = await rows.locator("small").allTextContents();
+    const inGroup = new Set<string>();
+    for (const note of notes) {
+      expect(note).toMatch(/^.+ · (ще не пройдено|уже пройдено)$/u);     // «<place> · <state>», no task count, no internal id
+      inGroup.add(note.split(" · ")[0]!);
+    }
+    expect(inGroup.size).toBe(9);                                           // all nine life places in every kind of text
+    inGroup.forEach(n => placeNames.add(n));
+  }
+  expect(placeNames.size).toBe(9);
+  await expect(page.getByText(/Пройдено 0 з \d+\./)).toHaveCount(3);
+  // one new task up to the issue list: «rektio» is named in Ukrainian
+  await page.getByRole("list", { name: groups.opinion }).getByRole("button", { name: /Kerrostalo vai omakotitalo\?/ }).click();
+  await expect(page.getByText("Minun mielestäni kerrostalossa keskustassa on parempi asua")).toHaveCount(0);   // no model before the own text
+  await page.getByLabel(/Твій текст фінською/).fill("Minusta kerrostalo on parempi, koska kaupat ovat lähellä. Toisaalta naapurit kuuluvat.");
+  await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
+  await page.getByLabel("selkeä kanta").check();
+  await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
+  await expect(page.getByRole("heading", { name: "Знайди проблеми в чужій чернетці" })).toBeVisible();
+  await page.getByLabel(/Minä en tykkää lumityöt/).check();
+  await page.getByRole("button", { name: "Показати, що варто змінити" }).click();
+  await expect(page.getByText("(керування дієслова)")).toBeVisible();
+  await expect(page.getByText("(граматика)")).toBeVisible();
+  await expect(page.getByText(/\((rektio|task_fulfilment|reasoning|completeness|relevance|grammar|coherence)\)/)).toHaveCount(0);
+  expect(await serious(page)).toEqual([]);
+});

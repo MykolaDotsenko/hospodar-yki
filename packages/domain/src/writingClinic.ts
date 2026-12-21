@@ -15,7 +15,21 @@ export interface ClinicIssue { fragment_fi: string; why_uk: string; focus: strin
 export interface ClinicItem {
   id: string; title_fi: string; prompt_fi: string; required: string[]; first_draft_fi: string; issues: ClinicIssue[];
   model_fi: string; transfer_fi: string; feedback_uk: string; model_visibility: string; model_note_uk: string; self_check_uk: string[];
+  genre?: string; topic?: string;
 }
+/**
+ * The three kinds of text the YKI writing part asks for (patterns WRITING_MESSAGE / WRITING_FORMAL / WRITING_OPINION):
+ * a personal message, a formal or semi-formal message (request, enquiry, complaint, notice) and an opinion with reasons.
+ * Derived from the item's authored `genre`; an unknown genre has no kind (null), so a new genre cannot silently land in
+ * a wrong group.
+ */
+export const CLINIC_TASK_KINDS = ["message", "formal", "opinion"] as const;
+export type ClinicTaskKind = typeof CLINIC_TASK_KINDS[number];
+const KIND_OF_GENRE: Record<string, ClinicTaskKind> = {
+  informal_message: "message", opinion: "opinion",
+  formal_message: "formal", formal_request: "formal", formal_enquiry: "formal", complaint: "formal", semi_formal_message: "formal",
+};
+export const clinicTaskKind = (item: Pick<ClinicItem, "genre">): ClinicTaskKind | null => KIND_OF_GENRE[item.genre ?? ""] ?? null;
 const PHASES = ["write", "selfcheck", "spot", "issues", "model", "rewrite", "transfer", "done"] as const;
 export type ClinicPhase = typeof PHASES[number];
 export interface ClinicSession {

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, clinicEvidence, CLINIC_PLAN_FRAME_UK, CLINIC_PLAN_MAX_CHARS, clinicReducer, clinicView, draftSentences, startClinic, validateClinicItem, wordDiff,
+import { addDiagnostic, blankState, clinicEvidence, CLINIC_TASK_KINDS, clinicTaskKind, placeOfTheme, PLACE_IDS, CLINIC_PLAN_FRAME_UK, CLINIC_PLAN_MAX_CHARS, clinicReducer, clinicView, draftSentences, startClinic, validateClinicItem, wordDiff,
   ClinicError, type ClinicEvent, type ClinicItem, type ClinicSession } from "../src/index.ts";
 
 const items: ClinicItem[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/high-yield/writing-repair-clinic.json", import.meta.url), "utf8")).items;
@@ -11,11 +11,26 @@ const toModel: ClinicEvent[] = [{ type: "SUBMIT_DRAFT", text: DRAFT }, { type: "
   { type: "CONTINUE" }, { type: "MARK", sentences: [1, 3] }, { type: "CONTINUE" }];
 
 describe("writing clinic: draft → feedback → rewrite → new task (IV-REQ-07)", () => {
-  it("all 10 real items are valid; every issue lies in exactly one weak-draft sentence; model only after attempt", () => {
-    expect(items).toHaveLength(10);
+  it("all 37 real items are valid; every issue lies in exactly one weak-draft sentence; model only after attempt", () => {
+    expect(items).toHaveLength(37);
     for (const i of items) expect(validateClinicItem(i)).toBe(true);
     expect(validateClinicItem({ ...I, model_visibility: "always" })).toBe(false);
     expect(validateClinicItem({ ...I, issues: [{ fragment_fi: "ei ole tekstissä", why_uk: "", focus: "x" }] })).toBe(false);
+  });
+  it("writing bank: every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); every genre has a kind; three issues sit in three different sentences of the weak draft and no model sentence is copied from it", () => {
+    const cells = new Map<string, number>();
+    for (const i of items) {
+      const kind = clinicTaskKind(i), place = placeOfTheme(i.topic);
+      expect(kind, i.id).not.toBeNull();
+      expect(place, i.id).not.toBeNull();
+      cells.set(`${place}|${kind}`, (cells.get(`${place}|${kind}`) ?? 0) + 1);
+      const sentences = draftSentences(i);
+      expect(new Set(i.issues.map(q => sentences.findIndex(s => s.includes(q.fragment_fi)))).size, i.id).toBe(i.issues.length);
+      for (const s of sentences) if (s.split(" ").length > 2) expect(i.model_fi.includes(s), `${i.id}: ${s}`).toBe(false);
+      expect(i.required, i.id).toHaveLength(4);
+    }
+    for (const place of PLACE_IDS) for (const kind of CLINIC_TASK_KINDS) expect(cells.get(`${place}|${kind}`) ?? 0, `${place} ${kind}`).toBeGreaterThanOrEqual(1);
+    expect(clinicTaskKind({ genre: "poem" })).toBeNull();                                      // a new genre never lands silently in a group
   });
   it("own draft first: no weak draft, issues or model visible while writing; short text refused", () => {
     const v = clinicView(startClinic(I), I);

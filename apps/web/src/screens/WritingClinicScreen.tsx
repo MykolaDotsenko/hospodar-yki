@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, clinicEvidence, clinicReducer, clinicView, startClinic, ClinicError, CLINIC_MAX_CHARS, CLINIC_PLAN_FRAME_UK, CLINIC_PLAN_MAX_CHARS,
-  type ClinicEvent, type ClinicItem, type ClinicSession, type LearnerState, knownTaskIds } from "@hospodar/domain";
-import { clinicItems, contentFirstHint, writingCriteria } from "../content/writingClinic.ts";
+  clinicTaskKind, placeOfTheme, type ClinicEvent, type ClinicItem, type ClinicSession, type ClinicTaskKind, type LearnerState, knownTaskIds } from "@hospodar/domain";
+import { clinicItems, contentFirstHint, FOCUS_UK, writingCriteria } from "../content/writingClinic.ts";
+import { places } from "../content/places.ts";
 import { clinicPayload, validClinicDraft } from "../storage/clinicDraft.ts";
 import type { ClinicDraftRow, LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -17,7 +18,12 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
-const FOCUS_UK: Record<string, string> = { clarity: "зрозумілість", grammar: "граматика", register: "стиль", vocabulary: "лексика", content: "зміст", coherence: "зв'язність" };
+/** The three kinds of text of the YKI writing part, in exam order; each list row names its life place. */
+const KINDS: { kind: ClinicTaskKind; title: string; note: string }[] = [
+  { kind: "message", title: "Особисте повідомлення", note: "Другові чи знайомому: запросити, подякувати, попросити, розповісти." },
+  { kind: "formal", title: "Офіційне повідомлення", note: "Установі, орендодавцю, роботодавцю, вчителеві: запит, прохання, скарга." },
+  { kind: "opinion", title: "Думка з аргументами", note: "Власна позиція, дві причини й інший бік питання." },
+];
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back }: {
@@ -85,14 +91,24 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
       <h1 id="wc-title">Майстерня письма</h1>
       <p>Спершу пишеш сам(а), потім шукаєш проблеми в слабкій чернетці, бачиш зразок, переписуєш свій текст і пишеш новий — уже без зразка.</p>
       <TrustNote many of={clinicItems}>Письмо автоматично не оцінюється.</TrustNote>
-      <ul className="choices" aria-label="Завдання з письма">
-        {clinicItems.map(i => (
-          <li key={i.id}><button type="button" className="choice" data-opens={`task:${i.id}`} onClick={() => setSelected(i)}>
-            <span lang="fi">{i.title_fi}</span>
-            <small>{done.has(i.id + "-transfer") ? "уже пройдено" : String(i.required.length) + " пункти завдання"}</small>
-          </button></li>
-        ))}
-      </ul>
+      {KINDS.map(k => {
+        // Within a kind the rows follow the order of the life places, so the same place is found in the same spot of each group.
+        const placeOrder = (i: ClinicItem) => { const n = places.findIndex(p => p.id === placeOfTheme(i.topic)); return n < 0 ? places.length : n; };
+        const of = clinicItems.filter(i => clinicTaskKind(i) === k.kind).sort((a, b) => placeOrder(a) - placeOrder(b));
+        return of.length === 0 ? null : (
+        <div key={k.kind}>
+          <h2 id={`wc-${k.kind}`}>{k.title}</h2>
+          <p className="muted">{k.note} Пройдено {of.filter(i => done.has(i.id + "-transfer")).length} з {of.length}.</p>
+          <ul className="choices" aria-labelledby={`wc-${k.kind}`}>
+            {of.map(i => { const place = places.find(p => p.id === placeOfTheme(i.topic)); return (
+              <li key={i.id}><button type="button" className="choice" data-opens={`task:${i.id}`} onClick={() => setSelected(i)}>
+                <span lang="fi">{i.title_fi}</span>
+                <small>{place ? `${place.title_uk} · ` : ""}{done.has(i.id + "-transfer") ? "уже пройдено" : "ще не пройдено"}</small>
+              </button></li>
+            ); })}
+          </ul>
+        </div>
+      ); })}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );

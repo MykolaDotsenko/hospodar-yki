@@ -483,7 +483,7 @@
         },
         {
           "fragment_fi": "Ihmiset tarvitsee autot",
-          "why_uk": "Дієслово в множині: «ihmiset tarvitsevat», а tarvita завжди керує партитивом: «tarvitsevat autoja». І головне: проблема названа, але без рішення, а завдання його вимагає.",
+          "why_uk": "Дієслово в множині: «ihmiset tarvitsevat», а про автомобілі загалом — партитив множини: «tarvitsevat autoja». І головне: проблема названа, але без рішення, а завдання його вимагає.",
           "focus": "task_fulfilment"
         }
       ],
@@ -502,8 +502,1358 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19-media",
-        "content_hash": "sha256:31ee37552332e03737f5257150cf7d7946e15e0a719d9c875d3b3db5f1f362fa"
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:71c4c4700b6599bd1166d93c0fd9a6a1df944ad381cab1fdb061e9203657694d"
+      }
+    },
+    {
+      "id": "b1-clinic-011",
+      "level": "B1",
+      "topic": "identity",
+      "genre": "formal_message",
+      "title_fi": "Todistuksessa on virhe",
+      "prompt_fi": "Sait suomen kurssin todistuksen, mutta nimesi on kirjoitettu siinä väärin. Kirjoita opiston toimistoon. Kerro, kuka olet ja minkä kurssin kävit, mikä todistuksessa on väärin ja miten nimi kirjoitetaan oikein. Pyydä uusi todistus.",
+      "required": [
+        "kuka olet ja mikä kurssi",
+        "mikä on väärin",
+        "oikea kirjoitusasu",
+        "pyyntö uudesta todistuksesta"
+      ],
+      "first_draft_fi": "Hei. Minun nimi on väärin paperi. Se ei ole hyvä. Minä haluan uusi todistus heti. Kiitos.",
+      "issues": [
+        {
+          "fragment_fi": "Minun nimi on väärin paperi",
+          "why_uk": "Незрозуміло, хто пише, про який курс ідеться і як саме написано ім'я. Документ називається todistus, а не paperi, і на питання «де?» він стоїть в інесиві: «todistuksessa». На письмі — «nimeni», а не «minun nimi».",
+          "focus": "clarity"
+        },
+        {
+          "fragment_fi": "Se ei ole hyvä",
+          "why_uk": "Оцінка без інформації. Працівникові потрібні факти: що написано і як має бути.",
+          "focus": "relevance"
+        },
+        {
+          "fragment_fi": "Minä haluan uusi todistus heti",
+          "why_uk": "«Haluan … heti» звучить як вимога. Ввічливо — питанням: «Voisitteko lähettää minulle uuden todistuksen?» Об'єкт тут у формі на -n: uuden todistuksen.",
+          "focus": "register"
+        }
+      ],
+      "model_fi": "Hei!\n\nOlen Iryna Kovalenko ja osallistuin syksyllä kurssille Suomen kielen jatkokurssi 2. Sain todistuksen eilen, mutta sukunimeni on kirjoitettu siinä väärin: Kovalenco. Oikea kirjoitusasu on Kovalenko.\n\nVoisitteko korjata nimen ja lähettää minulle uuden todistuksen? Tarvitsen sen työhakemusta varten. Voin myös hakea todistuksen toimistosta.\n\nYstävällisin terveisin\nIryna Kovalenko",
+      "transfer_fi": "Kirjoita kirjastoon. Kirjaston asiakastiedoissa on vanha osoitteesi ja puhelinnumerosi. Kerro uudet tiedot ja kysy, tarvitsetko uuden kirjastokortin.",
+      "feedback_uk": "Лист про помилку працює, коли адресат одразу бачить: хто пише, що саме неправильно, як має бути і що ти просиш зробити.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:6dec0186e529c1ff55b9b72036543e0cc799b031eb2a616bd2e13ca8695ca2a8"
+      }
+    },
+    {
+      "id": "b1-clinic-012",
+      "level": "B1",
+      "topic": "identity",
+      "genre": "opinion",
+      "title_fi": "Pitäisikö lasten opiskella omaa äidinkieltään?",
+      "prompt_fi": "Kirjoita mielipide: pitäisikö maahanmuuttajaperheiden lasten opiskella myös omaa äidinkieltään? Kerro kantasi, perustele se kahdella syyllä ja mainitse yksi vaikeus.",
+      "required": [
+        "selkeä kanta",
+        "perustelu 1",
+        "perustelu 2",
+        "yksi vaikeus"
+      ],
+      "first_draft_fi": "Äidinkieli on tärkeä. Lapset puhuu suomea koulussa. Minun mielestä on hyvä. Koska se on meidän kieli.",
+      "issues": [
+        {
+          "fragment_fi": "Lapset puhuu suomea",
+          "why_uk": "Підмет у множині — дієслово теж: «lapset puhuvat». Форма «puhuu» з множиною — розмовна, на письмі її уникають.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Minun mielestä on hyvä",
+          "why_uk": "Не сказано, ЩО саме добре: позиції немає. Позиція — ціле речення: «Minun mielestäni lasten kannattaa opiskella…». І на письмі — mielestäni.",
+          "focus": "task_fulfilment"
+        },
+        {
+          "fragment_fi": "Koska se on meidän kieli",
+          "why_uk": "Речення з koska не стоїть окремо: воно приєднується до головного. І причина повторює тезу, а не пояснює її: що дає дитині ця мова? На письмі — «meidän kielemme».",
+          "focus": "coherence"
+        }
+      ],
+      "model_fi": "Minun mielestäni maahanmuuttajaperheiden lasten kannattaa opiskella myös omaa äidinkieltään. Ensinnäkin lapsi voi puhua isovanhempien ja muiden sukulaisten kanssa vain, jos hän osaa perheen kieltä. Toiseksi hyvä äidinkielen taito auttaa oppimaan muita kieliä, myös suomea. Toisaalta lapsilla on jo paljon koulutyötä, ja ylimääräinen tunti viikossa voi väsyttää. Siksi opetuksen pitäisi olla lapselle mukavaa: tunneilla voisi esimerkiksi pelata ja lukea satuja.",
+      "transfer_fi": "Kirjoita mielipide siitä, pitäisikö aikuisen maahanmuuttajan puhua kotona suomea, jotta hän oppisi kielen nopeammin.",
+      "feedback_uk": "Позиція в першому реченні, дві різні причини (ensinnäkin, toiseksi), одна трудність (toisaalta) і висновок (siksi).",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:33f32368f8e2ec9978ecbcd5694566b1216be28a6831b982835a589f9d5abbc9"
+      }
+    },
+    {
+      "id": "b1-clinic-013",
+      "level": "B1",
+      "topic": "identity",
+      "genre": "informal_message",
+      "title_fi": "Kuulumisia pitkästä aikaa",
+      "prompt_fi": "Ystäväsi muutti toiseen kaupunkiin puoli vuotta sitten. Kirjoita hänelle. Kerro, mitä sinulle kuuluu ja mikä elämässäsi on muuttunut, kysy hänen kuulumisiaan ja ehdota, että tapaatte.",
+      "required": [
+        "omat kuulumiset",
+        "mikä on muuttunut",
+        "kysymys ystävän elämästä",
+        "ehdotus tapaamisesta"
+      ],
+      "first_draft_fi": "Moi Anna! Mitä kuuluu? Minulle kuuluu hyvä. Minä olen nyt uusi työ. Tule käymään joskus.",
+      "issues": [
+        {
+          "fragment_fi": "Minulle kuuluu hyvä",
+          "why_uk": "У цьому звороті — партитив: «Minulle kuuluu hyvää».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Minä olen nyt uusi työ",
+          "why_uk": "«Мати» фінською — minulla on: «Minulla on nyt uusi työ». І розкажи більше: де працюєш, що ще змінилося.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Tule käymään joskus",
+          "why_uk": "«Joskus» — не пропозиція: подруга не знає, коли. Назви час і спитай: «Tulisitko käymään toukokuussa?»",
+          "focus": "completeness"
+        }
+      ],
+      "model_fi": "Moi Anna!\n\nMitä sinulle kuuluu? Minulle kuuluu hyvää. Elämässäni on muuttunut paljon: sain maaliskuussa työpaikan kukkakaupasta ja muutin lähemmäs keskustaa. Työ on mukavaa, vaikka työpäivät alkavat aikaisin.\n\nMiten sinä olet viihtynyt Oulussa? Oletko jo löytänyt uusia harrastuksia?\n\nOlisi kiva nähdä pitkästä aikaa. Tulisitko käymään toukokuussa jonain viikonloppuna? Voit yöpyä meillä.\n\nTerveisin\nOksana",
+      "transfer_fi": "Kirjoita ystävällesi, joka on juuri muuttanut Suomeen. Toivota hänet tervetulleeksi, kerro kaksi asiaa, jotka auttoivat sinua alussa, ja tarjoa apua.",
+      "feedback_uk": "Лист другові — це обмін: розкажи про себе конкретно (що, де, коли), розпитай про нього і запропонуй зустріч, назвавши час.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:467615c9d880ed6da53a726284bc6ff5ea02a5e83974004e21cb2af830ef922d"
+      }
+    },
+    {
+      "id": "b1-clinic-014",
+      "level": "B1",
+      "topic": "housing",
+      "genre": "informal_message",
+      "title_fi": "Tervetuloa tupaantuliaisiin!",
+      "prompt_fi": "Olet muuttanut uuteen asuntoon ja järjestät tupaantuliaiset. Kirjoita ystävällesi kutsu. Kerro, milloin ja missä juhlat ovat ja miten sinne pääsee, kerro, tarvitseeko tuoda jotain, ja pyydä häntä vastaamaan.",
+      "required": [
+        "aika",
+        "osoite ja reitti",
+        "tarvitseeko tuoda jotain",
+        "pyyntö vastata"
+      ],
+      "first_draft_fi": "Hei! Minulla on uusi koti. Tule lauantai. Me syömme ja juomme. Osoite on Koulukatu.",
+      "issues": [
+        {
+          "fragment_fi": "Tule lauantai",
+          "why_uk": "«Коли?» — есив: «lauantaina». І не названо годину.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Me syömme ja juomme",
+          "why_uk": "Гість не знає, чи треба щось принести. І в листі немає прохання відповісти: дві умови завдання не виконані.",
+          "focus": "task_fulfilment"
+        },
+        {
+          "fragment_fi": "Osoite on Koulukatu",
+          "why_uk": "Без номера будинку й квартири гість тебе не знайде. Додай, як доїхати.",
+          "focus": "completeness"
+        }
+      ],
+      "model_fi": "Hei Sanna!\n\nOlen vihdoin muuttanut uuteen asuntooni ja järjestän tupaantuliaiset lauantaina 12.4. kello 17 alkaen. Osoite on Koulukatu 8 B 14. Bussi 3 pysähtyy aivan talon edessä. Ovikoodi on 2580.\n\nSinun ei tarvitse tuoda mitään, koska minä teen ruokaa ja leivon kakun. Jos haluat, voit ottaa mukaan lautapelin.\n\nPääsetkö tulemaan? Vastaa minulle torstaihin mennessä, niin tiedän, kuinka paljon ruokaa teen.\n\nTerveisin\nDaria",
+      "transfer_fi": "Kirjoita ystävällesi ja pyydä häntä auttamaan muutossa. Kerro, milloin muutat, mitä apua tarvitset ja miten kiität häntä.",
+      "feedback_uk": "Запрошення працює, коли гість знає день, годину, повну адресу і дорогу, і коли ти просиш відповісти до певного дня.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:4b54f2aad573ba60b8e49a7b6b096dd692a73ecc2e2dce3dde3d9c2608c07015"
+      }
+    },
+    {
+      "id": "b1-clinic-015",
+      "level": "B1",
+      "topic": "housing",
+      "genre": "opinion",
+      "title_fi": "Kerrostalo vai omakotitalo?",
+      "prompt_fi": "Kirjoita mielipide: onko parempi asua kerrostalossa kaupungin keskustassa vai omakotitalossa kauempana keskustasta? Kerro kantasi, kaksi perustelua ja yksi oman valintasi huono puoli.",
+      "required": [
+        "selkeä kanta",
+        "perustelu 1",
+        "perustelu 2",
+        "oman valinnan huono puoli"
+      ],
+      "first_draft_fi": "Kerrostalo on parempi. Koska keskusta on lähellä. Omakotitalo on paljon työ. Minä en tykkää lumityöt.",
+      "issues": [
+        {
+          "fragment_fi": "Koska keskusta on lähellä",
+          "why_uk": "Речення з koska не стоїть окремо: «Kerrostalo on parempi, koska keskusta on lähellä». І поясни, що це тобі дає.",
+          "focus": "coherence"
+        },
+        {
+          "fragment_fi": "Omakotitalo on paljon työ",
+          "why_uk": "Будинок не «є роботою»: «Omakotitalossa on paljon työtä» — «де?» + партитив після paljon.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "en tykkää lumityöt",
+          "why_uk": "Tykätä вимагає елатива (mistä?): «en tykkää lumitöistä».",
+          "focus": "rektio"
+        }
+      ],
+      "model_fi": "Minun mielestäni kerrostalossa keskustassa on parempi asua kuin omakotitalossa. Ensinnäkin kaupat, työpaikka ja harrastukset ovat lähellä, joten en tarvitse autoa. Toiseksi kerrostalossa ei tarvitse tehdä lumitöitä eikä hoitaa pihaa, koska huoltoyhtiö hoitaa ne. Toisaalta kerrostalossa kuuluu naapurien ääniä, eikä omaa pihaa ole. Minulle lyhyet matkat ovat kuitenkin tärkeämpiä kuin oma piha.",
+      "transfer_fi": "Kirjoita mielipide siitä, kannattaako asunto ostaa vai vuokrata.",
+      "feedback_uk": "Порівняння потребує обох сторін: що ти обираєш і чому, і чесно — що у твоєму виборі гірше.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:9b44938da3148791231d15d40e4c5ff445d8fc90bbc4f7b97128587341cdd101"
+      }
+    },
+    {
+      "id": "b1-clinic-016",
+      "level": "B1",
+      "topic": "housing",
+      "genre": "formal_message",
+      "title_fi": "Irtisanon vuokrasopimuksen",
+      "prompt_fi": "Muutat toiseen kaupunkiin. Kirjoita vuokranantajalle ja irtisano vuokrasopimus. Kerro, mistä asunnosta on kyse, milloin muutat pois ja miten palautat avaimet, ja kysy vuokravakuuden palauttamisesta.",
+      "required": [
+        "asunto",
+        "muuttopäivä",
+        "avainten palautus",
+        "kysymys vuokravakuudesta"
+      ],
+      "first_draft_fi": "Hei! Minä muutan pois. Minä en asu enää tässä. Avaimet minä annan sinulle. Missä on minun rahat?",
+      "issues": [
+        {
+          "fragment_fi": "Minä muutan pois",
+          "why_uk": "Без дати й адреси це не розірвання договору: орендодавець не знає, яку квартиру і коли ти звільняєш.",
+          "focus": "completeness"
+        },
+        {
+          "fragment_fi": "Avaimet minä annan sinulle",
+          "why_uk": "Не сказано, коли і як. Домовся питанням: «Voinko palauttaa avaimet teille 30.6.?» До орендодавця, якого мало знаєш, краще на «te».",
+          "focus": "completeness"
+        },
+        {
+          "fragment_fi": "Missä on minun rahat",
+          "why_uk": "Звучить як звинувачення, і незрозуміло, про які гроші йдеться. Назви їх і спитай нейтрально: «Milloin vuokravakuus palautetaan?» Граматично: «Missä rahani ovat?»",
+          "focus": "register"
+        }
+      ],
+      "model_fi": "Hei!\n\nOlen Andrii Melnyk ja asun osoitteessa Rantatie 5 A 12. Irtisanon vuokrasopimukseni, koska muutan työn vuoksi Tampereelle. Irtisanomisaika on yksi kuukausi, joten sopimus päättyy 30.6. Muutan pois viimeistään silloin ja maksan vuokran kesäkuun loppuun asti.\n\nSiivoan asunnon ennen muuttoa. Voinko palauttaa avaimet teille 30.6., vai jätänkö ne huoltoyhtiön toimistoon? Milloin vuokravakuus palautetaan tililleni?\n\nYstävällisin terveisin\nAndrii Melnyk",
+      "transfer_fi": "Kirjoita vuokranantajalle, että haluaisit ottaa lemmikin. Kerro, millainen eläin se on, ja kysy, onko se sallittua ja millä ehdoilla.",
+      "feedback_uk": "Офіційне повідомлення про розірвання: хто, яка квартира, з якої дати, що буде з ключами і заставою (vuokravakuus).",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:e93915975d7982d0deff79572360ad08c1ebbe8040dec9c33e633afdddbedf78"
+      }
+    },
+    {
+      "id": "b1-clinic-017",
+      "level": "B1",
+      "topic": "services",
+      "genre": "informal_message",
+      "title_fi": "Voisitko hakea pakettini?",
+      "prompt_fi": "Olet matkalla, ja pakettisi on saapunut noutopisteeseen. Kirjoita ystävällesi. Pyydä häntä hakemaan paketti, kerro, mistä ja mihin mennessä se pitää hakea ja mitä hän tarvitsee mukaan, ja kiitä.",
+      "required": [
+        "pyyntö",
+        "noutopaikka ja viimeinen päivä",
+        "mitä tarvitaan mukaan",
+        "kiitos"
+      ],
+      "first_draft_fi": "Moi! Minun paketti on posti. Hae se. Sinä tarvitset koodi. Minä tulen sunnuntai.",
+      "issues": [
+        {
+          "fragment_fi": "Minun paketti on posti",
+          "why_uk": "«Де?» — інесив: «postissa». І назви точне місце видачі, бо їх у місті багато.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Hae se",
+          "why_uk": "Навіть другові прохання звучить краще питанням: «Voisitko hakea sen?» І не сказано, до якого дня треба забрати.",
+          "focus": "register"
+        },
+        {
+          "fragment_fi": "Sinä tarvitset koodi",
+          "why_uk": "Об'єкт у формі на -n: «tarvitset koodin». І самого коду в листі немає, як і подяки. В останньому реченні «коли?» — есив: «sunnuntaina».",
+          "focus": "grammar"
+        }
+      ],
+      "model_fi": "Moi Mikko!\n\nOlen työmatkalla Oulussa sunnuntaihin asti, ja pakettini on saapunut Asemakadun ruokakaupan noutopisteeseen. Voisitko hakea sen minulle? Paketti pitää hakea viimeistään perjantaina, muuten se lähetetään takaisin.\n\nTarvitset noutokoodin 4471 ja henkilötodistuksen. Lähetän koodin sinulle vielä tekstiviestillä.\n\nKiitos jo etukäteen! Tarjoan sinulle kahvit, kun palaan.\n\nTerveisin\nOlena",
+      "transfer_fi": "Kirjoita ystävällesi ja kysy, voiko hän suositella hyvää ja edullista parturia tai kampaajaa. Kerro, millaista palvelua tarvitset ja milloin.",
+      "feedback_uk": "Прохання до друга: що зробити, де, до якого дня і що взяти з собою. Подяка наприкінці.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:6187d602e85d1452958f94a4ffd18ac4a5eef2fcc892961b7e0326120b593cf5"
+      }
+    },
+    {
+      "id": "b1-clinic-018",
+      "level": "B1",
+      "topic": "services",
+      "genre": "opinion",
+      "title_fi": "Itsepalvelukassa vai myyjä?",
+      "prompt_fi": "Kirjoita mielipide: ovatko kauppojen itsepalvelukassat hyvä asia? Kerro kantasi, kaksi perustelua ja yksi ongelma.",
+      "required": [
+        "selkeä kanta",
+        "perustelu 1",
+        "perustelu 2",
+        "yksi ongelma"
+      ],
+      "first_draft_fi": "Itsepalvelukassa on nopea. Mutta vanhat ihmiset ei osaa. Minä käytän aina. Kassa on hyvä.",
+      "issues": [
+        {
+          "fragment_fi": "vanhat ihmiset ei osaa",
+          "why_uk": "Множина: «eivät osaa». І не сказано, чого саме не вміють: «eivät osaa käyttää niitä». Краще «monet ikäihmiset» (нейтральне слово про літніх людей), бо не всі.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Minä käytän aina",
+          "why_uk": "Це факт про тебе, а не причина. Чому ти нею користуєшся? І дієслову бракує об'єкта: «käytän sitä aina».",
+          "focus": "reasoning"
+        },
+        {
+          "fragment_fi": "Kassa on hyvä",
+          "why_uk": "Яка каса? Позиція має відповідати на питання завдання цілим реченням.",
+          "focus": "clarity"
+        }
+      ],
+      "model_fi": "Minusta itsepalvelukassat ovat hyvä asia, mutta ne eivät saa korvata tavallisia kassoja kokonaan. Ensinnäkin jonot ovat lyhyempiä, kun pienet ostokset voi maksaa itse. Toiseksi itsepalvelukassalla saa pakata ostokset rauhassa omaan tahtiin. Ongelma on se, että kaikki eivät osaa tai halua käyttää niitä, esimerkiksi monet ikäihmiset. Siksi kaupassa pitäisi aina olla auki myös yksi tavallinen kassa, jossa on myyjä.",
+      "transfer_fi": "Kirjoita mielipide siitä, onko parempi ostaa vaatteet verkkokaupasta vai tavallisesta kaupasta.",
+      "feedback_uk": "Позиція може бути з умовою («добре, але…»). Головне — дві причини, одна проблема і що з нею робити.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:87b4c3d275a4ff63f2417f5ffe332a95221a3db3d1b327744874e4e16eca0719"
+      }
+    },
+    {
+      "id": "b1-clinic-019",
+      "level": "B1",
+      "topic": "services",
+      "genre": "formal_request",
+      "title_fi": "En pysty maksamaan laskua ajoissa",
+      "prompt_fi": "Sait sähkölaskun, jota et pysty maksamaan eräpäivään mennessä. Kirjoita sähköyhtiön asiakaspalveluun. Kerro, mistä laskusta on kyse ja miksi et voi maksaa ajoissa, ehdota uutta eräpäivää tai maksamista kahdessa osassa ja pyydä vahvistus.",
+      "required": [
+        "mikä lasku",
+        "syy",
+        "ehdotus maksamisesta",
+        "pyyntö vahvistaa"
+      ],
+      "first_draft_fi": "Hei. Minulla ei ole rahaa nyt. Lasku on liian iso. Minä maksan myöhemmin. Älkää lähettäkö muistutus.",
+      "issues": [
+        {
+          "fragment_fi": "Lasku on liian iso",
+          "why_uk": "Який рахунок? Потрібні сума, дата й номер клієнта. Скарга на суму не допоможе: ти просиш про відстрочку.",
+          "focus": "clarity"
+        },
+        {
+          "fragment_fi": "Minä maksan myöhemmin",
+          "why_uk": "«Пізніше» — не пропозиція. Назви дату або дві частини із сумами.",
+          "focus": "completeness"
+        },
+        {
+          "fragment_fi": "Älkää lähettäkö muistutus",
+          "why_uk": "Заборона звучить різко; краще попросити підтвердити новий графік. У запереченні об'єкт у партитиві: «muistutusta».",
+          "focus": "register"
+        }
+      ],
+      "model_fi": "Hei!\n\nOlen asiakkaanne Oleh Bondar, asiakasnumero 204518. Sain sähkölaskun, jonka summa on 186 euroa ja eräpäivä 15.2. Palkkani maksetaan vasta kuun lopussa, joten en pysty maksamaan koko laskua eräpäivään mennessä.\n\nVoisinko maksaa laskun kahdessa osassa: 93 euroa 15.2. ja loput 28.2.? Jos se ei ole mahdollista, pyydän siirtämään eräpäivän helmikuun loppuun.\n\nVoisitteko vahvistaa uuden maksuaikataulun sähköpostilla?\n\nYstävällisin terveisin\nOleh Bondar",
+      "transfer_fi": "Pankkikorttisi katosi, ja suljit sen jo puhelimitse. Kirjoita pankin asiakaspalveluun. Kerro, milloin ja missä kortti katosi, ja kysy, miten saat uuden kortin.",
+      "feedback_uk": "Прохання про відстрочку: який рахунок, чесна причина одним реченням і конкретна пропозиція з датами й сумами.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:36296d5ac76bec0b129020d888fd9f5c1944bf1d38d6cad271d4fdcbfa3020a6"
+      }
+    },
+    {
+      "id": "b1-clinic-020",
+      "level": "B1",
+      "topic": "culture",
+      "genre": "formal_enquiry",
+      "title_fi": "Tila kielikahvilalle",
+      "prompt_fi": "Haluat järjestää ukrainalaisten ja suomalaisten yhteisen kielikahvilan. Kirjoita kirjastoon ja kysy, voiko siellä varata tilan. Kerro, millainen tapahtuma on, kuinka monta ihmistä tulee ja milloin tarvitset tilan, ja kysy hintaa.",
+      "required": [
+        "tapahtuman kuvaus",
+        "osallistujamäärä",
+        "ajankohta",
+        "kysymys hinnasta"
+      ],
+      "first_draft_fi": "Hei! Me haluamme huone. Me puhumme suomea ja ukrainaa siellä. Onko kirjasto vapaa? Paljonko se maksaa?",
+      "issues": [
+        {
+          "fragment_fi": "Me haluamme huone",
+          "why_uk": "Ввічливе прохання — кондиціонал, і об'єкт на -n: «Haluaisimme varata huoneen».",
+          "focus": "register"
+        },
+        {
+          "fragment_fi": "Me puhumme suomea ja ukrainaa siellä",
+          "why_uk": "Не сказано, що це за подія, для кого вона і скільки людей прийде.",
+          "focus": "completeness"
+        },
+        {
+          "fragment_fi": "Onko kirjasto vapaa",
+          "why_uk": "Ідеться не про всю бібліотеку, і не сказано коли: «Olisiko teillä vapaata kokoushuonetta tiistaisin kello 17–19?»",
+          "focus": "clarity"
+        }
+      ],
+      "model_fi": "Hei!\n\nOlen Tetiana Shevchenko, ja haluaisin järjestää kirjastossa kielikahvilan, jossa ukrainalaiset ja suomalaiset voivat keskustella ja oppia toistensa kieltä. Tapahtuma on kaikille avoin ja maksuton, ja osallistujia tulee noin viisitoista.\n\nOlisiko teillä vapaata kokoushuonetta tiistaisin kello 17–19 syyskuusta alkaen? Paljonko huoneen varaaminen maksaa, vai onko se maksutonta, kun tapahtuma on kaikille avoin?\n\nYstävällisin terveisin\nTetiana Shevchenko",
+      "transfer_fi": "Kirjoita kansalaisopistoon ja ehdota uutta kurssia, esimerkiksi ukrainalaisen ruoanlaiton kurssia. Kerro, mitä kurssilla tehtäisiin, kenelle se sopisi ja voisitko itse opettaa sitä.",
+      "feedback_uk": "Запит про приміщення: що за подія, скільки людей, коли саме — і тоді питання про ціну.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:dccd6411959f6dfd8db8f2b260027b2ede4b379473bfd4b1635285ee568021ae"
+      }
+    },
+    {
+      "id": "b1-clinic-021",
+      "level": "B1",
+      "topic": "culture",
+      "genre": "opinion",
+      "title_fi": "Pitäisikö museoihin päästä ilmaiseksi?",
+      "prompt_fi": "Kirjoita mielipide: pitäisikö museoihin olla kaikille ilmainen pääsy? Kerro kantasi, kaksi perustelua ja yksi vastaväite.",
+      "required": [
+        "selkeä kanta",
+        "perustelu 1",
+        "perustelu 2",
+        "vastaväite"
+      ],
+      "first_draft_fi": "Museo on kallis. Minä en käy museo. Ilmainen on hyvä kaikille. Lapset oppii historia.",
+      "issues": [
+        {
+          "fragment_fi": "en käy museo",
+          "why_uk": "Käydä вимагає інесива (missä?): «en käy museossa».",
+          "focus": "rektio"
+        },
+        {
+          "fragment_fi": "Ilmainen on hyvä kaikille",
+          "why_uk": "Що саме безкоштовне? Позиція — ціле речення: «Museoihin pitäisi päästä ilmaiseksi».",
+          "focus": "clarity"
+        },
+        {
+          "fragment_fi": "Lapset oppii historia",
+          "why_uk": "Множина й партитив: «Lapset oppivat historiaa».",
+          "focus": "grammar"
+        }
+      ],
+      "model_fi": "Minun mielestäni museoihin pitäisi päästä ilmaiseksi ainakin yhtenä päivänä viikossa. Ensinnäkin liput ovat monelle perheelle liian kalliita, ja siksi lapset käyvät museossa vain koulun kanssa. Toiseksi museossa oppii historiaa ja kulttuuria helpommin kuin kirjasta, koska asiat näkee itse. Toisaalta museot tarvitsevat lipputuloja näyttelyihin ja palkkoihin. Yksi ilmainen päivä viikossa olisi hyvä kompromissi.",
+      "transfer_fi": "Kirjoita mielipide siitä, kumpi on parempi: katsoa elokuva elokuvateatterissa vai kotona.",
+      "feedback_uk": "Заперечення (toisaalta) не послаблює текст: воно показує, що ти бачиш іншу сторону, і веде до компромісу.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:a33241d4a88b17f10c84e00843399ef7c7397b64f9bfe93a67dcf72fec345c32"
+      }
+    },
+    {
+      "id": "b1-clinic-022",
+      "level": "B1",
+      "topic": "culture",
+      "genre": "informal_message",
+      "title_fi": "Kiitos konsertista!",
+      "prompt_fi": "Ystäväsi vei sinut eilen konserttiin. Kirjoita hänelle. Kiitä, kerro, mikä konsertissa oli parasta ja mikä yllätti sinut, ja ehdota, mitä voisitte tehdä seuraavaksi yhdessä.",
+      "required": [
+        "kiitos",
+        "paras hetki",
+        "mikä yllätti",
+        "ehdotus seuraavasta kerrasta"
+      ],
+      "first_draft_fi": "Moi! Kiitos eilen. Konsertti oli kiva. Minä pidin musiikki. Mennään taas.",
+      "issues": [
+        {
+          "fragment_fi": "Kiitos eilen",
+          "why_uk": "Дякують «за що?» — елатив: «Kiitos eilisestä!» або «Kiitos, että veit minut konserttiin».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Minä pidin musiikki",
+          "why_uk": "Pitää («подобатися») вимагає елатива: «pidin musiikista». І назви, що саме сподобалося найбільше.",
+          "focus": "rektio"
+        },
+        {
+          "fragment_fi": "Mennään taas",
+          "why_uk": "Куди й коли? І в листі немає того, що тебе здивувало: умова завдання не виконана.",
+          "focus": "completeness"
+        }
+      ],
+      "model_fi": "Moi Laura!\n\nKiitos eilisestä! Oli ihanaa, että veit minut konserttiin. Parasta oli viimeinen kappale, kun koko yleisö lauloi mukana. Minut yllätti se, että ymmärsin melkein kaikki sanat, vaikka laulut olivat suomeksi.\n\nNyt on minun vuoroni keksiä ohjelmaa. Lähtisitkö kanssani ensi kuussa teatteriin? Kaupunginteatterissa on komedia, jota kaikki kehuvat. Minä tarjoan liput.\n\nTerveisin\nKateryna",
+      "transfer_fi": "Kirjoita ystävällesi ja suosittele kirjaa, elokuvaa tai sarjaa. Kerro, mistä se kertoo, miksi pidit siitä ja miksi se sopisi juuri hänelle.",
+      "feedback_uk": "Подяка звучить щиро, коли в ній є деталь: один момент, одне здивування і конкретна пропозиція наступної зустрічі.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:3313d20dfdc45736f1f1ed4c00cf2f2729aa26aa0806d9b2b5a27bb63abef970"
+      }
+    },
+    {
+      "id": "b1-clinic-023",
+      "level": "B1",
+      "topic": "travel",
+      "genre": "informal_message",
+      "title_fi": "Tulen junalla lauantaina",
+      "prompt_fi": "Menet viikonlopuksi ystäväsi luo toiseen kaupunkiin. Kirjoita hänelle. Kerro, millä ja milloin tulet, kysy, pääseekö hän asemalle vastaan ja mitä sinun kannattaa ottaa mukaan, ja kerro, milloin lähdet takaisin.",
+      "required": [
+        "kulkuväline ja saapumisaika",
+        "kysymys vastaanottamisesta",
+        "kysymys mukaan otettavista",
+        "paluuaika"
+      ],
+      "first_draft_fi": "Hei! Minä tulen juna lauantai. Juna on 14.20. Tuletko asema? Mitä minä otan?",
+      "issues": [
+        {
+          "fragment_fi": "Minä tulen juna lauantai",
+          "why_uk": "«Чим?» — адесив: «junalla». «Коли?» — есив: «lauantaina».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Juna on 14.20",
+          "why_uk": "Незрозуміло, відправляється потяг чи прибуває і куди: «Juna saapuu Tampereelle kello 14.20». І в листі немає, коли ти їдеш назад: умова завдання не виконана.",
+          "focus": "clarity"
+        },
+        {
+          "fragment_fi": "Tuletko asema",
+          "why_uk": "«Куди?» — алатив: «asemalle». М'якше звучить «Pääsetkö asemalle vastaan?» А останнє питання точніше так: «Mitä minun kannattaa ottaa mukaan?»",
+          "focus": "grammar"
+        }
+      ],
+      "model_fi": "Hei Jussi!\n\nTulen luoksesi lauantaina junalla. Juna lähtee Helsingistä kello 12.30 ja saapuu Tampereelle kello 14.20. Pääsetkö asemalle vastaan, vai tulenko bussilla teille? Jos tulen bussilla, kerro, mikä linja kulkee teille päin.\n\nMitä minun kannattaa ottaa mukaan? Tarvitsenko esimerkiksi saunapyyhkeen tai ulkoiluvaatteet?\n\nLähden takaisin sunnuntaina kello 18 junalla.\n\nNähdään pian!\nMaksym",
+      "transfer_fi": "Kirjoita ystävällesi, että junasi on myöhässä. Kerro uusi saapumisaika, pahoittele ja ehdota, miten illan suunnitelmaa voisi muuttaa.",
+      "feedback_uk": "У листі про приїзд головне — точні відомості: чим, звідки, о котрій прибуваєш і коли їдеш назад.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:d592b04bb31512092c8f4b7fbbb357ee137541fe1484b4a1eecdec9816ab49cb"
+      }
+    },
+    {
+      "id": "b1-clinic-024",
+      "level": "B1",
+      "topic": "travel",
+      "genre": "formal_enquiry",
+      "title_fi": "Reppu jäi bussiin",
+      "prompt_fi": "Unohdit repun kaukoliikenteen bussiin. Kirjoita bussiyhtiön löytötavaratoimistoon. Kerro, millä vuorolla matkustit ja milloin, kuvaile reppu ja sen sisältö ja kysy, miten saat repun takaisin.",
+      "required": [
+        "vuoro ja aika",
+        "repun kuvaus",
+        "sisältö",
+        "kysymys noutamisesta"
+      ],
+      "first_draft_fi": "Hei. Minä unohdin reppu bussi. Se on musta. Se on tärkeä minulle. Soittakaa minulle heti.",
+      "issues": [
+        {
+          "fragment_fi": "Minä unohdin reppu bussi",
+          "why_uk": "«Unohdin repun bussiin»: об'єкт на -n, а забути «куди?» — ілатив. І не сказано, який це був рейс і коли.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Se on musta",
+          "why_uk": "Чорних рюкзаків багато. Опиши розмір, прикмету і що всередині: за цим його впізнають.",
+          "focus": "completeness"
+        },
+        {
+          "fragment_fi": "Soittakaa minulle heti",
+          "why_uk": "Наказ. Попроси: «Voisitteko ilmoittaa minulle, jos reppu löytyy?» — і дай номер телефону.",
+          "focus": "register"
+        }
+      ],
+      "model_fi": "Hei!\n\nMatkustin eilen 3.3. bussilla Helsingistä Turkuun. Bussi lähti Kampista kello 16.15, ja istuin paikalla 23. Unohdin reppuni bussiin, kun jäin pois Turun linja-autoasemalla.\n\nReppu on musta ja keskikokoinen, ja siinä on punainen vetoketju. Repussa on harmaa villapaita, suomen oppikirja ja silmälasit sinisessä kotelossa.\n\nOnko reppu löytynyt? Mistä ja milloin voin noutaa sen? Puhelinnumeroni on 040 123 4567.\n\nYstävällisin terveisin\nYuliia Tkachenko",
+      "transfer_fi": "Kirjoita hotelliin, josta olet varannut huoneen. Kerro, että saavut myöhään illalla, ja kysy, miten saat avaimen ja kuuluuko aamiainen hintaan.",
+      "feedback_uk": "Бюро знахідок шукає за фактами: рейс, час, місце, вигляд речі та її вміст. Емоції пошукові не допомагають.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:2ebfefdc5934c8ce00bdbbef3be97d43a3b84a12c795aaf342e051b7a4b67e41"
+      }
+    },
+    {
+      "id": "b1-clinic-025",
+      "level": "B1",
+      "topic": "travel",
+      "genre": "opinion",
+      "title_fi": "Loma Suomessa vai ulkomailla?",
+      "prompt_fi": "Kirjoita mielipide: kannattaako loma viettää Suomessa vai ulkomailla? Kerro kantasi, kaksi perustelua ja yksi asia, joka puhuu toisen vaihtoehdon puolesta.",
+      "required": [
+        "selkeä kanta",
+        "perustelu 1",
+        "perustelu 2",
+        "toisen vaihtoehdon hyvä puoli"
+      ],
+      "first_draft_fi": "Suomi on kaunis maa. Ulkomaat on kallis. Minä haluan mennä Lappi. Siellä voi nähdä revontulia ja lunta.",
+      "issues": [
+        {
+          "fragment_fi": "Suomi on kaunis maa",
+          "why_uk": "Це не позиція: не сказано, де краще провести відпустку. Почни з відповіді на питання. У чернетці також немає жодного слова на користь іншого варіанта.",
+          "focus": "task_fulfilment"
+        },
+        {
+          "fragment_fi": "Ulkomaat on kallis",
+          "why_uk": "«Ulkomaat» — множина (ulkomaat ovat), та й дорого коштує не закордон, а подорож: «Ulkomaanmatka on kallis» або «Ulkomailla on kallista».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "haluan mennä Lappi",
+          "why_uk": "«Куди?» — ілатив: «Lappiin».",
+          "focus": "grammar"
+        }
+      ],
+      "model_fi": "Minun mielestäni loma kannattaa viettää Suomessa, varsinkin jos on asunut täällä vasta vähän aikaa. Ensinnäkin Suomessa matkustaminen on helppoa: junalla pääsee Lappiin asti, eikä tarvitse lentää. Toiseksi matkalla oppii tuntemaan uuden kotimaansa ja voi puhua suomea joka päivä. Toisaalta ulkomailla on usein lämpimämpää ja halvempaa, ja siellä näkee toisenlaista kulttuuria. Siksi joka toisen loman voisi viettää ulkomailla.",
+      "transfer_fi": "Kirjoita mielipide siitä, onko parempi matkustaa yksin vai ryhmässä.",
+      "feedback_uk": "У тексті «А чи Б» спершу скажи, що обираєш, потім дві причини, потім чесно — чим добрий інший варіант.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:5b353b5afc16d88ba855bb77d23b850e6273ae29eb5066aa264892fe3bab0186"
+      }
+    },
+    {
+      "id": "b1-clinic-026",
+      "level": "B1",
+      "topic": "health",
+      "genre": "informal_message",
+      "title_fi": "En pääse juhliisi",
+      "prompt_fi": "Olet sairastunut etkä pääse ystäväsi syntymäpäiville tänä iltana. Kirjoita hänelle. Pahoittele, kerro, mikä sinua vaivaa, onnittele ja ehdota, miten juhlitte myöhemmin.",
+      "required": [
+        "pahoittelu",
+        "mikä vaivaa",
+        "onnittelu",
+        "ehdotus myöhemmästä tapaamisesta"
+      ],
+      "first_draft_fi": "Moi. Minä en tule tänään. Minä olen kipeä ja minulla on kuume. Hyvä syntymäpäivä! Nähdään.",
+      "issues": [
+        {
+          "fragment_fi": "Minä en tule tänään",
+          "why_uk": "Без вибачення звучить різко. «Valitettavasti en pääse juhliisi, olen pahoillani» — і pääse («не можу прийти»), а не tule («не прийду»).",
+          "focus": "register"
+        },
+        {
+          "fragment_fi": "Hyvä syntymäpäivä",
+          "why_uk": "Привітання — у партитиві: «Hyvää syntymäpäivää!» або «Onnea!»",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Nähdään",
+          "why_uk": "Коли і як ви відсвяткуєте? Пропозиції немає: умова завдання не виконана.",
+          "focus": "completeness"
+        }
+      ],
+      "model_fi": "Moi Emma!\n\nHyvää syntymäpäivää! Olen todella pahoillani, mutta en pääse juhliisi tänä iltana. Minulla on kuumetta ja kurkku on kipeä, enkä halua, että muutkin sairastuvat.\n\nHaluaisin silti juhlia kanssasi. Sopisiko sinulle, että vien sinut ensi viikolla kahville ja kakulle, kun olen terve? Minulle käy esimerkiksi keskiviikko tai perjantai.\n\nPidä hauskaa illalla!\n\nTerveisin\nNadiia",
+      "transfer_fi": "Kirjoita ystävällesi, joka on sairaana kotona. Kysy hänen vointiaan, tarjoa konkreettista apua ja kerro, milloin voit tulla.",
+      "feedback_uk": "Відмова другові: вибачення, коротка причина, привітання і одразу пропозиція, коли надолужите.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:4e77781df7c0c2aa051e81fe8211857ad19a86e0c00837829f07a7ce91f15d3f"
+      }
+    },
+    {
+      "id": "b1-clinic-027",
+      "level": "B1",
+      "topic": "health",
+      "genre": "opinion",
+      "title_fi": "Liikuntaa työajalla?",
+      "prompt_fi": "Kirjoita mielipide: pitäisikö työntekijöiden saada käyttää yksi tunti viikossa työaikaa liikuntaan? Kerro kantasi, kaksi perustelua ja yksi ongelma.",
+      "required": [
+        "selkeä kanta",
+        "perustelu 1",
+        "perustelu 2",
+        "yksi ongelma"
+      ],
+      "first_draft_fi": "Liikunta on terveellinen. Työ on raskas ja selkä on kipeä. Pomo ei halua. Minun mielestä kyllä.",
+      "issues": [
+        {
+          "fragment_fi": "Liikunta on terveellinen",
+          "why_uk": "Коли підмет — незлічуване чи абстрактне поняття (liikunta), предикатив стоїть у партитиві: «Liikunta on terveellistä».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Pomo ei halua",
+          "why_uk": "Твердження без пояснення. Чому роботодавець може бути проти? Це і є проблема, яку просить завдання.",
+          "focus": "reasoning"
+        },
+        {
+          "fragment_fi": "Minun mielestä kyllä",
+          "why_uk": "«Так» — на що? Позиція має бути цілим реченням і стояти на початку. На письмі — mielestäni.",
+          "focus": "clarity"
+        }
+      ],
+      "model_fi": "Minun mielestäni työntekijöiden pitäisi saada käyttää yksi tunti viikossa työaikaa liikuntaan. Ensinnäkin moni istuu töissä koko päivän, ja liikunta vähentää selkä- ja niskakipuja. Toiseksi liikunnan jälkeen jaksaa keskittyä paremmin, joten työ sujuu nopeammin. Ongelma on se, että kaikissa töissä ei voi lähteä pois kesken päivän, esimerkiksi sairaalassa tai kaupan kassalla. Niissä työpaikoissa työnantaja voisi tarjota liikuntaseteleitä.",
+      "transfer_fi": "Kirjoita mielipide siitä, pitäisikö koulussa olla liikuntaa joka päivä.",
+      "feedback_uk": "Сильна причина має наслідок: не «спорт корисний», а «спорт зменшує біль у спині, тому…».",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:a96ecd7cb402b0f80d20ab15b42d07ef185cc9ddf8fd055083015cd7b17722c8"
+      }
+    },
+    {
+      "id": "b1-clinic-028",
+      "level": "B1",
+      "topic": "health",
+      "genre": "formal_request",
+      "title_fi": "Jäsenyys tauolle polven takia",
+      "prompt_fi": "Olet loukannut polvesi etkä voi käydä kuntosalilla kahteen kuukauteen. Kirjoita kuntosalin asiakaspalveluun. Kerro tilanteesi, pyydä jäsenyyden keskeyttämistä, kerro ajanjakso ja kysy, tarvitaanko lääkärintodistus.",
+      "required": [
+        "tilanne",
+        "pyyntö keskeyttää jäsenyys",
+        "ajanjakso",
+        "kysymys todistuksesta"
+      ],
+      "first_draft_fi": "Hei. Minun polvi on rikki. Minä en voi tulla sali. Minä en maksa kaksi kuukautta. Kiitos.",
+      "issues": [
+        {
+          "fragment_fi": "Minun polvi on rikki",
+          "why_uk": "«Rikki» кажуть про речі. Про тіло: «Olen loukannut polveni» або «Polveni on kipeä».",
+          "focus": "vocabulary"
+        },
+        {
+          "fragment_fi": "en voi tulla sali",
+          "why_uk": "«Куди?» — алатив: «salille».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Minä en maksa kaksi kuukautta",
+          "why_uk": "Звучить як ультиматум. Попроси призупинити членство й назви дати: «Voisinko keskeyttää jäsenyyteni ajaksi 1.3.–30.4.?»",
+          "focus": "register"
+        }
+      ],
+      "model_fi": "Hei!\n\nOlen jäsenenne Viktor Lysenko, jäsennumero 3381. Loukkasin polveni viime viikolla, ja lääkäri kielsi minua käymästä kuntosalilla kahteen kuukauteen.\n\nVoisinko keskeyttää jäsenyyteni ajaksi 1.3.–30.4.? Jatkaisin harjoittelua mielelläni toukokuussa, kun polveni on parantunut. Tarvitsetteko lääkärintodistuksen, ja voinko lähettää sen sähköpostilla?\n\nYstävällisin terveisin\nViktor Lysenko",
+      "transfer_fi": "Kirjoita uimahallin asiakaspalveluun ja kysy aikuisten uimakoulusta. Kerro, kuinka hyvin osaat uida, ja kysy kurssin ajoista, hinnasta ja ilmoittautumisesta.",
+      "feedback_uk": "Прохання до клієнтської служби: хто ти (номер), що сталося, що саме просиш і на який строк.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:a3c3026b2224db48387a4f3d8a72f5c65ed8ab1e50c399a2700316bba2ab96d5"
+      }
+    },
+    {
+      "id": "b1-clinic-029",
+      "level": "B1",
+      "topic": "work",
+      "genre": "informal_message",
+      "title_fi": "Yhteinen lahja Pekalle",
+      "prompt_fi": "Työkaverisi Pekka jää eläkkeelle. Kirjoita toiselle työkaverille viesti. Kerro, mistä on kyse, ja ehdota yhteistä lahjaa: mitä ostaisit ja paljonko jokainen maksaisi. Kysy hänen mielipidettään.",
+      "required": [
+        "mistä on kyse",
+        "lahjaehdotus",
+        "summa",
+        "kysymys mielipiteestä"
+      ],
+      "first_draft_fi": "Moi! Pekka lähtee pois. Me ostamme lahja. Kaikki maksaa kymmenen euro. Sano kyllä.",
+      "issues": [
+        {
+          "fragment_fi": "Me ostamme lahja",
+          "why_uk": "Пропозиція — умовним способом і з об'єктом на -n: «Ostaisimmeko hänelle yhteisen lahjan?» І не сказано, який подарунок. А «lähtee pois» не пояснює, що Пекка виходить на пенсію: «jää eläkkeelle».",
+          "focus": "register"
+        },
+        {
+          "fragment_fi": "Kaikki maksaa kymmenen euro",
+          "why_uk": "Після числа — партитив: «kymmenen euroa». «Kaikki» — множина: «kaikki maksavat», а про кожного окремо краще «jokainen maksaisi».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Sano kyllä",
+          "why_uk": "Не залишає вибору. Спитай думку: «Mitä mieltä olet?»",
+          "focus": "register"
+        }
+      ],
+      "model_fi": "Moi Sari!\n\nKuulitko, että Pekka jää eläkkeelle kuun lopussa? Ajattelin, että voisimme ostaa hänelle yhteisen lahjan koko tiimiltä. Hän kalastaa paljon, joten lahjakortti kalastuskauppaan voisi sopia hänelle.\n\nJos jokainen maksaisi kymmenen euroa, saisimme kokoon noin kahdeksankymmentä euroa. Voin kerätä rahat ja ostaa lahjakortin ensi viikolla.\n\nMitä mieltä olet? Vai onko sinulla parempi idea?\n\nTerveisin\nOlha",
+      "transfer_fi": "Kirjoita työkaverillesi ja pyydä häntä vaihtamaan työvuoroa kanssasi. Kerro, mikä vuoro on kyseessä, miksi tarvitset vaihdon ja mitä tarjoat tilalle.",
+      "feedback_uk": "Пропозиція колезі: про що йдеться, що саме пропонуєш, скільки це коштує — і питання, а не наказ.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:369cc8f1f7157c9951c3f5032c16eacc232fc8151c9cac21e8ca41a0c92254cf"
+      }
+    },
+    {
+      "id": "b1-clinic-030",
+      "level": "B1",
+      "topic": "work",
+      "genre": "formal_message",
+      "title_fi": "Haen myyjän paikkaa",
+      "prompt_fi": "Lähikaupassa on avoinna osa-aikainen myyjän paikka. Kirjoita lyhyt työhakemus. Kerro, kuka olet, mitä työkokemusta ja kielitaitoa sinulla on, miksi haluat juuri tämän työn ja milloin voit aloittaa.",
+      "required": [
+        "kuka olet",
+        "kokemus ja kielitaito",
+        "miksi tämä työ",
+        "milloin voit aloittaa"
+      ],
+      "first_draft_fi": "Hei! Minä haluan työ. Minä työskentelin myyjänä Ukrainassa viisi vuotta. Minä puhun suomi vähän. Minä tarvitsen rahaa.",
+      "issues": [
+        {
+          "fragment_fi": "Minä haluan työ",
+          "why_uk": "Не сказано, на яку саме вакансію ти подаєшся. «Haen osa-aikaisen myyjän paikkaa»: hakea + партитив.",
+          "focus": "clarity"
+        },
+        {
+          "fragment_fi": "Minä puhun suomi vähän",
+          "why_uk": "Мова після puhua — у партитиві: «puhun suomea». І скажи, що ти вже можеш робити фінською на роботі.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Minä tarvitsen rahaa",
+          "why_uk": "Роботодавцеві важливо, що ти даси магазину. Напиши, чому хочеш саме цю роботу і коли можеш почати.",
+          "focus": "relevance"
+        }
+      ],
+      "model_fi": "Hei!\n\nHaen osa-aikaisen myyjän paikkaa Rantakylän lähikaupasta. Olen Larysa Hrytsenko, 34-vuotias, ja olen asunut Suomessa kaksi vuotta.\n\nTyöskentelin Ukrainassa viisi vuotta myyjänä ruokakaupassa, joten kassatyö ja asiakaspalvelu ovat minulle tuttuja. Puhun ukrainaa, englantia ja suomea: selviän suomeksi tavallisista asiakastilanteista ja opiskelen kieltä koko ajan lisää.\n\nHaluan tämän työn, koska asun lähellä ja pidän asiakkaiden kanssa työskentelystä. Voin aloittaa heti, ja voin tehdä töitä myös iltaisin ja viikonloppuisin.\n\nYstävällisin terveisin\nLarysa Hrytsenko",
+      "transfer_fi": "Kirjoita esihenkilöllesi ja pyydä kaksi päivää palkatonta vapaata. Kerro syy ja päivät ja ehdota, miten työsi hoidetaan sillä aikaa.",
+      "feedback_uk": "Коротка заява на роботу: яка вакансія, досвід і мова на прикладах, чому саме ця робота і коли можеш почати.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:23022aab3a64eed9790ea164d0b88c1dcf98af65fab1862d6dbfc600cb5033d9"
+      }
+    },
+    {
+      "id": "b1-clinic-031",
+      "level": "B1",
+      "topic": "work",
+      "genre": "opinion",
+      "title_fi": "Etätyö vai työpaikka?",
+      "prompt_fi": "Kirjoita mielipide: onko etätyö parempi kuin työskentely työpaikalla? Kerro kantasi, kaksi perustelua ja yksi etätyön ongelma.",
+      "required": [
+        "selkeä kanta",
+        "perustelu 1",
+        "perustelu 2",
+        "etätyön ongelma"
+      ],
+      "first_draft_fi": "Etätyö on hyvä. Ei tarvitse matkustaa. Kotona on rauha, mutta minä olen yksin. Työpaikka on kaveri.",
+      "issues": [
+        {
+          "fragment_fi": "Etätyö on hyvä",
+          "why_uk": "Питання — про порівняння: краще, ніж що? Позиція має відповідати саме на нього.",
+          "focus": "task_fulfilment"
+        },
+        {
+          "fragment_fi": "Ei tarvitse matkustaa",
+          "why_uk": "Добрий початок, але без наслідку. Що це тобі дає — час, гроші?",
+          "focus": "reasoning"
+        },
+        {
+          "fragment_fi": "Työpaikka on kaveri",
+          "why_uk": "Речення означає «Робоче місце — це друг». Треба: «Työpaikalla on kavereita»: «де?» — адесив, а «друзі» — партитив множини.",
+          "focus": "grammar"
+        }
+      ],
+      "model_fi": "Minun mielestäni paras ratkaisu on tehdä osa viikosta töitä kotona ja osa työpaikalla. Etätyössä säästyy aikaa, koska ei tarvitse matkustaa töihin, ja kotona on helpompi keskittyä vaikeisiin tehtäviin. Toisaalta kotona on yksin, eikä kieli kehity, jos ei puhu työkavereiden kanssa. Minulle se on tärkeää, koska opin suomea juuri kahvitauoilla. Siksi tekisin etätyötä korkeintaan kaksi päivää viikossa.",
+      "transfer_fi": "Kirjoita mielipide siitä, pitäisikö työpaikalla puhua vain suomea, vaikka kaikki osaisivat englantia.",
+      "feedback_uk": "На питання «А краще за Б?» можна відповісти й «частково»: головне — сказати це прямо і пояснити.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:e1ead6489c08ae1476f53acbc66ccd7ffea7808de56f4ebea17c66aa8a154ec7"
+      }
+    },
+    {
+      "id": "b1-clinic-032",
+      "level": "B1",
+      "topic": "environment",
+      "genre": "informal_message",
+      "title_fi": "Lähdetkö kirpputorille myymään?",
+      "prompt_fi": "Haluat myydä vanhoja tavaroita kirpputorilla. Kirjoita ystävällesi. Ehdota, että varaatte myyntipöydän yhdessä, kerro, milloin ja missä kirpputori on ja mitä aiot myydä, ja kysy, haluaako hän mukaan.",
+      "required": [
+        "ehdotus",
+        "aika ja paikka",
+        "mitä myyt",
+        "kysymys ystävälle"
+      ],
+      "first_draft_fi": "Moi! Minulla on paljon vanha vaate. Kirpputori on sunnuntaina. Me myymme siellä. Tule.",
+      "issues": [
+        {
+          "fragment_fi": "paljon vanha vaate",
+          "why_uk": "Після paljon — партитив множини: «paljon vanhoja vaatteita».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Kirpputori on sunnuntaina",
+          "why_uk": "Де саме і о котрій? Подруга не знає, куди прийти.",
+          "focus": "completeness"
+        },
+        {
+          "fragment_fi": "Me myymme siellä",
+          "why_uk": "Це твердження, а не пропозиція. Запропонуй питанням: «Varaisimmeko yhteisen myyntipöydän?» Запитання до подруги теж немає: «Tule» — це наказ.",
+          "focus": "register"
+        }
+      ],
+      "model_fi": "Moi Hanna!\n\nSiivosin kaapit, ja minulla on paljon vanhoja vaatteita ja lasten leluja, joita emme enää tarvitse. En halua heittää niitä roskiin. Koulun pihalla on kirpputori sunnuntaina 18.5. kello 10–14.\n\nVaraisimmeko yhteisen myyntipöydän? Pöytä maksaa kymmenen euroa, joten maksaisimme kumpikin vain viisi euroa. Sinähän sanoit, että sinulla on ylimääräisiä astioita ja kirjoja.\n\nHaluatko tulla mukaan? Kerro pian, niin varaan pöydän.\n\nTerveisin\nSvitlana",
+      "transfer_fi": "Kirjoita naapurillesi tai ystävällesi ja pyydä lainaksi työkalua, esimerkiksi porakonetta. Kerro, mihin tarvitset sitä, kuinka kauan ja milloin palautat sen.",
+      "feedback_uk": "Пропозиція другові: що, де, коли — і питання, на яке можна відповісти «так» чи «ні».",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:0c9ee3d15a65b2c509470558de2d2098c928ce7f1e06b3ac8c43ccb1bef38861"
+      }
+    },
+    {
+      "id": "b1-clinic-033",
+      "level": "B1",
+      "topic": "environment",
+      "genre": "formal_request",
+      "title_fi": "Katuvalo on rikki",
+      "prompt_fi": "Kotikadullasi leikkipuiston vieressä on katuvalo, joka on ollut rikki kaksi viikkoa. Kirjoita kaupungin palautepalveluun. Kerro, missä valo on, kuinka kauan se on ollut rikki ja miksi asia on tärkeä, ja pyydä korjausta.",
+      "required": [
+        "tarkka paikka",
+        "kuinka kauan",
+        "miksi tärkeää",
+        "pyyntö korjata"
+      ],
+      "first_draft_fi": "Hei. Valo ei toimi meidän katu. On pimeä ja minä pelkään. Miksi te ette tee mitään? Korjatkaa se.",
+      "issues": [
+        {
+          "fragment_fi": "Valo ei toimi meidän katu",
+          "why_uk": "Яка вулиця і де саме на ній? «Де?» — адесив: «meidän kadullamme», а краще точна адреса. І не сказано, відколи ліхтар не світить.",
+          "focus": "clarity"
+        },
+        {
+          "fragment_fi": "Miksi te ette tee mitään",
+          "why_uk": "Звинувачення: місто могло не знати про ліхтар. Просто повідом факт.",
+          "focus": "register"
+        },
+        {
+          "fragment_fi": "Korjatkaa se",
+          "why_uk": "Наказ. Ввічливо: «Voisitteko korjata valon mahdollisimman pian?»",
+          "focus": "register"
+        }
+      ],
+      "model_fi": "Hei!\n\nIlmoitan rikkinäisestä katuvalosta. Valo on Mäkikadulla talon numero 12 kohdalla, leikkipuiston vieressä. Se on ollut pimeänä noin kaksi viikkoa.\n\nKatu on aamuisin ja iltaisin hyvin pimeä, ja siitä kulkee paljon koululaisia ja pyöräilijöitä. Autoilijat eivät näe heitä kunnolla, joten paikka on vaarallinen.\n\nVoisitteko korjata valon mahdollisimman pian? Annan mielelläni lisätietoja.\n\nYstävällisin terveisin\nDmytro Savchenko",
+      "transfer_fi": "Kirjoita taloyhtiön hallitukselle ja ehdota, että pihalle hankitaan uusi pyöräteline. Kerro, miksi se olisi hyödyllinen, ja tarjoudu auttamaan.",
+      "feedback_uk": "Повідомлення місту: точне місце, відколи, чому це небезпечно — і спокійне прохання.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:3353e4865d4cfe8bd8dd4d300160357ff541e01ac9f9528e8dadbaaa6258785b"
+      }
+    },
+    {
+      "id": "b1-clinic-034",
+      "level": "B1",
+      "topic": "environment",
+      "genre": "opinion",
+      "title_fi": "Kannattaako ostaa käytettyä?",
+      "prompt_fi": "Kirjoita mielipide: kannattaako vaatteet ja huonekalut ostaa käytettyinä? Kerro kantasi, kaksi perustelua ja yksi asia, jonka ostaisit kuitenkin uutena.",
+      "required": [
+        "selkeä kanta",
+        "perustelu 1",
+        "perustelu 2",
+        "poikkeus"
+      ],
+      "first_draft_fi": "Käytetty on halpa. Minä ostan aina kirpputori. Se on hyvä luonto. Uusi on parempi joskus.",
+      "issues": [
+        {
+          "fragment_fi": "ostan aina kirpputori",
+          "why_uk": "Купують «звідки?» — аблатив: «ostan kirpputorilta».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Se on hyvä luonto",
+          "why_uk": "«Корисно для природи» — «Se on hyväksi luonnolle» або «Se säästää luontoa». І поясни чому.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Uusi on parempi joskus",
+          "why_uk": "Коли саме? Назви річ і причину: це виняток, якого просить завдання. І позиції в чернетці немає: почни з відповіді на питання.",
+          "focus": "completeness"
+        }
+      ],
+      "model_fi": "Minun mielestäni vaatteet ja huonekalut kannattaa ostaa käytettyinä aina, kun se on mahdollista. Ensinnäkin käytetty tavara on paljon halvempaa: ostin sohvan kirpputorilta kahdellakymmenellä eurolla. Toiseksi se säästää luontoa, koska uutta tavaraa ei tarvitse valmistaa eikä vanhaa heittää pois. Patjan ostaisin kuitenkin uutena, koska sen pitää olla puhdas ja sopia juuri minulle. Muuten valitsen ensin käytetyn.",
+      "transfer_fi": "Kirjoita mielipide siitä, pitäisikö kaupoissa kieltää muovikassit kokonaan.",
+      "feedback_uk": "Власний приклад (диван за двадцять євро) переконує краще, ніж загальне «це дешево».",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:68a19fbdde0d9530d235bbfb8eda80b42bf7469fa342019465f1abacf6d2a7cd"
+      }
+    },
+    {
+      "id": "b1-clinic-035",
+      "level": "B1",
+      "topic": "society",
+      "genre": "informal_message",
+      "title_fi": "Auttaisitko Kelan hakemuksen täyttämisessä?",
+      "prompt_fi": "Sinun täytyy täyttää Kelan hakemus, mutta et ymmärrä kaikkia kysymyksiä. Kirjoita suomalaiselle ystävällesi. Kerro, mistä hakemuksesta on kyse ja mikä on vaikeaa, pyydä apua ja ehdota aikaa ja paikkaa.",
+      "required": [
+        "mikä hakemus",
+        "mikä on vaikeaa",
+        "avunpyyntö",
+        "ehdotus ajasta ja paikasta"
+      ],
+      "first_draft_fi": "Moi! Minulla on Kela paperi. Se on vaikea. Auta minua. Oletko vapaa huomenna?",
+      "issues": [
+        {
+          "fragment_fi": "Minulla on Kela paperi",
+          "why_uk": "Яка саме заява? «Kelan asumistukihakemus»: Kela — у генітиві, «paperi» — hakemus.",
+          "focus": "clarity"
+        },
+        {
+          "fragment_fi": "Se on vaikea",
+          "why_uk": "Що саме важко — слова, питання про доходи? Від цього залежить, чи зможе подруга допомогти.",
+          "focus": "clarity"
+        },
+        {
+          "fragment_fi": "Auta minua",
+          "why_uk": "Прохання — питанням: «Voisitko auttaa minua?» І скажи, скільки часу це забере. Запропонуй також годину й місце.",
+          "focus": "register"
+        }
+      ],
+      "model_fi": "Moi Tiina!\n\nMinun pitää täyttää Kelan asumistukihakemus tämän viikon aikana. Ymmärrän suurimman osan, mutta kysymykset tuloista ja asumismenoista ovat minulle vaikeita, enkä halua tehdä virheitä.\n\nVoisitko auttaa minua? Siihen menee ehkä puoli tuntia. Voisimmeko tavata huomenna kello 17 kirjaston kahvilassa? Tuon tietokoneen mukaan ja tarjoan kahvit.\n\nKiitos jo etukäteen!\n\nTerveisin\nAlina",
+      "transfer_fi": "Kirjoita ystävällesi ja kerro, että sait kutsun vanhempainiltaan. Kysy, mitä siellä yleensä tapahtuu ja mitä sinun kannattaa kysyä opettajalta.",
+      "feedback_uk": "Коли просиш про допомогу, скажи точно, з чим і на скільки часу: так людині легше погодитися.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:cf7fdda68273a0158c8bb506d01d3dca2be9a900f8015b7c6ee68b7b22660c75"
+      }
+    },
+    {
+      "id": "b1-clinic-036",
+      "level": "B1",
+      "topic": "society",
+      "genre": "formal_request",
+      "title_fi": "Lupa lapsen poissaoloon",
+      "prompt_fi": "Lapsesi on poissa koulusta kolme päivää, koska matkustatte sukulaisten luo. Kirjoita opettajalle. Kerro, milloin ja miksi lapsi on poissa, pyydä lupa poissaoloon ja kysy, mitä tehtäviä hänen pitää tehdä.",
+      "required": [
+        "päivät",
+        "syy",
+        "lupapyyntö",
+        "kysymys tehtävistä"
+      ],
+      "first_draft_fi": "Hei opettaja. Minun poika ei tule koulu. Me menemme matka. Hän tulee ensi viikolla. Anna tehtävät.",
+      "issues": [
+        {
+          "fragment_fi": "Minun poika ei tule koulu",
+          "why_uk": "«Куди?» — ілатив: «kouluun». І не сказано, як звати дитину, з якого вона класу і в які дні її не буде.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Me menemme matka",
+          "why_uk": "«Lähdemme matkalle». І вчителеві потрібна причина: на відсутність ти просиш дозволу, а не повідомляєш про неї.",
+          "focus": "task_fulfilment"
+        },
+        {
+          "fragment_fi": "Anna tehtävät",
+          "why_uk": "Наказ. У Фінляндії до вчителя часто звертаються на «ти», але ввічливо: «Voisitko kertoa, mitä tehtäviä hänen pitää tehdä?»",
+          "focus": "register"
+        }
+      ],
+      "model_fi": "Hei!\n\nOlen Marko Petrenkon äiti luokalta 3B. Pyydän Markolle lupaa olla poissa koulusta 14.–16.5. Matkustamme sukulaisten luo Puolaan, koska isoäitini täyttää 80 vuotta ja koko suku kokoontuu.\n\nVoisitko kertoa, mitä tehtäviä Markon pitää tehdä matkan aikana? Huolehdin siitä, että hän tekee ne. Marko palaa kouluun maanantaina 19.5.\n\nYstävällisin terveisin\nOksana Petrenko",
+      "transfer_fi": "Kirjoita päiväkodin johtajalle ja kysy vapaata hoitopaikkaa lapsellesi. Kerro lapsen ikä, milloin tarvitset paikan ja mitä kieliä lapsi puhuu.",
+      "feedback_uk": "Лист учителеві: чия дитина і з якого класу, точні дні, причина, прохання про дозвіл і питання про завдання.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:5aa499478d3411c4ecffb598d3440e5c83253ab62d67f74025676568556f440e"
+      }
+    },
+    {
+      "id": "b1-clinic-037",
+      "level": "B1",
+      "topic": "society",
+      "genre": "opinion",
+      "title_fi": "Kannattaako tehdä vapaaehtoistyötä?",
+      "prompt_fi": "Kirjoita mielipide: kannattaako tehdä vapaaehtoistyötä, vaikka siitä ei saa palkkaa? Kerro kantasi, kaksi perustelua ja yksi vastaväite.",
+      "required": [
+        "selkeä kanta",
+        "perustelu 1",
+        "perustelu 2",
+        "vastaväite"
+      ],
+      "first_draft_fi": "Vapaaehtoistyö on ilman raha. Minä autan vanhat ihmiset. Se on kiva ja minä opin suomea. Kaikki pitää tehdä.",
+      "issues": [
+        {
+          "fragment_fi": "ilman raha",
+          "why_uk": "Після ilman — партитив: «ilman rahaa», а точніше «ilman palkkaa». Природніше: «Vapaaehtoistyöstä ei saa palkkaa».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "autan vanhat ihmiset",
+          "why_uk": "Auttaa вимагає партитива: «autan vanhoja ihmisiä» або «vanhuksia».",
+          "focus": "rektio"
+        },
+        {
+          "fragment_fi": "Kaikki pitää tehdä",
+          "why_uk": "«Усі мусять» — із генітивом: «Kaikkien pitäisi tehdä vapaaehtoistyötä». Та чи справді всі? Подумай про тих, хто не має часу чи сил.",
+          "focus": "grammar"
+        }
+      ],
+      "model_fi": "Minun mielestäni vapaaehtoistyötä kannattaa tehdä, vaikka siitä ei makseta palkkaa. Ensinnäkin siinä tutustuu uusiin ihmisiin ja oppii kieltä: minä autan vanhuksia kerran viikossa ja puhun heidän kanssaan koko ajan suomea. Toiseksi vapaaehtoistyöstä saa kokemusta, jonka voi mainita työhakemuksessa. Toisaalta kaikilla ei ole siihen aikaa tai voimia, esimerkiksi jos on pieniä lapsia tai raskas työ. Siksi jokainen saa päättää itse, mutta minä suosittelen vapaaehtoistyötä.",
+      "transfer_fi": "Kirjoita mielipide siitä, pitäisikö nuorten saada äänestää jo 16-vuotiaina.",
+      "feedback_uk": "Причина з власного життя (допомагаю раз на тиждень і весь час говорю фінською) робить думку переконливою.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок є педагогічною ілюстрацією, його ніхто офіційно не оцінював як YKI 3.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-writing",
+        "content_hash": "sha256:a53c2632f67cf4e0d832f62039b903eaf6b2fcd864bc9fad1ee95269b5bc6ef1"
       }
     }
   ]
