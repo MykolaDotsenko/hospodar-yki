@@ -609,6 +609,7 @@
       "lesson_id": "b2-picture-shared-outdoor-spaces",
       "image_id": "tampere-isolammen-koirapuisto",
       "level": "B2.1",
+      "title_uk": "Майданчик для собак",
       "topic": "environment",
       "skills": [
         "speaking",
@@ -622,12 +623,18 @@
       "transfer_prompt_fi": "Kaupungin asukaskokouksessa keskustellaan uuden liikuntapaikan sijoittamisesta. Esitä ratkaisu, joka huomioi sekä aktiivisten käyttäjien että lähialueen asukkaiden tarpeet.",
       "response_status": "ungraded",
       "availability_source": "assets/images/pictures/available.json",
-      "later_fi": "Viikon kuluttua: ehdota yhtä parannusta uuteen yhteiseen tilaan, perustele se ja huomioi mahdollinen vastaväite."
+      "later_fi": "Viikon kuluttua: ehdota yhtä parannusta uuteen yhteiseen tilaan, perustele se ja huomioi mahdollinen vastaväite.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:707864f74d5c262132289eafbcf3d106c2010043edff2062f02b95fb069471fb"
+      }
     },
     {
       "lesson_id": "a2-picture-library-machine",
       "image_id": "helsinki-herttoniemi-lainausautomaatti",
       "level": "A2.2",
+      "title_uk": "Автомат у бібліотеці",
       "topic": "culture",
       "skills": [
         "speaking",
@@ -641,12 +648,18 @@
       "transfer_prompt_fi": "Olet uimahallissa. Portti ei aukea kortillasi. Pyydä työntekijältä apua.",
       "response_status": "ungraded",
       "availability_source": "assets/images/pictures/available.json",
-      "later_fi": "Huomenna: kerro, miten pyydät apua, kun itsepalvelulaite ei toimi."
+      "later_fi": "Huomenna: kerro, miten pyydät apua, kun itsepalvelulaite ei toimi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:31a39e9f0b62de9a885420f57ad08addc8617da8900b77e0beee1c91109bd5c4"
+      }
     },
     {
       "lesson_id": "a1-picture-checkout",
       "image_id": "tuuri-ruokapuodin-kassat",
       "level": "A1.3",
+      "title_uk": "Каси в продуктовому магазині",
       "topic": "services",
       "skills": [
         "speaking",
@@ -660,12 +673,18 @@
       "transfer_prompt_fi": "Olet kahvilassa. Kysy, voitko maksaa käteisellä.",
       "response_status": "ungraded",
       "availability_source": "assets/images/pictures/available.json",
-      "later_fi": "Huomenna: kysy kaupassa, mikä kassa on auki."
+      "later_fi": "Huomenna: kysy kaupassa, mikä kassa on auki.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:de2eaefbd57e3f6bf41bada3b6b52517a07150c813aa33e49d1b51765bb5f01c"
+      }
     },
     {
       "lesson_id": "b1-picture-laundry-reservation",
       "image_id": "helsinki-pesutupa-1990",
       "level": "B1.1",
+      "title_uk": "Пральня 1990 року",
       "topic": "housing",
       "skills": [
         "speaking",
@@ -679,26 +698,37 @@
       "transfer_prompt_fi": "Saunavuorosi alkaa, mutta edellinen käyttäjä ei ole vielä lähtenyt. Sovi tilanteesta kohteliaasti.",
       "response_status": "ungraded",
       "availability_source": "assets/images/pictures/available.json",
-      "later_fi": "Viikon kuluttua: pyydä kohteliaasti naapuria noudattamaan yhteisen tilan varausaikaa."
+      "later_fi": "Viikon kuluttua: pyydä kohteliaasti naapuria noudattamaan yhteisen tilan varausaikaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:f37a1925e6aacb4d51965fe82e525c3ba97369ebb33a5c128fc11d0f53d0582a"
+      }
     },
     {
       "lesson_id": "b2-picture-heritage-reuse",
       "image_id": "fiskars-pesutupa-1860",
       "level": "B2.1",
+      "title_uk": "Стара пральня у Фіскарсі",
       "topic": "culture",
       "skills": [
         "speaking",
         "writing"
       ],
-      "initial_prompt_fi": "Kuvassa on vuonna 1860 rakennettu pesutupa Fiskarsissa. Esitä kaksi perusteltua vaihtoehtoa sille, miten vanhaa rakennusta voisi käyttää nykyään.",
+      "initial_prompt_fi": "Kuvassa on vuonna 1860 rakennettu pesutupa Fiskarsissa. Kuvittele, että rakennukselle etsitään uutta käyttöä. Esitä kaksi perusteltua vaihtoehtoa sille, miten vanhaa rakennusta voisi käyttää nykyään.",
       "scaffold_after_attempt_fi": [
-        "Rakennuksen historia on säilyttämisen arvoinen, mutta sille pitäisi löytää myös käytännön käyttöä.",
+        "Rakennus on historiansa vuoksi säilyttämisen arvoinen, mutta sille pitäisi löytää myös käytännön käyttöä.",
         "Yksi mahdollisuus olisi kunnostaa rakennus yhteiseksi kokoontumispaikaksi."
       ],
       "transfer_prompt_fi": "Kunnassa päätetään tyhjillään olevan vanhan koulun tulevaisuudesta. Ehdota ratkaisua, huomioi kustannukset ja toinen näkökulma.",
       "response_status": "ungraded",
       "availability_source": "assets/images/pictures/available.json",
-      "later_fi": "Viikon kuluttua: perustele, miten vanhaa julkista rakennusta voisi hyödyntää nykyään."
+      "later_fi": "Viikon kuluttua: perustele, miten vanhaa julkista rakennusta voisi hyödyntää nykyään.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:a7d46210e94f0ea57375c8ccb176da11b4fd54903f39bf49bb431f4d36ccf636"
+      }
     }
   ],
   "method": {

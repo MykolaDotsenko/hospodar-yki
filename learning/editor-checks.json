@@ -192,66 +192,6 @@
           "file": "learning/exercises/a1/audio-visual/lessons.json",
           "id": "av-a22-julkiset-6",
           "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
-        },
-        {
-          "file": "learning/exercises/a1/image-led/lessons.json",
-          "id": "b2-picture-shared-outdoor-spaces",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a21-koirasuomea-1",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a22-koirasuomea-2",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-b11-koirasuomea-3",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/image-led/lessons.json",
-          "id": "a2-picture-library-machine",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/image-led/lessons.json",
-          "id": "a1-picture-checkout",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/image-led/lessons.json",
-          "id": "b1-picture-laundry-reservation",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/image-led/lessons.json",
-          "id": "b2-picture-heritage-reuse",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a13-checkout-price",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a13-library-directions",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a13-neighbour-smalltalk",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a21-cafe-food",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
         }
       ]
     },
@@ -431,38 +371,7 @@
           "id": "ytm-miten-se-kirjoitetaan"
         }
       ],
-      "unchecked": [
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-luontosuhde",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-koti-ja-naapurit",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-kirjastokortti",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-opiskelijan-arki",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-tyopaikan-etasaannot",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-ruokakaupan-keskustelut",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        }
-      ]
+      "unchecked": []
     },
     {
       "id": "2026-12-20-final",
@@ -1633,6 +1542,101 @@
         {
           "file": "learning/exercises/a1/image-led/photo-words-v1.json",
           "id": "pw-fiskars-pesutupa-1860"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-21-media18",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "answer_keys",
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-media18.md",
+      "not_checked_uk": "18 медіазавдань, що досі мали позначку «ще не вичитано»: 5 фото-місій, 7 місій «З живим голосом», 6 відеомісій YouTube. Редактор переглянув кожне фото, перевірив фінську, українську, рівень і те, чи перше завдання питає лише те, що учень може знати. Записи ніхто не прослухав, тож відповідність зразків звучанню не перевірена; відео ніхто не переглянув, тож завдання до них не вгадують змісту, а спираються лише на назву, опис і розділи. Ефект на учнів не виміряно.",
+      "files": [
+        "learning/exercises/a1/image-led/lessons.json",
+        "learning/exercises/a1/audio-visual/lessons.json",
+        "sources/youtube/youtube-video-missions-2026-12.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b2-picture-shared-outdoor-spaces"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-library-machine"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a1-picture-checkout"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-laundry-reservation"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b2-picture-heritage-reuse"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-koirasuomea-1"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a22-koirasuomea-2"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-b11-koirasuomea-3"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-checkout-price"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-library-directions"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-neighbour-smalltalk"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-cafe-food"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-luontosuhde"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-koti-ja-naapurit"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kirjastokortti"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-opiskelijan-arki"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tyopaikan-etasaannot"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-ruokakaupan-keskustelut"
         }
       ],
       "unchecked": []

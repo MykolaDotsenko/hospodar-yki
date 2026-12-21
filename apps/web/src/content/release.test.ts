@@ -59,7 +59,7 @@ describe("release mode (owner decision 20.12.2026): no review gate — learners 
     expect(p.diagnostic && p.skillChecksAvailable && p.negotiation > 0 && p.peerSheet).toBe(true);
     expect(p.words).toBeGreaterThan(0);
   });
-  it("media intakes reach release: every non-withheld photo and video mission, with unproofread notes on the new ones", async () => {
+  it("media intakes reach release: every non-withheld photo and video mission; once proofread (round 2026-12-21-media18) they carry no unproofread note", async () => {
     vi.resetModules();
     vi.stubEnv("VITE_HOSPODAR_CHANNEL", "release");
     const [pictures, external, release] = await Promise.all([import("./pictureMissions.ts"), import("./externalMissions.ts"), import("./release.ts")]);
@@ -72,8 +72,8 @@ describe("release mode (owner decision 20.12.2026): no review gate — learners 
     const newVideos = ["ytm-luontosuhde", "ytm-koti-ja-naapurit", "ytm-kirjastokortti", "ytm-opiskelijan-arki", "ytm-tyopaikan-etasaannot", "ytm-ruokakaupan-keskustelut"];
     for (const id of newPictures) expect(ids).toContain(id);
     for (const id of newVideos) expect(videos.map(v => v.id)).toContain(id);
-    // Not proofread yet is a visible note, not a reason to block release (owner decision 20.12).
-    for (const id of [...newPictures, ...newVideos]) expect(release.showsDraft(id), id).toBe(true);
+    // They reached release before they were proofread, with the note (owner decision 20.12); round 2026-12-21-media18 removed it.
+    for (const id of [...newPictures, ...newVideos]) expect(release.showsDraft(id), id).toBe(false);
     vi.resetModules();
     vi.stubEnv("VITE_HOSPODAR_CHANNEL", "beta");
     const beta = await import("./pictureMissions.ts");

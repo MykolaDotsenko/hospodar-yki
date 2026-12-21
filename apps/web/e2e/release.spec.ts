@@ -64,7 +64,8 @@ test.describe("release build", () => {
     await expect(page.getByTestId("release-notice")).toContainText(/Збірка випуску: завдань у ній зараз [1-9]\d*\./);
     await expect(page.locator(".qualification")).toContainText("вичитав і виправив мовний редактор-ШІ");
     await expect(page.locator(".qualification")).toContainText("Кілька завдань із невиправленою помилкою в цій збірці не показано.");
-    await expect(page.locator(".qualification")).toContainText("Завдання, які ще не вичитано, позначено.");
+    // Since round 2026-12-21-media18 every exercise in this build is proofread, so Home no longer says some are marked.
+    await expect(page.locator(".qualification")).not.toContainText("ще не вичитано");
     await expect(page.locator("footer")).toContainText("Збірка випуску.");
     await expect(page.locator("footer").getByRole("link", { name: /рецензента/ })).toHaveCount(0);
     await expect(page.locator("body")).not.toContainText("S2");
@@ -126,12 +127,13 @@ test.describe("release build", () => {
 
 test.describe("release build outdoor intake", () => {
   test.use({ baseURL: "http://127.0.0.1:4174/" });
-  test("new licensed media mission reaches release with an honest not-yet-proofread note", async ({ page }) => {
+  test("new licensed media mission reaches release; once proofread (round 2026-12-21-media18) it carries no not-yet-proofread note", async ({ page }) => {
     await home(page);
     await page.getByTestId("nav-pictures").click();
     await page.getByRole("button", { name: /Невимушена розмова: погода/ }).click();
     await expect(page.getByTestId("voice-source").locator("audio")).toHaveAttribute("src", /koirasuomea-3/);
-    await expect(page.locator(".draft-note")).toContainText("ще не вичитано мовним редактором");
+    await expect(page.locator(".draft-note")).toHaveCount(0);
+    await expect(page.locator("[data-trust-note]:not([data-trust-note=\"checked\"])")).toHaveCount(0);
     await expect(page.locator("body")).not.toContainText("S2");
   });
 });

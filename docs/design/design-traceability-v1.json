@@ -6039,7 +6039,7 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "media intakes reach release: every non-withheld photo and video mission, with unproofread notes on the new ones"
+          "contains": "media intakes reach release: every non-withheld photo and video mission; once proofread (round 2026-12-21-media18) they carry no unproofread note"
         },
         {
           "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
