@@ -8,6 +8,12 @@ const items = learnerPool((data as unknown as { items: ClinicItem[] }).items);
 if (!items.every(validateClinicItem)) throw new Error("writing-repair-clinic.json has an invalid item");
 export const clinicItems = items;
 
+/** Ukrainian names of an issue's kind. Every focus used in the bank has one (content test): a learner never reads «task_fulfilment». */
+export const FOCUS_UK: Record<string, string> = {
+  clarity: "зрозумілість", grammar: "граматика", register: "стиль", vocabulary: "лексика", content: "зміст", coherence: "зв'язність",
+  rektio: "керування дієслова", task_fulfilment: "умови завдання", reasoning: "аргументи", completeness: "повнота", relevance: "доречність",
+};
+
 /**
  * Wider self-check criteria for an own text (learning/exercises/b1/feedback-rubrics.json, CURATED-09). Labels only:
  * the file's weights are internal heuristics, not OPH weights (R04), so no weight, score or level is ever shown.

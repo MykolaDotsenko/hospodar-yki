@@ -2239,6 +2239,139 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-21-writing",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-writing.md",
+      "not_checked_uk": "Перевірено 28 завдань клініки письма: 27 нових (b1-clinic-011…037) і виправлене пояснення в b1-clinic-010. Вичитано фінську мову завдань, чернеток і зразків, пояснення українською та відповідність зразка всім чотирьом пунктам завдання. Зразок — один із можливих текстів, а не єдиний правильний; складність завдань між собою не вирівняно; текст учня застосунок не оцінює; ефект на навчання не виміряно.",
+      "files": [
+        "learning/exercises/b1/high-yield/writing-repair-clinic.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-010"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-011"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-012"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-013"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-014"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-015"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-016"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-017"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-018"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-019"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-020"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-021"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-022"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-023"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-024"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-025"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-026"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-027"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-028"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-029"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-030"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-031"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-032"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-033"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-034"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-035"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-036"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-037"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [
