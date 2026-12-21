@@ -258,6 +258,11 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .choices-set { border: 0; padding: 0; margin: var(--space-base) 0; display: block; }
 .choices-set > * + * { margin-top: var(--space-sm); }
 .choices-set > legend + * { clear: left; margin-top: 0; }
+/* Six two-line rows (set name + size and state): no extra gap between rows, so «Aloita» stays within three phone screens; every row is still taller than 44px. */
+.set-list > .radio + .radio { margin-top: 0; }
+.set-list > .radio { padding-block: 5px; }
+.coverage-lines { margin: 0 0 var(--space-sm); padding-left: 1.2em; }
+.coverage-lines li { margin: 2px 0; }
 .choices-set legend { font-weight: 700; margin-bottom: var(--space-base); float: left; width: 100%; padding: 0; }   /* float = not a "rendered legend": WebKit then wraps a long Finnish question instead of widening the page (R10-16) */
 .choice { position: relative; width: 100%; min-height: 44px; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 36px 12px var(--space-sm); border: 1px solid transparent; border-bottom-color: var(--stroke); background: none; color: var(--ink); cursor: pointer; }
 .choice > :first-child { font-weight: 700; color: var(--navy); }

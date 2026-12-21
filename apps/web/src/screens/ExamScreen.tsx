@@ -137,7 +137,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
             <h3><span>{SKILL_UK[g.skill]}</span> <span lang="fi" className="muted">· {SKILL_FI[g.skill]}</span></h3>
             {g.sources.map(src => (
               <Fragment key={src.sourceId}>
-                {src.heading && <p className="answer-source">{g.skill === "listening" ? "Запис" : "Текст"}: <span lang="fi">{src.heading}</span></p>}
+                {src.heading && <p className="answer-source">{g.skill === "listening" ? "Запис" : g.skill === "reading" ? "Текст" : "Завдання"}: <span lang="fi">{src.heading}</span></p>}
                 <ol className="skill-lines">
                   {src.details.map(d => {
                     const it = items.find(x => x.id === d.id)!;
@@ -149,8 +149,8 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onFocus }:
                       {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
                       {mine && <> · твоя відповідь: <span lang="fi">{mine}</span></>}
                       {key && <> · ключ: <span lang="fi">{key}</span></>}
-                      {/* A short open reading answer is not marked; like a key, its authored example follows the learner's own answer. */}
-                      {d.status === "ungraded" && it.skill === "reading" && exampleAnswerFor(d.id) &&
+                      {/* A short open reading or listening answer is not marked; like a key, its authored example follows the learner's own answer. */}
+                      {d.status === "ungraded" && (it.skill === "reading" || it.skill === "listening") && exampleAnswerFor(d.id) &&
                         <> · приклад відповіді: <span lang="fi" data-testid="exam-example">{exampleAnswerFor(d.id)}</span></>}
                       {/* An open answer (writing, a typed speaking plan, a short reading answer) can be read again after the finish —
                           the learner's own words, never a model or a mark. */}
@@ -387,12 +387,12 @@ function ExamSetup({ error, repository, onStart, onHome }: { error: string | nul
       {plan?.due && <p className="feedback warn" role="status" data-testid="exam-retest">Сьогодні — повторна перевірка: минуло 14 днів після репетиції {uaDate(plan.lastOn!)}. Незнайомий набір: {titleOf(plan.unseenBlueprint)}.</p>}
       {plan && !plan.due && plan.retestOn && !plan.noneLeft && <p className="muted" data-testid="exam-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів після останньої репетиції.</p>}
       {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна репетиція покаже знайомі завдання; нові набори з'являться, коли банк завдань поповниться.</p>}
-      <fieldset className="choices-set">
+      <fieldset className="choices-set set-list">
         <legend>Набір завдань</legend>
         {examBlueprints.map(b => {
           const st = statuses.find(x => x.blueprintId === b.id);
           return <label key={b.id} className="radio"><input type="radio" name="bp" checked={blueprint === b.id} onChange={() => { setPicked(true); setBlueprint(b.id); }} />
-            <span>{b.title_uk}<small className="muted radio-note">{!st || st.seen.length === 0 ? "ще не бачив(ла)" : `уже бачив(ла): ${st.seen.map(k => SKILL_UK[k]).join(", ")}`}</small></span></label>;
+            <span>{b.title_uk}<small className="muted radio-note">{countUk(itemsFor(b.id).length, ["завдання", "завдання", "завдань"])} · {!st || st.seen.length === 0 ? "ще не бачив(ла)" : `уже бачив(ла): ${st.seen.map(k => SKILL_UK[k]).join(", ")}`}</small></span></label>;
         })}
         <ExamCoverage blueprintId={blueprint} />
         {repeat.length > 0 && <p className="feedback warn" role="status">Ці завдання ({repeat.map(k => SKILL_UK[k]).join(", ")}) ти вже бачив(ла). Результат покаже повторення знайомого, а не нову перевірку.</p>}

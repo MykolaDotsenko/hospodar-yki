@@ -41,7 +41,11 @@ def main():
     story_manifest=ROOT/"learning/exercises/b1/audio-long/human-stories.json"
     if story_manifest.exists():
         stories={entry["audio_path"] for entry in load("learning/exercises/b1/audio-long/human-stories.json")["items"]}
-    require(seen==actual_sources|actual_tts|librivox|longfiles|stories,"Index doesn't match actual recording manifests")
+    exam=set()
+    exam_manifest=ROOT/"learning/exercises/b1/exam-patterns/practice-forms-v2.json"
+    if exam_manifest.exists():
+        exam={u["path"] for u in load("learning/exercises/b1/exam-patterns/practice-forms-v2.json")["listening"]}
+    require(seen==actual_sources|actual_tts|librivox|longfiles|stories|exam,"Index doesn't match actual recording manifests")
     require(len(plan["days"])==28,"Four week plan incomplete")
     ordered=[d["lesson_id"] for d in plan["days"] if d["lesson_id"]]
     require(len(ordered)==23 and len(set(ordered))==23,"Lesson coverage count")

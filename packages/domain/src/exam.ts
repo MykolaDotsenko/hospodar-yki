@@ -151,7 +151,8 @@ export function createSession(blueprintId: string, minutes = 0, now: Date = new 
   profile: { id: string; hash: string } | null = null, practiceChoices: PracticeChoices | null = null): ExamSession {
   if (practiceChoices !== null && !validPracticeChoices(practiceChoices)) throw new Error("Invalid practice choices");
   if (profile && !(/^[a-z0-9-]{3,60}$/.test(profile.id) && /^[0-9a-f]{8}$/.test(profile.hash))) throw new Error("Invalid exam profile");
-  if (!/^yki-mini-[a-z0-9-]+$/.test(blueprintId)) throw new Error("Unknown blueprint id");
+  // `yki-large-…` is a v2 form of apps/web only (examForms.ts); the legacy app knows the mini sets alone.
+  if (!/^yki-(mini|large)-[a-z0-9-]+$/.test(blueprintId)) throw new Error("Unknown blueprint id");
   if (!(PRACTICE_LIMITS_MINUTES as readonly number[]).includes(minutes)) throw new Error("Unsupported practice timer");
   if (Number.isNaN(now.getTime())) throw new Error("Invalid now");
   if (sessionId !== null && !SESSION_ID.test(sessionId)) throw new Error("Invalid session id");

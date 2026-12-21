@@ -6073,9 +6073,13 @@
         {
           "file": "apps/web/e2e/exam.spec.ts",
           "contains": "EXAM-03 subtest (speaking only) + draft autosave survives reload without navigation + EXAM-09 history after finish"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "exam bank form (speaking dialogue): every turn is its own task with the situation in view, in the order of the conversation; three writing tasks and four speaking parts in the large set; results name the part, nothing is marked"
         }
       ],
-      "gap": "Full and subset practice sessions exist, on the two mini rehearsals only (3+4+1+1 units); official partial-day profiles not modelled."
+      "gap": "Full and subset practice sessions exist on six sets (two older mini rehearsals, three mini sets and one large set of 37 tasks from the EXAM-only bank, 21.12.2026); none has the length or timing of the real exam; official partial-day profiles not modelled."
     },
     {
       "id": "EXAM-PILLAR-02",
@@ -6251,9 +6255,17 @@
         {
           "file": "app/tests/e04-timing-policy.test.mjs",
           "contains": "Only explicit practice timers are allowed and no official claim sneaks in"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "exam forms: parts stay contiguous in exam order; listening asks true/false and open questions too; a dialogue is one recorded turn per item under one source; no key is missing and none leaks into an open item"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "exam practice forms: six sets with their size; a mini set is called a practice subset, the large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
         }
       ],
-      "gap": "Two small mini rehearsals only; no full exam."
+      "gap": "Six practice sets, the largest with 37 tasks over all 13 task families; still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the listening recordings are one synthetic voice."
     },
     {
       "id": "EXAM-03",
@@ -13717,9 +13729,21 @@
         {
           "file": "apps/web/e2e/exam.spec.ts",
           "contains": "EXAM-03 subtest (speaking only) + draft autosave survives reload without navigation + EXAM-09 history after finish"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "exam forms: parts stay contiguous in exam order; listening asks true/false and open questions too; a dialogue is one recorded turn per item under one source; no key is missing and none leaks into an open item"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "exam practice forms: six sets with their size; a mini set is called a practice subset, the large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "exam bank form (speaking dialogue): every turn is its own task with the situation in view, in the order of the conversation; three writing tasks and four speaking parts in the large set; results name the part, nothing is marked"
         }
       ],
-      "gap": "Full and single-skill sessions exist only on two 9-item mini rehearsals; no full-length form (needs the S2-authored bank). The set-up screen now shows each set's structural coverage and calls a mini set a practice mini-form, never a full exam (TZ-EXAM-15 check)."
+      "gap": "Since 21.12.2026 a large practice set covers every one of the 13 task families in exam order (reading → listening → writing → speaking), and each part can be taken alone. It is not a full-length form: task counts per part and timing follow no verified E03 blueprint, the recordings are synthetic (one voice, not checked by ear), and the bank has one form's worth of items — a second unseen large set does not exist."
     },
     {
       "id": "TZ-EXAM-07",
@@ -13930,9 +13954,17 @@
         {
           "file": "apps/web/e2e/exam-rules.spec.ts",
           "contains": "exam coverage (TZ-EXAM-06/15): the chosen set says which of the 13 task types it covers and that it is a practice mini-form, not a full exam; nothing of it inside the attempt"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "exam coverage of the sets: families are derived from what an item is; all sets together cover the 13 task families; the large set alone covers 13 families, 9 topics and 6 functions; a mini set stays a practice subset"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "exam practice forms: six sets with their size; a mini set is called a practice subset, the large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
         }
       ],
-      "gap": "The coverage check exists (admitExamForm refuses a 'full' claim with any missing family, topic or function; families from the form's own ids via the E03 mapping) and the set-up screen shows each set's coverage (6 of 13 task types, a practice mini-form). No full form exists yet, and the minis do not declare topics or functions — that tagging is S2 work on the first full form."
+      "gap": "The coverage check runs on every set: families are derived from what an item is, topics and functions are declared per set and were confirmed by the language-editor round 2026-12-21-exam. The large set covers 13 families, 9 topics and 6 functions; the three new mini sets declare theirs; the two older mini sets (6 of 13 families) still declare no topics or functions. Coverage is structural: it says a family is present, not that its difficulty matches the exam."
     },
     {
       "id": "TZ-EXAM-16",
@@ -15234,9 +15266,13 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check"
+        },
+        {
+          "file": "apps/web/src/content/examForms.test.ts",
+          "contains": "exam-only bank: only content/exam.ts imports practice-forms-v2.json, and no other content file contains one of its ids"
         }
       ],
-      "gap": "EXAM items are excluded from LEARN pools (reading, practice). Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, keeps the last unseen set for the day-14 re-check and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and S2-authored parallel forms; the practice sets are not equated, so results across sets are never compared as a trend."
+      "gap": "EXAM items are excluded from LEARN pools (reading, practice); since 21.12.2026 the EXAM-only bank (25 units, four more sets) is a file no LEARN module imports, and a test fails when one of its ids appears in any other content file. Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, keeps the last unseen set for the day-14 re-check and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and parallel forms; the practice sets are not equated, so results across sets are never compared as a trend."
     },
     {
       "id": "learner-concept-map",

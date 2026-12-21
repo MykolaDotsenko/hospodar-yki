@@ -22,7 +22,7 @@ async function finishEmpty(page: Page) {
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
 }
 
-test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check; before day 14 the last unseen set says it would leave the re-check no new tasks", async ({ page }) => {
+test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check; no warning while other unseen sets remain", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await openExam(page);
   await expect(setLabel(page, /Міні-репетиція A/)).toContainText("ще не бачив(ла)");
@@ -42,9 +42,8 @@ test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to 
   await expect(setLabel(page, /Міні-репетиція B/).locator("input")).toBeChecked();          // unseen set by default
   await expect(setLabel(page, /Міні-репетиція A/)).toContainText("уже бачив(ла): Читання, Аудіювання, Письмо, Говоріння");
   await expect(page.getByTestId("exam-retest")).toContainText("з 17.11.2026");
-  await expect(page.getByTestId("exam-spends-retest")).toContainText("останній незнайомий набір");     // B is the only unseen set left
-  await expect(page.getByTestId("exam-spends-retest")).toContainText("з 17.11.2026 нових завдань не залишиться");
-  await expect(page.getByRole("button", { name: /Aloita/ })).toBeEnabled();                              // told, never blocked
+  await expect(page.getByTestId("exam-spends-retest")).toHaveCount(0);                                    // four more unseen sets remain: nothing to warn about
+  await expect(page.getByRole("button", { name: /Aloita/ })).toBeEnabled();
   await setLabel(page, /Міні-репетиція A/).locator("input").check();
   await expect(page.getByText(/ти вже бачив\(ла\)\. Результат покаже повторення знайомого/)).toBeVisible();
   await expect(page.getByTestId("exam-spends-retest")).toHaveCount(0);                                    // a repeat spends nothing
@@ -59,6 +58,38 @@ test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to 
   await expect(page.getByTestId("exam-retest")).toContainText("Міні-репетиція B");
   await expect(setLabel(page, /Міні-репетиція B/).locator("input")).toBeChecked();
   await expect(page.getByTestId("exam-spends-retest")).toHaveCount(0);                                    // due: this IS the re-check
+});
+
+test("the last unseen set (speaking-only subtest, five of six sets done): before day 14 it says the re-check would have no new tasks, never blocks the start; after it the plan says no unseen set is left", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.clock.install({ time: T0 });
+  await openExam(page);
+  const speakingOnly = async () => { for (const s of ["Читання", "Аудіювання", "Письмо"]) { const box = page.getByLabel(new RegExp(`${s} ·`)); if (await box.isChecked()) await box.uncheck(); } };
+  const finish = async () => {
+    await page.getByRole("button", { name: /Aloita/ }).click();
+    const end = page.getByRole("button", { name: "Lopeta koe" });
+    await expect(page.getByText(/Tehtävä 1 \/ \d+/)).toBeVisible();
+    for (let n = 0; n < 12 && !(await end.isVisible()); n++) { const now = await page.getByText(/Tehtävä \d+ \/ \d+/).innerText(); await page.getByRole("button", { name: "Seuraava" }).click(); await expect(page.getByText(now)).toHaveCount(0); }
+    await end.click(); await end.click();
+    await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+    await page.getByRole("button", { name: "Нова репетиція" }).click();
+  };
+  for (const set of [/Міні-репетиція A/, /Міні-репетиція B/, /Міні-репетиція C/, /Міні-репетиція D/, /Міні-репетиція E/]) {
+    await speakingOnly();
+    await expect(setLabel(page, set).locator("input")).toBeChecked();                                    // always the first set still unseen for speaking
+    await expect(page.getByTestId("exam-spends-retest")).toHaveCount(0);
+    await finish();
+  }
+  await speakingOnly();
+  await expect(setLabel(page, /Велика репетиція/).locator("input")).toBeChecked();
+  await expect(setLabel(page, /Міні-репетиція E/)).toContainText("уже бачив(ла): Говоріння");
+  await expect(page.getByTestId("exam-spends-retest")).toContainText("останній незнайомий набір");
+  await expect(page.getByTestId("exam-spends-retest")).toContainText("з 17.11.2026 нових завдань не залишиться");
+  await expect(page.getByRole("button", { name: /Aloita/ })).toBeEnabled();                              // told, never blocked
+  expect(await serious(page)).toEqual([]);
+  await finish();
+  await speakingOnly();
+  await expect(page.getByTestId("exam-retest")).toContainText("Незнайомих наборів для цих навичок більше немає");
 });
 
 test("Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade", async ({ page }) => {
