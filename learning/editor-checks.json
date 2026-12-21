@@ -192,66 +192,6 @@
           "file": "learning/exercises/a1/audio-visual/lessons.json",
           "id": "av-a22-julkiset-6",
           "reason_uk": "Нове завдання після раунду 19.12.2026; незалежна мовна перевірка та рецензія S2 ще потрібні."
-        },
-        {
-          "file": "learning/exercises/a1/image-led/lessons.json",
-          "id": "b2-picture-shared-outdoor-spaces",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a21-koirasuomea-1",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a22-koirasuomea-2",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-b11-koirasuomea-3",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/image-led/lessons.json",
-          "id": "a2-picture-library-machine",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/image-led/lessons.json",
-          "id": "a1-picture-checkout",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/image-led/lessons.json",
-          "id": "b1-picture-laundry-reservation",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/image-led/lessons.json",
-          "id": "b2-picture-heritage-reuse",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a13-checkout-price",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a13-library-directions",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a13-neighbour-smalltalk",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "learning/exercises/a1/audio-visual/lessons.json",
-          "id": "av-a21-cafe-food",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
         }
       ]
     },
@@ -431,38 +371,7 @@
           "id": "ytm-miten-se-kirjoitetaan"
         }
       ],
-      "unchecked": [
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-luontosuhde",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-koti-ja-naapurit",
-          "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-kirjastokortti",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-opiskelijan-arki",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-tyopaikan-etasaannot",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        },
-        {
-          "file": "sources/youtube/youtube-video-missions-2026-12.json",
-          "id": "ytm-ruokakaupan-keskustelut",
-          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
-        }
-      ]
+      "unchecked": []
     },
     {
       "id": "2026-12-20-final",
@@ -1633,6 +1542,700 @@
         {
           "file": "learning/exercises/a1/image-led/photo-words-v1.json",
           "id": "pw-fiskars-pesutupa-1860"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-21-media18",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "answer_keys",
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-media18.md",
+      "not_checked_uk": "18 медіазавдань, що досі мали позначку «ще не вичитано»: 5 фото-місій, 7 місій «З живим голосом», 6 відеомісій YouTube. Редактор переглянув кожне фото, перевірив фінську, українську, рівень і те, чи перше завдання питає лише те, що учень може знати. Записи ніхто не прослухав, тож відповідність зразків звучанню не перевірена; відео ніхто не переглянув, тож завдання до них не вгадують змісту, а спираються лише на назву, опис і розділи. Ефект на учнів не виміряно.",
+      "files": [
+        "learning/exercises/a1/image-led/lessons.json",
+        "learning/exercises/a1/audio-visual/lessons.json",
+        "sources/youtube/youtube-video-missions-2026-12.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b2-picture-shared-outdoor-spaces"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-library-machine"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a1-picture-checkout"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-laundry-reservation"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b2-picture-heritage-reuse"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-koirasuomea-1"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a22-koirasuomea-2"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-b11-koirasuomea-3"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-checkout-price"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-library-directions"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-neighbour-smalltalk"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-cafe-food"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-luontosuhde"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-koti-ja-naapurit"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kirjastokortti"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-opiskelijan-arki"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tyopaikan-etasaannot"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-ruokakaupan-keskustelut"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-21-medialibrary",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-medialibrary.md",
+      "not_checked_uk": "Медіатека: 166 власних фінських питань під 110 посиланнями на YouTube і 8 завдань після серій Yle Areena «Asiointisuomea» з українськими поясненнями. Редактор перевірив фінську, українську й те, що питання не вигадує змісту, якого немає в назві, описі чи розділах відео. Самі відео ніхто не переглянув, тож чи можна відповісти на кожне питання саме з відео — не перевірено. Метадані посилань (назви, рівні, розділи) — це дані видавців, не предмет вичитки.",
+      "files": [
+        "sources/youtube/youtube-catalog.json",
+        "sources/publishers/publisher-episode-catalog.json"
+      ],
+      "units": [
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kuuntelu-behm-b1"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-veera-interview"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kata-job-interview"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-lauran-day-1"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-lauran-day-2"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-janet-flu"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-speaking-1"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-speaking-more"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-speaking-situations"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-writing-listening-2026"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-writing-opinion"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-illatiivi"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-partitiivi-short"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-partitiivi-deep"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-hotelli-booking"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-hotelli-checkin2"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-hotelli-laundry"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-hotelli-parking"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-hotelli-checkin1"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-finnish-flow-mornings"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-finnishpod101-20-dialogues"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-finnishpod101-intermediate"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-finnished-puhekieli-difference"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-katchats-cottage"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-harjoitus-email"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-finnishtogo-yki-strategy"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-random-finnish-mari-learning"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-katchats-ko-ks"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-katchats-turku"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-noora-spoken-questions"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-aleksei-tyo"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-apartment-hunting"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-moving-home"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-job-interview"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-hospital-visit"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-first-office-day"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-nurse-day"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-real-life-day"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-b1b2-asumiskustannukset"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-adan-vicky-yki-yhteydenotot"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-coffee-phrases"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-adan-vicky-yki-kielet"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-katchats-natural-malta"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-adan-vicky-two-news"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r5-9Ec6inVRHRg"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r5-SEtwic9RjhE"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r5-cJmmKAmAslw"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-01"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-02"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-03"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-04"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-05"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-06"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-07"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-08"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-09"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-10"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-11"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-12"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-13"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-14"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-15"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-16"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-17"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-01"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-02"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-03"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-04"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-05"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-06"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-07"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-08"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-09"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-10"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-11"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-12"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-13"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-14"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-15"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-16"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-17"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-3DvxBATpolI"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-Xvc3o_bSuVE"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-BaQDWfmSCr8"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-0GH96AugGQ0"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r8-dKVH9RdVWe4"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r8-yg-GhYaz8_g"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-zXbGZRreviQ"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-b5vRd_mewAA"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-daoqPxNkTBc"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-gZmo6Foc8AY"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-PS0RI2cYsZY"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-hlYcqHy71Ow"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-4MvCBuobrCQ"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-N9xCz300xfI"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-rVGhiwqKZUU"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-UF6I9JNhmJY"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-9hDXrP2sGOo"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-KxoUL4GJEk4"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-aO6c6oyCnis"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-1oFeLZ8SQp4"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-JeveJfwJYSQ"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-KMIYumlRUUw"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-uKfmvGHqK08"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-UQ9fqwpPg80"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-4LxdRgTNtUo"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-7XLIWBEjyVA"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-J2v0V4HpBDM"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-Pr8vZqbZI1w"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-iDtj5nGpGwU"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-return-clothes"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-take-home-insurance"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-bank-card"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-try-discount"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-cafe"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-grocery-offers"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-library-search"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-child-clothes"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-21-libraryb21",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "answer_keys",
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-libraryb21.md",
+      "not_checked_uk": "Перевірено лише 10 нових текстів рівня B2.1 «Бібліотеки для читання» з питаннями, ключами, місцями в тексті, завданнями й перекладами слів. Рівень — авторська оцінка, не виміряна на учнях; правила про омайсхоіто, споживчі права, ремонт труб і шахрайські повідомлення перевірено за знаннями редактора, не за текстами законів чи сайтами установ у цей день.",
+      "files": [
+        "learning/exercises/b1/reading-library/graded-reading-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-tekoaly"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-omaishoito"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-kouluruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-talvipyoraily"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-kieli-tyossa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-sahkokatko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-reklamaatio"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-huijausviestit"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-putkiremontti"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-opinnot-tyon-ohessa"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-21-collocations",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "answer_keys",
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-collocations.md",
+      "not_checked_uk": "Перевірено лише 6 наборів «Сталі звороти: яке дієслово?»: чи ключ єдиний серед трьох варіантів, правила, переклади й завдання. Речення корпусу UD Finnish-FTB не переписано, тож у них лишаються книжні, розмовні чи застарілі слова (ottanette, niitten, ranskatar), які пояснено в правилах або перекладах. Частоту зворотів у сучасній мові не виміряно; ефект на навчання не виміряно.",
+      "files": [
+        "learning/exercises/b1/grammar/corpus-collocations-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-tehda"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-ottaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-kayda"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-huomio"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-saada"
         }
       ],
       "unchecked": []

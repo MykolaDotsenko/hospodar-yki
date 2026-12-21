@@ -8,13 +8,9 @@ type Withheld = { file: string; id: string; reason_uk: string };
 const rounds = (registry as unknown as { rounds: Round[] }).rounds;
 const withheld = new Set(((registry as unknown as { withheld?: Withheld[] }).withheld ?? []).map(w => `${w.file}#${w.id}`));
 const learnUnits = reviewBanks.flatMap(b => b.units.map(u => ({ bank: b.id, ...u })));
-// The final editor round preceded the outdoor intake. Keep its completeness guarantee for all older units;
-// only the named newly authored tasks may be pending, with their reasons preserved in the registry.
-const awaitingMediaEditor = new Set(["b2-picture-shared-outdoor-spaces", "av-a21-koirasuomea-1",
-  "av-a22-koirasuomea-2", "av-b11-koirasuomea-3", "ytm-luontosuhde", "ytm-koti-ja-naapurit",
-  "a2-picture-library-machine", "a1-picture-checkout", "b1-picture-laundry-reservation", "b2-picture-heritage-reuse",
-  "av-a13-checkout-price", "av-a13-library-directions", "av-a13-neighbour-smalltalk", "av-a21-cafe-food",
-  "ytm-kirjastokortti", "ytm-opiskelijan-arki", "ytm-tyopaikan-etasaannot", "ytm-ruokakaupan-keskustelut"]);
+// Since round 2026-12-21-media18 every LEARN unit is proofread or withheld for a named defect: nothing may wait for the editor.
+// A new unit fails this test until a round proofreads it; to ship one unread on purpose, name it here and list it as unchecked.
+const awaitingMediaEditor = new Set<string>();
 const explicitlyUnchecked = new Map(rounds.flatMap(r => r.unchecked).map(u => [`${u.file}#${u.id}`, u.reason_uk]));
 
 /**
@@ -30,7 +26,7 @@ async function loadAll() {
   const m = await Promise.all([
     import("./release.ts"), import("./cloze.ts"), import("./practice.ts"), import("./dialogues.ts"), import("./reading.ts"), import("./writingClinic.ts"),
     import("./listening.ts"), import("./pictureMissions.ts"), import("./transfer.ts"), import("./skillRetention.ts"), import("./media.ts"),
-    import("./diagnostic.ts"), import("./masterclasses.ts"), import("./externalMissions.ts"), import("./peerReview.ts"), import("./words.ts"), import("./places.ts"), import("./r08.ts"), import("./corpusDiscovery.ts"), import("./photoSituations.ts")]);
+    import("./diagnostic.ts"), import("./masterclasses.ts"), import("./externalMissions.ts"), import("./peerReview.ts"), import("./words.ts"), import("./places.ts"), import("./r08.ts"), import("./corpusDiscovery.ts"), import("./photoSituations.ts"), import("./externalLinks.ts"), import("./learnMore.ts")]);
   return { release: m[0], cloze: m[1], practice: m[2], dialogues: m[3], reading: m[4], clinic: m[5], listening: m[6], pictures: m[7], transfer: m[8],
     retention: m[9], media: m[10], diagnostic: m[11], masterclasses: m[12], external: m[13], peer: m[14], words: m[15], places: m[16] };
 }
@@ -69,7 +65,7 @@ describe("editor check: which content still carries the draft note", () => {
     for (const u of learnUnits.filter(x => withheld.has(`${x.file}#${x.id}`))) expect(release.showsDraft(u.id), u.id).toBe(true);
     expect(release.showsDraft("no-such-unit")).toBe(true);                // unknown: the note stays
   });
-  it("after the final editor round only the explicitly pending media intakes is unproofread and not withheld", async () => {
+  it("since round 2026-12-21-media18 no unit a learner sees is unproofread unless it is withheld for a named defect", async () => {
     const m = await loadAll();
     await Promise.all([import("./exam.ts")]);
     expect(m.release.unproofreadIds().sort()).toEqual([...awaitingMediaEditor].sort());

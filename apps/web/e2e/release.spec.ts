@@ -64,7 +64,8 @@ test.describe("release build", () => {
     await expect(page.getByTestId("release-notice")).toContainText(/Збірка випуску: завдань у ній зараз [1-9]\d*\./);
     await expect(page.locator(".qualification")).toContainText("вичитав і виправив мовний редактор-ШІ");
     await expect(page.locator(".qualification")).toContainText("Кілька завдань із невиправленою помилкою в цій збірці не показано.");
-    await expect(page.locator(".qualification")).toContainText("Завдання, які ще не вичитано, позначено.");
+    // Since round 2026-12-21-media18 every exercise in this build is proofread, so Home no longer says some are marked.
+    await expect(page.locator(".qualification")).not.toContainText("ще не вичитано");
     await expect(page.locator("footer")).toContainText("Збірка випуску.");
     await expect(page.locator("footer").getByRole("link", { name: /рецензента/ })).toHaveCount(0);
     await expect(page.locator("body")).not.toContainText("S2");
@@ -106,7 +107,7 @@ test.describe("release build", () => {
     expect(await axe(page)).toEqual([]);
   });
 
-  test("release build: the reviewer workspace is not reachable; the media library shows its questions with their note", async ({ page }) => {
+  test("release build: the reviewer workspace is not reachable; the media library shows its proofread questions without a draft note", async ({ page }) => {
     await page.goto("./#review");
     await expect(page.locator(".today")).toBeVisible();
     await expect(page.locator("body")).not.toContainText("Робоче місце рецензента");
@@ -114,7 +115,8 @@ test.describe("release build", () => {
     await page.locator("main button").filter({ hasText: "Медіатека" }).click();
     await expect(page.getByRole("heading", { name: "Медіатека" })).toBeVisible();
     await page.getByRole("tab", { name: "Зовнішні джерела" }).click();
-    await expect(page.locator("body")).toContainText("Питання до перегляду (ще не вичитано)");
+    await expect(page.locator("body")).toContainText("Питання до перегляду:");
+    await expect(page.locator("body")).not.toContainText("ще не вичитано");
     // Publisher titles may name the subject «S2» (suomi toisena kielenä, e.g. the VIERKO S2 textbook); no teacher review is mentioned.
     await expect(page.locator("body")).not.toContainText(/S2-викладач|викладач\S* S2|рецензі/);
     await home(page);
@@ -126,12 +128,13 @@ test.describe("release build", () => {
 
 test.describe("release build outdoor intake", () => {
   test.use({ baseURL: "http://127.0.0.1:4174/" });
-  test("new licensed media mission reaches release with an honest not-yet-proofread note", async ({ page }) => {
+  test("new licensed media mission reaches release; once proofread (round 2026-12-21-media18) it carries no not-yet-proofread note", async ({ page }) => {
     await home(page);
     await page.getByTestId("nav-pictures").click();
     await page.getByRole("button", { name: /Невимушена розмова: погода/ }).click();
     await expect(page.getByTestId("voice-source").locator("audio")).toHaveAttribute("src", /koirasuomea-3/);
-    await expect(page.locator(".draft-note")).toContainText("ще не вичитано мовним редактором");
+    await expect(page.locator(".draft-note")).toHaveCount(0);
+    await expect(page.locator("[data-trust-note]:not([data-trust-note=\"checked\"])")).toHaveCount(0);
     await expect(page.locator("body")).not.toContainText("S2");
   });
 });

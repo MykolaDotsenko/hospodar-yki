@@ -34,7 +34,7 @@ test("a learner is warned before keys are shown; the workspace lists every LEARN
   expect(await axe(page)).toEqual([]);
   await page.getByRole("button", { name: "Я рецензент(ка) — відкрити" }).click();
   await expect(page.getByRole("heading", { name: "Робоче місце рецензента" })).toBeVisible();
-  await expect(page.locator("tr[data-bank]")).toHaveCount(37);                       // + photo as a YKI situation (information-gap-decisions); + words of a photo (multimedia-dual-code); + graded reading library (extensive-reading); + corpus discovery sets (guided-corpus-discovery); + listening transcript glosses; + questions for a writing partner (peer-writing-with-prompts); + reading word glosses (IV2-01); + recordings, corpus forms, tenses, clock, video questions, masterclasses, external missions (CURATED-09); + YouTube video missions (CURATED-10); rubric labels hold no Finnish
+  await expect(page.locator("tr[data-bank]")).toHaveCount(40);                       // + collocation sets (corpus-collocation-noticing); + media library questions under YouTube links and Yle episodes; + photo as a YKI situation (information-gap-decisions); + words of a photo (multimedia-dual-code); + graded reading library (extensive-reading); + corpus discovery sets (guided-corpus-discovery); + listening transcript glosses; + questions for a writing partner (peer-writing-with-prompts); + reading word glosses (IV2-01); + recordings, corpus forms, tenses, clock, video questions, masterclasses, external missions (CURATED-09); + YouTube video missions (CURATED-10); rubric labels hold no Finnish
   await expect(page.getByTestId("review-summary")).toContainText("Твоїх рішень у цьому браузері: 0");
   await expect(page.getByText(/Завдання пробного іспиту тут не показано/)).toBeVisible();
   expect(await axe(page)).toEqual([]);
@@ -210,4 +210,22 @@ test("item-writing cues beside a key: «clearly the longest» and «only option 
     await page.getByRole("button", { name: "До банку", exact: true }).click();
   }
   expect(await axe(page)).toEqual([]);
+});
+
+test("a decision never waits for the hashes of the other units: with a slow hash the opened unit is recorded at once (regression: every unit was hashed one after another, so a growing repository blocked the first decision)", async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = crypto.subtle.digest.bind(crypto.subtle);
+    crypto.subtle.digest = ((algorithm: AlgorithmIdentifier, data: BufferSource) => new Promise(r => setTimeout(r, 40)).then(() => real(algorithm, data))) as typeof crypto.subtle.digest;
+  });
+  await openReviewer(page);
+  await page.getByLabel("Псевдонімний ідентифікатор рецензента").fill("ed-01");
+  await page.getByLabel("Псевдонімний ідентифікатор рецензента").press("Tab");
+  await page.getByRole("button", { name: "Фрази для життя" }).click();
+  await page.getByRole("list", { name: "Одиниці банку" }).getByRole("button").first().click();
+  await page.getByLabel("Повернути автору з причиною").check();
+  await page.getByLabel(RegExp("Ключ або прийнятні варіанти")).check();
+  await page.getByLabel("Що саме виправити").fill("Додай варіант без займенника.");
+  await page.getByRole("button", { name: "Записати рішення" }).click();
+  await expect(page.getByText(/Рішення «повернути» записано/)).toBeVisible({ timeout: 3000 });   // one after another: 40 ms × hundreds of units
+  await expect(page.getByRole("alert")).toHaveCount(0);
 });

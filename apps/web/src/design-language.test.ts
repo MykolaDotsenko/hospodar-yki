@@ -65,6 +65,7 @@ describe("form language: a ruled ledger, not a dashboard (DESIGN-11)", () => {
     expect(css).toMatch(/:root \{[^}]*font-size-adjust: 0\.53;/);                               // Arsenal/Finlandica (0.50) are not smaller than the fallback
     expect(css).toMatch(/\.reading-text \{[^}]*line-height: 1\.75; max-width: 31em; \}/);        // about 65–70 characters per line
     expect(css).toMatch(/\.prompt\.reading-text\[lang="fi"\] \{ font-weight: 400; \}/);
+    expect(css).toMatch(/\.reading-text \{ white-space: pre-line; \}/);                           // a text's own paragraphs and letter lines stay
     expect(css).toMatch(/:root\[data-font="system"\], :root\[data-font="system"\] \[lang="fi"\] \{ font-family: system-ui/);
     // Ukrainian inside a Finnish line (a label, a note) keeps its own face: Finlandica has no Cyrillic (WCAG 3.1.2, R10-01)
     expect(css).toMatch(/\[lang="fi"\] \[lang="uk"\] \{ font-family: "Arsenal"/);

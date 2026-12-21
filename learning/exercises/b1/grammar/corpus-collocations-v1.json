@@ -1,0 +1,541 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-21",
+  "name": "Collocation noticing: real Finnish verb + noun collocations where the Ukrainian verb misleads",
+  "kind": "licensed_third_party_derived_example_bank",
+  "count": 6,
+  "method_id": "corpus-collocation-noticing",
+  "provenance": {
+    "title": "Universal Dependencies / UD_Finnish-FTB (FTB1U, derived from FinnTreeBank 1 and VISK)",
+    "publisher": "FIN-CLARIN and contributors",
+    "citation": "FIN-CLARIN (2014), Finnish TreeBank 1, UD Finnish FTB. Grammatical example sentences adapted from Iso suomen kielioppi (VISK; Hakulinen et al., 2004).",
+    "source_url": "https://github.com/UniversalDependencies/UD_Finnish-FTB",
+    "source_commit": "bbf7b93e3af7833d7c03e80044ceb3ef2da6229b",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "copyright_notice_url": "https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/master/LICENSE.txt",
+    "transformations": [
+      "Selection of whole sentences by annotated case and dependency (structural query), then by hand for everyday topics and length mostly 4–11 tokens (delayed checks up to 24 where no shorter corpus sentence carries the collocation)",
+      "Punctuation whitespace normalized in text_fi; the original tokenized sentence kept in original_text_fi",
+      "In new_situation and delayed_check the verb of a verb + noun collocation replaced with ___; the original form is the key, offered among three forms of verbs a Ukrainian speaker might transfer (choices_fi)",
+      "Ukrainian glosses, hypothesis options and rules written for this app; no corpus text changed apart from the gap"
+    ]
+  },
+  "sets": [
+    {
+      "id": "col-tehda",
+      "kind": "collocation",
+      "title_uk": "Рішення, угода, вибір: яке дієслово?",
+      "focus_uk": "Сталі звороти: українське «прийняти» тут не підказка",
+      "examples": [
+        {
+          "source_id": "f1vhp-14922",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Tein päätöksen , että pidän talvilomani rästipäivät heti kun mahdollista .",
+          "text_fi": "Tein päätöksen, että pidän talvilomani rästipäivät heti kun mahdollista.",
+          "target_fi": "Tein päätöksen",
+          "gloss_uk": "Я вирішив(ла) якнайшвидше використати невикористані дні зимової відпустки."
+        },
+        {
+          "source_id": "qywl2-12546",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Päätökset oli tehty vuosina 1984 ja 1990 .",
+          "text_fi": "Päätökset oli tehty vuosina 1984 ja 1990.",
+          "target_fi": "Päätökset oli tehty",
+          "gloss_uk": "Рішення було ухвалено в 1984 і 1990 роках."
+        },
+        {
+          "source_id": "ue15o-14959",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Moottorintoimittaja oli tehnyt sopimuksen McLarenin kanssa .",
+          "text_fi": "Moottorintoimittaja oli tehnyt sopimuksen McLarenin kanssa.",
+          "target_fi": "tehnyt sopimuksen",
+          "gloss_uk": "Постачальник двигунів уклав угоду з McLaren."
+        },
+        {
+          "source_id": "a0s6f-15070",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Kun harrastuksia on paljon , joudutaan joskus tekemään valintoja .",
+          "text_fi": "Kun harrastuksia on paljon, joudutaan joskus tekemään valintoja.",
+          "target_fi": "tekemään valintoja",
+          "gloss_uk": "Коли захоплень багато, іноді доводиться робити вибір."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Яке дієслово фіни вживають у зворотах «прийняти рішення», «укласти угоду», «зробити вибір»?",
+        "options_uk": [
+          "ottaa («брати, приймати») — як українське «прийняти»",
+          "tehdä («робити») — в усіх трьох зворотах",
+          "У кожного звороту своє дієслово"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "Рішення, угоду, вибір і помилку фінською «роблять»: tehdä päätös (прийняти рішення), tehdä sopimus (укласти угоду), tehdä valinta (зробити вибір), tehdä virhe (зробити помилку). Українське «прийняти» тут не перекладають через ottaa: ottaa päätös — помилка. Додаток стоїть у знахідному відмінку (tein päätöksen) або в партитиві (tehdä valintoja). Часто кажуть і просто päättää (вирішити) або solmia sopimus (укласти угоду). Запам'ятовуй дієслово разом з іменником, як одне ціле; форма дієслова змінюється як завжди (tein, tehtiin, oli tehnyt).",
+      "new_situation": {
+        "source_id": "acq71-16164",
+        "source_file": "fi_ftb-ud-test.conllu",
+        "original_text_fi": "Tekisitte nyt edes ehdollisen päätöksen .",
+        "prompt_fi": "___ nyt edes ehdollisen päätöksen.",
+        "lemma_fi": "päätös",
+        "answer_fi": "Tekisitte",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "Ottaisitte",
+          "Tekisitte",
+          "Pitäisitte"
+        ],
+        "translation_uk": "Ухвалили б ви вже хоча б умовне рішення!"
+      },
+      "delayed_check": {
+        "source_id": "prf8p-9094",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Moni menehtyy tehdessään laskeutumisvaiheessa virheen .",
+        "prompt_fi": "Moni menehtyy ___ laskeutumisvaiheessa virheen.",
+        "lemma_fi": "virhe",
+        "answer_fi": "tehdessään",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "ottaessaan",
+          "antaessaan",
+          "tehdessään"
+        ],
+        "translation_uk": "Багато хто гине, коли припускається помилки під час спуску."
+      },
+      "transfer_prompt_uk": "Напиши фінською своє речення про рішення, яке ти ухвалив(ла), або про вибір, який ти зробив(ла) після переїзду до Фінляндії.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-collocations",
+        "content_hash": "sha256:e3b12817c4e0f8df01e380d4d9b73efd1d085bc232a75ce8a5c2bf01b2272770"
+      }
+    },
+    {
+      "id": "col-ottaa",
+      "kind": "collocation",
+      "title_uk": "З'ясувати, ризикнути, зв'язатися: яке дієслово?",
+      "focus_uk": "Сталі звороти: українською три різні дієслова",
+      "examples": [
+        {
+          "source_id": "e2r0p-7212",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Ota nyt siitä selvää !",
+          "text_fi": "Ota nyt siitä selvää!",
+          "target_fi": "Ota nyt siitä selvää",
+          "gloss_uk": "Та з'ясуй же це!"
+        },
+        {
+          "source_id": "dhjmb-5784",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "On hyvä ottaa edeltä käsin selvää kustannuksista",
+          "text_fi": "On hyvä ottaa edeltä käsin selvää kustannuksista",
+          "target_fi": "ottaa edeltä käsin selvää",
+          "gloss_uk": "Добре заздалегідь з'ясувати, скільки це коштуватиме."
+        },
+        {
+          "source_id": "ec51d-9763",
+          "source_file": "fi_ftb-ud-test.conllu",
+          "original_text_fi": "Älä yliarvioi itseäsi äläkä ota turhia riskejä .",
+          "text_fi": "Älä yliarvioi itseäsi äläkä ota turhia riskejä.",
+          "target_fi": "ota turhia riskejä",
+          "gloss_uk": "Не переоцінюй себе і не ризикуй даремно."
+        },
+        {
+          "source_id": "ttsac-16283",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Mikäli organisaationne kaipaa kartoittamista , ottanette yhteyttä !",
+          "text_fi": "Mikäli organisaationne kaipaa kartoittamista, ottanette yhteyttä!",
+          "target_fi": "ottanette yhteyttä",
+          "gloss_uk": "Якщо вашій організації потрібен аналіз, зв'яжіться з нами!"
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що спільного в цих зворотах?",
+        "options_uk": [
+          "Усі вони з ottaa, хоча українською дієслова різні: з'ясувати, ризикувати, зв'язатися",
+          "ottaa тут означає лише «взяти щось у руки»",
+          "Після ottaa іменник завжди стоїть у формі «куди» (-an, -een)"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "ottaa selvää (jostakin) — з'ясувати (щось); ottaa riski / ottaa riskejä — ризикувати; ottaa yhteyttä (johonkin) — зв'язатися (з кимось); ottaa osaa (johonkin) — брати участь (у чомусь); ottaa lääke — прийняти ліки. Українською тут здебільшого інші дієслова, а фінською одне — ottaa. Слова selvää, yhteyttä і osaa у цих зворотах завжди в партитиві. ottanette — рідкісна книжна форма; у житті кажуть Ottakaa yhteyttä!",
+      "new_situation": {
+        "source_id": "xpgs2-10664",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Se oli niin hyvä kysymys , että ryhdyin ottamaan siitä selvää .",
+        "prompt_fi": "Se oli niin hyvä kysymys, että ryhdyin ___ siitä selvää.",
+        "lemma_fi": "selvä",
+        "answer_fi": "ottamaan",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "antamaan",
+          "katsomaan",
+          "ottamaan"
+        ],
+        "translation_uk": "Це було таке добре запитання, що я взяв(ла)ся це з'ясовувати."
+      },
+      "delayed_check": {
+        "source_id": "crdaj-13268",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Sen sijaan ensi vuoden alun maailmancupin kilpailuihin suomalaiset ottavat osaa .",
+        "prompt_fi": "Sen sijaan ensi vuoden alun maailmancupin kilpailuihin suomalaiset ___ osaa.",
+        "lemma_fi": "osa",
+        "answer_fi": "ottavat",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "ottavat",
+          "tekevät",
+          "pitävät"
+        ],
+        "translation_uk": "Натомість у змаганнях Кубка світу на початку наступного року фіни братимуть участь."
+      },
+      "transfer_prompt_uk": "Напиши фінською, що тобі треба з'ясувати цього тижня (ottaa selvää) або з ким зв'язатися (ottaa yhteyttä).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-collocations",
+        "content_hash": "sha256:fddfd0c24f98f35f8aed104b3fbd25451008ab20bdffcb25995176699ed8d8dd"
+      }
+    },
+    {
+      "id": "col-pitaa",
+      "kind": "collocation",
+      "title_uk": "Піклуватися, бути на зв'язку: яке дієслово?",
+      "focus_uk": "Сталі звороти: «піклуватися», «бути на зв'язку», «розважатися»",
+      "examples": [
+        {
+          "source_id": "zkpvr-16071",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Pitäkää huolta toisistanne .",
+          "text_fi": "Pitäkää huolta toisistanne.",
+          "target_fi": "Pitäkää huolta",
+          "gloss_uk": "Піклуйтеся одне про одного."
+        },
+        {
+          "source_id": "gfibw-10585",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Postinjakaja pitää huolen , että Rautiaisen porstuassa riittää hellapuita .",
+          "text_fi": "Postinjakaja pitää huolen, että Rautiaisen porstuassa riittää hellapuita.",
+          "target_fi": "pitää huolen",
+          "gloss_uk": "Листоноша дбає, щоб у сінях Раутіайненів вистачало дров."
+        },
+        {
+          "source_id": "c2db8-16117",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Pidetään yhteyttä .",
+          "text_fi": "Pidetään yhteyttä.",
+          "target_fi": "Pidetään yhteyttä",
+          "gloss_uk": "Будьмо на зв'язку."
+        },
+        {
+          "source_id": "ahcke-16029",
+          "source_file": "fi_ftb-ud-test.conllu",
+          "original_text_fi": "Pidä hauskaa !",
+          "text_fi": "Pidä hauskaa!",
+          "target_fi": "Pidä hauskaa",
+          "gloss_uk": "Гарно проведи час!"
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що спільного в цих зворотах?",
+        "options_uk": [
+          "pitää тут означає «мусити»",
+          "Усі вони з pitää, хоча українською — «піклуватися», «бути на зв'язку», «розважатися»",
+          "Усі ці речення — у минулому часі"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "pitää huolta (jostakin) — піклуватися (про когось); pitää huolen (siitä, että…) — подбати (про те, щоб…); pitää yhteyttä (johonkin / jonkun kanssa) — підтримувати зв'язок; pitää hauskaa — розважатися, гарно проводити час; pitää kokous — провести збори; pitää paikkansa — відповідати дійсності. Українською тут різні дієслова, а фінською — pitää. Не плутай: pitää jostakin — подобатися; pitää + інфінітив — мусити.",
+      "new_situation": {
+        "source_id": "nxya6-5385",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Kokous pidetään ennen keskiviikkoa",
+        "prompt_fi": "Kokous ___ ennen keskiviikkoa",
+        "lemma_fi": "kokous",
+        "answer_fi": "pidetään",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "tehdään",
+          "pidetään",
+          "otetaan"
+        ],
+        "translation_uk": "Збори проведуть до середи."
+      },
+      "delayed_check": {
+        "source_id": "zemrp-10015",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Ja pidät sitten huolen , ettet sotke välejä , kun Ville-enon perinnön vuoksi joudutaan kuitenkin tulemaan jotenkin toimeen niitten kanssa .",
+        "prompt_fi": "Ja ___ sitten huolen, ettet sotke välejä, kun Ville-enon perinnön vuoksi joudutaan kuitenkin tulemaan jotenkin toimeen niitten kanssa.",
+        "lemma_fi": "huoli",
+        "answer_fi": "pidät",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "otat",
+          "pidät",
+          "teet"
+        ],
+        "translation_uk": "І ти вже подбай, щоб не зіпсувати стосунків: через спадщину дядька Вілле з ними все одно доведеться якось ладнати."
+      },
+      "transfer_prompt_uk": "Напиши фінською, з ким ти підтримуєш зв'язок (pitää yhteyttä) або про кого піклуєшся (pitää huolta).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-collocations",
+        "content_hash": "sha256:6ef9f6797e0611e49d7b4f80dd726c1f5848f095e8b150c71a2a8aaa92e477aa"
+      }
+    },
+    {
+      "id": "col-kayda",
+      "kind": "collocation",
+      "title_uk": "У магазин, до лікаря, переглянути: яке дієслово?",
+      "focus_uk": "Сталі звороти: «сходити» і «переглянути» фінською",
+      "examples": [
+        {
+          "source_id": "rjpqs-6822",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Siivoan ja pesen ja silitän , käyn kaupassa ja laitan ruokaa .",
+          "text_fi": "Siivoan ja pesen ja silitän, käyn kaupassa ja laitan ruokaa.",
+          "target_fi": "käyn kaupassa",
+          "gloss_uk": "Я прибираю, перу, прасую, ходжу в магазин і готую їсти."
+        },
+        {
+          "source_id": "rho28-11516",
+          "source_file": "fi_ftb-ud-test.conllu",
+          "original_text_fi": "Kävin lääkärillä ja kerroin ahdistuksesta .",
+          "text_fi": "Kävin lääkärillä ja kerroin ahdistuksesta.",
+          "target_fi": "Kävin lääkärillä",
+          "gloss_uk": "Я сходив(ла) до лікаря і розповів(ла) про свою тривогу."
+        },
+        {
+          "source_id": "uxojf-10842",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Ykkösdokumentissa käydään nopeasti läpi ranskattaren elämänvaiheet .",
+          "text_fi": "Ykkösdokumentissa käydään nopeasti läpi ranskattaren elämänvaiheet.",
+          "target_fi": "käydään nopeasti läpi",
+          "gloss_uk": "У документальному фільмі на першому каналі стисло розповідають про етапи життя француженки."
+        },
+        {
+          "source_id": "fdjm7-11088",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Lahdessa käytiin läpi muutama ravintola , Helsingissä kaksitoista .",
+          "text_fi": "Lahdessa käytiin läpi muutama ravintola, Helsingissä kaksitoista.",
+          "target_fi": "käytiin läpi",
+          "gloss_uk": "У Лахті перевірили кілька ресторанів, у Гельсінкі — дванадцять."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що помічаєш у формі місця після käydä у значенні «сходити»?",
+        "options_uk": [
+          "Після käydä у значенні «сходити» місце стоїть у формі «де» (kaupassa, lääkärillä), а не «куди»",
+          "käydä означає просто «йти», тому можна сказати й käydä kauppaan",
+          "käydä вживають лише тоді, коли йдеться про людей"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "käydä jossakin — сходити кудись і повернутися; місце стоїть у формі «де»: käydä kaupassa, käydä lääkärissä / lääkärillä, käydä töissä (ходити на роботу). Якщо важливий сам рух туди — mennä kauppaan (форма «куди»). käydä läpi — переглянути, обговорити по пунктах; käydä keskustelua — вести дискусію.",
+      "new_situation": {
+        "source_id": "ot7de-10971",
+        "source_file": "fi_ftb-ud-test.conllu",
+        "original_text_fi": "Minä käyn kaupassa jos vain ehdin .",
+        "prompt_fi": "Minä ___ kaupassa jos vain ehdin.",
+        "lemma_fi": "kauppa",
+        "answer_fi": "käyn",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "menen",
+          "käyn",
+          "teen"
+        ],
+        "translation_uk": "Я схожу в магазин, якщо тільки встигну."
+      },
+      "delayed_check": {
+        "source_id": "w4bxh-13463",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Väittivät löytäneensä sen vasta nyt käytyään läpi Hannan koulutavaroita .",
+        "prompt_fi": "Väittivät löytäneensä sen vasta nyt ___ läpi Hannan koulutavaroita.",
+        "lemma_fi": "läpi",
+        "answer_fi": "käytyään",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "käytyään",
+          "mentyään",
+          "tehtyään"
+        ],
+        "translation_uk": "Вони стверджували, що знайшли це лише тепер, переглянувши шкільні речі Ганни."
+      },
+      "transfer_prompt_uk": "Напиши фінською, куди ти зазвичай ходиш протягом тижня (käydä): магазин, робота, курси, лікар.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-collocations",
+        "content_hash": "sha256:ccae2dfda4979a9425288688edbb358642821f620066f3b65a55eee1ce253704"
+      }
+    },
+    {
+      "id": "col-huomio",
+      "kind": "collocation",
+      "title_uk": "Звернути увагу, попросити допомоги: яке дієслово?",
+      "focus_uk": "Сталі звороти зі словами «увага», «допомога», «порада»",
+      "examples": [
+        {
+          "source_id": "gq7yc-16613",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Kuinka asiaan ei ole kiinnitetty huomiota aikaisemmin ?",
+          "text_fi": "Kuinka asiaan ei ole kiinnitetty huomiota aikaisemmin?",
+          "target_fi": "kiinnitetty huomiota",
+          "gloss_uk": "Як так, що на це не звернули уваги раніше?"
+        },
+        {
+          "source_id": "lcnu9-10786",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Minä olen se , joka antaa sinulle neuvon .",
+          "text_fi": "Minä olen se, joka antaa sinulle neuvon.",
+          "target_fi": "antaa sinulle neuvon",
+          "gloss_uk": "Це я дам тобі пораду."
+        },
+        {
+          "source_id": "v0lth-10111",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Jemen on pyytänyt apua malarian torjuntaan .",
+          "text_fi": "Jemen on pyytänyt apua malarian torjuntaan.",
+          "target_fi": "pyytänyt apua",
+          "gloss_uk": "Ємен попросив допомоги в боротьбі з малярією."
+        },
+        {
+          "source_id": "so6vb-9103",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Vantaan poliisi pyytää yleisön apua löytääkseen kadonneen opiskelijan .",
+          "text_fi": "Vantaan poliisi pyytää yleisön apua löytääkseen kadonneen opiskelijan.",
+          "target_fi": "pyytää yleisön apua",
+          "gloss_uk": "Поліція Вантаа просить людей допомогти знайти зниклого студента."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Як фінською «звернути увагу на щось» (приділити чомусь увагу)?",
+        "options_uk": [
+          "tehdä huomio johonkin — як «зробити увагу»",
+          "kiinnittää huomiota johonkin — дослівно «прикріпити увагу»",
+          "ottaa huomiota johonkin — як «взяти увагу»"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "kiinnittää huomiota johonkin — звернути увагу на щось (huomiota зазвичай у партитиві, або kiinnittää huomionsa; «на що» — у формі «куди»: asiaan, liikenteeseen); pyytää apua — просити допомоги (kysyä — «питати» про інформацію; kysyä apua трапляється в розмові, але норма — pyytää apua); antaa neuvoja / neuvon — дати пораду; esittää kysymys — поставити запитання (у розмові частіше просто kysyä). Не плутай: tehdä huomio jostakin — помітити, зробити спостереження; kääntää huomionsa johonkin — перевести увагу; ottaa huomioon — врахувати.",
+      "new_situation": {
+        "source_id": "o0i4v-13429",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Onneksi molemmissa kaupungeissa on kiinnitetty paljon huomiota julkiseen liikenteeseen .",
+        "prompt_fi": "Onneksi molemmissa kaupungeissa on ___ paljon huomiota julkiseen liikenteeseen.",
+        "lemma_fi": "huomio",
+        "answer_fi": "kiinnitetty",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "otettu",
+          "kiinnitetty",
+          "tehty"
+        ],
+        "translation_uk": "На щастя, в обох містах приділили багато уваги громадському транспорту."
+      },
+      "delayed_check": {
+        "source_id": "c2xh0-3071",
+        "source_file": "fi_ftb-ud-test.conllu",
+        "original_text_fi": "Hän esiintyi turisteille jonkinlaisena avuliaana Aatuna antaen näille neuvoja kaupungin nähtävyyksistä .",
+        "prompt_fi": "Hän esiintyi turisteille jonkinlaisena avuliaana Aatuna ___ näille neuvoja kaupungin nähtävyyksistä.",
+        "lemma_fi": "neuvo",
+        "answer_fi": "antaen",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "sanoen",
+          "antaen",
+          "tehden"
+        ],
+        "translation_uk": "Перед туристами він/вона грав(ла) роль такого собі послужливого помічника, даючи їм поради щодо пам'яток міста."
+      },
+      "transfer_prompt_uk": "Напиши фінською, на що варто звернути увагу (kiinnittää huomiota), коли шукаєш житло у Фінляндії.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-collocations",
+        "content_hash": "sha256:4b179d39f658a5d39886fbffdfb164773338b7bdbf64c01d5eea8a9894fb2b18"
+      }
+    },
+    {
+      "id": "col-saada",
+      "kind": "collocation",
+      "title_uk": "Інформація, дозвіл, прийом у лікаря: яке дієслово?",
+      "focus_uk": "Сталі звороти: «отримати» і «записатися»",
+      "examples": [
+        {
+          "source_id": "vsc2d-15269",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Aloittelijan on järkevää liittyä filateliakerhoon , josta saa tarpeellista tietoa .",
+          "text_fi": "Aloittelijan on järkevää liittyä filateliakerhoon, josta saa tarpeellista tietoa.",
+          "target_fi": "saa tarpeellista tietoa",
+          "gloss_uk": "Початківцю варто вступити до клубу філателістів, де можна отримати потрібну інформацію."
+        },
+        {
+          "source_id": "e8foj-8150",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Lääkärintarkastusten jälkeen Sulin sai luvan tuoda koiran Suomeen ja Tampereelle .",
+          "text_fi": "Lääkärintarkastusten jälkeen Sulin sai luvan tuoda koiran Suomeen ja Tampereelle.",
+          "target_fi": "sai luvan",
+          "gloss_uk": "Після медичних оглядів Сулін отримав(ла) дозвіл привезти собаку до Фінляндії і в Тампере."
+        },
+        {
+          "source_id": "hqi1b-11663",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Klikkaa tästä , niin saat lisätietoja !",
+          "text_fi": "Klikkaa tästä, niin saat lisätietoja!",
+          "target_fi": "saat lisätietoja",
+          "gloss_uk": "Натисни тут — і отримаєш додаткову інформацію!"
+        },
+        {
+          "source_id": "t5sxa-4780",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Hän viettää yhä enemmän aikaa tietokoneen ääressä .",
+          "text_fi": "Hän viettää yhä enemmän aikaa tietokoneen ääressä.",
+          "target_fi": "viettää yhä enemmän aikaa",
+          "gloss_uk": "Він/вона проводить дедалі більше часу за комп'ютером."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Як фінською «отримати інформацію» або «отримати дозвіл»?",
+        "options_uk": [
+          "ottaa tietoa, ottaa lupa — як «взяти»",
+          "saada tietoa, saada lupa",
+          "tehdä tieto, tehdä lupa"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "saada tietoa / tiedon — отримати інформацію; saada lupa — отримати дозвіл («отримати» від когось — це saada, а не ottaa); varata aika (lääkärille) — записатися на прийом, дослівно «забронювати час»; у розмові кажуть і ottaa aika або saada aika (Sain ajan lääkärille); viettää aikaa — проводити час.",
+      "new_situation": {
+        "source_id": "x15ft-16187",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Varaisin ajan ensi tiistaiksi .",
+        "prompt_fi": "___ ajan ensi tiistaiksi.",
+        "lemma_fi": "aika",
+        "answer_fi": "Varaisin",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "Kirjoittaisin",
+          "Varaisin",
+          "Tekisin"
+        ],
+        "translation_uk": "Я хотів(ла) б записатися (забронювати час) на наступний вівторок."
+      },
+      "delayed_check": {
+        "source_id": "jiphj-5781",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Avaruudesta käsin on saatu runsaasti uutta tietoa maapallosta - ja avaruudesta .",
+        "prompt_fi": "Avaruudesta käsin on ___ runsaasti uutta tietoa maapallosta - ja avaruudesta.",
+        "lemma_fi": "tieto",
+        "answer_fi": "saatu",
+        "accepted_alternatives_fi": [],
+        "choices_fi": [
+          "otettu",
+          "saatu",
+          "tehty"
+        ],
+        "translation_uk": "Із космосу отримано багато нової інформації про Землю — і про космос."
+      },
+      "transfer_prompt_uk": "Напиши фінською коротке прохання записати тебе на прийом до лікаря (varata aika).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-collocations",
+        "content_hash": "sha256:8a34d1a2ec382a35c553b391a9ff7cde68ecd896b2046681e993233b2ce42b68"
+      }
+    }
+  ]
+}

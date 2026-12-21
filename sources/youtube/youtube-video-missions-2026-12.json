@@ -493,7 +493,7 @@
       "id": "ytm-luontosuhde",
       "youtube_catalog_id": "yt-r10-zXbGZRreviQ",
       "title_fi": "Keskustelua luonnosta ja jokaisenoikeuksista",
-      "title_uk": "Природа і ставлення до довкілля",
+      "title_uk": "Розмова про природу і право кожного",
       "cefr_suggested": "B2",
       "material_kind": "youtube_video",
       "publisher": "Learn Finnish with Finking Cap",
@@ -509,9 +509,14 @@
       "ui_status": "external_task_usable_now",
       "mission": {
         "independent_prompt_fi": "Kuuntele valitsemasi lyhyt jakso keskustelusta. Miten yksi puhuja kuvailee suhdettaan luontoon? Mainitse vain kuulemasi asiat.",
-        "reflection_uk": "Послухай ще раз той самий уривок. Випиши одну думку мовця та одну її підставу, якщо вона прозвучала. Зістав з першою відповіддю.",
+        "reflection_uk": "Послухай ще раз той самий уривок. Випиши одну думку мовця та, якщо прозвучав, один аргумент на її користь. Порівняй зі своєю першою відповіддю.",
         "transfer_prompt_fi": "Kaupungin asukastilaisuudessa ehdotetaan uuden luontopolun rakentamista. Kerro, mitä hyötyä siitä voisi olla, esitä yksi mahdollinen haitta ja ehdota ratkaisua.",
-        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota oma mielipiteesi lähiluonnon merkityksestä ja perustele se kahdella tavalla."
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota oma mielipiteesi lähiluonnon merkityksestä ja esitä sille kaksi perustelua."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:7e4b4841b0e42e840dfb72cbe2eff76902ca0f93e7bdc931c042485d2cd517c1"
       }
     },
     {
@@ -523,7 +528,7 @@
       "material_kind": "youtube_video",
       "publisher": "Daily Finnish",
       "source_page": "https://www.youtube.com/watch?v=b5vRd_mewAA",
-      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Навчальна сюжетна розмова. Походження голосів і точність субтитрів не перевірені. Почни з розділу 10:09.",
+      "source_note_uk": "Відео відкривається на YouTube у новій вкладці одразу з початку потрібного розділу; застосунок його не копіює й не вбудовує. Навчальна сюжетна розмова. Походження голосів і точність субтитрів не перевірені. Подивися лише цей розділ один раз без субтитрів (якщо їх можна вимкнути), потім відповідай.",
       "license": "youtube_link_only_no_redistribution_license_assumed",
       "access": "external_link_only",
       "media_binaries_imported": 0,
@@ -533,10 +538,20 @@
       "graded": false,
       "ui_status": "external_task_usable_now",
       "mission": {
-        "independent_prompt_fi": "Katso jaksoa, joka alkaa kohdasta 10:09 (heippalappu). Mistä asiasta naapurit ovat huolissaan? Mainitse vain videosta kuulemasi asiat.",
-        "reflection_uk": "Переглянь уривок ще раз. Випиши одну фразу, якою співрозмовники реагують на повідомлення сусіда. Порівняй із власною відповіддю.",
-        "transfer_prompt_fi": "Naapurisi jättää viestin, että musiikkisi kuuluu hänen asuntoonsa. Vastaa kohteliaasti ja ehdota ratkaisua.",
-        "delayed_recall_prompt_fi": "Huomenna: vastaa uuteen naapurin viestiin, jossa pyydetään pitämään rappukäytävä siistinä."
+        "independent_prompt_fi": "Katso jakso «Heippalappu» ilman tekstitystä, jos voit. Mistä heippalapussa on kyse? Mainitse vain videosta kuulemasi asiat.",
+        "reflection_uk": "Переглянь уривок ще раз. Випиши одну фразу, пов'язану із запискою (heippalappu). Порівняй із власною відповіддю.",
+        "transfer_prompt_fi": "Naapurisi on jättänyt sinulle viestin: musiikkisi kuuluu hänen asuntoonsa. Vastaa kohteliaasti ja ehdota ratkaisua.",
+        "delayed_recall_prompt_fi": "Huomenna: vastaa naapurin uuteen viestiin, jossa pyydetään pitämään rappukäytävä siistinä."
+      },
+      "segment": {
+        "start_seconds": 609,
+        "end_seconds": 922,
+        "label_fi": "Heippalappu"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:07212af9efdd65dea3a3797afc4ee519fb734c86b67d5644aea7de62e0aef0ad"
       }
     },
     {
@@ -1723,7 +1738,7 @@
       "id": "ytm-kirjastokortti",
       "youtube_catalog_id": "yt-r12-7XLIWBEjyVA",
       "title_fi": "Kirjastossa",
-      "title_uk": "бібліотечна картка",
+      "title_uk": "У бібліотеці",
       "cefr_suggested": "A2.1",
       "material_kind": "youtube_video",
       "publisher": "Daily Finnish",
@@ -1739,16 +1754,21 @@
       "ui_status": "external_task_usable_now",
       "mission": {
         "independent_prompt_fi": "Katso video kerran. Mitä asioita kirjastossa tehdään? Kirjoita kaksi kuulemaasi asiaa. Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Переглянь ще раз, якщо є субтитри — увімкни їх тепер. Випиши одне запитання, яке можеш використати в бібліотеці.",
-        "transfer_prompt_fi": "Haluat lainata kirjan uudesta kirjastosta, mutta sinulla ei ole kirjastokorttia. Pyydä apua.",
+        "reflection_uk": "Переглянь ще раз. Якщо є субтитри, увімкни їх тепер. Випиши одне запитання, яке можеш використати в бібліотеці.",
+        "transfer_prompt_fi": "Kirjastokorttisi on kadonnut. Kerro asiasta kirjaston työntekijälle ja kysy, mitä voit tehdä.",
         "delayed_recall_prompt_fi": "Huomenna: kerro, miten pyydät kirjastossa apua."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:d662a0ea33159b2ec4385554f99455b307c409b23ed90af40111e7c6b97bfd78"
       }
     },
     {
       "id": "ytm-opiskelijan-arki",
       "youtube_catalog_id": "yt-r12-J2v0V4HpBDM",
       "title_fi": "Opiskelijan arki",
-      "title_uk": "будні студента",
+      "title_uk": "Будні студента",
       "cefr_suggested": "A2.2",
       "material_kind": "youtube_video",
       "publisher": "Daily Finnish",
@@ -1764,16 +1784,21 @@
       "ui_status": "external_task_usable_now",
       "mission": {
         "independent_prompt_fi": "Katso video kerran. Missä paikoissa henkilö käy? Valitse kaksi paikkaa. Mitä hän tekee niissä? Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Переглянь обрані епізоди ще раз; субтитри, якщо доступні, лише після першої відповіді. Знайди два вислови про повсякденні справи.",
+        "reflection_uk": "Переглянь ще раз епізоди про два обрані місця. Якщо є субтитри, тепер їх можна ввімкнути. Знайди два вислови про повсякденні справи.",
         "transfer_prompt_fi": "Kerro uudelle opiskelijalle kolmesta asiasta, jotka hänen kannattaa hoitaa ensimmäisellä viikolla.",
         "delayed_recall_prompt_fi": "Huomenna: kuvaile omaa päivääsi kolmella lauseella."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:a4da2eb2305f6b3f0940ca4499fffbdfe5263ef865128401d7d3e4da880cf3b6"
       }
     },
     {
       "id": "ytm-tyopaikan-etasaannot",
       "youtube_catalog_id": "yt-r12-Pr8vZqbZI1w",
       "title_fi": "Etätyöstä sopiminen",
-      "title_uk": "домовленість про дистанційну роботу",
+      "title_uk": "Домовленість про дистанційну роботу",
       "cefr_suggested": "A2.2",
       "material_kind": "youtube_video",
       "publisher": "Simple Finnish Stories",
@@ -1797,13 +1822,18 @@
         "start_seconds": 875,
         "end_seconds": 952,
         "label_fi": "Etätyöstä sopiminen"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:be33c447b3bbadf942b2617bb3611a1c257d5ba132cb873df2815472912dfea1"
       }
     },
     {
       "id": "ytm-ruokakaupan-keskustelut",
       "youtube_catalog_id": "yt-r12-iDtj5nGpGwU",
       "title_fi": "Ruokakaupassa",
-      "title_uk": "розмови в супермаркеті",
+      "title_uk": "Розмови в супермаркеті",
       "cefr_suggested": "A1.3–A2.1",
       "material_kind": "youtube_video",
       "publisher": "Daily Finnish",
@@ -1819,9 +1849,14 @@
       "ui_status": "external_task_usable_now",
       "mission": {
         "independent_prompt_fi": "Katso video kerran. Mitä kaupassa kysytään? Kirjoita yksi kuulemasi kysymys. Mainitse vain kuulemasi tiedot.",
-        "reflection_uk": "Переглянь фрагмент ще раз, лише тепер із субтитрами, якщо вони доступні. Порівняй почуте із своєю відповіддю.",
-        "transfer_prompt_fi": "Et löydä maitoa. Kysy myyjältä, missä se on.",
-        "delayed_recall_prompt_fi": "Huomenna: keksi oma kysymys ruokakaupassa."
+        "reflection_uk": "Переглянь фрагмент ще раз — тепер із субтитрами, якщо вони є. Порівняй почуте зі своєю відповіддю.",
+        "transfer_prompt_fi": "Olet kirjakaupassa. Et löydä karttoja. Kysy myyjältä, missä ne ovat.",
+        "delayed_recall_prompt_fi": "Huomenna: keksi uusi kysymys, jonka voit esittää ruokakaupassa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:2c7ba478926544a57870ed8b10e272f0e559ebc96531f0f6c9cf2b006ad51425"
       }
     }
   ]

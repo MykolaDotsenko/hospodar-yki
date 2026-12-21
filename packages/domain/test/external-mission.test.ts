@@ -110,7 +110,7 @@ describe("video missions (sources/youtube/youtube-video-missions-2026-12.json): 
   });
   it("video mission (chapters and time codes): a long video names one part by its catalog time; the link opens at that part; a wrong time refuses the mission", () => {
     const withPart = (ms as ExternalMission[]).filter(m => m.segment);
-    expect(withPart.length).toBe(10);
+    expect(withPart.length).toBe(11);
     const y = (ms as ExternalMission[]).find(m => m.id === "ytm-yhteisollisyys")!;
     expect(y.segment).toEqual({ start: 452, end: 600, label_fi: "Maaseutu ja Helsinki" });
     expect(y.firstUrl).toBe("https://www.youtube.com/watch?v=dKVH9RdVWe4&t=452s");

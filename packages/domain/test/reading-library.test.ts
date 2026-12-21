@@ -21,8 +21,8 @@ function read(state: d.LearnerState, t: d.LibraryText, how: "both" | "one" | "no
 }
 
 describe("graded reading library (extensive-reading, comprehensible-input)", () => {
-  it("reading library: thirty original texts on three levels, each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text", () => {
-    expect(texts.length).toBeGreaterThanOrEqual(30);
+  it("reading library: forty original texts on four levels (A2.2 to B2.1), each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text", () => {
+    expect(texts.length).toBeGreaterThanOrEqual(40);
     expect(new Set(texts.map(t => t.id)).size).toBe(texts.length);
     for (const t of texts) {
       expect(d.validateLibraryText(t), t.id).toBe(true);
@@ -50,6 +50,13 @@ describe("graded reading library (extensive-reading, comprehensible-input)", () 
     const mean = (l: d.LibraryLevel) => at(l).reduce((n, t) => n + t.word_count, 0) / at(l).length;
     expect(mean("A2.2")).toBeLessThan(mean("B1.1"));
     expect(mean("B1.1")).toBeLessThan(mean("B1.2"));
+    expect(mean("B1.2")).toBeLessThan(mean("B2.1"));
+    // B2.1 texts keep the paragraphs of their genre (a news item, a letter with greeting and signature); a key's place
+    // in the text never runs across a paragraph break.
+    for (const t of at("B2.1")) {
+      expect(t.text_fi.split("\n\n").length, t.id).toBeGreaterThanOrEqual(3);
+      for (const q of t.questions) expect(q.evidence_fi.includes("\n"), q.id).toBe(false);
+    }
     // A broken item is refused: a fourth question, a wrong word count, a gist that is not the learner's own sentence.
     const t = texts[0]!;
     expect(d.validateLibraryText({ ...t, word_count: t.word_count + 1 })).toBe(false);

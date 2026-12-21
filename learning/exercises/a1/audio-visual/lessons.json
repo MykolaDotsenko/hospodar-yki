@@ -390,7 +390,7 @@
       "image_id": "tampere-isolammen-koirapuisto",
       "audio_id": "koirasuomea-1",
       "audio_relation": "Publisher-authored dog-owner conversation; photo is illustrative, not the recording location; short publisher-script excerpts, alignment pending",
-      "audio_relation_uk": "Навчальний діалог від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "audio_relation_uk": "Навчальний діалог Taija Udd (Гельсінкський університет), опублікований на сайті Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
       "listen_fi": "Kuuntele keskustelu.",
       "first_task_fi": "Saako toinen koira tervehtiä? Miksi?",
       "first_task_uk": "Чи дозволяє власник собакам познайомитися? Чому?",
@@ -400,8 +400,8 @@
         "Tää ei oikeen tykkää toisista uroksista."
       ],
       "transfer_task_fi": "Olet lapsen kanssa pihalla. Naapuri kysyy, saako hänen koiransa tervehtiä lasta. Kerro, että lapsi pelkää koiria, ja ehdota toista tapaa tervehtiä.",
-      "transfer_task_uk": "Ти з дитиною у дворі. Сусід хоче, щоб його собака привітався з дитиною. Поясни, що дитина боїться собак, і запропонуй інший спосіб привітання.",
-      "delayed_prompt_fi": "Huomenna: pyydä lupa tervehtiä toisen koiraa ja vastaa kieltävästi kohteliaalla tavalla.",
+      "transfer_task_uk": "Ти з дитиною у дворі. Хтось із сусідів питає, чи можна собаці привітатися з дитиною. Поясни, що дитина боїться собак, і запропонуй інший спосіб привітатися.",
+      "delayed_prompt_fi": "Huomenna: pyydä lupaa tervehtiä jonkun toisen koiraa. Vastaa sitten omistajana kohteliaasti kieltävästi.",
       "scaffold_illustration_id": null,
       "review_days": [
         1,
@@ -410,7 +410,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:4ed3ca2716e87d89340bddc939eb3c239a98d3e40f10834f0bdb9594f476afc6"
+      }
     },
     {
       "lesson_id": "av-a22-koirasuomea-2",
@@ -419,17 +424,17 @@
       "image_id": "tampere-isolammen-koirapuisto",
       "audio_id": "koirasuomea-2",
       "audio_relation": "Publisher-authored dog-owner conversation; photo is illustrative, not the recording location; short publisher-script excerpts, alignment pending",
-      "audio_relation_uk": "Навчальний діалог від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "audio_relation_uk": "Навчальний діалог Taija Udd (Гельсінкський університет), опублікований на сайті Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
       "listen_fi": "Kuuntele keskustelu.",
       "first_task_fi": "Miksi toinen puhuja varoittaa koirastaan? Mitä hän kertoo koiran iästä?",
-      "first_task_uk": "Чому один співрозмовник попереджає про собаку? Що він каже про його вік?",
+      "first_task_uk": "Чому один зі співрозмовників попереджає про свого собаку? Що ця людина каже про вік собаки?",
       "repair_task_fi": "Huomaa, miten puhuja kertoo koiran luonteesta ja iästä.",
       "model_after_attempt_fi": [
         "Joo, tää on vaan vähän liian innokas.",
         "Joo, vasta puoli vuotta."
       ],
       "transfer_task_fi": "Tapaat uuden naapurin. Hän kysyy harrastuksestasi. Kerro, kuinka kauan olet harrastanut sitä ja millainen harrastus se on.",
-      "transfer_task_uk": "Зустрічаєш нового сусіда: він питає про твоє хобі. Розкажи, скільки часу ним займаєшся і що це за заняття.",
+      "transfer_task_uk": "Знайомишся з новим сусідом чи сусідкою, і тебе питають про хобі. Розкажи, скільки часу ним займаєшся і що це за заняття.",
       "delayed_prompt_fi": "Huomenna: kuvaile tuttua eläintä ja kerro sen ikä ilman äänitettä.",
       "scaffold_illustration_id": null,
       "review_days": [
@@ -439,7 +444,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:efa0a11193e836787ba6a14f7b2326f8caf25ba92d807b94d7ce6c5e083c8ac5"
+      }
     },
     {
       "lesson_id": "av-b11-koirasuomea-3",
@@ -448,7 +458,7 @@
       "image_id": "tampere-isolammen-koirapuisto",
       "audio_id": "koirasuomea-3",
       "audio_relation": "Publisher-authored dog-owner conversation; photo is illustrative, not the recording location; short publisher-script excerpts, alignment pending",
-      "audio_relation_uk": "Навчальний діалог від Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
+      "audio_relation_uk": "Навчальний діалог Taija Udd (Гельсінкський університет), опублікований на сайті Kielibuusti. Фото ілюструє тему, а не місце запису. Точне звучання ще потребує перевірки.",
       "listen_fi": "Kuuntele keskustelu.",
       "first_task_fi": "Miten puhujat siirtyvät säästä koirien ikään? Mitä he päättelevät toisistaan tai koirista? Kerro omin sanoin.",
       "first_task_uk": "Як співрозмовники переходять від погоди до віку собак? Які припущення вони висловлюють? Відповідай своїми словами.",
@@ -458,8 +468,8 @@
         "Taitaa olla vielä pentu?"
       ],
       "transfer_task_fi": "Tapaat uuden työkaverin tauolla. Aloita keskustelu säästä, kysy hänen harrastuksestaan ja esitä varovainen oletus, johon hän voi vastata.",
-      "transfer_task_uk": "Зустрічаєш нового колегу на перерві. Почни з погоди, запитай про хобі та вислови обережне припущення, на яке він може відповісти.",
-      "delayed_prompt_fi": "Viikon kuluttua: aloita uusi keskustelu tutusta aiheesta ja muotoile kaksi kohteliasta oletusta.",
+      "transfer_task_uk": "На перерві знайомишся з новою людиною в колективі. Почни з погоди, запитай про хобі та вислови обережне припущення, на яке можна відповісти.",
+      "delayed_prompt_fi": "Viikon kuluttua: aloita uusi keskustelu tutusta aiheesta ja muotoile kaksi varovaista oletusta.",
       "scaffold_illustration_id": null,
       "review_days": [
         1,
@@ -468,7 +478,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:ad9f32efa1bac0dbdcec76d04caef78d964aded7ab69d7eec3be9bd65d5876c0"
+      }
     },
     {
       "lesson_id": "av-a13-checkout-price",
@@ -486,7 +501,7 @@
         "Kuinka paljon",
         "Kuinka paljon tämä maksaa?"
       ],
-      "transfer_task_fi": "Olet torilla. Kysy, mitä kaksi omenaa maksavat.",
+      "transfer_task_fi": "Olet torilla. Kysy, mitä kaksi omenaa maksaa.",
       "transfer_task_uk": "На ринку запитай ціну двох яблук.",
       "delayed_prompt_fi": "Huomenna: kysy uuden tuotteen hintaa.",
       "scaffold_illustration_id": null,
@@ -497,7 +512,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:9754f744e22e4dff651fd667288374c88572bfd699e6ea6b0d7d3db610724f61"
+      }
     },
     {
       "lesson_id": "av-a13-library-directions",
@@ -516,7 +536,7 @@
         "Anteeksi, missä on vessa?"
       ],
       "transfer_task_fi": "Olet juna-asemalla. Kysy, missä lipunmyynti on.",
-      "transfer_task_uk": "На вокзалі запитай, де каса продажу квитків.",
+      "transfer_task_uk": "На вокзалі запитай, де квиткова каса.",
       "delayed_prompt_fi": "Huomenna: kysy uudessa paikassa, missä jokin palvelu on.",
       "scaffold_illustration_id": null,
       "review_days": [
@@ -526,7 +546,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:a8c84c9ede5722bb9538fab03eabb1699b60c35fd3ab5ea207499933c25ced82"
+      }
     },
     {
       "lesson_id": "av-a13-neighbour-smalltalk",
@@ -538,14 +563,14 @@
       "audio_relation_uk": "Окрема записана фраза, а не діалог. Фото ілюструє ситуацію, а не місце запису. Точне звучання ще не звірено.",
       "listen_fi": "Kuuntele, mitä toinen sanoo.",
       "first_task_fi": "Kirjoita, mitä kuulit. Olet kotitalosi pihalla: vastaa ja kysy naapurilta, miten hän voi.",
-      "first_task_uk": "Запиши почуте, відповідай сусідові та поцікався його справами.",
+      "first_task_uk": "Запиши почуте. Ти у дворі свого будинку: відповідай і поцікався, як справи в сусіда чи сусідки.",
       "repair_task_fi": "Kuuntele uudelleen. Sopiiko oma vastauksesi arkiseen keskusteluun?",
       "model_after_attempt_fi": [
         "Miten menee?",
         "Ihan hyvin, kiitos. Entä sinulla?"
       ],
-      "transfer_task_fi": "Tapaat työkaverin aamulla. Tervehdi, kerro lyhyesti päivästäsi ja kysy hänen kuulumisiaan.",
-      "transfer_task_uk": "Привітай колегу зранку, коротко розкажи про свій день і спитай, як його справи.",
+      "transfer_task_fi": "Tapaat työkaverin aamulla. Tervehdi, kerro lyhyesti, mitä teet tänään, ja kysy hänen kuulumisiaan.",
+      "transfer_task_uk": "Привітай колегу зранку, коротко розкажи, що робитимеш сьогодні, і спитай, як у колеги справи.",
       "delayed_prompt_fi": "Huomenna: aloita lyhyt keskustelu uuden tuttavan kanssa.",
       "scaffold_illustration_id": null,
       "review_days": [
@@ -555,7 +580,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:b84ff2dc5e663737740af03e3c0a640d7319503a004c6dd69792d5627b788420"
+      }
     },
     {
       "lesson_id": "av-a21-cafe-food",
@@ -566,14 +596,14 @@
       "audio_relation": "Individual pronunciation recording, not a dialogue; picture is an illustrative new context, not the recording location; spoken-text alignment pending",
       "audio_relation_uk": "Окрема записана фраза, а не діалог. Фото ілюструє ситуацію, а не місце запису. Точне звучання ще не звірено.",
       "listen_fi": "Kuuntele kysymys.",
-      "first_task_fi": "Kirjoita kuulemasi kysymys omin sanoin. Olet kahvilassa: kysy lisäksi, mitä päivän annokseen kuuluu.",
-      "first_task_uk": "Передай почуте запитання своїми словами. У кафе додатково запитай, що входить до страви дня.",
+      "first_task_fi": "Kirjoita kuulemasi kysymys. Olet kahvilassa: kysy lisäksi, mitä päivän annokseen kuuluu.",
+      "first_task_uk": "Запиши почуте запитання. У кафе додатково запитай, що входить до страви дня.",
       "repair_task_fi": "Kuuntele uudelleen. Huomaa kysymyksen rakenne: onko teillä + partitiivi.",
       "model_after_attempt_fi": [
         "Onko teillä kasvisruokaa?",
         "Mitä päivän annokseen kuuluu?"
       ],
-      "transfer_task_fi": "Olet ravintolassa. Kysy, onko siellä kalaa sisältämätöntä ruokaa ja mitä annos maksaa.",
+      "transfer_task_fi": "Olet ravintolassa. Kysy, onko heillä ruokaa ilman kalaa ja mitä annos maksaa.",
       "transfer_task_uk": "У ресторані запитай про страву без риби та її ціну.",
       "delayed_prompt_fi": "Huomenna: kysy ravintolassa kahdesta ruokavaihtoehdosta.",
       "scaffold_illustration_id": null,
@@ -584,7 +614,12 @@
       ],
       "review_status": "suggested_only",
       "teacher_review": "pending",
-      "response_status": "ungraded"
+      "response_status": "ungraded",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-media18",
+        "content_hash": "sha256:acda4e813337880928d68d0fe1fc83278fa4af856ca951306de9c8ea7e1a13e6"
+      }
     }
   ],
   "source_only_practice_drafts": [

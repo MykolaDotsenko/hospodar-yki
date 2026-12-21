@@ -5842,7 +5842,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/media.spec.ts",
-          "contains": "new YouTube chapter links (CURATED-09): publisher offsets open externally and draft tasks are labelled"
+          "contains": "new YouTube chapter links (CURATED-09): publisher offsets open externally; questions proofread in round 2026-12-21-medialibrary carry no draft label"
         },
         {
           "file": "scripts/tests/test_validate_material_usage.py",
@@ -6039,7 +6039,7 @@
         },
         {
           "file": "apps/web/src/content/release.test.ts",
-          "contains": "media intakes reach release: every non-withheld photo and video mission, with unproofread notes on the new ones"
+          "contains": "media intakes reach release: every non-withheld photo and video mission; once proofread (round 2026-12-21-media18) they carry no unproofread note"
         },
         {
           "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
@@ -14492,7 +14492,7 @@
           "contains": "reading library: one of three texts at the suggested level, own gist then main idea and why with first answers frozen, keys with their place only after, resumes after a reload, back to the library with the volume counted; a week later a new text of the same kind comes first"
         }
       ],
-      "gap": "Graded reading library A2.2→B1.2 (30 texts) and a small pool of listening lessons; no graded audio library yet; levels not calibrated on learners."
+      "gap": "Graded reading library A2.2→B2.1 (40 texts) and a small pool of listening lessons; no graded audio library yet; levels not calibrated on learners."
     },
     {
       "id": "feedback-uptake-not-rewriting",
@@ -15013,7 +15013,7 @@
       "evidence": [
         {
           "file": "packages/domain/test/reading-library.test.ts",
-          "contains": "reading library: thirty original texts on three levels, each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text"
+          "contains": "reading library: forty original texts on four levels (A2.2 to B2.1), each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text"
         },
         {
           "file": "packages/domain/test/reading-library.test.ts",
@@ -15028,7 +15028,7 @@
           "contains": "reading library: one of three texts at the suggested level, own gist then main idea and why with first answers frozen, keys with their place only after, resumes after a reload, back to the library with the volume counted; a week later a new text of the same kind comes first"
         }
       ],
-      "gap": "30 original texts (10 per level A2.2/B1.1/B1.2); levels are the authors' grading, not calibrated on learners; no audio version of the texts; no B2.1 texts; study R-L04 (graded extensive reading vs time-matched short reading, day-14 unseen inference) NOT RUN."
+      "gap": "40 original texts (10 per level A2.2/B1.1/B1.2/B2.1); levels are the authors' grading, not calibrated on learners; no audio version of the texts; study R-L04 (graded extensive reading vs time-matched short reading, day-14 unseen inference) NOT RUN."
     },
     {
       "id": "finnish-morph-contrast",
@@ -15190,8 +15190,22 @@
     },
     {
       "id": "corpus-collocation-noticing",
-      "status": "NOT_YET",
-      "plan": "Sorting examples by collocation. Needs licensed or original corpus examples."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/corpus-collocations.test.ts",
+          "contains": "collocation noticing: six sets of real corpus collocations, each gap a held-out sentence whose verb is chosen among three forms with one key that the rule, title, focus and options never show"
+        },
+        {
+          "file": "packages/domain/test/corpus-collocations.test.ts",
+          "contains": "collocation noticing: a choice outside the three is refused, a wrong first choice goes straight to the key with no coin-toss repair, and the check comes 7 days later on another unseen sentence before any example"
+        },
+        {
+          "file": "apps/web/e2e/corpus-discovery.spec.ts",
+          "contains": "collocation noticing: the verb is chosen among three forms with nothing preselected; a wrong first choice goes straight to the key (no coin-toss repair) and is named; the day-7 check is another corpus sentence before any example"
+        }
+      ],
+      "gap": "Since 21.12.2026 «Відкрий правило сам(а)» has a second group «Сталі звороти: яке дієслово?»: 6 verb+noun sets (tehdä päätös/sopimus/valinta, ottaa, pitää, käydä, kiinnittää/antaa huomiota, saada/varata) where the Ukrainian verb misleads, each 4 real UD Finnish-FTB sentences (CC BY 4.0) → own hypothesis → rule → a held-out corpus sentence where the verb is chosen among three forms of the same person and tense → key → own sentence (ungraded) → day-7 check on another held-out sentence before any example. Proofread by the AI language editor (round 2026-12-21-collocations). Not built: sorting many concordance lines by collocate, learner-built collocation lists, production of the collocation without choices; only 6 sets; no delayed independent transfer measured."
     },
     {
       "id": "holdout-item-bank-and-calibration",

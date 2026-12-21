@@ -47,7 +47,7 @@
       "original_question_seeds": [
         {
           "id": "yt-kuuntelu-behm-b1-draft-1",
-          "prompt_fi": "Mistä henkilöstä videossa puhutaan?",
+          "prompt_fi": "Mitä videossa kerrotaan Behmistä? Kerro kaksi asiaa, jotka kuulit.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -58,7 +58,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:3d1d7960b940fe38d8c04a1c3630b564311439da9e01ad2f4bcfb8f0567db075"
+      }
     },
     {
       "id": "yt-veera-interview",
@@ -95,18 +100,23 @@
       "original_question_seeds": [
         {
           "id": "yt-veera-interview-draft-1",
-          "prompt_fi": "Miksi Veera meni haastatteluun?",
+          "prompt_fi": "Mitä Veera kertoo työpaikkahaastattelustaan? Kerro kaksi asiaa.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
         {
           "id": "yt-veera-interview-draft-2",
-          "prompt_fi": "Kerro omasta työhaastattelustasi tai harjoittele lyhyt haastattelu.",
+          "prompt_fi": "Kerro omasta työhaastattelustasi tai harjoittele lyhyttä työhaastattelua.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:7b7342e245d74d20b3b7fd703e266bb35c262c33587f2c3a3422dde2ea554e95"
+      }
     },
     {
       "id": "yt-kata-job-interview",
@@ -141,18 +151,23 @@
       "original_question_seeds": [
         {
           "id": "yt-kata-job-interview-draft-1",
-          "prompt_fi": "Miten esittelet työkokemuksesi?",
+          "prompt_fi": "Esittele lyhyesti työkokemuksesi niin kuin työhaastattelussa.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
         {
           "id": "yt-kata-job-interview-draft-2",
-          "prompt_fi": "Miksi haluat tämän työpaikan?",
+          "prompt_fi": "Kuvittele, että olet työhaastattelussa. Vastaa kysymykseen: Miksi haluat tämän työpaikan?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:b4b0d946d541486e8bbc896971ad24a9c8b97721bed5def8e16827109d6b188b"
+      }
     },
     {
       "id": "yt-lauran-day-1",
@@ -204,7 +219,7 @@
       "original_question_seeds": [
         {
           "id": "yt-lauran-day-1-draft-1",
-          "prompt_fi": "Mitä Laura tekee aamulla?",
+          "prompt_fi": "Mitä Laura tekee? Kerro kolme asiaa siinä järjestyksessä kuin kuulit ne.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -215,7 +230,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:6aa108e55166f0ccab33205152f0d7c104ad0052bd230401e3e59754d47e1bda"
+      }
     },
     {
       "id": "yt-lauran-day-2",
@@ -283,7 +303,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:dc696e2cc94b30357f6fea626b7fa4533261b2f9456ac20cae81a9f8b99bb2a8"
+      }
     },
     {
       "id": "yt-janet-flu",
@@ -318,7 +343,7 @@
       "original_question_seeds": [
         {
           "id": "yt-janet-flu-draft-1",
-          "prompt_fi": "Miksi Janet ei voinut hyvin?",
+          "prompt_fi": "Mitä Janet kertoo flunssastaan? Kerro kaksi asiaa.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -329,7 +354,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:9a30f87d8e5ca5ebf87c969af6875d6877aa52c733097286139d2d8f12d04a91"
+      }
     },
     {
       "id": "yt-yki-speaking-1",
@@ -401,13 +431,13 @@
       "original_question_seeds": [
         {
           "id": "yt-yki-speaking-1-draft-1",
-          "prompt_fi": "Vastaa kertomistehtävään ilman mallivastausta.",
+          "prompt_fi": "Pysäytä video kertomistehtävän jälkeen ja vastaa itse ennen mallivastausta.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
         {
           "id": "yt-yki-speaking-1-draft-2",
-          "prompt_fi": "Perustele mielipiteesi kahdella syyllä.",
+          "prompt_fi": "Vastaa videon mielipidetehtävään ennen esimerkkivastausta ja perustele mielipiteesi kahdella syyllä.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -416,7 +446,12 @@
       "mock_classification": "speaking_task_demo_answers_interleaved",
       "model_answers_start_seconds": 40,
       "model_answer_leakage": true,
-      "exam_fidelity": "unverified_third_party_legacy_speaking_only"
+      "exam_fidelity": "unverified_third_party_legacy_speaking_only",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:d57f223b309ea611d21e0b6dbaefa1f9492396ea18b3b3b89f01b921ae5ed1c3"
+      }
     },
     {
       "id": "yt-yki-speaking-more",
@@ -468,7 +503,7 @@
         },
         {
           "id": "yt-yki-speaking-more-draft-2",
-          "prompt_fi": "Mihin tilanteeseen tarvitset tarkennuskysymyksen?",
+          "prompt_fi": "Kuuntele mallivastaus vasta oman vastauksesi jälkeen. Mitä sanoisit nyt toisin?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -477,7 +512,12 @@
       "mock_classification": "timed_speaking_subtest_mock",
       "model_answers_start_seconds": 982,
       "model_answer_leakage": true,
-      "exam_fidelity": "unverified_third_party_legacy_speaking_only"
+      "exam_fidelity": "unverified_third_party_legacy_speaking_only",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:97828c92539e1217af2afea5488f7d37e4e01c58f959422ae3304d0bce5c5ff5"
+      }
     },
     {
       "id": "yt-yki-speaking-situations",
@@ -527,7 +567,7 @@
       "original_question_seeds": [
         {
           "id": "yt-yki-speaking-situations-draft-1",
-          "prompt_fi": "Ratkaise tilanne suomeksi ennen esimerkkivastausta.",
+          "prompt_fi": "Valitse yksi videon tilanne ja vastaa siihen suomeksi ennen esimerkkivastausta.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -542,7 +582,12 @@
       "mock_classification": "speaking_situations_only_mock",
       "model_answers_start_seconds": 202,
       "model_answer_leakage": true,
-      "exam_fidelity": "unverified_third_party_legacy_speaking_section_only"
+      "exam_fidelity": "unverified_third_party_legacy_speaking_section_only",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:2ea9a72c064077c2ba79573c8fee994c6abf8deb7bcdb791160d9d62e86d07e7"
+      }
     },
     {
       "id": "yt-yki-writing-listening-2026",
@@ -594,18 +639,23 @@
       "original_question_seeds": [
         {
           "id": "yt-yki-writing-listening-2026-draft-1",
-          "prompt_fi": "Kirjoita viesti ystävälle, jos myöhästyt.",
+          "prompt_fi": "Lue videon ensimmäinen tehtävä ja kirjoita itse epävirallinen viesti ystävälle.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
         {
           "id": "yt-yki-writing-listening-2026-draft-2",
-          "prompt_fi": "Kirjoita mielipide julkisesta liikenteestä ja perustele kantasi.",
+          "prompt_fi": "Kirjoita mielipiteesi julkisesta liikenteestä ja perustele kantasi.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:9aa98f033b8e2ef4e2e4081305c963196a495bc424ea18fb8f9cc8b8e2ebc17e"
+      }
     },
     {
       "id": "yt-yki-writing-opinion",
@@ -656,7 +706,7 @@
       "original_question_seeds": [
         {
           "id": "yt-yki-writing-opinion-draft-1",
-          "prompt_fi": "Kirjoita ensin oma mielipide aiheesta 'Kotini on linnani'.",
+          "prompt_fi": "Pysäytä video tehtävänannon jälkeen ja kirjoita ensin oma mielipidetekstisi ennen mallivastausta.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -667,7 +717,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:1d81c85aaf163000bc7a84aa2ec47a8057cfc11548b87a599d31b8b390acbb3f"
+      }
     },
     {
       "id": "yt-illatiivi",
@@ -731,7 +786,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:395f2026895584d15e3bced635ec62ff96e7a5b3a30a8a6d2fdca7ef13e9b957"
+      }
     },
     {
       "id": "yt-partitiivi-short",
@@ -789,12 +849,17 @@
         },
         {
           "id": "yt-partitiivi-short-draft-2",
-          "prompt_fi": "Kirjoita kolme lausetta, joissa tarvitset partitiivin.",
+          "prompt_fi": "Kirjoita kolme lausetta, joissa käytät partitiivia.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:ebe8695d6d0eb0aed8e4c918acd115e668d3ec8ba57aa72733e1424b381ce50a"
+      }
     },
     {
       "id": "yt-partitiivi-deep",
@@ -852,18 +917,23 @@
       "original_question_seeds": [
         {
           "id": "yt-partitiivi-deep-draft-1",
-          "prompt_fi": "Kirjoita kaksi kieltolausetta partitiivissa.",
+          "prompt_fi": "Kirjoita kaksi kieltolausetta, joissa objekti on partitiivissa.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
         {
           "id": "yt-partitiivi-deep-draft-2",
-          "prompt_fi": "Vertaa yksikön ja monikon partitiivia uudessa arkisessa tilanteessa.",
+          "prompt_fi": "Kirjoita arkinen lause, jossa on yksikön partitiivi, ja toinen, jossa on monikon partitiivi.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:8704c1d74a9a869273bc5a073494647d27c00835cc251d892dfd3fbb1a410592"
+      }
     },
     {
       "id": "yt-kielibuusti-hotelli-booking",
@@ -900,7 +970,7 @@
       "original_question_seeds": [
         {
           "id": "yt-kielibuusti-hotelli-booking-draft-1",
-          "prompt_fi": "Mitä asiakas haluaa varata?",
+          "prompt_fi": "Mitä asiakas kysyy tai kertoo, kun hän varaa huonetta? Kerro kaksi asiaa.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -915,7 +985,12 @@
       "known_rights_note": "CC BY-ND 4.0 claimed by original Haaga-Helia/Kielibuusti publisher; no modifications or downloads in this repository",
       "publisher_caption_claim": "no_publisher_says_none",
       "metadata_evidence_url": null,
-      "learning_role": "high_priority_roleplay_unsubtitled"
+      "learning_role": "high_priority_roleplay_unsubtitled",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:8ab174795d15f9833db428059ab5cd73a5e0101fb7945c6ec5d73c3ee28b0c32"
+      }
     },
     {
       "id": "yt-kielibuusti-hotelli-checkin2",
@@ -958,7 +1033,7 @@
         },
         {
           "id": "yt-kielibuusti-hotelli-checkin2-draft-2",
-          "prompt_fi": "Tarkenna hotellin sääntöjä kahdella kysymyksellä.",
+          "prompt_fi": "Esitä kaksi tarkentavaa kysymystä hotellin säännöistä.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -967,7 +1042,12 @@
       "known_rights_note": "CC BY-ND 4.0 claimed by original Haaga-Helia/Kielibuusti publisher; no modifications or downloads in this repository",
       "publisher_caption_claim": "no_publisher_says_none",
       "metadata_evidence_url": null,
-      "learning_role": "high_priority_roleplay_unsubtitled"
+      "learning_role": "high_priority_roleplay_unsubtitled",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:52e513845272fe44d89c3c8ac1ddbdee7953fab058c68d15bec1bc1b95a064e0"
+      }
     },
     {
       "id": "yt-kielibuusti-hotelli-laundry",
@@ -1003,7 +1083,7 @@
       "original_question_seeds": [
         {
           "id": "yt-kielibuusti-hotelli-laundry-draft-1",
-          "prompt_fi": "Mitä asiakas haluaa tehdä?",
+          "prompt_fi": "Mitä asiakas kysyy pyykinpesusta, ja mitä hänelle vastataan?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -1018,7 +1098,12 @@
       "known_rights_note": "CC BY-ND 4.0 claimed by original Haaga-Helia/Kielibuusti publisher; no modifications or downloads in this repository",
       "publisher_caption_claim": "no_publisher_says_none",
       "metadata_evidence_url": null,
-      "learning_role": "high_priority_roleplay_unsubtitled"
+      "learning_role": "high_priority_roleplay_unsubtitled",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:6b848f1e9cd1c64bd3dd0e61384ceee4fa6749c6adf02501529c7daba97ea62a"
+      }
     },
     {
       "id": "yt-kielibuusti-hotelli-parking",
@@ -1060,7 +1145,7 @@
         },
         {
           "id": "yt-kielibuusti-hotelli-parking-draft-2",
-          "prompt_fi": "Kysy mistä parkkipaikan voi löytää ja mitä se maksaa.",
+          "prompt_fi": "Kysy, missä parkkipaikka on ja mitä pysäköinti maksaa.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -1069,7 +1154,12 @@
       "known_rights_note": "CC BY-ND 4.0 claimed by original Haaga-Helia/Kielibuusti publisher; no modifications or downloads in this repository",
       "publisher_caption_claim": "no_publisher_says_none",
       "metadata_evidence_url": null,
-      "learning_role": "high_priority_roleplay_unsubtitled"
+      "learning_role": "high_priority_roleplay_unsubtitled",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:997edad1367e183da8f77fd79da161481ba5259c9607a7d6e483dfed9f3d134d"
+      }
     },
     {
       "id": "yt-kielibuusti-hotelli-checkin1",
@@ -1120,7 +1210,12 @@
       "known_rights_note": "CC BY-ND 4.0 claimed by original Haaga-Helia/Kielibuusti publisher; no modifications or downloads in this repository",
       "publisher_caption_claim": "no_publisher_says_none",
       "metadata_evidence_url": null,
-      "learning_role": "high_priority_roleplay_unsubtitled"
+      "learning_role": "high_priority_roleplay_unsubtitled",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:c63e893897de8a6a993c00b5234149d2927c5bd5ef58b6f176ebf52bf96a4976"
+      }
     },
     {
       "id": "yt-finnish-flow-mornings",
@@ -1157,13 +1252,13 @@
       "original_question_seeds": [
         {
           "id": "yt-finnish-flow-mornings-draft-1",
-          "prompt_fi": "Mistä Minna ja Aada puhuvat?",
+          "prompt_fi": "Mitä puhujat kertovat aamutoimistaan? Kerro kaksi asiaa.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
         {
           "id": "yt-finnish-flow-mornings-draft-2",
-          "prompt_fi": "Kerro omista aamurutiineistasi ja vertaa niitä keskusteluun.",
+          "prompt_fi": "Kerro omista aamurutiineistasi ja vertaa niitä puhujien aamurutiineihin.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -1172,7 +1267,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "yes_creator_says_FI",
       "metadata_evidence_url": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:f8ce740d919014d9c3864c7b99d234e8c918ddc4a4023464f7cc29f6125fe2f3"
+      }
     },
     {
       "id": "yt-finnishpod101-20-dialogues",
@@ -1223,7 +1323,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "not_checked",
       "metadata_evidence_url": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:561e61613b098c406b10a5cde35f51bdbd5378545b643f819a0c78d9c4e01754"
+      }
     },
     {
       "id": "yt-finnishpod101-intermediate",
@@ -1263,7 +1368,7 @@
         },
         {
           "id": "yt-finnishpod101-intermediate-draft-2",
-          "prompt_fi": "Mistä kohdasta sait vastauksen?",
+          "prompt_fi": "Missä kohdassa videota kuulit pääasian? Mitkä sanat auttoivat sinua?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -1272,7 +1377,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "not_checked",
       "metadata_evidence_url": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:a7caf3e0fbebb18d6bd213567ead2285371aeb606a75cdcb24116b205af8eeda"
+      }
     },
     {
       "id": "yt-finnished-puhekieli-difference",
@@ -1322,7 +1432,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "channel_generally_has_FI_EN_not_per_video_verified",
       "metadata_evidence_url": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:6740b10a83e16dc860a8acfeafd958f66dece9da772e573856a86405b003c0d3"
+      }
     },
     {
       "id": "yt-katchats-cottage",
@@ -1374,7 +1489,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "yes_creator_says_FI_dual",
       "metadata_evidence_url": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:730ec4206833b4c3bbb3724f69e0c91626494cc2553afd9240db6fe3d49bc4d7"
+      }
     },
     {
       "id": "yt-yki-harjoitus-email",
@@ -1437,7 +1557,7 @@
         },
         {
           "id": "yt-yki-harjoitus-email-draft-2",
-          "prompt_fi": "Tee uusi sähköposti samasta tavoitteesta kohteliaammin.",
+          "prompt_fi": "Kirjoita sähköpostisi uudelleen kohteliaammin. Käytä konditionaalia.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -1446,7 +1566,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "not_checked",
       "metadata_evidence_url": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:6ee418b5d77bc913d7d6e94053f4ebfea928bced59cb8aed68d477f0f83a6879"
+      }
     },
     {
       "id": "yt-finnishtogo-yki-strategy",
@@ -1519,7 +1644,7 @@
       "original_question_seeds": [
         {
           "id": "yt-finnishtogo-yki-strategy-draft-1",
-          "prompt_fi": "Mistä YKI-osasta puhuja puhuu ensimmäisenä?",
+          "prompt_fi": "Mistä YKI-testin osasta videossa kerrotaan ensimmäisenä?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -1534,7 +1659,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "not_checked",
       "metadata_evidence_url": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:36dc5c9979471396e0a3c79232a12718f7a94d164c4d41a31d3257dfadefb1b7"
+      }
     },
     {
       "id": "yt-random-finnish-mari-learning",
@@ -1570,13 +1700,13 @@
       "original_question_seeds": [
         {
           "id": "yt-random-finnish-mari-learning-draft-1",
-          "prompt_fi": "Mikä on Marin tärkein neuvo puhumisen harjoitteluun?",
+          "prompt_fi": "Mitä Mari kertoo puhumisen oppimisesta? Mainitse yksi neuvo tai ajatus.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
         {
           "id": "yt-random-finnish-mari-learning-draft-2",
-          "prompt_fi": "Kerro oma suomen opiskelun haasteesi kahdella syyllä.",
+          "prompt_fi": "Kerro, mikä suomen opiskelussa on sinulle vaikeaa ja miksi. Mainitse kaksi syytä.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -1585,7 +1715,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "not_checked",
       "metadata_evidence_url": "https://www.podplay.com/podcasts/random-finnish-lesson-99717/episodes/mari-nikonen-kertoo-puhumisen-ja-kuuntelemisen-oppimisesta-477607913",
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:bde5ef38a909641d72765ea2492bd3ff0380a39e53389ac4278d6e9b27cfb2b7"
+      }
     },
     {
       "id": "yt-katchats-ko-ks",
@@ -1674,7 +1809,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "not_checked",
       "metadata_evidence_url": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:c9f157c9112bbc07a7677d713e151f67f65ae87b3c5e035b5e91f7b74ccefa5c"
+      }
     },
     {
       "id": "yt-katchats-turku",
@@ -1726,7 +1866,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "yes_creator_says_FI_EN",
       "metadata_evidence_url": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:73a66f3ef9a90a75223ab3cc5f1347058c27ea428d80b007ceee3798b7de4981"
+      }
     },
     {
       "id": "yt-noora-spoken-questions",
@@ -1762,7 +1907,7 @@
       "original_question_seeds": [
         {
           "id": "yt-noora-spoken-questions-draft-1",
-          "prompt_fi": "Miten esittäisit saman kysymyksen puhekielellä?",
+          "prompt_fi": "Valitse kirjakielinen kysymys, esimerkiksi «Tuletko huomenna?». Miten esittäisit sen puhekielellä?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -1777,7 +1922,12 @@
       "known_rights_note": null,
       "publisher_caption_claim": "not_checked",
       "metadata_evidence_url": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:aa3a6d815a93380f176a35089ccf29088144cfa567da40fa0cb4f3d7dd52df24"
+      }
     },
     {
       "id": "yt-kielibuusti-aleksei-tyo",
@@ -1829,7 +1979,12 @@
       "publisher_page": "https://www.kielibuusti.fi/fi/opi-suomea/oppijoiden-tarinat/oppijoiden-haastatteluja/aleksei-rohkea-hyppy-suomenkieliseen-tyoymparistoon-auttaa-kielen-oppimisessa",
       "publisher_reported_level": "B1+ estimated (adult workplace interview, not CEFR graded)",
       "media_kind": "authentic_interview_excerpt",
-      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified."
+      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:3c8f09bf7e36964cb1dabcb31239ba7b2bc5b3c53e07984ac97de84d0583c8ba"
+      }
     },
     {
       "id": "yt-dailyfinnish-apartment-hunting",
@@ -1925,7 +2080,7 @@
         },
         {
           "id": "yt-dailyfinnish-apartment-hunting-draft-2",
-          "prompt_fi": "Kysy näytössä vuokrasta, vakuudesta ja sopimuksen kestosta.",
+          "prompt_fi": "Olet asuntonäytössä. Kysy vuokrasta, vakuudesta ja sopimuksen kestosta.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -1934,7 +2089,12 @@
       "publisher_page": "https://dailyfinnish.fi/learn-finnish/videos/apartment-hunting-in-finnish/",
       "publisher_reported_level": "A1-A2 publisher stated / bridge into B1",
       "media_kind": "publisher_described_slow_scenario_dialogues",
-      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified."
+      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:568498803d056f5160574771ca11006e77e0d3c162c0c31bdb77080c714a4275"
+      }
     },
     {
       "id": "yt-dailyfinnish-moving-home",
@@ -2038,7 +2198,12 @@
       "publisher_page": "https://dailyfinnish.fi/learn-finnish/videos/moving-into-first-finnish-home/",
       "publisher_reported_level": "A1-A2 publisher stated / bridge into B1",
       "media_kind": "publisher_described_slow_scenario_dialogues",
-      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified."
+      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:79a11cca164e053805150636f2c8d5c6d8ea66a90c87d6bdb084b4654be436f6"
+      }
     },
     {
       "id": "yt-dailyfinnish-job-interview",
@@ -2127,7 +2292,7 @@
       "original_question_seeds": [
         {
           "id": "yt-dailyfinnish-job-interview-draft-1",
-          "prompt_fi": "Miten hakija kertoo työkokemuksestaan?",
+          "prompt_fi": "Mitä hakija kertoo työkokemuksestaan?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -2142,7 +2307,12 @@
       "publisher_page": "https://dailyfinnish.fi/learn-finnish/videos/my-first-job-interview-in-finnish/",
       "publisher_reported_level": "A1-A2 publisher stated / bridge into B1",
       "media_kind": "publisher_described_slow_scenario_dialogues",
-      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified."
+      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:7774a5d6bb28b7216752ce87446fa1095436b7442a8f217dcb3ae22eb69c4880"
+      }
     },
     {
       "id": "yt-dailyfinnish-hospital-visit",
@@ -2246,7 +2416,12 @@
       "publisher_page": "https://dailyfinnish.fi/learn-finnish/videos/one-night-in-a-finnish-hospital/",
       "publisher_reported_level": "A1-A2 publisher stated / bridge into B1",
       "media_kind": "publisher_described_slow_scenario_dialogues",
-      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified."
+      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:4d2aa38aa051432360c2f1e853939c843806fa3085c828066149818cc0c65cf3"
+      }
     },
     {
       "id": "yt-dailyfinnish-first-office-day",
@@ -2350,7 +2525,12 @@
       "publisher_page": "https://dailyfinnish.fi/learn-finnish/videos/first-day-at-a-finnish-office/",
       "publisher_reported_level": "A1-A2 publisher stated / bridge into B1",
       "media_kind": "publisher_described_slow_scenario_dialogues",
-      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified."
+      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:f1fcb3b715f5fd785373f347dc386593d5a608510003bff4e337fff77308d7ec"
+      }
     },
     {
       "id": "yt-dailyfinnish-nurse-day",
@@ -2443,7 +2623,7 @@
         },
         {
           "id": "yt-dailyfinnish-nurse-day-draft-2",
-          "prompt_fi": "Pyydä kohteliaasti selittämään hoito-ohje uudelleen.",
+          "prompt_fi": "Pyydä hoitajaa kohteliaasti selittämään hoito-ohje uudelleen.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -2452,7 +2632,12 @@
       "publisher_page": "https://dailyfinnish.fi/learn-finnish/videos/learn-finnish-for-real-life-2/",
       "publisher_reported_level": "A1-A2 publisher stated / bridge into B1",
       "media_kind": "publisher_described_slow_scenario_dialogues",
-      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified."
+      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:6054b92fc8322b31d76076b8fa96d812360224b43f0fd95af631d91005bb7bb2"
+      }
     },
     {
       "id": "yt-dailyfinnish-real-life-day",
@@ -2541,7 +2726,7 @@
       "original_question_seeds": [
         {
           "id": "yt-dailyfinnish-real-life-day-draft-1",
-          "prompt_fi": "Mitä tapahtuu työvuoron vaihdossa?",
+          "prompt_fi": "Mitä videossa puhutaan työvuoron vaihtamisesta?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -2556,7 +2741,12 @@
       "publisher_page": "https://dailyfinnish.fi/learn-finnish/videos/survive-a-day-in-finnish/",
       "publisher_reported_level": "A1-A2 publisher stated / bridge into B1",
       "media_kind": "publisher_described_slow_scenario_dialogues",
-      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified."
+      "source_proof_note": "YouTube video ID is from external publisher page's Watch on YouTube direct URL (followed via web click); actual playback, subtitles and native-speaker cast not independently verified.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:0545a878e6d6e6ec44f8f6ee1885d8c7992eca8d1abae541e5ffd9128e293f67"
+      }
     },
     {
       "id": "yt-b1b2-asumiskustannukset",
@@ -2609,7 +2799,12 @@
       "originated_from_search_ref": "turn810876youtube1",
       "source_publisher_url": null,
       "source_content_review": "publisher_metadata_only_no_full_playback_or_teacher_rating",
-      "role_in_learning": "learning_listening_and_transfer"
+      "role_in_learning": "learning_listening_and_transfer",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:395955fbf67a722bb37569e22287abb264c4b278f05df6039cafa4ec45bfbab0"
+      }
     },
     {
       "id": "yt-adan-vicky-yki-yhteydenotot",
@@ -2715,7 +2910,12 @@
       "originated_from_search_ref": "turn660043youtube1",
       "source_publisher_url": null,
       "source_content_review": "publisher_metadata_only_no_full_playback_or_teacher_rating",
-      "role_in_learning": "productive_practice_with_answer_leakage_risk"
+      "role_in_learning": "productive_practice_with_answer_leakage_risk",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:16d7e33152afbd5ff89b2f96e90b22db27f4819a93d5d6189eb225ec795d27a6"
+      }
     },
     {
       "id": "yt-kielibuusti-coffee-phrases",
@@ -2832,13 +3032,13 @@
       "original_question_seeds": [
         {
           "id": "yt-kielibuusti-coffee-phrases-draft-1",
-          "prompt_fi": "Selitä omin sanoin, mitä tarkoittaa 'Hei ootsä menos syömään?'.",
+          "prompt_fi": "Valitse yksi videon puhekielinen fraasi ja selitä omin sanoin, mitä se tarkoittaa ja missä tilanteessa sitä käytetään.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
         {
           "id": "yt-kielibuusti-coffee-phrases-draft-2",
-          "prompt_fi": "Aloita työkaverin kanssa pieni keskustelu kokouksesta tai viikonlopusta.",
+          "prompt_fi": "Aloita työkaverin kanssa lyhyt keskustelu kokouksesta tai viikonlopusta.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -2848,7 +3048,12 @@
       "originated_from_search_ref": "turn225803youtube0",
       "source_publisher_url": "https://www.kielibuusti.fi/fi/opi-suomea/vinkkeja-kielenoppimiseen/opi-suomea-toissa/fraaseja-kahvihuoneeseen",
       "source_content_review": "publisher_metadata_only_no_full_playback_or_teacher_rating",
-      "role_in_learning": "learning_listening_and_transfer"
+      "role_in_learning": "learning_listening_and_transfer",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:ab98cd2fd3c5dd811bfbf62b941fb182c4585d88f34b313562da80fd08c61b98"
+      }
     },
     {
       "id": "yt-adan-vicky-yki-kielet",
@@ -2948,7 +3153,12 @@
       "originated_from_search_ref": "turn660043youtube0",
       "source_publisher_url": null,
       "source_content_review": "publisher_metadata_only_no_full_playback_or_teacher_rating",
-      "role_in_learning": "productive_practice_with_answer_leakage_risk"
+      "role_in_learning": "productive_practice_with_answer_leakage_risk",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:a7a5dbdd80fa98817de3367374e4ef846b089be7be9605c111be9b40d57365b2"
+      }
     },
     {
       "id": "yt-katchats-natural-malta",
@@ -2985,13 +3195,13 @@
       "original_question_seeds": [
         {
           "id": "yt-katchats-natural-malta-draft-1",
-          "prompt_fi": "Mikä on puhujan matkalla tärkeintä ja miksi?",
+          "prompt_fi": "Mitä puhuja kertoo matkastaan Maltalle? Kerro kaksi asiaa.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
         {
           "id": "yt-katchats-natural-malta-draft-2",
-          "prompt_fi": "Kerro minuutissa kokemuksestasi uudessa kaupungissa ilman mallitekstiä.",
+          "prompt_fi": "Kerro noin minuutin ajan kokemuksestasi uudessa kaupungissa ilman mallitekstiä.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
@@ -3001,7 +3211,12 @@
       "originated_from_search_ref": "turn554140youtube0",
       "source_publisher_url": null,
       "source_content_review": "publisher_metadata_only_no_full_playback_or_teacher_rating",
-      "role_in_learning": "learning_listening_and_transfer"
+      "role_in_learning": "learning_listening_and_transfer",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:fa3e67dafc047f3fb02ec21df5fd27f3d6a4399257aca30cca9ea33436ff9e7a"
+      }
     },
     {
       "id": "yt-adan-vicky-two-news",
@@ -3127,7 +3342,12 @@
       "originated_from_search_ref": "turn554140youtube1",
       "source_publisher_url": null,
       "source_content_review": "publisher_metadata_only_no_full_playback_or_teacher_rating",
-      "role_in_learning": "learning_listening_and_transfer"
+      "role_in_learning": "learning_listening_and_transfer",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:549494e129e77a311906fe2497efbbee77064f04d4dccd931cd96d0dd67ea82f"
+      }
     },
     {
       "id": "yt-r5-9Ec6inVRHRg",
@@ -3166,7 +3386,7 @@
       "original_question_seeds": [
         {
           "id": "yt-r5-9Ec6inVRHRg-q1",
-          "prompt_fi": "Mikä on puhujan tärkein viesti palkasta?",
+          "prompt_fi": "Mikä on kuuntelun pääasia? Mitä siinä kerrotaan elämästä palkasta palkkaan?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -3180,7 +3400,12 @@
       "title_is_editorial_summary": false,
       "publisher_caption_claim": "publisher_mentions_script_after_answer;FI_captions_not_verified",
       "source_metadata_ref": "turn564421youtube1",
-      "learning_role": "B1_audio_4_questions_then_verified_publisher_script"
+      "learning_role": "B1_audio_4_questions_then_verified_publisher_script",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:edfa49e800171e49b9dfcb9e20286e2316a2757ee63e706da94719651028b5d0"
+      }
     },
     {
       "id": "yt-r5-SEtwic9RjhE",
@@ -3251,7 +3476,7 @@
       "original_question_seeds": [
         {
           "id": "yt-r5-SEtwic9RjhE-q1",
-          "prompt_fi": "Mitä päähenkilölle tapahtui ja miksi?",
+          "prompt_fi": "Mitä päähenkilölle tapahtui? Kerro kaksi asiaa.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -3265,7 +3490,12 @@
       "title_is_editorial_summary": false,
       "publisher_caption_claim": "text_on_screen_directly_from_start_not_uncued_listening",
       "source_metadata_ref": "turn564421youtube0",
-      "learning_role": "multimodal_text_audio_B1_questions"
+      "learning_role": "multimodal_text_audio_B1_questions",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:f33faa6ec67a13c13c2497c4299e52e527b173d6124ac581a19b44e1b53c98df"
+      }
     },
     {
       "id": "yt-r5-cJmmKAmAslw",
@@ -3343,7 +3573,12 @@
       "title_is_editorial_summary": true,
       "publisher_caption_claim": "publisher_says_subtitles_available_not_verified",
       "source_metadata_ref": "turn111049youtube0",
-      "learning_role": "natural_two_speaker_B1_interview"
+      "learning_role": "natural_two_speaker_B1_interview",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:fcb52187fd2bd8b9817fa0bb04dedad4e776e34160736dbc7353dd7bcc6a055e"
+      }
     },
     {
       "id": "yt-r6-utu-01",
@@ -3385,7 +3620,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:1472e2690ae5bfe766a93919627dffe4a64b1da539e0bab526ba0d78dfeb0a46"
+      }
     },
     {
       "id": "yt-r6-utu-02",
@@ -3428,7 +3668,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:8aee7121d239f466abcd502746017cd63ed3e601000d89c6af877c2e60eebacd"
+      }
     },
     {
       "id": "yt-r6-utu-03",
@@ -3470,7 +3715,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:9185bee701ea9e2a0b0069963be1064c1b42dee3dd5b3eb654f947b291102fe3"
+      }
     },
     {
       "id": "yt-r6-utu-04",
@@ -3513,7 +3763,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:2742f02418a73f035142f0759c031ccebe75c37efd5c8b15844bf10498365da0"
+      }
     },
     {
       "id": "yt-r6-utu-05",
@@ -3548,14 +3803,19 @@
       "original_question_seeds": [
         {
           "id": "yt-r6-utu-5-q1",
-          "prompt_fi": "Anna kaksi esimerkkiä suomalaisista diftongeista.",
+          "prompt_fi": "Anna kaksi esimerkkiä suomen kielen diftongeista.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:5a63b777021fdc7a8ca4617480958902044949396d79d2c7b70e866814247b9e"
+      }
     },
     {
       "id": "yt-r6-utu-06",
@@ -3598,7 +3858,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:edbfa2311eccb87410d529a6f866ea091479fb46c8dd3c1d378b6a60a745be80"
+      }
     },
     {
       "id": "yt-r6-utu-07",
@@ -3640,7 +3905,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:66b783582aa61009a007107b2542ab1f507d609b5f1906e20e24c79cca41f880"
+      }
     },
     {
       "id": "yt-r6-utu-08",
@@ -3676,14 +3946,19 @@
       "original_question_seeds": [
         {
           "id": "yt-r6-utu-8-q1",
-          "prompt_fi": "Lausu sama lause kahdella eri painotuksella. Mikä muuttuu?",
+          "prompt_fi": "Sano sama lause kahdesti niin, että painotat eri sanaa. Miten merkitys muuttuu?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:5b09a66f4d4798764b2b0cee6b88f4859c72d240f5c15a877dc366892d06efb1"
+      }
     },
     {
       "id": "yt-r6-utu-09",
@@ -3726,7 +4001,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:f5357c25152846909cabf4f908561727a806baf183cbbd087e7c7250550260cf"
+      }
     },
     {
       "id": "yt-r6-utu-10",
@@ -3769,7 +4049,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:447a78ed5ca48f3a96439f3e7054da78d7d77496f94cc39f5b39bd875f050420"
+      }
     },
     {
       "id": "yt-r6-utu-11",
@@ -3813,7 +4098,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:0964a9beb59339f56339b74ac21ef6a4fdcd3e3709b6b64102777ffa0f25c62b"
+      }
     },
     {
       "id": "yt-r6-utu-12",
@@ -3849,14 +4139,19 @@
       "original_question_seeds": [
         {
           "id": "yt-r6-utu-12-q1",
-          "prompt_fi": "Pyydä henkilöä toistamaan ja kirjoittamaan sukunimensä.",
+          "prompt_fi": "Pyydä henkilöä toistamaan sukunimensä ja tavaamaan se.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:d9a0f911511afb42e10d20e2077ea5df1fe7f71cc10070bd5e903f142ebf413f"
+      }
     },
     {
       "id": "yt-r6-utu-13",
@@ -3899,7 +4194,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:4642487b39989bb84bc119e3c9fa91307047aeef326499ce0219642bdc493784"
+      }
     },
     {
       "id": "yt-r6-utu-14",
@@ -3943,7 +4243,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID"
+      "educator_provenance": "University of Turku official video resources, verified published outbound YouTube ID",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:eef962a484f2183d9131a2e803fc3aeedca7d433f9eaf0d97388bdbabeea01d8"
+      }
     },
     {
       "id": "yt-r6-utu-15",
@@ -3986,7 +4291,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "Official University of Turku teaching-video page, direct watch link verified"
+      "educator_provenance": "Official University of Turku teaching-video page, direct watch link verified",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:fa34045b33589c7b6f9e781c363aa4b67d0e6a25989647ca89dd0506ea63130a"
+      }
     },
     {
       "id": "yt-r6-utu-16",
@@ -4029,7 +4339,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "Official University of Turku teaching-video page, direct watch link verified"
+      "educator_provenance": "Official University of Turku teaching-video page, direct watch link verified",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:3afd05492a7cd4307f1dc2fc17dfb7cd027adac431868dd81312e2d922763838"
+      }
     },
     {
       "id": "yt-r6-utu-17",
@@ -4065,14 +4380,19 @@
       "original_question_seeds": [
         {
           "id": "yt-r6-utu-17-q1",
-          "prompt_fi": "Mihin aikaan työpäiväsi alkaa?",
+          "prompt_fi": "Mihin aikaan työ- tai opiskelupäiväsi alkaa?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
       "round": 6,
-      "educator_provenance": "Official University of Turku teaching-video page, direct watch link verified"
+      "educator_provenance": "Official University of Turku teaching-video page, direct watch link verified",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:4415959a01fbc083eacdd3969f6dc644c723807d14639bffac2fde545aa6b921"
+      }
     },
     {
       "id": "yt-r7-01",
@@ -4120,7 +4440,12 @@
         }
       ],
       "title_is_editorial_summary": false,
-      "round": 7
+      "round": 7,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:6bd5aa66b837a50e0af14ee9844b987f05a5f6b744db1472ba1beb48fdcb2f66"
+      }
     },
     {
       "id": "yt-r7-02",
@@ -4161,7 +4486,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 7,
-      "model_answer_shown_in_video": true
+      "model_answer_shown_in_video": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:dec42bfe83623c32c7f84c57b495d2ed23a2af45a99d104aebb0c03b9ca88d42"
+      }
     },
     {
       "id": "yt-r7-03",
@@ -4203,7 +4533,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 7,
-      "model_answer_shown_in_video": true
+      "model_answer_shown_in_video": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:76dc58e73299e4de831ea9c72cdc2b31a0400a1c2aee6f4c16b0d86b712f79c5"
+      }
     },
     {
       "id": "yt-r7-04",
@@ -4244,7 +4579,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 7,
-      "model_answer_shown_in_video": true
+      "model_answer_shown_in_video": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:79d900bd6a29e244b4ff4d3095941107377db396b07d0a6e3983ac1361534d4e"
+      }
     },
     {
       "id": "yt-r7-05",
@@ -4285,7 +4625,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 7,
-      "model_answer_shown_in_video": true
+      "model_answer_shown_in_video": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:78233952b26b15d859906e03cb064fb8c2b5e23dd072ad84ad471959ff94d5fa"
+      }
     },
     {
       "id": "yt-r7-06",
@@ -4326,7 +4671,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 7,
-      "model_answer_shown_in_video": true
+      "model_answer_shown_in_video": true,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:283af214718c9d4e3279e0a161bb398c508bed8ad3d4b4b7554133be5821101d"
+      }
     },
     {
       "id": "yt-r7-07",
@@ -4362,14 +4712,19 @@
       "original_question_seeds": [
         {
           "id": "yt-r7-07-q1",
-          "prompt_fi": "Kysy esihenkilöltä kohteliaasti, voitko vaihtaa työvuoroa perjantaina.",
+          "prompt_fi": "Kysy esihenkilöltä kohteliaasti, voisitko vaihtaa perjantain työvuorosi.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
       "round": 7,
-      "rights_note": "Laurea i4L publications page (seen only as a search snippet) says the 'Opi työelämän suomea' series was made by Laurea i4L, Haaga-Helia, Lingsoft and Arffman and is Creative Commons licensed; exact CC variant and uploader channel not seen. Keep link-only until the licence text is read."
+      "rights_note": "Laurea i4L publications page (seen only as a search snippet) says the 'Opi työelämän suomea' series was made by Laurea i4L, Haaga-Helia, Lingsoft and Arffman and is Creative Commons licensed; exact CC variant and uploader channel not seen. Keep link-only until the licence text is read.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:3ef343d24090ec9a7fb0d74215612a1c74ce7f3f1fc2638ec8c16123958bc481"
+      }
     },
     {
       "id": "yt-r7-08",
@@ -4412,7 +4767,12 @@
       ],
       "title_is_editorial_summary": false,
       "round": 7,
-      "rights_note": "Laurea i4L publications page (seen only as a search snippet) says the 'Opi työelämän suomea' series was made by Laurea i4L, Haaga-Helia, Lingsoft and Arffman and is Creative Commons licensed; exact CC variant and uploader channel not seen. Keep link-only until the licence text is read."
+      "rights_note": "Laurea i4L publications page (seen only as a search snippet) says the 'Opi työelämän suomea' series was made by Laurea i4L, Haaga-Helia, Lingsoft and Arffman and is Creative Commons licensed; exact CC variant and uploader channel not seen. Keep link-only until the licence text is read.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:1df44167f9e4f5d878a676f0787e681dba02e391f48981440bcab0bb3998ee2c"
+      }
     },
     {
       "id": "yt-r7-09",
@@ -4446,14 +4806,19 @@
       "original_question_seeds": [
         {
           "id": "yt-r7-09-q1",
-          "prompt_fi": "Miten voit ottaa uuden työkaverin mukaan kahvitaukoon? Keksi kaksi lausetta.",
+          "prompt_fi": "Miten voit ottaa uuden työkaverin mukaan kahvitauolle? Keksi kaksi lausetta, jotka voisit sanoa hänelle.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
       "round": 7,
-      "rights_note": "Laurea i4L publications page (seen only as a search snippet) says the 'Opi työelämän suomea' series was made by Laurea i4L, Haaga-Helia, Lingsoft and Arffman and is Creative Commons licensed; exact CC variant and uploader channel not seen. Keep link-only until the licence text is read."
+      "rights_note": "Laurea i4L publications page (seen only as a search snippet) says the 'Opi työelämän suomea' series was made by Laurea i4L, Haaga-Helia, Lingsoft and Arffman and is Creative Commons licensed; exact CC variant and uploader channel not seen. Keep link-only until the licence text is read.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:b3926950ae84805efc22fee58f30fa8291fb9326406f32c8559dd80571e1a643"
+      }
     },
     {
       "id": "yt-r7-10",
@@ -4495,7 +4860,12 @@
         }
       ],
       "title_is_editorial_summary": false,
-      "round": 7
+      "round": 7,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:b7d6bf12c7931d2aa1fc9d56ceef02abce1af2c99159fa8824d0436b8acd8f9c"
+      }
     },
     {
       "id": "yt-r7-11",
@@ -4531,13 +4901,18 @@
       "original_question_seeds": [
         {
           "id": "yt-r7-11-q1",
-          "prompt_fi": "Varaa aika hammaslääkärille puhelimessa. Mitä sanot ensin?",
+          "prompt_fi": "Varaat ajan hammaslääkärille puhelimessa. Mitä sanot ensin?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
-      "round": 7
+      "round": 7,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:22d1f34feb26613c290a3642eb8987b811f4dd7f890fc468d8867728c98340db"
+      }
     },
     {
       "id": "yt-r7-12",
@@ -4572,13 +4947,18 @@
       "original_question_seeds": [
         {
           "id": "yt-r7-12-q1",
-          "prompt_fi": "Mitä asioita Kelasta voi hakea? Mainitse yksi asia, jota tarvitset itse.",
+          "prompt_fi": "Mitä Essi Lehtinen kertoo selkokielestä Kelassa? Mainitse yksi asia.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
-      "round": 7
+      "round": 7,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:e961753e149fa36e430c3403d7c965ee9f9786773f01b61cf9ce0ae012d0a2c0"
+      }
     },
     {
       "id": "yt-r7-13",
@@ -4619,7 +4999,12 @@
         }
       ],
       "title_is_editorial_summary": false,
-      "round": 7
+      "round": 7,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:62f1cfceec817cb64449ad798d6b57790e88eac6940dd5fdfbb60e18d05a6006"
+      }
     },
     {
       "id": "yt-r7-14",
@@ -4655,13 +5040,18 @@
       "original_question_seeds": [
         {
           "id": "yt-r7-14-q1",
-          "prompt_fi": "Lue yksi selkouutinen ja kerro sen tärkein asia kahdella lauseella.",
+          "prompt_fi": "Mitä videossa kerrotaan selkouutisten käytöstä suomen opiskelussa? Kerro yksi asia. Lue sitten yksi selkouutinen ja kerro sen tärkein asia kahdella lauseella.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
-      "round": 7
+      "round": 7,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:9b3a8fb1c3d569ec621b1c7d1f3fe08ae95b3ddff49bbcb3346c3a840cbbf913"
+      }
     },
     {
       "id": "yt-r7-15",
@@ -4696,13 +5086,18 @@
       "original_question_seeds": [
         {
           "id": "yt-r7-15-q1",
-          "prompt_fi": "Sano ääneen: tänään, päivä, äiti. Kuuntele, kuulostaako ä eri tavalla kuin a.",
+          "prompt_fi": "Sano ääneen: tänään, päivä, äiti. Sano sitten parit sää – saa ja jää – jaa. Kuuluuko ä:n ja a:n ero?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
-      "round": 7
+      "round": 7,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:7fef310a68fb8ef1b68c2300ce4928c66e31ae24f0f820ceaf23c3949d6ddf6c"
+      }
     },
     {
       "id": "yt-r7-16",
@@ -4737,13 +5132,18 @@
       "original_question_seeds": [
         {
           "id": "yt-r7-16-q1",
-          "prompt_fi": "Sano ääneen: yksi, kyllä, tyttö. Missä sanassa y on pitkä?",
+          "prompt_fi": "Sano ääneen: yksi, kyllä, tyttö, syy. Missä sanassa y on pitkä?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
-      "round": 7
+      "round": 7,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:84aff614b8bc7d40e8e691100c58e1d5f6d1a43a9d3f49f07f104c574f9dd4cc"
+      }
     },
     {
       "id": "yt-r7-17",
@@ -4784,7 +5184,12 @@
         }
       ],
       "title_is_editorial_summary": false,
-      "round": 7
+      "round": 7,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:bdc0731b294bd08f77f9df8787abe1ad0a3ef647f55a746acfd7e5a86e581cb6"
+      }
     },
     {
       "id": "yt-r7-3DvxBATpolI",
@@ -4879,7 +5284,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:90b7e3c46096764f91e076eba72698ebeccc0d2ba7f38cbbd68648e34d1a4f5e"
+      }
     },
     {
       "id": "yt-r7-Xvc3o_bSuVE",
@@ -4956,7 +5366,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:56c823b59dcf0e178b9ac752a081685d3d518155d6b7479c51139720685174d0"
+      }
     },
     {
       "id": "yt-r7-BaQDWfmSCr8",
@@ -5021,7 +5436,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:e8774dcda275ddbaa692ebabc8a3560c92dace8ca4c9a691be8898fb1d965b37"
+      }
     },
     {
       "id": "yt-r7-0GH96AugGQ0",
@@ -5145,7 +5565,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:f1042041e042b663e66967e7eefee2b91952f15cdbeb8cceda7948ed1f36b3cb"
+      }
     },
     {
       "id": "yt-r8-dKVH9RdVWe4",
@@ -5260,7 +5685,7 @@
       "original_question_seeds": [
         {
           "id": "yt-r8-dKVH9RdVWe4-draft-1",
-          "prompt_fi": "Kuuntele valitsemasi osuus yhteisöllisyydestä. Miten puhujien kokemukset eroavat?",
+          "prompt_fi": "Kuuntele valitsemasi osuus yhteisöllisyydestä. Miten puhujien kokemukset eroavat toisistaan tai muistuttavat toisiaan?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -5271,7 +5696,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:cf6c855dc0703f7ada93e20de64a90830e9062b944b9a6979fc61357bfcbfa3d"
+      }
     },
     {
       "id": "yt-r8-yg-GhYaz8_g",
@@ -5373,7 +5803,7 @@
       "original_question_seeds": [
         {
           "id": "yt-r8-yg-GhYaz8_g-draft-1",
-          "prompt_fi": "Kuuntele yksi osuus. Millaisen haasteen vieras kuvaa ja miten hän perustelee näkökulmansa?",
+          "prompt_fi": "Kuuntele yksi osuus, esimerkiksi «Vinkkejä yrittäjyyteen». Mitä vieras kertoo ja miten hän perustelee näkökulmansa?",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
@@ -5384,7 +5814,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:eb5957ea21ad8aa411a6b89eeec5b924f1b9b949e1e0f5d9d2e7535c273cc76a"
+      }
     },
     {
       "id": "yt-r10-zXbGZRreviQ",
@@ -5432,7 +5867,12 @@
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:f8c86e0e2aaad1447f00bd6dafb852b6857d0ac6cef395e469e76b59f648f6d1"
+      }
     },
     {
       "id": "yt-r10-b5vRd_mewAA",
@@ -5499,18 +5939,23 @@
       "original_question_seeds": [
         {
           "id": "yt-r10-b5vRd_mewAA-draft-1",
-          "prompt_fi": "Katso jaksoa, joka alkaa kohdasta 10:09 (heippalappu). Mistä asiasta naapurit ovat huolissaan? Mainitse vain videosta kuulemasi asiat.",
+          "prompt_fi": "Katso jakso, joka alkaa kohdasta 10:09 (Heippalappu). Mitä heippalapussa kerrotaan tai pyydetään? Mainitse vain videosta kuulemasi asiat.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         },
         {
           "id": "yt-r10-b5vRd_mewAA-draft-2",
-          "prompt_fi": "Naapurisi jättää viestin, että musiikkisi kuuluu hänen asuntoonsa. Vastaa kohteliaasti ja ehdota ratkaisua.",
+          "prompt_fi": "Naapurisi on jättänyt sinulle viestin: musiikkisi kuuluu hänen asuntoonsa. Vastaa kohteliaasti ja ehdota ratkaisua.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
-      "title_is_editorial_summary": false
+      "title_is_editorial_summary": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:c2300a02b66b09a8aade920be35ef4681d935fdd565f1172c20f3f08dbd83c79"
+      }
     },
     {
       "id": "yt-r10-daoqPxNkTBc",
@@ -5553,7 +5998,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:78363e31d6fdaec064cdfc34a36eca43e724ccd1b1516a9cca40e5fda25b6ef9"
+      }
     },
     {
       "id": "yt-r10-gZmo6Foc8AY",
@@ -5596,7 +6046,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:e6935dfb906aa07523e0ba0e63e8bd42cffd4d464756f47403ebd72f9c771927"
+      }
     },
     {
       "id": "yt-r10-PS0RI2cYsZY",
@@ -5639,7 +6094,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:780b99f2e537058d1471f1b75b22c6de388687bfab9f744efc2c5962c69b9dac"
+      }
     },
     {
       "id": "yt-r10-hlYcqHy71Ow",
@@ -5682,7 +6142,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:9cba76a8fc1534ea8594b933621dea6d177d03b7cfdc4197c1a9f6aa14b3c646"
+      }
     },
     {
       "id": "yt-r10-4MvCBuobrCQ",
@@ -5725,7 +6190,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:ab13cd5b4afd231226c364928a0f7a38ee0426e6a10d206d5a4aaad195e1b3cc"
+      }
     },
     {
       "id": "yt-r10-N9xCz300xfI",
@@ -5768,7 +6238,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:abca60a77ad038ea62e11db46a60e23a1da3af23d9fa5d47be3b8a7429aa11ce"
+      }
     },
     {
       "id": "yt-r10-rVGhiwqKZUU",
@@ -5811,7 +6286,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:d5d3df5d8cd4e3f552fd669f1d61a49e83d0a5d9b53f7e740009d993bbcfbae9"
+      }
     },
     {
       "id": "yt-r10-UF6I9JNhmJY",
@@ -5854,7 +6334,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:a7b10163885dd0b5df996755f66c37ebcaedd42976df4068bc5d50e61db86ddd"
+      }
     },
     {
       "id": "yt-r10-9hDXrP2sGOo",
@@ -5897,7 +6382,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:8f236a392bb035c0f6fa5d17f11e8b587c77529a630acd836c5713abfa6d77b1"
+      }
     },
     {
       "id": "yt-r10-KxoUL4GJEk4",
@@ -5940,7 +6430,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:b2f5748a2a5b56a6145fe83ab631e05ea4b65ba921c2e406c78b610db105ef77"
+      }
     },
     {
       "id": "yt-r10-aO6c6oyCnis",
@@ -5976,14 +6471,19 @@
       "original_question_seeds": [
         {
           "id": "yt-r10-aO6c6oyCnis-draft-1",
-          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä kuntoutus on ja kuka voi saada sitä Kelasta? Mainitse vain kuulemasi tiedot.",
+          "prompt_fi": "Katso video kerran. Kirjoita omin sanoin: mitä kuntoutus on ja mitä Kelan kuntoutuspalveluista kerrotaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tiedot.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:b8c0b8a42d3c4d7ab349ff12046577115453ad5e4bd46ac0711ed3a0629c2496"
+      }
     },
     {
       "id": "yt-r12-1oFeLZ8SQp4",
@@ -6026,7 +6526,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:911ec337e0aece499a67699714b668ee5033a516104c7be6100c1cb6acd1a145"
+      }
     },
     {
       "id": "yt-r12-JeveJfwJYSQ",
@@ -6069,7 +6574,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:80c6a1267e68f54f73df1fb11fbd3785ebc6dd205d00823464b9828e57195236"
+      }
     },
     {
       "id": "yt-r12-KMIYumlRUUw",
@@ -6112,7 +6622,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:d667350b0a756500bcdb0cc1922dcead248529f0f41d5a244435e019921ecc71"
+      }
     },
     {
       "id": "yt-r12-uKfmvGHqK08",
@@ -6155,7 +6670,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:b4b2dd216fdf4dbbc0d4b1aa6723936dd4702b3c9483ec485adbbbe523046155"
+      }
     },
     {
       "id": "yt-r12-UQ9fqwpPg80",
@@ -6198,7 +6718,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:46b2ab0c82b8143a8262ff478d7df4b1a8d12764206c4248d95defe78a9db109"
+      }
     },
     {
       "id": "yt-r12-4LxdRgTNtUo",
@@ -6241,7 +6766,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:cb30b0243d15da62c9c04c4e43a6b941c2695bd4a36ccbd1affad6d1bb94926a"
+      }
     },
     {
       "id": "yt-r12-7XLIWBEjyVA",
@@ -6283,7 +6813,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:d5fd381cf4668e3e3c067d72b25cde1396f96f52e057957054ac22776399e030"
+      }
     },
     {
       "id": "yt-r12-J2v0V4HpBDM",
@@ -6325,7 +6860,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:d9aaeb0cf9f9d078fc3371f639dc6665ae3b5b995310ed8e1538d1012bd73458"
+      }
     },
     {
       "id": "yt-r12-Pr8vZqbZI1w",
@@ -6368,14 +6908,19 @@
       "original_question_seeds": [
         {
           "id": "yt-r12-Pr8vZqbZI1w-draft-1",
-          "prompt_fi": "Katso osa «Etätyöstä sopiminen». Mitä työntekijä kysyy ja mitä vastauksesta selviää? Mainitse vain kuulemasi tiedot.",
+          "prompt_fi": "Katso osa, joka alkaa kohdasta 14:35 (etätyöstä sopiminen). Mitä työntekijä kysyy ja mitä vastauksesta selviää? Mainitse vain kuulemasi tiedot.",
           "answer_key": null,
           "status": "original_draft_pending_teacher_review"
         }
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:f5a9f7b3f4996ccd9c4157a370e5301c93580ae98ab083c5f5a2787c181ee259"
+      }
     },
     {
       "id": "yt-r12-iDtj5nGpGwU",
@@ -6417,7 +6962,12 @@
       ],
       "title_is_editorial_summary": false,
       "known_rights_note": null,
-      "learning_role": "supplemental_authentic_or_task_stimulus"
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:cf5ed17634772048886e165b61079ebc5b9c79dad5b6685c54472a3e23dc4760"
+      }
     }
   ],
   "last_curated_update": "2026-12-20",
