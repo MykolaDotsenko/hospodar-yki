@@ -15190,8 +15190,22 @@
     },
     {
       "id": "corpus-collocation-noticing",
-      "status": "NOT_YET",
-      "plan": "Sorting examples by collocation. Needs licensed or original corpus examples."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/corpus-collocations.test.ts",
+          "contains": "collocation noticing: six sets of real corpus collocations, each gap a held-out sentence whose verb is chosen among three forms with one key that the rule, title, focus and options never show"
+        },
+        {
+          "file": "packages/domain/test/corpus-collocations.test.ts",
+          "contains": "collocation noticing: a choice outside the three is refused, a wrong first choice goes straight to the key with no coin-toss repair, and the check comes 7 days later on another unseen sentence before any example"
+        },
+        {
+          "file": "apps/web/e2e/corpus-discovery.spec.ts",
+          "contains": "collocation noticing: the verb is chosen among three forms with nothing preselected; a wrong first choice goes straight to the key (no coin-toss repair) and is named; the day-7 check is another corpus sentence before any example"
+        }
+      ],
+      "gap": "Since 21.12.2026 «Відкрий правило сам(а)» has a second group «Сталі звороти: яке дієслово?»: 6 verb+noun sets (tehdä päätös/sopimus/valinta, ottaa, pitää, käydä, kiinnittää/antaa huomiota, saada/varata) where the Ukrainian verb misleads, each 4 real UD Finnish-FTB sentences (CC BY 4.0) → own hypothesis → rule → a held-out corpus sentence where the verb is chosen among three forms of the same person and tense → key → own sentence (ungraded) → day-7 check on another held-out sentence before any example. Proofread by the AI language editor (round 2026-12-21-collocations). Not built: sorting many concordance lines by collocate, learner-built collocation lists, production of the collocation without choices; only 6 sets; no delayed independent transfer measured."
     },
     {
       "id": "holdout-item-bank-and-calibration",

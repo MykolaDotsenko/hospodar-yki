@@ -2194,6 +2194,51 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-21-collocations",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "answer_keys",
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-collocations.md",
+      "not_checked_uk": "Перевірено лише 6 наборів «Сталі звороти: яке дієслово?»: чи ключ єдиний серед трьох варіантів, правила, переклади й завдання. Речення корпусу UD Finnish-FTB не переписано, тож у них лишаються книжні, розмовні чи застарілі слова (ottanette, niitten, ranskatar), які пояснено в правилах або перекладах. Частоту зворотів у сучасній мові не виміряно; ефект на навчання не виміряно.",
+      "files": [
+        "learning/exercises/b1/grammar/corpus-collocations-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-tehda"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-ottaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-kayda"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-huomio"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-saada"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

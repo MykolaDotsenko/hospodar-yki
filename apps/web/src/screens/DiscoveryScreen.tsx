@@ -53,11 +53,17 @@ function Examples({ examples }: { examples: readonly DiscoveryExample[] }) {
   );
 }
 /** The gap sentence with the key in its place (after the first answer only). */
-const filled = (g: DiscoveryGap) => g.prompt_fi.replace(/___ \([^)]*\)/u, "\u0000");
+const filled = (g: DiscoveryGap) => g.prompt_fi.replace(/___(?: \([^)]*\))?/u, "\u0000");   // a word-form gap names its lemma; a collocation gap does not
 function KeySentence({ gap }: { gap: DiscoveryGap }) {
   const [before, after] = filled(gap).split("\u0000");
   return <p lang="fi">{before}<mark className="discovery-target">{gap.answer_fi}</mark>{after}</p>;
 }
+
+/** The two kinds of set: word forms (guided-corpus-discovery) and verb + noun collocations (corpus-collocation-noticing). */
+const GROUPS = [
+  { kind: "form", title: "Форма слова", note: "Чому слово в реченні має саме таку форму." },
+  { kind: "collocation", title: "Сталі звороти: яке дієслово?", note: "Звороти, де українське дієслово підказує не те фінське: «прийняти рішення» — не ottaa." },
+] as const;
 
 /**
  * «Відкрий правило сам(а)» (guided-corpus-discovery): four real sentences → own hypothesis (frozen) → rule → a new
@@ -98,10 +104,13 @@ export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initial
     <section className="panel" data-accent="grammar" aria-labelledby="discovery-list-title">
       <Eyebrow accent="grammar">Навчання · граматика</Eyebrow>
       <h1 id="discovery-list-title">Відкрий правило сам(а)</h1>
-      <p>Чотири справжні фінські речення. Спершу сам(а) здогадуєшся, чому слово має таку форму, — потім правило, нове речення і твоє власне. Через 7 днів — перевірка на іншому реченні, ще до прикладів.</p>
+      <p>Чотири справжні фінські речення. Спершу сам(а) здогадуєшся, що в них спільного, — потім правило, нове речення і твоє власне. Через 7 днів — перевірка на іншому реченні, ще до прикладів.</p>
       <TrustNote many of={discoverySets}>Твоє речення не оцінюється автоматично.</TrustNote>
-      <ul className="choices" aria-label="Набори речень">
-        {ordered.map(s => {
+      {GROUPS.map(g => { const of = ordered.filter(s => (s.kind ?? "form") === g.kind); return of.length === 0 ? null : (<div key={g.kind}>
+      <h2 id={`discovery-${g.kind}`}>{g.title}</h2>
+      <p className="muted">{g.note}</p>
+      <ul className="choices" aria-labelledby={`discovery-${g.kind}`}>
+        {of.map(s => {
           const st = statusOf(s);
           const runs = unfinished.has(s.id) || discoveryModeNow(st) !== null;
           return (
@@ -113,6 +122,7 @@ export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initial
           );
         })}
       </ul>
+      </div>); })}
       <p className="muted">{DISCOVERY_SOURCE_UK}</p>
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
@@ -211,7 +221,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
   return (
     <section className="panel" aria-labelledby="discovery-title">
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
-      <p className="eyebrow">Навчання · {check ? "перевірка через тиждень" : <Uk text={set.title_uk} />}</p>
+      <p className="eyebrow"><span>Навчання · {check ? "перевірка через тиждень" : <Uk text={set.title_uk} />}</span></p>{/* one flex item: a long title wraps as a line, not as a second column */}
       <h1 id="discovery-title" ref={heading} tabIndex={-1}>{title}</h1>
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого кроку; дані відповіді не змінюються.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
@@ -246,11 +256,22 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
         <form onSubmit={submit} noValidate>
           {check && <p>Нове речення до правила, яке ти відкривав(ла) тиждень тому. Спершу твоя відповідь — приклади й правило потім.</p>}
           <p className="prompt" lang="fi">{gap.prompt_fi}</p>
-          <label className="field" htmlFor="discovery-input">Впиши форму слова <span lang="fi">«{gap.lemma_fi}»</span></label>
-          <input id="discovery-input" className="answer" lang="fi" autoComplete="off" autoCapitalize="none" spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
-          <FinnishLetters target="discovery-input" />
+          {gap.choices_fi ? (
+            <fieldset className="choices-set">
+              <legend>Яке дієслово фіни вживають тут разом зі словом <span lang="fi">«{gap.lemma_fi}»</span>?</legend>
+              {gap.choices_fi.map(c => (
+                <label key={c} className="radio"><input type="radio" name="discovery-choice" value={c} checked={input === c} onChange={() => setInput(c)} /> <span lang="fi">{c}</span></label>
+              ))}
+            </fieldset>
+          ) : (
+            <>
+              <label className="field" htmlFor="discovery-input">Впиши форму слова <span lang="fi">«{gap.lemma_fi}»</span></label>
+              <input id="discovery-input" className="answer" lang="fi" autoComplete="off" autoCapitalize="none" spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
+              <FinnishLetters target="discovery-input" />
+            </>
+          )}
           {error && <p className="feedback error" role="alert">{error}</p>}
-          <div className="actions"><button type="submit" className="btn">Перевірити</button></div>
+          <div className="actions"><button type="submit" className="btn" disabled={!!gap.choices_fi && !input}>Перевірити</button></div>
         </form>
       )}
 
@@ -273,12 +294,13 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
         <>
           <div className="feedback" role="status">
             <p><strong>{check ? "Відповідь через тиждень" : "Перша відповідь"}:</strong> {session.first?.correct ? "правильна з першої спроби" : "ще не та"}.</p>
+            {gap.choices_fi && !session.first?.correct && <p>Ти обрав(ла) <span lang="fi">«{session.first?.answer}»</span> — фіни в цьому звороті кажуть інакше:</p>}
             {session.repair && "answer" in session.repair && <p><strong>Самовиправлення:</strong> {session.repair.correct ? "вийшло — це керована спроба, не самостійна" : "ще не та"}.</p>}
             <KeySentence gap={gap} />
             <p className="muted">{gap.translation_uk}</p>
-            {check && session.first?.correct && <p><Uk text={set.rule_uk} /></p>}
+            {((check && session.first?.correct) || (gap.choices_fi && !session.first?.correct)) && <p><Uk text={set.rule_uk} /></p>}
           </div>
-          {check && session.first?.correct && <Examples examples={set.examples} />}
+          {check && (session.first?.correct || gap.choices_fi) && <Examples examples={set.examples} />}
           <div className="actions"><button type="button" className="btn" onClick={() => act({ type: "CONTINUE" })}>Далі: твоє речення</button></div>
         </>
       )}

@@ -9,6 +9,7 @@ import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsal
 import cloze from "../../../../learning/exercises/b1/grammar/contextual-cloze.json";
 import r08 from "../../../../learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json";
 import discovery from "../../../../learning/exercises/b1/grammar/corpus-discovery-v1.json";
+import collocations from "../../../../learning/exercises/b1/grammar/corpus-collocations-v1.json";
 import paraphrase from "../../../../learning/exercises/b1/high-yield/paraphrase-drills.json";
 import reactions from "../../../../learning/exercises/b1/high-yield/speaking-reaction-bank.json";
 import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argumentation-v1.json";
@@ -126,6 +127,10 @@ export const reviewBanks: ReviewBank[] = [
     source: { kind: "licensed", license: "CC BY 4.0" },
     where_uk: "Граматика → «Відкрий правило сам(а)»: перший прохід (тут); перевірка через 7 днів іде на другому реченні набору", walk: { screen: "discovery", perItem: true },
     ...rows(discovery, "sets", `${B1}/grammar/corpus-discovery-v1.json`) },
+  { id: "collocations", title_uk: "Сталі звороти: яке дієслово? Речення з корпусу UD Finnish-FTB (CC BY 4.0)", skills: ["grammar"], audio: false,
+    source: { kind: "licensed", license: "CC BY 4.0" },
+    where_uk: "Граматика → «Відкрий правило сам(а)» → «Сталі звороти»: перший прохід (тут); перевірка через 7 днів іде на другому реченні набору", walk: { screen: "discovery", perItem: true },
+    ...rows(collocations, "sets", `${B1}/grammar/corpus-collocations-v1.json`) },
   { id: "paraphrase", title_uk: "Те саме іншими словами", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Практика без підказки", walk: { screen: "practice", perItem: true },
     ...rows(paraphrase, "items", `${B1}/high-yield/paraphrase-drills.json`) },

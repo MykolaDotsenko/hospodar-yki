@@ -12,7 +12,10 @@ const set = sets.find(s => s.id === "cd-numeral-par")!;
 const wrongOption = set.hypothesis.options_uk.find((_, i) => i !== set.hypothesis.correct_index)!;
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
-const rows = (page: Page) => page.getByRole("list", { name: "Набори речень" }).getByRole("button");
+const rows = (page: Page) => page.getByRole("list", { name: "Форма слова" }).getByRole("button");
+type ChoiceGap = Gap & { choices_fi: string[] };
+const collocations: (Set & { new_situation: ChoiceGap; delayed_check: ChoiceGap })[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/grammar/corpus-collocations-v1.json", import.meta.url), "utf8")).sets;
+const collocationRows = (page: Page) => page.getByRole("list", { name: "Сталі звороти: яке дієслово?" }).getByRole("button");
 async function openList(page: Page) {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
@@ -119,4 +122,53 @@ test("corpus discovery reviewer walk: the set runs from the hypothesis in a prev
   await page.goto("./");
   await page.getByTestId("nav-discovery").click();
   await expect(rows(page).filter({ hasText: kanssa.title_uk })).toContainText("ще не пройдено");
+});
+
+test("collocation noticing: the verb is chosen among three forms with nothing preselected; a wrong first choice goes straight to the key (no coin-toss repair) and is named; the day-7 check is another corpus sentence before any example", async ({ page }) => {
+  const col = collocations[0]!;
+  const wrong = col.new_situation.choices_fi.find(c => c !== col.new_situation.answer_fi)!;
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
+  await openList(page);
+  await expect(collocationRows(page)).toHaveCount(collocations.length);
+  await expect(rows(page)).toHaveCount(sets.length);                                            // the word-form sets stay a group of their own
+  await collocationRows(page).filter({ hasText: col.title_uk }).click();
+  await expect(page.getByRole("heading", { name: "Що спільного?" })).toBeFocused();
+  await expect(page.locator("main")).not.toContainText(col.rule_uk);
+  await page.getByRole("button", { name: col.hypothesis.options_uk[col.hypothesis.correct_index]! }).click();
+  await expect(page.getByText(/Твоя здогадка:.*так, саме це/)).toBeVisible();
+  await page.getByRole("button", { name: "Далі: нове речення" }).click();
+
+  await expect(page.getByRole("heading", { name: "Нове речення" })).toBeFocused();
+  const group = page.getByRole("group", { name: /Яке дієслово фіни вживають тут/ });
+  await expect(group.getByRole("radio")).toHaveCount(3);
+  for (const r of await group.getByRole("radio").all()) await expect(r).not.toBeChecked();      // nothing preselected
+  await expect(page.getByRole("button", { name: "Перевірити" })).toBeDisabled();
+  await expect(page.getByLabel(/Впиши форму слова/)).toHaveCount(0);
+  await group.getByRole("radio", { name: wrong, exact: true }).check();
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeFocused();               // no «Спробуй виправити»: with three choices a second guess is a coin toss
+  await expect(page.getByText(/Перша відповідь:.*ще не та/)).toBeVisible();
+  await expect(page.locator("main")).toContainText(`Ти обрав(ла) «${wrong}»`);
+  await expect(page.locator(".feedback mark.discovery-target")).toHaveText(col.new_situation.answer_fi);
+  await expect(page.locator(".feedback")).toContainText(col.rule_uk);                         // the repair step is skipped, so the rule comes back with the key
+  await page.getByRole("button", { name: "Далі: твоє речення" }).click();
+  await page.getByLabel(/Твоє речення фінською/).fill("Tein päätöksen muuttaa Suomeen.");
+  await page.getByRole("button", { name: "Завершити" }).click();
+  await expect(page.getByTestId("discovery-done")).toContainText("Перша відповідь: ще не та.");
+  await expect(page.getByTestId("discovery-next-check")).toContainText("через 7 днів");
+  expect(await serious(page)).toEqual([]);
+
+  await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
+  await page.goto("./");
+  await page.getByTestId("nav-discovery").click();
+  await collocationRows(page).filter({ hasText: col.title_uk }).click();
+  await expect(page.getByRole("heading", { name: "Перевірка через тиждень" })).toBeFocused();
+  await expect(page.locator(".discovery-examples")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(col.rule_uk);
+  await page.getByRole("radio", { name: col.delayed_check.answer_fi, exact: true }).check();
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByText(/Відповідь через тиждень:.*правильна з першої спроби/)).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("Ти обрав(ла)");
+  await expect(page.locator("main")).toContainText(col.rule_uk);
+  expect(await serious(page)).toEqual([]);
 });

@@ -24,9 +24,18 @@ const MAX_TEXT = 1600;
 export interface DiscoveryExample { source_id: string; text_fi: string; target_fi: string; gloss_uk: string }
 export interface DiscoveryGap {
   source_id: string; prompt_fi: string; lemma_fi: string; answer_fi: string; accepted_alternatives_fi: string[]; translation_uk: string;
+  /**
+   * Collocation noticing (method corpus-collocation-noticing): the gap is the verb of a verb + noun collocation, chosen
+   * among three forms of verbs a Ukrainian speaker might transfer (tehdä / ottaa / pitää…), all in the sentence's own
+   * form, so the choice tests the collocation, not the morphology. A wrong choice goes straight to the key: a guided
+   * second pick between the two left would be a coin toss, not self-repair.
+   */
+  choices_fi?: string[];
 }
 export interface DiscoverySet {
   id: string; title_uk: string; focus_uk: string;
+  /** "collocation": a verb + noun collocation set (corpus-collocation-noticing); absent: a word-form set (guided-corpus-discovery). */
+  kind?: "collocation";
   examples: DiscoveryExample[];
   hypothesis: { question_uk: string; options_uk: string[]; correct_index: number };
   rule_uk: string;
@@ -83,8 +92,9 @@ export function advanceDiscovery(s: DiscoverySession, set: DiscoverySet, ev: Dis
     case "gap:SUBMIT_GAP": {
       const answer = clip((ev as { answer: string }).answer).trim();
       if (!answer) throw new Error("Empty answer");
+      if (gap.choices_fi && !gap.choices_fi.includes(answer)) throw new RangeError("Not one of the choices");
       const correct = checkDiscoveryGap(gap, answer);
-      return { ...next, phase: correct ? "feedback" : "repair", first: { answer, correct } };
+      return { ...next, phase: correct || gap.choices_fi ? "feedback" : "repair", first: { answer, correct } };
     }
     case "repair:SUBMIT_REPAIR": {
       const answer = clip((ev as { answer: string }).answer).trim();

@@ -128,7 +128,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
     ...(learnerR08Tasks.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Значення → форма${r08Due > 0 ? ` · повторити ${r08Due}` : ""}`,
       note: "Де? куди? звідки? — спершу значення, потім форма слова", to: "meaning" as HomeTarget }] : []),
     ...(discoverySets.length > 0 ? [{ id: "discovery", icon: "grammar" as IconName, label: `Відкрий правило сам(а)${discoveryDue > 0 ? ` · перевірка сьогодні: ${discoveryDue}` : ""}`,
-      note: "Справжні фінські речення: спершу твоя здогадка, потім правило", to: "discovery" as HomeTarget }] : []),
+      note: "Справжні фінські речення: форми слів і сталі звороти — спершу твоя здогадка, потім правило", to: "discovery" as HomeTarget }] : []),
     { id: "practice", icon: "practice", label: `Практика без підказки${phrasesDue > 0 ? ` · повторити ${phrasesDue}` : ""}`, note: "Фрази, реакції, власна думка", to: "practice" },
     { id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" },
     { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${externalDue.length > 0 ? ` · з пам'яті сьогодні: ${externalDue.length}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },

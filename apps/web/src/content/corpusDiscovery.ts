@@ -3,9 +3,13 @@
 import type { DiscoverySet } from "@hospodar/domain";
 import { learnerPool } from "./release.ts";
 import data from "../../../../learning/exercises/b1/grammar/corpus-discovery-v1.json";
+import collocations from "../../../../learning/exercises/b1/grammar/corpus-collocations-v1.json";
 
-export const discoveryFile = data as unknown as { provenance: { citation: string; source_url: string; license_url: string }; sets: DiscoverySet[] };
-export const discoveryAll: readonly DiscoverySet[] = discoveryFile.sets;
-export const discoverySets: readonly DiscoverySet[] = learnerPool(discoveryFile.sets);
+type Bank = { provenance: { citation: string; source_url: string; license_url: string }; sets: DiscoverySet[] };
+export const discoveryFile = data as unknown as Bank;
+/** Collocation noticing (corpus-collocation-noticing): verb + noun collocations from the same corpus, a verb chosen among three. */
+export const collocationFile = collocations as unknown as Bank;
+export const discoveryAll: readonly DiscoverySet[] = [...discoveryFile.sets, ...collocationFile.sets];
+export const discoverySets: readonly DiscoverySet[] = learnerPool(discoveryAll);
 /** Attribution shown with the sentences (CC BY 4.0 requires it where the material is used). */
 export const DISCOVERY_SOURCE_UK = "Речення: FinnTreeBank / UD Finnish-FTB (FIN-CLARIN), CC BY 4.0; у реченні для заповнення одне слово замінено пропуском.";
