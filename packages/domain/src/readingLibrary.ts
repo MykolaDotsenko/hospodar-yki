@@ -11,7 +11,8 @@
  * then keys with the exact place in the text, then a new speaking or writing situation without the text.
  *
  * What this module adds on top of reading.ts:
- *   - three levels (A2.2 → B1.1 → B1.2), each a step up in length and syntax;
+ *   - four levels (A2.2 → B1.1 → B1.2 → B2.1), each a step up in length and syntax; B2.1 (YKI keskitaso level 4)
+ *     adds argument, inference and nominal/participial structures;
  *   - a suggested level with a reason the learner can read, and a free choice of any other level (agency);
  *   - «на вибір сьогодні»: one of THREE unread texts of the level, of different kinds where possible (limited choice,
  *     Sangers et al. 2025 moderator — not proof of a causal effect);
@@ -26,7 +27,7 @@
 import { firstOutcomes, knownTaskIds, localDate, plusLocalDays, type LearnerState, type LocalDate } from "./learner.ts";
 import { validateReadingItem, type ReadingItem } from "./reading.ts";
 
-export const LIBRARY_LEVELS = ["A2.2", "B1.1", "B1.2"] as const;
+export const LIBRARY_LEVELS = ["A2.2", "B1.1", "B1.2", "B2.1"] as const;
 export type LibraryLevel = typeof LIBRARY_LEVELS[number];
 export const LIBRARY_TEXT_TYPES = ["ilmoitus", "viesti", "uutinen", "kertomus", "mielipide", "ohje"] as const;
 export type LibraryTextType = typeof LIBRARY_TEXT_TYPES[number];

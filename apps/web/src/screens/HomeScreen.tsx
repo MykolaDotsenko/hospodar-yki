@@ -1,5 +1,5 @@
 import { delayedTransferQueue, discoveryStatus, sameKindDue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
-  type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
+  type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds, LIBRARY_LEVELS } from "@hospodar/domain";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { learnerR08Tasks } from "../content/r08.ts";
@@ -122,7 +122,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const libraryReturn = state ? sameKindDue(libraryTexts, state).length > 0 : false;
   const more: { id: string; icon: IconName; label: string; note: string; to: HomeTarget }[] = [
     ...(libraryTexts.length > 0 ? [{ id: "library", icon: "reading" as IconName, label: `Бібліотека для читання${libraryReturn ? " · новий текст того ж типу, що тиждень тому" : ""}`,
-      note: `${libraryTexts.length} текстів A2.2–B1.2: обери один із трьох і читай заради змісту`, to: "library" as HomeTarget }] : []),
+      note: `${countUk(libraryTexts.length, ["текст", "тексти", "текстів"])} ${LIBRARY_LEVELS[0]}–${LIBRARY_LEVELS[LIBRARY_LEVELS.length - 1]}: обери один із трьох і читай заради змісту`, to: "library" as HomeTarget }] : []),
     { id: "workshop", icon: "grammar", label: `Майстерня слабких місць${retestToday ? " · перевірка сьогодні" : weakSpots ? ` · слабких місць: ${weakSpots}` : ""}`,
       note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
     ...(learnerR08Tasks.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Значення → форма${r08Due > 0 ? ` · повторити ${r08Due}` : ""}`,

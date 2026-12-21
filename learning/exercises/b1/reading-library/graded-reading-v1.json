@@ -5,10 +5,10 @@
     "extensive-reading",
     "comprehensible-input"
   ],
-  "purpose": "Graded reading library for LEARN (A2.2 → B1.1 → B1.2): read for meaning, choose one of three texts, own one-sentence gist, one main-idea and one 'why' question, keys with the exact place in the text, then a new speaking or writing situation. Reading practice, not exam items and not a level test.",
-  "level_note": "Levels are the authors' grading by length, syntax and vocabulary (A2.2 about 80-110 words, B1.1 about 100-125, B1.2 about 125-145 Finnish words); not calibrated on learners.",
+  "purpose": "Graded reading library for LEARN (A2.2 → B1.1 → B1.2 → B2.1): read for meaning, choose one of three texts, own one-sentence gist, one main-idea and one 'why' question, keys with the exact place in the text, then a new speaking or writing situation. Reading practice, not exam items and not a level test.",
+  "level_note": "Levels are the authors' grading by length, syntax and vocabulary (A2.2 about 80-110 words, B1.1 about 100-125, B1.2 about 125-145, B2.1 about 160-180 Finnish words with argument, inference and nominal/participial structures); not calibrated on learners.",
   "provenance": "project_original",
-  "license": "Original text written for Hospodar YKI. Places, people and companies are fictional; national public bodies (Posti, DVV, Kela, Ruokavirasto, Euroopan parlamentti) are real.",
+  "license": "Original text written for Hospodar YKI. Places, people and companies are fictional; national public bodies and services (Posti, DVV, Kela, Ruokavirasto, Euroopan parlamentti, hyvinvointialueet, kuluttajaneuvonta, kuluttajariitalautakunta, poliisi) are real.",
   "is_official_exam": false,
   "items": [
     {
@@ -2839,6 +2839,966 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-library2",
         "content_hash": "sha256:4496883ab3ec3fc2b650dbbf8c626fb6291ffe4e5b4f09e702776b61eedb682e"
+      }
+    },
+    {
+      "id": "lib-b21-tekoaly",
+      "level": "B2.1",
+      "text_type": "uutinen",
+      "text_type_uk": "новина",
+      "theme_uk": "Технології",
+      "title_fi": "Tekoäly yleistyy toimistoissa nopeammin kuin koulutus",
+      "word_count": 169,
+      "text_fi": "Yhä useampi toimistotyöntekijä käyttää työssään tekoälyä, mutta vain harva on saanut siihen koulutusta. Tämä käy ilmi Työelämäkeskuksen kyselystä, johon vastasi noin kaksituhatta palkansaajaa. Vastaajista lähes puolet kertoi käyttävänsä tekoälysovelluksia viikoittain esimerkiksi sähköpostien luonnosteluun, kokousmuistioiden tiivistämiseen tai tiedon etsimiseen. Työnantajan järjestämää koulutusta oli kuitenkin saanut vain joka viides. Joka kymmenes vastaaja kertoi käyttävänsä sovelluksia, vaikka ei ollut varma, onko se työpaikalla ylipäätään sallittua.\n\nTutkija Anna Mäkelän mukaan tilanne on ristiriitainen. – Työntekijät ottavat uusia välineitä käyttöön omatoimisesti, koska ne säästävät aikaa. Samalla moni on epävarma siitä, mitä tietoja sovellukseen saa syöttää ja kuka vastaa virheistä, Mäkelä sanoo. Kyselyn perusteella epävarmuus on suurinta pienissä yrityksissä, joissa ei ole erillistä tietohallintoa. Suurissa organisaatioissa on useammin laadittu ohjeet, jotka kieltävät esimerkiksi asiakkaiden henkilötietojen syöttämisen avoimiin tekoälypalveluihin.\n\nMäkelä ei usko, että tekoäly vie lähivuosina toimistotyöpaikkoja suuressa mittakaavassa. Hänen mielestään suurempi riski on se, että osaamiserot kasvavat: ne, jotka oppivat käyttämään välineitä harkiten, hyötyvät, kun taas muut jäävät jälkeen. Siksi hän toivoo, että koulutus nähtäisiin yhtä tärkeänä kuin itse ohjelmien hankinta. Kyselyn tulokset julkaistaan kokonaisuudessaan tammikuussa.",
+      "questions": [
+        {
+          "id": "lib-b21-tekoaly-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Moni käyttää tekoälyä töissä, mutta harva on saanut siihen koulutusta.",
+          "evidence_fi": "vain harva on saanut siihen koulutusta"
+        },
+        {
+          "id": "lib-b21-tekoaly-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Tekoälyä käytetään töissä yleisesti, mutta koulutus on jäänyt jälkeen.",
+            "Tekoäly vie lähivuosina suuren osan toimistojen työpaikoista.",
+            "Pienet yritykset kouluttavat työntekijöitään paremmin kuin suuret."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Työnantajan järjestämää koulutusta oli kuitenkin saanut vain joka viides."
+        },
+        {
+          "id": "lib-b21-tekoaly-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi Mäkelä pitää koulutusta tärkeänä?",
+          "options_fi": [
+            "Koska tekoäly tekee virheitä, joita kukaan ei huomaa ajoissa.",
+            "Koska ilman sitä osaamiserot työntekijöiden välillä kasvavat.",
+            "Koska laki velvoittaa työnantajat kouluttamaan koko henkilöstön."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "suurempi riski on se, että osaamiserot kasvavat"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "palkansaajaa",
+          "gloss_uk": "найманих працівників",
+          "base_uk": "palkansaaja — найманий працівник"
+        },
+        {
+          "term_fi": "luonnosteluun",
+          "gloss_uk": "для складання чернеток",
+          "base_uk": "luonnostelu — складання чернеток (від luonnostella)"
+        },
+        {
+          "term_fi": "tiivistämiseen",
+          "gloss_uk": "для стислого викладу",
+          "base_uk": "tiivistää — стисло викладати"
+        },
+        {
+          "term_fi": "ristiriitainen",
+          "gloss_uk": "суперечлива",
+          "base_uk": "ristiriitainen — суперечливий"
+        },
+        {
+          "term_fi": "omatoimisesti",
+          "gloss_uk": "самостійно, з власної ініціативи",
+          "base_uk": "omatoiminen — самостійний"
+        },
+        {
+          "term_fi": "tietohallintoa",
+          "gloss_uk": "ІТ-відділу",
+          "base_uk": "tietohallinto — управління інформаційними системами"
+        },
+        {
+          "term_fi": "mittakaavassa",
+          "gloss_uk": "у масштабі",
+          "base_uk": "mittakaava — масштаб"
+        },
+        {
+          "term_fi": "harkiten",
+          "gloss_uk": "обдумано",
+          "base_uk": "harkita — обдумувати"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro, käytätkö itse tekoälyä tai muita uusia sovelluksia arjessa tai työssä. Mitä hyötyä ja mitä riskejä niissä mielestäsi on?",
+      "writing_transfer_fi": "Kirjoita esihenkilöllesi sähköposti: ehdota, että työpaikalla järjestetään koulutus uuden sovelluksen käytöstä, ja perustele ehdotuksesi.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-libraryb21",
+        "content_hash": "sha256:fb3d9cfc3f78557224e03855e12545cd9efc3e8c6681ff02df6d1cf1c558c4bc"
+      }
+    },
+    {
+      "id": "lib-b21-omaishoito",
+      "level": "B2.1",
+      "text_type": "uutinen",
+      "text_type_uk": "новина",
+      "theme_uk": "Здоров'я",
+      "title_fi": "Omaishoitajat jättävät vapaapäivänsä pitämättä",
+      "word_count": 174,
+      "text_fi": "Läheistään kotona hoitavien omaishoitajien jaksaminen on heikentynyt, kertoo Omaishoidon tukiyhdistyksen tuore selvitys. Lähes kaksi kolmesta vastaajasta arvioi olevansa jatkuvasti väsynyt, ja yli kolmannes kertoi, ettei ole pitänyt yhtään vapaapäivää viimeisen puolen vuoden aikana.\n\nOmaishoitajalla on lain mukaan oikeus kahteen tai kolmeen vapaavuorokauteen kuukaudessa hoidon sitovuuden mukaan, jos hän on tehnyt omaishoitosopimuksen hyvinvointialueen kanssa. Selvityksen mukaan oikeutta jätetään kuitenkin usein käyttämättä. Yleisimmät syyt ovat se, että hoitajat eivät luota sijaishoidon laatuun, ja se, että hoidettava ei halua lähteä tutusta kodistaan. Myös tiedon puute on yleistä: osa vastaajista ei tiennyt, että vapaapäivät kuuluvat heille. Osa taas kertoi, että sijaisen järjestäminen vaatii niin paljon puhelinsoittoja ja lomakkeita, ettei vapaasta jää lepoa.\n\nYhdistyksen toiminnanjohtaja Leena Salonen korostaa, että lepo ei ole ylellisyyttä vaan edellytys sille, että hoito voi jatkua. – Jos omaishoitaja uupuu, hoidettava joutuu usein pysyvästi hoivakotiin. Se on inhimillisesti raskasta ja yhteiskunnalle selvästi kalliimpaa, Salonen sanoo. Yhdistys esittää, että hyvinvointialueet tarjoaisivat nykyistä enemmän kotiin tulevaa sijaishoitoa. Silloin hoidettavan ei tarvitsisi lähteä kotoaan sillä aikaa, kun omaishoitaja lepää. Hyvinvointialueiden mukaan asiaa selvitetään, mutta lisärahaa ei ole vielä luvattu.",
+      "questions": [
+        {
+          "id": "lib-b21-omaishoito-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Omaishoitajat ovat väsyneitä, mutta moni ei pidä vapaapäiviään.",
+          "evidence_fi": "Lähes kaksi kolmesta vastaajasta arvioi olevansa jatkuvasti väsynyt"
+        },
+        {
+          "id": "lib-b21-omaishoito-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Omaishoitajat uupuvat, koska vapaapäiviä jää usein käyttämättä.",
+            "Omaishoitajien vapaapäivien määrää on juuri lisätty laissa.",
+            "Useimmat hoidettavat haluavat itse muuttaa hoivakotiin."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Selvityksen mukaan oikeutta jätetään kuitenkin usein käyttämättä."
+        },
+        {
+          "id": "lib-b21-omaishoito-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi moni omaishoitaja ei pidä vapaapäiviään?",
+          "options_fi": [
+            "Koska jokainen vapaapäivä pienentää hoitajan omaa palkkiota.",
+            "Koska hyvinvointialue ei myönnä vapaata talvikuukausina.",
+            "Koska he eivät luota sijaishoitoon tai hoidettava ei halua lähteä."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "hoitajat eivät luota sijaishoidon laatuun"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "Läheistään",
+          "gloss_uk": "свою близьку людину",
+          "base_uk": "läheinen — близька людина, родич"
+        },
+        {
+          "term_fi": "jaksaminen",
+          "gloss_uk": "сили, здатність витримувати навантаження",
+          "base_uk": "jaksaa — мати сили"
+        },
+        {
+          "term_fi": "sijaishoidon",
+          "gloss_uk": "замісного догляду",
+          "base_uk": "sijaishoito — догляд на час відпочинку доглядальника"
+        },
+        {
+          "term_fi": "ylellisyyttä",
+          "gloss_uk": "розкіш",
+          "base_uk": "ylellisyys — розкіш"
+        },
+        {
+          "term_fi": "edellytys",
+          "gloss_uk": "передумова",
+          "base_uk": "edellytys — передумова, умова"
+        },
+        {
+          "term_fi": "uupuu",
+          "gloss_uk": "виснажиться",
+          "base_uk": "uupua — виснажуватися"
+        },
+        {
+          "term_fi": "hoivakotiin",
+          "gloss_uk": "до будинку догляду",
+          "base_uk": "hoivakoti — будинок догляду"
+        },
+        {
+          "term_fi": "inhimillisesti",
+          "gloss_uk": "з людського погляду (емоційно)",
+          "base_uk": "inhimillinen — людський"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro, miten yhteiskunnan pitäisi mielestäsi tukea ihmisiä, jotka hoitavat sairasta läheistään kotona.",
+      "writing_transfer_fi": "Kirjoita viesti ystävälle, joka hoitaa äitiään kotona ja on väsynyt. Kerro, mistä hän voisi kysyä tukea, ja tarjoa omaa apuasi.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-libraryb21",
+        "content_hash": "sha256:79fed277b6705601563ca46801183c8eadd91a349e1ee1d8ad7a6c749e31a527"
+      }
+    },
+    {
+      "id": "lib-b21-kouluruoka",
+      "level": "B2.1",
+      "text_type": "mielipide",
+      "text_type_uk": "думка",
+      "theme_uk": "Їжа",
+      "title_fi": "Lähiruokaa kouluihin – mutta ei hinnalla millä hyvänsä",
+      "word_count": 163,
+      "text_fi": "Kaupunginvaltuusto keskustelee ensi viikolla siitä, pitäisikö koulujen ruokaloissa käyttää nykyistä enemmän lähellä tuotettua ruokaa. Ajatus kuulostaa hyvältä, ja kannatan sitä periaatteessa. Paikalliset tuottajat saisivat varmempia tuloja, kuljetusmatkat lyhenisivät ja lapset oppisivat, mistä heidän ruokansa tulee. Monta maatilaa sijaitsee kaupungin omalla alueella, joten yhteistyö olisi helppo aloittaa.\n\nOlen kuitenkin huolissani siitä, että keskustelussa unohdetaan raha. Kaupunkimme käyttää kouluruoan raaka-aineisiin noin puolitoista euroa annosta kohden, eikä budjettiin ole luvassa korotusta. Jos raaka-aineet kallistuvat, säästöt on tehtävä jostakin muualta. Pelkään, että ne tehdään pienentämällä annoksia tai vähentämällä kasviksia ja hedelmiä, eli juuri sitä, minkä vuoksi kouluruoka on lapsille niin tärkeä.\n\nLähiruoka ei myöskään ole automaattisesti ympäristöystävällisempää. Kauempaa tuotu ruoka voi kuormittaa ympäristöä vähemmän, jos se on tuotettu tehokkaasti ja kuljetettu suurina erinä. Ympäristön kannalta ratkaisevampaa on usein se, mitä syödään, kuin se, kuinka kaukaa ruoka tulee.\n\nToivon, että valtuusto teettää ennen päätöstä selvityksen siitä, mitä muutos maksaisi ja mitä sillä todella saavutettaisiin. Hyvä tavoite ansaitsee huolellisen valmistelun, ei pelkkiä juhlapuheita.\n\nRiikka Heinonen, kahden koululaisen äiti, Koivula",
+      "questions": [
+        {
+          "id": "lib-b21-kouluruoka-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Kirjoittaja kannattaa lähiruokaa kouluissa, mutta pelkää, ettei raha riitä.",
+          "evidence_fi": "kannatan sitä periaatteessa"
+        },
+        {
+          "id": "lib-b21-kouluruoka-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Kouluissa pitäisi syödä vain lähellä tuotettua ruokaa jo ensi syksystä.",
+            "Lähiruoka on hyvä ajatus, mutta sen kustannukset pitää selvittää ensin.",
+            "Kouluruoka on liian kallista, joten siitä pitäisi luopua kokonaan."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "mitä muutos maksaisi ja mitä sillä todella saavutettaisiin"
+        },
+        {
+          "id": "lib-b21-kouluruoka-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi kirjoittaja on huolissaan muutoksesta?",
+          "options_fi": [
+            "Koska lapset eivät enää oppisi, mistä heidän ruokansa tulee.",
+            "Koska kuljetusmatkat pitenisivät selvästi nykyisestä.",
+            "Koska kalliimmat raaka-aineet voisivat pienentää annoksia."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "ne tehdään pienentämällä annoksia"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "periaatteessa",
+          "gloss_uk": "в принципі",
+          "base_uk": "periaate — принцип"
+        },
+        {
+          "term_fi": "annosta",
+          "gloss_uk": "порцію",
+          "base_uk": "annos — порція"
+        },
+        {
+          "term_fi": "kallistuvat",
+          "gloss_uk": "подорожчають",
+          "base_uk": "kallistua — дорожчати"
+        },
+        {
+          "term_fi": "kuormittaa",
+          "gloss_uk": "навантажувати",
+          "base_uk": "kuormittaa — навантажувати, шкодити"
+        },
+        {
+          "term_fi": "erinä",
+          "gloss_uk": "партіями",
+          "base_uk": "erä — партія (товару)"
+        },
+        {
+          "term_fi": "teettää",
+          "gloss_uk": "замовить",
+          "base_uk": "teettää — доручити комусь зробити"
+        },
+        {
+          "term_fi": "saavutettaisiin",
+          "gloss_uk": "було б досягнуто",
+          "base_uk": "saavuttaa — досягати"
+        },
+        {
+          "term_fi": "juhlapuheita",
+          "gloss_uk": "урочистих промов",
+          "base_uk": "juhlapuhe — урочиста промова"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro, millaista ruokaa kouluissa tai työpaikoilla syödään kotimaassasi. Mitä siitä voisi oppia Suomessa?",
+      "writing_transfer_fi": "Kirjoita lyhyt mielipidekirjoitus paikallislehteen: pitäisikö koulujen ja työpaikkojen ruokaloissa olla joka päivä kasvisruokaa? Perustele kantasi.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-libraryb21",
+        "content_hash": "sha256:6015f019b7cabf16d76e1d006d9b83d6a295605515fd8455fe3f3accb08d26df"
+      }
+    },
+    {
+      "id": "lib-b21-talvipyoraily",
+      "level": "B2.1",
+      "text_type": "mielipide",
+      "text_type_uk": "думка",
+      "theme_uk": "Транспорт",
+      "title_fi": "Talvipyöräily ei ole sankaruutta",
+      "word_count": 171,
+      "text_fi": "Kun kerron pyöräileväni töihin myös tammikuussa, minua katsotaan usein kuin seikkailijaa. Todellisuudessa talvipyöräily on useimmiten aivan tavallista liikkumista, kunhan pyörätiet hoidetaan kunnolla. Juuri siinä on ongelma. Kaupungissamme autotiet aurataan aamulla ensimmäisinä, mutta pyörätiet saavat odottaa joskus iltapäivään asti. Jos lunta on tullut yön aikana, työmatkasta tulee vaarallinen tai jopa mahdoton. Silloin moni ottaa auton eikä nouse pyörän selkään ennen kevättä. Pyöräilijöiden määrä romahtaa joka marraskuu, ja sama ihminen, joka pyöräili lokakuussa, istuu tammikuussa ruuhkassa.\n\nMuutos ei vaatisi suuria investointeja. Joissakin pohjoisen kaupungeissa tärkeimmät pyöräreitit on nimetty talvihoidon pääreiteiksi, jotka aurataan ja hiekoitetaan yhtä aikaa autoteiden kanssa. Kun reitit on hoidettu hyvin, talvipyöräilijöitä on ollut enemmän, ja auratuista väylistä ovat hyötyneet myös jalankulkijat.\n\nKaupunki on asettanut tavoitteeksi, että yhä useampi kulkisi työmatkansa pyörällä tai kävellen. Tavoite on hyvä, mutta se jää pelkäksi puheeksi, jos pyöräilijä jätetään talvella hankeen. Ehdotan, että ensi talvena kokeillaan ainakin kahta talvihoidon pääreittiä keskustan ja suurimpien asuinalueiden välillä. Vasta kokeilun jälkeen voidaan arvioida, kannattaako mallia laajentaa. Kokeilu maksaisi murto-osan siitä, mitä yksi uusi pysäköintitalo maksaa.\n\nJari Koskinen, Koivula",
+      "questions": [
+        {
+          "id": "lib-b21-talvipyoraily-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Kirjoittajan mielestä pyöräteiden talvihoito pitäisi järjestää paremmin.",
+          "evidence_fi": "kunhan pyörätiet hoidetaan kunnolla"
+        },
+        {
+          "id": "lib-b21-talvipyoraily-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Talvella pyöräily on niin vaarallista, että se pitäisi kieltää.",
+            "Kaupungin pitäisi aurata pyörätiet aina ennen autoteitä.",
+            "Pyöräteiden talvihoitoa kannattaa parantaa kokeilun avulla."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Ehdotan, että ensi talvena kokeillaan ainakin kahta talvihoidon pääreittiä"
+        },
+        {
+          "id": "lib-b21-talvipyoraily-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi moni lopettaa pyöräilyn talvella kirjoittajan mukaan?",
+          "options_fi": [
+            "Koska pyörätiet aurataan vasta autoteiden jälkeen.",
+            "Koska talvipyörän hankkiminen on liian kallista.",
+            "Koska työpaikoilla ei ole lämpimiä pyörävarastoja."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "autotiet aurataan aamulla ensimmäisinä, mutta pyörätiet saavat odottaa joskus iltapäivään asti"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "romahtaa",
+          "gloss_uk": "різко падає",
+          "base_uk": "romahtaa — обвалюватися, різко падати"
+        },
+        {
+          "term_fi": "seikkailijaa",
+          "gloss_uk": "шукача пригод",
+          "base_uk": "seikkailija — шукач пригод"
+        },
+        {
+          "term_fi": "aurataan",
+          "gloss_uk": "розчищають від снігу",
+          "base_uk": "aurata — розчищати сніг"
+        },
+        {
+          "term_fi": "investointeja",
+          "gloss_uk": "інвестицій",
+          "base_uk": "investointi — інвестиція, вкладення"
+        },
+        {
+          "term_fi": "hiekoitetaan",
+          "gloss_uk": "посипають піском",
+          "base_uk": "hiekoittaa — посипати піском"
+        },
+        {
+          "term_fi": "väylistä",
+          "gloss_uk": "шляхів",
+          "base_uk": "väylä — шлях, доріжка"
+        },
+        {
+          "term_fi": "hankeen",
+          "gloss_uk": "у кучугурі (тут: напризволяще)",
+          "base_uk": "hanki — сніговий покрив, кучугура"
+        },
+        {
+          "term_fi": "laajentaa",
+          "gloss_uk": "поширювати",
+          "base_uk": "laajentaa — розширювати"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro, miten sinä liikut talvella: kävellen, pyörällä, bussilla vai autolla? Mikä tekisi talviliikkumisesta helpompaa?",
+      "writing_transfer_fi": "Kirjoita palaute kaupungin kadunhoidolle: kerro, mikä reitti on talvella huonossa kunnossa, ja ehdota parannusta.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-libraryb21",
+        "content_hash": "sha256:5ee0aa52c99b208d4174a3183e1d535f81db39b24fc6440f4c8c0aba5736cc04"
+      }
+    },
+    {
+      "id": "lib-b21-kieli-tyossa",
+      "level": "B2.1",
+      "text_type": "kertomus",
+      "text_type_uk": "розповідь",
+      "theme_uk": "Навчання",
+      "title_fi": "Kieli, joka opittiin kahvitauolla",
+      "word_count": 169,
+      "text_fi": "Kun Olena aloitti työt logistiikkakeskuksessa, hänen suomen kielen taitonsa riitti juuri ja juuri työtehtävien hoitamiseen. Hän oli käynyt kotoutumiskoulutuksen ja suorittanut kielikokeen, mutta kahvihuoneen keskustelut tuntuivat aluksi läpitunkemattomilta. Työkaverit puhuivat nopeasti, käyttivät puhekieltä ja vitsailivat asioista, joista Olenalla ei ollut aavistustakaan. Kun joku kysyi häneltä jotakin, hän vastasi lyhyesti ja vaihtoi aihetta, jotta kukaan ei huomaisi hänen pudonneen kärryiltä. Ensimmäisinä kuukausina hän istui tauoilla puhelimensa kanssa, koska se tuntui helpommalta kuin hiljaa kuunteleminen.\n\nKäänne tuli, kun esihenkilö pyysi häntä perehdyttämään uuden työntekijän, joka ei puhunut suomea juuri lainkaan. Olena huomasi selittävänsä työvaiheita hitaasti ja selkeästi, ja yllättäen hän muisti sanoja, joita ei ollut aiemmin uskaltanut käyttää. Samalla hän alkoi kysyä työkavereilta rohkeammin, mitä jokin ilmaus tarkoitti. Hän kirjoitti uudet sanonnat muistiin ja kokeili niitä seuraavana päivänä. Kukaan ei naureskellut, päinvastoin: moni tuntui ilahtuvan siitä, että sai selittää.\n\nNyt, kolme vuotta myöhemmin, Olena osallistuu kahvihuoneen väittelyihin jääkiekosta yhtä innokkaasti kuin muutkin. Hänen mielestään tärkeintä ei ollut kurssien määrä vaan se, että hän lakkasi odottamasta täydellistä kielitaitoa ennen kuin avasi suunsa.",
+      "questions": [
+        {
+          "id": "lib-b21-kieli-tyossa-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Olena oppi puhumaan suomea töissä, kun hän uskalsi käyttää kieltä.",
+          "evidence_fi": "Olena osallistuu kahvihuoneen väittelyihin"
+        },
+        {
+          "id": "lib-b21-kieli-tyossa-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Olena oppi suomen kielen pelkästään kotoutumiskoulutuksessa.",
+            "Olenan kielitaito kehittyi, kun hän alkoi käyttää suomea rohkeasti.",
+            "Olena vaihtoi työpaikkaa, koska kahvihuoneessa puhuttiin puhekieltä."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "lakkasi odottamasta täydellistä kielitaitoa"
+        },
+        {
+          "id": "lib-b21-kieli-tyossa-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi Olena istui aluksi tauoilla puhelimensa kanssa?",
+          "options_fi": [
+            "Koska hänen piti hoitaa työasioita myös taukojen aikana.",
+            "Koska se oli helpompaa kuin kuunnella ymmärtämättä.",
+            "Koska työkaverit eivät halunneet puhua hänen kanssaan."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "koska se tuntui helpommalta kuin hiljaa kuunteleminen"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "läpitunkemattomilta",
+          "gloss_uk": "непроникними",
+          "base_uk": "läpitunkematon — непроникний"
+        },
+        {
+          "term_fi": "aavistustakaan",
+          "gloss_uk": "найменшого уявлення",
+          "base_uk": "ei aavistustakaan — ані найменшого уявлення"
+        },
+        {
+          "term_fi": "Käänne",
+          "gloss_uk": "поворот",
+          "base_uk": "käänne — поворотний момент"
+        },
+        {
+          "term_fi": "perehdyttämään",
+          "gloss_uk": "ввести в курс справи",
+          "base_uk": "perehdyttää — навчати новачка на роботі"
+        },
+        {
+          "term_fi": "naureskellut",
+          "gloss_uk": "не посміювався",
+          "base_uk": "naureskella — посміюватися"
+        },
+        {
+          "term_fi": "kärryiltä",
+          "gloss_uk": "відстав від розмови",
+          "base_uk": "pudota kärryiltä — перестати розуміти, що відбувається"
+        },
+        {
+          "term_fi": "väittelyihin",
+          "gloss_uk": "у суперечках",
+          "base_uk": "väittely — суперечка, дебати"
+        },
+        {
+          "term_fi": "innokkaasti",
+          "gloss_uk": "завзято",
+          "base_uk": "innokas — завзятий"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro tilanteesta, jossa sinun piti puhua suomea, vaikka se jännitti. Mitä tapahtui ja mitä opit?",
+      "writing_transfer_fi": "Kirjoita uudelle työkaverille viesti, jossa annat kolme vinkkiä siihen, miten suomea voi oppia työpaikalla.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-libraryb21",
+        "content_hash": "sha256:6ae081a90b50b660770971ef8cc2b989c2f074eab56a389d95e4f00f1f2be31a"
+      }
+    },
+    {
+      "id": "lib-b21-sahkokatko",
+      "level": "B2.1",
+      "text_type": "kertomus",
+      "text_type_uk": "розповідь",
+      "theme_uk": "Вільний час",
+      "title_fi": "Myrskyviikonloppu mökillä",
+      "word_count": 164,
+      "text_fi": "Olimme suunnitelleet rauhallista syysviikonloppua ystäväperheen kanssa järven rannalla. Perjantai-iltana tuuli kuitenkin yltyi myrskyksi, ja puoli kymmeneltä valot sammuivat. Aluksi pimeys tuntui lähinnä jännittävältä: lapset kaivoivat esiin taskulamput, ja aikuiset sytyttivät kynttilöitä.\n\nKun sähköyhtiön tekstiviesti kertoi, että korjaus voi kestää jopa kaksi vuorokautta, tunnelma muuttui. Mökin lämmitys, vesipumppu ja liesi toimivat kaikki sähköllä. Puhelimien akut olivat vajaat, eikä kenelläkään ollut varavirtalähdettä. Seuraavana aamuna sisällä oli enää kaksitoista astetta. Jääkaapin ruoat siirsimme kylmään eteiseen, ja aikuiset neuvottelivat puoliksi leikillään, kuka joutuu nukkumaan kylmimmässä huoneessa.\n\nPelastukseksi osoittautui vanha puuhella, jota kukaan ei ollut käyttänyt vuosiin. Ystäväni isä oli opettanut hänelle lapsena, miten pellit avataan ja tuli sytytetään oikein, ja pian mökissä oli lämmintä ja kattilassa kiehui järvivesi. Söimme säilykekeittoa kynttilänvalossa ja pelasimme korttia, kunnes sähköt palasivat sunnuntai-iltapäivänä. Kummallista kyllä, kukaan ei ollut juuri kaivannut puhelintaan.\n\nKotimatkalla pohdimme, miten huonosti olimme varautuneet. Nykyään mökillä on aina vettä kanistereissa, varavirtalähde ja paperinen lista tärkeistä puhelinnumeroista. Lisäksi jokainen aikuinen osaa nyt lämmittää puuhellaa. Lapset taas muistelevat viikonloppua yhä syksyn parhaana.",
+      "questions": [
+        {
+          "id": "lib-b21-sahkokatko-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Myrsky katkaisi mökiltä sähköt, ja vanha puuhella pelasti viikonlopun.",
+          "evidence_fi": "puoli kymmeneltä valot sammuivat"
+        },
+        {
+          "id": "lib-b21-sahkokatko-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Perhe keskeytti mökkiloman ja palasi kotiin keskellä yötä.",
+            "Mökillä oli hyvä varavirtalähde, joten katkosta ei ollut haittaa.",
+            "Sähkökatko yllätti mökillä ja opetti varautumaan paremmin."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "pohdimme, miten huonosti olimme varautuneet"
+        },
+        {
+          "id": "lib-b21-sahkokatko-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi tunnelma muuttui tekstiviestin jälkeen?",
+          "options_fi": [
+            "Koska korjaus saattoi kestää jopa kaksi vuorokautta.",
+            "Koska viestissä kehotettiin lähtemään mökiltä heti.",
+            "Koska myrskyn kerrottiin yltyvän vielä seuraavana yönä."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "korjaus voi kestää jopa kaksi vuorokautta"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "yltyi",
+          "gloss_uk": "посилився",
+          "base_uk": "yltyä — посилюватися"
+        },
+        {
+          "term_fi": "vajaat",
+          "gloss_uk": "майже розряджені",
+          "base_uk": "vajaa — неповний"
+        },
+        {
+          "term_fi": "varavirtalähdettä",
+          "gloss_uk": "резервного джерела живлення",
+          "base_uk": "varavirtalähde — павербанк, резервне живлення"
+        },
+        {
+          "term_fi": "osoittautui",
+          "gloss_uk": "виявилася",
+          "base_uk": "osoittautua — виявлятися"
+        },
+        {
+          "term_fi": "puuhella",
+          "gloss_uk": "дров'яна плита",
+          "base_uk": "puuhella — плита, яку топлять дровами"
+        },
+        {
+          "term_fi": "pellit",
+          "gloss_uk": "димові засувки",
+          "base_uk": "pelti — засувка димоходу"
+        },
+        {
+          "term_fi": "säilykekeittoa",
+          "gloss_uk": "консервований суп",
+          "base_uk": "säilykekeitto — суп із консервної банки (säilyke — консерва)"
+        },
+        {
+          "term_fi": "varautuneet",
+          "gloss_uk": "підготувалися",
+          "base_uk": "varautua — підготуватися заздалегідь"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro, miten kotonasi on varauduttu sähkökatkoon tai muuhun häiriötilanteeseen. Mitä vielä puuttuu?",
+      "writing_transfer_fi": "Kirjoita ystävälle viesti: kerro jostakin odottamattomasta tapahtumasta lomallasi ja siitä, miten tilanne ratkesi.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-libraryb21",
+        "content_hash": "sha256:1aa5a436ee7a7aab3da2553bcd2fb1aa7cd2caf2b95f62f22f2fc8372ad3509a"
+      }
+    },
+    {
+      "id": "lib-b21-reklamaatio",
+      "level": "B2.1",
+      "text_type": "ohje",
+      "text_type_uk": "інструкція",
+      "theme_uk": "Покупки",
+      "title_fi": "Kun ostamasi tuote hajoaa – näin reklamoit",
+      "word_count": 176,
+      "text_fi": "Jos ostamasi tuote hajoaa tai osoittautuu vialliseksi, sinulla on kuluttajana oikeus vaatia myyjältä korjausta tai uutta tuotetta. Oikeus ei riipu siitä, onko tuotteella takuuta. Takuu on myyjän tai valmistajan vapaaehtoinen lupaus, kun taas myyjän virhevastuu perustuu kuluttajansuojalakiin.\n\nToimi näin. Ilmoita viasta myyjälle kohtuullisessa ajassa sen jälkeen, kun olet huomannut sen. Reklamaation voi tehdä myös suullisesti, mutta kirjallinen ilmoitus, esimerkiksi sähköposti, on parempi, koska siitä jää todiste. Kerro viestissä, mitä olet ostanut ja milloin, millainen vika on ja mitä vaadit. Pidä itselläsi kopio kaikesta kirjeenvaihdosta. Liitä mukaan kuitti tai muu ostotosite sekä tarvittaessa valokuva viasta.\n\nMyyjällä on oikeus ensin korjata tuote tai vaihtaa se virheettömään. Korjaus tai vaihto ei saa aiheuttaa sinulle kustannuksia eikä olennaista haittaa. Jos tämä ei onnistu kohtuullisessa ajassa, voit vaatia hinnanalennusta tai, jos virhe on olennainen, kaupan purkua. Myyjä ei kuitenkaan vastaa viasta, joka johtuu esimerkiksi väärästä käytöstä tai tavallisesta kulumisesta. Tavallista kulumista on esimerkiksi vaatteen haalistuminen tai kengänpohjan oheneminen pitkässä käytössä.\n\nJos et pääse myyjän kanssa sopimukseen, voit pyytää maksutonta apua kuluttajaneuvonnasta. Tarvittaessa asian voi viedä kuluttajariitalautakuntaan, jonka käsittely on kuluttajalle maksutonta.",
+      "questions": [
+        {
+          "id": "lib-b21-reklamaatio-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Teksti neuvoo, miten viallisesta tuotteesta tehdään valitus myyjälle.",
+          "evidence_fi": "Kerro viestissä, mitä olet ostanut ja milloin"
+        },
+        {
+          "id": "lib-b21-reklamaatio-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Rikkinäisen tuotteen voi palauttaa vain, jos sillä on voimassa oleva takuu.",
+            "Viasta kannattaa aina ilmoittaa suoraan kuluttajariitalautakunnalle.",
+            "Viallisesta tuotteesta voi vaatia korjausta, vaikka takuuta ei olisi."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Oikeus ei riipu siitä, onko tuotteella takuuta."
+        },
+        {
+          "id": "lib-b21-reklamaatio-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi reklamaatio kannattaa tehdä kirjallisesti?",
+          "options_fi": [
+            "Koska suullista reklamaatiota ei lain mukaan hyväksytä.",
+            "Koska kirjallisesta ilmoituksesta jää todiste.",
+            "Koska myyjä vastaa vain sähköpostilla tulleisiin viesteihin."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "koska siitä jää todiste"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "vialliseksi",
+          "gloss_uk": "з дефектом",
+          "base_uk": "viallinen — з дефектом, несправний"
+        },
+        {
+          "term_fi": "takuuta",
+          "gloss_uk": "гарантії",
+          "base_uk": "takuu — гарантія"
+        },
+        {
+          "term_fi": "virhevastuu",
+          "gloss_uk": "відповідальність за недоліки",
+          "base_uk": "virhevastuu — відповідальність продавця за дефект товару"
+        },
+        {
+          "term_fi": "kohtuullisessa",
+          "gloss_uk": "у розумний (строк)",
+          "base_uk": "kohtuullinen — розумний, помірний"
+        },
+        {
+          "term_fi": "todiste",
+          "gloss_uk": "доказ",
+          "base_uk": "todiste — доказ"
+        },
+        {
+          "term_fi": "ostotosite",
+          "gloss_uk": "документ про покупку",
+          "base_uk": "ostotosite — чек або інший доказ покупки"
+        },
+        {
+          "term_fi": "hinnanalennusta",
+          "gloss_uk": "зниження ціни",
+          "base_uk": "hinnanalennus — зниження ціни"
+        },
+        {
+          "term_fi": "purkua",
+          "gloss_uk": "розірвання",
+          "base_uk": "kaupan purku — розірвання договору купівлі"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro, oletko joskus palauttanut ostamasi tuotteen tai reklamoinut siitä. Miten myyjä suhtautui?",
+      "writing_transfer_fi": "Kirjoita verkkokaupalle reklamaatio: ostamasi kahvinkeitin lakkasi toimimasta kahden kuukauden kuluttua. Kerro, mitä vaadit.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-libraryb21",
+        "content_hash": "sha256:f537fba3adc76dd2d89efa1d0a4c49d0df2a71e7d44a15c78c0fd6e9411c03bc"
+      }
+    },
+    {
+      "id": "lib-b21-huijausviestit",
+      "level": "B2.1",
+      "text_type": "ohje",
+      "text_type_uk": "інструкція",
+      "theme_uk": "Безпека",
+      "title_fi": "Tunnista huijausviesti ennen kuin painat linkkiä",
+      "word_count": 168,
+      "text_fi": "Huijarit lähettävät päivittäin tuhansia viestejä, jotka näyttävät tulevan pankista, viranomaiselta tai pakettipalvelusta. Viestit ovat yhä uskottavampia: niissä voi olla oikea logo, virheetöntä suomea ja jopa vastaanottajan nimi. Siksi ulkonäkö ei riitä huijauksen tunnistamiseen, vaan kannattaa kiinnittää huomiota viestin sisältöön.\n\nErityinen varoitusmerkki on kiire. Jos viestissä vaaditaan toimimaan heti, jotta tili ei sulkeutuisi tai paketti ei palautuisi, ole varuillasi. Samoin kannattaa epäillä viestiä, jossa pyydetään maksamaan pieni summa, esimerkiksi tulli- tai toimitusmaksu, tuntemattomalla sivustolla. Pankki tai viranomainen ei koskaan pyydä tunnuksia, korttitietoja tai salasanoja viestissä olevan linkin kautta. Älä siis kirjaudu verkkopankkiin viestin linkistä, vaan avaa palvelu itse kirjoittamalla osoite selaimeen tai käyttämällä pankin sovellusta.\n\nJos olet jo antanut tietojasi, toimi nopeasti. Soita heti pankkiisi tai sulkupalveluun ja pyydä sulkemaan tunnukset ja kortit. Tee lisäksi rikosilmoitus poliisille, mieluiten verkossa. Säilytä huijausviesti, sillä siitä voi olla hyötyä rikoksen selvittämisessä. Mitä nopeammin reagoit, sitä paremmat mahdollisuudet sinulla on estää rahojen siirtyminen huijareille.\n\nLopuksi kannattaa kertoa tapahtuneesta myös läheisille. Huijaukset kohdistuvat usein ikääntyneisiin, ja avoin puhe auttaa muita tunnistamaan samanlaiset viestit ajoissa.",
+      "questions": [
+        {
+          "id": "lib-b21-huijausviestit-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Teksti neuvoo tunnistamaan huijausviestit ja kertoo, mitä tehdä, jos on jo erehtynyt.",
+          "evidence_fi": "Jos olet jo antanut tietojasi, toimi nopeasti."
+        },
+        {
+          "id": "lib-b21-huijausviestit-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Huijausviestin tunnistaa aina kirjoitusvirheistä ja oudosta logosta.",
+            "Huijausviestin voi tunnistaa sisällöstä, vaikka se näyttäisi aidolta.",
+            "Pankit lähettävät nykyään tunnukset asiakkailleen tekstiviestillä."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "ulkonäkö ei riitä huijauksen tunnistamiseen"
+        },
+        {
+          "id": "lib-b21-huijausviestit-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi huijausviestiä on nykyään vaikea tunnistaa ulkonäöstä?",
+          "options_fi": [
+            "Koska pankit ovat vaihtaneet logojaan viime aikoina.",
+            "Koska viesteissä voi olla oikea logo ja virheetöntä suomea.",
+            "Koska huijausviestejä lähetetään vain virka-aikana."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "niissä voi olla oikea logo, virheetöntä suomea"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "Huijarit",
+          "gloss_uk": "шахраї",
+          "base_uk": "huijari — шахрай"
+        },
+        {
+          "term_fi": "uskottavampia",
+          "gloss_uk": "правдоподібнішими",
+          "base_uk": "uskottava — правдоподібний"
+        },
+        {
+          "term_fi": "varoitusmerkki",
+          "gloss_uk": "тривожний сигнал",
+          "base_uk": "varoitusmerkki — попереджувальний знак"
+        },
+        {
+          "term_fi": "varuillasi",
+          "gloss_uk": "насторожі",
+          "base_uk": "olla varuillaan — бути насторожі"
+        },
+        {
+          "term_fi": "tunnuksia",
+          "gloss_uk": "даних для входу",
+          "base_uk": "tunnukset — логін і пароль, банківські коди"
+        },
+        {
+          "term_fi": "sulkupalveluun",
+          "gloss_uk": "до служби блокування карток",
+          "base_uk": "sulkupalvelu — служба блокування карток і кодів"
+        },
+        {
+          "term_fi": "rikosilmoitus",
+          "gloss_uk": "заяву про злочин",
+          "base_uk": "rikosilmoitus — заява до поліції про злочин"
+        },
+        {
+          "term_fi": "reagoit",
+          "gloss_uk": "зреагуєш",
+          "base_uk": "reagoida — реагувати"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro, oletko saanut epäilyttävän viestin tai puhelun. Mistä huomasit, että jokin oli vialla?",
+      "writing_transfer_fi": "Kirjoita iäkkäälle naapurillesi lyhyt viesti, jossa varoitat häntä huijausviesteistä ja annat kaksi selkeää neuvoa.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-libraryb21",
+        "content_hash": "sha256:a2e78fb845a621f41fcee227030009f5970fe6587cba6801db4c478682b690b1"
+      }
+    },
+    {
+      "id": "lib-b21-putkiremontti",
+      "level": "B2.1",
+      "text_type": "ilmoitus",
+      "text_type_uk": "оголошення",
+      "theme_uk": "Житло",
+      "title_fi": "Tiedote: putkiremontti alkaa A-rapussa",
+      "word_count": 161,
+      "text_fi": "As Oy Koivulan Rinne tiedottaa: A-rapun putkiremontti alkaa maanantaina 2. maaliskuuta ja kestää arviolta kahdeksan viikkoa asuntoa kohden. Remontissa uusitaan vesi- ja viemäriputket sekä kylpyhuoneiden vedeneristykset. Samalla jokaiseen asuntoon asennetaan oma vesimittari, joten jatkossa vedestä maksetaan todellisen kulutuksen mukaan.\n\nTyön aikana asunnoissa ei voi käyttää vettä eikä viemäriä. Taloyhtiö on vuokrannut pihalle väliaikaiset pesu- ja WC-tilat, jotka ovat asukkaiden käytössä koko remontin ajan. Monen on silti helpompaa muuttaa remontin ajaksi muualle. Huomatkaa, että taloyhtiö ei korvaa väliaikaisen asumisen kustannuksia. Vuokralaisen kannattaa keskustella tilanteesta vuokranantajansa kanssa hyvissä ajoin, sillä hänellä voi olla oikeus vuokranalennukseen siltä ajalta, jona asuntoa ei voi käyttää.\n\nKylpyhuoneet on tyhjennettävä kokonaan viimeistään remonttia edeltävänä perjantaina. Suojatkaa myös huonekalut, koska purkutyöt aiheuttavat paljon pölyä. Lemmikit kannattaa viedä hoitoon ainakin purkutöiden ajaksi. Urakoitsija tarvitsee pääsyn jokaiseen asuntoon remontin ensimmäisenä päivänä. Jos ette ole itse kotona, toimittakaa avain isännöitsijälle viimeistään 27. helmikuuta.\n\nAsukasilta pidetään kerhohuoneessa torstaina 12. helmikuuta kello 18. Tilaisuudessa urakoitsija esittelee aikataulun ja vastaa asukkaiden kysymyksiin.\n\nIsännöitsijä Mika Lehtonen",
+      "questions": [
+        {
+          "id": "lib-b21-putkiremontti-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Taloyhtiö kertoo putkiremontista ja siitä, mitä asukkaiden pitää tehdä.",
+          "evidence_fi": "A-rapun putkiremontti alkaa maanantaina"
+        },
+        {
+          "id": "lib-b21-putkiremontti-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Asukkaiden on muutettava pois, ja taloyhtiö maksaa heille uuden asunnon.",
+            "Remontti vaikuttaa arkeen, ja asukkaiden on valmistauduttava siihen.",
+            "Remontti on vapaaehtoinen, ja jokainen asukas päättää aloituspäivänsä."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Työn aikana asunnoissa ei voi käyttää vettä eikä viemäriä."
+        },
+        {
+          "id": "lib-b21-putkiremontti-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi avain pitää toimittaa isännöitsijälle?",
+          "options_fi": [
+            "Koska taloyhtiö vaihtaa remontissa kaikkien asuntojen lukot.",
+            "Koska isännöitsijä tarkastaa asunnot ennen asukasiltaa.",
+            "Koska urakoitsijan täytyy päästä jokaiseen asuntoon."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Urakoitsija tarvitsee pääsyn jokaiseen asuntoon"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "viemäriputket",
+          "gloss_uk": "каналізаційні труби",
+          "base_uk": "viemäriputki — каналізаційна труба"
+        },
+        {
+          "term_fi": "vedeneristykset",
+          "gloss_uk": "гідроізоляцію",
+          "base_uk": "vedeneristys — гідроізоляція"
+        },
+        {
+          "term_fi": "väliaikaiset",
+          "gloss_uk": "тимчасові",
+          "base_uk": "väliaikainen — тимчасовий"
+        },
+        {
+          "term_fi": "vuokranantajansa",
+          "gloss_uk": "зі своїм орендодавцем",
+          "base_uk": "vuokranantaja — орендодавець"
+        },
+        {
+          "term_fi": "vuokranalennukseen",
+          "gloss_uk": "на зниження орендної плати",
+          "base_uk": "vuokranalennus — зниження орендної плати"
+        },
+        {
+          "term_fi": "purkutyöt",
+          "gloss_uk": "демонтажні роботи",
+          "base_uk": "purkutyö — демонтаж"
+        },
+        {
+          "term_fi": "Urakoitsija",
+          "gloss_uk": "підрядник",
+          "base_uk": "urakoitsija — підрядник"
+        },
+        {
+          "term_fi": "isännöitsijälle",
+          "gloss_uk": "керуючому будинком",
+          "base_uk": "isännöitsijä — керуючий житловою компанією"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro, millaisia remontteja kotitalossasi on tehty tai suunnitteilla. Miten ne vaikuttavat asumiseen?",
+      "writing_transfer_fi": "Kirjoita vuokranantajallesi sähköposti: kerro tulevasta putkiremontista ja kysy, voiko vuokraa alentaa remontin ajalta.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-libraryb21",
+        "content_hash": "sha256:b65ab790f00b4392bc9f0bc67fb9ebc2bb964abbe30ade3f7e57d27fc33a5a11"
+      }
+    },
+    {
+      "id": "lib-b21-opinnot-tyon-ohessa",
+      "level": "B2.1",
+      "text_type": "viesti",
+      "text_type_uk": "лист",
+      "theme_uk": "Робота",
+      "title_fi": "Pyyntö: lyhyempi työviikko opintojen ajaksi",
+      "word_count": 163,
+      "text_fi": "Hei Sanna!\n\nKuten keskustelimme kehityskeskustelussa marraskuussa, hain ammattikorkeakoulun monimuoto-opintoihin, ja sain eilen tiedon, että minut on hyväksytty. Opinnot alkavat tammikuussa ja kestävät noin kolme ja puoli vuotta. Lähiopetusta on pääosin perjantaisin, joten haluaisin ehdottaa, että työaikani lyhennettäisiin opintojen ajaksi neljään päivään viikossa. Palkkani pienenisi tietysti samassa suhteessa, ja olen valmis siihen.\n\nOlen miettinyt järjestelyä myös tiimin kannalta. Perjantaisin hoitamani asiakaspalvelun päivystyksen voisimme vaihtaa Jussin kanssa niin, että minä päivystän torstaisin ja hän perjantaisin. Olen jo kysynyt asiaa Jussilta, ja hän on valmis kokeilemaan tätä. Asiakkaiden kannalta palvelu pysyisi siis ennallaan. Raportoinnin voin hoitaa kuten ennenkin, koska se ei ole sidottu tiettyyn viikonpäivään.\n\nUskon, että opinnoista on hyötyä myös työnantajalle. Opiskelen logistiikkaa, ja erityisesti hankintojen ja varastonhallinnan opinnot liittyvät suoraan nykyisiin tehtäviini.\n\nEhdotan, että kokeilemme järjestelyä ensin kevätlukukauden ajan ja arvioimme sen jälkeen yhdessä, miten se on toiminut. Jos järjestely osoittautuu tiimille liian raskaaksi, olen valmis etsimään toisenlaisen ratkaisun. Voisimmeko keskustella asiasta ensi viikolla? Sopisiko sinulle esimerkiksi tiistai- tai keskiviikkoiltapäivä?\n\nYstävällisin terveisin\nOlli Virtanen",
+      "questions": [
+        {
+          "id": "lib-b21-opinnot-tyon-ohessa-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Olli pyytää lyhyempää työviikkoa, koska hän aloittaa opinnot.",
+          "evidence_fi": "haluaisin ehdottaa, että työaikani lyhennettäisiin"
+        },
+        {
+          "id": "lib-b21-opinnot-tyon-ohessa-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Olli ilmoittaa irtisanoutuvansa, koska hänen opintonsa alkavat tammikuussa.",
+            "Olli ehdottaa nelipäiväistä työviikkoa ja kertoo, miten työt järjestetään.",
+            "Olli pyytää esihenkilöltään rahallista tukea ammattikorkeakouluopintoihin."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Olen miettinyt järjestelyä myös tiimin kannalta."
+        },
+        {
+          "id": "lib-b21-opinnot-tyon-ohessa-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi Olli uskoo, että opinnoista on hyötyä myös työnantajalle?",
+          "options_fi": [
+            "Koska Jussi voi silloin hoitaa kaikki hänen työtehtävänsä.",
+            "Koska työnantaja saa opinnoista valtiolta rahallista tukea.",
+            "Koska opinnot liittyvät suoraan hänen nykyisiin tehtäviinsä."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "liittyvät suoraan nykyisiin tehtäviini"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "kehityskeskustelussa",
+          "gloss_uk": "під час розмови про розвиток",
+          "base_uk": "kehityskeskustelu — регулярна розмова з керівником про роботу й розвиток"
+        },
+        {
+          "term_fi": "monimuoto-opintoihin",
+          "gloss_uk": "на змішане навчання (поєднане з роботою)",
+          "base_uk": "monimuoto-opinnot — навчання без відриву від роботи"
+        },
+        {
+          "term_fi": "Lähiopetusta",
+          "gloss_uk": "аудиторних занять",
+          "base_uk": "lähiopetus — очні заняття"
+        },
+        {
+          "term_fi": "järjestelyä",
+          "gloss_uk": "домовленість, організацію",
+          "base_uk": "järjestely — організація, порядок"
+        },
+        {
+          "term_fi": "päivystyksen",
+          "gloss_uk": "чергування",
+          "base_uk": "päivystys — чергування"
+        },
+        {
+          "term_fi": "sidottu",
+          "gloss_uk": "прив'язане",
+          "base_uk": "sitoa — прив'язувати"
+        },
+        {
+          "term_fi": "varastonhallinnan",
+          "gloss_uk": "управління складом",
+          "base_uk": "varastonhallinta — управління складом"
+        },
+        {
+          "term_fi": "kevätlukukauden",
+          "gloss_uk": "весняного семестру",
+          "base_uk": "lukukausi — семестр"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro, miten työn ja opiskelun voisi mielestäsi yhdistää. Mitä työnantaja voisi tehdä sen helpottamiseksi?",
+      "writing_transfer_fi": "Kirjoita esihenkilöllesi sähköposti: pyydä vapaata kahdeksi päiväksi kielikokeen vuoksi ja ehdota, miten työsi hoidetaan sillä aikaa.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-libraryb21",
+        "content_hash": "sha256:86284e82509386163248bb5d1d1bc23d3993ca523d9386c70b80d0ee794a2b9a"
       }
     }
   ]

@@ -2133,6 +2133,67 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-21-libraryb21",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "answer_keys",
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-libraryb21.md",
+      "not_checked_uk": "Перевірено лише 10 нових текстів рівня B2.1 «Бібліотеки для читання» з питаннями, ключами, місцями в тексті, завданнями й перекладами слів. Рівень — авторська оцінка, не виміряна на учнях; правила про омайсхоіто, споживчі права, ремонт труб і шахрайські повідомлення перевірено за знаннями редактора, не за текстами законів чи сайтами установ у цей день.",
+      "files": [
+        "learning/exercises/b1/reading-library/graded-reading-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-tekoaly"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-omaishoito"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-kouluruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-talvipyoraily"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-kieli-tyossa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-sahkokatko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-reklamaatio"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-huijausviestit"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-putkiremontti"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-opinnot-tyon-ohessa"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

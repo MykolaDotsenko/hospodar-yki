@@ -94,5 +94,12 @@ test("reading library: one of three texts at the suggested level, own gist then 
     const title = (await b.locator("span[lang=fi]").textContent())!;
     expect(texts.find(t => t.title_fi === title)?.level).toBe("B1.2");
   }
+  // The top level, B2.1 (YKI keskitaso level 4): longer argument and inference texts, chosen the same way.
+  await page.getByRole("button", { name: "B2.1" }).click();
+  await expect(page.getByRole("button", { name: "B2.1" })).toHaveAttribute("aria-pressed", "true");
+  for (const b of await choice(page).all()) {
+    const title = (await b.locator("span[lang=fi]").textContent())!;
+    expect(texts.find(t => t.title_fi === title)?.level).toBe("B2.1");
+  }
   expect(await serious(page)).toEqual([]);
 });

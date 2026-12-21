@@ -150,7 +150,7 @@ export const reviewBanks: ReviewBank[] = [
   { id: "reading", title_uk: "Тексти для читання", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Читання", walk: { screen: "reading", perItem: true },
     ...rows(reading, "items", `${B1}/contextual/reading-pack-v1.json`) },
-  { id: "reading-library", title_uk: "Бібліотека для читання (A2.2–B1.2)", skills: ["reading"], audio: false, source: ORIGINAL,
+  { id: "reading-library", title_uk: "Бібліотека для читання (A2.2–B2.1)", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Бібліотека для читання: текст разом з його перекладами слів", walk: { screen: "reading", perItem: true },
     ...rows(readingLibrary, "items", `${B1}/reading-library/graded-reading-v1.json`) },
   { id: "reading-glosses", title_uk: "Переклад слова на дотик у текстах для читання", skills: ["reading", "vocabulary"], audio: false, source: ORIGINAL,

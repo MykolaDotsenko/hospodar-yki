@@ -371,6 +371,7 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 /* Long Finnish text: one step above the options, regular weight, and a measure of about 65–70 characters
    (31em in Finlandica) — medium lines support comprehension better than full-width ones. */
 .reading-text { font-size: clamp(1.1rem, 2.4vw, 1.2rem); line-height: 1.75; max-width: 31em; }
+.reading-text { white-space: pre-line; }   /* a text's own paragraphs, greeting and signature lines («\n\n», «\n») stay as in a real news item or letter */
 /* Reading on a wide screen (IV2-10): text left, question or check right, both in view; the phone keeps one column. */
 @media (min-width: 1100px) {
   body:has(.panel[data-layout="split"]) .wrap { max-width: 1240px; }   /* top bar, page and footer stay one width */
