@@ -49,7 +49,11 @@ def main():
     read_aloud_manifest=ROOT/"assets/audio/reading-library/manifest.json"
     if read_aloud_manifest.exists():
         read_aloud={r["path"] for r in load("assets/audio/reading-library/manifest.json")["items"]}
-    require(seen==actual_sources|actual_tts|librivox|longfiles|stories|exam|read_aloud,"Index doesn't match actual recording manifests")
+    partner=set()
+    partner_manifest=ROOT/"assets/audio/dialogues/manifest.json"
+    if partner_manifest.exists():
+        partner={r["path"] for r in load("assets/audio/dialogues/manifest.json")["items"]}
+    require(seen==actual_sources|actual_tts|librivox|longfiles|stories|exam|read_aloud|partner,"Index doesn't match actual recording manifests")
     require(len(plan["days"])==28,"Four week plan incomplete")
     ordered=[d["lesson_id"] for d in plan["days"] if d["lesson_id"]]
     require(len(ordered)==23 and len(set(ordered))==23,"Lesson coverage count")

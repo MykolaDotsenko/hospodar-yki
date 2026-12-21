@@ -18,8 +18,10 @@ test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only a
   await expect(page.getByText("Olen uusi täällä.")).toBeVisible();
   await expect(page.getByText(A1)).toBeVisible();
   expect(await serious(page)).toEqual([]);
+  await expect(page.getByRole("button", { name: "Текстом" })).toHaveCount(0);       // the mode is chosen on the list, not inside a dialogue
   for (let i = 0; i < 3; i++) {
     await page.getByRole("button", { name: "Далі" }).click();                       // to the interlocutor line
+    await expect(page.locator("audio")).toHaveCount(0);                             // default «Текстом»: no recording, the line is text
     await page.getByRole("button", { name: "Далі" }).click();                       // to the learner's turn
     await page.getByRole("button", { name: "Пропустити й подивитися сценарій" }).click();
   }
@@ -331,4 +333,65 @@ test("on a phone each new line of the conversation takes the focus where it is; 
   const top = await newest.evaluate(e => e.getBoundingClientRect().top);
   expect(top).toBeGreaterThanOrEqual(0);
   expect(top).toBeLessThan(844);
+});
+
+test("dialogue by ear (comprehensible-input, task-based): «Текстом» is the default; «На слух» plays the partner's newest line as a recording without its text, names the one synthetic voice nobody listened to and starts nothing by itself; the line's text comes with the learner's own reply or on request; the partner's «I did not understand» is heard the same way; the learner's own lines are never voiced", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-speaking").click();
+  const asText = page.getByRole("button", { name: "Текстом" });
+  const byEar = page.getByRole("button", { name: "На слух" });
+  await expect(asText).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("dialogue-mode-note")).toContainText("бачиш текстом");
+  await byEar.click();
+  await expect(byEar).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("dialogue-mode-note")).toContainText("Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував");
+  expect(await serious(page)).toEqual([]);
+
+  await page.getByRole("button", { name: /Soitto huoltoyhtiöön/ }).click();
+  await expect(page.getByTestId("dialogue-voice-note")).toContainText("записи ніхто не прослуховував");
+  await expect(page.locator("audio")).toHaveCount(0);                                         // the learner speaks first: nothing to hear yet
+  await page.getByLabel(/Твоя репліка фінською/).fill("Hei, ikkunasta tulee kylmää ilmaa.");
+  await page.getByRole("button", { name: "Сказати" }).click();
+  await expect(page.locator("audio")).toHaveCount(0);                                         // the own line's script is text, never a recording
+  await page.getByRole("button", { name: "Далі" }).click();
+
+  // The partner's line: a recording, no text.
+  const heard = page.getByTestId("partner-by-ear");
+  await expect(heard).toHaveCount(1);
+  await expect(page.getByText("Kiitos ilmoituksesta.")).toHaveCount(0);
+  const audio = heard.locator("audio");
+  await expect(audio).toHaveAttribute("data-media-context", "library");
+  expect(await audio.evaluate(e => { const a = e as HTMLAudioElement; return [a.paused, a.autoplay, a.preload, a.controls]; })).toEqual([true, false, "none", true]);
+  const file = await page.request.get(await audio.evaluate(e => (e as HTMLAudioElement).src));
+  expect(file.ok()).toBe(true);
+  expect((await file.body()).subarray(0, 4).toString("latin1")).toBe("OggS");
+  expect(await serious(page)).toEqual([]);
+
+  await page.getByRole("button", { name: "Далі" }).click();                                   // the own turn: the line is still only heard
+  await expect(page.getByText("Kiitos ilmoituksesta.")).toHaveCount(0);
+  await expect(heard).toHaveCount(1);
+  await page.getByLabel(/Твоя репліка фінською/).fill("Viime viikolla.");
+  await page.getByRole("button", { name: "Сказати" }).click();
+  await expect(page.getByText("Kiitos ilmoituksesta. Onko ongelma ollut kauan?")).toBeVisible();   // answered → its text
+
+  // The partner did not understand: heard, not read — until asked for.
+  await expect(heard).toHaveCount(1);
+  await expect(heard).toContainText("Співрозмовник не зрозумів — послухай, що він каже");
+  await expect(page.getByText(/Anteeksi, en saanut selvää/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Показати текст репліки" }).click();
+  await expect(page.getByText("Anteeksi, en saanut selvää. Voisitko toistaa hitaammin ja lyhyemmin?")).toBeVisible();
+  await expect(heard).toHaveCount(0);
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);    // the focus went to the line that came
+  await page.getByLabel(/іншими словами або простіше/).fill("Huomasin ongelman seitsemän päivää sitten.");
+  await page.getByRole("button", { name: "Сказати інакше" }).click();
+  await page.getByRole("button", { name: "Те саме за змістом" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+
+  // The next partner line by ear; its text on request, without answering.
+  await expect(heard).toHaveCount(1);
+  await expect(page.getByText(/Voimmeko lähettää huoltomiehen/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Показати текст репліки" }).click();
+  await expect(page.getByText("Ymmärrän. Voimmeko lähettää huoltomiehen torstaina aamupäivällä?")).toBeVisible();
+  await expect(page.locator("audio")).toHaveCount(0);
+  expect(await serious(page)).toEqual([]);
 });

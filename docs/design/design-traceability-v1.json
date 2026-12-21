@@ -14542,6 +14542,10 @@
         {
           "file": "apps/web/src/content/readingAudio.test.ts",
           "contains": "library read-aloud: every library text has a recording made from exactly its printed title and text"
+        },
+        {
+          "file": "apps/web/e2e/dialogue.spec.ts",
+          "contains": "dialogue by ear (comprehensible-input, task-based): «Текстом» is the default; «На слух» plays the partner's newest line as a recording without its text, names the one synthetic voice nobody listened to and starts nothing by itself; the line's text comes with the learner's own reply or on request; the partner's «I did not understand» is heard the same way; the learner's own lines are never voiced"
         }
       ],
       "gap": "Graded reading library A2.2→B2.1 (40 texts), each with a read-aloud recording (55 min; ONE synthetic voice, not checked by ear — not multi-talker audio), and a small pool of listening lessons; no graded library of human recordings; levels not calibrated on learners."
@@ -14644,9 +14648,17 @@
         {
           "file": "packages/domain/test/dialogue.test.ts",
           "contains": "condition change appears only after the learner's own role-play; all productions saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/dialogue.spec.ts",
+          "contains": "dialogue by ear (comprehensible-input, task-based): «Текстом» is the default; «На слух» plays the partner's newest line as a recording without its text, names the one synthetic voice nobody listened to and starts nothing by itself; the line's text comes with the learner's own reply or on request; the partner's «I did not understand» is heard the same way; the learner's own lines are never voiced"
+        },
+        {
+          "file": "apps/web/src/content/dialogueAudio.test.ts",
+          "contains": "dialogue partner audio: every partner line of all nine dialogues has a recording made from exactly its printed text; the learner's own lines have none"
         }
       ],
-      "gap": "All 9 dialogues now have a clarification request (second wording before the script, then self-confirmation) and a changed condition after the learner's own role-play. Gaps: the partner's moves are fixed editorial lines from a small S2-pending moves file (3 clarification requests, 4 condition changes), not reactions to what the learner actually wrote; text only, no audio."
+      "gap": "All 9 dialogues now have a clarification request (second wording before the script, then self-confirmation) and a changed condition after the learner's own role-play. Gaps: the partner's moves are fixed editorial lines from a small S2-pending moves file (3 clarification requests, 4 condition changes), not reactions to what the learner actually wrote; the partner's lines and clarification requests can be heard («На слух», since 21.12.2026) but in ONE synthetic voice for every partner, not checked by ear — no human recordings of several speakers."
     },
     {
       "id": "unseen-diagnostics",

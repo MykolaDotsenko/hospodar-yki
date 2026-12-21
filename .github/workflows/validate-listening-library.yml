@@ -12,6 +12,10 @@ on:
       - assets/audio/reading-library/**
       - learning/exercises/b1/reading-library/graded-reading-v1.json
       - scripts/render_library_audio.py
+      - assets/audio/dialogues/**
+      - learning/exercises/b1/contextual/dialogues-v1.json
+      - learning/exercises/b1/contextual/negotiation-moves-v1.json
+      - scripts/render_dialogue_audio.py
       - .github/workflows/validate-listening-library.yml
   pull_request:
     paths:
@@ -24,6 +28,10 @@ on:
       - assets/audio/reading-library/**
       - learning/exercises/b1/reading-library/graded-reading-v1.json
       - scripts/render_library_audio.py
+      - assets/audio/dialogues/**
+      - learning/exercises/b1/contextual/dialogues-v1.json
+      - learning/exercises/b1/contextual/negotiation-moves-v1.json
+      - scripts/render_dialogue_audio.py
 permissions:
   contents: read
 jobs:
@@ -39,3 +47,5 @@ jobs:
       - run: python3 scripts/render_exam_audio.py --check
       # Read-aloud recordings of the reading library: each file matches its manifest row, the printed text and the spoken form it was made from.
       - run: python3 scripts/render_library_audio.py --check
+      # The dialogue partner's lines: each file matches its manifest row, the printed line and the spoken form it was made from.
+      - run: python3 scripts/render_dialogue_audio.py --check

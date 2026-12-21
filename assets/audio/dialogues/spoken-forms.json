@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "How digits and clock times of a partner's dialogue line are read aloud. The printed line is not changed. Keys: «dialogue id:turn index» or «clarify:n». Each pair is [printed fragment, spoken fragment]; the printed fragment must occur exactly once in the line.",
+  "items": {
+    "ctx-dialog-04:3": [
+      [
+        "45 minuuttia",
+        "neljäkymmentäviisi minuuttia"
+      ]
+    ],
+    "ctx-dialog-06:3": [
+      [
+        "kello 14.",
+        "kello neljätoista."
+      ]
+    ],
+    "ctx-dialog-06:5": [
+      [
+        "kello 15.",
+        "kello viisitoista."
+      ]
+    ]
+  }
+}

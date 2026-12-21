@@ -248,6 +248,23 @@ test("media rules · library text by ear: the read-aloud recording is quiet and 
   expect(await noBrowserSpeedMenu(page)).toBe(true);
 });
 
+test("media rules · dialogue by ear: the partner's line is quiet and loads nothing until the learner starts it; replies are never scored, so the speed is the learner's own choice", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-speaking").click();
+  await page.getByRole("button", { name: "На слух" }).click();
+  await page.getByRole("button", { name: /Kahvinkeittimen palauttaminen/ }).click();
+  await page.getByRole("button", { name: "Пропустити й подивитися сценарій" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  const line = page.getByTestId("partner-by-ear").locator("audio");
+  await expect(line).toHaveCount(1);
+  expect(await quiet(page)).toBe(true);
+  await expect(line).toHaveAttribute("data-media-context", "library");
+  await expect(line).toHaveAttribute("preload", "none");
+  await slowDownOutsideApp(page);
+  expect(await rate(page)).toBe(0.5);
+  await expect(page.getByText("Ikävä kuulla.")).toHaveCount(0);                                  // no text before the own reply, unless asked for
+});
+
 test("media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-media").click();

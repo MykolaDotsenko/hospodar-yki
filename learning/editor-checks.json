@@ -2493,6 +2493,30 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-21-dialogue",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-dialogue.md",
+      "not_checked_uk": "Перевірено одну одиницю: діалог «Ensimmäinen kerta kielikahvilassa» після заміни імені співрозмовника (Marja → Mikko) у фінській репліці та в українському описі ситуації. Решту діалогу не змінено. Записи реплік синтетичні, і на слух їх ніхто не перевіряв.",
+      "files": [
+        "learning/exercises/b1/contextual/dialogues-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-01"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

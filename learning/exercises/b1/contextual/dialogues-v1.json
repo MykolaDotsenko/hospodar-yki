@@ -12,7 +12,7 @@
       "id": "ctx-dialog-01",
       "theme": "identity",
       "title_fi": "Ensimmäinen kerta kielikahvilassa",
-      "situation_uk": "Ти вперше в мовному кафе в бібліотеці. Тебе зустрічає волонтерка Марʼя. Мета: зрозуміти, як тут усе влаштовано, і приєднатися до розмови.",
+      "situation_uk": "Ти вперше в мовному кафе в бібліотеці. Тебе зустрічає волонтер Мікко. Мета: зрозуміти, як тут усе влаштовано, і приєднатися до розмови.",
       "turns": [
         {
           "speaker": "A",
@@ -21,7 +21,7 @@
         },
         {
           "speaker": "B",
-          "text_fi": "Kyllä on, tervetuloa! Minun nimeni on Marja. Mikä sinun nimesi on?"
+          "text_fi": "Kyllä on, tervetuloa! Minun nimeni on Mikko. Mikä sinun nimesi on?"
         },
         {
           "speaker": "A",
@@ -78,8 +78,8 @@
       "quality_status": "pending_S2_teacher_review",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:ba4a1690c7c987442f6c41a063f692db95f67b252e13277272cf5977187905f4"
+        "round": "2026-12-21-dialogue",
+        "content_hash": "sha256:f0ff49df57482bc93527589e3d72831f2ce5bbb2ab2abb43f70c89fdca354a8a"
       }
     },
     {
