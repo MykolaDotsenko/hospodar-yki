@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "How digits, dates, clock times and abbreviations of a graded-reading text are read aloud. The printed text of the library is not changed; the recording says these forms instead. Each pair is [printed fragment, spoken fragment]; a printed fragment must occur exactly once in the part it belongs to (title or text).",
+  "items": {
+    "lib-a22-pesutupa": {
+      "title": [],
+      "text": [
+        [
+          "1. helmikuuta alkaen",
+          "ensimmäisestä helmikuuta alkaen"
+        ],
+        [
+          "kello 7–22.",
+          "kello seitsemästä kahteenkymmeneenkahteen."
+        ]
+      ]
+    },
+    "lib-a22-muuttoapu": {
+      "title": [],
+      "text": [
+        [
+          "kello 10–14?",
+          "kello kymmenestä neljääntoista?"
+        ]
+      ]
+    },
+    "lib-a22-uimahalli": {
+      "title": [],
+      "text": [
+        [
+          "yli 40 vuotta vanhoja",
+          "yli neljäkymmentä vuotta vanhoja"
+        ]
+      ]
+    },
+    "lib-a22-ajanvaraus": {
+      "title": [],
+      "text": [
+        [
+          "kello 8–15.",
+          "kello kahdeksasta viiteentoista."
+        ],
+        [
+          "hätänumeroon 112.",
+          "hätänumeroon yksi yksi kaksi."
+        ]
+      ]
+    },
+    "lib-a22-pyorailen": {
+      "title": [],
+      "text": [
+        [
+          "noin 60 euroa",
+          "noin kuusikymmentä euroa"
+        ]
+      ]
+    },
+    "lib-a22-kirpputori": {
+      "title": [],
+      "text": [
+        [
+          "lauantaina 16. toukokuuta kello 10–14!",
+          "lauantaina kuudestoista toukokuuta kello kymmenestä neljääntoista!"
+        ],
+        [
+          "viimeistään 10. toukokuuta",
+          "viimeistään kymmenes toukokuuta"
+        ],
+        [
+          "Paikkoja on 40.",
+          "Paikkoja on neljäkymmentä."
+        ]
+      ]
+    },
+    "lib-a22-bussireitti": {
+      "title": [
+        [
+          "Bussin 7 reitti",
+          "Bussin seitsemän reitti"
+        ]
+      ],
+      "text": [
+        [
+          "Bussilinja 7 kulkee",
+          "Bussilinja seitsemän kulkee"
+        ],
+        [
+          "15 minuutin välein",
+          "viidentoista minuutin välein"
+        ],
+        [
+          "30 minuutin välein",
+          "kolmenkymmenen minuutin välein"
+        ]
+      ]
+    },
+    "lib-b11-reklamaatio": {
+      "title": [],
+      "text": [
+        [
+          "3. lokakuuta (tilausnumero 48213)",
+          "kolmas lokakuuta, tilausnumero neljä kahdeksan kaksi yksi kolme"
+        ]
+      ]
+    },
+    "lib-b11-pihatalkoot": {
+      "title": [],
+      "text": [
+        [
+          "sunnuntaina 3. toukokuuta kello 12 alkaen",
+          "sunnuntaina kolmas toukokuuta kello kahdestatoista alkaen"
+        ],
+        [
+          "noin kello 15 pidetään",
+          "noin kello viisitoista pidetään"
+        ]
+      ]
+    },
+    "lib-b11-havikkiruoka": {
+      "title": [],
+      "text": [
+        [
+          "jopa 30–60 prosentin alennuksella",
+          "jopa kolmestakymmenestä kuuteenkymmeneen prosentin alennuksella"
+        ]
+      ]
+    },
+    "lib-b12-melu": {
+      "title": [],
+      "text": [
+        [
+          "kello 1.30 asti",
+          "kello puoli kahteen asti"
+        ],
+        [
+          "kello 22:n ja 7:n välillä",
+          "kello kahdenkymmenenkahden ja seitsemän välillä"
+        ],
+        [
+          "as. B 12",
+          "asunto B kaksitoista"
+        ]
+      ]
+    },
+    "lib-b12-kellot": {
+      "title": [],
+      "text": [
+        [
+          "vuonna 2019",
+          "vuonna kaksituhattayhdeksäntoista"
+        ]
+      ]
+    },
+    "lib-b12-vuoropaallikko": {
+      "title": [],
+      "text": [
+        [
+          "työsuhteeseen 1.3. alkaen",
+          "työsuhteeseen ensimmäisestä maaliskuuta alkaen"
+        ],
+        [
+          "kello 7–18,",
+          "kello seitsemästä kahdeksaantoista,"
+        ],
+        [
+          "viimeistään 31.1. osoitteeseen rekry@kanerva.example.",
+          "viimeistään kolmaskymmenesensimmäinen tammikuuta osoitteeseen rekry ät kanerva piste example."
+        ]
+      ]
+    },
+    "lib-b21-putkiremontti": {
+      "title": [],
+      "text": [
+        [
+          "As Oy Koivulan Rinne",
+          "Asunto-osakeyhtiö Koivulan Rinne"
+        ],
+        [
+          "maanantaina 2. maaliskuuta",
+          "maanantaina toinen maaliskuuta"
+        ],
+        [
+          "WC-tilat",
+          "veeseetilat"
+        ],
+        [
+          "viimeistään 27. helmikuuta",
+          "viimeistään kahdeskymmenesseitsemäs helmikuuta"
+        ],
+        [
+          "torstaina 12. helmikuuta kello 18.",
+          "torstaina kahdestoista helmikuuta kello kahdeksantoista."
+        ]
+      ]
+    }
+  }
+}

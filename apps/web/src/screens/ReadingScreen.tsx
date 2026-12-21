@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, readingEvidence, readingReducer, readingView, scheduleMarkedWords, startReading, ReadingError,
   type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession, knownTaskIds } from "@hospodar/domain";
-import { evidenceReadingItems, readingGlossesDraft, readingItems } from "../content/reading.ts";
+import { evidenceReadingItems, libraryAudio, readingGlossesDraft, readingItems } from "../content/reading.ts";
 import { wordCards } from "../content/words.ts";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { readingPayload, validReadingDraft } from "../storage/readingDraft.ts";
@@ -11,7 +11,8 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
-import { countUk } from "../ui/formatUk.ts";
+import { countUk, durationUk } from "../ui/formatUk.ts";
+import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
@@ -22,8 +23,10 @@ type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | nu
 const JUDGE_UK: Record<ReadingJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back }: {
+export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, listenFirst }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+  /** The library's «Спершу послухати»: a text with a read-aloud recording opens by ear first (never a resumed draft). */
+  listenFirst?: boolean;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
 }) {
@@ -83,7 +86,8 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Reading key={item.id} item={item} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
+    listenFirst={Boolean(listenFirst)} />;
   const done = knownTaskIds(snapshot.state);
   return (
     <section className="panel" data-accent="reading" aria-labelledby="rd-title">
@@ -104,10 +108,20 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   );
 }
 
-function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
+function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, listenFirst }: {
   item: ReadingItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ReadingDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string; listenFirst: boolean;
 }) {
+  /**
+   * Read-aloud recording of a library text (one synthetic voice). «Спершу послухати» opens the text by ear: the recording
+   * without the text, an own one-line note that is neither saved nor judged, then the text and the questions exactly as
+   * in a plain reading — the answers stay reading evidence, the listening itself is recorded nowhere. A reading resumed
+   * from a draft has already shown its text, so it never starts by ear.
+   */
+  const readAloud = libraryAudio(item.id);
+  const [byEar] = useState(() => Boolean(listenFirst && readAloud && !initialDraft));
+  const [listening, setListening] = useState(byEar);
+  const [heardNote, setHeardNote] = useState("");
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   // LE-01: questions answered in an earlier reading of this text had their keys shown then — this run repeats them as
@@ -155,10 +169,11 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   const questionRef = useRef<HTMLSpanElement>(null);
   const lastPhase = useRef<string | null>(null);               // null until the first render: the screen opens at its heading
   useEffect(() => {
-    const samePhase = lastPhase.current === s.phase; lastPhase.current = s.phase;
+    const step = listening ? "listening" : s.phase;             // the text shown after listening is a new step: start at its heading
+    const samePhase = lastPhase.current === step; lastPhase.current = step;
     if (samePhase && s.phase === "questions" && questionRef.current) questionRef.current.focus();
     else heading.current?.focus();
-  }, [s.phase, s.index]);
+  }, [s.phase, s.index, listening]);
 
   function checkpoint(state: ReadingSession, input: string) {
     const payload = readingPayload(state, input, item);
@@ -261,17 +276,40 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
     } catch (e) { handleError(e); }
     finally { busy.current = false; setWorking(false); }
   }
-  const title = { questions: "Прочитай і відповідай", feedback: "Що вийшло і де це в тексті",
+  const title = listening ? "Спершу послухай — без тексту" : { questions: "Прочитай і відповідай", feedback: "Що вийшло і де це в тексті",
     transfer: "Нове завдання — без тексту", done: "Готово" }[s.phase];
+  const voiceUk = readAloud ? `синтетичний голос, один диктор · ${durationUk(readAloud.seconds)}` : "";
   return (
     <section className="panel" data-accent="reading" data-layout="split" aria-labelledby="rdm-title">
       <Eyebrow accent="reading">Навчання · читання · <span lang="fi">{item.title_fi}</span></Eyebrow>
       <h1 id="rdm-title" ref={heading} tabIndex={-1}>{title}</h1>
-      <ThresholdRoute steps={["Питання", "Перевірка", "Нова ситуація"]} current={{ questions: 0, feedback: 1, transfer: 2, done: 3 }[s.phase]} accent="reading" />
+      <ThresholdRoute steps={byEar ? ["Слухання", "Питання", "Перевірка", "Нова ситуація"] : ["Питання", "Перевірка", "Нова ситуація"]}
+        current={listening ? 0 : { questions: 0, feedback: 1, transfer: 2, done: 3 }[s.phase] + (byEar ? 1 : 0)} accent="reading" />
       <TrustNote of={item} />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене читання відновлено з цього пристрою.</p>}
+      {listening && readAloud && (
+        <div data-testid="listen-first">
+          <p>Послухай запис — стільки разів, скільки треба. Тексту поки немає: спробуй зрозуміти на слух, про що йдеться. Потім відкриєш текст і питання.</p>
+          <figure className="player">
+            <figcaption><Icon name="listening" /> <span lang="fi">{item.title_fi}</span> · {voiceUk}</figcaption>
+            <TaskAudio context="library" src={readAloud.url} label={`Äänite: ${item.title_fi}`}
+              hint="Можна відкрити текст і читати без запису." />
+          </figure>
+          <label className="field" htmlFor="rd-heard">Що ти зрозумів(ла) на слух? Одне речення — фінською або українською.</label>
+          <textarea id="rd-heard" className="answer" rows={2} maxLength={300} value={heardNote} onChange={e => setHeardNote(e.target.value)} />
+          <p className="muted">Нотатка лише для тебе: вона не зберігається й не оцінюється. Порівняєш її з текстом.</p>
+          <div className="actions">
+            <button type="button" className="btn" onClick={() => setListening(false)}>Показати текст і питання</button>
+            <button type="button" className="btn secondary" onClick={onExit}>{exitLabel ?? "До списку текстів"}</button>
+          </div>
+          <p className="muted" data-testid="voice-note">Запис зроблено синтетичним голосом; його ніхто не прослуховував. Якщо слово звучить дивно — вір тексту.</p>
+        </div>
+      )}
+      {!listening && byEar && s.phase === "questions" && heardNote.trim() && (
+        <p className="feedback" data-testid="heard-note">Твоя нотатка після прослуховування: «<span lang={/[\u0400-\u04ff]/.test(heardNote) ? "uk" : "fi"}>{heardNote.trim()}</span>». Порівняй її з текстом.</p>
+      )}
       {/* Wide screens: the text on the left, the question or the check on the right (IV2-10 screen-fit proximity); one column on a phone. */}
-      <div className={v.showText ? "split" : undefined} data-testid="reading-layout">
+      {!listening && <div className={v.showText ? "split" : undefined} data-testid="reading-layout">
         <div className="split-source">
           {v.showText && (() => {
             let offset = 0;
@@ -290,6 +328,13 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
                 ? `Ти відкрив(ла) переклад слова: відповіді з питання ${v.supportedFrom} збережуться як «з підтримкою», без балу.`
                 : "Переклад — це підтримка: якщо відкриєш його, відповідь на це й наступні питання збережеться як «з підтримкою», без балу."}</p>}
             </GlossBox>
+          )}
+          {s.phase === "feedback" && readAloud && (
+            <figure className="player" data-testid="read-along">
+              <figcaption><Icon name="listening" /> Послухай текст, читаючи його · {voiceUk}</figcaption>
+              <TaskAudio context="learn-after" src={readAloud.url} label={`Äänite: ${item.title_fi}`} />
+              <p className="muted">Запис ніхто не прослуховував: якщо слово звучить дивно — вір тексту.</p>
+            </figure>
           )}
         </div>
         <div className="split-task">
@@ -361,7 +406,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
             </>
           )}
         </div>
-      </div>
+      </div>}
       {s.phase === "transfer" && (
         <form onSubmit={e => void finish(e)} noValidate>
           <p className="prompt" lang="fi">{v.transfer_fi}</p>
@@ -374,7 +419,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Зберегти й завершити"}</button></div>
         </form>
       )}
-      {s.phase !== "done" && (
+      {s.phase !== "done" && !listening && (
         <>
           <p className="muted" role="status">{
             status === "dirty" ? "Є зміни, які ще не підтверджено в сховищі." :

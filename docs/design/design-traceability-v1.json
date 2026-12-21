@@ -14534,9 +14534,17 @@
         {
           "file": "apps/web/e2e/reading-library.spec.ts",
           "contains": "reading library: one of three texts at the suggested level, own gist then main idea and why with first answers frozen, keys with their place only after, resumes after a reload, back to the library with the volume counted; a week later a new text of the same kind comes first"
+        },
+        {
+          "file": "apps/web/e2e/reading-library.spec.ts",
+          "contains": "reading library by ear (comprehensible-input, extensive-reading): «Читати одразу» is the default and unchanged; «Спершу послухати» opens the recording without the text or the questions, names the synthetic voice nobody listened to, starts nothing by itself and stores nothing; the text and the frozen-first-answer questions follow, the recording returns beside the text only after the keys; a resumed reading never starts by ear"
+        },
+        {
+          "file": "apps/web/src/content/readingAudio.test.ts",
+          "contains": "library read-aloud: every library text has a recording made from exactly its printed title and text"
         }
       ],
-      "gap": "Graded reading library A2.2→B2.1 (40 texts) and a small pool of listening lessons; no graded audio library yet; levels not calibrated on learners."
+      "gap": "Graded reading library A2.2→B2.1 (40 texts), each with a read-aloud recording (55 min; ONE synthetic voice, not checked by ear — not multi-talker audio), and a small pool of listening lessons; no graded library of human recordings; levels not calibrated on learners."
     },
     {
       "id": "feedback-uptake-not-rewriting",
@@ -15070,9 +15078,17 @@
         {
           "file": "apps/web/e2e/reading-library.spec.ts",
           "contains": "reading library: one of three texts at the suggested level, own gist then main idea and why with first answers frozen, keys with their place only after, resumes after a reload, back to the library with the volume counted; a week later a new text of the same kind comes first"
+        },
+        {
+          "file": "apps/web/e2e/reading-library.spec.ts",
+          "contains": "reading library by ear (comprehensible-input, extensive-reading): «Читати одразу» is the default and unchanged; «Спершу послухати» opens the recording without the text or the questions, names the synthetic voice nobody listened to, starts nothing by itself and stores nothing; the text and the frozen-first-answer questions follow, the recording returns beside the text only after the keys; a resumed reading never starts by ear"
+        },
+        {
+          "file": "apps/web/src/content/readingAudio.test.ts",
+          "contains": "library read-aloud: every library text has a recording made from exactly its printed title and text"
         }
       ],
-      "gap": "40 original texts (10 per level A2.2/B1.1/B1.2/B2.1); levels are the authors' grading, not calibrated on learners; no audio version of the texts; study R-L04 (graded extensive reading vs time-matched short reading, day-14 unseen inference) NOT RUN."
+      "gap": "40 original texts (10 per level A2.2/B1.1/B1.2/B2.1); levels are the authors' grading, not calibrated on learners; the audio version is one synthetic voice nobody has listened to (human recordings wait for people); study R-L04 (graded extensive reading vs time-matched short reading, day-14 unseen inference) NOT RUN."
     },
     {
       "id": "finnish-morph-contrast",
@@ -15650,6 +15666,10 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+        },
+        {
+          "file": "apps/web/e2e/reading-library.spec.ts",
+          "contains": "reading library by ear (comprehensible-input, extensive-reading): «Читати одразу» is the default and unchanged; «Спершу послухати» opens the recording without the text or the questions, names the synthetic voice nobody listened to, starts nothing by itself and stores nothing; the text and the frozen-first-answer questions follow, the recording returns beside the text only after the keys; a resumed reading never starts by ear"
         }
       ]
     },
