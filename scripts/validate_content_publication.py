@@ -37,7 +37,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REVIEWABLE_SOURCE_CATALOGS = ("sources/audio/oph-adult-spoken-finnish-2026-10.json",
                               "sources/learning/a2-b1-verified-source-missions-2026-10.json",
                               "sources/audio/authentic-dialogues-2026-10.json",
-                              "sources/youtube/youtube-video-missions-2026-12.json")
+                              "sources/youtube/youtube-video-missions-2026-12.json",
+                              # Media library: the questions under each YouTube link and the task after each Yle episode
+                              "sources/youtube/youtube-catalog.json",
+                              "sources/publishers/publisher-episode-catalog.json")
 CONTENT_GLOBS = ("learning/exercises/**/*.json", "knowledge/dictionaries/**/*.json", *REVIEWABLE_SOURCE_CATALOGS)
 SCHEMA = "hospodar-review-card-v1"
 STATUSES = {"draft", "s2_reviewed", "published", "withdrawn"}

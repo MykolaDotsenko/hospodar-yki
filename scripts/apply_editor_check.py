@@ -59,6 +59,8 @@ ROWS: dict[str, object] = {
     "sources/learning/a2-b1-verified-source-missions-2026-10.json": "items",
     "sources/audio/authentic-dialogues-2026-10.json": "items",
     "sources/youtube/youtube-video-missions-2026-12.json": "items",
+    "sources/youtube/youtube-catalog.json": "items",
+    "sources/publishers/publisher-episode-catalog.json": "items",
     f"{B1}/grammar/ftb-frequency-cloze-v1.json": "items",
     TRAINING: "lessons",
     f"{B1}/audio-long/human-stories.json": "items",

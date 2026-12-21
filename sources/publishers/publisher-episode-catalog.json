@@ -33,7 +33,12 @@
       "embedding_allowed": null,
       "transcript_on_publisher_page": "series_page_says_written_dialogues_available",
       "official_YKI_material": false,
-      "why_uk": "Обмін і повернення одягу: скарга й розв'язання в магазині."
+      "why_uk": "Обмін і повернення одягу: скарга й розв'язання в магазині.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:ed9bde8f0ce6ebdc6bd8595a022dc516bb01115919099457ffa7dff7cd060879"
+      }
     },
     {
       "id": "yle-asiointisuomea-take-home-insurance",
@@ -60,7 +65,12 @@
       "embedding_allowed": null,
       "transcript_on_publisher_page": "series_page_says_written_dialogues_available",
       "official_YKI_material": false,
-      "why_uk": "П'ять хвилин у банку: страхування житла, ціна й власна частка."
+      "why_uk": "П'ять хвилин у банку: страхування житла, умови й уточнювальні запитання.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:9836f436acf4dcabbf412d1fa93ce32fe467e61f950a116498b038570520d601"
+      }
     },
     {
       "id": "yle-asiointisuomea-bank-card",
@@ -87,7 +97,12 @@
       "embedding_allowed": null,
       "transcript_on_publisher_page": "series_page_says_written_dialogues_available",
       "official_YKI_material": false,
-      "why_uk": "Хвилина в банку: як замовити картку, документ і уточнення."
+      "why_uk": "Хвилина в банку: як попросити картку, показати документ і перепитати.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:fe5a8bebd7ce6572cf184407e337827207fd6cd8aa4932152c144fbf9e014150"
+      }
     },
     {
       "id": "yle-asiointisuomea-try-discount",
@@ -114,7 +129,12 @@
       "embedding_allowed": null,
       "transcript_on_publisher_page": "series_page_says_written_dialogues_available",
       "official_YKI_material": false,
-      "why_uk": "Примірка й знижки: розміри й ввічливі запитання."
+      "why_uk": "Примірка й знижки: розміри й ввічливі запитання.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:a7983aadcf5ae9ce7e22065d47a5a663ed94e26a2c29ab74355c57491da2834f"
+      }
     },
     {
       "id": "yle-asiointisuomea-cafe",
@@ -140,7 +160,12 @@
       "embedding_allowed": null,
       "transcript_on_publisher_page": "series_page_says_written_dialogues_available",
       "official_YKI_material": false,
-      "why_uk": "Замовлення в кав'ярні: легке повторення рівня A2."
+      "why_uk": "Замовлення в кав'ярні: легке повторення рівня A2.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:0806895ecf8be0ee0ca5b3ce96b62008d2bfe09357e794c08094d53c77e510cf"
+      }
     },
     {
       "id": "yle-asiointisuomea-grocery-offers",
@@ -167,7 +192,12 @@
       "embedding_allowed": null,
       "transcript_on_publisher_page": "series_page_says_written_dialogues_available",
       "official_YKI_material": false,
-      "why_uk": "Акції й оплата в продуктовому: ціни, кількість, перепитування."
+      "why_uk": "Акції та оплата в продуктовому магазині: ціни, кількість, перепитування.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:c6e9701255b228fff8c87cdbf703e4813f345a95c1d37cb3c270dacee72bfbe0"
+      }
     },
     {
       "id": "yle-asiointisuomea-library-search",
@@ -194,7 +224,12 @@
       "embedding_allowed": null,
       "transcript_on_publisher_page": "series_page_says_written_dialogues_available",
       "official_YKI_material": false,
-      "why_uk": "Пошук і бронювання книжки в бібліотеці."
+      "why_uk": "Пошук і бронювання книжки в бібліотеці.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:30dd099ca9533b9cf6fd0e346217e3a998b53c2c0df843129540609fbe721173"
+      }
     },
     {
       "id": "yle-asiointisuomea-child-clothes",
@@ -214,14 +249,19 @@
         "shopping"
       ],
       "why_useful": "Find correct garment size for a child; short everyday service dialogue.",
-      "original_prompt_fi": "Kysy myyjältä lapselle sopivaa vaatteen kokoa.",
+      "original_prompt_fi": "Kysy myyjältä, mikä koko sopisi lapsellesi.",
       "license": "Publisher Yle: linking only, no download/reproduction rights assumed",
       "review": "teacher_review_pending",
       "playback_verified": false,
       "embedding_allowed": null,
       "transcript_on_publisher_page": "series_page_says_written_dialogues_available",
       "official_YKI_material": false,
-      "why_uk": "Як підібрати дитині одяг потрібного розміру."
+      "why_uk": "Як підібрати дитині одяг потрібного розміру.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-medialibrary",
+        "content_hash": "sha256:7fca6b75bf62103d63f0f8740f39ba56dab6feee44bc1ec7c3edcf1ec76d845b"
+      }
     }
   ]
 }

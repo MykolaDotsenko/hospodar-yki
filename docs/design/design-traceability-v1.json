@@ -5842,7 +5842,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/media.spec.ts",
-          "contains": "new YouTube chapter links (CURATED-09): publisher offsets open externally and draft tasks are labelled"
+          "contains": "new YouTube chapter links (CURATED-09): publisher offsets open externally; questions proofread in round 2026-12-21-medialibrary carry no draft label"
         },
         {
           "file": "scripts/tests/test_validate_material_usage.py",

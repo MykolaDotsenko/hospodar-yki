@@ -1640,6 +1640,499 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-21-medialibrary",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-medialibrary.md",
+      "not_checked_uk": "Медіатека: 166 власних фінських питань під 110 посиланнями на YouTube і 8 завдань після серій Yle Areena «Asiointisuomea» з українськими поясненнями. Редактор перевірив фінську, українську й те, що питання не вигадує змісту, якого немає в назві, описі чи розділах відео. Самі відео ніхто не переглянув, тож чи можна відповісти на кожне питання саме з відео — не перевірено. Метадані посилань (назви, рівні, розділи) — це дані видавців, не предмет вичитки.",
+      "files": [
+        "sources/youtube/youtube-catalog.json",
+        "sources/publishers/publisher-episode-catalog.json"
+      ],
+      "units": [
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kuuntelu-behm-b1"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-veera-interview"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kata-job-interview"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-lauran-day-1"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-lauran-day-2"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-janet-flu"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-speaking-1"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-speaking-more"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-speaking-situations"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-writing-listening-2026"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-writing-opinion"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-illatiivi"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-partitiivi-short"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-partitiivi-deep"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-hotelli-booking"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-hotelli-checkin2"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-hotelli-laundry"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-hotelli-parking"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-hotelli-checkin1"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-finnish-flow-mornings"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-finnishpod101-20-dialogues"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-finnishpod101-intermediate"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-finnished-puhekieli-difference"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-katchats-cottage"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-yki-harjoitus-email"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-finnishtogo-yki-strategy"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-random-finnish-mari-learning"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-katchats-ko-ks"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-katchats-turku"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-noora-spoken-questions"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-aleksei-tyo"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-apartment-hunting"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-moving-home"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-job-interview"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-hospital-visit"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-first-office-day"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-nurse-day"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-dailyfinnish-real-life-day"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-b1b2-asumiskustannukset"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-adan-vicky-yki-yhteydenotot"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-kielibuusti-coffee-phrases"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-adan-vicky-yki-kielet"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-katchats-natural-malta"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-adan-vicky-two-news"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r5-9Ec6inVRHRg"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r5-SEtwic9RjhE"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r5-cJmmKAmAslw"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-01"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-02"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-03"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-04"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-05"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-06"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-07"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-08"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-09"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-10"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-11"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-12"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-13"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-14"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-15"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-16"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r6-utu-17"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-01"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-02"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-03"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-04"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-05"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-06"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-07"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-08"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-09"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-10"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-11"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-12"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-13"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-14"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-15"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-16"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-17"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-3DvxBATpolI"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-Xvc3o_bSuVE"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-BaQDWfmSCr8"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r7-0GH96AugGQ0"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r8-dKVH9RdVWe4"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r8-yg-GhYaz8_g"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-zXbGZRreviQ"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-b5vRd_mewAA"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-daoqPxNkTBc"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-gZmo6Foc8AY"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-PS0RI2cYsZY"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-hlYcqHy71Ow"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-4MvCBuobrCQ"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-N9xCz300xfI"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-rVGhiwqKZUU"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-UF6I9JNhmJY"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-9hDXrP2sGOo"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-KxoUL4GJEk4"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r10-aO6c6oyCnis"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-1oFeLZ8SQp4"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-JeveJfwJYSQ"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-KMIYumlRUUw"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-uKfmvGHqK08"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-UQ9fqwpPg80"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-4LxdRgTNtUo"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-7XLIWBEjyVA"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-J2v0V4HpBDM"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-Pr8vZqbZI1w"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r12-iDtj5nGpGwU"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-return-clothes"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-take-home-insurance"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-bank-card"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-try-discount"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-cafe"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-grocery-offers"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-library-search"
+        },
+        {
+          "file": "sources/publishers/publisher-episode-catalog.json",
+          "id": "yle-asiointisuomea-child-clothes"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

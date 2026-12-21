@@ -23,6 +23,8 @@ import ophMissions from "../../../../sources/audio/oph-adult-spoken-finnish-2026
 import verifiedMissions from "../../../../sources/learning/a2-b1-verified-source-missions-2026-10.json";
 import dialogueMissions from "../../../../sources/audio/authentic-dialogues-2026-10.json";
 import videoMissions from "../../../../sources/youtube/youtube-video-missions-2026-12.json";
+import youtubeCatalog from "../../../../sources/youtube/youtube-catalog.json";
+import episodeCatalog from "../../../../sources/publishers/publisher-episode-catalog.json";
 import dialogues from "../../../../learning/exercises/b1/contextual/dialogues-v1.json";
 import moves from "../../../../learning/exercises/b1/contextual/negotiation-moves-v1.json";
 import reading from "../../../../learning/exercises/b1/contextual/reading-pack-v1.json";
@@ -71,7 +73,7 @@ export const NO_FINNISH_FILES = ["learning/exercises/b1/feedback-rubrics.json", 
  *  scripts/validate_content_publication.py (reviewBanks.test.ts checks they agree). */
 export const REVIEWABLE_SOURCE_CATALOGS = ["sources/audio/oph-adult-spoken-finnish-2026-10.json",
   "sources/learning/a2-b1-verified-source-missions-2026-10.json", "sources/audio/authentic-dialogues-2026-10.json",
-  "sources/youtube/youtube-video-missions-2026-12.json"];
+  "sources/youtube/youtube-video-missions-2026-12.json", "sources/youtube/youtube-catalog.json", "sources/publishers/publisher-episode-catalog.json"];
 
 export const unitId = (item: Json) => String(item.id ?? item.lesson_id ?? item.task_id ?? "");
 const LABEL_KEYS = ["prompt_fi", "title_fi", "expression_fi", "construction_fi", "question_fi", "stimulus_fi", "source_fi", "initial_prompt_fi",
@@ -233,6 +235,14 @@ export const reviewBanks: ReviewBank[] = [
   { id: "themes", title_uk: "Теми YKI: тексти, діалоги, завдання, фрази", skills: ["reading", "listening", "writing", "speaking"], audio: false, source: ORIGINAL,
     where_uk: "Назви місць; письмо й говоріння — у відкладених перевірках; решта — у старому застосунку app/", walk: null,
     units: themeUnits, heldOutForExam: 0 },
+  { id: "media-library-youtube", title_uk: "Медіатека: питання до відео на YouTube", skills: ["listening"], audio: false, source: ORIGINAL,
+    where_uk: "Медіатека → Зовнішні джерела → Відео на YouTube: власні фінські питання під кожним посиланням (відео лише за посиланням, не копіюється і не вбудовується); відповідь — без оцінки",
+    walk: { screen: "media", perItem: false },
+    ...rows(youtubeCatalog, "items", "sources/youtube/youtube-catalog.json") },
+  { id: "media-library-yle", title_uk: "Медіатека: завдання після серій Yle Areena «Asiointisuomea»", skills: ["speaking"], audio: false, source: ORIGINAL,
+    where_uk: "Медіатека → Зовнішні джерела: власне завдання після серії (серія лише за посиланням на Yle Areena); відповідь — без оцінки",
+    walk: { screen: "media", perItem: false },
+    ...rows(episodeCatalog, "items", "sources/publishers/publisher-episode-catalog.json") },
   { id: "librivox", title_uk: "Живі голоси LibriVox (уривки)", skills: ["listening"], audio: true,
     source: { kind: "public_domain", license: "public-domain", urlField: "source_page" },
     where_uk: "Медіатека", walk: { screen: "media", perItem: false },

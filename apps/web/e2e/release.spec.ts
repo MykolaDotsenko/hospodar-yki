@@ -107,7 +107,7 @@ test.describe("release build", () => {
     expect(await axe(page)).toEqual([]);
   });
 
-  test("release build: the reviewer workspace is not reachable; the media library shows its questions with their note", async ({ page }) => {
+  test("release build: the reviewer workspace is not reachable; the media library shows its proofread questions without a draft note", async ({ page }) => {
     await page.goto("./#review");
     await expect(page.locator(".today")).toBeVisible();
     await expect(page.locator("body")).not.toContainText("Робоче місце рецензента");
@@ -115,7 +115,8 @@ test.describe("release build", () => {
     await page.locator("main button").filter({ hasText: "Медіатека" }).click();
     await expect(page.getByRole("heading", { name: "Медіатека" })).toBeVisible();
     await page.getByRole("tab", { name: "Зовнішні джерела" }).click();
-    await expect(page.locator("body")).toContainText("Питання до перегляду (ще не вичитано)");
+    await expect(page.locator("body")).toContainText("Питання до перегляду:");
+    await expect(page.locator("body")).not.toContainText("ще не вичитано");
     // Publisher titles may name the subject «S2» (suomi toisena kielenä, e.g. the VIERKO S2 textbook); no teacher review is mentioned.
     await expect(page.locator("body")).not.toContainText(/S2-викладач|викладач\S* S2|рецензі/);
     await home(page);
