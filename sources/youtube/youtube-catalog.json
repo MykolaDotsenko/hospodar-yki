@@ -6242,6 +6242,182 @@
       "title_is_editorial_summary": false,
       "known_rights_note": null,
       "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r12-7XLIWBEjyVA",
+      "provider": "youtube",
+      "youtube_video_id": "7XLIWBEjyVA",
+      "watch_url": "https://www.youtube.com/watch?v=7XLIWBEjyVA",
+      "creator": "Daily Finnish",
+      "title": "First Time at Finnish Library – Real Life Finnish Conversation & Listening Practice (Subtitles)",
+      "publication_date": null,
+      "cefr_estimate": "A2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "library",
+        "services",
+        "culture"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "Practical situation in indexed description; title and channel checked with YouTube oEmbed; source voice origin, playback and caption accuracy not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r12-7XLIWBEjyVA-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä asioita kirjastossa tehdään? Kirjoita kaksi kuulemaasi asiaa. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r12-J2v0V4HpBDM",
+      "provider": "youtube",
+      "youtube_video_id": "J2v0V4HpBDM",
+      "watch_url": "https://www.youtube.com/watch?v=J2v0V4HpBDM",
+      "creator": "Daily Finnish",
+      "title": "My Day in Finland – Slow Finnish Conversation & Listening Practice for Beginners (subtitles)",
+      "publication_date": null,
+      "cefr_estimate": "A2.2 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "student_life",
+        "daily_routine"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "Practical situation in indexed description; title and channel checked with YouTube oEmbed; source voice origin, playback and caption accuracy not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r12-J2v0V4HpBDM-draft-1",
+          "prompt_fi": "Katso video kerran. Missä paikoissa henkilö käy? Valitse kaksi paikkaa. Mitä hän tekee niissä? Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r12-Pr8vZqbZI1w",
+      "provider": "youtube",
+      "youtube_video_id": "Pr8vZqbZI1w",
+      "watch_url": "https://www.youtube.com/watch?v=Pr8vZqbZI1w",
+      "creator": "Simple Finnish Stories",
+      "title": "Learn Real Finnish Through Stories | First Day at Work 💼 (A1-A2)",
+      "publication_date": null,
+      "cefr_estimate": "A2.2 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "remote_work",
+        "interaction"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "Practical situation in indexed description; title and channel checked with YouTube oEmbed; source voice origin, playback and caption accuracy not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "start_seconds": 875,
+          "end_seconds": 952,
+          "title": "Dialogue: Asking about remote work rules",
+          "title_fi": "Etätyöstä sopiminen",
+          "kind": "publisher_chapter"
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r12-Pr8vZqbZI1w-draft-1",
+          "prompt_fi": "Katso osa «Etätyöstä sopiminen». Mitä työntekijä kysyy ja mitä vastauksesta selviää? Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
+    },
+    {
+      "id": "yt-r12-iDtj5nGpGwU",
+      "provider": "youtube",
+      "youtube_video_id": "iDtj5nGpGwU",
+      "watch_url": "https://www.youtube.com/watch?v=iDtj5nGpGwU",
+      "creator": "Daily Finnish",
+      "title": "Easy Finnish Conversations - Supermarket Dialogues in Finland (Puhekieli with subtitles)",
+      "publication_date": null,
+      "cefr_estimate": "A1.3–A2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "shopping",
+        "services",
+        "puhekieli"
+      ],
+      "product_fit_score_100": 78,
+      "why_useful": "Practical situation in indexed description; title and channel checked with YouTube oEmbed; source voice origin, playback and caption accuracy not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r12-iDtj5nGpGwU-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä kaupassa kysytään? Kirjoita yksi kuulemasi kysymys. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": null,
+      "learning_role": "supplemental_authentic_or_task_stimulus"
     }
   ],
   "last_curated_update": "2026-12-20",
@@ -6261,5 +6437,6 @@
     "notes": "Two external LEARN video missions: Finking Cap nature conversation (no verified chapter times) and Daily Finnish story-based dialogue (five publisher chapter starts). No audiovisual binaries or captions copied; no playback or human voice claims."
   },
   "round11_update": "20.12.2026 media round 3 (round 11 of this catalog): eleven link-only videos found by web search for the places with fewest missions (environment, housing, culture, health, society): sorting waste (an easy-Finnish channel, the Helsinki-region waste authority, a museum), housing (a learner podcast, a first-home advice video, a tenant video), midsummer, Friends' Day and Christmas, a plain-language doctor visit and Kela's plain-language rehabilitation video. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. Four further candidates answered 401/403/404 on oEmbed and were left out.",
-  "round12_update": "20.12.2026 media round 4 (round 12 of this catalog): six link-only videos found by web search for housing, family, society and environment (Takuusäätiö rental housing in Finnish, Espoo child-health-clinic visit, Kuopio daycare meals, two Ministry of Justice plain-language voting videos, an educational everyman's-rights video). Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. The Mari Nikonen interview's channel name was corrected to the one oEmbed returns."
+  "round12_update": "20.12.2026 media round 4 (round 12 of this catalog): six link-only videos found by web search for housing, family, society and environment (Takuusäätiö rental housing in Finnish, Espoo child-health-clinic visit, Kuopio daycare meals, two Ministry of Justice plain-language voting videos, an educational everyman's-rights video). Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. The Mari Nikonen interview's channel name was corrected to the one oEmbed returns.",
+  "round13_update": "20.12.2026 (round 13, PR #215): four new link-only practical videos, title/channel checked by oEmbed; one creator-described chapter segment; playback, voice source and captions not verified."
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "round": "2026-12-19",
-  "status": "catalog_only_not_downloaded",
-  "about_uk": "Кандидати живих фінських записів з Wikimedia Commons / Lingua Libre, знайдені в пошуковому раунді 19.12.2026. Ліцензію кожного файлу прочитано з його сторінки (extmetadata): лише CC0, CC BY, CC BY-SA або суспільне надбання; синтетичні (TTS) записи, лайку та власні імена відкинуто. Файли НЕ завантажено: upload.wikimedia.org відповідав HTTP 429 на кожен запит. Мовця не названо на сторінках — «speaker» = автор завантаження (припущення). Перед використанням: завантажити, прослухати, звірити сказаний текст, записати тривалість і sha256.",
+  "status": "catalog_partially_imported",
+  "about_uk": "Кандидати живих фінських записів з Wikimedia Commons / Lingua Libre, знайдені в пошуковому раунді 19.12.2026. Ліцензію кожного файлу прочитано з його сторінки (extmetadata): лише CC0, CC BY, CC BY-SA або суспільне надбання; синтетичні (TTS) записи, лайку та власні імена відкинуто. Файли НЕ завантажено: upload.wikimedia.org відповідав HTTP 429 на кожен запит. Мовця не названо на сторінках — «speaker» = автор завантаження (припущення). Перед використанням: завантажити, прослухати, звірити сказаний текст, записати тривалість і sha256. Раунд 20.12.2026: чотири додаткові записи імпортовано з перевіркою метаданих, контрольних сум і декодування. Решта позначені за фактичним станом; мовців і точний текст не перевірено.",
   "finding_uk": "Класичних пар за довготою (tuli/tuuli/tulli, mato/matto, sika/siika тощо) фінською на Commons немає. Справжні пари, що є: tällä–täällä (3 мовці), siinä–sinä (4 мовці, але різні мовці на кожне слово), siitä–sitä, jo–joo, päivä–päivää; решта — приклади подвоєних приголосних без короткої пари. Записати повні пари з 2–4 мовцями можуть лише люди.",
   "licence_counts": {
     "CC BY-SA 3.0": 24,
@@ -148,9 +148,12 @@
       "bytes": 16964,
       "download_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Fi-Kuinka_paljon.ogg",
       "note": null,
-      "downloaded": false,
+      "downloaded": true,
       "teacher_review": "pending",
-      "spoken_text_confirmed": false
+      "spoken_text_confirmed": false,
+      "local_path": "assets/audio/open/phrases/kuinka-paljon-2026.ogg",
+      "local_audio_id": "kuinka-paljon-2026",
+      "sha256": "98b5cf88471b57c67eee79155859360587cfd1c519710a26a9f3c832fbdbcfa3"
     },
     {
       "id": "wc-fin-kuinka-sina-voit-suomipoika-commonswiki",
@@ -228,9 +231,12 @@
       "bytes": 22451,
       "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Fi-Miss%C3%A4_on_vessa.ogg",
       "note": null,
-      "downloaded": false,
+      "downloaded": true,
       "teacher_review": "pending",
-      "spoken_text_confirmed": false
+      "spoken_text_confirmed": false,
+      "local_path": "assets/audio/open/phrases/missa-vessa-2026.ogg",
+      "local_audio_id": "missa-vessa-2026",
+      "sha256": "47bba4db315deeef6182274ebdeefb037a8d9d680c7439acea50528b2ecc3e7f"
     },
     {
       "id": "wc-fin-missa-sina-asut-vassilik",
@@ -268,9 +274,12 @@
       "bytes": 20385,
       "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Fi-Miten_menee.ogg",
       "note": null,
-      "downloaded": false,
+      "downloaded": true,
       "teacher_review": "pending",
-      "spoken_text_confirmed": false
+      "spoken_text_confirmed": false,
+      "local_path": "assets/audio/open/phrases/miten-menee-2026.ogg",
+      "local_audio_id": "miten-menee-2026",
+      "sha256": "05748b5051fa232215de506caef63b3de3b39914bd2ad9de65bc6fc568f97a45"
     },
     {
       "id": "wc-fin-months-suomipoika-commonswiki",
@@ -908,9 +917,12 @@
       "bytes": 25783,
       "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Fi-onko-teill%C3%A4-kasvisruokaa.ogg",
       "note": null,
-      "downloaded": false,
+      "downloaded": true,
       "teacher_review": "pending",
-      "spoken_text_confirmed": false
+      "spoken_text_confirmed": false,
+      "local_path": "assets/audio/open/phrases/kasvisruokaa-2026.ogg",
+      "local_audio_id": "kasvisruokaa-2026",
+      "sha256": "f113384fcebed3474908bb7e4632f716fc8a348162a5499008039e4fc7bce899"
     },
     {
       "id": "wc-fin-opettaja-derbeth",

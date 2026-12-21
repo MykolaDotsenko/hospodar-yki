@@ -212,6 +212,46 @@
           "file": "learning/exercises/a1/audio-visual/lessons.json",
           "id": "av-b11-koirasuomea-3",
           "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-library-machine",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a1-picture-checkout",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-laundry-reservation",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b2-picture-heritage-reuse",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-checkout-price",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-library-directions",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-neighbour-smalltalk",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a21-cafe-food",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
         }
       ]
     },
@@ -401,6 +441,26 @@
           "file": "sources/youtube/youtube-video-missions-2026-12.json",
           "id": "ytm-koti-ja-naapurit",
           "reason_uk": "Нове завдання після раунду 20.12.2026-final; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kirjastokortti",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-opiskelijan-arki",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tyopaikan-etasaannot",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-ruokakaupan-keskustelut",
+          "reason_uk": "Новий медіараунд 20.12.2026; ще не вичитано мовним редактором. Відповіді не оцінюються."
         }
       ]
     },
@@ -1537,6 +1597,42 @@
         {
           "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
           "id": "ps-jyvaskyla-nova-paivystys"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-21-photowords215",
+      "checked_at": "2026-12-21",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-21",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-21-photowords215.md",
+      "not_checked_uk": "«Слова з цього фото» для 4 нових фото з PR #215: 20 слів у реченнях про фото і 4 назви. Редактор переглянув кожне фото. Чи запам'ятовує учень слова без фото — не виміряно.",
+      "files": [
+        "learning/exercises/a1/image-led/photo-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-herttoniemi-lainausautomaatti"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tuuri-ruokapuodin-kassat"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-pesutupa-1990"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-fiskars-pesutupa-1860"
         }
       ],
       "unchecked": []

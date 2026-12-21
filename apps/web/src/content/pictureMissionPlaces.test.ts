@@ -94,3 +94,31 @@ it("outdoors intake: three local recordings and a B2.1 photo mission use answer-
     expect(pictureRecallSubject(m.lesson).laterDays).toBe(m.lesson.level.startsWith("A2") ? 1 : 7);
   }
 });
+
+it("everyday intake: four attributable photos and four individual recordings resolve to ungraded answer-first missions", async () => {
+  const { pictureReducer, pictureView, startPicture, pictureEvidence, pictureRecallSubject } = await import("@hospodar/domain");
+  const ids = ["a2-picture-library-machine", "a1-picture-checkout", "b1-picture-laundry-reservation", "b2-picture-heritage-reuse",
+    "av-a13-checkout-price", "av-a13-library-directions", "av-a13-neighbour-smalltalk", "av-a21-cafe-food"];
+  const items = ids.map(id => pictureMissions.find(m => m.lesson.lesson_id === id)!);
+  expect(items.every(Boolean)).toBe(true);
+  expect(new Set(items.filter(m => !m.audio).map(m => m.picture.id)).size).toBe(4);
+  expect(new Set(items.flatMap(m => m.audio ? [m.audio.id] : [])).size).toBe(4);
+  for (const m of items) {
+    expect(m.picture.credit.credit).toBeTruthy();
+    expect(m.picture.credit.licenceUrl).toContain("creativecommons.org");
+    if (m.audio) {
+      expect(m.audio.credit.credit).toBeTruthy();
+      expect(m.audio.credit.licenceUrl).toContain("creativecommons.org");
+      expect(m.lesson.audio_relation_uk).toContain("не діалог");
+      expect(m.audio.model_source_note_uk).toBeUndefined(); // original examples, not publisher-script quotations or transcoded audio
+    }
+    const first = startPicture(m.lesson);
+    expect(pictureView(first, m.lesson).models_fi).toBeNull();
+    const support = pictureReducer(first, m.lesson, { type: "SUBMIT_FIRST", text: "Oma vastaus" });
+    const transfer = pictureReducer(support, m.lesson, { type: "CONTINUE" });
+    expect(pictureView(transfer, m.lesson)).toMatchObject({ showPicture: false, audio_id: null, models_fi: null });
+    const done = pictureReducer(transfer, m.lesson, { type: "SUBMIT_TRANSFER", text: "Uusi vastaus" });
+    expect(pictureEvidence(done, m.lesson).every(e => e.status === "ungraded")).toBe(true);
+    expect([1, 7]).toContain(pictureRecallSubject(m.lesson).laterDays);
+  }
+});

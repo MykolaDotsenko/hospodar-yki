@@ -94,4 +94,9 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-tyokaverit-tasavertaisesti": "work", // workplace culture
   "ytm-selkokieli-sairaalassa": "health",   // a hospital professional on plain language
   "ytm-puhumisen-oppiminen": null,          // learning to speak and listen: no single place
+  // PR #215 (20.12.2026): everyday video missions
+  "ytm-kirjastokortti": "culture",
+  "ytm-opiskelijan-arki": "housing",
+  "ytm-tyopaikan-etasaannot": "work",
+  "ytm-ruokakaupan-keskustelut": "services",
 });

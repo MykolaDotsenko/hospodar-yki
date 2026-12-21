@@ -8,7 +8,7 @@ test("external mission (CURATED-09): the publisher's audio index first; own word
   await page.goto("./");
   await page.getByTestId("nav-external").click();
   await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toBeVisible();
-  expect(await page.locator("section ul.choices > li").count()).toBe(83);                         // 27 publisher missions + 56 video missions
+  expect(await page.locator("section ul.choices > li").count()).toBe(87);                         // 27 publisher missions + 60 video missions
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
   const source = page.getByTestId("ext-source");
@@ -173,7 +173,7 @@ test("external mission list: each row says the situation in Ukrainian; a group o
   const mixed = page.getByRole("list", { name: /VIERKO/ });
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("Opetushallitus");   // mixed group keeps it per row
   await expect(mixed.getByRole("button", { name: /^Arkisen äänitteen pääajatus/ })).toContainText("головна думка побутового запису");
-  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(83);
+  expect(await page.locator("section ul.choices > li .choice-uk").count()).toBe(87);
   const email = page.getByRole("button", { name: /^Asiakaspalvelun yhteydenottoviesti/ });               // «Kirjoita noin 70 sanan viesti…»
   await expect(email).toContainText("Письмо · джерело: запис");
   await expect(email).not.toContainText("Аудіювання");
@@ -262,4 +262,20 @@ test("external recall in «План заняття»: the review block names it 
   await page.getByRole("button", { name: "До списку місій" }).click();
   await page.getByRole("button", { name: "На головну" }).click();
   await expect(page.getByTestId("plan-block").filter({ hasText: "Повторення" })).toHaveAttribute("data-done", "yes");
+});
+
+test("everyday intake: remote-work mission opens the publisher chapter as a link and hides it on transfer", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("place-work").click();
+  await page.getByRole("button", { name: /Місія з джерелом · Etätyöstä sopiminen/ }).click();
+  await expect(page.getByTestId("ext-source")).toHaveAttribute("href", "https://www.youtube.com/watch?v=Pr8vZqbZI1w&t=875s");
+  await expect(page.getByTestId("ext-segment")).toContainText("14:35–15:52");
+  await expect(page.locator("iframe, video, audio")).toHaveCount(0);
+  await expect(page.getByTestId("ext-reflection")).toHaveCount(0);
+  await page.getByLabel(/Твоя відповідь фінською/).fill("Työntekijä kysyy etätyöstä.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.getByTestId("ext-reflection")).toBeVisible();
+  await page.getByRole("button", { name: /Далі: нова ситуація/ }).click();
+  await expect(page.getByTestId("ext-source-again")).toHaveCount(0);
+  await expect(page.getByTestId("ext-segment")).toHaveCount(0);
 });

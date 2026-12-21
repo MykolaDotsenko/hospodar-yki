@@ -1153,6 +1153,182 @@
         "round": "2026-12-20-photowords",
         "content_hash": "sha256:ebc8fd5c5b3abcd1c0137e76339d663c9838886bfeaf8c869e7392320db13d8d"
       }
+    },
+    {
+      "id": "pw-helsinki-herttoniemi-lainausautomaatti",
+      "image_id": "helsinki-herttoniemi-lainausautomaatti",
+      "title_fi": "Kirjaston lainausautomaatti",
+      "words": [
+        {
+          "sentence_fi": "Näytöllä lukee: Aloita valitsemalla haluamasi toiminto.",
+          "term_fi": "Näytöllä",
+          "gloss_uk": "на екрані",
+          "base_uk": "näyttö — екран"
+        },
+        {
+          "sentence_fi": "Vihreässä napissa lukee: Tarkista varauksesi.",
+          "term_fi": "varauksesi",
+          "gloss_uk": "твої замовлення",
+          "base_uk": "varaus — замовлення, резервування"
+        },
+        {
+          "sentence_fi": "Kirja laitetaan mustalle alustalle.",
+          "term_fi": "alustalle",
+          "gloss_uk": "на підставку",
+          "base_uk": "alusta — підставка"
+        },
+        {
+          "sentence_fi": "Pöydällä on käsidesipullo.",
+          "term_fi": "käsidesipullo",
+          "gloss_uk": "пляшка антисептику для рук",
+          "base_uk": "käsidesipullo — пляшка антисептику для рук"
+        },
+        {
+          "sentence_fi": "Vasemmalla on punainen kirjakärry.",
+          "term_fi": "kirjakärry",
+          "gloss_uk": "візок для книжок",
+          "base_uk": "kirjakärry — візок для книжок"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-photowords215",
+        "content_hash": "sha256:94df8e3400916ea8ea07780d9bcb22c185df5ce7369c52342073ceb5990a6ae1"
+      }
+    },
+    {
+      "id": "pw-tuuri-ruokapuodin-kassat",
+      "image_id": "tuuri-ruokapuodin-kassat",
+      "title_fi": "Ruokakaupan kassat",
+      "words": [
+        {
+          "sentence_fi": "Kassojen yläpuolella on keltaisia numerokylttejä.",
+          "term_fi": "numerokylttejä",
+          "gloss_uk": "таблички з номерами",
+          "base_uk": "numerokyltti — табличка з номером"
+        },
+        {
+          "sentence_fi": "Jokaisella kassalla on liukuhihna.",
+          "term_fi": "liukuhihna",
+          "gloss_uk": "стрічка-транспортер",
+          "base_uk": "liukuhihna — стрічка-транспортер"
+        },
+        {
+          "sentence_fi": "Kassoilla ei ole jonoa.",
+          "term_fi": "jonoa",
+          "gloss_uk": "черги",
+          "base_uk": "jono — черга"
+        },
+        {
+          "sentence_fi": "Kassan vieressä on lihan mainos.",
+          "term_fi": "mainos",
+          "gloss_uk": "реклама",
+          "base_uk": "mainos — реклама"
+        },
+        {
+          "sentence_fi": "Katossa on valvontakamera.",
+          "term_fi": "valvontakamera",
+          "gloss_uk": "камера спостереження",
+          "base_uk": "valvontakamera — камера спостереження"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-photowords215",
+        "content_hash": "sha256:c4e36d1beb8fb28a64a48c7c4cd82f629a1787fad8a1bb83de2d3848c91fb8c4"
+      }
+    },
+    {
+      "id": "pw-helsinki-pesutupa-1990",
+      "image_id": "helsinki-pesutupa-1990",
+      "title_fi": "Vanha pesutupa",
+      "words": [
+        {
+          "sentence_fi": "Kuva on mustavalkoinen.",
+          "term_fi": "mustavalkoinen",
+          "gloss_uk": "чорно-біле",
+          "base_uk": "mustavalkoinen — чорно-білий"
+        },
+        {
+          "sentence_fi": "Vasemmalla on pyykinpesukone.",
+          "term_fi": "pyykinpesukone",
+          "gloss_uk": "пральна машина",
+          "base_uk": "pyykinpesukone — пральна машина"
+        },
+        {
+          "sentence_fi": "Oikealla on iso betoninen pesuallas.",
+          "term_fi": "pesuallas",
+          "gloss_uk": "мийка для прання",
+          "base_uk": "pesuallas — мийка, раковина"
+        },
+        {
+          "sentence_fi": "Altaan edessä on puinen penkki.",
+          "term_fi": "penkki",
+          "gloss_uk": "лавка",
+          "base_uk": "penkki — лавка"
+        },
+        {
+          "sentence_fi": "Seinällä ja katossa on putkia.",
+          "term_fi": "putkia",
+          "gloss_uk": "труби",
+          "base_uk": "putki — труба"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-photowords215",
+        "content_hash": "sha256:31301e77a25798cdd25a7c35b1107f6c70e240a843e6440fb158794e4a078a61"
+      }
+    },
+    {
+      "id": "pw-fiskars-pesutupa-1860",
+      "image_id": "fiskars-pesutupa-1860",
+      "title_fi": "Punatiilinen talo Fiskarsissa",
+      "words": [
+        {
+          "sentence_fi": "Talo on tehty punaisista tiilistä.",
+          "term_fi": "tiilistä",
+          "gloss_uk": "з цегли",
+          "base_uk": "tiili — цеглина"
+        },
+        {
+          "sentence_fi": "Talon ympärillä kasvaa paljon puita.",
+          "term_fi": "puita",
+          "gloss_uk": "дерев",
+          "base_uk": "puu — дерево"
+        },
+        {
+          "sentence_fi": "Talon edessä on tuoleja ja pöytiä.",
+          "term_fi": "tuoleja",
+          "gloss_uk": "стільці",
+          "base_uk": "tuoli — стілець"
+        },
+        {
+          "sentence_fi": "Talon ohi kulkee hiekkatie.",
+          "term_fi": "hiekkatie",
+          "gloss_uk": "ґрунтова дорога",
+          "base_uk": "hiekkatie — ґрунтова дорога"
+        },
+        {
+          "sentence_fi": "Vasemmalla mies kävelee tietä pitkin.",
+          "term_fi": "kävelee",
+          "gloss_uk": "іде",
+          "base_uk": "kävellä — ходити пішки"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-21-photowords215",
+        "content_hash": "sha256:169106c8e9d8c6bd8923c2534da7cf067e607fe3f538b8ff3e87c652abf17916"
+      }
     }
   ]
 }

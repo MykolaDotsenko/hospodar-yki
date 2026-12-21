@@ -623,6 +623,82 @@
       "response_status": "ungraded",
       "availability_source": "assets/images/pictures/available.json",
       "later_fi": "Viikon kuluttua: ehdota yhtä parannusta uuteen yhteiseen tilaan, perustele se ja huomioi mahdollinen vastaväite."
+    },
+    {
+      "lesson_id": "a2-picture-library-machine",
+      "image_id": "helsinki-herttoniemi-lainausautomaatti",
+      "level": "A2.2",
+      "topic": "culture",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Automaatti ei lue kirjastokorttiasi. Mitä kysyt kirjaston työntekijältä?",
+      "scaffold_after_attempt_fi": [
+        "Anteeksi, korttini ei toimi tässä automaatissa.",
+        "Voisitko neuvoa, miten lainaan kirjan?"
+      ],
+      "transfer_prompt_fi": "Olet uimahallissa. Portti ei aukea kortillasi. Pyydä työntekijältä apua.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro, miten pyydät apua, kun itsepalvelulaite ei toimi."
+    },
+    {
+      "lesson_id": "a1-picture-checkout",
+      "image_id": "tuuri-ruokapuodin-kassat",
+      "level": "A1.3",
+      "topic": "services",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Olet kaupassa. Kysy myyjältä, mikä kassa on auki ja voitko maksaa kortilla.",
+      "scaffold_after_attempt_fi": [
+        "Mikä kassa on auki?",
+        "Voinko maksaa kortilla?"
+      ],
+      "transfer_prompt_fi": "Olet kahvilassa. Kysy, voitko maksaa käteisellä.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kysy kaupassa, mikä kassa on auki."
+    },
+    {
+      "lesson_id": "b1-picture-laundry-reservation",
+      "image_id": "helsinki-pesutupa-1990",
+      "level": "B1.1",
+      "topic": "housing",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Kuvassa on vanha pesutupa. Kuvittele nykyinen taloyhtiön pesutupa: oma vuorosi alkaa, mutta edellinen käyttäjä on vielä paikalla. Mitä sanot?",
+      "scaffold_after_attempt_fi": [
+        "Hei, minulla olisi pesutupavuoro nyt.",
+        "Sopiiko, että aloitan heti, kun olet valmis?"
+      ],
+      "transfer_prompt_fi": "Saunavuorosi alkaa, mutta edellinen käyttäjä ei ole vielä lähtenyt. Sovi tilanteesta kohteliaasti.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: pyydä kohteliaasti naapuria noudattamaan yhteisen tilan varausaikaa."
+    },
+    {
+      "lesson_id": "b2-picture-heritage-reuse",
+      "image_id": "fiskars-pesutupa-1860",
+      "level": "B2.1",
+      "topic": "culture",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Kuvassa on vuonna 1860 rakennettu pesutupa Fiskarsissa. Esitä kaksi perusteltua vaihtoehtoa sille, miten vanhaa rakennusta voisi käyttää nykyään.",
+      "scaffold_after_attempt_fi": [
+        "Rakennuksen historia on säilyttämisen arvoinen, mutta sille pitäisi löytää myös käytännön käyttöä.",
+        "Yksi mahdollisuus olisi kunnostaa rakennus yhteiseksi kokoontumispaikaksi."
+      ],
+      "transfer_prompt_fi": "Kunnassa päätetään tyhjillään olevan vanhan koulun tulevaisuudesta. Ehdota ratkaisua, huomioi kustannukset ja toinen näkökulma.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: perustele, miten vanhaa julkista rakennusta voisi hyödyntää nykyään."
     }
   ],
   "method": {

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "verified_count": 26,
-  "source_count": 26,
+  "verified_count": 30,
+  "source_count": 30,
   "assets": [
     {
       "id": "kauppatori-turku",
@@ -768,6 +768,106 @@
       "download_method": "Wikimedia Commons JPEG 1280px thumbnail",
       "derivative_note": "Commons JPEG thumbnail; no other edits; CC BY-SA 4.0 applies",
       "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Koirapuisto_Isolammenpuisto.jpg/1280px-Koirapuisto_Isolammenpuisto.jpg"
+    },
+    {
+      "id": "helsinki-herttoniemi-lainausautomaatti",
+      "path": "assets/images/pictures/helsinki-herttoniemi-lainausautomaatti.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Herttoniemen_kirjasto_2024_05.jpg",
+      "author": "Puppe100",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Pöydällä on kirjaston itsepalveluautomaatti ja sen näyttö.",
+      "alt_uk": "Автомат самообслуговування в бібліотеці Герттоніемі, дисплей на столі.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "culture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 108101,
+      "sha256": "a749821b5941b04d24c5f0612d2284118f4e16dde1d95268d614b4c289790ffa",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Herttoniemen_kirjasto_2024_05.jpg/960px-Herttoniemen_kirjasto_2024_05.jpg"
+    },
+    {
+      "id": "tuuri-ruokapuodin-kassat",
+      "path": "assets/images/pictures/tuuri-ruokapuodin-kassat.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ruokapuodin_kassoja.JPG",
+      "author": "Santeri Viinamäki",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Ruokakaupan kassalinja, kassanumerot ja ostoskoreja.",
+      "alt_uk": "Ряд кас у продуктовому магазині, номери кас та кошики.",
+      "levels": [
+        "A1.3"
+      ],
+      "topics": [
+        "services"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 201661,
+      "sha256": "bddb0947bd4ed229b543e560588907561a560429bebba8f4bc50bb8a93bb9f5a",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Ruokapuodin_kassoja.JPG/960px-Ruokapuodin_kassoja.JPG"
+    },
+    {
+      "id": "helsinki-pesutupa-1990",
+      "path": "assets/images/pictures/helsinki-pesutupa-1990.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Finnish_laundry_room_from_1990.jpg",
+      "author": "Ilari Järvinen / Helsinki City Museum",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Mustavalkoinen kuva pesutuvasta vuonna 1990. Pesukoneita ja pyykinpesuallas.",
+      "alt_uk": "Чорно-біле фото пральні 1990 року: пральні машини й мийка для прання.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "housing"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 110099,
+      "sha256": "6ce3abaa04515e4decdabcb20dee3f1313f08de8cd0980c6bed3b73a62d3ee49",
+      "width": 960,
+      "height": 698,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Finnish_laundry_room_from_1990.jpg/960px-Finnish_laundry_room_from_1990.jpg"
+    },
+    {
+      "id": "fiskars-pesutupa-1860",
+      "path": "assets/images/pictures/fiskars-pesutupa-1860.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fiskars%2C_pesutupa%2C_laundry.JPG",
+      "author": "Abc10",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Punatiilinen rakennus puiden keskellä Fiskarsissa; kuva vuodelta 2014.",
+      "alt_uk": "Цегляна будівля серед дерев у Фіскарсі; фото 2014 року.",
+      "levels": [
+        "B2.1"
+      ],
+      "topics": [
+        "culture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 287278,
+      "sha256": "db9dd101508c25f88df8ba5fe3c4d422f74e3726b1169546bcbeef004b0db965",
+      "width": 960,
+      "height": 589,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Fiskars%2C_pesutupa%2C_laundry.JPG/960px-Fiskars%2C_pesutupa%2C_laundry.JPG"
     }
   ],
   "failures": [],

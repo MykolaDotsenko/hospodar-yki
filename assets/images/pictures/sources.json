@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "reviewed_on": "2026-12-20",
-  "rights_policy": "25 individually reviewed Wikimedia Commons photographs under CC0, CC BY or CC BY-SA; source metadata, attribution and canonical license deeds recorded per item. Source record is not proof of local import.",
+  "rights_policy": "30 individually reviewed Wikimedia Commons photographs under CC0, CC BY or CC BY-SA; source metadata, attribution and canonical license deeds recorded per item. Source record is not proof of local import.",
   "status": "source_allowlist_not_binary_proof",
   "import_instructions": "Run scripts/import_licensed_pictures.py; local readiness is exclusively assets/images/pictures/available.json plus a committed matching JPG and SHA256. Never count source URLs as local pictures.",
   "items": [
@@ -808,6 +808,110 @@
       "source_page_attribution_verified": true,
       "source_medium": "photo",
       "download_max_width": 1280,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-herttoniemi-lainausautomaatti",
+      "path": "assets/images/pictures/helsinki-herttoniemi-lainausautomaatti.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Herttoniemen_kirjasto_2024_05.jpg",
+      "author": "Puppe100",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Pöydällä on kirjaston itsepalveluautomaatti ja sen näyttö.",
+      "alt_uk": "Автомат самообслуговування в бібліотеці Герттоніемі, дисплей на столі.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "culture"
+      ],
+      "teacher_review": "pending",
+      "title": "Herttoniemen kirjaston lainaus- ja palautusautomaatti",
+      "filename": "Herttoniemen kirjasto 2024 05.jpg",
+      "prompt_fi": "Automaatti ei lue kirjastokorttiasi. Mitä kysyt kirjaston työntekijältä?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "tuuri-ruokapuodin-kassat",
+      "path": "assets/images/pictures/tuuri-ruokapuodin-kassat.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ruokapuodin_kassoja.JPG",
+      "author": "Santeri Viinamäki",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Ruokakaupan kassalinja, kassanumerot ja ostoskoreja.",
+      "alt_uk": "Ряд кас у продуктовому магазині, номери кас та кошики.",
+      "levels": [
+        "A1.3"
+      ],
+      "topics": [
+        "services"
+      ],
+      "teacher_review": "pending",
+      "title": "Ruokakaupan kassat Tuurissa",
+      "filename": "Ruokapuodin kassoja.JPG",
+      "prompt_fi": "Olet kaupassa. Kysy myyjältä, mikä kassa on auki ja voitko maksaa kortilla.",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-pesutupa-1990",
+      "path": "assets/images/pictures/helsinki-pesutupa-1990.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Finnish_laundry_room_from_1990.jpg",
+      "author": "Ilari Järvinen / Helsinki City Museum",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Mustavalkoinen kuva pesutuvasta vuonna 1990. Pesukoneita ja pyykinpesuallas.",
+      "alt_uk": "Чорно-біле фото пральні 1990 року: пральні машини й мийка для прання.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "housing"
+      ],
+      "teacher_review": "pending",
+      "title": "Helsinkiläinen pesutupa vuonna 1990",
+      "filename": "Finnish laundry room from 1990.jpg",
+      "prompt_fi": "Kuvassa on vanha pesutupa. Kuvittele nykyinen taloyhtiön pesutupa: oma vuorosi alkaa, mutta edellinen käyttäjä on vielä paikalla. Mitä sanot?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "fiskars-pesutupa-1860",
+      "path": "assets/images/pictures/fiskars-pesutupa-1860.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fiskars%2C_pesutupa%2C_laundry.JPG",
+      "author": "Abc10",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Punatiilinen rakennus puiden keskellä Fiskarsissa; kuva vuodelta 2014.",
+      "alt_uk": "Цегляна будівля серед дерев у Фіскарсі; фото 2014 року.",
+      "levels": [
+        "B2.1"
+      ],
+      "topics": [
+        "culture"
+      ],
+      "teacher_review": "pending",
+      "title": "Vanha pesutupa Fiskarsissa",
+      "filename": "Fiskars, pesutupa, laundry.JPG",
+      "prompt_fi": "Kuvassa on vuonna 1860 rakennettu pesutupa Fiskarsissa. Esitä kaksi perusteltua vaihtoehtoa sille, miten vanhaa rakennusta voisi käyttää nykyään.",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
       "playback_status": "not_applicable",
       "offline_ready": false
     }
