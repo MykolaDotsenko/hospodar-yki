@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { allQuests } from "./helpers.ts";
 import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -224,9 +225,10 @@ test("a voice mission lives in its place: «Магазини та послуги
   await page.goto("./");
   await expect(page.getByTestId("place-services")).toHaveAttribute("data-door", "closed");
   await page.getByTestId("place-services").click();
-  const row = () => page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Голос і фото A1\.3 · Ринок: числа й ціни/ });
+  await allQuests(page);
+  const row = () => page.getByTestId("place-quests").getByRole("button", { name: /Голос і фото A1\.3 · Ринок: числа й ціни/ });
   await expect(row()).toContainText("ще не пробував(ла)");
-  await expect(page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Фото-місія A1\.3 · Ринкова площа Турку/ })).toBeVisible();
+  await expect((await allQuests(page)).getByRole("button", { name: /Фото-місія A1\.3 · Ринкова площа Турку/ })).toBeVisible();
   expect(await serious(page)).toEqual([]);
   await row().click();
   await expect(page.getByRole("heading", { name: "Послухай і відповідай" })).toBeVisible();             // straight into the mission
@@ -244,11 +246,13 @@ test("a voice mission lives in its place: «Магазини та послуги
   await expect(page.getByTestId("yki-map-summary")).toContainText("Спробувано поєднань тема-навичка: 0 з");  // no YKI cell from an A1.3 mission
   await page.goto("./");
   await page.getByTestId("place-services").click();
+  await allQuests(page);
   await expect(page.getByTestId("place-door")).toContainText("відчинені");
   await expect(row()).toContainText("ти вже пробував(ла) · з пам'яті — завтра (02.12.2026)");          // «Keksi huomenna …»
   await page.clock.setFixedTime(new Date("2026-12-02T09:00:00"));
   await page.goto("./");
   await page.getByTestId("place-services").click();
+  await allQuests(page);
   await expect(row()).toContainText("сьогодні — з пам'яті, без фото, запису й зразка");
   await row().click();
   await expect(page.getByTestId("voice-recall-when")).toContainText("Місію пройдено 01.12.2026 — 1 день тому.");
@@ -259,7 +263,8 @@ test("a voice mission lives in its place: «Магазини та послуги
 test("search round 19.12.2026 (CURATED-10): a new open-licensed photo lives in its life place with its own mission — author and licence shown, no draft note, the row title does not give the first answer away", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("place-health").click();
-  const list = page.getByRole("list", { name: /^Справи:/ });
+  await allQuests(page);
+  const list = await allQuests(page);
   await expect(list.getByRole("button", { name: /Фото-місія B1\.1 · Біля входу до лікарні/ })).toBeVisible();     // päivystys
   const row = list.getByRole("button", { name: /Фото-місія A2\.2 · Вітрина на вулиці/ });                       // not «Аптека»: the task asks what shop it is
   await row.click();

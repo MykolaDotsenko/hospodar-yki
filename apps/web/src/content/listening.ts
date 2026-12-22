@@ -1,5 +1,5 @@
 /** Listening lessons + their media, read from the single physical owners (learning/, assets/audio). */
-import { admitMedia, heldOutReadingIds, parseVttCues, shuffleOptions, validateListeningLesson, validWordGlosses, type ListeningLesson, type ReadingGloss, type VttCue } from "@hospodar/domain";
+import { admitMedia, heldOutReadingIds, listeningParts, parseVttCues, shuffleOptions, validateListeningLesson, validWordGlosses, type ListeningLesson, type ReadingGloss, type VttCue } from "@hospodar/domain";
 import data from "../../../../learning/exercises/b1/audio-long/lessons.json";
 import stories from "../../../../learning/exercises/b1/audio-long/human-stories.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
@@ -101,6 +101,18 @@ export const cuesFor = (l: ListeningLesson): VttCue[] => {
   const raw = find(vttRaw, l.subtitles_path);
   return raw ? parseVttCues(raw) : [];
 };
+
+/**
+ * Listening in parts (UIO-02): a LEARN lesson whose subtitle cues and answer evidence allow an honest cut gets its
+ * parts once, here. The stored lesson object is kept (its draft note and release gate hang on its identity); an exam
+ * lesson never gets parts — the rehearsal plays a recording as a whole.
+ */
+for (const l of listeningLessons) {
+  const parts = listeningParts(l.questions, cuesFor(l), l.duration_seconds);
+  // Not enumerable: the parts are derived from the unit, they are not content — the unit's JSON (and so its content
+  // hash, which the editor check is bound to) stays exactly what the repository file says.
+  if (parts && mediaFor(l).audio) Object.defineProperty(l, "parts", { value: Object.freeze(parts), enumerable: false });
+}
 
 /**
  * Word glosses in a transcript (method glosses), from their own gloss bank: shown only in the review after the

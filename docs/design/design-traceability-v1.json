@@ -726,6 +726,10 @@
         {
           "file": "apps/web/e2e/skill-retention.spec.ts",
           "contains": "one main action on the checks screen (UIO-01): a due grammar check above keeps its save as the filled button; every skill check below is secondary"
+        },
+        {
+          "file": "apps/web/e2e/places.spec.ts",
+          "contains": "a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the four YKI parts in exam order, one quest to start with in each, the rest of a long part one step away and never locked; after an own attempt the part names the next one"
         }
       ]
     },
@@ -733,8 +737,34 @@
       "id": "UIO-02",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "Media paused at a semantic boundary before the question (LEARN only)",
-      "status": "NOT_YET",
-      "plan": "Needs items whose segment boundaries are verified semantic boundaries with a question per segment. Current media: LibriVox parts are cut at detected pauses and Commons monologue parts are time-cut (both unverified), so no pause-then-question flow is claimed."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "listening in parts (UIO-02): chosen before the first answer; the recording stops at the end of a part and the question comes only then; no text or key before the answers; a reload keeps the place; the answers are independent and scored"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "listening in parts: a real playback stops by itself in the pause after the part and keeps its position (Chromium decodes the recording)"
+        },
+        {
+          "file": "packages/domain/test/listening.test.ts",
+          "contains": "parts: cut only at subtitle cue ends, in the order of the recording; each question sits in the part where its answer is said; the last part runs to the end"
+        },
+        {
+          "file": "packages/domain/test/listening.test.ts",
+          "contains": "parts: no honest cut, no parts — missing or ambiguous evidence, evidence across two cues, questions out of order, or a single part"
+        },
+        {
+          "file": "packages/domain/test/listening.test.ts",
+          "contains": "parts: the question comes only after its part was played to the boundary; then the recording goes on; questions of one part come together"
+        },
+        {
+          "file": "apps/web/src/storage/listeningDraft.test.ts",
+          "contains": "rejects a forged draft: a question before its part was heard, parts on a lesson without them, an impossible count, a whole-recording draft back in the recording"
+        }
+      ],
+      "gap": "Built 22.12.2026 for LEARN listening as an optional way to listen («Частинами»), chosen before the first answer: the recording stops by itself at the end of a part (a subtitle cue end = a script paragraph; one cue after the answer where that does not run into the next answer), its position is kept, the question about what was just heard comes only after the part was played to the boundary, then the recording goes on; replay of a part is free; text and keys stay hidden, so the answers are scored as independent first answers like after the whole recording. Limits: only the four LEARN long lessons have subtitle cues and answer evidence (3–4 parts of 20–60 s each); no video (YouTube is link-only and cannot be paused by the app); the pause tells the learner that the answer was in the part just heard, which a whole-recording listen does not; boundaries come from cue timestamps and nobody checked by ear that every stop falls in a pause (Chromium test: one boundary); one synthetic voice. The comparison with listening to the whole recording (PSY-E01, UX-I studies) is NOT RUN. EXAM never uses it."
     },
     {
       "id": "UIO-03",
@@ -922,6 +952,10 @@
         {
           "file": "apps/web/e2e/diagnostic.spec.ts",
           "contains": "UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step"
+        },
+        {
+          "file": "apps/web/e2e/places.spec.ts",
+          "contains": "a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the four YKI parts in exam order, one quest to start with in each, the rest of a long part one step away and never locked; after an own attempt the part names the next one"
         }
       ]
     },
@@ -14389,9 +14423,21 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "writing list by the YKI kind of text: three groups (personal message, formal message, opinion) with their own progress; every row names its life place and state; an issue's kind is shown in Ukrainian, never as an internal key"
+        },
+        {
+          "file": "apps/web/e2e/places.spec.ts",
+          "contains": "a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the four YKI parts in exam order, one quest to start with in each, the rest of a long part one step away and never locked; after an own attempt the part names the next one"
+        },
+        {
+          "file": "apps/web/src/content/places.test.ts",
+          "contains": "a place by exam parts: every place lists all four YKI parts, a quest with a YKI skill sits in that part, and no part is empty or unknown"
+        },
+        {
+          "file": "packages/domain/test/places.test.ts",
+          "contains": "place parts: each part names one next quest — the first not finished; a recall due today goes before anything new"
         }
       ],
-      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated."
+      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there."
     },
     {
       "id": "human-anchor-calibration",
@@ -14534,9 +14580,21 @@
         {
           "file": "apps/web/e2e/reading-library.spec.ts",
           "contains": "reading library: one of three texts at the suggested level, own gist then main idea and why with first answers frozen, keys with their place only after, resumes after a reload, back to the library with the volume counted; a week later a new text of the same kind comes first"
+        },
+        {
+          "file": "apps/web/e2e/reading-library.spec.ts",
+          "contains": "reading library by ear (comprehensible-input, extensive-reading): «Читати одразу» is the default and unchanged; «Спершу послухати» opens the recording without the text or the questions, names the synthetic voice nobody listened to, starts nothing by itself and stores nothing; the text and the frozen-first-answer questions follow, the recording returns beside the text only after the keys; a resumed reading never starts by ear"
+        },
+        {
+          "file": "apps/web/src/content/readingAudio.test.ts",
+          "contains": "library read-aloud: every library text has a recording made from exactly its printed title and text"
+        },
+        {
+          "file": "apps/web/e2e/dialogue.spec.ts",
+          "contains": "dialogue by ear (comprehensible-input, task-based): «Текстом» is the default; «На слух» plays the partner's newest line as a recording without its text, names the one synthetic voice nobody listened to and starts nothing by itself; the line's text comes with the learner's own reply or on request; the partner's «I did not understand» is heard the same way; the learner's own lines are never voiced"
         }
       ],
-      "gap": "Graded reading library A2.2→B2.1 (40 texts) and a small pool of listening lessons; no graded audio library yet; levels not calibrated on learners."
+      "gap": "Graded reading library A2.2→B2.1 (40 texts), each with a read-aloud recording (55 min; ONE synthetic voice, not checked by ear — not multi-talker audio), and a small pool of listening lessons; no graded library of human recordings; levels not calibrated on learners."
     },
     {
       "id": "feedback-uptake-not-rewriting",
@@ -14636,9 +14694,17 @@
         {
           "file": "packages/domain/test/dialogue.test.ts",
           "contains": "condition change appears only after the learner's own role-play; all productions saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/dialogue.spec.ts",
+          "contains": "dialogue by ear (comprehensible-input, task-based): «Текстом» is the default; «На слух» plays the partner's newest line as a recording without its text, names the one synthetic voice nobody listened to and starts nothing by itself; the line's text comes with the learner's own reply or on request; the partner's «I did not understand» is heard the same way; the learner's own lines are never voiced"
+        },
+        {
+          "file": "apps/web/src/content/dialogueAudio.test.ts",
+          "contains": "dialogue partner audio: every partner line of all nine dialogues has a recording made from exactly its printed text; the learner's own lines have none"
         }
       ],
-      "gap": "All 9 dialogues now have a clarification request (second wording before the script, then self-confirmation) and a changed condition after the learner's own role-play. Gaps: the partner's moves are fixed editorial lines from a small S2-pending moves file (3 clarification requests, 4 condition changes), not reactions to what the learner actually wrote; text only, no audio."
+      "gap": "All 9 dialogues now have a clarification request (second wording before the script, then self-confirmation) and a changed condition after the learner's own role-play. Gaps: the partner's moves are fixed editorial lines from a small S2-pending moves file (3 clarification requests, 4 condition changes), not reactions to what the learner actually wrote; the partner's lines and clarification requests can be heard («На слух», since 21.12.2026) but in ONE synthetic voice for every partner, not checked by ear — no human recordings of several speakers."
     },
     {
       "id": "unseen-diagnostics",
@@ -14940,9 +15006,13 @@
         {
           "file": "apps/web/src/content/externalMissionPlaces.test.ts",
           "contains": "everyday video intake: four distinct link-only missions and a publisher-sourced timed work segment"
+        },
+        {
+          "file": "packages/domain/test/listening.test.ts",
+          "contains": "parts: cut only at subtitle cue ends, in the order of the recording; each question sits in the part where its answer is said; the last part runs to the end"
         }
       ],
-      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE: it maps the sentence's share of the transcript onto the recording, because the recordings have no word timing. Only lessons whose questions carry evidence get this (today the two LEARN inference-text recordings; theme dialogues/notices and long lessons have no evidence spans). Not yet: exact audio alignment (needs forced alignment or timed cues checked by a human), and evidence for the other lessons (needs S2-authored spans). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
+      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE: it maps the sentence's share of the transcript onto the recording, because the recordings have no word timing. Only lessons whose questions carry evidence get this: the LEARN inference-text recordings and, since 22.12.2026, the four LEARN long lessons (16 evidence quotes, AI-editor round 2026-12-22-listening); theme dialogues/notices have no evidence spans. Not yet: exact audio alignment (needs forced alignment or timed cues checked by a human), and evidence for the other lessons (needs S2-authored spans). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
     },
     {
       "id": "finnish-quantity-dual-track",
@@ -15070,9 +15140,17 @@
         {
           "file": "apps/web/e2e/reading-library.spec.ts",
           "contains": "reading library: one of three texts at the suggested level, own gist then main idea and why with first answers frozen, keys with their place only after, resumes after a reload, back to the library with the volume counted; a week later a new text of the same kind comes first"
+        },
+        {
+          "file": "apps/web/e2e/reading-library.spec.ts",
+          "contains": "reading library by ear (comprehensible-input, extensive-reading): «Читати одразу» is the default and unchanged; «Спершу послухати» opens the recording without the text or the questions, names the synthetic voice nobody listened to, starts nothing by itself and stores nothing; the text and the frozen-first-answer questions follow, the recording returns beside the text only after the keys; a resumed reading never starts by ear"
+        },
+        {
+          "file": "apps/web/src/content/readingAudio.test.ts",
+          "contains": "library read-aloud: every library text has a recording made from exactly its printed title and text"
         }
       ],
-      "gap": "40 original texts (10 per level A2.2/B1.1/B1.2/B2.1); levels are the authors' grading, not calibrated on learners; no audio version of the texts; study R-L04 (graded extensive reading vs time-matched short reading, day-14 unseen inference) NOT RUN."
+      "gap": "40 original texts (10 per level A2.2/B1.1/B1.2/B2.1); levels are the authors' grading, not calibrated on learners; the audio version is one synthetic voice nobody has listened to (human recordings wait for people); study R-L04 (graded extensive reading vs time-matched short reading, day-14 unseen inference) NOT RUN."
     },
     {
       "id": "finnish-morph-contrast",
@@ -15650,6 +15728,10 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+        },
+        {
+          "file": "apps/web/e2e/reading-library.spec.ts",
+          "contains": "reading library by ear (comprehensible-input, extensive-reading): «Читати одразу» is the default and unchanged; «Спершу послухати» opens the recording without the text or the questions, names the synthetic voice nobody listened to, starts nothing by itself and stores nothing; the text and the frozen-first-answer questions follow, the recording returns beside the text only after the keys; a resumed reading never starts by ear"
         }
       ]
     },
@@ -15708,9 +15790,17 @@
         {
           "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
           "contains": "the YKI map (keskitaso themes × skills) does not count them: its cells are the same with or without them"
+        },
+        {
+          "file": "apps/web/e2e/places.spec.ts",
+          "contains": "a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the four YKI parts in exam order, one quest to start with in each, the rest of a long part one step away and never locked; after an own attempt the part names the next one"
+        },
+        {
+          "file": "packages/domain/test/places.test.ts",
+          "contains": "place parts: the count is own attempts of quests — no key, score, level or date takes part in it (MOT-06, MOT-08)"
         }
       ],
-      "gap": "«Моє господарство»: nine never-locked life places, a door per own attempt and a key per correct first independent answer; no XP, streak, level, rank, mascot or sound. Effect on delayed Finnish outcomes not measured. Since 19.12.2026 the 13 photo and live-voice missions (A1.3–B1.1) also sit in the place their photo shows (services, housing, travel, culture, health): their own answers open that door and count as own Finnish practice, never keys, and they add no cell to the YKI map; the row names the level and opens the mission, or its recall on the named day."
+      "gap": "«Моє господарство»: nine never-locked life places, a door per own attempt and a key per correct first independent answer; no XP, streak, level, rank, mascot or sound. Effect on delayed Finnish outcomes not measured. Since 19.12.2026 the 13 photo and live-voice missions (A1.3–B1.1) also sit in the place their photo shows (services, housing, travel, culture, health): their own answers open that door and count as own Finnish practice, never keys, and they add no cell to the YKI map; the row names the level and opens the mission, or its recall on the named day. 22.12.2026: inside a place the quests are no longer one flat list (37 rows in «Подорожі й транспорт») but sections in exam order — reading, listening, speaking, writing, then phrase cards and photo/voice/source missions; each section names one quest to start with (a recall due today first, otherwise the first one not finished), counts own attempts («Ти вже пробував(ла): N з M» — exposure, never a score) and keeps the rest of a long section one step away; nothing is locked. No new reward, sound, streak or level was added: the research (R08-MOT, MOT-E13) supports goal clarity and less overload, not more incentives. Whether this order changes what learners practise is not measured."
     },
     {
       "id": "contrast-uk-fi",

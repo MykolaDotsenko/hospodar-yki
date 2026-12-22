@@ -61,6 +61,12 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/PictureMissionScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} voice mission` },
   // two exam players: the native one (unlimited plays, pause/seek allowed) and the counted one with no controls
   { file: "screens/ExamScreen.tsx", contexts: ["exam"], e2e: `${E2E} EXAM listening`, count: 2 },
+  // the read-aloud recording of a library text: by ear before the text (outside the task — the answers are reading
+  // evidence, so a slower speed is the learner's free choice) and beside the text after the keys
+  { file: "screens/ReadingScreen.tsx", contexts: ["library", "learn-after"], e2e: `${E2E} library text by ear`, count: 2 },
+  // the partner's line of a dialogue, heard before it is read (and the partner's «I did not understand»): replies are
+  // never scored, so nothing here is help that would have to be recorded
+  { file: "screens/DialogueScreen.tsx", contexts: ["library"], e2e: `${E2E} dialogue by ear`, count: 2 },
 ];
 /** Where code may call .play(): only inside a handler of the learner's own button. */
 const PLAY_CALLS: Record<string, RegExp> = {

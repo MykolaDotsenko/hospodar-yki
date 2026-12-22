@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, dialogueEvidence, dialogueReducer, dialogueView, startDialogue, DialogueError, DIALOGUE_MAX_CHARS, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS,
   type DialogueEvent, type DialogueItem, type DialogueSession, type LearnerState, type SelfJudgement, knownTaskIds } from "@hospodar/domain";
-import { dialogues } from "../content/dialogues.ts";
+import { clarificationAudio, dialogueByEar, dialogues, partnerAudio } from "../content/dialogues.ts";
+import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { dialoguePayload, validDialogueDraft } from "../storage/dialogueDraft.ts";
 import type { LearnerRepository, DialogueDraftRow } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -32,6 +33,8 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   /** shadowing: the dialogues are text only, so the speaking area points to a live voice — the echo player of the media library. */
   onEcho?: () => void }) {
   const [selected, setSelected] = useState<DialogueItem | null>(() => dialogues.find(d => d.id === initialId) ?? null);
+  // «На слух»: the partner's lines are heard before they are read. The learner's choice on this screen; not stored.
+  const [byEar, setByEar] = useState(false);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
@@ -84,14 +87,24 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Dialogue key={item.id} item={item} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
+    byEar={byEar && dialogueByEar(item)} />;
   const done = knownTaskIds(snapshot.state);
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="dl-title">
       <Eyebrow accent="speaking">Навчання · розмова</Eyebrow>
       <h1 id="dl-title">Діалоги: твоя репліка</h1>
       <p>Ти — один зі співрозмовників. Спершу пишеш свою репліку, потім бачиш, як сказано в сценарії — це один із можливих варіантів, не «правильна відповідь». Одного разу співрозмовник тебе не зрозуміє й попросить сказати інакше, а наприкінці умова ситуації зміниться.</p>
-      <TrustNote many of={dialogues}>Лише текст, запису ще немає. Без автоматичної оцінки.</TrustNote>
+      <TrustNote many of={dialogues}>Без автоматичної оцінки.</TrustNote>
+      <h2 id="dl-mode">Репліки співрозмовника</h2>
+      <div className="actions" role="group" aria-labelledby="dl-mode">
+        <button type="button" className="btn secondary" aria-pressed={!byEar} onClick={() => setByEar(false)}>Текстом</button>
+        <button type="button" className="btn secondary" aria-pressed={byEar} onClick={() => setByEar(true)}>На слух</button>
+      </div>
+      <p className="muted" data-testid="dialogue-mode-note">{byEar
+        ? "Репліку співрозмовника спершу чуєш, відповідаєш — і лише тоді бачиш її текст. Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував. Не розчув(ла) — покажи текст репліки."
+        : "Репліки співрозмовника бачиш текстом, як у листуванні."}</p>
+      <h2 id="dl-list">Діалоги</h2>
       <ul className="choices" aria-label="Діалоги">
         {dialogues.map(d => (
           <li key={d.id}><button type="button" className="choice" data-opens={`dialogue:${d.id}`} onClick={() => setSelected(d)}>
@@ -112,10 +125,22 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   );
 }
 
-function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
+function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, byEar }: {
   item: DialogueItem; repository: LearnerRepository; snapshot: Snap; initialDraft: DialogueDraftRow | null;
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
+  /** The partner's lines are heard first: a line's text appears once the learner has answered it, or on request. */
+  byEar: boolean;
 }) {
+  // Lines whose text the learner asked to see (by ear only). Kept for this visit; nothing about listening is stored.
+  const [shownText, setShownText] = useState<ReadonlySet<string>>(() => new Set());
+  const showText = (key: string) => setShownText(prev => new Set(prev).add(key));
+  // The pressed «Показати текст репліки» is gone with its recording: the text that came in its place takes the focus.
+  const lines = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const last = [...shownText].pop();
+    const el = last ? lines.current?.querySelector<HTMLElement>(`[data-line-text="${last}"]`) : null;
+    if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
+  }, [shownText]);
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   const [s, setS] = useState<DialogueSession>(() => initialDraft?.session ?? startDialogue(item));
@@ -271,6 +296,13 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
     } catch (e) { failed(e); }
     finally { busy.current = false; setWorking(false); }
   }
+  /**
+   * By ear, while the conversation runs: the partner's newest line — the one the learner is about to answer — is a
+   * recording without its text. The text comes with the learner's own reply (or when asked for: replies are never
+   * scored, so the text is the learner's free choice). Earlier lines and the whole script after the turns are text.
+   */
+  const heardOnly = (l: { index: number; mine: boolean }) => byEar && !l.mine && s.phase === "turns" && l.index >= s.turn - 1
+    && !((l.index + 1) in s.replies) && !shownText.has(`t${l.index}`) ? partnerAudio(item.id, l.index) : null;
   const title = { turns: "Розмова", questions: "Що ти зрозумів(ла)?", roleplay: "Твоя ситуація", transfer: item.negotiation ? "Умова змінилася" : "Твоя ситуація", done: "Готово" }[s.phase];
   const split = s.phase === "questions";                 // the conversation and a question about it: side by side on a wide screen
 
@@ -290,17 +322,35 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           {v.situation_uk && (                                             // task-based: role and goal before the first own word
             <div className="situation" data-testid="dialogue-situation"><p><strong>Ситуація.</strong> {v.situation_uk}</p></div>
           )}
+          {byEar && s.phase === "turns" && (
+            <p className="muted" data-testid="dialogue-voice-note">Репліки співрозмовника — на слух. Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував. Не розчув(ла) — покажи текст репліки.</p>
+          )}
           {s.phase !== "roleplay" && s.phase !== "transfer" && s.phase !== "done" && (
-            <ol className="dialogue" aria-label="Репліки">
+            <ol className="dialogue" aria-label="Репліки" ref={lines}>
               {v.lines.map(l => (
                 <li key={l.index} className={`line ${l.mine ? "mine" : "npc"}${l.evidence ? " evidence" : ""}`}>
                   <span className="who">{l.mine ? "Ти" : "Співрозмовник"}</span>
                   {l.mine && l.reply !== null && (l.reply ? <p lang="fi">{l.reply}</p> : <p className="muted">(пропущено)</p>)}
                   {l.mine && l.reply === null && l.text_fi === null && <p className="muted">твоя черга — нижче</p>}
-                  {l.clarification_fi && <p className="npc-aside"><span className="who">Співрозмовник не зрозумів: </span><span lang="fi">{l.clarification_fi}</span></p>}
+                  {l.clarification_fi && (() => {
+                    const heard = byEar && l.repair === null && !shownText.has("clarify") ? clarificationAudio(l.clarification_fi) : null;
+                    return heard ? (
+                      <div className="npc-aside" data-testid="partner-by-ear">
+                        <p className="who">Співрозмовник не зрозумів — послухай, що він каже:</p>
+                        <TaskAudio context="library" src={heard} label="Запис репліки співрозмовника" hint="Можна показати текст репліки." />
+                        <button type="button" className="btn secondary" onClick={() => showText("clarify")}>Показати текст репліки</button>
+                      </div>
+                    ) : <p className="npc-aside" data-line-text="clarify"><span className="who">Співрозмовник не зрозумів: </span><span lang="fi">{l.clarification_fi}</span></p>;
+                  })()}
                   {l.repair && <p><span className="muted">Ти іншими словами: </span><span lang="fi">{l.repair}</span></p>}
-                  {l.text_fi !== null && (
-                    <p className={l.mine ? "script" : undefined}>
+                  {l.text_fi !== null && heardOnly(l) && (
+                    <div data-testid="partner-by-ear">
+                      <TaskAudio context="library" src={heardOnly(l)!} label="Запис репліки співрозмовника" hint="Можна показати текст репліки." />
+                      <button type="button" className="btn secondary" onClick={() => showText(`t${l.index}`)}>Показати текст репліки</button>
+                    </div>
+                  )}
+                  {l.text_fi !== null && !heardOnly(l) && (
+                    <p className={l.mine ? "script" : undefined} data-line-text={`t${l.index}`}>
                       {l.mine && <span className="muted">У сценарії: </span>}
                       <span lang="fi">{l.evidence ? <span className="learning-cue">{l.text_fi}</span> : l.text_fi}</span>
                       {l.evidence && <span className="cue-label"> ← тут це сказано</span>}

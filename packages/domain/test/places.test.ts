@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, HISTORY_LIMIT, readState, blankState, buildPlaceIndex, placeOfTask, placeOfTheme, placeProgress, PLACE_IDS, type LearnerState } from "../src/index.ts";
+import { addDiagnostic, HISTORY_LIMIT, readState, blankState, buildPlaceIndex, placeOfTask, placeOfTheme, placeProgress, PLACE_IDS, placeParts, PLACE_PARTS, type PartQuestState, type PlacePart, type LearnerState } from "../src/index.ts";
 
 const index = buildPlaceIndex([
   { itemId: "ctx-reading-02-housing", place: "housing" },
@@ -92,5 +92,40 @@ describe("places: «Господарство» — nine everyday places, honest 
   });
   it("an item cannot belong to two places", () => {
     expect(() => buildPlaceIndex([{ itemId: "x", place: "work" }, { itemId: "x", place: "health" }])).toThrow(/two places/);
+  });
+});
+
+describe("a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08)", () => {
+  type Q = { id: string; part: PlacePart };
+  const quests: Q[] = [
+    { id: "photo-1", part: "world" }, { id: "read-1", part: "reading" }, { id: "talk-1", part: "speaking" },
+    { id: "read-2", part: "reading" }, { id: "cards", part: "phrases" }, { id: "photo-2", part: "world" },
+  ];
+  const st = (m: Record<string, Partial<PartQuestState>>) => (q: Q): PartQuestState => ({ started: false, finished: false, due: false, ...m[q.id] });
+  it("place parts: the four exam parts first and in exam order, then phrases, then photo, voice and source missions; an empty part is not shown", () => {
+    const parts = placeParts(quests, st({}));
+    expect(parts.map(p => p.part)).toEqual(["reading", "speaking", "phrases", "world"]);
+    expect(parts[0]!.quests.map(q => q.id)).toEqual(["read-1", "read-2"]);                       // the content's own order is kept
+    expect(PLACE_PARTS.slice(0, 4)).toEqual(["reading", "listening", "speaking", "writing"]);
+  });
+  it("place parts: each part names one next quest — the first not finished; a recall due today goes before anything new", () => {
+    const fresh = placeParts(quests, st({}));
+    expect(fresh.map(p => [p.next?.id, p.reason])).toEqual([["read-1", "new"], ["talk-1", "new"], ["cards", "new"], ["photo-1", "new"]]);
+    const later = placeParts(quests, st({ "read-1": { started: true, finished: true }, "photo-2": { started: true, finished: true, due: true } }));
+    expect(later.find(p => p.part === "reading")).toMatchObject({ started: 1, total: 2, reason: "new" });
+    expect(later.find(p => p.part === "reading")!.next!.id).toBe("read-2");
+    expect(later.find(p => p.part === "world")).toMatchObject({ reason: "due" });
+    expect(later.find(p => p.part === "world")!.next!.id).toBe("photo-2");
+  });
+  it("place parts: a started group of cards stays the next quest until every card was tried; a part with nothing new says so and locks nothing", () => {
+    const half = placeParts(quests, st({ cards: { started: true } }));
+    expect(half.find(p => p.part === "phrases")).toMatchObject({ started: 1, total: 1, reason: "new" });
+    const done = placeParts(quests, st({ cards: { started: true, finished: true }, "talk-1": { started: true, finished: true } }));
+    expect(done.find(p => p.part === "phrases")).toMatchObject({ next: null, reason: null, started: 1, total: 1 });
+    expect(done.find(p => p.part === "speaking")!.quests).toHaveLength(1);                        // still listed, still openable
+  });
+  it("place parts: the count is own attempts of quests — no key, score, level or date takes part in it (MOT-06, MOT-08)", () => {
+    const view = placeParts(quests, st({ "read-1": { started: true, finished: true } }))[0]!;
+    expect(Object.keys(view).sort()).toEqual(["next", "part", "quests", "reason", "started", "total"]);
   });
 });

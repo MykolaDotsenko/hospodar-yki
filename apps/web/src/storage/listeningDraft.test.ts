@@ -77,3 +77,50 @@ describe("LEARN Listening: words marked in the review after the own answers", ()
       expect(validListeningDraft(listeningPayload(forged as ListeningSession, "", lesson), lesson, terms)).toBe(false);
   });
 });
+
+describe("LEARN listening in parts (UIO-02): the checkpoint replays the alternation of recording and questions", () => {
+  const P = listeningLessons.find(l => l.id === "b1long-05-taloyhtion-pihatalkoot")!;      // parts of 1, 2 and 1 questions
+  const whole = listeningLessons.find(l => !l.parts)!;
+  const ok = (s: ListeningSession, input = "") => validListeningDraft(listeningPayload(s, input, P), P);
+  const step = (s: ListeningSession, ...events: Parameters<typeof listeningReducer>[2][]) => events.reduce((x, e) => listeningReducer(x, P, e), s);
+  const answer = (i: number) => ({ type: "ANSWER" as const, questionId: P.questions[i]!.id, optionIndex: 0 });
+  it("every LEARN long lesson with cues and evidence has parts; a lesson without them has none", () => {
+    expect(listeningLessons.filter(l => l.parts).map(l => l.id)).toEqual(
+      ["b1long-03-verkkokaupan-palautus", "b1long-04-muuttunut-bussireitti", "b1long-05-taloyhtion-pihatalkoot", "b1long-06-uimahallin-uusi-ryhma"]);
+    expect(P.parts!.map(p => p.questionIds.length)).toEqual([1, 2, 1]);
+    expect(whole.parts).toBeUndefined();
+    // Derived, not content: the unit serialises exactly as its repository file (the editor check is bound to that hash).
+    expect(Object.keys(P)).not.toContain("parts");
+    expect(JSON.stringify(P)).not.toContain('"parts"');
+  });
+  it("accepts each real step: mode chosen, part heard, question, back to the recording, two questions of one part, the keys", () => {
+    let s = step(startListening(P), { type: "SKIP_PREDICTION" }, { type: "AUDIO_STARTED" }, { type: "LISTEN_IN_PARTS", on: true });
+    expect(ok(s)).toBe(true);
+    s = step(s, { type: "PART_HEARD" }); expect(ok(s)).toBe(true);
+    s = step(s, { type: "BEGIN_QUESTIONS" }); expect(ok(s, "1")).toBe(true);
+    s = step(s, answer(0)); expect([s.phase, ok(s)]).toEqual(["listen", true]);
+    s = step(s, { type: "PART_HEARD" }, { type: "BEGIN_QUESTIONS" }, answer(1)); expect([s.phase, ok(s)]).toEqual(["questions", true]);
+    s = step(s, answer(2)); expect([s.phase, ok(s)]).toEqual(["listen", true]);
+    s = step(s, { type: "PART_HEARD" }, { type: "BEGIN_QUESTIONS" }, answer(3)); expect([s.phase, ok(s)]).toEqual(["feedback", true]);
+    expect(ok(step(s, { type: "OPEN_REVIEW" }))).toBe(true);
+    // Switched back to the whole recording before the first answer: an ordinary draft again.
+    const back = step(startListening(P), { type: "SKIP_PREDICTION" }, { type: "LISTEN_IN_PARTS", on: true }, { type: "LISTEN_IN_PARTS", on: false });
+    expect("parts" in back).toBe(false); expect(ok(back)).toBe(true);
+  });
+  it("rejects a forged draft: a question before its part was heard, parts on a lesson without them, an impossible count, a whole-recording draft back in the recording", () => {
+    const heard = step(startListening(P), { type: "SKIP_PREDICTION" }, { type: "AUDIO_STARTED" }, { type: "LISTEN_IN_PARTS", on: true }, { type: "PART_HEARD" });
+    const asked = step(heard, { type: "BEGIN_QUESTIONS" });
+    expect(ok({ ...asked, parts: 0 })).toBe(false);                                         // the question without the part
+    expect(ok({ ...heard, parts: 9 })).toBe(false);
+    expect(ok({ ...heard, parts: 1.5 })).toBe(false);
+    const w = listeningReducer(listeningReducer(startListening(whole), whole, { type: "SKIP_PREDICTION" }), whole, { type: "AUDIO_STARTED" });
+    expect(validListeningDraft(listeningPayload({ ...w, parts: 0 }, "", whole), whole)).toBe(false);
+    const after = step(asked, answer(0));                                                   // parts: in the recording again, one answer given
+    const { parts: _p, ...noParts } = after;
+    expect(ok(noParts as ListeningSession)).toBe(false);                                    // the same state without parts never happens
+    // With the text open (support) a question may come without the part; the support stays on record.
+    const supported = step(startListening(P), { type: "SKIP_PREDICTION" }, { type: "LISTEN_IN_PARTS", on: true }, { type: "REQUEST_SUPPORT", kind: "transcript" }, { type: "BEGIN_QUESTIONS" });
+    expect(ok(supported)).toBe(true);
+    expect(ok({ ...supported, support: [] })).toBe(false);
+  });
+});

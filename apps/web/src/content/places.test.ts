@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blankState, coverageMap, PLACE_IDS } from "@hospodar/domain";
+import { blankState, coverageMap, PLACE_IDS, placeParts, PLACE_PARTS } from "@hospodar/domain";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import { placeIndex, places } from "./places.ts";
 import { allListeningLessons, listeningLessons } from "./listening.ts";
@@ -53,5 +53,17 @@ describe("«Моє господарство» content (GAM-01, UIO-09, EXAM-11)"
       expect(p.quests.some(q => q.itemId === st.itemId && q.skill === st.skill), `${p.id}:${st.itemId}`).toBe(true);
     }
     expect(places.find(p => p.id === "travel")!.scenario!.map(s => s.skill)).toEqual(["reading", "listening", "speaking", "writing"]);
+  });
+  it("a place by exam parts: every place lists all four YKI parts, a quest with a YKI skill sits in that part, and no part is empty or unknown", () => {
+    for (const p of places) {
+      const parts = placeParts(p.quests, () => ({ started: false, finished: false, due: false }));
+      expect(parts.map(x => x.part).slice(0, 4), p.id).toEqual(["reading", "listening", "speaking", "writing"]);
+      expect(parts.reduce((n, x) => n + x.total, 0), p.id).toBe(p.quests.length);          // nothing falls out of the parts
+      for (const q of p.quests) {
+        if (q.skill) expect(q.part, `${p.id}:${q.itemId}`).toBe(q.skill);
+        expect(PLACE_PARTS, `${p.id}:${q.itemId}`).toContain(q.part);
+      }
+      for (const x of parts) expect(x.next, `${p.id}:${x.part}`).toBe(x.quests[0]);        // a fresh learner starts with the first
+    }
   });
 });

@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { allQuests } from "./helpers.ts";
 import { expect, test } from "./fixtures";
 
 const serious = async (page: import("@playwright/test").Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -37,7 +38,8 @@ test("video mission (CURATED-10): a YouTube video in its life place — opened o
   await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await page.goto("./");
   await page.getByTestId("place-housing").click();
-  const row = page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Місія з джерелом · Kuuntelu \(B1\/B2\): Asumiskustannukset/ });
+  await allQuests(page);
+  const row = (await allQuests(page)).getByRole("button", { name: /Місія з джерелом · Kuuntelu \(B1\/B2\): Asumiskustannukset/ });
   await expect(row).toBeVisible();
   await row.click();
   const source = page.getByTestId("ext-source");
@@ -63,6 +65,7 @@ test("video mission (CURATED-10): a YouTube video in its life place — opened o
   expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|бал:|рівень B/);
   await page.goto("./");
   await page.getByTestId("place-housing").click();
+  await allQuests(page);
   await expect(row).toContainText("з пам'яті — через 7 днів (08.12.2026)");
 });
 
@@ -109,7 +112,8 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
   await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await page.goto("./");
   await page.getByTestId("place-health").click();
-  const quests = page.getByRole("list", { name: /^Справи:/ });
+  await allQuests(page);
+  const quests = await allQuests(page);
   const mission = quests.getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ });
   await expect(mission).toContainText("ще не пробував(ла)");
   await expect(quests.getByRole("button", { name: /Місія з джерелом/ })).toHaveCount(13);      // six publisher + seven video missions
@@ -124,7 +128,8 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
   await expect(page.getByText(/Місію збережено на цьому пристрої — без оцінки/)).toBeVisible();
   await page.goto("./");
   await page.getByTestId("place-health").click();
-  const done = () => page.getByRole("list", { name: /^Справи:/ }).getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ });
+  await allQuests(page);
+  const done = () => page.getByTestId("place-quests").getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ });
   // «Kerro seuraavalla viikolla …»: the place names the day of the own recall …
   await expect(done()).toContainText("ти вже пробував(ла) · з пам'яті — через 7 днів (08.12.2026)");
   expect(await serious(page)).toEqual([]);
@@ -132,6 +137,7 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
   await page.goto("./");
   await page.getByTestId("place-health").click();
+  await allQuests(page);
   await expect(done()).toContainText("сьогодні — з пам'яті, без зразка");
   await done().click();
   await expect(page.getByTestId("ext-recall-when")).toContainText("Місію пройдено 01.12.2026 — 7 днів тому.");
@@ -267,7 +273,8 @@ test("external recall in «План заняття»: the review block names it 
 test("everyday intake: remote-work mission opens the publisher chapter as a link and hides it on transfer", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("place-work").click();
-  await page.getByRole("button", { name: /Місія з джерелом · Etätyöstä sopiminen/ }).click();
+  await allQuests(page);
+  await (await allQuests(page)).getByRole("button", { name: /Місія з джерелом · Etätyöstä sopiminen/ }).click();
   await expect(page.getByTestId("ext-source")).toHaveAttribute("href", "https://www.youtube.com/watch?v=Pr8vZqbZI1w&t=875s");
   await expect(page.getByTestId("ext-segment")).toContainText("14:35–15:52");
   await expect(page.locator("iframe, video, audio")).toHaveCount(0);

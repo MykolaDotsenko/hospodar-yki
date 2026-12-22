@@ -459,6 +459,13 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .place-doorway { fill: var(--learn-tint); }
 .place-leaf { fill: currentColor; }
 .place-step { stroke: var(--gold); stroke-width: 3.25; }
+/* A place by exam parts: a ruled heading per part, its next quest as a row, the rest of a long part one step away. */
+.place-part { margin-top: var(--space-lg); }
+.place-part h3 { margin: 0; }
+.place-part .part-count { margin: 2px 0 0; }
+.place-part .choices { margin-top: var(--space-sm); }
+.part-rest > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--navy); font-weight: 700; }
+.part-rest > .choices { margin-top: 0; }
 .place-head { display: flex; align-items: center; gap: var(--space-base); margin-bottom: var(--space-base); }
 .place-head h1 { margin: 0; }
 .place-fi { margin: 2px 0 0; font-size: 1.2rem; color: var(--muted); }
@@ -547,6 +554,8 @@ textarea.plan-notes { width: 100%; padding: 12px 14px; border: 1.5px solid var(-
 .stepup-constraints li[data-new="yes"] { font-weight: 700; }
 /* Strategic audio notes: quiet, optional, like exam note paper */
 .audio-notes { margin: var(--space-sm) 0; }
+.listen-mode { margin-top: var(--space-base); }
+.listen-mode .actions { margin-top: 0; }
 .audio-notes summary { cursor: pointer; font-weight: 700; min-height: 24px; }
 input.plan-notes { width: 100%; padding: 8px 12px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1rem; }
 .keyboard-check input { width: 100%; max-width: 100%; padding: 8px 12px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1.1rem; }
@@ -596,8 +605,8 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .exam-rules summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 /* A flex <summary> loses the browser's disclosure triangle, and a closed section then reads as a plain line. The same
    triangle is drawn back (hidden from screen readers, which announce the expanded state themselves). */
-.location-scheme > summary::before, .exam-rules > summary::before { content: "▶"; content: "▶" / ""; font-size: .7em; margin-right: .6em; }
-.location-scheme[open] > summary::before, .exam-rules[open] > summary::before { content: "▼"; content: "▼" / ""; }
+.location-scheme > summary::before, .exam-rules > summary::before, .part-rest > summary::before { content: "▶"; content: "▶" / ""; font-size: .7em; margin-right: .6em; }
+.location-scheme[open] > summary::before, .exam-rules[open] > summary::before, .part-rest[open] > summary::before { content: "▼"; content: "▼" / ""; }
 .exam-conditions { margin: var(--space-base) 0; padding: var(--space-xs) 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); }
 .exam-conditions > summary { cursor: pointer; min-height: 44px; padding: var(--space-xs) 0; font-weight: 700; }
 .exam-conditions > summary [data-testid="exam-conditions-now"] { font-weight: 400; }

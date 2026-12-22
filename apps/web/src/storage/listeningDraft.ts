@@ -3,7 +3,7 @@
  * and unfinished input. Audio files/voice aren't stored here. A paused draft is
  * neither a CEFR grade nor finished evidence.
  */
-import { listeningReducer, startListening, type ListeningLesson, type ListeningSession } from "@hospodar/domain";
+import { listeningPartOf, listeningReducer, startListening, type ListeningLesson, type ListeningSession } from "@hospodar/domain";
 
 export interface ListeningDraftPayload { session: ListeningSession; input: string; contentFingerprint: string }
 
@@ -32,7 +32,8 @@ export function validListeningDraft(value: unknown, lesson: ListeningLesson, glo
       typeof p.input !== "string" || p.input.length > 400 ||
       !p.session || typeof p.session !== "object" || Array.isArray(p.session)) return false;
   const s = p.session as ListeningSession;
-  if (Object.keys(s).filter(k => k !== "review").sort().join("|") !== "answers|audioStarts|index|lessonId|phase|prediction|support" ||
+  if (Object.keys(s).filter(k => k !== "review" && k !== "parts").sort().join("|") !== "answers|audioStarts|index|lessonId|phase|prediction|support" ||
+      ("parts" in s && (!lesson.parts?.length || s.phase === "predict" || !Number.isInteger(s.parts) || s.parts! < 0 || s.parts! > lesson.parts.length)) ||
       ("review" in s && (s.phase !== "review" || !Array.isArray(s.review) || s.review.length === 0 || s.review.length > 8 ||
         new Set(s.review).size !== s.review.length || !s.review.every(t => typeof t === "string" && glossTerms.includes(t)))) ||
       s.lessonId !== lesson.id || !["predict", "listen", "questions", "feedback", "review"].includes(s.phase) ||
@@ -56,14 +57,23 @@ export function validListeningDraft(value: unknown, lesson: ListeningLesson, glo
         expected = listeningReducer(expected, lesson, { type: "REQUEST_SUPPORT", kind: support });
       for (let i = 0; i < s.audioStarts; i++)
         expected = listeningReducer(expected, lesson, { type: "AUDIO_STARTED" });
+      // Listening in parts: the recording and the questions alternate. A part counts as heard when the stored count says so.
+      const heard = () => {
+        if (expected.phase === "listen" && expected.parts !== undefined && (s.parts ?? 0) > listeningPartOf(lesson, expected.index))
+          expected = listeningReducer(expected, lesson, { type: "PART_HEARD" });
+      };
+      if (s.parts !== undefined) expected = listeningReducer(expected, lesson, { type: "LISTEN_IN_PARTS", on: true });
+      for (let i = 0; i < s.index; i++) {
+        const q = lesson.questions[i]!;
+        const answer = s.answers[q.id];
+        if (typeof answer !== "number" || !Number.isInteger(answer)) return false;
+        heard();
+        if (expected.phase === "listen") expected = listeningReducer(expected, lesson, { type: "BEGIN_QUESTIONS" });
+        expected = listeningReducer(expected, lesson, { type: "ANSWER", questionId: q.id, optionIndex: answer });
+      }
+      heard();
       if (s.phase !== "listen") {
-        expected = listeningReducer(expected, lesson, { type: "BEGIN_QUESTIONS" });
-        for (let i = 0; i < s.index; i++) {
-          const q = lesson.questions[i]!;
-          const answer = s.answers[q.id];
-          if (typeof answer !== "number" || !Number.isInteger(answer)) return false;
-          expected = listeningReducer(expected, lesson, { type: "ANSWER", questionId: q.id, optionIndex: answer });
-        }
+        if (expected.phase === "listen") expected = listeningReducer(expected, lesson, { type: "BEGIN_QUESTIONS" });
         if (s.phase === "review") {
           expected = listeningReducer(expected, lesson, { type: "OPEN_REVIEW" });
           for (const term of s.review ?? []) expected = listeningReducer(expected, lesson, { type: "MARK_WORD", term });

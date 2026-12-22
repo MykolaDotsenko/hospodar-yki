@@ -45,7 +45,15 @@ def main():
     exam_manifest=ROOT/"learning/exercises/b1/exam-patterns/practice-forms-v2.json"
     if exam_manifest.exists():
         exam={u["path"] for u in load("learning/exercises/b1/exam-patterns/practice-forms-v2.json")["listening"]}
-    require(seen==actual_sources|actual_tts|librivox|longfiles|stories|exam,"Index doesn't match actual recording manifests")
+    read_aloud=set()
+    read_aloud_manifest=ROOT/"assets/audio/reading-library/manifest.json"
+    if read_aloud_manifest.exists():
+        read_aloud={r["path"] for r in load("assets/audio/reading-library/manifest.json")["items"]}
+    partner=set()
+    partner_manifest=ROOT/"assets/audio/dialogues/manifest.json"
+    if partner_manifest.exists():
+        partner={r["path"] for r in load("assets/audio/dialogues/manifest.json")["items"]}
+    require(seen==actual_sources|actual_tts|librivox|longfiles|stories|exam|read_aloud|partner,"Index doesn't match actual recording manifests")
     require(len(plan["days"])==28,"Four week plan incomplete")
     ordered=[d["lesson_id"] for d in plan["days"] if d["lesson_id"]]
     require(len(ordered)==23 and len(set(ordered))==23,"Lesson coverage count")

@@ -175,6 +175,41 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     a.currentTime = sec;
     void a.play().catch(() => undefined);                // the learner pressed the button; a refused play changes nothing
   };
+  // Listening in parts (UIO-02): before the keys the player never runs past the end of the current part; it stops there
+  // with its position kept, so the recording goes on from the same place after the question.
+  const part = v.part;
+  const partEnd = part && !part.last ? part.endSeconds : null;
+  const partHeard = useRef(false);
+  const onPartEnd = (attempt = 0) => {
+    const open = () => { const now = listeningView(latest.current, lesson).part; return Boolean(now && !now.heard && latest.current.phase === "listen"); };
+    if (!open() || partHeard.current) return;
+    partHeard.current = true;
+    // The record must not be lost to a save that happens to be running at the boundary: try again shortly, a few times.
+    void transition({ type: "PART_HEARD" }).finally(() => {
+      partHeard.current = false;
+      if (open() && attempt < 5) window.setTimeout(() => onPartEnd(attempt + 1), 400);
+    });
+  };
+  useEffect(() => {
+    const a = audioRef.current;
+    if (!a || !part) return;
+    const onTime = () => {
+      if (partEnd === null || a.currentTime < partEnd) return;
+      a.pause();
+      if (a.currentTime > partEnd + 0.3) a.currentTime = partEnd;      // a seek past the boundary comes back to it
+      onPartEnd();
+    };
+    const onEnded = () => onPartEnd();
+    a.addEventListener("timeupdate", onTime); a.addEventListener("ended", onEnded);
+    return () => { a.removeEventListener("timeupdate", onTime); a.removeEventListener("ended", onEnded); };
+  }, [part?.n, partEnd, s.phase]);
+  const playPart = () => {
+    const a = audioRef.current;
+    if (!a || !part) return;
+    // From where the recording stopped; from the start of the part after a reload, a replay or a seek elsewhere.
+    if (part.heard || a.currentTime < part.startSeconds - 0.3 || a.currentTime >= part.endSeconds - 0.3) a.currentTime = part.startSeconds;
+    void a.play().catch(() => undefined);                // the learner pressed the button; a refused play is named under the player
+  };
   // Other-tempo recordings (slower notice, faster inference text): only after the answers, to replay — never as the task.
   const alternates = alternatesFor(lesson);
   const [variant, setVariant] = useState<"normal" | "scaffold_slow" | "challenge_fast">("normal");
@@ -236,6 +271,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     catch (e) {
       setError(e instanceof ListeningError && e.code === "AUDIO_NOT_STARTED"
         ? (recProblem ? "Запис тут зараз не грає (див. повідомлення під плеєром). Можна відкрити текст запису — тоді відповіді з підтримкою, без оцінки."
+          : listeningView(latest.current, lesson).part ? "Спершу дослухай цю частину до кінця (кнопка «Слухати частину»)."
           : "Спершу прослухай запис (кнопка ▶ у плеєрі).") : "Цей крок зараз недоступний або відповідь не обрана.");
       return;
     }
@@ -315,7 +351,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     finally { busy.current = false; setWorking(false); }
   }
 
-  const titles = { predict: "Про що, на твою думку, буде запис?", listen: "Слухай", questions: v.question?.kind === "gist" ? "Головне: про що це?" : "Деталі",
+  const titles = { predict: "Про що, на твою думку, буде запис?", listen: part ? `Слухай: частина ${part.n} з ${part.of}` : "Слухай", questions: v.question?.kind === "gist" ? "Головне: про що це?" : "Деталі",
     feedback: "Що вийшло", review: "Послухай ще раз із текстом", done: "Готово" };
   const player = v.showPlayer && media.audio && (
     <div className="audio-box">
@@ -373,6 +409,18 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
             {working ? "Зберігаю…" : value.trim() ? "Далі: слухати" : "Пропустити й слухати"}</button></div>
         </form>
       )}
+      {/* The way of listening is chosen before the player, so nobody starts the recording without having seen it. */}
+      {s.phase === "listen" && v.canChooseParts && (
+        <div className="listen-mode" data-testid="listen-mode">
+          <div className="actions" role="group" aria-label="Як слухати">
+            <button type="button" className="btn secondary" disabled={working} aria-pressed={!part}
+              onClick={() => void transition({ type: "LISTEN_IN_PARTS", on: false })}>Увесь запис, потім питання</button>
+            <button type="button" className="btn secondary" disabled={working} aria-pressed={Boolean(part)}
+              onClick={() => void transition({ type: "LISTEN_IN_PARTS", on: true })}>Частинами: питання після кожної частини</button>
+          </div>
+          {part && !part.heard && <p className="muted" data-testid="parts-note">Запис сам зупиниться наприкінці кожної частини, і ти одразу відповіси на питання про почуте. Потім запис піде далі з того самого місця. Тексту й ключів ти не бачиш, тож відповіді лишаються самостійними, як і після цілого запису.</p>}
+        </div>
+      )}
       {player}
       {v.showTranscript && media.transcript && (s.phase === "review" && places.length
         ? <div className="prompt transcript" lang="fi" data-testid="answer-places">
@@ -391,13 +439,27 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
         <GlossBox g={glossUi} draft={gloss.draft} mark={{ marked: s.review ?? [], toggle: markWord, disabled: working }} />
       )}
       {(s.phase === "listen" || s.phase === "questions") && notesBox}
-      {s.phase === "listen" && (
+      {s.phase === "listen" && !part && (
         <>
           <p>Прослухай запис повністю, не поспішай. Питання з'являться після цього.</p>
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="button" className="btn" disabled={working}
             onClick={() => void transition({ type: "BEGIN_QUESTIONS" })}>{working ? "Зберігаю…" : "До питань"}</button></div>
         </>
+      )}
+      {s.phase === "listen" && part && (
+        <div data-testid="listen-part">
+          {part.heard
+            ? <p className="voice-status" role="status" data-testid="part-heard">Частину {part.n} прослухано. Можна послухати її ще раз або відповісти на питання.</p>
+            : <p>{part.last ? "Це остання частина: запис дограє до кінця." : "Запис зупиниться сам наприкінці цієї частини."}</p>}
+          {error && <p className="feedback error" role="alert">{error}</p>}
+          <div className="actions">
+            {(part.heard || s.support.includes("transcript")) && <button type="button" className="btn" disabled={working}
+              onClick={() => void transition({ type: "BEGIN_QUESTIONS" })}>{working ? "Зберігаю…" : part.questions > 1 ? "До питань" : "До питання"}</button>}
+            <button type="button" className={part.heard ? "btn secondary" : "btn"} disabled={working} onClick={playPart}>
+              {part.heard ? "Послухати частину ще раз" : `Слухати частину ${part.n}`}</button>
+          </div>
+        </div>
       )}
       {s.phase === "questions" && answeredBefore.size > 0 && <p className="muted" data-testid="ls-repeat">Ти вже слухав(ла) цей запис: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
       {s.phase === "questions" && v.question && (

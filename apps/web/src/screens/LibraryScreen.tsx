@@ -6,15 +6,19 @@
  * opens in the ordinary reading screen (same draft, same first-answer rules, same saved evidence), and «До бібліотеки»
  * brings the learner back here. Nothing of the library itself is stored: the level, the choice and the counts are
  * derived from the saved readings.
+ *
+ * «Спершу послухати» (comprehensible-input: a graded audio library): the learner may open a text by ear first — its
+ * read-aloud recording without the text, then the text and the questions as usual. The choice is the learner's, lives
+ * only on this screen and is not stored. The recordings are one synthetic voice nobody has listened to; the screen says so.
  */
 import { useEffect, useState } from "react";
 import { libraryOutcome, libraryVolume, localDate, LIBRARY_LEVELS, suggestLevel, todaysChoice,
   type LevelReason, type LibraryChoice, type LibraryLevel, type LibraryText, type LearnerState } from "@hospodar/domain";
-import { libraryTexts } from "../content/reading.ts";
+import { libraryAudio, libraryTexts } from "../content/reading.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
-import { countUk } from "../ui/formatUk.ts";
+import { countUk, durationUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { ReadingScreen } from "./ReadingScreen.tsx";
 
@@ -44,6 +48,7 @@ export function LibraryScreen({ repository, snapshot, onSaved, onHome, initialId
   const [open, setOpen] = useState<string | null>(() => libraryTexts.find(t => t.id === initialId)?.id ?? null);
   const suggested = suggestLevel(libraryTexts, snapshot.state);
   const [level, setLevel] = useState<LibraryLevel>(suggested.level);
+  const [listenFirst, setListenFirst] = useState(false);
   // An unfinished library reading: named here, because opening any text resumes it first (one reading draft).
   const [unfinished, setUnfinished] = useState<LibraryText | null>(null);
   useEffect(() => {
@@ -54,7 +59,7 @@ export function LibraryScreen({ repository, snapshot, onSaved, onHome, initialId
     return () => { alive = false; };
   }, [repository, snapshot.revision, open]);
   useSubScreen(open ? `text:${open}` : "library");
-  if (open) return <ReadingScreen repository={repository} snapshot={snapshot} onSaved={onSaved} onHome={onHome} initialId={open}
+  if (open) return <ReadingScreen repository={repository} snapshot={snapshot} onSaved={onSaved} onHome={onHome} initialId={open} listenFirst={listenFirst}
     back={{ label: "До бібліотеки", go: () => setOpen(null) }} />;
 
   const today = localDate();
@@ -66,7 +71,7 @@ export function LibraryScreen({ repository, snapshot, onSaved, onHome, initialId
     return (
       <li key={t.id}><button type="button" className="choice" data-opens={`text:${t.id}`} onClick={() => setOpen(t.id)}>
         <span lang="fi">{t.title_fi}</span>
-        <small>{t.text_type_uk} · {t.theme_uk.toLowerCase()} · {countUk(t.word_count, ["слово", "слова", "слів"])}{o ? ` · прочитано: ${OUTCOME_UK[o]}` : ""}{note ? ` · ${note}` : ""}</small>
+        <small>{t.text_type_uk} · {t.theme_uk.toLowerCase()} · {countUk(t.word_count, ["слово", "слова", "слів"])}{listenFirst && libraryAudio(t.id) ? ` · запис ${durationUk(libraryAudio(t.id)!.seconds)}` : ""}{o ? ` · прочитано: ${OUTCOME_UK[o]}` : ""}{note ? ` · ${note}` : ""}</small>
       </button></li>
     );
   };
@@ -81,6 +86,14 @@ export function LibraryScreen({ repository, snapshot, onSaved, onHome, initialId
           {row(unfinished, "незавершене — продовжиться з того самого питання")}
         </ul>
       )}
+      <h2 id="library-mode">Як відкрити текст</h2>
+      <div className="actions" role="group" aria-labelledby="library-mode">
+        <button type="button" className="btn secondary" aria-pressed={!listenFirst} onClick={() => setListenFirst(false)}>Читати одразу</button>
+        <button type="button" className="btn secondary" aria-pressed={listenFirst} onClick={() => setListenFirst(true)}>Спершу послухати</button>
+      </div>
+      <p className="muted" data-testid="library-mode-note">{listenFirst
+        ? "Спершу запис тексту без тексту на екрані, потім текст і питання. Голос синтетичний, один диктор; записи ніхто не прослуховував — якщо слово звучить дивно, вір тексту."
+        : "Текст і питання одразу. Запис тексту можна послухати після перевірки відповідей."}</p>
       <h2 id="library-level">Рівень</h2>
       <div className="actions" role="group" aria-labelledby="library-level">
         {LIBRARY_LEVELS.map(l => (

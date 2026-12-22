@@ -241,7 +241,8 @@
           "correct_index": 0,
           "why_uk": "Товар прийшов неправильного кольору.",
           "id": "b1long-3-q1",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "paketissa oli vääränvärinen takki"
         },
         {
           "prompt_fi": "Mitä vaihtoehtoja kauppa tarjosi?",
@@ -253,7 +254,8 @@
           "correct_index": 0,
           "why_uk": "Запропонували обмін або повернення коштів.",
           "id": "b1long-3-q2",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "tuotteen vaihtamista oikeaan väriin tai maksun palauttamista"
         },
         {
           "prompt_fi": "Miksi Sofia kysyi toimitusajasta?",
@@ -265,7 +267,8 @@
           "correct_index": 0,
           "why_uk": "Куртка була потрібна наступного тижня.",
           "id": "b1long-3-q3",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "hän tarvitsi sen jo seuraavalla viikolla"
         },
         {
           "prompt_fi": "Miksi Sofia säilytti palautuskuitin?",
@@ -277,7 +280,8 @@
           "correct_index": 0,
           "why_uk": "Щоб мати доказ повернення товару.",
           "id": "b1long-3-q4",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "jotta voisi myöhemmin todistaa lähettäneensä tuotteen takaisin"
         }
       ],
       "training_only": true,
@@ -302,8 +306,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:6c0e3f3c260552ac8f5b7bfabaf1b93afbb8a5f06ff869e7c5ef39d5c1ec3803"
+        "round": "2026-12-22-listening",
+        "content_hash": "sha256:d148469aeaa624f6547a152bd3765fd69bb211df4a4ef5245f23909dc1b9a0f6"
       }
     },
     {
@@ -342,7 +346,8 @@
           "correct_index": 0,
           "why_uk": "Причина — ремонт труб на вулиці.",
           "id": "b1long-4-q1",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "Läheisellä kadulla tehtiin putkiremonttia"
         },
         {
           "prompt_fi": "Mitä kuljettaja suositteli?",
@@ -354,7 +359,8 @@
           "correct_index": 0,
           "why_uk": "Вийти на великій зупинці й пройти пішки.",
           "id": "b1long-4-q2",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "Hän neuvoi Anttia jäämään pois seuraavalla suurella pysäkillä ja kävelemään loppumatkan"
         },
         {
           "prompt_fi": "Mitä Antti kertoi työkaverilleen?",
@@ -366,7 +372,8 @@
           "correct_index": 0,
           "why_uk": "Попередив про можливе невелике запізнення.",
           "id": "b1long-4-q3",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "saapuisi ehkä muutaman minuutin myöhemmin"
         },
         {
           "prompt_fi": "Kuinka kauan poikkeusreittiä saatettiin käyttää?",
@@ -378,7 +385,8 @@
           "correct_index": 0,
           "why_uk": "Орієнтовно два тижні.",
           "id": "b1long-4-q4",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "poikkeusreittiä käytettäisiin mahdollisesti kaksi viikkoa"
         }
       ],
       "training_only": true,
@@ -403,8 +411,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:485d5455e5c80c90464f689f8e71973c5b6aea2797e7083a40c4c1c79035e470"
+        "round": "2026-12-22-listening",
+        "content_hash": "sha256:6ea72a84a852c980b05769bd866659044786000e6a68952bcee8fd54382e9a82"
       }
     },
     {
@@ -441,9 +449,10 @@
             "Sähköjärjestelmän korjaukseen"
           ],
           "correct_index": 0,
-          "why_uk": "Складні та небезпечні роботи залишили професіоналам.",
+          "why_uk": "На толоці робили лише прості роботи: збирали сміття й садили квіти. Більші ремонти й небезпечні завдання лишили професіоналам.",
           "id": "b1long-5-q1",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "Talkoissa keskityttäisiin vain helppoihin töihin, kuten roskien keräämiseen ja kukkien istuttamiseen"
         },
         {
           "prompt_fi": "Miksi asukkaille tehtiin kysely?",
@@ -455,7 +464,8 @@
           "correct_index": 0,
           "why_uk": "Опитування визначало пріоритети спільних закупівель.",
           "id": "b1long-5-q2",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "Ennen hankintoja hallitus pyysi asukkailta mielipiteitä verkkokyselyn avulla"
         },
         {
           "prompt_fi": "Mikä oli monelle tärkeämpää?",
@@ -467,7 +477,8 @@
           "correct_index": 0,
           "why_uk": "Лавка виявилась важливішою для багатьох.",
           "id": "b1long-5-q3",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "penkki oli monelle tärkeämpi kuin ylimääräiset kukkaistutukset"
         },
         {
           "prompt_fi": "Mitä hankinnasta päätettiin talkoopäivänä?",
@@ -479,7 +490,8 @@
           "correct_index": 0,
           "why_uk": "Вирішили спочатку дізнатися ціну і зібрати пропозиції.",
           "id": "b1long-5-q4",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "Hallitus lupasi selvittää uuden penkin hinnan ja pyytää tarjoukset ennen seuraavaa kokousta"
         }
       ],
       "training_only": true,
@@ -504,8 +516,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-final",
-        "content_hash": "sha256:836abc42f9282a032f8d83bcbaa71cc07933344ee0e2585b4c4e4293b5f75e03"
+        "round": "2026-12-22-listening",
+        "content_hash": "sha256:8785e8e29cd5fde4aa6062792676c7850ea59d57f2b53c7a654ecefb1efe0eb5"
       }
     },
     {
@@ -542,9 +554,10 @@
             "Saadakseen uuden työpaikan"
           ],
           "correct_index": 0,
-          "why_uk": "Хотіла поліпшити самопочуття та регулярніше рухатись.",
+          "why_uk": "Довгі робочі дні втомлювали Емілію більше, ніж зазвичай, тож вона хотіла регулярніше рухатися, щоб мати сили на щодень (arjen jaksaminen). Далі в записі інші учасники групи називають ту саму причину: «arjen jaksamisen parantamiseksi».",
           "id": "b1long-6-q1",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "pitkät työpäivät väsyttivät häntä tavallista enemmän. Hän halusi liikkua säännöllisemmin"
         },
         {
           "prompt_fi": "Mitä kurssimaksu kattoi?",
@@ -556,7 +569,8 @@
           "correct_index": 0,
           "why_uk": "Оплата курсу покривала заняття з інструктором, але не вхід.",
           "id": "b1long-6-q2",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "kurssimaksu kattoi ohjauksen, mutta sisäänpääsy maksettiin erikseen"
         },
         {
           "prompt_fi": "Miten ohjaaja suhtautui osallistujien taitoihin?",
@@ -568,7 +582,8 @@
           "correct_index": 0,
           "why_uk": "Можна було працювати у власному темпі.",
           "id": "b1long-6-q3",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "jokainen sai edetä oman kuntonsa mukaan"
         },
         {
           "prompt_fi": "Mikä saattoi auttaa Emiliaa voimaan paremmin?",
@@ -580,7 +595,8 @@
           "correct_index": 0,
           "why_uk": "Поліпшення могло бути і від активності, і від соціального спілкування.",
           "id": "b1long-6-q4",
-          "format": "single_choice"
+          "format": "single_choice",
+          "evidence_fi": "johtuiko muutos vain liikunnasta vai myös uusista ystävistä"
         }
       ],
       "training_only": true,
@@ -605,8 +621,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:043fff9751ef8f0f88c34ae5e100273d8847d43341847fcfe9a68545b199d427"
+        "round": "2026-12-22-listening",
+        "content_hash": "sha256:40c4a0185ee62ac3b87896512106133fda0d20c4871505e400743e64c05fd52e"
       }
     }
   ],

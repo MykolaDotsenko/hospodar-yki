@@ -103,3 +103,92 @@ test("reading library: one of three texts at the suggested level, own gist then 
   }
   expect(await serious(page)).toEqual([]);
 });
+
+test("reading library by ear (comprehensible-input, extensive-reading): «Читати одразу» is the default and unchanged; «Спершу послухати» opens the recording without the text or the questions, names the synthetic voice nobody listened to, starts nothing by itself and stores nothing; the text and the frozen-first-answer questions follow, the recording returns beside the text only after the keys; a resumed reading never starts by ear", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
+  await openLibrary(page);
+  const read = page.getByRole("button", { name: "Читати одразу" });
+  const listen = page.getByRole("button", { name: "Спершу послухати" });
+  await expect(read).toHaveAttribute("aria-pressed", "true");
+  await expect(listen).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByTestId("library-mode-note")).toContainText("Текст і питання одразу");
+  await expect(choice(page).first()).not.toContainText("запис");
+
+  // Default: the text at once, no recording before the keys.
+  await choice(page).filter({ hasText: notice.title_fi }).click();
+  await expect(page.getByRole("heading", { name: "Прочитай і відповідай" })).toBeVisible();
+  await expect(page.locator(".reading-text")).toBeVisible();
+  await expect(page.getByTestId("listen-first")).toHaveCount(0);
+  await expect(page.locator("audio")).toHaveCount(0);
+  await page.getByRole("button", { name: "Зберегти та вийти" }).click();                       // nothing typed: no draft is left
+  await expect(page.getByRole("heading", { name: "Бібліотека для читання", level: 1 })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Незавершене читання" })).toHaveCount(0);
+
+  await listen.click();
+  await expect(listen).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("library-mode-note")).toContainText("Голос синтетичний, один диктор; записи ніхто не прослуховував");
+  for (const b of await choice(page).all()) await expect(b).toContainText(/запис \d/);
+  expect(await serious(page)).toEqual([]);
+  const stored = await page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
+
+  await choice(page).filter({ hasText: notice.title_fi }).click();
+  const heading = page.getByRole("heading", { name: "Спершу послухай — без тексту" });
+  await expect(heading).toBeFocused();
+  const step = page.getByTestId("listen-first");
+  await expect(step).toBeVisible();
+  await expect(page.locator(".reading-text")).toHaveCount(0);                                  // no text, no question, no gloss before listening
+  await expect(page.getByRole("button", { name: "Відповісти" })).toHaveCount(0);
+  await expect(page.getByText(notice.questions[1]!.prompt_fi)).toHaveCount(0);
+  await expect(step.locator("figcaption")).toContainText("синтетичний голос, один диктор");
+  await expect(page.getByTestId("voice-note")).toContainText("його ніхто не прослуховував");
+  const audio = step.locator("audio");
+  await expect(audio).toHaveAttribute("data-media-context", "library");
+  expect(await audio.evaluate(e => { const a = e as HTMLAudioElement; return [a.paused, a.autoplay, a.preload, a.controls]; })).toEqual([true, false, "none", true]);
+  const src = await audio.evaluate(e => (e as HTMLAudioElement).src);
+  const file = await page.request.get(src);
+  expect(file.ok()).toBe(true);
+  expect((await file.body()).subarray(0, 4).toString("latin1")).toBe("OggS");
+  expect(await serious(page)).toEqual([]);
+
+  // The own note is for the learner only: nothing reaches the device storage, and no reading draft exists yet.
+  await page.getByLabel(/Що ти зрозумів\(ла\) на слух/).fill("Pesutuvan vuorot muuttuvat.");
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])))).toBe(stored);
+  await expect(page.getByText(/Чернетк/)).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Показати текст і питання" }).click();
+  await expect(page.getByRole("heading", { name: "Прочитай і відповідай" })).toBeFocused();
+  await expect(page.locator(".reading-text")).toBeVisible();
+  await expect(page.getByTestId("heard-note")).toContainText("«Pesutuvan vuorot muuttuvat.»");
+  await expect(page.locator("audio")).toHaveCount(0);                                          // while answering: reading only
+  await expect(page.locator("mark.evidence-span")).toHaveCount(0);
+  const [, main, why] = notice.questions;
+  await page.getByLabel(/Mistä tekstissä on kyse/).fill("Pesutupaan tulee varaukset.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.locator(".split-task")).toContainText(main!.prompt_fi);
+
+  // A reload: the reading resumes at its question with the text — it never goes back to «by ear», whatever the mode.
+  await page.reload();
+  await page.getByTestId("nav-library").click();
+  await page.getByRole("button", { name: "Спершу послухати" }).click();
+  await page.getByRole("list", { name: "Незавершене читання" }).getByRole("button").click();
+  await expect(page.getByRole("heading", { name: "Прочитай і відповідай" })).toBeVisible();
+  await expect(page.getByTestId("listen-first")).toHaveCount(0);
+  await expect(page.locator(".reading-text")).toBeVisible();
+  await expect(page.locator(".split-task")).toContainText(main!.prompt_fi);
+
+  await page.getByLabel(main!.options_fi![main!.correct_index!]!, { exact: true }).check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByLabel(why!.options_fi![why!.correct_index!]!, { exact: true }).check();
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.getByRole("heading", { name: "Що вийшло і де це в тексті" })).toBeVisible();
+  await expect(page.getByText("Правильно з першої спроби")).toHaveCount(2);                     // listening first leaves the answers independent
+  // After the keys: the recording beside the text, for reading while listening.
+  const along = page.getByTestId("read-along");
+  await expect(along).toContainText("Послухай текст, читаючи його");
+  await expect(along).toContainText("синтетичний голос, один диктор");
+  await expect(along).toContainText("ніхто не прослуховував");
+  await expect(along.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  expect(await along.locator("audio").evaluate(e => { const a = e as HTMLAudioElement; return [a.paused, a.autoplay, a.preload]; })).toEqual([true, false, "none"]);
+  expect(await serious(page)).toEqual([]);
+});

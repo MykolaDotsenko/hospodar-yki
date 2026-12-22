@@ -47,10 +47,12 @@ class TraceabilityTests(unittest.TestCase):
         self.assertTrue(any("evidence file missing" in e for e in check(self.doc)))
 
     def test_not_yet_cannot_carry_evidence_and_needs_plan(self):
-        r = find(self.doc, "UIO-02"); r["evidence"] = [{"file": "README.md", "contains": "Hospodar"}]
+        # ANDR-01 stays NOT_YET until an Android build exists (UIO-02, used here before, is PARTIAL since 22.12.2026).
+        r = find(self.doc, "ANDR-01"); self.assertEqual(r["status"], "NOT_YET")
+        r["evidence"] = [{"file": "README.md", "contains": "Hospodar"}]
         self.assertTrue(any("must not list evidence" in e for e in check(self.doc)))
         r.pop("evidence"); r.pop("plan")
-        self.assertTrue(any("UIO-02: NOT_YET needs a plan" in e for e in check(self.doc)))
+        self.assertTrue(any("ANDR-01: NOT_YET needs a plan" in e for e in check(self.doc)))
 
     def test_partial_needs_gap_and_status_must_be_known(self):
         find(self.doc, "DESIGN-02").pop("gap")

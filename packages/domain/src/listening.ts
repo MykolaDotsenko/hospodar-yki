@@ -20,12 +20,24 @@ export interface ListeningQuestion {
 export interface ListeningLesson {
   id: string; title_fi: string; path: string; transcript_path?: string; subtitles_path?: string;
   duration_seconds: number; narrators_type: string; teacher_review?: string; questions: ListeningQuestion[];
+  /** Set where the lesson is loaded, from its subtitle cues and answer evidence (listeningParts); absent = whole recording only. */
+  parts?: readonly ListeningPart[];
 }
+/**
+ * UIO-02 active media boundaries: a stretch of the recording that ends at a semantic boundary (the end of a subtitle
+ * cue, i.e. of a script paragraph), and the questions whose answers were said in it.
+ */
+export interface ListeningPart { startSeconds: number; endSeconds: number; questionIds: string[] }
 export type ListeningPhase = "predict" | "listen" | "questions" | "feedback" | "review" | "done";
 export type ListeningSupport = "transcript" | "slow";
 export interface ListeningSession {
   lessonId: string; phase: ListeningPhase; prediction: string; audioStarts: number;
   support: ListeningSupport[]; answers: Record<string, number>; index: number;
+  /**
+   * Listening in parts (UIO-02), LEARN only: present while the learner listens part by part — how many parts have
+   * been played to their boundary. Absent = the whole recording first, then all questions.
+   */
+  parts?: number;
   /**
    * Transcript words whose gloss the learner opened in the review and marked «повторити згодом», in order (words.ts:
    * the final save schedules them for the next day). Only after the own answers, so no answer changes; absent = none.
@@ -36,7 +48,8 @@ export type ListeningEvent =
   | { type: "SUBMIT_PREDICTION"; text: string } | { type: "SKIP_PREDICTION" }
   | { type: "AUDIO_STARTED" } | { type: "REQUEST_SUPPORT"; kind: ListeningSupport }
   | { type: "BEGIN_QUESTIONS" } | { type: "ANSWER"; questionId: string; optionIndex: number }
-  | { type: "OPEN_REVIEW" } | { type: "FINISH" } | { type: "MARK_WORD"; term: string };
+  | { type: "OPEN_REVIEW" } | { type: "FINISH" } | { type: "MARK_WORD"; term: string }
+  | { type: "LISTEN_IN_PARTS"; on: boolean } | { type: "PART_HEARD" };
 
 /**
  * Strategic audio notes (method strategic-audio-notes): while listening and answering, the learner may jot what they
@@ -64,6 +77,45 @@ export function validateListeningLesson(l: unknown): l is ListeningLesson {
       Number.isInteger(q.correct_index) && q.correct_index >= 0 && q.correct_index < q.options_fi.length));
 }
 
+/**
+ * The parts of a recording for listening part by part (UIO-02), or null when the lesson cannot be cut honestly:
+ * every question needs evidence that is said inside exactly one subtitle cue, the questions must follow the recording,
+ * and there must be at least two parts. A part ends at a cue end — one cue AFTER the cue with the answer when that does
+ * not run into the next answer, so the answer is not always the last thing heard — and the last part runs to the end of
+ * the recording. Questions answered in the same cue share a part.
+ */
+export function listeningParts(questions: readonly ListeningQuestion[], cues: readonly { start: number; end: number; text: string }[],
+  durationSeconds: number): ListeningPart[] | null {
+  if (cues.length < 2 || questions.length < 2 || !(durationSeconds > 0)) return null;
+  const groups: { cue: number; questionIds: string[] }[] = [];
+  for (const q of questions) {
+    const ev = q.evidence_fi?.trim();
+    if (!ev) return null;
+    const at = cues.flatMap((c, i) => c.text.includes(ev) ? [i] : []);
+    if (at.length !== 1) return null;                                   // missing, across two cues, or said twice: no claim
+    const last = groups[groups.length - 1];
+    if (last && at[0]! < last.cue) return null;                         // the questions do not follow the recording
+    if (last && at[0] === last.cue) last.questionIds.push(q.id); else groups.push({ cue: at[0]!, questionIds: [q.id] });
+  }
+  if (groups.length < 2) return null;
+  let start = 0;
+  return groups.map((g, i) => {
+    const next = groups[i + 1];
+    const endCue = !next ? cues.length - 1 : g.cue + 1 < next.cue ? g.cue + 1 : g.cue;
+    const part = { startSeconds: start, endSeconds: next ? cues[endCue]!.end : Math.max(durationSeconds, cues[endCue]!.end), questionIds: g.questionIds };
+    start = cues[endCue]!.end;
+    return part;
+  });
+}
+/** The part the question at `index` belongs to (the last part once every question is answered); -1 without parts. */
+export function listeningPartOf(lesson: ListeningLesson, index: number): number {
+  const parts = lesson.parts;
+  if (!parts?.length) return -1;
+  const q = lesson.questions[index];
+  const at = q ? parts.findIndex(p => p.questionIds.includes(q.id)) : parts.length - 1;
+  return at < 0 ? parts.length - 1 : at;
+}
+
 export function startListening(lesson: ListeningLesson): ListeningSession {
   if (!validateListeningLesson(lesson)) throw new TypeError("Invalid listening lesson");
   return { lessonId: lesson.id, phase: "predict", prediction: "", audioStarts: 0, support: [], answers: {}, index: 0 };
@@ -79,10 +131,25 @@ export function listeningReducer(s: ListeningSession, lesson: ListeningLesson, e
     case "REQUEST_SUPPORT":
       if (!["listen", "questions"].includes(s.phase)) return no();
       return s.support.includes(e.kind) ? s : { ...s, support: [...s.support, e.kind] };
+    case "LISTEN_IN_PARTS": {
+      // Chosen before the first answer only: afterwards the two ways of listening would mix in one set of answers.
+      if (s.phase !== "listen" || s.index !== 0 || !lesson.parts?.length) return no();
+      if (e.on) return s.parts === undefined ? { ...s, parts: 0 } : s;
+      const { parts: _dropped, ...whole } = s;
+      return whole;
+    }
+    case "PART_HEARD": {
+      if (s.phase !== "listen" || s.parts === undefined) return no();
+      const heard = listeningPartOf(lesson, s.index) + 1;
+      return s.parts >= heard ? s : { ...s, parts: heard };
+    }
     case "BEGIN_QUESTIONS":
       if (s.phase !== "listen") return no();
       if (s.audioStarts < 1 && !s.support.includes("transcript"))
         throw new ListeningError("AUDIO_NOT_STARTED", "Listen to the recording first");
+      // In parts: the question comes after its part was played to the boundary (or with the text open, as support).
+      if (s.parts !== undefined && s.parts <= listeningPartOf(lesson, s.index) && !s.support.includes("transcript"))
+        throw new ListeningError("AUDIO_NOT_STARTED", "Listen to this part first");
       return { ...s, phase: "questions" };
     case "ANSWER": {
       if (s.phase !== "questions") return no();
@@ -92,7 +159,9 @@ export function listeningReducer(s: ListeningSession, lesson: ListeningLesson, e
         throw new ListeningError("INVALID_ANSWER", "Choose an option");
       const answers = { ...s.answers, [q.id]: e.optionIndex };     // first answer frozen: index moves on
       const index = s.index + 1;
-      return { ...s, answers, index, phase: index >= lesson.questions.length ? "feedback" : "questions" };
+      // In parts: after the last question of a part the recording goes on — back to listening.
+      const nextPart = s.parts !== undefined && index < lesson.questions.length && listeningPartOf(lesson, index) !== listeningPartOf(lesson, s.index);
+      return { ...s, answers, index, phase: index >= lesson.questions.length ? "feedback" : nextPart ? "listen" : "questions" };
     }
     case "OPEN_REVIEW": return s.phase === "feedback" ? { ...s, phase: "review" } : no();
     case "MARK_WORD":                                  // a toggle; the screen offers it only for a glossed transcript word
@@ -116,6 +185,13 @@ export function listeningView(s: ListeningSession, lesson: ListeningLesson) {
       chosen_fi: s.answers[x.id] === undefined ? null : x.options_fi[s.answers[x.id]!] ?? null,
       correct: x.correct_index, key_fi: x.options_fi[x.correct_index], why_uk: x.why_uk ?? null, isCorrect: s.answers[x.id] === x.correct_index })) : null,
     independent: s.support.length === 0,
+    /** The lesson can be listened to in parts, and the choice is still open (before the first answer). */
+    canChooseParts: Boolean(lesson.parts?.length) && s.phase === "listen" && s.index === 0,
+    /** Listening in parts, before the keys: the current part, whether it was played to its boundary, and where the player stops. */
+    part: s.parts !== undefined && lesson.parts?.length && !answered && s.phase !== "predict" ? (() => {
+      const at = listeningPartOf(lesson, s.index), p = lesson.parts![at]!;
+      return { n: at + 1, of: lesson.parts!.length, heard: s.parts! > at, startSeconds: p.startSeconds, endSeconds: p.endSeconds, last: at === lesson.parts!.length - 1, questions: p.questionIds.length };
+    })() : null,
     /** Discard only before the keys: after them a restart would score answers given with the keys known (MOT-07 keys, R7-02). */
     discardable: !answered,
     synthetic: /tts/i.test(lesson.narrators_type),

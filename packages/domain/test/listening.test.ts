@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, listeningEvidence, AUDIO_NOTE_FIELDS_UK, AUDIO_NOTE_MAX_CHARS, listeningReducer, listeningView, startListening, validateListeningLesson,
+import { addDiagnostic, blankState, listeningEvidence, listeningParts, parseVttCues, AUDIO_NOTE_FIELDS_UK, AUDIO_NOTE_MAX_CHARS, listeningReducer, listeningView, startListening, validateListeningLesson,
   ListeningError, type ListeningLesson } from "../src/index.ts";
 
 const lessons: ListeningLesson[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/audio-long/lessons.json", import.meta.url), "utf8")).lessons;
@@ -64,5 +64,89 @@ describe("strategic audio notes (strategic-audio-notes)", () => {
     expect(AUDIO_NOTE_FIELDS_UK.map(f => f.id)).toEqual(["when", "where", "what"]);
     for (const f of AUDIO_NOTE_FIELDS_UK) expect(f.label_uk).not.toMatch(/[äö]/i);
     expect(AUDIO_NOTE_MAX_CHARS).toBeGreaterThanOrEqual(100);
+  });
+});
+
+describe("listening in parts (UIO-02 active media boundaries, LEARN only)", () => {
+  const vtt = (l: ListeningLesson) => parseVttCues(readFileSync(new URL(`../../../${l.subtitles_path}`, import.meta.url), "utf8"));
+  const withParts = (l: ListeningLesson): ListeningLesson => ({ ...l, parts: listeningParts(l.questions, vtt(l), l.duration_seconds) ?? undefined });
+  const P = withParts(lessons.find(l => l.id === "b1long-05-taloyhtion-pihatalkoot")!);       // two questions share a part
+  const go = (events: Parameters<typeof listeningReducer>[2][], from = startListening(P)) => events.reduce((s, e) => listeningReducer(s, P, e), from);
+  const answer = (i: number, pick = P.questions[i]!.correct_index) => ({ type: "ANSWER" as const, questionId: P.questions[i]!.id, optionIndex: pick });
+  const begin = [{ type: "SKIP_PREDICTION" as const }, { type: "AUDIO_STARTED" as const }, { type: "LISTEN_IN_PARTS" as const, on: true }];
+
+  it("parts: cut only at subtitle cue ends, in the order of the recording; each question sits in the part where its answer is said; the last part runs to the end", () => {
+    for (const l of lessons.filter(x => x.questions.every(q => q.evidence_fi))) {
+      const cues = vtt(l), parts = listeningParts(l.questions, cues, l.duration_seconds)!;
+      expect(parts.length, l.id).toBeGreaterThanOrEqual(2);
+      expect(parts.flatMap(p => p.questionIds), l.id).toEqual(l.questions.map(q => q.id));
+      expect(parts[0]!.startSeconds).toBe(0);
+      expect(parts[parts.length - 1]!.endSeconds).toBeGreaterThanOrEqual(cues[cues.length - 1]!.end);
+      parts.forEach((p, i) => {
+        if (i > 0) expect(p.startSeconds, l.id).toBe(parts[i - 1]!.endSeconds);
+        if (i < parts.length - 1) expect(cues.some(c => c.end === p.endSeconds), `${l.id} part ${i + 1} ends at a cue end`).toBe(true);
+        for (const id of p.questionIds) {                                  // the answer was said before the pause, inside this part
+          const cue = cues.find(c => c.text.includes(l.questions.find(q => q.id === id)!.evidence_fi!))!;
+          expect(cue.start >= p.startSeconds && cue.end <= p.endSeconds, `${id} in its part`).toBe(true);
+        }
+        expect(p.endSeconds - p.startSeconds, `${l.id} part ${i + 1} is a stretch, not a sentence`).toBeGreaterThan(15);
+      });
+    }
+    expect(lessons.filter(x => x.questions.every(q => q.evidence_fi)).map(l => l.id)).toEqual(
+      ["b1long-03-verkkokaupan-palautus", "b1long-04-muuttunut-bussireitti", "b1long-05-taloyhtion-pihatalkoot", "b1long-06-uimahallin-uusi-ryhma"]);
+    expect(P.parts!.map(p => p.questionIds.length)).toEqual([1, 2, 1]);
+  });
+  it("parts: no honest cut, no parts — missing or ambiguous evidence, evidence across two cues, questions out of order, or a single part", () => {
+    const cues = [{ start: 0, end: 10, text: "Yksi kaksi." }, { start: 11, end: 20, text: "Kolme neljä." }, { start: 21, end: 30, text: "Viisi kuusi. Yksi kaksi." }];
+    const q = (id: string, evidence_fi?: string) => ({ id, prompt_fi: "?", options_fi: ["a", "b"], correct_index: 0, ...(evidence_fi ? { evidence_fi } : {}) });
+    expect(listeningParts([q("1", "Kolme"), q("2", "Viisi")], cues, 30)!.map(p => [p.startSeconds, p.endSeconds])).toEqual([[0, 20], [20, 30]]);
+    expect(listeningParts([q("1", "Kolme"), q("2")], cues, 30)).toBeNull();
+    expect(listeningParts([q("1", "Yksi kaksi"), q("2", "Viisi")], cues, 30)).toBeNull();                 // said twice
+    expect(listeningParts([q("1", "kaksi. Kolme"), q("2", "Viisi")], cues, 30)).toBeNull();               // across two cues
+    expect(listeningParts([q("1", "Viisi"), q("2", "Kolme")], cues, 30)).toBeNull();                      // not in the order of the recording
+    expect(listeningParts([q("1", "Kolme"), q("2", "neljä")], cues, 30)).toBeNull();                      // one part only
+    expect(lessons[0]!.parts).toBeUndefined();                                                            // nothing is set on the stored lesson
+  });
+  it("parts: chosen only before the first answer and only where the lesson has parts; switching back leaves no trace", () => {
+    expect(() => listeningReducer(run([{ type: "SKIP_PREDICTION" }]), L, { type: "LISTEN_IN_PARTS", on: true })).toThrow(ListeningError);   // a lesson without parts
+    const on = go(begin);
+    expect(on.parts).toBe(0);
+    expect(listeningView(on, P)).toMatchObject({ canChooseParts: true, part: { n: 1, of: 3, heard: false, startSeconds: 0, last: false } });
+    const off = go([{ type: "LISTEN_IN_PARTS", on: false }], on);
+    expect("parts" in off).toBe(false);
+    expect(listeningView(off, P).part).toBeNull();
+    const later = go([...begin, { type: "PART_HEARD" }, { type: "BEGIN_QUESTIONS" }, answer(0)]);
+    expect(() => listeningReducer(later, P, { type: "LISTEN_IN_PARTS", on: false })).toThrow(ListeningError);
+    expect(listeningView(later, P).canChooseParts).toBe(false);
+  });
+  it("parts: the question comes only after its part was played to the boundary; then the recording goes on; questions of one part come together", () => {
+    const s0 = go(begin);
+    expect(() => listeningReducer(s0, P, { type: "BEGIN_QUESTIONS" })).toThrow(ListeningError);            // part 1 not heard yet
+    const s1 = go([{ type: "PART_HEARD" }, { type: "PART_HEARD" }, { type: "BEGIN_QUESTIONS" }], s0);
+    expect(s1.parts).toBe(1);                                                                              // hearing it twice counts once
+    expect(listeningView(s1, P).question!.id).toBe(P.questions[0]!.id);
+    const s2 = go([answer(0)], s1);
+    expect([s2.phase, s2.index]).toEqual(["listen", 1]);                                                   // back to the recording
+    expect(listeningView(s2, P).part).toMatchObject({ n: 2, heard: false, startSeconds: P.parts![0]!.endSeconds });
+    expect(() => listeningReducer(s2, P, { type: "BEGIN_QUESTIONS" })).toThrow(ListeningError);            // part 2 not heard yet
+    const s3 = go([{ type: "PART_HEARD" }, { type: "BEGIN_QUESTIONS" }, answer(1)], s2);
+    expect([s3.phase, s3.index]).toEqual(["questions", 2]);                                                // the same part holds the next question
+    const s4 = go([answer(2), { type: "PART_HEARD" }, { type: "BEGIN_QUESTIONS" }, answer(3, 1)], s3);
+    expect(s4.phase).toBe("feedback");
+    expect(listeningView(s4, P).part).toBeNull();                                                          // after the keys the player is free
+  });
+  it("parts: no text, key or explanation before the answers; the answers are independent first answers, scored like the whole recording", () => {
+    const s = go([...begin, { type: "PART_HEARD" }, { type: "BEGIN_QUESTIONS" }]);
+    const v = listeningView(s, P);
+    expect([v.showTranscript, v.allowSubtitles, v.results, v.independent]).toEqual([false, false, null, true]);
+    expect(JSON.stringify(v)).not.toMatch(/why_uk|evidence_fi|correct/);
+    const done = go([answer(0), { type: "PART_HEARD" }, { type: "BEGIN_QUESTIONS" }, answer(1), answer(2), { type: "PART_HEARD" }, { type: "BEGIN_QUESTIONS" }, answer(3, (P.questions[3]!.correct_index + 1) % 3), { type: "FINISH" }], s);
+    expect(listeningEvidence(done, P).map(e => [e.status, "correct" in e ? e.correct : null])).toEqual([["scored", true], ["scored", true], ["scored", true], ["scored", false]]);
+  });
+  it("parts: with the text open (support) a question may be reached without hearing the part, and the answers stay ungraded", () => {
+    const s = go([...begin, { type: "REQUEST_SUPPORT", kind: "transcript" }, { type: "BEGIN_QUESTIONS" }, answer(0)]);
+    expect([s.phase, s.parts]).toEqual(["listen", 0]);
+    const done = go([{ type: "BEGIN_QUESTIONS" }, answer(1), answer(2), { type: "BEGIN_QUESTIONS" }, answer(3), { type: "FINISH" }], s);
+    expect(listeningEvidence(done, P).every(e => e.status === "ungraded")).toBe(true);
   });
 });

@@ -4,6 +4,7 @@ import pack from "../../../../learning/exercises/b1/contextual/reading-pack-v1.j
 import library from "../../../../learning/exercises/b1/reading-library/graded-reading-v1.json";
 import glossBank from "../../../../learning/exercises/b1/contextual/reading-glosses-v1.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
+import readAloud from "../../../../assets/audio/reading-library/manifest.json";
 import { learnerPool, showsDraft } from "./release.ts";
 
 /**
@@ -42,3 +43,17 @@ export const readingItems: ReadingItem[] = [...learnReadingPool(items, blueprint
 /** The evidence-reading list («Читання з доказами»): the texts that are not in the library. */
 export const evidenceReadingItems = readingItems.filter(i => !libraryIds.has(i.id));
 export const isLibraryText = (id: string) => libraryIds.has(id);
+
+/**
+ * Read-aloud recordings of the library texts (assets/audio/reading-library; one synthetic voice, not checked by ear —
+ * said on screen wherever a recording is offered). A recording belongs to the exact printed text it was made from:
+ * scripts/render_library_audio.py --check fails CI when a text changes without a new recording.
+ */
+const readAloudFiles = import.meta.glob("../../../../assets/audio/reading-library/*.ogg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
+const readAloudRows = (readAloud as unknown as { items: { id: string; path: string; duration_seconds: number }[] }).items;
+export interface LibraryAudio { url: string; seconds: number }
+export const libraryAudio = (id: string): LibraryAudio | null => {
+  const row = libraryIds.has(id) ? readAloudRows.find(r => r.id === id) : undefined;
+  const url = row ? Object.entries(readAloudFiles).find(([k]) => k.endsWith("/" + row.path))?.[1] : undefined;
+  return row && url ? { url, seconds: row.duration_seconds } : null;
+};

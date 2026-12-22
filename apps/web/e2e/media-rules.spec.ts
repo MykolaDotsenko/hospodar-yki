@@ -216,6 +216,59 @@ test("media rules · media library: every recording and video is quiet and loads
   }
 });
 
+test("media rules · library text by ear: the read-aloud recording is quiet and loads nothing until the learner starts it; before the text it is free listening at any speed (no task, no score), beside the text after the keys it is the task player without the browser speed menu", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-library").click();
+  await page.getByRole("button", { name: "Спершу послухати" }).click();
+  await page.getByRole("list", { name: "На вибір сьогодні" }).getByRole("button").first().click();
+  await expect(page.getByRole("heading", { name: "Спершу послухай — без тексту" })).toBeVisible();
+  const byEar = page.locator("audio");
+  await expect(byEar).toHaveCount(1);
+  expect(await quiet(page)).toBe(true);
+  await expect(byEar).toHaveAttribute("data-media-context", "library");
+  await expect(byEar).toHaveAttribute("preload", "none");
+  await expect(byEar).toHaveAttribute("controlslist", "nodownload");                             // the speed menu stays: listening outside a task
+  await slowDownOutsideApp(page);
+  expect(await rate(page)).toBe(0.5);                                                            // a slower speed is the learner's choice here
+  await expect(page.getByTestId("listen-first")).toContainText("синтетичний голос, один диктор");
+
+  await page.getByRole("button", { name: "Показати текст і питання" }).click();
+  await expect(page.locator("audio")).toHaveCount(0);                                            // answering is reading: no recording
+  await page.locator("#rq-open").fill("Teksti kertoo yhdestä asiasta.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  // The text offered first changes with the day, and the texts have two to four detail questions: answer whatever it has.
+  const keys = page.getByRole("heading", { name: "Що вийшло і де це в тексті" });
+  for (let i = 0; i < 6 && !(await keys.isVisible()); i++) {
+    const marker = await page.locator(".split-task legend, .split-task h2").first().innerText().catch(() => "");
+    await page.locator(".split-task input[type=radio]").first().check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+    await expect.poll(async () => (await keys.isVisible()) || (await page.locator(".split-task legend, .split-task h2").first().innerText().catch(() => "")) !== marker).toBe(true);
+  }
+  await expect(keys).toBeVisible();
+  const along = page.getByTestId("read-along").locator("audio");
+  await expect(along).toHaveAttribute("data-media-context", "learn-after");
+  await expect(along).toHaveAttribute("preload", "none");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+});
+
+test("media rules · dialogue by ear: the partner's line is quiet and loads nothing until the learner starts it; replies are never scored, so the speed is the learner's own choice", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-speaking").click();
+  await page.getByRole("button", { name: "На слух" }).click();
+  await page.getByRole("button", { name: /Kahvinkeittimen palauttaminen/ }).click();
+  await page.getByRole("button", { name: "Пропустити й подивитися сценарій" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  const line = page.getByTestId("partner-by-ear").locator("audio");
+  await expect(line).toHaveCount(1);
+  expect(await quiet(page)).toBe(true);
+  await expect(line).toHaveAttribute("data-media-context", "library");
+  await expect(line).toHaveAttribute("preload", "none");
+  await slowDownOutsideApp(page);
+  expect(await rate(page)).toBe(0.5);
+  await expect(page.getByText("Ikävä kuulla.")).toHaveCount(0);                                  // no text before the own reply, unless asked for
+});
+
 test("media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-media").click();
