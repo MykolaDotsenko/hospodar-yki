@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { advanceR08, completeMission, createR08Trial, dueCards, localDate, r08Draft, r08MeaningOf, r08MissionResult, r08ContrastSet, r08View, restoreR08Draft,
   R08_CHOICE_UK, R08_FAMILY_UK, type LearnerState, type R08Event, type R08Session, type R08Task } from "@hospodar/domain";
 import { learnerR08Tasks } from "../content/r08.ts";
@@ -84,7 +84,7 @@ export function R08MissionScreen({ task, preview, onExit, saving }: { task: R08T
   const contrast = learner ? r08ContrastSet(task, learnerR08Tasks, new Set([...Object.keys(saving!.snapshot.state.cards), ...saving!.snapshot.state.attempts.map(a => a.taskId)])) : null;
   // The editor's cause of a wrong form; the research code (M01…M04) is for reviewers only, never a learner's label.
   const cause = (f: keyof typeof R08_FAMILY_UK) => preview ? R08_FAMILY_UK[f] : R08_FAMILY_UK[f].replace(/ \(M\d+\)/, "");
-  useEffect(() => { heading.current?.focus(); }, [session.phase]);
+  useLayoutEffect(() => { heading.current?.focus(); }, [session.phase]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

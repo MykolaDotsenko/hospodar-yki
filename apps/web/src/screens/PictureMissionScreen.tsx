@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactElement } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from "react";
 import { addDiagnostic, localDate, pictureEarlierTransfer, pictureEvidence, pictureRecall, pictureRecallEvidence, pictureRecallSkill, pictureRecallSubject,
   pictureReducer, pictureView, recallsOpenToday, startPicture, NORMAL_RATE, PICTURE_MAX_CHARS, SUPPORT_RATE,
   glossBaseParts, glossMarks, markedWordIds, scheduleMarkedWords, type PhotoWords,
@@ -237,7 +237,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [rate, setRate] = useState<number>(NORMAL_RATE);
   const v = pictureView(s, lesson);
-  useEffect(() => { heading.current?.focus(); setRate(NORMAL_RATE); }, [s.phase]);     // a new step's player starts at 1×
+  useLayoutEffect(() => { heading.current?.focus(); setRate(NORMAL_RATE); }, [s.phase]);     // a new step's player starts at 1×
 
   function checkpoint(state: PictureSession, input: string): Promise<void> {
     const payload = picturePayload(state, input, m);

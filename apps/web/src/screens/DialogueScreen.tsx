@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, dialogueEvidence, dialogueOnRoute, dialogueReducer, dialogueView, startDialogue, DialogueError, DIALOGUE_MAX_CHARS, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS,
   type DialogueEvent, type DialogueItem, type DialogueSession, type LearnerState, type SelfJudgement, knownTaskIds } from "@hospodar/domain";
 import { clarificationAudio, dialogueByEar, dialogues, partnerAudio } from "../content/dialogues.ts";
@@ -203,7 +203,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   const compareRef = useRef<HTMLDivElement>(null);
   const lastPhase = useRef<string | null>(null);
   const said = Object.keys(s.replies).length, answered = Object.keys(s.answers).length;
-  useEffect(() => {
+  useLayoutEffect(() => {
     const samePhase = lastPhase.current === s.phase; lastPhase.current = s.phase;
     const target = !samePhase ? null
       : s.phase === "turns" ? document.querySelector<HTMLElement>(".dialogue .line:last-child")

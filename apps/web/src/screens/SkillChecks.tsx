@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { recordSkillCheck, skillCheckReducer, skillCheckReveal, skillCheckView, skillRetentionQueue, startSkillCheck, NORMAL_RATE, SKILL_CHECK_MAX_CHARS, SUPPORT_RATE,
   type LearnerState, type Skill, type SkillCheckEvent, type SkillCheckItem, type SkillCheckSession, type SkillRetentionStatus } from "@hospodar/domain";
 import { listeningMediaFor, skillRetentionBank } from "../content/skillRetention.ts";
@@ -76,7 +76,7 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
   // «Відповісти» of the question before — under the new options, with nothing said about a new question.
   const questionRef = useRef<HTMLSpanElement>(null);
   const asked = useRef(v.question?.id ?? null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const id = v.question?.id ?? null, before = asked.current;
     asked.current = id;
     if (id !== null && before !== null && id !== before) questionRef.current?.focus();

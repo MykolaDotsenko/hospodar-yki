@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, masterclassEvidence, masterclassReducer, masterclassView, startMasterclass, masterclassDraft, restoreMasterclassDraft, MASTERCLASS_MAX_CHARS,
   type LearnerState, type Masterclass, type MasterclassEvent, type MasterclassJudgement, type MasterclassSession, knownTaskIds } from "@hospodar/domain";
 import { MASTERCLASS_SKILL_UK, masterclasses, recordingLessonFor } from "../content/masterclasses.ts";
@@ -76,7 +76,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
   // the «Відповісти» of the question before — below the new options, with nothing said about a new question.
   const questionRef = useRef<HTMLSpanElement>(null);
   const asked = useRef(v.question?.n ?? null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const n = v.question?.n ?? null, before = asked.current;
     asked.current = n;
     if (n !== null && before !== null && n !== before) questionRef.current?.focus();

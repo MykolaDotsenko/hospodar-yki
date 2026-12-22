@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, dictoglossEvidence, dictoglossReducer, dictoglossView, startDictogloss, DICTOGLOSS_MAX_CHARS,
   type DictoglossEvent, type DictoglossJudgement, type DictoglossSession, type LearnerState, type ListeningLesson, type VttCue } from "@hospodar/domain";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -40,7 +40,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
   const rec = useRecordingProblem(audioUrl);
   const blocked = rec.problem === "unsupported" || rec.problem === "offline_missing";
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { heading.current?.focus(); }, [s.phase]);            // each step starts at its heading, like every other run
+  useLayoutEffect(() => { heading.current?.focus(); }, [s.phase]);            // each step starts at its heading, like every other run
   // After the segment the learner is back at the row of the listen button (it was off while the segment sounded).
   const listenRow = useRef<HTMLDivElement>(null), listenButton = useRef<HTMLButtonElement>(null), sounded = useRef(false);
   useEffect(() => {
