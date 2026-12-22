@@ -43,6 +43,10 @@ def lines() -> list[dict]:
         for n, t in enumerate(d["turns"]):
             if t["speaker"] != LEARNER:
                 out.append({"key": f"{d['id']}:{n}", "file": f"{d['id']}-t{n:02d}.ogg", "text_fi": t["text_fi"]})
+        fork = d.get("fork")                     # the continuation after the learner's other decision
+        for n, t in enumerate(fork["other"]["turns"] if fork else [], start=fork["turn"] if fork else 0):
+            if t["speaker"] != LEARNER:
+                out.append({"key": f"{d['id']}:other:{n}", "file": f"{d['id']}-other-t{n:02d}.ogg", "text_fi": t["text_fi"]})
     for n, text in enumerate(json.loads((ROOT / MOVES).read_text(encoding="utf-8"))["clarification_requests_fi"]):
         out.append({"key": f"clarify:{n}", "file": f"clarify-{n + 1}.ogg", "text_fi": text})
     return out

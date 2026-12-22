@@ -14709,10 +14709,22 @@
         },
         {
           "file": "apps/web/src/content/dialogueAudio.test.ts",
-          "contains": "dialogue partner audio: every partner line of all nine dialogues has a recording made from exactly its printed text; the learner's own lines have none"
+          "contains": "dialogue partner audio: every partner line of all eighteen dialogues, on both ways of a decision, has a recording made from exactly its printed text; the learner's own lines have none"
+        },
+        {
+          "file": "packages/domain/test/dialogue.test.ts",
+          "contains": "the partner's next line, the questions, the highlighted evidence and the saved record follow the decision"
+        },
+        {
+          "file": "apps/web/src/storage/dialogueDraft.test.ts",
+          "contains": "every step of both ways restores exactly; a draft cannot carry a decision that was not made, or the answers of the other way"
+        },
+        {
+          "file": "apps/web/e2e/dialogue-decision.spec.ts",
+          "contains": "dialogue decision: the learner answers an open goal in their own words, says which way, and the partner reacts to that; after the end the same conversation can go the other way"
         }
       ],
-      "gap": "All 9 dialogues now have a clarification request (second wording before the script, then self-confirmation) and a changed condition after the learner's own role-play. Gaps: the partner's moves are fixed editorial lines from a small S2-pending moves file (3 clarification requests, 4 condition changes), not reactions to what the learner actually wrote; the partner's lines and clarification requests can be heard («На слух», since 21.12.2026) but in ONE synthetic voice for every partner, not checked by ear — no human recordings of several speakers."
+      "gap": "All 18 dialogues have a clarification request (second wording before the script, then self-confirmation) and a changed condition after the learner's own role-play. Since 22.12.2026 nine of them (B1, one per theme) hold an open decision: the learner answers in their own words, marks which way they decided, and the partner's next lines, the questions and their evidence follow that way; the same conversation can then be done the other way. Gaps: the partner reacts to the decision the learner marks, not to the wording (nothing reads the learner's text, and no one checks that the text says what was marked); one decision with two ways per dialogue; clarification requests and condition changes are fixed editorial lines (3 and 6); the lines can be heard («На слух») only in ONE synthetic voice, not checked by ear — no human recordings of several speakers; no measured effect on spoken interaction."
     },
     {
       "id": "unseen-diagnostics",

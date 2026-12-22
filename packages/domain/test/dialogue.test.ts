@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { addDiagnostic, blankState, dialogueEvidence, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS, dialogueReducer, dialogueView, startDialogue, validateDialogue,
-  withNegotiation, DialogueError, type DialogueEvent, type DialogueItem, type DialogueSession, type NegotiationMoves } from "../src/index.ts";
+  dialogueOnRoute, withNegotiation, DialogueError, type DialogueEvent, type DialogueItem, type DialogueSession, type NegotiationMoves } from "../src/index.ts";
 
 const items: DialogueItem[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/contextual/dialogues-v1.json", import.meta.url), "utf8")).items;
 const D = items[0]!;
@@ -14,8 +14,8 @@ const walk = (): DialogueEvent[] => D.turns.flatMap((t, i): DialogueEvent[] => t
   ? [i === 2 ? { type: "SKIP_REPLY" } : { type: "REPLY", text: `Oma repliikki ${i}` }, { type: "NEXT_TURN" }] : [{ type: "NEXT_TURN" }]);
 
 describe("dialogue mission: learner as speaker A (IV-REQ-07, COLOR-14, DEC-06)", () => {
-  it("all 9 real dialogues are valid; each evidence quote is in exactly one turn", () => {
-    expect(items).toHaveLength(9);
+  it("all 18 real dialogues are valid; each evidence quote is in exactly one turn", () => {
+    expect(items).toHaveLength(18);
     for (const d of items) expect(validateDialogue(d)).toBe(true);
     expect(validateDialogue({ ...D, questions: [{ ...D.questions[0]!, evidence_fi: "ei ole dialogissa" }] })).toBe(false);
   });
@@ -67,7 +67,7 @@ describe("negotiation of meaning: clarification request and changed condition (n
   const questions = (): DialogueEvent[] => N.questions.flatMap((q): DialogueEvent[] => [{ type: "ANSWER", questionId: q.id, text: "vastaus" }, { type: "JUDGE", questionId: q.id, judgement: "same" }]);
 
   it("every real dialogue gets a paired clarification and condition change at a learner turn; a broken pairing is refused", () => {
-    expect(negotiated).toHaveLength(9);
+    expect(negotiated).toHaveLength(18);
     for (const d of negotiated) {
       expect(validateDialogue(d)).toBe(true);
       expect(d.turns[d.negotiation!.repairTurn]!.speaker).toBe("A");
@@ -162,5 +162,80 @@ describe("situation and turn goals before the learner speaks (task-based, R07 me
     expect(validateDialogue(leakTurn)).toBe(false);
     expect(validateDialogue({ ...D, situation_uk: "Ти в місці «kielikahvila». Мета: поговорити." })).toBe(false);
     expect(validateDialogue({ ...D, turns: D.turns.map((t, i) => i === 1 ? { ...t, intent_uk: "Відповідай" } : t) })).toBe(false);   // only own turns
+  });
+});
+
+describe("the learner decides and the partner reacts to that decision (negotiation-repair-dialogues)", () => {
+  const forked = negotiated.filter(d => d.fork);
+  const F = forked[0]!, at = F.fork!.turn;
+  /** Up to the learner's own words at the decision (or its skip), before saying which way it went. */
+  const toDecision = (d: DialogueItem, skip = false) => {
+    let s = startDialogue(d);
+    const go = (e: DialogueEvent) => { s = dialogueReducer(s, d, e); };
+    for (let i = 0; i < d.fork!.turn; i++) { if (d.turns[i]!.speaker === "A") go({ type: "SKIP_REPLY" }); go({ type: "NEXT_TURN" }); }
+    go(skip ? { type: "SKIP_REPLY" } : { type: "REPLY", text: "Oma ratkaisuni" });
+    return s;
+  };
+  it("nine B1 dialogues, one per theme, hold a decision; both ways are whole conversations with their own ending and questions", () => {
+    expect(forked).toHaveLength(9);
+    expect(new Set(forked.map(d => (d as unknown as { theme: string }).theme)).size).toBe(9);
+    for (const d of forked) {
+      const other = dialogueOnRoute(d, "other");
+      expect(other.turns).toHaveLength(d.turns.length);
+      expect(other.turns.slice(0, d.fork!.turn)).toEqual(d.turns.slice(0, d.fork!.turn));
+      for (let i = d.fork!.turn; i < d.turns.length; i++) expect(other.turns[i]!.text_fi, `${d.id}:${i}`).not.toBe(d.turns[i]!.text_fi);
+      expect(other.questions.map(q => q.id)).not.toEqual(d.questions.map(q => q.id));
+      expect(d.turns[d.fork!.turn]!.intent_uk).toMatch(/^Виріши: /);
+    }
+  });
+  it("the decision comes from the learner: own words first, then which way; no script line and no partner reaction before that", () => {
+    for (const skip of [false, true]) {
+      const s = toDecision(F, skip), v = dialogueView(s, F);
+      expect(v.decision!.map(o => o.label_uk)).toEqual([F.fork!.main.label_uk, F.fork!.other.label_uk]);
+      expect(v.lines).toHaveLength(at + 1);
+      expect(v.lines[at]!.text_fi).toBeNull();
+      expect(JSON.stringify(v)).not.toContain(F.turns[at]!.text_fi);
+      expect(() => dialogueReducer(s, F, { type: "NEXT_TURN" })).toThrow(DialogueError);
+    }
+    expect(dialogueView(startDialogue(F), F).decision).toBeNull();
+    expect(() => dialogueReducer(startDialogue(F), F, { type: "CHOOSE", route: "main" })).toThrow(DialogueError);
+    expect(() => dialogueReducer(startDialogue(D), D, { type: "CHOOSE", route: "main" })).toThrow(DialogueError);
+    const chosen = dialogueReducer(toDecision(F), F, { type: "CHOOSE", route: "other" });
+    expect(() => dialogueReducer(chosen, F, { type: "CHOOSE", route: "main" })).toThrow(DialogueError);        // one decision per run
+  });
+  it("the partner's next line, the questions, the highlighted evidence and the saved record follow the decision", () => {
+    for (const d of forked) for (const route of ["main", "other"] as const) {
+      const script = dialogueOnRoute(d, route), foreign = dialogueOnRoute(d, route === "main" ? "other" : "main");
+      let s = dialogueReducer(toDecision(d), d, { type: "CHOOSE", route });
+      expect(dialogueView(s, d).lines[d.fork!.turn]!.text_fi).toBe(script.turns[d.fork!.turn]!.text_fi);
+      const go = (e: DialogueEvent) => { s = dialogueReducer(s, d, e); };
+      go({ type: "NEXT_TURN" });
+      expect(dialogueView(s, d).lines.at(-1)!.text_fi).toBe(script.turns[d.fork!.turn + 1]!.text_fi);
+      while (s.phase === "turns") { if (dialogueView(s, d).awaitingReply) go({ type: "SKIP_REPLY" }); go({ type: "NEXT_TURN" }); }
+      const seen = dialogueView(s, d).lines.map(l => l.text_fi);
+      expect(seen).toEqual(script.turns.map(t => t.text_fi));
+      expect(seen).not.toContain(foreign.turns.at(-1)!.text_fi);
+      for (const q of script.questions) {
+        go({ type: "ANSWER", questionId: q.id, text: "Vastaus" });
+        expect(dialogueView(s, d).lines.filter(l => l.evidence)).toHaveLength(1);
+        go({ type: "JUDGE", questionId: q.id, judgement: "same" });
+      }
+      go({ type: "SUBMIT_ROLEPLAY", text: "Rooli" }); go({ type: "SUBMIT_TRANSFER", text: "Muutos" });
+      const ev = dialogueEvidence(s, d);
+      expect(ev.map(e => e.taskId)).toEqual([...script.questions.map(q => q.id), `${d.id}-roleplay`, `${d.id}-change`]);
+      expect(ev.every(e => e.status === "ungraded")).toBe(true);
+    }
+  });
+  it("a broken decision is refused: no open goal, the same labels, the same first line, the partner silent, or evidence missing on the other way", () => {
+    const f = F.fork!;
+    const bad = (fork: unknown, turns = F.turns) => validateDialogue({ ...F, turns, fork });
+    expect(bad(f)).toBe(true);
+    expect(bad(f, F.turns.map((t, i) => (i === at ? { speaker: t.speaker, text_fi: t.text_fi } : t)))).toBe(false);
+    expect(bad({ ...f, turn: at - 1 })).toBe(false);
+    expect(bad({ ...f, other: { ...f.other, label_uk: f.main.label_uk } })).toBe(false);
+    expect(bad({ ...f, other: { ...f.other, turns: [F.turns[at], ...f.other.turns.slice(1)] } })).toBe(false);
+    expect(bad({ ...f, other: { ...f.other, turns: f.other.turns.slice(0, 1) } })).toBe(false);
+    expect(bad({ ...f, other: { ...f.other, questions: F.questions } })).toBe(false);
+    expect(validateDialogue({ ...F, negotiation: { ...F.negotiation!, repairTurn: at } })).toBe(false);
   });
 });

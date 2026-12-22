@@ -15,6 +15,11 @@
  *   roleplay   own role-play of the new situation → then the CONDITION CHANGES (`transfer`) and the learner adapts.
  *   Items without `negotiation` behave exactly as before.
  *
+ * The learner decides (optional `fork`, same method): at one own turn the task leaves the answer open («погодься або
+ *   відмовся»). The learner says it in their own words, then marks which way they decided (CHOOSE) — the app does not
+ *   read the text — and only then the script line appears and the partner reacts to THAT decision. `turns` with its
+ *   questions is the main route; `fork.other` replaces everything from the decision on. Nothing is right or wrong.
+ *
  * Scripts only (no recording): this is reading/interaction practice, NOT listening assessment.
  *
  * Situation and turn goals (task-based, R07 meaning first; optional, Ukrainian editorial texts): before the
@@ -25,9 +30,16 @@
 export interface DialogueTurn { speaker: string; text_fi: string; intent_uk?: string }
 export interface DialogueQuestion { id: string; type: string; prompt_fi: string; model_answer_fi: string; evidence_fi: string }
 export interface DialogueNegotiation { repairTurn: number; clarification_fi: string; condition_change_fi: string }
+export type DialogueRoute = "main" | "other";
+/** A decision of the learner: `turns` of the item follow `main`; `other.turns` replace them from index `turn` on. */
+export interface DialogueFork {
+  turn: number; main: { label_uk: string };
+  other: { label_uk: string; turns: DialogueTurn[]; questions: DialogueQuestion[] };
+}
 export interface DialogueItem {
   id: string; title_fi: string; situation_uk?: string; turns: DialogueTurn[]; questions: DialogueQuestion[]; roleplay_transfer_fi: string;
   audio_status: string; quality_status: string; negotiation?: DialogueNegotiation;
+  fork?: DialogueFork;
 }
 export type DialoguePhase = "turns" | "questions" | "roleplay" | "transfer" | "done";
 export type SelfJudgement = "same" | "partly" | "different";
@@ -36,12 +48,14 @@ export interface DialogueSession {
   qIndex: number; answers: Record<string, string>; judged: Record<string, SelfJudgement>; transfer: string;
   /** Negotiation: the learner's second wording after the clarification request, its self-check, and the role-play text. */
   repair: string; repairJudged: SelfJudgement | null; roleplay: string;
+  /** Only in a dialogue with a decision: which way the learner said they decided (null until then). */
+  route?: DialogueRoute | null;
 }
 export type DialogueEvent =
   | { type: "REPLY"; text: string } | { type: "SKIP_REPLY" } | { type: "NEXT_TURN" }
   | { type: "ANSWER"; questionId: string; text: string } | { type: "JUDGE"; questionId: string; judgement: SelfJudgement }
   | { type: "REPHRASE"; text: string } | { type: "JUDGE_REPAIR"; judgement: SelfJudgement } | { type: "SUBMIT_ROLEPLAY"; text: string }
-  | { type: "SUBMIT_TRANSFER"; text: string };
+  | { type: "SUBMIT_TRANSFER"; text: string } | { type: "CHOOSE"; route: DialogueRoute };
 
 export const LEARNER_SPEAKER = "A";
 export const DIALOGUE_MAX_CHARS = 800;
@@ -58,6 +72,30 @@ function leaksLearnerLine(d: DialogueItem): boolean {
     finnishWords(t.text_fi).some(w => situation.includes(w) || lower(t.intent_uk).includes(w)));
 }
 
+/**
+ * The conversation as it runs on a route: the item itself, or — after the other decision — its common beginning with the
+ * other continuation and questions. Everything after the decision (turns, questions, evidence) is read from here.
+ */
+export function dialogueOnRoute(d: DialogueItem, route: DialogueRoute | null | undefined): DialogueItem {
+  if (!d.fork || route !== "other") return d;
+  return { ...d, turns: [...d.turns.slice(0, d.fork.turn), ...d.fork.other.turns], questions: d.fork.other.questions };
+}
+
+/** The decision is the learner's own turn after the repair turn, is stated as an open goal, and both ways go on after it. */
+function validFork(d: DialogueItem): boolean {
+  const f = d.fork;
+  if (f === undefined) return true;
+  const label = (t: unknown) => typeof t === "string" && t.trim() !== "" && t.length <= 60;
+  if (!f || !Number.isInteger(f.turn) || f.turn < 1 || d.turns[f.turn]?.speaker !== LEARNER_SPEAKER || !d.turns[f.turn]?.intent_uk ||
+      d.turns[f.turn + 1]?.speaker === LEARNER_SPEAKER || d.turns.length < f.turn + 2 || !label(f.main?.label_uk) || !label(f.other?.label_uk) ||
+      f.main.label_uk === f.other.label_uk || !Array.isArray(f.other.turns) || !Array.isArray(f.other.questions) || f.other.turns.length < 2 ||
+      f.other.turns[0]?.speaker !== LEARNER_SPEAKER || f.other.turns[1]?.speaker === LEARNER_SPEAKER ||
+      f.other.turns[0].text_fi === d.turns[f.turn]!.text_fi || f.other.turns[0].intent_uk !== undefined) return false;
+  if (d.negotiation && d.negotiation.repairTurn >= f.turn) return false;
+  const { fork: _fork, ...other } = dialogueOnRoute(d, "other");
+  return validateDialogue(other);
+}
+
 export function validateDialogue(x: unknown): x is DialogueItem {
   const d = x as DialogueItem;
   if (!d || typeof d.id !== "string" || !/^[a-z\d_-]{1,80}$/i.test(d.id) || !Array.isArray(d.turns) || d.turns.length < 2 ||
@@ -71,6 +109,7 @@ export function validateDialogue(x: unknown): x is DialogueItem {
   if (n !== undefined && (!n || !Number.isInteger(n.repairTurn) || d.turns[n.repairTurn]?.speaker !== LEARNER_SPEAKER ||
       typeof n.clarification_fi !== "string" || !n.clarification_fi.trim() ||
       typeof n.condition_change_fi !== "string" || !n.condition_change_fi.trim())) return false;
+  if (!validFork(d)) return false;
   // The highlighted evidence must exist in exactly one turn, otherwise the cue would point at the wrong line.
   return d.questions.every(q => q && /^[a-z\d_-]{1,100}$/i.test(q.id) && typeof q.model_answer_fi === "string" &&
     d.turns.filter(t => t.text_fi.includes(q.evidence_fi)).length === 1);
@@ -78,7 +117,8 @@ export function validateDialogue(x: unknown): x is DialogueItem {
 
 export function startDialogue(d: DialogueItem): DialogueSession {
   if (!validateDialogue(d)) throw new TypeError("Invalid dialogue");
-  return { itemId: d.id, phase: "turns", turn: 0, replies: {}, qIndex: 0, answers: {}, judged: {}, transfer: "", repair: "", repairJudged: null, roleplay: "" };
+  return { itemId: d.id, phase: "turns", turn: 0, replies: {}, qIndex: 0, answers: {}, judged: {}, transfer: "", repair: "", repairJudged: null, roleplay: "",
+    ...(d.fork ? { route: null } : {}) };
 }
 
 const clean = (t: string) => {
@@ -87,8 +127,13 @@ const clean = (t: string) => {
   return v.slice(0, DIALOGUE_MAX_CHARS);
 };
 
-export function dialogueReducer(s: DialogueSession, d: DialogueItem, e: DialogueEvent): DialogueSession {
-  if (d.id !== s.itemId) throw new TypeError("Dialogue mismatch");
+/** The learner has answered (or skipped) the open goal and has not yet said which way they decided. */
+const awaitingChoice = (s: DialogueSession, d: DialogueItem): boolean =>
+  Boolean(d.fork && s.phase === "turns" && s.turn === d.fork.turn && s.turn in s.replies && !s.route);
+
+export function dialogueReducer(s: DialogueSession, item: DialogueItem, e: DialogueEvent): DialogueSession {
+  if (item.id !== s.itemId) throw new TypeError("Dialogue mismatch");
+  const d = dialogueOnRoute(item, s.route);
   const no = (): never => { throw new DialogueError("NOT_ALLOWED", `${e.type} not allowed`); };
   const cur = d.turns[s.turn];
   const learnerTurn = s.phase === "turns" && cur?.speaker === LEARNER_SPEAKER;
@@ -105,7 +150,9 @@ export function dialogueReducer(s: DialogueSession, d: DialogueItem, e: Dialogue
       if (s.phase !== "turns") return no();
       if (learnerTurn && !(s.turn in s.replies)) throw new DialogueError("NOT_ALLOWED", "Your reply first");   // reply-first
       if (repairStep) throw new DialogueError("NOT_ALLOWED", "Clarify first");                                 // partner did not understand
+      if (awaitingChoice(s, d)) throw new DialogueError("NOT_ALLOWED", "Say which way you decided");           // the partner reacts to a decision
       return advance(s);
+    case "CHOOSE": return awaitingChoice(s, d) && (e.route === "main" || e.route === "other") ? { ...s, route: e.route } : no();
     case "REPHRASE": return repairStep === "rephrase" ? { ...s, repair: clean(e.text) } : no();
     case "JUDGE_REPAIR":
       return repairStep === "confirm" && ["same", "partly", "different"].includes(e.judgement) ? { ...s, repairJudged: e.judgement } : no();
@@ -134,7 +181,9 @@ function repairState(s: DialogueSession, d: DialogueItem): "rephrase" | "confirm
 }
 
 /** Visible state. Script A-lines and model answers/evidence only after the learner's own attempt. */
-export function dialogueView(s: DialogueSession, d: DialogueItem) {
+export function dialogueView(s: DialogueSession, item: DialogueItem) {
+  const d = dialogueOnRoute(item, s.route);
+  const deciding = awaitingChoice(s, d);
   const shown = s.phase === "turns" ? d.turns.slice(0, s.turn + 1) : d.turns;
   const q = s.phase === "questions" ? d.questions[s.qIndex] : undefined;
   const answered = q ? q.id in s.answers : false;
@@ -145,13 +194,16 @@ export function dialogueView(s: DialogueSession, d: DialogueItem) {
       const mine = t.speaker === LEARNER_SPEAKER;
       const repaired = Boolean(n && i === n.repairTurn && s.replies[i]);
       // At the repair turn the script line stays hidden until the learner has said it again in other words.
-      const revealed = !mine || (i in s.replies && !(repaired && s.repair === ""));
+      // At the decision it stays hidden until the learner has said which way they decided: the script line depends on it.
+      const revealed = !mine || (i in s.replies && !(repaired && s.repair === "") && !(deciding && i === s.turn));
       return { index: i, mine, text_fi: revealed ? t.text_fi : null, reply: mine ? s.replies[i] ?? null : null,
         clarification_fi: repaired ? n!.clarification_fi : null, repair: repaired && s.repair ? s.repair : null,
         evidence: Boolean(q && answered && t.text_fi.includes(q.evidence_fi)) };
     }),
     awaitingRephrase: repairState(s, d) === "rephrase",
     awaitingRepairConfirm: repairState(s, d) === "confirm",
+    /** The two ways of the open goal, after the learner's own words; no way is marked better. */
+    decision: deciding && d.fork ? [{ route: "main" as const, label_uk: d.fork.main.label_uk }, { route: "other" as const, label_uk: d.fork.other.label_uk }] : null,
     awaitingReply: s.phase === "turns" && d.turns[s.turn]?.speaker === LEARNER_SPEAKER && !(s.turn in s.replies),
     /** Who you are, whom you talk to, what you want — visible while the conversation and its questions run. */
     situation_uk: s.phase === "turns" || s.phase === "questions" ? d.situation_uk ?? null : null,
@@ -181,7 +233,8 @@ export const DIALOGUE_PLAN_FRAME_UK: readonly string[] = Object.freeze([
 export const DIALOGUE_PLAN_MAX_CHARS = 600;
 
 /** Comprehension answers are open and semantic → ungraded with the learner's self-judgement; transfer → speaking plan, ungraded. */
-export function dialogueEvidence(s: DialogueSession, d: DialogueItem, opts: { planned?: boolean } = {}) {
+export function dialogueEvidence(s: DialogueSession, item: DialogueItem, opts: { planned?: boolean } = {}) {
+  const d = dialogueOnRoute(item, s.route);
   if (s.phase !== "done") throw new DialogueError("NOT_ALLOWED", "Not finished");
   return [
     ...d.questions.filter(q => q.id in s.answers).map(q => ({ skill: "reading" as const, taskId: q.id, status: "ungraded" as const,

@@ -63,8 +63,11 @@ def main():
                 check(bool(q["model_answer_fi"]),"Missing open answer "+q["id"])
             else: raise AssertionError("Unknown Q type "+q["id"])
     dialogs=load("learning/exercises/b1/contextual/dialogues-v1.json")
-    check(len(dialogs["items"])==dialogs["count_dialogues"]==9,"Wrong dialogues count")
-    check(dialogs["count_turns"]==72 and dialogs["count_questions"]==18,"Wrong dialogue stats")
+    check(len(dialogs["items"])==dialogs["count_dialogues"]==18,"Wrong dialogues count")
+    routes=[r for d in dialogs["items"] for r in [d]+([d["fork"]["other"]] if "fork" in d else [])]
+    check(dialogs["count_turns"]==sum(len(r["turns"]) for r in routes)==180,"Wrong dialogue stats (turns)")
+    check(dialogs["count_questions"]==len({q["id"] for r in routes for q in r["questions"]})==45,"Wrong dialogue stats (questions)")
+    check(sum("fork" in d for d in dialogs["items"])==9,"Nine dialogues with the learner's decision expected")
     for row in dialogs["items"]:
         check(row["id"] not in ids,"Duplicate dialogue "+row["id"]);ids.add(row["id"])
         check(len(row["turns"])==8,"Wrong turn count "+row["id"])
@@ -73,6 +76,13 @@ def main():
         for q in row["questions"]:
             check(q["id"] not in ids,"Duplicate dialogue question "+q["id"]);ids.add(q["id"])
             check(any(q["evidence_fi"] in turn["text_fi"] for turn in row["turns"]),"Dialogue evidence missing "+q["id"])
+        if "fork" in row:
+            at,other=row["fork"]["turn"],row["fork"]["other"]
+            check(row["turns"][at]["speaker"]=="A" and at+len(other["turns"])==8,"Bad decision point "+row["id"])
+            for q in other["questions"]:
+                shared=[p for p in row["questions"] if p["id"]==q["id"]]
+                check(shared==[q] if shared else q["id"] not in ids,"Duplicate dialogue question "+q["id"]);ids.add(q["id"])
+                check(any(q["evidence_fi"] in turn["text_fi"] for turn in row["turns"][:at]+other["turns"]),"Dialogue evidence missing "+q["id"])
     sources=load("research/yki/yki-content-sources-2026-10.json")
     check(len(sources["items"])>=34,"Source registry unexpectedly shrank")
     rights={i["rights"] for i in sources["items"]}

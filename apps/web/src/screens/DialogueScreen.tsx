@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, dialogueEvidence, dialogueReducer, dialogueView, startDialogue, DialogueError, DIALOGUE_MAX_CHARS, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS,
+import { addDiagnostic, dialogueEvidence, dialogueOnRoute, dialogueReducer, dialogueView, startDialogue, DialogueError, DIALOGUE_MAX_CHARS, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS,
   type DialogueEvent, type DialogueItem, type DialogueSession, type LearnerState, type SelfJudgement, knownTaskIds } from "@hospodar/domain";
 import { clarificationAudio, dialogueByEar, dialogues, partnerAudio } from "../content/dialogues.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
@@ -38,6 +38,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
+  const [run, setRun] = useState(0);
   const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
   const shownId = dialogues.find(d => d.id === openDraft?.session.itemId)?.id ?? selected?.id;
   useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked" : shownId ? `dialogue:${shownId}` : "list");   // the list returns to the row of the dialogue just left
@@ -85,9 +86,11 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   );
   const resume = loaded.draft ? dialogues.find(d => d.id === loaded.draft?.session.itemId) ?? null : null;
   const item = resume ?? selected;
+  // The same conversation with the other decision: a new attempt from the first line (the finished one is saved already).
+  const again = () => { setSelected(item); setLoaded({ kind: "ready", draft: null, blocked: null }); setRun(n => n + 1); };
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
-  if (item) return <Dialogue key={item.id} item={item} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
+  if (item) return <Dialogue key={`${item.id}:${run}`} item={item} repository={repository} snapshot={snapshot}
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onAgain={again} onHome={back?.go ?? onHome} exitLabel={back?.label}
     byEar={byEar && dialogueByEar(item)} />;
   const done = knownTaskIds(snapshot.state);
   return (
@@ -104,14 +107,21 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
       <p className="muted" data-testid="dialogue-mode-note">{byEar
         ? "Репліку співрозмовника спершу чуєш, відповідаєш — і лише тоді бачиш її текст. Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував. Не розчув(ла) — покажи текст репліки."
         : "Репліки співрозмовника бачиш текстом, як у листуванні."}</p>
-      <h2 id="dl-list">Діалоги</h2>
-      <ul className="choices" aria-label="Діалоги">
-        {dialogues.map(d => (
-          <li key={d.id}><button type="button" className="choice" data-opens={`dialogue:${d.id}`} onClick={() => setSelected(d)}>
-            <span lang="fi">{d.title_fi}</span><small>{done.has(`${d.id}-roleplay`) ? "уже пройдено" : `${countUk(d.turns.length, ["репліка", "репліки", "реплік"])} · ${countUk(d.questions.length, ["питання", "питання", "питань"])}`}</small>
-          </button></li>
-        ))}
-      </ul>
+      {[{ id: "dl-list", title: "Діалоги", note: null, of: dialogues.filter(d => !d.fork) },
+        { id: "dl-decide", title: "Діалоги, де вирішуєш ти", of: dialogues.filter(d => d.fork),
+          note: "Посеред розмови ти погоджуєшся або відмовляєшся, і далі вона йде за твоїм рішенням. Складніші за перші." }].filter(g => g.of.length > 0).map(g => (
+        <div key={g.id}>
+          <h2 id={g.id}>{g.title}</h2>
+          {g.note && <p className="muted">{g.note}</p>}
+          <ul className="choices" aria-labelledby={g.id}>
+            {g.of.map(d => (
+              <li key={d.id}><button type="button" className="choice" data-opens={`dialogue:${d.id}`} onClick={() => setSelected(d)}>
+                <span lang="fi">{d.title_fi}</span><small>{done.has(`${d.id}-roleplay`) ? "уже пройдено" : `${countUk(d.turns.length, ["репліка", "репліки", "реплік"])} · ${countUk(d.questions.length, ["питання", "питання", "питань"])}`}</small>
+              </button></li>
+            ))}
+          </ul>
+        </div>
+      ))}
       {onEcho && <>
         <h2>Вимова</h2>
         <ul className="choices" aria-label="Вимова">
@@ -125,9 +135,9 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   );
 }
 
-function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, byEar }: {
+function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, onAgain, onHome, exitLabel, byEar }: {
   item: DialogueItem; repository: LearnerRepository; snapshot: Snap; initialDraft: DialogueDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
+  onSaved: (s: Snap) => void; onExit: () => void; onAgain: () => void; onHome: () => void; exitLabel?: string;
   /** The partner's lines are heard first: a line's text appears once the learner has answered it, or on request. */
   byEar: boolean;
 }) {
@@ -199,7 +209,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
       : s.phase === "turns" ? document.querySelector<HTMLElement>(".dialogue .line:last-child")
       : s.phase === "questions" ? compareRef.current ?? questionRef.current : null;
     if (target) { target.tabIndex = -1; target.focus(); } else heading.current?.focus();
-  }, [s.phase, s.turn, s.qIndex, s.repair, s.repairJudged, said, answered]);
+  }, [s.phase, s.turn, s.qIndex, s.repair, s.repairJudged, s.route, said, answered]);
   // The optional plan opens and closes inside one phase: its instruction takes the focus when it opens, the task when it
   // closes — the button the learner pressed is gone in both cases.
   useEffect(() => { (planStep === "editing" ? planIntro : planStep === "done" ? taskRef : null)?.current?.focus(); }, [planStep]);
@@ -302,7 +312,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
    * scored, so the text is the learner's free choice). Earlier lines and the whole script after the turns are text.
    */
   const heardOnly = (l: { index: number; mine: boolean }) => byEar && !l.mine && s.phase === "turns" && l.index >= s.turn - 1
-    && !((l.index + 1) in s.replies) && !shownText.has(`t${l.index}`) ? partnerAudio(item.id, l.index) : null;
+    && !((l.index + 1) in s.replies) && !shownText.has(`t${l.index}`) ? partnerAudio(item, l.index, s.route) : null;
   const title = { turns: "Розмова", questions: "Що ти зрозумів(ла)?", roleplay: "Твоя ситуація", transfer: item.negotiation ? "Умова змінилася" : "Твоя ситуація", done: "Готово" }[s.phase];
   const split = s.phase === "questions";                 // the conversation and a question about it: side by side on a wide screen
 
@@ -387,6 +397,15 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
               <div className="actions">
                 {(Object.keys(JUDGE_UK) as SelfJudgement[]).map(j => (
                   <button key={j} type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "JUDGE_REPAIR", judgement: j })}>{JUDGE_UK[j]}</button>
+                ))}
+              </div>
+            </fieldset>
+          ) : v.decision ? (
+            <fieldset className="choices-set" data-testid="dialogue-decision">
+              <legend>{s.replies[s.turn] ? "Що ти вирішив(ла)?" : "Як би ти вирішив(ла)?"} <span className="muted">(обидва рішення добрі — від твого залежить, що співрозмовник скаже далі)</span></legend>
+              <div className="actions">
+                {v.decision.map(o => (
+                  <button key={o.route} type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "CHOOSE", route: o.route })}>{o.label_uk}</button>
                 ))}
               </div>
             </fieldset>
@@ -476,7 +495,11 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої без оцінки: відповіді на питання з твоєю самооцінкою{item.negotiation ? ", повторення іншими словами, твої репліки у своїй ситуації і відповідь на змінену умову" : " і твої репліки у своїй ситуації"}.</p>
           {!item.negotiation && planBack}
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку діалогів"}</button></div>
+          {item.fork && <p>Ця розмова може піти інакше: спробуй ще раз і виріши по-іншому.</p>}
+          <div className="actions">
+            <button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку діалогів"}</button>
+            {item.fork && <button type="button" className="btn secondary" onClick={onAgain}>Та сама розмова — інше рішення</button>}
+          </div>
         </div>
       )}
       {s.phase === "done" && (                                         // graduated-task-sequencing: the role-play grows by one move each step
@@ -484,7 +507,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />
       )}
       {s.phase === "done" && (                                         // cefr-mediation-paraphrase: relay what was agreed to someone who was not there
-        <MediationStep itemId={item.id} title_fi={item.title_fi} source="dialogue" text_fi={item.turns.map(t => `${t.speaker}: ${t.text_fi}`).join("\n")}
+        <MediationStep itemId={item.id} title_fi={item.title_fi} source="dialogue" text_fi={dialogueOnRoute(item, s.route).turns.map(t => `${t.speaker}: ${t.text_fi}`).join("\n")}
           repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />
       )}
       {s.phase === "done" && (                                         // pragmatic-speech-acts: the same role-play for a friend, a neighbour, an official
