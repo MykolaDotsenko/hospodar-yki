@@ -289,6 +289,86 @@
         "round": "2026-12-20-photosituations",
         "content_hash": "sha256:c874a1ae3bf33198b65f3a88812629d95da4572af25ca34484aee4566c0603d1"
       }
+    },
+    {
+      "id": "ps-helsinki-herttoniemi-lainausautomaatti",
+      "image_id": "helsinki-herttoniemi-lainausautomaatti",
+      "level": "A2.2",
+      "title_uk": "Автомат у бібліотеці: яку кнопку натиснути",
+      "role_uk": "Тобі написали, що замовлена книжка чекає в бібліотеці. Ще в тебе з собою дві прочитані книжки, які час віддати. Бібліотекаря поруч немає — є лише автомат.",
+      "photo_text_fi": "Automaatin näytön yläreunassa lukee: «Aloita valitsemalla haluamasi toiminto.» Näytöllä on kolme painiketta: «Lainaus», «Palautus» ja «Tarkista varauksesi». Näytön alareunassa lukee «HELMET», ja sen vieressä voi valita kielen: «Suomeksi», «På svenska» tai «In English».",
+      "notice": {
+        "question_fi": "Olet lukenut kirjat ja tuot ne takaisin kirjastoon. Mitä painiketta painat?",
+        "options_fi": [
+          "Palautus",
+          "Lainaus",
+          "Tarkista varauksesi"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Näytöllä on kolme painiketta: «Lainaus», «Palautus» ja «Tarkista varauksesi». Kun tuot kirjat takaisin kirjastoon, painat painiketta «Palautus».",
+        "evidence_uk": "На екрані три кнопки: «Lainaus» — позичити, «Palautus» — повернути, «Tarkista varauksesi» — перевірити свої замовлення."
+      },
+      "task": {
+        "prompt_fi": "Ystäväsi Olena on juuri saanut kirjastokortin, mutta hän ei ole koskaan käyttänyt kirjaston automaattia. Kirjoita hänelle viesti. Kerro, mitä automaatilla voi tehdä, millä kielillä sitä voi käyttää ja mitä hänen pitää ottaa mukaan.",
+        "points_uk": [
+          "Що можна зробити за допомогою автомата",
+          "Якими мовами ним можна користуватися",
+          "Що взяти з собою"
+        ],
+        "model_fi": "Hei Olena! Kirjaston automaatti on helppo käyttää. Näytöllä on kolme painiketta: voit lainata kirjoja, palauttaa ne tai tarkistaa omat varauksesi. Kielen voi valita näytön alareunasta: suomi, ruotsi tai englanti. Ota mukaan kirjastokortti, koska sitä tarvitaan lainaamiseen. Jos jokin ei onnistu, kysy neuvoa kirjaston henkilökunnalta. Terveisin Iryna"
+      },
+      "consequence": {
+        "change_fi": "Olena vastaa: «Kiitos! Kokeilin automaattia, mutta se ei löytänyt varaustani. Mitä teen?»",
+        "change_uk": "Ситуація змінилася: автомат не знайшов замовлення Олени.",
+        "prompt_fi": "Vastaa Olenalle: ehdota kahta asiaa, joita hän voi kokeilla."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-situations",
+        "content_hash": "sha256:eac15b8500cc11640a9449072284428d8589fc3933fd82a698f3edc65b1324d2"
+      }
+    },
+    {
+      "id": "ps-helsinki-malmin-poliisitalo",
+      "image_id": "helsinki-malmin-poliisitalo",
+      "level": "B1.1",
+      "title_uk": "Поліція біля станції: як знайти будівлю",
+      "role_uk": "Твій знайомий Дмитро щойно переїхав до Гельсінкі. Завтра він записаний на прийом у цій будівлі поліції, а району не знає. Він просить пояснити, як туди дістатися.",
+      "photo_text_fi": "Punatiilisen talon ylimmän kerroksen seinässä lukee sinisin kirjaimin «POLIISI» ja «POLIS». Talon edessä on kaksi sinistä aseman kylttiä: «Malmi» ja «Malm».",
+      "notice": {
+        "question_fi": "Minkä aseman vieressä tämä poliisitalo on?",
+        "options_fi": [
+          "Malmin aseman",
+          "Pasilan aseman",
+          "Tikkurilan aseman"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Talon edessä näkyvät aseman kyltit «Malmi» ja «Malm», joten poliisitalo on aivan aseman vieressä.",
+        "evidence_uk": "Перед будівлею видно таблички станції «Malmi» і «Malm», тож будівля поліції стоїть поруч зі станцією Malmi. Написи подано двома мовами, фінською і шведською, як і «POLIISI» та «POLIS» на будівлі."
+      },
+      "task": {
+        "prompt_fi": "Dmytrolla on huomenna varattu aika tässä poliisitalossa. Kirjoita hänelle viesti. Kerro, millä asemalla hän jää pois junasta, mistä hän tunnistaa talon ja mitä hänen kannattaa ottaa mukaan.",
+        "points_uk": [
+          "На якій станції вийти з поїзда",
+          "Як упізнати будівлю",
+          "Що взяти з собою"
+        ],
+        "model_fi": "Hei Dmytro! Jää junasta pois Malmin asemalla. Poliisitalo on aivan aseman vieressä: se on iso punatiilinen talo, ja sen ylimmän kerroksen seinässä lukee sinisin kirjaimin POLIISI ja POLIS. Ota mukaan henkilöllisyystodistus, esimerkiksi passi, ja ajanvarauksen vahvistus. Tule paikalle vähän ennen varattua aikaa, niin ehdit löytää oikean oven. Terveisin Iryna"
+      },
+      "consequence": {
+        "change_fi": "Seuraavana päivänä Dmytro kirjoittaa: «Juna on myöhässä, enkä ehdi paikalle ajoissa. Mitä minun pitäisi tehdä?»",
+        "change_uk": "Ситуація змінилася: наступного дня поїзд запізнюється, і Дмитро не встигає на призначений час.",
+        "prompt_fi": "Vastaa Dmytrolle: neuvo, mitä hän voi tehdä nyt."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-situations",
+        "content_hash": "sha256:bf47094f85f590b4e762c328d7a45a5b517804b03531176b516f7add418901f1"
+      }
     }
   ]
 }

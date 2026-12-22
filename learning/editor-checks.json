@@ -2726,6 +2726,34 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-situations",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-situations.md",
+      "not_checked_uk": "Перевірено дві нові ситуації на вже допущених фото (автомат у бібліотеці, поліція біля станції): написи на фото, єдиність ключа, фінська й українська. Не перевірено, чи приймає будівля поліції в Малмі відвідувачів за записом сьогодні; ситуація не називає жодної послуги. Люди й відповіді вигадані; рівень — авторська оцінка.",
+      "files": [
+        "learning/exercises/a1/image-led/photo-situations-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-herttoniemi-lainausautomaatti"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-malmin-poliisitalo"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

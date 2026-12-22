@@ -7,6 +7,7 @@ import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { situationDrafts } from "../storage/practiceDrafts.ts";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { PhotoFigure } from "../ui/PhotoFigure.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 
@@ -94,12 +95,7 @@ export function PhotoSituationRun({ entry, repository, snapshot, onSaved, onExit
       <div className={v.showPhoto ? "split" : undefined} data-testid="situation-layout">
         {v.showPhoto && (
           <div className="split-source">
-            <figure className="media-card picture-figure">
-              <img src={picture.url} alt={picture.alt_fi} lang="fi" width={picture.width} height={picture.height} className="media-img" aria-describedby="ps-photo-text" />
-              <figcaption className="credit">{picture.credit.credit} · {picture.credit.licenceUrl
-                ? <a href={picture.credit.licenceUrl} target="_blank" rel="noopener noreferrer">{picture.credit.licence}</a> : picture.credit.licence}
-                {picture.credit.source && <> · <a href={picture.credit.source} target="_blank" rel="noopener noreferrer">джерело</a></>}</figcaption>
-            </figure>
+            <PhotoFigure picture={picture} describedBy="ps-photo-text" />
             {/* WCAG 1.1.1: the signs the question needs, as text — read with the photo by a screen reader, open on demand for anyone */}
             <details className="photo-text" data-testid="situation-photo-text">
               <summary>Написи на фото — текстом</summary>

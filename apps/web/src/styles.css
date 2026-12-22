@@ -370,6 +370,10 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 .credit { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
 .note-form .field { margin-top: var(--space-sm); }
 .picture-figure { margin: var(--space-base) 0; max-width: 560px; }
+/* «Збільшити фото»: the photo at its own width inside its frame; the frame scrolls both ways, the page never sideways. */
+.photo-zoom.on { overflow: auto; max-height: 70vh; }
+.photo-zoom.on .media-img { max-width: none; }
+.photo-zoom-btn { margin-top: var(--space-sm); }
 /* A scheme's words as text under it: on a phone the words inside the image are too small to read (WCAG 1.4.5). */
 .figure-text { margin: var(--space-sm) 0 var(--space-xs); color: var(--ink); }
 /* Reading: evidence span marked with underline + text label, only after answering (IV-AC-05, COLOR-14). */

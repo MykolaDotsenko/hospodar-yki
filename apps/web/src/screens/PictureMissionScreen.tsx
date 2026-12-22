@@ -9,6 +9,7 @@ import type { LearnerRepository, PictureDraftRow } from "../storage/learnerRepos
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
+import { PhotoFigure } from "../ui/PhotoFigure.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
@@ -361,12 +362,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
       <div className={v.showPicture ? "split" : undefined} data-testid="picture-layout">
       {v.showPicture && (
         <div className="split-source">
-        <figure className="media-card picture-figure">
-          <img src={picture.url} alt={picture.alt_fi} lang="fi" width={picture.width} height={picture.height} className="media-img" />
-          <figcaption className="credit">{picture.credit.credit} · {picture.credit.licenceUrl
-            ? <a href={picture.credit.licenceUrl} target="_blank" rel="noopener noreferrer">{picture.credit.licence}</a> : picture.credit.licence}
-            {picture.credit.source && <> · <a href={picture.credit.source} target="_blank" rel="noopener noreferrer">джерело</a></>}</figcaption>
-        </figure>
+        <PhotoFigure picture={picture} />
         </div>
       )}
       <div className="split-task">

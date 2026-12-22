@@ -14,7 +14,7 @@ test("photo as a YKI situation: the fact from the photo first (frozen over a rel
   await page.goto("./");
   await page.getByTestId("nav-pictures").click();
   const list = page.getByRole("list", { name: "Фото → ситуація YKI" });
-  await expect(list.getByRole("listitem")).toHaveCount(7);
+  await expect(list.getByRole("listitem")).toHaveCount(9);
   await list.getByRole("button", { name: /Екопункт у паркінгу/ }).click();
 
   await expect(page.getByRole("heading", { name: "Що видно на фото?" })).toBeFocused();
@@ -83,4 +83,35 @@ test("photo as a YKI situation: the fact from the photo first (frozen over a rel
   await done.getByRole("button", { name: "До списку" }).click();
   await expect(page.getByRole("list", { name: "Фото → ситуація YKI" }).getByRole("button", { name: /Екопункт у паркінгу/ }))
     .toContainText("уже пройдено · можна ще раз");
+});
+
+test("photo zoom: on a phone the photo a task is about can be enlarged inside its frame — the signs become readable, the page never scrolls sideways, and the first answer is untouched", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("nav-pictures").click();
+  await page.getByRole("list", { name: "Фото → ситуація YKI" }).getByRole("button", { name: /Автомат у бібліотеці/ }).click();
+  const img = page.getByRole("img", { name: /itsepalveluautomaatti/ });
+  await expect(img).toBeVisible();
+  const small = (await img.boundingBox())!.width;
+  expect(small).toBeLessThan(360);                                                                // about 300 px: the buttons on the screen in the photo cannot be read
+  const frame = page.getByTestId("photo-zoom");
+  await expect(frame).not.toHaveAttribute("tabindex", "0");                                        // no extra tab stop while nothing scrolls
+
+  await page.getByRole("button", { name: "Збільшити фото" }).click();
+  await expect(page.getByRole("button", { name: "Зменшити фото" })).toBeFocused();                 // focus stays on the control
+  await expect.poll(async () => (await img.boundingBox())!.width).toBeGreaterThan(small * 2.5);     // the photo's own 960 px
+  expect(await frame.evaluate(f => f.scrollWidth - f.clientWidth)).toBeGreaterThan(300);           // the frame scrolls…
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390); // …the page does not
+  const group = page.getByRole("group", { name: "Збільшене фото: гортай у будь-який бік" });
+  await group.focus();
+  await expect(group).toBeFocused();                                                              // reachable and scrollable from the keyboard
+  expect(await frame.evaluate(f => { f.scrollLeft = 240; f.scrollTop = 120; return [f.scrollLeft, f.scrollTop]; })).toEqual([240, 120]);
+  expect(await serious(page)).toEqual([]);
+  await expect(page.getByTestId("situation-evidence")).toHaveCount(0);                            // looking closer answers nothing
+
+  await page.getByRole("button", { name: "Зменшити фото" }).click();
+  await expect.poll(async () => Math.round((await img.boundingBox())!.width)).toBe(Math.round(small));
+  await page.getByRole("button", { name: "Palautus", exact: true }).click();
+  await expect(page.getByTestId("situation-evidence")).toContainText("Palautus");
+  await expect(page.getByRole("button", { name: "Збільшити фото" })).toBeVisible();                // still there while the message is written
 });
