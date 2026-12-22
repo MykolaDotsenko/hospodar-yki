@@ -42,7 +42,7 @@ describe("«Моє господарство» content (GAM-01, UIO-09, EXAM-11)"
   });
   it("every long listening lesson with a life topic belongs to a place (no orphan LEARN material)", () => {
     const listening = places.flatMap(p => p.quests.filter(q => q.view === "listening"));
-    expect(listening.length).toBe(22);                  // 4 long lessons (2 of 6 are EXAM items, held out) + 18 theme recordings
+    expect(listening.length).toBe(25);                  // 4 + 3 long lessons (2 of 6 are EXAM items, held out) + 18 theme recordings
     for (const q of listening) expect(placeIndex.items.some(i => i.itemId === q.taskPrefix && i.skill === "listening"), q.itemId).toBe(true);
   });
   it("«Ціла справа» (task-based): understand → say → write from the place's own LEARN items, never exam items", () => {

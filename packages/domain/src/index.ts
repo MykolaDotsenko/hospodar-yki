@@ -61,3 +61,4 @@ export * from "./corpusDiscovery.ts";
 export * from "./structuredInput.ts";
 export * from "./readingLibrary.ts";
 export * from "./photoSituation.ts";
+export * from "./course.ts";

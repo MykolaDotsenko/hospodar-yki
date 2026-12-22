@@ -2,6 +2,7 @@
 import { admitMedia, heldOutReadingIds, listeningParts, parseVttCues, shuffleOptions, validateListeningLesson, validWordGlosses, type ListeningLesson, type ReadingGloss, type TimeAnchor, type VttCue } from "@hospodar/domain";
 import sentenceStarts from "../../../../assets/audio/tts/harri/sentence-starts.json";
 import data from "../../../../learning/exercises/b1/audio-long/lessons.json";
+import courseData from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
 import stories from "../../../../learning/exercises/b1/audio-long/human-stories.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
@@ -80,9 +81,12 @@ export const trainingLessons: TrainingListening[] = learnerPool((training as unk
   return validateListeningLesson(lesson) ? [builtFrom(lesson, t, titleUnit)] : [];
 });
 
+/** Long lessons of the course places that had none at B1+ (learning/plans/course-v1.json); same shape and voice as the others. */
+const courseLessons = learnerPool((courseData as unknown as { lessons: ListeningLesson[] }).lessons).filter(validateListeningLesson);
+
 /** Every lesson, incl. those an EXAM blueprint uses (for banks that exclude exam ids themselves). */
 export const allListeningLessons: (ListeningLesson & { credit?: LessonCredit })[] =
-  [...learnerPool((data as unknown as { lessons: ListeningLesson[] }).lessons), ...human, ...trainingLessons];
+  [...learnerPool((data as unknown as { lessons: ListeningLesson[] }).lessons), ...courseLessons, ...human, ...trainingLessons];
 /** The LEARN listening pool: never a lesson an EXAM blueprint uses (EXAM-11 held-out isolation). */
 export const listeningLessons = allListeningLessons.filter(l => !examIds.has(l.id));
 const audio = import.meta.glob(["../../../../assets/audio/long/b1/*.ogg", "../../../../assets/audio/human/short-stories/*.mp3", "../../../../assets/audio/tts/harri/*.ogg"],

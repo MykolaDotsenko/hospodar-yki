@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-22",
+  "type": "original_b1_listening_synthetic",
+  "purpose": "Long listening lessons of the course places that had none at B1+ (identity, housing, work). LEARN only, never an EXAM item; the same shape as lessons.json.",
+  "render": "scripts/render_course_listening.py",
+  "limits": "One synthetic voice; nobody has listened to these files. Levels are the authors' grading, not calibrated on learners.",
+  "lessons": [
+    {
+      "id": "b1plus-nimi",
+      "title_fi": "Nimi, jota kukaan ei osannut sanoa",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Kun Svjatoslav aloitti työt tamperelaisessa varastossa, esihenkilö katsoi listaa ja hiljeni hetkeksi. Sitten hän kysyi varovasti, miten uuden työntekijän nimi oikein lausutaan.",
+        "Svjatoslav sanoi nimensä kahdesti, mutta kukaan ei uskaltanut toistaa sitä. Lopulta joku ehdotti, että häntä voisi kutsua Samiksi, koska se olisi kaikille helpompaa.",
+        "Svjatoslav suostui heti, sillä hän ei halunnut aiheuttaa vaivaa ensimmäisenä päivänä. Ensimmäiset viikot sujuivat hyvin, ja työkaverit olivat ystävällisiä.",
+        "Vähitellen uusi nimi alkoi kuitenkin tuntua oudolta. Kun joku huusi käytävällä nimeä Sami, Svjatoslav ei aina edes tajunnut, että häntä kutsuttiin.",
+        "Eniten häntä harmitti, kun esihenkilö esitteli hänet asiakkaalle nimellä Sami. Silloin hänestä tuntui, että osa hänestä oli jäänyt oven ulkopuolelle.",
+        "Eräänä iltana hän kertoi asiasta siskolleen puhelimessa. Sisko kysyi, oliko hän koskaan sanonut työpaikalla, että haluaisi käyttää omaa nimeään.",
+        "Svjatoslav joutui myöntämään, ettei ollut puhunut siitä kenellekään. Hän oli vain olettanut, ettei asia kiinnosta ketään.",
+        "Seuraavana maanantaina hän kirjoitti nimensä kahvihuoneen taululle ja jakoi sen tavuihin. Alle hän lisäsi, että lyhyempi muoto Slava sopii myös hyvin.",
+        "Työkaverit alkoivat harjoitella, ja ensimmäiset yritykset naurattivat kaikkia, myös Svjatoslavia itseään. Viikon päästä lähes jokainen osasi sanoa nimen oikein.",
+        "Samalla selvisi, että vaikeus oli molemminpuolinen. Svjatoslav tunnusti, ettei hän osannut lausua esihenkilön sukunimeä Yrjölä, ja sitä harjoiteltiin seuraavalla tauolla.",
+        "Esihenkilö pahoitteli, ettei ollut alussa kysynyt, mitä Svjatoslav itse toivoi. Hän lupasi, että jatkossa jokaiselta uudelta työntekijältä kysytään, millä nimellä häntä saa kutsua.",
+        "Nyt Svjatoslav ajattelee, että nimen opettelu on pieni vaiva, jolla on suuri merkitys. Se kertoo, että ihminen on tervetullut omana itsenään."
+      ],
+      "word_count": 244,
+      "questions": [
+        {
+          "id": "b1plus-nimi-q1",
+          "format": "single_choice",
+          "prompt_fi": "Miksi Svjatoslavia alettiin kutsua Samiksi?",
+          "options_fi": [
+            "Hän oli käyttänyt nimeä jo aikaisemmassa työpaikassa.",
+            "Se tuntui muista helpommalta kuin hänen oma nimensä.",
+            "Varastossa oli jo toinen Svjatoslav."
+          ],
+          "correct_index": 1,
+          "why_uk": "Колегам було важко вимовити його ім'я, тож хтось запропонував простіше.",
+          "evidence_fi": "koska se olisi kaikille helpompaa"
+        },
+        {
+          "id": "b1plus-nimi-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mitä Svjatoslav ajatteli uudesta nimestä myöhemmin?",
+          "options_fi": [
+            "Se oli hänestä hauska vitsi.",
+            "Se auttoi häntä tutustumaan muihin.",
+            "Se ei tuntunut hänestä omalta."
+          ],
+          "correct_index": 2,
+          "why_uk": "З часом нове ім'я почало здаватися йому чужим.",
+          "evidence_fi": "uusi nimi alkoi kuitenkin tuntua oudolta"
+        },
+        {
+          "id": "b1plus-nimi-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mitä Svjatoslav ymmärsi siskonsa kysymyksen jälkeen?",
+          "options_fi": [
+            "Hän ei ollut kertonut toivettaan kenellekään töissä.",
+            "Hänen kannattaisi etsiä uusi työpaikka.",
+            "Työkaverit eivät halunneet oppia hänen nimeään."
+          ],
+          "correct_index": 0,
+          "why_uk": "Він зрозумів, що сам жодного разу не сказав про це на роботі.",
+          "evidence_fi": "Svjatoslav joutui myöntämään, ettei ollut puhunut siitä kenellekään"
+        },
+        {
+          "id": "b1plus-nimi-q4",
+          "format": "single_choice",
+          "prompt_fi": "Mitä esihenkilö lupasi muuttaa?",
+          "options_fi": [
+            "Kaikkien nimet kirjoitetaan kahvihuoneen taululle.",
+            "Uudelta työntekijältä kysytään, mikä nimi hänelle sopii.",
+            "Työpaikalla käytetään tästä lähtien vain sukunimiä."
+          ],
+          "correct_index": 1,
+          "why_uk": "Відтепер кожного нового працівника питатимуть, як до нього звертатися.",
+          "evidence_fi": "jokaiselta uudelta työntekijältä kysytään, millä nimellä"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/b1plus-nimi.ogg",
+      "subtitles_path": "assets/audio/long/b1/b1plus-nimi.vtt",
+      "transcript_path": "assets/audio/long/b1/b1plus-nimi.txt",
+      "duration_seconds": 143.78,
+      "bytes": 689007,
+      "sha256": "1851240bd7a7fcdd2f54515ff667578f4f78f84afe39caf0382cf93f96899a32",
+      "text_sha256": "f4434eae445fe71cf92c2fd12acd511e49013bf3794f9513a178dc58c51b9e63",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-course",
+        "content_hash": "sha256:fbd4c751bb4dc1d5dad89e47c206003c1b93f435688ba46c435beeb9ddb457ef"
+      }
+    },
+    {
+      "id": "b1plus-yksio",
+      "title_fi": "Yhteisasunto vai oma yksiö?",
+      "topic": "housing",
+      "level_target": "B1+",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Maksym oli asunut vuoden yhteisasunnossa kahden muun vuokralaisen kanssa. Vuokra oli edullinen, mutta illat olivat harvoin rauhallisia.",
+        "Keväällä hän huomasi ilmoituksen pienestä yksiöstä, joka sijaitsi lähellä hänen työpaikkaansa. Asunto oli siisti ja valoisa, ja se vapautuisi jo kesäkuun alussa.",
+        "Ensin päätös tuntui helpolta. Kun Maksym laski menojaan paperilla, hän kuitenkin huomasi, että yksiön vuokra oli lähes kaksisataa euroa suurempi kuin hänen nykyinen osuutensa.",
+        "Lisäksi hänen pitäisi maksaa vakuus, joka vastasi kahden kuukauden vuokraa. Siihen hänen säästönsä riittäisivät vain, jos kesän matka jäisi pois.",
+        "Maksym kysyi neuvoa työkaveriltaan Riikalta, joka oli muuttanut omaan asuntoon pari vuotta aikaisemmin. Riikka sanoi nauttivansa hiljaisuudesta, mutta myönsi, että alussa illat olivat tuntuneet pitkiltä.",
+        "Hänen mielestään kannattaa miettiä, mitä kodilta oikeastaan haluaa. Raha on tärkeää, mutta niin on myös se, saako kotona levätä.",
+        "Samalla viikolla Maksym otti asian puheeksi myös kämppäkavereidensa kanssa. Hän kertoi rehellisesti, että myöhäiset vieraat ja likaiset astiat olivat alkaneet ärsyttää häntä.",
+        "Kämppäkaverit yllättyivät, sillä kukaan ei ollut aiemmin valittanut mistään. He ehdottivat, että arkisin asunnossa olisi hiljaista kello kymmenen jälkeen ja että siivousvuoroista tehtäisiin lista.",
+        "Maksym päätti kokeilla uusia sääntöjä kuukauden ajan ennen lopullista ratkaisua. Yksiön vuokranantajalle hän ilmoitti kohteliaasti, ettei ota asuntoa.",
+        "Ensimmäisellä viikolla sääntöjä noudatettiin tarkasti, toisella jo vähän huonommin. Silti ilmapiiri oli parempi kuin ennen, koska asioista uskallettiin puhua.",
+        "Kuukauden lopussa Maksym teki päätöksensä: hän jäisi yhteisasuntoon syksyyn asti ja säästäisi vakuuteen tarvittavat rahat. Sen jälkeen hän etsisi oman kodin ilman kiirettä.",
+        "Jälkikäteen hän on tyytyväinen, ettei muuttanut hetken mielijohteesta. Hänen mielestään tärkein oppi oli, että ongelmasta kannattaa puhua ennen kuin pakkaa tavaransa."
+      ],
+      "word_count": 254,
+      "questions": [
+        {
+          "id": "b1plus-yksio-q1",
+          "format": "single_choice",
+          "prompt_fi": "Mikä teki päätöksestä vaikean?",
+          "options_fi": [
+            "Yksiö oli kaukana Maksymin työpaikasta.",
+            "Yksiö vapautuisi vasta syksyllä.",
+            "Yksiössä asuminen maksaisi selvästi enemmän."
+          ],
+          "correct_index": 2,
+          "why_uk": "Оренда окремого помешкання була майже на двісті євро вища.",
+          "evidence_fi": "yksiön vuokra oli lähes kaksisataa euroa suurempi"
+        },
+        {
+          "id": "b1plus-yksio-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mitä Riikka kertoi yksin asumisesta?",
+          "options_fi": [
+            "Siinä on sekä hyviä että huonoja puolia.",
+            "Se on lopulta halvempaa kuin yhteisasunto.",
+            "Hän aikoo muuttaa takaisin yhteisasuntoon."
+          ],
+          "correct_index": 0,
+          "why_uk": "Їй подобається тиша, але спочатку вечори здавалися довгими.",
+          "evidence_fi": "nauttivansa hiljaisuudesta, mutta myönsi, että alussa illat olivat tuntuneet pitkiltä"
+        },
+        {
+          "id": "b1plus-yksio-q3",
+          "format": "single_choice",
+          "prompt_fi": "Miksi kämppäkaverit yllättyivät?",
+          "options_fi": [
+            "He olivat juuri siivonneet koko asunnon.",
+            "He eivät tienneet, että jokin häiritsi Maksymia.",
+            "He luulivat, että Maksym oli jo muuttanut."
+          ],
+          "correct_index": 1,
+          "why_uk": "Досі ніхто ні на що не скаржився, тож вони не знали про проблему.",
+          "evidence_fi": "kukaan ei ollut aiemmin valittanut mistään"
+        },
+        {
+          "id": "b1plus-yksio-q4",
+          "format": "single_choice",
+          "prompt_fi": "Mitä Maksym lopulta päätti?",
+          "options_fi": [
+            "Hän jää toistaiseksi ja säästää rahaa muuttoon.",
+            "Hän vuokraa yksiön heti kesäkuun alusta.",
+            "Hän pyytää kämppäkavereitaan muuttamaan pois."
+          ],
+          "correct_index": 0,
+          "why_uk": "Він лишається до осені й відкладає гроші на заставу.",
+          "evidence_fi": "hän jäisi yhteisasuntoon syksyyn asti ja säästäisi"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/b1plus-yksio.ogg",
+      "subtitles_path": "assets/audio/long/b1/b1plus-yksio.vtt",
+      "transcript_path": "assets/audio/long/b1/b1plus-yksio.txt",
+      "duration_seconds": 152.65,
+      "bytes": 733159,
+      "sha256": "116d4bd1989f797f4286b66cd31fa66ee1f3fb93468ed70ded4a76da33aef3d7",
+      "text_sha256": "e6569ae6da98f4821bc72e17ca7ebdc8626d3deb9882af9560742a5f5ccdb6fc",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-course",
+        "content_hash": "sha256:491dda6055ca0561cb3da7ac2fd2a283454821c15a02dd9f8e8e735de8ec0425"
+      }
+    },
+    {
+      "id": "b1plus-kehityskeskustelu",
+      "title_fi": "Ensimmäinen kehityskeskustelu",
+      "topic": "work",
+      "level_target": "B1+",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Olena oli työskennellyt lounasravintolan keittiössä kaksi vuotta, kun esihenkilö kutsui hänet kehityskeskusteluun. Olena ei tiennyt, mitä häneltä siellä odotettiin.",
+        "Aikaisemmassa työpaikassaan hän oli saanut palautetta vain silloin, kun jokin oli mennyt vikaan. Siksi kutsu sai hänet aluksi hermostumaan.",
+        "Työkaveri rauhoitteli häntä ja selitti, että kehityskeskustelu on Suomessa tavallinen asia. Siinä puhutaan työn sujumisesta, jaksamisesta ja tulevaisuuden toiveista.",
+        "Olena valmistautui kirjoittamalla muistiin kolme asiaa: missä hän oli onnistunut, mikä oli vaikeaa ja mitä hän haluaisi oppia. Lista auttoi häntä löytämään sanat suomeksi.",
+        "Keskustelun aluksi esihenkilö kiitti häntä tarkkuudesta ja siitä, että ruoka oli aina valmiina ajoissa. Kehut yllättivät Olenan, sillä hän oli pitänyt molempia itsestään selvinä.",
+        "Sitten esihenkilö otti esille yhden asian, jota pitäisi parantaa. Kiireessä Olena teki usein kaiken itse eikä pyytänyt apua, vaikka muut olisivat ehtineet auttaa.",
+        "Olena kertoi, ettei hän ollut halunnut häiritä muita. Hän myönsi myös, että puhelut tavarantoimittajien kanssa jännittivät häntä edelleen.",
+        "Esihenkilö ei pitänyt sitä ongelmana vaan ehdotti ratkaisua. Olena voisi aluksi hoitaa puhelut yhdessä kokeneemman kokin kanssa ja myöhemmin yksin.",
+        "Lopuksi Olena uskalsi sanoa, että hän haluaisi opiskella kokiksi työn ohessa. Hän pelkäsi, että toive kuulostaisi liian suurelta.",
+        "Esihenkilö innostui ajatuksesta, mutta muistutti, että opinnot vaativat aikaa. He sopivat, että Olena selvittää eri vaihtoehdot ja että asiasta puhutaan uudelleen kuukauden kuluttua.",
+        "Keskustelu kesti vajaan tunnin, ja lähtiessään Olena oli helpottunut. Hän oli saanut palautetta, josta oli oikeasti hyötyä.",
+        "Seuraavalla viikolla hän pyysi ensimmäistä kertaa apua keskellä pahinta ruuhkaa. Kukaan ei pahastunut, ja lounas valmistui ajoissa."
+      ],
+      "word_count": 241,
+      "questions": [
+        {
+          "id": "b1plus-kehityskeskustelu-q1",
+          "format": "single_choice",
+          "prompt_fi": "Miksi Olena hermostui kutsusta?",
+          "options_fi": [
+            "Hän oli juuri tehnyt töissä pahan virheen.",
+            "Hän ei halunnut puhua esihenkilön kanssa suomea.",
+            "Hän oli tottunut siihen, että palaute on kielteistä."
+          ],
+          "correct_index": 2,
+          "why_uk": "Раніше їй давали відгук лише тоді, коли щось ішло не так.",
+          "evidence_fi": "hän oli saanut palautetta vain silloin, kun jokin oli mennyt vikaan"
+        },
+        {
+          "id": "b1plus-kehityskeskustelu-q2",
+          "format": "single_choice",
+          "prompt_fi": "Miten Olena valmistautui keskusteluun?",
+          "options_fi": [
+            "Hän teki itselleen lyhyen muistilistan.",
+            "Hän harjoitteli vastauksia työkaverin kanssa.",
+            "Hän pyysi kysymykset etukäteen esihenkilöltä."
+          ],
+          "correct_index": 0,
+          "why_uk": "Вона записала три речі, про які хотіла сказати.",
+          "evidence_fi": "kirjoittamalla muistiin kolme asiaa"
+        },
+        {
+          "id": "b1plus-kehityskeskustelu-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mitä Olenan pitäisi tehdä toisin?",
+          "options_fi": [
+            "Työskennellä kiireessä nopeammin.",
+            "Pyytää muilta apua, kun on kiire.",
+            "Vastata puhelimeen useammin."
+          ],
+          "correct_index": 1,
+          "why_uk": "Керівник радить просити про допомогу, а не робити все самій.",
+          "evidence_fi": "teki usein kaiken itse eikä pyytänyt apua"
+        },
+        {
+          "id": "b1plus-kehityskeskustelu-q4",
+          "format": "single_choice",
+          "prompt_fi": "Mitä opinnoista sovittiin?",
+          "options_fi": [
+            "Olena aloittaa ne heti seuraavassa kuussa.",
+            "Niistä luovutaan, koska ne vievät liikaa aikaa.",
+            "Olena ottaa asiasta selvää, ja siihen palataan pian."
+          ],
+          "correct_index": 2,
+          "why_uk": "Вона з'ясує варіанти, а за місяць вони повернуться до цієї розмови.",
+          "evidence_fi": "Olena selvittää eri vaihtoehdot ja että asiasta puhutaan uudelleen"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/b1plus-kehityskeskustelu.ogg",
+      "subtitles_path": "assets/audio/long/b1/b1plus-kehityskeskustelu.vtt",
+      "transcript_path": "assets/audio/long/b1/b1plus-kehityskeskustelu.txt",
+      "duration_seconds": 142.18,
+      "bytes": 681546,
+      "sha256": "e8a3957d9d1a89501ecea44295076e306b2ab712224232fca85750fbe8a847c5",
+      "text_sha256": "d7f641e36d55d64125425c36f2a242c7303d865cabfd2d4682fb779a4361bd1a",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-course",
+        "content_hash": "sha256:cb98f18d3523705a9ff84cd80ed9735be91527f308ae5e93d75548b0f551b4c6"
+      }
+    }
+  ]
+}

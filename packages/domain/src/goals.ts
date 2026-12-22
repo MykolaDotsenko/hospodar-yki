@@ -28,7 +28,15 @@ export interface GoalRecord {
    * delayed checks of every skill come as before; no answer is ever hidden or lost by a change (LEARN-14, AC-09).
    */
   focus?: YkiSkill;
+  /**
+   * «Курс за темами» (LEARN-02, course.ts): `on` — new tasks on Home and in a session plan come from the course (then there
+   * is no skill focus); `at` — the unit the learner chose to go from, or null before they chose one. The place in the course
+   * is kept when another focus is chosen, so coming back to the course continues where it was.
+   */
+  course?: { on: boolean; at: string | null };
 }
+/** «Фокус навчання» as the learner sets it: one skill, the course, or (both empty) all four skills in turn. */
+export interface CourseChoice { on: boolean; at: string | null }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ordered = (goals: readonly unknown[]): LearnerGoal[] =>
@@ -39,17 +47,34 @@ export function parseGoalRecord(raw: unknown): GoalRecord | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as { version?: unknown; goals?: unknown; seen?: unknown };
   if (r.version !== 1 || !Array.isArray(r.goals) || typeof r.seen !== "string" || !DATE.test(r.seen)) return null;
-  return { version: 1, goals: ordered(r.goals), seen: r.seen, ...focusOf((r as { focus?: unknown }).focus) };
+  return { version: 1, goals: ordered(r.goals), seen: r.seen, ...routeOf((r as { focus?: unknown }).focus, (r as { course?: unknown }).course) };
 }
 
 /** A focus is kept only when it is one of the four YKI skills; anything else reads as «all four» (tolerant, never throws). */
 const focusOf = (focus: unknown): { focus?: YkiSkill } =>
   (YKI_SKILLS as readonly unknown[]).includes(focus) ? { focus: focus as YkiSkill } : {};
 
-export function goalRecord(goals: readonly unknown[], today: string, focus: unknown = null): GoalRecord {
+const UNIT = /^course-[a-z0-9]{1,12}-[a-z]{1,20}$/;
+/** The course part of a stored record; anything unreadable reads as «no course». A unit this build does not know is handled by the course itself. */
+const courseOf = (raw: unknown): { course?: CourseChoice } => {
+  if (!raw || typeof raw !== "object") return {};
+  const c = raw as { on?: unknown; at?: unknown };
+  const at = typeof c.at === "string" && UNIT.test(c.at) ? c.at : null;
+  return c.on === true || at ? { course: { on: c.on === true, at } } : {};
+};
+/** One thing leads the new tasks: while the course does, there is no skill focus. */
+const routeOf = (focus: unknown, course: unknown): { focus?: YkiSkill; course?: CourseChoice } => {
+  const c = courseOf(course);
+  return c.course?.on ? c : { ...focusOf(focus), ...c };
+};
+
+export function goalRecord(goals: readonly unknown[], today: string, focus: unknown = null, course: unknown = null): GoalRecord {
   if (!DATE.test(today)) throw new TypeError("Invalid local date");
-  return { version: 1, goals: ordered(goals), seen: today, ...focusOf(focus) };
+  return { version: 1, goals: ordered(goals), seen: today, ...routeOf(focus, course) };
 }
+
+/** The course the learner follows (its chosen unit, null before one is chosen), or null when the course does not lead. */
+export const followedCourse = (record: GoalRecord | null): { at: string | null } | null => record?.course?.on ? { at: record.course.at } : null;
 
 /** The learner's chosen skill focus, or null for all four skills in turn. */
 export const focusSkill = (record: GoalRecord | null): YkiSkill | null => record?.focus ?? null;

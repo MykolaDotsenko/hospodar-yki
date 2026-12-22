@@ -1,5 +1,8 @@
-import { delayedTransferQueue, discoveryStatus, sameKindDue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
-  type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds, LIBRARY_LEVELS } from "@hospodar/domain";
+import { courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, sameKindDue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+  type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds, LIBRARY_LEVELS } from "@hospodar/domain";
+import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
+import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
+import { formChecksDue, type FormCheck } from "../content/formChecks.ts";
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { learnerR08Tasks } from "../content/r08.ts";
@@ -27,7 +30,7 @@ import { DIAGNOSTIC_SKILLS_UK, diagnosticFinished } from "../content/diagnostic.
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "library" | "meaning" | "discovery" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "course" | "library" | "meaning" | "discovery" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const SKILL_WHAT: Record<Skill, string> = {
@@ -44,7 +47,8 @@ type RecallsDue = { external: number; pictures: number; first: "external" | "pic
 /** What the learner reads for each recommended step: the action, why now, and the button. Never a level or a score. */
 /** `wordsDue`: how many of the due practice cards are words the learner marked in texts (named as words, not phrases). */
 /** `checkDays`: the delayed checks open today by day (dueCheckDays), so «why now» names the day and what is checked. */
-function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }, checkDays: readonly DueCheckDay[] = []): { title: string; why: string; cta: string; go: HomeTarget } {
+function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }, checkDays: readonly DueCheckDay[] = [],
+  moves: { back?: CourseMove; step?: CourseMove; form?: FormCheck } = {}): { title: string; titleFi?: string; why: string; cta: string; go: HomeTarget; move?: CourseMove; form?: FormCheck } {
   switch (a.kind) {
     case "delayed_check": return { title: "Сьогодні є відкладена перевірка: нове завдання без підказки.", go: "retention", cta: "Пройти",
       why: `Чому зараз: ${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"}. Так видно, що справді залишилося в пам'яті.` };
@@ -56,11 +60,21 @@ function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external
     }
     case "grammar_review": return { title: `Повтори граматичні завдання, заплановані на сьогодні: ${a.count}.`, go: "mission", cta: "Повторити граматику",
       why: "Чому зараз: настав запланований день повторення цих завдань." };
+    case "form_check": return { title: `Перевір на нових реченнях, без правила: «${moves.form!.title_uk}».`, go: moves.form!.view, cta: "Перевірити форму", form: moves.form,
+      why: `Чому зараз: минув тиждень, відколи ти розбирав(ла) цю форму.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
     case "own_recall": return { go: recalls.first, cta: "Відповісти з пам'яті",
       title: recalls.pictures === 0 ? `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} із зовнішнім джерелом.`
         : recalls.external === 0 ? `Відповідай з пам'яті, без фото, запису й зразка: ${countUk(a.count, ["фото-місія", "фото-місії", "фото-місій"])} з живим голосом.`
         : `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} — ${recalls.external} із зовнішнім джерелом і ${recalls.pictures} з живим голосом.`,
       why: "Чому зараз: наприкінці місії завдання саме назвало цей день. Відповідь через кілька днів без підказок показує, що справді залишилося в пам'яті." };
+    case "course_return": return { title: `Курс · ${unitName(moves.back!.unit)}: нова ситуація.`, go: "course", cta: "Відкрити нову ситуацію", move: moves.back,
+      why: `Чому зараз: минув тиждень після блоку. Та сама тема, але без його текстів, — так видно, що залишилося в пам'яті.${a.count > 1 ? ` Таких тем зараз ${a.count}.` : ""}` };
+    case "course_step": {
+      const m = moves.step as Extract<CourseMove, { kind: "step" }>, step = m.unit.steps[m.step]!, t = courseTask(step.tasks[0]!.id);
+      return { title: `Курс · ${unitName(m.unit)}. ${COURSE_STEP_UK[step.kind]}${step.tasks.length > 1 ? `: ${countUk(step.tasks.length, ["картка", "картки", "карток"])}` : t.lang === "uk" ? `: ${t.title}` : ":"}`,
+        ...(step.tasks.length === 1 && t.lang === "fi" ? { titleFi: t.title } : {}), go: "course", cta: "Продовжити курс", move: m,
+        why: `Чому це: наступний крок твого курсу, ${m.step + 1} з ${m.unit.steps.length} у цьому блоці. Змінити фокус можна в «Моя мета».` };
+    }
     case "diagnostic": return { title: `Почни з короткого знайомства: по одному завданню на ${listUk(DIAGNOSTIC_SKILLS_UK)}.`, go: "diagnostic", cta: "Почати діагностику",
       why: "Чому з цього: так застосунок побачить твої перші відповіді. Рівень чи оцінку він не визначає." };
     case "skill_practice": return { title: `Потренуй ${ACCUSATIVE[a.skill!]}.`, go: SKILL_VIEW[a.skill!], cta: `Тренувати ${ACCUSATIVE[a.skill!]}`,
@@ -74,7 +88,7 @@ function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external
 export function HomeScreen({ state, go, openPlace, guide = false, session = null, onSession = () => {}, start = () => {}, goals = null, onGoals = () => {}, examCycle = null }: {
   state: LearnerState | null; go: (v: HomeTarget) => void; openPlace: (id: PlaceId) => void; guide?: boolean;
   /** «План заняття» (DEC-01 10/20/30): kept by App in memory only; when present it replaces the next-step card (one main action). */
-  session?: ActiveSession | null; onSession?: (s: ActiveSession | null) => void; start?: (v: PlanTarget, id: string | null) => void;
+  session?: ActiveSession | null; onSession?: (s: ActiveSession | null) => void; start?: (v: PlanTarget, id: string | null, course?: string | null) => void;
   /** The learner's own goals and the first-run mark (storage/goals.ts). */
   goals?: GoalRecord | null; onGoals?: (r: GoalRecord) => void;
   /** The rehearsal history and whether a rehearsal is open, read from the exam's own store (null: not read). */
@@ -105,9 +119,16 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const recallsDue = externalDue.length + pictureDue.length;
   const recalls: RecallsDue = { external: externalDue.length, pictures: pictureDue.length,
     first: pictureDue.length > 0 && (externalDue.length === 0 || pictureDue[0]!.opens < externalDue[0]!.opens) ? "pictures" : "external" };
-  const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, recallsDue, practice, focus,
+  // «Курс за темами» while the learner follows it: its open return and its next step lead the new tasks.
+  const led = followedCourse(goals), kept = courseUnit(goals?.course?.at);
+  const moves = state && led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }) : [];
+  const back = moves.find(m => m.kind === "return"), step = moves.find(m => m.kind === "step");
+  const openMove = (m: CourseMove) => { const t = courseTask(moveTasks(m, state!)[0]!.id); start(t.view, t.id, m.unit.id); };
+  const formChecks = state ? formChecksDue(state) : [];
+  const plan = state ? todayPlan({ delayedDue, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, practice, focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null,
     hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
-  const [first, ...rest] = plan.map(a => describe(a, wordsDue, recalls, checkDays));
+  const [first, ...rest] = plan.map(a => describe(a, wordsDue, recalls, checkDays, { back, step, form: formChecks[0] }));
+  const act = (d: NonNullable<typeof first>) => d.move ? openMove(d.move) : d.form ? start(d.form.view, d.form.id) : go(d.go);
   const tileState = (skill: Skill) => {
     const q = skillQueue.find(x => x.skill === skill);
     const saved = practice[skill] ? `Збережено відповідей: ${practice[skill]}` : "Ще не тренувалося";
@@ -119,8 +140,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const workshop = state ? workshopStatus(state, FAMILIES, workshopItems, localDate()) : [];
   const weakSpots = workshop.filter(w => w.isBottleneck).length, retestToday = workshop.some(w => w.retestDue);
   const r08Due = state ? dueCards(state).filter(c => learnerR08Tasks.some(t => t.id === c.id)).length : 0;
-  const inputDue = state ? inputSets.filter(s => discoveryStatus(s, state).state === "due").length : 0;
-  const discoveryDue = state ? discoverySets.filter(s => discoveryStatus(s, state).state === "due").length : 0;
+  const inputDue = formChecks.filter(f => f.view === "meaning").length, discoveryDue = formChecks.filter(f => f.view === "discovery").length;
   const libraryReturn = state ? sameKindDue(libraryTexts, state).length > 0 : false;
   const more: { id: string; icon: IconName; label: string; note: string; to: HomeTarget }[] = [
     ...(libraryTexts.length > 0 ? [{ id: "library", icon: "reading" as IconName, label: `Бібліотека для читання${libraryReturn ? " · новий текст того ж типу, що тиждень тому" : ""}`,
@@ -148,15 +168,15 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
       {!welcome && !session && first && (
         <section className="today" aria-labelledby="today-title">
           <h2 id="today-title" className="today-kicker">Твій наступний крок</h2>
-          <p className="today-title"><UkWithFi text={first.title} /></p>
+          <p className="today-title"><UkWithFi text={first.title} />{first.titleFi && <> <span lang="fi">{first.titleFi}</span></>}</p>
           <p className="today-why">{first.why}</p>
-          <div className="actions"><button type="button" className="btn" onClick={() => go(first.go)}>{first.cta}</button></div>
+          <div className="actions"><button type="button" className="btn" onClick={() => act(first)}>{first.cta}</button></div>
           {rest.length > 0 && (
             <ul className="today-rest" aria-label="Також на сьогодні">
-              {rest.map(r => <li key={r.cta}><span><UkWithFi text={r.title} /></span> <button type="button" className="btn secondary" onClick={() => go(r.go)}>{r.cta}</button></li>)}
+              {rest.map(r => <li key={r.cta}><span><UkWithFi text={r.title} />{r.titleFi && <> <span lang="fi">{r.titleFi}</span></>}</span> <button type="button" className="btn secondary" onClick={() => act(r)}>{r.cta}</button></li>)}
             </ul>
           )}
-          {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds, skill: focus }))} />}
+          {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds, skill: focus }, led))} />}
           {exercises.length > 0 && <p className="muted today-count" aria-live="polite" data-testid="grammar-count">Граматичні місії: пройдено <strong>{finished}</strong> з {exercises.length} · на повторення сьогодні: <strong>{grammarDue}</strong></p>}
         </section>
       )}
@@ -176,6 +196,18 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
           <span className="mode-cta">{examLine?.cta ?? "Почати репетицію"} →</span>
         </button>
       </div>
+
+      {courseUnits.length > 0 && state && (
+        <button type="button" className="more-tile course-entry" data-testid="nav-course" onClick={() => go("course")}>
+          <Icon name="steps" size={22} /><span><strong>Курс за темами: A2.2 → B1 → B1+</strong>
+            <small>{(() => {
+              const u = step?.unit ?? back?.unit ?? kept;
+              if (!u) return "Дев'ять тем іспиту, у кожній — усі чотири навички; через тиждень тема повертається";
+              const p = courseUnitProgress(u, state);
+              return `${led ? "Ти тут" : "Курс зупинено"}: ${unitName(u)} · кроків зроблено: ${p.complete} з ${p.steps.length}`;
+            })()}</small></span>
+        </button>
+      )}
 
       {/* «Моє господарство»: the name made visible — life in Finland as nine places. Game elements only where research
           allows them: free choice, never locked, a key only for a correct first independent answer, nothing decays (R08-MOT). */}

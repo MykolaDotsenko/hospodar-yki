@@ -28,7 +28,7 @@ const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAIL
  */
 export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, workshop }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
   initialId?: string | null;
-  /** Opened from «Майстерня слабких місць» on one set: finishing or leaving it goes back there, to the practice set. */
+  /** Opened from «Майстерня слабких місць» or a step of «Курс за темами» on one set: finishing or leaving it goes back there. */
   workshop?: { label: string; onBack: () => void } }) {
   const today = localDate();
   const statusOf = (s: InputSet) => discoveryStatus(s, snapshot.state, today);
@@ -37,7 +37,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const set = inputSets.find(s => s.id === initialId), mode = set ? discoveryModeNow(statusOf(set)) : null;
     return set && mode ? { set, mode } : null;
   });
-  const [reread, setReread] = useState<InputSet | null>(null);
+  const [reread, setReread] = useState<InputSet | null>(() => { const s = workshop ? inputSets.find(x => x.id === initialId) : null; return s && !discoveryModeNow(statusOf(s)) ? s : null; });
   const [byEar, setByEar] = useState(false);                                  // the learner's choice on this screen; not stored
   const [last, setLast] = useState<"input" | "form" | null>(null);
   useSubScreen(run ? `input:${run.set.id}` : reread ? `input:${reread.id}` : open ? `r08:${open.id}` : "list");
@@ -57,7 +57,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     return <StructuredInputRun key={`${run.set.id}:${run.mode}`} set={run.set} mode={run.mode} byEar={byEar && inputByEar(run.set)} preview={false} onExit={workshop ? workshop.onBack : () => setRun(null)} exitLabel={workshop?.label}
       saving={{ repository, snapshot, onSaved, onNext: next && !workshop ? () => setRun({ set: next, mode: discoveryModeNow(statusOf(next)) ?? "discover" }) : null }} />;
   }
-  if (reread) return <InputReread set={reread} status={statusOf(reread)} state={snapshot.state} onExit={() => setReread(null)} />;
+  if (reread) return <InputReread set={reread} status={statusOf(reread)} state={snapshot.state} onExit={workshop ? workshop.onBack : () => setReread(null)} exitLabel={workshop?.label} />;
   if (open) {
     const next = ordered.find(t => t.id !== open.id && rank(t) < 3) ?? null;
     return <R08MissionScreen key={open.id} task={open} preview={false} onExit={() => setOpen(null)}

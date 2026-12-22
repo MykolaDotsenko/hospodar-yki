@@ -9,6 +9,7 @@ import { spacedCards } from "./words.ts";
 import { transferBank } from "./transfer.ts";
 import { skillRetentionBank } from "./skillRetention.ts";
 import { FAMILIES, workshopItems } from "./workshop.ts";
+import { formChecksDue } from "./formChecks.ts";
 import { readingItems } from "./reading.ts";
 import { listeningLessons } from "./listening.ts";
 import { clinicItems } from "./writingClinic.ts";
@@ -66,7 +67,7 @@ export function sessionCandidates(state: LearnerState, now: Date = new Date()): 
   const weak = workshopStatus(state, FAMILIES, workshopItems, today).filter(w => w.isBottleneck && w.set.length > 0);
   const pick = weak.find(w => w.retestDue) ?? weak[0];
   return {
-    review: { delayed, phrases, grammar, recalls },
+    review: { delayed, phrases, grammar, forms: formChecksDue(state, today).map(f => f.id), recalls },
     weakSpot: pick ? { family: pick.family, retestDue: pick.retestDue, set: pick.set } : null,
     tasks: sessionTasks,
   };

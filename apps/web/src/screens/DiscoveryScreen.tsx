@@ -82,14 +82,15 @@ const kindOf = (s: DiscoverySet) => s.kind ?? "form";
  * sentence (first answer frozen) → key → own sentence (ungraded); 7 days later a check on another sentence before any
  * example. Rows: unfinished, check due, new, check waiting, done.
  */
-export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initialId, onMission }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void;
-  onHome: () => void; initialId?: string | null; onMission?: (id: string) => void }) {
+export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initialId, onMission, back }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void;
+  onHome: () => void; initialId?: string | null; onMission?: (id: string) => void;
+  /** Opened as a step of «Курс за темами»: finishing or leaving the set goes back to the unit. */ back?: { label: string; go: () => void } }) {
   const today = localDate();
   const statusOf = (s: DiscoverySet) => discoveryStatus(s, snapshot.state, today);
   // The run keeps the mode it was opened in: saving it changes the set's status, but the learner still sees its end.
   const runOf = (x: DiscoverySet | undefined | null) => { const m = x ? discoveryModeNow(discoveryStatus(x, snapshot.state, today)) : null; return x && m ? { set: x, mode: m } : null; };
   const [open, setOpen] = useState<{ set: DiscoverySet; mode: DiscoveryMode } | null>(() => runOf(discoverySets.find(x => x.id === initialId)));
-  const [reread, setReread] = useState<DiscoverySet | null>(null);
+  const [reread, setReread] = useState<DiscoverySet | null>(() => { const x = back ? discoverySets.find(s => s.id === initialId) : null; return x && !runOf(x) ? x : null; });
   const [lastKind, setLastKind] = useState<string | null>(() => { const x = discoverySets.find(s => s.id === initialId); return x ? kindOf(x) : null; });
   useSubScreen(open ? `discovery:${open.set.id}` : reread ? `discovery-read:${reread.id}` : "list");
   const stored = discoveryDrafts.read();
@@ -102,10 +103,10 @@ export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initial
   if (open) {
     const left = ordered.filter(s => s.id !== open.set.id && rank(s) < 3);
     const next = left.find(s => rank(s) < 2) ?? left.find(s => kindOf(s) === kindOf(open.set)) ?? left[0] ?? null;   // a due check first, then the same group
-    return <DiscoveryRun key={`${open.set.id}:${open.mode}`} set={open.set} mode={open.mode} preview={false} onExit={() => setOpen(null)}
-      saving={{ repository, snapshot, onSaved, onMission, onNext: next ? () => { setLastKind(kindOf(next)); setOpen(runOf(next)); } : null }} />;
+    return <DiscoveryRun key={`${open.set.id}:${open.mode}`} set={open.set} mode={open.mode} preview={false} onExit={back?.go ?? (() => setOpen(null))} exitLabel={back?.label}
+      saving={{ repository, snapshot, onSaved, onMission: back ? undefined : onMission, onNext: next && !back ? () => { setLastKind(kindOf(next)); setOpen(runOf(next)); } : null }} />;
   }
-  if (reread) return <Reread set={reread} status={statusOf(reread)} state={snapshot.state} onExit={() => setReread(null)} />;
+  if (reread) return <Reread set={reread} status={statusOf(reread)} state={snapshot.state} onExit={back?.go ?? (() => setReread(null))} exitLabel={back?.label} />;
   // One group at a time: the one the learner came back from, else the first with something new; a group with a check due or an unfinished set is always open.
   const waiting = ordered.filter(s => rank(s) < 2).map(kindOf);
   const opened = new Set(lastKind ? [lastKind, ...waiting] : waiting.length > 0 ? waiting : [kindOf(ordered.find(s => rank(s) === 2) ?? ordered[0]!)]);
@@ -152,7 +153,7 @@ export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initial
 }
 
 /** A set between its runs: the examples and the rule; the check sentence only once the check was answered. */
-function Reread({ set, status, state, onExit }: { set: DiscoverySet; status: DiscoveryStatus; state: LearnerState; onExit: () => void }) {
+function Reread({ set, status, state, onExit, exitLabel = "До списку" }: { set: DiscoverySet; status: DiscoveryStatus; state: LearnerState; onExit: () => void; exitLabel?: string }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const o = discoveryOutcomes(set.id, state.attempts);
@@ -170,13 +171,13 @@ function Reread({ set, status, state, onExit }: { set: DiscoverySet; status: Dis
         {status.state === "done" && <li><Spoken gap={set.delayed_check} /><KeySentence gap={set.delayed_check} lead={set.kind === "register" ? "Пишуть:" : undefined} />{o.check !== null && <p className="muted">Через тиждень: {o.check ? "правильна з першої спроби" : "ще не та"}</p>}</li>}
       </ul>
       <p className="muted">{DISCOVERY_SOURCE_UK}</p>
-      <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку</button></div>
+      <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
     </section>
   );
 }
 
 /** One run of a set. In `preview` (reviewer) nothing is persisted; a learner run is saved at its end. */
-export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: DiscoverySet; mode: DiscoveryMode; preview: boolean; onExit: () => void; saving?: DiscoverySaving }) {
+export function DiscoveryRun({ set, mode, preview, onExit, exitLabel = "До списку", saving }: { set: DiscoverySet; mode: DiscoveryMode; preview: boolean; onExit: () => void; exitLabel?: string; saving?: DiscoverySaving }) {
   const learner = !preview && !!saving;
   const reviews = saving?.snapshot.state.cards[set.id]?.reviews ?? 0;
   // COG-11: an unfinished learner run continues where it was left; the replay keeps every first answer as it was.
@@ -360,7 +361,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
           )}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний набір</button>}
-            <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>До списку</button>
+            <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>
           </div>
         </div>
       )}

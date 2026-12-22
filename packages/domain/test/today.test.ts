@@ -13,6 +13,12 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     expect(plan.map(a => [a.kind, a.reason, a.count])).toEqual([["delayed_check", "due_today", 2], ["phrase_review", "missed_last_time", 3], ["grammar_review", "scheduled_today", 1]]);
     expect(todayPlan({ ...base, phrasesDue: 1 })[0]).toMatchObject({ kind: "phrase_review" });
   });
+  it("a form worked out a week ago comes back before own recalls, course returns and anything new: new sentences while the rule is a week old", () => {
+    const plan = todayPlan({ ...base, formChecksDue: 2, recallsDue: 1, course: { returnsDue: 1, hasStep: true } });
+    expect(plan.map(a => [a.kind, a.reason, a.count])).toEqual([["form_check", "week_later", 2], ["own_recall", "named_day", 1], ["course_return", "week_later", 1]]);
+    expect(todayPlan({ ...base, grammarDue: 1, formChecksDue: 1 }).map(a => a.kind)).toEqual(["grammar_review", "form_check", "skill_practice"]);
+    expect(todayPlan({ ...base, formChecksDue: 0 }).map(a => a.kind)).toEqual(["skill_practice"]);
+  });
   it("with nothing due: a never-practised skill first (fixed order), otherwise the least practised one — four skills get equal opportunity", () => {
     expect(todayPlan({ ...base, practice: { reading: 5, listening: 0, writing: 0, speaking: 2 } })[0]).toEqual({ kind: "skill_practice", reason: "never_practised", count: 0, skill: "listening" });
     expect(todayPlan({ ...base, practice: { reading: 5, listening: 3, writing: 7, speaking: 3 } })[0]).toEqual({ kind: "skill_practice", reason: "least_practised", count: 3, skill: "listening" });

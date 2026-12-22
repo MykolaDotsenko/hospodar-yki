@@ -216,6 +216,165 @@
         "round": "2026-12-19",
         "content_hash": "sha256:9d0cd9f9bcf2b6833957f0c8ce735f252dc0da4f12dd00c24b57629a4089c12f"
       }
+    },
+    {
+      "id": "gloss-b1plus-nimi",
+      "lesson_id": "b1plus-nimi",
+      "glosses": [
+        {
+          "term_fi": "varovasti",
+          "gloss_uk": "обережно",
+          "base_uk": "varovasti — обережно"
+        },
+        {
+          "term_fi": "lausutaan",
+          "gloss_uk": "вимовляється",
+          "base_uk": "lausua — вимовляти"
+        },
+        {
+          "term_fi": "suostui",
+          "gloss_uk": "погодився",
+          "base_uk": "suostua — погоджуватися (на що: johonkin)"
+        },
+        {
+          "term_fi": "tajunnut",
+          "gloss_uk": "зрозумів, збагнув",
+          "base_uk": "tajuta — збагнути"
+        },
+        {
+          "term_fi": "harmitti",
+          "gloss_uk": "було прикро",
+          "base_uk": "harmittaa — викликати прикрість (minua harmittaa — мені прикро)"
+        },
+        {
+          "term_fi": "olettanut",
+          "gloss_uk": "припускав",
+          "base_uk": "olettaa — припускати"
+        },
+        {
+          "term_fi": "tavuihin",
+          "gloss_uk": "на склади",
+          "base_uk": "tavu — склад (слова)"
+        },
+        {
+          "term_fi": "pahoitteli",
+          "gloss_uk": "перепросив",
+          "base_uk": "pahoitella — перепрошувати, шкодувати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-course",
+        "content_hash": "sha256:2d0b76a5b7648ab166069949d1d47482dffefe34ae73b877e59d5ddcc4c8e709"
+      }
+    },
+    {
+      "id": "gloss-b1plus-yksio",
+      "lesson_id": "b1plus-yksio",
+      "glosses": [
+        {
+          "term_fi": "vuokralaisen",
+          "gloss_uk": "орендарями",
+          "base_uk": "vuokralainen — орендар"
+        },
+        {
+          "term_fi": "edullinen",
+          "gloss_uk": "недорога",
+          "base_uk": "edullinen — недорогий, вигідний"
+        },
+        {
+          "term_fi": "yksiöstä",
+          "gloss_uk": "про однокімнатну квартиру",
+          "base_uk": "yksiö — однокімнатна квартира"
+        },
+        {
+          "term_fi": "vakuus",
+          "gloss_uk": "застава",
+          "base_uk": "vakuus — застава (за оренду)"
+        },
+        {
+          "term_fi": "säästönsä",
+          "gloss_uk": "його заощадження",
+          "base_uk": "säästöt — заощадження (у множині)"
+        },
+        {
+          "term_fi": "myönsi",
+          "gloss_uk": "визнала",
+          "base_uk": "myöntää — визнавати"
+        },
+        {
+          "term_fi": "sääntöjä",
+          "gloss_uk": "правила",
+          "base_uk": "sääntö — правило"
+        },
+        {
+          "term_fi": "mielijohteesta",
+          "gloss_uk": "під впливом моменту",
+          "base_uk": "hetken mielijohde — раптова примха, миттєвий порив"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-course",
+        "content_hash": "sha256:851840796c4fa9a3c664b5119f196b986643d3fec357731d7a64569a8019e96e"
+      }
+    },
+    {
+      "id": "gloss-b1plus-kehityskeskustelu",
+      "lesson_id": "b1plus-kehityskeskustelu",
+      "glosses": [
+        {
+          "term_fi": "kehityskeskusteluun",
+          "gloss_uk": "на розмову про розвиток",
+          "base_uk": "kehityskeskustelu — регулярна розмова працівника з керівником про роботу й плани"
+        },
+        {
+          "term_fi": "palautetta",
+          "gloss_uk": "відгуки",
+          "base_uk": "palaute — відгук, зворотний зв'язок"
+        },
+        {
+          "term_fi": "jaksamisesta",
+          "gloss_uk": "про те, чи вистачає сил",
+          "base_uk": "jaksaminen — запас сил, витривалість"
+        },
+        {
+          "term_fi": "tarkkuudesta",
+          "gloss_uk": "за ретельність",
+          "base_uk": "tarkkuus — точність, ретельність"
+        },
+        {
+          "term_fi": "Kehut",
+          "gloss_uk": "Похвала",
+          "base_uk": "kehut — похвала (у множині)"
+        },
+        {
+          "term_fi": "tavarantoimittajien",
+          "gloss_uk": "постачальниками",
+          "base_uk": "tavarantoimittaja — постачальник"
+        },
+        {
+          "term_fi": "jännittivät",
+          "gloss_uk": "викликали хвилювання",
+          "base_uk": "jännittää — змушувати хвилюватися, хвилюватися"
+        },
+        {
+          "term_fi": "ruuhkaa",
+          "gloss_uk": "напливу (відвідувачів)",
+          "base_uk": "ruuhka — затор, час найбільшого напливу"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-course",
+        "content_hash": "sha256:c204f9fa599bddd4de642f68cb25b0180869041405092374d6497c88e24634d6"
+      }
     }
   ]
 }

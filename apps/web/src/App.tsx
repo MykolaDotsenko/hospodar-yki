@@ -30,6 +30,8 @@ import { DataScreen } from "./screens/DataScreen.tsx";
 import { OfflineScreen } from "./screens/OfflineScreen.tsx";
 import { applyUpdate, onUpdateReady } from "./pwa/offline.ts";
 import { PlaceScreen } from "./screens/PlaceScreen.tsx";
+import { CourseScreen, COURSE_STEP_UK, unitName } from "./screens/CourseScreen.tsx";
+import { courseUnit, courseUnits } from "./content/course.ts";
 import { NotReviewedYet } from "./screens/NotReviewedYet.tsx";
 import { IN_RELEASE } from "./content/release.ts";
 import { exercises } from "./content/cloze.ts";
@@ -52,7 +54,7 @@ import { flushOnLeave } from "./ui/leaveFlush.ts";
 import { watchSteps } from "./ui/stepStart.ts";
 import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readFont, readGuide, readLetters, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
 
-type View = "library" | "meaning" | "discovery" | "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
+type View = "course" | "library" | "meaning" | "discovery" | "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
 /**
  * Screens most learners do not open on every visit load on demand, so the first screen starts faster: the exam engine
  * (XState, exam screens), the media library (with its link catalog) and the reviewer workspace (beta only). The
@@ -69,7 +71,7 @@ const initialView = (): View => (location.hash === "#review" && !IN_RELEASE ? "r
 const leaveReview = () => { try { history.pushState(null, "", location.pathname + location.search); } catch { /* stays one entry */ } };
 /** Release build: a learner screen whose pool is empty (everything withheld by the editor) shows «Тут ще порожньо» instead. */
 const EMPTY_IN_RELEASE: Partial<Record<View, boolean>> = IN_RELEASE ? {
-  library: libraryTexts.length === 0, mission: exercises.length === 0, meaning: learnerR08Tasks.length + inputSets.length === 0, discovery: discoverySets.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
+  course: courseUnits.length === 0, library: libraryTexts.length === 0, mission: exercises.length === 0, meaning: learnerR08Tasks.length + inputSets.length === 0, discovery: discoverySets.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
   reading: readingItems.length === 0, writing: clinicItems.length === 0, listening: listeningLessons.length === 0,
   pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, exam: examBlueprints.length === 0,
 } : {};
@@ -88,14 +90,14 @@ const STUDY_AREA: Partial<Record<View, StudyArea>> = {
  * browser history lists — not «Hospodar YKI» for every screen. A place adds its own name.
  */
 const VIEW_TITLE: Record<View, string> = {
-  home: "Головна", mission: "Граматика в контексті", meaning: "Форма і значення", discovery: "Відкрий правило сам(а)", library: "Бібліотека для читання", workshop: "Майстерня слабких місць", place: "Моє господарство",
+  home: "Головна", course: "Курс за темами", mission: "Граматика в контексті", meaning: "Форма і значення", discovery: "Відкрий правило сам(а)", library: "Бібліотека для читання", workshop: "Майстерня слабких місць", place: "Моє господарство",
   review: "Робоче місце рецензента", import: "Перенесення прогресу", retention: "Відкладені перевірки", progress: "Мій прогрес",
   listening: "Аудіювання", diagnostic: "Стартова діагностика", writing: "Письмо", dialogue: "Говоріння", media: "Медіатека",
   pictures: "Фото-місії", reading: "Читання", practice: "Практика без підказки", masterclass: "Майстер-класи",
   external: "Місії із зовнішніми джерелами", exam: "Симуляція YKI", data: "Мої дані", offline: "Офлайн-доступ",
 };
 const VIEWS = Object.keys(VIEW_TITLE) as View[];
-const HOME: Nav<View, PlaceId> = { view: "home", place: null, startId: null, workshop: false, note: null };
+const HOME: Nav<View, PlaceId> = { view: "home", place: null, startId: null, workshop: false, note: null, course: null };
 const screenTitle = (view: View, placeTitle?: string | null) =>
   `${view === "place" && placeTitle ? `${placeTitle} · ${VIEW_TITLE.place}` : VIEW_TITLE[view]} — Hospodar YKI`;
 /** Release build: how many learner tasks this build carries — shown on Home, so an empty build says so. */
@@ -114,24 +116,29 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
   const [fromWorkshop, setFromWorkshop] = useState(false);
   // task-based: the condition of the «Ціла справа» step the learner opened from a place, shown above that task's screen.
   const [scenarioNote, setScenarioNote] = useState<{ place: string; text: string } | null>(null);
-  const goTo = (v: View, id: string | null = null, workshop = false, note: { place: string; text: string } | null = null) => {
+  // «Курс за темами»: the unit a task was opened from. The task's screen says so and leads back to the unit.
+  const [courseFrom, setCourseFrom] = useState<string | null>(null);
+  const goTo = (v: View, id: string | null = null, workshop = false, note: { place: string; text: string } | null = null, course: string | null = null) => {
     flushOnLeave();                                                    // what was typed in the last pause is saved first
     appHistory.remember();
-    setStartId(id); setFromWorkshop(workshop); setScenarioNote(note); setView(v);
+    setStartId(id); setFromWorkshop(workshop); setScenarioNote(note); setCourseFrom(course); setView(v);
   };
   // A «Ціла справа» step returns to its place when the learner leaves the task (done, save and exit, discard), where the
   // self-check of the step and the next step's changed condition wait — not to the general list of that skill or Home.
   const scenarioBack = scenarioNote ? { label: "Назад до справи", go: () => { setPlace(place); goTo("place"); } } : undefined;
+  const unit = courseUnit(courseFrom), unitStep = unit && startId ? unit.steps.findIndex(s => s.tasks.some(t => t.id === startId)) : -1;
+  const courseBack = unit ? { label: "Назад до блоку", go: () => goTo("course", unit.id) } : undefined;
+  const taskBack = scenarioBack ?? courseBack;
   // Research mode only (opt-in): active time on study screens, counted on this device (domain research.ts).
   useStudyMeter(EMPTY_IN_RELEASE[view] ? null : STUDY_AREA[view] ?? null);
   // Back and Forward (the phone's Back gesture) move between the app's own screens; inside an exam attempt Back stays and
   // says where the way out is. Before the title effect: each history entry keeps its own screen's title.
-  const nav: Nav<View, PlaceId> = { view, place, startId, workshop: fromWorkshop, note: scenarioNote };
+  const nav: Nav<View, PlaceId> = { view, place, startId, workshop: fromWorkshop, note: scenarioNote, course: courseFrom };
   const [backBlocked, setBackBlocked] = useState(false);
   useEffect(() => { if (!focused) setBackBlocked(false); }, [focused]);
   const appHistory = useAppHistory<View, PlaceId>(nav, {
     views: VIEWS, places: PLACE_IDS, home: HOME, locked: focused, onLocked: () => setBackBlocked(true),
-    apply: n => { flushOnLeave(); setPlace(n.place); setStartId(n.startId); setFromWorkshop(n.workshop); setScenarioNote(n.note); setView(n.view); },
+    apply: n => { flushOnLeave(); setPlace(n.place); setStartId(n.startId); setFromWorkshop(n.workshop); setScenarioNote(n.note); setCourseFrom(n.course); setView(n.view); },
   });
   // A task's waiting save also runs when the page is hidden (another app, the phone locks) or closed.
   useEffect(() => {
@@ -247,6 +254,11 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
           <p className="plan-back scenario-banner" role="note" data-testid="scenario-banner"><strong>Ціла справа · {scenarioNote.place}.</strong> {scenarioNote.text}{" "}
             <button type="button" className="link-btn" onClick={() => { setPlace(place); goTo("place"); }}>Назад до справи</button></p>
         )}
+        {unit && startId && view !== "home" && view !== "course" && view !== "exam" && (
+          <p className="plan-back scenario-banner" role="note" data-testid="course-banner"><strong>Курс · {unitName(unit)}.</strong>{" "}
+            {unitStep >= 0 ? `Крок ${unitStep + 1} з ${unit.steps.length}: ${COURSE_STEP_UK[unit.steps[unitStep]!.kind].toLowerCase()}.` : "Нова ситуація після блоку."}{" "}
+            <button type="button" className="link-btn" onClick={courseBack!.go}>Назад до блоку</button></p>
+        )}
         {loadError && <p className="feedback error" role="alert">Не вдалося прочитати локальний прогрес ({loadError}). Навчання працює, але нічого не буде збережено.</p>}
         {view === "home" && IN_RELEASE && (
           <p className="feedback" role="status" data-testid="release-notice">Збірка випуску: завдань у ній зараз {RELEASED_TASKS}.
@@ -255,31 +267,34 @@ export function App({ repository, examRepository, voiceStore, markUrl }: { repos
         {/* Home appears whole once the progress is read: drawn before, its tiles slid down under the learner's finger as the
             plan, the guide and the goal arrived above them (a tap meant for one tile hit another, or nothing). */}
         {view === "home" && ((snapshot || loadError) && examCycle !== undefined ? <HomeScreen state={snapshot?.state ?? null} guide={showGuide} go={v => goTo(v)} openPlace={id => { setPlace(id); goTo("place"); }}
-          session={session} onSession={setSession} start={(v, id) => goTo(v, id)} goals={goals} onGoals={setGoals} examCycle={examCycle} /> : loadingScreen)}
+          session={session} onSession={setSession} start={(v, id, course) => goTo(v, id, false, null, course ?? null)} goals={goals} onGoals={setGoals} examCycle={examCycle} /> : loadingScreen)}
         {view === "place" && place && snapshot && <PlaceScreen id={place} state={snapshot.state} guide={showGuide} onHome={() => goTo("home")}
           open={(v, id, note) => goTo(v === "dialogue" ? "dialogue" : v === "writing" ? "writing" : v === "practice" ? "practice" : v === "listening" ? "listening" : v === "external" ? "external" : v === "pictures" ? "pictures" : "reading", id, false,
             note ? { place: places.find(p => p.id === place)?.title_uk ?? "", text: note } : null)} />}
+        {view === "course" && !EMPTY_IN_RELEASE.course && snapshot && <CourseScreen unitId={startId} state={snapshot.state} goals={goals} onGoals={setGoals} onHome={() => goTo("home")}
+          onUnit={id => goTo("course", id)} onTask={(t, id) => goTo(t.view, t.id, false, null, id)} />}
         {view === "offline" && <OfflineScreen onHome={() => goTo("home")} />}
         {view === "data" && snapshot && <DataScreen repository={repository} examRepository={examRepository} voiceStore={voiceStore} snapshot={snapshot} onErased={s => { setSnapshot(s); setSession(null); setGoals(readGoals()); }} onHome={() => goTo("home")} />}
         {view === "exam" && !EMPTY_IN_RELEASE.exam && <Suspense fallback={loadingScreen}><ExamScreen repository={examRepository} voiceStore={voiceStore} onHome={() => goTo("home")} onFocus={onExamFocus}
           onLearn={skill => goTo(skill === "reading" ? "reading" : skill === "listening" ? "listening" : skill === "writing" ? "writing" : "dialogue")} /></Suspense>}
-        {view === "reading" && !EMPTY_IN_RELEASE.reading && snapshot && <ReadingScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} />}
-        {view === "practice" && !EMPTY_IN_RELEASE.practice && snapshot && <PracticeScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialCardId={startId} />}
+        {view === "reading" && !EMPTY_IN_RELEASE.reading && snapshot && <ReadingScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={taskBack} />}
+        {view === "practice" && !EMPTY_IN_RELEASE.practice && snapshot && <PracticeScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialCardId={startId}
+          back={courseBack} run={unitStep >= 0 ? unit!.steps[unitStep]!.tasks.map(t => t.id) : unit?.back && unit.back.id === startId ? [unit.back.id] : undefined} />}
         {view === "masterclass" && !EMPTY_IN_RELEASE.masterclass && snapshot && <MasterclassScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onListening={id => goTo("listening", id)} />}
         {view === "meaning" && !EMPTY_IN_RELEASE.meaning && snapshot && <R08Screen key={startId ?? "list"} repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId}
-          workshop={fromWorkshop ? { label: "До майстерні слабких місць", onBack: () => goTo("workshop") } : undefined} />}
+          workshop={fromWorkshop ? { label: "До майстерні слабких місць", onBack: () => goTo("workshop") } : courseBack ? { label: courseBack.label, onBack: courseBack.go } : undefined} />}
         {view === "library" && !EMPTY_IN_RELEASE.library && snapshot && <LibraryScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
         {view === "discovery" && !EMPTY_IN_RELEASE.discovery && snapshot && <DiscoveryScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId}
-          onMission={EMPTY_IN_RELEASE.pictures ? undefined : id => goTo("pictures", id)} />}
+          back={courseBack} onMission={EMPTY_IN_RELEASE.pictures ? undefined : id => goTo("pictures", id)} />}
         {view === "external" && !EMPTY_IN_RELEASE.external && snapshot && <ExternalMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
-        {view === "pictures" && !EMPTY_IN_RELEASE.pictures && snapshot && <PictureMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
+        {view === "pictures" && !EMPTY_IN_RELEASE.pictures && snapshot && <PictureMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={courseBack} />}
         {view === "media" && snapshot && <Suspense fallback={loadingScreen}><MediaScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")}
           focus={startId === "echo" ? "echo" : null}
           back={startId === "echo" ? { label: EMPTY_IN_RELEASE.dialogue ? "Назад до говоріння" : "Назад до діалогів", go: () => goTo("dialogue") } : undefined} /></Suspense>}
-        {view === "dialogue" && !EMPTY_IN_RELEASE.dialogue && snapshot && <DialogueScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} onEcho={() => goTo("media", "echo")} />}
-        {view === "writing" && !EMPTY_IN_RELEASE.writing && snapshot && <WritingClinicScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} />}
+        {view === "dialogue" && !EMPTY_IN_RELEASE.dialogue && snapshot && <DialogueScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={taskBack} onEcho={() => goTo("media", "echo")} />}
+        {view === "writing" && !EMPTY_IN_RELEASE.writing && snapshot && <WritingClinicScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={taskBack} />}
         {view === "diagnostic" && !EMPTY_IN_RELEASE.diagnostic && snapshot && <DiagnosticScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onOpen={to => goTo(to)} />}
-        {view === "listening" && !EMPTY_IN_RELEASE.listening && snapshot && <ListeningScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={scenarioBack} />}
+        {view === "listening" && !EMPTY_IN_RELEASE.listening && snapshot && <ListeningScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={taskBack} />}
         {view === "retention" && snapshot && <RetentionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} />}
         {view === "progress" && snapshot && <ProgressScreen state={snapshot.state} examRepository={examRepository} onHome={() => goTo("home")} onLearn={() => goTo("mission")} onPractice={() => goTo("practice")} onRetention={() => goTo("retention")} onExternal={() => goTo("external")} onPictures={() => goTo("pictures")} onExam={() => goTo("exam")} onPlace={id => { setPlace(id); goTo("place"); }} />}
         {view === "import" && snapshot && <ImportScreen repository={repository} current={snapshot} onImported={s => { setSnapshot(s); setSession(null); }} onHome={() => goTo("home")} />}

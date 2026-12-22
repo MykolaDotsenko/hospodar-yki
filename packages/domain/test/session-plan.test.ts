@@ -61,6 +61,14 @@ describe("session plan on 10, 20 or 30 minutes (DEC-01; docs/29 stage 3)", () =>
     expect(blockProgress(p.blocks[0]!, now, p.createdAt)).toMatchObject({ done: 1, of: 2 });
     expect(plan(blankState(), cands(), { minutes: 10 }).blocks.some(b => b.reasons.includes("RECALL_DUE"))).toBe(false);
   });
+  it("an open seven-day form check joins the review after grammar; done only by an answer saved after the plan", () => {
+    const p = plan(blankState(), cands({ review: { delayed: [], phrases: [], grammar: ["g1"], forms: ["si-kello"], recalls: ["oph-kurssi"] } }), { minutes: 10 });
+    expect(p.blocks[0]).toMatchObject({ kind: "review", minutes: 10, later: 0, reasons: ["GRAMMAR_DUE", "FORM_CHECK_DUE", "RECALL_DUE"] });
+    expect(p.blocks[0]!.items.map(i => [i.kind, i.id, i.store, i.done])).toEqual([["grammar", "g1", "attempts", "g1"], ["form", "si-kello", "attempts", "si-kello"], ["recall", "oph-kurssi", "diagnostics", "oph-kurssi-later"]]);
+    const at = (min: number): LearnerState => ({ ...blankState(), attempts: [{ taskId: "si-kello", firstCorrect: true, completedAt: new Date(NOW.getTime() + min * 60_000).toISOString() } as LearnerState["attempts"][number]] });
+    expect(blockProgress(p.blocks[0]!, at(-1), p.createdAt).pending.map(i => i.kind)).toEqual(["grammar", "form", "recall"]);
+    expect(blockProgress(p.blocks[0]!, at(1), p.createdAt)).toMatchObject({ done: 1, of: 3 });
+  });
   it("from 20 minutes on, ten minutes stay for something new; 10 minutes is one main thing", () => {
     const c = cands({ review: { delayed: [], phrases: ["p1", "p2", "p3", "p4", "p5", "p6"], grammar: [] }, weakSpot: { family: "f", retestDue: true, set: ["w1"] } });
     expect(plan(blankState(), c, { minutes: 10 }).blocks.map(b => b.kind)).toEqual(["review"]);

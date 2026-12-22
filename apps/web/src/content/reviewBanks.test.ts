@@ -19,7 +19,7 @@ describe("S2 reviewer workspace banks (docs/29 stage 1, QL-01)", () => {
   it("every content file a LEARN screen loads is reviewable here, except EXAM-only files", () => {
     const loaded = new Set<string>();
     for (const src of Object.values(sources)) {
-      for (const m of src.matchAll(/["'](?:\.\.\/)+((?:learning\/exercises|knowledge\/dictionaries)\/[^"'*]+\.json)["']/g)) loaded.add(m[1]!);
+      for (const m of src.matchAll(/["'](?:\.\.\/)+((?:learning\/exercises|learning\/plans|knowledge\/dictionaries)\/[^"'*]+\.json)["']/g)) loaded.add(m[1]!);
       for (const m of src.matchAll(/["'](?:\.\.\/)+((?:learning\/exercises|knowledge\/dictionaries)\/[^"']*)\*\.json["']/g)) loaded.add(m[1]! + "*");
     }
     expect(loaded.size).toBeGreaterThan(15);
@@ -45,7 +45,7 @@ describe("S2 reviewer workspace banks (docs/29 stage 1, QL-01)", () => {
     for (const { u } of units) {
       expect(u.id, u.file).toBeTruthy();
       expect(u.label.length, u.id).toBeGreaterThan(1);
-      if (!REVIEWABLE_SOURCE_CATALOGS.includes(u.file)) expect(u.file).toMatch(/^(learning\/exercises|knowledge\/dictionaries)\/[\w./-]+\.json$/);
+      if (!REVIEWABLE_SOURCE_CATALOGS.includes(u.file)) expect(u.file).toMatch(/^(learning\/exercises|learning\/plans|knowledge\/dictionaries)\/[\w./-]+\.json$/);
       expect(seen.has(`${u.file}#${u.id}`), `${u.file}#${u.id}`).toBe(false);
       seen.add(`${u.file}#${u.id}`);
     }

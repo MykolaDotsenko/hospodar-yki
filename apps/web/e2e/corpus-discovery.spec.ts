@@ -84,6 +84,11 @@ test("corpus discovery: hypothesis frozen before the rule, first answer before t
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
   await page.goto("./");
   await expect(page.getByTestId("nav-discovery")).toContainText("перевірка сьогодні: 1");
+  await expect(page.locator(".today")).toContainText(`Перевір на нових реченнях, без правила: «${set.title_uk}».`);     // the next step, not only a list row
+  await expect(page.locator(".today")).toContainText("Чому зараз: минув тиждень, відколи ти розбирав(ла) цю форму.");
+  await page.getByRole("button", { name: "Перевірити форму" }).click();
+  await expect(page.getByRole("heading", { name: "Перевірка через тиждень" })).toBeFocused();
+  await page.goto("./");
   await page.getByTestId("nav-discovery").click();
   const row = rows(page).filter({ hasText: set.title_uk });
   await expect(row).toContainText("перевірка сьогодні");

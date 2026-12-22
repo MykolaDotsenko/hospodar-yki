@@ -42,7 +42,7 @@ function Filled({ form }: { form: InputForm }) {
 }
 
 /** A set between its runs: sentences met, the contrast and the rule; the check's sentences only once it was answered. */
-export function InputReread({ set, status, state, onExit }: { set: InputSet; status: DiscoveryStatus; state: LearnerState; onExit: () => void }) {
+export function InputReread({ set, status, state, onExit, exitLabel = "До списку" }: { set: InputSet; status: DiscoveryStatus; state: LearnerState; onExit: () => void; exitLabel?: string }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const o = inputOutcomes(set.id, state.attempts);
@@ -64,7 +64,7 @@ export function InputReread({ set, status, state, onExit }: { set: InputSet; sta
           </ul>
         </div>
       ))}
-      <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку</button></div>
+      <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
     </section>
   );
 }

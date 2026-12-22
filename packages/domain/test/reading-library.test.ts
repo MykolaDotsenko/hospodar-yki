@@ -21,7 +21,7 @@ function read(state: d.LearnerState, t: d.LibraryText, how: "both" | "one" | "no
 }
 
 describe("graded reading library (extensive-reading, comprehensible-input)", () => {
-  it("reading library: forty original texts on four levels (A2.2 to B2.1), each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text", () => {
+  it("reading library: at least ten original texts on each of four levels (A2.2 to B2.1), each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text", () => {
     expect(texts.length).toBeGreaterThanOrEqual(40);
     expect(new Set(texts.map(t => t.id)).size).toBe(texts.length);
     for (const t of texts) {
