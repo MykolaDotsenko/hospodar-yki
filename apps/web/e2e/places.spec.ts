@@ -120,7 +120,7 @@ test("Господар persona: guides on home and place screens only — never 
   await expect(guide).toContainText("Ці двері чекають на твою першу спробу");
 
   // Inside a task: answer step and feedback — no persona (COG-07, IV-14).
-  await (await allQuests(page)).getByRole("button", { name: /Діалог · / }).click();
+  await (await allQuests(page)).getByRole("button", { name: /Діалог · Soitto huoltoyhtiöön/ }).click();
   await expect(guide).toHaveCount(0);
   await page.goto("./");
   await openLearn(page);

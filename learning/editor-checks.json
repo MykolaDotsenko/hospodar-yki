@@ -2830,6 +2830,67 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-dialogues",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-dialogues.md",
+      "not_checked_uk": "Перевірено девʼять нових діалогів B1 з рішенням учня (обидва шляхи розмови) і файл реплік партнера: фінську, звʼязність за будь-якого формулювання рішення, питання й цитати, українську. Редактор працював без доступу до словників у мережі. Записів на слух ніхто не перевіряв; складність на учнях не виміряно.",
+      "files": [
+        "learning/exercises/b1/contextual/dialogues-v1.json",
+        "learning/exercises/b1/contextual/negotiation-moves-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-10"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-11"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-12"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-13"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-14"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-15"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-16"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-17"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-18"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/negotiation-moves-v1.json",
+          "id": "negotiation-moves-v1"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

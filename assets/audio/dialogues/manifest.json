@@ -15,8 +15,8 @@
     "dataset_licence": "CC0-1.0"
   },
   "limits": "One synthetic male voice plays every partner: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; a mispronounced word is possible.",
-  "total_seconds": 167.75,
-  "total_bytes": 1009732,
+  "total_seconds": 446.02,
+  "total_bytes": 2644438,
   "items": [
     {
       "key": "ctx-dialog-01:1",
@@ -341,6 +341,492 @@
       "sha256": "b58a4cd48b39add775d5c584c2a0f34629335a825c80ef5571777438b0e6a25c",
       "text_sha256": "0b0623899cc2471de6d37fe2d6b11575b78db62df083ed49ca2535fc3f23a96b",
       "spoken_sha256": "0b0623899cc2471de6d37fe2d6b11575b78db62df083ed49ca2535fc3f23a96b"
+    },
+    {
+      "key": "ctx-dialog-10:1",
+      "path": "assets/audio/dialogues/ctx-dialog-10-t01.ogg",
+      "duration_seconds": 7.97,
+      "bytes": 44421,
+      "sha256": "75f96c174154f7e007159eea9f6e2852ab0810fe2543a44daf23fbfa2d1b173a",
+      "text_sha256": "3ddbf91f0572cc70aca31331b304475c0e34bc0a3c67761e1788283ab4f9dc5a",
+      "spoken_sha256": "3ddbf91f0572cc70aca31331b304475c0e34bc0a3c67761e1788283ab4f9dc5a"
+    },
+    {
+      "key": "ctx-dialog-10:3",
+      "path": "assets/audio/dialogues/ctx-dialog-10-t03.ogg",
+      "duration_seconds": 6.02,
+      "bytes": 34937,
+      "sha256": "de3aa1c4ad5ec5c45d615bc861cd92d6a846c44720d76f9ccbdec160801d3fc7",
+      "text_sha256": "36a6e5e980665b6b38d7139c357b0e1ae81014cb526ec4d36021dbe252a585de",
+      "spoken_sha256": "36a6e5e980665b6b38d7139c357b0e1ae81014cb526ec4d36021dbe252a585de"
+    },
+    {
+      "key": "ctx-dialog-10:5",
+      "path": "assets/audio/dialogues/ctx-dialog-10-t05.ogg",
+      "duration_seconds": 5.7,
+      "bytes": 32988,
+      "sha256": "b886f434b5eee2e203b9b78928d1774d4c06a974df4e91169e5f11045d4a9396",
+      "text_sha256": "cbf3c3f86f0aa16f241633d05fd1338b5cc6a78c4c486b4755b1728b04c87455",
+      "spoken_sha256": "cbf3c3f86f0aa16f241633d05fd1338b5cc6a78c4c486b4755b1728b04c87455"
+    },
+    {
+      "key": "ctx-dialog-10:7",
+      "path": "assets/audio/dialogues/ctx-dialog-10-t07.ogg",
+      "duration_seconds": 3.33,
+      "bytes": 20756,
+      "sha256": "4d9dc70a36c372be647b9c88b9e399d94aaaa53a420c512c2c79d5d397cb0123",
+      "text_sha256": "88432a39685d5fdcfb75821853e15d0e033204f4713c6f50708249f24bcba6ba",
+      "spoken_sha256": "88432a39685d5fdcfb75821853e15d0e033204f4713c6f50708249f24bcba6ba"
+    },
+    {
+      "key": "ctx-dialog-10:other:5",
+      "path": "assets/audio/dialogues/ctx-dialog-10-other-t05.ogg",
+      "duration_seconds": 5.3,
+      "bytes": 31314,
+      "sha256": "7dc9c1d08a2386d28701db1fd19534bda7908397d1377d1770cdf7421ff5b282",
+      "text_sha256": "38d2c74e7149fad90a24569e733ce6fac187bdd75e861bf50ab64b772c6cbcfc",
+      "spoken_sha256": "38d2c74e7149fad90a24569e733ce6fac187bdd75e861bf50ab64b772c6cbcfc"
+    },
+    {
+      "key": "ctx-dialog-10:other:7",
+      "path": "assets/audio/dialogues/ctx-dialog-10-other-t07.ogg",
+      "duration_seconds": 3.39,
+      "bytes": 22380,
+      "sha256": "15ba6d6ee5a18ff933cf2fdffb9a837578a08c5d9cd690f75f32342c99da1a35",
+      "text_sha256": "58419637afd895119abb543a7ed3b9e526656509d68d37da71ae4bb3cfe6e52e",
+      "spoken_sha256": "58419637afd895119abb543a7ed3b9e526656509d68d37da71ae4bb3cfe6e52e"
+    },
+    {
+      "key": "ctx-dialog-11:1",
+      "path": "assets/audio/dialogues/ctx-dialog-11-t01.ogg",
+      "duration_seconds": 8.54,
+      "bytes": 47415,
+      "sha256": "c7798f235fb8f550be9cab4575d91750720b33de7fb9e8d600c7d157acf7a162",
+      "text_sha256": "10dc4bbb339dc2ab717908dfc8c57273f071c1d918a342afb314d4ce79273807",
+      "spoken_sha256": "5f74c3696ac9d84a6f510e49f68566875df390e6d3ac1494e77f5bcc07239f44"
+    },
+    {
+      "key": "ctx-dialog-11:3",
+      "path": "assets/audio/dialogues/ctx-dialog-11-t03.ogg",
+      "duration_seconds": 8.64,
+      "bytes": 48887,
+      "sha256": "e3c10eaf494537aea80900fcb2921d28a3847e576ec15c4852a59d098d0a34b0",
+      "text_sha256": "7db9651f73aa6f8d46c9d247e95e6589351da8abcc33dae3cefda10d09c87d23",
+      "spoken_sha256": "7db9651f73aa6f8d46c9d247e95e6589351da8abcc33dae3cefda10d09c87d23"
+    },
+    {
+      "key": "ctx-dialog-11:5",
+      "path": "assets/audio/dialogues/ctx-dialog-11-t05.ogg",
+      "duration_seconds": 4.98,
+      "bytes": 28857,
+      "sha256": "c9a2197f0eb88feb43c0a304f158357dd0b932fc906d580a922e938e48a3f7e9",
+      "text_sha256": "432abf12431e798117fcb5ae25866c41ebe0cfa148b8f279181b1cf29789d67a",
+      "spoken_sha256": "432abf12431e798117fcb5ae25866c41ebe0cfa148b8f279181b1cf29789d67a"
+    },
+    {
+      "key": "ctx-dialog-11:7",
+      "path": "assets/audio/dialogues/ctx-dialog-11-t07.ogg",
+      "duration_seconds": 3.62,
+      "bytes": 23076,
+      "sha256": "1012186b215c58613e01c346b856d1204199a977f5c7df3261ce9ed92e054ef1",
+      "text_sha256": "2d734d49d1b5ef53924ac39958ddde75514a006f0c98ab3077db538540e3c545",
+      "spoken_sha256": "2d734d49d1b5ef53924ac39958ddde75514a006f0c98ab3077db538540e3c545"
+    },
+    {
+      "key": "ctx-dialog-11:other:5",
+      "path": "assets/audio/dialogues/ctx-dialog-11-other-t05.ogg",
+      "duration_seconds": 4.69,
+      "bytes": 27782,
+      "sha256": "53e69f2414b9ca58e1256259a7b4b2079e533d0f5dd769c4ac89038e984c8f1a",
+      "text_sha256": "0cd963a622802b852d71f8b26c5aa50ac309bbaa825ce352babd39ad4b56afdc",
+      "spoken_sha256": "0cd963a622802b852d71f8b26c5aa50ac309bbaa825ce352babd39ad4b56afdc"
+    },
+    {
+      "key": "ctx-dialog-11:other:7",
+      "path": "assets/audio/dialogues/ctx-dialog-11-other-t07.ogg",
+      "duration_seconds": 4.03,
+      "bytes": 23782,
+      "sha256": "8d1cd439255509fd93510b19aaae0416d5a50555679be94ee1b3d1a8d8004d2f",
+      "text_sha256": "52b3c1a122b1fe6e79551213b8eb95b7d34d1c947d8fa4dc9f48db9b530787ed",
+      "spoken_sha256": "52b3c1a122b1fe6e79551213b8eb95b7d34d1c947d8fa4dc9f48db9b530787ed"
+    },
+    {
+      "key": "ctx-dialog-12:1",
+      "path": "assets/audio/dialogues/ctx-dialog-12-t01.ogg",
+      "duration_seconds": 4.43,
+      "bytes": 26838,
+      "sha256": "272b3f130d7f9f38d17212c08c10a884a264c48080e87186eaf605e0b0e71f97",
+      "text_sha256": "5b90d8af63dea442b9301d88fde458a230e0ee7ee8f19aae1c069007be52d86c",
+      "spoken_sha256": "5b90d8af63dea442b9301d88fde458a230e0ee7ee8f19aae1c069007be52d86c"
+    },
+    {
+      "key": "ctx-dialog-12:3",
+      "path": "assets/audio/dialogues/ctx-dialog-12-t03.ogg",
+      "duration_seconds": 5.73,
+      "bytes": 33538,
+      "sha256": "aae282f8b8505287d24e66cc336f465328e32ff7eb149e07e2fb1246f83a4463",
+      "text_sha256": "2cecafd5c062c15f6462560216ca8a0e039b6689f00e38c6433d612df3bc00c3",
+      "spoken_sha256": "6c0dc94b11f7f89d2695a092d710645ef6ce20bde9bda91ab8afb9bc775e665e"
+    },
+    {
+      "key": "ctx-dialog-12:5",
+      "path": "assets/audio/dialogues/ctx-dialog-12-t05.ogg",
+      "duration_seconds": 4.45,
+      "bytes": 26488,
+      "sha256": "9fde21e02a90da13bb5af53f2105230f6a396c3d729fd05db0f2888881da9875",
+      "text_sha256": "1025351020a30e41c45138b0b21ebb46cd8335c8be643683656e344776bdaf51",
+      "spoken_sha256": "1025351020a30e41c45138b0b21ebb46cd8335c8be643683656e344776bdaf51"
+    },
+    {
+      "key": "ctx-dialog-12:7",
+      "path": "assets/audio/dialogues/ctx-dialog-12-t07.ogg",
+      "duration_seconds": 5.34,
+      "bytes": 31700,
+      "sha256": "0f0f6661ffe3ebf00bc6fa5b3df7b6cbe6b1cf3ce5d3901f5e3e7047c9fd0290",
+      "text_sha256": "f1ebc3af81fb34e3a7fbc3e36d084873f640a3e699f9f63588448dc065f16428",
+      "spoken_sha256": "f1ebc3af81fb34e3a7fbc3e36d084873f640a3e699f9f63588448dc065f16428"
+    },
+    {
+      "key": "ctx-dialog-12:other:5",
+      "path": "assets/audio/dialogues/ctx-dialog-12-other-t05.ogg",
+      "duration_seconds": 6.74,
+      "bytes": 38231,
+      "sha256": "d48772551fcd51b7d75d9f3fcd47edfdddae1c713504b6252d7e1274a57ce774",
+      "text_sha256": "b712ba718bef65509de5ca66f55227cdc7852d413bd2f370ef8b586354dbf48e",
+      "spoken_sha256": "b712ba718bef65509de5ca66f55227cdc7852d413bd2f370ef8b586354dbf48e"
+    },
+    {
+      "key": "ctx-dialog-12:other:7",
+      "path": "assets/audio/dialogues/ctx-dialog-12-other-t07.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 14173,
+      "sha256": "7ae43100ff46f531cdfe4afde2789e0f4ac89307fe42d3f38231b11d50472be6",
+      "text_sha256": "8f8edd3a17642d4c0bd9311fadc7241618230a09342e585526c35bfeca9a8296",
+      "spoken_sha256": "8f8edd3a17642d4c0bd9311fadc7241618230a09342e585526c35bfeca9a8296"
+    },
+    {
+      "key": "ctx-dialog-13:1",
+      "path": "assets/audio/dialogues/ctx-dialog-13-t01.ogg",
+      "duration_seconds": 5.74,
+      "bytes": 33245,
+      "sha256": "2c0d13b127d08e35d0f4457114eca367ef511b18c32c91f829d649a920febb45",
+      "text_sha256": "5d7437d55c9d6d8b892ab033a212bd368ece6c090e2a7214b744ca9ad0786181",
+      "spoken_sha256": "5d7437d55c9d6d8b892ab033a212bd368ece6c090e2a7214b744ca9ad0786181"
+    },
+    {
+      "key": "ctx-dialog-13:3",
+      "path": "assets/audio/dialogues/ctx-dialog-13-t03.ogg",
+      "duration_seconds": 5.41,
+      "bytes": 31200,
+      "sha256": "50eb41372a32630d4dba75eabf0d4391a940e8a11821d091ee57e2664a51b962",
+      "text_sha256": "03543de9a53f1a476d6d1556a13fc6599c7726a82ca3029906f3b502cf6ca693",
+      "spoken_sha256": "03543de9a53f1a476d6d1556a13fc6599c7726a82ca3029906f3b502cf6ca693"
+    },
+    {
+      "key": "ctx-dialog-13:5",
+      "path": "assets/audio/dialogues/ctx-dialog-13-t05.ogg",
+      "duration_seconds": 5.25,
+      "bytes": 31675,
+      "sha256": "462621d2a69f9862d71bdecf182d18ba3dcb27c03bebe5441b462dfc624eca2a",
+      "text_sha256": "c1c4d4e76d6356e8c843b3ac9ac64d9243a6a79a9f36d47631821f2c393f1a24",
+      "spoken_sha256": "c1c4d4e76d6356e8c843b3ac9ac64d9243a6a79a9f36d47631821f2c393f1a24"
+    },
+    {
+      "key": "ctx-dialog-13:7",
+      "path": "assets/audio/dialogues/ctx-dialog-13-t07.ogg",
+      "duration_seconds": 2.77,
+      "bytes": 18606,
+      "sha256": "8ca8811e0cedc72fdf76eda1999c493ff45dacc8f98aa03c381ad1336c1c3a93",
+      "text_sha256": "7b7a2e52a5d512284d668d2422e6641f558c7ba94c523a1b41e063d9092502af",
+      "spoken_sha256": "7b7a2e52a5d512284d668d2422e6641f558c7ba94c523a1b41e063d9092502af"
+    },
+    {
+      "key": "ctx-dialog-13:other:5",
+      "path": "assets/audio/dialogues/ctx-dialog-13-other-t05.ogg",
+      "duration_seconds": 6.1,
+      "bytes": 36561,
+      "sha256": "836caac99d6640639c1e68c18bc119aa838480685a12ba82b2dc4fd1d373cb4e",
+      "text_sha256": "5b7387a4c21ab3add388806efd4b589e8b42b3a7f5107aaa37e617064197306d",
+      "spoken_sha256": "5b7387a4c21ab3add388806efd4b589e8b42b3a7f5107aaa37e617064197306d"
+    },
+    {
+      "key": "ctx-dialog-13:other:7",
+      "path": "assets/audio/dialogues/ctx-dialog-13-other-t07.ogg",
+      "duration_seconds": 2.96,
+      "bytes": 18326,
+      "sha256": "9c9bd4f71a959ad5c2e848d70f72997837fb87d828e4d887ab4e03902ab133ab",
+      "text_sha256": "e835c5c00596a3afa4c943ea3a0235aa472a0c53cda2f82cf28e70a9f5611808",
+      "spoken_sha256": "e835c5c00596a3afa4c943ea3a0235aa472a0c53cda2f82cf28e70a9f5611808"
+    },
+    {
+      "key": "ctx-dialog-14:1",
+      "path": "assets/audio/dialogues/ctx-dialog-14-t01.ogg",
+      "duration_seconds": 3.79,
+      "bytes": 24012,
+      "sha256": "90ce5cae789e626dc796d3c3d8b749fe848104bb1b02d3c2da2ffe6e0fdb639a",
+      "text_sha256": "7eaac32a850741fea22b621779d091d149238c44964fe67e0415e655f3f7a140",
+      "spoken_sha256": "7eaac32a850741fea22b621779d091d149238c44964fe67e0415e655f3f7a140"
+    },
+    {
+      "key": "ctx-dialog-14:3",
+      "path": "assets/audio/dialogues/ctx-dialog-14-t03.ogg",
+      "duration_seconds": 8.21,
+      "bytes": 44782,
+      "sha256": "f7fc4d063499ae09dfa9070f490f287e783a9cc51952aa102705a860fa70756c",
+      "text_sha256": "43f85f1f886453470b456e38a7b6b8f738e3d4703bfcf884d62a356ddd5e356f",
+      "spoken_sha256": "43f85f1f886453470b456e38a7b6b8f738e3d4703bfcf884d62a356ddd5e356f"
+    },
+    {
+      "key": "ctx-dialog-14:5",
+      "path": "assets/audio/dialogues/ctx-dialog-14-t05.ogg",
+      "duration_seconds": 6.34,
+      "bytes": 36132,
+      "sha256": "7a41b212a321801bf08853938179121aaccdd768dd7e0ec2d624bd2b9bffbbd5",
+      "text_sha256": "d3ede8647af2c8f587781635f52bac24ab0d829e7a29e870869ab020a092c4b0",
+      "spoken_sha256": "d3ede8647af2c8f587781635f52bac24ab0d829e7a29e870869ab020a092c4b0"
+    },
+    {
+      "key": "ctx-dialog-14:7",
+      "path": "assets/audio/dialogues/ctx-dialog-14-t07.ogg",
+      "duration_seconds": 3.2,
+      "bytes": 19697,
+      "sha256": "5b0e01369bcfa7a068086ec3fd657923305f362cc29bf768cbc0c56be84c190a",
+      "text_sha256": "072337a48a9d6923b88e5a20748f62efa9365b33cc000fc6cb83d572b48aa788",
+      "spoken_sha256": "072337a48a9d6923b88e5a20748f62efa9365b33cc000fc6cb83d572b48aa788"
+    },
+    {
+      "key": "ctx-dialog-14:other:5",
+      "path": "assets/audio/dialogues/ctx-dialog-14-other-t05.ogg",
+      "duration_seconds": 5.39,
+      "bytes": 30949,
+      "sha256": "d2d941de68f539ff362b9b04ad5374c41e254361f728fc7ca25d3a36453a7edf",
+      "text_sha256": "2d6d97de723bc45f32e5a7c5459ccf438a9cf3f7856cfd6ff17ae618681ebf0a",
+      "spoken_sha256": "2d6d97de723bc45f32e5a7c5459ccf438a9cf3f7856cfd6ff17ae618681ebf0a"
+    },
+    {
+      "key": "ctx-dialog-14:other:7",
+      "path": "assets/audio/dialogues/ctx-dialog-14-other-t07.ogg",
+      "duration_seconds": 4.27,
+      "bytes": 25723,
+      "sha256": "b620e06168b8701014d7e647580562b603253744e4d3a72fa4c9765eb05d924a",
+      "text_sha256": "c70ad2d57946453cd0ebc76a2fe91e3ccb6affab0e2f7fca3829d7b080aea928",
+      "spoken_sha256": "c70ad2d57946453cd0ebc76a2fe91e3ccb6affab0e2f7fca3829d7b080aea928"
+    },
+    {
+      "key": "ctx-dialog-15:1",
+      "path": "assets/audio/dialogues/ctx-dialog-15-t01.ogg",
+      "duration_seconds": 2.26,
+      "bytes": 15461,
+      "sha256": "179c061d874f75ff1194d15a2ed1e8d188246fd90b29141f44edd0d3055a5b34",
+      "text_sha256": "1f9faf6f619963f107a91f22bd82ff4cea39c2b96d490dfe7ed0ef0ac8bc7785",
+      "spoken_sha256": "1f9faf6f619963f107a91f22bd82ff4cea39c2b96d490dfe7ed0ef0ac8bc7785"
+    },
+    {
+      "key": "ctx-dialog-15:3",
+      "path": "assets/audio/dialogues/ctx-dialog-15-t03.ogg",
+      "duration_seconds": 7.55,
+      "bytes": 43769,
+      "sha256": "7307c10e378919a67cc13c73d30928de4a6548c9f66e052c9bc926abbf508e99",
+      "text_sha256": "4ce434066303496cb8ed8c99b58792bcf52142ecf522e669ceac330e9beb0215",
+      "spoken_sha256": "f5e95d10a4798dd4b9b11930e4c8ac9a587c4fc8deee1a10b8603ff68831bf1b"
+    },
+    {
+      "key": "ctx-dialog-15:5",
+      "path": "assets/audio/dialogues/ctx-dialog-15-t05.ogg",
+      "duration_seconds": 4.72,
+      "bytes": 27700,
+      "sha256": "b48c8f0f5774ba5019891c883a49d0d004d9d38bf5efe8eeba8e433b22f7422b",
+      "text_sha256": "3265b7f0e8f963e66e8b54c3e332b5805e4be0b0bcdc7cb3d44432d4e696d644",
+      "spoken_sha256": "3265b7f0e8f963e66e8b54c3e332b5805e4be0b0bcdc7cb3d44432d4e696d644"
+    },
+    {
+      "key": "ctx-dialog-15:7",
+      "path": "assets/audio/dialogues/ctx-dialog-15-t07.ogg",
+      "duration_seconds": 4.29,
+      "bytes": 25729,
+      "sha256": "3d6311ccecf05d2332e98cce7bf484a311f6f0db43bbc8dac4f9610da4ccc8a3",
+      "text_sha256": "538c296cd7cb2e25d936cd1c971591db2fa8911819203bd2a5b560ecea6966fa",
+      "spoken_sha256": "538c296cd7cb2e25d936cd1c971591db2fa8911819203bd2a5b560ecea6966fa"
+    },
+    {
+      "key": "ctx-dialog-15:other:5",
+      "path": "assets/audio/dialogues/ctx-dialog-15-other-t05.ogg",
+      "duration_seconds": 8.8,
+      "bytes": 47969,
+      "sha256": "bd562fabc6491e6526914a7b71d992de08fb4a7365a039e191300c8576cecf40",
+      "text_sha256": "a206e82b0b96b8dfe453d685f951b4757285ca8f81406bab33bf7f2be8907ce8",
+      "spoken_sha256": "46121328a85c84fe4856936c23ef2e8bbe727e1b188fa2187f062ba6aea16fe9"
+    },
+    {
+      "key": "ctx-dialog-15:other:7",
+      "path": "assets/audio/dialogues/ctx-dialog-15-other-t07.ogg",
+      "duration_seconds": 4.32,
+      "bytes": 26431,
+      "sha256": "95aa783a42712f6ab556ac4ad5cc89e3bd591081e0ff0f7fbb30e67fe73c4896",
+      "text_sha256": "f998cf7239cd1d0ff6335bf93f2bc5ea9e943deff88218bc7673dce635669958",
+      "spoken_sha256": "f998cf7239cd1d0ff6335bf93f2bc5ea9e943deff88218bc7673dce635669958"
+    },
+    {
+      "key": "ctx-dialog-16:1",
+      "path": "assets/audio/dialogues/ctx-dialog-16-t01.ogg",
+      "duration_seconds": 6.43,
+      "bytes": 36520,
+      "sha256": "2cc146e17909d8358cba197a32e6978b95541b7bd4bd6d15fc08fb4f8d4ddae9",
+      "text_sha256": "7ed4cdaa12cd490b33e74cc02eb5a574fa539b20f31601947f6987aab10eacff",
+      "spoken_sha256": "7ed4cdaa12cd490b33e74cc02eb5a574fa539b20f31601947f6987aab10eacff"
+    },
+    {
+      "key": "ctx-dialog-16:3",
+      "path": "assets/audio/dialogues/ctx-dialog-16-t03.ogg",
+      "duration_seconds": 7.66,
+      "bytes": 44328,
+      "sha256": "b7e07478a90e24d7e20ea684089bb5a7f43f1322cd26ce0b4ac440cb07a11a36",
+      "text_sha256": "3b5597568c0cfb4c3d6732c88b6425f6af1b22b1f77cdcb3889718c5a83ee95f",
+      "spoken_sha256": "3b5597568c0cfb4c3d6732c88b6425f6af1b22b1f77cdcb3889718c5a83ee95f"
+    },
+    {
+      "key": "ctx-dialog-16:5",
+      "path": "assets/audio/dialogues/ctx-dialog-16-t05.ogg",
+      "duration_seconds": 6.22,
+      "bytes": 36466,
+      "sha256": "465e703fcf68da8e4387912f1844d117d794b843de4a6306ce6172a07bafe4d4",
+      "text_sha256": "41909a45983d7d60bda318234d568c79c8bc5b4b25630e48dabbb44e29439ee9",
+      "spoken_sha256": "41909a45983d7d60bda318234d568c79c8bc5b4b25630e48dabbb44e29439ee9"
+    },
+    {
+      "key": "ctx-dialog-16:7",
+      "path": "assets/audio/dialogues/ctx-dialog-16-t07.ogg",
+      "duration_seconds": 3.9,
+      "bytes": 24213,
+      "sha256": "0441bdecab957946aadbae30577cf3eba2e5b4fafeb00f6d5dd39a8655eb67c9",
+      "text_sha256": "80b2a535c551893e0c297a67df743772b8806fa088763c7dc9035633eeade4e8",
+      "spoken_sha256": "80b2a535c551893e0c297a67df743772b8806fa088763c7dc9035633eeade4e8"
+    },
+    {
+      "key": "ctx-dialog-16:other:5",
+      "path": "assets/audio/dialogues/ctx-dialog-16-other-t05.ogg",
+      "duration_seconds": 5.87,
+      "bytes": 32477,
+      "sha256": "dd846ddb7d8a4669d63f8478a9c9fc056335f2924b1d9852194aaf0e64167403",
+      "text_sha256": "95a06b0df86515e068097879ebb900259fdbb8fbd240554fb33ceced1592f388",
+      "spoken_sha256": "95a06b0df86515e068097879ebb900259fdbb8fbd240554fb33ceced1592f388"
+    },
+    {
+      "key": "ctx-dialog-16:other:7",
+      "path": "assets/audio/dialogues/ctx-dialog-16-other-t07.ogg",
+      "duration_seconds": 3.89,
+      "bytes": 23275,
+      "sha256": "15776b6ce96f7454cdafe3fc6a1a500036cd481ff4ad431272fee935b89364db",
+      "text_sha256": "1f2326b01b5f43df209d0bd1251fa18048c90585e8fa9adb85156677aaf02267",
+      "spoken_sha256": "1f2326b01b5f43df209d0bd1251fa18048c90585e8fa9adb85156677aaf02267"
+    },
+    {
+      "key": "ctx-dialog-17:1",
+      "path": "assets/audio/dialogues/ctx-dialog-17-t01.ogg",
+      "duration_seconds": 4.58,
+      "bytes": 27073,
+      "sha256": "289afa0acb76e1aacae4352b7d1db6f5fa8a4c3cb8ab52b3123703f55db16c73",
+      "text_sha256": "bd8409ba6a82928795aa01d029d376c97f40243af00d8ebed7727d2d330aec89",
+      "spoken_sha256": "bd8409ba6a82928795aa01d029d376c97f40243af00d8ebed7727d2d330aec89"
+    },
+    {
+      "key": "ctx-dialog-17:3",
+      "path": "assets/audio/dialogues/ctx-dialog-17-t03.ogg",
+      "duration_seconds": 6.03,
+      "bytes": 34193,
+      "sha256": "e62be13d467b4e77f1022c05a296902dfd091c4f7ffdb30652e9c9e6916e67af",
+      "text_sha256": "0fcba526fb8c4bb0ddc2b912ad0f93d34666d686cf40d4012c7caa76b1eb37e3",
+      "spoken_sha256": "0fcba526fb8c4bb0ddc2b912ad0f93d34666d686cf40d4012c7caa76b1eb37e3"
+    },
+    {
+      "key": "ctx-dialog-17:5",
+      "path": "assets/audio/dialogues/ctx-dialog-17-t05.ogg",
+      "duration_seconds": 4.3,
+      "bytes": 26225,
+      "sha256": "396f5aaee8df88415a166d470dd6c82ff52659e53010e026ae2f430c0d8e5e90",
+      "text_sha256": "7b325a925a18a4e73eb13c882a5fc9ae02b047fef94cea936b1a36dc5b4d174b",
+      "spoken_sha256": "7b325a925a18a4e73eb13c882a5fc9ae02b047fef94cea936b1a36dc5b4d174b"
+    },
+    {
+      "key": "ctx-dialog-17:7",
+      "path": "assets/audio/dialogues/ctx-dialog-17-t07.ogg",
+      "duration_seconds": 3.84,
+      "bytes": 22982,
+      "sha256": "06474d24dd9dc50e4da3e93fe9be7d7e5ab48d645635e44f0aa2607f3bf5f59d",
+      "text_sha256": "85d5b789ae417b0515b24e093193c16330f99fcb86acbb701ecd0fc5ce55ac93",
+      "spoken_sha256": "85d5b789ae417b0515b24e093193c16330f99fcb86acbb701ecd0fc5ce55ac93"
+    },
+    {
+      "key": "ctx-dialog-17:other:5",
+      "path": "assets/audio/dialogues/ctx-dialog-17-other-t05.ogg",
+      "duration_seconds": 4.54,
+      "bytes": 26972,
+      "sha256": "b669a90fa6920da0211ee5af8af2ca31f7fef1499f624cc4087ee4a125bb9a6a",
+      "text_sha256": "21cef5366bfc1b81556efc97cb58d1a66a9484dbc342df7370214c37904536b4",
+      "spoken_sha256": "21cef5366bfc1b81556efc97cb58d1a66a9484dbc342df7370214c37904536b4"
+    },
+    {
+      "key": "ctx-dialog-17:other:7",
+      "path": "assets/audio/dialogues/ctx-dialog-17-other-t07.ogg",
+      "duration_seconds": 2.69,
+      "bytes": 16970,
+      "sha256": "608a38fd15d5cec0e02e3e8873fba7e9e97e98f600a2b9cccb13f6be31cf8c1b",
+      "text_sha256": "05cb368c815a2e6bd2bfc43e2a965dc9f5f731227f529bd9676604f90e7d65dc",
+      "spoken_sha256": "05cb368c815a2e6bd2bfc43e2a965dc9f5f731227f529bd9676604f90e7d65dc"
+    },
+    {
+      "key": "ctx-dialog-18:1",
+      "path": "assets/audio/dialogues/ctx-dialog-18-t01.ogg",
+      "duration_seconds": 5.73,
+      "bytes": 33547,
+      "sha256": "0f980dc104e2a3e672fbec0921006a5c7493c15dff706d32208291b64e2bb8b3",
+      "text_sha256": "a6dafce713804c62e6977cf53cb27e25a4f4d19cdec36a1920cb4bd4cab96150",
+      "spoken_sha256": "a6dafce713804c62e6977cf53cb27e25a4f4d19cdec36a1920cb4bd4cab96150"
+    },
+    {
+      "key": "ctx-dialog-18:3",
+      "path": "assets/audio/dialogues/ctx-dialog-18-t03.ogg",
+      "duration_seconds": 6.16,
+      "bytes": 36248,
+      "sha256": "c17aa10f27e9b2abe8e7f25b9be72317ef285d488a1853d4de75bfc24deaf95e",
+      "text_sha256": "7fef5c642f01ab033150436c99f46ef0155b9aa237df1299c1d36883cd4e4fcf",
+      "spoken_sha256": "7fef5c642f01ab033150436c99f46ef0155b9aa237df1299c1d36883cd4e4fcf"
+    },
+    {
+      "key": "ctx-dialog-18:5",
+      "path": "assets/audio/dialogues/ctx-dialog-18-t05.ogg",
+      "duration_seconds": 6.8,
+      "bytes": 38960,
+      "sha256": "0cc34dcef442c8708b9342aae90260234242a1ceb47488726bc641e4cdb58458",
+      "text_sha256": "cba8eaabbd9e583737284778bdce80f09e95c9db41de271370f61037b9f5e50e",
+      "spoken_sha256": "cba8eaabbd9e583737284778bdce80f09e95c9db41de271370f61037b9f5e50e"
+    },
+    {
+      "key": "ctx-dialog-18:7",
+      "path": "assets/audio/dialogues/ctx-dialog-18-t07.ogg",
+      "duration_seconds": 3.82,
+      "bytes": 22312,
+      "sha256": "9ce82ffe31f266ee843fceebf1b39909bb08a29a134ea7280146419ba6fbf25e",
+      "text_sha256": "73987cfc89a1dbb280703e38f96545f4c2d24ca063b74018ebbb958352ca4334",
+      "spoken_sha256": "73987cfc89a1dbb280703e38f96545f4c2d24ca063b74018ebbb958352ca4334"
+    },
+    {
+      "key": "ctx-dialog-18:other:5",
+      "path": "assets/audio/dialogues/ctx-dialog-18-other-t05.ogg",
+      "duration_seconds": 4.66,
+      "bytes": 27363,
+      "sha256": "496c8a626936fb7cff22951654665ae4b8779d3c19a1a38319c79b22078473be",
+      "text_sha256": "4285d8a1384b276d3f1bb1490d53024be75d19e18d3fc8d0a0f0347d0ce2105a",
+      "spoken_sha256": "4285d8a1384b276d3f1bb1490d53024be75d19e18d3fc8d0a0f0347d0ce2105a"
+    },
+    {
+      "key": "ctx-dialog-18:other:7",
+      "path": "assets/audio/dialogues/ctx-dialog-18-other-t07.ogg",
+      "duration_seconds": 4.96,
+      "bytes": 29052,
+      "sha256": "bc4f167cbfa2f968f08689676317bddb667f78efb498f18aa8553954071f8924",
+      "text_sha256": "fb1fe487534a90120dce1b7b278d7b1ae64e7d8b8bad9cf8bd1e01820d1b189b",
+      "spoken_sha256": "fb1fe487534a90120dce1b7b278d7b1ae64e7d8b8bad9cf8bd1e01820d1b189b"
     },
     {
       "key": "clarify:0",

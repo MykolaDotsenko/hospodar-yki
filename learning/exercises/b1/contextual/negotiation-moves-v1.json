@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "id": "negotiation-moves-v1",
   "created_at": "2026-11-11",
-  "name": "Negotiation-of-meaning moves for the 9 functional dialogues",
+  "name": "Negotiation-of-meaning moves for the 18 functional dialogues",
   "origin": "project_original_draft",
   "review_status": "editorial_draft_pending_S2_review",
   "is_official_exam_content": false,
   "licensing": "Project-authored original prompts; not copied from any external YKI or textbook material.",
-  "rationale_uk": "Партнер у розмові не зрозумів → учень каже те саме іншими словами; після власного розіграшу ситуації умова змінюється, і учень пристосовується. Це інструкції до завдання, а не ключі: відповіді учня не оцінюються. Регістр (sinä/te) і добір пар має підтвердити S2-викладач.",
+  "rationale_uk": "Партнер у розмові не зрозумів → учень каже те саме іншими словами; після власного розіграшу ситуації умова змінюється, і учень пристосовується. Це інструкції до завдання, а не ключі: відповіді учня не оцінюються. Регістр (sinä/te) і добір пар перевіряє мовний редактор.",
   "clarification_requests_fi": [
     "Anteeksi, en ihan ymmärtänyt. Voisitko sanoa sen toisin sanoin?",
     "Anteeksi, en saanut selvää. Voisitko toistaa hitaammin ja lyhyemmin?",
@@ -17,7 +17,9 @@
     "Tilanne muuttuu: sinulla on kiire. Sano asiasi lyhyesti, yhdellä tai kahdella lauseella, ja kysy, voitteko jatkaa myöhemmin.",
     "Tilanne muuttuu: toinen ehdottaa aikaa tai ratkaisua, joka ei sovi sinulle. Kieltäydy kohteliaasti, kerro syy ja ehdota toista vaihtoehtoa.",
     "Tilanne muuttuu: puhut nyt virkailijan kanssa, et tuttavan. Sano sama asia kohteliaammin.",
-    "Tilanne muuttuu: toinen ei voi auttaa juuri nyt. Kysy, kuka voi auttaa tai milloin voit ottaa yhteyttä uudelleen."
+    "Tilanne muuttuu: toinen ei voi auttaa juuri nyt. Kysy, kuka voi auttaa tai milloin voit ottaa yhteyttä uudelleen.",
+    "Tilanne muuttuu: toinen on eri mieltä kanssasi. Anna uusi perustelu ja kysy, mitä hän siitä ajattelee.",
+    "Tilanne muuttuu: huomaat, että ymmärsit yhden asian väärin. Pyydä anteeksi, tarkista asia ja korjaa, mitä sanoit."
   ],
   "pairing": {
     "ctx-dialog-01": {
@@ -64,11 +66,56 @@
       "repair_turn": 2,
       "clarification": 2,
       "condition_change": 2
+    },
+    "ctx-dialog-10": {
+      "repair_turn": 2,
+      "clarification": 1,
+      "condition_change": 5
+    },
+    "ctx-dialog-11": {
+      "repair_turn": 2,
+      "clarification": 0,
+      "condition_change": 1
+    },
+    "ctx-dialog-12": {
+      "repair_turn": 2,
+      "clarification": 2,
+      "condition_change": 5
+    },
+    "ctx-dialog-13": {
+      "repair_turn": 2,
+      "clarification": 0,
+      "condition_change": 1
+    },
+    "ctx-dialog-14": {
+      "repair_turn": 2,
+      "clarification": 0,
+      "condition_change": 1
+    },
+    "ctx-dialog-15": {
+      "repair_turn": 2,
+      "clarification": 1,
+      "condition_change": 1
+    },
+    "ctx-dialog-16": {
+      "repair_turn": 2,
+      "clarification": 0,
+      "condition_change": 1
+    },
+    "ctx-dialog-17": {
+      "repair_turn": 2,
+      "clarification": 0,
+      "condition_change": 4
+    },
+    "ctx-dialog-18": {
+      "repair_turn": 2,
+      "clarification": 2,
+      "condition_change": 4
     }
   },
   "editor_check": {
     "schema": "hospodar-editor-check-v1",
-    "round": "2026-12-19",
-    "content_hash": "sha256:b86302f83ddd8566d000d3de734035844b97e3183b688e27d9d3acb0ad9daccf"
+    "round": "2026-12-22-dialogues",
+    "content_hash": "sha256:45be58cb7a6d2b08a976e05da1d048264cfcfc297056def90e8321d77fd765fa"
   }
 }

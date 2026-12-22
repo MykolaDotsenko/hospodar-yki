@@ -19,6 +19,30 @@
         "kello 15.",
         "kello viisitoista."
       ]
+    ],
+    "ctx-dialog-11:1": [
+      [
+        "25 euroa",
+        "kaksikymmentäviisi euroa"
+      ]
+    ],
+    "ctx-dialog-12:3": [
+      [
+        "60 euroa",
+        "kuusikymmentä euroa"
+      ]
+    ],
+    "ctx-dialog-15:3": [
+      [
+        "kello 15.",
+        "kello viisitoista."
+      ]
+    ],
+    "ctx-dialog-15:other:5": [
+      [
+        "kello 9.30.",
+        "kello yhdeksän kolmekymmentä."
+      ]
     ]
   }
 }

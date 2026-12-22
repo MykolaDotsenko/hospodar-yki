@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "created_at": "2026-10-21",
-  "name": "9 new functional B1 dialogues",
-  "count_dialogues": 9,
-  "count_turns": 72,
-  "count_questions": 18,
+  "name": "18 functional dialogues: nine A2.2–B1 with one course, nine B1 with the learner's own decision",
+  "count_dialogues": 18,
+  "count_turns": 180,
+  "count_questions": 45,
   "not_official_yki": true,
   "warning": "Scripts only; NOT actual listening tests until licensed voice recordings with matching checked transcripts exist.",
   "items": [
@@ -672,6 +672,1086 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-19",
         "content_hash": "sha256:d1c3a3791d0ad015ebe7e4b428923168010c5638000a56a39cafe8a1bc59fa57"
+      }
+    },
+    {
+      "id": "ctx-dialog-10",
+      "theme": "identity",
+      "title_fi": "Uusi naapuri rappukäytävässä",
+      "situation_uk": "Ти саме вселяєшся в новий будинок і зустрічаєш на сходах сусіда Лаурі. Мета: познайомитися й відповісти на його запрошення так, як вирішиш.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Hei! Muutin juuri tähän taloon, kolmanteen kerrokseen.",
+          "intent_uk": "Привітайся й скажи, що ти щойно переїхав(ла) в цей будинок, на третій поверх."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hei, tervetuloa taloon! Minä olen Lauri ja asun ensimmäisessä kerroksessa. Mistä päin olet kotoisin?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Olen Ukrainasta. Olen asunut Suomessa kaksi vuotta ja opiskelen suomea.",
+          "intent_uk": "Скажи, звідки ти, скільки вже живеш у Фінляндії і що вивчаєш фінську мову."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hauska tutustua! Meillä on lauantaina pihatalkoot ja sen jälkeen kahvit. Tuletko mukaan?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Kiitos kutsusta, tulen mielelläni!",
+          "intent_uk": "Виріши: прийми запрошення або ввічливо відмовся й поясни чому."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hienoa! Aloitamme aamulla kymmeneltä. Ota työhanskat mukaan, jos sinulla on."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Voinko tuoda jotain kahvipöytään?",
+          "intent_uk": "Запитай, чи принести щось до кави."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Se olisi mukavaa! Vaikka jotain pientä makeaa."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-10-q1",
+          "type": "open",
+          "prompt_fi": "Mitä talossa järjestetään lauantaina?",
+          "model_answer_fi": "Pihatalkoot ja kahvit.",
+          "evidence_fi": "lauantaina pihatalkoot ja sen jälkeen kahvit",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-10-q2",
+          "type": "open",
+          "prompt_fi": "Mitä Lauri pyytää ottamaan mukaan talkoisiin?",
+          "model_answer_fi": "Työhanskat.",
+          "evidence_fi": "Ota työhanskat mukaan",
+          "scoring": "semantic"
+        }
+      ],
+      "fork": {
+        "turn": 4,
+        "main": {
+          "label_uk": "Прийти на толоку"
+        },
+        "other": {
+          "label_uk": "Відмовитися",
+          "turns": [
+            {
+              "speaker": "A",
+              "text_fi": "Kiitos kutsusta, mutta olen valitettavasti lauantaina töissä."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Harmi! Ensi kuussa meillä on pihajuhla. Siellä tapaat muutkin naapurit."
+            },
+            {
+              "speaker": "A",
+              "text_fi": "Mistä näen, milloin juhla on?",
+              "intent_uk": "Запитай, де можна дізнатися дату свята."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Laitamme ilmoituksen alakerran ilmoitustaululle."
+            }
+          ],
+          "questions": [
+            {
+              "id": "ctx-dialog-10-q1",
+              "type": "open",
+              "prompt_fi": "Mitä talossa järjestetään lauantaina?",
+              "model_answer_fi": "Pihatalkoot ja kahvit.",
+              "evidence_fi": "lauantaina pihatalkoot ja sen jälkeen kahvit",
+              "scoring": "semantic"
+            },
+            {
+              "id": "ctx-dialog-10-q2b",
+              "type": "open",
+              "prompt_fi": "Missä juhlasta kerrotaan?",
+              "model_answer_fi": "Alakerran ilmoitustaululla.",
+              "evidence_fi": "ilmoituksen alakerran ilmoitustaululle",
+              "scoring": "semantic"
+            }
+          ]
+        }
+      },
+      "roleplay_transfer_fi": "Uusi työkaveri pyytää sinua lounaalle. Kerro itsestäsi muutamalla lauseella ja vastaa kutsuun.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "B1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-dialogues",
+        "content_hash": "sha256:f7901c4b481b6a2756cd5fd6281099e2adbab89f204adb0d0becfcf7a8797416"
+      }
+    },
+    {
+      "id": "ctx-dialog-11",
+      "theme": "housing",
+      "title_fi": "Asuntonäytössä",
+      "situation_uk": "Ти на огляді квартири, яку здають. Говориш із власником. Мета: дізнатися про умови й вирішити, чи подавати заявку відразу.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Hei! Tulin katsomaan asuntoa. Kuuluuko vesi vuokraan?",
+          "intent_uk": "Привітайся, скажи, що хочеш подивитися квартиру, і запитай, чи входить вода в орендну плату."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hei, tervetuloa! Vesi maksetaan erikseen. Vesimaksu on 25 euroa kuussa henkilöä kohti."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Saako täällä pitää lemmikkejä?",
+          "intent_uk": "Запитай, чи дозволено тримати тут тварин."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Kyllä saa. Asunto vapautuu ensi kuun alussa, ja siitä on kiinnostunut toinenkin hakija. Haluatko täyttää hakemuksen heti?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Kyllä, täytän sen mielelläni heti.",
+          "intent_uk": "Виріши: заповни заявку відразу або попроси час подумати."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hyvä. Kirjoita siihen myös, kuinka monta henkeä asuntoon muuttaa."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Milloin saan tietää päätöksestä?",
+          "intent_uk": "Запитай, коли тобі повідомлять рішення."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Soitan kaikille hakijoille viimeistään perjantaina."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-11-q1",
+          "type": "open",
+          "prompt_fi": "Paljonko vedestä maksetaan?",
+          "model_answer_fi": "25 euroa kuussa henkilöä kohti.",
+          "evidence_fi": "25 euroa kuussa henkilöä kohti",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-11-q2",
+          "type": "open",
+          "prompt_fi": "Milloin hakija saa tietää päätöksestä?",
+          "model_answer_fi": "Viimeistään perjantaina.",
+          "evidence_fi": "viimeistään perjantaina",
+          "scoring": "semantic"
+        }
+      ],
+      "fork": {
+        "turn": 4,
+        "main": {
+          "label_uk": "Заповнити заявку зараз"
+        },
+        "other": {
+          "label_uk": "Попросити час подумати",
+          "turns": [
+            {
+              "speaker": "A",
+              "text_fi": "Haluaisin miettiä asiaa vielä huomiseen."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Mieti rauhassa. Voin odottaa vastaustasi huomiseen iltaan asti."
+            },
+            {
+              "speaker": "A",
+              "text_fi": "Miten saan sinuun parhaiten yhteyden?",
+              "intent_uk": "Запитай, як найкраще звʼязатися з власником."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Lähetä tekstiviesti. Numeroni on ilmoituksessa."
+            }
+          ],
+          "questions": [
+            {
+              "id": "ctx-dialog-11-q1",
+              "type": "open",
+              "prompt_fi": "Paljonko vedestä maksetaan?",
+              "model_answer_fi": "25 euroa kuussa henkilöä kohti.",
+              "evidence_fi": "25 euroa kuussa henkilöä kohti",
+              "scoring": "semantic"
+            },
+            {
+              "id": "ctx-dialog-11-q2b",
+              "type": "open",
+              "prompt_fi": "Mihin asti omistaja odottaa vastausta?",
+              "model_answer_fi": "Huomiseen iltaan asti.",
+              "evidence_fi": "huomiseen iltaan asti",
+              "scoring": "semantic"
+            }
+          ]
+        }
+      },
+      "roleplay_transfer_fi": "Soitat vuokranantajalle, koska haluat muuttaa pois. Kerro, milloin muutat, ja kysy, mitä sinun pitää tehdä.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "B1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-dialogues",
+        "content_hash": "sha256:a2c4c0a031767b58c64a6bf6fec09037beb49f2162a4190e3f69d56224e90b20"
+      }
+    },
+    {
+      "id": "ctx-dialog-12",
+      "theme": "services",
+      "title_fi": "Pyörä huollossa",
+      "situation_uk": "Ти телефонуєш до майстерні: твій велосипед із понеділка там на обслуговуванні. Говориш із майстром. Мета: дізнатися, чи все готово, і вирішити, чи погоджуватися на додатковий ремонт.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Hei! Toin pyöräni huoltoon maanantaina. Onko se jo valmis?",
+          "intent_uk": "Привітайся, скажи, що твій велосипед із понеділка в них на обслуговуванні, і запитай, чи він уже готовий."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hei! Ei ihan vielä. Huomasimme, että pyörän jarrut ovat kuluneet."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Paljonko uudet jarrut maksavat?",
+          "intent_uk": "Запитай, скільки коштуватимуть нові гальма."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Osat ja työ maksavat yhteensä 60 euroa. Vaihdetaanko jarrut samalla?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Kyllä, vaihtakaa ne samalla.",
+          "intent_uk": "Виріши: погодься на ремонт гальм або відмовся й поясни чому."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Selvä. Pyörä on sitten valmis huomenna iltapäivällä."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Mihin asti olette huomenna auki?",
+          "intent_uk": "Запитай, до котрої завтра працює майстерня."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Olemme auki kuuteen asti. Saat tekstiviestin, kun pyörän voi hakea."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-12-q1",
+          "type": "open",
+          "prompt_fi": "Mikä pyörässä on vialla?",
+          "model_answer_fi": "Jarrut ovat kuluneet.",
+          "evidence_fi": "jarrut ovat kuluneet",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-12-q2",
+          "type": "open",
+          "prompt_fi": "Mistä asiakas tietää, että pyörän voi hakea?",
+          "model_answer_fi": "Hän saa tekstiviestin.",
+          "evidence_fi": "Saat tekstiviestin, kun pyörän voi hakea",
+          "scoring": "semantic"
+        }
+      ],
+      "fork": {
+        "turn": 4,
+        "main": {
+          "label_uk": "Поміняти гальма"
+        },
+        "other": {
+          "label_uk": "Не міняти зараз",
+          "turns": [
+            {
+              "speaker": "A",
+              "text_fi": "Ei kiitos, se on minulle nyt liian kallista."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Ymmärrän. Teemme sitten vain perushuollon. Jarrut kannattaa kuitenkin vaihtaa pian."
+            },
+            {
+              "speaker": "A",
+              "text_fi": "Milloin voin hakea pyörän?",
+              "intent_uk": "Запитай, коли можна забрати велосипед."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Se on valmis tänään viideltä."
+            }
+          ],
+          "questions": [
+            {
+              "id": "ctx-dialog-12-q1",
+              "type": "open",
+              "prompt_fi": "Mikä pyörässä on vialla?",
+              "model_answer_fi": "Jarrut ovat kuluneet.",
+              "evidence_fi": "jarrut ovat kuluneet",
+              "scoring": "semantic"
+            },
+            {
+              "id": "ctx-dialog-12-q2b",
+              "type": "open",
+              "prompt_fi": "Mitä pyörälle tehdään nyt?",
+              "model_answer_fi": "Vain perushuolto.",
+              "evidence_fi": "vain perushuollon",
+              "scoring": "semantic"
+            }
+          ]
+        }
+      },
+      "roleplay_transfer_fi": "Veit takkisi pesulaan, mutta tahra ei lähtenyt. Kerro ongelma ja kysy, mitä voidaan tehdä.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "B1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-dialogues",
+        "content_hash": "sha256:3bccfaf35b17659b3388bf1d662921801a8ce2c722e4a7da3a9e8b8bee7f4235"
+      }
+    },
+    {
+      "id": "ctx-dialog-13",
+      "theme": "culture",
+      "title_fi": "Mitä teet viikonloppuna?",
+      "situation_uk": "Ти говориш зі знайомим з мовного курсу про вихідні. Мета: домовитися, що робити разом, — або чемно відмовитися від того, що тобі не цікаво.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Moi! Mitä aiot tehdä viikonloppuna?",
+          "intent_uk": "Привітайся по-дружньому й запитай, які в нього плани на вихідні."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Moi! Menen lauantaina kirjastoon konserttiin. Siellä soittaa kansanmusiikkiyhtye."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Kiva! Paljonko liput maksavat?",
+          "intent_uk": "Зрадій і запитай про ціну квитків."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Konserttiin on vapaa pääsy, mutta paikka pitää varata. Varaanko sinullekin paikan?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Joo, varaa vain! Tulen mielelläni.",
+          "intent_uk": "Виріши: погодься піти або відмовся, бо така музика не для тебе."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Kiva! Ovet avataan viideltä. Nähdään kirjaston edessä vähän ennen sitä."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Sopii! Mennäänkö sen jälkeen syömään?",
+          "intent_uk": "Погодься й запропонуй після концерту разом повечеряти."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Mennään vain! Tiedän lähellä hyvän paikan."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-13-q1",
+          "type": "open",
+          "prompt_fi": "Mitä pitää tehdä, jos haluaa mennä konserttiin?",
+          "model_answer_fi": "Pitää varata paikka.",
+          "evidence_fi": "paikka pitää varata",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-13-q2",
+          "type": "open",
+          "prompt_fi": "Missä kaverit tapaavat?",
+          "model_answer_fi": "Kirjaston edessä.",
+          "evidence_fi": "kirjaston edessä",
+          "scoring": "semantic"
+        }
+      ],
+      "fork": {
+        "turn": 4,
+        "main": {
+          "label_uk": "Піти на концерт"
+        },
+        "other": {
+          "label_uk": "Відмовитися від концерту",
+          "turns": [
+            {
+              "speaker": "A",
+              "text_fi": "Kiitos, mutta kansanmusiikki ei ole oikein minun juttuni."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Ei se mitään. Sunnuntaina museossa on ilmainen opastus. Kiinnostaisiko se sinua enemmän?"
+            },
+            {
+              "speaker": "A",
+              "text_fi": "Joo, se kuulostaa kiinnostavalta. Mihin aikaan se alkaa?",
+              "intent_uk": "Скажи, що це звучить цікаво, і запитай, о котрій початок."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Yhdeltä. Tavataan museon aulassa."
+            }
+          ],
+          "questions": [
+            {
+              "id": "ctx-dialog-13-q1",
+              "type": "open",
+              "prompt_fi": "Mitä pitää tehdä, jos haluaa mennä konserttiin?",
+              "model_answer_fi": "Pitää varata paikka.",
+              "evidence_fi": "paikka pitää varata",
+              "scoring": "semantic"
+            },
+            {
+              "id": "ctx-dialog-13-q2b",
+              "type": "open",
+              "prompt_fi": "Mitä kaveri ehdottaa konsertin tilalle?",
+              "model_answer_fi": "Ilmaista opastusta museossa.",
+              "evidence_fi": "museossa on ilmainen opastus",
+              "scoring": "semantic"
+            }
+          ]
+        }
+      },
+      "roleplay_transfer_fi": "Ystäväsi haluaa mennä elokuviin, mutta sinua kiinnostaa enemmän jokin muu. Ehdota omaa ideaasi ja sovi ajasta ja paikasta.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "B1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-dialogues",
+        "content_hash": "sha256:e41ef2f09a7db1f734de71a05a64a8423fae9b62e4106bee918b3a25d243c45f"
+      }
+    },
+    {
+      "id": "ctx-dialog-14",
+      "theme": "travel",
+      "title_fi": "Juna on peruttu",
+      "situation_uk": "Ти на вокзалі, їдеш до Тампере. Твого поїзда немає на табло. Говориш із працівником вокзалу. Мета: дізнатися, що сталося, і вибрати, як їхати далі.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Anteeksi, miksi Tampereen juna ei näy taululla?",
+          "intent_uk": "Перепроси за турботу й запитай, чому твого поїзда немає на табло."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Se on valitettavasti peruttu teknisen vian takia."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Voi ei! Milloin seuraava lähtee?",
+          "intent_uk": "Вирази розчарування й запитай, коли наступний."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Seuraava juna lähtee kahden tunnin päästä. Voit myös lähteä korvaavalla bussilla vartin kuluttua. Kumman valitset?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Lähden mieluummin bussilla.",
+          "intent_uk": "Виріши: автобус за чверть години чи поїзд за дві години."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Selvä. Bussi lähtee aseman edestä, laiturilta kolme. Junalippusi kelpaa siinä."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Mihin aikaan bussi on perillä?",
+          "intent_uk": "Запитай, о котрій автобус буде на місці."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Noin puoli kuudelta, jos ei ole ruuhkaa."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-14-q1",
+          "type": "open",
+          "prompt_fi": "Miksi juna on peruttu?",
+          "model_answer_fi": "Teknisen vian takia.",
+          "evidence_fi": "teknisen vian takia",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-14-q2",
+          "type": "open",
+          "prompt_fi": "Tarvitseeko matkustaja uuden lipun bussiin?",
+          "model_answer_fi": "Ei tarvitse, junalippu kelpaa.",
+          "evidence_fi": "Junalippusi kelpaa siinä",
+          "scoring": "semantic"
+        }
+      ],
+      "fork": {
+        "turn": 4,
+        "main": {
+          "label_uk": "Їхати автобусом"
+        },
+        "other": {
+          "label_uk": "Чекати на поїзд",
+          "turns": [
+            {
+              "speaker": "A",
+              "text_fi": "Odotan mieluummin seuraavaa junaa."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Selvä. Vaihdan lippusi siihen junaan. Vaihto ei maksa mitään."
+            },
+            {
+              "speaker": "A",
+              "text_fi": "Missä täällä voi odottaa ja syödä jotain?",
+              "intent_uk": "Запитай, де тут можна почекати й поїсти."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Toisessa kerroksessa on kahvila. Se on auki iltaan asti."
+            }
+          ],
+          "questions": [
+            {
+              "id": "ctx-dialog-14-q1",
+              "type": "open",
+              "prompt_fi": "Miksi juna on peruttu?",
+              "model_answer_fi": "Teknisen vian takia.",
+              "evidence_fi": "teknisen vian takia",
+              "scoring": "semantic"
+            },
+            {
+              "id": "ctx-dialog-14-q2b",
+              "type": "open",
+              "prompt_fi": "Paljonko lipun vaihtaminen maksaa?",
+              "model_answer_fi": "Ei mitään.",
+              "evidence_fi": "Vaihto ei maksa mitään",
+              "scoring": "semantic"
+            }
+          ]
+        }
+      },
+      "roleplay_transfer_fi": "Lentosi on myöhässä, ja joku odottaa sinua perillä. Soita hänelle, kerro tilanne ja ehdota ratkaisua.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "B1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-dialogues",
+        "content_hash": "sha256:5c6f2c2e490855e36d206324d029e20c40a5d3edd5722d80fe8d73f014225be7"
+      }
+    },
+    {
+      "id": "ctx-dialog-15",
+      "theme": "health",
+      "title_fi": "Puhelu terveysasemalle",
+      "situation_uk": "Ти телефонуєш до поліклініки, бо вже довго кашляєш. Говориш із працівником реєстратури. Мета: описати свій стан і вибрати час прийому.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Hei! Minulla on ollut kova yskä jo kaksi viikkoa.",
+          "intent_uk": "Привітайся й скажи, що вже два тижні маєш сильний кашель."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hei! Onko sinulla ollut myös kuumetta?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Aluksi oli, mutta ei enää. Nukun kuitenkin huonosti yskän takia.",
+          "intent_uk": "Скажи, що температури вже немає, але через кашель погано спиш."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Sairaanhoitajalla on vapaa aika tänään kello 15. Lääkärille pääsisit vasta torstaina. Kumman ajan otat?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Tulen mieluummin jo tänään, kiitos.",
+          "intent_uk": "Виріши: сьогодні до медсестри чи в четвер до лікаря."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hyvä. Ota henkilökortti mukaan ja ilmoittaudu aulan automaatilla."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Voiko joku tulla mukaan tulkkaamaan?",
+          "intent_uk": "Запитай, чи може хтось прийти з тобою, щоб перекладати."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Totta kai. Voimme myös tilata sinulle tulkin, jos haluat."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-15-q1",
+          "type": "open",
+          "prompt_fi": "Kuinka kauan potilas on yskinyt?",
+          "model_answer_fi": "Kaksi viikkoa.",
+          "evidence_fi": "kova yskä jo kaksi viikkoa",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-15-q2",
+          "type": "open",
+          "prompt_fi": "Mitä potilaan pitää ottaa mukaan?",
+          "model_answer_fi": "Henkilökortti.",
+          "evidence_fi": "Ota henkilökortti mukaan",
+          "scoring": "semantic"
+        }
+      ],
+      "fork": {
+        "turn": 4,
+        "main": {
+          "label_uk": "Сьогодні до медсестри"
+        },
+        "other": {
+          "label_uk": "У четвер до лікаря",
+          "turns": [
+            {
+              "speaker": "A",
+              "text_fi": "Haluaisin mieluummin tavata lääkärin torstaina."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Selvä. Varasin sinulle ajan torstaille kello 9.30. Jos vointisi huononee, soita heti uudelleen."
+            },
+            {
+              "speaker": "A",
+              "text_fi": "Mitä voin tehdä yskälle ennen torstaita?",
+              "intent_uk": "Запитай, що можна робити з кашлем до четверга."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Juo paljon ja lepää. Yskänlääkettä voit kysyä apteekista."
+            }
+          ],
+          "questions": [
+            {
+              "id": "ctx-dialog-15-q1",
+              "type": "open",
+              "prompt_fi": "Kuinka kauan potilas on yskinyt?",
+              "model_answer_fi": "Kaksi viikkoa.",
+              "evidence_fi": "kova yskä jo kaksi viikkoa",
+              "scoring": "semantic"
+            },
+            {
+              "id": "ctx-dialog-15-q2b",
+              "type": "open",
+              "prompt_fi": "Missä tapauksessa pitää soittaa uudelleen?",
+              "model_answer_fi": "Jos vointi huononee.",
+              "evidence_fi": "Jos vointisi huononee",
+              "scoring": "semantic"
+            }
+          ]
+        }
+      },
+      "roleplay_transfer_fi": "Lapsesi on sairas, etkä pääse töihin. Soita esihenkilölle, kerro tilanne ja sovi, miten työsi hoidetaan tänään.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "B1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-dialogues",
+        "content_hash": "sha256:2502df3898e0653c71a0b96b727924c2d62d98a1d5c3335eb0cf64c2e904fc39"
+      }
+    },
+    {
+      "id": "ctx-dialog-16",
+      "theme": "work",
+      "title_fi": "Ylimääräinen iltavuoro",
+      "situation_uk": "Керівник покликав тебе поговорити. Мета: зрозуміти, про що він просить, і відповісти так, як тобі справді підходить.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Hei! Sanoit, että sinulla on minulle asiaa.",
+          "intent_uk": "Привітайся й нагадай, що він хотів із тобою поговорити."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hei! Joo, kiitos kun tulit. Ensin haluan sanoa, että työsi on sujunut todella hyvin."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Kiitos! Viihdyn hyvin tässä tiimissä.",
+          "intent_uk": "Подякуй і скажи, що тобі добре в цій команді."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Mukava kuulla! Ensi viikolla meiltä puuttuu iltavuorosta yksi työntekijä. Voisitko tehdä kaksi iltavuoroa?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Kyllä, se sopii minulle.",
+          "intent_uk": "Виріши: погодься на дві вечірні зміни або відмовся й поясни причину."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hienoa, kiitos! Vuorot ovat tiistaina ja torstaina. Saat niistä iltalisän."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Mihin aikaan iltavuoro loppuu?",
+          "intent_uk": "Запитай, о котрій закінчується вечірня зміна."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Kymmeneltä. Viimeinen bussi lähtee vähän sen jälkeen."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-16-q1",
+          "type": "open",
+          "prompt_fi": "Miksi esihenkilö pyytää apua?",
+          "model_answer_fi": "Iltavuorosta puuttuu yksi työntekijä.",
+          "evidence_fi": "puuttuu iltavuorosta yksi työntekijä",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-16-q2",
+          "type": "open",
+          "prompt_fi": "Mitä iltavuoroista maksetaan palkan lisäksi?",
+          "model_answer_fi": "Iltalisä.",
+          "evidence_fi": "Saat niistä iltalisän",
+          "scoring": "semantic"
+        }
+      ],
+      "fork": {
+        "turn": 4,
+        "main": {
+          "label_uk": "Погодитися"
+        },
+        "other": {
+          "label_uk": "Відмовитися",
+          "turns": [
+            {
+              "speaker": "A",
+              "text_fi": "Valitettavasti en voi, koska minulla on iltaisin suomen kurssi."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Ymmärrän. Entä voisitko tehdä yhden vuoron lauantaina aamulla?"
+            },
+            {
+              "speaker": "A",
+              "text_fi": "Lauantai sopii. Saanko sen tilalle toisen vapaapäivän?",
+              "intent_uk": "Погодься на суботу й запитай, чи отримаєш інший вихідний натомість."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Totta kai. Kerro minulle, mikä päivä sopii sinulle."
+            }
+          ],
+          "questions": [
+            {
+              "id": "ctx-dialog-16-q1",
+              "type": "open",
+              "prompt_fi": "Miksi esihenkilö pyytää apua?",
+              "model_answer_fi": "Iltavuorosta puuttuu yksi työntekijä.",
+              "evidence_fi": "puuttuu iltavuorosta yksi työntekijä",
+              "scoring": "semantic"
+            },
+            {
+              "id": "ctx-dialog-16-q2b",
+              "type": "open",
+              "prompt_fi": "Mitä esihenkilö ehdottaa iltavuorojen tilalle?",
+              "model_answer_fi": "Yhtä vuoroa lauantaiaamuna.",
+              "evidence_fi": "yhden vuoron lauantaina aamulla",
+              "scoring": "semantic"
+            }
+          ]
+        }
+      },
+      "roleplay_transfer_fi": "Haluaisit pitää lomaa kesäkuussa, mutta moni muukin haluaa lomalle silloin. Puhu esihenkilösi kanssa ja ehdota ratkaisua.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "B1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-dialogues",
+        "content_hash": "sha256:50875849e3a526a7fcb534c7fb7377b13567788e1c097e63fcf135f5bea25a90"
+      }
+    },
+    {
+      "id": "ctx-dialog-17",
+      "theme": "environment",
+      "title_fi": "Kimppakyyti töihin",
+      "situation_uk": "На стоянці біля роботи ти говориш із колегою. Сьогодні ви обоє приїхали автомобілем. Мета: обговорити дорогу на роботу й відповісти на його пропозицію.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Huomenta! Tuletko sinä aina autolla töihin?",
+          "intent_uk": "Привітайся зранку й запитай, чи він завжди їздить на роботу автомобілем."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Huomenta! Joo, meiltä kulkee bussi niin harvoin. Entä sinä?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Minäkin ajan, vaikka haluaisin ajaa vähemmän.",
+          "intent_uk": "Скажи, що ти теж за кермом, хоча хотілося б їздити менше."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Me asumme samalla suunnalla. Voisimme ajaa vuoroviikoin yhdellä autolla. Mitä sanot?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Hyvä idea! Tehdään niin.",
+          "intent_uk": "Виріши: погодься їздити разом або відмовся й поясни чому."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Mahtavaa! Aloitetaan maanantaina. Haen sinut seitsemältä."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Miten jaamme bensakulut?",
+          "intent_uk": "Запитай, як ви ділитимете витрати на пальне."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Kun ajamme vuoroviikoin, kulut menevät suunnilleen tasan."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-17-q1",
+          "type": "open",
+          "prompt_fi": "Miksi työkaveri ei tule bussilla?",
+          "model_answer_fi": "Bussi kulkee harvoin.",
+          "evidence_fi": "kulkee bussi niin harvoin",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-17-q2",
+          "type": "open",
+          "prompt_fi": "Milloin kimppakyyti alkaa?",
+          "model_answer_fi": "Maanantaina.",
+          "evidence_fi": "Aloitetaan maanantaina",
+          "scoring": "semantic"
+        }
+      ],
+      "fork": {
+        "turn": 4,
+        "main": {
+          "label_uk": "Їздити разом"
+        },
+        "other": {
+          "label_uk": "Відмовитися",
+          "turns": [
+            {
+              "speaker": "A",
+              "text_fi": "Kiitos, mutta se ei oikein sovi, koska työaikani vaihtelevat."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Ei haittaa! Tiesitkö muuten, että uusi pyörätie valmistuu pian?"
+            },
+            {
+              "speaker": "A",
+              "text_fi": "Tiedätkö, milloin pyörätie avataan?",
+              "intent_uk": "Запитай, чи він знає, коли відкриють велодоріжку."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Sen pitäisi olla valmis toukokuussa."
+            }
+          ],
+          "questions": [
+            {
+              "id": "ctx-dialog-17-q1",
+              "type": "open",
+              "prompt_fi": "Miksi työkaveri ei tule bussilla?",
+              "model_answer_fi": "Bussi kulkee harvoin.",
+              "evidence_fi": "kulkee bussi niin harvoin",
+              "scoring": "semantic"
+            },
+            {
+              "id": "ctx-dialog-17-q2b",
+              "type": "open",
+              "prompt_fi": "Mikä valmistuu pian?",
+              "model_answer_fi": "Uusi pyörätie.",
+              "evidence_fi": "uusi pyörätie valmistuu pian",
+              "scoring": "semantic"
+            }
+          ]
+        }
+      },
+      "roleplay_transfer_fi": "Taloyhtiösi haluaa vähentää sekajätettä. Kerro naapurille yksi idea ja selitä, miten se toimisi.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "B1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-dialogues",
+        "content_hash": "sha256:9fa00b7d4249f3e1bf0d201f110ae12b0c3580c1d286a359f9db6606db04638b"
+      }
+    },
+    {
+      "id": "ctx-dialog-18",
+      "theme": "society",
+      "title_fi": "Vapaaehtoiseksi?",
+      "situation_uk": "Ти в будинку громади, де шукають волонтерів. Говориш із координатором. Мета: зрозуміти, що це за робота, і вирішити, чи записуватися.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Hei! Luin netistä, että etsitte vapaaehtoisia. Mitä he täällä tekevät?",
+          "intent_uk": "Привітайся, скажи, звідки знаєш, що тут шукають волонтерів, і запитай, що вони роблять."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hei, kiva kun tulit! Autamme lapsia läksyissä ja järjestämme yhteisiä ruokailuja."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Kuinka paljon aikaa siihen menee?",
+          "intent_uk": "Запитай, скільки часу це забирає."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Noin kaksi tuntia viikossa. Ensi tiistaina on tutustumisilta. Ilmoitanko sinut mukaan?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Kyllä kiitos, tulen mielelläni.",
+          "intent_uk": "Виріши: запишися на вечір знайомства або скажи, що ще подумаєш."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hienoa! Ilta alkaa kuudelta. Kirjoita nimesi ja sähköpostiosoitteesi tähän listaan."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Riittääkö minun kielitaitoni tähän?",
+          "intent_uk": "Запитай, чи достатньо для цього твого рівня мови."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Riittää varmasti. Moni oppii suomea juuri täällä."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-18-q1",
+          "type": "open",
+          "prompt_fi": "Mitä vapaaehtoiset tekevät?",
+          "model_answer_fi": "He auttavat lapsia läksyissä ja järjestävät yhteisiä ruokailuja.",
+          "evidence_fi": "Autamme lapsia läksyissä ja järjestämme yhteisiä ruokailuja",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-18-q2",
+          "type": "open",
+          "prompt_fi": "Mitä listaan pitää kirjoittaa?",
+          "model_answer_fi": "Nimi ja sähköpostiosoite.",
+          "evidence_fi": "nimesi ja sähköpostiosoitteesi",
+          "scoring": "semantic"
+        }
+      ],
+      "fork": {
+        "turn": 4,
+        "main": {
+          "label_uk": "Записатися"
+        },
+        "other": {
+          "label_uk": "Ще подумати",
+          "turns": [
+            {
+              "speaker": "A",
+              "text_fi": "En ole vielä varma. Haluaisin ensin lukea lisää."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Ei kiirettä. Tässä on esite, ja verkkosivuillamme on lisää tietoa."
+            },
+            {
+              "speaker": "A",
+              "text_fi": "Mihin mennessä pitää ilmoittautua?",
+              "intent_uk": "Запитай, до якого дня треба записатися."
+            },
+            {
+              "speaker": "B",
+              "text_fi": "Maanantaihin mennessä. Jos et ehdi, seuraava ilta on ensi kuussa."
+            }
+          ],
+          "questions": [
+            {
+              "id": "ctx-dialog-18-q1",
+              "type": "open",
+              "prompt_fi": "Mitä vapaaehtoiset tekevät?",
+              "model_answer_fi": "He auttavat lapsia läksyissä ja järjestävät yhteisiä ruokailuja.",
+              "evidence_fi": "Autamme lapsia läksyissä ja järjestämme yhteisiä ruokailuja",
+              "scoring": "semantic"
+            },
+            {
+              "id": "ctx-dialog-18-q2b",
+              "type": "open",
+              "prompt_fi": "Mistä vapaaehtoistyöstä saa lisää tietoa?",
+              "model_answer_fi": "Esitteestä ja verkkosivuilta.",
+              "evidence_fi": "Tässä on esite, ja verkkosivuillamme on lisää tietoa",
+              "scoring": "semantic"
+            }
+          ]
+        }
+      },
+      "roleplay_transfer_fi": "Kaupunki aikoo sulkea lähikirjaston. Kerro asukasillassa virkailijalle mielipiteesi ja perustele se.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "B1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-dialogues",
+        "content_hash": "sha256:8158ae4bb8cf2a72227b8b3bfb52cf8df50de8aececf115d3552955b19c791fd"
       }
     }
   ]

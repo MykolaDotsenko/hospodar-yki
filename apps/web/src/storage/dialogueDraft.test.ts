@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dialogueReducer, startDialogue, type DialogueItem, type DialogueSession } from "@hospodar/domain";
+import { dialogueOnRoute, dialogueReducer, startDialogue, type DialogueItem, type DialogueSession } from "@hospodar/domain";
 import { dialogues } from "../content/dialogues.ts";
 import { dialogueFingerprint, dialoguePayload, validDialogueDraft } from "./dialogueDraft.ts";
 
@@ -77,5 +77,41 @@ describe("Dialogue checkpoint must replay all independent attempts", () => {
     expect(validDialogueDraft({ ...dialoguePayload(t, "", d), session: { ...t, answers: {} } }, d)).toBe(false);
     expect(validDialogueDraft({ ...dialoguePayload(t, "", d), session: { ...t, judged: {} } }, d)).toBe(false);
     expect(validDialogueDraft(dialoguePayload(t, "Aion kysyä jotain.", d), d)).toBe(true);
+  });
+});
+
+describe("Dialogue checkpoint with the learner's decision (negotiation-repair-dialogues)", () => {
+  const forked = dialogues.filter(x => x.fork);
+  it("every step of both ways restores exactly; a draft cannot carry a decision that was not made, or the answers of the other way", () => {
+    for (const item of forked) for (const route of ["main", "other"] as const) {
+      const at = item.fork!.turn;
+      let s = startDialogue(item);
+      const step = (e: Parameters<typeof dialogueReducer>[2]) => {
+        s = dialogueReducer(s, item, e);
+        expect(validDialogueDraft(dialoguePayload(s, "", item), item), `${item.id} ${route} ${s.phase} ${s.turn}`).toBe(true);
+      };
+      while (s.phase === "turns") {
+        if (dialogueOnRoute(item, s.route).turns[s.turn]!.speaker === "A") {
+          const here = s.turn;
+          step({ type: "REPLY", text: "Oma repliikkini." });
+          if (here === item.negotiation?.repairTurn) { step({ type: "REPHRASE", text: "Toisin sanoin." }); step({ type: "JUDGE_REPAIR", judgement: "partly" }); }
+          if (here === at) {
+            expect(validDialogueDraft(dialoguePayload({ ...s, turn: at + 1 }, "", item), item)).toBe(false);          // on without a decision
+            step({ type: "CHOOSE", route });
+          }
+        }
+        step({ type: "NEXT_TURN" });
+      }
+      for (const q of dialogueOnRoute(item, route).questions) { step({ type: "ANSWER", questionId: q.id, text: "Vastaus." }); step({ type: "JUDGE", questionId: q.id, judgement: "same" }); }
+      const swapped = { ...s, route: route === "main" ? "other" as const : "main" as const };
+      expect(validDialogueDraft(dialoguePayload(swapped, "", item), item)).toBe(false);
+      expect(validDialogueDraft(dialoguePayload({ ...startDialogue(item), route }, "", item), item)).toBe(false);     // decided before the turn
+    }
+  });
+  it("a dialogue without a decision keeps its older draft format: no route field, the same fingerprint input", () => {
+    expect("route" in startDialogue(d)).toBe(false);
+    expect(validDialogueDraft(dialoguePayload({ ...startDialogue(d), route: null }, "", d), d)).toBe(false);
+    const { fork: _fork, ...plain } = forked[0]!;
+    expect(dialogueFingerprint(plain)).not.toBe(dialogueFingerprint(forked[0]!));                                      // an edited other way invalidates a draft
   });
 });
