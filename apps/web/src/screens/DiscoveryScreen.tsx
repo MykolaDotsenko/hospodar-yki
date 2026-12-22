@@ -3,17 +3,19 @@ import { advanceDiscovery, completeDiscovery, createDiscovery, discoveryDraft, d
   localDate, restoreDiscoveryDraft, type DiscoveryEvent, type DiscoveryExample, type DiscoveryGap, type DiscoveryMode, type DiscoverySession,
   type DiscoverySet, type DiscoveryStatus, type LearnerState } from "@hospodar/domain";
 import { discoverySets, DISCOVERY_SOURCE_UK } from "../content/corpusDiscovery.ts";
+import { missionTitle, pictureMissions } from "../content/pictureMissions.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { discoveryDrafts } from "../storage/practiceDrafts.ts";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
-import { whenUk } from "../ui/formatUk.ts";
+import { SpokenForms } from "../ui/SpokenForms.tsx";
+import { countUk, whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
-export interface DiscoverySaving { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null }
+export interface DiscoverySaving { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null; onMission?: (id: string) => void }
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 /**
@@ -43,41 +45,52 @@ function Highlighted({ text, target }: { text: string; target: string }) {
   if (at < 0) return <>{text}</>;
   return <>{text.slice(0, at)}<mark className="discovery-target">{text.slice(at, at + target.length)}</mark>{text.slice(at + target.length)}</>;
 }
-function Examples({ examples }: { examples: readonly DiscoveryExample[] }) {
+/** `bare` (spoken Finnish, before the own answer): the sentences alone — their translation would answer the question. */
+function Examples({ examples, bare = false }: { examples: readonly DiscoveryExample[]; bare?: boolean }) {
   return (
     <ol className="discovery-examples" aria-label="Речення з корпусу">
       {examples.map(e => (
-        <li key={e.source_id}><p lang="fi"><Highlighted text={e.text_fi} target={e.target_fi} /></p><p className="muted">{e.gloss_uk}</p></li>
+        <li key={e.source_id}><p lang="fi"><Highlighted text={e.text_fi} target={e.target_fi} /></p>
+          {!bare && e.standard_fi && <p>Стандартною: <span lang="fi">{e.standard_fi}</span></p>}
+          {!bare && <p className="muted">{e.gloss_uk}</p>}</li>
       ))}
     </ol>
   );
 }
 /** The gap sentence with the key in its place (after the first answer only). */
 const filled = (g: DiscoveryGap) => g.prompt_fi.replace(/___(?: \([^)]*\))?/u, "\u0000");   // a word-form gap names its lemma; a collocation gap does not
-function KeySentence({ gap }: { gap: DiscoveryGap }) {
+function KeySentence({ gap, lead }: { gap: DiscoveryGap; lead?: string }) {
   const [before, after] = filled(gap).split("\u0000");
-  return <p lang="fi">{before}<mark className="discovery-target">{gap.answer_fi}</mark>{after}</p>;
+  return <p>{lead && `${lead} `}<span lang="fi">{before}<mark className="discovery-target">{gap.answer_fi}</mark>{after}</span></p>;
 }
 
-/** The two kinds of set: word forms (guided-corpus-discovery) and verb + noun collocations (corpus-collocation-noticing). */
+/** The real colloquial sentence of a spoken/written gap. */
+function Spoken({ gap }: { gap: DiscoveryGap }) {
+  return gap.spoken_fi ? <p>Кажуть: <span lang="fi"><Highlighted text={gap.spoken_fi} target={gap.lemma_fi} /></span></p> : null;
+}
+
+/** The kinds of set: word forms (guided-corpus-discovery), verb + noun collocations (corpus-collocation-noticing), spoken and written Finnish (kirja-puhe). */
 const GROUPS = [
   { kind: "form", title: "Форма слова", note: "Чому слово в реченні має саме таку форму." },
   { kind: "collocation", title: "Сталі звороти: яке дієслово?", note: "Звороти, де українське дієслово підказує не те фінське: «прийняти рішення» — не ottaa." },
+  { kind: "register", title: "Як говорять — і як пишуть", note: "Так говорять у розмові й пишуть друзям. Спершу зрозумій сказане, потім напиши те саме стандартною мовою, як в офіційному листі." },
 ] as const;
+const kindOf = (s: DiscoverySet) => s.kind ?? "form";
 
 /**
  * «Відкрий правило сам(а)» (guided-corpus-discovery): four real sentences → own hypothesis (frozen) → rule → a new
  * sentence (first answer frozen) → key → own sentence (ungraded); 7 days later a check on another sentence before any
  * example. Rows: unfinished, check due, new, check waiting, done.
  */
-export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initialId }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void;
-  onHome: () => void; initialId?: string | null }) {
+export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initialId, onMission }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void;
+  onHome: () => void; initialId?: string | null; onMission?: (id: string) => void }) {
   const today = localDate();
   const statusOf = (s: DiscoverySet) => discoveryStatus(s, snapshot.state, today);
   // The run keeps the mode it was opened in: saving it changes the set's status, but the learner still sees its end.
   const runOf = (x: DiscoverySet | undefined | null) => { const m = x ? discoveryModeNow(discoveryStatus(x, snapshot.state, today)) : null; return x && m ? { set: x, mode: m } : null; };
   const [open, setOpen] = useState<{ set: DiscoverySet; mode: DiscoveryMode } | null>(() => runOf(discoverySets.find(x => x.id === initialId)));
   const [reread, setReread] = useState<DiscoverySet | null>(null);
+  const [lastKind, setLastKind] = useState<string | null>(() => { const x = discoverySets.find(s => s.id === initialId); return x ? kindOf(x) : null; });
   useSubScreen(open ? `discovery:${open.set.id}` : reread ? `discovery-read:${reread.id}` : "list");
   const stored = discoveryDrafts.read();
   const unfinished = new Set(discoverySets.filter(s => restoreDiscoveryDraft(stored[s.id], s, snapshot.state, today)).map(s => s.id));
@@ -87,11 +100,19 @@ export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initial
   };
   const ordered = [...discoverySets].sort((a, b) => rank(a) - rank(b));
   if (open) {
-    const next = ordered.find(s => s.id !== open.set.id && rank(s) < 3) ?? null;
+    const left = ordered.filter(s => s.id !== open.set.id && rank(s) < 3);
+    const next = left.find(s => rank(s) < 2) ?? left.find(s => kindOf(s) === kindOf(open.set)) ?? left[0] ?? null;   // a due check first, then the same group
     return <DiscoveryRun key={`${open.set.id}:${open.mode}`} set={open.set} mode={open.mode} preview={false} onExit={() => setOpen(null)}
-      saving={{ repository, snapshot, onSaved, onNext: next ? () => setOpen(runOf(next)) : null }} />;
+      saving={{ repository, snapshot, onSaved, onMission, onNext: next ? () => { setLastKind(kindOf(next)); setOpen(runOf(next)); } : null }} />;
   }
   if (reread) return <Reread set={reread} status={statusOf(reread)} state={snapshot.state} onExit={() => setReread(null)} />;
+  // One group at a time: the one the learner came back from, else the first with something new; a group with a check due or an unfinished set is always open.
+  const waiting = ordered.filter(s => rank(s) < 2).map(kindOf);
+  const opened = new Set(lastKind ? [lastKind, ...waiting] : waiting.length > 0 ? waiting : [kindOf(ordered.find(s => rank(s) === 2) ?? ordered[0]!)]);
+  const tally = (of: readonly DiscoverySet[]) => {
+    const due = of.filter(s => statusOf(s).state === "due").length, done = of.filter(s => statusOf(s).state === "done").length;
+    return `${due > 0 ? ` · перевірка сьогодні: ${due}` : ""}${done > 0 ? ` · пройдено ${done}` : ""}`;
+  };
   const note = (s: DiscoverySet, st: DiscoveryStatus) => {
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
@@ -106,15 +127,16 @@ export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initial
       <h1 id="discovery-list-title">Відкрий правило сам(а)</h1>
       <p>Чотири справжні фінські речення. Спершу сам(а) здогадуєшся, що в них спільного, — потім правило, нове речення і твоє власне. Через 7 днів — перевірка на іншому реченні, ще до прикладів.</p>
       <TrustNote many of={discoverySets}>Твоє речення не оцінюється автоматично.</TrustNote>
-      {GROUPS.map(g => { const of = ordered.filter(s => (s.kind ?? "form") === g.kind); return of.length === 0 ? null : (<div key={g.kind}>
-      <h2 id={`discovery-${g.kind}`}>{g.title}</h2>
+      {GROUPS.map(g => { const of = ordered.filter(s => kindOf(s) === g.kind); return of.length === 0 ? null : (
+      <details key={g.kind} className="part-rest" open={opened.has(g.kind)} data-testid={`discovery-${g.kind}`}>
+      <summary><span>{g.title} · {countUk(of.length, ["набір", "набори", "наборів"])}{tally(of)}</span></summary>
       <p className="muted">{g.note}</p>
-      <ul className="choices" aria-labelledby={`discovery-${g.kind}`}>
+      <ul className="choices" aria-label={g.title}>
         {of.map(s => {
           const st = statusOf(s);
           const runs = unfinished.has(s.id) || discoveryModeNow(st) !== null;
           return (
-            <li key={s.id}><button type="button" className="choice" data-opens={`discovery:${s.id}`} onClick={() => runs ? setOpen(runOf(s)) : setReread(s)}>
+            <li key={s.id}><button type="button" className="choice" data-opens={`discovery:${s.id}`} onClick={() => { setLastKind(g.kind); if (runs) setOpen(runOf(s)); else setReread(s); }}>
               <span><Uk text={s.title_uk} /></span>
               {st.state !== "due" && <span className="choice-uk"><Uk text={s.focus_uk} /></span>}   {/* the focus names the rule: not before the check */}
               <small>{note(s, st)}{runs ? "" : " · переглянути речення і правило"}</small>
@@ -122,7 +144,7 @@ export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initial
           );
         })}
       </ul>
-      </div>); })}
+      </details>); })}
       <p className="muted">{DISCOVERY_SOURCE_UK}</p>
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
@@ -141,11 +163,11 @@ function Reread({ set, status, state, onExit }: { set: DiscoverySet; status: Dis
       {status.state === "waiting" && <p className="feedback" role="status">Перевірка на новому реченні — {whenUk(status.opens, localDate())}. Її речення тут не показано.</p>}
       <Examples examples={set.examples} />
       <h2>Правило</h2>
-      <p><Uk text={set.rule_uk} /></p>
+      <p className="discovery-rule"><Uk text={set.rule_uk} /></p>
       <h2>Речення, які ти заповнював(ла)</h2>
       <ul className="skill-lines">
-        <li><KeySentence gap={set.new_situation} />{o.first !== null && <p className="muted">Перша відповідь: {o.first ? "правильна" : "ще не та"}</p>}</li>
-        {status.state === "done" && <li><KeySentence gap={set.delayed_check} />{o.check !== null && <p className="muted">Через тиждень: {o.check ? "правильна з першої спроби" : "ще не та"}</p>}</li>}
+        <li><Spoken gap={set.new_situation} /><KeySentence gap={set.new_situation} lead={set.kind === "register" ? "Пишуть:" : undefined} />{o.first !== null && <p className="muted">Перша відповідь: {o.first ? "правильна" : "ще не та"}</p>}</li>
+        {status.state === "done" && <li><Spoken gap={set.delayed_check} /><KeySentence gap={set.delayed_check} lead={set.kind === "register" ? "Пишуть:" : undefined} />{o.check !== null && <p className="muted">Через тиждень: {o.check ? "правильна з першої спроби" : "ще не та"}</p>}</li>}
       </ul>
       <p className="muted">{DISCOVERY_SOURCE_UK}</p>
       <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку</button></div>
@@ -170,6 +192,8 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
   const heading = useRef<HTMLHeadingElement>(null);
   const gap = discoveryGap(set, session.mode);
   const check = session.mode === "check";
+  const register = set.kind === "register";
+  const heard = (set.heard_in ?? []).flatMap(id => pictureMissions.find(m => m.lesson.lesson_id === id) ?? []);
   useLayoutEffect(() => { heading.current?.focus(); }, [session.phase]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
@@ -214,7 +238,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
     else if (session.phase === "repair") act(input.trim() ? { type: "SUBMIT_REPAIR", answer: input } : { type: "SKIP_REPAIR" });
     else if (session.phase === "transfer") void finish();
   };
-  const title = { hypothesis: "Що спільного?", rule: "Правило", gap: check ? "Перевірка через тиждень" : "Нове речення",
+  const title = { hypothesis: register ? "Що тут кажуть?" : "Що спільного?", rule: "Правило", gap: check ? "Перевірка через тиждень" : "Нове речення",
     repair: "Спробуй виправити сам(а)", feedback: "Що вийшло", transfer: "Твоє речення", done: "Готово" }[session.phase];
   const today = localDate();
 
@@ -228,8 +252,8 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
 
       {session.phase === "hypothesis" && (
         <>
-          <p>Прочитай речення і подивись на виділені слова.</p>
-          <Examples examples={set.examples} />
+          <p>{register ? "Це справжні розмовні речення. Переклад покажемо після твоєї відповіді." : "Прочитай речення і подивись на виділені слова."}</p>
+          <Examples examples={set.examples} bare={register} />
           <fieldset className="choices-set">
             <legend><Uk text={set.hypothesis.question_uk} /></legend>
             {set.hypothesis.options_uk.map((o, i) => (
@@ -245,7 +269,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
         <>
           <div className="feedback" role="status">
             <p><strong>Твоя здогадка:</strong> {session.hypothesis?.correct === null ? "ти попросив(ла) правило — це теж чесний шлях" : session.hypothesis?.correct ? "так, саме це" : "інша — порівняй її з правилом і прикладами"}.</p>
-            <p><Uk text={set.rule_uk} /></p>
+            <p className="discovery-rule"><Uk text={set.rule_uk} /></p>
           </div>
           <Examples examples={set.examples} />
           <div className="actions"><button type="button" className="btn" onClick={() => act({ type: "CONTINUE" })}>Далі: нове речення</button></div>
@@ -255,6 +279,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
       {session.phase === "gap" && (
         <form onSubmit={submit} noValidate>
           {check && <p>Нове речення до правила, яке ти відкривав(ла) тиждень тому. Спершу твоя відповідь — приклади й правило потім.</p>}
+          <Spoken gap={gap} />
           <p className="prompt" lang="fi">{gap.prompt_fi}</p>
           {gap.choices_fi ? (
             <fieldset className="choices-set">
@@ -265,7 +290,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
             </fieldset>
           ) : (
             <>
-              <label className="field" htmlFor="discovery-input">Впиши форму слова <span lang="fi">«{gap.lemma_fi}»</span></label>
+              <label className="field" htmlFor="discovery-input">{register ? "Впиши стандартну форму замість" : "Впиши форму слова"} <span lang="fi">«{gap.lemma_fi}»</span></label>
               <input id="discovery-input" className="answer" lang="fi" autoComplete="off" autoCapitalize="none" spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
               <FinnishLetters target="discovery-input" />
             </>
@@ -277,13 +302,14 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
 
       {session.phase === "repair" && (
         <form onSubmit={submit} noValidate>
+          <Spoken gap={gap} />
           <p className="prompt" lang="fi">{gap.prompt_fi}</p>
           <div className="feedback warn" role="status">
             <p>Ще не та форма. Правильну покажемо після цієї спроби.</p>
-            <p><Uk text={set.rule_uk} /></p>
+            <p className="discovery-rule"><Uk text={set.rule_uk} /></p>
           </div>
           {check && <Examples examples={set.examples} />}
-          <label className="field" htmlFor="discovery-repair">Ще раз форма слова <span lang="fi">«{gap.lemma_fi}»</span> (необов'язково, не оцінюється)</label>
+          <label className="field" htmlFor="discovery-repair">{register ? "Ще раз стандартна форма замість" : "Ще раз форма слова"} <span lang="fi">«{gap.lemma_fi}»</span> (необов'язково, не оцінюється)</label>
           <input id="discovery-repair" className="answer" lang="fi" autoComplete="off" autoCapitalize="none" spellCheck={false} value={input} onChange={e => setInput(e.target.value)} />
           <FinnishLetters target="discovery-repair" />
           <div className="actions"><button type="submit" className="btn">{input.trim() ? "Перевірити ще раз" : "Показати правильну форму"}</button></div>
@@ -296,9 +322,10 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
             <p><strong>{check ? "Відповідь через тиждень" : "Перша відповідь"}:</strong> {session.first?.correct ? "правильна з першої спроби" : "ще не та"}.</p>
             {gap.choices_fi && !session.first?.correct && <p>Ти обрав(ла) <span lang="fi">«{session.first?.answer}»</span> — фіни в цьому звороті кажуть інакше:</p>}
             {session.repair && "answer" in session.repair && <p><strong>Самовиправлення:</strong> {session.repair.correct ? "вийшло — це керована спроба, не самостійна" : "ще не та"}.</p>}
-            <KeySentence gap={gap} />
+            <Spoken gap={gap} />
+            <KeySentence gap={gap} lead={register ? "Пишуть:" : undefined} />
             <p className="muted">{gap.translation_uk}</p>
-            {((check && session.first?.correct) || (gap.choices_fi && !session.first?.correct)) && <p><Uk text={set.rule_uk} /></p>}
+            {((check && session.first?.correct) || (gap.choices_fi && !session.first?.correct)) && <p className="discovery-rule"><Uk text={set.rule_uk} /></p>}
           </div>
           {check && (session.first?.correct || gap.choices_fi) && <Examples examples={set.examples} />}
           <div className="actions"><button type="button" className="btn" onClick={() => act({ type: "CONTINUE" })}>Далі: твоє речення</button></div>
@@ -319,8 +346,18 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
       {session.phase === "done" && (
         <div className="feedback" role="status" data-testid="discovery-done">
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."} {check ? "Відповідь через тиждень" : "Перша відповідь"}: {session.first?.correct ? "правильна з першої спроби" : "ще не та"}. Твоє речення — без автоматичної оцінки.</p>
+          {register && <p>Твій текст: <span lang="fi">{session.transfer?.answer}</span></p>}
+          {register && <SpokenForms text={session.transfer?.answer ?? ""} testId="discovery-spoken-left" />}
           {learner && !check && savedDue && <p data-testid="discovery-next-check">Перевірка цього правила на новому реченні — {whenUk(savedDue, today)}, ще до прикладів.</p>}
           {learner && check && <p>Набір пройдено. Речення і правило можна переглянути зі списку.</p>}
+          {learner && saving!.onMission && heard.length > 0 && (
+            <>
+              <p id="discovery-heard">Послухай, як таку розмовну форму вимовляють люди:</p>
+              <ul className="choices" aria-labelledby="discovery-heard">
+                {heard.map(m => <li key={m.lesson.lesson_id}><button type="button" className="choice" onClick={() => saving!.onMission!(m.lesson.lesson_id)}><span>{missionTitle(m)}</span><small>живий запис і завдання</small></button></li>)}
+              </ul>
+            </>
+          )}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний набір</button>}
             <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>До списку</button>

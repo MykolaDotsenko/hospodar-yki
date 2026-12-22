@@ -129,8 +129,10 @@ test("collocation noticing: the verb is chosen among three forms with nothing pr
   const wrong = col.new_situation.choices_fi.find(c => c !== col.new_situation.answer_fi)!;
   await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await openList(page);
-  await expect(collocationRows(page)).toHaveCount(collocations.length);
   await expect(rows(page)).toHaveCount(sets.length);                                            // the word-form sets stay a group of their own
+  await expect(collocationRows(page)).toHaveCount(0);                                           // one group open at a time: 19 rows are not one wall
+  await page.getByTestId("discovery-collocation").locator("summary").click();
+  await expect(collocationRows(page)).toHaveCount(collocations.length);
   await collocationRows(page).filter({ hasText: col.title_uk }).click();
   await expect(page.getByRole("heading", { name: "Що спільного?" })).toBeFocused();
   await expect(page.locator("main")).not.toContainText(col.rule_uk);
@@ -170,5 +172,71 @@ test("collocation noticing: the verb is chosen among three forms with nothing pr
   await expect(page.getByText(/Відповідь через тиждень:.*правильна з першої спроби/)).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Ти обрав(ла)");
   await expect(page.locator("main")).toContainText(col.rule_uk);
+  expect(await serious(page)).toEqual([]);
+});
+
+type SpokenGap = Gap & { spoken_fi: string };
+const spoken: (Omit<Set, "examples"> & { examples: { text_fi: string; standard_fi: string; gloss_uk: string }[]; hypothesis: { question_uk: string }; heard_in?: string[];
+  new_situation: SpokenGap; delayed_check: SpokenGap })[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/grammar/corpus-spoken-v1.json", import.meta.url), "utf8")).sets;
+const spokenRows = (page: Page) => page.getByRole("list", { name: "Як говорять — і як пишуть" }).getByRole("button");
+
+test("spoken and written Finnish: what was said is answered before any translation or standard form; the standard form is written, not picked; a colloquial form left in the own message is named, not scored; the set leads to a live recording", async ({ page }) => {
+  const sp = spoken.find(s => s.id === "pk-onks")!;
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
+  await openList(page);
+  await page.getByTestId("discovery-register").locator("summary").click();
+  await expect(spokenRows(page)).toHaveCount(spoken.length);
+  await spokenRows(page).filter({ hasText: sp.title_uk }).click();
+
+  await expect(page.getByRole("heading", { name: "Що тут кажуть?" })).toBeFocused();
+  for (const e of sp.examples) {
+    await expect(page.locator(".discovery-examples")).toContainText(e.text_fi);
+    await expect(page.locator("main")).not.toContainText(e.gloss_uk);                           // the translation would answer the question
+    await expect(page.locator("main")).not.toContainText(e.standard_fi);
+  }
+  await expect(page.locator("main")).not.toContainText(sp.rule_uk);
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: sp.hypothesis.options_uk[sp.hypothesis.correct_index]!, exact: true }).click();
+  for (const e of sp.examples) {
+    await expect(page.locator(".discovery-examples")).toContainText(e.gloss_uk);
+    await expect(page.locator(".discovery-examples")).toContainText(e.standard_fi);
+  }
+  await page.getByRole("button", { name: "Далі: нове речення" }).click();
+
+  await expect(page.locator("main")).toContainText(sp.new_situation.spoken_fi);
+  await expect(page.locator("main")).not.toContainText(sp.new_situation.answer_fi);
+  await expect(page.locator("main")).not.toContainText(sp.new_situation.translation_uk);
+  await page.getByLabel(/Впиши стандартну форму замість/).fill(sp.new_situation.lemma_fi);     // copying the spoken form is not the answer
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByRole("heading", { name: "Спробуй виправити сам(а)" })).toBeFocused();
+  await expect(page.locator("main")).not.toContainText(sp.new_situation.answer_fi);
+  await page.getByLabel(/Ще раз стандартна форма замість/).fill(sp.new_situation.answer_fi);
+  await page.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(page.locator(".feedback mark.discovery-target").last()).toHaveText(sp.new_situation.answer_fi);
+  await expect(page.locator(".feedback")).toContainText("керована спроба, не самостійна");
+  await page.getByRole("button", { name: "Далі: твоє речення" }).click();
+  await page.getByLabel(/Твоє речення фінською/).fill("Hei! Onks teillä auki sunnuntaina? Voinko tulla lapsen kanssa?");
+  await page.getByRole("button", { name: "Завершити" }).click();
+  await expect(page.getByTestId("discovery-spoken-left")).toContainText("onks → onko");
+  await expect(page.getByTestId("discovery-spoken-left")).not.toContainText("voinko");
+  await expect(page.getByTestId("discovery-done")).toContainText("без автоматичної оцінки");
+  expect(await serious(page)).toEqual([]);
+
+  // The form is then met in a real voice: a licensed recording with its own task.
+  await expect(page.getByRole("list", { name: /Послухай, як таку розмовну форму/ }).getByRole("button")).toHaveCount(sp.heard_in!.length);
+  await page.getByRole("list", { name: /Послухай, як таку розмовну форму/ }).getByRole("button").first().click();
+  await expect(page.locator("audio").first()).toBeVisible();
+
+  await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
+  await page.goto("./");
+  await page.getByTestId("nav-discovery").click();
+  await spokenRows(page).filter({ hasText: sp.title_uk }).click();
+  await expect(page.getByRole("heading", { name: "Перевірка через тиждень" })).toBeFocused();
+  await expect(page.locator(".discovery-examples")).toHaveCount(0);
+  await expect(page.locator("main")).toContainText(sp.delayed_check.spoken_fi);
+  await expect(page.locator("main")).not.toContainText(sp.rule_uk);
+  await page.getByLabel(/Впиши стандартну форму замість/).fill(sp.delayed_check.answer_fi);
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByText(/Відповідь через тиждень:.*правильна з першої спроби/)).toBeVisible();
   expect(await serious(page)).toEqual([]);
 });

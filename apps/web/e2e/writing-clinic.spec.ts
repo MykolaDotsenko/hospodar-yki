@@ -333,3 +333,35 @@ test("writing list by the YKI kind of text: three groups (personal message, form
   await expect(page.getByText(/\((rektio|task_fulfilment|reasoning|completeness|relevance|grammar|coherence)\)/)).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
 });
+
+test("spoken forms in a formal message: named next to the learner's own text only after the draft is in, as a cue for the own rewrite; a text without them and a message to a friend get no such line", async ({ page }) => {
+  const toModel = async (title: RegExp, text: string) => {
+    await page.goto("./");
+    await page.getByTestId("nav-writing").click();
+    await page.getByRole("button", { name: title }).click();
+    await page.getByLabel(/Твій текст фінською/).fill(text);
+    await expect(page.getByTestId("clinic-spoken-left")).toHaveCount(0);                           // never while writing
+    await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
+    await expect(page.getByTestId("clinic-spoken-left")).toHaveCount(0);
+    await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
+    await page.getByRole("button", { name: "Показати, що варто змінити" }).click();
+    await page.getByRole("button", { name: "Далі: зразок" }).click();
+    await expect(page.getByRole("heading", { name: "Зразок" })).toBeVisible();
+  };
+  const leave = async () => {
+    await page.getByRole("button", { name: "Відкинути незавершену чернетку" }).click();
+    await page.getByRole("button", { name: "Так, відкинути" }).click();
+    await expect(page.getByRole("heading", { name: "Офіційне повідомлення" })).toBeVisible();
+  };
+  await toModel(/Kosteusvaurio epäilyttää/, "Hei! Mä huomasin tumman läikän, mut en tiedä syytä. Voitteko tulla?");
+  await expect(page.getByTestId("clinic-spoken-left")).toContainText("mä → minä, mut → mutta");
+  expect(await serious(page)).toEqual([]);
+  await leave();
+  await toModel(/Kosteusvaurio epäilyttää/, "Hei! Huomasin tumman läikän, mutta en tiedä syytä. Voitteko tulla?");
+  await expect(page.getByTestId("clinic-spoken-left")).toHaveCount(0);
+  await leave();
+  const friend = page.getByRole("list", { name: /Особисте повідомлення/ }).getByRole("button").first();
+  const title = (await friend.locator("[lang=fi]").textContent())!;
+  await toModel(new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "Moi! Mä oon kipee, mut nähdään ens viikolla!");
+  await expect(page.getByTestId("clinic-spoken-left")).toHaveCount(0);
+});
