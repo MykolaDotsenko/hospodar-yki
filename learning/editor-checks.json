@@ -3849,6 +3849,50 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-sounds",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-sounds.md",
+      "not_checked_uk": "Записи редактор не слухав: їх звірено з текстом двома розпізнаваннями мовлення. Словники в мережі редактор не відкривав.",
+      "files": [
+        "learning/exercises/b1/listening/sound-length-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/listening/sound-length-v1.json",
+          "id": "ql-sita-siita"
+        },
+        {
+          "file": "learning/exercises/b1/listening/sound-length-v1.json",
+          "id": "ql-jota-jotta"
+        },
+        {
+          "file": "learning/exercises/b1/listening/sound-length-v1.json",
+          "id": "ql-minne"
+        },
+        {
+          "file": "learning/exercises/b1/listening/sound-length-v1.json",
+          "id": "ql-aika-aikaa"
+        },
+        {
+          "file": "learning/exercises/b1/listening/sound-length-v1.json",
+          "id": "ql-tarkea"
+        },
+        {
+          "file": "learning/exercises/b1/listening/sound-length-v1.json",
+          "id": "ql-verbit"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

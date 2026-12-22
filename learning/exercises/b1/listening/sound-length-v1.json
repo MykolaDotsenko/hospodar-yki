@@ -1,0 +1,923 @@
+{
+  "schema_version": "1.0.0",
+  "id": "sound-length-2026-12",
+  "mode": "LEARN",
+  "method_ids": [
+    "high-variability-phonetics",
+    "finnish-quantity-dual-track",
+    "phonemic-minimal-pairs"
+  ],
+  "created_at": "2026-12-22",
+  "origin": "phrases_from_google_fleurs_fi_with_original_ukrainian_teaching_text",
+  "is_official_exam_content": false,
+  "is_official_yki": false,
+  "source": {
+    "dataset": "Google FLEURS (fi_fi), Conneau et al. 2022, https://arxiv.org/abs/2205.12446",
+    "license": "CC BY 4.0",
+    "sentences": "FLORES-200 (CC BY-SA 4.0); an ellipsis marks where a phrase was cut out of its sentence",
+    "recordings": "assets/audio/human/fleurs-fi/manifest.json"
+  },
+  "instructions_uk": "Послухай фразу й виріши, яке з двох слів прозвучало. Потім текст, значення й та сама фраза іншими голосами. Через 7 днів — нові фрази, нові голоси.",
+  "sets": [
+    {
+      "id": "ql-sita-siita",
+      "level": "A2.2–B1",
+      "title_uk": "Sitä чи siitä, tällä чи täällä",
+      "focus_uk": "Короткий і довгий голосний у найчастіших маленьких словах",
+      "rule_uk": "Короткий голосний: sitä («його, це»), tällä («на цьому, цим»), kun («коли»). Довгий: siitä («про це, від цього»), täällä («тут»), kuun («місяця»). Яке слово потрібне, часто підказує дієслово: riippua, johtua, ilmoittaa ведуть до siitä, а hävetä, käyttää — до sitä.",
+      "pairs": [
+        {
+          "short_fi": "sitä",
+          "long_fi": "siitä",
+          "short_uk": "його, її; це (частковий відмінок від se)",
+          "long_uk": "про це, від цього, через те"
+        },
+        {
+          "short_fi": "tällä",
+          "long_fi": "täällä",
+          "short_uk": "на цьому, цим",
+          "long_uk": "тут"
+        },
+        {
+          "short_fi": "kun",
+          "long_fi": "kuun",
+          "short_uk": "коли",
+          "long_uk": "Місяця (в небі); місяця (в календарі)"
+        }
+      ],
+      "items": [
+        {
+          "text_fi": "Tämä johtuu siitä…",
+          "target_fi": "siitä",
+          "translation_uk": "Це через те…",
+          "why_uk": "Johtua — «бути через щось»: через що? — siitä."
+        },
+        {
+          "text_fi": "Sitä ei ole syytä hävetä…",
+          "target_fi": "Sitä",
+          "translation_uk": "Цього не варто соромитися…",
+          "why_uk": "Hävetä — соромитися чого? — sitä, частковий відмінок."
+        },
+        {
+          "text_fi": "…ja siitä ilmoitettiin tiistaina.",
+          "target_fi": "siitä",
+          "translation_uk": "…і про це повідомили у вівторок.",
+          "why_uk": "Ilmoittaa — повідомити про що? — siitä."
+        },
+        {
+          "text_fi": "Sitä voi vasaroida tai rullata levyiksi.",
+          "target_fi": "Sitä",
+          "translation_uk": "Його можна кувати молотом або розкочувати в листи.",
+          "why_uk": "Кувати що? — sitä: ідеться про метал узагалі, у будь-якій кількості, тому частковий відмінок. Siitä означало б «з нього» або «про нього»."
+        },
+        {
+          "text_fi": "Olen täällä yrittääkseni voittaa.",
+          "target_fi": "täällä",
+          "translation_uk": "Я тут, щоб спробувати перемогти.",
+          "why_uk": "Де? — täällä, «тут». Tällä («на цьому») без іменника в цьому реченні не мало б сенсу."
+        },
+        {
+          "text_fi": "Kun sinulla on Schengen-viisumi…",
+          "target_fi": "Kun",
+          "translation_uk": "Коли в тебе є шенгенська віза…",
+          "why_uk": "Kun — «коли», після нього йде ціле речення. Після kuun («місяця») чекаємо іменник: kuun pinta — «поверхня місяця»."
+        },
+        {
+          "text_fi": "Pilvet saattoivat aiheuttaa hämmennystä siitä…",
+          "target_fi": "siitä",
+          "translation_uk": "Хмари могли викликати сумніви щодо того…",
+          "why_uk": "Сумніви щодо чого? — siitä."
+        },
+        {
+          "text_fi": "…ja sitä on eri tyyppejä…",
+          "target_fi": "sitä",
+          "translation_uk": "…і вона буває різних видів…",
+          "why_uk": "«Цього буває кілька видів»: те, що ділять на види, тут у частковому відмінку — sitä. Форма siitä в схожих реченнях теж трапляється, тому вирішує слух. Мова про небезпечну погоду."
+        }
+      ],
+      "dictation": {
+        "text_fi": "Kaalimehu vaihtaa väriä riippuen siitä…",
+        "target_fi": "siitä",
+        "translation_uk": "Капустяний сік змінює колір залежно від того…"
+      },
+      "say": [
+        0,
+        3
+      ],
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "…mutta harvemmin sitä voi käyttää varsinaiseen leiriytymiseen.",
+            "target_fi": "sitä",
+            "translation_uk": "…але для справжнього кемпінгу ним рідко коли можна скористатися.",
+            "why_uk": "Käyttää — користуватися чим? — sitä, частковий відмінок. Мова про власне авто."
+          },
+          {
+            "text_fi": "Nämä ovat nähtävästi syntyneet Kuun kutistuessa hyvin hitaasti.",
+            "target_fi": "Kuun",
+            "translation_uk": "Вони, очевидно, утворилися, коли Місяць дуже повільно стискався.",
+            "why_uk": "Kuun — «Місяця», довгий uu: той, хто стискався, стоїть у родовому відмінку. «Коли» в перекладі передає форма kutistuessa, а не слово kun."
+          },
+          {
+            "text_fi": "Siitä huolimatta voi odottaa hengästyvänsä…",
+            "target_fi": "Siitä",
+            "translation_uk": "Попри це, можна очікувати задишки…",
+            "why_uk": "Huolimatta («попри») вимагає форми на -sta або -stä: siitä huolimatta — «попри це». Sitä тут неможливе."
+          },
+          {
+            "text_fi": "Tällä tavalla väsyt mahdollisimman vähän.",
+            "target_fi": "Tällä",
+            "translation_uk": "Так ти втомлюєшся якнайменше.",
+            "why_uk": "Tällä tavalla — «у цей спосіб»: tällä узгоджено з tavalla."
+          }
+        ],
+        "dictation": {
+          "text_fi": "Joka kerta, kun harjoittelimme sitä…",
+          "target_fi": "sitä",
+          "translation_uk": "Щоразу, коли ми це відпрацьовували…"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-sounds",
+        "content_hash": "sha256:1491ccc9c766fc47f00e04799f4b982472187364d79b77559e7c0fd4509017b7"
+      }
+    },
+    {
+      "id": "ql-jota-jotta",
+      "level": "B1",
+      "title_uk": "Jota чи jotta, siten чи sitten",
+      "focus_uk": "Один приголосний чи подвійний: t — tt",
+      "rule_uk": "У подвійному tt чути коротку зупинку, тому він довший за t. Jota — «якого, яку» (частковий відмінок від joka), jotta — «щоб». Siten — «таким чином, отже», sitten — «потім», а після слів про час — «тому» (viikko sitten — «тиждень тому»). Muta — «багно», mutta — «але».",
+      "pairs": [
+        {
+          "short_fi": "jota",
+          "long_fi": "jotta",
+          "short_uk": "якого, яку, яке (від joka)",
+          "long_uk": "щоб"
+        },
+        {
+          "short_fi": "siten",
+          "long_fi": "sitten",
+          "short_uk": "таким чином, отже",
+          "long_uk": "потім; (стільки-то) тому"
+        },
+        {
+          "short_fi": "muta",
+          "long_fi": "mutta",
+          "short_uk": "багно, мул",
+          "long_uk": "але"
+        }
+      ],
+      "items": [
+        {
+          "text_fi": "…jotta untasi ei tarvitse häiritä.",
+          "target_fi": "jotta",
+          "translation_uk": "…щоб не довелося турбувати твій сон.",
+          "why_uk": "Мета: «щоб…» — jotta."
+        },
+        {
+          "text_fi": "Kasvit tuottavat happea, jota ihmiset hengittävät sisään…",
+          "target_fi": "jota",
+          "translation_uk": "Рослини виробляють кисень, який люди вдихають…",
+          "why_uk": "Вдихають що? — «який» (кисень): jota."
+        },
+        {
+          "text_fi": "…ja sitten paluu kotiin.",
+          "target_fi": "sitten",
+          "translation_uk": "…а потім повернення додому.",
+          "why_uk": "Що далі? — sitten, «потім»."
+        },
+        {
+          "text_fi": "Ne ovat salattuja ja siten vaikeampia vakoilla.",
+          "target_fi": "siten",
+          "translation_uk": "Вони зашифровані, отже, за ними важче шпигувати.",
+          "why_uk": "Наслідок, а не час: siten, «отже». Мова про VPN-з’єднання."
+        },
+        {
+          "text_fi": "Se voidaan vetää ohueksi johdoksi, jota voi kiertää ja punoa.",
+          "target_fi": "jota",
+          "translation_uk": "Його можна витягти в тонкий дріт, який можна скручувати й сплітати.",
+          "why_uk": "Скручувати що? — «який» (дріт): jota."
+        },
+        {
+          "text_fi": "Sitten on vielä monia pieniä kissaeläimiä…",
+          "target_fi": "Sitten",
+          "translation_uk": "Далі є ще багато малих котячих…",
+          "why_uk": "Наступне в переліку: sitten, «потім, далі»."
+        },
+        {
+          "text_fi": "…jotta ihmiset saivat katsella hautajaistoimitusta.",
+          "target_fi": "jotta",
+          "translation_uk": "…щоб люди могли дивитися похоронну церемонію.",
+          "why_uk": "Навіщо? — «щоб…»: jotta. Мова про великі екрани в різних частинах Рима. Після дії в минулому частіше кажуть jotta ihmiset saisivat."
+        },
+        {
+          "text_fi": "…pikkuruisen valohiukkasen, jota kutsutaan fotoniksi.",
+          "target_fi": "jota",
+          "translation_uk": "…крихітну частинку світла, яку називають фотоном.",
+          "why_uk": "Називають що? — «яку» (частинку): jota."
+        }
+      ],
+      "dictation": {
+        "text_fi": "…ja sitten alkoi sataa rakeita…",
+        "target_fi": "sitten",
+        "translation_uk": "…а потім пішов град…"
+      },
+      "say": [
+        2,
+        1
+      ],
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Babylonialaiset rakensivat jokaiselle jumalalleen päätemppelin, jota pidettiin jumalan kotina.",
+            "target_fi": "jota",
+            "translation_uk": "Вавилоняни збудували кожному своєму богові головний храм, який вважали домом бога.",
+            "why_uk": "Вважали домом що? — «який» (храм): jota."
+          },
+          {
+            "text_fi": "…sillä matkailijoita siirrellään usein autosta toiseen, jotta kaikki istuimet täyttyisivät.",
+            "target_fi": "jotta",
+            "translation_uk": "…бо туристів часто пересаджують з однієї машини в іншу, щоб усі місця були зайняті.",
+            "why_uk": "Навіщо пересаджують? — «щоб…»: jotta."
+          },
+          {
+            "text_fi": "…jota voidaan kutsua uskonsodaksi.",
+            "target_fi": "jota",
+            "translation_uk": "…яку можна назвати релігійною війною.",
+            "why_uk": "Назвати що? — «яку» (війну): jota."
+          },
+          {
+            "text_fi": "Sitten Japani. Japani oli saarivaltio, aivan kuten Iso-Britannia.",
+            "target_fi": "Sitten",
+            "translation_uk": "Далі Японія. Японія була острівною державою, так само як Велика Британія.",
+            "why_uk": "Наступна в розповіді: sitten, «потім, далі»."
+          }
+        ],
+        "dictation": {
+          "text_fi": "…mutta niistä voi olla joissakin tilanteissa hyötyä.",
+          "target_fi": "mutta",
+          "translation_uk": "…але в деяких ситуаціях вони можуть стати в пригоді."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-sounds",
+        "content_hash": "sha256:726a37961c6d5a4a3b3ceeef5162d921ae720a718fd9ea246fd45b235cd3c409"
+      }
+    },
+    {
+      "id": "ql-minne",
+      "level": "A2.2–B1",
+      "title_uk": "Auton чи autoon: чого? — куди?",
+      "focus_uk": "Короткий голосний перед -n чи довгий — і «машини» стає «в машину»",
+      "rule_uk": "Короткий голосний + n: «чого, чий?» або цілий предмет, на який спрямовано дію (auton ikkuna — «вікно машини», saan auton — «я отримаю машину»). Довгий голосний + n: «куди?» (autoon — «в машину»). У деяких слів змінюється ще й приголосний: lopun — loppuun.",
+      "pairs": [
+        {
+          "short_fi": "sairaalan",
+          "long_fi": "sairaalaan",
+          "short_uk": "лікарні (чого?)",
+          "long_uk": "до лікарні"
+        },
+        {
+          "short_fi": "auton",
+          "long_fi": "autoon",
+          "short_uk": "машини (чого?); машину",
+          "long_uk": "у машину"
+        },
+        {
+          "short_fi": "junan",
+          "long_fi": "junaan",
+          "short_uk": "потяга (чого?); потяг",
+          "long_uk": "у потяг"
+        },
+        {
+          "short_fi": "pohjoisen",
+          "long_fi": "pohjoiseen",
+          "short_uk": "півночі (чого?)",
+          "long_uk": "на північ"
+        },
+        {
+          "short_fi": "oman",
+          "long_fi": "omaan",
+          "short_uk": "власного (чого?); власний, власну (цілий предмет)",
+          "long_uk": "у власний, до власного"
+        },
+        {
+          "short_fi": "lopun",
+          "long_fi": "loppuun",
+          "short_uk": "кінця (чого?); кінець",
+          "long_uk": "до кінця"
+        },
+        {
+          "short_fi": "kolmen",
+          "long_fi": "kolmeen",
+          "short_uk": "трьох",
+          "long_uk": "у три; до третьої години"
+        },
+        {
+          "short_fi": "kehon",
+          "long_fi": "kehoon",
+          "short_uk": "тіла (чого?)",
+          "long_uk": "у тіло"
+        },
+        {
+          "short_fi": "toisen",
+          "long_fi": "toiseen",
+          "short_uk": "іншого, другого",
+          "long_uk": "в інший; до іншого"
+        },
+        {
+          "short_fi": "osan",
+          "long_fi": "osaan",
+          "short_uk": "частини (чого?); частину",
+          "long_uk": "у частину; я вмію"
+        },
+        {
+          "short_fi": "päivän",
+          "long_fi": "päivään",
+          "short_uk": "дня; (цілий) день",
+          "long_uk": "у день, до дня"
+        }
+      ],
+      "items": [
+        {
+          "text_fi": "…ja hänet vietiin paikalliseen sairaalaan…",
+          "target_fi": "sairaalaan",
+          "translation_uk": "…і цю людину відвезли до місцевої лікарні…",
+          "why_uk": "Відвезли куди? — sairaalaan, довгий aa."
+        },
+        {
+          "text_fi": "Jos esimerkiksi näet jonkun rikkovan auton ikkunan…",
+          "target_fi": "auton",
+          "translation_uk": "Якщо, наприклад, ти бачиш, що хтось розбиває вікно машини…",
+          "why_uk": "Вікно чого? — auton, короткий o."
+        },
+        {
+          "text_fi": "Se on antanut meille junan…",
+          "target_fi": "junan",
+          "translation_uk": "Це дало нам потяг…",
+          "why_uk": "Дало що? — junan: цілий предмет, а не «у потяг»."
+        },
+        {
+          "text_fi": "Ja sitten lännen kautta takaisin pohjoiseen…",
+          "target_fi": "pohjoiseen",
+          "translation_uk": "А потім через захід назад на північ…",
+          "why_uk": "Назад куди? — pohjoiseen, довгий ee."
+        },
+        {
+          "text_fi": "…muun muassa se, että luokalle voi helposti luoda oman sivun…",
+          "target_fi": "oman",
+          "translation_uk": "…зокрема те, що для класу легко створити власну сторінку…",
+          "why_uk": "Створити що? — oman sivun: обидва слова мають коротке закінчення -n."
+        },
+        {
+          "text_fi": "…pääsemään laskunsa loppuun…",
+          "target_fi": "loppuun",
+          "translation_uk": "…дістатися до кінця свого спуску…",
+          "why_uk": "Дістатися куди? — loppuun: довгі тут і pp, і uu."
+        },
+        {
+          "text_fi": "Auringon temppeli ja Kolmen ikkunan huone.",
+          "target_fi": "Kolmen",
+          "translation_uk": "Храм Сонця і Кімната трьох вікон.",
+          "why_uk": "Кімната чого? — kolmen ikkunan."
+        },
+        {
+          "text_fi": "Näitä hermoimpulsseja voidaan lähettää todella nopeasti kaikkialle kehoon…",
+          "target_fi": "kehoon",
+          "translation_uk": "Ці нервові імпульси можна дуже швидко надсилати в усе тіло…",
+          "why_uk": "Надсилати куди? — kehoon, довгий oo."
+        }
+      ],
+      "dictation": {
+        "text_fi": "Mutta jos tuot oman huivisi…",
+        "target_fi": "oman",
+        "translation_uk": "Але якщо ти принесеш власну хустку…"
+      },
+      "say": [
+        1,
+        0
+      ],
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "…sovellukset, jotka kykenevät kääntämään kokonaisia tekstinkappaleita yhdestä kielestä toiseen.",
+            "target_fi": "toiseen",
+            "translation_uk": "…застосунки, які вміють перекладати цілі уривки тексту з однієї мови на іншу.",
+            "why_uk": "З однієї — на іншу: yhdestä … toiseen, «куди?»."
+          },
+          {
+            "text_fi": "Uusi järjestely voi tehdä tällaisesta vapaudesta lopun.",
+            "target_fi": "lopun",
+            "translation_uk": "Нова домовленість може покласти край такій свободі.",
+            "why_uk": "Tehdä loppu jostakin — «покласти край чомусь». Тут loppu — цілий предмет дії: lopun, короткий u."
+          },
+          {
+            "text_fi": "…jolla pääsee joko osaan Etelä-Afrikan puistoista…",
+            "target_fi": "osaan",
+            "translation_uk": "…з якою можна потрапити або в частину парків ПАР…",
+            "why_uk": "Pääsee куди? — osaan, довгий aa: «у частину (парків)». Мова про вхідну картку."
+          },
+          {
+            "text_fi": "…Chathamsaarille ja muodostivat sinne oman rauhanomaisen kulttuurinsa.",
+            "target_fi": "oman",
+            "translation_uk": "…на острови Чатем і створили там власну мирну культуру.",
+            "why_uk": "Створили що? — oman kulttuurinsa: цілий предмет, короткий a."
+          }
+        ],
+        "dictation": {
+          "text_fi": "…koko päivän ajan…",
+          "target_fi": "päivän",
+          "translation_uk": "…протягом усього дня…"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-sounds",
+        "content_hash": "sha256:7874f152f0942cb043b083d7fbe2d523639709096c394d9953a8985fe24d5faa"
+      }
+    },
+    {
+      "id": "ql-aika-aikaa",
+      "level": "A2.2–B1",
+      "title_uk": "Aika чи aikaa: ціле чи частина",
+      "focus_uk": "Довгий голосний у кінці — частковий відмінок",
+      "rule_uk": "Слово на -a або -ä в частковому відмінку закінчується довгим голосним: aika — aikaa, ruoka — ruokaa. Частковий відмінок чуємо там, де йдеться про невизначену кількість (on aikaa — «є час»), дію без завершення (katsovat elokuvaa — «дивляться фільм») або після чисел, крім yksi (kolme kertaa — «три рази»). Короткий кінець — ціла, окрема річ.",
+      "pairs": [
+        {
+          "short_fi": "aika",
+          "long_fi": "aikaa",
+          "short_uk": "час",
+          "long_uk": "часу, час (якусь кількість)"
+        },
+        {
+          "short_fi": "lupa",
+          "long_fi": "lupaa",
+          "short_uk": "дозвіл",
+          "long_uk": "дозволу; обіцяє"
+        },
+        {
+          "short_fi": "paikka",
+          "long_fi": "paikkaa",
+          "short_uk": "місце",
+          "long_uk": "місця (частковий відмінок)"
+        },
+        {
+          "short_fi": "ruoka",
+          "long_fi": "ruokaa",
+          "short_uk": "їжа",
+          "long_uk": "їжу, їжі (якусь кількість)"
+        },
+        {
+          "short_fi": "asia",
+          "long_fi": "asiaa",
+          "short_uk": "справа",
+          "long_uk": "справу, справи (частковий відмінок)"
+        },
+        {
+          "short_fi": "tila",
+          "long_fi": "tilaa",
+          "short_uk": "місце, простір; стан",
+          "long_uk": "місця, простору; замовляє"
+        },
+        {
+          "short_fi": "sana",
+          "long_fi": "sanaa",
+          "short_uk": "слово",
+          "long_uk": "слова, слів (після числа)"
+        },
+        {
+          "short_fi": "kerta",
+          "long_fi": "kertaa",
+          "short_uk": "раз",
+          "long_uk": "рази, разів (після числа)"
+        },
+        {
+          "short_fi": "historia",
+          "long_fi": "historiaa",
+          "short_uk": "історія",
+          "long_uk": "історію (частковий відмінок)"
+        },
+        {
+          "short_fi": "päivä",
+          "long_fi": "päivää",
+          "short_uk": "день",
+          "long_uk": "дні, днів (після числа)"
+        },
+        {
+          "short_fi": "osa",
+          "long_fi": "osaa",
+          "short_uk": "частина",
+          "long_uk": "частину; вміє"
+        }
+      ],
+      "items": [
+        {
+          "text_fi": "…ja näin säästät aikaa, rahaa…",
+          "target_fi": "aikaa",
+          "translation_uk": "…і так ти заощаджуєш час, гроші…",
+          "why_uk": "Скільки часу, не сказано: aikaa, частковий відмінок."
+        },
+        {
+          "text_fi": "Sirenassa yöpymiseen tarvitaan lupa.",
+          "target_fi": "lupa",
+          "translation_uk": "Щоб переночувати в Сірені, потрібен дозвіл.",
+          "why_uk": "Один окремий дозвіл — lupa. Lupaa чекаємо в запереченні: ei tarvita lupaa — «дозвіл не потрібен»."
+        },
+        {
+          "text_fi": "…se on hyvä paikka aloittaa.",
+          "target_fi": "paikka",
+          "translation_uk": "…це гарне місце, щоб почати.",
+          "why_uk": "«Це (що?) гарне місце»: hyvä paikka, обидва слова в називному."
+        },
+        {
+          "text_fi": "Naiset laittoivat ruokaa pihalla…",
+          "target_fi": "ruokaa",
+          "translation_uk": "Жінки готували їжу на подвір’ї…",
+          "why_uk": "Готували — тривала дія, кількість не названо: ruokaa."
+        },
+        {
+          "text_fi": "En tiedä, oliko asia teille tuttu…",
+          "target_fi": "asia",
+          "translation_uk": "Не знаю, чи була вам відома ця справа…",
+          "why_uk": "Була (що?) — asia, підмет у називному."
+        },
+        {
+          "text_fi": "…joten antakaa niille tilaa.",
+          "target_fi": "tilaa",
+          "translation_uk": "…тож дайте їм простір.",
+          "why_uk": "Дати місця, скільки треба: tilaa. Коротке tila означало б одне певне приміщення чи ділянку."
+        },
+        {
+          "text_fi": "…kuten valokuvauksessa yleensäkin, yksi kuva kertoo enemmän kuin tuhat sanaa.",
+          "target_fi": "sanaa",
+          "translation_uk": "…як і у фотографії загалом, один знімок каже більше, ніж тисяча слів.",
+          "why_uk": "Після числа — частковий відмінок однини: tuhat sanaa."
+        },
+        {
+          "text_fi": "Tämä on ensimmäinen kerta…",
+          "target_fi": "kerta",
+          "translation_uk": "Це перший раз…",
+          "why_uk": "«Це (що?) перший раз»: ensimmäinen kerta. А «вперше» — ensimmäistä kertaa."
+        }
+      ],
+      "dictation": {
+        "text_fi": "…tänään teemme historiaa…",
+        "target_fi": "historiaa",
+        "translation_uk": "…сьогодні ми творимо історію…"
+      },
+      "say": [
+        4,
+        3
+      ],
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "…on suositeltavaa ostaa lippu muutama päivä etukäteen.",
+            "target_fi": "päivä",
+            "translation_uk": "…рекомендовано купити квиток за кілька днів наперед.",
+            "why_uk": "Після muutama іменник стоїть у тій самій формі: muutama päivä. А після числа було б kaksi päivää."
+          },
+          {
+            "text_fi": "Kävijöiden, joilla on vain rajallisesti aikaa, kannattaa viettää aikansa muualla.",
+            "target_fi": "aikaa",
+            "translation_uk": "Відвідувачам, у яких обмаль часу, варто провести його деінде.",
+            "why_uk": "Є скільки? — небагато часу: aikaa."
+          },
+          {
+            "text_fi": "Ne syövät ruokaa ja sulattavat sen sisällään.",
+            "target_fi": "ruokaa",
+            "translation_uk": "Вони їдять їжу й перетравлюють її всередині себе.",
+            "why_uk": "Їдять узагалі, без межі: ruokaa."
+          },
+          {
+            "text_fi": "Suurin osa televisioista on suunniteltu miellyttämään suurta yleisöä.",
+            "target_fi": "osa",
+            "translation_uk": "Більшість телевізорів розроблено так, щоб подобатися широкому загалу.",
+            "why_uk": "Suurin osa — «більшість», підмет у називному."
+          }
+        ],
+        "dictation": {
+          "text_fi": "…joten kannattaa selvittää asia etukäteen.",
+          "target_fi": "asia",
+          "translation_uk": "…тож варто з’ясувати це питання заздалегідь."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-sounds",
+        "content_hash": "sha256:825936fa471d72825646bee247240753ecd674b4995d219921f1fdb65f4ef44d"
+      }
+    },
+    {
+      "id": "ql-tarkea",
+      "level": "B1",
+      "title_uk": "Tärkeä чи tärkeää: який? — важливо",
+      "focus_uk": "Прикметник із коротким і довгим кінцем",
+      "rule_uk": "Tärkeä, hyvä, pitkä — «який?», перед іменником або про окрему річ. Tärkeää, vaikeaa — «важливо, важко» про дію чи щось узагалі, а також біля іменника в частковому відмінку: hyvää kahvia — «доброї кави». Іноді можливі обидві форми (on vaikea sanoa, on vaikeaa sanoa), і тоді допоможе лише слух.",
+      "pairs": [
+        {
+          "short_fi": "tärkeä",
+          "long_fi": "tärkeää",
+          "short_uk": "важливий, важлива",
+          "long_uk": "важливо; важливого"
+        },
+        {
+          "short_fi": "kylmä",
+          "long_fi": "kylmää",
+          "short_uk": "холодний, холодна",
+          "long_uk": "холодно; холодного"
+        },
+        {
+          "short_fi": "sama",
+          "long_fi": "samaa",
+          "short_uk": "той самий, та сама",
+          "long_uk": "того самого, те саме (частковий відмінок)"
+        },
+        {
+          "short_fi": "vaikea",
+          "long_fi": "vaikeaa",
+          "short_uk": "важкий, важка; важко",
+          "long_uk": "важко; важкого"
+        },
+        {
+          "short_fi": "hyvä",
+          "long_fi": "hyvää",
+          "short_uk": "добрий, добра",
+          "long_uk": "доброго, добру (частковий відмінок); щось добре"
+        },
+        {
+          "short_fi": "oikea",
+          "long_fi": "oikeaa",
+          "short_uk": "правильний, правильна; справжній, справжня",
+          "long_uk": "правильного, правильну (частковий відмінок)"
+        },
+        {
+          "short_fi": "pitkä",
+          "long_fi": "pitkää",
+          "short_uk": "довгий, довга",
+          "long_uk": "довгого, довгу (частковий відмінок)"
+        },
+        {
+          "short_fi": "oma",
+          "long_fi": "omaa",
+          "short_uk": "власний, власна",
+          "long_uk": "власного, власну (частковий відмінок)"
+        }
+      ],
+      "items": [
+        {
+          "text_fi": "…ja on tärkeää tuntea omat rajasi.",
+          "target_fi": "tärkeää",
+          "translation_uk": "…і важливо знати свої межі.",
+          "why_uk": "«Важливо (що робити?)» — on tärkeää. Із цим словом майже завжди вживають довгу форму."
+        },
+        {
+          "text_fi": "Kylmä sää on ehkä ainut oikea vaara…",
+          "target_fi": "Kylmä",
+          "translation_uk": "Холодна погода — мабуть, єдина справжня небезпека…",
+          "why_uk": "Погода (яка?) — kylmä sää, обидва слова в називному."
+        },
+        {
+          "text_fi": "Suhde on sama kuin Norjassa…",
+          "target_fi": "sama",
+          "translation_uk": "Співвідношення таке саме, як у Норвегії…",
+          "why_uk": "Співвідношення (яке?) — sama: одна визначена річ."
+        },
+        {
+          "text_fi": "…ja uloskäyntien löytäminen voi olla vaikeaa.",
+          "target_fi": "vaikeaa",
+          "translation_uk": "…і знайти виходи може бути важко.",
+          "why_uk": "Йдеться про дію (löytäminen — «знаходження»), а не про річ: vaikeaa."
+        },
+        {
+          "text_fi": "Matkatoimisto on yleensä hyvä valinta sellaiselle matkalle…",
+          "target_fi": "hyvä",
+          "translation_uk": "Турагенція — зазвичай добрий вибір для такої подорожі…",
+          "why_uk": "Вибір (який?) — hyvä valinta."
+        },
+        {
+          "text_fi": "…nimittäin oikeaa tai väärää.",
+          "target_fi": "oikeaa",
+          "translation_uk": "…а саме правильну або неправильну.",
+          "why_uk": "У повному реченні йдеться про дві відповіді в частковому відмінку, тому oikeaa. Сам уривок допускає й oikea, але підказка поруч: väärää теж довге."
+        },
+        {
+          "text_fi": "Monia eksoottisia eläimiä on vaikea löytää…",
+          "target_fi": "vaikea",
+          "translation_uk": "Багатьох екзотичних тварин важко знайти…",
+          "why_uk": "Перед löytää можна сказати і vaikea, і vaikeaa. Тут звучить коротке: зміст не підкаже, лише слух."
+        },
+        {
+          "text_fi": "Ei ole vain yhtä hyvää tapaa oppia.",
+          "target_fi": "hyvää",
+          "translation_uk": "Не існує лише одного доброго способу вчитися.",
+          "why_uk": "«Не існує (чого?) одного доброго способу»: те, чого немає, стоїть у частковому відмінку — yhtä hyvää tapaa."
+        }
+      ],
+      "dictation": {
+        "text_fi": "…mutta sinne on niin vaikea päästä…",
+        "target_fi": "vaikea",
+        "translation_uk": "…але туди так важко дістатися…"
+      },
+      "say": [
+        1,
+        0
+      ],
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Nämä eivät ole kovin ketteriä, joten reitin on tehtävä pitkä mutka…",
+            "target_fi": "pitkä",
+            "translation_uk": "Вони не дуже маневрені, тож маршруту доводиться робити великий гак…",
+            "why_uk": "Після on tehtävä («треба зробити») цілий предмет стоїть у називному: pitkä mutka."
+          },
+          {
+            "text_fi": "Villieläinten valokuvaamiseen tarvitaan usein pitkää kauko-objektiivia…",
+            "target_fi": "pitkää",
+            "translation_uk": "Щоб фотографувати диких тварин, часто потрібен довгий телеоб’єктив…",
+            "why_uk": "Йдеться про потребу взагалі, а не про один певний об’єктив: pitkää kauko-objektiivia, частковий відмінок. Можна сказати й pitkä kauko-objektiivi, тому вирішує слух."
+          },
+          {
+            "text_fi": "Virtuaalisilta tiimeiltä odotetaan samaa laatutasoa kuin perinteisiltä tiimeiltä…",
+            "target_fi": "samaa",
+            "translation_uk": "Від віртуальних команд очікують того самого рівня якості, що й від звичайних…",
+            "why_uk": "Odottaa — очікувати чого? — samaa laatutasoa, частковий відмінок."
+          },
+          {
+            "text_fi": "…talo ei ollut yhtä tärkeä.",
+            "target_fi": "tärkeä",
+            "translation_uk": "…дім був не таким важливим.",
+            "why_uk": "Дім (який?) — окрема річ: tärkeä, і після ei ollut теж. Yhtä тут — «такою ж мірою», а не «один»."
+          }
+        ],
+        "dictation": {
+          "text_fi": "…Länsi-Eurooppa alkoi kehittää omaa tyyliään.",
+          "target_fi": "omaa",
+          "translation_uk": "…Західна Європа почала розвивати власний стиль."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-sounds",
+        "content_hash": "sha256:6b5780477c6e36a180e7ca469f9408ba2c20d4f32d89d853078f027bad53a705"
+      }
+    },
+    {
+      "id": "ql-verbit",
+      "level": "A2.2–B1",
+      "title_uk": "Käytä чи käyttää: дієслово коротке й довге",
+      "focus_uk": "Наказ і заперечення — коротко, «він робить» та інфінітив — довго",
+      "rule_uk": "Коротка форма — наказ (tarkista! — «перевір!») або дієслово після заперечення (ei käytä, et tarvitse). Довга — «він, вона робить» (tarvitsee) або інфінітив (odottaa — «чекати»). У käyttää, näyttää, ottaa й odottaa довгі і tt, і голосний. Окремий випадок — sopi: це минулий час («підійшло»), а sopii — теперішній. Після наказу, заперечної форми й інфінітива наступний приголосний часто звучить подвійно: ota leipää чуємо як «otal leipää». На письмі цього немає.",
+      "pairs": [
+        {
+          "short_fi": "tarvitse",
+          "long_fi": "tarvitsee",
+          "short_uk": "(не) треба, (не) потребує",
+          "long_uk": "потребує; треба"
+        },
+        {
+          "short_fi": "käytä",
+          "long_fi": "käyttää",
+          "short_uk": "користуйся; (не) користується",
+          "long_uk": "користуватися; користується"
+        },
+        {
+          "short_fi": "odota",
+          "long_fi": "odottaa",
+          "short_uk": "чекай; (не) чекає",
+          "long_uk": "чекати; чекає"
+        },
+        {
+          "short_fi": "ota",
+          "long_fi": "ottaa",
+          "short_uk": "візьми; (не) бере",
+          "long_uk": "брати; бере"
+        },
+        {
+          "short_fi": "varmista",
+          "long_fi": "varmistaa",
+          "short_uk": "переконайся; (не) перевіряє",
+          "long_uk": "переконатися; перевіряє"
+        },
+        {
+          "short_fi": "tarkista",
+          "long_fi": "tarkistaa",
+          "short_uk": "перевір; (не) перевіряє",
+          "long_uk": "перевірити; перевіряє"
+        },
+        {
+          "short_fi": "näytä",
+          "long_fi": "näyttää",
+          "short_uk": "покажи; (не) виглядає",
+          "long_uk": "показувати; виглядає"
+        },
+        {
+          "short_fi": "sopi",
+          "long_fi": "sopii",
+          "short_uk": "підійшло, підходило; домовився, домовилася (минулий час)",
+          "long_uk": "підходить; домовляється"
+        }
+      ],
+      "items": [
+        {
+          "text_fi": "Se pelaaja voittaa, joka tarvitsee vähiten lyöntejä radan suorittamiseen.",
+          "target_fi": "tarvitsee",
+          "translation_uk": "Перемагає гравець, якому треба найменше ударів, щоб пройти поле.",
+          "why_uk": "Хто? — той, хто потребує: «він» — tarvitsee, довгий ee."
+        },
+        {
+          "text_fi": "Et tarvitse erillistä viisumia…",
+          "target_fi": "tarvitse",
+          "translation_uk": "Тобі не потрібна окрема віза…",
+          "why_uk": "Після et — коротка форма: tarvitse."
+        },
+        {
+          "text_fi": "Perheet eivät yleensä käytä takseja Charlottessa…",
+          "target_fi": "käytä",
+          "translation_uk": "Родини в Шарлотті зазвичай не користуються таксі…",
+          "why_uk": "Після eivät — коротка форма: käytä."
+        },
+        {
+          "text_fi": "…voi olla viisasta odottaa pelastajia.",
+          "target_fi": "odottaa",
+          "translation_uk": "…може бути розумно чекати на рятувальників.",
+          "why_uk": "Розумно (що робити?) — інфінітив odottaa."
+        },
+        {
+          "text_fi": "…ja ottaa resepti mukaan noudettavaksi muualta.",
+          "target_fi": "ottaa",
+          "translation_uk": "…і взяти рецепт із собою, щоб замовити деінде.",
+          "why_uk": "На початку речення стоїть kannattaa («варто»): варто (що зробити?) взяти — інфінітив ottaa. Уривок допускає й наказ ota («візьми»), тому вирішує слух. Мова про окуляри."
+        },
+        {
+          "text_fi": "Varmista, että tiedät, mitä maahan saa ja ei saa tuoda…",
+          "target_fi": "Varmista",
+          "translation_uk": "Переконайся, що знаєш, що можна, а чого не можна ввозити в країну…",
+          "why_uk": "Порада тобі — наказ: varmista, короткий a."
+        },
+        {
+          "text_fi": "Risteilymatkustajat on vapautettu viisumivaatimuksista (tarkista ehdot).",
+          "target_fi": "tarkista",
+          "translation_uk": "Пасажирів круїзів звільнено від вимоги мати візу (перевір умови).",
+          "why_uk": "Порада тобі — наказ: tarkista, короткий a."
+        },
+        {
+          "text_fi": "…miten magneettikuvausta voidaan käyttää lääketieteellisten diagnoosien tekemiseen.",
+          "target_fi": "käyttää",
+          "translation_uk": "…як магнітно-резонансну томографію можна використовувати, щоб ставити медичні діагнози.",
+          "why_uk": "Voidaan («можна») + інфінітив: käyttää — довгі і tt, і ää."
+        }
+      ],
+      "dictation": {
+        "text_fi": "Kun matkustat, älä odota asioiden olevan samanlaisia kuin kotona.",
+        "target_fi": "odota",
+        "translation_uk": "Коли подорожуєш, не очікуй, що все буде так само, як удома."
+      },
+      "say": [
+        1,
+        3
+      ],
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "…kunhan se ei näytä liian arvokkaalta.",
+            "target_fi": "näytä",
+            "translation_uk": "…аби лише він не виглядав надто дорогим.",
+            "why_uk": "Після ei — коротка форма: näytä. Мова про перстень."
+          },
+          {
+            "text_fi": "Kannattaa käyttää puoli tuntia käyskentelyyn kiehtovassa kylässä.",
+            "target_fi": "käyttää",
+            "translation_uk": "Варто пів години погуляти чарівним селом.",
+            "why_uk": "Kannattaa («варто») + інфінітив: käyttää puoli tuntia — «витратити пів години»."
+          },
+          {
+            "text_fi": "Yksi koko sopii kaikille miehille!",
+            "target_fi": "sopii",
+            "translation_uk": "Один розмір підходить усім чоловікам!",
+            "why_uk": "Sopii — «підходить», теперішній час, довгий ii. Sopi — «підійшов», минулий час: таке речення теж можливе, тому вирішує слух."
+          },
+          {
+            "text_fi": "Tarkista mahdollinen tarve erityisluville…",
+            "target_fi": "Tarkista",
+            "translation_uk": "Перевір, чи не потрібні особливі дозволи…",
+            "why_uk": "Порада тобі — наказ: tarkista."
+          }
+        ],
+        "dictation": {
+          "text_fi": "Luultavasti sinun ei kuitenkaan tarvitse murehtia tätä…",
+          "target_fi": "tarvitse",
+          "translation_uk": "Однак тобі, мабуть, не треба цим перейматися…"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-sounds",
+        "content_hash": "sha256:c6ac89784faabde46fba0be525e24e114414a70aef363b9622df95adb8378b5e"
+      }
+    }
+  ]
+}

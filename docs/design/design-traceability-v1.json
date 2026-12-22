@@ -1211,9 +1211,13 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "media library: licensed voices with credit, learner-started, same text in two voices; axe clean"
+        },
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: the phrase stays unwritten until the ear has decided; the key brings both words, the meaning and other voices; an unfinished run resumes; hearing and spelling are reported apart"
         }
       ],
-      "gap": "Real human voices now in apps/web (LibriVox: one text read by 2 narrators + a 3rd work; Commons dialogue/monologues/phrases; 6 SKN dialect samples; a human-read story as a listening mission). Still missing: conversational multi-talker B1 recordings with checked transcripts and questions (R05 rights + S2); LibriVox is literary read speech."
+      "gap": "Real human voices now in apps/web (24 readers in «Довгі й короткі звуки»; LibriVox: one text read by 2 narrators + a 3rd work; Commons dialogue/monologues/phrases; 6 SKN dialect samples; a human-read story as a listening mission). Still missing: conversational multi-talker B1 recordings with checked transcripts and questions (R05 rights + S2); LibriVox is literary read speech."
     },
     {
       "id": "SENS-05",
@@ -2670,9 +2674,17 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "media library: licensed voices with credit, learner-started, same text in two voices; axe clean"
+        },
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: the phrase stays unwritten until the ear has decided; the key brings both words, the meaning and other voices; an unfinished run resumes; hearing and spelling are reported apart"
+        },
+        {
+          "file": "packages/domain/test/sound-length.test.ts",
+          "contains": "perception, spelling and speech stay apart: short and long are counted for themselves, speaking leaves no result"
         }
       ],
-      "gap": "Same text in two human voices + dialects available; no validated minimal-pair (tuli/tuuli/tulli) perception or production tasks."
+      "gap": "Same text in several human voices, and «Довгі й короткі звуки»: 6 sets of natural phrases in which only the length of a sound differs, hearing kept apart from saying. Missing: consented recordings made for this purpose (tuli/tuuli/tulli) and any feedback on the learner's pronunciation."
     },
     {
       "id": "GL-05",
@@ -2842,9 +2854,13 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "media library: licensed voices with credit, learner-started, same text in two voices; axe clean"
+        },
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: after seven days new phrases in new voices come without a key in between; Home names the check, and the list tells both runs"
         }
       ],
-      "gap": "Transcript only after answering; real human voices available; licensed two-speaker puhekieli dialogues with questions and new-speaker delayed tests not built."
+      "gap": "Transcript only after answering; real human voices; long and short sounds in 24 voices with new voices in the seven-day check. Licensed two-speaker puhekieli dialogues with questions are not built."
     },
     {
       "id": "R06",
@@ -3529,14 +3545,20 @@
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "Target phoneme/length contrast human-verified",
       "status": "NOT_YET",
-      "plan": "Validated tuli/tuuli/tulli items with S2 + recorded speakers."
+      "plan": "«Довгі й короткі звуки» uses 121 licensed clips whose contrast two recognisers confirmed; nobody has listened to them. Needs a person who checks each contrast by ear, and tuli/tuuli/tulli recorded for the purpose."
     },
     {
       "id": "R5-05",
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "A novel voice/item held out of teaching, used only in independent review",
-      "status": "NOT_YET",
-      "plan": "Needs ≥2 licensed speakers per item; hold one out for delayed checks."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: after seven days new phrases in new voices come without a key in between; Home names the check, and the list tells both runs"
+        }
+      ],
+      "gap": "The seven-day check of long and short sounds uses only phrases and voices absent from the set's first run. Other listening tasks have no held-out voice; voices were told apart automatically."
     },
     {
       "id": "R5-06",
@@ -3551,9 +3573,17 @@
         {
           "file": "packages/domain/test/parity.test.ts",
           "contains": "diagnostics and skill summary match; productive skills cannot be scored"
+        },
+        {
+          "file": "packages/domain/test/sound-length.test.ts",
+          "contains": "perception, spelling and speech stay apart: short and long are counted for themselves, speaking leaves no result"
+        },
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: the phrase stays unwritten until the ear has decided; the key brings both words, the meaning and other voices; an unfinished run resumes; hearing and spelling are reported apart"
         }
       ],
-      "gap": "Listening is scored separately and speaking is never scored; no phonetic perception/production pair exists."
+      "gap": "Hearing, writing by ear and saying aloud are three separate steps with separate results; speech is never scored. Intelligibility to a listener is not judged."
     },
     {
       "id": "R5-07",
@@ -3634,8 +3664,14 @@
       "id": "R5-13",
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "Acoustic QA: clipping, intelligibility across speakers/devices, decoding",
-      "status": "NOT_YET",
-      "plan": "Add an acoustic QA script when new recordings are imported."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "scripts/import_fleurs_human_audio.py",
+          "contains": "clipped, or far quieter than the other voices"
+        }
+      ],
+      "gap": "The imported FLEURS clips are checked for clipping and level on every CI run (import_fleurs_human_audio.py --check). Intelligibility across devices and speakers needs people; older recordings have no such check."
     },
     {
       "id": "R5-14",
@@ -8469,8 +8505,18 @@
       "id": "IV2-07",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "Audio quantity lab (tuli–tuuli) with optional rhythm view after the answer",
-      "status": "NOT_YET",
-      "plan": "Validated minimal pairs + recordings (GL-04)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: the phrase stays unwritten until the ear has decided; the key brings both words, the meaning and other voices; an unfinished run resumes; hearing and spelling are reported apart"
+        },
+        {
+          "file": "packages/domain/test/sound-length.test.ts",
+          "contains": "only the letters that differ are marked, in both words"
+        }
+      ],
+      "gap": "The quantity lab is built on natural phrases; after the answer the two words stand side by side with the differing letters marked. No rhythm view of the recording, and no isolated tuli/tuuli recordings."
     },
     {
       "id": "IV2-08",
@@ -15405,8 +15451,22 @@
     },
     {
       "id": "finnish-quantity-dual-track",
-      "status": "NOT_YET",
-      "plan": "Quantity minimal pairs (tuli/tuuli/tulli) perception + separate production. Needs multi-talker human recordings with cleared rights (R05). Recording brief for people (20.12.2026): sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — 30 pairs/triplets from 4–6 adult native speakers under CC BY 4.0 or CC0; open sources searched on 20.12.2026 hold no multi-speaker pair set (sources/audio/SEARCH-ROUND-2026-12-20-AUDIO.md).",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/sound-length.test.ts",
+          "contains": "perception, spelling and speech stay apart: short and long are counted for themselves, speaking leaves no result"
+        },
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: the phrase stays unwritten until the ear has decided; the key brings both words, the meaning and other voices; an unfinished run resumes; hearing and spelling are reported apart"
+        },
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: after seven days new phrases in new voices come without a key in between; Home names the check, and the list tells both runs"
+        }
+      ],
+      "gap": "Perception and own production are separate steps for 6 sets of natural phrases. Missing: isolated triplets (tuli/tuuli/tulli) from native speakers — brief sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — and any check of the learner's pronunciation. Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps.",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
@@ -15460,8 +15520,22 @@
     },
     {
       "id": "high-variability-phonetics",
-      "status": "NOT_YET",
-      "plan": "Identification training across several human voices with feedback (R05). Needs licensed multi-talker audio. Recording brief for people (20.12.2026): sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — 30 pairs/triplets from 4–6 adult native speakers under CC BY 4.0 or CC0; open sources searched on 20.12.2026 hold no multi-speaker pair set (sources/audio/SEARCH-ROUND-2026-12-20-AUDIO.md).",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: the phrase stays unwritten until the ear has decided; the key brings both words, the meaning and other voices; an unfinished run resumes; hearing and spelling are reported apart"
+        },
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: after seven days new phrases in new voices come without a key in between; Home names the check, and the list tells both runs"
+        },
+        {
+          "file": "packages/domain/test/sound-length.test.ts",
+          "contains": "neither word is right most of the time: always pressing one button never passes for hearing"
+        }
+      ],
+      "gap": "24 voices over 84 phrases with a key at once and new voices in the seven-day check. Missing: many voices per contrast in one block and transfer to production. Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps.",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
@@ -15871,8 +15945,22 @@
     },
     {
       "id": "phonemic-minimal-pairs",
-      "status": "NOT_YET",
-      "plan": "Depends on finnish-quantity-dual-track audio. Recording brief for people (20.12.2026): sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — 30 pairs/triplets from 4–6 adult native speakers under CC BY 4.0 or CC0; open sources searched on 20.12.2026 hold no multi-speaker pair set (sources/audio/SEARCH-ROUND-2026-12-20-AUDIO.md).",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/sound-length.test.ts",
+          "contains": "a set whose words differ in more than the length of a sound, or whose phrase lacks its word, is refused"
+        },
+        {
+          "file": "packages/domain/test/sound-length.test.ts",
+          "contains": "neither word is right most of the time: always pressing one button never passes for hearing"
+        },
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: the phrase stays unwritten until the ear has decided; the key brings both words, the meaning and other voices; an unfinished run resumes; hearing and spelling are reported apart"
+        }
+      ],
+      "gap": "44 pairs that differ only in the length of a sound, each heard inside a phrase. Missing: isolated minimal pairs spoken for this purpose — brief sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md. Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps.",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {

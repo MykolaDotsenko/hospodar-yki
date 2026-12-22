@@ -45,6 +45,7 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "screens/MediaScreen.tsx", tag: "video", context: "library", e2e: `${E2E} media library`, why: "watching outside a task" },
   { file: "screens/MediaScreen.tsx", tag: "audio", context: "library", e2e: `${E2E} media library`, why: "listening outside a task" },
   { file: "ui/EchoPlayer.tsx", tag: "audio", context: "library", e2e: `${E2E} echo player`, why: "no controls; one phrase of a library recording, started only by the learner's button" },
+  { file: "ui/VoiceButtons.tsx", tag: "audio", context: "learn-after", e2e: `${E2E} long and short sounds`, why: "no controls; a phrase or one word of it by each speaker, after the answer, started only by the learner's button" },
   { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
   { file: "screens/PracticeScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own spoken practice answer again beside the model, on request, only in the tab" },
   { file: "screens/SeriesRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer to a situation, heard again when looking back, on request, only in the tab" },
@@ -67,6 +68,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/ReadingScreen.tsx", contexts: ["library", "learn-after"], e2e: `${E2E} library text by ear`, count: 2 },
   // a form → meaning sentence by ear: the answer counts as heard, so its speed is 1× until the answer; free afterwards
   { file: "screens/StructuredInputRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} form to meaning by ear` },
+  // a phrase whose asked word is decided by ear: always at the usual speed until the answer (a slower one stretches the very sound asked about)
+  { file: "screens/SoundRun.tsx", contexts: ["learn-task"], e2e: `${E2E} long and short sounds` },
   // the partner's line of a dialogue, heard before it is read (and the partner's «I did not understand»): replies are
   // never scored, so nothing here is help that would have to be recorded
   { file: "screens/DialogueScreen.tsx", contexts: ["library"], e2e: `${E2E} dialogue by ear`, count: 2 },
@@ -75,6 +78,7 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
 const PLAY_CALLS: Record<string, RegExp> = {
   "screens/DictoglossRun.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/EchoPlayer.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
+  "ui/VoiceButtons.tsx": /function play\(id[\s\S]*?a\.play\(\)/,
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,
   // evidence-guided-listening: «Послухати, де це сказано» in the review after the answers
   "screens/ListeningScreen.tsx": /const playFrom = \(sec: number\) => \{[\s\S]*?a\.play\(\)/,

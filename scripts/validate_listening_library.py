@@ -56,6 +56,7 @@ def main():
     for folder in ("dialogues","structured-input"):
         if (ROOT/f"assets/audio/{folder}/manifest.json").exists():
             lines|={r["path"] for r in load(f"assets/audio/{folder}/manifest.json")["items"]}
+    lines|={c["path"] for r in load("assets/audio/human/fleurs-fi/manifest.json")["items"] for c in r["clips"]}      # phrases by native speakers
     require(seen==actual_sources|actual_tts|librivox|longfiles|stories|exam|read_aloud|lines,"Index doesn't match actual recording manifests")
     require(len(plan["days"])==28,"Four week plan incomplete")
     ordered=[d["lesson_id"] for d in plan["days"] if d["lesson_id"]]

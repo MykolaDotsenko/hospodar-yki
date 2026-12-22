@@ -292,6 +292,26 @@ test("media rules · form to meaning by ear: quiet until started, the answers st
   expect(await rate(page)).toBe(0.5);
 });
 
+test("media rules · long and short sounds: quiet until started, the answers stay closed until the voice sounds; a slower speed goes back to 1× before the answer, because it would stretch the very sound asked about; after it other voices sound only from the learner's button", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-sounds").click();
+  await page.locator('[data-opens^="sound:"]').first().click();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  const answers = page.getByRole("group", { name: "Яке слово прозвучало?" }).getByRole("button");
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.locator("main")).toContainText("До відповіді запис звучить у звичайному темпі");
+  await expect(answers.first()).toBeDisabled();                                                  // a speed change is not listening
+  await started(page);
+  await answers.first().click();
+  const voices = page.getByTestId("voices");
+  expect(await voices.locator("audio").evaluateAll(els => els.map(e => { const m = e as HTMLAudioElement; return [m.paused, m.autoplay, m.controls, m.preload, m.getAttribute("src")]; })))
+    .toEqual([[true, false, false, "none", null]]);
+});
+
 test("media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-media").click();

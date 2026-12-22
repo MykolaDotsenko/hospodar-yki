@@ -7,6 +7,7 @@ import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { learnerR08Tasks } from "../content/r08.ts";
 import { inputSets } from "../content/structuredInput.ts";
+import { soundSets } from "../content/soundLength.ts";
 import { discoverySets } from "../content/corpusDiscovery.ts";
 import { libraryTexts } from "../content/reading.ts";
 import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
@@ -30,7 +31,7 @@ import { DIAGNOSTIC_SKILLS_UK, diagnosticFinished } from "../content/diagnostic.
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "course" | "library" | "meaning" | "discovery" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "course" | "library" | "meaning" | "discovery" | "sounds" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const SKILL_WHAT: Record<Skill, string> = {
@@ -60,7 +61,9 @@ function describe(a: TodayAction, wordsDue = 0, recalls: RecallsDue = { external
     }
     case "grammar_review": return { title: `Повтори граматичні завдання, заплановані на сьогодні: ${a.count}.`, go: "mission", cta: "Повторити граматику",
       why: "Чому зараз: настав запланований день повторення цих завдань." };
-    case "form_check": return { title: `Перевір на нових реченнях, без правила: «${moves.form!.title_uk}».`, go: moves.form!.view, cta: "Перевірити форму", form: moves.form,
+    case "form_check": if (moves.form!.view === "sounds") return { title: `Перевір слух на нових голосах: «${moves.form!.title_uk}».`, go: "sounds", cta: "Послухати нові голоси", form: moves.form,
+      why: `Чому зараз: минув тиждень після цих звуків. Нові голоси показують, чи чуєш саме звук, а не знайомий запис.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      return { title: `Перевір на нових реченнях, без правила: «${moves.form!.title_uk}».`, go: moves.form!.view, cta: "Перевірити форму", form: moves.form,
       why: `Чому зараз: минув тиждень, відколи ти розбирав(ла) цю форму.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
     case "own_recall": return { go: recalls.first, cta: "Відповісти з пам'яті",
       title: recalls.pictures === 0 ? `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} із зовнішнім джерелом.`
@@ -140,7 +143,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const workshop = state ? workshopStatus(state, FAMILIES, workshopItems, localDate()) : [];
   const weakSpots = workshop.filter(w => w.isBottleneck).length, retestToday = workshop.some(w => w.retestDue);
   const r08Due = state ? dueCards(state).filter(c => learnerR08Tasks.some(t => t.id === c.id)).length : 0;
-  const inputDue = formChecks.filter(f => f.view === "meaning").length, discoveryDue = formChecks.filter(f => f.view === "discovery").length;
+  const inputDue = formChecks.filter(f => f.view === "meaning").length, discoveryDue = formChecks.filter(f => f.view === "discovery").length, soundDue = formChecks.filter(f => f.view === "sounds").length;
   const libraryReturn = state ? sameKindDue(libraryTexts, state).length > 0 : false;
   const more: { id: string; icon: IconName; label: string; note: string; to: HomeTarget }[] = [
     ...(libraryTexts.length > 0 ? [{ id: "library", icon: "reading" as IconName, label: `Бібліотека для читання${libraryReturn ? " · новий текст того ж типу, що тиждень тому" : ""}`,
@@ -151,6 +154,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
       note: "Що змінює одне закінчення: спершу зрозуміти, потім написати", to: "meaning" as HomeTarget }] : []),
     ...(discoverySets.length > 0 ? [{ id: "discovery", icon: "grammar" as IconName, label: `Відкрий правило сам(а)${discoveryDue > 0 ? ` · перевірка сьогодні: ${discoveryDue}` : ""}`,
       note: "Справжні фінські речення: форми слів, сталі звороти, розмовна мова — спершу твоя здогадка, потім правило", to: "discovery" as HomeTarget }] : []),
+    ...(soundSets.length > 0 ? [{ id: "sounds", icon: "listening" as IconName, label: `Довгі й короткі звуки${soundDue > 0 ? ` · перевірка сьогодні: ${soundDue}` : ""}`,
+      note: "Живі голоси: auton чи autoon? Одна довга літера змінює слово", to: "sounds" as HomeTarget }] : []),
     { id: "practice", icon: "practice", label: `Практика без підказки${phrasesDue > 0 ? ` · повторити ${phrasesDue}` : ""}`, note: "П'ять ситуацій поспіль, фрази, власна думка", to: "practice" },
     { id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" },
     { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${externalDue.length > 0 ? ` · з пам'яті сьогодні: ${externalDue.length}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
