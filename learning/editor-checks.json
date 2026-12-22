@@ -3404,6 +3404,158 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-owntext",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-owntext.md",
+      "not_checked_uk": "Підказки не перевірено на справжніх текстах учнів: редактор і вимірювання працювали з текстами, які написав ШІ. Словники в мережі були недоступні. Чи покращує підказка наступний самостійний текст, не виміряно.",
+      "files": [
+        "learning/exercises/b1/high-yield/own-text-cues-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-no-reason"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-no-greeting"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-no-closing"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-koska-alone"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-minulla-on"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-must-whom"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-negation"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-person"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-where-to"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-where"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-by-what"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-buy-where"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-weekday"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-month"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-year"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-quantity"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-have-not"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-object"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-like"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-help-whom"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-whose"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-language"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-since"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-thanks-for"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-good-day"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-demand"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-written-suffix"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-mina-start"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-dots"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-comma"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-agree"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-verb-chain"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-stem"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, clinicEvidence, clinicReducer, clinicView, startClinic, ClinicError, CLINIC_MAX_CHARS, CLINIC_PLAN_FRAME_UK, CLINIC_PLAN_MAX_CHARS,
-  clinicTaskKind, placeOfTheme, type ClinicEvent, type ClinicItem, type ClinicSession, type ClinicTaskKind, type LearnerState, knownTaskIds } from "@hospodar/domain";
+  clinicTaskKind, placeOfTheme, type ClinicEvent, type ClinicItem, type ClinicSession, type ClinicTaskKind, type LearnerState, knownTaskIds, localDate, workshopStatus } from "@hospodar/domain";
 import { clinicItems, contentFirstHint, FOCUS_UK, writingCriteria } from "../content/writingClinic.ts";
 import { places } from "../content/places.ts";
+import { FAMILIES, familyInfo, workshopItems } from "../content/workshop.ts";
 import { clinicPayload, validClinicDraft } from "../storage/clinicDraft.ts";
 import type { ClinicDraftRow, LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -15,6 +16,7 @@ import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { SpokenForms } from "../ui/SpokenForms.tsx";
+import { OwnTextAfter, OwnTextCues } from "../ui/OwnTextCues.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
@@ -27,10 +29,12 @@ const KINDS: { kind: ClinicTaskKind; title: string; note: string }[] = [
 ];
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back }: {
+export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
+  /** Opens a new task of a family of forms that a cue pointed at in the learner's own new text. */
+  onPractice?: (taskId: string) => void;
 }) {
   const [selected, setSelected] = useState<ClinicItem | null>(() => clinicItems.find(i => i.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -84,7 +88,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
-    initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
+    initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} />;
   const done = knownTaskIds(snapshot.state);
   return (
     <section className="panel" data-accent="writing" aria-labelledby="wc-title">
@@ -115,9 +119,9 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   );
 }
 
-function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
+function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, onPractice }: {
   item: ClinicItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ClinicDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string; onPractice?: (taskId: string) => void;
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -402,6 +406,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
             {contentFirstHint && <p className="muted">{contentFirstHint.replace(/^Оціни/, "Перевір")}</p>}
           </details>
           <PeerFeedback taskFi={v.prompt_fi} requiredFi={v.required} ownTextFi={v.ownDraft ?? ""} />
+          <OwnTextCues draft={v.ownDraft ?? ""} kind={clinicTaskKind(item)} now={text} />
           {textarea("cl-rewrite", "Твій переписаний текст (не копіюй зразок — покращ свій)")}
           <div className="actions"><button type="submit" className="btn" disabled={working}>Далі: нова ситуація</button></div>
         </form>
@@ -425,13 +430,17 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       )}
 
       {s.phase === "done" && v.diff && (
-        <div role="status">
+        <div>
           <h2>Що ти змінив(ла)</h2>
           <p className="prompt transcript diff" lang="fi">
             {v.diff.map((p, i) => p.kind === "same" ? <span key={i}>{p.text} </span>
-              : p.kind === "added" ? <ins key={i}>{p.text}</ins> : <del key={i}>{p.text}</del>)}
+              : p.kind === "added" ? <span key={i}><ins>{p.text}</ins> </span> : <span key={i}><del>{p.text}</del> </span>)}
           </p>
-          <p className="muted">{v.diff.some(p => p.kind !== "same") ? "Підкреслене — додано, закреслене — прибрано." : "Ти не змінив(ла) текст."} Переписаний текст — керована спроба (після зразка); новий текст — самостійний. Усе збережено без оцінки.</p>
+          <p className="muted" role="status">{v.diff.some(p => p.kind !== "same") ? "Підкреслене — додано, закреслене — прибрано." : "Ти не змінив(ла) текст."} Переписаний текст — керована спроба (після зразка); новий текст — самостійний. Усе збережено без оцінки.</p>
+          <OwnTextAfter draft={s.draft} rewrite={s.rewrite} fresh={s.transfer} kind={clinicTaskKind(item)} practice={onPractice && (family => {
+            const next = workshopStatus(snap.current.state, FAMILIES, workshopItems, localDate()).find(f => f.family === family)?.set[0];
+            return next ? { label: familyInfo(family).title_uk, open: () => onPractice(next) } : null;
+          })} />
           <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку завдань"}</button></div>
         </div>
       )}

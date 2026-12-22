@@ -17,6 +17,7 @@ import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
@@ -434,6 +435,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           {!v.discardable && <p className="muted" data-testid="no-discard">Ключі вже показано, тому перші відповіді лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>}
         </>
       )}
+      {s.phase === "done" && <OwnTextLook id="reading-own" texts={[s.transfer]} spoken={s.transferKind === "speaking"} />}
       {s.phase === "done" && (
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — {answeredBefore.size > 0 ? "повторення, без балу (перші лишаються такими, як були)" : <>з першої спроби{s.glossFrom !== undefined ? " (після перекладу слова — з підтримкою, без балу)" : ""}</>}; відкриті відповіді й нове завдання — без оцінки.</p>

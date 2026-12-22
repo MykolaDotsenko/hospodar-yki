@@ -17,6 +17,7 @@ import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 
 const STEPS: Array<{ phase: MissionPhase; label: string }> = [
   { phase: "answer", label: "Спроба" },
@@ -384,6 +385,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
         <p className="muted" data-testid="no-discard">Перша відповідь уже зафіксована — її не відкидають і не переписують. Можна піти й повернутися: місія чекатиме тут.</p>
       )}
 
+      {mission.phase === "done" && save.kind === "saved" && <OwnTextLook id="mission-own" texts={[mission.transferText]} />}
       {mission.phase === "done" && (
         <div aria-live="polite">
           {save.kind === "saving" && <p className="feedback" role="status">Зберігаю на пристрої…</p>}

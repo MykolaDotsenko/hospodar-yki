@@ -17,6 +17,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<PracticeJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -421,6 +422,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
         </form>
       )}
 
+      {saved && s.phase === "done" && <OwnTextLook id="practice-own" texts={[s.transfer]} spoken={card.transferSkill === "speaking"} />}
       {saved && card.kind === "opinion" && s.phase === "done" && <RepeatedTelling card={card} repository={repository} snapshot={snapshot} onSaved={onSaved} />}
       {saved && stepUpFor(card) && s.phase === "done" && <StepUp card={card} situation={card.transfer} repository={repository} snapshot={snapshot} onSaved={onSaved} />}
       {saved && hasInterlocutorLadder(card) && s.phase === "done" && card.prompt[0] && <InterlocutorShift card={card} situation={card.prompt[0]} repository={repository} snapshot={snapshot} onSaved={onSaved} />}

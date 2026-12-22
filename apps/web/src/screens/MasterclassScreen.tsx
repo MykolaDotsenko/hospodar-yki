@@ -11,6 +11,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<MasterclassJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -234,6 +235,7 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
         </form>
       )}
 
+      {saved && <OwnTextLook id="masterclass-own" texts={[s.transfer, s.response]} spoken={speaking} />}
       {saved && <p className="feedback" role="status"><Icon name="ok" /> Урок збережено на цьому пристрої. {repeat ? "Це повторення: відповіді на питання збережено без балу, перші лишаються такими, як були" : "Два питання до тексту зараховано як читання"}; власні тексти — без оцінки.</p>}
       <div className="actions">
         {saved && <button type="button" className="btn" onClick={onNext}>Наступний майстер-клас</button>}

@@ -521,6 +521,16 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .guide-choice label { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; }
 @media (max-width: 560px) { .hospodar-figure { width: 76px; height: 95px; } }
 /* Майстерня слабких місць: a calm list; the bottleneck is said in words, the rule only reinforces it (A10). */
+/* Cues on the learner's own text: ruled rows, the learner's words marked, the question under them, the state said in words. */
+.own-text { margin: var(--space-base) 0; padding-top: var(--space-sm); border-top: 2px solid var(--ink); }
+.own-text h2 { font-size: 1.2rem; margin: 0 0 var(--space-xs); }
+.own-text p { margin: var(--space-xs) 0; }
+.cue-list { list-style: none; padding: 0; margin: var(--space-sm) 0; display: grid; }
+.cue-list > li { padding: var(--space-sm) 0; border-top: 1px solid var(--stroke); }
+.cue-list .learning-cue { font-size: 1.05rem; overflow-wrap: anywhere; }
+.cue-example summary { cursor: pointer; color: var(--navy); font-weight: 700; min-height: 24px; }
+.cue-state { font-weight: 700; }
+.cue-list > li[data-changed="yes"] .cue-own .learning-cue { text-decoration: line-through; }
 .workshop-list { list-style: none; padding: 0; margin: var(--space-base) 0; display: grid; gap: var(--space-base); }
 .workshop-family { padding: var(--space-md) 0 0; border-top: 2px solid var(--stroke); }
 .workshop-family[data-bottleneck="yes"] { border-top: 4px solid var(--forest); }

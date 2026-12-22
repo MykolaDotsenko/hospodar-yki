@@ -13,6 +13,7 @@ import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { SpokenForms } from "../ui/SpokenForms.tsx";
 import { countUk, whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 export interface DiscoverySaving { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null; onMission?: (id: string) => void }
@@ -344,6 +345,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, exitLabel = "До с�
         </form>
       )}
 
+      {session.phase === "done" && <OwnTextLook id="discovery-own" texts={[session.transfer?.answer ?? ""]} />}
       {session.phase === "done" && (
         <div className="feedback" role="status" data-testid="discovery-done">
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."} {check ? "Відповідь через тиждень" : "Перша відповідь"}: {session.first?.correct ? "правильна з першої спроби" : "ще не та"}. Твоє речення — без автоматичної оцінки.</p>

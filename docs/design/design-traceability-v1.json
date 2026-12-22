@@ -2419,7 +2419,7 @@
           "contains": "all ungraded; the task stays in view while judging and rewriting"
         }
       ],
-      "gap": "Editor issues on a weak draft are ordered content/register before grammar; no feedback on the learner's own text (no human reviewer flow yet)."
+      "gap": "Editor issues on a weak draft are ordered content/register before grammar, and the cues on the learner's own text take the message before the forms; the rules see only part of the mistakes and there is no human reviewer flow."
     },
     {
       "id": "ATT-01",
@@ -4280,6 +4280,18 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: silent on every model text of the writing bank and on correct look-alikes; every deliberately weak draft gets at least one"
+        },
+        {
+          "file": "apps/web/src/content/ownText.test.ts",
+          "contains": "own text cues never reach EXAM: only LEARN screens with a text of the learner's own import them"
         }
       ]
     },
@@ -6854,9 +6866,33 @@
         {
           "file": "packages/domain/test/writing-clinic.test.ts",
           "contains": "spot → issues reports found/missed by sentence, then the model; model hidden again in transfer"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: every form rule quotes the learner's own words where the form is wrong and is silent once it is repaired"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: silent on every model text of the writing bank and on correct look-alikes; every deliberately weak draft gets at least one"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "own text after a short task: one place with a question, an optional repair that is not stored, then the next place; the saved text stays the unaided one"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "own text after a short task: nothing noticed means nothing shown — silence never reads as «correct»"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: the question fits the mistake — a word before kanssa, a time word, an occupation, a person called and a verb with its own case never get «where to?» or «what?»"
         }
       ],
-      "gap": "No feedback on the learner's own text (human review flow not built)."
+      "gap": "The rules see only part of the mistakes in the learner's own text (about a quarter in a blind set of AI-written learner texts), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. No human review flow."
     },
     {
       "id": "LEARN-12",
@@ -7131,6 +7167,14 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: at most three at a time, the message before the forms, and never two of one kind while another kind is waiting"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
         }
       ]
     },
@@ -7173,7 +7217,7 @@
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
         }
       ],
-      "gap": "Editor issues are tagged by focus; no content_coverage/coherence fields on the learner's own text."
+      "gap": "Editor issues are tagged by focus, and cues on the learner's own text carry a layer (content, form, tone, spelling); no content_coverage/coherence fields for the own text."
     },
     {
       "id": "LE-10",
@@ -8852,7 +8896,7 @@
           "contains": "spot → issues reports found/missed by sentence, then the model; model hidden again in transfer"
         }
       ],
-      "gap": "No feedback on the learner's own text by dimension."
+      "gap": "Cues on the learner's own text are taken from different layers (content, form, tone, spelling), but only where a closed pattern is seen; no feedback by dimension on the whole text."
     },
     {
       "id": "IV-09",
@@ -10159,7 +10203,7 @@
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
         }
       ],
-      "gap": "Editor issues tagged by focus on a weak draft; not on the learner's own text."
+      "gap": "Editor issues tagged by focus on a weak draft; on the learner's own text only the cues of 33 closed patterns, by layer."
     },
     {
       "id": "AC-56",
@@ -11887,7 +11931,7 @@
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
         }
       ],
-      "gap": "Register issues are shown on the weak example draft only, never assessed on the learner's own text."
+      "gap": "Register issues are shown on the weak example draft; on the learner's own text only a few patterns of tone are noticed (a demand to an office, spoken forms in a formal message), never an assessment."
     },
     {
       "id": "R04-T04",
@@ -14712,6 +14756,18 @@
         {
           "file": "apps/web/src/content/workshop.test.ts",
           "contains": "every family leads from a weak spot to real «what an ending decides» sets: a check due today first, then a set not met yet, none while all wait"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text repeats: a pattern counts when two of the latest texts have it and leaves the list after texts without it"
+        },
+        {
+          "file": "apps/web/src/content/ownText.test.ts",
+          "contains": "repeats are read from unaided texts only: the draft and the new situation count, the guided rewrite does not"
+        },
+        {
+          "file": "apps/web/src/content/ownText.test.ts",
+          "contains": "short own texts of other tasks count too, and only the written ones: a reply practised for speaking and a retell after the key do not"
         }
       ],
       "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 22.12.2026 the families draw on 71 cloze tasks (9–21 per family; 8 new place tasks for -lla/-lta/-lle b1-g-064…071, round 2026-12-22-location; before that 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. At a weak spot the family first offers its «Що вирішує закінчення» set (understand the ending, then write it; structured-input-grammar) and returns to the workshop afterwards; it is never offered beside a due delayed check, and its answers do not count as practice of the family. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
@@ -14727,6 +14783,26 @@
         {
           "file": "packages/domain/test/mission.test.ts",
           "contains": "wrong first answer → repair WITHOUT key → feedback; repair never rewrites the first attempt"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: every form rule quotes the learner's own words where the form is wrong and is silent once it is repaired"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cue cards: one question per rule, no corrected form for the learner's word, two or more examples that no rule would mark"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "own text after a short task: one place with a question, an optional repair that is not stored, then the next place; the saved text stays the unaided one"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: the question fits the mistake — a word before kanssa, a time word, an occupation, a person called and a verb with its own case never get «where to?» or «what?»"
         }
       ]
     },
@@ -14776,6 +14852,22 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: a cue is «changed» only when its pattern has left the text being rewritten"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cue cards: one question per rule, no corrected form for the learner's word, two or more examples that no rule would mark"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "own text after a short task: one place with a question, an optional repair that is not stored, then the next place; the saved text stays the unaided one"
         }
       ]
     },
@@ -14804,6 +14896,10 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: at most three at a time, the message before the forms, and never two of one kind while another kind is waiting"
         }
       ]
     },
@@ -14945,6 +15041,10 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
         }
       ]
     },

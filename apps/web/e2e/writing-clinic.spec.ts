@@ -64,6 +64,54 @@ test("IV-REQ-07 writing clinic: own draft first → spot issues → model after 
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
 });
 
+test("own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-writing").click();
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  await page.getByLabel(/Твій текст фінською/).fill("Minun kylpyhuone on märkä jo monta päivä. Minä menen työ joka aamu, koska olen kokki. Tulkaa heti.");
+  await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
+  const cues = page.getByTestId("own-text-cues");
+  await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
+  await page.getByRole("button", { name: "Показати, що варто змінити" }).click();
+  await page.getByRole("button", { name: "Далі: зразок" }).click();
+  await expect(cues).toHaveCount(0);                                                          // only when the learner rewrites
+  await page.getByRole("button", { name: "Переписати свій текст" }).click();
+  const rows = cues.locator(".cue-list > li");
+  await expect(rows).toHaveCount(3);
+  await expect(cues.getByRole("status")).toHaveText("Змінено: 0 з 3.");
+  const where = cues.locator("[data-rule='where-to']");
+  await expect(where).toContainText("menen työ");
+  await expect(cues).not.toContainText(/töihin|päivää/);                                       // the repaired form is the learner's to find
+  expect(await serious(page)).toEqual([]);
+  const rewrite = page.getByLabel(/Твій переписаний текст/);
+  await rewrite.fill("Hei! Minun kylpyhuone on märkä jo monta päivä. Menen töihin joka aamu, koska olen kokki. Voisitteko tulla? Terveisin Oleh");
+  await expect(where).toHaveAttribute("data-changed", "yes");
+  await expect(where).toContainText("Змінено");
+  await expect(cues.getByRole("status")).toHaveText("Змінено: 3 з 3.");
+  await cues.getByRole("button", { name: /Показати ще місця/ }).click();                       // the rest only after these three
+  await expect(cues.locator("[data-rule='quantity']")).toContainText("monta päivä");
+  await expect(cues.locator("[data-rule='quantity']")).toContainText("Ще не змінено");
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await expect(cues).toHaveCount(0);                                                          // no cues while writing the new text
+  await page.getByLabel(/Твій новий текст/).fill("Hei! Keittiön ikkunasta vetää. Tulen koti kello viisi. Sopiiko huolto silloin? Terveisin Oleh");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  const after = page.getByTestId("own-text-after");
+  await expect(after.locator(".cue-list > li")).toHaveCount(1);
+  await expect(after).toContainText("Tulen koti");
+  await expect(after).toContainText("Таке місце було й у чернетці");
+  await expect(after).not.toContainText(/бал|рівень|оцінка:/i);
+  expect(await serious(page)).toEqual([]);
+  // the same place in two unaided texts is listed in the workshop, and practice opens a new task of those forms
+  await page.goto("./");
+  await page.getByRole("button", { name: /Майстерня слабких місць/ }).first().click();
+  const own = page.getByTestId("workshop-own-texts");
+  await expect(own.locator("li")).toHaveCount(1);
+  await expect(own).toContainText("Tulen koti");
+  expect(await serious(page)).toEqual([]);
+  await own.getByRole("button", { name: /Потренувати: Місцеві відмінки/ }).click();
+  await expect(page.locator(".eyebrow")).toContainText("Майстерня слабких місць");               // the mission belongs to the workshop and returns there
+});
+
 test("graduated task sequencing in the writing clinic: after the task is saved, the same message again with one more constraint per step; own text, ungraded self-check, stoppable", async ({ page }) => {
   await toTransfer(page);
   await expect(page.getByRole("button", { name: /Ускладнити/ })).toHaveCount(0);          // only after the task is saved

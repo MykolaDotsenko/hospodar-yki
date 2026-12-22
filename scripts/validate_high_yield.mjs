@@ -24,4 +24,11 @@ for(const task of opinion){
   themes.set(task.theme,(themes.get(task.theme)||0)+1);
 }
 ok(themes.size===9&&[...themes.values()].every(n=>n===2),"Two arguments per nine topics required");
-console.log(JSON.stringify({status:"PASS",paraphrases:p.length,answer_positions:[12,12],speaking:s.length,writing:w.length,reading:r.length,reading_questions:total,opinion_tasks:opinion.length,opinion_themes:themes.size}));
+// Cues on the learner's own text: one card per rule, a question and never «write X», examples on other words.
+const cues=load(root+"own-text-cues-v1.json");
+ok(cues.length===33&&new Set(cues.map(c=>c.rule)).size===cues.length,"Own-text cues: one card per rule");
+for(const c of cues)ok(c.id===`cue-${c.rule}`&&c.title_uk&&/\?/.test(c.ask_uk)&&c.examples.length>=2&&c.examples.every(e=>e.fi&&e.uk),"Bad own-text cue "+c.id);
+const forms=JSON.parse(fs.readFileSync("knowledge/dictionaries/b1/word-forms-v1.json","utf8"));
+ok(forms.license==="CC BY-SA 4.0"&&forms.provenance.length===3&&forms.provenance.every(s=>s.author&&s.license&&s.source_url),"Word forms: licence and authors");
+for(const k of ["one","many","inf","real"]){const words=forms[k].split(" ");ok(words.length===new Set(words).size&&words.every(x=>/^[a-zåäö-]+$/.test(x)),`Word forms: list ${k}`)}
+console.log(JSON.stringify({status:"PASS",own_text_cues:cues.length,paraphrases:p.length,answer_positions:[12,12],speaking:s.length,writing:w.length,reading:r.length,reading_questions:total,opinion_tasks:opinion.length,opinion_themes:themes.size}));

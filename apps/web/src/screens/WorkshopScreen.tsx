@@ -7,6 +7,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk, daysUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { Uk } from "./DiscoveryScreen.tsx";
+import { repeatsInOwnTexts } from "../content/ownText.ts";
 
 const uaDate = (d: string) => d.split("-").reverse().join(".");
 const tagOf = (id: string) => exercises.find(e => e.id === id)?.grammar_tag ?? "";
@@ -26,6 +27,7 @@ export function WorkshopScreen({ state, guide = false, open, onMeaning, onHome }
 }) {
   const statuses = workshopStatus(state, FAMILIES, workshopItems, localDate());
   const anyAttempt = statuses.some(s => s.attempted > 0);
+  const repeats = repeatsInOwnTexts(state);
   const firstBottleneck = statuses.find(s => s.isBottleneck)?.family;
 
   return (
@@ -36,13 +38,40 @@ export function WorkshopScreen({ state, guide = false, open, onMeaning, onHome }
         Набір — 3–5 нових завдань, яких ти ще не бачив(ла), упереміш зі схожими формами. Через 7 днів після останньої практики наступне нове завдання стає перевіркою без підказки.</p>
       {guide && <Hospodar size={96} says={HOSPODAR_WORKSHOP} />}
       <TrustNote many of={workshopItems}>Завдання й ключі — з наявного банку граматики; нових відповідей тут не вигадано.</TrustNote>
-      {!anyAttempt && (
+      {!anyAttempt && repeats.rows.length === 0 && (
         <p className="feedback" role="status">Ще немає твоїх відповідей у граматичних місіях, тож слабких місць не видно. Можна вже зараз потренувати будь-яку родину форм.</p>
       )}
+      <OwnTextRepeats {...repeats} statuses={statuses} open={open} />
       <ul className="workshop-list">
         {statuses.map(s => <Family key={s.family} s={s} primary={s.family === firstBottleneck} open={open} input={onMeaning ? familyInput(s.family, state) : null} onMeaning={onMeaning} />)}
       </ul>
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
+    </section>
+  );
+}
+
+/**
+ * What repeats in the learner's own unaided texts (closed patterns, LEARN writing only) — the other source of a weak spot
+ * beside wrong first answers. Read from the saved texts each time; the row disappears after several texts without it.
+ */
+function OwnTextRepeats({ rows, of, statuses, open }: ReturnType<typeof repeatsInOwnTexts> & { statuses: FamilyStatus[]; open: (id: string) => void }) {
+  if (rows.length === 0) return null;
+  return (
+    <section className="own-text" aria-labelledby="ws-own" data-testid="workshop-own-texts">
+      <h2 id="ws-own">Що повторюється у твоїх текстах</h2>
+      <p>Останніх текстів, написаних без зразка: {of}. Ці місця програма знайшла щонайменше у двох із них.</p>
+      <ul className="cue-list">
+        {rows.map(({ repeat, card }) => {
+          const next = card.family ? statuses.find(f => f.family === card.family)?.set[0] : undefined;
+          return (
+            <li key={repeat.rule} data-rule={repeat.rule}>
+              <strong><UkWithFi text={card.title_uk} /></strong>
+              <p>Текстів: {repeat.texts}{repeat.latest && <>, востаннє <span lang="fi" className="learning-cue">{repeat.latest}</span></>}.</p>
+              {next && <div className="actions"><button type="button" className="btn secondary" onClick={() => open(next)}>Потренувати: <UkWithFi text={familyInfo(card.family!).title_uk} /></button></div>}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

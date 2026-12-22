@@ -18,6 +18,7 @@ import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
@@ -502,6 +503,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           </div>
         </div>
       )}
+      {s.phase === "done" && <OwnTextLook id="dialogue-own" texts={[s.transfer, s.roleplay]} spoken />}
       {s.phase === "done" && (                                         // graduated-task-sequencing: the role-play grows by one move each step
         <StepUp card={{ id: item.id, kind: "dialogue", transferSkill: "speaking" }} situation={{ label_uk: "Твоя ситуація", text: item.roleplay_transfer_fi, lang: "fi" }}
           repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />

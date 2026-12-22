@@ -8,6 +8,7 @@ import { inputDrafts } from "../storage/practiceDrafts.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { whenUk } from "../ui/formatUk.ts";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 
@@ -231,6 +232,7 @@ export function StructuredInputRun({ set, mode, byEar, preview, onExit, exitLabe
         </form>
       )}
 
+      {session.phase === "done" && <OwnTextLook id="input-own" texts={[session.transfer?.answer ?? ""]} />}
       {session.phase === "done" && (
         <div className="feedback" role="status" data-testid="input-done">
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
