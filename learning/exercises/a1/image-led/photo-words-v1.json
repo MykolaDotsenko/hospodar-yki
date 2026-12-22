@@ -1329,6 +1329,930 @@
         "round": "2026-12-21-photowords215",
         "content_hash": "sha256:169106c8e9d8c6bd8923c2534da7cf067e607fe3f538b8ff3e87c652abf17916"
       }
+    },
+    {
+      "id": "pw-helsinki-lauttasaari-pumppu",
+      "image_id": "helsinki-lauttasaari-pumppu",
+      "title_fi": "Lappu pumpussa",
+      "words": [
+        {
+          "sentence_fi": "Lappu on sidottu pumppuun narulla.",
+          "term_fi": "narulla",
+          "gloss_uk": "мотузкою",
+          "base_uk": "naru — мотузка"
+        },
+        {
+          "sentence_fi": "Teksti on kirjoitettu käsin.",
+          "term_fi": "käsin",
+          "gloss_uk": "від руки",
+          "base_uk": "käsi — рука"
+        },
+        {
+          "sentence_fi": "Pidä kahva ylhäällä.",
+          "term_fi": "kahva",
+          "gloss_uk": "ручку (важіль)",
+          "base_uk": "kahva — ручка, важіль"
+        },
+        {
+          "sentence_fi": "Vihreän pumpun runko on metallia.",
+          "term_fi": "metallia",
+          "gloss_uk": "з металу",
+          "base_uk": "metalli — метал"
+        },
+        {
+          "sentence_fi": "Lapun alareunassa lukee kiitos.",
+          "term_fi": "alareunassa",
+          "gloss_uk": "унизу, біля нижнього краю",
+          "base_uk": "alareuna — нижній край"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:852e01cabf51ea17c0c5c78c73708dbdf0e495d99de10f191ca672d05d0fa900"
+      }
+    },
+    {
+      "id": "pw-helsinki-ruoholahti-penkki",
+      "image_id": "helsinki-ruoholahti-penkki",
+      "title_fi": "Penkki kauppakeskuksessa",
+      "words": [
+        {
+          "sentence_fi": "Penkin ympärillä on keltapunaista nauhaa.",
+          "term_fi": "nauhaa",
+          "gloss_uk": "стрічка",
+          "base_uk": "nauha — стрічка"
+        },
+        {
+          "sentence_fi": "Penkkiin on teipattu lappu.",
+          "term_fi": "teipattu",
+          "gloss_uk": "приклеєно скотчем",
+          "base_uk": "teipata — клеїти скотчем"
+        },
+        {
+          "sentence_fi": "Penkit on poistettu käytöstä.",
+          "term_fi": "käytöstä",
+          "gloss_uk": "з користування",
+          "base_uk": "poistaa käytöstä — вивести з користування"
+        },
+        {
+          "sentence_fi": "Penkin takana on kaupan näyteikkuna.",
+          "term_fi": "näyteikkuna",
+          "gloss_uk": "вітрина",
+          "base_uk": "näyteikkuna — вітрина"
+        },
+        {
+          "sentence_fi": "Lattiassa on vaaleita laattoja.",
+          "term_fi": "laattoja",
+          "gloss_uk": "плитка",
+          "base_uk": "laatta — плитка"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:9a4bd0344f0f2c94a5a338604bbdb567402379f058bf2c9b865bf87453a1af0f"
+      }
+    },
+    {
+      "id": "pw-helsinki-uusi-sauna-pukuhuone",
+      "image_id": "helsinki-uusi-sauna-pukuhuone",
+      "title_fi": "Pukuhuoneen kyltti",
+      "words": [
+        {
+          "sentence_fi": "Kyltti on pukuhuoneen seinällä.",
+          "term_fi": "pukuhuoneen",
+          "gloss_uk": "роздягальні",
+          "base_uk": "pukuhuone — роздягальня"
+        },
+        {
+          "sentence_fi": "Omien alkoholijuomien nauttiminen ei ole sallittua.",
+          "term_fi": "nauttiminen",
+          "gloss_uk": "вживання",
+          "base_uk": "nauttia — вживати, насолоджуватися"
+        },
+        {
+          "sentence_fi": "Kyltin mukaan se on kiellettyä.",
+          "term_fi": "kiellettyä",
+          "gloss_uk": "заборонено",
+          "base_uk": "kieltää — забороняти"
+        },
+        {
+          "sentence_fi": "Paperi on läpinäkyvässä muovipussissa.",
+          "term_fi": "muovipussissa",
+          "gloss_uk": "у пластиковому пакеті",
+          "base_uk": "muovipussi — пластиковий пакет"
+        },
+        {
+          "sentence_fi": "Tekstin on allekirjoittanut saunan johtaja.",
+          "term_fi": "allekirjoittanut",
+          "gloss_uk": "підписав",
+          "base_uk": "allekirjoittaa — підписувати"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:fa787fe23a524b8347861c6389869749ee2d317b55e3eba6caed7f00d84d7936"
+      }
+    },
+    {
+      "id": "pw-kajaani-sairaala-opaste",
+      "image_id": "kajaani-sairaala-opaste",
+      "title_fi": "Opaste sairaalan edessä",
+      "words": [
+        {
+          "sentence_fi": "Toisella rivillä lukee vuodeosastot.",
+          "term_fi": "vuodeosastot",
+          "gloss_uk": "стаціонарні відділення",
+          "base_uk": "vuodeosasto — стаціонарне відділення"
+        },
+        {
+          "sentence_fi": "Kaikki nuolet osoittavat vasemmalle.",
+          "term_fi": "nuolet",
+          "gloss_uk": "стрілки",
+          "base_uk": "nuoli — стрілка"
+        },
+        {
+          "sentence_fi": "Opasteessa on pyörätuolin kuva.",
+          "term_fi": "pyörätuolin",
+          "gloss_uk": "інвалідного візка",
+          "base_uk": "pyörätuoli — інвалідний візок"
+        },
+        {
+          "sentence_fi": "Alimpana lukee apuvälineyksikkö.",
+          "term_fi": "apuvälineyksikkö",
+          "gloss_uk": "відділ допоміжних засобів",
+          "base_uk": "apuvälineyksikkö — відділ допоміжних засобів"
+        },
+        {
+          "sentence_fi": "Opasteen takana on korkea rakennus.",
+          "term_fi": "rakennus",
+          "gloss_uk": "будівля",
+          "base_uk": "rakennus — будівля"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:9b3739228ef070073c617797dd8aeda6153760047ee4bc1b7400c8b9f818f51e"
+      }
+    },
+    {
+      "id": "pw-helsinki-pasila-pakettiautomaatti",
+      "image_id": "helsinki-pasila-pakettiautomaatti",
+      "title_fi": "Pakettiautomaatti asemalla",
+      "words": [
+        {
+          "sentence_fi": "Seinällä on paljon lokeroita.",
+          "term_fi": "lokeroita",
+          "gloss_uk": "комірок",
+          "base_uk": "lokero — комірка"
+        },
+        {
+          "sentence_fi": "Jokaisessa lokerossa on numero.",
+          "term_fi": "numero",
+          "gloss_uk": "номер",
+          "base_uk": "numero — номер"
+        },
+        {
+          "sentence_fi": "Oranssi pöytä on keskellä huonetta.",
+          "term_fi": "keskellä",
+          "gloss_uk": "посередині",
+          "base_uk": "keskellä — посередині"
+        },
+        {
+          "sentence_fi": "Lokerikon yläreunassa lukee Pasilan asema.",
+          "term_fi": "yläreunassa",
+          "gloss_uk": "вгорі, біля верхнього краю",
+          "base_uk": "yläreuna — верхній край"
+        },
+        {
+          "sentence_fi": "Huoneen lattia on harmaa.",
+          "term_fi": "lattia",
+          "gloss_uk": "підлога",
+          "base_uk": "lattia — підлога"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:06d7a2a9c2c8a13269042aab0f4dfdcfb11316f5542670c7368c146c59f49629"
+      }
+    },
+    {
+      "id": "pw-piha-lapikulku-kielletty",
+      "image_id": "piha-lapikulku-kielletty",
+      "title_fi": "Polku pihan läpi",
+      "words": [
+        {
+          "sentence_fi": "Pihan nurmikolla kasvaa lyhyttä ruohoa.",
+          "term_fi": "nurmikolla",
+          "gloss_uk": "на газоні",
+          "base_uk": "nurmikko — газон"
+        },
+        {
+          "sentence_fi": "Kapea polku kulkee nurmikon poikki.",
+          "term_fi": "polku",
+          "gloss_uk": "стежка",
+          "base_uk": "polku — стежка"
+        },
+        {
+          "sentence_fi": "Kyltin mukaan läpikulku on kielletty.",
+          "term_fi": "läpikulku",
+          "gloss_uk": "прохід наскрізь",
+          "base_uk": "läpikulku — прохід наскрізь"
+        },
+        {
+          "sentence_fi": "Maassa on pudonneita lehtiä.",
+          "term_fi": "pudonneita",
+          "gloss_uk": "опалого",
+          "base_uk": "pudota — падати, опадати"
+        },
+        {
+          "sentence_fi": "Vasemmassa alakulmassa näkyvät portaat.",
+          "term_fi": "portaat",
+          "gloss_uk": "сходи",
+          "base_uk": "portaat — сходи"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:7ce9194f3ba202aab0d53783bb307fc3ef621b089d25b1af66ba449ce9aa6389"
+      }
+    },
+    {
+      "id": "pw-helsinki-hameentie-katutyo",
+      "image_id": "helsinki-hameentie-katutyo",
+      "title_fi": "Katutyö Helsingissä",
+      "words": [
+        {
+          "sentence_fi": "Maassa on keltaisia ja sinisiä putkia.",
+          "term_fi": "putkia",
+          "gloss_uk": "труби",
+          "base_uk": "putki — труба"
+        },
+        {
+          "sentence_fi": "Katu on kaivettu auki.",
+          "term_fi": "kaivettu",
+          "gloss_uk": "розкопано",
+          "base_uk": "kaivaa — копати"
+        },
+        {
+          "sentence_fi": "Työmaan reunoilla on aitoja.",
+          "term_fi": "aitoja",
+          "gloss_uk": "огорожі",
+          "base_uk": "aita — паркан, огорожа"
+        },
+        {
+          "sentence_fi": "Keltaisessa kontissa on sininen mainos.",
+          "term_fi": "kontissa",
+          "gloss_uk": "на контейнері",
+          "base_uk": "kontti — контейнер"
+        },
+        {
+          "sentence_fi": "Teksti on kirjoitettu slangilla.",
+          "term_fi": "slangilla",
+          "gloss_uk": "сленгом",
+          "base_uk": "slangi — сленг"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:a4a7a5ec0736d314f34b7dbafbfc140c412957832918b2719e0197202108eae5"
+      }
+    },
+    {
+      "id": "pw-vantaa-vantaankoski-luokkahuone",
+      "image_id": "vantaa-vantaankoski-luokkahuone",
+      "title_fi": "Koulun luokkahuone",
+      "words": [
+        {
+          "sentence_fi": "Luokassa on monta pulpettia.",
+          "term_fi": "pulpettia",
+          "gloss_uk": "парт",
+          "base_uk": "pulpetti — парта"
+        },
+        {
+          "sentence_fi": "Pulpetin vieressä on tuoli.",
+          "term_fi": "tuoli",
+          "gloss_uk": "стілець",
+          "base_uk": "tuoli — стілець"
+        },
+        {
+          "sentence_fi": "Luokan seinällä on papereita.",
+          "term_fi": "seinällä",
+          "gloss_uk": "на стіні",
+          "base_uk": "seinä — стіна"
+        },
+        {
+          "sentence_fi": "Luokan ikkunat ovat ylhäällä.",
+          "term_fi": "ikkunat",
+          "gloss_uk": "вікна",
+          "base_uk": "ikkuna — вікно"
+        },
+        {
+          "sentence_fi": "Luokassa on kaksi tietokonetta.",
+          "term_fi": "tietokonetta",
+          "gloss_uk": "комп'ютери",
+          "base_uk": "tietokone — комп'ютер"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:671f6a1974b829eaa49cdca7a5df51be66a6efc93fc0bc04b96bccb14b79d15e"
+      }
+    },
+    {
+      "id": "pw-helsinki-postinjakaja",
+      "image_id": "helsinki-postinjakaja",
+      "title_fi": "Postinjakaja kadulla",
+      "words": [
+        {
+          "sentence_fi": "Oranssi kärry on kadulla.",
+          "term_fi": "kärry",
+          "gloss_uk": "візок",
+          "base_uk": "kärry — візок"
+        },
+        {
+          "sentence_fi": "Kärryn kansi on auki.",
+          "term_fi": "kansi",
+          "gloss_uk": "кришка",
+          "base_uk": "kansi — кришка"
+        },
+        {
+          "sentence_fi": "Postinjakajalla on työvaatteet päällä.",
+          "term_fi": "työvaatteet",
+          "gloss_uk": "робочий одяг",
+          "base_uk": "työvaatteet — робочий одяг"
+        },
+        {
+          "sentence_fi": "Hänellä on mustat käsineet.",
+          "term_fi": "käsineet",
+          "gloss_uk": "рукавички",
+          "base_uk": "käsine — рукавичка"
+        },
+        {
+          "sentence_fi": "Vasemmalla on valkoinen polkupyörä.",
+          "term_fi": "polkupyörä",
+          "gloss_uk": "велосипед",
+          "base_uk": "polkupyörä — велосипед"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:7c5672aed4917aa60659576078e4d5c0334ce5d9d223dad2c6c6858000b4668c"
+      }
+    },
+    {
+      "id": "pw-jarvenpaa-just-opasteet",
+      "image_id": "jarvenpaa-just-opasteet",
+      "title_fi": "Opasteet terveyskeskuksen edessä",
+      "words": [
+        {
+          "sentence_fi": "Ylimmässä opasteessa lukee pääsisäänkäynti.",
+          "term_fi": "pääsisäänkäynti",
+          "gloss_uk": "головний вхід",
+          "base_uk": "pääsisäänkäynti — головний вхід"
+        },
+        {
+          "sentence_fi": "Portaiden vieressä on metallinen kaide.",
+          "term_fi": "kaide",
+          "gloss_uk": "поручень",
+          "base_uk": "kaide — поручень"
+        },
+        {
+          "sentence_fi": "Opasteissa on ovien numerot.",
+          "term_fi": "ovien",
+          "gloss_uk": "дверей",
+          "base_uk": "ovi — двері"
+        },
+        {
+          "sentence_fi": "Sininen merkki kertoo suojatiestä.",
+          "term_fi": "suojatiestä",
+          "gloss_uk": "про пішохідний перехід",
+          "base_uk": "suojatie — пішохідний перехід"
+        },
+        {
+          "sentence_fi": "Opasteiden vieressä on vihreitä pensaita.",
+          "term_fi": "pensaita",
+          "gloss_uk": "кущі",
+          "base_uk": "pensas — кущ"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:fbd2015cff42f314cf42b89090cbdf280f86133040fbe9abf507fd23e690524e"
+      }
+    },
+    {
+      "id": "pw-helsinki-oodi-lukijat",
+      "image_id": "helsinki-oodi-lukijat",
+      "title_fi": "Lukijoita kirjastossa",
+      "words": [
+        {
+          "sentence_fi": "Lattialla on violetti matto.",
+          "term_fi": "matto",
+          "gloss_uk": "килим",
+          "base_uk": "matto — килим"
+        },
+        {
+          "sentence_fi": "Kirjat ovat matalissa hyllyissä.",
+          "term_fi": "hyllyissä",
+          "gloss_uk": "на полицях",
+          "base_uk": "hylly — полиця"
+        },
+        {
+          "sentence_fi": "Yksi lukija istuu vihreällä sohvalla.",
+          "term_fi": "sohvalla",
+          "gloss_uk": "на дивані",
+          "base_uk": "sohva — диван"
+        },
+        {
+          "sentence_fi": "Suurista ikkunoista tulee valoa.",
+          "term_fi": "valoa",
+          "gloss_uk": "світло",
+          "base_uk": "valo — світло"
+        },
+        {
+          "sentence_fi": "Vasemmalla on korkea vihreä kasvi.",
+          "term_fi": "kasvi",
+          "gloss_uk": "рослина",
+          "base_uk": "kasvi — рослина"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:f80fc07fc5cbb76a7643d90e423e5746258559f6c4918c177b757ce54d4b32c5"
+      }
+    },
+    {
+      "id": "pw-helsinki-siivouspaiva-vaatteet",
+      "image_id": "helsinki-siivouspaiva-vaatteet",
+      "title_fi": "Kirpputori puistossa",
+      "words": [
+        {
+          "sentence_fi": "Puussa on valkoisia kukkia.",
+          "term_fi": "kukkia",
+          "gloss_uk": "квіти",
+          "base_uk": "kukka — квітка"
+        },
+        {
+          "sentence_fi": "Punainen mekko roikkuu puussa.",
+          "term_fi": "roikkuu",
+          "gloss_uk": "висить",
+          "base_uk": "roikkua — висіти"
+        },
+        {
+          "sentence_fi": "Maassa on paljon vaatteita.",
+          "term_fi": "vaatteita",
+          "gloss_uk": "одяг",
+          "base_uk": "vaatteet — одяг"
+        },
+        {
+          "sentence_fi": "Keltainen takki on oikealla.",
+          "term_fi": "takki",
+          "gloss_uk": "куртка",
+          "base_uk": "takki — куртка, пальто"
+        },
+        {
+          "sentence_fi": "Vasemmalla lapsi istuu rattaissa.",
+          "term_fi": "rattaissa",
+          "gloss_uk": "у візочку",
+          "base_uk": "rattaat — дитячий візок"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:0ca8d5091a36c38116ecd896c3324c02f3a0ea6b62729badb4bcaf8ed26cefb3"
+      }
+    },
+    {
+      "id": "pw-helsinki-dallapenpuisto-kirpputori",
+      "image_id": "helsinki-dallapenpuisto-kirpputori",
+      "title_fi": "Kirpputori kesällä",
+      "words": [
+        {
+          "sentence_fi": "Puiston reunalla on myyntikojuja.",
+          "term_fi": "myyntikojuja",
+          "gloss_uk": "торгові намети",
+          "base_uk": "myyntikoju — торговий намет, ятка"
+        },
+        {
+          "sentence_fi": "Ihmisiä istuu ruohoisessa rinteessä.",
+          "term_fi": "rinteessä",
+          "gloss_uk": "на схилі",
+          "base_uk": "rinne — схил"
+        },
+        {
+          "sentence_fi": "Vaatteita on ripustettu telineisiin.",
+          "term_fi": "telineisiin",
+          "gloss_uk": "на вішаки (стійки)",
+          "base_uk": "teline — стійка, підставка"
+        },
+        {
+          "sentence_fi": "Puiston takana on punatiilinen rakennus.",
+          "term_fi": "punatiilinen",
+          "gloss_uk": "з червоної цегли",
+          "base_uk": "punatiilinen — з червоної цегли"
+        },
+        {
+          "sentence_fi": "Taivaalla on muutama valkoinen pilvi.",
+          "term_fi": "pilvi",
+          "gloss_uk": "хмар",
+          "base_uk": "pilvi — хмара"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:e63c363967b5d0d9e82f0094bb5e501c5781641f5e0c6814ec983958c71184ea"
+      }
+    },
+    {
+      "id": "pw-helsinki-hakamaentie-tyomaa",
+      "image_id": "helsinki-hakamaentie-tyomaa",
+      "title_fi": "Syksyinen työmaa",
+      "words": [
+        {
+          "sentence_fi": "Keltainen kaivinkone on vasemmalla.",
+          "term_fi": "kaivinkone",
+          "gloss_uk": "екскаватор",
+          "base_uk": "kaivinkone — екскаватор"
+        },
+        {
+          "sentence_fi": "Ruskeat putket ovat maan päällä.",
+          "term_fi": "putket",
+          "gloss_uk": "труби",
+          "base_uk": "putki — труба"
+        },
+        {
+          "sentence_fi": "Syvässä ojassa on vettä.",
+          "term_fi": "ojassa",
+          "gloss_uk": "у рові",
+          "base_uk": "oja — рів, канава"
+        },
+        {
+          "sentence_fi": "Taustalla kasvaa korkeita kuusia.",
+          "term_fi": "kuusia",
+          "gloss_uk": "ялини",
+          "base_uk": "kuusi — ялина"
+        },
+        {
+          "sentence_fi": "Oikealla puun lehdet ovat oransseja.",
+          "term_fi": "lehdet",
+          "gloss_uk": "листя",
+          "base_uk": "lehti — листок"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:d4c400f5677d2e6ccb7968522c0123baa5c4357aa805b4f7a020bab42c94164b"
+      }
+    },
+    {
+      "id": "pw-vantaa-myyrmaki-kirjasto-varaukset",
+      "image_id": "vantaa-myyrmaki-kirjasto-varaukset",
+      "title_fi": "Kirjaston varaushylly",
+      "words": [
+        {
+          "sentence_fi": "Hyllyn päällä lukee varaukset.",
+          "term_fi": "varaukset",
+          "gloss_uk": "замовлення",
+          "base_uk": "varaus — замовлення, резервування"
+        },
+        {
+          "sentence_fi": "Tässä hyllyssä on numeroita.",
+          "term_fi": "hyllyssä",
+          "gloss_uk": "на полиці",
+          "base_uk": "hylly — полиця"
+        },
+        {
+          "sentence_fi": "Pöydällä on tietokoneita asiakkaille.",
+          "term_fi": "asiakkaille",
+          "gloss_uk": "для відвідувачів",
+          "base_uk": "asiakas — клієнт, відвідувач"
+        },
+        {
+          "sentence_fi": "Pöydän vieressä on musta jakkara.",
+          "term_fi": "jakkara",
+          "gloss_uk": "табурет-сходинка",
+          "base_uk": "jakkara — табурет"
+        },
+        {
+          "sentence_fi": "Katon lampuista tulee kirkasta valoa.",
+          "term_fi": "lampuista",
+          "gloss_uk": "з ламп",
+          "base_uk": "lamppu — лампа"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:e808ecb268869205f999557b16c6df30b17aef07101318a55afb93b9aa6f40c8"
+      }
+    },
+    {
+      "id": "pw-sorvaus-puutyo",
+      "image_id": "sorvaus-puutyo",
+      "title_fi": "Sorvi ja puulastut",
+      "words": [
+        {
+          "sentence_fi": "Kädessä on terävä taltta.",
+          "term_fi": "taltta",
+          "gloss_uk": "різець, стамеска",
+          "base_uk": "taltta — стамеска, різець"
+        },
+        {
+          "sentence_fi": "Koneen päällä on puulastuja.",
+          "term_fi": "puulastuja",
+          "gloss_uk": "дерев'яна стружка",
+          "base_uk": "puulastu — дерев'яна стружка"
+        },
+        {
+          "sentence_fi": "Vihreä kone on sorvi.",
+          "term_fi": "sorvi",
+          "gloss_uk": "токарний верстат",
+          "base_uk": "sorvi — токарний верстат"
+        },
+        {
+          "sentence_fi": "Toisessa ranteessa näkyy tatuointi.",
+          "term_fi": "ranteessa",
+          "gloss_uk": "на зап'ясті",
+          "base_uk": "ranne — зап'ясток"
+        },
+        {
+          "sentence_fi": "Koneessa on keltainen säätönuppi.",
+          "term_fi": "säätönuppi",
+          "gloss_uk": "ручка регулювання",
+          "base_uk": "säätönuppi — ручка регулювання"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:882aab66521be0b94c172dc6544369671db263537ea1a0c7ebcfb5f5cc0be1cd"
+      }
+    },
+    {
+      "id": "pw-helsinki-herttoniemi-kuivausteline",
+      "image_id": "helsinki-herttoniemi-kuivausteline",
+      "title_fi": "Vanha pyykkiteline",
+      "words": [
+        {
+          "sentence_fi": "Metalliputki on ruosteessa.",
+          "term_fi": "ruosteessa",
+          "gloss_uk": "вкрита іржею",
+          "base_uk": "ruoste — іржа"
+        },
+        {
+          "sentence_fi": "Telineiden välissä on narut.",
+          "term_fi": "narut",
+          "gloss_uk": "мотузки",
+          "base_uk": "naru — мотузка"
+        },
+        {
+          "sentence_fi": "Teline on rakennettu kallion päälle.",
+          "term_fi": "kallion",
+          "gloss_uk": "скелі",
+          "base_uk": "kallio — скеля"
+        },
+        {
+          "sentence_fi": "Kuivaa heinää kasvaa kallion vieressä.",
+          "term_fi": "heinää",
+          "gloss_uk": "трава (висока, суха)",
+          "base_uk": "heinä — висока трава, сіно"
+        },
+        {
+          "sentence_fi": "Taustalla on tiheä metsä.",
+          "term_fi": "tiheä",
+          "gloss_uk": "густий",
+          "base_uk": "tiheä — густий"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:8120d149fbcef36941ccf1219abf33891b4e4bce41fdf5797683ea6a9cceb436"
+      }
+    },
+    {
+      "id": "pw-tori-lihapiirakka-hinta",
+      "image_id": "tori-lihapiirakka-hinta",
+      "title_fi": "Ruokaa torilta",
+      "words": [
+        {
+          "sentence_fi": "Lapussa lukee lihapiirakat.",
+          "term_fi": "lihapiirakat",
+          "gloss_uk": "м'ясні пиріжки",
+          "base_uk": "lihapiirakka — м'ясний пиріжок"
+        },
+        {
+          "sentence_fi": "Torilta saa myös korvapuusteja.",
+          "term_fi": "korvapuusteja",
+          "gloss_uk": "булочки з корицею",
+          "base_uk": "korvapuusti — булочка з корицею"
+        },
+        {
+          "sentence_fi": "Piirakassa on grillimakkara.",
+          "term_fi": "grillimakkara",
+          "gloss_uk": "ковбаска для грилю",
+          "base_uk": "grillimakkara — ковбаска для грилю"
+        },
+        {
+          "sentence_fi": "Kuvan alla on hinta.",
+          "term_fi": "hinta",
+          "gloss_uk": "ціна",
+          "base_uk": "hinta — ціна"
+        },
+        {
+          "sentence_fi": "Lapun takana on oranssi kangas.",
+          "term_fi": "kangas",
+          "gloss_uk": "тканина",
+          "base_uk": "kangas — тканина"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:f7fb7aba74a8ff05ddcc586f0f6772015f1c21dab91289c25b3d8f5edfc8059d"
+      }
+    },
+    {
+      "id": "pw-pirkkala-ei-talvikunnossapitoa",
+      "image_id": "pirkkala-ei-talvikunnossapitoa",
+      "title_fi": "Kyltti tien vieressä",
+      "words": [
+        {
+          "sentence_fi": "Kyltti on kiinni metallisessa tolpassa.",
+          "term_fi": "tolpassa",
+          "gloss_uk": "на стовпі",
+          "base_uk": "tolppa — стовп"
+        },
+        {
+          "sentence_fi": "Kyltin teksti on valkoinen.",
+          "term_fi": "teksti",
+          "gloss_uk": "текст",
+          "base_uk": "teksti — текст"
+        },
+        {
+          "sentence_fi": "Taivaalla on ohuita pilviä.",
+          "term_fi": "ohuita",
+          "gloss_uk": "тонкі",
+          "base_uk": "ohut — тонкий"
+        },
+        {
+          "sentence_fi": "Vasemmalla näkyy talon punainen katto.",
+          "term_fi": "katto",
+          "gloss_uk": "дах",
+          "base_uk": "katto — дах, стеля"
+        },
+        {
+          "sentence_fi": "Kaukana on metsää.",
+          "term_fi": "metsää",
+          "gloss_uk": "ліс",
+          "base_uk": "metsä — ліс"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:3ace59dbc2546fa22b4fc62b3e0f9cae2264d6a5dd934b2b908ae33819e6d948"
+      }
+    },
+    {
+      "id": "pw-helsinki-valurinkatu-alikulku",
+      "image_id": "helsinki-valurinkatu-alikulku",
+      "title_fi": "Kiertotien opasteet",
+      "words": [
+        {
+          "sentence_fi": "Alikulku on suljettu.",
+          "term_fi": "suljettu",
+          "gloss_uk": "закрито",
+          "base_uk": "sulkea — закривати"
+        },
+        {
+          "sentence_fi": "Oikealle osoittava nuoli on keltaisella pohjalla.",
+          "term_fi": "osoittava",
+          "gloss_uk": "що вказує",
+          "base_uk": "osoittaa — вказувати"
+        },
+        {
+          "sentence_fi": "Nuolen alla on opaskartta.",
+          "term_fi": "opaskartta",
+          "gloss_uk": "карта-схема",
+          "base_uk": "opaskartta — карта-схема"
+        },
+        {
+          "sentence_fi": "Vasemmalla on vanha ruosteinen tolppa.",
+          "term_fi": "tolppa",
+          "gloss_uk": "стовпчик",
+          "base_uk": "tolppa — стовп, стовпчик"
+        },
+        {
+          "sentence_fi": "Kyltit on kiinnitetty betonijalustaan.",
+          "term_fi": "betonijalustaan",
+          "gloss_uk": "до бетонної основи",
+          "base_uk": "betonijalusta — бетонна основа"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:dcbaeaf7c292f3c948e6b940e2eecc4fc546938f14d00746b5bd1976ddceebbf"
+      }
+    },
+    {
+      "id": "pw-jyvaskyla-siirtokehotus",
+      "image_id": "jyvaskyla-siirtokehotus",
+      "title_fi": "Siirtokehotus kadulla",
+      "words": [
+        {
+          "sentence_fi": "Kyltissä on hinausauton kuva.",
+          "term_fi": "hinausauton",
+          "gloss_uk": "евакуатора",
+          "base_uk": "hinausauto — евакуатор"
+        },
+        {
+          "sentence_fi": "Katualue on varattu.",
+          "term_fi": "varattu",
+          "gloss_uk": "зайнято, зарезервовано",
+          "base_uk": "varata — резервувати"
+        },
+        {
+          "sentence_fi": "Siirtokehotus on voimassa kaksi päivää.",
+          "term_fi": "voimassa",
+          "gloss_uk": "діє",
+          "base_uk": "olla voimassa — бути чинним"
+        },
+        {
+          "sentence_fi": "Kyltin punainen reuna erottuu hyvin.",
+          "term_fi": "reuna",
+          "gloss_uk": "край",
+          "base_uk": "reuna — край"
+        },
+        {
+          "sentence_fi": "Taustalla näkyy suojatien merkki.",
+          "term_fi": "suojatien",
+          "gloss_uk": "пішохідного переходу",
+          "base_uk": "suojatie — пішохідний перехід"
+        }
+      ],
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:b87b3c0ae59e6a0187e631bb1b49c12492dc47d498d37c7a7fa1723f13ddc018"
+      }
     }
   ]
 }

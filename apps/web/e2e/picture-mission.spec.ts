@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { allQuests } from "./helpers.ts";
+import { allQuests, openPictures, unfoldPictures } from "./helpers.ts";
 import { expect, test, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -7,9 +7,10 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 
 test("IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
+  await openPictures(page);
   // The row names the place only: the rest of the Ukrainian description says what to look for, so it waits for the step after the own answer.
-  await expect(page.getByRole("list", { name: "Фото-місії" })).not.toContainText("Тут можна робити покупки");
+  await expect(page.locator("main")).toContainText("Ринкова площа Турку");
+  await expect(page.locator("main")).not.toContainText("Тут можна робити покупки");
   await page.getByRole("button", { name: /Ринкова площа Турку/ }).click();
   await expect(page.getByRole("img", { name: /Turun kauppatori/ })).toBeVisible();
   await expect(page.getByText("Torilla voi ostaa ruokaa.")).toHaveCount(0);
@@ -40,7 +41,7 @@ test("IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only
 test("wide screen (IV2-10): the photo on the left stays in view while the learner writes about it on the right; a phone keeps one column without sideways scroll", async ({ page, browser }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
+  await openPictures(page);
   await page.getByRole("button", { name: /Ринкова площа Турку/ }).click();
   const photo = page.getByRole("img", { name: /Turun kauppatori/ });
   const field = page.getByLabel(/Твоя відповідь фінською \(без підказок\)/);
@@ -59,7 +60,7 @@ test("wide screen (IV2-10): the photo on the left stays in view while the learne
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, baseURL: test.info().project.use.baseURL });
   const ph = await phone.newPage();                                                          // a fresh learner, no draft
   await ph.goto("./");
-  await ph.getByTestId("nav-pictures").click();
+  await openPictures(ph);
   await ph.getByRole("button", { name: /Ринкова площа Турку/ }).click();
   const [q, g] = [await ph.getByRole("img", { name: /Turun kauppatori/ }).boundingBox(), await ph.getByLabel(/Твоя відповідь фінською/).boundingBox()];
   expect(g!.y).toBeGreaterThan(q!.y + q!.height);                                            // stacked
@@ -69,8 +70,8 @@ test("wide screen (IV2-10): the photo on the left stays in view while the learne
 
 test("A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts the voice and answers before any model; models, a self-check and the solution illustration only after; the new situation has neither photo nor voice; ungraded", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
-  const voiced = page.getByRole("list", { name: "Місії з живим голосом" });
+  await openPictures(page);
+  const voiced = page.getByTestId("voice-missions");
   await expect(voiced.getByRole("button")).toHaveCount(18);
   await voiced.getByRole("button", { name: /Магазин: попросити повторити/ }).click();
   await expect(page.getByRole("heading", { name: "Послухай і відповідай" })).toBeVisible();
@@ -115,7 +116,7 @@ test("A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts 
   await expect(page.getByTestId("voice-later")).toContainText("Kerro viikon päästä ilman mallia");
   await expect(page.getByTestId("voice-later")).toContainText(/Ще раз, з пам'яті — через 7 днів \(\d\d\.\d\d\.\d{4}\):/);   // the day the task names
   await page.getByRole("button", { name: "До списку фото-місій" }).click();
-  await expect(page.getByRole("list", { name: "Місії з живим голосом" }).getByRole("button", { name: /Магазин: попросити повторити/ })).toContainText("уже пройдено");
+  await expect(page.getByTestId("voice-missions").getByRole("button", { name: /Магазин: попросити повторити/ })).toContainText("уже пройдено");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
@@ -124,8 +125,8 @@ test("A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts 
 /** Finish a live-voice mission (on whatever day the page clock says): first answer, models, new situation, saved ungraded. */
 async function finishVoice(page: Page, name: RegExp, first: string, transfer: string) {
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
-  await page.getByRole("list", { name: "Місії з живим голосом" }).getByRole("button", { name }).click();
+  await openPictures(page);
+  await page.getByTestId("voice-missions").getByRole("button", { name }).click();
   await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill(first);
   await page.getByRole("button", { name: "Готово" }).click();
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
@@ -143,7 +144,7 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
   await expect(page.getByTestId("voice-later")).toContainText("Нагадувань поза застосунком не буде.");
   await page.getByRole("button", { name: "До списку фото-місій" }).click();
   await expect(page.getByTestId("voice-recalls-due")).toHaveCount(0);
-  await expect(page.getByRole("list", { name: "Місії з живим голосом" }).getByRole("button", { name: /Магазин: попросити повторити/ }))
+  await expect(page.getByTestId("voice-missions").getByRole("button", { name: /Магазин: попросити повторити/ }))
     .toContainText("уже пройдено · з пам'яті — через 7 днів (08.12.2026)");
   await page.goto("./");
   await expect(page.getByRole("button", { name: "Відповісти з пам'яті" })).toHaveCount(0);           // nothing before the day
@@ -190,7 +191,8 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "До списку фото-місій" }).click();
   await expect(page.getByTestId("voice-recalls-due")).toHaveCount(0);                              // once only
-  await expect(page.getByRole("list", { name: "Місії з живим голосом" }).getByRole("button", { name: /Магазин: попросити повторити/ }))
+  await unfoldPictures(page);
+  await expect(page.getByTestId("voice-missions").getByRole("button", { name: /Магазин: попросити повторити/ }))
     .toContainText("уже пройдено · з пам'яті — зроблено");
   await page.reload();
   await expect(page.getByRole("button", { name: "Відповісти з пам'яті" })).toHaveCount(0);
@@ -282,7 +284,7 @@ test("search round 19.12.2026 (CURATED-10): a new open-licensed photo lives in i
 
 test("Kielibuusti transport: local audio, publisher examples and credit only after first answer, then source-free transfer", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
+  await openPictures(page);
   await page.getByRole("button", { name: /Поїздка на роботу: розмова/ }).click();
   const audio = page.getByTestId("voice-source").locator("audio");
   await expect(audio).toHaveAttribute("src", /julkiset-1/);
@@ -300,7 +302,7 @@ test("Kielibuusti transport: local audio, publisher examples and credit only aft
 
 test("Kielibuusti outdoors: B1 local voice and real Finnish photo, licensed publisher model after first answer, source hidden in transfer", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
+  await openPictures(page);
   await page.getByRole("button", { name: /Невимушена розмова: погода/ }).click();
   await expect(page.getByRole("img", { name: /Aidattu koirapuisto/ })).toBeVisible();
   await expect(page.getByTestId("voice-source").locator("audio")).toHaveAttribute("src", /koirasuomea-3/);
@@ -318,7 +320,7 @@ test("Kielibuusti outdoors: B1 local voice and real Finnish photo, licensed publ
 
 test("everyday intake: a locally bundled Commons phrase and photo offer original examples only after first answer", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
+  await openPictures(page);
   await page.getByRole("button", { name: /Каса: запитання про ціну/ }).click();
   await expect(page.getByRole("img", { name: /Ruokakaupan kassalinja/ })).toBeVisible();
   const audio = page.getByTestId("voice-source").locator("audio");
@@ -331,4 +333,27 @@ test("everyday intake: a locally bundled Commons phrase and photo offer original
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
   await expect(page.locator("main audio")).toHaveCount(0);
   await expect(page.getByRole("img", { name: /Ruokakaupan kassalinja/ })).toHaveCount(0);
+});
+
+test("photo missions by level: one level open with its next three rows, the others one line each; back from a folded row its level is open and the row has the focus", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-pictures").click();
+  const list = page.getByTestId("photo-missions"), level = page.getByTestId("photo-missions-A2.2");
+  await expect(list.locator(":scope > details")).toHaveCount(6);
+  await expect(list.locator(":scope > details[open]")).toHaveCount(1);
+  await expect(page.getByTestId("photo-missions-A1.3").getByRole("listitem")).toHaveCount(3);
+  await expect(page.getByTestId("photo-situations").locator(":scope > details[open]")).toHaveCount(1);
+  await level.locator("summary").first().click();
+  await expect(level.getByRole("listitem")).toHaveCount(3);
+  await level.locator("details > summary").click();
+  const last = level.getByRole("button").last();
+  const title = (await last.locator("span").textContent())!;
+  await last.click();
+  await expect(level).toHaveCount(0);
+  await page.getByLabel(/Твоя відповідь фінською/).fill("Tämä on paikka.");
+  await page.getByRole("button", { name: "Відкинути чернетку" }).click();
+  await page.getByRole("button", { name: "Так, відкинути" }).click();
+  await expect(level.getByRole("button", { name: title })).toBeFocused();
+  await expect(level.getByRole("button", { name: title })).toBeInViewport();
+  expect(await serious(page)).toEqual([]);
 });

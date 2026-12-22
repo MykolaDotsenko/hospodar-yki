@@ -23,6 +23,8 @@ export function useSubScreen(key: string | null, run = 0): void {
     const main = document.getElementById("main");
     if (!main) return;
     const row = from.key === key ? undefined : [...main.querySelectorAll<HTMLElement>("[data-opens]")].find(e => e.dataset.opens === from.key);
+    // a row in a folded part of the list: unfold it, or the learner would land on something that is not shown
+    for (let d = row?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
     if (row) { row.scrollIntoView({ block: "center" }); row.focus({ preventScroll: true }); return; }
     window.scrollTo(0, 0);
     const heading = main.querySelector<HTMLElement>("h1");

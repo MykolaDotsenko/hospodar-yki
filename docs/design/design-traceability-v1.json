@@ -730,6 +730,10 @@
         {
           "file": "apps/web/e2e/places.spec.ts",
           "contains": "a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the four YKI parts in exam order, one quest to start with in each, the rest of a long part one step away and never locked; after an own attempt the part names the next one"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "photo missions by level: one level open with its next three rows, the others one line each; back from a folded row its level is open and the row has the focus"
         }
       ]
     },
@@ -15490,7 +15494,7 @@
           "contains": "photo zoom: on a phone the photo a task is about can be enlarged inside its frame — the signs become readable, the page never scrolls sideways, and the first answer is untouched"
         }
       ],
-      "gap": "9 original situations on admitted real photos (A2.1–B1.1), AI-editor proofread (rounds 2026-12-20-photosituations and 2026-12-22-situations: a library self-service machine and a police building by a station, both on photos already in the app). Since 22.12.2026 the photo can be enlarged inside its frame («Збільшити фото»), because at phone width the signs the task needs were too small to read. The hidden fact sits on the photo, not with a partner: no two-learner information gap, and the consequence is a fixed scripted change, not a branch chosen by the learner's decision. Transfer to new photos and real places is not measured."
+      "gap": "21 original situations on admitted real photos (A1.3–B1.2), 12 of them on photos added on 22.12.2026 because their sign holds a fact; AI-editor proofread (rounds 2026-12-20-photosituations, 2026-12-22-photos and 2026-12-22-situations: a library self-service machine and a police building by a station, both on photos already in the app). Since 22.12.2026 the photo can be enlarged inside its frame («Збільшити фото»), because at phone width the signs the task needs were too small to read. The hidden fact sits on the photo, not with a partner: no two-learner information gap, and the consequence is a fixed scripted change, not a branch chosen by the learner's decision. Transfer to new photos and real places is not measured."
     },
     {
       "id": "phonemic-minimal-pairs",

@@ -1,3 +1,4 @@
+import { openPictures } from "./helpers.ts";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
 
@@ -14,7 +15,7 @@ const DAY1 = new Date("2026-12-20T09:00:00+02:00"), DAY2 = new Date("2026-12-21T
 test("words of this photo: only after the own description, beside the photo; a marked word (kept over a reload) comes back the next day without photo or meaning", async ({ page }) => {
   await page.clock.install({ time: DAY1 });
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
+  await openPictures(page);
   await page.getByRole("button", { name: /Ринкова площа Турку/ }).click();
   await expect(page.getByTestId("photo-words")).toHaveCount(0);                                    // nothing before the own answer
   await expect(page.getByText("автобусна зупинка")).toHaveCount(0);

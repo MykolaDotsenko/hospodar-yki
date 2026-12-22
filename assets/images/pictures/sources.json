@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "reviewed_on": "2026-12-20",
-  "rights_policy": "30 individually reviewed Wikimedia Commons photographs under CC0, CC BY or CC BY-SA; source metadata, attribution and canonical license deeds recorded per item. Source record is not proof of local import.",
+  "reviewed_on": "2026-12-22",
+  "rights_policy": "51 individually reviewed Wikimedia Commons photographs under CC0, CC BY or CC BY-SA; source metadata, attribution and canonical license deeds recorded per item. Source record is not proof of local import.",
   "status": "source_allowlist_not_binary_proof",
   "import_instructions": "Run scripts/import_licensed_pictures.py; local readiness is exclusively assets/images/pictures/available.json plus a committed matching JPG and SHA256. Never count source URLs as local pictures.",
   "items": [
@@ -908,6 +908,552 @@
       "title": "Vanha pesutupa Fiskarsissa",
       "filename": "Fiskars, pesutupa, laundry.JPG",
       "prompt_fi": "Kuvassa on vuonna 1860 rakennettu pesutupa Fiskarsissa. Esitä kaksi perusteltua vaihtoehtoa sille, miten vanhaa rakennusta voisi käyttää nykyään.",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-lauttasaari-pumppu",
+      "path": "assets/images/pictures/helsinki-lauttasaari-pumppu.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sign_on_pump_in_Lauttasaari.jpg",
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Vihreä vesipumppu, jonka runkoon on sidottu käsin kirjoitettu lappu: «Älä pumppaa! Pidä kahva ylhäällä ja nauti»; kuva vuodelta 2020.",
+      "alt_uk": "Зелена водяна колонка в Гельсінкі, до якої прив'язано записку від руки; фото 2020 року.",
+      "levels": [
+        "A2.1"
+      ],
+      "topics": [
+        "environment"
+      ],
+      "teacher_review": "pending",
+      "title": "Lappu vesipumpussa, Helsinki",
+      "filename": "Sign on pump in Lauttasaari.jpg",
+      "prompt_fi": "Missä tämä lappu on? Mitä lapussa pyydetään?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-ruoholahti-penkki",
+      "path": "assets/images/pictures/helsinki-ruoholahti-penkki.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Benches_taken_out_of_use.jpg",
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Kauppakeskuksen metallipenkki, jonka ympärillä on keltapunaista nauhaa ja lappu: «Covid 19 tilanteen takia penkit poistettu käytöstä»; kuva vuodelta 2021.",
+      "alt_uk": "Металева лавка в торговому центрі в Гельсінкі, обмотана жовто-червоною стрічкою. На аркуші написано, що лавками не можна користуватися через ковід; фото 2021 року.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "services"
+      ],
+      "teacher_review": "pending",
+      "title": "Käytöstä poistettu penkki, Helsinki",
+      "filename": "Benches taken out of use.jpg",
+      "prompt_fi": "Voiko penkillä istua? Mistä sen huomaa?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-uusi-sauna-pukuhuone",
+      "path": "assets/images/pictures/helsinki-uusi-sauna-pukuhuone.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sign_in_dressing_room_at_Uusi_Sauna.jpg",
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Käsin kirjoitettu kyltti saunan pukuhuoneen seinällä: «Omien alkoholijuomien nauttiminen pukuhuoneissa on kiellettyä»; kuva vuodelta 2019.",
+      "alt_uk": "Аркуш із написом від руки на стіні роздягальні громадської сауни в Гельсінкі; фото 2019 року.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "culture"
+      ],
+      "teacher_review": "pending",
+      "title": "Kyltti saunan pukuhuoneessa, Helsinki",
+      "filename": "Sign in dressing room at Uusi Sauna.jpg",
+      "prompt_fi": "Mitä kyltissä kielletään? Onko kyltin sävy mielestäsi virallinen vai leikkisä? Perustele.",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "kajaani-sairaala-opaste",
+      "path": "assets/images/pictures/kajaani-sairaala-opaste.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_guidepost_in_Central_Hospital_of_Kainuu_in_Kajaani.JPG",
+      "author": "Kajaanifoto",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Sininen opaste suuren sairaalan edessä: vuodeosastot, osasto 12, fysiatria ja apuvälineyksikkö; kuva vuodelta 2014.",
+      "alt_uk": "Синій покажчик перед великою лікарнею в Каяані. На ньому назви відділень і стрілки ліворуч; фото 2014 року.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "health"
+      ],
+      "teacher_review": "pending",
+      "title": "Sairaalan opaste, Kajaani",
+      "filename": "A guidepost in Central Hospital of Kainuu in Kajaani.JPG",
+      "prompt_fi": "Mikä paikka tämä on? Mihin suuntaan nuolet osoittavat, ja mitä sieltä löytyy?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-pasila-pakettiautomaatti",
+      "path": "assets/images/pictures/helsinki-pasila-pakettiautomaatti.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Posti_parcel_lockers_in_Pasila_railway_station(Pasilan_Asema)_2025-12-05.jpg",
+      "author": "Kesäperuna",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Postin pakettiautomaatti Pasilan asemalla: valkoisia numeroituja lokeroita ja oranssi pöytä; kuva vuodelta 2025.",
+      "alt_uk": "Поштомат Posti в Гельсінкі. Білі комірки з номерами й помаранчевий стіл; фото 2025 року.",
+      "levels": [
+        "A2.1"
+      ],
+      "topics": [
+        "services"
+      ],
+      "teacher_review": "pending",
+      "title": "Postin pakettiautomaatti, Helsinki",
+      "filename": "Posti parcel lockers in Pasila railway station(Pasilan Asema) 2025-12-05.jpg",
+      "prompt_fi": "Mikä paikka tämä on? Mitä täältä voi hakea?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "piha-lapikulku-kielletty",
+      "path": "assets/images/pictures/piha-lapikulku-kielletty.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Merkki_piha-alue.jpg",
+      "author": "Tolstoi21",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Kerrostalon nurmikko, jonka poikki kulkee polku; kyltissä lukee «Piha-alue Läpikulku kielletty»; kuva vuodelta 2020.",
+      "alt_uk": "Газон біля багатоквартирного будинку, через який протоптано стежку. Поруч стоїть жовта табличка; фото 2020 року.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "housing"
+      ],
+      "teacher_review": "pending",
+      "title": "Polku kerrostalon pihalla",
+      "filename": "Merkki piha-alue.jpg",
+      "prompt_fi": "Mitä kyltissä kielletään? Mitä polku kertoo siitä, miten ihmiset toimivat?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-hameentie-katutyo",
+      "path": "assets/images/pictures/helsinki-hameentie-katutyo.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:H%C3%A4meentie_street_renovation_in_Helsinki,_Finland,_2019_September.jpg",
+      "author": "Pekka Vyhtinen",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Auki kaivettu Hämeentie Helsingissä: putkia, aitoja ja keltainen kontti, jonka sinisessä mainoksessa on Helsingin slangia; kuva vuodelta 2019.",
+      "alt_uk": "Розкопана вулиця Hämeentie в Гельсінкі. Труби, огорожі й жовтий контейнер із блакитною рекламою, написаною гельсінським сленгом; фото 2019 року.",
+      "levels": [
+        "B1.2"
+      ],
+      "topics": [
+        "travel"
+      ],
+      "teacher_review": "pending",
+      "title": "Hämeentien katutyö, Helsinki",
+      "filename": "Hämeentie street renovation in Helsinki, Finland, 2019 September.jpg",
+      "prompt_fi": "Mitä kadulla tapahtuu? Kontin teksti on Helsingin slangia. Mitä arvelet sen tarkoittavan?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "vantaa-vantaankoski-luokkahuone",
+      "path": "assets/images/pictures/vantaa-vantaankoski-luokkahuone.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Elementary_school_classroom_in_Vantaankoski_school_in_Vantaa,_Finland,_2010.jpg",
+      "author": "Leo-setä",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "alt_fi": "Koulun luokkahuone Vantaalla: pulpetteja, tuoleja, ilmoitustaulu ja kaksi tietokonetta; kuva vuodelta 2010.",
+      "alt_uk": "Порожня класна кімната школи у Вантаа. Парти, стільці, дошка з аркушами й комп'ютери біля вікна; фото 2010 року.",
+      "levels": [
+        "A1.3"
+      ],
+      "topics": [
+        "work"
+      ],
+      "teacher_review": "pending",
+      "title": "Luokkahuone Vantaankosken koulussa, Vantaa",
+      "filename": "Elementary school classroom in Vantaankoski school in Vantaa, Finland, 2010.jpg",
+      "prompt_fi": "Mitä luokassa on?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-postinjakaja",
+      "path": "assets/images/pictures/helsinki-postinjakaja.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Posti_Group_mail_carrier_in_Helsinki,_Finland,_2019.jpg",
+      "author": "Ilkka Jukarainen",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "alt_fi": "Postinjakaja oranssin postikärryn vieressä kadulla Helsingissä; kuva vuodelta 2019.",
+      "alt_uk": "Людина в помаранчевій футболці біля помаранчевого візка на вулиці в Гельсінкі; фото 2019 року.",
+      "levels": [
+        "A2.1"
+      ],
+      "topics": [
+        "work"
+      ],
+      "teacher_review": "pending",
+      "title": "Postinjakaja työssä, Helsinki",
+      "filename": "Posti Group mail carrier in Helsinki, Finland, 2019.jpg",
+      "prompt_fi": "Mitä työtä kuvan ihminen tekee? Mitä hänellä on päällä ja mukana?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "jarvenpaa-just-opasteet",
+      "path": "assets/images/pictures/jarvenpaa-just-opasteet.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:JUST_(J%C3%A4rvenp%C3%A4%C3%A4n_uusi_sosiaali-_ja_terveyskeskus)_-_L%C3%A4%C3%A4k%C3%A4rikuja_1_-_P%C3%B6yt%C3%A4alho_-_J%C3%A4rvenp%C3%A4%C3%A4_-_2.jpg",
+      "author": "Paju~commonswiki",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Järvenpään sosiaali- ja terveyskeskuksen JUSTin edessä on opasteita: pääsisäänkäynti ovi 1B, ovi 1A ja akuutti ovi 2; kuva vuodelta 2019.",
+      "alt_uk": "Вхід до центру соціальних послуг та охорони здоров'я в Ярвенпяа. Перед ним покажчики з номерами дверей; фото 2019 року.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "health"
+      ],
+      "teacher_review": "pending",
+      "title": "Terveyskeskuksen opasteet, Järvenpää",
+      "filename": "JUST (Järvenpään uusi sosiaali- ja terveyskeskus) - Lääkärikuja 1 - Pöytäalho - Järvenpää - 2.jpg",
+      "prompt_fi": "Mihin opasteet neuvovat? Mitä ovia niissä mainitaan?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-oodi-lukijat",
+      "path": "assets/images/pictures/helsinki-oodi-lukijat.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Oodi_reading.jpg",
+      "author": "Manster323",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alt_fi": "Ihmisiä lukemassa kirjasto Oodissa Helsingissä: tuoleja, sohvia, kirjahyllyjä ja suuret ikkunat; kuva vuodelta 2026.",
+      "alt_uk": "Люди читають у бібліотеці Oodi в Гельсінкі. Крісла, дивани, книжкові полиці й великі вікна; фото 2026 року.",
+      "levels": [
+        "A2.1"
+      ],
+      "topics": [
+        "culture"
+      ],
+      "teacher_review": "pending",
+      "title": "Lukijoita keskustakirjasto Oodissa, Helsinki",
+      "filename": "Oodi reading.jpg",
+      "prompt_fi": "Missä ihmiset ovat? Mitä he tekevät siellä?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-siivouspaiva-vaatteet",
+      "path": "assets/images/pictures/helsinki-siivouspaiva-vaatteet.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Siivousp%C3%A4iv%C3%A4_Vanhassa_kirkkopuistossa_2022_(202326;%2BG72199).jpg",
+      "author": "Pekka Vyhtinen",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Kirpputori puistossa Helsingissä: vaatteita maassa ja kukkivan puun oksilla, ihmisiä katselemassa niitä; kuva vuodelta 2022.",
+      "alt_uk": "Блошиний ринок у парку в Гельсінкі. Одяг лежить на землі й висить на квітучому дереві, люди його розглядають; фото 2022 року.",
+      "levels": [
+        "A2.1"
+      ],
+      "topics": [
+        "services"
+      ],
+      "teacher_review": "pending",
+      "title": "Siivouspäivä puistossa, Helsinki",
+      "filename": "Siivouspäivä Vanhassa kirkkopuistossa 2022 (202326;+G72199).jpg",
+      "prompt_fi": "Mitä puistossa myydään? Mitä ihmiset tekevät?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-dallapenpuisto-kirpputori",
+      "path": "assets/images/pictures/helsinki-dallapenpuisto-kirpputori.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kirpputori_Dallap%C3%A9npuistossa_(Helsinki,_2022).jpg",
+      "author": "Merja Wesander",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Aurinkoinen puisto täynnä ihmisiä, myyntikojuja ja vaatetelineitä; takana punatiilinen rakennus; kuva vuodelta 2022.",
+      "alt_uk": "Сонячний парк у Гельсінкі, повний людей. Намети, вішаки з одягом і цегляна будівля позаду; фото 2022 року.",
+      "levels": [
+        "B1.2"
+      ],
+      "topics": [
+        "society"
+      ],
+      "teacher_review": "pending",
+      "title": "Kirpputori Dallapénpuistossa, Helsinki",
+      "filename": "Kirpputori Dallapénpuistossa (Helsinki, 2022).jpg",
+      "prompt_fi": "Millainen tapahtuma kuvassa on? Mitä hyötyä ja haittaa tällaisesta tapahtumasta voi olla alueen asukkaille?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-hakamaentie-tyomaa",
+      "path": "assets/images/pictures/helsinki-hakamaentie-tyomaa.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Construction_site_near_Hakam%C3%A4entie_on_a_cloudy_afternoon_in_October_2024.jpg",
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Keltainen kaivinkone, putkia ja syvä oja työmaalla syksyllä Helsingissä; kuva vuodelta 2024.",
+      "alt_uk": "Жовтий екскаватор, труби й глибокий рів на будівельному майданчику в Гельсінкі восени; фото 2024 року.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "work"
+      ],
+      "teacher_review": "pending",
+      "title": "Työmaa Hakamäentien lähellä, Helsinki",
+      "filename": "Construction site near Hakamäentie on a cloudy afternoon in October 2024.jpg",
+      "prompt_fi": "Mitä kuvassa näkyy? Mitä töitä täällä tehdään?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "vantaa-myyrmaki-kirjasto-varaukset",
+      "path": "assets/images/pictures/vantaa-myyrmaki-kirjasto-varaukset.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Myyrm%C3%A4ki_library.jpg",
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Kirjaston sali, jonka etualalla on numeroitu hylly ja sen päällä kyltti «Varaukset»; takana kirjahyllyjä ja asiakkaita; kuva vuodelta 2023.",
+      "alt_uk": "Зал бібліотеки у Вантаа. Попереду пронумерована полиця з написом «Varaukset», далі книжкові полиці й відвідувачі; фото 2023 року.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "culture"
+      ],
+      "teacher_review": "pending",
+      "title": "Myyrmäen kirjaston varaushylly, Vantaa",
+      "filename": "Interior of Myyrmäki library.jpg",
+      "prompt_fi": "Vasemmalla on hylly, ja sen päällä on kyltti. Mitä kyltissä lukee? Mitä kirjoja hyllyssä luultavasti on?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "sorvaus-puutyo",
+      "path": "assets/images/pictures/sorvaus-puutyo.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sorvaus.JPG",
+      "author": "SalpausInto",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Kädet pitelevät talttaa vihreän sorvin ääressä, ja pöydällä on puulastuja; kuva vuodelta 2013.",
+      "alt_uk": "Руки тримають різець біля зеленого токарного верстата, навколо дерев'яна стружка; фото 2013 року.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "work"
+      ],
+      "teacher_review": "pending",
+      "title": "Puun sorvausta",
+      "filename": "Sorvaus.JPG",
+      "prompt_fi": "Mitä kuvassa tehdään ja mistä materiaalista? Mitä vaaroja työssä voi olla?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-herttoniemi-kuivausteline",
+      "path": "assets/images/pictures/helsinki-herttoniemi-kuivausteline.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Old_drying_rack_in_Herttoniemi,_Helsinki,_Finland,_2022_August.jpg",
+      "author": "Safa Hovinen",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "alt_fi": "Vanhat ruosteiset pyykkitelineet kalliolla metsän reunassa Helsingin Herttoniemessä; kuva vuodelta 2022.",
+      "alt_uk": "Старі іржаві стійки для сушіння білизни на скелі біля лісу в Гельсінкі, район Герттоніємі; фото 2022 року.",
+      "levels": [
+        "B1.2"
+      ],
+      "topics": [
+        "housing"
+      ],
+      "teacher_review": "pending",
+      "title": "Vanha pyykinkuivausteline, Helsinki",
+      "filename": "Old drying rack in Herttoniemi, Helsinki, Finland, 2022 August.jpg",
+      "prompt_fi": "Mihin tätä telinettä on mielestäsi käytetty? Miksi sitä ei ehkä enää käytetä?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "tori-lihapiirakka-hinta",
+      "path": "assets/images/pictures/tori-lihapiirakka-hinta.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Marketplace_offers_(54174008688).jpg",
+      "author": "Henry Söderlund",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "alt_fi": "Torikojun lappu oranssilla kankaalla: lihapiirakat, munkkipossut ja korvapuustit; lihapiirakka ja grillimakkara maksavat 6,00 €; kuva vuodelta 2024.",
+      "alt_uk": "Аркуш торгової ятки на помаранчевій тканині. Перелік випічки та ціна м'ясного пиріжка з ковбаскою; фото 2024 року.",
+      "levels": [
+        "A1.3"
+      ],
+      "topics": [
+        "services"
+      ],
+      "teacher_review": "pending",
+      "title": "Torikojun tarjous",
+      "filename": "Marketplace offers (54174008688).jpg",
+      "prompt_fi": "Mitä täällä myydään? Mitä sinä haluat ostaa?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "pirkkala-ei-talvikunnossapitoa",
+      "path": "assets/images/pictures/pirkkala-ei-talvikunnossapitoa.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ei-talvikunnossapitoa.jpg",
+      "author": "Aleksi Kinnunen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Sininen kyltti Pirkkalassa: «Ei talvikunnossapitoa»; takana taivas, metsää ja talon katto; kuva vuodelta 2013.",
+      "alt_uk": "Синя табличка з білим написом на стовпі в Пірккалі, позаду небо, ліс і червоний дах; фото 2013 року.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "travel"
+      ],
+      "teacher_review": "pending",
+      "title": "Ei talvikunnossapitoa, Pirkkala",
+      "filename": "Ei-talvikunnossapitoa.jpg",
+      "prompt_fi": "Mitä kyltissä lukee? Mitä se tarkoittaa, kun on lunta ja jäätä?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "helsinki-valurinkatu-alikulku",
+      "path": "assets/images/pictures/helsinki-valurinkatu-alikulku.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shortcut_closed_(53333259657).jpg",
+      "author": "Henry Söderlund",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "alt_fi": "Keltaisia opasteita polun varrella: Valurinkadun alikulku on suljettu 17.10.2022 alkaen, kulku Siilitien kautta; nuoli oikealle ja kartta; kuva vuodelta 2023.",
+      "alt_uk": "Жовті таблички біля стежки в Гельсінкі. Підземний перехід закрито, стрілка і карта показують об'їзд; фото 2023 року.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "travel"
+      ],
+      "teacher_review": "pending",
+      "title": "Suljettu alikulku, Helsinki",
+      "filename": "Shortcut closed (53333259657).jpg",
+      "prompt_fi": "Mistä kyltit kertovat? Ketkä kulkevat tästä, ja mitä heidän pitää nyt tehdä?",
+      "source_page_checked": true,
+      "source_page_attribution_verified": true,
+      "source_medium": "photo",
+      "download_max_width": 960,
+      "playback_status": "not_applicable",
+      "offline_ready": false
+    },
+    {
+      "id": "jyvaskyla-siirtokehotus",
+      "path": "assets/images/pictures/jyvaskyla-siirtokehotus.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Move_request_sign.JPG",
+      "author": "Antti Leppänen",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Keltainen kyltti Jyväskylässä: «Siirtokehotus. Katualue varattu. Voimassa 31.7. klo 08.00 – 1.8. klo 24.00»; kuva vuodelta 2014.",
+      "alt_uk": "Жовта табличка на вулиці в Ювяскюля з малюнком евакуатора. Вона вказує, на який час треба прибрати авто; фото 2014 року.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "housing"
+      ],
+      "teacher_review": "pending",
+      "title": "Siirtokehotus, Jyväskylä",
+      "filename": "Move request sign.JPG",
+      "prompt_fi": "Mitä autoilijan pitää tehdä kyltin mukaan? Mitä voi tapahtua, jos hän ei huomaa kylttiä?",
       "source_page_checked": true,
       "source_page_attribution_verified": true,
       "source_medium": "photo",

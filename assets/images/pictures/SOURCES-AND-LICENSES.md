@@ -66,3 +66,31 @@
 ## Партія 5 — побут і культурна спадщина (20.12.2026)
 
 Чотири 960px JPEG, ліцензії CC BY 4.0, CC BY-SA 4.0 та CC BY-SA 3.0. Авторство, точні посилання, SHA-256 та вправи наведено у [пошуковому раунді](../../../sources/audio/SEARCH-ROUND-2026-12-20-EVERYDAY.md), [sources.json](sources.json) і [available.json](available.json).
+
+## Партія 6 — написи й життєві ситуації (22.12.2026)
+
+21 нове фото, разом 51. JPEG 960 px з Wikimedia Commons, без інших змін; для похідної версії діє та сама ліцензія. Автор, ліцензія і дата взяті зі сторінки файлу через Commons API, SHA-256 — у [available.json](available.json). До дозволених ліцензій додано CC BY-SA 2.0 і CC BY 3.0 (обидві відкриті, AGENTS, правило 8). [Запис раунду](../../../sources/audio/SEARCH-ROUND-2026-12-22-PHOTOS.md).
+
+| Рівень | Фото | Автор, ліцензія | Завдання |
+| --- | --- | --- | --- |
+| A2.1 | [Lappu vesipumpussa, Helsinki](https://commons.wikimedia.org/wiki/File:Sign_on_pump_in_Lauttasaari.jpg) | JIP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Записка на водяній колонці · ситуація YKI |
+| A2.2 | [Käytöstä poistettu penkki, Helsinki](https://commons.wikimedia.org/wiki/File:Benches_taken_out_of_use.jpg) | JIP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Лавка в торговому центрі |
+| B1.1 | [Kyltti saunan pukuhuoneessa, Helsinki](https://commons.wikimedia.org/wiki/File:Sign_in_dressing_room_at_Uusi_Sauna.jpg) | JIP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Оголошення в роздягальні сауни · ситуація YKI |
+| A2.2 | [Sairaalan opaste, Kajaani](https://commons.wikimedia.org/wiki/File:A_guidepost_in_Central_Hospital_of_Kainuu_in_Kajaani.JPG) | Kajaanifoto, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Покажчик біля лікарні · ситуація YKI |
+| A2.1 | [Postin pakettiautomaatti, Helsinki](https://commons.wikimedia.org/wiki/File:Posti_parcel_lockers_in_Pasila_railway_station%28Pasilan_Asema%29_2025-12-05.jpg) | Kesäperuna, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Комірки з номерами · ситуація YKI |
+| B1.1 | [Polku kerrostalon pihalla](https://commons.wikimedia.org/wiki/File:Merkki_piha-alue.jpg) | Tolstoi21, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Стежка через газон · ситуація YKI |
+| B1.2 | [Hämeentien katutyö, Helsinki](https://commons.wikimedia.org/wiki/File:H%C3%A4meentie_street_renovation_in_Helsinki,_Finland,_2019_September.jpg) | Pekka Vyhtinen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Розкопана вулиця · ситуація YKI |
+| A1.3 | [Luokkahuone Vantaankosken koulussa, Vantaa](https://commons.wikimedia.org/wiki/File:Elementary_school_classroom_in_Vantaankoski_school_in_Vantaa,_Finland,_2010.jpg) | Leo-setä, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Класна кімната |
+| A2.1 | [Postinjakaja työssä, Helsinki](https://commons.wikimedia.org/wiki/File:Posti_Group_mail_carrier_in_Helsinki,_Finland,_2019.jpg) | Ilkka Jukarainen, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | Помаранчевий візок на вулиці |
+| A2.2 | [Terveyskeskuksen opasteet, Järvenpää](https://commons.wikimedia.org/wiki/File:JUST_%28J%C3%A4rvenp%C3%A4%C3%A4n_uusi_sosiaali-_ja_terveyskeskus%29_-_L%C3%A4%C3%A4k%C3%A4rikuja_1_-_P%C3%B6yt%C3%A4alho_-_J%C3%A4rvenp%C3%A4%C3%A4_-_2.jpg) | Paju~commonswiki, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Покажчики з номерами дверей · ситуація YKI |
+| A2.1 | [Lukijoita keskustakirjasto Oodissa, Helsinki](https://commons.wikimedia.org/wiki/File:Oodi_reading.jpg) | Manster323, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Люди біля великих вікон |
+| A2.1 | [Siivouspäivä puistossa, Helsinki](https://commons.wikimedia.org/wiki/File:Siivousp%C3%A4iv%C3%A4_Vanhassa_kirkkopuistossa_2022_%28202326;%2BG72199%29.jpg) | Pekka Vyhtinen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Одяг під квітучим деревом |
+| B1.2 | [Kirpputori Dallapénpuistossa, Helsinki](https://commons.wikimedia.org/wiki/File:Kirpputori_Dallap%C3%A9npuistossa_%28Helsinki,_2022%29.jpg) | Merja Wesander, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Багато людей у парку |
+| A2.2 | [Työmaa Hakamäentien lähellä, Helsinki](https://commons.wikimedia.org/wiki/File:Construction_site_near_Hakam%C3%A4entie_on_a_cloudy_afternoon_in_October_2024.jpg) | JIP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Жовта машина біля рову |
+| A2.2 | [Myyrmäen kirjaston varaushylly, Vantaa](https://commons.wikimedia.org/wiki/File:Interior_of_Myyrm%C3%A4ki_library.jpg) | JIP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Полиця з табличкою в бібліотеці · ситуація YKI |
+| B1.1 | [Puun sorvausta](https://commons.wikimedia.org/wiki/File:Sorvaus.JPG) | SalpausInto, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Руки біля зеленого верстата |
+| B1.2 | [Vanha pyykinkuivausteline, Helsinki](https://commons.wikimedia.org/wiki/File:Old_drying_rack_in_Herttoniemi,_Helsinki,_Finland,_2022_August.jpg) | Safa Hovinen, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Стара конструкція на скелі |
+| A1.3 | [Torikojun tarjous](https://commons.wikimedia.org/wiki/File:Marketplace_offers_%2854174008688%29.jpg) | Henry Söderlund, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Аркуш на помаранчевій тканині · ситуація YKI |
+| A2.2 | [Ei talvikunnossapitoa, Pirkkala](https://commons.wikimedia.org/wiki/File:Ei-talvikunnossapitoa.jpg) | Aleksi Kinnunen, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Синя табличка на стовпі · ситуація YKI |
+| B1.1 | [Suljettu alikulku, Helsinki](https://commons.wikimedia.org/wiki/File:Shortcut_closed_%2853333259657%29.jpg) | Henry Söderlund, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Жовті таблички на стежці · ситуація YKI |
+| B1.1 | [Siirtokehotus, Jyväskylä](https://commons.wikimedia.org/wiki/File:Move_request_sign.JPG) | Antti Leppänen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Жовта табличка з евакуатором · ситуація YKI |

@@ -10,8 +10,8 @@ const pictures: { id: string }[] = JSON.parse(readFileSync(new URL("assets/image
 const L = lessons[0]!;
 
 describe("picture mission: photo + gloss only while learning, then production without them (IV-REQ-06)", () => {
-  it("all 30 real lessons are valid and each points at a verified local photo", () => {
-    expect(lessons).toHaveLength(30);
+  it("every real lesson are valid and each points at a verified local photo", () => {
+    expect(lessons).toHaveLength(51);
     for (const l of lessons) {
       expect(validatePictureLesson(l)).toBe(true);
       expect(pictures.some(p => p.id === l.image_id), l.image_id).toBe(true);
@@ -132,6 +132,18 @@ describe("later own recall of a live-voice mission (spaced retrieval, MEM-01): b
       "b2-picture-shared-outdoor-spaces": "2026-12-08", "a2-picture-library-machine": "2026-12-02",
       "a1-picture-checkout": "2026-12-02", "b1-picture-laundry-reservation": "2026-12-08",
       "b2-picture-heritage-reuse": "2026-12-08",
+      // search round 22.12.2026: every new photo mission names its own day
+      "a2-picture-water-pump": "2026-12-02", "a2-picture-closed-bench": "2026-12-02",
+      "b1-picture-sauna-sign": "2026-12-08", "a2-picture-hospital-signpost": "2026-12-02",
+      "a2-picture-parcel-locker": "2026-12-02", "b1-picture-yard-path": "2026-12-08",
+      "b1-picture-street-works": "2026-12-08", "a1-picture-classroom": "2026-12-02",
+      "a2-picture-mail-carrier": "2026-12-02", "a2-picture-health-centre-doors": "2026-12-02",
+      "a2-picture-reading-hall": "2026-12-02", "a2-picture-park-flea-market": "2026-12-02",
+      "b1-picture-neighbourhood-event": "2026-12-08", "a2-picture-construction-site": "2026-12-02",
+      "a2-picture-library-reservations": "2026-12-02", "b1-picture-woodturning": "2026-12-08",
+      "b1-picture-old-drying-rack": "2026-12-08", "a1-picture-market-food": "2026-12-02",
+      "a2-picture-no-winter-care": "2026-12-02", "b1-picture-closed-underpass": "2026-12-08",
+      "b1-picture-move-your-car": "2026-12-08",
     };
     for (const l of lessons) expect(pictureRecall(l, finishPicture(blankState(), l, "2026-12-01"), "2026-12-31")).toEqual(
       expectedPhotoDays[l.lesson_id] ? { state: "due", opens: expectedPhotoDays[l.lesson_id], finished: "2026-12-01" } : { state: "none" });
