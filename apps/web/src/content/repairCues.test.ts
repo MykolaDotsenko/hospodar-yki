@@ -7,7 +7,7 @@ import { coveredRepairTags, CUE_READ_AGAINST, repairQuestionFor } from "./repair
 describe("R03 / COG-05 contextual repair prompts", () => {
   it("provides a non-empty grammar-appropriate prompt for every currently bundled cloze tag", () => {
     const tags = new Set(exercises.map(x => x.grammar_tag));
-    expect(exercises).toHaveLength(63); // review bank changes explicitly
+    expect(exercises).toHaveLength(71); // review bank changes explicitly
     expect(tags.has(undefined)).toBe(false);
     expect(new Set(coveredRepairTags())).toEqual(tags);
     for (const task of exercises) {
@@ -36,6 +36,10 @@ describe("R03 / COG-05 contextual repair prompts", () => {
     // Codex P2 on PR #214: a cue must fit every task of its tag, not only the first one written.
     expect(repairQuestionFor("adessiivi")).not.toMatch(/транспорт|поїздк/u);          // also «Kirjat ovat ___ (pöytä)»
     expect(repairQuestionFor("adessiivi")).toMatch(/на чому/u);
+    expect(repairQuestionFor("adessiivi")).toMatch(/де хтось перебуває/u);            // «Odotan sinua ___ (bussipysäkki)» is a place, not a surface or a means
+    expect(repairQuestionFor("allatiivi")).toMatch(/адресата/u);                      // «Soitan ___ (lääkäri)»
+    expect(repairQuestionFor("allatiivi")).toMatch(/куди щось кладуть/u);             // «Laita kirje ___ (pöytä)» has no addressee
+    expect(repairQuestionFor("ablatiivi")).toMatch(/звідки хтось або щось вирушає/u); // «Bussi lähtee ___ (asema) keskustaan»: a bus is not «хтось»
     expect(repairQuestionFor("necessity")).toMatch(/того, хто мусить/u);              // «___ (minä) täytyy soittaa» asks for the person
     expect(repairQuestionFor("konditionaali")).toMatch(/бажання/u);                   // «Ottaisin mielelläni …» is a wish, not a condition
     expect(repairQuestionFor("rektio_elatiivi")).toMatch(/вираз/u);                   // «Kiitos ___ (apu)!» depends on a noun

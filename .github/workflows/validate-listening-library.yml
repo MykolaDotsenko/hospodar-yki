@@ -16,6 +16,9 @@ on:
       - learning/exercises/b1/contextual/dialogues-v1.json
       - learning/exercises/b1/contextual/negotiation-moves-v1.json
       - scripts/render_dialogue_audio.py
+      - assets/audio/tts/harri/**
+      - learning/exercises/b1/audio-training/index.json
+      - scripts/measure_tts_sentence_starts.py
       - .github/workflows/validate-listening-library.yml
   pull_request:
     paths:
@@ -32,6 +35,9 @@ on:
       - learning/exercises/b1/contextual/dialogues-v1.json
       - learning/exercises/b1/contextual/negotiation-moves-v1.json
       - scripts/render_dialogue_audio.py
+      - assets/audio/tts/harri/**
+      - learning/exercises/b1/audio-training/index.json
+      - scripts/measure_tts_sentence_starts.py
 permissions:
   contents: read
 jobs:
@@ -49,3 +55,5 @@ jobs:
       - run: python3 scripts/render_library_audio.py --check
       # The dialogue partner's lines: each file matches its manifest row, the printed line and the spoken form it was made from.
       - run: python3 scripts/render_dialogue_audio.py --check
+      # Measured sentence starts of the synthetic theme recordings: still bound to today's transcripts and recordings (hashes), well formed.
+      - run: python3 scripts/measure_tts_sentence_starts.py --check

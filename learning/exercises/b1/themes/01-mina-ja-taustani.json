@@ -23,6 +23,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "У першому реченні вказано «viime syksynä».",
+        "evidence_fi": "Nadia muutti Turkuun viime syksynä",
         "id": "01-mina-ja-taustani-r-q1"
       },
       {
@@ -34,7 +35,8 @@
           "Hän on vaihtanut työpaikkaa"
         ],
         "correct_index": 1,
-        "explanation_uk": "Кафе допомогло знайти друзів та сміливіше говорити фінською.",
+        "explanation_uk": "Мовне кафе («kielikahvila») допомогло знайти друзів та сміливіше говорити фінською.",
+        "evidence_fi": "Hän on saanut kaksi uutta ystävää ja uskaltaa nykyään kysyä neuvoa myös kaupassa",
         "id": "01-mina-ja-taustani-r-q2"
       }
     ],
@@ -42,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:f63a3e094f75617801f895cee8aa571c7e510cb1542fc9e54da396a1e009d0e8"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:351bec1c426f7048e846b08ac3d89bf4e542f337a8ac634227a04443c653d983"
     }
   },
   "listening": {
@@ -85,6 +87,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Лео каже «työn takia» — тобто через роботу (те саме, що «työn vuoksi»).",
+        "evidence_fi": "Muutin tänne kesällä työn takia",
         "id": "01-mina-ja-taustani-l-q1"
       },
       {
@@ -97,6 +100,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Санна каже, що група збирається в бібліотеці («kirjastossa»).",
+        "evidence_fi": "meillä on pieni keskusteluryhmä kirjastossa torstaisin",
         "id": "01-mina-ja-taustani-l-q2"
       }
     ],
@@ -107,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:d00eeff3f87938a25c16cde3f547b2500d9f1cbac4c59898459e9ba270de9d68"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:0e1fcce5e5e3837c113e92f611e5a26dfaab564ffb75a120c45042120866ea08"
     }
   },
   "speaking": [

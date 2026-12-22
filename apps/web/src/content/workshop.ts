@@ -8,7 +8,7 @@ import { exercises } from "./cloze.ts";
 
 export interface FamilyInfo extends GrammarFamily { title_uk: string; why_uk: string }
 export const FAMILIES: FamilyInfo[] = [
-  { id: "location", title_uk: "Місцеві відмінки: де? звідки? куди?", tags: ["inessiivi", "elatiivi", "illatiivi", "adessiivi", "allatiivi"],
+  { id: "location", title_uk: "Місцеві відмінки: де? звідки? куди?", tags: ["inessiivi", "elatiivi", "illatiivi", "adessiivi", "ablatiivi", "allatiivi"],
     why_uk: "Форми на -ssa/-sta/-Vn, -lla/-lta/-lle легко сплутати. Тому вони чергуються в одному наборі: щоразу треба вирішити, яке питання ставить ситуація." },
   { id: "rektio", title_uk: "Керування дієслів (rektio)", tags: ["rektio_elatiivi", "rektio_partitiivi"],
     why_uk: "Відмінок після дієслова залежить від самого дієслова, а не від логіки «куди/де». Набір змішує дієслова з різним керуванням." },
@@ -25,7 +25,7 @@ export const familyInfo = (id: string) => FAMILIES.find(f => f.id === id)!;
 /** Learner-facing names of the bank's internal tags: real Finnish grammar terms stay Finnish, the rest is Ukrainian. */
 const TAG_LABEL: Record<string, { text: string; lang: "fi" | "uk" }> = {
   inessiivi: { text: "inessiivi", lang: "fi" }, elatiivi: { text: "elatiivi", lang: "fi" }, illatiivi: { text: "illatiivi", lang: "fi" },
-  adessiivi: { text: "adessiivi", lang: "fi" }, allatiivi: { text: "allatiivi", lang: "fi" },
+  adessiivi: { text: "adessiivi", lang: "fi" }, ablatiivi: { text: "ablatiivi", lang: "fi" }, allatiivi: { text: "allatiivi", lang: "fi" },
   rektio_elatiivi: { text: "дієслово + elatiivi", lang: "uk" }, rektio_partitiivi: { text: "дієслово + partitiivi", lang: "uk" },
   imperfekti: { text: "imperfekti", lang: "fi" }, perfekti: { text: "perfekti", lang: "fi" },
   past_negation: { text: "заперечення в минулому", lang: "uk" }, passive_past: { text: "пасив минулого часу", lang: "uk" },

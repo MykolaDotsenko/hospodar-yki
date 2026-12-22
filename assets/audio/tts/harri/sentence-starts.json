@@ -1,0 +1,1206 @@
+{
+ "schema": "hospodar-tts-sentence-starts-v1",
+ "about_uk": "Початок кожного речення в синтетичних записах тем (секунди від початку запису). Потрібно, щоб після власних відповідей «Послухати, де це сказано» починало з потрібного речення.",
+ "method": "Each sentence synthesised alone with a Piper voice of the same speaker; shares scaled to the real length; a silence ending within 0.5 s of a predicted start replaces it. scripts/measure_tts_sentence_starts.py",
+ "measured_with": "Piper fi_FI-harri (low) for the shares; ffmpeg silencedetect -38 dB, 0.12 s on the recordings themselves",
+ "checked_by_ear": false,
+ "sentence_starts": 193,
+ "starts_at_a_detected_silence": 69,
+ "lessons": {
+  "01-mina-ja-taustani-dialogue": {
+   "audio_path": "assets/audio/tts/harri/01-mina-ja-taustani-dialogue-normal.ogg",
+   "audio_sha256": "6b8eea6f2c1c30e96999ac987324b9abc2189b11807c9618599dd7a7fbaa3a07",
+   "transcript_sha256": "541cced87c1b186f64397933d18b67da2db2fd09cb21a656658d294c467571d1",
+   "transcript_chars": 388,
+   "duration_seconds": 28.46,
+   "tempo_scale": 1.067,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     5,
+     0.44,
+     "predicted"
+    ],
+    [
+     47,
+     3.26,
+     "predicted"
+    ],
+    [
+     53,
+     4.13,
+     "predicted"
+    ],
+    [
+     68,
+     5.26,
+     "predicted"
+    ],
+    [
+     102,
+     7.7,
+     "predicted"
+    ],
+    [
+     119,
+     9.08,
+     "predicted"
+    ],
+    [
+     142,
+     10.98,
+     "predicted"
+    ],
+    [
+     184,
+     14.19,
+     "predicted"
+    ],
+    [
+     252,
+     19.05,
+     "silence"
+    ],
+    [
+     258,
+     19.6,
+     "predicted"
+    ],
+    [
+     331,
+     24.67,
+     "predicted"
+    ],
+    [
+     350,
+     26.24,
+     "predicted"
+    ]
+   ]
+  },
+  "01-mina-ja-taustani-notice": {
+   "audio_path": "assets/audio/tts/harri/01-mina-ja-taustani-notice-normal.ogg",
+   "audio_sha256": "c1304cfcca69151c839c05dbac5810a7fc87f5022dc83669f1f2b1259c50b5e3",
+   "transcript_sha256": "eab77ace9146ac6b4623b1600dd8bd4b290309f3145fa391d04faa10df18c44e",
+   "transcript_chars": 487,
+   "duration_seconds": 34.59,
+   "tempo_scale": 1.034,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     36,
+     2.52,
+     "silence"
+    ],
+    [
+     120,
+     8.24,
+     "silence"
+    ],
+    [
+     193,
+     14.08,
+     "predicted"
+    ],
+    [
+     291,
+     20.34,
+     "silence"
+    ],
+    [
+     322,
+     22.75,
+     "silence"
+    ],
+    [
+     404,
+     28.43,
+     "predicted"
+    ]
+   ]
+  },
+  "02-koti-ja-asuminen-dialogue": {
+   "audio_path": "assets/audio/tts/harri/02-koti-ja-asuminen-dialogue-normal.ogg",
+   "audio_sha256": "663291e31269ddf76d8bd84234a94ccfdd69e8dc91f8df7c8e3233f215d5bf6c",
+   "transcript_sha256": "7853d3d2dd1a812e8fc680f0245813e2b7a9e87fe869d806bdef63187cb0bad7",
+   "transcript_chars": 319,
+   "duration_seconds": 23.0,
+   "tempo_scale": 1.023,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     40,
+     3.36,
+     "predicted"
+    ],
+    [
+     70,
+     5.42,
+     "predicted"
+    ],
+    [
+     95,
+     7.6,
+     "silence"
+    ],
+    [
+     118,
+     9.39,
+     "silence"
+    ],
+    [
+     174,
+     12.75,
+     "predicted"
+    ],
+    [
+     198,
+     14.28,
+     "silence"
+    ],
+    [
+     234,
+     16.88,
+     "predicted"
+    ],
+    [
+     247,
+     17.96,
+     "predicted"
+    ],
+    [
+     291,
+     20.96,
+     "silence"
+    ],
+    [
+     299,
+     21.58,
+     "predicted"
+    ]
+   ]
+  },
+  "02-koti-ja-asuminen-notice": {
+   "audio_path": "assets/audio/tts/harri/02-koti-ja-asuminen-notice-normal.ogg",
+   "audio_sha256": "2c9c3c42dc016755531785edc0c573b576734bc89e002f0d880435c2dbbb5d09",
+   "transcript_sha256": "07cae66e723e5ae9c1ae4a1a5578aea1b1552acc898cb4038aa6e2fc19e51323",
+   "transcript_chars": 457,
+   "duration_seconds": 35.45,
+   "tempo_scale": 1.012,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     16,
+     1.18,
+     "predicted"
+    ],
+    [
+     98,
+     8.08,
+     "silence"
+    ],
+    [
+     155,
+     12.41,
+     "silence"
+    ],
+    [
+     232,
+     18.04,
+     "silence"
+    ],
+    [
+     307,
+     23.76,
+     "predicted"
+    ],
+    [
+     379,
+     29.6,
+     "silence"
+    ],
+    [
+     434,
+     33.26,
+     "predicted"
+    ]
+   ]
+  },
+  "03-kaupat-ja-palvelut-dialogue": {
+   "audio_path": "assets/audio/tts/harri/03-kaupat-ja-palvelut-dialogue-normal.ogg",
+   "audio_sha256": "cc049119a3980eba809506f7297fedc0af66dcb6740487122516ce177ee628fc",
+   "transcript_sha256": "7933840e7e6f4f37d7c18773e974dcf87f18d21dbc9a6ae7d801857964ae7f15",
+   "transcript_chars": 358,
+   "duration_seconds": 26.1,
+   "tempo_scale": 0.996,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     37,
+     2.97,
+     "silence"
+    ],
+    [
+     103,
+     7.65,
+     "silence"
+    ],
+    [
+     120,
+     8.49,
+     "predicted"
+    ],
+    [
+     151,
+     10.72,
+     "silence"
+    ],
+    [
+     196,
+     13.93,
+     "predicted"
+    ],
+    [
+     219,
+     15.82,
+     "predicted"
+    ],
+    [
+     277,
+     19.63,
+     "silence"
+    ],
+    [
+     285,
+     20.6,
+     "predicted"
+    ],
+    [
+     313,
+     22.48,
+     "predicted"
+    ],
+    [
+     323,
+     23.69,
+     "predicted"
+    ]
+   ]
+  },
+  "03-kaupat-ja-palvelut-notice": {
+   "audio_path": "assets/audio/tts/harri/03-kaupat-ja-palvelut-notice-normal.ogg",
+   "audio_sha256": "6f8c9bcafe6782db8ec9a5cb1419eb13cceb419c0c2d046c7ae6fb58eef1ade1",
+   "transcript_sha256": "a9d5a0eec9046750dbc24dde2c39388b9ad0361f18011460d0bb478dca8da16b",
+   "transcript_chars": 521,
+   "duration_seconds": 35.13,
+   "tempo_scale": 0.977,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     119,
+     7.82,
+     "silence"
+    ],
+    [
+     184,
+     11.81,
+     "silence"
+    ],
+    [
+     280,
+     17.94,
+     "silence"
+    ],
+    [
+     380,
+     25.62,
+     "predicted"
+    ],
+    [
+     437,
+     29.45,
+     "predicted"
+    ]
+   ]
+  },
+  "04-kulttuuri-dialogue": {
+   "audio_path": "assets/audio/tts/harri/04-kulttuuri-dialogue-normal.ogg",
+   "audio_sha256": "33e1689467311aa67dbbd1e40a1e0582a3277564ae262fb4fc3d912fab3dfeab",
+   "transcript_sha256": "c69fe1681ffed7bddcc0ac061140978040f6ab72009ffcebc27b26dab968ce23",
+   "transcript_chars": 286,
+   "duration_seconds": 21.1,
+   "tempo_scale": 1.034,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     32,
+     2.28,
+     "predicted"
+    ],
+    [
+     38,
+     3.03,
+     "predicted"
+    ],
+    [
+     62,
+     4.63,
+     "predicted"
+    ],
+    [
+     97,
+     7.41,
+     "predicted"
+    ],
+    [
+     129,
+     9.65,
+     "predicted"
+    ],
+    [
+     178,
+     13.31,
+     "predicted"
+    ],
+    [
+     221,
+     16.02,
+     "silence"
+    ],
+    [
+     231,
+     17.1,
+     "predicted"
+    ],
+    [
+     259,
+     19.17,
+     "silence"
+    ]
+   ]
+  },
+  "04-kulttuuri-notice": {
+   "audio_path": "assets/audio/tts/harri/04-kulttuuri-notice-normal.ogg",
+   "audio_sha256": "737cca32b008011657de6e0e36ddcb724aba86cd9b314705520c3764293bd249",
+   "transcript_sha256": "fdb60d83d7e1593a3e64110f9895fca16100d4c2e2c7cc6f389dced5174e9896",
+   "transcript_chars": 486,
+   "duration_seconds": 35.61,
+   "tempo_scale": 1.014,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     56,
+     3.86,
+     "predicted"
+    ],
+    [
+     151,
+     11.4,
+     "predicted"
+    ],
+    [
+     248,
+     18.09,
+     "predicted"
+    ],
+    [
+     308,
+     22.58,
+     "silence"
+    ],
+    [
+     410,
+     30.09,
+     "silence"
+    ]
+   ]
+  },
+  "05-matkustaminen-dialogue": {
+   "audio_path": "assets/audio/tts/harri/05-matkustaminen-dialogue-normal.ogg",
+   "audio_sha256": "4efb336f40735b1b9c4ddd6cabf9703d8e3980874f02350e45810d593a3a745f",
+   "transcript_sha256": "e645614240ac615f71385f1f43c3d6dcbe28b587af90140e094a2ee03e8bce3e",
+   "transcript_chars": 310,
+   "duration_seconds": 21.21,
+   "tempo_scale": 0.965,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     42,
+     3.13,
+     "predicted"
+    ],
+    [
+     107,
+     8.03,
+     "predicted"
+    ],
+    [
+     132,
+     9.4,
+     "predicted"
+    ],
+    [
+     156,
+     10.94,
+     "silence"
+    ],
+    [
+     194,
+     13.42,
+     "silence"
+    ],
+    [
+     211,
+     14.74,
+     "predicted"
+    ],
+    [
+     258,
+     17.57,
+     "predicted"
+    ],
+    [
+     284,
+     19.41,
+     "silence"
+    ]
+   ]
+  },
+  "05-matkustaminen-notice": {
+   "audio_path": "assets/audio/tts/harri/05-matkustaminen-notice-normal.ogg",
+   "audio_sha256": "a72bc361d210b56ea516d27246bd0053bfba029c6add94e6ea9e2108ccd1f751",
+   "transcript_sha256": "88fce7936fd3e66d3a42534ee7fca931c9e7546fa033940b54593b364aaf11e0",
+   "transcript_chars": 449,
+   "duration_seconds": 34.77,
+   "tempo_scale": 0.999,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     116,
+     10.52,
+     "silence"
+    ],
+    [
+     205,
+     16.96,
+     "silence"
+    ],
+    [
+     297,
+     23.24,
+     "silence"
+    ],
+    [
+     360,
+     27.52,
+     "predicted"
+    ],
+    [
+     423,
+     32.96,
+     "silence"
+    ]
+   ]
+  },
+  "06-terveys-ja-hyvinvointi-dialogue": {
+   "audio_path": "assets/audio/tts/harri/06-terveys-ja-hyvinvointi-dialogue-normal.ogg",
+   "audio_sha256": "c44851a1584a9efc4260d8a1944edfc2403db79b2d279fd72bbd102f3572eabb",
+   "transcript_sha256": "351c84348eba27803bbf665c924fd526fc70d5432e11b0278ed01ba48f26b25d",
+   "transcript_chars": 354,
+   "duration_seconds": 25.63,
+   "tempo_scale": 0.974,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     31,
+     3.65,
+     "predicted"
+    ],
+    [
+     112,
+     8.37,
+     "predicted"
+    ],
+    [
+     156,
+     11.15,
+     "predicted"
+    ],
+    [
+     163,
+     12.49,
+     "predicted"
+    ],
+    [
+     197,
+     14.81,
+     "predicted"
+    ],
+    [
+     257,
+     19.05,
+     "predicted"
+    ],
+    [
+     267,
+     19.86,
+     "predicted"
+    ],
+    [
+     302,
+     21.9,
+     "predicted"
+    ],
+    [
+     315,
+     22.85,
+     "silence"
+    ]
+   ]
+  },
+  "06-terveys-ja-hyvinvointi-notice": {
+   "audio_path": "assets/audio/tts/harri/06-terveys-ja-hyvinvointi-notice-normal.ogg",
+   "audio_sha256": "21372cb1ede6bd7140c9f628f6ed2b46c2cae8e08e5795803552e74a84d2b428",
+   "transcript_sha256": "eb3d06c40b7d528d600d22c940be6476b6197849166ec53851c8377f6eab8550",
+   "transcript_chars": 509,
+   "duration_seconds": 37.33,
+   "tempo_scale": 1.034,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     92,
+     6.6,
+     "predicted"
+    ],
+    [
+     154,
+     11.98,
+     "silence"
+    ],
+    [
+     218,
+     16.5,
+     "silence"
+    ],
+    [
+     269,
+     19.86,
+     "silence"
+    ],
+    [
+     314,
+     24.14,
+     "predicted"
+    ],
+    [
+     384,
+     29.02,
+     "predicted"
+    ]
+   ]
+  },
+  "07-tyo-dialogue": {
+   "audio_path": "assets/audio/tts/harri/07-tyo-dialogue-normal.ogg",
+   "audio_sha256": "c7c7c1252a96c37bcf8bab614c3893342eab11a4353169b416836bd1763fbf75",
+   "transcript_sha256": "6394a7c55742eb7da01c5c3bdbcea547fa2bfbd3eaefc18f6448ab0fac8850ad",
+   "transcript_chars": 363,
+   "duration_seconds": 26.7,
+   "tempo_scale": 1.026,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     5,
+     0.38,
+     "predicted"
+    ],
+    [
+     55,
+     3.5,
+     "predicted"
+    ],
+    [
+     61,
+     4.34,
+     "predicted"
+    ],
+    [
+     103,
+     7.6,
+     "predicted"
+    ],
+    [
+     132,
+     9.98,
+     "silence"
+    ],
+    [
+     208,
+     14.45,
+     "predicted"
+    ],
+    [
+     274,
+     19.34,
+     "predicted"
+    ],
+    [
+     288,
+     21.04,
+     "silence"
+    ],
+    [
+     318,
+     22.7,
+     "silence"
+    ]
+   ]
+  },
+  "07-tyo-notice": {
+   "audio_path": "assets/audio/tts/harri/07-tyo-notice-normal.ogg",
+   "audio_sha256": "a9eea86b9661707d7d3de5c27ca588dbce1b4a8edadf7774dd105a29c23df0d1",
+   "transcript_sha256": "6487e9e0cb5eebfa6ec737a37a1ecabe0ef0b7c3e8fb5563e5262318dd8e77a2",
+   "transcript_chars": 495,
+   "duration_seconds": 35.42,
+   "tempo_scale": 0.995,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     64,
+     4.5,
+     "silence"
+    ],
+    [
+     159,
+     12.3,
+     "silence"
+    ],
+    [
+     239,
+     18.41,
+     "silence"
+    ],
+    [
+     323,
+     23.54,
+     "predicted"
+    ],
+    [
+     413,
+     29.5,
+     "predicted"
+    ]
+   ]
+  },
+  "08-ymparisto-dialogue": {
+   "audio_path": "assets/audio/tts/harri/08-ymparisto-dialogue-normal.ogg",
+   "audio_sha256": "431dd1e7cad39477fb8bd18a11d3d99f8fb2c4835d12a21310de988c7b7d5777",
+   "transcript_sha256": "f6e7de81bf150b4145e7e43f98e4fdcf9cbc9d46fb4efe43b6544e4122b8b081",
+   "transcript_chars": 305,
+   "duration_seconds": 21.11,
+   "tempo_scale": 1.016,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     51,
+     3.58,
+     "silence"
+    ],
+    [
+     77,
+     5.51,
+     "predicted"
+    ],
+    [
+     95,
+     6.99,
+     "predicted"
+    ],
+    [
+     146,
+     10.37,
+     "silence"
+    ],
+    [
+     185,
+     12.89,
+     "predicted"
+    ],
+    [
+     268,
+     18.14,
+     "silence"
+    ],
+    [
+     275,
+     19.11,
+     "predicted"
+    ]
+   ]
+  },
+  "08-ymparisto-notice": {
+   "audio_path": "assets/audio/tts/harri/08-ymparisto-notice-normal.ogg",
+   "audio_sha256": "1899c8568be552680bfd12b6d2659f265fb2deb12403a4e609ad6276a0534ff4",
+   "transcript_sha256": "d92cba9f53f6ae1960e2c533a4c54d357da730a408a4e4c32225f0d385430679",
+   "transcript_chars": 469,
+   "duration_seconds": 32.86,
+   "tempo_scale": 0.972,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     70,
+     5.16,
+     "silence"
+    ],
+    [
+     158,
+     11.65,
+     "silence"
+    ],
+    [
+     235,
+     16.79,
+     "silence"
+    ],
+    [
+     336,
+     23.08,
+     "predicted"
+    ],
+    [
+     397,
+     27.67,
+     "predicted"
+    ]
+   ]
+  },
+  "09-yhteiskunta-dialogue": {
+   "audio_path": "assets/audio/tts/harri/09-yhteiskunta-dialogue-normal.ogg",
+   "audio_sha256": "eb6cb896d4fa057196b64ca31d09a04631244fe470cefa4a0eeb923d0ad9eaf0",
+   "transcript_sha256": "29d28d3251dc8418045bf28cfa24270946bfbcdbcff666fe45c1c72224566159",
+   "transcript_chars": 377,
+   "duration_seconds": 25.9,
+   "tempo_scale": 1.033,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     5,
+     0.25,
+     "predicted"
+    ],
+    [
+     64,
+     4.03,
+     "predicted"
+    ],
+    [
+     146,
+     9.64,
+     "predicted"
+    ],
+    [
+     154,
+     10.43,
+     "predicted"
+    ],
+    [
+     193,
+     13.11,
+     "predicted"
+    ],
+    [
+     213,
+     14.8,
+     "silence"
+    ],
+    [
+     274,
+     18.58,
+     "predicted"
+    ],
+    [
+     317,
+     21.66,
+     "silence"
+    ],
+    [
+     354,
+     24.27,
+     "silence"
+    ]
+   ]
+  },
+  "09-yhteiskunta-notice": {
+   "audio_path": "assets/audio/tts/harri/09-yhteiskunta-notice-normal.ogg",
+   "audio_sha256": "c0d3454fa894d7acc2fe5ac708fc0e846d7f2474bcc1d1cb765799c73cd3abbc",
+   "transcript_sha256": "392001b3f52d65d5a8ddf2a4899aad1bd4193a5f7e2faf90b3683f440735b7d2",
+   "transcript_chars": 518,
+   "duration_seconds": 38.12,
+   "tempo_scale": 1.019,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     70,
+     5.36,
+     "silence"
+    ],
+    [
+     167,
+     11.75,
+     "silence"
+    ],
+    [
+     243,
+     18.83,
+     "silence"
+    ],
+    [
+     342,
+     25.6,
+     "silence"
+    ],
+    [
+     401,
+     29.97,
+     "predicted"
+    ],
+    [
+     469,
+     34.39,
+     "silence"
+    ]
+   ]
+  },
+  "b1-read-inference-001-audio": {
+   "audio_path": "assets/audio/tts/harri/b1-read-inference-001-audio-normal.ogg",
+   "audio_sha256": "fe32244d6ca359769a58a753aba545a850e19954720804f6b1597db3bb7b6d72",
+   "transcript_sha256": "d181f5f4b6143d536066f721fc1288950168a6436353c0bf0f591877cb9e6ac3",
+   "transcript_chars": 747,
+   "duration_seconds": 51.14,
+   "tempo_scale": 0.995,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     67,
+     4.49,
+     "silence"
+    ],
+    [
+     144,
+     10.27,
+     "predicted"
+    ],
+    [
+     240,
+     16.05,
+     "silence"
+    ],
+    [
+     345,
+     24.49,
+     "predicted"
+    ],
+    [
+     391,
+     27.06,
+     "silence"
+    ],
+    [
+     521,
+     36.01,
+     "predicted"
+    ],
+    [
+     603,
+     42.02,
+     "silence"
+    ],
+    [
+     679,
+     46.41,
+     "predicted"
+    ]
+   ]
+  },
+  "b1-read-inference-002-audio": {
+   "audio_path": "assets/audio/tts/harri/b1-read-inference-002-audio-normal.ogg",
+   "audio_sha256": "efa1a63dbffc50156c8779fe676c195bc34f829e080327180f09cd4447962eab",
+   "transcript_sha256": "7fc66b9baffb008bbeee3e858db53f18431656c9fc1953fe42cbf1c9bf149e6b",
+   "transcript_chars": 746,
+   "duration_seconds": 50.04,
+   "tempo_scale": 1.007,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     84,
+     5.43,
+     "predicted"
+    ],
+    [
+     157,
+     10.03,
+     "predicted"
+    ],
+    [
+     283,
+     18.44,
+     "predicted"
+    ],
+    [
+     328,
+     21.66,
+     "predicted"
+    ],
+    [
+     415,
+     27.85,
+     "predicted"
+    ],
+    [
+     483,
+     33.03,
+     "silence"
+    ],
+    [
+     635,
+     42.04,
+     "predicted"
+    ],
+    [
+     706,
+     47.02,
+     "silence"
+    ]
+   ]
+  },
+  "b1-read-inference-003-audio": {
+   "audio_path": "assets/audio/tts/harri/b1-read-inference-003-audio-normal.ogg",
+   "audio_sha256": "fc5837c375198cd51a74a55b2c8036a01224014ec4da21116a6ccad734d7e439",
+   "transcript_sha256": "230ea7cb9c22eba3beb26369211187827b83712e4b99eae607425e97b5c3fb41",
+   "transcript_chars": 713,
+   "duration_seconds": 48.49,
+   "tempo_scale": 0.958,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     117,
+     8.11,
+     "predicted"
+    ],
+    [
+     182,
+     12.74,
+     "predicted"
+    ],
+    [
+     261,
+     17.92,
+     "silence"
+    ],
+    [
+     327,
+     22.24,
+     "predicted"
+    ],
+    [
+     442,
+     30.51,
+     "silence"
+    ],
+    [
+     499,
+     33.93,
+     "predicted"
+    ],
+    [
+     582,
+     39.19,
+     "predicted"
+    ]
+   ]
+  },
+  "b1-read-inference-004-audio": {
+   "audio_path": "assets/audio/tts/harri/b1-read-inference-004-audio-normal.ogg",
+   "audio_sha256": "e65e87caf8f228b6646e3a1f7ac1ad688040d781708fb3b8f99c3ed62e176929",
+   "transcript_sha256": "c06771728653c8282e761f7900c63167fdda1bb311bb0811ba2136ecebda26f6",
+   "transcript_chars": 752,
+   "duration_seconds": 53.66,
+   "tempo_scale": 1.002,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     99,
+     7.16,
+     "silence"
+    ],
+    [
+     152,
+     13.07,
+     "silence"
+    ],
+    [
+     313,
+     23.12,
+     "predicted"
+    ],
+    [
+     346,
+     25.46,
+     "predicted"
+    ],
+    [
+     471,
+     34.23,
+     "predicted"
+    ],
+    [
+     576,
+     41.2,
+     "silence"
+    ],
+    [
+     700,
+     50.02,
+     "silence"
+    ]
+   ]
+  },
+  "b1-read-inference-005-audio": {
+   "audio_path": "assets/audio/tts/harri/b1-read-inference-005-audio-normal.ogg",
+   "audio_sha256": "642be549370238e5e83ce23ac13f413c12ceb0295a3c237115efd11e7ea7185e",
+   "transcript_sha256": "ead2456c1e9d79d33ed9cbd7c6d7f7b13213d53ec2a573fb2813cd07ab1f7485",
+   "transcript_chars": 768,
+   "duration_seconds": 51.83,
+   "tempo_scale": 1.009,
+   "starts": [
+    [
+     0,
+     0.0,
+     "predicted"
+    ],
+    [
+     108,
+     7.16,
+     "predicted"
+    ],
+    [
+     215,
+     14.05,
+     "predicted"
+    ],
+    [
+     317,
+     20.74,
+     "silence"
+    ],
+    [
+     404,
+     26.31,
+     "predicted"
+    ],
+    [
+     491,
+     32.69,
+     "predicted"
+    ],
+    [
+     559,
+     37.49,
+     "predicted"
+    ],
+    [
+     634,
+     42.86,
+     "silence"
+    ]
+   ]
+  }
+ }
+}

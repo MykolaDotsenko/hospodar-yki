@@ -23,6 +23,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Група збирається щопонеділка.",
+        "evidence_fi": "Ryhmä kokoontuu kahdeksan kertaa, aina maanantaisin kello 18",
         "id": "06-terveys-ja-hyvinvointi-r-q1"
       },
       {
@@ -34,7 +35,8 @@
           "40 euroa"
         ],
         "correct_index": 1,
-        "explanation_uk": "Ціна всього циклу 20 євро.",
+        "explanation_uk": "Ціна всього циклу — 20 євро.",
+        "evidence_fi": "Osallistumismaksu on 20 euroa koko jaksolta",
         "id": "06-terveys-ja-hyvinvointi-r-q2"
       }
     ],
@@ -42,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:8f69da4d62ba68879db7484a935a3499ab0510198afb8055576973bceed204e1"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:34e1c2b89d980c417d50fbaa6616e13b628c821148a4f9b68825b78f54983492"
     }
   },
   "listening": {
@@ -88,7 +90,8 @@
           "Hän haluaa perua kaikki ajanvaraukset"
         ],
         "correct_index": 0,
-        "explanation_uk": "Мета дзвінка — перенести запис.",
+        "explanation_uk": "Мета дзвінка — перенести запис: на запитання «Haluatteko siirtää ajan toiselle päivälle?» клієнт відповідає «Kyllä».",
+        "evidence_fi": "minulla on aika torstaina kello yhdeksän, mutta en pääse silloin tulemaan",
         "id": "06-terveys-ja-hyvinvointi-l-q1"
       },
       {
@@ -101,6 +104,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Адміністратор запропонував п'ятницю о 14:30.",
+        "evidence_fi": "Perjantaina on vapaa aika kello neljätoista kolmekymmentä",
         "id": "06-terveys-ja-hyvinvointi-l-q2"
       }
     ],
@@ -111,8 +115,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:34b2bec877109ee690391f20a87c5ad791ffc57285b98b07c7a54f874baf709c"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:97c0d415f80ac3c468a13915619172a850337127b63fd7c376708d87be99fb1a"
     }
   },
   "speaking": [

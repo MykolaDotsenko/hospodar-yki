@@ -23,6 +23,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Вимога реєстрації стосується kirjoitustyöpaja.",
+        "evidence_fi": "Työpajaan osallistuminen maksaa neljä euroa, ja siihen pitää ilmoittautua",
         "id": "04-kulttuuri-r-q1"
       },
       {
@@ -35,6 +36,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Зазначено «viimeistään torstaina».",
+        "evidence_fi": "viimeistään torstaina",
         "id": "04-kulttuuri-r-q2"
       }
     ],
@@ -42,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:0df23c70ae89569371f1d0747b84412001cb4ceb14658c7b846c193ec0241de8"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:7481764cd4ac2ea1ffe08c7c81e7acb686f6bbc356548f5d4a00bcc234548d05"
     }
   },
   "listening": {
@@ -89,6 +91,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Робоча зміна закінчується о сьомій, а сеанс починається о шостій.",
+        "evidence_fi": "Kuudelta en ehdi, koska olen töissä seitsemään",
         "id": "04-kulttuuri-l-q1"
       },
       {
@@ -101,6 +104,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Недільний сеанс починається о п'ятій (17:00).",
+        "evidence_fi": "Sunnuntaina on toinen näytös kello viisi",
         "id": "04-kulttuuri-l-q2"
       }
     ],
@@ -111,8 +115,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:c539eea43e544a52572d4a5dc7579b2cc95137a33679532c7ba8593f71a0724c"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:3e607a821fc794969aaf131661195d48f0cb147086f24f1ea6603ccc16f7150e"
     }
   },
   "speaking": [

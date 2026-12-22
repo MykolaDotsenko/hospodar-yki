@@ -2553,6 +2553,283 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-evidence",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-evidence.md",
+      "not_checked_uk": "Перевірено 36 одиниць: 18 коротких записів тем і їхні джерела (діалог і текст кожної з дев'яти тем) після додавання до 36 питань цитати «де це сказано» (evidence_fi) і п'яти виправлених українських пояснень. Текст, що звучить у записах, питання, варіанти й ключі не змінено. Записи синтетичні, на слух їх ніхто не перевіряв; початки речень для «Послухати, де це сказано» виміряно програмно і на слух не перевірено.",
+      "files": [
+        "learning/exercises/b1/audio-training/index.json",
+        "learning/exercises/b1/themes/01-mina-ja-taustani.json",
+        "learning/exercises/b1/themes/02-koti-ja-asuminen.json",
+        "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+        "learning/exercises/b1/themes/04-kulttuuri.json",
+        "learning/exercises/b1/themes/05-matkustaminen.json",
+        "learning/exercises/b1/themes/06-terveys-ja-hyvinvointi.json",
+        "learning/exercises/b1/themes/07-tyo.json",
+        "learning/exercises/b1/themes/08-ymparisto.json",
+        "learning/exercises/b1/themes/09-yhteiskunta.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "01-mina-ja-taustani-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "01-mina-ja-taustani-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "02-koti-ja-asuminen-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "02-koti-ja-asuminen-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "03-kaupat-ja-palvelut-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "03-kaupat-ja-palvelut-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "04-kulttuuri-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "04-kulttuuri-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "05-matkustaminen-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "05-matkustaminen-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "06-terveys-ja-hyvinvointi-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "06-terveys-ja-hyvinvointi-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "07-tyo-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "07-tyo-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "08-ymparisto-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "08-ymparisto-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "09-yhteiskunta-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "09-yhteiskunta-notice"
+        },
+        {
+          "file": "learning/exercises/b1/themes/01-mina-ja-taustani.json",
+          "id": "01-mina-ja-taustani-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/01-mina-ja-taustani.json",
+          "id": "01-mina-ja-taustani-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/02-koti-ja-asuminen.json",
+          "id": "02-koti-ja-asuminen-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/02-koti-ja-asuminen.json",
+          "id": "02-koti-ja-asuminen-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+          "id": "03-kaupat-ja-palvelut-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+          "id": "03-kaupat-ja-palvelut-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/04-kulttuuri.json",
+          "id": "04-kulttuuri-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/04-kulttuuri.json",
+          "id": "04-kulttuuri-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/05-matkustaminen.json",
+          "id": "05-matkustaminen-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/05-matkustaminen.json",
+          "id": "05-matkustaminen-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/06-terveys-ja-hyvinvointi.json",
+          "id": "06-terveys-ja-hyvinvointi-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/06-terveys-ja-hyvinvointi.json",
+          "id": "06-terveys-ja-hyvinvointi-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/07-tyo.json",
+          "id": "07-tyo-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/07-tyo.json",
+          "id": "07-tyo-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/08-ymparisto.json",
+          "id": "08-ymparisto-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/08-ymparisto.json",
+          "id": "08-ymparisto-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/09-yhteiskunta.json",
+          "id": "09-yhteiskunta-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/09-yhteiskunta.json",
+          "id": "09-yhteiskunta-reading-01"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-22-situations",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-situations.md",
+      "not_checked_uk": "Перевірено дві нові ситуації на вже допущених фото (автомат у бібліотеці, поліція біля станції): написи на фото, єдиність ключа, фінська й українська. Не перевірено, чи приймає будівля поліції в Малмі відвідувачів за записом сьогодні; ситуація не називає жодної послуги. Люди й відповіді вигадані; рівень — авторська оцінка.",
+      "files": [
+        "learning/exercises/a1/image-led/photo-situations-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-herttoniemi-lainausautomaatti"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-malmin-poliisitalo"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-22-location",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-location.md",
+      "not_checked_uk": "Перевірено вісім нових завдань на зовнішні місцеві відмінки (-lla/-lta/-lle) і шість старіших, до яких додано «значення форми»: єдиність ключа, чергування приголосних і гармонію голосних, пояснення, українську. Редактор працював без доступу до словників у мережі. Складність завдань на учнях не виміряно; рівень — авторська оцінка.",
+      "files": [
+        "learning/exercises/b1/grammar/contextual-cloze.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-029"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-030"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-031"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-032"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-034"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-035"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-064"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-065"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-066"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-067"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-068"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-069"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-070"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-071"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

@@ -23,6 +23,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "У повідомленні: «kello 9–13».",
+        "evidence_fi": "keskiviikkona 4. marraskuuta kello 9–13. Tänä aikana kylmää ja lämmintä vettä ei tule asuntoihin",
         "id": "02-koti-ja-asuminen-r-q1"
       },
       {
@@ -35,6 +36,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Указано звернутися до huoltoyhtiö.",
+        "evidence_fi": "Mikäli vettä ei tule kello 14 mennessä, ottakaa yhteyttä huoltoyhtiöön",
         "id": "02-koti-ja-asuminen-r-q2"
       }
     ],
@@ -42,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:59a2c4df659133c4c15da7a35c5fca6602af79c01f3629609544a28abbbc65b0"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:ad0277382fb72ac500edbb436520afc8e71944aa1a8b39a81484d9c39b88cc19"
     }
   },
   "listening": {
@@ -85,6 +87,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Мешканець каже: «Hana vuotaa edelleen» — кран досі протікає.",
+        "evidence_fi": "Hana vuotaa edelleen",
         "id": "02-koti-ja-asuminen-l-q1"
       },
       {
@@ -97,6 +100,7 @@
         ],
         "correct_index": 2,
         "explanation_uk": "Час перенесли на четверту дня (16:00), бо о десятій мешканець на роботі.",
+        "evidence_fi": "Sopii hyvin. Tulen neljältä",
         "id": "02-koti-ja-asuminen-l-q2"
       }
     ],
@@ -107,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:6227d377a6551cae95c7ff6ab9238eb2d84b94cc54c781f0d8b0c2915e3de9bb"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:4390aca118131954fe69abcb928d5a76ce969ceaafd305e69503d5131a3e105c"
     }
   },
   "speaking": [

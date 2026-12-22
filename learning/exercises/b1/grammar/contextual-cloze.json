@@ -3,8 +3,8 @@
   "level": "A2.2-B1",
   "origin": "project_original_generated",
   "is_official_exam_content": false,
-  "notes_uk": "Контекстні вправи на форми в реченнях. На реальному YKI окремої таблиці обов'язкових граматичних тем немає. Пілот значення перед формою: три прості meaning_uk/semantic_relation_uk, позначені як редакційні чернетки (pending S2). Не використовувати як калібровані офіційні завдання YKI.",
-  "count": 63,
+  "notes_uk": "Контекстні вправи на форми в реченнях. На реальному YKI окремої таблиці обов'язкових граматичних тем немає. Пілот значення перед формою: три прості meaning_uk/semantic_relation_uk, позначені як редакційні чернетки (pending S2). Не використовувати як калібровані офіційні завдання YKI. 22.12.2026: вісім завдань на зовнішні місцеві відмінки (-lla/-lta/-lle) у просторовому значенні; їхнє «значення форми» показується лише після відповіді.",
+  "count": 71,
   "exercises": [
     {
       "prompt_fi": "Huomenna menen ___ (kirjasto).",
@@ -473,10 +473,11 @@
       "id": "b1-g-029",
       "type": "contextual_cloze",
       "level": "A2.2-B1",
+      "semantic_relation_uk": "перебування в місці: де?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:ac4a580184091d096580c0a21bfce3a5f71795a3327f0c39ea1b3cbdd891a51d"
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:9a86b14faee1c75efb16e7457aa1d4f3d0b0c400607fc43e427fb2add77d7917"
       }
     },
     {
@@ -489,10 +490,11 @@
       "id": "b1-g-030",
       "type": "contextual_cloze",
       "level": "A2.2-B1",
+      "semantic_relation_uk": "рух із місця: звідки?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:7db2d7165ddb573bd57425c4ec70fcb2ce3d0f8082b468b361d69dc0c434950e"
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:01a57d21119231ec8a0e0136a126735c7b10e842e19d8978e52eb748df6e013b"
       }
     },
     {
@@ -505,17 +507,18 @@
       "id": "b1-g-031",
       "type": "contextual_cloze",
       "level": "A2.2-B1",
+      "semantic_relation_uk": "рух до місця: куди?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:78036f90cfbcaa44285e7ff187b482b99c25464586cf45da215d28209218b567"
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:55f930dd578d20d0e64bc30659de63f0d25395f5b5be6d50bce6c35d1ed86403"
       }
     },
     {
       "prompt_fi": "Kirjat ovat ___ (pöytä).",
       "answer_fi": "pöydällä",
       "accepted_alternatives_fi": [],
-      "explanation_uk": "На поверхні — adessiivi -lla: pöytä → pöydällä (t → d).",
+      "explanation_uk": "На поверхні — adessiivi -llä: pöytä → pöydällä (t → d).",
       "grammar_tag": "adessiivi",
       "transfer_task_fi": "Kerro, mitä keittiösi pöydällä on nyt.",
       "id": "b1-g-032",
@@ -523,9 +526,10 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:b199647e75319031f63c2883bdff67833a36d26d73f5c54c274556900f311544"
-      }
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:2b378431e06e0890b78b77612bcd844c1ff0a6cffd8868e021bd1405121beb93"
+      },
+      "semantic_relation_uk": "перебування на місці: де?"
     },
     {
       "prompt_fi": "Annoin avaimet ___ (naapuri).",
@@ -553,26 +557,28 @@
       "id": "b1-g-034",
       "type": "contextual_cloze",
       "level": "A2.2-B1",
+      "semantic_relation_uk": "перебування в місці: де?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:d976b700ec9636e2d1c1492c14c8cb8dc76218a27e15efeb4149fd16ae63c638"
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:68067edf270b3349e3a3cba704cdca2560d44c1247d04644b9823492c346e2a8"
       }
     },
     {
       "prompt_fi": "Muutimme viime kuussa ___ (Oulu).",
       "answer_fi": "Ouluun",
       "accepted_alternatives_fi": [],
-      "explanation_uk": "Muuttaa johonkin — куди? Illatiivi: кінцевий голосний подовжується й додається -n: Oulu → Ouluun.",
+      "explanation_uk": "Muuttaa johonkin — куди? Illatiivi: кінцевий голосний подовжується й додається -n: Oulu → Ouluun. Деякі міста беруть -lle: Tampereelle, Vantaalle.",
       "grammar_tag": "illatiivi",
       "transfer_task_fi": "Kerro, mihin suomalaiseen kaupunkiin haluaisit muuttaa ja miksi.",
       "id": "b1-g-035",
       "type": "contextual_cloze",
       "level": "A2.2-B1",
+      "semantic_relation_uk": "рух до місця: куди?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:eb1671c66a9dfb6c2a39e9d6fa11300c48eb643e691f6cf0e166e726f04bb175"
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:124bd6ada948c30677f313b0edd38513682d719abb71fd90872c5f4695825b3e"
       }
     },
     {
@@ -1026,6 +1032,142 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-cloze",
         "content_hash": "sha256:184c8cbe9a6028bea45efb3bc20e7981736b874a344a94ba6e362d319ee756fd"
+      }
+    },
+    {
+      "prompt_fi": "Odotan sinua ___ (bussipysäkki).",
+      "answer_fi": "bussipysäkillä",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Де? На зупинці — adessiivi -llä: bussipysäkki → bussipysäkillä (kk → k).",
+      "grammar_tag": "adessiivi",
+      "transfer_task_fi": "Kerro, missä odotat yleensä bussia.",
+      "id": "b1-g-064",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "semantic_relation_uk": "перебування на місці: де?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:942f649df1582edefe576cfdff00c14879778ab40260057fc4c8d825d6722582"
+      }
+    },
+    {
+      "prompt_fi": "Pelaamme lauantaisin jalkapalloa ___ (kenttä).",
+      "answer_fi": "kentällä",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Де? Відкрите місце — adessiivi -llä: kenttä → kentällä (tt → t).",
+      "grammar_tag": "adessiivi",
+      "transfer_task_fi": "Kerro, missä lapset ja aikuiset pelaavat tai urheilevat sinun asuinalueellasi.",
+      "id": "b1-g-065",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "semantic_relation_uk": "перебування на місці: де?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:3a35752c7d1fd67194406196974d3b3af4c7bb72ac9eee8bb83e6a0f8a41f46a"
+      }
+    },
+    {
+      "prompt_fi": "Ota avaimet ___ (pöytä).",
+      "answer_fi": "pöydältä",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Звідки? З поверхні — ablatiivi -ltä: pöytä → pöydältä (t → d).",
+      "grammar_tag": "ablatiivi",
+      "transfer_task_fi": "Kerro, mitä otat aamulla mukaan pöydältä tai hyllyltä.",
+      "id": "b1-g-066",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "semantic_relation_uk": "рух із місця: звідки?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:bfaa74a45cfad0e934c0d644cc56ea7518fa7fe1f7e9f80b724276f2cd83aa69"
+      }
+    },
+    {
+      "prompt_fi": "Bussi lähtee ___ (asema) keskustaan kello kahdeksan.",
+      "answer_fi": "asemalta",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Lähteä — звідки? (mistä?) Про це місце кажуть asemalla, тому «від станції» — ablatiivi -lta: asemalta.",
+      "grammar_tag": "ablatiivi",
+      "transfer_task_fi": "Kerro, mistä bussisi tai junasi lähtee.",
+      "id": "b1-g-067",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "semantic_relation_uk": "рух із місця: звідки?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:af1663f2521918147edbdb14b920f477b2998e1cadec814ebeaeb5a4a5b9b1e1"
+      }
+    },
+    {
+      "prompt_fi": "Toin mansikat ___ (tori) kotiin.",
+      "answer_fi": "torilta",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Tuoda — звідки? (mistä?) Про це місце кажуть torilla, тому «з ринку» — ablatiivi -lta: torilta.",
+      "grammar_tag": "ablatiivi",
+      "transfer_task_fi": "Kerro, mistä ostat yleensä marjat ja vihannekset.",
+      "id": "b1-g-068",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "semantic_relation_uk": "рух із місця: звідки?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:598315bff460fc15beca85a2d81a09484cf0ed181d2de82c442e70a21affa7fd"
+      }
+    },
+    {
+      "prompt_fi": "Laita kirje ___ (pöytä).",
+      "answer_fi": "pöydälle",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Laittaa — куди? (mihin?) На поверхню — allatiivi -lle: pöytä → pöydälle (t → d).",
+      "grammar_tag": "allatiivi",
+      "transfer_task_fi": "Kerro, mihin laitat avaimet, kun tulet kotiin.",
+      "id": "b1-g-069",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "semantic_relation_uk": "рух до місця: куди?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:53461428618e4ecbb84800edbb91a6489eda10c259e6559c3bd7ce95b8340ca0"
+      }
+    },
+    {
+      "prompt_fi": "Lauantaina menemme ___ (tori).",
+      "answer_fi": "torille",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Mennä — куди? (mihin?) Про це місце кажуть torilla, тому «на ринок» — allatiivi -lle: torille.",
+      "grammar_tag": "allatiivi",
+      "transfer_task_fi": "Kerro, minne menet lauantaina ostoksille.",
+      "id": "b1-g-070",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "semantic_relation_uk": "рух до місця: куди?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:4dba8b76e4e07b7913e3062046660aa5f62d289244eca955be9d323545d2f656"
+      }
+    },
+    {
+      "prompt_fi": "Vien lapsen aamulla ___ (bussipysäkki).",
+      "answer_fi": "bussipysäkille",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Viedä — куди? (mihin?) Про це місце кажуть pysäkillä, тому «на зупинку» — allatiivi -lle: bussipysäkki → bussipysäkille (kk → k).",
+      "grammar_tag": "allatiivi",
+      "transfer_task_fi": "Kerro, minne viet lapsen tai ystävän aamulla.",
+      "id": "b1-g-071",
+      "type": "contextual_cloze",
+      "level": "A2.2-B1",
+      "semantic_relation_uk": "рух до місця: куди?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-location",
+        "content_hash": "sha256:b235b010c03b4319f0720c2d6a9dfb935f6e8bf72474ef4f6b58722bc39e0a41"
       }
     }
   ]
