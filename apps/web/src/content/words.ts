@@ -12,6 +12,7 @@ import { builtFrom } from "./release.ts";
 import { glossesFor, listeningLessons, mediaFor } from "./listening.ts";
 import { practiceCards } from "./practice.ts";
 import { photoWordCardsAll } from "./photoWords.ts";
+import { phraseCards } from "./reactionSeries.ts";
 
 /** A word card shows a sentence of its text and the gloss: its draft note follows both units. */
 const traced = <T extends object | null>(card: T, ...stored: unknown[]): T => (card ? builtFrom(card, ...stored) : card);
@@ -27,9 +28,14 @@ const built = [
 if (built.some(c => c === null || !validatePracticeCard(c))) throw new Error("a glossed word does not make a valid review card");
 /** Review cards of every glossed word in this build (served only when the learner marked the word). */
 export const wordCards = built as PracticeCard[];
-/** Everything the 1/3/7/14/30 schedule may serve: the practice banks and the learner's marked words. */
-export const spacedCards: PracticeCard[] = [...practiceCards, ...wordCards];
+/** Everything the 1/3/7/14/30 schedule may serve: the practice banks and the learner's marked words and set phrases. */
+export const spacedCards: PracticeCard[] = [...practiceCards, ...wordCards, ...phraseCards];
 if (new Set(spacedCards.map(c => c.id)).size !== spacedCards.length) throw new Error("two review cards share an id");
 /** How «Практика» names the learner's own marked words (not a bank of its own: listed only once a word is marked). */
 export const WORD_KIND = { kind: "word" as const, title: "Мої слова",
   about: "Слова, які ти позначив(ла) під час читання, аудіювання чи фото-місії: згадай значення в реченні, потім ужий слово у власному реченні." };
+/** The same for set phrases marked beside an own reaction (domain actPhrases.ts). */
+export const PHRASE_KIND = { kind: "phrase" as const, title: "Мої фрази",
+  about: "Готові фрази, які ти позначив(ла) в ситуаціях: згадай їх фінською, потім ужий у своїй ситуації." };
+/** Cards that exist in a list only because the learner marked them. */
+export const isMarkedKind = (kind: PracticeCard["kind"]) => kind === "word" || kind === "phrase";

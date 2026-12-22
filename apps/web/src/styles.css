@@ -253,13 +253,12 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .why.own-answer { margin: var(--space-sm) 0 0; padding: var(--space-sm) var(--space-md); }
 /* «П'ять ситуацій поспіль»: the own time window as a quiet number (no ring, no colour change: COG-07), and the closing list */
 .series-clock { margin: var(--space-sm) 0; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
-.skill-lines .prompt { white-space: pre-line; }   /* set phrases of a speech act: one under another */
 .series-missing { margin: var(--space-xs) 0 var(--space-md); padding-left: 1.4rem; }
 .series-other { margin: var(--space-md) 0; }
-.phrase-list { margin: var(--space-sm) 0 var(--space-md); border-top: 1px solid var(--stroke); }
-.phrase-list > div { padding: var(--space-sm) 0; border-bottom: 1px solid var(--stroke); }
-.phrase-list dt { font-size: 1.1rem; }   /* the Finnish phrase is what the learner takes along; its meaning stands under it */
-.phrase-list dd { margin: 0; color: var(--muted); }
+.phrase-list > .radio { border-top: 1px solid var(--stroke); margin-top: 0; }
+.phrase-list > .radio:last-of-type { border-bottom: 1px solid var(--stroke); }
+.phrase-list .radio [lang="fi"] { display: block; font-size: 1.1rem; }   /* the Finnish phrase is what the learner takes along; its meaning stands under it */
+.phrase-list .radio small { color: var(--muted); font-size: 1rem; }
 .series-moves { list-style: none; padding: 0; margin: var(--space-md) 0; border-top: 1px solid var(--stroke); }
 .series-moves li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--stroke); }
 .own-answer-text { margin: var(--space-sm) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 34em; }

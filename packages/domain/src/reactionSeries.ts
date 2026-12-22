@@ -15,6 +15,7 @@
  * Time is the learner's own choice (none, or an own practice window that never moves the page on by itself).
  */
 import type { Skill } from "./learner.ts";
+import { togglePhrase } from "./actPhrases.ts";
 
 export interface SpeechAct { id: string; act: string; name_uk: string; moves_uk: string[]; phrases: { fi: string; uk: string }[] }
 export interface SeriesItem { id: string; domain: string; act: string; stimulus_fi: string; objective_uk: string; model_answer_fi: string; feedback_uk: string; transfer_prompt_fi: string }
@@ -59,17 +60,19 @@ export interface SeriesRun {
   phase: "speak" | "review" | "again" | "done";
   at: number;                                       // the situation on the screen while speaking and reviewing
   again: SeriesTurn | null;
+  /** Set phrases marked while looking back (card ids, actPhrases.ts): the final save brings them back the next day. */
+  marked: string[];
 }
 export type SeriesEvent =
   | { type: "ANSWER"; text?: string } | { type: "PASS" }
   | { type: "CHECK"; moves: number[] } | { type: "NEXT" }
-  | { type: "CHOOSE"; id: string } | { type: "FINISH" };
+  | { type: "CHOOSE"; id: string } | { type: "MARK_PHRASE"; id: string } | { type: "FINISH" };
 export type SeriesErrorCode = "NOT_ALLOWED" | "EMPTY" | "BAD_CHECK" | "BAD_SERIES";
 export class SeriesError extends Error { constructor(public code: SeriesErrorCode, message: string = code) { super(message); this.name = "SeriesError"; } }
 
 export function startSeries(ids: readonly string[], mode: SeriesMode): SeriesRun {
   if (ids.length === 0 || new Set(ids).size !== ids.length) throw new SeriesError("BAD_SERIES");
-  return { mode, phase: "speak", at: 0, turns: ids.map(id => ({ id, answered: false, text: "", moves: null })), again: null };
+  return { mode, phase: "speak", at: 0, turns: ids.map(id => ({ id, answered: false, text: "", moves: null })), again: null, marked: [] };
 }
 const MOVES = 3;
 function checked(moves: readonly number[]): number[] {
@@ -105,6 +108,9 @@ export function seriesReducer(run: SeriesRun, e: SeriesEvent): SeriesRun {
       break;
     case "CHOOSE":
       if (run.phase === "again" && run.again && !run.again.answered && run.turns.some(t => t.id === e.id && t.answered)) return { ...run, again: blank(e.id) };
+      break;
+    case "MARK_PHRASE":
+      if (run.phase === "review" && turn && modelOpen(turn) && typeof e.id === "string") return { ...run, marked: togglePhrase(run.marked, e.id) };
       break;
     case "FINISH":
       if (run.phase === "again" && (!run.again?.answered || run.again.moves !== null)) return { ...run, phase: "done" };
@@ -145,7 +151,7 @@ export interface SeriesDraft { ids: string[]; mode: SeriesMode; events: SeriesEv
 export function restoreSeriesDraft(raw: unknown, exists: (id: string) => boolean): { run: SeriesRun; events: SeriesEvent[]; value: string } | null {
   const d = raw as SeriesDraft;
   try {
-    if (!d || !Array.isArray(d.ids) || !d.ids.every(id => typeof id === "string" && exists(id)) || !["aloud", "written"].includes(d.mode) || !Array.isArray(d.events) || d.events.length > 40) return null;
+    if (!d || !Array.isArray(d.ids) || !d.ids.every(id => typeof id === "string" && exists(id)) || !["aloud", "written"].includes(d.mode) || !Array.isArray(d.events) || d.events.length > 120) return null;
     const run = d.events.reduce(seriesReducer, startSeries(d.ids, d.mode));
     return run.phase === "done" ? null : { run, events: [...d.events], value: typeof d.value === "string" ? d.value.slice(0, SERIES_MAX_CHARS) : "" };
   } catch { return null; }

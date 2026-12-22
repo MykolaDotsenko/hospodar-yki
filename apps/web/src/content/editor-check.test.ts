@@ -74,7 +74,7 @@ describe("editor check: which content still carries the draft note", () => {
   it("every entry a learner screen shows traces back to stored units, so its label follows them", async () => {
     const m = await loadAll();
     const pools: Record<string, readonly unknown[]> = {
-      practice: m.practice.practiceCards, words: m.words.wordCards, dialogues: m.dialogues.dialogues, reading: m.reading.readingItems,
+      practice: m.practice.practiceCards, words: m.words.wordCards, phrases: m.words.spacedCards.filter(c => c.kind === "phrase"), dialogues: m.dialogues.dialogues, reading: m.reading.readingItems,
       writing: m.clinic.clinicItems, listening: m.listening.listeningLessons, pictures: m.pictures.pictureMissions, masterclasses: m.masterclasses.masterclasses,
       external: m.external.externalMissions, transfer: m.transfer.transferBank.items,
       checks: [...m.retention.skillRetentionBank.reading, ...m.retention.skillRetentionBank.listening, ...m.retention.skillRetentionBank.writing, ...m.retention.skillRetentionBank.speaking],

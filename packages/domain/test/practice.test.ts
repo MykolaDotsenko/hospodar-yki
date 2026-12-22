@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { addDiagnostic, blankState, completePractice, dueCards, interleaveByGroup, nextPracticeCard, practiceDue, chunkCard, opinionCard, paraphraseCard, practiceEvidence, practiceReducer, practicePreview, practiceView,
-  reactionCard, rektioCard, rektioPatternName, startPractice, validatePracticeCard, PracticeError, type PracticeCard, type ReactionItem, type SpeechAct } from "../src/index.ts";
+  reactionCard, rektioCard, rektioPatternName, startPractice, validatePracticeCard, PracticeError, type PracticeCard, type ReactionItem } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, root), "utf8"));

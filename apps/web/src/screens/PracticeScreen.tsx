@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, glossMarks, localDate, markedWord, myWords, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, fluencyEvidence, fluencySecondsLeft, FLUENCY_ROUNDS_SECONDS, type FluencyFeel, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
+import { addDiagnostic, glossMarks, localDate, markedWord, myPhrases, myWords, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, fluencyEvidence, fluencySecondsLeft, FLUENCY_ROUNDS_SECONDS, type FluencyFeel, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
   type LearnerState, type PracticeCard, type PracticeEvent, type PracticeJudgement, type PracticeKind, type PracticeLine, type PracticeSession, knownTaskIds } from "@hospodar/domain";
 import { PRACTICE_KINDS, groupLabel, groupName, groupNote, practiceCards } from "../content/practice.ts";
-import { spacedCards, WORD_KIND } from "../content/words.ts";
+import { isMarkedKind, PHRASE_KIND, spacedCards, WORD_KIND } from "../content/words.ts";
+import { PhraseList, PhrasesScheduled } from "../ui/PhraseList.tsx";
 import { dateUk, daysUk } from "../ui/formatUk.ts";
 import { illustrations } from "../content/media.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -44,6 +45,7 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
 
   const due = practiceDue(snapshot.state, spacedCards);                    // practice banks and the learner's marked words
   const mine = myWords(snapshot.state, spacedCards);                       // words marked in texts (words.ts)
+  const phrases = myPhrases(snapshot.state, spacedCards);                  // set phrases marked in situations (actPhrases.ts)
   const today = localDate();
   const dueWords = due.filter(c => c.kind === "word").length;
   const drafts = readPracticeDrafts();                                     // COG-11: unfinished cards on this device
@@ -66,20 +68,21 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   }
   if (card) return <PracticeRun key={`${card.id}-${runId}`} card={card} review={practiceSeenBefore(snapshot.state, card)} repository={repository} snapshot={snapshot} onSaved={onSaved}
     voiceConsent={voiceConsent} onVoiceConsent={setVoiceConsent}
-    onNext={card.kind === "word" && !due.some(c => c.id !== card.id) ? null                // a word not yet due is never pushed
+    onNext={isMarkedKind(card.kind) && !due.some(c => c.id !== card.id) ? null                // a word not yet due is never pushed
       : () => open(due.find(c => c.id !== card.id) ?? nextPracticeCard(practiceCards, card, id => done.has(`${id}-transfer`)))}   // rektio: next case differs (interleaving-grammar)
     onList={() => open(null)} />;
 
-  const meta = kind === "word" ? WORD_KIND : PRACTICE_KINDS.find(k => k.kind === kind);
-  const dueWhat = dueWords === 0 ? "фрази й завдання, які ти минулого разу не згадав(ла)"
+  const meta = kind === "word" ? WORD_KIND : kind === "phrase" ? PHRASE_KIND : PRACTICE_KINDS.find(k => k.kind === kind);
+  const pool = kind === "word" ? mine : kind === "phrase" ? phrases : practiceCards.filter(c => c.kind === kind);   // the draft note is about the cards this screen opens, not the whole bank
+  const dueWhat = dueWords === 0 ? "фрази й завдання, які час згадати"
     : dueWords === due.length ? "слова, які ти позначив(ла)"
-    : "фрази й завдання, які ти минулого разу не згадав(ла), і позначені слова";
+    : "фрази, завдання й позначені слова, які час згадати";
   return (
     <section className="panel" data-accent="grammar" aria-labelledby="pr-title">
       <Eyebrow accent="grammar">Навчання · практика без підказки</Eyebrow>
       <h1 id="pr-title">{meta ? <UkWithFi text={meta.title} /> : "Практика без підказки"}</h1>
       <p>Спершу твоя власна відповідь. Лише потім — зразок і пояснення. Наостанок — нова ситуація без зразка.</p>
-      <TrustNote many of={practiceCards}>Тексти не оцінюються автоматично.</TrustNote>
+      <TrustNote many of={meta ? pool : due}>Тексти не оцінюються автоматично.</TrustNote>
       {!meta && due.length > 0 && (
         <p className="feedback" role="status">Сьогодні на повторення: <strong>{due.length}</strong> — {dueWhat}.{" "}
           <button type="button" className="btn" onClick={() => open(due[0]!)}>Повторити</button></p>
@@ -99,13 +102,16 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
           {mine.length > 0 && <li><button type="button" className="choice" data-opens="kind:word" onClick={() => chooseKind("word")} data-testid="my-words">
             <span>{WORD_KIND.title}</span><small>{WORD_KIND.about} · позначено {mine.length}{dueWords ? `, сьогодні на повторення ${dueWords}` : ""}</small>
           </button></li>}
+          {phrases.length > 0 && <li><button type="button" className="choice" data-opens="kind:phrase" onClick={() => chooseKind("phrase")} data-testid="my-phrases">
+            <span>{PHRASE_KIND.title}</span><small>{PHRASE_KIND.about} · позначено {phrases.length}</small>
+          </button></li>}
         </ul>
       ) : (
-        <CardList title={meta.title} about={meta.about} pool={kind === "word" ? mine : practiceCards.filter(c => c.kind === kind)} theme={theme} onTheme={setTheme} onlyNew={onlyNew} onOnlyNew={setOnlyNew}
+        <CardList title={meta.title} about={meta.about} pool={pool} theme={theme} onTheme={setTheme} onlyNew={onlyNew} onOnlyNew={setOnlyNew}
           status={c => c.id in drafts ? "незавершена — продовжиться з того самого місця"
-            : c.kind === "word" ? wordStatus(snapshot.state.cards[c.id]?.due, today)
+            : isMarkedKind(c.kind) ? wordStatus(snapshot.state.cards[c.id]?.due, today)
             : done.has(`${c.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}
-          finished={c => c.kind !== "word" && done.has(`${c.id}-transfer`)} onOpen={open} />
+          finished={c => !isMarkedKind(c.kind) && done.has(`${c.id}-transfer`)} onOpen={open} />
       )}
       <div className="actions">
         {meta && <button type="button" className="btn secondary" onClick={() => chooseKind(null)}>Інші види практики</button>}
@@ -230,7 +236,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
   function step(e: PracticeEvent) {
     setError(null);
     // Judging, opening or typing the own cue must not wipe the text the learner is writing.
-    try { setS(practiceReducer(s, card, e)); if (e.type !== "JUDGE" && e.type !== "SHOW_CUE" && e.type !== "SET_CUE") setValue(""); }
+    try { setS(practiceReducer(s, card, e)); if (e.type !== "JUDGE" && e.type !== "SHOW_CUE" && e.type !== "SET_CUE" && e.type !== "MARK_PHRASE") setValue(""); }
     catch (err) {
       const c = code(err);
       setError(c === "EMPTY" ? "Спершу напиши відповідь." : c === "INVALID" ? "Обери варіант." : c === "NOT_JUDGED" ? "Спершу порівняй свою відповідь зі зразком." : "Цей крок зараз недоступний.");
@@ -258,7 +264,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
       setError(`Не збережено (${code(err)}). Твій текст залишився в полі. ${writeFailureAdvice(err)}`);
     } finally { busy.current = false; setSaving(false); }
   }
-  const meta = PRACTICE_KINDS.find(k => k.kind === card.kind) ?? WORD_KIND;
+  const meta = PRACTICE_KINDS.find(k => k.kind === card.kind) ?? (card.kind === "phrase" ? PHRASE_KIND : WORD_KIND);
   // A word marked in a text: the own answer is its meaning in Ukrainian; the gloss is the «model» (words.ts).
   const word = card.kind === "word";
   const asked = markedWord(card) ?? "";
@@ -335,13 +341,13 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           ) : (
             <>
               <label className="field" htmlFor="pr-first">{word ? <>Що означає «<span lang="fi">{asked}</span>» у цьому реченні? Напиши українською, своїми словами (без оцінки)</>
-                : card.attemptSkill === "speaking" ? "Скажи вголос і запиши свої репліки фінською (без оцінки)" : "Твоя відповідь фінською (без зразка, без оцінки)"}</label>
+                : card.kind === "phrase" ? "Скажи фразу вголос і запиши її фінською (без оцінки)" : card.attemptSkill === "speaking" ? "Скажи вголос і запиши свої репліки фінською (без оцінки)" : "Твоя відповідь фінською (без зразка, без оцінки)"}</label>
               <textarea id="pr-first" className="answer" lang={word ? "uk" : "fi"} rows={3} maxLength={PRACTICE_MAX_CHARS} value={value} onChange={e => setValue(e.target.value)} />
               {!word && <FinnishLetters target="pr-first" />}
               {card.attemptSkill === "speaking" && (
                 <OwnTakeRecorder consent={voiceConsent} onConsent={onVoiceConsent} url={take} onUrl={setTake} maxMs={OWN_ANSWER_MAX_MS}
                   audioLabel="Твій запис відповіді" deniedHint="Скажи вголос без запису й запиши текстом."
-                  hint="Послухай себе: чи сказав(ла) ти все, що треба в цій ситуації? Допиши або виправ текст, якщо хочеш. Після відповіді запис буде поруч зі зразком; він зникне, коли закриєш картку." />
+                  hint={card.kind === "phrase" ? "Послухай себе, потім відповідай: фраза з'явиться поруч із записом." : "Послухай себе: чи сказав(ла) ти все, що треба в цій ситуації? Допиши або виправ текст, якщо хочеш. Після відповіді запис буде поруч зі зразком; він зникне, коли закриєш картку."} />
               )}
             </>
           )}
@@ -357,6 +363,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           {v.plan && <PlanBack plan={v.plan} />}
           {v.key_fi !== null && <p className="feedback" role="status"><strong>{v.correct ? (review ? "Згадано на повторенні" : "Правильно з першої спроби") : "Ще не так"}</strong> · <span lang="fi">{v.key_fi}</span></p>}
           <Lines lines={v.reveal} />
+          {card.phrases && <PhraseList phrases={card.phrases} marked={s.marked ?? []} onToggle={id => step({ type: "MARK_PHRASE", id })} />}
           {take && (                                                       // the own voice beside the model: hear the difference
             <div className="audio-box" data-testid="own-take-beside-model">
               <p className="muted">Твій запис — послухай його ще раз поруч зі зразком: що ти сказав(ла) так само, а що інакше? Що варто додати?</p>
@@ -444,7 +451,8 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
         {outcome?.kind === "not_due" && (word ? " Це слово ще не було на черзі, тож розклад повторень не змінився." : " Це завдання ще не було на черзі, тож розклад повторень не змінився.")}
         {cueNote === "saved" && (word ? " Твою зачіпку збережено разом зі словом." : " Твою зачіпку збережено разом із фразою.")}
         {cueNote === "removed" && " Зачіпку прибрано."}
-        {!onNext && word && " Інших слів на повторення сьогодні немає."}</p>}
+        {!onNext && word && " Інших слів на повторення сьогодні немає."}{!onNext && card.kind === "phrase" && " Іншого на повторення сьогодні немає."}</p>}
+      {saved && <PhrasesScheduled count={s.marked?.length ?? 0} />}
       <div className="actions">
         {saved && onNext && <button type="button" className="btn" onClick={onNext}>Наступна картка</button>}
         <button type="button" className={saved && !onNext && listLabel !== "До списку карток" ? "btn" : "btn secondary"} disabled={saving} onClick={onList}>{listLabel}</button>

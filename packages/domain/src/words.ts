@@ -27,10 +27,11 @@ export const MARKED_WORDS_MAX = 8;
 export const WORD_SENTENCE_MAX = 220;
 
 /** A stable card id for one glossed word of one text: `w-<text id>-<word>`, ASCII (ä, å → a; ö → o). */
-export function wordCardId(textId: string, term: string): string {
-  const slug = term.toLocaleLowerCase("fi-FI").replace(/[äå]/g, "a").replace(/ö/g, "o")
+export const wordCardId = (textId: string, term: string): string => `w-${textId}-${finnishSlug(term)}`;
+/** Finnish text as part of a card id: ASCII, words joined by «-». */
+export function finnishSlug(term: string): string {
+  return term.toLocaleLowerCase("fi-FI").replace(/[äå]/g, "a").replace(/ö/g, "o")
     .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z\d]+/g, "-").replace(/^-+|-+$/g, "");
-  return `w-${textId}-${slug}`;
 }
 
 /** The word a word card asks about: the marked word of its sentence (the card's only Finnish prompt). */

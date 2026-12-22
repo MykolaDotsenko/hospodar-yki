@@ -27,7 +27,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 const noHelp = async (page: Page) => {
   await expect(page.getByTestId("series-model")).toHaveCount(0);
-  await expect(page.getByTestId("series-phrases")).toHaveCount(0);
+  await expect(page.getByTestId("act-phrases")).toHaveCount(0);
 };
 const ticks = (page: Page) => page.locator("fieldset").getByRole("checkbox");
 const heading = (page: Page) => page.locator("h1#sr-title");
@@ -83,7 +83,7 @@ test("five situations in a row, aloud: nothing helps between them; the own voice
     for (let k = 0; k < (i === 3 ? 1 : 3); k++) await moves.nth(k).check();
     await page.getByRole("button", { name: "Показати зразок" }).click();
     await expect(page.getByTestId("series-model")).toBeVisible();
-    await expect(page.getByTestId("series-phrases").locator("dt")).toHaveCount(3);
+    await expect(page.getByTestId("act-phrases").getByRole("checkbox")).toHaveCount(3);
     await expect(page.getByTestId("series-moves")).toContainText(i === 3 ? "1 з 3 кроків" : "3 з 3 кроків");
     if (i === 3) expect(await serious(page)).toEqual([]);
     await page.getByRole("button", { name: i < 5 ? "Наступна відповідь" : "Далі: нова ситуація" }).click();
@@ -193,4 +193,85 @@ test("the own 30 seconds: they start with the learner's own tap, end with a calm
   await page.getByRole("button", { name: "Показати зразок" }).click();
   await page.getByRole("button", { name: "Наступна відповідь" }).click();
   await expect(page.getByText(/^Запису немає/)).toBeVisible();                                        // no empty player
+});
+
+test("set phrases marked while looking back return the next day: asked from the meaning, compared by the learner, used in an own situation; ungraded", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-22T09:00:00") });
+  await openSeries(page);
+  await page.getByLabel(/Письмово/).check();
+  await page.getByRole("button", { name: "Почати", exact: true }).click();
+  for (let i = 1; i <= 5; i++) { await page.getByLabel("Твоя відповідь фінською").fill(`Kiitos, se sopii hyvin. ${i}`); await page.getByRole("button", { name: /^Готово/ }).click(); }
+  const phrases = page.getByTestId("act-phrases").getByRole("checkbox");
+  await ticks(page).first().check();
+  await page.getByRole("button", { name: "Показати зразок" }).click();
+  const row = page.getByTestId("act-phrases").locator("label").nth(0);
+  const fi = await row.locator('[lang="fi"]').innerText(), uk = await row.locator("small").innerText();
+  await phrases.nth(0).check();
+  await page.reload();                                                                               // the mark is part of the kept series
+  await page.getByTestId("nav-practice").click();
+  await expect(page.getByTestId("my-phrases")).toHaveCount(0);                                        // nothing scheduled before the save
+  await page.getByTestId("to-series").click();
+  await expect(phrases.nth(0)).toBeChecked();
+  await page.getByRole("button", { name: "Наступна відповідь" }).click();
+  await ticks(page).first().check();
+  await page.getByRole("button", { name: "Показати зразок" }).click();
+  for (let k = 0; k < 3; k++) await phrases.nth(k).check();
+  await page.getByRole("button", { name: "Наступна відповідь" }).click();
+  await ticks(page).first().check();
+  await page.getByRole("button", { name: "Показати зразок" }).click();
+  await phrases.nth(0).check();
+  await expect(page.getByText("Уже позначено 5 — цього досить на один раз.")).toBeVisible();
+  await expect(phrases.nth(1)).toBeDisabled();
+  expect(await serious(page)).toEqual([]);
+  for (let i = 3; i <= 5; i++) {
+    if (i > 3) { await ticks(page).first().check(); await page.getByRole("button", { name: "Показати зразок" }).click(); }
+    await page.getByRole("button", { name: /Наступна відповідь|Далі: нова ситуація/ }).click();
+  }
+  await page.getByRole("button", { name: "Досить на сьогодні — зберегти" }).click();
+  await expect(page.getByTestId("phrases-scheduled")).toContainText("Позначені фрази (5) повернуться в «Практику» завтра");
+  await page.getByRole("button", { name: "До списку" }).click();
+  await expect(page.getByTestId("my-phrases")).toContainText("позначено 5");
+  await expect(page.getByText(/^Сьогодні на повторення/)).toHaveCount(0);                              // not today
+
+  await page.clock.setFixedTime(new Date("2026-12-23T09:00:00"));
+  await page.reload();
+  await page.getByTestId("nav-practice").click();
+  await expect(page.getByText(/^Сьогодні на повторення/)).toContainText("5 — фрази й завдання, які час згадати");
+  await expect(page.locator(".draft-note")).toHaveCount(0);                                            // a withheld corpus sentence elsewhere labels only its own list
+  await page.getByTestId("my-phrases").click();
+  await expect(page.locator(".draft-note")).toHaveCount(0);
+  const mine = page.getByRole("list", { name: "Мої фрази" }).getByRole("button");
+  await expect(mine).toHaveCount(5);
+  await expect(page.getByRole("list", { name: "Мої фрази" })).not.toContainText(fi);                    // the list shows meanings, never the answer
+  await mine.filter({ hasText: uk }).click();
+  await expect(page.locator("main")).not.toContainText(fi);
+  await page.locator("#pr-first").fill("Oma lause");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.locator("main")).toContainText(fi);
+  await page.getByRole("button", { name: "Те саме за змістом" }).click();
+  await page.getByRole("button", { name: "Далі", exact: true }).click();
+  await page.locator("#pr-transfer").fill("Uusi lause omasta elämästä.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Наступне повторення — через/)).toBeVisible();
+  const kept = await stored(page);
+  expect(kept).toContain('"taskId":"ph-act-');
+  expect(kept).not.toContain('"status":"scored"');
+});
+
+test("set phrases beside a single reaction card: ticks with their meaning, saved with the card", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-practice").click();
+  await page.getByRole("button", { name: /Реакція в ситуації/ }).click();
+  await page.getByRole("button", { name: /^Картка 20 / }).click();
+  await expect(page.getByTestId("act-phrases")).toHaveCount(0);
+  await page.locator("#pr-first").fill("Ei, olen Ukrainasta.");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.getByTestId("act-phrases").getByRole("checkbox")).toHaveCount(3);
+  await page.getByTestId("act-phrases").getByRole("checkbox").nth(0).check();
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Частково" }).click();
+  await page.getByRole("button", { name: "Далі", exact: true }).click();
+  await page.locator("#pr-transfer").fill("Anteeksi, tässä taitaa olla virhe.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByTestId("phrases-scheduled")).toContainText("Позначена фраза повернеться в «Практику» завтра");
 });
