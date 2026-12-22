@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "How digits and clock times of a sentence are read aloud. The printed sentence is not changed. Keys: «set id:n» (first run) or «set id:d7:n» (check). Each pair is [printed fragment, spoken fragment]; the printed fragment must occur exactly once in the sentence.",
+  "items": {
+    "si-paikka:d7:1": [
+      [
+        "20 euroa",
+        "kaksikymmentä euroa"
+      ]
+    ]
+  }
+}

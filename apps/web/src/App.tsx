@@ -22,6 +22,7 @@ import { MasterclassScreen } from "./screens/MasterclassScreen.tsx";
 import { ExternalMissionScreen } from "./screens/ExternalMissionScreen.tsx";
 import { R08Screen } from "./screens/R08MissionScreen.tsx";
 import { learnerR08Tasks } from "./content/r08.ts";
+import { inputSets } from "./content/structuredInput.ts";
 import { DiscoveryScreen } from "./screens/DiscoveryScreen.tsx";
 import { LibraryScreen } from "./screens/LibraryScreen.tsx";
 import { discoverySets } from "./content/corpusDiscovery.ts";
@@ -68,7 +69,7 @@ const initialView = (): View => (location.hash === "#review" && !IN_RELEASE ? "r
 const leaveReview = () => { try { history.pushState(null, "", location.pathname + location.search); } catch { /* stays one entry */ } };
 /** Release build: a learner screen whose pool is empty (everything withheld by the editor) shows «Тут ще порожньо» instead. */
 const EMPTY_IN_RELEASE: Partial<Record<View, boolean>> = IN_RELEASE ? {
-  library: libraryTexts.length === 0, mission: exercises.length === 0, meaning: learnerR08Tasks.length === 0, discovery: discoverySets.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
+  library: libraryTexts.length === 0, mission: exercises.length === 0, meaning: learnerR08Tasks.length + inputSets.length === 0, discovery: discoverySets.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
   reading: readingItems.length === 0, writing: clinicItems.length === 0, listening: listeningLessons.length === 0,
   pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, exam: examBlueprints.length === 0,
 } : {};
@@ -87,7 +88,7 @@ const STUDY_AREA: Partial<Record<View, StudyArea>> = {
  * browser history lists — not «Hospodar YKI» for every screen. A place adds its own name.
  */
 const VIEW_TITLE: Record<View, string> = {
-  home: "Головна", mission: "Граматика в контексті", meaning: "Значення → форма", discovery: "Відкрий правило сам(а)", library: "Бібліотека для читання", workshop: "Майстерня слабких місць", place: "Моє господарство",
+  home: "Головна", mission: "Граматика в контексті", meaning: "Форма і значення", discovery: "Відкрий правило сам(а)", library: "Бібліотека для читання", workshop: "Майстерня слабких місць", place: "Моє господарство",
   review: "Робоче місце рецензента", import: "Перенесення прогресу", retention: "Відкладені перевірки", progress: "Мій прогрес",
   listening: "Аудіювання", diagnostic: "Стартова діагностика", writing: "Письмо", dialogue: "Говоріння", media: "Медіатека",
   pictures: "Фото-місії", reading: "Читання", practice: "Практика без підказки", masterclass: "Майстер-класи",
@@ -98,7 +99,7 @@ const HOME: Nav<View, PlaceId> = { view: "home", place: null, startId: null, wor
 const screenTitle = (view: View, placeTitle?: string | null) =>
   `${view === "place" && placeTitle ? `${placeTitle} · ${VIEW_TITLE.place}` : VIEW_TITLE[view]} — Hospodar YKI`;
 /** Release build: how many learner tasks this build carries — shown on Home, so an empty build says so. */
-const RELEASED_TASKS = exercises.length + learnerR08Tasks.length + discoverySets.length + practiceCards.length + dialogues.length + readingItems.length + clinicItems.length + listeningLessons.length + pictureMissions.length + masterclasses.length + externalMissions.length;
+const RELEASED_TASKS = exercises.length + learnerR08Tasks.length + inputSets.length + discoverySets.length + practiceCards.length + dialogues.length + readingItems.length + clinicItems.length + listeningLessons.length + pictureMissions.length + masterclasses.length + externalMissions.length;
 
 export function App({ repository, examRepository, voiceStore, markUrl }: { repository: LearnerRepository; examRepository: ExamRepository; voiceStore: VoiceStore; markUrl: string }) {
   const [view, setView] = useState<View>(initialView);

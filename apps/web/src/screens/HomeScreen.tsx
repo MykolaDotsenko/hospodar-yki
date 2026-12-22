@@ -3,6 +3,7 @@ import { delayedTransferQueue, discoveryStatus, sameKindDue, dueCards, dueCheckD
 import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { learnerR08Tasks } from "../content/r08.ts";
+import { inputSets } from "../content/structuredInput.ts";
 import { discoverySets } from "../content/corpusDiscovery.ts";
 import { libraryTexts } from "../content/reading.ts";
 import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
@@ -118,6 +119,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const workshop = state ? workshopStatus(state, FAMILIES, workshopItems, localDate()) : [];
   const weakSpots = workshop.filter(w => w.isBottleneck).length, retestToday = workshop.some(w => w.retestDue);
   const r08Due = state ? dueCards(state).filter(c => learnerR08Tasks.some(t => t.id === c.id)).length : 0;
+  const inputDue = state ? inputSets.filter(s => discoveryStatus(s, state).state === "due").length : 0;
   const discoveryDue = state ? discoverySets.filter(s => discoveryStatus(s, state).state === "due").length : 0;
   const libraryReturn = state ? sameKindDue(libraryTexts, state).length > 0 : false;
   const more: { id: string; icon: IconName; label: string; note: string; to: HomeTarget }[] = [
@@ -125,8 +127,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
       note: `${countUk(libraryTexts.length, ["текст", "тексти", "текстів"])} ${LIBRARY_LEVELS[0]}–${LIBRARY_LEVELS[LIBRARY_LEVELS.length - 1]}: обери один із трьох і читай заради змісту`, to: "library" as HomeTarget }] : []),
     { id: "workshop", icon: "grammar", label: `Майстерня слабких місць${retestToday ? " · перевірка сьогодні" : weakSpots ? ` · слабких місць: ${weakSpots}` : ""}`,
       note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
-    ...(learnerR08Tasks.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Значення → форма${r08Due > 0 ? ` · повторити ${r08Due}` : ""}`,
-      note: "Де? куди? звідки? — спершу значення, потім форма слова", to: "meaning" as HomeTarget }] : []),
+    ...(learnerR08Tasks.length + inputSets.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Форма і значення${r08Due + inputDue > 0 ? ` · на сьогодні: ${r08Due + inputDue}` : ""}`,
+      note: "Що змінює одне закінчення: спершу зрозуміти, потім написати", to: "meaning" as HomeTarget }] : []),
     ...(discoverySets.length > 0 ? [{ id: "discovery", icon: "grammar" as IconName, label: `Відкрий правило сам(а)${discoveryDue > 0 ? ` · перевірка сьогодні: ${discoveryDue}` : ""}`,
       note: "Справжні фінські речення: форми слів, сталі звороти, розмовна мова — спершу твоя здогадка, потім правило", to: "discovery" as HomeTarget }] : []),
     { id: "practice", icon: "practice", label: `Практика без підказки${phrasesDue > 0 ? ` · повторити ${phrasesDue}` : ""}`, note: "Фрази, реакції, власна думка", to: "practice" },

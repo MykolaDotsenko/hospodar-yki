@@ -35,12 +35,12 @@ export function discoveryParts(text: string): Array<{ text: string; fi: boolean 
   if (last < text.length) out.push({ text: text.slice(last), fi: false });
   return out;
 }
-function Uk({ text }: { text: string }) {
+export function Uk({ text }: { text: string }) {
   return <>{discoveryParts(text).map((p, i) => p.fi ? <span key={i} lang="fi" className={p.text.startsWith("-") ? "fi-affix" : undefined}>{p.text}</span> : <span key={i}>{p.text}</span>)}</>;
 }
 
 /** A sentence with its highlighted form (the form is marked by more than colour: bold + underline, A11Y). */
-function Highlighted({ text, target }: { text: string; target: string }) {
+export function Highlighted({ text, target }: { text: string; target: string }) {
   const at = text.search(new RegExp(`(?<![\\p{L}])${target}(?![\\p{L}])`, "u"));
   if (at < 0) return <>{text}</>;
   return <>{text.slice(0, at)}<mark className="discovery-target">{text.slice(at, at + target.length)}</mark>{text.slice(at + target.length)}</>;

@@ -7,6 +7,7 @@
 | [contextual-cloze.json](contextual-cloze.json) | Наші оригінальні YKI-подібні граматичні вправи | `project_original`; вичитано мовним редактором-ШІ (раунди 19.12 і 20.12.2026, `learning/editor-checks.json`) |
 | [rektio-v1.json](../../../../knowledge/dictionaries/b1/rektio-v1.json) | 40 наші моделі дієслівного керування і речень | `project_original`, teacher pending |
 | [ftb-frequency-cloze-v1.json](ftb-frequency-cloze-v1.json) | 120 справжніх корпусних речень/пропусків із граматичними тегами | **FIN-CLARIN, CC BY 4.0**, див. нижче; вичитано мовним редактором-ШІ (раунд 19.12.2026) |
+| [structured-input-v1.json](structured-input-v1.json) | 10 наборів «Що вирішує закінчення» (метод `structured-input-grammar`): 70 оригінальних речень, у яких значення вирішує одне закінчення → правило → власна форма → свій текст; через 7 днів — нові речення й нова форма до ключів. Речення для розуміння озвучено одним синтетичним голосом ([записи](../../../../assets/audio/structured-input/README.md)) | `project_original`; вичитано мовним редактором-ШІ (раунд `2026-12-22-endings`) |
 | [corpus-discovery-v1.json](corpus-discovery-v1.json) | 6 наборів «Відкрий правило сам(а)» (метод `guided-corpus-discovery`): 4 корпусні речення з виділеною формою → власна гіпотеза → правило → нове речення → своє речення; через 7 днів — інше речення до прикладів | **FIN-CLARIN, CC BY 4.0**, див. нижче; вичитано мовним редактором-ШІ (раунд 2026-12-20-corpus) |
 
 ## Attribution notice: FinnTreeBank

@@ -3177,6 +3177,66 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-endings",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-endings.md",
+      "not_checked_uk": "Словники й VISK у мережі були недоступні; записи речень на слух не перевірено; складність на учнях не виміряно.",
+      "files": [
+        "learning/exercises/b1/grammar/structured-input-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-paikka"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-henkilo"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-kello"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-objekti"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-kuka-keta"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-ystavani"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-kuka-tekee"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-aika"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-ehto"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-maksamatta"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

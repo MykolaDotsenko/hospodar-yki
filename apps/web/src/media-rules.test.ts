@@ -64,6 +64,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   // the read-aloud recording of a library text: by ear before the text (outside the task — the answers are reading
   // evidence, so a slower speed is the learner's free choice) and beside the text after the keys
   { file: "screens/ReadingScreen.tsx", contexts: ["library", "learn-after"], e2e: `${E2E} library text by ear`, count: 2 },
+  // a form → meaning sentence by ear: the answer counts as heard, so its speed is 1× until the answer; free afterwards
+  { file: "screens/StructuredInputRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} form to meaning by ear` },
   // the partner's line of a dialogue, heard before it is read (and the partner's «I did not understand»): replies are
   // never scored, so nothing here is help that would have to be recorded
   { file: "screens/DialogueScreen.tsx", contexts: ["library"], e2e: `${E2E} dialogue by ear`, count: 2 },
