@@ -236,11 +236,15 @@ test("media rules · library text by ear: the read-aloud recording is quiet and 
   await expect(page.locator("audio")).toHaveCount(0);                                            // answering is reading: no recording
   await page.locator("#rq-open").fill("Teksti kertoo yhdestä asiasta.");
   await page.getByRole("button", { name: "Відповісти" }).click();
-  for (let i = 0; i < 2; i++) {
+  // The text offered first changes with the day, and the texts have two to four detail questions: answer whatever it has.
+  const keys = page.getByRole("heading", { name: "Що вийшло і де це в тексті" });
+  for (let i = 0; i < 6 && !(await keys.isVisible()); i++) {
+    const marker = await page.locator(".split-task legend, .split-task h2").first().innerText().catch(() => "");
     await page.locator(".split-task input[type=radio]").first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
+    await expect.poll(async () => (await keys.isVisible()) || (await page.locator(".split-task legend, .split-task h2").first().innerText().catch(() => "")) !== marker).toBe(true);
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло і де це в тексті" })).toBeVisible();
+  await expect(keys).toBeVisible();
   const along = page.getByTestId("read-along").locator("audio");
   await expect(along).toHaveAttribute("data-media-context", "learn-after");
   await expect(along).toHaveAttribute("preload", "none");

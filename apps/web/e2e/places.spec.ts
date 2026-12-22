@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures";
-import { openLearn } from "./helpers.ts";
+import { openLearn, allQuests } from "./helpers.ts";
 
 /** «Моє господарство» — the name made visible, with game elements only where research allows (R08-MOT, GAM-01, UIO-09). */
 test("Господарство: nine places, never locked; a door opens after the first own attempt and a key only for a correct first independent answer", async ({ page }) => {
@@ -22,7 +22,7 @@ test("Господарство: nine places, never locked; a door opens after th
     .filter(v => ["serious", "critical"].includes(v.impact ?? ""))).toEqual([]);
 
   // A place opens its real mission directly: the reading text of this life situation.
-  await page.getByRole("button", { name: /Читання · Kirjaston kielikahvila/ }).click();
+  await (await allQuests(page)).getByRole("button", { name: /Читання · Kirjaston kielikahvila/ }).click();
   await expect(page.getByRole("heading", { name: "Прочитай і відповідай" })).toBeVisible();
   await page.getByLabel("Ei tarvitse").check();                                     // correct first answer
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -120,7 +120,7 @@ test("Господар persona: guides on home and place screens only — never 
   await expect(guide).toContainText("Ці двері чекають на твою першу спробу");
 
   // Inside a task: answer step and feedback — no persona (COG-07, IV-14).
-  await page.getByRole("button", { name: /Діалог · / }).click();
+  await (await allQuests(page)).getByRole("button", { name: /Діалог · / }).click();
   await expect(guide).toHaveCount(0);
   await page.goto("./");
   await openLearn(page);
@@ -251,4 +251,46 @@ test("«Перед справою»: the learner's own note from the last deed c
   await deed.getByRole("button", { name: "Зберегти нотатку" }).click();
   await page.getByRole("button", { name: "Іду зараз — розминка на 2 хвилини" }).click();
   await expect(page.getByTestId("warm-up-last-time")).toContainText("Спитати про чек");
+});
+
+test("a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the four YKI parts in exam order, one quest to start with in each, the rest of a long part one step away and never locked; after an own attempt the part names the next one", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("place-travel").click();
+  const quests = page.getByTestId("place-quests");
+  // The exam's own parts first and in its order, then what belongs to no single part.
+  await expect(quests.locator("h3")).toHaveText([
+    "Читання · Tekstin ymmärtäminen", "Аудіювання · Puheen ymmärtäminen", "Говоріння · Puhuminen", "Письмо · Kirjoittaminen",
+    "Фрази й слова", "Фото, живий голос і зовнішні джерела"]);
+  await expect(quests.locator("h3 [lang=fi]")).toHaveCount(4);
+  // A long part shows ONE quest to start with; a short one is shown whole. Nothing is hidden for good.
+  const writing = page.getByTestId("part-writing"), reading = page.getByTestId("part-reading"), world = page.getByTestId("part-world");
+  await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 4.");
+  await expect(writing.getByRole("list", { name: "Письмо: наступна справа" }).getByRole("button")).toHaveCount(1);
+  await expect(writing.getByRole("list", { name: "Письмо: наступна справа" }).getByRole("button")).toContainText("Autolla vai bussilla?");
+  await expect(reading.locator("details")).toHaveCount(0);                                    // two quests: no extra step
+  await expect(reading.getByRole("button")).toHaveCount(2);
+  const visibleRows = await quests.locator("button.choice:visible").count();
+  expect(visibleRows).toBeLessThanOrEqual(12);                                                // was one list of 37 rows
+  await expect(page.locator("main")).not.toContainText(/замкнено до|відкриється після|спершу пройди/i);   // MOT-04: no gate
+  const rest = writing.locator("details");
+  await expect(rest.locator("summary")).toHaveText("Ще 3 справи у цьому розділі");
+  await rest.locator("summary").click();
+  await expect(writing.getByRole("list", { name: "Письмо: решта справ" }).getByRole("button")).toHaveCount(3);
+  for (const b of await writing.getByRole("button").all()) await expect(b).toBeEnabled();     // any of them opens at once
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze()).violations
+    .filter(v => ["serious", "critical"].includes(v.impact ?? ""))).toEqual([]);
+
+  // An own attempt in the first writing quest: back in the place the part counts it and names the next new one.
+  await writing.getByRole("button", { name: /Письмо · Autolla vai bussilla\?/ }).click();
+  await page.getByLabel(/Твій текст фінською|фінською/).first().fill("Minun mielestäni bussi on parempi, koska se on halvempi kuin auto.");
+  await page.getByRole("button", { name: /Зберегти та вийти/ }).click();
+  await page.getByTestId("place-travel").click();
+  await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 4.");   // a draft is not an attempt yet
+  // The long part the learner unfolded stays unfolded for this visit of the app.
+  await expect(page.getByTestId("part-writing").locator("details")).toHaveAttribute("open", "");
+  await expect(world.locator("details")).not.toHaveAttribute("open", "");
+  // No score, percentage, level or streak in the parts (MOT-06, MOT-08).
+  expect(await quests.innerText()).not.toMatch(/стрік|\bXP\b|рівень \d|рейтинг|\d\s*%|бал/i);
 });

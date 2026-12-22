@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
-import { brokenWords } from "./helpers.ts";
+import { brokenWords, allQuests } from "./helpers.ts";
 
 /** yki-constructive-alignment: the 9 YKI themes × 4 skills map, counts only; listening lessons now live in their places. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -24,7 +24,7 @@ test("YKI map: 9 themes × 4 skills, honest content gaps, counts only — and a 
 
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByTestId("place-services").click();
-  await page.getByRole("button", { name: /Аудіювання · Kun verkkokaupan tilaus meni pieleen/ }).click();
+  await (await allQuests(page)).getByRole("button", { name: /Аудіювання · Kun verkkokaupan tilaus meni pieleen/ }).click();
   await expect(page.getByRole("button", { name: "Пропустити й слухати" })).toBeVisible();         // the lesson itself, not the list
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
@@ -45,7 +45,7 @@ test("YKI map: 9 themes × 4 skills, honest content gaps, counts only — and a 
   await expect(page.getByTestId("yki-map-summary")).toContainText("1 з 36 доступних");
   await map(page).getByRole("button", { name: "Магазини та послуги" }).click();
   await expect(page.getByRole("heading", { name: "Магазини та послуги", level: 1 })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Аудіювання · Kun verkkokaupan/ })).toContainText("ти вже пробував(ла)");
+  await expect((await allQuests(page)).getByRole("button", { name: /Аудіювання · Kun verkkokaupan/ })).toContainText("ти вже пробував(ла)");
 });
 
 test("YKI map on a 390 px phone: no word is broken between lines; columns say the skill by icon and short name, the full name stays for screen readers; no sideways page scroll; at 200 % text the table box scrolls by keyboard", async ({ page }) => {

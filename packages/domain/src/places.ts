@@ -86,3 +86,37 @@ export function placeProgress(state: LearnerState, index: PlaceIndex): PlaceProg
   }
   return PLACE_IDS.map(p => out.get(p)!);
 }
+
+/**
+ * A place by the parts of the exam (yki-constructive-alignment, UIO-01, UIO-08): its quests grouped as the four YKI
+ * parts, then the phrase cards that train no single part, then missions on photos, voices and outside sources.
+ * A long flat list of everything hides what to do next (MOT-E13: overload), so every part names ONE next quest:
+ * a recall that is due today first, otherwise the first one the learner has not finished. Nothing is locked or hidden
+ * for good — the rest of a part is always one step away — and a part count is exposure («спробувано»), never a score.
+ */
+export const PLACE_PARTS = ["reading", "listening", "speaking", "writing", "phrases", "world"] as const;
+export type PlacePart = typeof PLACE_PARTS[number];
+export interface PartQuestState {
+  /** The learner has an own attempt in this quest (for a group of cards: in at least one). */ started: boolean;
+  /** Nothing new is left in it (for a group of cards: every card was tried). */ finished: boolean;
+  /** A later own recall of this quest falls today. */ due: boolean;
+}
+export interface PlacePartView<T> {
+  part: PlacePart; quests: T[];
+  /** Quests with an own attempt, of all quests of the part: exposure, not a result. */ started: number; total: number;
+  /** The one quest to open next, or null when nothing new or due is left here. */ next: T | null;
+  /** Why it is next. */ reason: "due" | "new" | null;
+}
+/** A part with this many quests or fewer is shown whole; a longer one shows its next quest and keeps the rest one step away. */
+export const PLACE_PART_SHOWN_WHOLE = 3;
+
+export function placeParts<T extends { part: PlacePart }>(quests: readonly T[], stateOf: (q: T) => PartQuestState): PlacePartView<T>[] {
+  return PLACE_PARTS.flatMap(part => {
+    const own = quests.filter(q => q.part === part);
+    if (!own.length) return [];
+    const states = own.map(stateOf);
+    const due = own.find((_, i) => states[i]!.due), fresh = own.find((_, i) => !states[i]!.finished);
+    return [{ part, quests: own, started: states.filter(s => s.started).length, total: own.length,
+      next: due ?? fresh ?? null, reason: due ? "due" as const : fresh ? "new" as const : null }];
+  });
+}

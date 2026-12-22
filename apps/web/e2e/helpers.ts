@@ -79,3 +79,15 @@ export async function throughDiagnosticListening(page: Page, picks: readonly str
   await page.getByRole("button", { name: "Зберегти й далі: письмо" }).click();
   await expect(page.getByRole("heading", { name: "Письмо", exact: true })).toBeVisible();
 }
+
+/**
+ * A place lists its quests by exam part: a long part shows its next quest and keeps the rest folded. Unfolds every
+ * part (safe to call again) and returns the region that holds all quest rows.
+ */
+export async function allQuests(page: Page) {
+  const region = page.getByTestId("place-quests");
+  await region.waitFor();
+  const folded = region.locator("details:not([open]) > summary");
+  while (await folded.count()) await folded.first().click();       // the set shrinks with every click: never index into it
+  return region;
+}

@@ -2517,6 +2517,42 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-listening",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-listening.md",
+      "not_checked_uk": "Перевірено чотири довгі уроки аудіювання після додавання до 16 питань цитати «де це сказано» (evidence_fi) і двох виправлених українських пояснень. Текст, що звучить у записі, питання, варіанти й ключі не змінено. Записи синтетичні, на слух їх ніхто не перевіряв; місця зупинки в режимі «Частинами» обчислено з часових позначок субтитрів і на слух не перевірено.",
+      "files": [
+        "learning/exercises/b1/audio-long/lessons.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-03-verkkokaupan-palautus"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-04-muuttunut-bussireitti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-05-taloyhtion-pihatalkoot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-06-uimahallin-uusi-ryhma"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

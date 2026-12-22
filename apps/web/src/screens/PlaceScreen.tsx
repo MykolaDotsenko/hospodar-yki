@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { clearDeedNote, deedDoneOn, deedNote, everTried, externalRecall, pictureRecall, hospodarAtPlace, localDate, markDeed, placeProgress, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
+import { clearDeedNote, deedDoneOn, deedNote, everTried, externalRecall, pictureRecall, hospodarAtPlace, localDate, markDeed, placeParts, placeProgress, PLACE_PART_SHOWN_WHOLE, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type PlacePart, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
 import { onDeedsChanged, readDeeds, updateDeeds } from "../storage/deeds.ts";
 import { readScenarioChecks, updateScenarioChecks } from "../storage/scenarioChecks.ts";
 import { scenarioScriptFor } from "../content/scenarioScripts.ts";
@@ -13,6 +13,14 @@ import { countUk, whenUk } from "../ui/formatUk.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import { pictureMissions } from "../content/pictureMissions.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+
+const PART_UK: Record<PlacePart, { title: string; fi?: string }> = {
+  reading: { title: "Читання", fi: "Tekstin ymmärtäminen" }, listening: { title: "Аудіювання", fi: "Puheen ymmärtäminen" },
+  speaking: { title: "Говоріння", fi: "Puhuminen" }, writing: { title: "Письмо", fi: "Kirjoittaminen" },
+  phrases: { title: "Фрази й слова" }, world: { title: "Фото, живий голос і зовнішні джерела" },
+};
+/** Which long parts the learner unfolded in a place: kept for this visit of the app only, so coming back from a quest does not fold them again. */
+const OPENED = new Map<PlaceId, ReadonlySet<PlacePart>>();
 
 /**
  * One place of «Моє господарство»: what being "господар" here means in real life, the real missions
@@ -59,6 +67,26 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
     const ids = practiceIdsOf(id, q.practiceKind!);
     open("practice", ids.find(c => !tried(c)) ?? ids[0]!);
   };
+
+  // The place by exam parts: one next quest per part, the rest one step away (placeParts).
+  const parts = placeParts(place.quests, q => {
+    const due = recallOf(q)?.state === "due";
+    if (q.view !== "practice") { const t = tried(q.taskPrefix ?? q.itemId); return { started: t, finished: t, due }; }
+    const ids = practiceIdsOf(id, q.practiceKind!);
+    return { started: ids.some(tried), finished: ids.every(tried), due };
+  });
+  const [openParts, setOpenParts] = useState<ReadonlySet<PlacePart>>(() => OPENED.get(id) ?? new Set());
+  const rememberPart = (part: PlacePart, isOpen: boolean) => {
+    if (openParts.has(part) === isOpen) return;
+    const next = new Set(openParts); if (isOpen) next.add(part); else next.delete(part);
+    OPENED.set(id, next); setOpenParts(next);
+  };
+  const row = (q: Quest) => (
+    <li key={`${q.view}-${q.itemId}`}><button type="button" className="choice" onClick={() => go(q)}>
+      <span>{q.kindUk} · <span lang={q.titleLang}>{q.titleLang === "uk" ? <UkWithFi text={q.title} /> : q.title}</span></span>
+      <small>{status(q)}</small>
+    </button></li>
+  );
 
   const scenario = place.scenario ? scenarioProgress(state, place.scenario) : null;
   // task-based: the 20-minute run — role, a condition that changes at every step, the learner's own task-success checks.
@@ -136,15 +164,33 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
         </section>
       )}
 
-      <h2>Справи тут</h2>
-      <ul className="choices" aria-label={`Справи: ${place.title_uk}`}>
-        {place.quests.map(q => (
-          <li key={`${q.view}-${q.itemId}`}><button type="button" className="choice" onClick={() => go(q)}>
-            <span>{q.kindUk} · <span lang={q.titleLang}>{q.titleLang === "uk" ? <UkWithFi text={q.title} /> : q.title}</span></span>
-            <small>{status(q)}</small>
-          </button></li>
-        ))}
-      </ul>
+      <h2 id="quests-title">Справи тут</h2>
+      <p className="muted">Розкладено за вміннями, як на іспиті YKI. У кожному розділі вгорі — справа, з якої можна почати; решта — під нею. Нічого не замкнено.</p>
+      <div data-testid="place-quests">
+        {parts.map(pt => {
+          const { title, fi } = PART_UK[pt.part];
+          const whole = pt.total <= PLACE_PART_SHOWN_WHOLE;
+          const first = pt.next ?? pt.quests[0]!;
+          const rest = pt.quests.filter(q => q !== first);
+          return (
+            <section key={pt.part} className="place-part" data-testid={`part-${pt.part}`} aria-labelledby={`part-${pt.part}-title`}>
+              <h3 id={`part-${pt.part}-title`}>{title}{fi && <> · <span lang="fi">{fi}</span></>}</h3>
+              <p className="muted part-count" data-testid={`part-${pt.part}-count`}>Ти вже пробував(ла): {pt.started} з {pt.total}.
+                {pt.reason === "due" && " Сьогодні тут справа з пам'яті."}
+                {pt.reason === null && " Нового тут не лишилося — повторити можна будь-що."}</p>
+              <ul className="choices" aria-label={`${title}: ${whole ? "справи" : pt.reason === null ? "перша справа" : "наступна справа"}`}>
+                {(whole ? pt.quests : [first]).map(row)}
+              </ul>
+              {!whole && (
+                <details className="part-rest" open={openParts.has(pt.part)} onToggle={e => rememberPart(pt.part, e.currentTarget.open)}>
+                  <summary>Ще {countUk(rest.length, ["справа", "справи", "справ"])} у цьому розділі</summary>
+                  <ul className="choices" aria-label={`${title}: решта справ`}>{rest.map(row)}</ul>
+                </details>
+              )}
+            </section>
+          );
+        })}
+      </div>
 
       <h2>Справа в реальному житті</h2>
       <p><UkWithFi text={place.deed_uk} /></p>
