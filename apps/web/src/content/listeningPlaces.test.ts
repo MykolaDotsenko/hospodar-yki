@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { answerPlaces, sentenceStartBefore } from "@hospodar/domain";
 import starts from "../../../../assets/audio/tts/harri/sentence-starts.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
-import { anchorsFor, cuesFor, listeningLessons, mediaFor, trainingLessons } from "./listening.ts";
+import { alternatesFor, anchorsFor, cuesFor, listeningLessons, mediaFor, trainingLessons } from "./listening.ts";
 
 type Row = { audio_path: string; audio_sha256: string; transcript_chars: number; duration_seconds: number; starts: [number, number, string][] };
 const table = (starts as unknown as { checked_by_ear: boolean; lessons: Record<string, Row> }).lessons;
-const sources = (training as unknown as { lessons: { id: string; transcript_fi: string; audio_versions: { variant: string; path: string; sha256: string }[] }[] }).lessons;
+const sources = (training as unknown as { lessons: { id: string; transcript_fi: string; audio_versions: { variant: string; path: string; sha256: string; duration_seconds: number }[] }[] }).lessons;
 const placesOf = (l: (typeof listeningLessons)[number]) => answerPlaces(mediaFor(l).transcript ?? "", l.questions, l.duration_seconds, anchorsFor(l));
 
 describe("where it is said (evidence-guided-listening): every LEARN recording with a transcript of its own words", () => {
@@ -55,6 +55,15 @@ describe("where it is said (evidence-guided-listening): every LEARN recording wi
         const measured = row.starts.find(s => s[0] === sentenceStartBefore(text, p.start))![1];
         expect(p.seekSeconds, p.questionId).toBe(Math.max(0, Math.floor(measured) - 1));
       }
+    }
+  });
+
+  it("where it is said: a slower or faster version is the same recording stretched evenly, so dividing by its tempo gives its own seconds", () => {
+    const withOther = trainingLessons.filter(l => alternatesFor(l).length > 0);
+    expect(withOther.length).toBeGreaterThanOrEqual(9 + 2);                                 // nine slower notices, the faster LEARN inference texts
+    for (const l of withOther) for (const a of alternatesFor(l)) {
+      const real = sources.find(x => x.id === l.id)!.audio_versions.find(v => v.variant === a.variant)!.duration_seconds;
+      expect(Math.abs(l.duration_seconds / a.tempo - real), `${l.id} ${a.variant}`).toBeLessThan(0.15);
     }
   });
 

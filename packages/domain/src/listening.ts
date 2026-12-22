@@ -245,8 +245,12 @@ export function secondsAtPosition(position: number, transcriptLength: number, du
   const from = points[next - 1]!, to = points[next]!;
   return from.seconds + ((position - from.at) / Math.max(1, to.at - from.at)) * (to.seconds - from.seconds);
 }
-export function answerPlaces(transcript: string, questions: readonly ListeningQuestion[], durationSeconds: number, anchors: readonly TimeAnchor[] = []): AnswerPlace[] {
-  if (!transcript || !(durationSeconds > 0)) return [];
+/**
+ * `durationSeconds` and `anchors` describe the normal recording. `tempo` is the one that is playing: a slower (0.87) or
+ * faster (1.12) version of the same file, stretched evenly, says every sentence at `seconds / tempo`.
+ */
+export function answerPlaces(transcript: string, questions: readonly ListeningQuestion[], durationSeconds: number, anchors: readonly TimeAnchor[] = [], tempo = 1): AnswerPlace[] {
+  if (!transcript || !(durationSeconds > 0) || !(tempo > 0)) return [];
   const out: AnswerPlace[] = [];
   questions.forEach((q, i) => {
     const ev = q.evidence_fi?.trim();
@@ -255,7 +259,7 @@ export function answerPlaces(transcript: string, questions: readonly ListeningQu
     if (start < 0 || transcript.indexOf(ev, start + 1) >= 0) return;               // missing or ambiguous: no claim
     const sentence = sentenceStartBefore(transcript, start);
     out.push({ questionId: q.id, questionNumber: i + 1, start, end: start + ev.length,
-      seekSeconds: Math.max(0, Math.floor(secondsAtPosition(sentence, transcript.length, durationSeconds, anchors)) - 1) });
+      seekSeconds: Math.max(0, Math.floor(secondsAtPosition(sentence, transcript.length, durationSeconds, anchors) / tempo) - 1) });
   });
   return out;
 }

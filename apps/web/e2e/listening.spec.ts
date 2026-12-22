@@ -231,9 +231,24 @@ test("saved theme recording (CURATED-09): a place's notice is a listening lesson
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   await expect(page.locator(".transcript")).toContainText("Matkustajatiedote");
   const normal = await page.locator("audio").getAttribute("src");
+  // «Послухати, де це сказано» counts the seconds of the recording that is playing: the slower one says it later.
+  const replay = page.getByRole("button", { name: /Послухати, де це сказано/ });
+  const seconds = async () => (await replay.allInnerTexts()).map(t => Number(/з (\d+) с/.exec(t)![1]));
+  const atNormal = await seconds();
+  expect(atNormal).toHaveLength(2);
   await page.getByRole("button", { name: /Повільніший запис \(0,87×\)/ }).click();
   await expect(page.locator("audio")).not.toHaveAttribute("src", normal!);                       // the pre-recorded slower version
   await expect(page.locator("audio")).toHaveAttribute("src", /scaffold_slow/);
+  const atSlow = await seconds();
+  atSlow.forEach((t, i) => expect(Math.abs((t + 1) - (atNormal[i]! + 1) / 0.87), `answer ${i + 1}`).toBeLessThan(2.2));   // whole seconds, rounded down
+  expect(Math.max(...atSlow)).toBeGreaterThan(Math.max(...atNormal));
+  const last = atSlow.indexOf(Math.max(...atSlow));
+  await replay.nth(last).click();                                                                // real playback of the slower file
+  await expect.poll(() => page.locator("audio").evaluate(a => (a as HTMLAudioElement).currentTime)).toBeGreaterThanOrEqual(atSlow[last]! - 0.1);
+  expect(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).currentTime)).toBeLessThan(atSlow[last]! + 8);
+  await page.locator("audio").evaluate(a => (a as HTMLAudioElement).pause());
+  await page.getByRole("button", { name: "Звичайний запис" }).click();
+  expect(await seconds()).toEqual(atNormal);
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();          // scored: no help before answering

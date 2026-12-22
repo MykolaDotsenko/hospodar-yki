@@ -164,8 +164,15 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   const heading = useRef<HTMLHeadingElement>(null);
   const v = listeningView(s, lesson);
   const media = mediaFor(lesson);
-  // evidence-guided-listening: where each answer is said — computed always, shown only in the review after the answers.
-  const places = media.transcript ? answerPlaces(media.transcript, lesson.questions, lesson.duration_seconds, anchorsFor(lesson)) : [];
+  // Other-tempo recordings (slower notice, faster inference text): only after the answers, to replay — never as the task.
+  const alternates = alternatesFor(lesson);
+  const [variant, setVariant] = useState<"normal" | "scaffold_slow" | "challenge_fast">("normal");
+  const after = mediaContext(s) === "learn-after";
+  const playing = after ? alternates.find(a => a.variant === variant) : undefined;   // undefined: the normal recording
+  const src = playing?.url ?? media.audio;
+  // evidence-guided-listening: where each answer is said in the recording that is playing (a slower one says it later) —
+  // computed always, shown only in the review after the answers.
+  const places = media.transcript ? answerPlaces(media.transcript, lesson.questions, lesson.duration_seconds, anchorsFor(lesson), playing?.tempo) : [];
   // glosses: a word's meaning on tap in the transcript — only in the review, after the own answers, so it changes no answer.
   const gloss = glossesFor(lesson);
   const glossUi = useWordGlosses(media.transcript ?? "", s.phase === "review" ? gloss?.glosses : null);
@@ -210,11 +217,6 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     if (part.heard || a.currentTime < part.startSeconds - 0.3 || a.currentTime >= part.endSeconds - 0.3) a.currentTime = part.startSeconds;
     void a.play().catch(() => undefined);                // the learner pressed the button; a refused play is named under the player
   };
-  // Other-tempo recordings (slower notice, faster inference text): only after the answers, to replay — never as the task.
-  const alternates = alternatesFor(lesson);
-  const [variant, setVariant] = useState<"normal" | "scaffold_slow" | "challenge_fast">("normal");
-  const after = mediaContext(s) === "learn-after";
-  const src = after && variant !== "normal" ? alternates.find(a => a.variant === variant)?.url ?? media.audio : media.audio;
   const credit = (lesson as { credit?: LessonCredit }).credit;
   // A new phase starts at its heading; the next question of the same phase gets the focus itself, so on a phone the
   // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).

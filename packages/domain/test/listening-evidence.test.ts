@@ -38,6 +38,14 @@ describe("evidence-guided-listening: where each answer is said, only for the rev
     for (const bad of [[{ at: s3, seconds: 90 }, { at: s2, seconds: 40 }], [{ at: s2, seconds: 400 }], [{ at: s2, seconds: 50 }, { at: s3, seconds: 20 }], [{ at: s2, seconds: Number.NaN }]])
       expect(secondsAtPosition(s2, T.length, 100, bad)).toBeCloseTo((100 * s2) / T.length, 5);
   });
+  it("where it is said: a slower or faster version of the recording says the sentence later or earlier — the replay is counted for the version that is playing", () => {
+    const s2 = T.indexOf("Kulku"), s3 = T.indexOf("Ilmoita"), qs = [q("q1", "sisäpihan ovesta"), q("q5", "perjantaina")];
+    const anchors = [{ at: 0, seconds: 0 }, { at: s2, seconds: 40 }, { at: s3, seconds: 90 }];
+    expect(answerPlaces(T, qs, 100, anchors, 0.8).map(e => e.seekSeconds)).toEqual([49, 111]);      // 40 / 0.8 = 50; 90 / 0.8 = 112.5
+    expect(answerPlaces(T, qs, 100, anchors, 1.25).map(e => e.seekSeconds)).toEqual([31, 71]);
+    expect(answerPlaces(T, qs, 100, anchors, 1)).toEqual(answerPlaces(T, qs, 100, anchors));
+    expect(answerPlaces(T, qs, 100, anchors, 0)).toEqual([]);
+  });
   it("cuts the transcript into plain and marked segments that rebuild it exactly", () => {
     const ev = answerPlaces(T, [q("q1", "sisäpihan ovesta"), q("q2", "sisäpihan")], 60);
     const seg = answerPlaceSegments(T, ev);
