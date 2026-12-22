@@ -56,7 +56,7 @@ for(const row of themesIndex.themes){
 }
 for(const k of Object.keys(c))verify(themesIndex.stats[k]===c[k],"Index count mismatch: "+k);
 const grammar=get("learning/exercises/b1/grammar/contextual-cloze.json");
-verify(grammar.count===63&&grammar.exercises.length===63,"Grammar count mismatch");
+verify(grammar.count===71&&grammar.exercises.length===71,"Grammar count mismatch");
 for(const g of grammar.exercises){
  claimID(g.id);
  verify(g.type==="contextual_cloze"&&nonempty(g.answer_fi)&&nonempty(g.prompt_fi)&&nonempty(g.explanation_uk)&&nonempty(g.transfer_task_fi),"Invalid grammar: "+g.id);

@@ -7,6 +7,10 @@
  *    at least two different tasks of that family; a later correct retry or a guided repair never clears it;
  *  - the practice set is 3–5 tasks the learner has NEVER seen (a new situation, not memorised keys), mixed
  *    across the family's forms — most-missed form first, then round-robin (interleaving, not blocked drill);
+ *    the form practised last in the family never opens the next set while another form still has a new task,
+ *    and among equally missed forms the one practised longest ago comes first — the screen opens the first task
+ *    of the set and recomputes it after every mission, so without this the "mixed" set was served as a block
+ *    (inessiivi, inessiivi, inessiivi …), and a missed form was drilled back to back;
  *  - seven calendar days after the last practice in the family, the next new task is a delayed check; its first
  *    answer is reported as delayed independent evidence — never as "mastered", a level or a YKI estimate;
  *  - when fewer than three new tasks remain the set is marked thin; no task is invented or repeated to fill it.
@@ -63,6 +67,8 @@ export function workshopStatus(state: LearnerState, families: readonly GrammarFa
   // First attempt per task (attempts are append-only and chronological).
   const first = new Map<string, { correct: boolean; on: LocalDate; at: string }>();
   const practiceDays = new Map<string, LocalDate[]>();                  // family → local days with any attempt
+  const lastOfTag = new Map<string, string>();                          // tag → completedAt of its latest attempt (any attempt)
+  const lastOfFamily = new Map<string, { tag: string; at: string }>();  // family → the form practised last
   for (const a of state.attempts ?? []) {
     const tag = itemTag.get(a.taskId);
     const fam = tag ? tagFamily.get(tag) : undefined;
@@ -70,6 +76,8 @@ export function workshopStatus(state: LearnerState, families: readonly GrammarFa
     if (!fam || !on) continue;
     if (!first.has(a.taskId)) first.set(a.taskId, { correct: a.firstCorrect === true, on, at: a.completedAt });
     (practiceDays.get(fam) ?? practiceDays.set(fam, []).get(fam)!).push(on);
+    if (a.completedAt >= (lastOfTag.get(tag!) ?? "")) lastOfTag.set(tag!, a.completedAt);
+    if (a.completedAt >= (lastOfFamily.get(fam)?.at ?? "")) lastOfFamily.set(fam, { tag: tag!, at: a.completedAt });
   }
 
   return families.map(f => {
@@ -79,10 +87,15 @@ export function workshopStatus(state: LearnerState, families: readonly GrammarFa
     for (const i of seen) if (!first.get(i.id)!.correct) wrongByTag[i.tag] = (wrongByTag[i.tag] ?? 0) + 1;
     const wrongFirst = Object.values(wrongByTag).reduce((n, x) => n + x, 0);
 
-    // Interleaved set of never-seen tasks: most-missed form first, then round-robin across forms.
+    // Interleaved set of never-seen tasks: never the form just practised first; then the most-missed form, among
+    // equals the one practised longest ago (never practised = first), then the family's own order; round-robin.
     const unseenByTag = new Map<string, string[]>();
     for (const i of famItems) if (!first.has(i.id)) (unseenByTag.get(i.tag) ?? unseenByTag.set(i.tag, []).get(i.tag)!).push(i.id);
-    const tagOrder = [...unseenByTag.keys()].sort((a, b) => (wrongByTag[b] ?? 0) - (wrongByTag[a] ?? 0) || f.tags.indexOf(a) - f.tags.indexOf(b));
+    const justPractised = lastOfFamily.get(f.id)?.tag;
+    const tagOrder = [...unseenByTag.keys()].sort((a, b) => Number(a === justPractised) - Number(b === justPractised)
+      || (wrongByTag[b] ?? 0) - (wrongByTag[a] ?? 0)
+      || (lastOfTag.get(a) ?? "").localeCompare(lastOfTag.get(b) ?? "")
+      || f.tags.indexOf(a) - f.tags.indexOf(b));
     const set: string[] = [];
     for (let round = 0; set.length < WORKSHOP_SET_MAX; round++) {
       let added = false;

@@ -843,9 +843,17 @@
         {
           "file": "apps/web/e2e/location-scheme.spec.ts",
           "contains": "UIO-06 at 320 px: the scheme and its table fit without horizontal scroll — and without splitting a Finnish form or an ending between lines"
+        },
+        {
+          "file": "packages/domain/test/location-cases.test.ts",
+          "contains": "location scheme, outer cases: on / off / onto a place only where the editor wrote a spatial meaning — never for a means («bussilla») or a person («naapurille»)"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "UIO-06 outer cases: a place task in -lla/-lta/-lle gets a platform, not a house — on / off / onto, the own form in the outer rows of the table; a means («bussilla») gets no picture"
         }
       ],
-      "gap": "Built for the three inner location cases in the LEARN cloze mission (3 items with an editor's spatial meaning; S2-pending like the items). Outer cases (-lla/-lta/-lle) have no picture yet. ENFORCED is the guarded rule (after the attempt, on request, static equivalent, no motion), not a learning effect: UX-I03 (visual vs static) NOT RUN."
+      "gap": "Built for both series of location cases in the LEARN cloze mission: a house for -ssa/-sta/-Vn (8 items with an editor's spatial meaning) and a platform for -lla/-lta/-lle (9 items; 8 of them new tasks of 22.12.2026, editor round 2026-12-22-location). The static table shows both series, the own form in its row, and a note that the series of a place name is often lexical (asemalla but kaupassa). A means («bussilla»), a person («naapurille») or a case without an editor's spatial meaning gets no picture. ENFORCED is the guarded rule (after the attempt, on request, static equivalent, no motion), not a learning effect: UX-I03 (visual vs static) NOT RUN. Other grammar families have no picture."
     },
     {
       "id": "UIO-07",
@@ -14549,7 +14557,7 @@
           "contains": "every family holds at least 9 proofread tasks, so a weak-spot set and its day-7 check on a new task do not run out after the first round"
         }
       ],
-      "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 20.12.2026 the families draw on 63 cloze tasks (9–16 per family; 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
+      "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 22.12.2026 the families draw on 71 cloze tasks (9–21 per family; 8 new place tasks for -lla/-lta/-lle b1-g-064…071, round 2026-12-22-location; before that 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
     },
     {
       "id": "prompted-self-repair",
@@ -15586,9 +15594,13 @@
         {
           "file": "apps/web/src/content/workshop.test.ts",
           "contains": "every family holds at least 9 proofread tasks, so a weak-spot set and its day-7 check on a new task do not run out after the first round"
+        },
+        {
+          "file": "packages/domain/test/bottleneck.test.ts",
+          "contains": "interleaving for real: the next task is never the form just practised while another form has a new task — a fresh family goes round its forms, a missed form alternates with the others"
         }
       ],
-      "gap": "Interleaving across confusable forms is built into the workshop sets (cloze families); the rektio practice cards are interleaved by case — due problem phrases and the next new card switch case (elatiivi / illatiivi / partitiivi …) instead of repeating one case in a block; chunks are deliberately not interleaved (research #27: forced interleaving of plain word lists did not help). Ordinary R06 cloze missions are now interleaved by grammar form too: the R06 order is kept, except that the next mission is never a second block of the form just finished today (the R06 top task moves one place and the learner sees why); a new day starts with the plain R06 order. Limits: the cloze bank has 2–5 tasks per form (63 tasks since 20.12.2026), so such blocks stay rare; no comparison with blocked order has been run (research #27 counter-evidence applies)."
+      "gap": "Interleaving across confusable forms is built into the workshop sets (cloze families); since 22.12.2026 the order holds across missions too — the workshop opens the first task of a set recomputed after every mission, and before that the first task was always the first form with a new task (inessiivi, inessiivi, inessiivi …) or the most-missed form back to back; now the form just practised never opens the next set while another form has a new task; the rektio practice cards are interleaved by case — due problem phrases and the next new card switch case (elatiivi / illatiivi / partitiivi …) instead of repeating one case in a block; chunks are deliberately not interleaved (research #27: forced interleaving of plain word lists did not help). Ordinary R06 cloze missions are now interleaved by grammar form too: the R06 order is kept, except that the next mission is never a second block of the form just finished today (the R06 top task moves one place and the learner sees why); a new day starts with the plain R06 order. Limits: the cloze bank has 2–5 tasks per form (71 tasks since 22.12.2026), so such blocks stay rare; no comparison with blocked order has been run (research #27 counter-evidence applies)."
     },
     {
       "id": "yki-mock",

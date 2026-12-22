@@ -33,6 +33,30 @@ describe("Майстерня слабких місць — deliberate practice, 
     expect(loc(s).set).toEqual(["l6", "l4", "l5", "l7"]);
     expect(loc(s).set.some(id => ["l1", "l2", "l3"].includes(id))).toBe(false);
   });
+  it("interleaving for real: the next task is never the form just practised while another form has a new task — a fresh family goes round its forms, a missed form alternates with the others", () => {
+    // The screen opens set[0] and recomputes the set after every mission: walk it the way a learner does.
+    const walk = (firstCorrect: (tag: string) => boolean, steps: number) => {
+      const done: MissionAttempt[] = []; const tags: string[] = [];
+      for (let i = 0; i < steps; i++) {
+        const next = loc(withAttempts(...done)).set[0];
+        if (!next) break;
+        const tag = items.find(x => x.id === next)!.tag;
+        tags.push(tag);
+        done.push(attempt(next, firstCorrect(tag), `2026-11-12T10:${String(i).padStart(2, "0")}:00`));
+      }
+      return tags;
+    };
+    // All correct: inessiivi, elatiivi, illatiivi, adessiivi, then round again — never the same form twice in a row.
+    expect(walk(() => true, 7)).toEqual(["inessiivi", "elatiivi", "illatiivi", "adessiivi", "inessiivi", "elatiivi", "illatiivi"]);
+    // Elatiivi missed: it comes back first whenever it may, but another form always sits between two of its tasks.
+    const missed = walk(t => t !== "elatiivi", 5);
+    expect(missed).toEqual(["inessiivi", "elatiivi", "illatiivi", "elatiivi", "adessiivi"]);
+    for (let i = 1; i < missed.length; i++) expect(missed[i]).not.toBe(missed[i - 1]);
+    // Only one form has new tasks left: it is served — nothing is withheld to keep the mix.
+    const only = withAttempts(attempt("l1", true, "2026-11-12T10:00:00"), attempt("l2", true, "2026-11-12T10:01:00"), attempt("l3", true, "2026-11-12T10:02:00"),
+      attempt("l5", true, "2026-11-12T10:03:00"), attempt("l6", true, "2026-11-12T10:04:00"), attempt("l4", true, "2026-11-12T10:05:00"));
+    expect(loc(only).set).toEqual(["l7"]);
+  });
   it("seven calendar days after the last practice the next new task is a delayed check; earlier it is not", () => {
     const s = withAttempts(attempt("l1", false, "2026-11-10T21:00:00"), attempt("l2", false, "2026-11-12T09:00:00"));
     expect(loc(s, "2026-11-18")).toMatchObject({ lastPracticeOn: "2026-11-12", retestOn: "2026-11-19", retestDue: false });

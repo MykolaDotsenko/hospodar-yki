@@ -33,9 +33,14 @@ test("UIO-06 location scheme: only after the first attempt, on request; choose a
   await expect(page.locator("figcaption")).not.toContainText("kirjastoon");
 
   const table = page.getByRole("table", { name: "Те саме таблицею" });                    // equivalent static content
-  await expect(table.getByRole("row")).toHaveCount(4);
-  for (const t of ["missä?", "mistä?", "mihin?", "-ssa / -ssä", "-sta / -stä", "-Vn / -hVn / -seen"]) await expect(table).toContainText(t);
-  await expect(table.locator('tr[aria-current="true"]')).toContainText("kirjastoon");
+  await expect(table.getByRole("row")).toHaveCount(9);                                    // head + two series, each a title row and three relations
+  for (const t of ["missä?", "mistä?", "mihin?", "-ssa / -ssä", "-sta / -stä", "-Vn / -hVn / -seen", "-lla / -llä", "-lta / -ltä", "-lle"]) await expect(table).toContainText(t);
+  await expect(table.locator("tbody[data-series=inner]")).toContainText("Усередині чогось");
+  await expect(table.locator("tbody[data-series=outer]")).toContainText("На поверхні, на відкритому місці");
+  await expect(table.locator('tr[aria-current="true"]')).toHaveCount(1);                  // the own form sits in one row only: its series, its relation
+  await expect(table.locator('tbody[data-series=inner] tr[aria-current="true"]')).toContainText("kirjastoon");
+  await expect(page.locator("svg[data-series=inner]")).toBeVisible();                     // a house for an inner case
+  await expect(page.getByTestId("location-note")).toContainText("asemalla, torilla, pysäkillä");   // which series a place takes is often lexical
   // No motion anywhere in the picture.
   expect(await page.locator(".location-scheme svg, .location-scheme svg *").evaluateAll(els =>
     els.every(e => { const s = getComputedStyle(e); return s.animationName === "none" && (parseFloat(s.transitionDuration) || 0) === 0; }))).toBe(true);
@@ -73,4 +78,76 @@ test("UIO-06 at 320 px: the scheme and its table fit without horizontal scroll �
   for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowRight");
   await expect.poll(() => region.evaluate(e => e.scrollLeft)).toBeGreaterThan(0);
   expect(await serious(page)).toEqual([]);                                                     // scrollable-region-focusable among them
+});
+
+/** Майстерня → «Де, звідки, куди»: a fresh learner meets inessiivi, elatiivi, illatiivi, adessiivi and then ablatiivi (the forms go round). */
+async function finishMission(page: Page, answer: string) {
+  await page.getByLabel("Впиши пропущену форму фінською").fill(answer);
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/Твоє власне речення/).fill("Menen kotiin.");
+  await page.getByRole("button", { name: "Зберегти місію" }).click();
+  await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
+  await page.getByRole("button", { name: "До майстерні слабких місць" }).click();
+  await expect(page.getByRole("heading", { name: "Майстерня слабких місць", level: 1 })).toBeVisible();
+}
+
+test("UIO-06 outer cases: a place task in -lla/-lta/-lle gets a platform, not a house — on / off / onto, the own form in the outer rows of the table; a means («bussilla») gets no picture", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("./");
+  await expect(page.locator(".today")).toBeVisible();
+  await page.getByTestId("nav-workshop").click();
+  const open = () => page.getByTestId("workshop-location").click();
+  const prompt = page.locator(".prompt[lang=fi]");
+  // interleaving-grammar: the workshop never serves the form just practised again while another form has a new task.
+  for (const [word, key] of [["(koulu)", "koulussa"], ["(kauppa)", "kaupasta"], ["(kirjasto)", "kirjastoon"]] as const) {
+    await open();
+    await expect(prompt).toContainText(word);
+    await finishMission(page, key);
+  }
+  await open();
+  await expect(prompt).toContainText("(bussi)");                                          // adessive of means: not a place
+  await page.getByLabel("Впиши пропущену форму фінською").fill("bussilla");
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByText("Правильно з першої спроби.")).toBeVisible();
+  await expect(page.locator(".location-scheme")).toHaveCount(0);                          // no platform for «на автобусі»
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/Твоє власне речення/).fill("Menen kotiin.");
+  await page.getByRole("button", { name: "Зберегти місію" }).click();
+  await page.getByRole("button", { name: "До майстерні слабких місць" }).click();
+
+  await open();
+  await expect(prompt).toContainText("(pöytä)");                                          // «Ota avaimet ___ (pöytä).»
+  await expect(page.locator(".location-scheme")).toHaveCount(0);                          // nothing before the own answer
+  await expect(page.locator("main")).not.toContainText("звідки?");                        // the meaning of the form is not given away either
+  await page.getByLabel("Впиши пропущену форму фінською").fill("pöydästä");               // the inner case: the very confusion the scheme is for
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.locator(".location-scheme")).toHaveCount(0);                          // not during the own repair
+  await page.getByLabel("Впиши пропущену форму фінською").fill("pöydältä");
+  await page.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(page.locator(".meaning-first")).toContainText("рух із місця: звідки?");
+
+  const scheme = page.locator("details.location-scheme");
+  await expect(scheme).not.toHaveAttribute("open", "");
+  await scheme.locator("summary").click();
+  const svg = page.locator("svg[data-series=outer]");
+  await expect(svg).toBeVisible();
+  await expect(svg).toHaveAttribute("data-relation", "from");                             // the task's own relation first
+  await expect(page.getByRole("img", { name: /mistä\? звідки\? — з поверхні.*pöydältä/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /звідки\?/ })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: /куди\?/ }).click();
+  await expect(svg).toHaveAttribute("data-relation", "into");
+  await expect(page.getByRole("img", { name: /mihin\? куди\? — на поверхню/ })).toBeVisible();
+  await expect(page.locator("figcaption")).not.toContainText("pöydältä");                 // the own form belongs to its own relation only
+  const table = page.getByRole("table", { name: "Те саме таблицею" });
+  await expect(table.locator('tr[aria-current="true"]')).toHaveCount(1);
+  await expect(table.locator('tbody[data-series=outer] tr[aria-current="true"]')).toContainText("у цьому реченні: pöydältä");
+  await expect(table.locator('tbody[data-series=outer] tr[aria-current="true"]')).toContainText("mistä?");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  expect(await brokenWords(page, ".location-table")).toEqual([]);
+  expect(await page.locator(".location-scheme svg, .location-scheme svg *").evaluateAll(els =>
+    els.every(e => { const s = getComputedStyle(e); return s.animationName === "none" && (parseFloat(s.transitionDuration) || 0) === 0; }))).toBe(true);
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await expect(page.locator(".location-scheme")).toHaveCount(0);                          // the new situation hides it (R7-06)
 });

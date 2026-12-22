@@ -2754,6 +2754,82 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-location",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-location.md",
+      "not_checked_uk": "Перевірено вісім нових завдань на зовнішні місцеві відмінки (-lla/-lta/-lle) і шість старіших, до яких додано «значення форми»: єдиність ключа, чергування приголосних і гармонію голосних, пояснення, українську. Редактор працював без доступу до словників у мережі. Складність завдань на учнях не виміряно; рівень — авторська оцінка.",
+      "files": [
+        "learning/exercises/b1/grammar/contextual-cloze.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-029"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-030"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-031"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-032"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-034"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-035"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-064"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-065"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-066"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-067"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-068"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-069"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-070"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-071"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

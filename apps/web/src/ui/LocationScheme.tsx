@@ -1,35 +1,50 @@
 import { Fragment, useState } from "react";
-import { INNER_LOCATION_CASES, type InnerLocation, type LocationScheme as Scheme } from "@hospodar/domain";
+import { LOCATION_SERIES, locationCasesOf, type LocationRelation, type LocationScheme as Scheme } from "@hospodar/domain";
 import { ScrollRegion } from "./ScrollRegion.tsx";
 
 /**
- * UIO-06 semantic visual (packages/domain/src/locationCases.ts): in, out of, into a place. Shown on request in the
- * mission feedback, after the first attempt, never while answering or in the new-situation step.
- * - one meaningful interaction: choose a relation, see it in the picture; the task's own relation is selected first;
- * - equivalent static table (all three relations, endings and questions) next to the picture;
+ * UIO-06 semantic visual (packages/domain/src/locationCases.ts): in, out of, into a place (a house, -ssa/-sta/-Vn) or
+ * on, off, onto it (a platform, -lla/-lta/-lle). Shown on request in the mission feedback, after the first attempt,
+ * never while answering or in the new-situation step.
+ * - one meaningful interaction: choose a relation, see it in the picture of the task's own series; the task's own
+ *   relation is selected first;
+ * - equivalent static table: both series side by side in one table (three relations, questions, endings), because the
+ *   choice a learner gets wrong is «усередині» against «на поверхні»; the task's own form sits in its row;
+ * - a note that the series of a place name is often lexical (asemalla but kaupassa): the picture is not a rule;
  * - no animation at all (nothing to reduce), keyboard buttons, the picture has a text description.
  */
 export function LocationScheme({ scheme }: { scheme: Scheme }) {
-  const [shown, setShown] = useState<InnerLocation>(scheme.current);
-  const selected = INNER_LOCATION_CASES.find(c => c.id === shown)!;
+  const [shown, setShown] = useState<LocationRelation>(scheme.current);
+  const cases = locationCasesOf(scheme.series);
+  const selected = cases.find(c => c.id === shown)!;
+  const outer = scheme.series === "outer";
   return (
     <details className="location-scheme">
       <summary>Схема: де? звідки? куди?</summary>
       <div className="actions" role="group" aria-label="Обери значення">
-        {INNER_LOCATION_CASES.map(c => (
+        {cases.map(c => (
           <button key={c.id} type="button" className="btn secondary" aria-pressed={shown === c.id} onClick={() => setShown(c.id)}>
             {c.question_uk.split(" — ")[0]} <span lang="fi">{c.question_fi}</span>
           </button>
         ))}
       </div>
       <figure>
-        <svg viewBox="0 0 240 150" role="img" aria-labelledby="ls-caption" data-relation={shown} focusable="false">
-          {/* the place: a square house under a roof */}
-          <path d="M120 18 L170 52 L70 52 Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="miter" />
-          <rect x="78" y="52" width="84" height="76" fill="none" stroke="currentColor" strokeWidth="3" />
-          {shown === "in" && <rect x="112" y="84" width="16" height="16" fill="currentColor" />}
-          {shown === "from" && <path d="M120 96 H214 M200 84 L214 96 L200 108" fill="none" stroke="currentColor" strokeWidth="4" />}
-          {shown === "into" && <path d="M18 96 H112 M98 84 L112 96 L98 108" fill="none" stroke="currentColor" strokeWidth="4" />}
+        <svg viewBox={outer ? "0 56 240 92" : "0 0 240 150"} role="img" aria-labelledby="ls-caption" data-relation={shown} data-series={scheme.series} focusable="false">
+          {outer ? <>
+            {/* the place: a platform on two legs — something is on it, leaves it, or comes onto it */}
+            <rect x="58" y="96" width="124" height="12" fill="none" stroke="currentColor" strokeWidth="3" />
+            <path d="M72 108 V134 M168 108 V134" fill="none" stroke="currentColor" strokeWidth="3" />
+            {shown === "in" && <rect x="112" y="78" width="16" height="16" fill="currentColor" />}
+            {shown === "from" && <path d="M120 82 H222 M208 70 L222 82 L208 94" fill="none" stroke="currentColor" strokeWidth="4" />}
+            {shown === "into" && <path d="M18 82 H112 M98 70 L112 82 L98 94" fill="none" stroke="currentColor" strokeWidth="4" />}
+          </> : <>
+            {/* the place: a square house under a roof */}
+            <path d="M120 18 L170 52 L70 52 Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="miter" />
+            <rect x="78" y="52" width="84" height="76" fill="none" stroke="currentColor" strokeWidth="3" />
+            {shown === "in" && <rect x="112" y="84" width="16" height="16" fill="currentColor" />}
+            {shown === "from" && <path d="M120 96 H214 M200 84 L214 96 L200 108" fill="none" stroke="currentColor" strokeWidth="4" />}
+            {shown === "into" && <path d="M18 96 H112 M98 84 L112 96 L98 108" fill="none" stroke="currentColor" strokeWidth="4" />}
+          </>}
         </svg>
         <figcaption id="ls-caption">
           <span lang="fi">{selected.question_fi}</span> {selected.question_uk}. {selected.picture_uk}
@@ -40,20 +55,30 @@ export function LocationScheme({ scheme }: { scheme: Scheme }) {
       <ScrollRegion className="table-scroll" label="Те саме таблицею: гортай убік стрілками">
       <table className="location-table">
         <caption>Те саме таблицею</caption>
-        {/* Three columns fit a phone without splitting a word; the sentence's own form sits in its relation's row. */}
+        {/* Three columns fit a phone without splitting a word; the sentence's own form sits in its relation's row.
+            Both series in one table: «усередині» against «на поверхні» is the choice itself. */}
         <thead><tr><th scope="col">Питання</th><th scope="col">Значення</th><th scope="col">Закінчення</th></tr></thead>
-        <tbody>
-          {INNER_LOCATION_CASES.map(c => (
-            <tr key={c.id} aria-current={c.id === scheme.current ? "true" : undefined}>
-              <th scope="row" lang="fi">{c.question_fi}</th>
-              <td>{c.question_uk}{c.id === scheme.current && <><br /><span className="muted">у цьому реченні:</span> <strong lang="fi">{scheme.form_fi}</strong></>}</td>
-              {/* each ending whole: a browser may break after the hyphen of «-ssä» */}
-              <td lang="fi">{c.endings_fi.split(" / ").map((e, i) => <Fragment key={e}>{i > 0 && " / "}<span className="ending">{e}</span></Fragment>)}</td>
-            </tr>
-          ))}
-        </tbody>
+        {LOCATION_SERIES.map(group => (
+          <tbody key={group.id} data-series={group.id}>
+            <tr className="series-row"><th colSpan={3} scope="rowgroup">{group.title_uk}</th></tr>
+            {group.cases.map(c => {
+              const own = group.id === scheme.series && c.id === scheme.current;
+              return (
+                <tr key={c.id} aria-current={own ? "true" : undefined}>
+                  <th scope="row" lang="fi">{c.question_fi}</th>
+                  <td>{c.question_uk.split(" — ")[0]}{own && <><br /><span className="muted">у цьому реченні:</span> <strong lang="fi">{scheme.form_fi}</strong></>}</td>
+                  {/* each ending whole: a browser may break after the hyphen of «-ssä» */}
+                  <td lang="fi">{c.endings_fi.split(" / ").map((e, i) => <Fragment key={e}>{i > 0 && " / "}<span className="ending">{e}</span></Fragment>)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        ))}
       </table>
       </ScrollRegion>
+      <p className="muted location-note" data-testid="location-note">Які закінчення бере назва місця — <span lang="fi">-ssa</span> чи{" "}
+        <span lang="fi">-lla</span>, — часто треба запам'ятати разом зі словом:{" "}
+        <span lang="fi">asemalla, torilla, pysäkillä</span> — але <span lang="fi">kaupassa, koulussa, kirjastossa</span>.</p>
     </details>
   );
 }

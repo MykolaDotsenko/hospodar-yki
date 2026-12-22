@@ -611,9 +611,14 @@ Kept after checking: Finlandica for Finnish, because it tells I, l and 1 apart (
   - the only Finnish shown is the task's own key, plus question words and endings (grammar metadata, not new answer keys).
 - **Code:** `packages/domain/src/locationCases.ts` (+ `test/location-cases.test.ts`), `apps/web/src/ui/LocationScheme.tsx`, `MissionScreen` feedback, `e2e/location-scheme.spec.ts`.
 - **Not done:**
-  - outer cases (-lla/-lta/-lle);
   - pictures for other grammar families;
   - UX-I03, the controlled comparison of picture vs static explanation (not run).
+- **Update 22.12.2026 — outer cases:** a task in -lla/-lta/-lle with an editor's spatial meaning gets the same scheme with a platform instead of a house: a mark on it (`missä?`, -lla/-llä), an arrow off it (`mistä?`, -lta/-ltä), an arrow onto it (`mihin?`, -lle).
+  - The static table now holds both series («Усередині чогось» / «На поверхні, на відкритому місці»), the task's own form in its one row; a note says that the series of a place name is often lexical (asemalla, torilla, pysäkillä — kaupassa, koulussa, kirjastossa), so the picture is not offered as a rule that derives forms.
+  - Content: eight new place tasks `b1-g-064…071` (bussipysäkillä, kentällä; pöydältä, asemalta, torilta; pöydälle, torille, bussipysäkille) and `semantic_relation_uk` on six older ones; editor round `2026-12-22-location` with its change log. A means («bussilla») and a person («lääkärille», «naapurille») keep no picture.
+  - Repair cues: a new one for ablatiivi; the adessiivi and allatiivi cues were rewritten to fit place tasks as well as means and addressee tasks (`CUE_READ_AGAINST`).
+  - Workshop order (interleaving-grammar): `workshopStatus` no longer opens the next set with the form just practised while another form has a new task. The screen opens the first task of a set recomputed after every mission, so the "mixed" set had been served as a block of one form.
+  - Not measured on learners; nothing was checked with a screen reader on a real device.
 
 ## 2026-11-16 — the exam runs by rules from its profile, each with its status on screen; focused mode (docs/29 stage 4, queue 9 part 1)
 

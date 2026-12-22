@@ -591,6 +591,8 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .location-table caption { text-align: left; color: var(--muted); padding-bottom: var(--space-xs); }
 .location-table th, .location-table td { text-align: left; padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: 1px solid var(--stroke); vertical-align: top; }
 .location-table tr[aria-current="true"] { background: var(--surface-subtle); }
+.location-table .series-row th { padding-top: var(--space-sm); font-weight: 700; color: var(--ink); }   /* «Усередині чогось» / «На поверхні…»: the two series the choice is between */
+.location-note { margin-top: var(--space-sm); }
 .location-table th, .location-table td { overflow-wrap: normal; hyphens: manual; }   /* never «mih/in?», «kirjasto/on» */
 /* …nor a hyphenated «kirjas-toon» (Firefox has a Finnish dictionary): a form here is shown whole; beats `main [lang="fi"]`. */
 .location-table [lang="fi"] { hyphens: manual; -webkit-hyphens: manual; }
