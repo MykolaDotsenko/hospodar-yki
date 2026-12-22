@@ -1,0 +1,420 @@
+{
+  "schema_version": "1.0.0",
+  "type": "speech_acts",
+  "created_at": "2026-12-22",
+  "origin": "original",
+  "is_official_yki": false,
+  "method_ids": [
+    "pragmatic-speech-acts",
+    "chunk-learning"
+  ],
+  "mode_note_uk": "Кроки мовленнєвої дії — для самоперевірки після власної відповіді; фрази показуються лише тоді ж. Не критерії YKI.",
+  "items": [
+    {
+      "id": "act-ask",
+      "act": "ask",
+      "name_uk": "Попросити або запитати",
+      "moves_uk": [
+        "Є коротка реакція на почуте або сказано, у чому справа?",
+        "Є конкретне прохання чи питання?",
+        "Це звучить як ввічливе питання, а не вимога (voisitko, saisinko, onko)?"
+      ],
+      "phrases": [
+        {
+          "fi": "Voisitko auttaa minua?",
+          "uk": "Можеш мені допомогти?"
+        },
+        {
+          "fi": "Haluaisin tietää, …",
+          "uk": "Хочу дізнатися…"
+        },
+        {
+          "fi": "Olisiko mahdollista …?",
+          "uk": "Чи можна було б…?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:c9a45e02df0b52705d78961243cea1884796d7c9190bafdb52c782cf628fecb3"
+      }
+    },
+    {
+      "id": "act-rearrange",
+      "act": "rearrange",
+      "name_uk": "Перенести або домовитися про час",
+      "moves_uk": [
+        "Є причина, чому не підходить?",
+        "Запропоновано інший час?",
+        "Є питання, чи такий час підійде?"
+      ],
+      "phrases": [
+        {
+          "fi": "Valitettavasti se ei sovi minulle.",
+          "uk": "На жаль, мені це не підходить."
+        },
+        {
+          "fi": "Sopisiko sinulle torstai?",
+          "uk": "Чи підійшов би тобі четвер?"
+        },
+        {
+          "fi": "Voisimmeko siirtää tapaamista?",
+          "uk": "Чи можна перенести зустріч?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:fd3ba7652d7b4d2c813dcb7959607bcc7bcdd0b6cf5250d2d2f7f199382a1268"
+      }
+    },
+    {
+      "id": "act-refuse",
+      "act": "refuse",
+      "name_uk": "Відмовити",
+      "moves_uk": [
+        "Є подяка, жаль або тепле слово?",
+        "Є коротка причина?",
+        "Запропоновано щось інше?"
+      ],
+      "phrases": [
+        {
+          "fi": "Kiitos, mutta valitettavasti en pääse.",
+          "uk": "Дякую, але, на жаль, не зможу прийти."
+        },
+        {
+          "fi": "Olisin mielelläni mukana, mutta …",
+          "uk": "Я б із радістю, але…"
+        },
+        {
+          "fi": "Ehkä ensi kerralla!",
+          "uk": "Може, наступного разу!"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:9033f0914e4456c6a47d19695bc18d05c1eabc86ab29431eb944c5a9de003e59"
+      }
+    },
+    {
+      "id": "act-apologise",
+      "act": "apologise",
+      "name_uk": "Вибачитися",
+      "moves_uk": [
+        "Є вибачення?",
+        "Сказано, що сталося?",
+        "Сказано, що ти зробиш, щоб усе виправити?"
+      ],
+      "phrases": [
+        {
+          "fi": "Anteeksi, se oli vahinko.",
+          "uk": "Вибач, це сталося випадково."
+        },
+        {
+          "fi": "Olen todella pahoillani.",
+          "uk": "Мені дуже прикро."
+        },
+        {
+          "fi": "Hoidan asian heti kuntoon.",
+          "uk": "Я зараз же все владнаю."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:a372f30be24256775ef78b8113a6c95d9f47c16413f48a0e0da36a5be33d2504"
+      }
+    },
+    {
+      "id": "act-complain",
+      "act": "complain",
+      "name_uk": "Поскаржитися, що щось не так",
+      "moves_uk": [
+        "Сказано, що саме не так?",
+        "Є важлива деталь: де, відколи або як мало бути?",
+        "Сказано, чого ти хочеш?"
+      ],
+      "phrases": [
+        {
+          "fi": "Minulla on ongelma: …",
+          "uk": "У мене проблема: …"
+        },
+        {
+          "fi": "Tämä ei toimi.",
+          "uk": "Це не працює."
+        },
+        {
+          "fi": "Voisitteko korjata sen mahdollisimman pian?",
+          "uk": "Чи не могли б ви полагодити це якнайшвидше?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:f3f3cdfae810c649491c50220587d074644ed8a3d823f819bccf7a7aa97d0e1f"
+      }
+    },
+    {
+      "id": "act-correct",
+      "act": "correct",
+      "name_uk": "Виправити помилку чи непорозуміння",
+      "moves_uk": [
+        "Початок м'який (anteeksi, itse asiassa, taitaa olla)?",
+        "Сказано, як насправді?",
+        "Є прохання перевірити або питання, щоб розмова йшла далі?"
+      ],
+      "phrases": [
+        {
+          "fi": "Anteeksi, tässä taitaa olla virhe.",
+          "uk": "Вибачте, тут, здається, помилка."
+        },
+        {
+          "fi": "Itse asiassa …",
+          "uk": "Насправді…"
+        },
+        {
+          "fi": "Voisitko tarkistaa asian?",
+          "uk": "Можеш це перевірити?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:5991985a6983a4c91b5d25c77e16c970a5c54ac2fd801f4e0f367bc6502684d4"
+      }
+    },
+    {
+      "id": "act-inform",
+      "act": "inform",
+      "name_uk": "Повідомити, що сталося",
+      "moves_uk": [
+        "Зрозуміло, про кого чи про що йдеться?",
+        "Сказано, що сталося?",
+        "Сказано, що далі: що ти зробиш або про що питаєш?"
+      ],
+      "phrases": [
+        {
+          "fi": "Haluaisin ilmoittaa, että …",
+          "uk": "Хочу повідомити, що…"
+        },
+        {
+          "fi": "Soitan, koska …",
+          "uk": "Телефоную, тому що…"
+        },
+        {
+          "fi": "Mitä minun pitäisi tehdä?",
+          "uk": "Що мені робити?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:294e99f3a864a5e0cb60ff27bba61190accc46de8eb54f9d210edbc16f091581"
+      }
+    },
+    {
+      "id": "act-congratulate",
+      "act": "congratulate",
+      "name_uk": "Привітати або похвалити",
+      "moves_uk": [
+        "Є привітання або похвала?",
+        "Сказано щось конкретне: що тебе порадувало або що людині вдалося?",
+        "Є питання чи пропозиція, щоб розмова тривала?"
+      ],
+      "phrases": [
+        {
+          "fi": "Paljon onnea!",
+          "uk": "Щиро вітаю!"
+        },
+        {
+          "fi": "Hienoa, onneksi olkoon!",
+          "uk": "Чудово, вітаю!"
+        },
+        {
+          "fi": "Olen todella iloinen puolestasi.",
+          "uk": "Дуже радію за тебе."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:35e1bee7355f1318040b2047b3f540027465b7be687ba98e09fd7cd626c13c22"
+      }
+    },
+    {
+      "id": "act-comfort",
+      "act": "comfort",
+      "name_uk": "Підтримати",
+      "moves_uk": [
+        "Є співчуття?",
+        "Є питання, як людина почувається?",
+        "Запропоновано допомогу або побути разом?"
+      ],
+      "phrases": [
+        {
+          "fi": "Otan osaa.",
+          "uk": "Прийми мої співчуття (лише коли хтось помер)."
+        },
+        {
+          "fi": "Ikävä kuulla.",
+          "uk": "Прикро це чути."
+        },
+        {
+          "fi": "Voinko auttaa jotenkin?",
+          "uk": "Чи можу я чимось допомогти?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:84c9d0436dc3985e09527e349e7e4ebbb8c3940262fe3a351cebe72096ec0e15"
+      }
+    },
+    {
+      "id": "act-thank",
+      "act": "thank",
+      "name_uk": "Подякувати",
+      "moves_uk": [
+        "Сказано, за що саме дякуєш?",
+        "Сказано, чому це було важливо?",
+        "Є добре слово чи питання наприкінці?"
+      ],
+      "phrases": [
+        {
+          "fi": "Kiitos paljon avusta!",
+          "uk": "Дуже дякую за допомогу!"
+        },
+        {
+          "fi": "Se merkitsi minulle paljon.",
+          "uk": "Це багато для мене значило."
+        },
+        {
+          "fi": "Oli tosi ystävällistä, että …",
+          "uk": "Було дуже люб'язно, що…"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:b11ceb9e16c04d805dbd7e73fb96dafb796d975f34fae47458077bf9c456d1c5"
+      }
+    },
+    {
+      "id": "act-invite",
+      "act": "invite",
+      "name_uk": "Запросити або запропонувати",
+      "moves_uk": [
+        "Сказано, куди й коли або що саме?",
+        "Це звучить як запитання, а не наказ?",
+        "Зрозуміло, що далі: де зустрітися, коли відповісти або що зробиш ти?"
+      ],
+      "phrases": [
+        {
+          "fi": "Lähtisitkö mukaan?",
+          "uk": "Підеш зі мною?"
+        },
+        {
+          "fi": "Mitä jos menisimme …?",
+          "uk": "А може, підемо…?"
+        },
+        {
+          "fi": "Olisi mukavaa, jos pääsisit.",
+          "uk": "Було б чудово, якби тобі вдалося прийти."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:3ec3bb5181aefc039ba8a33de298c1101c80805ed262d6b37d8721b38d031ef7"
+      }
+    },
+    {
+      "id": "act-advise",
+      "act": "advise",
+      "name_uk": "Порадити",
+      "moves_uk": [
+        "Видно, що ти розумієш проблему?",
+        "Є конкретна порада?",
+        "Порада м'яка (kannattaisiko, voisit, huomasitko)?"
+      ],
+      "phrases": [
+        {
+          "fi": "Kannattaisiko sinun …?",
+          "uk": "Може, тобі варто…?"
+        },
+        {
+          "fi": "Minusta voisit …",
+          "uk": "Думаю, тобі варто…"
+        },
+        {
+          "fi": "Minua auttoi, kun …",
+          "uk": "Мені допомогло, коли…"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:759f69ee1bf6c155ba2b2b79bf7caa08faaae553035d3dca583eef1e6c085cac"
+      }
+    },
+    {
+      "id": "act-explain",
+      "act": "explain",
+      "name_uk": "Пояснити дорогу або як щось зробити",
+      "moves_uk": [
+        "Ясно, з чого почати?",
+        "Є орієнтир або наступний крок?",
+        "Сказано, скільки часу це займе, або є питання, чи все зрозуміло й чи потрібна допомога?"
+      ],
+      "phrases": [
+        {
+          "fi": "Ensin …, sitten …",
+          "uk": "Спершу…, потім…"
+        },
+        {
+          "fi": "Käänny vasemmalle.",
+          "uk": "Поверни ліворуч."
+        },
+        {
+          "fi": "Ymmärsitkö, vai selitänkö uudelleen?",
+          "uk": "Зрозуміло чи пояснити ще раз?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:97e44f857259b9af856f7f309eb9ddbd92f026479246320b85114c6fbf532298"
+      }
+    },
+    {
+      "id": "act-opinion",
+      "act": "opinion",
+      "name_uk": "Сказати свою думку й пояснити чому",
+      "moves_uk": [
+        "Ясно, що ти думаєш або чого хочеш?",
+        "Є причина або приклад?",
+        "Згадано інший бік або є питання до співрозмовника?"
+      ],
+      "phrases": [
+        {
+          "fi": "Minusta …",
+          "uk": "Як на мене, …"
+        },
+        {
+          "fi": "Olen vähän eri mieltä, koska …",
+          "uk": "Я трохи іншої думки, бо…"
+        },
+        {
+          "fi": "Toisaalta …",
+          "uk": "З іншого боку, …"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:f737dd2d287208faec4c6134bec6b1a911dd7b6ce236c14ca5dc7a2cb04f58a6"
+      }
+    }
+  ]
+}

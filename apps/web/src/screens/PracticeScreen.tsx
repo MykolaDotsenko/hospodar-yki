@@ -11,6 +11,9 @@ import { clearPracticeDraft, readPracticeDrafts, writePracticeDraft } from "../s
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { SERIES_ID, seriesItems, seriesReady } from "../content/reactionSeries.ts";
+import { seriesDrafts } from "../storage/practiceDrafts.ts";
+import { SeriesRun } from "./SeriesRun.tsx";
 import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { StepUp } from "./StepUp.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
@@ -36,6 +39,7 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   const start = spacedCards.find(c => c.id === initialCardId) ?? null;    // opened from a place or from the session plan
   const [kind, setKind] = useState<PracticeKind | null>(start?.kind ?? null);
   const [card, setCard] = useState<PracticeCard | null>(start);
+  const [series, setSeries] = useState(initialCardId === SERIES_ID && seriesReady);   // «П'ять ситуацій поспіль»
   const done = knownTaskIds(snapshot.state);
 
   const due = practiceDue(snapshot.state, spacedCards);                    // practice banks and the learner's marked words
@@ -49,8 +53,9 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   const [voiceConsent, setVoiceConsent] = useState(false);              // own-voice consent: stays from card to card; takes do not
   const chooseKind = (k: PracticeKind | null) => { setKind(k); setTheme(""); setOnlyNew(false); };
   const open = (c: PracticeCard | null) => { setCard(c); setRunId(n => n + 1); };
-  useSubScreen(card ? `card:${card.id}` : kind ? `kind:${kind}` : "kinds", card ? runId : 0);   // a card starts at its top; the list returns to its row
+  useSubScreen(series ? "series" : card ? `card:${card.id}` : kind ? `kind:${kind}` : "kinds", card || series ? runId : 0);   // a card starts at its top; the list returns to its row
 
+  if (series) return <SeriesRun key={`series-${runId}`} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setSeries(false)} onAgain={() => setRunId(n => n + 1)} />;
   const step = back && run && card ? run.flatMap(id => practiceCards.find(c => c.id === id) ?? []) : null;
   if (card && step) {
     const left = step.filter(c => c.id !== card.id && !done.has(`${c.id}-transfer`));
@@ -81,6 +86,9 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
       )}
       {!meta ? (
         <ul className="choices" aria-label="Види практики">
+          {seriesReady && <li><button type="button" className="choice" data-opens="series" data-testid="to-series" onClick={() => setSeries(true)}>
+            <span>П'ять ситуацій поспіль</span><small>Говоріння: відповідай уголос на п'ять ситуацій, потім подивись на себе й скажи ще раз · {seriesDrafts.has() ? "незавершена серія продовжиться" : `нових ситуацій ${seriesItems.filter(i => !done.has(i.id)).length} з ${seriesItems.length}`}</small>
+          </button></li>}
           {PRACTICE_KINDS.map(k => {
             const pool = practiceCards.filter(c => c.kind === k.kind);
             const finished = pool.filter(c => done.has(`${c.id}-transfer`)).length;

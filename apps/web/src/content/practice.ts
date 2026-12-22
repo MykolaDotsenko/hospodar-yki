@@ -15,11 +15,12 @@ import tenses from "../../../../learning/exercises/grammar/tenses/lessons.json";
 import clock from "../../../../learning/exercises/grammar/time-and-clock/lessons.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import { builtFrom, learnerPool } from "./release.ts";
+import { actOf } from "./reactionSeries.ts";
 
 const items = <T,>(x: unknown) => learnerPool((x as { items: T[] }).items);          // release builds: all but the editor-withheld
 const cards: PracticeCard[] = [
   ...items<ParaphraseItem>(paraphrase).map(paraphraseCard),
-  ...items<ReactionItem>(reactions).map(reactionCard),
+  ...items<ReactionItem>(reactions).map(i => { const act = actOf(i.id); return act ? builtFrom(reactionCard(i, act), i, act) : reactionCard(i); }),
   ...items<OpinionItem>(opinions).map(opinionCard),
   ...items<ChunkItem>(chunks).map(chunkCard),
   ...items<RektioItem>(rektio).map(rektioCard),

@@ -63,3 +63,4 @@ export * from "./readingLibrary.ts";
 export * from "./photoSituation.ts";
 export * from "./course.ts";
 export * from "./ownText.ts";
+export * from "./reactionSeries.ts";

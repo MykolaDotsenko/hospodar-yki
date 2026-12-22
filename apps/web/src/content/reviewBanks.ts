@@ -14,6 +14,7 @@ import collocations from "../../../../learning/exercises/b1/grammar/corpus-collo
 import spoken from "../../../../learning/exercises/b1/grammar/corpus-spoken-v1.json";
 import paraphrase from "../../../../learning/exercises/b1/high-yield/paraphrase-drills.json";
 import reactions from "../../../../learning/exercises/b1/high-yield/speaking-reaction-bank.json";
+import speechActs from "../../../../learning/exercises/b1/high-yield/speech-acts-v1.json";
 import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argumentation-v1.json";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
 import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
@@ -151,6 +152,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "reaction", title_uk: "Реакції в ситуаціях", skills: ["speaking"], audio: false, source: ORIGINAL,
     where_uk: "Практика без підказки", walk: { screen: "practice", perItem: true },
     ...rows(reactions, "items", `${B1}/high-yield/speaking-reaction-bank.json`) },
+  { id: "speech-acts", title_uk: "Мовленнєві дії: кроки для самоперевірки й фрази", skills: ["speaking"], audio: false, source: ORIGINAL,
+    where_uk: "Після власної відповіді — у серії «П'ять ситуацій поспіль» і в картці реакції поруч зі зразком", walk: null,
+    ...rows(speechActs, "items", `${B1}/high-yield/speech-acts-v1.json`) },
   { id: "opinion", title_uk: "Моя думка", skills: ["speaking", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Практика без підказки", walk: { screen: "practice", perItem: true },
     ...rows(opinions, "items", `${B1}/high-yield/opinion-argumentation-v1.json`) },

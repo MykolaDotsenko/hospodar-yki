@@ -42,6 +42,7 @@ ROWS: dict[str, object] = {
     f"{B1}/grammar/corpus-spoken-v1.json": "sets",
     f"{B1}/high-yield/paraphrase-drills.json": "items",
     f"{B1}/high-yield/speaking-reaction-bank.json": "items",
+    f"{B1}/high-yield/speech-acts-v1.json": "items",
     f"{B1}/high-yield/opinion-argumentation-v1.json": "items",
     "knowledge/dictionaries/b1/contextual-chunks-v1.json": "items",
     "knowledge/dictionaries/b1/rektio-v1.json": "items",

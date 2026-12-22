@@ -47,6 +47,7 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "ui/EchoPlayer.tsx", tag: "audio", context: "library", e2e: `${E2E} echo player`, why: "no controls; one phrase of a library recording, started only by the learner's button" },
   { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
   { file: "screens/PracticeScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own spoken practice answer again beside the model, on request, only in the tab" },
+  { file: "screens/SeriesRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer to a situation, heard again when looking back, on request, only in the tab" },
   { file: "screens/DialogueScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own role-play again beside «Ти сказав(ла)» when the condition changes, on request, only in the tab" },
   { file: "screens/DiagnosticScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own voice, played back on request" },
   { file: "screens/ExamVoice.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own exam answer, played back on request" },

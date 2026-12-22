@@ -23,25 +23,23 @@ export function useTakeUrl(): readonly [string | null, (url: string | null) => v
   return [url, set] as const;
 }
 
-export function OwnTakeRecorder({ consent, onConsent, url, onUrl, maxMs, audioLabel, hint, deniedHint }: {
-  consent: boolean; onConsent: (v: boolean) => void; url: string | null; onUrl: (url: string | null) => void;
-  /** A take longer than this is cut off. */
-  maxMs: number; audioLabel: string; hint: string; deniedHint: string;
-}) {
+/** The recorder behind every own take: one at a time, cut off after `maxMs`, nothing outlives its owner. */
+export function useTakeRecorder(onUrl: (url: string) => void, maxMs: number) {
   const supported = typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
   const [state, setState] = useState<"idle" | "recording" | "denied">("idle");
   const recorder = useRef<MediaRecorder | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const alive = useRef(true);
+  const asking = useRef(false);                                                     // a second tap while the browser asks opens no second microphone
   const release = () => { window.clearTimeout(timer.current); stream.current?.getTracks().forEach(t => t.stop()); stream.current = null; };
   useEffect(() => {
     alive.current = true;
     return () => { alive.current = false; if (recorder.current?.state === "recording") recorder.current.stop(); release(); };
   }, []);
-  if (!supported) return null;
-
   async function start() {
+    if (asking.current || recorder.current?.state === "recording") return;
+    asking.current = true;
     try {
       const s = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!alive.current) { s.getTracks().forEach(t => t.stop()); return; }      // the owner went while the browser asked
@@ -56,15 +54,27 @@ export function OwnTakeRecorder({ consent, onConsent, url, onUrl, maxMs, audioLa
       };
       recorder.current = r; r.start(); setState("recording");
       timer.current = window.setTimeout(() => { if (r.state === "recording") r.stop(); }, maxMs);
-    } catch { release(); setState("denied"); }
+    } catch { release(); if (alive.current) setState("denied"); }
+    finally { asking.current = false; }
   }
+  const stop = () => { if (recorder.current?.state === "recording") recorder.current.stop(); };
+  return { supported, state, start, stop };
+}
+
+export function OwnTakeRecorder({ consent, onConsent, url, onUrl, maxMs, audioLabel, hint, deniedHint }: {
+  consent: boolean; onConsent: (v: boolean) => void; url: string | null; onUrl: (url: string | null) => void;
+  /** A take longer than this is cut off. */
+  maxMs: number; audioLabel: string; hint: string; deniedHint: string;
+}) {
+  const { supported, state, start, stop } = useTakeRecorder(onUrl, maxMs);
+  if (!supported) return null;
   return (
     <div className="audio-box">
       <label className="radio"><input type="checkbox" checked={consent} disabled={state === "recording"}
         onChange={e => { onConsent(e.target.checked); if (!e.target.checked) onUrl(null); }} /> {OWN_TAKE_CONSENT_UK}</label>
       <div className="actions">
         {state === "recording"
-          ? <button type="button" className="btn secondary" onClick={() => recorder.current?.stop()}><Icon name="stop" /> Зупинити запис</button>
+          ? <button type="button" className="btn secondary" onClick={() => stop()}><Icon name="stop" /> Зупинити запис</button>
           : <button type="button" className="btn secondary" disabled={!consent} onClick={() => void start()}><Icon name="mic" /> {url ? "Записати себе ще раз" : "Записати себе"}</button>}
       </div>
       {state === "recording" && <p role="status">Іде запис…</p>}

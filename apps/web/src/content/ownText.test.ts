@@ -10,7 +10,7 @@ describe("own text cues in the app", () => {
   it("own text cues never reach EXAM: only LEARN screens with a text of the learner's own import them", () => {
     const users = Object.entries(sources).filter(([, code]) => /ownText\.ts"|OwnText(?:Cues|Look)\.tsx"|findOwnTextCues|ownTextCues\(/.test(code)).map(([p]) => p.replace(/^.*\//, "")).sort();
     expect(users).toEqual(["DialogueScreen.tsx", "DiscoveryScreen.tsx", "MasterclassScreen.tsx", "MissionScreen.tsx", "OwnTextCues.tsx", "OwnTextLook.tsx", "PhotoSituationRun.tsx", "PictureMissionScreen.tsx",
-      "PracticeScreen.tsx", "R08MissionScreen.tsx", "ReadingScreen.tsx", "StructuredInputRun.tsx", "WorkshopScreen.tsx", "WritingClinicScreen.tsx", "ownText.ts"]);
+      "PracticeScreen.tsx", "R08MissionScreen.tsx", "ReadingScreen.tsx", "SeriesRun.tsx", "StructuredInputRun.tsx", "WorkshopScreen.tsx", "WritingClinicScreen.tsx", "ownText.ts"]);
   });
   it("every practice family a cue names exists in the workshop", () => {
     const ids = new Set(FAMILIES.map(f => f.id));

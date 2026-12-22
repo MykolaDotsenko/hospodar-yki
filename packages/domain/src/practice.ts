@@ -15,6 +15,7 @@
  * Finnish answers are never string-matched because valid variants exist (R03: never punish valid forms).
  * A card no language editor has proofread yet must be shown as such.
  */
+import type { SpeechAct } from "./reactionSeries.ts";
 import { shownChoices } from "./media.ts";
 import { addDiagnostic, dueCards, hasDiagnosticEvidence, INTERVAL_DAYS, localDate, updateCard, withOwnCue, OWN_CUE_MAX_CHARS, type LearnerState, type LocalDate, type Skill } from "./learner.ts";
 
@@ -470,13 +471,15 @@ export function paraphraseCard(i: ParaphraseItem): PracticeCard {
     transfer: { label_uk: "Нова ситуація", text: i.transfer_prompt_fi, lang: "fi" },
   };
 }
-export function reactionCard(i: ReactionItem): PracticeCard {
+/** `act` = the speech act of the situation (speech-acts-v1.json): its moves and set phrases stand beside the model, after the own answer. */
+export function reactionCard(i: ReactionItem, act: SpeechAct | null = null): PracticeCard {
   return {
     id: i.id, kind: "reaction", group: i.domain, attemptSkill: "speaking", transferSkill: "speaking", reviewStatus: "pending_S2",
     prompt: [{ label_uk: "Ситуація", text: i.stimulus_fi, lang: "fi" }, { label_uk: "Мета", text: i.objective_uk, lang: /[а-яіїєґ]/i.test(i.objective_uk) ? "uk" : "fi" }],
     reveal: [
       { label_uk: "Одна з можливих відповідей (не ключ)", text: i.model_answer_fi, lang: "fi" },
-      { label_uk: "Що мало прозвучати", text: i.required_functions_fi.join(" · "), lang: "fi" },
+      ...(act ? [{ label_uk: `${act.name_uk}: що мало прозвучати`, text: act.moves_uk.join(" "), lang: "uk" as const }, { label_uk: "Фрази, які підійдуть ще не раз", text: act.phrases.map(p => p.fi).join("\n"), lang: "fi" as const }]
+        : [{ label_uk: "Що мало прозвучати", text: i.required_functions_fi.join(" · "), lang: "fi" as const }]),
       { label_uk: "Порада", text: i.feedback_uk, lang: /[а-яіїєґ]/i.test(i.feedback_uk) ? "uk" : "fi" },
     ],
     transfer: { label_uk: "Нова ситуація", text: i.transfer_prompt_fi, lang: "fi" },

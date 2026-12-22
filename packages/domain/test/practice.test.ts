@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { addDiagnostic, blankState, completePractice, dueCards, interleaveByGroup, nextPracticeCard, practiceDue, chunkCard, opinionCard, paraphraseCard, practiceEvidence, practiceReducer, practicePreview, practiceView,
-  reactionCard, rektioCard, rektioPatternName, startPractice, validatePracticeCard, PracticeError, type PracticeCard } from "../src/index.ts";
+  reactionCard, rektioCard, rektioPatternName, startPractice, validatePracticeCard, PracticeError, type PracticeCard, type ReactionItem, type SpeechAct } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, root), "utf8"));
 const paraphrase = read("learning/exercises/b1/high-yield/paraphrase-drills.json").items.map(paraphraseCard) as PracticeCard[];
-const reactions = read("learning/exercises/b1/high-yield/speaking-reaction-bank.json").items.map(reactionCard) as PracticeCard[];
+const reactions = read("learning/exercises/b1/high-yield/speaking-reaction-bank.json").items.map((i: ReactionItem) => reactionCard(i)) as PracticeCard[];
 const opinions = read("learning/exercises/b1/high-yield/opinion-argumentation-v1.json").items.map(opinionCard) as PracticeCard[];
 const chunks = read("knowledge/dictionaries/b1/contextual-chunks-v1.json").items.map(chunkCard) as PracticeCard[];
 const rektio = read("knowledge/dictionaries/b1/rektio-v1.json").items.map(rektioCard) as PracticeCard[];
@@ -14,7 +14,7 @@ const all = [...paraphrase, ...reactions, ...opinions, ...chunks, ...rektio];
 
 describe("practice without a hint: existing content now playable (research #26 GL-02)", () => {
   it("every real item of the five banks becomes a valid, unpublished card with a unique id", () => {
-    expect([paraphrase.length, reactions.length, opinions.length, chunks.length, rektio.length]).toEqual([24, 18, 18, 132, 40]);
+    expect([paraphrase.length, reactions.length, opinions.length, chunks.length, rektio.length]).toEqual([24, 54, 18, 132, 40]);
     for (const c of all) expect(validatePracticeCard(c), c.id).toBe(true);
     expect(new Set(all.map(c => c.id)).size).toBe(all.length);
     expect(all.some(c => c.reviewStatus === "published")).toBe(false);
