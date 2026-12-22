@@ -468,7 +468,7 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .place-part h3 { margin: 0; }
 .place-part .part-count { margin: 2px 0 0; }
 .place-part .choices { margin-top: var(--space-sm); }
-.part-rest > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--navy); font-weight: 700; }
+.part-rest > summary { cursor: pointer; min-height: 44px; padding: var(--space-xs) 0; display: flex; align-items: center; color: var(--navy); font-weight: 700; }
 .part-rest > .choices { margin-top: 0; }
 /* «Ще N» inside a level belongs to that level: indented to its rows, lighter than the level line. */
 .part-rest .part-rest > summary { padding-left: var(--space-sm); font-weight: 400; }
@@ -630,6 +630,7 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .discovery-examples li, .photo-words li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--stroke); }
 .discovery-examples li p, .photo-words li p { margin: 0; }
 .discovery-examples li p[lang="fi"], .photo-words li p[lang="fi"] { max-width: 70ch; }
+.discovery-rule { white-space: pre-line; }   /* a longer rule is stored in short paragraphs */
 .fi-affix { white-space: nowrap; }   /* an ending such as «-a/-ä» never breaks at its hyphen */
 mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(--cue-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; }
 [data-appearance="calm"] mark.discovery-target, mark.photo-word { background: var(--white); }

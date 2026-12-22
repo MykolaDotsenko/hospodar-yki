@@ -14881,9 +14881,29 @@
         {
           "file": "apps/web/src/content/pictureMissionPlaces.test.ts",
           "contains": "Kielibuusti transport: six local rights-admitted recordings, one ungraded travel mission each, publisher examples only after first answer"
+        },
+        {
+          "file": "packages/domain/test/corpus-spoken.test.ts",
+          "contains": "spoken and written Finnish: real colloquial sentences, each paired with a standard counterpart; the gap asks the standard form of a held-out sentence and no rule, title, option or example shows its key"
+        },
+        {
+          "file": "packages/domain/test/corpus-spoken.test.ts",
+          "contains": "spoken and written Finnish: a set links to a human recording only where the publisher's own script has a colloquial form of that set"
+        },
+        {
+          "file": "packages/domain/test/corpus-spoken.test.ts",
+          "contains": "spoken and written Finnish: colloquial forms left in a standard-language message are named from a closed list of unambiguous words, never scored"
+        },
+        {
+          "file": "apps/web/e2e/corpus-discovery.spec.ts",
+          "contains": "spoken and written Finnish: what was said is answered before any translation or standard form; the standard form is written, not picked; a colloquial form left in the own message is named, not scored; the set leads to a live recording"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "spoken forms in a formal message: named next to the learner's own text only after the draft is in, as a cue for the own rewrite; a text without them and a message to a friend get no such line"
         }
       ],
-      "gap": "One puhekieli video and dialect voices in the media library; no paired kirjakieli/puhekieli items with register tags. Six publisher-described A2 transport recordings with colloquial Finnish and post-attempt source examples now run in LEARN; acoustic/S2 review and paired standard-language bank remain pending.",
+      "gap": "Since 22.12.2026 «Відкрий правило сам(а)» has a third group «Як говорять — і як пишуть»: 7 sets of attested colloquial sentences (UD Finnish-FTB, CC BY 4.0): what was said is answered first, without translation → rule → pairs with standard counterparts written for the app → the learner writes the standard form of a held-out sentence → key → own message in standard Finnish (ungraded) → day-7 check on another sentence. Colloquial forms left in that message, and in a formal message of the writing clinic, are named from a closed list as a cue, never a score. Proofread by the AI language editor (round 2026-12-22-spoken). Four sets lead to existing Kielibuusti recordings where the publisher's script has the form. Still open: the same sentence spoken and read by human speakers side by side (paired audio), regional varieties beyond a mention, more than one voice per form; the transport recordings' exact wording is not verified by ear; no delayed transfer to real conversations measured.",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {

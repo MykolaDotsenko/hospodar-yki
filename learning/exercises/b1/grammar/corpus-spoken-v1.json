@@ -1,0 +1,613 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-22",
+  "name": "Spoken and written Finnish: real colloquial sentences and their standard counterparts",
+  "kind": "licensed_third_party_derived_example_bank",
+  "count": 7,
+  "method_id": "kirja-puhe",
+  "provenance": {
+    "title": "Universal Dependencies / UD_Finnish-FTB (FTB1U, derived from FinnTreeBank 1 and VISK)",
+    "publisher": "FIN-CLARIN and contributors",
+    "citation": "FIN-CLARIN (2014), Finnish TreeBank 1, UD Finnish FTB. Grammatical example sentences adapted from Iso suomen kielioppi (VISK; Hakulinen et al., 2004).",
+    "source_url": "https://github.com/UniversalDependencies/UD_Finnish-FTB",
+    "source_commit": "bbf7b93e3af7833d7c03e80044ceb3ef2da6229b",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "copyright_notice_url": "https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/master/LICENSE.txt",
+    "transformations": [
+      "Whole sentences selected by hand from the treebank's attested colloquial sentences: everyday, short, with one colloquial feature widely shared across Finland",
+      "Punctuation whitespace normalized; the original tokenized sentence kept in original_text_fi",
+      "standard_fi and prompt_fi are standard-Finnish counterparts written for this app: they are not corpus text",
+      "Ukrainian translations, questions, rules and tasks written for this app"
+    ]
+  },
+  "sets": [
+    {
+      "id": "pk-persoonat",
+      "kind": "register",
+      "title_uk": "Mä, sä, mun, sulla",
+      "focus_uk": "Займенники, від яких у розмові лишається половина",
+      "examples": [
+        {
+          "source_id": "avj3o-7559",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Mulla on kahvi valmistumassa .",
+          "text_fi": "Mulla on kahvi valmistumassa.",
+          "target_fi": "Mulla",
+          "standard_fi": "Minulla on kahvi valmistumassa.",
+          "gloss_uk": "У мене саме вариться кава."
+        },
+        {
+          "source_id": "aie4a-14925",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Mun pitää nyt mennä kotiin ihan heti .",
+          "text_fi": "Mun pitää nyt mennä kotiin ihan heti.",
+          "target_fi": "Mun",
+          "standard_fi": "Minun pitää nyt mennä kotiin ihan heti.",
+          "gloss_uk": "Мені треба просто зараз іти додому."
+        },
+        {
+          "source_id": "q1t4n-16546",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Kenen kanssa sä olet ?",
+          "text_fi": "Kenen kanssa sä olet?",
+          "target_fi": "sä",
+          "standard_fi": "Kenen kanssa sinä olet?",
+          "gloss_uk": "З ким ти?"
+        },
+        {
+          "source_id": "hbgcy-12360",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Sun äiti ei pidä musta .",
+          "text_fi": "Sun äiti ei pidä musta.",
+          "target_fi": "musta",
+          "standard_fi": "Sinun äitisi ei pidä minusta.",
+          "gloss_uk": "Твоїй мамі я не подобаюся."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що каже людина в останньому реченні — «Sun äiti ei pidä musta»?",
+        "options_uk": [
+          "Твоя мама не любить чорного кольору",
+          "Моїй мамі ти не подобаєшся",
+          "Твоїй мамі я не подобаюся"
+        ],
+        "correct_index": 2
+      },
+      "rule_uk": "У розмові minä і sinä стають mä і sä, а з інших форм зникає середина: mun = minun, mulla = minulla, musta = minusta, sun = sinun, sulla = sinulla.\n\nТому musta тут не «чорний», а «мене»: після pitää («любити, подобатися») потрібна форма на -sta/-stä, а від слова «чорний» вона була б mustasta.\n\nПрисвійне закінчення теж здебільшого зникає: sun äiti = sinun äitisi. У різних краях Фінляндії почуєш також mää, sää, mie, sie — це ті самі «я» і «ти».",
+      "new_situation": {
+        "source_id": "fraqi-5861",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Anna mulle se .",
+        "spoken_fi": "Anna mulle se.",
+        "prompt_fi": "Anna ___ se.",
+        "lemma_fi": "mulle",
+        "answer_fi": "minulle",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Дай мені це."
+      },
+      "delayed_check": {
+        "source_id": "jpnxc-10197",
+        "source_file": "fi_ftb-ud-test.conllu",
+        "original_text_fi": "Kysyn sitten sulta Torontosta , kun sä tiedät .",
+        "spoken_fi": "Kysyn sitten sulta Torontosta, kun sä tiedät.",
+        "prompt_fi": "Kysyn sitten ___ Torontosta, kun sinä tiedät.",
+        "lemma_fi": "sulta",
+        "answer_fi": "sinulta",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Тоді про Торонто я запитаю в тебе, ти ж знаєш."
+      },
+      "transfer_prompt_uk": "Напиши стандартною фінською управителю будинку (isännöitsijä): у тебе немає ключа від пральні, а він потрібен тобі завтра.",
+      "heard_in": [
+        "av-a21-julkiset-3",
+        "av-a22-julkiset-6"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-spoken",
+        "content_hash": "sha256:83a4494de2f1e86a7074827e96547242b8ac4d8f9b1d5664cb80460865ff228b"
+      }
+    },
+    {
+      "id": "pk-oon",
+      "kind": "register",
+      "title_uk": "Oon, en mee, tuun",
+      "focus_uk": "Найчастіші дієслова, стиснуті до одного складу",
+      "examples": [
+        {
+          "source_id": "bxkyi-8377.1",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Mä oon vaan näin hyvissä ajoin liikkeellä .",
+          "text_fi": "Mä oon vaan näin hyvissä ajoin liikkeellä.",
+          "target_fi": "oon",
+          "standard_fi": "Minä olen vain näin hyvissä ajoin liikkeellä.",
+          "gloss_uk": "Просто я так завчасно в дорозі."
+        },
+        {
+          "source_id": "hchf0-7304",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Mä en mee kouluun , Dora ilmoitti peitto korvissa .",
+          "text_fi": "Mä en mee kouluun, Dora ilmoitti peitto korvissa.",
+          "target_fi": "mee",
+          "standard_fi": "”Minä en mene kouluun”, Dora ilmoitti peitto korvissa.",
+          "gloss_uk": "«Я не піду до школи», — заявила Дора, натягнувши ковдру по самі вуха."
+        },
+        {
+          "source_id": "m0o2v-6521",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Mä tuun varmaan aika aikaseen tänään .",
+          "text_fi": "Mä tuun varmaan aika aikaseen tänään.",
+          "target_fi": "tuun",
+          "standard_fi": "Minä tulen varmaan aika aikaisin tänään.",
+          "gloss_uk": "Сьогодні я прийду, мабуть, досить рано."
+        },
+        {
+          "source_id": "v84iv-10581",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Ja mä en oo ees varma onk se maanantai vai tiistai",
+          "text_fi": "Ja mä en oo ees varma onk se maanantai vai tiistai",
+          "target_fi": "oo",
+          "standard_fi": "Ja minä en ole edes varma, onko se maanantai vai tiistai.",
+          "gloss_uk": "І я навіть не знаю напевно, понеділок це чи вівторок."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що Дора каже словами «Mä en mee kouluun»?",
+        "options_uk": [
+          "Я не піду до школи",
+          "Я вже в школі",
+          "Мені не подобається школа"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "Найчастіші короткі дієслова в розмові стискаються: oon = olen, en oo = en ole, meen = menen, en mee = en mene, tuun = tulen.\n\nПриголосний усередині зникає, а голосні зливаються в один довгий. Закінчення особи лишається: -n — «я», -t — «ти»; у запереченні особу показує en або et.\n\nТож спершу слухай ці звуки: вони кажуть, хто діє.",
+      "new_situation": {
+        "source_id": "uc4ye-15661",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Musta sä oot kova ihminen .",
+        "spoken_fi": "Musta sä oot kova ihminen.",
+        "prompt_fi": "Minusta sinä ___ kova ihminen.",
+        "lemma_fi": "oot",
+        "answer_fi": "olet",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Як на мене, ти жорстка людина."
+      },
+      "delayed_check": {
+        "source_id": "wvzrg-11874",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Tuu mun kaa kahveelle .",
+        "spoken_fi": "Tuu mun kaa kahveelle.",
+        "prompt_fi": "___ minun kanssani kahville.",
+        "lemma_fi": "Tuu",
+        "answer_fi": "Tule",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Ходи зі мною на каву."
+      },
+      "transfer_prompt_uk": "Напиши стандартною фінською людині, яка веде твої курси: сьогодні тебе не буде на занятті, ти прийдеш завтра.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-spoken",
+        "content_hash": "sha256:6f650e7f79d7e329343bb41066935aa0102d0869bb7ac20f12495ffd6a0ffe8f"
+      }
+    },
+    {
+      "id": "pk-me-mennaan",
+      "kind": "register",
+      "title_uk": "Me ollaan, me mentiin",
+      "focus_uk": "Хто діє, коли після me стоїть незвична форма",
+      "examples": [
+        {
+          "source_id": "cp1wy-6506",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Me ollaan vielä menossa naimisiin ensi kuussa .",
+          "text_fi": "Me ollaan vielä menossa naimisiin ensi kuussa.",
+          "target_fi": "Me ollaan",
+          "standard_fi": "Me olemme vielä menossa naimisiin ensi kuussa.",
+          "gloss_uk": "Ми ще й одружуємося наступного місяця."
+        },
+        {
+          "source_id": "iy0bk-6904",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Ja me maksettiin sulle puolet käteen ennakkoa kuten aina ennenkin .",
+          "text_fi": "Ja me maksettiin sulle puolet käteen ennakkoa kuten aina ennenkin.",
+          "target_fi": "me maksettiin",
+          "standard_fi": "Ja me maksoimme sinulle puolet ennakkona käteen kuten aina ennenkin.",
+          "gloss_uk": "І ми заплатили тобі половину готівкою наперед, як завжди."
+        },
+        {
+          "source_id": "ribfy-16083",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Me ollaan nyt samaa mieltä .",
+          "text_fi": "Me ollaan nyt samaa mieltä.",
+          "target_fi": "Me ollaan",
+          "standard_fi": "Me olemme nyt samaa mieltä.",
+          "gloss_uk": "Тепер ми однієї думки."
+        },
+        {
+          "source_id": "l7xh2-6186",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "\" Me ollaan ammattitaitoinen bändi ja soitetaan missä vaan \"",
+          "text_fi": "\"Me ollaan ammattitaitoinen bändi ja soitetaan missä vaan\"",
+          "target_fi": "soitetaan",
+          "standard_fi": "”Me olemme ammattitaitoinen bändi ja soitamme missä vain.”",
+          "gloss_uk": "«Ми професійний гурт і граємо будь-де»."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Хто кому заплатив у реченні «Ja me maksettiin sulle puolet käteen ennakkoa»?",
+        "options_uk": [
+          "Невідомо хто: просто «було заплачено»",
+          "Ми — тобі",
+          "Ти — нам"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "У розмові «ми» зазвичай стоїть із формою пасиву: me mennään = me menemme, me mentiin = me menimme.\n\nMe може стояти й раніше в реченні: Me ollaan bändi ja soitetaan — обидва дієслова про «нас».\n\nБез me та сама форма може бути закликом (Mennään! — Ходімо!) або справжнім пасивом (Suomessa puhutaan suomea — у Фінляндії говорять фінською). Тож шукай me.\n\nУ стандартній мові закінчення форми «ми» — -mme.",
+      "new_situation": {
+        "source_id": "d93dg-8350",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Me omistetaan tää lafka .",
+        "spoken_fi": "Me omistetaan tää lafka.",
+        "prompt_fi": "Me ___ tämän firman.",
+        "lemma_fi": "omistetaan",
+        "answer_fi": "omistamme",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Ця фірма належить нам."
+      },
+      "delayed_check": {
+        "source_id": "gfgz1-720",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "me päätettiin lähtee",
+        "spoken_fi": "me päätettiin lähtee",
+        "prompt_fi": "Me ___ lähteä.",
+        "lemma_fi": "päätettiin",
+        "answer_fi": "päätimme",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Ми вирішили піти."
+      },
+      "transfer_prompt_uk": "Ви з родиною виїжджаєте з квартири. Напиши власнику стандартною фінською: коли ви переїжджаєте і що вже зробили. Щонайменше два дієслова у формі «ми».",
+      "heard_in": [
+        "av-a21-julkiset-2"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-spoken",
+        "content_hash": "sha256:5009d9b9c2fb095d590c8b805d313907df2414865544d88dbd1e520c0c7fd00f"
+      }
+    },
+    {
+      "id": "pk-ne-tulee",
+      "kind": "register",
+      "title_uk": "Ne yritti, kaverit moikkaa",
+      "focus_uk": "Один чи кілька, якщо дієслово виглядає як однина",
+      "examples": [
+        {
+          "source_id": "uvtfs-12751",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Ne ilmotti sieltä pankista että sun kortti on tullu",
+          "text_fi": "Ne ilmotti sieltä pankista että sun kortti on tullu",
+          "target_fi": "Ne ilmotti",
+          "standard_fi": "He ilmoittivat pankista, että sinun korttisi on tullut.",
+          "gloss_uk": "З банку повідомили, що твоя картка прийшла."
+        },
+        {
+          "source_id": "mhb45-12108",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Ne yritti yhdistää sulle .",
+          "text_fi": "Ne yritti yhdistää sulle.",
+          "target_fi": "Ne yritti",
+          "standard_fi": "He yrittivät yhdistää sinulle.",
+          "gloss_uk": "Вони намагалися переключити дзвінок на тебе."
+        },
+        {
+          "source_id": "r95bg-12112",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "On mukavaa , että kaverit moikkaa kadulla .",
+          "text_fi": "On mukavaa, että kaverit moikkaa kadulla.",
+          "target_fi": "kaverit moikkaa",
+          "standard_fi": "On mukavaa, että kaverit moikkaavat kadulla.",
+          "gloss_uk": "Приємно, що друзі вітаються на вулиці."
+        },
+        {
+          "source_id": "imqi2-15513",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Nää lääkkeet on teillä ollu vissii useita vuosia .",
+          "text_fi": "Nää lääkkeet on teillä ollu vissii useita vuosia.",
+          "target_fi": "Nää lääkkeet on",
+          "standard_fi": "Nämä lääkkeet ovat olleet teillä varmaan useita vuosia.",
+          "gloss_uk": "Ці ліки у вас, мабуть, уже кілька років."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "«Ne yritti yhdistää sulle»: хто намагався переключити дзвінок на тебе?",
+        "options_uk": [
+          "Одна людина",
+          "Якийсь пристрій",
+          "Кілька людей"
+        ],
+        "correct_index": 2
+      },
+      "rule_uk": "Після «вони» і після іменника в множині дієслово в розмові здебільшого має ту саму форму, що й після «він» чи «вона»: ne menee = he menevät, lapset nukkuu = lapset nukkuvat.\n\nПро людей часто кажуть ne (вони) і se (він, вона) замість he і hän — це звична мова, не грубість.\n\nТож один чи кілька, видно не з дієслова, а зі слів ne, nää або з іменника в множині.\n\nУ стандартній мові закінчення множини — -vat/-vät, у минулому часі — -ivat/-ivät.",
+      "new_situation": {
+        "source_id": "gmtih-357",
+        "source_file": "dev.conllu",
+        "original_text_fi": "Ne meni uimaa",
+        "spoken_fi": "Ne meni uimaa",
+        "prompt_fi": "He ___ uimaan.",
+        "lemma_fi": "meni",
+        "answer_fi": "menivät",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Вони пішли плавати."
+      },
+      "delayed_check": {
+        "source_id": "hm358-13595",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Siinä menee joitaki päiviä ennen kuin ne vastaukset tulee .",
+        "spoken_fi": "Siinä menee joitaki päiviä ennen kuin ne vastaukset tulee.",
+        "prompt_fi": "Siinä menee joitakin päiviä, ennen kuin vastaukset ___.",
+        "lemma_fi": "tulee",
+        "answer_fi": "tulevat",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Мине кілька днів, перш ніж прийдуть відповіді."
+      },
+      "transfer_prompt_uk": "Напиши стандартною фінською короткий текст для курсів фінської: що твої друзі або сусіди роблять у вихідні й куди їздять.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-spoken",
+        "content_hash": "sha256:27f0c5abae8ac2853a43f59ba6bf425f2a2f927625462527c2e298b91df7208f"
+      }
+    },
+    {
+      "id": "pk-onks",
+      "kind": "register",
+      "title_uk": "Onks, voinks, ootsä",
+      "focus_uk": "Як упізнати запитання без -ko",
+      "examples": [
+        {
+          "source_id": "hu05h-936",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "\" Ootsä käyny ulkomailla ? \" kysyi pikkupoika toiselta .",
+          "text_fi": "\"Ootsä käyny ulkomailla?\" kysyi pikkupoika toiselta.",
+          "target_fi": "Ootsä",
+          "standard_fi": "”Oletko sinä käynyt ulkomailla?” kysyi pikkupoika toiselta.",
+          "gloss_uk": "«Ти бував за кордоном?» — спитав один хлопчик іншого."
+        },
+        {
+          "source_id": "u5e42-7554",
+          "source_file": "fi_ftb-ud-test.conllu",
+          "original_text_fi": "Onks sulla pää kipee ?",
+          "text_fi": "Onks sulla pää kipee?",
+          "target_fi": "Onks",
+          "standard_fi": "Onko sinulla pää kipeä?",
+          "gloss_uk": "У тебе болить голова?"
+        },
+        {
+          "source_id": "hdrkj-6491",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Voinks mä tulla ?",
+          "text_fi": "Voinks mä tulla?",
+          "target_fi": "Voinks",
+          "standard_fi": "Voinko minä tulla?",
+          "gloss_uk": "Можна мені прийти?"
+        },
+        {
+          "source_id": "x7ar3-16628",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Haluut sä lisää jälkkärii ?",
+          "text_fi": "Haluut sä lisää jälkkärii?",
+          "target_fi": "Haluut sä",
+          "standard_fi": "Haluatko sinä lisää jälkiruokaa?",
+          "gloss_uk": "Хочеш іще десерту?"
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Про що хлопчик питає: «Ootsä käyny ulkomailla?»",
+        "options_uk": [
+          "Чи співрозмовник уже бував за кордоном",
+          "Чи співрозмовник поїде за кордон",
+          "Чи можна поїхати за кордон"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "Питальна частка -ko/-kö в розмові часто звучить як -ks: onks = onko, voinks = voinko.\n\nПеред «ти» частка часто зникає зовсім, а sä прилягає до дієслова й інколи пишеться разом із ним: ootsä = oletko sinä, haluut sä = haluatko sinä. Тоді запитання видно з порядку слів: дієслово стоїть перед sä.\n\nУ стандартній мові запитання без питального слова завжди має -ko/-kö.",
+      "new_situation": {
+        "source_id": "lt3wp-6681",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Tulet sä sitten sinne myyjäisiin ?",
+        "spoken_fi": "Tulet sä sitten sinne myyjäisiin?",
+        "prompt_fi": "___ sinä sitten sinne myyjäisiin?",
+        "lemma_fi": "Tulet",
+        "answer_fi": "Tuletko",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "То ти прийдеш на той ярмарок?"
+      },
+      "delayed_check": {
+        "source_id": "piawe-16629",
+        "source_file": "fi_ftb-ud-test.conllu",
+        "original_text_fi": "Olit sä eilen siel kokouksessa ?",
+        "spoken_fi": "Olit sä eilen siel kokouksessa?",
+        "prompt_fi": "___ sinä eilen siellä kokouksessa?",
+        "lemma_fi": "Olit",
+        "answer_fi": "Olitko",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Ти вчора ходив(ла) на ті збори?"
+      },
+      "transfer_prompt_uk": "Напиши стандартною фінською в спортзал або бібліотеку два запитання: чи відчинено в неділю і чи можна прийти з дитиною.",
+      "heard_in": [
+        "av-a22-julkiset-1"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-spoken",
+        "content_hash": "sha256:65935e881a68cecefa51f0d753292e60302d4a07cd586327bf47f65ceb969b93"
+      }
+    },
+    {
+      "id": "pk-eiku",
+      "kind": "register",
+      "title_uk": "Mut, sit, tää — і eiku",
+      "focus_uk": "Короткі слова, на яких тримається зміст",
+      "examples": [
+        {
+          "source_id": "kn1pi-5003",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Tää on vähän hassu juttu !",
+          "text_fi": "Tää on vähän hassu juttu!",
+          "target_fi": "Tää",
+          "standard_fi": "Tämä on vähän hassu juttu!",
+          "gloss_uk": "Це трохи кумедна історія!"
+        },
+        {
+          "source_id": "eeapj-5097",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Sit meil oli kauheen mukavaa .",
+          "text_fi": "Sit meil oli kauheen mukavaa.",
+          "target_fi": "Sit",
+          "standard_fi": "Sitten meillä oli kauhean mukavaa.",
+          "gloss_uk": "Потім нам було страшенно весело."
+        },
+        {
+          "source_id": "sic02-16324",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Mut kello on viistoista yli .",
+          "text_fi": "Mut kello on viistoista yli.",
+          "target_fi": "Mut",
+          "standard_fi": "Mutta kello on viisitoista yli.",
+          "gloss_uk": "Але вже п'ятнадцять хвилин по."
+        },
+        {
+          "source_id": "ci4a2-9495",
+          "source_file": "fi_ftb-ud-test.conllu",
+          "original_text_fi": "Sä sanoit et se lähtee perjantaina ei ku lauantaina veks .",
+          "text_fi": "Sä sanoit et se lähtee perjantaina ei ku lauantaina veks.",
+          "target_fi": "ei ku",
+          "standard_fi": "Sinä sanoit, että se lähtee pois perjantaina, ei vaan lauantaina.",
+          "gloss_uk": "За твоїми словами, від'їзд у п'ятницю… ні, у суботу."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Коли від'їзд, якщо кажуть: «se lähtee perjantaina ei ku lauantaina»?",
+        "options_uk": [
+          "У п'ятницю",
+          "У суботу",
+          "У п'ятницю або в суботу"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "Короткі слова в розмові стають ще коротшими: mut = mutta, sit = sitten, et = että, ku = kun або kuin, tää = tämä. А tuo звучить як toi.\n\nЗважай на et: це і «що» (sanoit et se lähtee), і «ти не» (et lähde).\n\nEi ku (пишуть і eiku) посеред фрази означає «ні, тобто…»: людина виправляє себе, і правильне те, що сказано після нього. На початку відповіді eiku — це просто «та ні»: Eiku mä jään tossa.\n\nКоли слухаєш, не записуй перший день чи час, доки фраза не закінчилася.",
+      "new_situation": {
+        "source_id": "r4fuh-16234",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Otat sä Arto tän vauvan .",
+        "spoken_fi": "Otat sä Arto tän vauvan.",
+        "prompt_fi": "Otatko sinä, Arto, ___ vauvan?",
+        "lemma_fi": "tän",
+        "answer_fi": "tämän",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Арто, візьмеш це немовля?"
+      },
+      "delayed_check": {
+        "source_id": "qsikp-9240",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "noi teidän lapset niin tuleeks ne kaikki .",
+        "spoken_fi": "noi teidän lapset niin tuleeks ne kaikki.",
+        "prompt_fi": "Tulevatko ___ teidän lapsenne kaikki?",
+        "lemma_fi": "noi",
+        "answer_fi": "nuo",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "А ті ваші діти, вони всі прийдуть?"
+      },
+      "transfer_prompt_uk": "Напиши стандартною фінською оголошення для мешканців будинку: збори не в п'ятницю, а в суботу. Поясни чому. Ужий хоча б два слова з цих: tämä, mutta, että, sitten.",
+      "heard_in": [
+        "av-a22-julkiset-6",
+        "av-a21-koirasuomea-1"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-spoken",
+        "content_hash": "sha256:6e8884cc7a251ea6cefe1828b5d54be13603cb8c922a1ca4de7c3230924ebde2"
+      }
+    },
+    {
+      "id": "pk-tehny",
+      "kind": "register",
+      "title_uk": "Tehny, ollu, miks",
+      "focus_uk": "Кінець слова, якого не чути",
+      "examples": [
+        {
+          "source_id": "hm8eb-827",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "No onks teil ollu kivaa siellä ?",
+          "text_fi": "No onks teil ollu kivaa siellä?",
+          "target_fi": "ollu",
+          "standard_fi": "No, onko teillä ollut kivaa siellä?",
+          "gloss_uk": "Ну що, вам там було добре?"
+        },
+        {
+          "source_id": "hyode-14772",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Mitä sinä oot tänään tehny ?",
+          "text_fi": "Mitä sinä oot tänään tehny?",
+          "target_fi": "tehny",
+          "standard_fi": "Mitä sinä olet tänään tehnyt?",
+          "gloss_uk": "Що ти сьогодні робив(ла)?"
+        },
+        {
+          "source_id": "eykv8-9299",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Mä olen unohtanu kukkaron kotiin .",
+          "text_fi": "Mä olen unohtanu kukkaron kotiin.",
+          "target_fi": "unohtanu",
+          "standard_fi": "Minä olen unohtanut kukkaron kotiin.",
+          "gloss_uk": "Я забув(ла) гаманець удома."
+        },
+        {
+          "source_id": "dqzfh-15200",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Miks sun pitää aina olla myöhässä ?",
+          "text_fi": "Miks sun pitää aina olla myöhässä?",
+          "target_fi": "Miks",
+          "standard_fi": "Miksi sinun pitää aina olla myöhässä?",
+          "gloss_uk": "Чому ти завжди мусиш запізнюватися?"
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Про що питають: «No onks teil ollu kivaa siellä?»",
+        "options_uk": [
+          "Чи буде вам там цікаво",
+          "Чи було вам там добре",
+          "Чи є там щось гарне"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "У розмові часто не чути кінцевого -t у минулих формах на -ut/-yt: tehny = tehnyt, ollu = ollut.\n\nУ багатьох словах на -si зникає й кінцеве -i: miks = miksi, anteeks = anteeksi, kuus = kuusi.\n\nАле -t, що означає «ти» або множину, лишається: sä oot, lapset. Минулий час упізнавай за парою слів: oot tehny — «ти зробив(ла)».\n\nУ стандартній мові -t і -i пишуть завжди; форми без них звичні в чаті з друзями, але не в офіційному листі.",
+      "new_situation": {
+        "source_id": "gnc18-16066",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Kerro Marjut keneltä sä oot saanu tän .",
+        "spoken_fi": "Kerro Marjut keneltä sä oot saanu tän.",
+        "prompt_fi": "Kerro, Marjut, keneltä sinä olet ___ tämän.",
+        "lemma_fi": "saanu",
+        "answer_fi": "saanut",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Мар'ют, скажи, від кого ти це отримала."
+      },
+      "delayed_check": {
+        "source_id": "lhvxw-12213",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "sä et oo maksanu tätä vielä vaan .",
+        "spoken_fi": "sä et oo maksanu tätä vielä vaan.",
+        "prompt_fi": "Sinä et vain ole vielä ___ tätä.",
+        "lemma_fi": "maksanu",
+        "answer_fi": "maksanut",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Просто ти ще не заплатив(ла) за це."
+      },
+      "transfer_prompt_uk": "Напиши стандартною фінською до служби підтримки інтернет-магазину: що ти вже зробив(ла) (щонайменше дві дії) і чого ще не отримав(ла).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-spoken",
+        "content_hash": "sha256:f9493cc7a954e2ca2740283cb2d38dc72491215acb6e5374c138ccc82cb9164f"
+      }
+    }
+  ]
+}

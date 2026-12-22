@@ -14,6 +14,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { SpokenForms } from "../ui/SpokenForms.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 
 type Snap = { state: LearnerState; revision: number };
@@ -383,6 +384,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
           <p className="muted">{v.model.note_uk}</p>
           <h2>Твій текст</h2>
           <div className="prompt transcript" lang="fi">{v.ownDraft}</div>
+          {clinicTaskKind(item) === "formal" && <SpokenForms text={v.ownDraft ?? ""} testId="clinic-spoken-left" />}
           {ownPlan && <><h2>Твій план</h2><p className="plan-back" data-testid="clinic-plan">{ownPlan}</p>
             <p className="muted">Порівняй: чи все з плану є в тексті й у зразку? Це самоперевірка, не оцінка.</p></>}
           <div className="actions"><button type="button" className="btn" disabled={working}

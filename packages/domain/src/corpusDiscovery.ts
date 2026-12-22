@@ -21,7 +21,9 @@ import { completeMission, localDate, normalizeFinnish, plusLocalDays, type Learn
 export const DISCOVERY_CHECK_DAYS = 7;
 const MAX_TEXT = 1600;
 
-export interface DiscoveryExample { source_id: string; text_fi: string; target_fi: string; gloss_uk: string }
+export interface DiscoveryExample { source_id: string; text_fi: string; target_fi: string; gloss_uk: string;
+  /** Spoken/written pair (method kirja-puhe): the same thing in standard Finnish, written for this app, not corpus text. Never shown before the hypothesis. */
+  standard_fi?: string }
 export interface DiscoveryGap {
   source_id: string; prompt_fi: string; lemma_fi: string; answer_fi: string; accepted_alternatives_fi: string[]; translation_uk: string;
   /**
@@ -31,11 +33,19 @@ export interface DiscoveryGap {
    * second pick between the two left would be a coin toss, not self-repair.
    */
   choices_fi?: string[];
+  /** Spoken/written pair: the real colloquial sentence. `prompt_fi` is then its standard counterpart, `lemma_fi` the colloquial form to be written in standard Finnish. */
+  spoken_fi?: string;
 }
 export interface DiscoverySet {
   id: string; title_uk: string; focus_uk: string;
-  /** "collocation": a verb + noun collocation set (corpus-collocation-noticing); absent: a word-form set (guided-corpus-discovery). */
-  kind?: "collocation";
+  /**
+   * "collocation": a verb + noun collocation set (corpus-collocation-noticing); "register": real colloquial sentences and
+   * their standard counterparts (kirja-puhe): the question asks what was said, so no translation or standard form is
+   * shown before the learner's own answer; absent: a word-form set (guided-corpus-discovery).
+   */
+  kind?: "collocation" | "register";
+  /** Missions with a licensed human recording whose publisher script contains the set's colloquial form. */
+  heard_in?: string[];
   examples: DiscoveryExample[];
   hypothesis: { question_uk: string; options_uk: string[]; correct_index: number };
   rule_uk: string;
@@ -189,4 +199,24 @@ export function restoreDiscoveryDraft(raw: unknown, set: DiscoverySet, state: Pi
   const session = replayDiscovery(set, mode, d.events);
   if (!session || session.phase === "done" || d.events.length === 0) return null;
   return { draft: { ...d, events: d.events.map(e => ({ ...e })) }, session };
+}
+
+/**
+ * Colloquial forms left in a text that was asked for in standard Finnish (kirja-puhe). A closed list of whole words that
+ * have no other meaning in standard Finnish: «sää» (also "weather"), «multa» (also "soil"), «toi» (also "brought"),
+ * «musta» (also "black"), «et» (also "you do not"), «nää» (nämä, sinä or näe), «ne» and «me» are left out on purpose.
+ * «mut» is colloquial either way, so both of its standard forms are named. A noticing cue after the learner's own text, never a score: a text without a
+ * match is not thereby correct, and a colloquial form is no mistake in a message to a friend.
+ */
+const SPOKEN_FORMS: Readonly<Record<string, string>> = {
+  mä: "minä", mää: "minä", sä: "sinä", mun: "minun", sun: "sinun", mulla: "minulla", sulla: "sinulla", mulle: "minulle", sulle: "sinulle",
+  sulta: "sinulta", mut: "mutta / minut", sit: "sitten", tää: "tämä", tän: "tämän", oon: "olen", oot: "olet", meen: "menen", meet: "menet",
+  tuun: "tulen", tuut: "tulet", onks: "onko", voinks: "voinko", saanks: "saanko", ootko: "oletko", ootsä: "oletko sinä", miks: "miksi", anteeks: "anteeksi",
+  ollu: "ollut", tehny: "tehnyt", käyny: "käynyt", saanu: "saanut", maksanu: "maksanut", tullu: "tullut", menny: "mennyt",
+};
+export function spokenForms(text: string): Array<{ spoken: string; standard: string }> {
+  const out = new Map<string, string>();
+  for (const w of text.normalize("NFC").toLocaleLowerCase("fi-FI").match(/[\p{L}]+/gu) ?? [])
+    if (Object.hasOwn(SPOKEN_FORMS, w)) out.set(w, SPOKEN_FORMS[w]!);
+  return [...out].map(([spoken, standard]) => ({ spoken, standard }));
 }

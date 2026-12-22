@@ -3129,6 +3129,54 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-spoken",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-spoken.md",
+      "not_checked_uk": "Словники й VISK у мережі були недоступні; складність на учнях не виміряно.",
+      "files": [
+        "learning/exercises/b1/grammar/corpus-spoken-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/corpus-spoken-v1.json",
+          "id": "pk-persoonat"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-spoken-v1.json",
+          "id": "pk-oon"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-spoken-v1.json",
+          "id": "pk-me-mennaan"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-spoken-v1.json",
+          "id": "pk-ne-tulee"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-spoken-v1.json",
+          "id": "pk-onks"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-spoken-v1.json",
+          "id": "pk-eiku"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-spoken-v1.json",
+          "id": "pk-tehny"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [
