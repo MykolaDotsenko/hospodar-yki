@@ -203,13 +203,14 @@ export function restoreDiscoveryDraft(raw: unknown, set: DiscoverySet, state: Pi
 
 /**
  * Colloquial forms left in a text that was asked for in standard Finnish (kirja-puhe). A closed list of whole words that
- * have no other meaning in standard Finnish: «toi» (also "brought"), «musta» (also "black"), «et» (also "you do not"),
- * «ne» and «me» are left out on purpose. A noticing cue after the learner's own text, never a score: a text without a
+ * have no other meaning in standard Finnish: «sää» (also "weather"), «multa» (also "soil"), «toi» (also "brought"),
+ * «musta» (also "black"), «et» (also "you do not"), «nää» (nämä, sinä or näe), «ne» and «me» are left out on purpose.
+ * «mut» is colloquial either way, so both of its standard forms are named. A noticing cue after the learner's own text, never a score: a text without a
  * match is not thereby correct, and a colloquial form is no mistake in a message to a friend.
  */
 const SPOKEN_FORMS: Readonly<Record<string, string>> = {
-  mä: "minä", mää: "minä", sä: "sinä", sää: "sinä", mun: "minun", sun: "sinun", mulla: "minulla", sulla: "sinulla", mulle: "minulle", sulle: "sinulle",
-  multa: "minulta", sulta: "sinulta", mut: "mutta", sit: "sitten", tää: "tämä", tän: "tämän", nää: "nämä", oon: "olen", oot: "olet", meen: "menen", meet: "menet",
+  mä: "minä", mää: "minä", sä: "sinä", mun: "minun", sun: "sinun", mulla: "minulla", sulla: "sinulla", mulle: "minulle", sulle: "sinulle",
+  sulta: "sinulta", mut: "mutta / minut", sit: "sitten", tää: "tämä", tän: "tämän", oon: "olen", oot: "olet", meen: "menen", meet: "menet",
   tuun: "tulen", tuut: "tulet", onks: "onko", voinks: "voinko", saanks: "saanko", ootko: "oletko", ootsä: "oletko sinä", miks: "miksi", anteeks: "anteeksi",
   ollu: "ollut", tehny: "tehnyt", käyny: "käynyt", saanu: "saanut", maksanu: "maksanut", tullu: "tullut", menny: "mennyt",
 };

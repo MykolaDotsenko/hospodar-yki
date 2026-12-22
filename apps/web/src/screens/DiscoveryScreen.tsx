@@ -138,7 +138,7 @@ export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initial
           return (
             <li key={s.id}><button type="button" className="choice" data-opens={`discovery:${s.id}`} onClick={() => { setLastKind(g.kind); if (runs) setOpen(runOf(s)); else setReread(s); }}>
               <span><Uk text={s.title_uk} /></span>
-              {st.state !== "due" && <span className="choice-uk"><Uk text={s.focus_uk} /></span>}   {/* the focus names the rule: not before the check */}
+              {(st.state === "waiting" || st.state === "done") && <span className="choice-uk"><Uk text={s.focus_uk} /></span>}   {/* the focus names the rule: not before the own hypothesis, nor before the check */}
               <small>{note(s, st)}{runs ? "" : " · переглянути речення і правило"}</small>
             </button></li>
           );
@@ -352,7 +352,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
           {learner && check && <p>Набір пройдено. Речення і правило можна переглянути зі списку.</p>}
           {learner && saving!.onMission && heard.length > 0 && (
             <>
-              <p id="discovery-heard">Послухай, як таку розмовну форму вимовляють люди:</p>
+              <p id="discovery-heard">Живий запис, де за сценарієм видавця є така розмовна форма, — спробуй її почути:</p>
               <ul className="choices" aria-labelledby="discovery-heard">
                 {heard.map(m => <li key={m.lesson.lesson_id}><button type="button" className="choice" onClick={() => saving!.onMission!(m.lesson.lesson_id)}><span>{missionTitle(m)}</span><small>живий запис і завдання</small></button></li>)}
               </ul>

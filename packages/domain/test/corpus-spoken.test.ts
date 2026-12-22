@@ -57,10 +57,15 @@ describe("spoken and written Finnish (kirja-puhe)", () => {
 
   it("spoken and written Finnish: colloquial forms left in a standard-language message are named from a closed list of unambiguous words, never scored", () => {
     expect(d.spokenForms("Moi! Mä oon kipee, mut tuun huomenna.")).toEqual([
-      { spoken: "mä", standard: "minä" }, { spoken: "oon", standard: "olen" }, { spoken: "mut", standard: "mutta" }, { spoken: "tuun", standard: "tulen" }]);
+      { spoken: "mä", standard: "minä" }, { spoken: "oon", standard: "olen" }, { spoken: "mut", standard: "mutta / minut" }, { spoken: "tuun", standard: "tulen" }]);
     expect(d.spokenForms("MÄ tulen. Mä odotan.")).toEqual([{ spoken: "mä", standard: "minä" }]);       // each form once
     // words that also exist in standard Finnish are never flagged
     expect(d.spokenForms("Hän toi minulle mustan laukun, mutta musta takki puuttuu. Et ole kotona. Ne ovat pöydällä. Me menemme.")).toEqual([]);
+    expect(d.spokenForms("Hyvä sää! Ostin multaa: multa oli halpaa.")).toEqual([]);                      // «weather», «soil»
+    const standard: string[] = [...json("b1/reading-library/graded-reading-v1.json").items.map((i: { text_fi: string }) => i.text_fi),
+      ...json("b1/high-yield/writing-repair-clinic.json").items.map((i: { model_fi: string }) => i.model_fi)];
+    expect(standard.length).toBeGreaterThan(70);
+    for (const t of standard) expect(d.spokenForms(t), t.slice(0, 60)).toEqual([]);                        // no false cue in the app's own standard texts
     expect(d.spokenForms("")).toEqual([]);
     const set = sets[0]!;
     let s = d.advanceDiscovery(d.createDiscovery(set, "check"), set, { type: "SUBMIT_GAP", answer: set.delayed_check.answer_fi });

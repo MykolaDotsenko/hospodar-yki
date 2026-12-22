@@ -5,7 +5,7 @@ import { openReviewer } from "./helpers.ts";
 
 /** «Відкрий правило сам(а)» (guided-corpus-discovery): real sentences → own hypothesis → rule → new sentence → own sentence; day-7 check. */
 type Gap = { prompt_fi: string; answer_fi: string; lemma_fi: string };
-type Set = { id: string; title_uk: string; examples: { text_fi: string; target_fi: string }[]; hypothesis: { options_uk: string[]; correct_index: number };
+type Set = { id: string; title_uk: string; focus_uk: string; examples: { text_fi: string; target_fi: string }[]; hypothesis: { options_uk: string[]; correct_index: number };
   rule_uk: string; new_situation: Gap; delayed_check: Gap };
 const sets: Set[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/grammar/corpus-discovery-v1.json", import.meta.url), "utf8")).sets;
 const set = sets.find(s => s.id === "cd-numeral-par")!;
@@ -30,6 +30,7 @@ test("corpus discovery: hypothesis frozen before the rule, first answer before t
   await expect(rows(page)).toHaveCount(sets.length);
   await expect(page.locator("main")).toContainText("FinnTreeBank / UD Finnish-FTB (FIN-CLARIN), CC BY 4.0");   // attribution where the sentences are used
   expect(await serious(page)).toEqual([]);
+  for (const x of sets) await expect(page.locator("main")).not.toContainText(x.focus_uk);       // the focus line states the rule: not before the own hypothesis
   await rows(page).filter({ hasText: set.title_uk }).click();
 
   await expect(page.getByRole("heading", { name: "Що спільного?" })).toBeFocused();
@@ -72,6 +73,7 @@ test("corpus discovery: hypothesis frozen before the rule, first answer before t
   // Before day 7 the set only rereads (examples + rule), never the check sentence.
   await page.getByRole("button", { name: "До списку" }).click();
   await expect(rows(page).filter({ hasText: set.title_uk })).toContainText("перевірка на новому реченні — через 7 днів");
+  await expect(rows(page).filter({ hasText: set.title_uk })).toContainText(set.focus_uk);       // after the run it helps to recall
   await rows(page).filter({ hasText: set.title_uk }).click();
   await expect(page.getByRole("heading", { name: set.title_uk })).toBeFocused();
   await expect(page.locator("main")).not.toContainText(set.delayed_check.prompt_fi.split("___")[0]!.trim());
@@ -223,8 +225,8 @@ test("spoken and written Finnish: what was said is answered before any translati
   expect(await serious(page)).toEqual([]);
 
   // The form is then met in a real voice: a licensed recording with its own task.
-  await expect(page.getByRole("list", { name: /Послухай, як таку розмовну форму/ }).getByRole("button")).toHaveCount(sp.heard_in!.length);
-  await page.getByRole("list", { name: /Послухай, як таку розмовну форму/ }).getByRole("button").first().click();
+  await expect(page.getByRole("list", { name: /Живий запис, де за сценарієм видавця/ }).getByRole("button")).toHaveCount(sp.heard_in!.length);
+  await page.getByRole("list", { name: /Живий запис, де за сценарієм видавця/ }).getByRole("button").first().click();
   await expect(page.locator("audio").first()).toBeVisible();
 
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
