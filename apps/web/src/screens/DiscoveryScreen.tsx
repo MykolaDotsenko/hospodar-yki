@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { advanceDiscovery, completeDiscovery, createDiscovery, discoveryDraft, discoveryGap, discoveryModeNow, discoveryOutcomes, discoveryStatus,
   localDate, restoreDiscoveryDraft, type DiscoveryEvent, type DiscoveryExample, type DiscoveryGap, type DiscoveryMode, type DiscoverySession,
   type DiscoverySet, type DiscoveryStatus, type LearnerState } from "@hospodar/domain";
@@ -170,7 +170,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, saving }: { set: Disc
   const heading = useRef<HTMLHeadingElement>(null);
   const gap = discoveryGap(set, session.mode);
   const check = session.mode === "check";
-  useEffect(() => { heading.current?.focus(); }, [session.phase]);
+  useLayoutEffect(() => { heading.current?.focus(); }, [session.phase]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

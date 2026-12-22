@@ -1,3 +1,4 @@
+import { openPictures } from "./helpers.ts";
 import { expect, test, type Page } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS } from "./helpers";
 
@@ -120,8 +121,8 @@ test("media rules · delayed listening check: quiet, no text before the answer; 
 
 test("media rules · voice mission: quiet until started, no browser speed menu; a slower voice before the first answer waits at 1× until the help is saved, and the help survives a reload", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
-  await page.getByRole("list", { name: "Місії з живим голосом" }).getByRole("button", { name: /Магазин: попросити повторити/ }).click();
+  await openPictures(page);
+  await page.getByTestId("voice-missions").getByRole("button", { name: /Магазин: попросити повторити/ }).click();
   await expect(page.locator("audio")).toHaveCount(1);
   expect(await quiet(page)).toBe(true);
   expect(await noBrowserSpeedMenu(page)).toBe(true);

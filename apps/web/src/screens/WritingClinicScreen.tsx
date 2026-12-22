@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, clinicEvidence, clinicReducer, clinicView, startClinic, ClinicError, CLINIC_MAX_CHARS, CLINIC_PLAN_FRAME_UK, CLINIC_PLAN_MAX_CHARS,
   clinicTaskKind, placeOfTheme, type ClinicEvent, type ClinicItem, type ClinicSession, type ClinicTaskKind, type LearnerState, knownTaskIds } from "@hospodar/domain";
 import { clinicItems, contentFirstHint, FOCUS_UK, writingCriteria } from "../content/writingClinic.ts";
@@ -139,7 +139,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
   const [planStep, setPlanStep] = useState<"none" | "editing" | "done">("none");
   const [plan, setPlan] = useState("");
   const ownPlan = planStep === "done" && plan.trim() ? plan.trim() : null;
-  useEffect(() => { heading.current?.focus(); }, [s.phase]);
+  useLayoutEffect(() => { heading.current?.focus(); }, [s.phase]);
 
   function currentText() {
     // onInput captures the exact value synchronously even before React commits a fast final change.

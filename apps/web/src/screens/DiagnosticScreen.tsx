@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { addDiagnostic, diagnosticEvidence, diagnosticListeningRepeat, diagnosticProbesUsed, diagnosticReadingRepeat, diagnosticReducer, diagnosticSummary, diagnosticView, keepFirstAttempts,
   listeningProbeFor, startDiagnostic, DiagnosticError, PRODUCTION_MAX_CHARS, type DiagnosticEvent, type DiagnosticSession, type LearnerState } from "@hospodar/domain";
 import { baseline as B, probeMedia } from "../content/diagnostic.ts";
@@ -86,7 +86,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen
   // A step starts at its heading; the next reading question takes the focus in place (no jump above the text on a phone).
   const questionRef = useRef<HTMLSpanElement>(null);
   const lastStep = useRef<string | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (loaded.kind !== "ready" || loaded.blocked) return;
     const sameStep = lastStep.current === s.step; lastStep.current = s.step;
     if (sameStep && (s.step === "reading" || s.step === "listening") && questionRef.current) questionRef.current.focus();

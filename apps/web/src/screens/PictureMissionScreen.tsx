@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from "react";
 import { addDiagnostic, localDate, pictureEarlierTransfer, pictureEvidence, pictureRecall, pictureRecallEvidence, pictureRecallSkill, pictureRecallSubject,
   pictureReducer, pictureView, recallsOpenToday, startPicture, NORMAL_RATE, PICTURE_MAX_CHARS, SUPPORT_RATE,
   glossBaseParts, glossMarks, markedWordIds, scheduleMarkedWords, type PhotoWords,
@@ -18,7 +18,7 @@ import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { LaterRecallRun } from "../ui/LaterRecallRun.tsx";
 import { pictureRecallTexts, readPictureRecallDraft } from "../storage/practiceDrafts.ts";
-import { dateUk, whenUk } from "../ui/formatUk.ts";
+import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { WordsScheduled } from "../ui/WordGlosses.tsx";
@@ -123,6 +123,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
       <small>{x.lesson.level} · {done.has(`${x.lesson.lesson_id}-transfer`) ? `уже пройдено${recallNote(pictureRecall(x.lesson, snapshot.state, today), today)}` : x.audio ? "голос і фото → нова ситуація" : "фото → нова ситуація"}</small>
     </button></li>
   );
+  const levelRow = (x: Mission): LevelRow => ({ level: x.lesson.level, done: done.has(`${x.lesson.lesson_id}-transfer`), row: row(x) });
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="pm-title">
       <Eyebrow accent="speaking">Навчання · фото-місії</Eyebrow>
@@ -147,14 +148,47 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
         <>
           <h2>З живим голосом</h2>
           <p className="muted">Короткий запис живого голосу й фото: послухай, відповідай сам(а), потім — приклади й нова ситуація без фото й запису.</p>
-          <ul className="choices" aria-label="Місії з живим голосом">{withVoice.map(row)}</ul>
+          <LevelLists label="Місії з живим голосом" noun={["запис", "записи", "записів"]} testId="voice-missions" items={withVoice.map(levelRow)} />
           <h2>Опиши фото</h2>
         </>
       )}
-      <ul className="choices" aria-label="Фото-місії">{photoOnly.map(row)}</ul>
+      <LevelLists label="Фото-місії" noun={["фото", "фото", "фото"]} testId="photo-missions" items={photoOnly.map(levelRow)} />
       {photoSituations.length > 0 && <SituationList state={snapshot.state} onOpen={setSituation} />}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
+  );
+}
+
+/**
+ * A long list by level: one line per level with how much of it is done, the learner's level open. Open first is the level
+ * of something unfinished, else the first level with new tasks from the highest one already practised here.
+ */
+interface LevelRow { level: string; done: boolean; unfinished?: boolean; row: ReactElement }
+const ROWS_SHOWN = 3;
+function LevelLists({ label, noun, testId, items }: { label: string; noun: [string, string, string]; testId: string; items: LevelRow[] }) {
+  const levels = [...new Set(items.map(x => x.level))].sort();
+  const reached = items.filter(x => x.done).map(x => x.level).sort().at(-1) ?? "";
+  const fresh = (l: string) => items.some(x => x.level === l && !x.done);
+  const start = items.find(x => x.unfinished)?.level ?? levels.find(l => l >= reached && fresh(l)) ?? levels.find(fresh) ?? levels[0];
+  return (
+    <div data-testid={testId}>
+      {levels.map(level => {
+        const all = items.filter(x => x.level === level);
+        const rank = (x: LevelRow) => x.unfinished ? 0 : x.done ? 2 : 1;
+        const rows = [...all].sort((x, y) => rank(x) - rank(y)).map(x => x.row);
+        const passed = all.filter(x => x.done).length, rest = rows.slice(ROWS_SHOWN);
+        return (
+          <details key={level} className="part-rest" open={level === start} data-testid={`${testId}-${level}`}>
+            <summary><span>{level} · {countUk(all.length, noun)}{passed > 0 && ` · пройдено ${passed}`}</span></summary>
+            <ul className="choices" aria-label={`${label} ${level}`}>{rows.slice(0, ROWS_SHOWN)}</ul>
+            {rest.length > 0 && <details className="part-rest">
+              <summary>Ще {countUk(rest.length, noun)}</summary>
+              <ul className="choices" aria-label={`${label} ${level}: решта`}>{rest}</ul>
+            </details>}
+          </details>
+        );
+      })}
+    </div>
   );
 }
 
@@ -163,20 +197,17 @@ function SituationList({ state, onOpen }: { state: LearnerState; onOpen: (x: Pho
   const known = knownTaskIds(state);
   const stored = situationDrafts.read();
   const unfinished = new Set(photoSituations.filter(x => restoreSituationDraft(stored[x.item.id], x.item, state)).map(x => x.item.id));
-  const rank = (x: PhotoSituationEntry) => unfinished.has(x.item.id) ? 0 : situationDone(x.item, known) ? 2 : 1;
-  const ordered = [...photoSituations].sort((a, b) => rank(a) - rank(b));
   return (
     <section aria-labelledby="ps-list">
       <h2 id="ps-list">Фото → ситуація YKI</h2>
       <p className="muted">На фото є факт, без якого завдання не виконати: напис, номер, табличка. Спершу знайди його, потім напиши повідомлення за трьома пунктами — як у письмовій частині YKI. Наостанок ситуація змінюється, і ти відповідаєш уже без фото.</p>
-      <ul className="choices" aria-label="Фото → ситуація YKI">
-        {ordered.map(x => (
+      <LevelLists label="Фото → ситуація YKI" noun={["ситуація", "ситуації", "ситуацій"]} testId="photo-situations" items={photoSituations.map(x => ({
+        level: x.item.level, done: situationDone(x.item, known), unfinished: unfinished.has(x.item.id), row: (
           <li key={x.item.id}><button type="button" className="choice" data-opens={`situation:${x.item.id}`} onClick={() => onOpen(x)}>
             <span><UkWithFi text={x.item.title_uk} /></span>
             <small>{x.item.level} · {unfinished.has(x.item.id) ? "незавершене — продовжиться з того самого кроку" : situationDone(x.item, known) ? "уже пройдено · можна ще раз" : "факт із фото → повідомлення → нова ситуація"}</small>
           </button></li>
-        ))}
-      </ul>
+        ) }))} />
       <TrustNote many of={photoSituations.map(x => x.item)} />
     </section>
   );
@@ -206,7 +237,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [rate, setRate] = useState<number>(NORMAL_RATE);
   const v = pictureView(s, lesson);
-  useEffect(() => { heading.current?.focus(); setRate(NORMAL_RATE); }, [s.phase]);     // a new step's player starts at 1×
+  useLayoutEffect(() => { heading.current?.focus(); setRate(NORMAL_RATE); }, [s.phase]);     // a new step's player starts at 1×
 
   function checkpoint(state: PictureSession, input: string): Promise<void> {
     const payload = picturePayload(state, input, m);

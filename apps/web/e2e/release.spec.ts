@@ -1,3 +1,4 @@
+import { openPictures } from "./helpers.ts";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
 
@@ -130,7 +131,7 @@ test.describe("release build outdoor intake", () => {
   test.use({ baseURL: "http://127.0.0.1:4174/" });
   test("new licensed media mission reaches release; once proofread (round 2026-12-21-media18) it carries no not-yet-proofread note", async ({ page }) => {
     await home(page);
-    await page.getByTestId("nav-pictures").click();
+    await openPictures(page);
     await page.getByRole("button", { name: /Невимушена розмова: погода/ }).click();
     await expect(page.getByTestId("voice-source").locator("audio")).toHaveAttribute("src", /koirasuomea-3/);
     await expect(page.locator(".draft-note")).toHaveCount(0);

@@ -2891,6 +2891,244 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-photos",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-photos.md",
+      "not_checked_uk": "Перевірено 21 нову фото-місію, 21 набір слів і 12 ситуацій разом із самими фото. Чи діють таблички й об'їзди сьогодні, не перевірено; складність на учнях не виміряно.",
+      "files": [
+        "learning/exercises/a1/image-led/lessons.json",
+        "learning/exercises/a1/image-led/photo-words-v1.json",
+        "learning/exercises/a1/image-led/photo-situations-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-water-pump"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-closed-bench"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-sauna-sign"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-hospital-signpost"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-parcel-locker"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-yard-path"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-street-works"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a1-picture-classroom"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-mail-carrier"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-health-centre-doors"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-reading-hall"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-park-flea-market"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-neighbourhood-event"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-construction-site"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-library-reservations"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-woodturning"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-old-drying-rack"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a1-picture-market-food"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "a2-picture-no-winter-care"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-closed-underpass"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/lessons.json",
+          "id": "b1-picture-move-your-car"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-lauttasaari-pumppu"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-ruoholahti-penkki"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-uusi-sauna-pukuhuone"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-kajaani-sairaala-opaste"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-pasila-pakettiautomaatti"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-piha-lapikulku-kielletty"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-hameentie-katutyo"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-vantaa-vantaankoski-luokkahuone"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-postinjakaja"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-jarvenpaa-just-opasteet"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-oodi-lukijat"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-siivouspaiva-vaatteet"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-dallapenpuisto-kirpputori"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-hakamaentie-tyomaa"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-vantaa-myyrmaki-kirjasto-varaukset"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-sorvaus-puutyo"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-herttoniemi-kuivausteline"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-tori-lihapiirakka-hinta"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-pirkkala-ei-talvikunnossapitoa"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-helsinki-valurinkatu-alikulku"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-words-v1.json",
+          "id": "pw-jyvaskyla-siirtokehotus"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-lauttasaari-pumppu"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-uusi-sauna-pukuhuone"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-kajaani-sairaala-opaste"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-pasila-pakettiautomaatti"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-piha-lapikulku-kielletty"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-hameentie-katutyo"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-jarvenpaa-just-opasteet"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-vantaa-myyrmaki-kirjasto-varaukset"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-tori-lihapiirakka-hinta"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-pirkkala-ei-talvikunnossapitoa"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-helsinki-valurinkatu-alikulku"
+        },
+        {
+          "file": "learning/exercises/a1/image-led/photo-situations-v1.json",
+          "id": "ps-jyvaskyla-siirtokehotus"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

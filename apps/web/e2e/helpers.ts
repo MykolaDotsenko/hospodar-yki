@@ -91,3 +91,14 @@ export async function allQuests(page: Page) {
   while (await folded.count()) await folded.first().click();       // the set shrinks with every click: never index into it
   return region;
 }
+
+/** «Фото-місії» opens one level of each list and folds the rest: open them all, then any mission can be clicked. */
+export async function unfoldPictures(page: Page) {
+  await expect(page.getByRole("heading", { name: "Фото-місії", exact: true })).toBeVisible();
+  const folded = page.locator("details.part-rest:not([open]) > summary");
+  while (await folded.count()) await folded.first().click();
+}
+export async function openPictures(page: Page) {
+  await page.getByTestId("nav-pictures").click();
+  await unfoldPictures(page);
+}

@@ -729,6 +729,531 @@
         "round": "2026-12-21-media18",
         "content_hash": "sha256:a7d46210e94f0ea57375c8ccb176da11b4fd54903f39bf49bb431f4d36ccf636"
       }
+    },
+    {
+      "lesson_id": "a2-picture-water-pump",
+      "image_id": "helsinki-lauttasaari-pumppu",
+      "level": "A2.1",
+      "title_uk": "Записка на водяній колонці",
+      "topic": "vesipumppu",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Missä tämä lappu on? Mitä lapussa pyydetään?",
+      "scaffold_after_attempt_fi": [
+        "Lappu on vihreässä vesipumpussa.",
+        "Lapussa pyydetään, että kahva pidetään ylhäällä. Pumpata ei saa."
+      ],
+      "transfer_prompt_fi": "Talon pesukone on rikki. Kirjoita koneen oveen lyhyt lappu: mitä ei saa tehdä ja milloin kone korjataan.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kirjoita muistista lappu, jossa kerrot, mikä laite on rikki ja mitä muut eivät saa tehdä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:0a66bdc1bcd3c0def558d071fbbff9de1da9fbcbc2f85fdc795170b38dea979c"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-closed-bench",
+      "image_id": "helsinki-ruoholahti-penkki",
+      "level": "A2.2",
+      "title_uk": "Лавка в торговому центрі",
+      "topic": "kauppakeskus",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Voiko penkillä istua? Mistä sen huomaa?",
+      "scaffold_after_attempt_fi": [
+        "Penkillä ei voi istua, koska se on poistettu käytöstä.",
+        "Sen huomaa nauhasta ja lapusta. Kuva on korona-ajalta, vuodelta 2021."
+      ],
+      "transfer_prompt_fi": "Työpaikan hissi on poissa käytöstä. Kirjoita työkavereille lyhyt tiedote: miksi hissi ei toimi, kuinka kauan ja miten pääsee ylös.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mikä laite tai paikka on ollut poissa käytöstä ja mitä teit silloin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:8d239e5c28eb6a77557ed8b0d5a9cb6de29144b95d08739e0461da93151fd1bf"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-sauna-sign",
+      "image_id": "helsinki-uusi-sauna-pukuhuone",
+      "level": "B1.1",
+      "title_uk": "Оголошення в роздягальні сауни",
+      "topic": "sauna",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kyltissä kielletään? Onko kyltin sävy mielestäsi virallinen vai leikkisä? Perustele.",
+      "scaffold_after_attempt_fi": [
+        "Kyltissä kielletään omien alkoholijuomien juominen pukuhuoneissa.",
+        "Sävy on leikkisä, koska johtaja vitsailee lain muuttamisesta ja on piirtänyt loppuun hymynaaman."
+      ],
+      "transfer_prompt_fi": "Vastaat taloyhtiön saunasta. Kirjoita pukuhuoneen seinälle ystävällinen mutta selvä kyltti: kaksi sääntöä ja perustelut niille.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista, mitä sääntöjä yleisessä saunassa voi olla ja miksi ne ovat tarpeen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:3773921e18094a20e7eae58b0e6c58b74341342b0ae1116c41ced3124ebdeac5"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-hospital-signpost",
+      "image_id": "kajaani-sairaala-opaste",
+      "level": "A2.2",
+      "title_uk": "Покажчик біля лікарні",
+      "topic": "sairaala",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mikä paikka tämä on? Mihin suuntaan nuolet osoittavat, ja mitä sieltä löytyy?",
+      "scaffold_after_attempt_fi": [
+        "Tämä on sairaala.",
+        "Nuolet osoittavat vasemmalle. Siellä ovat esimerkiksi vuodeosastot ja apuvälineyksikkö."
+      ],
+      "transfer_prompt_fi": "Ystäväsi on sairaalan vuodeosastolla. Soitat osastolle: kysy, milloin häntä saa tulla katsomaan ja miten osastolle pääsee.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, miten löydät oikean osaston suuressa sairaalassa ja keneltä voit kysyä neuvoa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:80e93335b8925de544798fc2b3f810ff867bfa5e10d9f099f2c7f8467a800dea"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-parcel-locker",
+      "image_id": "helsinki-pasila-pakettiautomaatti",
+      "level": "A2.1",
+      "title_uk": "Комірки з номерами",
+      "topic": "posti",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mikä paikka tämä on? Mitä täältä voi hakea?",
+      "scaffold_after_attempt_fi": [
+        "Tämä on Postin pakettiautomaatti.",
+        "Täältä voi hakea paketin."
+      ],
+      "transfer_prompt_fi": "Olet pakettiautomaatilla, mutta lokeron ovi ei aukea. Soita asiakaspalveluun: kerro, missä olet ja mikä ongelma on.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, miten paketin voi hakea automaatista.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:f6135b921fee4fb844843334eeddc8dd2d1fe8d5959cae0a9b3b920795f83ad1"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-yard-path",
+      "image_id": "piha-lapikulku-kielletty",
+      "level": "B1.1",
+      "title_uk": "Стежка через газон",
+      "topic": "piha",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kyltissä kielletään? Mitä polku kertoo siitä, miten ihmiset toimivat?",
+      "scaffold_after_attempt_fi": [
+        "Kyltin mukaan pihan läpi ei saa kulkea.",
+        "Nurmikolla on kuitenkin selvä polku, joten monet oikaisevat pihan läpi kiellosta huolimatta."
+      ],
+      "transfer_prompt_fi": "Asut talossa, jonka pihan läpi monet oikaisevat. Kirjoita taloyhtiön hallitukselle: kuvaile ongelma ja ehdota perusteltua ratkaisua.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista yksi kielto, jota ihmiset eivät noudata, ja selitä, mistä se voi johtua.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:00fb6028f94bdd74d20e593dc2eb23acf4831ef77be1ff7c381bc1734cf8a814"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-street-works",
+      "image_id": "helsinki-hameentie-katutyo",
+      "level": "B1.2",
+      "title_uk": "Розкопана вулиця",
+      "topic": "katutyö",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kadulla tapahtuu? Kontin teksti on Helsingin slangia. Mitä arvelet sen tarkoittavan?",
+      "scaffold_after_attempt_fi": [
+        "Katu on kaivettu auki, ja maassa näkyy uusia putkia.",
+        "Teksti tarkoittaa suunnilleen: autot lähtivät, kohta täällä kävellään ja pyöräillään, ja Hämeentiestä tulee kauniimpi."
+      ],
+      "transfer_prompt_fi": "Bussisi reitti muuttuu puoleksi vuodeksi katutyön takia. Kirjoita mielipiteesi paikallislehteen: mitä haittaa ja mitä hyötyä remontista on?",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista, miten jokin katutyö tai remontti on vaikuttanut omaan arkeesi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:eff537a77d9a21df8d66141f54810966764688f0260ea3a78d9697d9dfe23e87"
+      }
+    },
+    {
+      "lesson_id": "a1-picture-classroom",
+      "image_id": "vantaa-vantaankoski-luokkahuone",
+      "level": "A1.3",
+      "title_uk": "Класна кімната",
+      "topic": "koulu",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä luokassa on?",
+      "scaffold_after_attempt_fi": [
+        "Luokassa on pulpetteja ja tuoleja.",
+        "Ikkunan vieressä on tietokoneita."
+      ],
+      "transfer_prompt_fi": "Opiskelet suomea kurssilla. Kerro, missä opiskelet ja mitä luokassasi on.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä luokkahuoneessa on.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:e7516d96a14d4eae47a42eb44751bc9fcaa4e6858ef20d2303dcc08dc332716f"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-mail-carrier",
+      "image_id": "helsinki-postinjakaja",
+      "level": "A2.1",
+      "title_uk": "Помаранчевий візок на вулиці",
+      "topic": "työ",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä työtä kuvan ihminen tekee? Mitä hänellä on päällä ja mukana?",
+      "scaffold_after_attempt_fi": [
+        "Hän on postinjakaja.",
+        "Hänellä on oranssi paita ja musta laukku. Hänen vieressään on postikärry."
+      ],
+      "transfer_prompt_fi": "Uusi naapuri kysyy työstäsi. Kerro, mitä työtä teet tai haluat tehdä ja millainen tavallinen työpäivä on.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista yhdestä ammatista: missä siinä työskennellään ja mitä työssä tehdään.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:7de8fbb3d0b916c8f0a6b43f08cfc62768715fb94a04b589530440527fd3c981"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-health-centre-doors",
+      "image_id": "jarvenpaa-just-opasteet",
+      "level": "A2.2",
+      "title_uk": "Покажчики з номерами дверей",
+      "topic": "terveyskeskus",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mihin opasteet neuvovat? Mitä ovia niissä mainitaan?",
+      "scaffold_after_attempt_fi": [
+        "Opasteet neuvovat terveyskeskuksen oville.",
+        "Niissä mainitaan pääsisäänkäynti eli ovi 1B, ovi 1A ja akuutti eli ovi 2."
+      ],
+      "transfer_prompt_fi": "Sinulla on kymmenen minuutin päästä aika lääkärille, mutta et löydä oikeaa ovea. Kysy neuvoa työntekijältä: kerro ongelma ja kysy tietä.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä sanot, kun et löydä oikeaa ovea terveyskeskuksessa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:b5ba0a80386a5fc79d259f6ab3021727cf7d100edc1d68129352e810343b2562"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-reading-hall",
+      "image_id": "helsinki-oodi-lukijat",
+      "level": "A2.1",
+      "title_uk": "Люди біля великих вікон",
+      "topic": "kirjasto",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Missä ihmiset ovat? Mitä he tekevät siellä?",
+      "scaffold_after_attempt_fi": [
+        "He ovat kirjastossa.",
+        "He istuvat ja lukevat kirjoja suurten ikkunoiden vieressä."
+      ],
+      "transfer_prompt_fi": "Ystäväsi etsii rauhallista paikkaa, jossa voi opiskella ilmaiseksi. Suosittele hänelle paikkaa ja kerro, miksi se on hyvä.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä kirjastossa voi tehdä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:3b71ecdf56623ffdcdc0bb092df8f91897abe5be9ef30060c654dee2e9510871"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-park-flea-market",
+      "image_id": "helsinki-siivouspaiva-vaatteet",
+      "level": "A2.1",
+      "title_uk": "Одяг під квітучим деревом",
+      "topic": "kirpputori",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä puistossa myydään? Mitä ihmiset tekevät?",
+      "scaffold_after_attempt_fi": [
+        "Puistossa myydään käytettyjä vaatteita.",
+        "Ihmiset katselevat vaatteita ja ehkä ostavat jotakin."
+      ],
+      "transfer_prompt_fi": "Löydät kirpputorilta takin, mutta siinä ei ole hintaa. Kysy myyjältä hintaa ja kokoa ja ehdota halvempaa hintaa.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä sanot, kun ostat takin kirpputorilta.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:367a5d00c5036f7adee48cbba06761ea89a5271caa93daf7467a9543c5686699"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-neighbourhood-event",
+      "image_id": "helsinki-dallapenpuisto-kirpputori",
+      "level": "B1.2",
+      "title_uk": "Багато людей у парку",
+      "topic": "tapahtuma",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Millainen tapahtuma kuvassa on? Mitä hyötyä ja haittaa tällaisesta tapahtumasta voi olla alueen asukkaille?",
+      "scaffold_after_attempt_fi": [
+        "Kuvassa on ulkokirpputori, johon on tullut paljon ihmisiä.",
+        "Tapahtuma tuo naapurit yhteen ja vähentää jätettä, mutta siitä voi tulla melua ja roskia."
+      ],
+      "transfer_prompt_fi": "Haluat järjestää kirpputorin omassa kaupunginosassasi. Kirjoita kaupungille: kerro suunnitelmasta, perustele se ja kysy, mitä lupia tarvitset.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista yhdestä tapahtumasta, joka tuo asukkaat yhteen, ja perustele, miksi sellaisia pitäisi järjestää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:af7078427fb464301eb8e7ca409c021239d9bed1015fd40120a38244864aff29"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-construction-site",
+      "image_id": "helsinki-hakamaentie-tyomaa",
+      "level": "A2.2",
+      "title_uk": "Жовта машина біля рову",
+      "topic": "työmaa",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kuvassa näkyy? Mitä töitä täällä tehdään?",
+      "scaffold_after_attempt_fi": [
+        "Kuvassa on kaivinkone, putkia ja paljon maata.",
+        "Täällä kaivetaan maata ja laitetaan maahan putkia."
+      ],
+      "transfer_prompt_fi": "Aloitat huomenna uudessa työpaikassa. Soita esimiehelle: kysy, mihin aikaan työ alkaa, minne sinun pitää tulla ja mitä sinulla pitää olla mukana.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä rakennustyömaalla tehdään ja mitä työntekijä tarvitsee siellä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:c45e695c2b3543de40b53aac630b05c37986f5a7a6929f7891e1581e8d64cd72"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-library-reservations",
+      "image_id": "vantaa-myyrmaki-kirjasto-varaukset",
+      "level": "A2.2",
+      "title_uk": "Полиця з табличкою в бібліотеці",
+      "topic": "kirjasto",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Vasemmalla on hylly, ja sen päällä on kyltti. Mitä kyltissä lukee? Mitä kirjoja hyllyssä luultavasti on?",
+      "scaffold_after_attempt_fi": [
+        "Kyltissä lukee varaukset.",
+        "Hyllyssä on kirjoja, jotka asiakkaat ovat varanneet."
+      ],
+      "transfer_prompt_fi": "Varaamasi kirja ei ole hyllyssä, vaikka sait viestin, että sen voi hakea. Kerro ongelma kirjaston työntekijälle ja pyydä apua.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, miten varaat kirjan kirjastosta ja miten haet sen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:0434c7c35d7c891481a19cc6d44d18cdb4173a9ccebb63b1ab6e36214dcef8d3"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-woodturning",
+      "image_id": "sorvaus-puutyo",
+      "level": "B1.1",
+      "title_uk": "Руки біля зеленого верстата",
+      "topic": "ammatti",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kuvassa tehdään ja mistä materiaalista? Mitä vaaroja työssä voi olla?",
+      "scaffold_after_attempt_fi": [
+        "Kuvassa sorvataan puuta: pyörivästä puukappaleesta irtoaa lastuja.",
+        "Työssä voi satuttaa kätensä tai saada lastun silmään, joten suojalasit ovat tarpeen."
+      ],
+      "transfer_prompt_fi": "Haet ammattikouluun aikuisopiskelijaksi. Kirjoita lyhyt hakemus: kerro, mitä osaat jo, miksi ala kiinnostaa sinua ja miten aiot opiskella työn ohella.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista yksi käsityö tai ammatti, jossa tarvitaan tarkkuutta, ja selitä, miten sen voi oppia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:ae41671893a77e36d7094166e6665f966d84326ef02dd9bab145b18a811c14bc"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-old-drying-rack",
+      "image_id": "helsinki-herttoniemi-kuivausteline",
+      "level": "B1.2",
+      "title_uk": "Стара конструкція на скелі",
+      "topic": "pihat",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mihin tätä telinettä on mielestäsi käytetty? Miksi sitä ei ehkä enää käytetä?",
+      "scaffold_after_attempt_fi": [
+        "Telineessä on luultavasti kuivattu pyykkiä.",
+        "Nykyään pyykki kuivataan usein kotona tai kuivausrummussa, joten teline on ehkä jäänyt pois käytöstä ja ruostunut."
+      ],
+      "transfer_prompt_fi": "Taloyhtiö haluaa poistaa pihalta vanhat pyykkitelineet ja tehdä tilalle parkkipaikkoja. Kirjoita mielipiteesi taloyhtiön kokoukseen ja perustele se.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista, mitä taloyhtiön pihalla pitäisi mielestäsi olla ja miksi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:13f2620ad7cd9b5061c20dc6e5b6a545aa3a21535f9b12ad5c4cf7ce3a65bfe1"
+      }
+    },
+    {
+      "lesson_id": "a1-picture-market-food",
+      "image_id": "tori-lihapiirakka-hinta",
+      "level": "A1.3",
+      "title_uk": "Аркуш на помаранчевій тканині",
+      "topic": "torilla",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä täällä myydään? Mitä sinä haluat ostaa?",
+      "scaffold_after_attempt_fi": [
+        "Täällä myydään lihapiirakoita ja korvapuusteja.",
+        "Minä haluan yhden korvapuustin ja kahvin."
+      ],
+      "transfer_prompt_fi": "Olet torilla. Tilaa ruokaa kahdelle ja kysy, paljonko se maksaa.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä torilla voi syödä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:26e65e0c9679ff08d2f2ad0d758febafc8c41fb0755d71e0b747ab43451a77a2"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-no-winter-care",
+      "image_id": "pirkkala-ei-talvikunnossapitoa",
+      "level": "A2.2",
+      "title_uk": "Синя табличка на стовпі",
+      "topic": "talvi",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kyltissä lukee? Mitä se tarkoittaa, kun on lunta ja jäätä?",
+      "scaffold_after_attempt_fi": [
+        "Kyltissä lukee: ei talvikunnossapitoa.",
+        "Se tarkoittaa, että tietä ei aurata eikä hiekoiteta talvella. Tiellä voi olla liukasta."
+      ],
+      "transfer_prompt_fi": "Pihallanne on paksu jää. Naapurisi kaatui aamulla, mutta hän on kunnossa. Soita huoltoyhtiöön: kerro, mitä on tapahtunut ja mitä pitää tehdä.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, miten liikut turvallisesti, kun tie on liukas.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:1f77395e52afdcabd9ad2e66f2bcb088137cde17b68159e6ba7824aa5932da1c"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-closed-underpass",
+      "image_id": "helsinki-valurinkatu-alikulku",
+      "level": "B1.1",
+      "title_uk": "Жовті таблички на стежці",
+      "topic": "kiertotie",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mistä kyltit kertovat? Ketkä kulkevat tästä, ja mitä heidän pitää nyt tehdä?",
+      "scaffold_after_attempt_fi": [
+        "Kyltit kertovat, että alikulku on suljettu.",
+        "Jalankulkijoiden ja pyöräilijöiden pitää kääntyä oikealle ja kiertää Siilitien kautta."
+      ],
+      "transfer_prompt_fi": "Tuttu reittisi töihin on suljettu, ja myöhästyt siksi. Soita esimiehellesi: selitä syy, arvioi, milloin olet perillä, ja ehdota, miten korvaat ajan.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista tilanteesta, jossa jouduit valitsemaan uuden reitin, ja kuvaile, miten löysit perille.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:aea8e9f17bfa6acd814c4692c051b60321c76e21a3fd20046e8abb76fac274af"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-move-your-car",
+      "image_id": "jyvaskyla-siirtokehotus",
+      "level": "B1.1",
+      "title_uk": "Жовта табличка з евакуатором",
+      "topic": "pysäköinti",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä autoilijan pitää tehdä kyltin mukaan? Mitä voi tapahtua, jos hän ei huomaa kylttiä?",
+      "scaffold_after_attempt_fi": [
+        "Autoilijan pitää siirtää autonsa pois kadulta ennen kuin kielto alkaa.",
+        "Jos hän ei huomaa kylttiä, auto voidaan hinata pois."
+      ],
+      "transfer_prompt_fi": "Auto, jonka jätit kadulle, on kadonnut. Soita kaupungin pysäköintipalveluun: kuvaile autoa, kerro, missä ja milloin se oli, ja kysy, miten saat sen takaisin.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista, mitä pitää tarkistaa, ennen kuin jättää auton kadulle.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:ad846e38576adb6a4ab80f8b9059ca0946a20e592681f60e8211bbf54ac9f6ca"
+      }
     }
   ],
   "method": {

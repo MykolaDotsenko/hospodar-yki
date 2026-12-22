@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   completeMission, completedSentence, confidenceNote, type Confidence, locationSchemeFor, missionReducer, missionResult, missionView, onlyDotsDiffer, startMission,
   type LearnerState, type MissionPhase, type MissionState, MissionError,
@@ -89,8 +89,10 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
 
   // A mission restarted by «Так, відкинути» in its first step shows the same heading, task and field again: it starts
   // at its heading like any other start, instead of leaving the keyboard on <body> where the button was (A11Y-05).
+  // Placed while the step is drawn (layout effect, like every step focus): a later one took the focus from a field the
+  // learner had already touched, and what they typed next was lost.
   const [restarts, setRestarts] = useState(0);
-  useEffect(() => { if (ready && !blocked) heading.current?.focus(); }, [ready, blocked, mission.phase, task.id, restarts]);
+  useLayoutEffect(() => { if (ready && !blocked) heading.current?.focus(); }, [ready, blocked, mission.phase, task.id, restarts]);
 
   useEffect(() => {
     let alive = true;

@@ -3,6 +3,7 @@
  * - saving never takes the focus (EXAM rehearsal: a thinking pause must not stop the typing);
  * - a sub-screen opened from a list starts at its top, and the list comes back at the row it was opened from;
  * - inside a step the focus follows what the action brought, without moving the page;
+ * - a new step places its focus while it is drawn, so it never takes it from a field the learner already touched;
  * - the rule never puts the focus on a control: a second Enter or Space must not start anything.
  */
 import { expect, test, type Page } from "./fixtures";
@@ -215,4 +216,33 @@ test("wide screen (IV2-10): while the dialogue's questions are answered the conv
   const [a2, b2] = [(await talk.boundingBox())!, (await task.boundingBox())!];
   expect(b2.y).toBeGreaterThan(a2.y + a2.height - 1);                    // one column: the question under the conversation
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("a field touched the moment a new step appears keeps the focus and the typed text: the step puts the focus on its heading as it is drawn, never after the learner has already acted", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: /Навчання/ }).click();
+  const field = page.getByLabel("Впиши пропущену форму фінською");
+  await field.fill("kirjasto");
+  // The earliest a learner can touch the next step: as soon as its field is switched on again after the save.
+  await page.evaluate(() => {
+    const field = document.getElementById("mission-input") as HTMLInputElement;
+    const seen = window as unknown as { headingFirst?: boolean };
+    let wasOff = false;
+    new MutationObserver((_, watching) => {
+      if (field.disabled) { wasOff = true; return; }
+      if (!wasOff) return;
+      watching.disconnect();
+      seen.headingFirst = document.activeElement?.tagName === "H1";       // the step has already placed its focus
+      field.focus();
+    }).observe(field, { attributes: true, attributeFilter: ["disabled"] });
+  });
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByRole("heading", { name: "Спробуй виправити сам(а)" })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { headingFirst?: boolean }).headingFirst)).toBe(true);
+  await page.waitForTimeout(200);                                       // nothing late takes the focus from the field
+  await expect(field).toBeFocused();
+  await page.keyboard.type("kirjastoon");
+  await expect(field).toHaveValue("kirjastoon");
+  await page.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(page.getByTestId("mission-key")).toContainText("kirjastoon");
 });

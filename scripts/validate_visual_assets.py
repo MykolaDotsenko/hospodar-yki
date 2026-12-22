@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 # Open licences a photo may carry, each with its one canonical deed URL (AGENTS rule 8: CC0, CC BY, CC BY-SA, PD).
 LICENSES={"CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/",
+          "CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0/","CC BY 3.0":"https://creativecommons.org/licenses/by/3.0/",
           "CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/","CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/",
           "CC0":"https://creativecommons.org/publicdomain/zero/1.0/"}
 # The allowlist: a new photo is added here on purpose, with its source record, binary row and ungraded mission.
@@ -21,7 +22,15 @@ EXPECTED_IDS={"kauppatori-turku","s-market-kauppa","kerava-kerrostalo","espoo-bu
     "helsinki-malmin-poliisitalo","oulu-aanestyspaikka","vantaa-ilolan-koulu",
     # search round 20.12.2026
     "karkola-apteekki","seinajoki-kela","voisalmi-palvelut","tampere-isolammen-koirapuisto",
-    "helsinki-herttoniemi-lainausautomaatti","tuuri-ruokapuodin-kassat","helsinki-pesutupa-1990","fiskars-pesutupa-1860"}
+    "helsinki-herttoniemi-lainausautomaatti","tuuri-ruokapuodin-kassat","helsinki-pesutupa-1990","fiskars-pesutupa-1860",
+    # search round 22.12.2026
+    "tori-lihapiirakka-hinta","pirkkala-ei-talvikunnossapitoa","helsinki-valurinkatu-alikulku","jyvaskyla-siirtokehotus",
+    # search round 22.12.2026
+    "helsinki-lauttasaari-pumppu","helsinki-ruoholahti-penkki","helsinki-uusi-sauna-pukuhuone","kajaani-sairaala-opaste",
+    "helsinki-pasila-pakettiautomaatti","piha-lapikulku-kielletty","helsinki-hameentie-katutyo","vantaa-vantaankoski-luokkahuone",
+    "helsinki-postinjakaja","jarvenpaa-just-opasteet","helsinki-oodi-lukijat","helsinki-siivouspaiva-vaatteet",
+    "helsinki-dallapenpuisto-kirpputori","helsinki-hakamaentie-tyomaa","vantaa-myyrmaki-kirjasto-varaukset","sorvaus-puutyo",
+    "helsinki-herttoniemi-kuivausteline"}
 def check(root:Path=ROOT,require_pictures:bool=False)->list[str]:
     errors=[]
     def load(rel):

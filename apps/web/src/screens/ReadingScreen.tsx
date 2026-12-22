@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, readingEvidence, readingReducer, readingView, scheduleMarkedWords, startReading, ReadingError,
   type LearnerState, type ReadingEvent, type ReadingItem, type ReadingJudgement, type ReadingSession, knownTaskIds } from "@hospodar/domain";
 import { evidenceReadingItems, libraryAudio, readingGlossesDraft, readingItems } from "../content/reading.ts";
@@ -168,7 +168,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).
   const questionRef = useRef<HTMLSpanElement>(null);
   const lastPhase = useRef<string | null>(null);               // null until the first render: the screen opens at its heading
-  useEffect(() => {
+  useLayoutEffect(() => {
     const step = listening ? "listening" : s.phase;             // the text shown after listening is a new step: start at its heading
     const samePhase = lastPhase.current === step; lastPhase.current = step;
     if (samePhase && s.phase === "questions" && questionRef.current) questionRef.current.focus();

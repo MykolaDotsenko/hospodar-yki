@@ -369,6 +369,486 @@
         "round": "2026-12-22-situations",
         "content_hash": "sha256:bf47094f85f590b4e762c328d7a45a5b517804b03531176b516f7add418901f1"
       }
+    },
+    {
+      "id": "ps-helsinki-lauttasaari-pumppu",
+      "image_id": "helsinki-lauttasaari-pumppu",
+      "level": "A2.1",
+      "title_uk": "Колонка в Лауттасаарі: як набрати воду",
+      "role_uk": "Ти на прогулянці в Гельсінкі, у Лауттасаарі. Хочеш набрати води з колонки й бачиш на ній записку. Завтра сюди прийде твоя подруга Оксана з дітьми.",
+      "photo_text_fi": "Pumpun runkoon on sidottu käsin kirjoitettu lappu: «Älä pumppaa! Pidä kahva ylhäällä ja nauti :) Kiitooos.»",
+      "notice": {
+        "question_fi": "Mitä teet kahvalle, kun haluat vettä?",
+        "options_fi": [
+          "Nostan sen ylös ja pidän sen siellä",
+          "Liikutan sitä nopeasti ylös ja alas",
+          "Painan sen alas ja pidän sen siellä"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Lapussa lukee «Älä pumppaa!» ja «Pidä kahva ylhäällä».",
+        "evidence_uk": "На записці написано: «Не качай!» і «Тримай ручку вгорі». Отже, ручку піднімають і тримають, а не качають нею."
+      },
+      "task": {
+        "prompt_fi": "Oksana tulee huomenna samalle pumpulle lasten kanssa. Kirjoita hänelle viesti. Kerro, missä pumppu on, miten siitä saa vettä ja mitä ei saa tehdä.",
+        "points_uk": [
+          "Де ця колонка",
+          "Як набрати воду",
+          "Чого не можна робити"
+        ],
+        "model_fi": "Hei Oksana! Lauttasaaressa on vihreä vesipumppu. Saat siitä vettä, kun nostat kahvan ylös ja pidät sen ylhäällä. Älä pumppaa, vaikka lapset haluavat kokeilla! Ota mukaan tyhjä vesipullo. Terveisin Iryna"
+      },
+      "consequence": {
+        "change_fi": "Oksana vastaa: «Olemme nyt pumpulla. Kahva on ylhäällä, mutta vettä ei tule.»",
+        "change_uk": "Ситуація змінилася: Оксана тримає ручку вгорі, але вода не тече.",
+        "prompt_fi": "Vastaa Oksanalle: ehdota, mitä hän voi tehdä nyt."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:90178e3e0fef31196907cf3431638b301c51f0a41de2e2f159be16d5d4848bf8"
+      }
+    },
+    {
+      "id": "ps-helsinki-uusi-sauna-pukuhuone",
+      "image_id": "helsinki-uusi-sauna-pukuhuone",
+      "level": "B1.1",
+      "title_uk": "Громадська сауна: що заборонено в роздягальні",
+      "role_uk": "Ти в роздягальні громадської сауни в Гельсінкі й бачиш на стіні написане від руки оголошення. У п'ятницю хочеш прийти сюди з колегою Мікко, який ще ніколи не був у громадській сауні.",
+      "photo_text_fi": "Seinällä on käsin kirjoitettu kyltti: «Omien alkoholijuomien nauttiminen pukuhuoneissa on kiellettyä. Laki anniskelusta, you know… Käy äänestämässä jos haluat muuttaa lakia. T. Kimmo, Uuden Saunan johtaja».",
+      "notice": {
+        "question_fi": "Mikä on kyltin mukaan pukuhuoneissa kiellettyä?",
+        "options_fi": [
+          "Valokuvaaminen",
+          "Omien alkoholijuomien juominen",
+          "Puhelimessa puhuminen"
+        ],
+        "correct_index": 1,
+        "evidence_fi": "Kyltissä lukee «Omien alkoholijuomien nauttiminen pukuhuoneissa on kiellettyä».",
+        "evidence_uk": "В оголошенні сказано, що пити власні алкогольні напої в роздягальнях заборонено. Директор жартома додає: якщо хочеш змінити закон, іди голосувати."
+      },
+      "task": {
+        "prompt_fi": "Kutsu työkaverisi Mikko saunaan perjantaina. Kirjoita hänelle viesti. Kerro, missä ja milloin tapaatte, mitä hänen kannattaa ottaa mukaan ja mikä on pukuhuoneissa kiellettyä.",
+        "points_uk": [
+          "Де й коли зустрічаєтеся",
+          "Що варто взяти з собою",
+          "Що заборонено в роздягальнях"
+        ],
+        "model_fi": "Moi Mikko! Lähdetkö perjantaina kanssani Uuteen Saunaan? Voimme tavata oven edessä kello kuusi. Ota mukaan pyyhe ja vesipullo. Omia alkoholijuomia ei saa juoda pukuhuoneissa, joten jätetään oluet kotiin. Saunan jälkeen voimme mennä yhdessä syömään. Terveisin Andri"
+      },
+      "consequence": {
+        "change_fi": "Mikko vastaa: «Kiitos kutsusta! En ole koskaan käynyt yleisessä saunassa, ja se vähän jännittää minua.»",
+        "change_uk": "Ситуація змінилася: Мікко дякує, але хвилюється, бо ніколи не був у громадській сауні.",
+        "prompt_fi": "Vastaa Mikolle: rauhoittele häntä ja kerro, miten saunassa yleensä toimitaan."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:09a83024a6f59cb8125722e1c91814d02bf37117e57c7658635f34a310bef6ee"
+      }
+    },
+    {
+      "id": "ps-kajaani-sairaala-opaste",
+      "image_id": "kajaani-sairaala-opaste",
+      "level": "A2.2",
+      "title_uk": "Лікарня: куди повернути милиці",
+      "role_uk": "Твій сусід Пекка зламав ногу, а тепер одужав. Йому треба повернути до лікарні позичені милиці (kyynärsauvat). Ти стоїш перед лікарнею біля покажчика і хочеш йому допомогти.",
+      "photo_text_fi": "Sinisessä opasteessa on viisi riviä, ja jokaisella rivillä on nuoli vasemmalle: pysäköinti ja pyörätuolin kuva, «Vuodeosastot», «Osasto 12», «Fysiatria» ja «Apuvälineyksikkö».",
+      "notice": {
+        "question_fi": "Mitä riviä Pekan pitää seurata, kun hän palauttaa kyynärsauvat?",
+        "options_fi": [
+          "Osasto 12",
+          "Vuodeosastot",
+          "Apuvälineyksikkö"
+        ],
+        "correct_index": 2,
+        "evidence_fi": "Kyynärsauvat ovat apuväline, joten oikea rivi on alin: «Apuvälineyksikkö».",
+        "evidence_uk": "Милиці — це допоміжний засіб (apuväline), тому потрібен найнижчий рядок: «Apuvälineyksikkö», відділ допоміжних засобів."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita Pekalle viesti. Kerro, mitä nimeä hänen pitää etsiä opasteesta, mihin suuntaan nuoli osoittaa ja keneltä hän voi kysyä neuvoa.",
+        "points_uk": [
+          "Яку назву шукати на покажчику",
+          "Куди показує стрілка",
+          "У кого можна запитати дорогу"
+        ],
+        "model_fi": "Hei Pekka! Kyynärsauvat palautetaan apuvälineyksikköön. Sairaalan edessä on suuri sininen opaste. Etsi siitä alin rivi, Apuvälineyksikkö. Nuoli osoittaa vasemmalle. Jos et löydä oikeaa ovea, kysy neuvoa sairaalan neuvonnasta. Terveisin Olena"
+      },
+      "consequence": {
+        "change_fi": "Pekka vastaa: «Olen täällä, mutta ovessa lukee, että apuvälineyksikkö on tänään kiinni.»",
+        "change_uk": "Ситуація змінилася: Пекка вже на місці, але на дверях написано, що відділ сьогодні зачинено.",
+        "prompt_fi": "Vastaa Pekalle: ehdota, mitä hän voi tehdä nyt."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:4d0180c83e34f11a20649821f3b7dd060c2a9eeae0127ddf46d19003ce7f59a4"
+      }
+    },
+    {
+      "id": "ps-helsinki-pasila-pakettiautomaatti",
+      "image_id": "helsinki-pasila-pakettiautomaatti",
+      "level": "A2.1",
+      "title_uk": "Поштомат: куди надіслати посилку",
+      "role_uk": "Подруга Таня надсилає тобі посилку й питає, який поштомат обрати. Ти щодня буваєш саме тут і фотографуєш комірки.",
+      "photo_text_fi": "Lokerikon yläreunassa lukee vasemmalla «Pasilan asema» ja oikealla «posti». Keskellä lukee «Välitämme tilauksia koko Suomessa.»",
+      "notice": {
+        "question_fi": "Missä tämä pakettiautomaatti on?",
+        "options_fi": [
+          "Pasilan asemalla",
+          "Helsingin lentoasemalla",
+          "Oulun asemalla"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Lokerikon yläreunassa lukee «Pasilan asema».",
+        "evidence_uk": "Угорі над комірками написано «Pasilan asema», тобто станція Пасіла в Гельсінкі."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita Tanjalle viesti. Kerro, mihin automaattiin paketti pitää lähettää, miksi se on sinulle hyvä paikka ja milloin voit hakea paketin.",
+        "points_uk": [
+          "У який поштомат надіслати",
+          "Чому це місце тобі зручне",
+          "Коли зможеш забрати посилку"
+        ],
+        "model_fi": "Hei Tanja! Lähetä paketti Pasilan aseman pakettiautomaattiin. Se on minulle hyvä paikka, koska vaihdan siellä junaa joka päivä. Voin hakea paketin perjantaina töiden jälkeen. Kiitos jo etukäteen! Terveisin Marko"
+      },
+      "consequence": {
+        "change_fi": "Tanja vastaa: «Anteeksi, valitsin väärän automaatin! Paketti tulee Kamppiin.»",
+        "change_uk": "Ситуація змінилася: Таня помилилася, і посилка прийде в Камппі, а не в Пасілу.",
+        "prompt_fi": "Vastaa Tanjalle: sano, sopiiko se sinulle, ja kerro, mitä teet."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:f11aaa416a9550b571353d8021252c2dfc1b5aafe11d20afe5fba426407021ea"
+      }
+    },
+    {
+      "id": "ps-piha-lapikulku-kielletty",
+      "image_id": "piha-lapikulku-kielletty",
+      "level": "B1.1",
+      "title_uk": "Чужий двір: вибачитися перед мешканцем",
+      "role_uk": "Щодня ти ходиш до зупинки цією стежкою. Сьогодні мешканець будинку, Туомас, залишив тобі записку: «Прочитай табличку!» — і свою електронну адресу.",
+      "photo_text_fi": "Nurmikolla polun vieressä on kyltti, jossa lukee: «Piha-alue Läpikulku kielletty».",
+      "notice": {
+        "question_fi": "Mitä pihalla ei saa tehdä kyltin mukaan?",
+        "options_fi": [
+          "Kulkea pihan läpi",
+          "Pysäköidä autoa",
+          "Ulkoiluttaa koiraa"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Kyltissä lukee «Läpikulku kielletty»: pihan läpi ei saa kulkea.",
+        "evidence_uk": "На табличці написано «Läpikulku kielletty» — прохід через двір заборонено. Про авто чи собак там нічого немає."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita Tuomakselle sähköposti. Pyydä anteeksi, selitä, miksi kuljit pihan läpi, ja kerro, miten toimit jatkossa.",
+        "points_uk": [
+          "Вибачитися",
+          "Пояснити причину",
+          "Сказати, як чинитимеш надалі"
+        ],
+        "model_fi": "Hei Tuomas! Olen pahoillani, että olen kulkenut pihanne läpi. Oikaisin, koska minulla oli kiire bussipysäkille, enkä huomannut kylttiä. Ymmärrän hyvin, että se häiritsee teitä. Tästä lähtien kävelen kadun kautta, vaikka matka on vähän pidempi. Ystävällisin terveisin Natalia"
+      },
+      "consequence": {
+        "change_fi": "Tuomas vastaa: «Kiitos viestistä! Valitettavasti moni muukin kulkee tästä. Keksitkö, mitä voisimme tehdä?»",
+        "change_uk": "Ситуація змінилася: Туомас дякує й питає поради, бо через двір ходить багато людей.",
+        "prompt_fi": "Vastaa Tuomakselle: ehdota yhtä ratkaisua ja perustele se."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:443df2298b7c561e005a273d7d05dcc015c3ff89436e169f8f5a415d2be7abab"
+      }
+    },
+    {
+      "id": "ps-helsinki-hameentie-katutyo",
+      "image_id": "helsinki-hameentie-katutyo",
+      "level": "B1.2",
+      "title_uk": "Вулиця на ремонті: що означає сленг",
+      "role_uk": "Твоя сусідка Лійса збирається їхати цією вулицею на авто. Ти стоїш біля розкопаної вулиці й читаєш напис на жовтому контейнері. Він написаний гельсінським сленгом: fiude — авто, dallata — іти пішки, tsygäillä — їздити на велосипеді, snygi — гарний.",
+      "photo_text_fi": "Keltaisessa kontissa lukee: «Fiudet läks. Koht dallataa ja tsygäillää. Snygempi Hämis tulos.» Kontissa on myös yrityksen nimi «Destia».",
+      "notice": {
+        "question_fi": "Ketkä tällä kadulla pian kulkevat kontin tekstin mukaan?",
+        "options_fi": [
+          "Autoilijat ja moottoripyöräilijät",
+          "Kävelijät ja pyöräilijät",
+          "Vain kadun asukkaat"
+        ],
+        "correct_index": 1,
+        "evidence_fi": "Kontissa lukee «Koht dallataa ja tsygäillää», yleiskielellä: kohta kävellään ja pyöräillään. «Fiudet läks» tarkoittaa, että autot lähtivät.",
+        "evidence_uk": "Напис «Koht dallataa ja tsygäillää» літературною мовою — «Kohta kävellään ja pyöräillään»: скоро тут ходитимуть пішки й їздитимуть велосипедами. «Fiudet läks» — «Autot lähtivät»: авто поїхали звідси."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita Liisalle viesti. Kerro, miksi kadulla ei kannata nyt ajaa autolla, millainen kadusta tulee ja mitä mieltä itse olet muutoksesta.",
+        "points_uk": [
+          "Чому зараз не варто їхати сюди на авто",
+          "Якою стане вулиця",
+          "Що ти думаєш про цю зміну"
+        ],
+        "model_fi": "Hei Liisa! Älä aja nyt Hämeentietä, sillä katu on kaivettu auki ja joudut kiertämään. Remontin jälkeen kadulla on enemmän tilaa kävelijöille ja pyöräilijöille, ja siitä pitäisi tulla aiempaa kauniimpi. Minusta muutos on hyvä, vaikka työmaan melu häiritseekin. Autoilijoille tämä on varmasti hankalampaa. Terveisin Roman"
+      },
+      "consequence": {
+        "change_fi": "Liisa vastaa: «En ole samaa mieltä. Miten vanhat ihmiset pääsevät kauppaan ilman autoa?»",
+        "change_uk": "Ситуація змінилася: Лійса не погоджується й питає, як старші люди діставатимуться до крамниці без авто.",
+        "prompt_fi": "Vastaa Liisalle: ota hänen huolensa huomioon ja perustele oma kantasi."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:faeca5692d2eeef5ca95921ada5844e29b0c607744bea0e8266e2ba84516c401"
+      }
+    },
+    {
+      "id": "ps-jarvenpaa-just-opasteet",
+      "image_id": "jarvenpaa-just-opasteet",
+      "level": "A2.2",
+      "title_uk": "Медичний центр: у які двері йти",
+      "role_uk": "Твоя мама завтра вперше йде до лікаря в центр JUST у Ярвенпяа. Їй сказали заходити через головний вхід. Ти стоїш перед будівлею і дивишся на покажчики.",
+      "photo_text_fi": "Tummissa opasteissa lukee: «Ovi 1B Pääsisäänkäynti», «Ovi 1A» ja «Ovi 2 Akuutti». Rakennuksen seinässä on suuret kirjaimet «JUST».",
+      "notice": {
+        "question_fi": "Mikä ovi on pääsisäänkäynti?",
+        "options_fi": [
+          "Ovi 1A",
+          "Ovi 2",
+          "Ovi 1B"
+        ],
+        "correct_index": 2,
+        "evidence_fi": "Ylimmässä opasteessa lukee «Ovi 1B Pääsisäänkäynti».",
+        "evidence_uk": "На верхньому покажчику написано: двері 1B — головний вхід. Двері 2 ведуть до невідкладної допомоги (akuutti)."
+      },
+      "task": {
+        "prompt_fi": "Äitisi ystävä Helena vie äitisi huomenna lääkäriin. Kirjoita Helenalle viesti. Kerro, mistä ovesta he menevät sisään, mistä rakennuksen tunnistaa ja mitä äitisi pitää ottaa mukaan.",
+        "points_uk": [
+          "У які двері заходити",
+          "Як упізнати будівлю",
+          "Що мамі взяти з собою"
+        ],
+        "model_fi": "Hei Helena! Kiitos, että viet äitini huomenna lääkäriin. Menkää sisään pääsisäänkäynnistä, se on ovi 1B. Rakennuksen tunnistaa helposti, koska seinässä on suuret kirjaimet JUST. Äidin pitää ottaa mukaan henkilökortti ja lista lääkkeistä. Terveisin Oleh"
+      },
+      "consequence": {
+        "change_fi": "Helena vastaa: «Olemme jo perillä, mutta äitisi lääkelista jäi kotiin.»",
+        "change_uk": "Ситуація змінилася: вони вже на місці, але список ліків залишився вдома.",
+        "prompt_fi": "Vastaa Helenalle: ehdota, mitä he voivat tehdä nyt."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:9d6b766d8ad3e315e7ffbb1fa09304fa0dfcdd8e14ad09c11587fd185a78e1d5"
+      }
+    },
+    {
+      "id": "ps-vantaa-myyrmaki-kirjasto-varaukset",
+      "image_id": "vantaa-myyrmaki-kirjasto-varaukset",
+      "level": "A2.2",
+      "title_uk": "Бібліотека: забрати книжку для сусідки",
+      "role_uk": "Твоя сусідка Айно замовила книжку і отримала номер 22. Вона хворіє й просить тебе забрати її. Ти вже в бібліотеці, біля полиць.",
+      "photo_text_fi": "Vasemmalla on hylly, jonka päällä on kyltti «Varaukset». Hyllyn reunassa on numerot 21, 22, 23 ja 24, yksi numero jokaisella hyllyrivillä.",
+      "notice": {
+        "question_fi": "Monesko hyllyrivi ylhäältä on oikea, kun kirjan numero on 22?",
+        "options_fi": [
+          "Toinen",
+          "Ensimmäinen",
+          "Neljäs"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Numerot ovat ylhäältä alas «21, 22, 23 ja 24», joten numero 22 on toisella rivillä.",
+        "evidence_uk": "Номери йдуть згори вниз: 21, 22, 23, 24. Отже, номер 22 — це другий ряд."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita Ainolle viesti. Kerro, mistä löysit kirjan, milloin tuot sen hänelle ja kysy, tarvitseeko hän jotain muuta.",
+        "points_uk": [
+          "Де була книжка",
+          "Коли принесеш її",
+          "Чи потрібно їй ще щось"
+        ],
+        "model_fi": "Hei Aino! Hain kirjasi kirjastosta. Se oli varaushyllyssä, toisella rivillä numeron 22 kohdalla. Tuon kirjan sinulle tänään noin kello kuusi. Tarvitsetko jotain muuta? Voin käydä samalla kaupassa tai apteekissa. Parane pian! Terveisin Olha"
+      },
+      "consequence": {
+        "change_fi": "Aino vastaa: «Kiitos paljon! Voi ei, tämä onkin väärä kirja. Minun kirjani nimi on Kesäkirja.»",
+        "change_uk": "Ситуація змінилася: це не та книжка. Книжка, яку замовила Айно, має іншу назву.",
+        "prompt_fi": "Vastaa Ainolle: pyydä anteeksi ja kerro, mitä teet seuraavaksi."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:b938f03abe4812c151a932298fd1016f70e1961c8252f81d3fa9eaacb905ee4e"
+      }
+    },
+    {
+      "id": "ps-tori-lihapiirakka-hinta",
+      "image_id": "tori-lihapiirakka-hinta",
+      "level": "A1.3",
+      "title_uk": "Ринок: перекус для двох",
+      "role_uk": "Ти на ринку біля ятки з випічкою. Твій друг Іван чекає на лавці. Він голодний і просить тебе щось купити.",
+      "photo_text_fi": "Lapussa lukee: «Torin maukkaimmat lihapiirakat, munkkipossut, korvapuustit». Alempana on kuva ja teksti «Lihapiirakka + grillimakkara 6,00 €». Vieressä lukee «Hot dog».",
+      "notice": {
+        "question_fi": "Paljonko lihapiirakka ja grillimakkara maksavat yhdessä?",
+        "options_fi": [
+          "9 euroa",
+          "6 euroa",
+          "3 euroa"
+        ],
+        "correct_index": 1,
+        "evidence_fi": "Lapussa lukee «Lihapiirakka + grillimakkara 6,00 €».",
+        "evidence_uk": "На аркуші написано: «Lihapiirakka + grillimakkara 6,00 €». М'ясний пиріжок разом із ковбаскою коштує 6 євро."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita Ivanille viesti. Kerro, missä olet, mitä ruokaa täällä on ja paljonko lihapiirakka ja grillimakkara maksavat. Kysy, mitä hän haluaa.",
+        "points_uk": [
+          "Де ти",
+          "Що тут є і скільки це коштує",
+          "Чого хоче Іван"
+        ],
+        "model_fi": "Moi Ivan! Olen torilla oranssin kojun luona. Täällä on lihapiirakoita, korvapuusteja ja munkkeja. Lihapiirakka ja makkara maksavat kuusi euroa. Mitä sinä haluat? Otatko myös kahvia? Terveisin Olena"
+      },
+      "consequence": {
+        "change_fi": "Ivan vastaa: «En syö lihaa. Mitä muuta siellä on?»",
+        "change_uk": "Ситуація змінилася: Іван не їсть м'яса й питає, що ще там є.",
+        "prompt_fi": "Vastaa Ivanille: ehdota jotain ilman lihaa."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:1c606cbc0d5222e4f135e0ace05e3ef839601e94157d4aee73949f380099abbb"
+      }
+    },
+    {
+      "id": "ps-pirkkala-ei-talvikunnossapitoa",
+      "image_id": "pirkkala-ei-talvikunnossapitoa",
+      "level": "A2.2",
+      "title_uk": "Зимова дорога: яким шляхом іти",
+      "role_uk": "Січень, учора випав сніг. Твоя подруга Марія йде до тебе в гості з дитячим візком. Найкоротша дорога веде повз цю табличку.",
+      "photo_text_fi": "Sinisessä kyltissä lukee: «Ei talvikunnossapitoa».",
+      "notice": {
+        "question_fi": "Mitä kyltti kertoo tästä tiestä?",
+        "options_fi": [
+          "Tie on suljettu talvella",
+          "Tietä saa käyttää vain talvella",
+          "Tietä ei hoideta talvella"
+        ],
+        "correct_index": 2,
+        "evidence_fi": "Kyltissä lukee «Ei talvikunnossapitoa»: tietä ei aurata eikä hiekoiteta.",
+        "evidence_uk": "На табличці написано «Ei talvikunnossapitoa»: взимку дорогу не доглядають, тобто не чистять від снігу й не посипають. Ходити нею можна, але на власний ризик."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita Marialle viesti. Neuvo, mitä tietä hänen ei kannata tulla, miksi, ja kerro, miten hän pääsee luoksesi helpommin.",
+        "points_uk": [
+          "Якою дорогою краще не йти",
+          "Чому",
+          "Як дістатися легше"
+        ],
+        "model_fi": "Hei Maria! Älä tule lyhyttä tietä metsän läpi, sillä sitä ei hoideta talvella. Siellä on nyt paljon lunta ja jäätä, ja rattaiden kanssa on vaikea kulkea. Tule mieluummin bussilla numero 5 ja jää pois koulun pysäkillä. Tulen sinua vastaan! Terveisin Iryna"
+      },
+      "consequence": {
+        "change_fi": "Maria vastaa: «Olen jo sillä tiellä! Rattaat ovat jumissa lumessa.»",
+        "change_uk": "Ситуація змінилася: Марія вже на тій дорозі, і візок застряг у снігу.",
+        "prompt_fi": "Vastaa Marialle: kysy, missä hän tarkalleen on, ja kerro, mitä teet."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:4d4d452f5e0be92cfe8e34bb778c1f00850667140fe93e5d1c2fdc821a7f2c55"
+      }
+    },
+    {
+      "id": "ps-helsinki-valurinkatu-alikulku",
+      "image_id": "helsinki-valurinkatu-alikulku",
+      "level": "B1.1",
+      "title_uk": "Закритий перехід: як дістатися велосипедом",
+      "role_uk": "Колега Юссі завтра вперше їде до твоєї роботи велосипедом. Він хоче скоротити шлях підземним переходом на вулиці Valurinkatu. Ти саме проходиш повз ці таблички.",
+      "photo_text_fi": "Keltaisessa kyltissä lukee: «Valurinkadun alikulku suljettu alkaen. Kulku Siilitien kautta. 17.10.2022». Alempana ovat pyörän ja jalankulkijoiden kuvat, nuoli oikealle ja opaskartta.",
+      "notice": {
+        "question_fi": "Mitä reittiä pyöräilijän pitää nyt kulkea?",
+        "options_fi": [
+          "Siilitien kautta",
+          "Valurinkadun alikulun kautta",
+          "Metsäpolun kautta"
+        ],
+        "correct_index": 0,
+        "evidence_fi": "Kyltissä lukee «Kulku Siilitien kautta», ja nuoli osoittaa oikealle.",
+        "evidence_uk": "На табличці написано «Kulku Siilitien kautta» — рух через вулицю Siilitie, а стрілка показує праворуч. Перехід на вулиці Valurinkatu закрито."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita Jussille viesti. Kerro, mikä paikka on suljettu, mitä kautta hänen pitää pyöräillä ja miksi hänen kannattaa lähteä ajoissa.",
+        "points_uk": [
+          "Що закрито",
+          "Якою дорогою їхати",
+          "Чому варто виїхати раніше"
+        ],
+        "model_fi": "Moi Jussi! Huomasin juuri, että Valurinkadun alikulku on suljettu, joten siitä ei pääse läpi. Pyöräile Siilitien kautta: alikulun lähellä on keltaiset opasteet ja kartta. Kiertotie on vähän pidempi, joten lähde kotoa ainakin kymmenen minuuttia aikaisemmin. Nähdään huomenna! Terveisin Taras"
+      },
+      "consequence": {
+        "change_fi": "Jussi vastaa: «Kiitos! Pyöräni meni kuitenkin juuri rikki. Pääseekö sinne julkisilla?»",
+        "change_uk": "Ситуація змінилася: у Юссі зламався велосипед, і він питає про громадський транспорт.",
+        "prompt_fi": "Vastaa Jussille: ehdota toista tapaa tulla ja kerro, mistä hän voi tarkistaa reitin."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:7ced3d1c8f69cda694ebc670402346f6a52f278cc3aea894e78178de237cf669"
+      }
+    },
+    {
+      "id": "ps-jyvaskyla-siirtokehotus",
+      "image_id": "jyvaskyla-siirtokehotus",
+      "level": "B1.1",
+      "title_uk": "Авто сусіда: попередити вчасно",
+      "role_uk": "Сьогодні 30 липня. Твій сусід Ярі у відпустці на дачі, а його авто стоїть на вулиці саме біля цієї таблички. Ключі від авто він залишив тобі.",
+      "photo_text_fi": "Keltaisessa kyltissä lukee: «Siirtokehotus. Katualue varattu. Voimassa 31.7. klo 08.00 – 1.8. klo 24.00. Jyväskylän kaupunki, Kaupunkirakennepalvelut». Kyltissä on hinausauton kuva.",
+      "notice": {
+        "question_fi": "Milloin auton pitää viimeistään olla pois kadulta?",
+        "options_fi": [
+          "1.8. klo 24.00",
+          "30.7. klo 24.00",
+          "31.7. klo 08.00"
+        ],
+        "correct_index": 2,
+        "evidence_fi": "Kyltissä lukee «Voimassa 31.7. klo 08.00 – 1.8. klo 24.00», joten kadun pitää olla tyhjä, kun kielto alkaa.",
+        "evidence_uk": "На табличці написано «Voimassa 31.7. klo 08.00 – 1.8. klo 24.00». Вулиця має бути вільною від початку цього строку, тобто від 8-ї ранку 31 липня."
+      },
+      "task": {
+        "prompt_fi": "Kirjoita Jarille viesti. Kerro, mitä kyltissä sanotaan ja mihin aikaan kielto alkaa, ja ehdota, mitä teet autolle.",
+        "points_uk": [
+          "Що сказано на табличці",
+          "Коли починається заборона",
+          "Що ти пропонуєш зробити з авто"
+        ],
+        "model_fi": "Hei Jari! Autosi kohdalla on siirtokehotus: katu on varattu 31.7. kello kahdeksasta alkaen, ja kielto kestää seuraavan päivän loppuun. Jos auto jää paikalleen, se voidaan hinata pois. Minulla on avaimesi, joten voin siirtää auton jo tänään viereiselle kadulle. Sopiiko se sinulle? Terveisin Dmytro"
+      },
+      "consequence": {
+        "change_fi": "Jari vastaa: «Kiitos! Siirrä vain. Mutta akku voi olla tyhjä, kun auto on seissyt kolme viikkoa.»",
+        "change_uk": "Ситуація змінилася: Ярі погоджується, але попереджає, що акумулятор міг розрядитися.",
+        "prompt_fi": "Vastaa Jarille: kerro, mitä teet, jos auto ei käynnisty, ja esitä hänelle yksi tarkentava kysymys."
+      },
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-photos",
+        "content_hash": "sha256:ab84492bfbc0fab45e6070c2c9de8e3a3960c0ff6ff54441f2135aa70edb5683"
+      }
     }
   ]
 }

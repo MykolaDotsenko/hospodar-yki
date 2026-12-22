@@ -730,6 +730,10 @@
         {
           "file": "apps/web/e2e/places.spec.ts",
           "contains": "a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the four YKI parts in exam order, one quest to start with in each, the rest of a long part one step away and never locked; after an own attempt the part names the next one"
+        },
+        {
+          "file": "apps/web/e2e/picture-mission.spec.ts",
+          "contains": "photo missions by level: one level open with its next three rows, the others one line each; back from a folded row its level is open and the row has the focus"
         }
       ]
     },
@@ -9262,6 +9266,10 @@
         {
           "file": "apps/web/e2e/step-focus.spec.ts",
           "contains": "the focus rule never puts the focus on a button: a form opens at its question and closes on the line it belongs to"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "a field touched the moment a new step appears keeps the focus and the typed text: the step puts the focus on its heading as it is drawn, never after the learner has already acted"
         }
       ],
       "gap": "A data table that scrolls inside its own box (320 px or 200 % text) is then a named, focusable region the arrow keys scroll (WCAG 2.1.1, apps/web/src/ui/ScrollRegion.tsx); the calm-mode switch stays in the header on a phone. Focus order (WCAG 2.4.3): after an in-page action the keyboard focus moves to what the action brought, to the heading of a new (sub-)screen or back to the row of a list instead of falling to <body>. Measured by a slow sweep of the E2E suite at 390 px (each click followed for 220 ms): 671 such events over 214 actions before, 13 over 7 on 19.12 — each while the pressed button is still switched off by its own action (test sound, microphone check, saving for offline, a counted recording, a dictogloss segment) or before the reload after «Оновити зараз»; the focus is back on the button or on the player's row when the action ends. The sweep covers the states the E2E suite walks, not every state of the app. Screen reader (TalkBack/VoiceOver) and real devices not tested."
@@ -12849,6 +12857,10 @@
         {
           "file": "apps/web/e2e/exam-voice.spec.ts",
           "contains": "E06: a stored recording can be deleted, and a recording whose bytes vanished is dropped with a clear message"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "a field touched the moment a new step appears keeps the focus and the typed text: the step puts the focus on its heading as it is drawn, never after the learner has already acted"
         }
       ],
       "gap": "The browser's and the phone's Back/Forward move between the app's own screens (each screen change is a history entry that names only the screen — no learner text; Back returns to where the learner left a screen, focus on its heading). Inside one screen Back does not step back through its own states: from a text opened from a list it returns to the screen before the list, not to the list. Where the learner is after an action is one rule (apps/web/src/ui/stepStart.ts, useSubScreen.ts): a card, lesson, mission, text or recording opened from a list starts at its top with its heading in focus, and the list comes back at the row it was opened from; inside a step the focus follows what the action brought (the comparison, the next step's first line, the next question) without moving the page, instead of falling to <body> — and never onto a control, so a second Enter or Space starts nothing (a control that came instead is one Tab away, through its row; only the pressed control itself, switched off for under five seconds, gets the focus back); a screen whose heading arrives after its content loads still gets the focus on it. In the EXAM rehearsal saving never takes the focus: before, the heading took it at every autosave, so typing stopped after each thinking pause in a writing task and a choice low on a long task threw the page to its top. The exam's «delete the recording?» opens with the focus on «Peruuta» and the notice takes it after a deletion. Screen reader (TalkBack/VoiceOver) and real devices not tested."
@@ -15490,7 +15502,7 @@
           "contains": "photo zoom: on a phone the photo a task is about can be enlarged inside its frame — the signs become readable, the page never scrolls sideways, and the first answer is untouched"
         }
       ],
-      "gap": "9 original situations on admitted real photos (A2.1–B1.1), AI-editor proofread (rounds 2026-12-20-photosituations and 2026-12-22-situations: a library self-service machine and a police building by a station, both on photos already in the app). Since 22.12.2026 the photo can be enlarged inside its frame («Збільшити фото»), because at phone width the signs the task needs were too small to read. The hidden fact sits on the photo, not with a partner: no two-learner information gap, and the consequence is a fixed scripted change, not a branch chosen by the learner's decision. Transfer to new photos and real places is not measured."
+      "gap": "21 original situations on admitted real photos (A1.3–B1.2), 12 of them on photos added on 22.12.2026 because their sign holds a fact; AI-editor proofread (rounds 2026-12-20-photosituations, 2026-12-22-photos and 2026-12-22-situations: a library self-service machine and a police building by a station, both on photos already in the app). Since 22.12.2026 the photo can be enlarged inside its frame («Збільшити фото»), because at phone width the signs the task needs were too small to read. The hidden fact sits on the photo, not with a partner: no two-learner information gap, and the consequence is a fixed scripted change, not a branch chosen by the learner's decision. Transfer to new photos and real places is not measured."
     },
     {
       "id": "phonemic-minimal-pairs",

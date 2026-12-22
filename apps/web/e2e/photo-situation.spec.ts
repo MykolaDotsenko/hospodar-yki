@@ -1,3 +1,4 @@
+import { openPictures } from "./helpers.ts";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
 
@@ -12,9 +13,9 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 
 test("photo as a YKI situation: the fact from the photo first (frozen over a reload), own message, self-check, model, then a changed situation without the photo", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
-  const list = page.getByRole("list", { name: "Фото → ситуація YKI" });
-  await expect(list.getByRole("listitem")).toHaveCount(9);
+  await openPictures(page);
+  const list = page.getByTestId("photo-situations");
+  await expect(list.getByRole("listitem")).toHaveCount(21);
   await list.getByRole("button", { name: /Екопункт у паркінгу/ }).click();
 
   await expect(page.getByRole("heading", { name: "Що видно на фото?" })).toBeFocused();
@@ -40,8 +41,8 @@ test("photo as a YKI situation: the fact from the photo first (frozen over a rel
   await page.getByRole("button", { name: "Далі: повідомлення" }).click();
 
   await page.reload();
-  await page.getByTestId("nav-pictures").click();
-  const row = page.getByRole("list", { name: "Фото → ситуація YKI" }).getByRole("listitem").first();
+  await page.getByTestId("nav-pictures").click();                                                  // the unfinished one is not folded away
+  const row = page.getByTestId("photo-situations").locator("details[open]").getByRole("listitem").first();
   await expect(row).toContainText("незавершене — продовжиться з того самого кроку");
   await row.getByRole("button").click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
@@ -81,15 +82,15 @@ test("photo as a YKI situation: the fact from the photo first (frozen over a rel
   await expect(done).toContainText("без автоматичної оцінки");
   await expect(done).not.toContainText(/рівень B1|бал|оцінка рівня:/);
   await done.getByRole("button", { name: "До списку" }).click();
-  await expect(page.getByRole("list", { name: "Фото → ситуація YKI" }).getByRole("button", { name: /Екопункт у паркінгу/ }))
+  await expect(page.getByTestId("photo-situations").getByRole("button", { name: /Екопункт у паркінгу/ }))
     .toContainText("уже пройдено · можна ще раз");
 });
 
 test("photo zoom: on a phone the photo a task is about can be enlarged inside its frame — the signs become readable, the page never scrolls sideways, and the first answer is untouched", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
-  await page.getByRole("list", { name: "Фото → ситуація YKI" }).getByRole("button", { name: /Автомат у бібліотеці/ }).click();
+  await openPictures(page);
+  await page.getByTestId("photo-situations").getByRole("button", { name: /Автомат у бібліотеці/ }).click();
   const img = page.getByRole("img", { name: /itsepalveluautomaatti/ });
   await expect(img).toBeVisible();
   const small = (await img.boundingBox())!.width;

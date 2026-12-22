@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, scheduleMarkedWords, startListening,
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError, knownTaskIds } from "@hospodar/domain";
 import { alternatesFor, anchorsFor, cuesFor, glossesFor, listeningLessons, mediaFor, type LessonCredit } from "../content/listening.ts";
@@ -222,7 +222,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).
   const questionRef = useRef<HTMLSpanElement>(null);
   const lastPhase = useRef<string | null>(null);               // null until the first render: the screen opens at its heading
-  useEffect(() => {
+  useLayoutEffect(() => {
     const samePhase = lastPhase.current === s.phase; lastPhase.current = s.phase;
     if (samePhase && s.phase === "questions" && questionRef.current) questionRef.current.focus();
     else heading.current?.focus();

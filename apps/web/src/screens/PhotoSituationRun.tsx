@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { advanceSituation, completeSituation, restoreSituationDraft, situationDraft, situationView, startSituation, SITUATION_MAX_CHARS,
   type LearnerState, type SituationEvent, type SituationSession } from "@hospodar/domain";
 import type { PhotoSituationEntry } from "../content/photoSituations.ts";
@@ -36,7 +36,7 @@ export function PhotoSituationRun({ entry, repository, snapshot, onSaved, onExit
   const busy = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const v = situationView(s, item);
-  useEffect(() => { heading.current?.focus(); }, [s.phase]);
+  useLayoutEffect(() => { heading.current?.focus(); }, [s.phase]);
   useEffect(() => {
     if (saveState === "saved") return;
     try {
