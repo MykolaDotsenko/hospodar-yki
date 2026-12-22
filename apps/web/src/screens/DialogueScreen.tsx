@@ -18,6 +18,7 @@ import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
@@ -27,11 +28,13 @@ const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAIL
 /** An own spoken role-play (a few turns), cut off after three minutes; heard only in this tab. */
 const DIALOGUE_TAKE_MAX_MS = 180_000;
 
-export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back, onEcho }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back, onEcho, onSeries }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
   /** shadowing: the dialogues are text only, so the speaking area points to a live voice — the echo player of the media library. */
-  onEcho?: () => void }) {
+  onEcho?: () => void;
+  /** «П'ять ситуацій поспіль»: short spoken reactions, one after another. */
+  onSeries?: () => void }) {
   const [selected, setSelected] = useState<DialogueItem | null>(() => dialogues.find(d => d.id === initialId) ?? null);
   // «На слух»: the partner's lines are heard before they are read. The learner's choice on this screen; not stored.
   const [byEar, setByEar] = useState(false);
@@ -99,6 +102,14 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
       <h1 id="dl-title">Діалоги: твоя репліка</h1>
       <p>Ти — один зі співрозмовників. Спершу пишеш свою репліку, потім бачиш, як сказано в сценарії — це один із можливих варіантів, не «правильна відповідь». Одного разу співрозмовник тебе не зрозуміє й попросить сказати інакше, а наприкінці умова ситуації зміниться.</p>
       <TrustNote many of={dialogues}>Без автоматичної оцінки.</TrustNote>
+      {onSeries && <>
+        <h2>Коротко й швидко</h2>
+        <ul className="choices" aria-label="Коротко й швидко">
+          <li><button type="button" className="choice" onClick={onSeries} data-testid="dialogue-to-series">
+            <span>П'ять ситуацій поспіль</span><small>Прохання, відмова, скарга, порада: відповідаєш уголос, потім дивишся на себе</small>
+          </button></li>
+        </ul>
+      </>}
       <h2 id="dl-mode">Репліки співрозмовника</h2>
       <div className="actions" role="group" aria-labelledby="dl-mode">
         <button type="button" className="btn secondary" aria-pressed={!byEar} onClick={() => setByEar(false)}>Текстом</button>
@@ -502,6 +513,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           </div>
         </div>
       )}
+      {s.phase === "done" && <OwnTextLook id="dialogue-own" texts={[s.transfer, s.roleplay]} spoken />}
       {s.phase === "done" && (                                         // graduated-task-sequencing: the role-play grows by one move each step
         <StepUp card={{ id: item.id, kind: "dialogue", transferSkill: "speaking" }} situation={{ label_uk: "Твоя ситуація", text: item.roleplay_transfer_fi, lang: "fi" }}
           repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />

@@ -23,7 +23,15 @@ const SCREENS: Screen[] = [
   { name: "reading item", open: nav("reading", firstChoice) },
   { name: "listening item", open: nav("listening", firstChoice) },
   { name: "writing item", open: nav("writing", firstChoice) },
-  { name: "dialogue item", open: nav("speaking", firstChoice) },
+  { name: "dialogue item", open: nav("speaking", async p => { await p.getByRole("button", { name: /Uusi naapuri/ }).first().click(); }) },
+  { name: "five situations: start", open: nav("speaking", async p => { await p.getByTestId("dialogue-to-series").click(); }) },
+  { name: "five situations: look back", open: nav("practice", async p => {
+    await p.getByTestId("to-series").click();
+    await p.getByLabel(/Письмово/).check();
+    await p.getByRole("button", { name: "Почати", exact: true }).click();
+    for (let i = 0; i < 5; i++) { await p.getByLabel("Твоя відповідь фінською").fill("Kiitos, se sopii hyvin."); await p.getByRole("button", { name: /^Готово/ }).click(); }
+    await p.getByRole("button", { name: "Показати зразок" }).click();
+  }) },
   { name: "practice card", open: nav("practice", async p => {
     await p.getByRole("button", { name: /Те саме іншими словами/ }).click();
     await p.getByRole("button", { name: /^Картка 1 / }).click();

@@ -10,6 +10,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { PhotoFigure } from "../ui/PhotoFigure.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -183,6 +184,7 @@ export function PhotoSituationRun({ entry, repository, snapshot, onSaved, onExit
         </form>
       )}
 
+      {s.phase === "done" && <OwnTextLook id="situation-own" texts={[s.text, s.reply]} />}
       {s.phase === "done" && (
         <div className="feedback" role="status" data-testid="situation-done">
           <p>Збережено на цьому пристрої. Факт із фото: {right ? "знайдено з першої спроби" : "з першої спроби — ще ні"}. Повідомлення: за твоєю самоперевіркою {s.covered.length} з {item.task.points_uk.length} пунктів. Відповідь на зміну ситуації — без автоматичної оцінки.</p>

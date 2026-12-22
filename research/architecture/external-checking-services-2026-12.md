@@ -17,6 +17,8 @@
 | Рішення | **Voikko (on-device, лише позначки після першої відповіді): EXPERIMENT, P1**, після юридичної перевірки GPL-словника. **Whisper/whisper.cpp on-device, opt-in «що почула машина»: EXPERIMENT, P2**, лише після вимірювання розміру моделі на телефоні в межах 3–4 ГБ. **Azure Pronunciation Assessment / Google STT: RECHECK** (хмара; потрібні згода, DPA, EU-регіон, перевірка статусу fi-FI). **LanguageTool: REJECT** (фінської, ймовірно, немає). **Автоматична оцінка письма як рівня: REJECT** (валідованого інструмента немає). **DigiTala: RECHECK** — контакт із командою вирішує власник. |
 | Власник | Архітектура (цей файл) → код `apps/web` лише після рішення власника щодо ліцензії/хмари. |
 
+**Оновлення 22.12.2026:** частину потреби «учень не знає, що змінити у своєму тексті» закрито без зовнішнього сервісу й без GPL-словника: 33 власні правила «Придивись до свого тексту» (`packages/domain/src/ownText.ts`) працюють на пристрої після збереженої чернетки, питають і не виправляють. Вони бачать лише частину помилок (вимір — у [ARCHITECTURE](../../docs/ARCHITECTURE.md)). Рішення щодо Voikko не змінено: EXPERIMENT після юридичної перевірки словника; він міг би додати те, чого правила не вміють, — перевірку, чи існує словоформа.
+
 ## Survey (English, search-result level)
 
 **How this was researched.** Web search only. Every page fetch failed in this session (youtube.com, noembed.com and kielibuusti.fi were not reachable), so **no page below was opened**. Each claim rests on a search-result title, snippet or search summary for the URL given. Treat every row as **UNVERIFIED-by-opening** and re-check it before building. Claims that even the search results did not settle are marked **UNVERIFIED**.

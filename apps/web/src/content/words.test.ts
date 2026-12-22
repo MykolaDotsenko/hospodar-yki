@@ -4,6 +4,7 @@ import { readingItems } from "./reading.ts";
 import { allListeningLessons, glossesFor, listeningLessons, mediaFor } from "./listening.ts";
 import { practiceCards } from "./practice.ts";
 import { spacedCards, wordCards } from "./words.ts";
+import { phraseCards } from "./reactionSeries.ts";
 import { photoWordItems } from "./photoWords.ts";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 
@@ -42,7 +43,8 @@ describe("word review cards built from the real gloss banks", () => {
   });
   it("ids are unique across every card the schedule may serve, and no word card comes from an EXAM text", () => {
     expect(new Set(spacedCards.map(c => c.id)).size).toBe(spacedCards.length);
-    expect(spacedCards).toHaveLength(practiceCards.length + wordCards.length);
+    expect(spacedCards).toHaveLength(practiceCards.length + wordCards.length + phraseCards.length);
+    expect(phraseCards).toHaveLength(42);                                          // three set phrases of each of the 14 speech acts
     const examTexts = [...examIds].filter(id => readingItems.every(i => i.id !== id));
     for (const id of examIds) expect(wordCards.some(c => c.id.startsWith(`w-${id}-`)), id).toBe(false);
     expect(examTexts.length).toBeGreaterThan(0);

@@ -15,11 +15,15 @@
  * Finnish answers are never string-matched because valid variants exist (R03: never punish valid forms).
  * A card no language editor has proofread yet must be shown as such.
  */
+import type { SpeechAct } from "./reactionSeries.ts";
+import { actPhrases, PHRASE_MARKS_MAX, togglePhrase, type ActPhrase } from "./actPhrases.ts";
+import { scheduleMarkedWords } from "./words.ts";
 import { shownChoices } from "./media.ts";
 import { addDiagnostic, dueCards, hasDiagnosticEvidence, INTERVAL_DAYS, localDate, updateCard, withOwnCue, OWN_CUE_MAX_CHARS, type LearnerState, type LocalDate, type Skill } from "./learner.ts";
 
-/** `word`: a word the learner marked after its gloss in a text (words.ts); not a bank of its own, never listed by kind. */
-export type PracticeKind = "paraphrase" | "reaction" | "opinion" | "chunk" | "rektio" | "form" | "time" | "word";
+/** `word`: a word the learner marked after its gloss in a text (words.ts); `phrase`: a set phrase marked beside an own reaction
+ * (actPhrases.ts). Neither is a bank of its own: listed only once marked. */
+export type PracticeKind = "paraphrase" | "reaction" | "opinion" | "chunk" | "rektio" | "form" | "time" | "word" | "phrase";
 export type PracticeJudgement = "same" | "partly" | "different";
 /** `mark`: a word of `text` to emphasise (its first whole-word occurrence) — the word a `word` card asks about. */
 export interface PracticeLine { label_uk: string; text: string; lang: "fi" | "uk"; mark?: string }
@@ -38,6 +42,8 @@ export interface PracticeCard {
   recall_uk?: string;
   transfer: PracticeLine;
   reviewStatus: string;                 // the stored item's own status value
+  /** Reaction cards: the set phrases of the act, each with the review card it becomes when the learner marks it. */
+  phrases?: ActPhrase[];
   /** An illustration (assets/images/illustrations library id) shown only with the reveal: it shows the answer. */
   illustrationId?: string;
 }
@@ -53,6 +59,8 @@ export interface PracticeSession {
    */
   cue?: string;
   cueShown?: true;
+  /** Set phrases marked beside the model for the 1/3/7/14/30 schedule (reaction cards only). */
+  marked?: string[];
 }
 
 /**
@@ -105,14 +113,15 @@ export type PracticeEvent =
   | { type: "ANSWER"; value: string } | { type: "JUDGE"; judgement: PracticeJudgement }
   | { type: "CONTINUE" } | { type: "SUBMIT_RECALL"; text: string } | { type: "SUBMIT_TRANSFER"; text: string }
   | { type: "START_PLAN" } | { type: "SUBMIT_PLAN"; text: string }
-  | { type: "SHOW_CUE" } | { type: "SET_CUE"; text: string };
+  | { type: "SHOW_CUE" } | { type: "SET_CUE"; text: string }
+  | { type: "MARK_PHRASE"; id: string };
 
 export const PRACTICE_MAX_CHARS = 1200;
 export class PracticeError extends Error {
   constructor(public readonly code: "NOT_ALLOWED" | "EMPTY" | "INVALID" | "NOT_JUDGED", m: string) { super(m); this.name = "PracticeError"; }
 }
 
-const KINDS: PracticeKind[] = ["paraphrase", "reaction", "opinion", "chunk", "rektio", "form", "time", "word"];
+const KINDS: PracticeKind[] = ["paraphrase", "reaction", "opinion", "chunk", "rektio", "form", "time", "word", "phrase"];
 const SKILLS: Skill[] = ["reading", "listening", "writing", "speaking"];
 const okLine = (l: PracticeLine | undefined) => !!l && typeof l.text === "string" && l.text.trim().length > 0 &&
   typeof l.label_uk === "string" && (l.lang === "fi" || l.lang === "uk") &&
@@ -173,6 +182,10 @@ export function practiceReducer(s: PracticeSession, card: PracticeCard, e: Pract
     case "SET_CUE": {
       if (s.phase !== "reveal" || !hasOwnCue(card)) return no();          // after seeing the phrase, never before the answer
       return { ...s, cue: String(e.text ?? "").slice(0, OWN_CUE_MAX_CHARS) };
+    }
+    case "MARK_PHRASE": {
+      if (s.phase !== "reveal" || !card.phrases?.some(p => p.cardId === e.id)) return no();
+      return { ...s, marked: togglePhrase(s.marked ?? [], e.id) };
     }
     case "ANSWER": {
       if (s.phase !== "attempt") return no();                              // first answer frozen
@@ -244,7 +257,7 @@ export function practiceEvidence(s: PracticeSession, card: PracticeCard, opts: {
     ? { skill: "reading" as const, taskId: card.id, status: "scored" as const, correct: Number(s.first) === card.choice.correct_index,
         response: chosen }
     : { skill: card.attemptSkill, taskId: card.id, status: "ungraded" as const,
-        response: `[${card.kind === "word" ? "own meaning of a word marked in a text, recalled in its sentence" : opts.review ? "answer to a card answered before" : "own first answer"}${s.plan ? ", after an own plan (hidden while answering)" : ""}${s.cueShown ? ", after opening own memory cue" : ""}; self-compared ${s.judged ?? "none"}] ${s.first}` };
+        response: `[${card.kind === "word" ? "own meaning of a word marked in a text, recalled in its sentence" : card.kind === "phrase" ? "marked set phrase, recalled from its meaning" : opts.review ? "answer to a card answered before" : "own first answer"}${s.plan ? ", after an own plan (hidden while answering)" : ""}${s.cueShown ? ", after opening own memory cue" : ""}; self-compared ${s.judged ?? "none"}] ${s.first}` };
   return [
     first,
     ...(card.kind === "paraphrase" ? [{ skill: "writing" as const, taskId: `${card.id}-recall`, status: "ungraded" as const, response: `[guided retell after feedback] ${s.recall}` }] : []),
@@ -257,6 +270,7 @@ export function practiceEvidence(s: PracticeSession, card: PracticeCard, opts: {
  * chunk bank's own usage_rule: "add a chunk to the learner's personal SRS ONLY after explicit failure").
  *  - scheduled kinds: chunk and rektio phrases, «Форма слова в реченні» (form), «Час дієслова й годинник» (time) and
  *    words the learner marked in a text (word: scheduled by the text's final save, words.ts — marking is not a review);
+ *    set phrases marked beside an own reaction (phrase, actPhrases.ts — the same rule);
  *  - a card enters the 1/3/7/14/30 schedule only after a failed retrieval: a free answer the learner judged "partly" or
  *    "different", or a keyed choice (time) whose first choice was not the key; a card that was right at first sight is
  *    never scheduled (no bank flooding);
@@ -269,13 +283,13 @@ export function practiceEvidence(s: PracticeSession, card: PracticeCard, opts: {
  *  - an own memory cue typed after seeing the phrase is kept with a SCHEDULED phrase or marked word only (chunk/rektio/word:
  *    no mnemonic for a phrase the learner already knew — keyword-mnemonic-retrieval limitation "not for every word"); "" removes it.
  */
-export const SPACED_KINDS: readonly PracticeKind[] = Object.freeze(["chunk", "rektio", "form", "time", "word"]);
+export const SPACED_KINDS: readonly PracticeKind[] = Object.freeze(["chunk", "rektio", "form", "time", "word", "phrase"]);
 export const isSpacedKind = (card: PracticeCard) => SPACED_KINDS.includes(card.kind);
 /**
  * Own memory cues belong to phrases and to words the learner marked as hard in a text (keyword-mnemonic-retrieval:
  * «для складних слів», «не для кожного слова»), not to every scheduled card.
  */
-export const hasOwnCue = (card: PracticeCard) => card.kind === "chunk" || card.kind === "rektio" || card.kind === "word";
+export const hasOwnCue = (card: PracticeCard) => card.kind === "chunk" || card.kind === "rektio" || card.kind === "word" || card.kind === "phrase";
 /** Did the learner retrieve it on this run? Keyed choice: the first choice was the key; free answer: judged "same". */
 export function practiceRecalled(s: PracticeSession, card: PracticeCard): boolean {
   return card.choice ? s.first !== "" && Number(s.first) === card.choice.correct_index : s.judged === "same";
@@ -299,6 +313,7 @@ export function completePractice(state: LearnerState, s: PracticeSession, card: 
   const known = state.cards[card.id];
   let next = state;
   for (const ev of practiceEvidence(s, card, { review: practiceSeenBefore(state, card) })) next = addDiagnostic(next, ev, now);
+  if (s.marked?.length) next = scheduleMarkedWords(next, s.marked, now);           // marked phrases, in the same atomic write
   if (!isSpacedKind(card)) return next;
   const recalled = practiceRecalled(s, card);
   if (!known && recalled) return next;
@@ -470,16 +485,19 @@ export function paraphraseCard(i: ParaphraseItem): PracticeCard {
     transfer: { label_uk: "Нова ситуація", text: i.transfer_prompt_fi, lang: "fi" },
   };
 }
-export function reactionCard(i: ReactionItem): PracticeCard {
+/** `act` = the speech act of the situation (speech-acts-v1.json): its moves and set phrases stand beside the model, after the own answer. */
+export function reactionCard(i: ReactionItem, act: SpeechAct | null = null): PracticeCard {
   return {
     id: i.id, kind: "reaction", group: i.domain, attemptSkill: "speaking", transferSkill: "speaking", reviewStatus: "pending_S2",
     prompt: [{ label_uk: "Ситуація", text: i.stimulus_fi, lang: "fi" }, { label_uk: "Мета", text: i.objective_uk, lang: /[а-яіїєґ]/i.test(i.objective_uk) ? "uk" : "fi" }],
     reveal: [
       { label_uk: "Одна з можливих відповідей (не ключ)", text: i.model_answer_fi, lang: "fi" },
-      { label_uk: "Що мало прозвучати", text: i.required_functions_fi.join(" · "), lang: "fi" },
+      ...(act ? [{ label_uk: `${act.name_uk}: що мало прозвучати`, text: act.moves_uk.join(" "), lang: "uk" as const }]
+        : [{ label_uk: "Що мало прозвучати", text: i.required_functions_fi.join(" · "), lang: "fi" as const }]),
       { label_uk: "Порада", text: i.feedback_uk, lang: /[а-яіїєґ]/i.test(i.feedback_uk) ? "uk" : "fi" },
     ],
     transfer: { label_uk: "Нова ситуація", text: i.transfer_prompt_fi, lang: "fi" },
+    ...(act ? { phrases: actPhrases(act) } : {}),
   };
 }
 export function opinionCard(i: OpinionItem): PracticeCard {
@@ -557,6 +575,7 @@ export function restorePracticeDraft(raw: unknown, card: PracticeCard): Practice
   if (!short(s.first) || !short(s.recall) || !short(s.transfer) || !(s.judged === null || JUDGED.includes(s.judged))) return null;
   if (s.cue !== undefined && !short(s.cue, OWN_CUE_MAX_CHARS)) return null;
   if (s.cueShown !== undefined && s.cueShown !== true) return null;
+  if (s.marked !== undefined && (!Array.isArray(s.marked) || s.marked.length > PHRASE_MARKS_MAX || new Set(s.marked).size !== s.marked.length || !s.marked.every(id => card.phrases?.some(p => p.cardId === id)))) return null;
   const answered = s.phase !== "attempt";
   if (answered !== (s.first.trim() !== "")) return null;                                  // a later step always has a frozen first answer
   if (card.choice && answered && !(Number.isInteger(Number(s.first)) && Number(s.first) >= 0 && Number(s.first) < card.choice.options_fi.length)) return null;

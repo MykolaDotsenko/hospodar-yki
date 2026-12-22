@@ -11,6 +11,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { countUk, whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { Uk } from "./DiscoveryScreen.tsx";
 import { InputReread, meaningUk, StructuredInputRun } from "./StructuredInputRun.tsx";
 
@@ -280,6 +281,7 @@ export function R08MissionScreen({ task, preview, onExit, saving }: { task: R08T
         </form>
       )}
 
+      {view.phase === "done" && <OwnTextLook id="r08-own" texts={[session.transfer?.answer ?? ""]} />}
       {view.phase === "done" && (
         <div className="feedback" role="status" data-testid="r08-done">
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."} Перша форма: {!view.independentForm ? "з підказкою" : session.firstForm?.correct ? "правильна з першої спроби" : "ще не та"}. Нове речення — без автоматичної оцінки.</p>

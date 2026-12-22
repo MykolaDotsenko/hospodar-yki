@@ -10,6 +10,7 @@
       "id": "b1-react-001",
       "level": "A2.2-B1+",
       "domain": "health",
+      "act": "rearrange",
       "stimulus_fi": "Soitat hammashoitolaan. Hoitaja: «Vapaa aika olisi tiistaina kello 8.» Et pääse silloin.",
       "objective_uk": "Подякуй, скажи, що тобі заважає, і попроси час по обіді.",
       "required_functions_fi": [
@@ -17,7 +18,7 @@
         "selitä tai tarkenna",
         "kysy tai ehdota sopivaa jatkoa"
       ],
-      "model_answer_fi": "Kiitos tarjouksesta, mutta olen silloin töissä. Olisiko samana päivänä iltapäivällä vapaita aikoja?",
+      "model_answer_fi": "Kiitos, mutta olen silloin töissä. Olisiko samana päivänä iltapäivällä vapaita aikoja?",
       "feedback_uk": "Не відповідай лише «ei käy»; запропонуй інший варіант.",
       "transfer_prompt_fi": "Pyydä uutta aikaa, koska lapsesi sairastui.",
       "mode": "speaking_roleplay",
@@ -27,14 +28,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:c88eface5809a3bb68d2086dfe39dc4efcde9e24ad32f8c83551f6d0191d3e73"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:821436895ea9876d17031075e3c394a0c12c8a55f41e2c2404fd7970c05d19a6"
       }
     },
     {
       "id": "b1-react-002",
       "level": "A2.2-B1+",
       "domain": "services",
+      "act": "ask",
       "stimulus_fi": "Kaupassa myyjä sanoo: «Kuittia ei taida enää olla?» Sinulla on sähköinen kuitti.",
       "objective_uk": "Поясни, де в тебе чек, і запитай, чи його приймуть.",
       "required_functions_fi": [
@@ -52,14 +54,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:0539d96149a88520ec6520367d00f7185399a762a9ecabb2c187d39e19f6d947"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:f781a3007fb7e0047fa79fc0859c42c63c96f8e8edc4e44db3093b2841b516a5"
       }
     },
     {
       "id": "b1-react-003",
       "level": "A2.2-B1+",
       "domain": "housing",
+      "act": "apologise",
       "stimulus_fi": "Naapuri sanoo: «Musiikki kuuluu aika kovaa iltaisin.» Musiikki tulee sinun asunnostasi.",
       "objective_uk": "Вибачся й домовся про конкретне рішення.",
       "required_functions_fi": [
@@ -77,14 +80,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:f024214ff8a8436c78ecd84fae17cb6766cbf03010ba9ff22f45b5c1425567cc"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:bf86ca057692655911319cfb720de63795bac4b352750ae7991fa22d9541c72c"
       }
     },
     {
       "id": "b1-react-004",
       "level": "A2.2-B1+",
       "domain": "work",
+      "act": "refuse",
       "stimulus_fi": "Esihenkilö sanoo: «Tarvitsisimme sinua myös perjantai-iltana.» Et ole käytettävissä.",
       "objective_uk": "Ввічливо скажи, що тобі не підходить, і запропонуй інший варіант.",
       "required_functions_fi": [
@@ -102,14 +106,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:2622c3efa7bcd1b832f11d37a58adaf444d3554978f28be5cd3adc6cef0f0981"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:d1ac367c099160c4b6f2371405e99d33f88af9ef74e6a2d3009e26f8ccde6464"
       }
     },
     {
       "id": "b1-react-005",
       "level": "A2.2-B1+",
       "domain": "society",
+      "act": "ask",
       "stimulus_fi": "Kirjastossa sanotaan: «Tätä kirjaa ei voi enää uusia.» Tarvitset lisäaikaa.",
       "objective_uk": "Запитай про причину й про інший можливий вихід.",
       "required_functions_fi": [
@@ -127,14 +132,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:a43d9722e98649e4c9433ca30a7ee0a0355e934ef528ee6b7fac97f82c612ded"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:26d15720e26efa515f4052e0de43c7a52e3d0a2399fcb7ad23cce5ebee0ef0a3"
       }
     },
     {
       "id": "b1-react-006",
       "level": "A2.2-B1+",
       "domain": "travel",
+      "act": "ask",
       "stimulus_fi": "Bussinkuljettaja sanoo: «Tämä linja ei kulje enää torin kautta.» Olet menossa torille.",
       "objective_uk": "Запитай, на якій зупинці вийти або де пересісти.",
       "required_functions_fi": [
@@ -152,14 +158,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:f4f97380a782d80abb6212a46bc97b667734706b538ad157a11d3171a5364b8e"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:4d79028428261d82c56977e2ea8722cab28da9d24ed39e15d8fd93bf7328de10"
       }
     },
     {
       "id": "b1-react-007",
       "level": "A2.2-B1+",
       "domain": "education",
+      "act": "opinion",
       "stimulus_fi": "Kouluttaja kysyy: «Miksi haluat osallistua tälle kurssille?»",
       "objective_uk": "Назви дві практичні причини й мету на майбутнє.",
       "required_functions_fi": [
@@ -177,14 +184,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:f5799dd7624f0a9468eeae763cd34bf600dbaf7bd502d72385d50f00af885ac1"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:e6802b6a0d1a82259ba9c7b489ffb4e81053d2478b0ec7da21692ec801ade9b1"
       }
     },
     {
       "id": "b1-react-008",
       "level": "A2.2-B1+",
       "domain": "culture",
+      "act": "rearrange",
       "stimulus_fi": "Ystävä sanoo: «Mennäänkö ulos jo kuudelta?» Olet vapaa vasta seitsemältä.",
       "objective_uk": "Відмовся від запропонованого часу, але підтримай ідею й запропонуй пізніший час.",
       "required_functions_fi": [
@@ -202,14 +210,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:63ecec4f0712799754c5f725e744a2cefc43bf3b2957379473e9a485684c6a89"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:13b2056576ec2d7ca7ac2720408576afcf222b6b2ecedc14ca2e1d99d364fe7c"
       }
     },
     {
       "id": "b1-react-009",
       "level": "A2.2-B1+",
       "domain": "work",
+      "act": "inform",
       "stimulus_fi": "Työpaikan IT-tuki kysyy: «Oletko jo käynnistänyt tietokoneen uudelleen?» Kokeilit sitä.",
       "objective_uk": "Розкажи, що ти вже зробив(ла) і в чому проблема зараз.",
       "required_functions_fi": [
@@ -227,14 +236,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:6d93285daeb38cc1924e125c1740fcce4b3e8fe458c797d45abb24ba06945db3"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:6bf49d4c904670d7ac678a25be4baaa9485687719ac792d83ca992c7ebef0dc8"
       }
     },
     {
       "id": "b1-react-010",
       "level": "A2.2-B1+",
       "domain": "housing",
+      "act": "rearrange",
       "stimulus_fi": "Huoltomies sanoo: «Pääsisin katsomaan hanaa huomenna kello yksitoista.» Olet kotona vasta viiden jälkeen.",
       "objective_uk": "Запропонуй час, який тобі підходить, і домовся про спосіб зв'язку.",
       "required_functions_fi": [
@@ -252,14 +262,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:1d2342c1f68c660b5c84409cdac7a5a33580aa9d2a6b23520ec3329c493c4910"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:0926075677717b1aba87c200cb33ae2d283d773112299ba9cd5d03b6e68ec3d1"
       }
     },
     {
       "id": "b1-react-011",
       "level": "A2.2-B1+",
       "domain": "education",
+      "act": "opinion",
       "stimulus_fi": "Opettaja sanoo: «Voisitko kertoa mielipiteesi etäopiskelusta?»",
       "objective_uk": "Вислови свою думку, назви перевагу й проблему.",
       "required_functions_fi": [
@@ -277,14 +288,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:b4c7ab7002e4f7577d74126a1e91c1f79fd2f1bbf03f04dbe045febed38d5e31"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:eb2c81483f4f1031c936fc2381bd43e20d544bbb4b6d17b39bf1eb37c6b1e754"
       }
     },
     {
       "id": "b1-react-012",
       "level": "A2.2-B1+",
       "domain": "services",
+      "act": "ask",
       "stimulus_fi": "Asiakaspalvelija: «Uusi paketti saapuu ehkä vasta ensi viikon lopulla.» Tarvitset tuotteen aiemmin.",
       "objective_uk": "Поясни, чому це терміново, запитай про інший варіант, не вимагай неможливої гарантії.",
       "required_functions_fi": [
@@ -302,14 +314,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:4527e529c89bf058be61b4a4768b128e10a4bc747d03ce65455bad3bb468718a"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:1c43eac35a931961fb046fadfa56dd11a3a67d74a0e5ed7e437d660e0d66f324"
       }
     },
     {
       "id": "b1-react-013",
       "level": "A2.2-B1+",
       "domain": "education",
+      "act": "explain",
       "stimulus_fi": "Kurssikaveri sanoo: «En ymmärtänyt opettajan ohjetta.» Ymmärsit pääasian.",
       "objective_uk": "Поясни своїми словами й запитай, чи потрібна ще допомога.",
       "required_functions_fi": [
@@ -327,14 +340,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:e42ec70aa69bedae65a59a8db2f1722f73feacd0d3f54f9701cd6808340ca3da"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:7cc7ffa880e4674da607354334324a3313b55f2105b0a4657d0c4889321462ad"
       }
     },
     {
       "id": "b1-react-014",
       "level": "A2.2-B1+",
       "domain": "environment",
+      "act": "ask",
       "stimulus_fi": "Vapaaehtoinen sanoo: «Lajittelutilaisuus peruttiin huonon sään vuoksi.»",
       "objective_uk": "З'ясуй новий час і те, як тебе повідомлять.",
       "required_functions_fi": [
@@ -352,14 +366,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:452fdccf8ed572a45ede1671493fb5f98aa276dc859a023be53b545d8a64b4d5"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:9de24d3e8e92bed2af5f5d404803757094d9f2047e41d42905ec61a5c29f505f"
       }
     },
     {
       "id": "b1-react-015",
       "level": "A2.2-B1+",
       "domain": "health",
+      "act": "ask",
       "stimulus_fi": "Kuntosalin vastaanotto sanoo: «Jäsenyytesi päättyy tämän kuun lopussa.»",
       "objective_uk": "Запитай, скільки коштує продовження і як його оформити.",
       "required_functions_fi": [
@@ -377,14 +392,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:30c237927a203ca66ef37a35365cfe99337385f92e8f8efad015001989ba88d3"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:109134c801dd02940105f84ed606065b13db2ecd2e97c11710a81e538831f8b8"
       }
     },
     {
       "id": "b1-react-016",
       "level": "A2.2-B1+",
       "domain": "travel",
+      "act": "ask",
       "stimulus_fi": "Juna-asemalla virkailija sanoo: «Vaihtoyhteytesi on jo lähtenyt.»",
       "objective_uk": "Запитай про інший маршрут і про те, чи дійсний твій квиток.",
       "required_functions_fi": [
@@ -402,14 +418,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:724f9c343d60c10b4bc5e1ae5a8b0989d31b21d62fdf2d4759992a0d3018609e"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:bd1e88ea5325be13287d99d420c03ae7dc5c6d56571e242969b6c885f7d7c5e1"
       }
     },
     {
       "id": "b1-react-017",
       "level": "A2.2-B1+",
       "domain": "culture",
+      "act": "ask",
       "stimulus_fi": "Lasten harrastusryhmän ohjaaja: «Ryhmä on täynnä.»",
       "objective_uk": "Запитай про чергу або про іншу групу.",
       "required_functions_fi": [
@@ -427,14 +444,15 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:7a9fdefac00aafbbf9bd3ce13edd66bd851321fd0a2ef6cb51abd921ae1933ed"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:a478960bba06b141fc64ff43510410eec6c897ce29a47ee03576cde4dab25aa0"
       }
     },
     {
       "id": "b1-react-018",
       "level": "A2.2-B1+",
       "domain": "society",
+      "act": "ask",
       "stimulus_fi": "Kaupunkineuvonta: «Tämän hakemuksen voi tehdä vain verkossa.»",
       "objective_uk": "Попроси практичної допомоги й запитай, які дані потрібні.",
       "required_functions_fi": [
@@ -452,8 +470,944 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:30fb222b66b9776450bc4c774776e2cf9b08c05ff9d6edab897abb0bbcdec11f"
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:7b555ffcc37dde6c16d2c437d6f8b3da9f2985e5b6bdde8c1c2d5b8d2db96262"
+      }
+    },
+    {
+      "id": "b1-react-019",
+      "level": "A2.2-B1+",
+      "domain": "identity",
+      "act": "congratulate",
+      "stimulus_fi": "Ystäväsi soittaa ja kertoo, että hän on saanut ensimmäisen lapsensa.",
+      "objective_uk": "Привітай, скажи, що ти радієш, і запропонуй допомогу.",
+      "required_functions_fi": [
+        "onnittele tai kehu",
+        "kerro, mikä ilahdutti",
+        "jatka keskustelua"
+      ],
+      "model_answer_fi": "Onneksi olkoon! Ihana uutinen, olen niin iloinen puolestanne. Miten te voitte? Sanokaa heti, jos voin auttaa. Voin käydä vaikka kaupassa.",
+      "feedback_uk": "Одного «onnea» замало: додай своє слово й питання.",
+      "transfer_prompt_fi": "Naapurisi kertoo, että hän meni viikonloppuna naimisiin.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:36e4eafd7d2181a886844def14ae8c6a87f69693f5ad19a19ca37e43103abc16"
+      }
+    },
+    {
+      "id": "b1-react-020",
+      "level": "A2.2-B1+",
+      "domain": "identity",
+      "act": "correct",
+      "stimulus_fi": "Uusi tuttavasi sanoo: «Sinähän olet Virosta?» Olet Ukrainasta.",
+      "objective_uk": "Спокійно виправ, скажи одне речення про себе й постав зустрічне питання.",
+      "required_functions_fi": [
+        "aloita pehmeästi",
+        "kerro, miten asia on",
+        "pyydä tarkistamaan tai jatka kysymyksellä"
+      ],
+      "model_answer_fi": "Itse asiassa olen Ukrainasta. Olen kotoisin Poltavasta ja muutin Suomeen kaksi vuotta sitten. Entä mistä sinä olet kotoisin?",
+      "feedback_uk": "Після виправлення не замовкай: питання показує, що ти не ображаєшся.",
+      "transfer_prompt_fi": "Virkailija kirjoittaa nimesi väärin lomakkeeseen.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:0c1a999db7d11ff19c17bac08ed4740900438577bc9b78a082d1ce4d508a0c10"
+      }
+    },
+    {
+      "id": "b1-react-021",
+      "level": "A2.2-B1+",
+      "domain": "identity",
+      "act": "comfort",
+      "stimulus_fi": "Ystäväsi on surullinen, koska hänen isoäitinsä kuoli eilen.",
+      "objective_uk": "Вислови співчуття, запитай про самопочуття й запропонуй побути разом.",
+      "required_functions_fi": [
+        "osoita myötätuntoa",
+        "kysy, miten toinen voi",
+        "tarjoa apua"
+      ],
+      "model_answer_fi": "Otan osaa. Miten sinä jaksat? Haluatko, että tulen illalla käymään, tai lähdetäänkö vaikka kävelylle?",
+      "feedback_uk": "У такій розмові поради не потрібні: досить співчуття, питання й часу.",
+      "transfer_prompt_fi": "Kurssikaverisi ei läpäissyt tärkeää koetta ja haluaa lopettaa kurssin.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:63e54b8dbd507fd7e9415b16a3dfe17cf8e18286d35b9090c829a8646df8da93"
+      }
+    },
+    {
+      "id": "b1-react-022",
+      "level": "A2.2-B1+",
+      "domain": "identity",
+      "act": "invite",
+      "stimulus_fi": "Täytät vuosia lauantaina. Tapaat naapurisi rappukäytävässä ja haluat kutsua hänet kahville.",
+      "objective_uk": "Запроси, скажи, коли й де, і попроси відповісти.",
+      "required_functions_fi": [
+        "kerro, mitä ja milloin",
+        "kutsu kysymällä",
+        "sovi, miten jatketaan"
+      ],
+      "model_answer_fi": "Hei! Täytän lauantaina vuosia ja tarjoan meillä kakkukahvit kello kahdelta. Olisi mukavaa, jos pääsisit mukaan. Ilmoitatko minulle perjantaihin mennessä?",
+      "feedback_uk": "Запрошення без дня й години — ще не запрошення.",
+      "transfer_prompt_fi": "Haluat kutsua kurssikaverisi syömään ukrainalaista ruokaa.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:958e8b060c97798a9777d1589179f321c5e5636a5d2e0296b25044f99b696802"
+      }
+    },
+    {
+      "id": "b1-react-023",
+      "level": "A2.2-B1+",
+      "domain": "housing",
+      "act": "complain",
+      "stimulus_fi": "Kylpyhuoneesi katossa on märkä kohta, ja lattialla on vettä. Soitat huoltoyhtiöön.",
+      "objective_uk": "Назви себе й адресу, скажи, що сталося й відколи, і попроси прийти сьогодні.",
+      "required_functions_fi": [
+        "kerro, mikä on vialla",
+        "kerro, missä, mistä lähtien tai miten piti olla",
+        "kerro, mitä haluat"
+      ],
+      "model_answer_fi": "Hei, olen Olena Koval, ja osoitteeni on Mäkikatu 5 B 12. Kylpyhuoneemme katosta tippuu vettä, ja se alkoi noin tunti sitten. Voisiko joku tulla katsomaan sitä vielä tänään?",
+      "feedback_uk": "Майстрові найважливіше знати, де, що й відколи.",
+      "transfer_prompt_fi": "Vuokra-asuntosi jääkaappi lakkasi toimimasta eilen illalla. Soitat vuokranantajalle.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:28f64d99cf4043554dd301a493635fcec060c7e56fc1d30d87c43734532287ce"
+      }
+    },
+    {
+      "id": "b1-react-024",
+      "level": "A2.2-B1+",
+      "domain": "housing",
+      "act": "apologise",
+      "stimulus_fi": "Pyykkisi jäivät pesutuvan koneeseen, ja naapurin vuoro on jo alkanut. Naapuri soittaa ovikelloasi.",
+      "objective_uk": "Вибачся, поясни одним реченням і скажи, що зробиш зараз.",
+      "required_functions_fi": [
+        "pyydä anteeksi",
+        "kerro, mitä tapahtui",
+        "kerro, miten korjaat asian"
+      ],
+      "model_answer_fi": "Voi anteeksi, unohdin pyykit koneeseen! Tulen hakemaan ne heti. Pääset aloittamaan viiden minuutin päästä.",
+      "feedback_uk": "Після «anteeksi» сусід чекає на дію: що ти зробиш і коли.",
+      "transfer_prompt_fi": "Olet pysäköinyt vahingossa naapurin paikalle, ja naapuri soittaa sinulle.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:3dc8e950327591cf860384ce79a9cf550807927a40ea42985599890d6cdd3fd0"
+      }
+    },
+    {
+      "id": "b1-react-025",
+      "level": "A2.2-B1+",
+      "domain": "housing",
+      "act": "ask",
+      "stimulus_fi": "Haluaisit ottaa kissan. Vuokrasopimuksessa ei sanota mitään lemmikeistä. Soitat vuokranantajalle.",
+      "objective_uk": "Скажи, чого хочеш, і запитай, чи це можна й на яких умовах.",
+      "required_functions_fi": [
+        "reagoi tai kerro asiasi",
+        "kysy tai pyydä",
+        "ole kohtelias"
+      ],
+      "model_answer_fi": "Hei, minulla olisi yksi kysymys. Haluaisin ottaa rauhallisen sisäkissan. Saako asunnossa pitää lemmikkiä, ja pitääkö meidän sopia siitä kirjallisesti?",
+      "feedback_uk": "Спершу скажи, чого хочеш, тоді питай «saako».",
+      "transfer_prompt_fi": "Haluaisit maalata vuokra-asuntosi olohuoneen seinän.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:0bc7d0677b05532399422fba4d07d4c25e092fb9a49c937165241c229a0ac9c2"
+      }
+    },
+    {
+      "id": "b1-react-026",
+      "level": "A2.2-B1+",
+      "domain": "housing",
+      "act": "refuse",
+      "stimulus_fi": "Naapuri pyytää: «Voisitko hoitaa koiraamme koko viikonlopun?» Olet silloin matkalla.",
+      "objective_uk": "Відмов тепло, поясни чому й запропонуй щось інше.",
+      "required_functions_fi": [
+        "kiitä, pahoittele tai sano jotain ystävällistä",
+        "kerro syy",
+        "ehdota muuta"
+      ],
+      "model_answer_fi": "Hoitaisin mielelläni, mutta olen silloin matkalla. Ensi viikolla voin kyllä ulkoiluttaa koiraa iltaisin, jos siitä on apua.",
+      "feedback_uk": "Умовний спосіб (hoitaisin mielelläni) робить відмову теплою.",
+      "transfer_prompt_fi": "Naapuri pyytää sinua auttamaan sohvan kantamisessa, mutta selkäsi on kipeä.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:9409974b2b5695c86051730d803339684e9599584b2b1b4dcd41c2453edb5d22"
+      }
+    },
+    {
+      "id": "b1-react-027",
+      "level": "A2.2-B1+",
+      "domain": "services",
+      "act": "complain",
+      "stimulus_fi": "Ostit eilen takin. Kotona huomasit, että vetoketju on rikki. Palaat kauppaan.",
+      "objective_uk": "Назви покупку й день, скажи, що не так і чого хочеш.",
+      "required_functions_fi": [
+        "kerro, mikä on vialla",
+        "kerro, missä, mistä lähtien tai miten piti olla",
+        "kerro, mitä haluat"
+      ],
+      "model_answer_fi": "Hei, ostin tämän takin täältä eilen, mutta vetoketju ei toimi. Minulla on kuitti mukana. Voisinko vaihtaa takin ehjään tai saada rahat takaisin?",
+      "feedback_uk": "Назви, чого хочеш: обмін чи гроші. Інакше вирішить продавець.",
+      "transfer_prompt_fi": "Tilasit ravintolassa lohta, mutta tarjoilija tuo sinulle kanaa.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:604ee7dd9c0ce507e36021e372b0ae8e126912108bcb8cf733ff248c49b01960"
+      }
+    },
+    {
+      "id": "b1-react-028",
+      "level": "A2.2-B1+",
+      "domain": "services",
+      "act": "correct",
+      "stimulus_fi": "Olet kaupan kassalla. Huomaat kuitista, että maito on laskettu kahteen kertaan.",
+      "objective_uk": "Почни м'яко, поясни, у чому помилка, і попроси перевірити.",
+      "required_functions_fi": [
+        "aloita pehmeästi",
+        "kerro, miten asia on",
+        "pyydä tarkistamaan tai jatka kysymyksellä"
+      ],
+      "model_answer_fi": "Anteeksi, mutta kuitissa taitaa olla virhe. Ostin vain yhden maidon, mutta tässä niitä on kaksi. Voisitko tarkistaa?",
+      "feedback_uk": "«Taitaa olla» м'якше, ніж «on virhe»: ти не звинувачуєш.",
+      "transfer_prompt_fi": "Kampaamossa sinulta pyydetään enemmän rahaa kuin varauksessa luki.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:79815402393022360039e903841a27e9fa51f3b2d5f3f0dfbc406909392d9955"
+      }
+    },
+    {
+      "id": "b1-react-029",
+      "level": "A2.2-B1+",
+      "domain": "services",
+      "act": "ask",
+      "stimulus_fi": "Olet unohtanut verkkopankin tunnusluvun, ja vuokra pitää maksaa huomenna. Menet pankkiin.",
+      "objective_uk": "Поясни проблему, попроси допомогти й запитай, що потрібно.",
+      "required_functions_fi": [
+        "reagoi tai kerro asiasi",
+        "kysy tai pyydä",
+        "ole kohtelias"
+      ],
+      "model_answer_fi": "Hei, en pääse verkkopankkiin, koska olen unohtanut tunnuslukuni. Voisitteko auttaa minua? Riittääkö henkilökortti, vai tarvitsetteko jotain muuta?",
+      "feedback_uk": "Не розповідай усю історію: проблема, прохання, питання.",
+      "transfer_prompt_fi": "Pankkikorttisi on kadonnut, ja tarvitset uuden. Soitat pankkiin.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:11837f37f6eebfd18049a614492d7294307cfa41aae8e37030917ae2a0b27f42"
+      }
+    },
+    {
+      "id": "b1-react-030",
+      "level": "A2.2-B1+",
+      "domain": "services",
+      "act": "thank",
+      "stimulus_fi": "Kaupan työntekijä on löytänyt lompakkosi ja antaa sen sinulle.",
+      "objective_uk": "Подякуй, скажи, за що саме й чому це важливо, і додай питання.",
+      "required_functions_fi": [
+        "kiitä ja kerro, mistä kiität",
+        "kerro, miksi se oli tärkeää",
+        "lopeta ystävällisesti"
+      ],
+      "model_answer_fi": "Voi kiitos, että otit lompakkoni talteen! Olin jo todella huolissani, koska kaikki korttini ovat siinä. Mistä se löytyi?",
+      "feedback_uk": "«Kiitos» стає щирим, коли сказано, за що й чому.",
+      "transfer_prompt_fi": "Tuntematon ihminen auttoi sinua nostamaan lastenvaunut bussiin.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:a84213f42f35b28650efbcd8f29ee2a84d75e0b3c0cc56016694d44bf79f320e"
+      }
+    },
+    {
+      "id": "b1-react-031",
+      "level": "A2.2-B1+",
+      "domain": "culture",
+      "act": "invite",
+      "stimulus_fi": "Näet mainoksen: «Ilmainen konsertti Rantapuistossa pe klo 19.» Haluat mennä sinne ystäväsi kanssa. Soitat hänelle.",
+      "objective_uk": "Розкажи, що й коли, запроси й запропонуй, де зустрітися.",
+      "required_functions_fi": [
+        "kerro, mitä ja milloin",
+        "kutsu kysymällä",
+        "sovi, miten jatketaan"
+      ],
+      "model_answer_fi": "Moi! Rantapuistossa on perjantaina seitsemältä ilmainen konsertti. Lähtisitkö mukaan? Voisimme tavata puoli seitsemältä aseman edessä.",
+      "feedback_uk": "Після «lähtisitkö mukaan» одразу назви час і місце.",
+      "transfer_prompt_fi": "Haluat mennä ystäväsi kanssa museoon sateisena sunnuntaina.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:82fd8e05a37132f5abf54db46bb931705a7ebf6d96fa24408e023b3b4168326f"
+      }
+    },
+    {
+      "id": "b1-react-032",
+      "level": "A2.2-B1+",
+      "domain": "culture",
+      "act": "refuse",
+      "stimulus_fi": "Työkaveri kutsuu sinut karaokeen. Et halua laulaa, mutta haluaisit viettää aikaa työkavereiden kanssa.",
+      "objective_uk": "Подякуй, скажи, чому не караоке, і запропонуй приєднатися інакше.",
+      "required_functions_fi": [
+        "kiitä, pahoittele tai sano jotain ystävällistä",
+        "kerro syy",
+        "ehdota muuta"
+      ],
+      "model_answer_fi": "Kiitos kutsusta! Karaoke ei ole oikein minun juttuni, mutta voisimmeko käydä ennen sitä yhdessä syömässä?",
+      "feedback_uk": "Відмовляйся від заняття, а не від людей.",
+      "transfer_prompt_fi": "Ystäväsi pyytää sinua elokuviin, mutta olet jo nähnyt sen elokuvan.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:3f52d55196bf53c23c67b5b5aec31e02b31ae74f9a1516d92310c5d14f3c465f"
+      }
+    },
+    {
+      "id": "b1-react-033",
+      "level": "A2.2-B1+",
+      "domain": "culture",
+      "act": "congratulate",
+      "stimulus_fi": "Ystäväsi soitti juhlissa pianoa. Nyt hän kysyy sinulta: «No, miltä se kuulosti?»",
+      "objective_uk": "Похвали, назви, що саме сподобалося, і запитай щось.",
+      "required_functions_fi": [
+        "onnittele tai kehu",
+        "kerro, mikä ilahdutti",
+        "jatka keskustelua"
+      ],
+      "model_answer_fi": "Se kuulosti todella kauniilta! Pidin varsinkin lopusta. Kuinka kauan olet harjoitellut sitä?",
+      "feedback_uk": "Похвала з деталлю звучить щиріше, ніж просто «hyvä».",
+      "transfer_prompt_fi": "Naapurisi näyttää sinulle taulun, jonka hän on maalannut itse.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:56b7075345c6d523194779367205c5acd9d47b33c75d54b4447b1a9b6edd22ef"
+      }
+    },
+    {
+      "id": "b1-react-034",
+      "level": "A2.2-B1+",
+      "domain": "culture",
+      "act": "ask",
+      "stimulus_fi": "Haluat aloittaa keramiikkakurssin. Et ole koskaan tehnyt keramiikkaa. Soitat kansalaisopistoon.",
+      "objective_uk": "Скажи, що тебе цікавить, запитай про місця, вимоги й ціну.",
+      "required_functions_fi": [
+        "reagoi tai kerro asiasi",
+        "kysy tai pyydä",
+        "ole kohtelias"
+      ],
+      "model_answer_fi": "Hei, olen kiinnostunut keramiikkakurssista. Onko syksyn kurssilla vielä tilaa, ja sopiiko se aloittelijalle? Paljonko kurssi maksaa?",
+      "feedback_uk": "Підготуй два-три питання й не став їх усі в одне речення.",
+      "transfer_prompt_fi": "Haluat ilmoittaa lapsesi uimakouluun. Soitat uimahalliin.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:941b4c799938d785209210bb8ee494872d7f8961b0f4b0437bea6f0d1ff3c26a"
+      }
+    },
+    {
+      "id": "b1-react-035",
+      "level": "A2.2-B1+",
+      "domain": "travel",
+      "act": "apologise",
+      "stimulus_fi": "Ystävä odottaa sinua kahvilassa, mutta junasi seisoo asemien välissä. Soitat hänelle.",
+      "objective_uk": "Вибачся, поясни, де ти, і скажи, що далі.",
+      "required_functions_fi": [
+        "pyydä anteeksi",
+        "kerro, mitä tapahtui",
+        "kerro, miten korjaat asian"
+      ],
+      "model_answer_fi": "Moi, anteeksi, olen myöhässä! Junani seisoo asemien välissä, eikä kukaan tiedä, milloin matka jatkuu. Tilaa vain jo kahvi, soitan heti, kun pääsen perille.",
+      "feedback_uk": "Не лише «myöhästyn»: скажи, чого чекати.",
+      "transfer_prompt_fi": "Olet unohtanut tapaamisen, ja ystäväsi soittaa sinulle.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:5f3e67028f06368cb6d6b40895b594f06e64f4d6db0d4b2e76f01fa76d42f074"
+      }
+    },
+    {
+      "id": "b1-react-036",
+      "level": "A2.2-B1+",
+      "domain": "travel",
+      "act": "explain",
+      "stimulus_fi": "Turisti kysyy keskustassa: «Miten pääsen täältä rautatieasemalle?»",
+      "objective_uk": "Скажи, куди йти спершу, дай орієнтир і скажи, скільки йти.",
+      "required_functions_fi": [
+        "aloita ensimmäisestä vaiheesta",
+        "mainitse maamerkki tai seuraava vaihe",
+        "kerro, kauanko siihen menee, tai varmista, että toinen ymmärsi"
+      ],
+      "model_answer_fi": "Mene ensin tätä katua suoraan ja käänny kirkon kohdalla vasemmalle. Asema näkyy sieltä. Kävellen sinne menee noin kymmenen minuuttia.",
+      "feedback_uk": "Одне речення — один крок. Орієнтир кращий за метри.",
+      "transfer_prompt_fi": "Turisti kysyy, mistä ja miten bussilipun voi ostaa.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:839998b256f50d374d19e2d78bad87f4fd51177a7d4c1b9ca925e209bf4e2008"
+      }
+    },
+    {
+      "id": "b1-react-037",
+      "level": "A2.2-B1+",
+      "domain": "travel",
+      "act": "complain",
+      "stimulus_fi": "Olet hotellin huoneessa 214. Siellä on vain 15 astetta. Soitat vastaanottoon.",
+      "objective_uk": "Назви номер кімнати, проблему й скажи, чого хочеш.",
+      "required_functions_fi": [
+        "kerro, mikä on vialla",
+        "kerro, missä, mistä lähtien tai miten piti olla",
+        "kerro, mitä haluat"
+      ],
+      "model_answer_fi": "Hei, soitan huoneesta 214. Täällä on todella kylmä, eikä lämmitys toimi. Voisiko joku tulla katsomaan sitä, tai voisinko saada toisen huoneen?",
+      "feedback_uk": "Запропонуй два рішення: тоді легше погодитися.",
+      "transfer_prompt_fi": "Hotellin naapurihuoneessa juhlitaan vielä puoliltaöin.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:82f2bbd1bc1d5e6fc8f13ae5478981e50b27ffc35de079f9b024613763842f74"
+      }
+    },
+    {
+      "id": "b1-react-038",
+      "level": "A2.2-B1+",
+      "domain": "travel",
+      "act": "correct",
+      "stimulus_fi": "Junassa joku istuu sinun paikallasi.",
+      "objective_uk": "Почни м'яко, скажи, яке місце у твоєму квитку, і попроси перевірити.",
+      "required_functions_fi": [
+        "aloita pehmeästi",
+        "kerro, miten asia on",
+        "pyydä tarkistamaan tai jatka kysymyksellä"
+      ],
+      "model_answer_fi": "Anteeksi, tämä taitaa olla minun paikkani. Lipussani lukee vaunu 3, paikka 45. Voisitko tarkistaa oman lippusi?",
+      "feedback_uk": "Покажи факт (номер місця), а не емоцію.",
+      "transfer_prompt_fi": "Asemalla joku ottaa vahingossa sinun laukkusi.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:0a32969589c2359e9b67ff2de89fba46efbde515757ba819987945a669792a79"
+      }
+    },
+    {
+      "id": "b1-react-039",
+      "level": "A2.2-B1+",
+      "domain": "health",
+      "act": "inform",
+      "stimulus_fi": "Lapsesi sairastui maanantaina. Nyt on torstai, ja hänellä on yhä kuumetta. Soitat terveysasemalle.",
+      "objective_uk": "Скажи, про кого мова, що сталося й відколи, і запитай, що робити.",
+      "required_functions_fi": [
+        "kerro, kenestä tai mistä on kyse",
+        "kerro, mitä on tapahtunut",
+        "kerro tai kysy, mitä tehdään seuraavaksi"
+      ],
+      "model_answer_fi": "Hei, soitan lapseni puolesta. Hän on viisivuotias, ja hänellä on ollut kuumetta jo kolme päivää. Kuumelääkekään ei auta. Pitäisikö meidän tulla lääkäriin?",
+      "feedback_uk": "Тебе спитають «kuinka kauan?» — скажи це одразу.",
+      "transfer_prompt_fi": "Selkäsi on ollut kipeä kaksi viikkoa. Soitat terveysasemalle.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:061eba3f9c8abfdbc95e59e522dff279070f669cf6c714fde7ac9ca6ffc6a634"
+      }
+    },
+    {
+      "id": "b1-react-040",
+      "level": "A2.2-B1+",
+      "domain": "health",
+      "act": "advise",
+      "stimulus_fi": "Työkaverisi sanoo: «Olen nukkunut huonosti jo monta viikkoa.»",
+      "objective_uk": "Покажи, що співчуваєш, і дай м'яку пораду.",
+      "required_functions_fi": [
+        "osoita, että ymmärrät ongelman",
+        "anna konkreettinen neuvo",
+        "ehdota pehmeästi"
+      ],
+      "model_answer_fi": "Kuulostaa raskaalta. Kannattaisiko sinun puhua työterveyshoitajan kanssa? Minua auttoi, kun jätin puhelimen yöksi toiseen huoneeseen.",
+      "feedback_uk": "Не «sinun täytyy», а «kannattaisiko»: порада, а не наказ.",
+      "transfer_prompt_fi": "Ystäväsi haluaa lopettaa tupakoinnin ja kysyy sinulta neuvoa.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:68bc0b0e12889c8150832a3dc4ea4318c687b79e55a975c530c44eb8a455944d"
+      }
+    },
+    {
+      "id": "b1-react-041",
+      "level": "A2.2-B1+",
+      "domain": "health",
+      "act": "refuse",
+      "stimulus_fi": "Olet kylässä, ja sinulle tarjotaan pähkinäkakkua. Olet allerginen pähkinöille.",
+      "objective_uk": "Подякуй, назви причину й попроси щось інше.",
+      "required_functions_fi": [
+        "kiitä, pahoittele tai sano jotain ystävällistä",
+        "kerro syy",
+        "ehdota muuta"
+      ],
+      "model_answer_fi": "Kiitos, kakku näyttää ihanalta, mutta en voi syödä sitä, koska olen allerginen pähkinöille. Otan mielelläni pelkän kahvin.",
+      "feedback_uk": "Алергію називай прямо: це не образить господарів.",
+      "transfer_prompt_fi": "Sinulle tarjotaan viiniä, mutta ajat autolla kotiin.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:e65427dc2b8707d98fffdac6546b68570134fc816e369c10da6c8ab9c9ca8345"
+      }
+    },
+    {
+      "id": "b1-react-042",
+      "level": "A2.2-B1+",
+      "domain": "health",
+      "act": "rearrange",
+      "stimulus_fi": "Sinun piti tulla verikokeeseen syömättä, mutta söit vahingossa aamupalan. Aikasi on tänään kello kymmenen. Soitat laboratorioon.",
+      "objective_uk": "Скажи, на який час у тебе запис, чому не вийде прийти, і попроси інший час.",
+      "required_functions_fi": [
+        "kerro, miksi aika ei sovi",
+        "ehdota toista aikaa",
+        "kysy, sopiiko se"
+      ],
+      "model_answer_fi": "Hei, minulla on tänään kello kymmenen aika verikokeeseen, mutta söin vahingossa aamupalan. Haluaisin siirtää ajan. Löytyisikö huomisaamulta uusi aika?",
+      "feedback_uk": "Почни з дати й години свого запису: так його знайдуть у системі.",
+      "transfer_prompt_fi": "Bussisi ei kulje, etkä ehdi lääkäriin ajoissa.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:9e11757e140701e11c41a0aa7ad0b4bf2208f394fc6b5e209fe101a10183c98d"
+      }
+    },
+    {
+      "id": "b1-react-043",
+      "level": "A2.2-B1+",
+      "domain": "work",
+      "act": "inform",
+      "stimulus_fi": "Heräsit kipeänä. Työvuorosi alkaa tunnin päästä. Soitat esihenkilölle.",
+      "objective_uk": "Назви себе, скажи, що сталося, що не прийдеш, і запитай, чи потрібна довідка.",
+      "required_functions_fi": [
+        "kerro, kenestä tai mistä on kyse",
+        "kerro, mitä on tapahtunut",
+        "kerro tai kysy, mitä tehdään seuraavaksi"
+      ],
+      "model_answer_fi": "Huomenta, Andrii tässä. Sairastuin yöllä, ja minulla on korkea kuume, joten en pääse tänään töihin. Tarvitsetko minulta lääkärintodistuksen?",
+      "feedback_uk": "Головне скажи одразу: ти хворієш і на зміну не вийдеш.",
+      "transfer_prompt_fi": "Lapsesi sairastui, ja sinun pitää lähteä kesken työpäivän.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:0eada111371465fb1e6ba04185330a36547b0522a98919e6e459107a153a1291"
+      }
+    },
+    {
+      "id": "b1-react-044",
+      "level": "A2.2-B1+",
+      "domain": "work",
+      "act": "ask",
+      "stimulus_fi": "Lapsellasi on perjantai-iltana kevätjuhla, mutta sinulla on silloin iltavuoro. Puhut työkaverillesi.",
+      "objective_uk": "Поясни, навіщо тобі вільний вечір, попроси й запропонуй щось навзаєм.",
+      "required_functions_fi": [
+        "reagoi tai kerro asiasi",
+        "kysy tai pyydä",
+        "ole kohtelias"
+      ],
+      "model_answer_fi": "Hei, olisiko sinulla hetki aikaa? Lapsellani on perjantaina kevätjuhla. Voisitko tehdä minun iltavuoroni, jos minä teen sinun lauantaivuorosi?",
+      "feedback_uk": "Прохання з обміном легше прийняти.",
+      "transfer_prompt_fi": "Tarvitset työkaverin apua painavan hyllyn siirtämisessä.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:264cc39f0d680acaf860360aeaad32b9b3ca5907a1cbf1b20256a3df9195758b"
+      }
+    },
+    {
+      "id": "b1-react-045",
+      "level": "A2.2-B1+",
+      "domain": "work",
+      "act": "congratulate",
+      "stimulus_fi": "Työkaverisi kertoo, että hän on saanut vakituisen työpaikan.",
+      "objective_uk": "Привітай, скажи, чому це заслужено, і запропонуй відсвяткувати.",
+      "required_functions_fi": [
+        "onnittele tai kehu",
+        "kerro, mikä ilahdutti",
+        "jatka keskustelua"
+      ],
+      "model_answer_fi": "Hienoa, onneksi olkoon! Olet todella ansainnut sen, koska teet niin hyvää työtä. Pitäisikö meidän juhlia sitä perjantaina yhteisellä lounaalla?",
+      "feedback_uk": "«Olet ansainnut sen» — фраза, яку варто мати напоготові.",
+      "transfer_prompt_fi": "Työkaverisi jää eläkkeelle, ja tänään on hänen viimeinen työpäivänsä.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:7af5af26dd3c449e34f1a321fcb58ceb28ab7c10868ef17e635c48abee9ba07e"
+      }
+    },
+    {
+      "id": "b1-react-046",
+      "level": "A2.2-B1+",
+      "domain": "work",
+      "act": "correct",
+      "stimulus_fi": "Teit viime kuussa neljä sunnuntaivuoroa, mutta palkkalaskelmassa niitä on vain kaksi. Menet esihenkilön luo.",
+      "objective_uk": "Почни спокійно, скажи, чого бракує, і попроси перевірити.",
+      "required_functions_fi": [
+        "aloita pehmeästi",
+        "kerro, miten asia on",
+        "pyydä tarkistamaan tai jatka kysymyksellä"
+      ],
+      "model_answer_fi": "Hei, minulla olisi asiaa palkasta. Viime kuun palkasta taitaa puuttua kaksi sunnuntaivuoroa. Voisitko tarkistaa asian? Minulla on vuorolista mukana.",
+      "feedback_uk": "Факти й документ із собою діють краще, ніж скарга.",
+      "transfer_prompt_fi": "Vuorolistassa sinulle on merkitty kaksi vuoroa samaan aikaan.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:8947e9c1afda3f296cd9d25bd44a02eef62262fd10a2bc2b065ad0d0122e61f5"
+      }
+    },
+    {
+      "id": "b1-react-047",
+      "level": "A2.2-B1+",
+      "domain": "environment",
+      "act": "advise",
+      "stimulus_fi": "Uusi naapuri laittaa roskakatoksessa lasipurkkeja sekajätteeseen.",
+      "objective_uk": "Скажи дружньо, куди це викидати, і запропонуй показати.",
+      "required_functions_fi": [
+        "osoita, että ymmärrät ongelman",
+        "anna konkreettinen neuvo",
+        "ehdota pehmeästi"
+      ],
+      "model_answer_fi": "Hei, huomasitko, että lasille on oma astia tuossa vasemmalla? En minäkään aluksi tiennyt sitä. Voin näyttää, mihin mikäkin kuuluu.",
+      "feedback_uk": "«En minäkään tiennyt» знімає напругу: ти не повчаєш.",
+      "transfer_prompt_fi": "Ystäväsi heittää vanhat paristot tavalliseen roskikseen.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:b36c9c9405093e08e00232bbfa4a47ca50efe0357a8d93ef6672cf462c138e6b"
+      }
+    },
+    {
+      "id": "b1-react-048",
+      "level": "A2.2-B1+",
+      "domain": "environment",
+      "act": "invite",
+      "stimulus_fi": "Taloyhtiön kokouksessa kysytään: «Miten saisimme pihasta viihtyisämmän?»",
+      "objective_uk": "Запропонуй щось конкретне, поясни навіщо й скажи, що можеш зробити ти.",
+      "required_functions_fi": [
+        "kerro, mitä ja milloin",
+        "kutsu kysymällä",
+        "sovi, miten jatketaan"
+      ],
+      "model_answer_fi": "Mitä jos istuttaisimme pihalle keväällä marjapensaita ja hankkisimme sinne yhden pöydän? Silloin ihmiset viihtyisivät siellä paremmin. Minä voin auttaa istuttamisessa.",
+      "feedback_uk": "«Mitä jos …» — найпростіший спосіб щось запропонувати.",
+      "transfer_prompt_fi": "Työpaikalla kysytään, miten paperia voisi säästää.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:a04ea206bd27dbce4d1d080df5b5456727914de6d990c7d822dc8d3d5bfab615"
+      }
+    },
+    {
+      "id": "b1-react-049",
+      "level": "A2.2-B1+",
+      "domain": "environment",
+      "act": "refuse",
+      "stimulus_fi": "Kauppakeskuksessa sinulta kysytään: «Haluaisitko ryhtyä luontojärjestön kuukausilahjoittajaksi?» Et halua.",
+      "objective_uk": "Покажи повагу до справи, ввічливо відмов, коротко поясни й запропонуй менший крок.",
+      "required_functions_fi": [
+        "kiitä, pahoittele tai sano jotain ystävällistä",
+        "kerro syy",
+        "ehdota muuta"
+      ],
+      "model_answer_fi": "Teette tärkeää työtä, mutta valitettavasti minulla ei ole nyt varaa lahjoittaa joka kuukausi. Saisinko esitteen? Tutustun siihen mielelläni kotona.",
+      "feedback_uk": "Відмова може бути короткою й доброзичливою водночас.",
+      "transfer_prompt_fi": "Sinua pyydetään talkoisiin, mutta olet silloin töissä.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:f9242ccd50d8b687721035ed05398a20a32f76e0cfc52515aeeb01c3bac341af"
+      }
+    },
+    {
+      "id": "b1-react-050",
+      "level": "A2.2-B1+",
+      "domain": "environment",
+      "act": "inform",
+      "stimulus_fi": "Lenkkipolulle on kaatunut iso puu. Soitat kaupungin palvelunumeroon.",
+      "objective_uk": "Скажи, що й де сталося, чому це заважає, і запитай, коли приберуть.",
+      "required_functions_fi": [
+        "kerro, kenestä tai mistä on kyse",
+        "kerro, mitä on tapahtunut",
+        "kerro tai kysy, mitä tehdään seuraavaksi"
+      ],
+      "model_answer_fi": "Hei, haluaisin ilmoittaa kaatuneesta puusta. Se on lenkkipolulla uimarannan lähellä, eikä siitä pääse ohi lastenvaunujen kanssa. Milloin se saataisiin pois?",
+      "feedback_uk": "Орієнтир (uimarannan lähellä) важливіший за опис дерева.",
+      "transfer_prompt_fi": "Leikkipuiston keinu on rikki.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:4c454feb3471b68aca5302635a8d81144287fda7f409f07038c77145ca81cf20"
+      }
+    },
+    {
+      "id": "b1-react-051",
+      "level": "A2.2-B1+",
+      "domain": "society",
+      "act": "ask",
+      "stimulus_fi": "Olet saanut Kelalta kirjeen, jossa on paljon vaikeita sanoja. Soitat asiakaspalveluun.",
+      "objective_uk": "Скажи про лист, попроси пояснити простіше й запитай, чи це терміново.",
+      "required_functions_fi": [
+        "reagoi tai kerro asiasi",
+        "kysy tai pyydä",
+        "ole kohtelias"
+      ],
+      "model_answer_fi": "Hei, sain teiltä kirjeen, mutta en ymmärrä, mitä minun pitää tehdä. Voisitteko selittää sen helpommalla suomella? Onko asialla kiire?",
+      "feedback_uk": "Попросити простіших слів — нормально, це не слабкість.",
+      "transfer_prompt_fi": "Virkailija puhuu niin nopeasti, ettet ymmärrä häntä.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:35c82349934ab3b33c27ccc489f60f9b3fe66b815cc81dcfab3ad97db5c54d7f"
+      }
+    },
+    {
+      "id": "b1-react-052",
+      "level": "A2.2-B1+",
+      "domain": "society",
+      "act": "rearrange",
+      "stimulus_fi": "Lapsesi opettaja soittaa ja ehdottaa tapaamista maanantaiaamuksi. Sinulla on silloin suomen kurssi.",
+      "objective_uk": "Подякуй, поясни, чому не підходить, і запропонуй інший час або зустріч онлайн.",
+      "required_functions_fi": [
+        "kerro, miksi aika ei sovi",
+        "ehdota toista aikaa",
+        "kysy, sopiiko se"
+      ],
+      "model_answer_fi": "Kiitos soitosta. Maanantaiaamuna minulla on valitettavasti suomen kurssi. Sopisiko teille iltapäivä kolmen jälkeen, tai voisimmeko tavata etänä?",
+      "feedback_uk": "Запропонуй натомість два варіанти — і ви домовитеся за один дзвінок.",
+      "transfer_prompt_fi": "Työllisyyspalveluista soitetaan ja ehdotetaan sinulle aikaa, mutta sinulla on silloin työhaastattelu.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:7b9c1f6816a04f3ce13a42d0432697ba858566896502c5597a058e30d45ef698"
+      }
+    },
+    {
+      "id": "b1-react-053",
+      "level": "A2.2-B1+",
+      "domain": "society",
+      "act": "thank",
+      "stimulus_fi": "Vapaaehtoinen on auttanut sinua suomen kielessä koko talven. Tänään tapaatte viimeistä kertaa.",
+      "objective_uk": "Подякуй, скажи, що змінилося за зиму, і тепло попрощайся.",
+      "required_functions_fi": [
+        "kiitä ja kerro, mistä kiität",
+        "kerro, miksi se oli tärkeää",
+        "lopeta ystävällisesti"
+      ],
+      "model_answer_fi": "Haluan kiittää sinua avusta. Olen oppinut tänä talvena todella paljon, ja nyt uskallan puhua suomea töissäkin. Toivottavasti nähdään vielä!",
+      "feedback_uk": "Назви, що змінилося завдяки цій людині.",
+      "transfer_prompt_fi": "Lapsesi opettaja siirtyy toiseen kouluun. Tänään tapaat hänet viimeistä kertaa.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:e61a2697a1d47e59a52e6bc7f15f89ddeabcea23ae2f7d76344bdb41697f4a2a"
+      }
+    },
+    {
+      "id": "b1-react-054",
+      "level": "A2.2-B1+",
+      "domain": "society",
+      "act": "opinion",
+      "stimulus_fi": "Tuttavasi sanoo: «Äänestäminen on turhaa, yksi ääni ei muuta mitään.» Olet eri mieltä.",
+      "objective_uk": "Покажи, що розумієш співрозмовника, скажи свою думку й наведи причину.",
+      "required_functions_fi": [
+        "kerro mielipiteesi",
+        "perustele",
+        "ota huomioon toinen puoli tai kysy"
+      ],
+      "model_answer_fi": "Ymmärrän, mitä tarkoitat, mutta olen vähän eri mieltä. Kuntavaaleissa tulos voi olla kiinni muutamasta äänestä. Eikö sinusta olisi hyvä vaikuttaa oman kunnan asioihin?",
+      "feedback_uk": "Спершу «ymmärrän», потім «mutta»: так сперечаються ввічливо.",
+      "transfer_prompt_fi": "Kurssikaverisi sanoo, että suomea on mahdotonta oppia.",
+      "mode": "speaking_roleplay",
+      "training_only": true,
+      "model_is_official_yki_answer": false,
+      "model_visibility": "after_first_attempt",
+      "audio_status": "text_only_can_be_read_by_fi_voice",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-reactions",
+        "content_hash": "sha256:5fb7959b0f18534db2a4f27caeec4252caa2290a8adfd514248328135dacb121"
       }
     }
   ]

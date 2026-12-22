@@ -3404,6 +3404,451 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-22-owntext",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-owntext.md",
+      "not_checked_uk": "Підказки не перевірено на справжніх текстах учнів: редактор і вимірювання працювали з текстами, які написав ШІ. Словники в мережі були недоступні. Чи покращує підказка наступний самостійний текст, не виміряно.",
+      "files": [
+        "learning/exercises/b1/high-yield/own-text-cues-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-no-reason"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-no-greeting"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-no-closing"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-koska-alone"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-minulla-on"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-must-whom"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-negation"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-person"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-where-to"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-where"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-by-what"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-buy-where"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-weekday"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-month"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-year"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-quantity"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-have-not"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-object"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-like"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-help-whom"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-whose"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-language"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-since"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-thanks-for"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-good-day"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-demand"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-written-suffix"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-mina-start"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-dots"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-comma"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-agree"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-verb-chain"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/own-text-cues-v1.json",
+          "id": "cue-stem"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-22-reactions",
+      "checked_at": "2026-12-22",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-22",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-22-reactions.md",
+      "not_checked_uk": "Ситуації не випробувано з учнями: чи зрозуміла ситуація без української підказки і чи вистачає 30 секунд, не виміряно. Словники в мережі редактор не відкривав.",
+      "files": [
+        "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+        "learning/exercises/b1/high-yield/speech-acts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-001"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-002"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-003"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-004"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-005"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-006"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-007"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-008"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-009"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-010"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-011"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-012"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-013"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-014"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-015"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-016"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-017"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-018"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-019"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-020"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-021"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-022"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-023"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-024"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-025"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-026"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-027"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-028"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-029"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-030"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-031"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-032"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-033"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-034"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-035"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-036"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-037"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-038"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-039"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-040"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-041"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-042"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-043"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-044"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-045"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-046"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-047"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-048"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-049"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-050"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-051"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-052"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-053"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-054"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-ask"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-rearrange"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-refuse"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-apologise"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-complain"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-correct"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-inform"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-congratulate"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-comfort"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-thank"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-invite"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-advise"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-explain"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speech-acts-v1.json",
+          "id": "act-opinion"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

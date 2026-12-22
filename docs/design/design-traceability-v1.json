@@ -2081,6 +2081,10 @@
         {
           "file": "packages/domain/test/lesson-drafts.test.ts",
           "contains": "masterclass: frozen answers and later steps come back at the same step; nothing before any work; a finished lesson is not kept"
+        },
+        {
+          "file": "apps/web/e2e/reaction-series.spec.ts",
+          "contains": "five situations in a row, in writing: an unfinished series continues at the same situation after a reload; a passed one shows no model and stays new; own text cues at the end"
         }
       ],
       "gap": "No forced breaks exist and saved work survives reload. Practice cards, masterclasses and external-source missions now pause and resume: the unfinished item is kept on this device (one record per item, at most 20 per kind), restored at the same step with the text being typed, and a reload can never re-open a frozen answer; lists mark it «незавершена/ий»; drafts are listed in «Мої дані», never exported and erased with LEARN data. Every other LEARN screen already had its own checkpoint. Still by design: an opinion card with an own pre-task plan stays session-only (the plan is never stored), an honest «не знайшов» keeps nothing, and there is no 'take a break' prompt — the learner simply leaves and comes back."
@@ -2419,7 +2423,7 @@
           "contains": "all ungraded; the task stays in view while judging and rewriting"
         }
       ],
-      "gap": "Editor issues on a weak draft are ordered content/register before grammar; no feedback on the learner's own text (no human reviewer flow yet)."
+      "gap": "Editor issues on a weak draft are ordered content/register before grammar, and the cues on the learner's own text take the message before the forms; the rules see only part of the mistakes and there is no human reviewer flow."
     },
     {
       "id": "ATT-01",
@@ -4280,6 +4284,18 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: silent on every model text of the writing bank and on correct look-alikes; every deliberately weak draft gets at least one"
+        },
+        {
+          "file": "apps/web/src/content/ownText.test.ts",
+          "contains": "own text cues never reach EXAM: only LEARN screens with a text of the learner's own import them"
         }
       ]
     },
@@ -6837,9 +6853,17 @@
         {
           "file": "apps/web/e2e/own-voice.spec.ts",
           "contains": "LEARN-10 in a dialogue: the own role-play can be recorded, is heard again when the condition changes, and the changed reply gets its own take; nothing stored"
+        },
+        {
+          "file": "apps/web/e2e/reaction-series.spec.ts",
+          "contains": "five situations in a row, aloud: nothing helps between them; the own voice is heard again before the model, only in this tab; the weakest act once more in a new situation; ungraded"
+        },
+        {
+          "file": "apps/web/e2e/reaction-series.spec.ts",
+          "contains": "the own 30 seconds: they start with the learner's own tap, end with a calm line and never move the page on; a refused microphone leaves the series usable; the dialogue list opens it too"
         }
       ],
-      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Still missing: turn-taking with audio replies from the partner, any feedback on the recording (no ASR, no human listener — R04: no raw-audio access, no assessment), and real-device microphone tests."
+      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Since 22.12.2026 the same optional recording runs through a series of five situations: one take per answer, heard again before the model. Still missing: turn-taking with audio replies from the partner, any feedback on the recording (no ASR, no human listener — R04: no raw-audio access, no assessment), and real-device microphone tests."
     },
     {
       "id": "LEARN-11",
@@ -6854,9 +6878,33 @@
         {
           "file": "packages/domain/test/writing-clinic.test.ts",
           "contains": "spot → issues reports found/missed by sentence, then the model; model hidden again in transfer"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: every form rule quotes the learner's own words where the form is wrong and is silent once it is repaired"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: silent on every model text of the writing bank and on correct look-alikes; every deliberately weak draft gets at least one"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "own text after a short task: one place with a question, an optional repair that is not stored, then the next place; the saved text stays the unaided one"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "own text after a short task: nothing noticed means nothing shown — silence never reads as «correct»"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: the question fits the mistake — a word before kanssa, a time word, an occupation, a person called and a verb with its own case never get «where to?» or «what?»"
         }
       ],
-      "gap": "No feedback on the learner's own text (human review flow not built)."
+      "gap": "The rules see only part of the mistakes in the learner's own text (about a quarter in a blind set of AI-written learner texts), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. No human review flow."
     },
     {
       "id": "LEARN-12",
@@ -7131,6 +7179,14 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: at most three at a time, the message before the forms, and never two of one kind while another kind is waiting"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
         }
       ]
     },
@@ -7173,7 +7229,7 @@
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
         }
       ],
-      "gap": "Editor issues are tagged by focus; no content_coverage/coherence fields on the learner's own text."
+      "gap": "Editor issues are tagged by focus, and cues on the learner's own text carry a layer (content, form, tone, spelling); no content_coverage/coherence fields for the own text."
     },
     {
       "id": "LE-10",
@@ -8852,7 +8908,7 @@
           "contains": "spot → issues reports found/missed by sentence, then the model; model hidden again in transfer"
         }
       ],
-      "gap": "No feedback on the learner's own text by dimension."
+      "gap": "Cues on the learner's own text are taken from different layers (content, form, tone, spelling), but only where a closed pattern is seen; no feedback by dimension on the whole text."
     },
     {
       "id": "IV-09",
@@ -10159,7 +10215,7 @@
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
         }
       ],
-      "gap": "Editor issues tagged by focus on a weak draft; not on the learner's own text."
+      "gap": "Editor issues tagged by focus on a weak draft; on the learner's own text only the cues of 33 closed patterns, by layer."
     },
     {
       "id": "AC-56",
@@ -11887,7 +11943,7 @@
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
         }
       ],
-      "gap": "Register issues are shown on the weak example draft only, never assessed on the learner's own text."
+      "gap": "Register issues are shown on the weak example draft; on the learner's own text only a few patterns of tone are noticed (a demand to an office, spoken forms in a formal message), never an assessment."
     },
     {
       "id": "R04-T04",
@@ -14529,9 +14585,13 @@
         {
           "file": "apps/web/e2e/course.spec.ts",
           "contains": "LEARN-02 regular return: a finished unit comes back seven days later with a new situation of the same place, first on Home; done, it leaves the way to the next unit"
+        },
+        {
+          "file": "packages/domain/test/act-phrases.test.ts",
+          "contains": "set phrases: only marked ones are scheduled, from the next day; recalled = one step up, not recalled = tomorrow again; nothing is scored"
         }
       ],
-      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation."
+      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review)."
     },
     {
       "id": "yki-constructive-alignment",
@@ -14592,9 +14652,17 @@
         {
           "file": "apps/web/src/content/course.test.ts",
           "contains": "AC-03 each unit trains all four skills and names its own goal; its new situation a week later is a task the unit did not use"
+        },
+        {
+          "file": "packages/domain/test/reaction-series.test.ts",
+          "contains": "series of situations: five different acts and themes, new situations first; after every situation has been met the bank still gives a full series"
+        },
+        {
+          "file": "apps/web/e2e/reaction-series.spec.ts",
+          "contains": "the own 30 seconds: they start with the learner's own tap, end with a calm line and never move the page on; a refused microphone leaves the series usable; the dialogue list opens it too"
         }
       ],
-      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials."
+      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified."
     },
     {
       "id": "human-anchor-calibration",
@@ -14712,6 +14780,18 @@
         {
           "file": "apps/web/src/content/workshop.test.ts",
           "contains": "every family leads from a weak spot to real «what an ending decides» sets: a check due today first, then a set not met yet, none while all wait"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text repeats: a pattern counts when two of the latest texts have it and leaves the list after texts without it"
+        },
+        {
+          "file": "apps/web/src/content/ownText.test.ts",
+          "contains": "repeats are read from unaided texts only: the draft and the new situation count, the guided rewrite does not"
+        },
+        {
+          "file": "apps/web/src/content/ownText.test.ts",
+          "contains": "short own texts of other tasks count too, and only the written ones: a reply practised for speaking and a retell after the key do not"
         }
       ],
       "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 22.12.2026 the families draw on 71 cloze tasks (9–21 per family; 8 new place tasks for -lla/-lta/-lle b1-g-064…071, round 2026-12-22-location; before that 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. At a weak spot the family first offers its «Що вирішує закінчення» set (understand the ending, then write it; structured-input-grammar) and returns to the workshop afterwards; it is never offered beside a due delayed check, and its answers do not count as practice of the family. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
@@ -14727,6 +14807,26 @@
         {
           "file": "packages/domain/test/mission.test.ts",
           "contains": "wrong first answer → repair WITHOUT key → feedback; repair never rewrites the first attempt"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: every form rule quotes the learner's own words where the form is wrong and is silent once it is repaired"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cue cards: one question per rule, no corrected form for the learner's word, two or more examples that no rule would mark"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "own text after a short task: one place with a question, an optional repair that is not stored, then the next place; the saved text stays the unaided one"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: the question fits the mistake — a word before kanssa, a time word, an occupation, a person called and a verb with its own case never get «where to?» or «what?»"
         }
       ]
     },
@@ -14776,6 +14876,22 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: a cue is «changed» only when its pattern has left the text being rewritten"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cue cards: one question per rule, no corrected form for the learner's word, two or more examples that no rule would mark"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "own text after a short task: one place with a question, an optional repair that is not stored, then the next place; the saved text stays the unaided one"
         }
       ]
     },
@@ -14804,6 +14920,10 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
+        },
+        {
+          "file": "packages/domain/test/own-text.test.ts",
+          "contains": "own text cues: at most three at a time, the message before the forms, and never two of one kind while another kind is waiting"
         }
       ]
     },
@@ -14945,6 +15065,10 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
+        },
+        {
+          "file": "apps/web/e2e/writing-clinic.spec.ts",
+          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
         }
       ]
     },
@@ -14987,9 +15111,21 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "the note names the conversation, not a card"
+        },
+        {
+          "file": "packages/domain/test/reaction-series.test.ts",
+          "contains": "series of situations: every situation names a known speech act; every act has three checks, three phrases and situations of its own; every YKI theme has at least four"
+        },
+        {
+          "file": "packages/domain/test/reaction-series.test.ts",
+          "contains": "series of situations: no model before the own answer has been checked; a situation passed over keeps its model hidden until it is answered calmly"
+        },
+        {
+          "file": "apps/web/e2e/reaction-series.spec.ts",
+          "contains": "five situations in a row, aloud: nothing helps between them; the own voice is heard again before the model, only in this tab; the weakest act once more in a new situation; ungraded"
         }
       ],
-      "gap": "After any saved reaction card (18) and after every finished dialogue role-play (18) the learner may say the same situation to a friend, a neighbour and an official in turn, each with a separate appropriateness self-check in Ukrainian (register, not content), saved ungraded, and then sees the own three replies side by side. Cues are an editorial text nobody has settled (incl. how widely «sinä» is used with officials); appropriateness is self-reported only — no human feedback on it yet."
+      "gap": "After any saved reaction card (54) and after every finished dialogue role-play (18) the learner may say the same situation to a friend, a neighbour and an official in turn, each with a separate appropriateness self-check in Ukrainian (register, not content), saved ungraded, and then sees the own three replies side by side. Cues are an editorial text nobody has settled (incl. how widely «sinä» is used with officials); appropriateness is self-reported only — no human feedback on it yet. 22.12.2026: the reaction bank grew from 18 to 54 situations (every YKI theme has at least four; identity had none) and each names one of 14 speech acts; an act has three moves for the learner's own check and three set phrases, shown only after the own answer (round 2026-12-22-reactions). «П'ять ситуацій поспіль» asks five different acts in a row without help, lets the learner hear or read each own answer again and check it, then asks the weakest act once more in a new situation. The check is the learner's own report; a person's judgement of appropriateness is still missing, and no effect on speaking is measured."
     },
     {
       "id": "guided-corpus-discovery",
@@ -15176,9 +15312,25 @@
         {
           "file": "apps/web/e2e/practice.spec.ts",
           "contains": "Spaced retrieval: a phrase judged 'partly' returns the next day; a recalled one is never scheduled"
+        },
+        {
+          "file": "apps/web/e2e/reaction-series.spec.ts",
+          "contains": "five situations in a row, aloud: nothing helps between them; the own voice is heard again before the model, only in this tab; the weakest act once more in a new situation; ungraded"
+        },
+        {
+          "file": "packages/domain/test/act-phrases.test.ts",
+          "contains": "set phrases: only marked ones are scheduled, from the next day; recalled = one step up, not recalled = tomorrow again; nothing is scored"
+        },
+        {
+          "file": "packages/domain/test/act-phrases.test.ts",
+          "contains": "set phrases: a reaction card offers its act's phrases only beside the model; the marks go with the one save and survive a kept draft; at most five"
+        },
+        {
+          "file": "apps/web/e2e/reaction-series.spec.ts",
+          "contains": "set phrases marked while looking back return the next day: asked from the meaning, compared by the learner, used in an own situation; ungraded"
         }
       ],
-      "gap": "132 chunks + 40 rektio items playable as retrieval → example → new sentence, scheduled after self-reported failure."
+      "gap": "132 chunks + 40 rektio items playable as retrieval → example → new sentence, scheduled after self-reported failure. 22.12.2026: 42 set phrases of 14 speech acts stand beside the learner's own answer in the series of situations and in the single reaction card; the learner may mark up to five at a time, and a marked phrase returns the next day on the 1/3/7/14/30 schedule (asked from its Ukrainian meaning, then used in a situation of the learner's own). Whether the phrases reach the learner's free speech is not measured."
     },
     {
       "id": "evidence-guided-listening",

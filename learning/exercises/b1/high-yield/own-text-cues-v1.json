@@ -1,0 +1,764 @@
+{
+  "schema_version": "1.0.0",
+  "type": "own_text_cues",
+  "created_at": "2026-12-22",
+  "origin": "original",
+  "is_official_yki": false,
+  "about_uk": "Підказки до власного тексту учня (майстерня письма, після збереження чернетки). Правило в коді знаходить місце; тут — лише питання до нього й приклад на іншому слові. Правильної форми для тексту учня не подано ніде.",
+  "items": [
+    {
+      "id": "cue-no-reason",
+      "rule": "no-reason",
+      "title_uk": "Бракує «бо» чи «тому»",
+      "ask_uk": "У тексті не знайдено слова, яке пов'язує думку з причиною (наприклад, koska, sillä, siksi, joten). Чи зрозуміє читач, чому ти так думаєш?",
+      "examples": [
+        {
+          "fi": "Kannatan ajatusta, koska se säästää aikaa.",
+          "uk": "Я підтримую цю ідею, бо вона заощаджує час."
+        },
+        {
+          "fi": "Asun kaukana, joten tarvitsen auton.",
+          "uk": "Я живу далеко, тому мені потрібна машина."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:704184fa074c56342125346374b2bcf708d539ae27f371c03ce60312358b8d27"
+      }
+    },
+    {
+      "id": "cue-no-greeting",
+      "rule": "no-greeting",
+      "title_uk": "Немає вітання",
+      "ask_uk": "Лист починається без вітання. Кому ти пишеш: другові чи установі? Яке вітання тут доречне?",
+      "examples": [
+        {
+          "fi": "Hei!",
+          "uk": "«Привіт!» або «Добрий день!» (пасує і другові, і установі)"
+        },
+        {
+          "fi": "Hyvä asiakaspalvelu,",
+          "uk": "Шановна службо підтримки,"
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:927390c761278acee27dd39ad9b3f24c08c8668bd873fc3558d3b2574e8145d1"
+      }
+    },
+    {
+      "id": "cue-no-closing",
+      "rule": "no-closing",
+      "title_uk": "Лист обривається",
+      "ask_uk": "Наприкінці немає ні прощання, ні подяки. Як закінчують лист до цієї людини і чи є там твоє ім'я?",
+      "examples": [
+        {
+          "fi": "Kiitos avusta! Terveisin Iryna Koval",
+          "uk": "Дякую за допомогу! З вітанням Ірина Коваль"
+        },
+        {
+          "fi": "Ystävällisin terveisin Iryna Koval",
+          "uk": "З повагою Ірина Коваль"
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:f356a61b1c6259352fcd28c0fe8f0bc9b2d0a4f7539b272288512914fa11ea10"
+      }
+    },
+    {
+      "id": "cue-koska-alone",
+      "rule": "koska-alone",
+      "title_uk": "Речення починається з koska",
+      "ask_uk": "Koska починає лише частину речення. Де головна думка? Якщо вона в сусідньому реченні — з'єднай їх, якщо вже тут — відділи комою.",
+      "examples": [
+        {
+          "fi": "En tule, koska olen kipeä.",
+          "uk": "Я не прийду, бо хворію."
+        },
+        {
+          "fi": "Koska satoi, jäimme kotiin.",
+          "uk": "Оскільки йшов дощ, ми залишилися вдома."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:704ce56aab176c578319e8c18c54f3350b319fc3a7c56f4badd77ed77ea0c42b"
+      }
+    },
+    {
+      "id": "cue-minulla-on",
+      "rule": "minulla-on",
+      "title_uk": "«Я є» чи «у мене є»?",
+      "ask_uk": "Olen каже, хто ти. А про поспіх, голод, температуру чи річ фіни кажуть «у мене є…». Яким зворотом?",
+      "examples": [
+        {
+          "fi": "Minulla on kiire.",
+          "uk": "Я поспішаю (дослівно: у мене є поспіх)."
+        },
+        {
+          "fi": "Minulla on kaksi veljeä.",
+          "uk": "У мене є два брати."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:d825ae21a5610ae984fc8ee33681bbe738967be49a46297d019bff6175751b45"
+      }
+    },
+    {
+      "id": "cue-must-whom",
+      "rule": "must-whom",
+      "title_uk": "Кому треба?",
+      "ask_uk": "Українською кажуть не «я треба», і фінською тут теж не minä. Той, хто мусить (чи не мусить), стоїть у формі, яка відповідає на «чий?», а заперечне слово для всіх осіб однакове. Яка це форма?",
+      "examples": [
+        {
+          "fi": "Koiran täytyy päästä ulos.",
+          "uk": "Собаці треба надвір."
+        },
+        {
+          "fi": "Koiran pitää levätä.",
+          "uk": "Собаці треба відпочити."
+        },
+        {
+          "fi": "Koiran ei tarvitse odottaa.",
+          "uk": "Собаці не треба чекати."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:93a1736b3327cd8887d1cdf33a4327304d51c0dea626bef4359504c28b15f95e"
+      }
+    },
+    {
+      "id": "cue-negation",
+      "rule": "negation",
+      "title_uk": "Заперечення",
+      "ask_uk": "Заперечне слово (en, et, ei…) уже показує особу, тому дієслово після нього свого закінчення особи не має. Яка це форма? А якщо йдеться про минуле?",
+      "examples": [
+        {
+          "fi": "Emme laula nyt. Emme laulaneet eilenkään.",
+          "uk": "Ми зараз не співаємо. І вчора не співали."
+        },
+        {
+          "fi": "Emme nähneet häntä eilen.",
+          "uk": "Ми не бачили його вчора."
+        },
+        {
+          "fi": "He eivät asu täällä.",
+          "uk": "Вони тут не живуть."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:6cdb531bf8a01218a4d0fea915e75b174eeb07df7816e5ffce3f27153671f4c6"
+      }
+    },
+    {
+      "id": "cue-person",
+      "rule": "person",
+      "title_uk": "Закінчення показує, хто діє",
+      "ask_uk": "Хто діє: я, ти, він, кілька людей чи речей? Чи видно це із закінчення дієслова (або ei)? «Ihmiset haluaa» кажуть лише в розмові.",
+      "examples": [
+        {
+          "fi": "Minä laulan, ja koirat ovat ulkona.",
+          "uk": "Я співаю, а собаки надворі."
+        },
+        {
+          "fi": "Me emme ehdi.",
+          "uk": "Ми не встигаємо."
+        },
+        {
+          "fi": "Hinnat ovat korkeita.",
+          "uk": "Ціни високі."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:39f39a5de18627cfc34468ec1e34bd70bf9b0df7192d0c4acbcbb73442afc131"
+      }
+    },
+    {
+      "id": "cue-where-to",
+      "rule": "where-to",
+      "title_uk": "Куди чи звідки?",
+      "ask_uk": "Тут ідеться про рух. Куди чи звідки? Спершу обери питання, а тоді закінчення, яке на нього відповідає.",
+      "examples": [
+        {
+          "fi": "Tulen torilta ja menen kirjastoon.",
+          "uk": "Я йду з ринку до бібліотеки."
+        },
+        {
+          "fi": "Lähdemme hotellista lentoasemalle.",
+          "uk": "Ми їдемо з готелю в аеропорт."
+        }
+      ],
+      "family": "location",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:4a96d9b357ec6d198ceb3fa36f15b3ca14f1ba554cf1fd39e43506ec9f74deb2"
+      }
+    },
+    {
+      "id": "cue-where",
+      "rule": "where",
+      "title_uk": "Де?",
+      "ask_uk": "Після asua, opiskella, työskennellä і käydä фінською питають «де?» — навіть після käydä, хоч ми «ходимо куди». Закінчень «де?» кілька: яке потрібне цьому слову?",
+      "examples": [
+        {
+          "fi": "Asun pienessä kylässä, mutta työskentelen Seinäjoella.",
+          "uk": "Я живу в маленькому селі, а працюю в Сейняйокі."
+        },
+        {
+          "fi": "Käyn usein torilla.",
+          "uk": "Я часто ходжу на ринок."
+        }
+      ],
+      "family": "location",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:b6f6fafc5598448960de982d66553786d23838b301310576e70039206bba2eed"
+      }
+    },
+    {
+      "id": "cue-by-what",
+      "rule": "by-what",
+      "title_uk": "Чим?",
+      "ask_uk": "Транспорт тут відповідає на «чим?». Яке закінчення це показує?",
+      "examples": [
+        {
+          "fi": "Menen töihin bussilla.",
+          "uk": "Я їжджу на роботу автобусом."
+        },
+        {
+          "fi": "Tulimme lautalla.",
+          "uk": "Ми приїхали поромом."
+        }
+      ],
+      "family": "location",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:7506aaa376f930bd1c73f65fa3bc78d991a8021b4ef1a1892dc8fbaac5890557"
+      }
+    },
+    {
+      "id": "cue-buy-where",
+      "rule": "buy-where",
+      "title_uk": "Купують «звідки»",
+      "ask_uk": "Фінською купують і замовляють «звідки?», а не «де?». Яке закінчення матиме це місце?",
+      "examples": [
+        {
+          "fi": "Ostimme leivän torilta.",
+          "uk": "Ми купили хліб на ринку."
+        },
+        {
+          "fi": "Ostan lääkkeet apteekista.",
+          "uk": "Я купую ліки в аптеці."
+        }
+      ],
+      "family": "location",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:ddd1847dfeb3e22c751a4c5fdd55d06f68670a6b5621183246caf4f82aa192a8"
+      }
+    },
+    {
+      "id": "cue-weekday",
+      "rule": "weekday",
+      "title_uk": "Коли? — день тижня",
+      "ask_uk": "День тижня тут відповідає на «коли?». Самої назви дня для цього замало: якого закінчення бракує?",
+      "examples": [
+        {
+          "fi": "Nähdään tiistaina!",
+          "uk": "Побачимося у вівторок!"
+        },
+        {
+          "fi": "Tulen keskiviikkona.",
+          "uk": "Я прийду в середу."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:9c2588881ccaae8718f97a7d7cf2024970cd3b6832c9c9596f2c3acb598d7878"
+      }
+    },
+    {
+      "id": "cue-month",
+      "rule": "month",
+      "title_uk": "Коли? — місяць",
+      "ask_uk": "Назва місяця стоїть в основній формі. Якою вона стане, коли відповідає на «коли?» або йде після числа дня?",
+      "examples": [
+        {
+          "fi": "Kurssi alkaa lokakuussa, ensimmäinen tunti on 3. lokakuuta.",
+          "uk": "Курс починається в жовтні, перше заняття — 3 жовтня."
+        },
+        {
+          "fi": "Juhla on marraskuussa, tarkka päivä on 15. marraskuuta.",
+          "uk": "Свято в листопаді, точна дата — 15 листопада."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:745c5ab869d617779b977de2cfa1299ebd451f9525a0d70addc5f13268543d93"
+      }
+    },
+    {
+      "id": "cue-year",
+      "rule": "year",
+      "title_uk": "Коли? — рік",
+      "ask_uk": "«У 2022 році» фінською має свій порядок слів і особливу форму слова vuosi. Що стоїть першим, число чи vuosi, і яке в нього закінчення?",
+      "examples": [
+        {
+          "fi": "Muutimme Suomeen vuonna 2019.",
+          "uk": "Ми переїхали до Фінляндії 2019 року."
+        },
+        {
+          "fi": "Vuonna 1995 asuimme Lvivissä.",
+          "uk": "1995 року ми жили у Львові."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:9a6b3fde71fd77e1b25c389c1b7e7d42d8a9263bb32eacc193b49334e8e71a42"
+      }
+    },
+    {
+      "id": "cue-quantity",
+      "rule": "quantity",
+      "title_uk": "Скільки чого? Без чого? До чого?",
+      "ask_uk": "Після числа (крім yksi) та слів paljon, enemmän, useita, yhtään, ilman, ennen, lähellä іменник не стоїть в основній формі. Яка форма тут потрібна? А після paljon і useita — одна річ чи багато?",
+      "examples": [
+        {
+          "fi": "Ennen joulua kaupassa on paljon asiakkaita, mutta vain kaksi kassaa.",
+          "uk": "Перед Різдвом у магазині багато покупців, а кас лише дві."
+        },
+        {
+          "fi": "Täällä on paljon melua.",
+          "uk": "Тут багато шуму."
+        },
+        {
+          "fi": "Juon teen ilman sokeria.",
+          "uk": "Я п'ю чай без цукру."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:991733f6ea2b3c1c752a1c9665db01b13b3bf655508ef7a3fe5457f8a3b40da9"
+      }
+    },
+    {
+      "id": "cue-have-not",
+      "rule": "have-not",
+      "title_uk": "Немає чого? Не їм чого?",
+      "ask_uk": "Після заперечення річ не стоїть в основній формі; українською теж «немає чого?», «не їм чого?». Якої форми вимагає тут фінська?",
+      "examples": [
+        {
+          "fi": "Meillä ei ole parveketta, emmekä osta grilliä.",
+          "uk": "У нас немає балкона, і гриля ми не купуємо."
+        },
+        {
+          "fi": "Meillä ei ole parveketta.",
+          "uk": "У нас немає балкона."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:f53d857f028effd71ed6eca6922e115e9d0fa0d2dad5b0861c26d20921f22c5b"
+      }
+    },
+    {
+      "id": "cue-object",
+      "rule": "object",
+      "title_uk": "Що саме купуєш, береш, шукаєш?",
+      "ask_uk": "Дія спрямована на річ, тож основна форма не підходить. Уся річ і дія до кінця — одна форма; частина, процес або пошук — інша. Яка з них твоя?",
+      "examples": [
+        {
+          "fi": "Ostimme pannun ja juustoa, mutta etsimme vielä kattilaa.",
+          "uk": "Ми купили пательню й сиру, але ще шукаємо каструлю."
+        },
+        {
+          "fi": "Lainasimme kirjan ja joimme teetä.",
+          "uk": "Ми позичили книжку й випили чаю."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:024be62518b2d88582a0ad861998a864d43892a99fccaad85fdd4a8bf3436439"
+      }
+    },
+    {
+      "id": "cue-like",
+      "rule": "like",
+      "title_uk": "Подобається — що?",
+      "ask_uk": "Tykätä і pitää («подобатися») вимагають форми, яка відповідає на «з чого?». Яке це закінчення?",
+      "examples": [
+        {
+          "fi": "Pidän teestä.",
+          "uk": "Мені подобається чай."
+        },
+        {
+          "fi": "Tykkään uimisesta.",
+          "uk": "Мені подобається плавати."
+        }
+      ],
+      "family": "rektio",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:d8621f8a7d70430ed2981b2ddf9068dbd452ca0e44e3c905e7029efee22c6c79"
+      }
+    },
+    {
+      "id": "cue-help-whom",
+      "rule": "help-whom",
+      "title_uk": "Дієслово вимагає своєї форми",
+      "ask_uk": "Кожне з цих дієслів має своє питання. Soittaa — «кому?». Auttaa й odottaa — «кого? чого?»: так, auttaa теж, хоч українською допомагають «кому». Kysyä — «у кого?». Яка форма потрібна тут?",
+      "examples": [
+        {
+          "fi": "Soitan äidille, autan naapuria ja kysyn lääkäriltä neuvoa.",
+          "uk": "Я телефоную мамі, допомагаю сусідові й питаю поради в лікаря."
+        },
+        {
+          "fi": "Kysyn lääkäriltä ja odotan vastausta.",
+          "uk": "Я питаю в лікаря й чекаю на відповідь."
+        }
+      ],
+      "family": "rektio",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:151544033296e5898286323a3e1cbd84a1faf26562f6b3edddfa7961a0ad98ed"
+      }
+    },
+    {
+      "id": "cue-whose",
+      "rule": "whose",
+      "title_uk": "Слово перед kanssa, jälkeen, takia",
+      "ask_uk": "Перед kanssa, jälkeen, aikana, takia, luona, vuoksi слово стоїть у формі, яка відповідає на «чий?». Яка вона?",
+      "examples": [
+        {
+          "fi": "Matkustan mummon kanssa.",
+          "uk": "Я подорожую з бабусею."
+        },
+        {
+          "fi": "Tulen luennon jälkeen.",
+          "uk": "Я прийду після лекції."
+        },
+        {
+          "fi": "Nukuimme elokuvan aikana.",
+          "uk": "Під час фільму ми спали."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:85853cf30641a9950ba07771dcd2034e9fce3a629f8bd938ebbbf2febb3a3677"
+      }
+    },
+    {
+      "id": "cue-language",
+      "rule": "language",
+      "title_uk": "Якою мовою?",
+      "ask_uk": "Назва мови після puhua, opiskella, osata не стоїть в основній формі. Яка форма тут потрібна?",
+      "examples": [
+        {
+          "fi": "Puhun espanjaa.",
+          "uk": "Я розмовляю іспанською."
+        },
+        {
+          "fi": "Opiskelen ranskaa.",
+          "uk": "Я вивчаю французьку."
+        }
+      ],
+      "family": "rektio",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:517b20a3b974f24e7badf6fc33ec50f511d8d8fe515037dca2003969ba68d8f0"
+      }
+    },
+    {
+      "id": "cue-since",
+      "rule": "since",
+      "title_uk": "Почалося раніше й триває",
+      "ask_uk": "Якщо це почалося в минулому й триває досі, фіни не вживають теперішнього часу. Який час поєднує минуле й тепер?",
+      "examples": [
+        {
+          "fi": "Olemme tunteneet toisemme kolme vuotta.",
+          "uk": "Ми знайомі три роки."
+        },
+        {
+          "fi": "Olen soittanut kitaraa vuodesta 2015.",
+          "uk": "Я граю на гітарі з 2015 року."
+        }
+      ],
+      "family": "past",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:8839798306a6f4d437e12dedf02dc49715973f4c277c45a2fce81cef08f3665a"
+      }
+    },
+    {
+      "id": "cue-thanks-for",
+      "rule": "thanks-for",
+      "title_uk": "Дякувати за що?",
+      "ask_uk": "Слово після kiitos, яке називає, за що ти дякуєш, має своє закінчення. Яке?",
+      "examples": [
+        {
+          "fi": "Kiitos kukista!",
+          "uk": "Дякую за квіти!"
+        },
+        {
+          "fi": "Kiitos neuvosta!",
+          "uk": "Дякую за пораду!"
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:f954e61cc604214ebedc913263f24814b24777d3ab66e5fecbe173b6f6242c64"
+      }
+    },
+    {
+      "id": "cue-good-day",
+      "rule": "good-day",
+      "title_uk": "Побажання й «справи добре»",
+      "ask_uk": "У побажаннях і у відповіді «справи добре» слово hyvä не стоїть в основній формі, а в побажанні — і слово після нього. Яка форма потрібна?",
+      "examples": [
+        {
+          "fi": "Mukavaa viikonloppua!",
+          "uk": "Приємних вихідних!"
+        },
+        {
+          "fi": "Iloista joulua!",
+          "uk": "Веселого Різдва!"
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:fd9235743a7913de95d9cf9445b0d5cc1f6901a8d98deaea3ba8b02a5a9fd242"
+      }
+    },
+    {
+      "id": "cue-demand",
+      "rule": "demand",
+      "title_uk": "Звучить як вимога",
+      "ask_uk": "Для установи чи малознайомої людини це звучить як наказ. Як попросити про те саме питанням?",
+      "examples": [
+        {
+          "fi": "Voisitteko auttaa minua?",
+          "uk": "Чи не могли б ви мені допомогти?"
+        },
+        {
+          "fi": "Olisiko mahdollista vaihtaa aikaa?",
+          "uk": "Чи можна було б змінити час?"
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:50bb15130f809391b385b3badeb8b85adade6308c150da270f276ee967219a3a"
+      }
+    },
+    {
+      "id": "cue-written-suffix",
+      "rule": "written-suffix",
+      "title_uk": "На письмі потрібне ще одне закінчення",
+      "ask_uk": "У розмові так і кажуть. А на письмі слово після minun, sinun, hänen отримує ще закінчення, яке теж каже, чиє воно. Яке?",
+      "examples": [
+        {
+          "fi": "Onko tämä sinun kelkkasi vai hänen kelkkansa?",
+          "uk": "Це твої санчата чи його (її)?"
+        },
+        {
+          "fi": "Onko se sinun mielestäsi hyvä idea?",
+          "uk": "Чи це, на твою думку, добра ідея?"
+        },
+        {
+          "fi": "Mummi asuu meidän kanssamme.",
+          "uk": "Бабуся живе з нами."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:1090fc118cb8c7cd497fd85bbd994f9fe9d4ee187917d5fa97f16f30494a3aa3"
+      }
+    },
+    {
+      "id": "cue-mina-start",
+      "rule": "mina-start",
+      "title_uk": "Речення починаються з minä",
+      "ask_uk": "Закінчення дієслова вже каже, хто діє. З чого ще можна почати речення: із часу, місця, причини?",
+      "examples": [
+        {
+          "fi": "Huomenna menen töihin.",
+          "uk": "Завтра я йду на роботу."
+        },
+        {
+          "fi": "Kotona puhumme ukrainaa.",
+          "uk": "Удома ми розмовляємо українською."
+        },
+        {
+          "fi": "Siksi opiskelen suomea joka päivä.",
+          "uk": "Тому я щодня вивчаю фінську."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:277ab892de4474e7c8d402ec6788a5540705f6ee5e7aabc65213d666f6576d1c"
+      }
+    },
+    {
+      "id": "cue-dots",
+      "rule": "dots",
+      "title_uk": "Бракує крапок",
+      "ask_uk": "У цих словах пропущено крапки над a чи o. Для фінського читача ä і ö — окремі літери. Де їм бути?",
+      "examples": [
+        {
+          "fi": "Pöydällä on kynä.",
+          "uk": "На столі лежить ручка."
+        },
+        {
+          "fi": "Järvi on jäässä.",
+          "uk": "Озеро замерзло."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:1537c5b0102873feddece6854189f8a0734a382c7440fa481fd63ad35de4f279"
+      }
+    },
+    {
+      "id": "cue-comma",
+      "rule": "comma",
+      "title_uk": "Кома",
+      "ask_uk": "Фінською, як і українською, частину з että чи koska відділяють комою. Де вона має стояти тут?",
+      "examples": [
+        {
+          "fi": "Luulen, että Mari tulee.",
+          "uk": "Гадаю, що Марі прийде."
+        },
+        {
+          "fi": "Jäimme kotiin, koska satoi.",
+          "uk": "Ми залишилися вдома, бо йшов дощ."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:81bc44143fa74ccc0881a8c6596b433344864cf68296100d3e08b26d1fa45589"
+      }
+    },
+    {
+      "id": "cue-agree",
+      "rule": "agree",
+      "title_uk": "Прикметник змінюється разом з іменником",
+      "ask_uk": "Прикметник теж змінюється. Перед іменником він має його число й закінчення. А після ovat («вони які?») потрібна множина, але закінчення своє. Що змінити тут?",
+      "examples": [
+        {
+          "fi": "Asumme punaisessa talossa, ja huoneet ovat valoisia.",
+          "uk": "Ми живемо в червоному будинку, і кімнати світлі."
+        },
+        {
+          "fi": "Pitkät päivät ovat raskaita.",
+          "uk": "Довгі дні важкі."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:4743ea026007bc6c681111200ed27d625e769bd0688be9c1ad1eea61acfb2c60"
+      }
+    },
+    {
+      "id": "cue-verb-chain",
+      "rule": "verb-chain",
+      "title_uk": "Дієслово після дієслова",
+      "ask_uk": "Перше дієслово вирішує, яку форму має друге. Після voin, haluan, osaan — словникова. Після menen, tulen, opin, pystyn, joudun, pyydän, autan — інша, з власним закінченням. Яка форма потрібна тут?",
+      "examples": [
+        {
+          "fi": "Menemme kalastamaan, ja sitten haluan grillata.",
+          "uk": "Ми йдемо рибалити, а потім я хочу смажити на грилі."
+        },
+        {
+          "fi": "Opimme laulamaan, ja nyt osaamme soittaa kitaraakin.",
+          "uk": "Ми навчилися співати, а тепер уміємо грати й на гітарі."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:4d2ac09ff5d908a17e9ab914d552523df75773901372f3fb80507b5876d50926"
+      }
+    },
+    {
+      "id": "cue-stem",
+      "rule": "stem",
+      "title_uk": "Перед закінченням змінюється й саме слово",
+      "ask_uk": "До словникової форми закінчення не просто додають: змінюється приголосний (sukka → sukassa), подовжується голосний (vene → veneessä) або вся кінцівка (hevonen → hevosella). Що з цього стосується твого слова?",
+      "examples": [
+        {
+          "fi": "Kissa nukkuu hatussa, koira parvekkeella.",
+          "uk": "Кіт спить у капелюсі, собака — на балконі."
+        },
+        {
+          "fi": "Pysäkillä seisoo mies.",
+          "uk": "На зупинці стоїть чоловік."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-owntext",
+        "content_hash": "sha256:87809bb80ed9ae97e1d46180a84b45e51995c00808d7c063edee2f1463f69d4f"
+      }
+    }
+  ]
+}

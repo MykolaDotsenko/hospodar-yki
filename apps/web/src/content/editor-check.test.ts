@@ -26,7 +26,7 @@ async function loadAll() {
   const m = await Promise.all([
     import("./release.ts"), import("./cloze.ts"), import("./practice.ts"), import("./dialogues.ts"), import("./reading.ts"), import("./writingClinic.ts"),
     import("./listening.ts"), import("./pictureMissions.ts"), import("./transfer.ts"), import("./skillRetention.ts"), import("./media.ts"),
-    import("./diagnostic.ts"), import("./masterclasses.ts"), import("./externalMissions.ts"), import("./peerReview.ts"), import("./words.ts"), import("./places.ts"), import("./r08.ts"), import("./corpusDiscovery.ts"), import("./structuredInput.ts"), import("./photoSituations.ts"), import("./externalLinks.ts"), import("./learnMore.ts"), import("./course.ts")]);
+    import("./diagnostic.ts"), import("./masterclasses.ts"), import("./externalMissions.ts"), import("./peerReview.ts"), import("./words.ts"), import("./places.ts"), import("./r08.ts"), import("./corpusDiscovery.ts"), import("./structuredInput.ts"), import("./photoSituations.ts"), import("./externalLinks.ts"), import("./learnMore.ts"), import("./ownText.ts"), import("./course.ts")]);
   return { release: m[0], cloze: m[1], practice: m[2], dialogues: m[3], reading: m[4], clinic: m[5], listening: m[6], pictures: m[7], transfer: m[8],
     retention: m[9], media: m[10], diagnostic: m[11], masterclasses: m[12], external: m[13], peer: m[14], words: m[15], places: m[16] };
 }
@@ -74,7 +74,7 @@ describe("editor check: which content still carries the draft note", () => {
   it("every entry a learner screen shows traces back to stored units, so its label follows them", async () => {
     const m = await loadAll();
     const pools: Record<string, readonly unknown[]> = {
-      practice: m.practice.practiceCards, words: m.words.wordCards, dialogues: m.dialogues.dialogues, reading: m.reading.readingItems,
+      practice: m.practice.practiceCards, words: m.words.wordCards, phrases: m.words.spacedCards.filter(c => c.kind === "phrase"), dialogues: m.dialogues.dialogues, reading: m.reading.readingItems,
       writing: m.clinic.clinicItems, listening: m.listening.listeningLessons, pictures: m.pictures.pictureMissions, masterclasses: m.masterclasses.masterclasses,
       external: m.external.externalMissions, transfer: m.transfer.transferBank.items,
       checks: [...m.retention.skillRetentionBank.reading, ...m.retention.skillRetentionBank.listening, ...m.retention.skillRetentionBank.writing, ...m.retention.skillRetentionBank.speaking],

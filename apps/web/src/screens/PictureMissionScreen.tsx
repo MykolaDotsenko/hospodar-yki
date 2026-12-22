@@ -22,6 +22,7 @@ import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { WordsScheduled } from "../ui/WordGlosses.tsx";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { wordCards } from "../content/words.ts";
 import { photoSituations, type PhotoSituationEntry } from "../content/photoSituations.ts";
 import { PhotoSituationRun } from "./PhotoSituationRun.tsx";
@@ -448,6 +449,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
           </div>
         </>
       )}
+      {s.phase === "done" && <OwnTextLook id="picture-own" texts={[s.transfer, s.first]} />}
       {s.phase === "done" && (
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої без оцінки: перша спроба й відповідь у новій ситуації.</p>

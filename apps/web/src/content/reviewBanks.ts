@@ -14,6 +14,7 @@ import collocations from "../../../../learning/exercises/b1/grammar/corpus-collo
 import spoken from "../../../../learning/exercises/b1/grammar/corpus-spoken-v1.json";
 import paraphrase from "../../../../learning/exercises/b1/high-yield/paraphrase-drills.json";
 import reactions from "../../../../learning/exercises/b1/high-yield/speaking-reaction-bank.json";
+import speechActs from "../../../../learning/exercises/b1/high-yield/speech-acts-v1.json";
 import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argumentation-v1.json";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
 import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
@@ -36,6 +37,7 @@ import readingGlosses from "../../../../learning/exercises/b1/contextual/reading
 import clinic from "../../../../learning/exercises/b1/high-yield/writing-repair-clinic.json";
 import listening from "../../../../learning/exercises/b1/audio-long/lessons.json";
 import courseLessons from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
+import ownTextCues from "../../../../learning/exercises/b1/high-yield/own-text-cues-v1.json";
 import coursePlan from "../../../../learning/plans/course-v1.json";
 import listeningGlosses from "../../../../learning/exercises/b1/audio-long/listening-glosses-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
@@ -71,9 +73,10 @@ export const EXAM_ITEM_IDS = new Set((exam as unknown as { blueprints: { skill_b
 export const EXAM_ONLY_FILES = ["learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json", "learning/exercises/b1/exam-patterns/exam-profiles-v1.json",
   "learning/exercises/b1/exam-patterns/practice-forms-v2.json"];
 /** Files a LEARN screen loads that hold no authored Finnish (Ukrainian criteria labels; a list of outbound links whose
- *  titles are the publishers' own; Ukrainian scenario roles, conditions and criteria): nothing for an reviewer. */
+ *  titles are the publishers' own; Ukrainian scenario roles, conditions and criteria; the generated list of word forms that
+ *  the own-text rules look up and no screen shows): nothing for a reviewer. */
 export const NO_FINNISH_FILES = ["learning/exercises/b1/feedback-rubrics.json", "learning/exercises/b1/high-yield/independent-sources.json",
-  "learning/exercises/b1/scenarios/whole-task-v1.json"];
+  "learning/exercises/b1/scenarios/whole-task-v1.json", "knowledge/dictionaries/b1/word-forms-v1.json"];
 
 /** Mission catalogs in sources/ whose original Finnish task texts learners see; mirrors REVIEWABLE_SOURCE_CATALOGS in
  *  scripts/validate_content_publication.py (reviewBanks.test.ts checks they agree). */
@@ -149,6 +152,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "reaction", title_uk: "Реакції в ситуаціях", skills: ["speaking"], audio: false, source: ORIGINAL,
     where_uk: "Практика без підказки", walk: { screen: "practice", perItem: true },
     ...rows(reactions, "items", `${B1}/high-yield/speaking-reaction-bank.json`) },
+  { id: "speech-acts", title_uk: "Мовленнєві дії: кроки для самоперевірки й фрази", skills: ["speaking"], audio: false, source: ORIGINAL,
+    where_uk: "Після власної відповіді — у серії «П'ять ситуацій поспіль» і в картці реакції поруч зі зразком", walk: null,
+    ...rows(speechActs, "items", `${B1}/high-yield/speech-acts-v1.json`) },
   { id: "opinion", title_uk: "Моя думка", skills: ["speaking", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Практика без підказки", walk: { screen: "practice", perItem: true },
     ...rows(opinions, "items", `${B1}/high-yield/opinion-argumentation-v1.json`) },
@@ -176,6 +182,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "clinic", title_uk: "Майстерня письма", skills: ["writing"], audio: false, source: ORIGINAL,
     where_uk: "Майстерня письма", walk: { screen: "writing", perItem: true },
     ...rows(clinic, "items", `${B1}/high-yield/writing-repair-clinic.json`) },
+  { id: "own-text-cues", title_uk: "Підказки до власного тексту учня", skills: ["writing", "grammar"], audio: false, source: ORIGINAL,
+    where_uk: "Майстерня письма: на кроці переписування, після власної чернетки; питання до місця, яке знайшло правило, без правильної форми", walk: { screen: "writing", perItem: false },
+    ...rows(ownTextCues, "items", `${B1}/high-yield/own-text-cues-v1.json`) },
   { id: "peer-review", title_uk: "Питання для партнера, який читає текст учня", skills: ["writing"], audio: false, source: ORIGINAL,
     where_uk: "Майстерня письма: після того як власний текст зафіксовано, учень сам надсилає його партнерові чи викладачеві з цими питаннями", walk: { screen: "writing", perItem: false },
     ...root(peerPrompts, `${B1}/high-yield/peer-review-prompts-v1.json`) },
