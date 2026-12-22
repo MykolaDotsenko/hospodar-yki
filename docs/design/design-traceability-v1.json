@@ -14575,9 +14575,17 @@
         {
           "file": "apps/web/src/content/workshop.test.ts",
           "contains": "every family holds at least 9 proofread tasks, so a weak-spot set and its day-7 check on a new task do not run out after the first round"
+        },
+        {
+          "file": "apps/web/e2e/workshop.spec.ts",
+          "contains": "at a weak spot the ending is understood first: the family offers its «what an ending decides» set, which comes back to the workshop; never beside a delayed check"
+        },
+        {
+          "file": "apps/web/src/content/workshop.test.ts",
+          "contains": "every family leads from a weak spot to real «what an ending decides» sets: a check due today first, then a set not met yet, none while all wait"
         }
       ],
-      "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 22.12.2026 the families draw on 71 cloze tasks (9–21 per family; 8 new place tasks for -lla/-lta/-lle b1-g-064…071, round 2026-12-22-location; before that 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
+      "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 22.12.2026 the families draw on 71 cloze tasks (9–21 per family; 8 new place tasks for -lla/-lta/-lle b1-g-064…071, round 2026-12-22-location; before that 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. At a weak spot the family first offers its «Що вирішує закінчення» set (understand the ending, then write it; structured-input-grammar) and returns to the workshop afterwards; it is never offered beside a due delayed check, and its answers do not count as practice of the family. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
     },
     {
       "id": "prompted-self-repair",
@@ -15215,6 +15223,10 @@
           "contains": "what an ending decides: after seven days new sentences and a new form come before the rule, with no key in between; Home counts the check and the list tells both runs"
         },
         {
+          "file": "apps/web/e2e/workshop.spec.ts",
+          "contains": "at a weak spot the ending is understood first: the family offers its «what an ending decides» set, which comes back to the workshop; never beside a delayed check"
+        },
+        {
           "file": "packages/domain/test/structured-input.test.ts",
           "contains": "a finished run keeps understanding and form as two results and brings the set back after 7 days"
         },
@@ -15235,7 +15247,7 @@
           "contains": "R08 learner route: every proofread R08 task is open to learners; meaning and form are kept as separate first evidence; repair guided, transfer ungraded"
         }
       ],
-      "gap": "Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. The learner reads a sentence or hears it (one synthetic voice, not checked by ear; answering opens only once the recording sounds) and says what it means; each first answer is frozen; the rule follows two answers given without it; then three more sentences, an own form (key only after an own repair) and an ungraded own text. Seven days later two new sentences and a new form come before any key or rule. Understanding, form and the number of sentences answered by ear are stored apart (`si run c:4/5 ear:3`), never as one score. The 14 «Значення → форма» tasks (R08) remain the production side. Still missing: recordings by several people, so by-ear answers show one voice only; ten sets with one check each; difficulty not calibrated; no measured learning effect (Processing Instruction studies are mostly English, none Finnish)."
+      "gap": "Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. The learner reads a sentence or hears it (one synthetic voice, not checked by ear; answering opens only once the recording sounds) and says what it means; each first answer is frozen; the rule follows two answers given without it; then three more sentences, an own form (key only after an own repair) and an ungraded own text. Seven days later two new sentences and a new form come before any key or rule. Understanding, form and the number of sentences answered by ear are stored apart (`si run c:4/5 ear:3`), never as one score. The 14 «Значення → форма» tasks (R08) remain the production side. «Майстерня слабких місць» offers the matching set at a weak spot before its practice set. Still missing: recordings by several people, so by-ear answers show one voice only; ten sets with one check each; difficulty not calibrated; no measured learning effect (Processing Instruction studies are mostly English, none Finnish)."
     },
     {
       "id": "extensive-reading",

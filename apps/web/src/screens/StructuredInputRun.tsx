@@ -73,7 +73,7 @@ export function InputReread({ set, status, state, onExit }: { set: InputSet; sta
  * One run of a set (structured-input-grammar). `byEar`: each sentence is heard first and its text comes with the key, or
  * on request (then the answer counts as read). In `preview` (reviewer) nothing is persisted; a learner run is saved at its end.
  */
-export function StructuredInputRun({ set, mode, byEar, preview, onExit, saving }: { set: InputSet; mode: InputMode; byEar: boolean; preview: boolean; onExit: () => void; saving?: R08Saving }) {
+export function StructuredInputRun({ set, mode, byEar, preview, onExit, exitLabel = "До списку", saving }: { set: InputSet; mode: InputMode; byEar: boolean; preview: boolean; onExit: () => void; exitLabel?: string; saving?: R08Saving }) {
   const learner = !preview && !!saving;
   const reviews = saving?.snapshot.state.cards[set.id]?.reviews ?? 0;
   const [kept] = useState(() => (learner ? restoreInputDraft(inputDrafts.read()[set.id], set, saving!.snapshot.state) : null));
@@ -240,7 +240,7 @@ export function StructuredInputRun({ set, mode, byEar, preview, onExit, saving }
           {learner && check && <p>Цей набір завершено.</p>}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступне завдання</button>}
-            <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>До списку</button>
+            <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>
           </div>
         </div>
       )}

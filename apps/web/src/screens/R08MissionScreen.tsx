@@ -26,8 +26,10 @@ const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAIL
  * - «Значення → форма» (R03/R08; explicit-context-grammar, finnish-morph-contrast): the proofread meaning → form tasks. A
  *   row is new, unfinished, due again today (1/3/7/14/30 after a wrong first form) or done.
  */
-export function R08Screen({ repository, snapshot, onSaved, onHome, initialId }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
-  initialId?: string | null }) {
+export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, workshop }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
+  initialId?: string | null;
+  /** Opened from «Майстерня слабких місць» on one set: finishing or leaving it goes back there, to the practice set. */
+  workshop?: { label: string; onBack: () => void } }) {
   const today = localDate();
   const statusOf = (s: InputSet) => discoveryStatus(s, snapshot.state, today);
   const [open, setOpen] = useState<R08Task | null>(() => learnerR08Tasks.find(t => t.id === initialId) ?? null);
@@ -52,8 +54,8 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId }: 
   const sets = [...inputSets].sort((a, b) => inputRank(a) - inputRank(b));
   if (run) {
     const next = sets.find(s => s.id !== run.set.id && inputRank(s) < 3) ?? null;
-    return <StructuredInputRun key={`${run.set.id}:${run.mode}`} set={run.set} mode={run.mode} byEar={byEar && inputByEar(run.set)} preview={false} onExit={() => setRun(null)}
-      saving={{ repository, snapshot, onSaved, onNext: next ? () => setRun({ set: next, mode: discoveryModeNow(statusOf(next)) ?? "discover" }) : null }} />;
+    return <StructuredInputRun key={`${run.set.id}:${run.mode}`} set={run.set} mode={run.mode} byEar={byEar && inputByEar(run.set)} preview={false} onExit={workshop ? workshop.onBack : () => setRun(null)} exitLabel={workshop?.label}
+      saving={{ repository, snapshot, onSaved, onNext: next && !workshop ? () => setRun({ set: next, mode: discoveryModeNow(statusOf(next)) ?? "discover" }) : null }} />;
   }
   if (reread) return <InputReread set={reread} status={statusOf(reread)} state={snapshot.state} onExit={() => setReread(null)} />;
   if (open) {
