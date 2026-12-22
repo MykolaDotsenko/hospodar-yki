@@ -5,16 +5,23 @@ import { expect, test, type Page } from "./fixtures";
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 
+/** The group «Значення → форма»: open by itself when it holds something due or unfinished, else one tap away. */
+async function openForms(page: Page) {
+  const group = page.getByTestId("meaning-form");
+  await expect(group).toBeVisible();
+  if (!await group.evaluate(d => (d as HTMLDetailsElement).open)) await group.locator("summary").click();
+}
 async function openList(page: Page) {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
   await page.getByTestId("nav-meaning").click();
-  await expect(page.getByRole("heading", { name: "Значення → форма", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Форма і значення", level: 1 })).toBeVisible();
+  await openForms(page);
 }
 
 test("R08 learner route: meaning first, then the form; the key only after an own repair attempt; an unfinished run resumes after a reload; saved with a 1/3/7 review; meaning and form shown apart", async ({ page }) => {
   await openList(page);
-  await expect(page).toHaveTitle("Значення → форма — Hospodar YKI");
+  await expect(page).toHaveTitle("Форма і значення — Hospodar YKI");
   const rows = page.getByRole("list", { name: "Завдання «значення → форма»" }).getByRole("button");
   await expect(rows).toHaveCount(14);
   await expect(page.locator("[data-trust-note]")).not.toContainText("ще не вичитано");     // every task proofread
@@ -58,6 +65,7 @@ test("R08 learner route: meaning first, then the form; the key only after an own
   // Saved for real: after a reload the row tells meaning and form apart, and no draft is left.
   await page.reload();
   await page.getByTestId("nav-meaning").click();
+  await openForms(page);
   await expect(rows.filter({ hasText: "Olen ___ (kauppa)." })).toContainText("уже пройдено · значення: так · форма: ще не та");
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:r08-drafts:v1"))).toBeNull();
 });
@@ -80,7 +88,7 @@ test("R08 learner route: a task done today comes back the next day — first in 
 
   await page.clock.setFixedTime(new Date("2026-12-22T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-meaning")).toContainText("Значення → форма · повторити 1");
+  await expect(page.getByTestId("nav-meaning")).toContainText("Форма і значення · на сьогодні: 1");
   await page.getByTestId("nav-meaning").click();
   await expect(rows.first()).toContainText("Olen ___ (kauppa).");
   await expect(rows.first()).toContainText("повторити сьогодні");
@@ -117,6 +125,7 @@ test("R08 learner route: when the browser keeps a run's draft after the run was 
   await page.reload();
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:r08-drafts:v1") ?? "")).toContain("Odotan kahvilassa.");   // left behind
   await page.getByTestId("nav-meaning").click();
+  await openForms(page);
   await expect(rows.filter({ hasText: "Olen ___ (kauppa)." })).toContainText("уже пройдено · значення: так · форма: з першої спроби");
   await rows.filter({ hasText: "Olen ___ (kauppa)." }).click();
   await expect(page.getByRole("heading", { name: "Що означає ця ситуація?" })).toBeVisible();    // a new run, not the saved one

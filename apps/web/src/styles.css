@@ -269,6 +269,8 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .choice > .choice-plain { font-weight: 450; color: var(--ink); }   /* an answer option, not a row title */
 /* Every row that opens something says so with the same chevron: a ruled row without a box still has to look
    clickable (weak signifiers cost attention and certainty). */
+.choice:disabled, .choice:disabled .choice-plain { color: var(--muted); cursor: not-allowed; }   /* not open yet (a recording comes first): no chevron, muted text */
+.choice:disabled::after { display: none; }
 .choice::after, .place-tile::after, .more-tile::after, .skill-tile::after { content: ""; position: absolute; right: 14px; top: 50%; width: 9px; height: 9px; margin-top: -5px;
   border-top: 2px solid var(--navy); border-right: 2px solid var(--navy); transform: rotate(45deg); }
 .skill-tile::after { top: 30px; }
@@ -630,6 +632,7 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .discovery-examples li, .photo-words li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--stroke); }
 .discovery-examples li p, .photo-words li p { margin: 0; }
 .discovery-examples li p[lang="fi"], .photo-words li p[lang="fi"] { max-width: 70ch; }
+.input-answered p { margin-block: var(--space-xs); }   /* a sentence, its meaning and its reason are one unit */
 .discovery-rule { white-space: pre-line; }   /* a longer rule is stored in short paragraphs */
 .fi-affix { white-space: nowrap; }   /* an ending such as «-a/-ä» never breaks at its hyphen */
 mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(--cue-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; }

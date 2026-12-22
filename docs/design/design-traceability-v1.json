@@ -207,7 +207,7 @@
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "One human-made illustration style (Finnish everyday life)",
       "status": "NOT_YET",
-      "plan": "content production with S2 review and rights"
+      "plan": "content production with an AI language-editor round and rights"
     },
     {
       "id": "DESIGN-08",
@@ -1172,7 +1172,7 @@
           "contains": "pictures: alt text, credit + licence link, ungraded description; uncaptioned video never playable (A11Y-03); illustrations credited"
         }
       ],
-      "gap": "8 licensed photos of real Finnish places, each with one situation prompt (describe → ungraded) and visible credit; prompt is generic and S2 review is pending; no photo-specific tasks yet."
+      "gap": "51 licensed photos of real Finnish places, each with its own mission (describe first → models → new situation, ungraded), five words and visible credit; 21 of them also carry a YKI situation. All are proofread by the AI language editor. The effect of pictures on learning is not measured."
     },
     {
       "id": "SENS-03",
@@ -1543,7 +1543,7 @@
           "contains": "feedback reveals keys and highlights exactly each evidence span with its question number"
         }
       ],
-      "gap": "7 reading texts (S2-pending) with evidence spans revealed after answering; spans are mechanically exact but not yet teacher-approved."
+      "gap": "9 task texts and 40 library texts, proofread by the AI language editor, with evidence spans revealed after answering; the spans are mechanically exact, and no person has checked that each one is the best evidence."
     },
     {
       "id": "IV-REQ-06",
@@ -1584,7 +1584,7 @@
           "contains": "a row names the mission by its own title or by the place its photo shows, never by what the description says to look for"
         }
       ],
-      "gap": "8 image-led missions (a1/image-led, S2-pending) on rights-admitted photos. The Ukrainian gloss is scene-level (photo alt_uk), not per chunk; the 7–14-day repeat with a different unseen image is not built; no effect claim from pictures. Since 19.12.2026 the five A1.3–A2.2 audio-visual lessons (a1/audio-visual, S2-pending drafts) run in apps/web «Фото-місії → З живим голосом» on four admitted human recordings and five rights-admitted photos: the learner starts the voice and answers the listening question before any model (a slower voice before the answer is help, saved durably before it slows and named beside the answer), models, a self-check question and the solution illustration only after the first answer, then a new situation without photo, recording or translation; a Ukrainian line says how the recording relates to the photo (it is not always the same scene); the later task only at the end: when it names its day («huomenna», «viikon päästä/kuluttua» — 3 of the 5 lessons) the mission comes back on that day as an own recall without photo, recording, model or the earlier answer (shared with external-source missions), otherwise it stays a suggestion; no reminder outside the app. Release builds show none until S2 publishes them. Since 19.12.2026 each mission is also listed in its life place, and a row names the mission by its title or by the place its photo shows — the rest of the Ukrainian description (what to look for) waits for the step after the own answer."
+      "gap": "51 image-led missions (a1/image-led) on rights-admitted photos, proofread by the AI language editor. The Ukrainian gloss is scene-level (photo alt_uk), not per chunk; the 7–14-day repeat with a different unseen image is not built; no effect claim from pictures. Since 19.12.2026 the first five A1.3–A2.2 audio-visual lessons (a1/audio-visual; 18 lessons by now, proofread) run in apps/web «Фото-місії → З живим голосом» on four admitted human recordings and five rights-admitted photos: the learner starts the voice and answers the listening question before any model (a slower voice before the answer is help, saved durably before it slows and named beside the answer), models, a self-check question and the solution illustration only after the first answer, then a new situation without photo, recording or translation; a Ukrainian line says how the recording relates to the photo (it is not always the same scene); the later task only at the end: when it names its day («huomenna», «viikon päästä/kuluttua» — 3 of the 5 lessons) the mission comes back on that day as an own recall without photo, recording, model or the earlier answer (shared with external-source missions), otherwise it stays a suggestion; no reminder outside the app. Since 19.12.2026 each mission is also listed in its life place, and a row names the mission by its title or by the place its photo shows — the rest of the Ukrainian description (what to look for) waits for the step after the own answer."
     },
     {
       "id": "IV-REQ-07",
@@ -1605,7 +1605,7 @@
           "contains": "IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded"
         }
       ],
-      "gap": "Built: writing clinic (draft → feedback → rewrite → new task) and linear dialogues where the learner takes speaker A's turns (reply first, script line as one possible variant). Not built: real branching dialogues and information-gap tasks (need authored branch content + S2 review); dialogues are script-only (no recording)."
+      "gap": "Built: writing clinic (draft → feedback → rewrite → new task) and linear dialogues where the learner takes speaker A's turns (reply first, script line as one possible variant). Since 22.12.2026 nine dialogues hold an open decision and the partner reacts to it, 21 photo situations hold an information gap, and every partner line can be heard in one synthetic voice. Not built: branching on the learner's own wording and recordings by several people."
     },
     {
       "id": "IV-REQ-08",
@@ -2193,7 +2193,7 @@
           "contains": "PSY-02: a location-task repair remains about direction, without leaking its key"
         }
       ],
-      "gap": "Flow enforced; S2-reviewed acceptable variants pending (0 published); 14/30-day novel transfer trial NOT RUN."
+      "gap": "Flow enforced; accepted variants come from the authors and the AI language editor, no teacher has vetted them; 14/30-day novel transfer trial NOT RUN."
     },
     {
       "id": "PSY-03",
@@ -2272,7 +2272,7 @@
           "contains": "workshop: two wrong FIRST answers make a family a weak spot; the set mixes NEW tasks of confusable forms without naming which form comes next; a delayed check comes after 7 days"
         }
       ],
-      "gap": "Confusable forms (e.g. -ssa/-sta/-Vn) are interleaved in workshop sets after the learner's own errors, on S2-pending cloze tasks; R08 items are unpublished and the equal-time blocked-vs-interleaved comparison (PSY-E04) is NOT RUN."
+      "gap": "Confusable forms (e.g. -ssa/-sta/-Vn) are interleaved in workshop sets after the learner's own errors, on proofread cloze tasks; the 14 R08 items reach learners since 20.12.2026; the equal-time blocked-vs-interleaved comparison (PSY-E04) is NOT RUN."
     },
     {
       "id": "PSY-07",
@@ -2557,7 +2557,7 @@
           "contains": "def test_an_item_no_review_can_lift_is_not_published"
         }
       ],
-      "gap": "Release gate built end to end: S2 reviewer workspace → decisions file (apply_review_decisions.py, s2_reviewed) → editor publishes (publish_reviewed.py, published) → a release build (VITE_HOSPODAR_CHANNEL=release) gives learners only S2-published or owner-accepted AI-editor-checked LEARN items; unchecked EXAM tasks remain excluded and the beta build labels unchecked drafts. 0 items are S2-reviewed or published yet: the human S2 review is the open step."
+      "gap": "Release gate built end to end: reviewer workspace → decisions file (apply_review_decisions.py, s2_reviewed) → editor publishes (publish_reviewed.py, published) → a release build (VITE_HOSPODAR_CHANNEL=release) gives learners every LEARN item except the editor-withheld ones, and labels what is not proofread yet (owner decision 20.12.2026). The check is an AI language-editor round, not a person: no item is marked reviewed or published by a teacher."
     },
     {
       "id": "GL-02",
@@ -2598,7 +2598,7 @@
           "contains": "LEARN-16/WEB-07: my data — verified JSON export, then separate typed-confirmation erase of EXAM and LEARN"
         }
       ],
-      "gap": "«Ціла справа» in a place joins understanding (reading/listening), saying (dialogue) and writing in one situation with first attempts, explanation, self-repair and a changed condition; «Мої дані» exports and erases. Not yet: the whole task is built only in places that have all the steps, from S2-pending drafts, and no delayed outcome of the integrated cycle is measured."
+      "gap": "«Ціла справа» in a place joins understanding (reading/listening), saying (dialogue) and writing in one situation with first attempts, explanation, self-repair and a changed condition; «Мої дані» exports and erases. Not yet: the whole task is built only in places that have all the steps, from texts the AI language editor proofread, and no delayed outcome of the integrated cycle is measured."
     },
     {
       "id": "GL-03",
@@ -2643,7 +2643,7 @@
           "contains": "a lesson met in a delayed listening check is a repeat in LEARN: its keys were shown, so a later answer is never a new first attempt (LE-01)"
         }
       ],
-      "gap": "All four skills now have day 7/14/30 checks on new items (reading: 3 withheld texts; writing/speaking: 3 withheld theme prompts each; listening: the first lesson this learner has not met, EXAM lessons excluded), missed/late recorded. Gaps: speaking is a typed plan, not a recorded voice; the listening pool is small (5 lessons, synthetic single voice + 1 human story) and runs out; all items S2-pending; no baseline-vs-delayed comparison per skill. The earliest known ordinary LEARN day per skill survives diagnostic eviction and Web restore (no scores or text retained); delayed answers never create an anchor."
+      "gap": "All four skills now have day 7/14/30 checks on new items (reading: 3 withheld texts; writing/speaking: 3 withheld theme prompts each; listening: the first lesson this learner has not met, EXAM lessons excluded), missed/late recorded. Gaps: speaking is a typed plan, not a recorded voice; the listening pool is small (5 lessons, synthetic single voice + 1 human story) and runs out; the items are proofread by the AI language editor only; no baseline-vs-delayed comparison per skill. The earliest known ordinary LEARN day per skill survives diagnostic eviction and Web restore (no scores or text retained); delayed answers never create an anchor."
     },
     {
       "id": "GL-04",
@@ -2791,7 +2791,7 @@
           "contains": "learner trials refuse a draft nobody checked; reviewer preview is explicit and marked"
         }
       ],
-      "gap": "Reviewer preview + error families exist; 0/14 S2-approved; no Ukrainian-L1 error ranking claimed."
+      "gap": "Reviewer preview + error families exist; 14/14 proofread by the AI language editor (none by a teacher); no Ukrainian-L1 error ranking claimed."
     },
     {
       "id": "R04",
@@ -2907,9 +2907,17 @@
         {
           "file": "apps/web/e2e/r08-learner.spec.ts",
           "contains": "R08 learner route: when the browser keeps a run's draft after the run was saved, the next opening starts a new run — the same answers are never saved twice"
+        },
+        {
+          "file": "apps/web/e2e/structured-input.spec.ts",
+          "contains": "what an ending decides: understanding comes first and open; two answers without the rule, then the rule; an unfinished run resumes; the own form gets its key after a repair; both results are saved apart"
+        },
+        {
+          "file": "apps/web/e2e/structured-input.spec.ts",
+          "contains": "what an ending decides: after seven days new sentences and a new form come before the rule, with no key in between; Home counts the check and the list tells both runs"
         }
       ],
-      "gap": "Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row, apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Still missing: Android; delayed unseen R08 outcome; real-user study."
+      "gap": "Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row «Форма і значення», apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. They are checked on new sentences and a new form after 7 days. Still missing: Android; a delayed unseen test of the 14 R08 tasks; real-user study."
     },
     {
       "id": "R09",
@@ -3194,7 +3202,7 @@
           "contains": "def test_approval_claim_without_card_fails"
         }
       ],
-      "gap": "0 S2-published items; all learner content is a labelled draft."
+      "gap": "Learner content is proofread by an AI language editor (owner decision 20.12.2026), a unit not proofread yet says so; no person who teaches Finnish has read it."
     },
     {
       "id": "R7-05",
@@ -3693,7 +3701,7 @@
           "contains": "release build: a session plan offers only checked tasks — none carries a draft label"
         }
       ],
-      "gap": "In a release build the ranker and the session plan get only checked tasks — S2-published or editor-checked (owner decision 19.12.2026; R06 reviewStatus \"editor_checked\") — and no labelled draft; the beta build still ranks labelled drafts via allowLabelledDrafts. Rights/offline filters unchanged."
+      "gap": "The ranker and the session plan get every task the screens offer: all but the editor-withheld ones in a release build, with the «ще не вичитано» note on what is not proofread yet (owner decision 20.12.2026; R06 reviewStatus \"editor_checked\", allowLabelledDrafts). Rights/offline filters unchanged."
     },
     {
       "id": "R6-04",
@@ -3887,7 +3895,7 @@
           "contains": "keys stay hidden before feedback; unknown wrong forms are 'unclassified', never regex-guessed"
         }
       ],
-      "gap": "Unknown forms stay 'unclassified'; S2-approved variants pending."
+      "gap": "Unknown forms stay 'unclassified'; accepted variants are not vetted by a teacher."
     },
     {
       "id": "R6-16",
@@ -4012,7 +4020,7 @@
           "contains": "validation matches on all 14 drafts, approved copies and malformed variants"
         }
       ],
-      "gap": "Item model supports it; S2 confirmation of all 14 drafts pending."
+      "gap": "Item model supports it; all 14 tasks are proofread by the AI language editor; no teacher has confirmed them."
     },
     {
       "id": "R8-07",
@@ -4029,7 +4037,7 @@
           "contains": "an answer that differs from the key only in a/ä or o/ö is still wrong, and onlyDotsDiffer names that slip"
         }
       ],
-      "gap": "Normalisation tested; S2 vetting of variants pending. 19.12.2026: the LEARN cloze check is shown to keep ä/ö exact (a dots-only slip stays wrong; the feedback names it); vetting alternatives and puhekieli is still the S2 reviewer's."
+      "gap": "Normalisation tested; 19.12.2026: the LEARN cloze check is shown to keep ä/ö exact (a dots-only slip stays wrong; the feedback names it); alternatives and puhekieli are vetted by the AI language editor only."
     },
     {
       "id": "R8-08",
@@ -4058,7 +4066,7 @@
           "contains": "DEC-02: a non-matching form goes to repair with the cause but WITHOUT the key; key only in feedback"
         }
       ],
-      "gap": "Transfer hides keys and is ungraded; held-out status needs S2-assured items."
+      "gap": "Transfer hides keys and is ungraded; a held-out item pool is not built."
     },
     {
       "id": "R8-10",
@@ -4152,7 +4160,7 @@
       "source": "research/pedagogy/34-r08-finnish-case-stems-meaning-transfer-2026-10.md",
       "summary": "Vocabulary frequency/B1 function checked; no copied corpus/textbook",
       "status": "NOT_YET",
-      "plan": "Editorial S2 step before publication."
+      "plan": "Editorial step before publication."
     },
     {
       "id": "R8-17",
@@ -4245,7 +4253,7 @@
           "contains": "correct first answer → feedback → transfer → done; key shown only in feedback"
         }
       ],
-      "gap": "Held-out pool needs S2-assured items."
+      "gap": "A held-out item pool is not built."
     },
     {
       "id": "R4-07",
@@ -4300,7 +4308,7 @@
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Finnish variants and context-dependent puhekieli human-reviewed",
       "status": "NOT_YET",
-      "plan": "S2 review of accepted variants."
+      "plan": "Vetting accepted variants in an editor round."
     },
     {
       "id": "R4-11",
@@ -4352,7 +4360,7 @@
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
         }
       ],
-      "gap": "0 S2-published items; all learner content is a labelled draft."
+      "gap": "Learner content is proofread by an AI language editor (owner decision 20.12.2026), a unit not proofread yet says so; no person who teaches Finnish has read it."
     },
     {
       "id": "M3-01",
@@ -4409,21 +4417,21 @@
           "contains": "validation matches on all 14 drafts, approved copies and malformed variants"
         }
       ],
-      "gap": "0 S2-published items; all learner content is a labelled draft."
+      "gap": "Learner content is proofread by an AI language editor (owner decision 20.12.2026), a unit not proofread yet says so; no person who teaches Finnish has read it."
     },
     {
       "id": "M3-05",
       "source": "research/pedagogy/30-r03-finnish-morphology-ukrainian-learner-evidence-2026-10.md",
       "summary": "Partitive negation/aspect/quantity contexts accept valid alternatives",
       "status": "NOT_YET",
-      "plan": "S2-authored partitive items with alternatives."
+      "plan": "More partitive items with alternatives, each through an editor round."
     },
     {
       "id": "M3-06",
       "source": "research/pedagogy/30-r03-finnish-morphology-ukrainian-learner-evidence-2026-10.md",
       "summary": "Rektio chunks complete and register-specific; valid puhekieli never flagged",
       "status": "NOT_YET",
-      "plan": "S2-authored rektio chunks."
+      "plan": "More rektio chunks, each through an editor round."
     },
     {
       "id": "M3-07",
@@ -4452,7 +4460,7 @@
           "contains": "normalizeFinnish matches on tricky Finnish input"
         }
       ],
-      "gap": "Accepted alternatives supported in cloze checks; S2 variants pending."
+      "gap": "Accepted alternatives supported in cloze checks; no teacher has vetted them."
     },
     {
       "id": "M3-09",
@@ -4827,7 +4835,7 @@
           "contains": "def test_edit_after_the_check_fails"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice, and item-writing cues beside a key for the reviewer to judge — the key clearly the longest option, or the only option found word for word in the text); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows S2-published or owner-accepted AI-editor-checked LEARN items; no S2-published items yet); EXAM items are reviewed separately. Owner decision 19.12.2026: an owner-accepted AI language-editor round (learning/editor-checks.json, 266 logged fixes, 636 units marked, 18 left as drafts with reasons) removes the draft note and admits the checked LEARN unit to release (owner decision 19.12.2026); it is not an S2 review and no item is s2_reviewed/published."
+      "gap": "Reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it (a 0-based key index shown as the words of its option, settings no longer marked as keys, the author's level beside the reviewer's own choice, and item-writing cues beside a key for the reviewer to judge — the key clearly the longest option, or the only option found word for word in the text); worked through from decision to decision, each unit opening at its title; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. The quality bar is an owner-accepted AI language-editor round (owner decision 20.12.2026; learning/editor-checks.json); no person who teaches Finnish has read the items, and none is marked s2_reviewed or published. A release build shows every LEARN unit except the ones the editor withheld; EXAM items are checked separately. Owner decision 19.12.2026: an owner-accepted AI language-editor round (learning/editor-checks.json) removes the draft note; every new unit gets its own round with a change log."
     },
     {
       "id": "QL-02",
@@ -4959,7 +4967,7 @@
           "contains": "EXAM-05: no result is computable before a durable finish; after it, objective only and never a grade"
         }
       ],
-      "gap": "Two mini rehearsals; no S2-authored full sets; OPH 2027 rules unverified."
+      "gap": "Six practice sets (the largest 37 tasks); no full sets written and checked by people; OPH 2027 rules unverified."
     },
     {
       "id": "QL-08",
@@ -5734,7 +5742,7 @@
           "contains": "every content file a LEARN screen loads is reviewable here, except EXAM-only files"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows S2-published or owner-accepted AI-editor-checked LEARN items; no S2-published items yet); EXAM items are reviewed separately."
+      "gap": "Reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. The quality bar is an owner-accepted AI language-editor round (owner decision 20.12.2026; learning/editor-checks.json); no person who teaches Finnish has read the items, and none is marked s2_reviewed or published. A release build shows every LEARN unit except the ones the editor withheld; EXAM items are checked separately."
     },
     {
       "id": "CURATED-02",
@@ -6031,7 +6039,7 @@
           "contains": "everyday video intake: four distinct link-only missions and a publisher-sourced timed work segment"
         }
       ],
-      "gap": "The rule is guarded (CI fails on an unregistered unused material or a stale entry). Connected 16.11.2026: 31 of 37 synthetic recordings (18 theme lessons in their places + 2 inference texts; slower/faster versions as after-answer replays); 6 recordings of the withheld delayed-check texts are HELD_OUT. The 120 corpus form items (UD Finnish FTB, CC BY 4.0) are practice cards «Форма слова в реченні» (self-compared, never scored, source named). Tense and clock lessons are practice cards «Час дієслова й годинник» with the timeline and clock pictures after the attempt. The video exercises are each open video's questions in the media library (Finnish, Ukrainian on request, no key); the writing rubric's criteria labels (no weights) are a wider self-check on the rewrite step. The 12 masterclasses are a lesson type «Майстер-класи» (two keyed questions as reading, then own repair, own answer before the model, new situation without either; listening masterclasses open their recording's own lesson). «Де вчитися далі» in the media library: publisher series, Yle Areena episodes and open materials as link rows (admitCatalogLink: https, reviewed learning hosts, not official YKI; the competitor platforms in independent-sources.json are comparison-only and never shown). The 27 saved missions with an external source (OPH Päivää!, Helppoa suomea, VIERKO, Kielibuusti) are a lesson type «Місії із зовнішніми джерелами»: link only, own words first, the publisher's teacher answer page only after, a new situation, nothing scored; their Finnish task drafts are reviewable (REVIEWABLE_SOURCE_CATALOGS: three reviewer banks; apply and publish scripts accept these three sources/ files and no other) and reach a release build only once published. «Як виглядає іспит» on the rehearsal set-up screen (never inside an attempt): OPH pages, SOLKI organizer examples and practice videos with the time their model answers start; the A1–A2 story videos are left out. External-source missions also appear in their life places (21 of 27; 6 general ones stay in the missions list only): an editorial place map kept in apps/web so the catalogs' review hashes do not change; they never count as a door, key or YKI map cell. The YKI listening audio guide is connected too: on the rehearsal set-up screen (only with listening chosen, never inside an attempt) 14 publisher pages (VIERKO/aoe.fi, Kielibuusti, Yle, Sitra, Selkosanomat, Papunet), link-only, grouped warm-up / B1 / stretch by their level label, each labelled not an exam simulation, with the catalog's listening routine (first without text → gist and details → again → text on the publisher page → a new recording); the two script downloads are refused. Still registered: 2 logo variants (not for learners), 3 link catalogs (recording lists, S2-pending exercises, a research index), 1 synthesis source. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
+      "gap": "The rule is guarded (CI fails on an unregistered unused material or a stale entry). Connected 16.11.2026: 31 of 37 synthetic recordings (18 theme lessons in their places + 2 inference texts; slower/faster versions as after-answer replays); 6 recordings of the withheld delayed-check texts are HELD_OUT. The 120 corpus form items (UD Finnish FTB, CC BY 4.0) are practice cards «Форма слова в реченні» (self-compared, never scored, source named). Tense and clock lessons are practice cards «Час дієслова й годинник» with the timeline and clock pictures after the attempt. The video exercises are each open video's questions in the media library (Finnish, Ukrainian on request, no key); the writing rubric's criteria labels (no weights) are a wider self-check on the rewrite step. The 12 masterclasses are a lesson type «Майстер-класи» (two keyed questions as reading, then own repair, own answer before the model, new situation without either; listening masterclasses open their recording's own lesson). «Де вчитися далі» in the media library: publisher series, Yle Areena episodes and open materials as link rows (admitCatalogLink: https, reviewed learning hosts, not official YKI; the competitor platforms in independent-sources.json are comparison-only and never shown). The 27 saved missions with an external source (OPH Päivää!, Helppoa suomea, VIERKO, Kielibuusti) are a lesson type «Місії із зовнішніми джерелами»: link only, own words first, the publisher's teacher answer page only after, a new situation, nothing scored; their Finnish task drafts are reviewable (REVIEWABLE_SOURCE_CATALOGS: three reviewer banks; apply and publish scripts accept these three sources/ files and no other) and reach a release build only once published. «Як виглядає іспит» on the rehearsal set-up screen (never inside an attempt): OPH pages, SOLKI organizer examples and practice videos with the time their model answers start; the A1–A2 story videos are left out. External-source missions also appear in their life places (21 of 27; 6 general ones stay in the missions list only): an editorial place map kept in apps/web so the catalogs' review hashes do not change; they never count as a door, key or YKI map cell. The YKI listening audio guide is connected too: on the rehearsal set-up screen (only with listening chosen, never inside an attempt) 14 publisher pages (VIERKO/aoe.fi, Kielibuusti, Yle, Sitra, Selkosanomat, Papunet), link-only, grouped warm-up / B1 / stretch by their level label, each labelled not an exam simulation, with the catalog's listening routine (first without text → gist and details → again → text on the publisher page → a new recording); the two script downloads are refused. Still registered: 2 logo variants (not for learners), 3 link catalogs (recording lists, exercises, a research index), 1 synthesis source. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
     },
     {
       "id": "CURATED-10",
@@ -6104,7 +6112,7 @@
           "contains": "everyday video intake: four distinct link-only missions and a publisher-sourced timed work segment"
         }
       ],
-      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). Since 20.12.2026, 46 Finnish-language situational YouTube videos (in media round 3: 17 more catalog videos and 11 new ones found by web search, title and channel confirmed by oEmbed, for culture, environment, housing, society and identity, which had few) of the catalog are learning missions in their life places (own answer about what was heard → self-check after a second viewing → new situation without the video → recall in 1/3/7 days; ungraded; link only; tasks written from title, channel and topic tags — the task author did not watch the videos; separate AI-editor check); the other 54 of the 100 catalog links (two link-only outdoor videos of the parallel intake are missions too) stay in the media library (four Daily Finnish videos answered 401 on oEmbed and were left out). Nine long videos name one part by the catalog's chapter time (publisher chapter titles where the description gives them, otherwise an editorial label); the link opens the watch page at that time with YouTube's own «t» parameter, and the self-check offers the same part again; the times come from the catalog, not from playback — a person must confirm them. The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication. The second intake of 20.12.2026 added three further photo missions, six CC BY transport voice missions and six link-only videos, including two publisher-described interviews; verified source metadata and chapter starts are not a playback or S2 review. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. No automatic recurring search is claimed. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
+      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). Since 20.12.2026, 46 Finnish-language situational YouTube videos (in media round 3: 17 more catalog videos and 11 new ones found by web search, title and channel confirmed by oEmbed, for culture, environment, housing, society and identity, which had few) of the catalog are learning missions in their life places (own answer about what was heard → self-check after a second viewing → new situation without the video → recall in 1/3/7 days; ungraded; link only; tasks written from title, channel and topic tags — the task author did not watch the videos; separate AI-editor check); the other 54 of the 100 catalog links (two link-only outdoor videos of the parallel intake are missions too) stay in the media library (four Daily Finnish videos answered 401 on oEmbed and were left out). Nine long videos name one part by the catalog's chapter time (publisher chapter titles where the description gives them, otherwise an editorial label); the link opens the watch page at that time with YouTube's own «t» parameter, and the self-check offers the same part again; the times come from the catalog, not from playback — a person must confirm them. The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication. The second intake of 20.12.2026 added three further photo missions, six CC BY transport voice missions and six link-only videos, including two publisher-described interviews; verified source metadata and chapter starts are not a playback check. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. No automatic recurring search is claimed. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
     },
     {
       "id": "EXAM-PILLAR-01",
@@ -6184,7 +6192,7 @@
           "contains": "TZ-EXAM-12: exam answer fields switch off spellcheck, autocorrect, autocomplete, translation and writing assistants"
         }
       ],
-      "gap": "No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields; pre-start explanation is Ukrainian, not an S2-reviewed Finnish instruction screen."
+      "gap": "No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields; pre-start explanation is Ukrainian, not a Finnish instruction screen."
     },
     {
       "id": "EXAM-PILLAR-05",
@@ -6205,7 +6213,7 @@
           "contains": "a second tab with a stale revision cannot overwrite the rehearsal (REVISION_CONFLICT)"
         }
       ],
-      "gap": "Atomic finish + history, autosaved drafts and CAS; no unexposed S2 item bank."
+      "gap": "Atomic finish + history, autosaved drafts and CAS; no unexposed item bank checked by people."
     },
     {
       "id": "EXAM-PILLAR-06",
@@ -6364,7 +6372,7 @@
           "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, each part in its own language (WCAG 3.1.2), and never browser-translated"
         }
       ],
-      "gap": "Item labels, buttons, route and recording controls are Finnish inside the attempt (guarded); the pre-start explanation is Ukrainian and no S2-reviewed Finnish instruction screen exists yet."
+      "gap": "Item labels, buttons, route and recording controls are Finnish inside the attempt (guarded); the pre-start explanation is Ukrainian and no Finnish instruction screen exists yet."
     },
     {
       "id": "EXAM-06",
@@ -6620,7 +6628,7 @@
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Structured Course A2.2→B1→B1+ by topic with returns to review",
       "status": "NOT_YET",
-      "plan": "Course map after S2 content publication."
+      "plan": "Course map over the proofread LEARN content; buildable now."
     },
     {
       "id": "LEARN-03",
@@ -6706,7 +6714,7 @@
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
         }
       ],
-      "gap": "0 S2-published items; all learner content is a labelled draft."
+      "gap": "Learner content is proofread by an AI language editor (owner decision 20.12.2026), a unit not proofread yet says so; no person who teaches Finnish has read it."
     },
     {
       "id": "LEARN-07",
@@ -6751,7 +6759,7 @@
           "contains": "every real item of the five banks becomes a valid, unpublished card with a unique id"
         }
       ],
-      "gap": "Contextual cloze/R08 model exist; 132 contextual chunks + 40 rektio items are playable as own-answer → example → self-comparison → new-sentence cards in apps/web «Практика без підказки» (S2-pending, ungraded; a self-reported miss schedules the card on 1/3/7/14/30); interleaving not built (COG-10)."
+      "gap": "Contextual cloze/R08 model exist; 132 contextual chunks + 40 rektio items are playable as own-answer → example → self-comparison → new-sentence cards in apps/web «Практика без підказки» (proofread by the AI language editor, ungraded; a self-reported miss schedules the card on 1/3/7/14/30); rektio cards are interleaved by case (interleaving-grammar)."
     },
     {
       "id": "LEARN-09",
@@ -7034,8 +7042,18 @@
       "id": "LE-04",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Contrastive interleaving of close forms after understanding",
-      "status": "NOT_YET",
-      "plan": "After S2 publishes R08 items (COG-10, PSY-06)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/workshop.spec.ts",
+          "contains": "at a weak spot the ending is understood first: the family offers its «what an ending decides» set, which comes back to the workshop; never beside a delayed check"
+        },
+        {
+          "file": "packages/domain/test/bottleneck.test.ts",
+          "contains": "the set holds only never-seen tasks, interleaved across forms with the most-missed form first"
+        }
+      ],
+      "gap": "At a weak spot «Майстерня слабких місць» first offers a set that shows what the endings of the family mean, then a set of new tasks interleaved across its close forms. The understanding set is the learner's choice, not a condition, and the other families of the bank start with practice. Interleaved vs blocked practice (PSY-E04) NOT RUN."
     },
     {
       "id": "LE-05",
@@ -7220,7 +7238,7 @@
           "contains": "every unit's browser hash equals the repository hash (one file format, one hash, in every engine)"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows S2-published or owner-accepted AI-editor-checked LEARN items; no S2-published items yet); EXAM items are reviewed separately."
+      "gap": "Reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. The quality bar is an owner-accepted AI language-editor round (owner decision 20.12.2026; learning/editor-checks.json); no person who teaches Finnish has read the items, and none is marked s2_reviewed or published. A release build shows every LEARN unit except the ones the editor withheld; EXAM items are checked separately."
     },
     {
       "id": "YKI-FID-01",
@@ -7326,7 +7344,7 @@
           "contains": "Two existing mini forms have precisely 3+4+1+1 units, no fictitious full YKI claim"
         }
       ],
-      "gap": "Held-out S2 bank not built."
+      "gap": "A held-out bank checked by people is not built."
     },
     {
       "id": "YKI-FID-07",
@@ -7421,7 +7439,7 @@
           "contains": "MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost"
         }
       ],
-      "gap": "The recommended mix is the default; one skill can be chosen and kept as «Фокус навчання» (MODE-05), and the session plan still lets the learner pick a skill or place for one session. Not built: a structured course for all four skills (LEARN-02, waits for S2-published content) and a custom mix of two or three skills."
+      "gap": "The recommended mix is the default; one skill can be chosen and kept as «Фокус навчання» (MODE-05), and the session plan still lets the learner pick a skill or place for one session. Not built: a structured course for all four skills (LEARN-02) and a custom mix of two or three skills."
     },
     {
       "id": "MODE-03",
@@ -7702,7 +7720,7 @@
           "contains": "Diagnostic: injected IDB quota abort rolls back evidence AND phase; reload safely retries once"
         }
       ],
-      "note": "All four skills are probed separately (19.12.2026): reading and listening scored on first answers, writing and speaking saved ungraded with an own self-check; the summary keeps one line per skill, no %, level or total. Listening plays a recorded LEARN lesson the learner has not met (exposure accounting as in the day-7/14/30 checks; never an EXAM recording); its first answers become the listening start in «Мій прогрес». Limits: the items are a labelled draft (synthetic voice, S2 review pending), 2 reading and 4 listening questions are too few for a conclusion (the summary says so), and a closed held-out bank with equated forms is human work."
+      "note": "All four skills are probed separately (19.12.2026): reading and listening scored on first answers, writing and speaking saved ungraded with an own self-check; the summary keeps one line per skill, no %, level or total. Listening plays a recorded LEARN lesson the learner has not met (exposure accounting as in the day-7/14/30 checks; never an EXAM recording); its first answers become the listening start in «Мій прогрес». Limits: the items are a labelled draft (synthetic voice, proofread by the AI language editor only), 2 reading and 4 listening questions are too few for a conclusion (the summary says so), and a closed held-out bank with equated forms is human work."
     },
     {
       "id": "PER-02",
@@ -8291,7 +8309,7 @@
           "contains": "glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label only while unchecked, and the answers stay independent"
         }
       ],
-      "gap": "Built for LEARN reading texts and, since 18.12.2026, the transcripts of the 4 long LEARN listening lessons (review only, after the own answers); glossaries are S2-pending drafts (release shows none); no gloss_exposure analytics beyond the local session/draft; combined-gloss variant (IV2-AC-01) not built."
+      "gap": "Built for LEARN reading texts and, since 18.12.2026, the transcripts of the 4 long LEARN listening lessons (review only, after the own answers); glossaries are proofread by the AI language editor and shown in every build; no gloss_exposure analytics beyond the local session/draft; combined-gloss variant (IV2-AC-01) not built."
     },
     {
       "id": "IV2-02",
@@ -8429,7 +8447,7 @@
           "contains": "def test_approval_claim_without_card_fails"
         }
       ],
-      "gap": "0 S2-published items; all learner content is a labelled draft."
+      "gap": "Learner content is proofread by an AI language editor (owner decision 20.12.2026), a unit not proofread yet says so; no person who teaches Finnish has read it."
     },
     {
       "id": "IV2-AC-01",
@@ -8649,7 +8667,7 @@
           "contains": "def test_approval_claim_without_card_fails"
         }
       ],
-      "gap": "0 S2-published items; all learner content is a labelled draft."
+      "gap": "Learner content is proofread by an AI language editor (owner decision 20.12.2026), a unit not proofread yet says so; no person who teaches Finnish has read it."
     },
     {
       "id": "IV2-AC-18",
@@ -8753,8 +8771,14 @@
       "id": "IV-07",
       "source": "research/ux/18-interactive-visual-learning-evidence-2026-10.md",
       "summary": "Branching information gap with an interlocutor",
-      "status": "NOT_YET",
-      "plan": "Needs authored branch content + S2."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/dialogue-decision.spec.ts",
+          "contains": "dialogue decision: the learner answers an open goal in their own words, says which way, and the partner reacts to that; after the end the same conversation can go the other way"
+        }
+      ],
+      "gap": "Nine B1 dialogues branch at one open decision: the partner reacts to the way the learner marked. The partner does not read the learner's wording, there is one decision with two ways per dialogue, and the learner sees no information the partner lacks except in the 21 photo situations."
     },
     {
       "id": "IV-08",
@@ -8777,8 +8801,14 @@
       "id": "IV-09",
       "source": "research/ux/18-interactive-visual-learning-evidence-2026-10.md",
       "summary": "Guided concept map built by the learner, then explained in Finnish",
-      "status": "NOT_YET",
-      "plan": "With MULTI-06."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/practice.spec.ts",
+          "contains": "pre-task planning (opinion): optional own plan as an argument map (learner-concept-map), hidden while answering, back only next to the model as the map; quick reactions get no plan"
+        }
+      ],
+      "gap": "Before an opinion monologue the learner may fill an argument map (opinion → two reasons → example → conclusion) and then says it in Finnish from memory. The nodes are fixed fields: a drawn map the learner can rearrange is not built."
     },
     {
       "id": "IV-10",
@@ -8810,7 +8840,7 @@
           "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
         }
       ],
-      "note": "Gloss on request, one meaning at a time; an answer after a gloss is saved as supported, never as an uncued success; listening and picture glosses only after the own answers. Glossaries are S2-pending drafts (release shows none); the combined-gloss variant (IV2-AC-01) is separate."
+      "note": "Gloss on request, one meaning at a time; an answer after a gloss is saved as supported, never as an uncued success; listening and picture glosses only after the own answers. Glossaries are proofread by the AI language editor and shown in every build; the combined-gloss variant (IV2-AC-01) is separate."
     },
     {
       "id": "IV-12",
@@ -8968,7 +8998,7 @@
           "contains": "masterclass: with the keys, the text marks where each answer is (both quotes in all 12 lessons)"
         }
       ],
-      "gap": "Exact evidence spans highlighted only after submit in reading, dialogues and (18.12.2026) the masterclass text with its keys; spans not yet S2/teacher-approved."
+      "gap": "Exact evidence spans highlighted only after submit in reading, dialogues and (18.12.2026) the masterclass text with its keys; no person has approved the spans."
     },
     {
       "id": "IV-AC-06",
@@ -9843,7 +9873,7 @@
           "contains": "def test_approval_without_a_required_card_field_is_refused_and_nothing_is_written"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows S2-published or owner-accepted AI-editor-checked LEARN items; no S2-published items yet); EXAM items are reviewed separately."
+      "gap": "Reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. The quality bar is an owner-accepted AI language-editor round (owner decision 20.12.2026; learning/editor-checks.json); no person who teaches Finnish has read the items, and none is marked s2_reviewed or published. A release build shows every LEARN unit except the ones the editor withheld; EXAM items are checked separately."
     },
     {
       "id": "AC-43",
@@ -10556,7 +10586,7 @@
           "contains": "every content file a LEARN screen loads is reviewable here, except EXAM-only files"
         }
       ],
-      "gap": "S2 reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. 0 items S2-reviewed yet: needs a human S2 teacher (docs/29 human queue 1). Release mode built (a release build shows S2-published or owner-accepted AI-editor-checked LEARN items; no S2-published items yet); EXAM items are reviewed separately."
+      "gap": "Reviewer workspace built (apps/web #review): every LEARN bank, walkable on the real learner screen in a throwaway sandbox, keys and variants beside it; approve only with a complete review card or return with a reason; decisions file applied by scripts/apply_review_decisions.py only if the item hash is unchanged. The quality bar is an owner-accepted AI language-editor round (owner decision 20.12.2026; learning/editor-checks.json); no person who teaches Finnish has read the items, and none is marked s2_reviewed or published. A release build shows every LEARN unit except the ones the editor withheld; EXAM items are checked separately."
     },
     {
       "id": "REL-01",
@@ -11401,7 +11431,7 @@
           "contains": "release build: every learning section and the YKI rehearsal open with tasks — no section is empty, no teacher review mentioned"
         }
       ],
-      "gap": "A release build offers an EXAM form only when every task it uses is S2-published (none today); EXAM forms are reviewed outside the LEARN workspace, and that sealed review process does not exist yet."
+      "gap": "EXAM practice forms are offered in every build as labelled practice, proofread by the AI language editor (round 2026-12-21-exam; owner decision 20.12.2026); a sealed bank reviewed by people does not exist."
     },
     {
       "id": "G-EX-04",
@@ -11551,14 +11581,14 @@
           "contains": "a voice mission lives in its place: «Магазини та послуги» lists it with its level and opens it; the own answers open the door without any YKI map cell; on the named day the same row opens the recall"
         }
       ],
-      "gap": "A1.3 picture missions + B1 content exist; no level route or placement. Since 19.12.2026 the five A1.3–A2.2 live-voice + photo lessons also run (beta, S2-pending), labelled with their level; still no level route or placement. Since 19.12.2026 the A1.3–B1.1 photo and live-voice missions are also met in their life places, labelled with their level."
+      "gap": "A1.3 picture missions + B1 content exist; no level route or placement. Since 19.12.2026 the five A1.3–A2.2 live-voice + photo lessons also run labelled with their level; still no level route or placement. Since 19.12.2026 the A1.3–B1.1 photo and live-voice missions are also met in their life places, labelled with their level."
     },
     {
       "id": "RANGE-02",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Each level covers all four skills with adaptive review and authentic language",
       "status": "NOT_YET",
-      "plan": "Level-differentiated four-skill content after S2 review."
+      "plan": "Level-differentiated four-skill content, each level through an editor round."
     },
     {
       "id": "MEDIA-IMG-01",
@@ -11580,8 +11610,18 @@
       "id": "GRAM-TENSE-01",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Four grammar tenses at matching levels with time expressions",
-      "status": "NOT_YET",
-      "plan": "Bring learning/exercises/grammar/tenses into apps/web after S2 review."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/src/content/practice.test.ts",
+          "contains": "tense and clock cards (CURATED-09): choose first (scored like any keyed choice), then the explanation and the picture that shows the answer, then an own sentence"
+        },
+        {
+          "file": "apps/web/e2e/practice.spec.ts",
+          "contains": "Spaced retrieval of grammar choices: a wrong tense choice returns the next day; the review is not a new first attempt; a right first choice is never scheduled"
+        }
+      ],
+      "gap": "All four tenses are practised in «Час дієслова й годинник»: 8 choices with a time expression, the explanation and the timeline only after the own choice, then an own sentence; a missed choice returns on the 1/3/7/14/30 schedule. Limits: two choices per tense, and the levels A1.3–B2.1 are labels of the tasks, not a route."
     },
     {
       "id": "RIGHTS-01",
@@ -12327,7 +12367,7 @@
           "contains": "assert item[\"teacher_review\"] == \"pending\", \"Never mark reviewed without manual review\""
         }
       ],
-      "gap": "0 S2-published items; all learner content is a labelled draft."
+      "gap": "Learner content is proofread by an AI language editor (owner decision 20.12.2026), a unit not proofread yet says so; no person who teaches Finnish has read it."
     },
     {
       "id": "IV4-AC-01",
@@ -12620,14 +12660,14 @@
           "contains": "assert item[\"teacher_review\"] == \"pending\", \"Never mark reviewed without manual review\""
         }
       ],
-      "gap": "0 S2-published items; all learner content is a labelled draft."
+      "gap": "Learner content is proofread by an AI language editor (owner decision 20.12.2026), a unit not proofread yet says so; no person who teaches Finnish has read it."
     },
     {
       "id": "V5-AC-12",
       "source": "sources/youtube/YOUTUBE-AND-YLE-B1-HIGH-VALUE-ROUND5-2026-10.md",
       "summary": "Short clips kept for listening, speaking and writing practice",
       "status": "NOT_YET",
-      "plan": "Video-based tasks per skill after S2 review."
+      "plan": "Video-based tasks per skill; a person has to watch the clips."
     },
     {
       "id": "MOCK-VID-01",
@@ -13876,7 +13916,7 @@
           "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, each part in its own language (WCAG 3.1.2), and never browser-translated"
         }
       ],
-      "gap": "Inside an attempt the interface is Finnish (route states, recording controls, statuses) and marked lang=\"fi\", so a screen reader speaks it in Finnish; Ukrainian appears only in marked system notices (privacy, consent, save failures), marked lang=\"uk\" — enforced on every task of a full rehearsal. The Finnish strings are not yet S2-reviewed and the pre-start explanation is Ukrainian."
+      "gap": "Inside an attempt the interface is Finnish (route states, recording controls, statuses) and marked lang=\"fi\", so a screen reader speaks it in Finnish; Ukrainian appears only in marked system notices (privacy, consent, save failures), marked lang=\"uk\" — enforced on every task of a full rehearsal. No Finnish teacher has read the strings, and the pre-start explanation is Ukrainian."
     },
     {
       "id": "TZ-EXAM-10",
@@ -14398,7 +14438,7 @@
           "contains": "everyday video intake: four distinct link-only missions and a publisher-sourced timed work segment"
         }
       ],
-      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). All items S2-pending. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; pending S2 and outcome research. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
+      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
     },
     {
       "id": "yki-constructive-alignment",
@@ -14534,7 +14574,7 @@
           "contains": "photo as a YKI situation: the fact from the photo first (frozen over a reload), own message, self-check, model, then a changed situation without the photo"
         }
       ],
-      "gap": "«Ціла справа» per place: one life situation as understand (reading/listening) → say (dialogue) → write (clinic), built from existing S2-pending LEARN items, since 19.12.2026 in all 9 places (identity, culture, health and environment got their writing step from the new clinic drafts b1-clinic-007…010 and a scripted run each); a step is done after an own attempt, text-supported listening is shown as supported, success = done yourself, never a grade. The run is now a 20-minute scenario in all 9 places: a role and goal, a purpose before each understanding step, a changed condition before each own production (carried as a note above the task screen) and 2–3 explicit task-success criteria per step that the learner checks after it (self-report, kept on this device, never a grade; scripts are Ukrainian editorial drafts). Since 18.12.2026 every one of the 9 dialogues also opens with a Ukrainian situation (who you are, whom you talk to, «Мета: …») and a goal for each own turn (what to do, never the Finnish words; a guard refuses a leak) — editorial drafts pending S2. Still missing: the changed condition is not built into the item itself (the partner's lines and prompts stay as authored), no human check of task success, and writing/speaking stay ungraded until human raters. Archived step identities preserve attempted status without reconstructing independence; completed steps can be revisited with their original scenario condition, including supported listening. Completion reports attempts, not proof of task success or a newly completed run. Leaving a step (done, save and exit, discard) now returns to its place, where the step's self-check and the next step wait; outside a whole task the same lesson still ends with its own list. The housing story now names all three problems its steps are about (the tap in the recording, the draughty window in the dialogue, the damp in the writing task) instead of only the damp, the listening purpose asks only what the recording says, and the travel and work writing conditions ask what their writing tasks ask; the scripts stay editorial drafts pending S2."
+      "gap": "«Ціла справа» per place: one life situation as understand (reading/listening) → say (dialogue) → write (clinic), built from existing proofread LEARN items, since 19.12.2026 in all 9 places (identity, culture, health and environment got their writing step from the new clinic drafts b1-clinic-007…010 and a scripted run each); a step is done after an own attempt, text-supported listening is shown as supported, success = done yourself, never a grade. The run is now a 20-minute scenario in all 9 places: a role and goal, a purpose before each understanding step, a changed condition before each own production (carried as a note above the task screen) and 2–3 explicit task-success criteria per step that the learner checks after it (self-report, kept on this device, never a grade; scripts are Ukrainian editorial drafts). Since 18.12.2026 every one of the 9 dialogues also opens with a Ukrainian situation (who you are, whom you talk to, «Мета: …») and a goal for each own turn (what to do, never the Finnish words; a guard refuses a leak) — editorial texts, proofread in round 2026-12-19. Still missing: the changed condition is not built into the item itself (the partner's lines and prompts stay as authored), no human check of task success, and writing/speaking stay ungraded until human raters. Archived step identities preserve attempted status without reconstructing independence; completed steps can be revisited with their original scenario condition, including supported listening. Completion reports attempts, not proof of task success or a newly completed run. Leaving a step (done, save and exit, discard) now returns to its place, where the step's self-check and the next step wait; outside a whole task the same lesson still ends with its own list. The housing story now names all three problems its steps are about (the tap in the recording, the draughty window in the dialogue, the damp in the writing task) instead of only the damp, the listening purpose asks only what the recording says, and the travel and work writing conditions ask what their writing tasks ask; the scripts are editorial texts."
     },
     {
       "id": "error-bottleneck-deliberate",
@@ -14567,9 +14607,17 @@
         {
           "file": "apps/web/src/content/workshop.test.ts",
           "contains": "every family holds at least 9 proofread tasks, so a weak-spot set and its day-7 check on a new task do not run out after the first round"
+        },
+        {
+          "file": "apps/web/e2e/workshop.spec.ts",
+          "contains": "at a weak spot the ending is understood first: the family offers its «what an ending decides» set, which comes back to the workshop; never beside a delayed check"
+        },
+        {
+          "file": "apps/web/src/content/workshop.test.ts",
+          "contains": "every family leads from a weak spot to real «what an ending decides» sets: a check due today first, then a set not met yet, none while all wait"
         }
       ],
-      "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 22.12.2026 the families draw on 71 cloze tasks (9–21 per family; 8 new place tasks for -lla/-lta/-lle b1-g-064…071, round 2026-12-22-location; before that 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
+      "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 22.12.2026 the families draw on 71 cloze tasks (9–21 per family; 8 new place tasks for -lla/-lta/-lle b1-g-064…071, round 2026-12-22-location; before that 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. At a weak spot the family first offers its «Що вирішує закінчення» set (understand the ending, then write it; structured-input-grammar) and returns to the workshop afterwards; it is never offered beside a due delayed check, and its answers do not count as practice of the family. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
     },
     {
       "id": "prompted-self-repair",
@@ -14612,6 +14660,10 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "dialogue by ear (comprehensible-input, task-based): «Текстом» is the default; «На слух» plays the partner's newest line as a recording without its text, names the one synthetic voice nobody listened to and starts nothing by itself; the line's text comes with the learner's own reply or on request; the partner's «I did not understand» is heard the same way; the learner's own lines are never voiced"
+        },
+        {
+          "file": "apps/web/e2e/structured-input.spec.ts",
+          "contains": "what an ending decides: by ear the sentence is hidden and cannot be answered before it sounds; asking for the text counts as reading, and the screen names the synthetic voice"
         }
       ],
       "gap": "Graded reading library A2.2→B2.1 (40 texts), each with a read-aloud recording (55 min; ONE synthetic voice, not checked by ear — not multi-talker audio), and a small pool of listening lessons; no graded library of human recordings; levels not calibrated on learners."
@@ -14663,6 +14715,10 @@
       "status": "PARTIAL",
       "evidence": [
         {
+          "file": "apps/web/e2e/structured-input.spec.ts",
+          "contains": "what an ending decides: understanding comes first and open; two answers without the rule, then the rule; an unfinished run resumes; the own form gets its key after a repair; both results are saved apart"
+        },
+        {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
         },
@@ -14683,7 +14739,7 @@
           "contains": "each cue was read against every task of its tag; a new task of a tag fails until its cue is read again"
         }
       ],
-      "gap": "Contextual cloze with tag-specific repair. Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row, apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Still missing: 14 tasks are a small bank (A2.2–B1 cases, stems, rektio); no delayed unseen R08 test; no measured learning effect."
+      "gap": "Contextual cloze with tag-specific repair. Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row «Форма і значення», apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. The rule is one short text beside the contrasting forms, shown after two answers without it and tested on new sentences after 7 days. Still missing: the 14 R08 tasks themselves have no delayed unseen test; no measured learning effect."
     },
     {
       "id": "metacognitive-listening",
@@ -14783,7 +14839,7 @@
           "contains": "each run plays the first recording the learner has not met (recent, archive or a delayed check); when all are known the run has no listening part — a replay measures nothing"
         }
       ],
-      "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a separate S2-authored held-out diagnostic bank with equated forms, and re-checks beyond day 30 (only 3 withheld items per skill exist) — both need human-authored content. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed."
+      "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a separate held-out diagnostic bank written by people with equated forms, and re-checks beyond day 30 (only 3 withheld items per skill exist) — both need human-authored content. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed."
     },
     {
       "id": "writing-revision",
@@ -14836,7 +14892,7 @@
           "contains": "the note names the conversation, not a card"
         }
       ],
-      "gap": "After any saved reaction card (18) and after every finished dialogue role-play (9) the learner may say the same situation to a friend, a neighbour and an official in turn, each with a separate appropriateness self-check in Ukrainian (register, not content), saved ungraded, and then sees the own three replies side by side. Cues are an editorial draft pending S2 review (incl. how widely «sinä» is used with officials); appropriateness is self-reported only — no human feedback on it yet."
+      "gap": "After any saved reaction card (18) and after every finished dialogue role-play (18) the learner may say the same situation to a friend, a neighbour and an official in turn, each with a separate appropriateness self-check in Ukrainian (register, not content), saved ungraded, and then sees the own three replies side by side. Cues are an editorial text nobody has settled (incl. how widely «sinä» is used with officials); appropriateness is self-reported only — no human feedback on it yet."
     },
     {
       "id": "guided-corpus-discovery",
@@ -15180,12 +15236,36 @@
           "contains": "warm-up prefers genuinely fresh phrases over archived ones"
         }
       ],
-      "gap": "Practice cards are 1–3 minute and reachable from the life place they belong to. Each place with phrase cards now offers an optional «Перед справою» warm-up next to its real-life deed (about 2 minutes): the learner's own note from the last deed first, then three phrase cards of that place (due reviews first, then phrases not met yet), each phrase shown only after an own recall or an honest «не пригадую» (the try is frozen, no automatic judgement), then the first sentence the learner means to say there, to take along. Nothing is stored, scheduled or scored, and no reminder or notification ever opens it (the method's own limit). Not yet: no measure of delayed productive use per minute of practice (the method's measurement; needs a study), phrases are S2-pending drafts (a release build has none, so it shows no warm-up), and no time-of-day or location prompt — by design. The warm-up uses archived diagnostic identities when distinguishing previously answered phrases from new ones."
+      "gap": "Practice cards are 1–3 minute and reachable from the life place they belong to. Each place with phrase cards now offers an optional «Перед справою» warm-up next to its real-life deed (about 2 minutes): the learner's own note from the last deed first, then three phrase cards of that place (due reviews first, then phrases not met yet), each phrase shown only after an own recall or an honest «не пригадую» (the try is frozen, no automatic judgement), then the first sentence the learner means to say there, to take along. Nothing is stored, scheduled or scored, and no reminder or notification ever opens it (the method's own limit). Not yet: no measure of delayed productive use per minute of practice (the method's measurement; needs a study), and no time-of-day or location prompt — by design. The warm-up uses archived diagnostic identities when distinguishing previously answered phrases from new ones."
     },
     {
       "id": "structured-input-grammar",
       "status": "PARTIAL",
       "evidence": [
+        {
+          "file": "apps/web/e2e/structured-input.spec.ts",
+          "contains": "what an ending decides: understanding comes first and open; two answers without the rule, then the rule; an unfinished run resumes; the own form gets its key after a repair; both results are saved apart"
+        },
+        {
+          "file": "apps/web/e2e/structured-input.spec.ts",
+          "contains": "what an ending decides: by ear the sentence is hidden and cannot be answered before it sounds; asking for the text counts as reading, and the screen names the synthetic voice"
+        },
+        {
+          "file": "apps/web/e2e/structured-input.spec.ts",
+          "contains": "what an ending decides: after seven days new sentences and a new form come before the rule, with no key in between; Home counts the check and the list tells both runs"
+        },
+        {
+          "file": "apps/web/e2e/workshop.spec.ts",
+          "contains": "at a weak spot the ending is understood first: the family offers its «what an ending decides» set, which comes back to the workshop; never beside a delayed check"
+        },
+        {
+          "file": "packages/domain/test/structured-input.test.ts",
+          "contains": "a finished run keeps understanding and form as two results and brings the set back after 7 days"
+        },
+        {
+          "file": "packages/domain/test/structured-input.test.ts",
+          "contains": "no written form is given away before it is asked: not in a sentence, the contrast, the rule or the situation"
+        },
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R03/R08 reviewer preview: meaning → form → editor-tagged cause; learner progress untouched"
@@ -15199,7 +15279,7 @@
           "contains": "R08 learner route: every proofread R08 task is open to learners; meaning and form are kept as separate first evidence; repair guided, transfer ungraded"
         }
       ],
-      "gap": "Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row, apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Still missing: input-processing sets that need the meaning without a form cue (only one meaning question per task); a small bank; no measured effect."
+      "gap": "Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. The learner reads a sentence or hears it (one synthetic voice, not checked by ear; answering opens only once the recording sounds) and says what it means; each first answer is frozen; the rule follows two answers given without it; then three more sentences, an own form (key only after an own repair) and an ungraded own text. Seven days later two new sentences and a new form come before any key or rule. Understanding, form and the number of sentences answered by ear are stored apart (`si run c:4/5 ear:3`), never as one score. The 14 «Значення → форма» tasks (R08) remain the production side. «Майстерня слабких місць» offers the matching set at a weak spot before its practice set. Still missing: recordings by several people, so by-ear answers show one voice only; ten sets with one check each; difficulty not calibrated; no measured learning effect (Processing Instruction studies are mostly English, none Finnish)."
     },
     {
       "id": "extensive-reading",
@@ -15237,6 +15317,14 @@
       "status": "PARTIAL",
       "evidence": [
         {
+          "file": "apps/web/e2e/structured-input.spec.ts",
+          "contains": "what an ending decides: understanding comes first and open; two answers without the rule, then the rule; an unfinished run resumes; the own form gets its key after a repair; both results are saved apart"
+        },
+        {
+          "file": "packages/domain/test/structured-input.test.ts",
+          "contains": "a contrast marks the deciding words only, never the words its lines share"
+        },
+        {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R03/R08 reviewer preview: meaning → form → editor-tagged cause; learner progress untouched"
         },
@@ -15257,7 +15345,7 @@
           "contains": "R08 learner route: a task done today comes back the next day — first in the list and counted on Home — and a right first form is said as such; the same word in another meaning appears beside the key only once that task is done"
         }
       ],
-      "gap": "R08 separates case meaning, stem and rektio causes. In «Значення → форма» (since 20.12.2026) learners meet the same word in contrasting cases as separate tasks (kauppa: kaupassa/kauppaan/kaupasta; laukku: laukussa/laukkuun/laukusta; vesi: vedessä/vedeksi; ovi: ovea/oven), and after each key the forms of that word from tasks they already finished stand beside it with their meaning; untried ones are only counted, so no key is shown before an own answer. Still missing: contrast sets for more words (a small 14-task bank), a delayed unseen contrast check, a measured effect."
+      "gap": "R08 separates case meaning, stem and rektio causes. In «Значення → форма» (since 20.12.2026) learners meet the same word in contrasting cases as separate tasks (kauppa: kaupassa/kauppaan/kaupasta; laukku: laukussa/laukkuun/laukusta; vesi: vedessä/vedeksi; ovi: ovea/oven), and after each key the forms of that word from tasks they already finished stand beside it with their meaning; untried ones are only counted, so no key is shown before an own answer. Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. After the second answer the contrasting forms stand together with their meanings and the deciding word marked by more than colour; the day-7 check uses new sentences. Still missing: stem contrasts beyond the 14 R08 tasks, a measured effect."
     },
     {
       "id": "real-world-interaction",
@@ -15601,7 +15689,7 @@
           "contains": "words of this photo: only after the own description, beside the photo; a marked word (kept over a reload) comes back the next day without photo or meaning"
         }
       ],
-      "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; since 18.12.2026 an on-demand word gloss in all 9 LEARN reading texts (57 glosses, at most 8 per text, one meaning at a time, the dictionary form only on request; answers given after a gloss are saved as supported and ungraded, also over a reload); since 18.12.2026 also in the transcripts of the 4 long LEARN listening lessons (32 glosses), only in the review after the learner's own answers, so no answer changes (never in the support transcript before the answers, never in a lesson an EXAM rehearsal uses). Since 19.12.2026 a word whose meaning is open can be marked «Повторити це слово згодом» (a checkbox; in reading while the text is shown, in listening only in the review after the own answers); marking is not support and changes no answer, survives a pause, and the text's final save schedules the word: it comes back in «Практика» the next day as its own sentence from that text, the meaning first from memory, the gloss only after, then an own new Finnish sentence (spaced-retrieval). Gaps: the glosses are an S2-pending editorial draft (so are the word cards built from them) (a release build shows none until published); no glosses in the short training transcripts, the human-voiced stories or dialogues; single vs combined gloss not compared as controlled variants (IV2-AC-01); no delayed vocabulary outcome measured."
+      "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; since 18.12.2026 an on-demand word gloss in all 9 LEARN reading texts (57 glosses, at most 8 per text, one meaning at a time, the dictionary form only on request; answers given after a gloss are saved as supported and ungraded, also over a reload); since 18.12.2026 also in the transcripts of the 4 long LEARN listening lessons (32 glosses), only in the review after the learner's own answers, so no answer changes (never in the support transcript before the answers, never in a lesson an EXAM rehearsal uses). Since 19.12.2026 a word whose meaning is open can be marked «Повторити це слово згодом» (a checkbox; in reading while the text is shown, in listening only in the review after the own answers); marking is not support and changes no answer, survives a pause, and the text's final save schedules the word: it comes back in «Практика» the next day as its own sentence from that text, the meaning first from memory, the gloss only after, then an own new Finnish sentence (spaced-retrieval). Gaps: the glosses are editorial, proofread by the AI language editor; no glosses in the short training transcripts, the human-voiced stories or dialogues; single vs combined gloss not compared as controlled variants (IV2-AC-01); no delayed vocabulary outcome measured."
     },
     {
       "id": "interleaving-grammar",

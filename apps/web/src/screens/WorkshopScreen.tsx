@@ -1,11 +1,12 @@
 import { HOSPODAR_WORKSHOP, localDate, workshopStatus, type FamilyStatus, type LearnerState } from "@hospodar/domain";
 import { exercises } from "../content/cloze.ts";
-import { FAMILIES, familyInfo, tagLabel, workshopItems } from "../content/workshop.ts";
+import { FAMILIES, familyInfo, familyInput, tagLabel, workshopItems } from "../content/workshop.ts";
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk, daysUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { Uk } from "./DiscoveryScreen.tsx";
 
 const uaDate = (d: string) => d.split("-").reverse().join(".");
 const tagOf = (id: string) => exercises.find(e => e.id === id)?.grammar_tag ?? "";
@@ -20,8 +21,8 @@ function Forms({ tags, sep }: { tags: string[]; sep: string }) {
  * wrong on two or more tasks, and opens a set of new tasks mixed across forms; seven days after the last practice
  * the next new task is a delayed check. Nothing here is a level, a score or a YKI estimate.
  */
-export function WorkshopScreen({ state, guide = false, open, onHome }: {
-  state: LearnerState; guide?: boolean; open: (taskId: string) => void; onHome: () => void;
+export function WorkshopScreen({ state, guide = false, open, onMeaning, onHome }: {
+  state: LearnerState; guide?: boolean; open: (taskId: string) => void; onMeaning?: (setId: string) => void; onHome: () => void;
 }) {
   const statuses = workshopStatus(state, FAMILIES, workshopItems, localDate());
   const anyAttempt = statuses.some(s => s.attempted > 0);
@@ -39,14 +40,15 @@ export function WorkshopScreen({ state, guide = false, open, onHome }: {
         <p className="feedback" role="status">Ще немає твоїх відповідей у граматичних місіях, тож слабких місць не видно. Можна вже зараз потренувати будь-яку родину форм.</p>
       )}
       <ul className="workshop-list">
-        {statuses.map(s => <Family key={s.family} s={s} primary={s.family === firstBottleneck} open={open} />)}
+        {statuses.map(s => <Family key={s.family} s={s} primary={s.family === firstBottleneck} open={open} input={onMeaning ? familyInput(s.family, state) : null} onMeaning={onMeaning} />)}
       </ul>
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );
 }
 
-function Family({ s, primary, open }: { s: FamilyStatus; primary: boolean; open: (id: string) => void }) {
+function Family({ s, primary, open, input, onMeaning }: { s: FamilyStatus; primary: boolean; open: (id: string) => void;
+  input: ReturnType<typeof familyInput>; onMeaning?: (setId: string) => void }) {
   const info = familyInfo(s.family);
   const cta = s.retestDue ? "Пройти перевірку на новому завданні" : s.isBottleneck ? "Почати набір" : "Потренувати";
   return (
@@ -62,6 +64,13 @@ function Family({ s, primary, open }: { s: FamilyStatus; primary: boolean; open:
         <ul className="skill-lines" aria-label="Відкладені перевірки">
           {s.delayed.map(d => <li key={d.taskId}>Через {daysUk(d.gapDays)} на новому завданні (<Forms tags={[tagOf(d.taskId)]} sep="" />): {d.correct ? "правильно з першої спроби" : "ще не так"}</li>)}
         </ul>
+      )}
+      {/* a weak spot: understand the ending first (structured-input-grammar), then the practice set; never at a delayed check */}
+      {s.isBottleneck && !s.retestDue && input && onMeaning && (
+        <button type="button" className="choice" data-testid={`workshop-meaning-${s.family}`} onClick={() => onMeaning(input.set.id)}>
+          <span>{input.due ? "Перевірка сьогодні" : "Спершу зрозумій"}: <Uk text={input.set.title_uk} /></span>
+          <small>{input.due ? "Нові речення, без правила" : "П'ять речень, у яких усе вирішує закінчення, потім твоя форма"}</small>
+        </button>
       )}
       {s.set.length > 0 ? (
         <>

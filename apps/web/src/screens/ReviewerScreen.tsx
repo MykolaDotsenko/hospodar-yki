@@ -12,6 +12,8 @@ import { cleanupReviewSandboxes, openReviewSandbox, type ReviewSandbox } from ".
 import type { LearnerSnapshot } from "../storage/learnerRepository.ts";
 import { R08MissionScreen } from "./R08MissionScreen.tsx";
 import { DiscoveryRun } from "./DiscoveryScreen.tsx";
+import { StructuredInputRun } from "./StructuredInputRun.tsx";
+import { inputAll } from "../content/structuredInput.ts";
 import { discoveryAll } from "../content/corpusDiscovery.ts";
 import { MissionScreen } from "./MissionScreen.tsx";
 import { PracticeScreen } from "./PracticeScreen.tsx";
@@ -431,7 +433,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = bank.walk?.screen !== "r08" && bank.walk?.screen !== "discovery";
+  const needsSandbox = !["r08", "discovery", "input"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -445,6 +447,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   if (bank.walk?.screen === "r08") {
     if (!r08Task) return <p className="feedback error" role="alert">Чернетку не знайдено.</p>;
     return <><p className="muted">{r08Task.id} · {R08_CHOICE_UK[r08Task.semantic_relation]}</p><R08MissionScreen key={r08Task.id} task={r08Task} preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "input") {
+    const set = inputAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><StructuredInputRun key={set.id} set={set} mode="discover" byEar={false} preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "discovery") {
     const set = discoveryAll.find(x => x.id === unit?.id);

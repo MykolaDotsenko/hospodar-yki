@@ -270,6 +270,28 @@ test("media rules · dialogue by ear: the partner's line is quiet and loads noth
   await expect(page.getByText("Ikävä kuulla.")).toHaveCount(0);                                  // no text before the own reply, unless asked for
 });
 
+test("media rules · form to meaning by ear: quiet until started, the answers stay closed until the sentence sounds, no text before the answer; a slower speed goes back to 1× and is said so; after the answer any speed is free", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-meaning").click();
+  await page.getByRole("button", { name: "На слух" }).click();
+  await page.locator('[data-opens="input:si-aika"]').click();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  const answers = page.getByRole("group", { name: "Чи розмова з лікарем уже була?" }).getByRole("button");
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.getByTestId("input-normal-tempo")).toContainText("звичайному темпі");
+  await expect(answers.first()).toBeDisabled();                                                  // a speed change is not listening
+  await expect(page.getByText("Soitin lääkärille.")).toHaveCount(0);
+  await started(page);
+  await answers.first().click();
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  await slowDownOutsideApp(page);
+  expect(await rate(page)).toBe(0.5);
+});
+
 test("media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-media").click();

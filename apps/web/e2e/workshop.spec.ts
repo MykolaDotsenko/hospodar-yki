@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "./fixtures";
 
 /** Майстерня слабких місць (error-bottleneck-deliberate, interleaving-grammar; PSY-06, COG-10, GL-03). */
@@ -68,6 +69,42 @@ test("workshop: two wrong FIRST answers make a family a weak spot; the set mixes
   await wrongMission(page);
   await expect(location.getByRole("list", { name: "Відкладені перевірки" })).toContainText("Через 7 днів на новому завданні");
   await expect(location.getByRole("list", { name: "Відкладені перевірки" })).toContainText("ще не так");
+});
+
+test("at a weak spot the ending is understood first: the family offers its «what an ending decides» set, which comes back to the workshop; never beside a delayed check", async ({ page }) => {
+  const { sets } = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/grammar/structured-input-v1.json", import.meta.url), "utf8")) as
+    { sets: { id: string; items: { question_uk: string; correct_index: number }[]; form: { answer_fi: string } }[] };
+  const set = sets.find(s => s.id === "si-paikka")!;
+  await page.clock.install({ time: T0 });
+  await openWorkshop(page);
+  const location = page.locator(".workshop-family[data-family=location]"), first = page.getByTestId("workshop-meaning-location");
+  await expect(page.locator("[data-testid^=workshop-meaning-]")).toHaveCount(0);              // only where first answers were wrong
+  for (let n = 0; n < 2; n++) { await page.getByTestId("workshop-location").click(); await wrongMission(page); }
+  await expect(location).toHaveAttribute("data-bottleneck", "yes");
+  await expect(first).toContainText("Спершу зрозумій: Turkuun чи Turusta?");
+  expect(await serious(page)).toEqual([]);
+
+  await first.click();
+  await expect(page.getByRole("heading", { name: "Речення 1 з 5" })).toBeFocused();
+  for (const [n, i] of set.items.entries()) {
+    await page.getByRole("group", { name: i.question_uk }).getByRole("button").nth(i.correct_index).click();
+    await page.getByRole("button", { name: n < set.items.length - 1 ? "Далі: нове речення" : "Далі: написати форму" }).click();
+  }
+  await page.getByLabel(/Впиши форму слова/).fill(set.form.answer_fi);
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await page.getByRole("button", { name: "Далі: твій текст" }).click();
+  await page.getByLabel(/Твій текст фінською/).fill("Huomenna matkustan kotiin.");
+  await page.getByRole("button", { name: "Завершити" }).click();
+  await page.getByRole("button", { name: "До майстерні слабких місць" }).click();
+
+  await expect(page.getByRole("heading", { name: "Майстерня слабких місць", level: 1 })).toBeVisible();
+  await expect(location).toContainText("Твоїх перших відповідей тут: 2, з них неправильних: 2.");   // understanding is not a practice answer of this family
+  await expect(first).toContainText("Спершу зрозумій:");     // the next set of the family
+  await expect(first).not.toContainText("Turkuun чи Turusta?");
+  await page.clock.setFixedTime(DAY7);
+  await openWorkshop(page);
+  await expect(location.getByRole("status")).toContainText("Сьогодні — відкладена перевірка");
+  await expect(first).toHaveCount(0);                                                               // a check has no hint beside it
 });
 
 test("workshop never appears in the exam, and a normal mission keeps its own LEARN label", async ({ page }) => {

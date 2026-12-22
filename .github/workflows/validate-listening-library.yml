@@ -16,6 +16,10 @@ on:
       - learning/exercises/b1/contextual/dialogues-v1.json
       - learning/exercises/b1/contextual/negotiation-moves-v1.json
       - scripts/render_dialogue_audio.py
+      - assets/audio/structured-input/**
+      - learning/exercises/b1/grammar/structured-input-v1.json
+      - scripts/render_input_audio.py
+      - scripts/tts_lines.py
       - assets/audio/tts/harri/**
       - learning/exercises/b1/audio-training/index.json
       - scripts/measure_tts_sentence_starts.py
@@ -35,6 +39,10 @@ on:
       - learning/exercises/b1/contextual/dialogues-v1.json
       - learning/exercises/b1/contextual/negotiation-moves-v1.json
       - scripts/render_dialogue_audio.py
+      - assets/audio/structured-input/**
+      - learning/exercises/b1/grammar/structured-input-v1.json
+      - scripts/render_input_audio.py
+      - scripts/tts_lines.py
       - assets/audio/tts/harri/**
       - learning/exercises/b1/audio-training/index.json
       - scripts/measure_tts_sentence_starts.py
@@ -55,5 +63,7 @@ jobs:
       - run: python3 scripts/render_library_audio.py --check
       # The dialogue partner's lines: each file matches its manifest row, the printed line and the spoken form it was made from.
       - run: python3 scripts/render_dialogue_audio.py --check
+      # The sentences of the form → meaning sets: each file matches its manifest row and the printed sentence.
+      - run: python3 scripts/render_input_audio.py --check
       # Measured sentence starts of the synthetic theme recordings: still bound to today's transcripts and recordings (hashes), well formed.
       - run: python3 scripts/measure_tts_sentence_starts.py --check

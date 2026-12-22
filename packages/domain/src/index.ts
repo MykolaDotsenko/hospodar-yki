@@ -58,5 +58,6 @@ export * from "./ykiAudioGuide.ts";
 export * from "./research.ts";
 export * from "./peerReview.ts";
 export * from "./corpusDiscovery.ts";
+export * from "./structuredInput.ts";
 export * from "./readingLibrary.ts";
 export * from "./photoSituation.ts";

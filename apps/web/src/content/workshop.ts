@@ -3,8 +3,9 @@
  * The grouping is editorial (Ukrainian explanations, Finnish grammar terms); it adds no Finnish answer keys —
  * every task and key comes from the existing bank, which is still an editorial draft.
  */
-import type { GrammarFamily, WorkshopItem } from "@hospodar/domain";
+import { discoveryStatus, localDate, type GrammarFamily, type InputSet, type LearnerState, type LocalDate, type WorkshopItem } from "@hospodar/domain";
 import { exercises } from "./cloze.ts";
+import { inputSets } from "./structuredInput.ts";
 
 export interface FamilyInfo extends GrammarFamily { title_uk: string; why_uk: string }
 export const FAMILIES: FamilyInfo[] = [
@@ -19,6 +20,20 @@ export const FAMILIES: FamilyInfo[] = [
   { id: "nominals", title_uk: "Форми іменника: партитив, генітив, множина, числа", tags: ["partitiivi", "genetiivi", "object", "plural", "numerals"],
     why_uk: "Партитив, генітив і форма об'єкта залежать від значення речення. Набір чергує їх, щоб вибір спирався на зміст." },
 ];
+/**
+ * «Що вирішує закінчення» sets that show what the forms of a family mean (structured-input-grammar): offered at a weak
+ * spot before its practice set, so the learner first understands the ending they keep missing, then writes it.
+ */
+export const FAMILY_INPUT: Record<string, readonly string[]> = {
+  location: ["si-paikka", "si-henkilo"], rektio: ["si-kuka-keta"], past: ["si-aika"],
+  verbs: ["si-kuka-tekee", "si-ystavani", "si-ehto", "si-maksamatta"], nominals: ["si-objekti"],
+};
+/** The next set of a family to open: a check due today first, then the first set not met yet; none when every set is done or waiting. */
+export function familyInput(family: string, state: Pick<LearnerState, "cards">, today: LocalDate = localDate()): { set: InputSet; due: boolean } | null {
+  const own = (FAMILY_INPUT[family] ?? []).flatMap(id => inputSets.filter(s => s.id === id)).map(set => ({ set, state: discoveryStatus(set, state, today).state }));
+  const next = own.find(s => s.state === "due") ?? own.find(s => s.state === "new");
+  return next ? { set: next.set, due: next.state === "due" } : null;
+}
 export const workshopItems: WorkshopItem[] = exercises.filter(e => e.grammar_tag).map(e => ({ id: e.id, tag: e.grammar_tag! }));
 export const familyInfo = (id: string) => FAMILIES.find(f => f.id === id)!;
 

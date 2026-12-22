@@ -1,0 +1,1342 @@
+{
+  "schema_version": "1.0.0",
+  "id": "structured-input-2026-12",
+  "mode": "LEARN",
+  "method_id": "structured-input-grammar",
+  "created_at": "2026-12-22",
+  "origin": "original_hospodar_editorial_text",
+  "is_official_exam_content": false,
+  "is_official_yki": false,
+  "instructions_uk": "Спершу зрозумій речення: усе вирішує закінчення одного слова. Потім правило, нові речення, власна форма і власний текст без оцінки. Через 7 днів — нові речення без правила.",
+  "sets": [
+    {
+      "id": "si-paikka",
+      "level": "A2.2",
+      "title_uk": "Turkuun чи Turusta?",
+      "focus_uk": "Напрямок ховається в закінченні, навіть коли дієслова руху немає",
+      "items": [
+        {
+          "text_fi": "Juna Turusta on myöhässä.",
+          "cue_fi": "Turusta",
+          "question_uk": "Який потяг запізнюється?",
+          "options_uk": [
+            "Той, що їде до Турку",
+            "Той, що прибуває з Турку",
+            "Той, що стоїть у Турку"
+          ],
+          "correct_index": 1,
+          "why_uk": "Turusta: -sta — звідки."
+        },
+        {
+          "text_fi": "Kirje Kelaan on pöydällä.",
+          "cue_fi": "Kelaan",
+          "question_uk": "Що це за лист?",
+          "options_uk": [
+            "Лист до Kela",
+            "Лист від Kela"
+          ],
+          "correct_index": 0,
+          "why_uk": "Kelaan: довга голосна + n — куди."
+        },
+        {
+          "text_fi": "Anna soitti kaupasta.",
+          "cue_fi": "kaupasta",
+          "question_uk": "Що зробила Анна?",
+          "options_uk": [
+            "Зателефонувала до магазину",
+            "Зателефонувала, коли була в магазині"
+          ],
+          "correct_index": 1,
+          "why_uk": "kaupasta: -sta — звідки вона телефонувала."
+        },
+        {
+          "text_fi": "Omar tilasi ruokaa ravintolasta.",
+          "cue_fi": "ravintolasta",
+          "question_uk": "Що зробив Омар?",
+          "options_uk": [
+            "Замовив їжу з ресторану",
+            "Замовив їжу для ресторану"
+          ],
+          "correct_index": 0,
+          "why_uk": "ravintolasta: -sta — звідки буде їжа."
+        },
+        {
+          "text_fi": "Bussi sairaalaan lähtee kello kaksi.",
+          "cue_fi": "sairaalaan",
+          "question_uk": "Який автобус вирушає о другій?",
+          "options_uk": [
+            "Автобус до лікарні",
+            "Автобус від лікарні"
+          ],
+          "correct_index": 0,
+          "why_uk": "sairaalaan: довга голосна + n — куди."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "juna Turkuun",
+          "uk": "потяг до Турку"
+        },
+        {
+          "fi": "juna Turusta",
+          "uk": "потяг із Турку"
+        },
+        {
+          "fi": "soittaa kauppaan",
+          "uk": "телефонувати до магазину"
+        },
+        {
+          "fi": "soittaa kaupasta",
+          "uk": "телефонувати з магазину"
+        }
+      ],
+      "rule_uk": "Закінчення показує напрямок не лише після «їхати» чи «йти», а й біля іменника або дієслова «телефонувати».\n\nЗвідки — -sta/-stä. Де — -ssa/-ssä. Куди — здебільшого подовжена голосна + n: Turku — Turkuun, kauppa — kauppaan. Деякі міста мають інші закінчення: Tampereelta — з Тампере, Tampereelle — до Тампере.\n\nДієслово може бути те саме, тож дивись і слухай до кінця слова: саме там сказано, звідки чи куди.",
+      "form": {
+        "situation_uk": "Ти хочеш поїхати до Гельсінкі й купуєш квиток.",
+        "prompt_fi": "Saisinko lipun ___?",
+        "lemma_fi": "Helsinki",
+        "answer_fi": "Helsinkiin",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Можна мені квиток до Гельсінкі?"
+      },
+      "transfer_prompt_uk": "Твій друг чекає на вокзалі. Напиши йому фінською: який потяг запізнюється (з якого міста або до якого) і що ти робитимеш.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Puhelu pankista kesti kymmenen minuuttia.",
+            "cue_fi": "pankista",
+            "question_uk": "Хто кому телефонував?",
+            "options_uk": [
+              "Хтось телефонував до банку",
+              "Телефонували з банку"
+            ],
+            "correct_index": 1,
+            "why_uk": "pankista: -sta — звідки дзвінок."
+          },
+          {
+            "text_fi": "Paketti Viroon maksaa 20 euroa.",
+            "cue_fi": "Viroon",
+            "question_uk": "Яка посилка коштує 20 євро?",
+            "options_uk": [
+              "Посилка до Естонії",
+              "Посилка з Естонії"
+            ],
+            "correct_index": 0,
+            "why_uk": "Viroon: довга голосна + n — куди."
+          }
+        ],
+        "form": {
+          "situation_uk": "Ти зараз у лікарні й обіцяєш зателефонувати другові звідти.",
+          "prompt_fi": "Soitan sinulle ___.",
+          "lemma_fi": "sairaala",
+          "answer_fi": "sairaalasta",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я зателефоную тобі з лікарні."
+        },
+        "transfer_prompt_uk": "Напиши фінською двома реченнями: звідки й куди сьогодні їде хтось із твоїх знайомих і чим."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-endings",
+        "content_hash": "sha256:73ce3ca775bd7c7e2287a8640b0f190f57180c3466298ccc3594d08dcd1d5650"
+      }
+    },
+    {
+      "id": "si-henkilo",
+      "level": "A2.2",
+      "title_uk": "Naapurille, naapurilta чи naapurilla?",
+      "focus_uk": "Для кого, від кого і в кого: люди з -lle, -lta, -lla",
+      "items": [
+        {
+          "text_fi": "Paketti on naapurille.",
+          "cue_fi": "naapurille",
+          "question_uk": "Що ми знаємо про посилку?",
+          "options_uk": [
+            "Її приніс сусід",
+            "Вона зараз у сусіда",
+            "Вона для сусіда"
+          ],
+          "correct_index": 2,
+          "why_uk": "naapurille: -lle — для кого."
+        },
+        {
+          "text_fi": "Kukat ovat Liisalta.",
+          "cue_fi": "Liisalta",
+          "question_uk": "Що ми знаємо про квіти?",
+          "options_uk": [
+            "Вони від Лііси",
+            "Вони для Лііси",
+            "Вони стоять у Лііси"
+          ],
+          "correct_index": 0,
+          "why_uk": "Liisalta: -lta — від кого."
+        },
+        {
+          "text_fi": "Avaimet ovat Marialla.",
+          "cue_fi": "Marialla",
+          "question_uk": "Що ми знаємо про ключі?",
+          "options_uk": [
+            "Їх треба віддати Марії",
+            "Вони зараз у Марії",
+            "Їх передала Марія"
+          ],
+          "correct_index": 1,
+          "why_uk": "Marialla: -lla — у кого."
+        },
+        {
+          "text_fi": "Omar osti pyörän naapurilta.",
+          "cue_fi": "naapurilta",
+          "question_uk": "Що зробив Омар?",
+          "options_uk": [
+            "Купив велосипед для сусіда",
+            "Купив велосипед у сусіда"
+          ],
+          "correct_index": 1,
+          "why_uk": "naapurilta: -lta — від кого велосипед перейшов до Омара."
+        },
+        {
+          "text_fi": "Viesti opettajalle on pöydällä.",
+          "cue_fi": "opettajalle",
+          "question_uk": "Яка записка лежить на столі?",
+          "options_uk": [
+            "Записка для вчительки",
+            "Записка від учительки"
+          ],
+          "correct_index": 0,
+          "why_uk": "opettajalle: -lle — для кого."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "paketti naapurille",
+          "uk": "посилка для сусіда"
+        },
+        {
+          "fi": "paketti naapurilta",
+          "uk": "посилка від сусіда"
+        },
+        {
+          "fi": "paketti on naapurilla",
+          "uk": "посилка в сусіда"
+        }
+      ],
+      "rule_uk": "З людьми: -lle — кому, для кого; -lta/-ltä — від кого; -lla/-llä — у кого це зараз.\n\nПастка: українське «у сусіда» має два фінські відповідники. «Ключі в сусіда» — avaimet ovat naapurilla, а «купити в сусіда» — ostaa naapurilta.\n\nПісля ostaa, saada, lainata, kysyä той, від кого щось іде до тебе, стоїть із -lta/-ltä.",
+      "form": {
+        "situation_uk": "Цю книжку тобі подарувала подруга.",
+        "prompt_fi": "Kirja on ___.",
+        "lemma_fi": "ystävä",
+        "answer_fi": "ystävältä",
+        "accepted_alternatives_fi": [
+          "ystävältäni"
+        ],
+        "translation_uk": "Книжка від подруги."
+      },
+      "transfer_prompt_uk": "Напиши другові фінською: для кого ти купуєш подарунок, що це буде і від кого ця ідея.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Anna osti sohvan työkaverilta.",
+            "cue_fi": "työkaverilta",
+            "question_uk": "Що зробила Анна?",
+            "options_uk": [
+              "Купила диван у колеги",
+              "Купила диван для колеги"
+            ],
+            "correct_index": 0,
+            "why_uk": "työkaverilta: -lta — від кого диван перейшов до Анни."
+          },
+          {
+            "text_fi": "Kortti on isoäidille.",
+            "cue_fi": "isoäidille",
+            "question_uk": "Що ми знаємо про листівку?",
+            "options_uk": [
+              "Вона від бабусі",
+              "Вона для бабусі",
+              "Вона в бабусі"
+            ],
+            "correct_index": 1,
+            "why_uk": "isoäidille: -lle — для кого."
+          }
+        ],
+        "form": {
+          "situation_uk": "Цей лист треба віддати лікарці.",
+          "prompt_fi": "Kirje on ___.",
+          "lemma_fi": "lääkäri",
+          "answer_fi": "lääkärille",
+          "accepted_alternatives_fi": [
+            "lääkärilleni"
+          ],
+          "translation_uk": "Лист для лікарки."
+        },
+        "transfer_prompt_uk": "Напиши сусідам записку фінською: у кого зараз ключі від пральні (pyykkitupa) й кому їх треба віддати."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-endings",
+        "content_hash": "sha256:eec1ca6b23404d54019fc819719772f63f666b9ed133aadbd638c998dc73e25d"
+      }
+    },
+    {
+      "id": "si-kello",
+      "level": "A2.2",
+      "title_uk": "Kuudelta, kuudeksi чи kuuteen?",
+      "focus_uk": "О шостій, на шосту, до шостої: одне число — три закінчення",
+      "items": [
+        {
+          "text_fi": "Olen toimistossa viiteen.",
+          "cue_fi": "viiteen",
+          "question_uk": "Коли ця людина в офісі?",
+          "options_uk": [
+            "Прийде на п'яту",
+            "Лише від п'ятої",
+            "До п'ятої"
+          ],
+          "correct_index": 2,
+          "why_uk": "viiteen: до котрої години триває."
+        },
+        {
+          "text_fi": "Ruoka on valmis seitsemäksi.",
+          "cue_fi": "seitsemäksi",
+          "question_uk": "Коли буде готова їжа?",
+          "options_uk": [
+            "Не пізніше сьомої",
+            "О сьомій, не раніше"
+          ],
+          "correct_index": 0,
+          "why_uk": "seitsemäksi: -ksi — на який час щось має бути готове."
+        },
+        {
+          "text_fi": "Kahvila on auki kahdeksaan.",
+          "cue_fi": "kahdeksaan",
+          "question_uk": "Що станеться о восьмій?",
+          "options_uk": [
+            "Кав'ярня відчиниться",
+            "Кав'ярня зачиниться"
+          ],
+          "correct_index": 1,
+          "why_uk": "kahdeksaan: до котрої години відчинено."
+        },
+        {
+          "text_fi": "Kokous on kahdelta.",
+          "cue_fi": "kahdelta",
+          "question_uk": "Коли нарада?",
+          "options_uk": [
+            "Починається о другій",
+            "Триває до другої",
+            "Має закінчитися не пізніше другої"
+          ],
+          "correct_index": 0,
+          "why_uk": "kahdelta: -lta — о котрій годині."
+        },
+        {
+          "text_fi": "Tule kotiin yhdeksäksi.",
+          "cue_fi": "yhdeksäksi",
+          "question_uk": "Про що просять?",
+          "options_uk": [
+            "Прийти рівно о дев'ятій",
+            "Прийти не пізніше дев'ятої"
+          ],
+          "correct_index": 1,
+          "why_uk": "yhdeksäksi: -ksi — на який час треба встигнути."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Tulen kuudelta.",
+          "uk": "Прийду о шостій."
+        },
+        {
+          "fi": "Tulen kuudeksi.",
+          "uk": "Прийду на шосту, не пізніше."
+        },
+        {
+          "fi": "Olen täällä kuuteen.",
+          "uk": "Я тут до шостої."
+        },
+        {
+          "fi": "Olen täällä kuudesta kahdeksaan.",
+          "uk": "Я тут із шостої до восьмої."
+        }
+      ],
+      "rule_uk": "kuudelta — о шостій; kuudeksi — на шосту, не пізніше; kuuteen — до шостої, увесь час аж до неї; kuudesta — від шостої.\n\nПастка: українське «до шостої» має два значення. «Працюю до шостої» — kuuteen, а «прийди до шостої» (не пізніше) — kuudeksi або kuuteen mennessä.\n\nЧасто додають слово: kuuteen asti, kuudesta alkaen. Коли його немає, усе вирішує закінчення. Так само з днями: perjantaihin — до п'ятниці, увесь час; perjantaiksi — на п'ятницю, не пізніше.",
+      "form": {
+        "situation_uk": "Тобі треба бути в аеропорту не пізніше десятої.",
+        "prompt_fi": "Minun pitää olla lentokentällä ___.",
+        "lemma_fi": "kymmenen",
+        "answer_fi": "kymmeneksi",
+        "accepted_alternatives_fi": [
+          "kymmeneen mennessä",
+          "kello kymmeneksi"
+        ],
+        "translation_uk": "Мені треба бути в аеропорту на десяту."
+      },
+      "transfer_prompt_uk": "Напиши другові фінською: до котрої години ти сьогодні працюєш і на котру годину зможеш прийти.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Kirjasto on tänään auki kuuteen.",
+            "cue_fi": "kuuteen",
+            "question_uk": "Що станеться о шостій?",
+            "options_uk": [
+              "Бібліотека зачиниться",
+              "Бібліотека відчиниться"
+            ],
+            "correct_index": 0,
+            "why_uk": "kuuteen: до котрої години відчинено."
+          },
+          {
+            "text_fi": "Tee tehtävät perjantaiksi.",
+            "cue_fi": "perjantaiksi",
+            "question_uk": "Коли треба зробити завдання?",
+            "options_uk": [
+              "У саму п'ятницю",
+              "Не пізніше п'ятниці"
+            ],
+            "correct_index": 1,
+            "why_uk": "perjantaiksi: -ksi — на який день щось має бути готове."
+          }
+        ],
+        "form": {
+          "situation_uk": "Сьогодні ти на роботі до четвертої.",
+          "prompt_fi": "Olen tänään töissä ___.",
+          "lemma_fi": "neljä",
+          "answer_fi": "neljään",
+          "accepted_alternatives_fi": [
+            "neljään asti",
+            "neljään saakka",
+            "kello neljään"
+          ],
+          "translation_uk": "Сьогодні я на роботі до четвертої."
+        },
+        "transfer_prompt_uk": "Напиши фінською майстрові: від котрої й до котрої ти вдома і на котру годину кран (hana) має бути полагоджений."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-endings",
+        "content_hash": "sha256:63089fe0d1f80edc9a1b2c975ea65c9caab68af0e43fb2ecab2b15990ce81079"
+      }
+    },
+    {
+      "id": "si-objekti",
+      "level": "B1",
+      "title_uk": "Luin kirjan чи luin kirjaa?",
+      "focus_uk": "Чи доведено справу до кінця: додаток на -n і додаток у партитиві",
+      "items": [
+        {
+          "text_fi": "Omar kirjoitti eilen hakemusta.",
+          "cue_fi": "hakemusta",
+          "question_uk": "Чи заява вже готова?",
+          "options_uk": [
+            "Так, її дописано",
+            "Не сказано: він над нею працював"
+          ],
+          "correct_index": 1,
+          "why_uk": "hakemusta: партитив — дія тривала, результату не названо."
+        },
+        {
+          "text_fi": "Liisa luki kirjan viikonloppuna.",
+          "cue_fi": "kirjan",
+          "question_uk": "Чи Лііса дочитала?",
+          "options_uk": [
+            "Так, до кінця",
+            "Не сказано: вона читала"
+          ],
+          "correct_index": 0,
+          "why_uk": "kirjan: -n — книжку прочитано всю."
+        },
+        {
+          "text_fi": "Lauantaina maalasimme keittiötä.",
+          "cue_fi": "keittiötä",
+          "question_uk": "Що з кухнею?",
+          "options_uk": [
+            "Її фарбували, а чи закінчили — не сказано",
+            "Її пофарбовано всю"
+          ],
+          "correct_index": 0,
+          "why_uk": "keittiötä: партитив — робота тривала."
+        },
+        {
+          "text_fi": "Isä korjasi pyörän.",
+          "cue_fi": "pyörän",
+          "question_uk": "Чи можна їхати велосипедом?",
+          "options_uk": [
+            "Так, його полагоджено",
+            "Не сказано: його лагодили"
+          ],
+          "correct_index": 0,
+          "why_uk": "pyörän: -n — роботу завершено."
+        },
+        {
+          "text_fi": "Pekka söi kakkua.",
+          "cue_fi": "kakkua",
+          "question_uk": "Скільки торта з'їв Пекка?",
+          "options_uk": [
+            "Увесь торт",
+            "Якусь частину"
+          ],
+          "correct_index": 1,
+          "why_uk": "kakkua: партитив — частина, а не весь."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Luin kirjan.",
+          "uk": "Я прочитав(ла) книжку."
+        },
+        {
+          "fi": "Luin kirjaa.",
+          "uk": "Я читав(ла) книжку."
+        },
+        {
+          "fi": "Join maidon.",
+          "uk": "Я випив(ла) все молоко."
+        },
+        {
+          "fi": "Join maitoa.",
+          "uk": "Я випив(ла) молока."
+        }
+      ],
+      "rule_uk": "Додаток на -n (у множині — на -t: kirjat) каже: дію доведено до кінця, предмет охоплено весь. Додаток у партитиві (-a/-ä, -ta/-tä, -tta/-ttä) каже: дія тривала або торкнулася лише частини; чи її закінчено, не сказано.\n\nУкраїнською це показує дієслово: прочитати — lukea kirjan, читати — lukea kirjaa. Фінське дієслово однакове, тож дивись на додаток.\n\nПісля заперечення завжди партитив: en lukenut kirjaa. З цієї форми не видно, чи це «не читати», чи «не прочитати». Дієслова odottaa, auttaa, etsiä майже завжди мають партитив, тож за ним не видно, чи справу закінчено.",
+      "form": {
+        "situation_uk": "Рахунок оплачено повністю, більше про нього думати не треба.",
+        "prompt_fi": "Maksoin eilen ___.",
+        "lemma_fi": "lasku",
+        "answer_fi": "laskun",
+        "accepted_alternatives_fi": [
+          "laskuni"
+        ],
+        "translation_uk": "Я вчора оплатив(ла) рахунок."
+      },
+      "transfer_prompt_uk": "Напиши фінською про свої вихідні: одну справу, яку закінчено, і одну, над якою ти ще працюєш.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Mikko täytti lomakkeen.",
+            "cue_fi": "lomakkeen",
+            "question_uk": "Чи бланк можна здавати?",
+            "options_uk": [
+              "Так, його заповнено",
+              "Не сказано: він його заповнював"
+            ],
+            "correct_index": 0,
+            "why_uk": "lomakkeen: -n — бланк заповнено весь."
+          },
+          {
+            "text_fi": "Siivosin eilen varastoa.",
+            "cue_fi": "varastoa",
+            "question_uk": "Що з коморою?",
+            "options_uk": [
+              "Її прибрано до кінця",
+              "Її прибирали, а чи закінчили — не сказано"
+            ],
+            "correct_index": 1,
+            "why_uk": "varastoa: партитив — робота тривала."
+          }
+        ],
+        "form": {
+          "situation_uk": "Учора ввечері ти читав(ла) газету, але не всю.",
+          "prompt_fi": "Luin eilen illalla ___.",
+          "lemma_fi": "lehti",
+          "answer_fi": "lehteä",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Учора ввечері я читав(ла) газету."
+        },
+        "transfer_prompt_uk": "Напиши фінською власникові квартири або колезі: що вже зроблено до кінця, а що ще в роботі."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-endings",
+        "content_hash": "sha256:25b869a2b866df26f6c5c900ff27c7c3fd57dfd7c3f7ae4a1b35ce7e61013cce"
+      }
+    },
+    {
+      "id": "si-kuka-keta",
+      "level": "B1",
+      "title_uk": "Matti чи Mattia: хто чекає?",
+      "focus_uk": "Хто діє, видно з форми слова, а не з його місця в реченні",
+      "items": [
+        {
+          "text_fi": "Mattia odottaa Liisa.",
+          "cue_fi": "Mattia",
+          "question_uk": "Хто чекає?",
+          "options_uk": [
+            "Матті",
+            "Лііса"
+          ],
+          "correct_index": 1,
+          "why_uk": "Mattia: кого чекають. Liisa без закінчення — хто чекає."
+        },
+        {
+          "text_fi": "Omar auttoi opettajaa.",
+          "cue_fi": "opettajaa",
+          "question_uk": "Хто допоміг?",
+          "options_uk": [
+            "Омар",
+            "Учитель"
+          ],
+          "correct_index": 0,
+          "why_uk": "opettajaa: кому допомогли (фінською auttaa — кого). Omar без закінчення — хто."
+        },
+        {
+          "text_fi": "Naapuria etsii Pekka.",
+          "cue_fi": "Naapuria",
+          "question_uk": "Хто шукає?",
+          "options_uk": [
+            "Пекка",
+            "Сусід"
+          ],
+          "correct_index": 0,
+          "why_uk": "Naapuria: кого шукають. Pekka без закінчення — хто."
+        },
+        {
+          "text_fi": "Mikon kutsui juhliin Sofia.",
+          "cue_fi": "Mikon",
+          "question_uk": "Хто запросив?",
+          "options_uk": [
+            "Мікко",
+            "Софія"
+          ],
+          "correct_index": 1,
+          "why_uk": "Mikon: кого запросили. Sofia без закінчення — хто."
+        },
+        {
+          "text_fi": "Annalle soitti isä.",
+          "cue_fi": "Annalle",
+          "question_uk": "Хто телефонував?",
+          "options_uk": [
+            "Анна",
+            "Тато"
+          ],
+          "correct_index": 1,
+          "why_uk": "Annalle: кому телефонували. isä без закінчення — хто."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Matti odottaa Liisaa.",
+          "uk": "Матті чекає на Ліісу."
+        },
+        {
+          "fi": "Mattia odottaa Liisa.",
+          "uk": "На Матті чекає Лііса."
+        },
+        {
+          "fi": "Liisalle soitti Matti.",
+          "uk": "Ліісі зателефонував Матті."
+        }
+      ],
+      "rule_uk": "Перше слово — не завжди той, хто діє. У таких реченнях той, хто діє, стоїть у словниковій формі: Liisa, asiakas. Кого — із закінченням: Mattia, opettajaa, Mikon. Кому телефонують — на -lle: Liisalle.\n\nПастка: українською «допомагати» й «радити» — кому, а фінською auttaa й neuvoa — кого: auttaa opettajaa, neuvoa ystävää.\n\nЛюдину, яка діє, ставлять у кінець, коли важливо, хто саме це зробив. Українською так само: «На Матті чекає Лііса».\n\nЩе одна пастка: ім'я може й саме закінчуватися на -a. Maria — хто, Mariaa — кого. На слух різниця лише в довжині останнього звука.",
+      "form": {
+        "situation_uk": "Омар чекає на Анну.",
+        "prompt_fi": "Omar odottaa ___.",
+        "lemma_fi": "Anna",
+        "answer_fi": "Annaa",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Омар чекає на Анну."
+      },
+      "transfer_prompt_uk": "Напиши фінською три короткі речення про людей на роботі або курсах: хто кому допомагає, хто на кого чекає, хто кому телефонує.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Sofiaa neuvoi Pekka.",
+            "cue_fi": "Sofiaa",
+            "question_uk": "Хто дав пораду?",
+            "options_uk": [
+              "Софія",
+              "Пекка"
+            ],
+            "correct_index": 1,
+            "why_uk": "Sofiaa: кому порадили (фінською neuvoa — кого). Pekka без закінчення — хто."
+          },
+          {
+            "text_fi": "Omarin haki asemalta Liisa.",
+            "cue_fi": "Omarin",
+            "question_uk": "Хто кого забрав із вокзалу?",
+            "options_uk": [
+              "Лііса забрала Омара",
+              "Омар забрав Ліісу"
+            ],
+            "correct_index": 0,
+            "why_uk": "Omarin: кого забрали з вокзалу. Liisa без закінчення — хто."
+          }
+        ],
+        "form": {
+          "situation_uk": "Марія допомагає студентові.",
+          "prompt_fi": "Maria auttaa ___.",
+          "lemma_fi": "opiskelija",
+          "answer_fi": "opiskelijaa",
+          "accepted_alternatives_fi": [
+            "opiskelijaansa"
+          ],
+          "translation_uk": "Марія допомагає студентові."
+        },
+        "transfer_prompt_uk": "Напиши фінською, хто цього тижня допоміг тобі, а кому — ти."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-endings",
+        "content_hash": "sha256:90d2724ab436dc21dac14d95cca0872487914ff3bc27fc4a7c50377a9c14fde6"
+      }
+    },
+    {
+      "id": "si-ystavani",
+      "level": "A2.2",
+      "title_uk": "Ystäväni tulee чи tulevat?",
+      "focus_uk": "Ystäväni — друг чи друзі? Це видно з дієслова",
+      "items": [
+        {
+          "text_fi": "Ystäväni tulevat huomenna.",
+          "cue_fi": "tulevat",
+          "question_uk": "Скільки друзів прийде?",
+          "options_uk": [
+            "Один",
+            "Кілька"
+          ],
+          "correct_index": 1,
+          "why_uk": "tulevat: -vat — кілька."
+        },
+        {
+          "text_fi": "Lapseni on jo koulussa.",
+          "cue_fi": "on",
+          "question_uk": "Про скількох дітей ідеться?",
+          "options_uk": [
+            "Про одну дитину",
+            "Про кількох"
+          ],
+          "correct_index": 0,
+          "why_uk": "on — одна дитина; про кількох було б ovat."
+        },
+        {
+          "text_fi": "Naapurini muuttaa Ouluun.",
+          "cue_fi": "muuttaa",
+          "question_uk": "Скільки сусідів переїжджає?",
+          "options_uk": [
+            "Один",
+            "Кілька"
+          ],
+          "correct_index": 0,
+          "why_uk": "muuttaa — один; про кількох було б muuttavat."
+        },
+        {
+          "text_fi": "Työkaverini lähtivät jo kotiin.",
+          "cue_fi": "lähtivät",
+          "question_uk": "Скільки колег пішло додому?",
+          "options_uk": [
+            "Одна людина",
+            "Кілька"
+          ],
+          "correct_index": 1,
+          "why_uk": "lähtivät: -vät — кілька."
+        },
+        {
+          "text_fi": "Siskoni asuvat Espoossa.",
+          "cue_fi": "asuvat",
+          "question_uk": "Скільки сестер живе в Еспоо?",
+          "options_uk": [
+            "Одна",
+            "Щонайменше дві"
+          ],
+          "correct_index": 1,
+          "why_uk": "asuvat: -vat — кілька."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Ystäväni tulee.",
+          "uk": "Мій друг прийде."
+        },
+        {
+          "fi": "Ystäväni tulevat.",
+          "uk": "Мої друзі прийдуть."
+        },
+        {
+          "fi": "Lapseni on kotona.",
+          "uk": "Моя дитина вдома."
+        },
+        {
+          "fi": "Lapseni ovat kotona.",
+          "uk": "Мої діти вдома."
+        }
+      ],
+      "rule_uk": "Коли слово на -ni називає того, хто діє, однина й множина виглядають однаково: ystäväni — «мій друг» або «мої друзі». Скільки їх, видно з дієслова: tulee — один, tulevat — кілька; on — ovat, lähti — lähtivät. В інших відмінках різницю видно в самому слові: ystävälleni — «моєму другові», ystävilleni — «моїм друзям».\n\nТак само з -si та -nne: lapsesi on — «твоя дитина», lapsesi ovat — «твої діти».\n\nУ розмові дієслово часто лишається в однині й тоді, коли людей кілька. Але тоді зазвичай кажуть без -ni, і множину видно зі слова: mun kaverit tulee.",
+      "form": {
+        "situation_uk": "У тебе двоє братів. Обидва вчаться в університеті.",
+        "prompt_fi": "Veljeni ___ yliopistossa.",
+        "lemma_fi": "opiskella",
+        "answer_fi": "opiskelevat",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Мої брати вчаться в університеті."
+      },
+      "transfer_prompt_uk": "Напиши фінською про своїх рідних або друзів: спершу про одну людину, потім про кількох. Уживай слова на -ni.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Serkkuni soitti eilen.",
+            "cue_fi": "soitti",
+            "question_uk": "Скільки двоюрідних братів чи сестер телефонувало?",
+            "options_uk": [
+              "Одна людина",
+              "Кілька"
+            ],
+            "correct_index": 0,
+            "why_uk": "soitti — одна людина; про кількох було б soittivat."
+          },
+          {
+            "text_fi": "Asiakkaani odottavat aulassa.",
+            "cue_fi": "odottavat",
+            "question_uk": "Скільки клієнтів чекає?",
+            "options_uk": [
+              "Один",
+              "Кілька"
+            ],
+            "correct_index": 1,
+            "why_uk": "odottavat: -vat — кілька."
+          }
+        ],
+        "form": {
+          "situation_uk": "Твої друзі щоліта їздять в Україну.",
+          "prompt_fi": "Ystäväni ___ joka kesä Ukrainaan.",
+          "lemma_fi": "matkustaa",
+          "answer_fi": "matkustavat",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Мої друзі щоліта їздять в Україну."
+        },
+        "transfer_prompt_uk": "Напиши фінською, що зараз роблять твої друзі і що робить один твій знайомий. Уживай слова на -ni."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-endings",
+        "content_hash": "sha256:c678d05989fe0ba452933168b0b50244a17c93847cca2ea02c0cd4021482133b"
+      }
+    },
+    {
+      "id": "si-kuka-tekee",
+      "level": "A2.2",
+      "title_uk": "Soitanko чи soitatko?",
+      "focus_uk": "Хто це зробить: на особу вказує закінчення дієслова",
+      "items": [
+        {
+          "text_fi": "Soitatko huomenna?",
+          "cue_fi": "Soitatko",
+          "question_uk": "Хто має телефонувати завтра?",
+          "options_uk": [
+            "Той, хто питає",
+            "Той, кого питають"
+          ],
+          "correct_index": 1,
+          "why_uk": "Soitatko: -t- — ти."
+        },
+        {
+          "text_fi": "Avaanko ikkunan?",
+          "cue_fi": "Avaanko",
+          "question_uk": "Хто відчинить вікно?",
+          "options_uk": [
+            "Той, хто питає",
+            "Той, кого питають"
+          ],
+          "correct_index": 0,
+          "why_uk": "Avaanko: -n- — я."
+        },
+        {
+          "text_fi": "Tulemme kuudelta.",
+          "cue_fi": "Tulemme",
+          "question_uk": "Хто прийде о шостій?",
+          "options_uk": [
+            "Ми",
+            "Ви",
+            "Вони"
+          ],
+          "correct_index": 0,
+          "why_uk": "Tulemme: -mme — ми."
+        },
+        {
+          "text_fi": "Voitteko odottaa hetken?",
+          "cue_fi": "Voitteko",
+          "question_uk": "Хто має зачекати?",
+          "options_uk": [
+            "Ті, хто питає",
+            "Той або ті, кого питають"
+          ],
+          "correct_index": 1,
+          "why_uk": "Voitteko: -tte- — ви."
+        },
+        {
+          "text_fi": "Maksammeko nyt?",
+          "cue_fi": "Maksammeko",
+          "question_uk": "Хто платитиме?",
+          "options_uk": [
+            "Ті, хто питає",
+            "Ті, кого питають"
+          ],
+          "correct_index": 0,
+          "why_uk": "Maksammeko: -mme- — ми."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Soitanko?",
+          "uk": "Мені зателефонувати?"
+        },
+        {
+          "fi": "Soitatko?",
+          "uk": "Ти зателефонуєш?"
+        },
+        {
+          "fi": "Soitammeko?",
+          "uk": "Нам зателефонувати?"
+        },
+        {
+          "fi": "Soitatteko?",
+          "uk": "Ви зателефонуєте?"
+        }
+      ],
+      "rule_uk": "Без займенника особу показує закінчення: -n — я, -t — ти, -mme — ми, -tte — ви. Питальне -ko/-kö стоїть після нього.\n\nПастка: у Soitanko? людина питає про свою дію. Відповідають: Soita vain — «так, телефонуй» — або Ei tarvitse — «не треба».\n\n-tte — це і кілька людей, і ввічливе звертання до однієї: Voitteko auttaa?",
+      "form": {
+        "situation_uk": "У людини важкі сумки. Запропонуй їй свою допомогу.",
+        "prompt_fi": "___ sinua?",
+        "lemma_fi": "auttaa",
+        "answer_fi": "Autanko",
+        "accepted_alternatives_fi": [
+          "Voinko auttaa",
+          "Voisinko auttaa"
+        ],
+        "translation_uk": "Тобі допомогти?"
+      },
+      "transfer_prompt_uk": "Ви з другом готуєте вечерю. Напиши йому фінською два запитання: в одному запропонуй щось зробити сам(а), у другому попроси щось зробити його.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Varaanko ajan?",
+            "cue_fi": "Varaanko",
+            "question_uk": "Хто домовиться про час прийому?",
+            "options_uk": [
+              "Той, хто питає",
+              "Той, кого питають"
+            ],
+            "correct_index": 0,
+            "why_uk": "Varaanko: -n- — я."
+          },
+          {
+            "text_fi": "Tuletteko autolla?",
+            "cue_fi": "Tuletteko",
+            "question_uk": "Хто приїде машиною?",
+            "options_uk": [
+              "Ті, хто питає",
+              "Той або ті, кого питають"
+            ],
+            "correct_index": 1,
+            "why_uk": "Tuletteko: -tte- — ви."
+          }
+        ],
+        "form": {
+          "situation_uk": "Запитай подругу, чи вона купить хліба.",
+          "prompt_fi": "___ leipää?",
+          "lemma_fi": "ostaa",
+          "answer_fi": "Ostatko",
+          "accepted_alternatives_fi": [
+            "Ostaisitko",
+            "Voitko ostaa",
+            "Voisitko ostaa"
+          ],
+          "translation_uk": "Купиш хліба?"
+        },
+        "transfer_prompt_uk": "Ти їдеш із друзями на дачу. Напиши їм фінською: запитай, чи взяти тобі їжу і чи вони візьмуть воду."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-endings",
+        "content_hash": "sha256:5089da2c093e748e7be4a84fc5adbc2111c0154803c3a468e3f09b68d6d3a0a7"
+      }
+    },
+    {
+      "id": "si-aika",
+      "level": "A2.2",
+      "title_uk": "Soitan чи soitin?",
+      "focus_uk": "Уже було чи ще буде: різниця в одному -i-",
+      "items": [
+        {
+          "text_fi": "Soitin lääkärille.",
+          "cue_fi": "Soitin",
+          "question_uk": "Чи розмова з лікарем уже була?",
+          "options_uk": [
+            "Так",
+            "Ще ні"
+          ],
+          "correct_index": 0,
+          "why_uk": "Soitin: -i- — минулий час; soitan — ще ні."
+        },
+        {
+          "text_fi": "Maksan laskun.",
+          "cue_fi": "Maksan",
+          "question_uk": "Чи рахунок уже оплачено?",
+          "options_uk": [
+            "Так",
+            "Ще ні"
+          ],
+          "correct_index": 1,
+          "why_uk": "Maksan — теперішній час: ще ні; минулий — maksoin."
+        },
+        {
+          "text_fi": "Kerroin asiasta Annalle.",
+          "cue_fi": "Kerroin",
+          "question_uk": "Чи Анна вже знає?",
+          "options_uk": [
+            "Так",
+            "Ще ні"
+          ],
+          "correct_index": 0,
+          "why_uk": "Kerroin: -i- — минулий час."
+        },
+        {
+          "text_fi": "Bussi pysähtyi Lahdessa.",
+          "cue_fi": "pysähtyi",
+          "question_uk": "Що ми знаємо про зупинку в Лахті?",
+          "options_uk": [
+            "Автобус там уже зупинився",
+            "Автобус там зупиниться"
+          ],
+          "correct_index": 0,
+          "why_uk": "pysähtyi: -i — минулий час; pysähtyy — теперішній або майбутній."
+        },
+        {
+          "text_fi": "Odotan sinua asemalla.",
+          "cue_fi": "Odotan",
+          "question_uk": "Що ми знаємо про людину?",
+          "options_uk": [
+            "Вона чекала раніше",
+            "Вона чекає зараз або чекатиме"
+          ],
+          "correct_index": 1,
+          "why_uk": "Odotan — теперішній час; минулий — odotin."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Soitan lääkärille.",
+          "uk": "Телефоную або зателефоную лікареві."
+        },
+        {
+          "fi": "Soitin lääkärille.",
+          "uk": "Я зателефонував(ла) лікареві."
+        },
+        {
+          "fi": "Juna lähtee.",
+          "uk": "Потяг відходить."
+        },
+        {
+          "fi": "Juna lähti.",
+          "uk": "Потяг відійшов."
+        }
+      ],
+      "rule_uk": "Минулий час часто відрізняє одне -i-: soitan — soitin, puhun — puhuin, maksan — maksoin, kerron — kerroin. У частини дієслів — -si-: varaan — varasin, haluan — halusin. Про нього чи неї: lähtee — lähti, pysähtyy — pysähtyi.\n\nФінський теперішній час означає і майбутнє: Maksan laskun — «плачу» або «заплачу».\n\nІнколи обидві форми однакові: etsin — «шукаю» і «я шукав(ла)». Тоді час підказують інші слова: nyt, eilen.",
+      "form": {
+        "situation_uk": "Учора ти запитав(ла) про це на рецепції.",
+        "prompt_fi": "___ siitä eilen vastaanotosta.",
+        "lemma_fi": "kysyä",
+        "answer_fi": "Kysyin",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Я запитав(ла) про це вчора на рецепції."
+      },
+      "transfer_prompt_uk": "Напиши фінською другові, як минув твій ранок і що ти ще зробиш увечері.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Juna lähti raiteelta viisi.",
+            "cue_fi": "lähti",
+            "question_uk": "Чи можна ще встигнути на цей потяг?",
+            "options_uk": [
+              "Ні, він уже поїхав",
+              "Так, він ще поїде"
+            ],
+            "correct_index": 0,
+            "why_uk": "lähti: -i — минулий час; lähtee — ще поїде."
+          },
+          {
+            "text_fi": "Varaan ajan parturiin.",
+            "cue_fi": "Varaan",
+            "question_uk": "Чи людина вже записана до перукаря?",
+            "options_uk": [
+              "Так",
+              "Ще ні"
+            ],
+            "correct_index": 1,
+            "why_uk": "Varaan — теперішній час: ще ні; минулий — varasin."
+          }
+        ],
+        "form": {
+          "situation_uk": "Учора ввечері ти дивився (дивилася) телевізор.",
+          "prompt_fi": "___ eilen illalla televisiota.",
+          "lemma_fi": "katsoa",
+          "answer_fi": "Katsoin",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Учора ввечері я дивився (дивилася) телевізор."
+        },
+        "transfer_prompt_uk": "Напиши фінською, кому ти вчора писав(ла) або телефонував(ла) і кому напишеш завтра."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-endings",
+        "content_hash": "sha256:f1bc202a0598d36f92c4a12e7d49bdc689f59818d2913db1eab252daf52ba475"
+      }
+    },
+    {
+      "id": "si-ehto",
+      "level": "B1",
+      "title_uk": "Autan чи auttaisin?",
+      "focus_uk": "Обіцянка чи лише «допоміг би»: що змінює -isi-",
+      "items": [
+        {
+          "text_fi": "Autan sinua huomenna.",
+          "cue_fi": "Autan",
+          "question_uk": "Чи можна розраховувати на допомогу?",
+          "options_uk": [
+            "Так, це обіцянка",
+            "Ні, це лише «якби…»"
+          ],
+          "correct_index": 0,
+          "why_uk": "Autan — без -isi-: обіцянка."
+        },
+        {
+          "text_fi": "Ostaisimme tämän asunnon.",
+          "cue_fi": "Ostaisimme",
+          "question_uk": "Що ми знаємо про купівлю квартири?",
+          "options_uk": [
+            "Її вирішено купити",
+            "Її купили б за якоїсь умови"
+          ],
+          "correct_index": 1,
+          "why_uk": "Ostaisimme: -isi- — «купили б»."
+        },
+        {
+          "text_fi": "Lähtisin mukaan retkelle.",
+          "cue_fi": "Lähtisin",
+          "question_uk": "Чи людина точно їде?",
+          "options_uk": [
+            "Так, вона вже вирішила",
+            "Ні, вона поїхала б"
+          ],
+          "correct_index": 1,
+          "why_uk": "Lähtisin: -isi- — «поїхав би / поїхала б»."
+        },
+        {
+          "text_fi": "Vaihdan työpaikkaa.",
+          "cue_fi": "Vaihdan",
+          "question_uk": "Що ми знаємо про роботу?",
+          "options_uk": [
+            "Людина міняє роботу",
+            "Людина хотіла б, але не міняє"
+          ],
+          "correct_index": 0,
+          "why_uk": "Vaihdan — без -isi-: так і буде."
+        },
+        {
+          "text_fi": "Minun pitäisi soittaa pankkiin.",
+          "cue_fi": "pitäisi",
+          "question_uk": "Наскільки це обов'язково?",
+          "options_uk": [
+            "Це треба зробити неодмінно",
+            "Це варто було б зробити"
+          ],
+          "correct_index": 1,
+          "why_uk": "pitäisi: -isi- — «варто було б»; pitää — «мушу»."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Autan sinua.",
+          "uk": "Я допоможу тобі."
+        },
+        {
+          "fi": "Auttaisin sinua.",
+          "uk": "Я допоміг би / допомогла б тобі."
+        },
+        {
+          "fi": "Minun pitää lähteä.",
+          "uk": "Я мушу йти."
+        },
+        {
+          "fi": "Minun pitäisi lähteä.",
+          "uk": "Мені варто було б іти."
+        }
+      ],
+      "rule_uk": "-isi- — це українське «б»: autan — «допоможу», auttaisin — «допоміг би / допомогла б». З -isi- це ще не обіцянка й не факт.\n\npitää — «мушу», pitäisi — «варто було б, слід».\n\nТа сама форма робить прохання ввічливим: Ottaisin kahvin. Voisitko auttaa? Тут людина справді просить, а не міркує «якби».",
+      "form": {
+        "situation_uk": "Ти в кав'ярні. Ввічливо скажи, що хочеш кави.",
+        "prompt_fi": "___ kahvin, kiitos.",
+        "lemma_fi": "haluta",
+        "answer_fi": "Haluaisin",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Мені хотілося б кави, будь ласка."
+      },
+      "transfer_prompt_uk": "Тебе кличуть у гості на вихідних. Напиши відповідь фінською: чого тобі хотілося б, що заважає і що ти точно зробиш.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Veisin auton huoltoon.",
+            "cue_fi": "Veisin",
+            "question_uk": "Чи людина везе машину в сервіс?",
+            "options_uk": [
+              "Так, везе",
+              "Ні, вона відвезла б"
+            ],
+            "correct_index": 1,
+            "why_uk": "Veisin: -isi- — «відвіз би / відвезла б»; Vien — «везу» або «відвезу»."
+          },
+          {
+            "text_fi": "Muutamme isompaan asuntoon.",
+            "cue_fi": "Muutamme",
+            "question_uk": "Що ми знаємо про переїзд?",
+            "options_uk": [
+              "Він буде",
+              "Він був би за якоїсь умови"
+            ],
+            "correct_index": 0,
+            "why_uk": "Muutamme — без -isi-: так і буде."
+          }
+        ],
+        "form": {
+          "situation_uk": "Тебе кличуть у гості. Тобі дуже хотілося б прийти, але ти на роботі.",
+          "prompt_fi": "___ mielelläni, mutta olen töissä.",
+          "lemma_fi": "tulla",
+          "answer_fi": "Tulisin",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я залюбки прийшов би / прийшла б, але я на роботі."
+        },
+        "transfer_prompt_uk": "Уяви, що в тебе вільний тиждень. Напиши фінською, що можна було б зробити і що з цього ти справді зробиш цього місяця."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-endings",
+        "content_hash": "sha256:0733175b54760a3788b602c4b559d74257ac4f06e52fec0adeb6f5c76a5b6e9d"
+      }
+    },
+    {
+      "id": "si-maksamatta",
+      "level": "B1",
+      "title_uk": "Maksamaan, maksamasta чи maksamatta?",
+      "focus_uk": "Дія ще попереду, вже позаду чи не відбулася: три закінчення після -ma-",
+      "items": [
+        {
+          "text_fi": "Asiakas lähti maksamatta.",
+          "cue_fi": "maksamatta",
+          "question_uk": "Чи клієнт заплатив?",
+          "options_uk": [
+            "Так, щойно",
+            "Ні",
+            "Пішов на касу платити"
+          ],
+          "correct_index": 1,
+          "why_uk": "maksamatta: -matta — не заплативши."
+        },
+        {
+          "text_fi": "Lapset tulivat uimasta.",
+          "cue_fi": "uimasta",
+          "question_uk": "Що робили діти?",
+          "options_uk": [
+            "Прийшли, щоб поплавати",
+            "Уже поплавали й повернулися"
+          ],
+          "correct_index": 1,
+          "why_uk": "uimasta: -masta — вже після плавання."
+        },
+        {
+          "text_fi": "Omar lähti syömättä.",
+          "cue_fi": "syömättä",
+          "question_uk": "Що зробив Омар?",
+          "options_uk": [
+            "Пішов, не поївши",
+            "Пішов поїсти"
+          ],
+          "correct_index": 0,
+          "why_uk": "syömättä: -mättä — не поївши."
+        },
+        {
+          "text_fi": "Mikko tuli auttamaan.",
+          "cue_fi": "auttamaan",
+          "question_uk": "Що ми знаємо про Мікко?",
+          "options_uk": [
+            "Він прийшов допомогти",
+            "Він уже допоміг комусь і повернувся"
+          ],
+          "correct_index": 0,
+          "why_uk": "auttamaan: -maan — прийшов щось робити."
+        },
+        {
+          "text_fi": "Naapuri lähti kysymättä.",
+          "cue_fi": "kysymättä",
+          "question_uk": "Що зробив сусід?",
+          "options_uk": [
+            "Пішов щось запитати",
+            "Пішов, нічого не запитавши"
+          ],
+          "correct_index": 1,
+          "why_uk": "kysymättä: -mättä — не запитавши."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Hän lähti maksamaan.",
+          "uk": "Він пішов платити."
+        },
+        {
+          "fi": "Hän tuli maksamasta.",
+          "uk": "Він повернувся, заплативши."
+        },
+        {
+          "fi": "Hän lähti maksamatta.",
+          "uk": "Він пішов, не заплативши."
+        }
+      ],
+      "rule_uk": "Після lähteä, mennä, tulla: -maan/-mään — іде або прийшов щось робити; -masta/-mästä — повертається, це вже зроблено; -matta/-mättä — без цього, не зробивши.\n\nПерші два закінчення ті самі, що для місць: kauppaan — kaupasta, maksamaan — maksamasta.\n\nПастка: на слух -masta і -matta дуже схожі, а значення протилежне: «вже» і «ні».",
+      "form": {
+        "situation_uk": "Ти йдеш у магазин, щоб купити молока.",
+        "prompt_fi": "Menen kauppaan ___ maitoa.",
+        "lemma_fi": "ostaa",
+        "answer_fi": "ostamaan",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Я йду в магазин купити молока."
+      },
+      "transfer_prompt_uk": "Напиши фінською про сьогоднішній ранок: хто куди пішов і що він там робитиме, а також хто вийшов із дому, чогось не зробивши (наприклад, не поснідавши).",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Vanhemmat tulivat hiihtämästä.",
+            "cue_fi": "hiihtämästä",
+            "question_uk": "Що робили батьки?",
+            "options_uk": [
+              "Прийшли, щоб покататися на лижах",
+              "Уже покаталися на лижах"
+            ],
+            "correct_index": 1,
+            "why_uk": "hiihtämästä: -mästä — вже після катання."
+          },
+          {
+            "text_fi": "Sofia tuli hakemaan pakettia.",
+            "cue_fi": "hakemaan",
+            "question_uk": "Що з посилкою?",
+            "options_uk": [
+              "Софія прийшла її забрати",
+              "Софія вже її забрала"
+            ],
+            "correct_index": 0,
+            "why_uk": "hakemaan: -maan — прийшла, щоб забрати."
+          }
+        ],
+        "form": {
+          "situation_uk": "Твоя подруга пішла на курси, не випивши кави.",
+          "prompt_fi": "Ystäväni lähti kurssille ___ kahvia.",
+          "lemma_fi": "juoda",
+          "answer_fi": "juomatta",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Моя подруга пішла на курси, не випивши кави."
+        },
+        "transfer_prompt_uk": "Напиши фінською, що хтось зробив, не запитавши тебе, і до кого ти підеш про це поговорити."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-endings",
+        "content_hash": "sha256:612ac6b6d51cbcfe3f98931f574b4ddc5f94edcd746b7b25f37385c8cf011556"
+      }
+    }
+  ]
+}
