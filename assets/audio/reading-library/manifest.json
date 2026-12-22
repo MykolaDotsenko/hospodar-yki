@@ -14,8 +14,8 @@
     "dataset_licence": "CC0-1.0"
   },
   "limits": "One synthetic voice at one pace: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; a mispronounced word is possible.",
-  "total_seconds": 3272.31,
-  "total_bytes": 15914308,
+  "total_seconds": 3491.29,
+  "total_bytes": 16984155,
   "items": [
     {
       "id": "lib-a22-pesutupa",
@@ -238,6 +238,17 @@
       "sentences": 14
     },
     {
+      "id": "lib-b11-kuntalaisaloite",
+      "level": "B1.1",
+      "path": "assets/audio/reading-library/lib-b11-kuntalaisaloite.ogg",
+      "duration_seconds": 66.03,
+      "bytes": 319341,
+      "sha256": "fda9c79f3ca2f438763f06c078ca5aab2f4b55e612b7a39c56bc1998aae2d268",
+      "text_sha256": "477b8b66fa01b77fd2413beaf753efe300ccd6f4e1ca9412d19cc048db2ae4ec",
+      "spoken_sha256": "4c77176239d3eb3bbcd7be5bfc8d635b711eac84cd8d2dd6eec709180a3372b6",
+      "sentences": 12
+    },
+    {
       "id": "lib-b12-vuokrat",
       "level": "B1.2",
       "path": "assets/audio/reading-library/lib-b12-vuokrat.ogg",
@@ -346,6 +357,28 @@
       "text_sha256": "a1e58ca900ac122faf5ae2096bbcbaa68d45b15678a9ee21dc925c110b515107",
       "spoken_sha256": "20c19244f2384a214d70e3ff4e4f3991ed34e6ebeb63789678bb627130d18d24",
       "sentences": 13
+    },
+    {
+      "id": "lib-b12-mista-kotoisin",
+      "level": "B1.2",
+      "path": "assets/audio/reading-library/lib-b12-mista-kotoisin.ogg",
+      "duration_seconds": 75.18,
+      "bytes": 367506,
+      "sha256": "2237b3f73a06bc33141b82195609cbbc77f2ac213d9e1c2274cabb5722087a97",
+      "text_sha256": "d9b4c4a33a2a54a3005a7e4aff80f2fb9e46427fe2b1900668b3b32c8c41f27a",
+      "spoken_sha256": "4f9427c2487467bc743ef631904efb7404b5f8981616ea877629a425b25e1beb",
+      "sentences": 12
+    },
+    {
+      "id": "lib-b12-nettivaraus",
+      "level": "B1.2",
+      "path": "assets/audio/reading-library/lib-b12-nettivaraus.ogg",
+      "duration_seconds": 77.77,
+      "bytes": 383000,
+      "sha256": "d417606e7b6e494bb806aa96dc075a25e31de1ae6255d20218023b60272089ef",
+      "text_sha256": "2a0c91605b34fa59614e5931e221371ab124151bf34e1e92f97c5b54b4c708e2",
+      "spoken_sha256": "b974505cd8d56a9cd1e51fe6226805f35ce2c893c06345ae9d9f72754bcd917c",
+      "sentences": 12
     },
     {
       "id": "lib-b21-tekoaly",

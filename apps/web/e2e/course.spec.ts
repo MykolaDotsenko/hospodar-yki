@@ -1,0 +1,197 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "./fixtures";
+import plan from "../../../learning/plans/course-v1.json" with { type: "json" };
+import training from "../../../learning/exercises/b1/audio-training/index.json" with { type: "json" };
+import lessons from "../../../learning/exercises/b1/audio-long/course-lessons-v1.json" with { type: "json" };
+
+/** LEARN-02, AC-03, MODE-05: «Курс за темами» — nine places at three stages, four skills in each unit, a new situation a week later. */
+const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
+  .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
+const unitOf = (id: string) => plan.items.find(u => u.id === id)!;
+const openCourse = async (page: Page) => {
+  await page.goto("./");
+  await expect(page.locator(".today")).toBeVisible();
+  await page.getByTestId("nav-course").click();
+  await expect(page.getByRole("heading", { name: "Курс за темами", level: 1 })).toBeFocused();
+};
+const openUnit = async (page: Page, id: string) => {
+  const stage = page.getByTestId(`course-stage-${unitOf(id).stage}`);
+  if (!(await stage.evaluate(e => (e as HTMLDetailsElement).open))) await stage.locator("summary").click();
+  await page.getByTestId(id).click();
+  await expect(page.locator("h1")).toBeFocused();
+};
+/** Puts finished evidence of a unit's steps on the device, as those tasks save it, on the given day. */
+const finish = (page: Page, unit: string, day: string) => page.evaluate(({ steps, day }) => new Promise<void>((done, fail) => {
+  const req = indexedDB.open("hospodar-yki:web:v1");
+  req.onerror = () => fail(req.error);
+  req.onsuccess = () => {
+    const tx = req.result.transaction("learner", "readwrite"), store = tx.objectStore("learner"), get = store.get("current");
+    get.onsuccess = () => { try {
+      const row = get.result, sample = row.state.diagnostics.at(-1), at = `${day}T09:00:00.000Z`, nextWeek = new Date(Date.parse(at) + 7 * 86400000).toISOString().slice(0, 10);
+      const add = (taskId: string, skill: string) => row.state.diagnostics.push({ ...sample, taskId, skill, status: "ungraded", completedAt: at });
+      for (const s of steps) for (const id of s.ids) {
+        if (s.kind === "form") {
+          row.state.cards[id] = { stage: 1, due: nextWeek, reviews: 1, failures: 0, lastCorrect: true, lastReviewed: at };
+          row.state.attempts.push({ taskId: id, firstAnswer: "x", firstCorrect: true, finalCorrect: true, transfer: "x", completedAt: at });
+        } else if (s.kind === "listening") add(s.heard, "listening");
+        else add(s.kind === "speaking" && id.startsWith("ctx-") ? `${id}-roleplay` : `${id}-transfer`, s.kind === "phrases" ? "writing" : s.kind);
+      }
+      if (store.keyPath === null) store.put(row, "current"); else store.put(row);
+      } catch (e) { fail(e); }
+    };
+    tx.oncomplete = () => { req.result.close(); done(); };
+    tx.onerror = () => fail(tx.error);
+  };
+}), { steps: unitOf(unit).steps.map(s => ({ ...s, heard: training.lessons.find(l => l.id === s.ids[0])?.questions[0]?.id ?? "" })), day });
+async function answerCard(page: Page, text: string, judgement = "Те саме за змістом") {
+  await page.getByRole("textbox").fill(text);
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: judgement }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill(`Uusi tilanne: ${text}`);
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено/)).toBeVisible();
+}
+
+test("LEARN-02 the learner starts the course at a stage: Home, the plan and the course lead to the same next step, a step's task names its unit and returns to it, and stopping keeps the place", async ({ page }) => {
+  await openCourse(page);
+  await expect(page).toHaveTitle("Курс за темами — Hospodar YKI");
+  const start = page.getByTestId("course-start");
+  await expect(start).toContainText("Це складність матеріалів, а не твій рівень.");
+  await expect(page.locator("details.part-rest[open]")).toHaveCount(0);                          // one question first: where to begin
+  expect(await serious(page)).toEqual([]);
+  await start.getByRole("radio", { name: /^B1 —/ }).check();
+  await start.getByRole("button", { name: "Почати курс" }).click();
+
+  const unit = unitOf("course-b1-identity");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Я і моє життя");
+  await expect(page.locator(".eyebrow")).toHaveText("Курс за темами · B1 · блок 1 з 9");
+  await expect(page.locator("main")).toContainText(unit.goal_uk);
+  await expect(page.locator(".course-steps li")).toHaveCount(6);
+  await expect(page.getByTestId("course-return")).toContainText("Відкриється через 7 днів після останнього кроку");
+  expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|бал/);
+  expect(await serious(page)).toEqual([]);
+
+  // Home and the plan offer the course's next step; the reason says why; nothing else of the four-in-turn rule leads.
+  await page.getByRole("button", { name: "На головну" }).click();
+  const today = page.locator(".today");
+  await expect(today).toContainText("Курс · Я і моє життя · B1. Прочитай: Tyttäreni opettaa minulle suomea");
+  await expect(today).toContainText("Чому це: наступний крок твого курсу, 1 з 6 у цьому блоці.");
+  await expect(today).not.toContainText("Потренуй");
+  await expect(page.getByTestId("nav-course")).toContainText("Ти тут: Я і моє життя · B1 · кроків зроблено: 0 з 6");
+  await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: курс за темами (Я і моє життя · B1).");
+  await page.getByRole("group", { name: "Або склади план заняття:" }).getByRole("button", { name: "30 хв" }).click();
+  const blocks = page.locator("[data-testid=plan-block]");
+  await expect(blocks).toHaveCount(3);
+  await expect(blocks.nth(0)).toContainText("Tyttäreni opettaa minulle suomea · Я і моє життя · B1");
+  await expect(blocks.nth(2)).toContainText("Фрази теми: 4 картки");
+  await expect(page.getByTestId("plan-course")).toBeVisible();
+
+  // A card step runs its four cards one after another and leads back to the unit; after a reload the step goes on where it was.
+  await blocks.nth(2).getByRole("button", { name: "Почати" }).click();
+  const banner = page.getByTestId("course-banner");
+  await expect(banner).toContainText("Курс · Я і моє життя · B1. Крок 3 з 6: фрази теми.");
+  await expect(page.locator(".eyebrow")).toContainText("1 з 4");
+  await answerCard(page, "vietän vapaa-aikaa metsässä");
+  await page.getByRole("button", { name: "Наступна картка" }).click();
+  await expect(page.locator(".eyebrow")).toContainText("2 з 4");
+  await banner.getByRole("button", { name: "Назад до блоку" }).click();
+  await expect(page.locator("h1")).toBeFocused();
+  await openCourse(page);
+  await page.getByRole("button", { name: "Продовжити курс" }).click();
+  await expect(page.getByTestId("course-step-phrases")).toContainText("зроблено 1 з 4");
+  await expect(page.getByTestId("course-go")).toContainText("Далі: прочитай");                  // one card is not a finished step
+  await page.getByTestId("course-step-phrases").click();
+  await expect(page.locator(".eyebrow")).toContainText("2 з 4");
+  await page.goBack();                                                                            // the phone's Back: to the unit too
+  await expect(page.getByTestId("course-step-phrases")).toBeVisible();
+
+  // Stopping keeps the place; the four skills lead Home again; continuing goes on from there.
+  await page.getByRole("button", { name: "До курсу" }).click();
+  await expect(page.getByTestId("course-next")).toContainText("зроблено кроків: 0 з 6");
+  await page.getByRole("button", { name: "Зупинити курс" }).click();
+  await expect(page.getByTestId("course-start")).toContainText("Твоє місце збережено: Я і моє життя · B1.");
+  await page.getByRole("button", { name: "На головну" }).click();
+  await expect(today).toContainText("Потренуй");
+  await page.getByRole("button", { name: "Змінити мету" }).click();
+  await page.getByRole("radio", { name: /^Курс за темами/ }).check();
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(today).toContainText("Курс · Я і моє життя · B1.");
+});
+
+test("AC-03 every step of a unit opens its own task, names the step and comes back to the unit — at each of the three stages", async ({ page }) => {
+  await openCourse(page);
+  const kinds = { reading: "прочитай", listening: "послухай", phrases: "фрази теми", form: "одна форма", speaking: "скажи", writing: "напиши" } as const;
+  for (const id of ["course-a22-services", "course-b1-housing", "course-b1plus-work"]) {
+    await openUnit(page, id);
+    for (const [i, s] of unitOf(id).steps.entries()) {
+      await page.getByTestId(`course-step-${s.kind}`).click();
+      await expect(page.getByTestId("course-banner")).toContainText(`Крок ${i + 1} з 6: ${kinds[s.kind as keyof typeof kinds]}.`);
+      await expect(page.locator("main h1")).toBeVisible();
+      await page.getByTestId("course-banner").getByRole("button", { name: "Назад до блоку" }).click();
+      await expect(page.getByTestId(`course-step-${s.kind}`)).toBeVisible();
+    }
+    await page.getByRole("button", { name: "До курсу" }).click();
+  }
+  await expect(page.getByTestId("course-stage-b1plus")).toHaveAttribute("open", "");              // the list is left as it was
+});
+
+test("LEARN-02 regular return: a finished unit comes back seven days later with a new situation of the same place, first on Home; done, it leaves the way to the next unit", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
+  await openCourse(page);
+  await page.getByRole("radio", { name: /^B1 —/ }).check();
+  await page.getByRole("button", { name: "Почати курс" }).click();
+  await page.getByTestId("course-step-phrases").click();
+  await answerCard(page, "vietän vapaa-aikaa metsässä");                                         // a first real save creates the record
+  await finish(page, "course-b1-identity", "2026-12-01");
+  await page.goto("./");
+  await expect(page.locator(".today")).toContainText("Курс · Житло та побут · B1.");               // the unit is finished: the next one leads
+  await page.getByTestId("nav-course").click();
+  await expect(page.getByTestId("course-b1-identity")).toContainText("пройдено · нова ситуація — через 7 днів");
+  await page.getByTestId("course-b1-identity").click();
+  await expect(page.getByTestId("course-unit-done")).toContainText("Блок пройдено. Тема повернеться новою ситуацією через 7 днів (08.12.2026).");
+  await expect(page.getByTestId("course-go")).toHaveText("Наступний блок: Житло та побут · B1");
+  expect(await serious(page)).toEqual([]);
+  // A finished form set opens its examples and rule again, and still leads back to the unit.
+  await page.getByTestId("course-step-form").click();
+  await page.locator(".panel").getByRole("button", { name: "Назад до блоку" }).click();
+  await expect(page.getByTestId("course-unit-done")).toBeVisible();
+  await expect(page.getByTestId("course-step-form")).toContainText("зроблено");
+
+  await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
+  await page.goto("./");
+  // The week-old checks come first (a delayed check, the unit's form on new sentences), then the unit's new situation.
+  const rest = page.locator(".today-rest li");
+  await expect(rest).toHaveCount(2);
+  await expect(rest.nth(0)).toContainText("Перевір на нових реченнях, без правила");
+  await expect(rest.nth(1)).toContainText("Курс · Я і моє життя · B1: нова ситуація.");
+  await rest.nth(1).getByRole("button").click();
+  await expect(page.getByTestId("course-banner")).toContainText("Нова ситуація після блоку.");
+  await answerCard(page, "Anteeksi, en ymmärtänyt. Voitko toistaa?");
+  await page.locator(".panel").getByRole("button", { name: "Назад до блоку" }).click();
+  await expect(page.getByTestId("course-return")).toContainText("зроблено");
+  await expect(page.getByTestId("course-go")).toHaveText("Наступний блок: Житло та побут · B1");
+});
+
+test("a B1+ course recording plays, asks its four questions before the text and counts the step when the result is saved", async ({ page }) => {
+  await openCourse(page);
+  await openUnit(page, "course-b1plus-identity");
+  await page.getByTestId("course-step-listening").click();
+  const lesson = lessons.lessons.find(l => l.id === "b1plus-nimi")!;
+  await expect(page.locator("main")).not.toContainText(lesson.segments_fi[0]!);                    // sound first
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  const audio = page.locator("audio").first();
+  await audio.evaluate((a: HTMLAudioElement) => { a.muted = true; return a.play(); });
+  await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.duration)).toBeCloseTo(lesson.duration_seconds, 0);
+  await page.getByRole("button", { name: "До питань" }).click();
+  for (const [i, q] of lesson.questions.entries()) {
+    await expect(page.getByText(`Питання ${i + 1} з 4`)).toBeVisible();
+    await page.getByLabel(q.options_fi[q.correct_index]!, { exact: true }).check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
+  await page.getByRole("button", { name: "Назад до блоку" }).last().click();
+  await expect(page.getByTestId("course-step-listening")).toHaveAttribute("data-done", "yes");
+  await expect(page.getByTestId("course-go")).toContainText("Далі: прочитай");
+});

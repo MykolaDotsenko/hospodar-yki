@@ -1882,6 +1882,102 @@
       }
     },
     {
+      "id": "lib-b11-kuntalaisaloite",
+      "level": "B1.1",
+      "text_type": "ohje",
+      "text_type_uk": "інструкція",
+      "theme_uk": "Суспільство",
+      "title_fi": "Näin voit vaikuttaa kotikunnassasi",
+      "word_count": 107,
+      "text_fi": "Haluatko, että leikkipuistoon tulee lisää penkkejä tai että kirjasto on auki myös sunnuntaisin? Voit vaikuttaa kotikuntasi asioihin myös vaalien välillä. Helpointa on antaa palautetta kunnan verkkosivuilla. Kerro lyhyesti, missä ongelma on ja mitä ehdotat. Jos asia on isompi, voit palautteen sijaan tehdä kuntalaisaloitteen. Suomen kansalaisuutta ei tarvita: riittää, että asut kunnassa. Aloitteen voi jättää verkossa tai paperilla. Kirjoita siihen, mitä kunnan pitäisi tehdä ja miksi. Pyydä myös naapureita allekirjoittamaan se, sillä monen ihmisen yhteinen toive huomataan helpommin. Kunnan täytyy vastata aloitteeseen, mutta sen ei ole pakko toteuttaa ehdotusta. Vastauksen saaminen voi kestää kuukausia, joten ole kärsivällinen. Monissa kunnissa järjestetään lisäksi asukasiltoja, joissa voi puhua suoraan päättäjien kanssa.",
+      "questions": [
+        {
+          "id": "lib-b11-kuntalaisaloite-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Tekstissä neuvotaan, miten asukas voi vaikuttaa kuntansa asioihin.",
+          "evidence_fi": "Voit vaikuttaa kotikuntasi asioihin myös vaalien välillä."
+        },
+        {
+          "id": "lib-b11-kuntalaisaloite-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Vain Suomen kansalaiset voivat ehdottaa kunnalle muutoksia.",
+            "Kunta toteuttaa aloitteen aina, jos siinä on monta nimeä.",
+            "Kunnan asukas voi vaikuttaa asioihin monella tavalla."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Jos asia on isompi, voit palautteen sijaan tehdä kuntalaisaloitteen"
+        },
+        {
+          "id": "lib-b11-kuntalaisaloite-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi aloitteeseen kannattaa pyytää myös naapureiden nimiä?",
+          "options_fi": [
+            "Koska yhteinen toive huomataan helpommin.",
+            "Koska yhden ihmisen aloitetta ei oteta vastaan.",
+            "Koska vastaus tulee silloin jo samana päivänä."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "monen ihmisen yhteinen toive huomataan helpommin"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "vaikuttaa",
+          "gloss_uk": "впливати",
+          "base_uk": "vaikuttaa — впливати (на що: johonkin)"
+        },
+        {
+          "term_fi": "vaalien",
+          "gloss_uk": "(між) виборами",
+          "base_uk": "vaalit — вибори (завжди у множині)"
+        },
+        {
+          "term_fi": "palautetta",
+          "gloss_uk": "відгук",
+          "base_uk": "palaute — відгук, зворотний зв'язок"
+        },
+        {
+          "term_fi": "kuntalaisaloitteen",
+          "gloss_uk": "ініціативу мешканців",
+          "base_uk": "kuntalaisaloite — офіційна пропозиція мешканців муніципалітету"
+        },
+        {
+          "term_fi": "kansalaisuutta",
+          "gloss_uk": "громадянства",
+          "base_uk": "kansalaisuus — громадянство"
+        },
+        {
+          "term_fi": "allekirjoittamaan",
+          "gloss_uk": "підписати",
+          "base_uk": "allekirjoittaa — підписувати"
+        },
+        {
+          "term_fi": "toteuttaa",
+          "gloss_uk": "втілювати",
+          "base_uk": "toteuttaa — здійснювати, втілювати"
+        },
+        {
+          "term_fi": "päättäjien",
+          "gloss_uk": "тими, хто ухвалює рішення",
+          "base_uk": "päättäjä — особа, яка ухвалює рішення"
+        }
+      ],
+      "speaking_transfer_fi": "Olet kunnan asukasillassa. Kerro, mitä haluaisit muuttaa omassa asuinpaikassasi ja miksi.",
+      "writing_transfer_fi": "Kirjoita kunnalle lyhyt palaute: kerro, mikä ongelma on, missä se on ja mitä ehdotat.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-course",
+        "content_hash": "sha256:58b4eaada1d67c0c0fd8fa187f734c0b5fabb464f72b61d36cd51dc396006c9e"
+      }
+    },
+    {
       "id": "lib-b12-vuokrat",
       "level": "B1.2",
       "text_type": "uutinen",
@@ -2839,6 +2935,198 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-library2",
         "content_hash": "sha256:4496883ab3ec3fc2b650dbbf8c626fb6291ffe4e5b4f09e702776b61eedb682e"
+      }
+    },
+    {
+      "id": "lib-b12-mista-kotoisin",
+      "level": "B1.2",
+      "text_type": "mielipide",
+      "text_type_uk": "думка",
+      "theme_uk": "Друзі й родина",
+      "title_fi": "Kysy minulta muustakin kuin kotimaastani",
+      "word_count": 126,
+      "text_fi": "Olen asunut Suomessa neljä vuotta, ja lähes jokainen uusi tuttavuus alkaa samalla kysymyksellä: mistä olet kotoisin? Ymmärrän, että kysyjä on yleensä ystävällinen ja aidosti kiinnostunut. Silti toivon joskus, että keskustelu alkaisi jostakin muusta. Kun ensimmäinen kysymys koskee kotimaatani, minusta tulee heti sen edustaja. Minulta kysytään politiikasta, ruoasta ja säästä, mutta harvoin siitä, mitä teen työkseni tai mistä innostun. Olen kuitenkin myös sähköasentaja, kuorolaulaja ja kahden koululaisen isä. Joku voi sanoa, että olen liian herkkä ja että kysymys on vain tapa aloittaa keskustelu. Tiedän sen hyvin, enkä loukkaannu kysymyksestä. Kotimaa on tärkeä osa minua, mutta se ei kerro minusta kaikkea. Siksi ehdotan pientä kokeilua: kysy uudelta tuttavalta ensin, mitä hän tekee mielellään viikonloppuisin. Kotimaasta ehditte puhua myöhemmin, kun olette jo tutustuneet. Silloin kysymys tuntuu kiinnostukselta eikä lokeroinnilta.",
+      "questions": [
+        {
+          "id": "lib-b12-mista-kotoisin-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Kirjoittaja toivoo, että uuteen ihmiseen tutustutaan muutenkin kuin kotimaan kautta.",
+          "evidence_fi": "Silti toivon joskus, että keskustelu alkaisi jostakin muusta."
+        },
+        {
+          "id": "lib-b12-mista-kotoisin-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Maahan muuttaneen ei pitäisi koskaan puhua kotimaastaan töissä.",
+            "Ihmiseltä kannattaa kysyä muustakin kuin hänen kotimaastaan.",
+            "Suomalaiset eivät ole kiinnostuneita uusista tuttavistaan."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Kotimaa on tärkeä osa minua, mutta se ei kerro minusta kaikkea"
+        },
+        {
+          "id": "lib-b12-mista-kotoisin-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi kirjoittaja ei halua, että keskustelu alkaa aina kotimaasta?",
+          "options_fi": [
+            "Koska hän ei enää muista kotimaataan hyvin.",
+            "Koska hän loukkaantuu jokaisesta kysymyksestä.",
+            "Koska hänestä tulee silloin vain maansa edustaja."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "minusta tulee heti sen edustaja"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "tuttavuus",
+          "gloss_uk": "знайомство",
+          "base_uk": "tuttavuus — знайомство"
+        },
+        {
+          "term_fi": "aidosti",
+          "gloss_uk": "щиро, справді",
+          "base_uk": "aidosti — щиро, справді"
+        },
+        {
+          "term_fi": "edustaja",
+          "gloss_uk": "представник",
+          "base_uk": "edustaja — представник"
+        },
+        {
+          "term_fi": "innostun",
+          "gloss_uk": "захоплююся",
+          "base_uk": "innostua — захоплюватися (чим: jostakin)"
+        },
+        {
+          "term_fi": "herkkä",
+          "gloss_uk": "вразливий",
+          "base_uk": "herkkä — вразливий, чутливий"
+        },
+        {
+          "term_fi": "loukkaannu",
+          "gloss_uk": "не ображаюся",
+          "base_uk": "loukkaantua — ображатися; enkä loukkaannu — і не ображаюся"
+        },
+        {
+          "term_fi": "kokeilua",
+          "gloss_uk": "експеримент",
+          "base_uk": "kokeilu — експеримент, спроба"
+        },
+        {
+          "term_fi": "lokeroinnilta",
+          "gloss_uk": "навішуванням ярликів",
+          "base_uk": "lokerointi — навішування ярликів, «розкладання людей по поличках»"
+        }
+      ],
+      "speaking_transfer_fi": "Tapaat uuden työkaverin. Esittele itsesi niin, että kerrot muutakin kuin sen, mistä tulet.",
+      "writing_transfer_fi": "Kirjoita kirjoittajalle lyhyt vastaus: oletko samaa mieltä? Anna esimerkki omasta elämästäsi.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-course",
+        "content_hash": "sha256:4be0e4aa3013db129103b15a3a7358b039ea91e7c428c3c90090c74817bf161c"
+      }
+    },
+    {
+      "id": "lib-b12-nettivaraus",
+      "level": "B1.2",
+      "text_type": "uutinen",
+      "text_type_uk": "новина",
+      "theme_uk": "Послуги",
+      "title_fi": "Kampaamo ei enää vastaa puhelimeen",
+      "word_count": 127,
+      "text_fi": "Yhä useampi parturi ja kampaamo ottaa varauksia vain verkossa. Mäntylän keskustassa puhelinvarauksista on luopunut jo neljä liikettä kuudesta. Yrittäjien mukaan syy on ennen kaikkea käytännöllinen: puhelin soi juuri silloin, kun asiakas istuu tuolissa. – Ennen jouduin keskeyttämään työni kymmeniä kertoja päivässä, kertoo kampaaja Juha Salmi. Nyt asiakas näkee vapaat ajat itse ja saa muistutuksen puhelimeensa edellisenä päivänä. Salmen mukaan unohtuneita aikoja on selvästi vähemmän kuin ennen. Kaikki eivät kuitenkaan ole muutokseen tyytyväisiä, etenkään iäkkäät asiakkaat. Eläkeläinen Raili Kosonen jäi keväällä ilman aikaa juuri ennen tyttärensä häitä, koska hänellä ei ole älypuhelinta eikä tietokonetta. – Tuntuu, ettei minua enää haluta asiakkaaksi, hän sanoo. Mäntylän eläkeläisyhdistys ehdottaakin, että liikkeet varaisivat tunnin päivässä soittajille. Salmi pitää ajatusta hyvänä ja aikoo kokeilla sitä syyskuussa. Muutkin liikkeet ovat luvanneet harkita puhelintuntia, jos kokeilu onnistuu.",
+      "questions": [
+        {
+          "id": "lib-b12-nettivaraus-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Monet kampaamot ottavat varauksia vain verkossa, eikä se sovi kaikille asiakkaille.",
+          "evidence_fi": "Yhä useampi parturi ja kampaamo ottaa varauksia vain verkossa."
+        },
+        {
+          "id": "lib-b12-nettivaraus-main",
+          "type": "single_choice",
+          "prompt_fi": "Mikä on tekstin tärkein ajatus?",
+          "options_fi": [
+            "Verkkovaraus helpottaa yrittäjän työtä, mutta osa asiakkaista jää ulkopuolelle.",
+            "Kampaamot nostavat hintojaan, koska puhelinpalvelu on tullut niille kalliiksi.",
+            "Eläkeläiset haluavat, että verkkovaraukset kielletään kokonaan Mäntylässä."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Kaikki eivät kuitenkaan ole muutokseen tyytyväisiä"
+        },
+        {
+          "id": "lib-b12-nettivaraus-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi Juha Salmi luopui puhelinvarauksista?",
+          "options_fi": [
+            "Koska verkkovaraus oli hänelle ilmainen.",
+            "Koska puhelin keskeytti hänen työnsä jatkuvasti.",
+            "Koska asiakkaat eivät halunneet enää soittaa."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Ennen jouduin keskeyttämään työni kymmeniä kertoja päivässä"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "luopunut",
+          "gloss_uk": "відмовилися",
+          "base_uk": "luopua — відмовлятися (від чого: jostakin)"
+        },
+        {
+          "term_fi": "käytännöllinen",
+          "gloss_uk": "практична",
+          "base_uk": "käytännöllinen — практичний"
+        },
+        {
+          "term_fi": "keskeyttämään",
+          "gloss_uk": "переривати",
+          "base_uk": "keskeyttää — переривати"
+        },
+        {
+          "term_fi": "muistutuksen",
+          "gloss_uk": "нагадування",
+          "base_uk": "muistutus — нагадування"
+        },
+        {
+          "term_fi": "tyytyväisiä",
+          "gloss_uk": "задоволені",
+          "base_uk": "tyytyväinen — задоволений (чим: johonkin)"
+        },
+        {
+          "term_fi": "eläkeläisyhdistys",
+          "gloss_uk": "об'єднання пенсіонерів",
+          "base_uk": "eläkeläisyhdistys — об'єднання пенсіонерів"
+        },
+        {
+          "term_fi": "kokeilla",
+          "gloss_uk": "спробувати",
+          "base_uk": "kokeilla — пробувати, випробувати"
+        },
+        {
+          "term_fi": "harkita",
+          "gloss_uk": "обміркувати",
+          "base_uk": "harkita — обмірковувати, розглядати"
+        }
+      ],
+      "speaking_transfer_fi": "Haluat varata ajan, mutta liike ottaa varauksia vain verkossa. Käy paikan päällä ja kerro, miksi se ei onnistu sinulta.",
+      "writing_transfer_fi": "Kirjoita kampaamolle lyhyt palaute: mikä verkkovarauksessa on hyvää ja mikä huonoa sinun kannaltasi?",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-22-course",
+        "content_hash": "sha256:1b888e243660a0f0d8109449dcc827d2b9c382e91216a63a3b9f58de90e1da12"
       }
     },
     {

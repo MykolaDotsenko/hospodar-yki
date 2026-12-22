@@ -14,12 +14,14 @@ import { useEffect, useRef } from "react";
 export type NavNote = { place: string; text: string };
 export type Nav<V extends string = string, P extends string = string> = {
   view: V; place: P | null; startId: string | null; workshop: boolean; note: NavNote | null;
+  /** The course unit a task was opened from («Курс за темами»), so Back and a reload keep the way back to it. */
+  course: string | null;
 };
 
 const KEY = "hospodar";
 
 /** One string per screen state: two navigations to the same screen state make one history entry, not two. */
-export const screenKey = (n: Nav) => JSON.stringify([n.view, n.place, n.startId, n.workshop, n.note]);
+export const screenKey = (n: Nav) => JSON.stringify([n.view, n.place, n.startId, n.workshop, n.note, n.course]);
 
 /**
  * The screen an entry names: `null` for an entry this app did not write (a `#fragment` link: the hash route handles it),
@@ -31,13 +33,13 @@ export function readEntry<V extends string, P extends string>(state: unknown, vi
   if (!raw || typeof raw !== "object") return null;
   const { v, id, nav } = raw as { v?: unknown; id?: unknown; nav?: Record<string, unknown> };
   if (v !== 1 || typeof id !== "string" || !nav || typeof nav !== "object") return "invalid";
-  const { view, place, startId, workshop, note } = nav;
+  const { view, place, startId, workshop, note, course = null } = nav;                 // an entry from before the course has none
   const noteOk = note === null || (!!note && typeof note === "object" &&
     typeof (note as NavNote).place === "string" && typeof (note as NavNote).text === "string");
   if (!views.includes(view as V) || !(place === null || places.includes(place as P)) || (view === "place" && place === null) ||
-      !(startId === null || typeof startId === "string") || typeof workshop !== "boolean" || !noteOk) return "invalid";
+      !(startId === null || typeof startId === "string") || typeof workshop !== "boolean" || !noteOk || !(course === null || typeof course === "string")) return "invalid";
   return { id, nav: { view: view as V, place: place as P | null, startId: startId as string | null, workshop,
-    note: note ? { place: (note as NavNote).place, text: (note as NavNote).text } : null } };
+    note: note ? { place: (note as NavNote).place, text: (note as NavNote).text } : null, course: course as string | null } };
 }
 
 const entryOf = (id: string, nav: Nav) => ({ [KEY]: { v: 1, id, nav } });

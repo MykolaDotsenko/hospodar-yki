@@ -12,6 +12,9 @@ on:
       - assets/audio/reading-library/**
       - learning/exercises/b1/reading-library/graded-reading-v1.json
       - scripts/render_library_audio.py
+      - assets/audio/long/**
+      - learning/exercises/b1/audio-long/course-lessons-v1.json
+      - scripts/render_course_listening.py
       - assets/audio/dialogues/**
       - learning/exercises/b1/contextual/dialogues-v1.json
       - learning/exercises/b1/contextual/negotiation-moves-v1.json
@@ -35,6 +38,9 @@ on:
       - assets/audio/reading-library/**
       - learning/exercises/b1/reading-library/graded-reading-v1.json
       - scripts/render_library_audio.py
+      - assets/audio/long/**
+      - learning/exercises/b1/audio-long/course-lessons-v1.json
+      - scripts/render_course_listening.py
       - assets/audio/dialogues/**
       - learning/exercises/b1/contextual/dialogues-v1.json
       - learning/exercises/b1/contextual/negotiation-moves-v1.json
@@ -61,6 +67,8 @@ jobs:
       - run: python3 scripts/render_exam_audio.py --check
       # Read-aloud recordings of the reading library: each file matches its manifest row, the printed text and the spoken form it was made from.
       - run: python3 scripts/render_library_audio.py --check
+      # Course listening (B1+): recording, transcript and subtitles still match the lesson text they were made from.
+      - run: python3 scripts/render_course_listening.py --check
       # The dialogue partner's lines: each file matches its manifest row, the printed line and the spoken form it was made from.
       - run: python3 scripts/render_dialogue_audio.py --check
       # The sentences of the form → meaning sets: each file matches its manifest row and the printed sentence.

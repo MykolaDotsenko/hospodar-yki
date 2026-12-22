@@ -1,7 +1,10 @@
 import { useEffect, useRef } from "react";
-import { blockProgress, delayedTransferQueue, dueCheckDays, planSession, PLACE_IDS, SESSION_MINUTES, skillRetentionQueue, skillRetentionTaskId, YKI_SKILLS,
+import { blockProgress, localDate, delayedTransferQueue, dueCheckDays, planSession, PLACE_IDS, SESSION_MINUTES, skillRetentionQueue, skillRetentionTaskId, YKI_SKILLS,
   type DueCheckDay, type LearnerState, type PlaceId, type SessionBlock, type SessionChoice, type SessionMinutes, type SessionPlan, type YkiSkill } from "@hospodar/domain";
 import { PLAN_DRAFTS, sessionCandidates, taskInfo } from "../content/session.ts";
+import { courseCandidates, courseTask, courseUnit } from "../content/course.ts";
+import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
+import { inputSets } from "../content/structuredInput.ts";
 import { familyInfo } from "../content/workshop.ts";
 import { places } from "../content/places.ts";
 import { wordCards } from "../content/words.ts";
@@ -11,17 +14,19 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { pictureMissions } from "../content/pictureMissions.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
-import { checkDaysUk } from "../ui/formatUk.ts";
+import { checkDaysUk, countUk } from "../ui/formatUk.ts";
 
 /** A plan lives only in memory for this page visit (MOT-11: nothing about it is stored without consent). */
-export interface ActiveSession { plan: SessionPlan; choice: SessionChoice }
-export type PlanTarget = "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external" | "pictures";
+/** `course`: the unit the learner goes from while «Курс за темами» leads the new tasks (goals.ts), null when it does not. */
+export interface ActiveSession { plan: SessionPlan; choice: SessionChoice; course: { at: string | null } | null }
+export type PlanTarget = "meaning" | "discovery" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external" | "pictures";
 
 const KIND_UK: Record<SessionBlock["kind"], string> = { review: "Повторення", weak_spot: "Слабке місце", new_task: "Нова справа" };
 const placeTitle = (id: PlaceId | null) => (id ? places.find(p => p.id === id)?.title_uk ?? null : null);
 
-export function makeSession(state: LearnerState, choice: SessionChoice, now: Date = new Date()): ActiveSession {
-  return { plan: planSession(state, sessionCandidates(state, now), choice, { now, allowDrafts: PLAN_DRAFTS }), choice };
+export function makeSession(state: LearnerState, choice: SessionChoice, course: ActiveSession["course"] = null, now: Date = new Date()): ActiveSession {
+  const candidates = { ...sessionCandidates(state, now), ...(course ? { course: courseCandidates(state, { at: course.at, goals: choice.goals }, localDate(now)) } : {}) };
+  return { plan: planSession(state, candidates, choice, { now, allowDrafts: PLAN_DRAFTS }), choice, course };
 }
 
 /** Which missions the block's later recalls come from: «місії із зовнішнім джерелом», «місії з живим голосом» or both. */
@@ -38,11 +43,12 @@ function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = []): { ti
     const n = (k: string) => b.items.filter(i => i.kind === k).length;
     // a due practice card is a phrase or task — or a word the learner marked in a text (named as a word)
     const words = b.items.filter(i => i.kind === "phrase" && wordCards.some(c => c.id === i.id)).length, phrases = n("phrase") - words;
-    const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, phrases && `фрази — ${phrases}`, words && `мої слова — ${words}`, n("grammar") && `граматика — ${n("grammar")}`,
+    const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, phrases && `фрази — ${phrases}`, words && `мої слова — ${words}`, n("grammar") && `граматика — ${n("grammar")}`, n("form") && `форма на нових реченнях — ${n("form")}`,
       n("recall") && `відповідь з пам'яті — ${n("recall")}`].filter(Boolean);
     const why = [b.reasons.includes("DELAYED_CHECK_DUE")
       ? `${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"} — так видно, що справді залишилося в пам'яті` : null,
       b.reasons.includes("PHRASES_DUE") || b.reasons.includes("GRAMMAR_DUE") ? "настав запланований день повторення" : null,
+      b.reasons.includes("FORM_CHECK_DUE") ? "минув тиждень, відколи ти розбирав(ла) форму" : null,
       b.reasons.includes("RECALL_DUE") ? `настав день, який назвало завдання ${recallKinds(b)}` : null].filter(Boolean).join("; ");
     return { title: `Повтори: ${parts.join(", ")}`, place: null,
       why: `Чому зараз: ${why}.${b.later > 0 ? ` Ще ${b.later} — іншим разом, надолужувати не треба.` : ""}` };
@@ -54,6 +60,12 @@ function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = []): { ti
         ? "Чому зараз: минув тиждень після практики — нове завдання покаже, чи помилка не повертається."
         : "Чому: тут перша відповідь була неправильною щонайменше у двох різних завданнях. Нові завдання — впереміш." };
   }
+  if (b.course) {
+    const unit = courseUnit(b.course.unit)!, first = courseTask(b.items[0]!.id), back = b.course.step === "return";
+    const cards = b.items.length > 1;
+    return { title: cards ? `${COURSE_STEP_UK[b.course.step as "phrases"]}: ${countUk(b.items.length, ["картка", "картки", "карток"])}` : first.title, ...(first.lang === "fi" && !cards ? { titleLang: "fi" as const } : {}), place: unitName(unit),
+      why: back ? "Чому зараз: минув тиждень після блоку курсу — та сама тема в новій ситуації." : "Чому: наступний крок твого курсу за темами." };
+  }
   const t = taskInfo(b.items[0]!.id);
   const why = [b.reasons.includes("CHOSEN_SKILL") ? "ти обрав(ла) цю навичку" : null,
     b.reasons.includes("CHOSEN_PLACE") ? "ти обрав(ла) це місце" : null,
@@ -64,7 +76,7 @@ function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = []): { ti
   return { title: t ? t.title_fi : b.items[0]!.id, titleLang: "fi", place: placeTitle(b.place), why: `Чому: ${why.join("; ")}.` };
 }
 export function SessionPlanPanel({ state, session, onSession, go }: {
-  state: LearnerState; session: ActiveSession; onSession: (s: ActiveSession | null) => void; go: (v: PlanTarget, id: string | null) => void;
+  state: LearnerState; session: ActiveSession; onSession: (s: ActiveSession | null) => void; go: (v: PlanTarget, id: string | null, course?: string | null) => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const created = session.plan.createdAt;
@@ -72,7 +84,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
   const { plan, choice } = session;
   const progress = plan.blocks.map(b => blockProgress(b, state, plan.createdAt));
   const current = progress.findIndex(p => !p.complete);
-  const rechoose = (next: Partial<SessionChoice>) => onSession(makeSession(state, { ...choice, ...next }));
+  const rechoose = (next: Partial<SessionChoice>) => onSession(makeSession(state, { ...choice, ...next }, session.course));
   /** The days and areas of this block's own delayed checks (a short plan may hold only some of today's). */
   const checkDaysOf = (b: SessionBlock): DueCheckDay[] => {
     const ids = new Set(b.items.filter(i => i.kind === "delayed").map(i => i.id));
@@ -85,9 +97,11 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
   function open(b: SessionBlock, i: number) {
     const next = progress[i]!.pending[0] ?? b.items[0]!;
     if (b.kind === "weak_spot") return go("workshop", null);
+    if (b.course) { const t = courseTask(next.id); return go(t.view, t.id, b.course.unit); }
     if (next.kind === "delayed") return go("retention", null);
     if (next.kind === "phrase") return go("practice", next.id);
     if (next.kind === "grammar") return go("mission", next.id);
+    if (next.kind === "form") return go(inputSets.some(s => s.id === next.id) ? "meaning" : "discovery", next.id);
     // `<mission>-later`: straight into the recall, on the screen of its mission's kind
     if (next.kind === "recall") return go(pictureMissions.some(m => m.lesson.lesson_id === next.id) ? "pictures" : "external", next.done);
     const t = taskInfo(next.id);
@@ -115,6 +129,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
         </select>
       </div>
 
+      {session.course && <p className="muted" data-testid="plan-course">Нові завдання — з курсу за темами. Обереш навичку чи місце — план візьме інші завдання.</p>}
       {plan.missing === "CHOSEN_TASKS_TOO_LONG" && <p className="feedback" role="status">Нове завдання з таким вибором не вміщується в час, що лишився (письмо — приблизно 15 хв). Обери довше заняття або іншу навичку.</p>}
       {plan.missing === "NO_TASK_FOR_CHOICE" && <p className="feedback" role="status">З таким вибором нових завдань уже немає — спробуй іншу навичку чи місце.</p>}
       {plan.blocks.length === 0 && plan.missing === null && <p className="feedback" role="status">Поки немає завдань для плану на цьому пристрої.</p>}

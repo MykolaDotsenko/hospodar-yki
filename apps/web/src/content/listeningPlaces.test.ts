@@ -13,7 +13,7 @@ describe("where it is said (evidence-guided-listening): every LEARN recording wi
   it("where it is said: every question of every synthetic theme recording and of every long lesson has its place in the transcript — one quote, said once, no two quotes of a lesson overlapping", () => {
     const withPlaces = listeningLessons.filter(l => l.narrators_type !== "human_single_narrator_public_domain_reading");
     expect(trainingLessons.length).toBeGreaterThanOrEqual(18 + 2);                          // nine dialogues, nine notices, the LEARN inference texts
-    expect(withPlaces.length).toBe(trainingLessons.length + 4);                             // + the four LEARN long lessons
+    expect(withPlaces.length).toBe(trainingLessons.length + 4 + 3);                         // + the four LEARN long lessons and the three of the course
     for (const l of withPlaces) {
       const places = placesOf(l);
       expect(places.map(p => p.questionId), l.id).toEqual(l.questions.map(q => q.id));
@@ -69,7 +69,7 @@ describe("where it is said (evidence-guided-listening): every LEARN recording wi
 
   it("where it is said: in a long lesson the replay starts inside the subtitle cue that holds the quote, never after the quote's own cue began to end", () => {
     const long = listeningLessons.filter(l => cuesFor(l).length > 0);
-    expect(long.length).toBe(4);
+    expect(long.length).toBe(4 + 3);
     for (const l of long) {
       const text = mediaFor(l).transcript!, cues = cuesFor(l), anchors = anchorsFor(l);
       expect(anchors.map(a => a.seconds), l.id).toEqual(cues.map(c => c.start));

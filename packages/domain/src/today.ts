@@ -6,16 +6,19 @@
  *   1. a delayed 7/14/30 check that is due (independent delayed transfer is the outcome that matters)
  *   2. phrases the learner did not recall last time (spaced retrieval of confirmed problem items)
  *   3. grammar items scheduled for today
- *   4. a later own recall the learner was given at the end of a mission — external source or live voice + photo (the day it named has come)
- *   5. brand-new learner → the short starting diagnostic
- *   6. the skill the learner chose as «фокус навчання» (MODE-05, LEARN-03: an explicit choice, changeable any time);
+ *   4. a form the learner worked out a week ago, now on new sentences and without the rule (corpusDiscovery.ts, structuredInput.ts)
+ *   5. a later own recall the learner was given at the end of a mission — external source or live voice + photo (the day it named has come)
+ *   6. a course unit finished a week ago comes back with a new situation (course.ts; only while the learner follows the course)
+ *   7. the next step of the course, while the learner follows it (LEARN-02: an explicit choice, like the focus below)
+ *   8. brand-new learner → the short starting diagnostic
+ *   9. without the course: the skill the learner chose as «фокус навчання» (MODE-05, LEARN-03, changeable any time);
  *      without a focus, a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity)
  * Deterministic, explainable, never a level or readiness estimate. The learner can always choose something else.
  */
 import { skillTotals, type LearnerState, type Skill } from "./learner.ts";
 
-export type TodayKind = "delayed_check" | "phrase_review" | "grammar_review" | "own_recall" | "diagnostic" | "skill_practice";
-export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "start_here" | "never_practised" | "least_practised" | "chosen_focus";
+export type TodayKind = "delayed_check" | "phrase_review" | "grammar_review" | "form_check" | "own_recall" | "course_return" | "course_step" | "diagnostic" | "skill_practice";
+export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "week_later" | "chosen_course" | "start_here" | "never_practised" | "least_practised" | "chosen_focus";
 export interface TodayAction { kind: TodayKind; reason: TodayReason; count: number; skill: Skill | null }
 export interface TodayInput {
   delayedDue: number; phrasesDue: number; grammarDue: number;
@@ -26,6 +29,10 @@ export interface TodayInput {
   practice: Record<Skill, number>;
   /** The learner's own skill focus (goals.ts focusSkill): new practice comes from it instead of the least practised skill. */
   focus?: Skill | null;
+  /** Form sets whose seven-day check on new sentences is open today (structuredInput.ts, corpusDiscovery.ts). */
+  formChecksDue?: number;
+  /** The course the learner follows (goals.ts followedCourse): how many of its returns are open and whether a step is left. */
+  course?: { returnsDue: number; hasStep: boolean } | null;
 }
 const SKILL_ORDER: Skill[] = ["reading", "listening", "writing", "speaking"];
 const count = (n: number) => (Number.isInteger(n) && n > 0 ? n : 0);
@@ -67,8 +74,13 @@ export function todayPlan(input: TodayInput): TodayAction[] {
   if (count(input.delayedDue)) plan.push({ kind: "delayed_check", reason: "due_today", count: count(input.delayedDue), skill: null });
   if (count(input.phrasesDue)) plan.push({ kind: "phrase_review", reason: "missed_last_time", count: count(input.phrasesDue), skill: null });
   if (count(input.grammarDue)) plan.push({ kind: "grammar_review", reason: "scheduled_today", count: count(input.grammarDue), skill: null });
+  if (count(input.formChecksDue ?? 0)) plan.push({ kind: "form_check", reason: "week_later", count: count(input.formChecksDue ?? 0), skill: null });
   if (count(input.recallsDue ?? 0)) plan.push({ kind: "own_recall", reason: "named_day", count: count(input.recallsDue ?? 0), skill: null });
+  if (input.course && count(input.course.returnsDue)) plan.push({ kind: "course_return", reason: "week_later", count: count(input.course.returnsDue), skill: null });
+  const courseLeads = !!input.course?.hasStep;
+  if (courseLeads) plan.push({ kind: "course_step", reason: "chosen_course", count: 0, skill: null });
   if (!input.hasAnyEvidence) plan.push({ kind: "diagnostic", reason: "start_here", count: 0, skill: null });
+  else if (courseLeads) { /* the course decides which skill comes next */ }
   else if (input.focus && SKILL_ORDER.includes(input.focus))
     plan.push({ kind: "skill_practice", reason: "chosen_focus", count: count(input.practice[input.focus]), skill: input.focus });
   else {

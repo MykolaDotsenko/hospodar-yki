@@ -10,17 +10,21 @@
  *   3. Нова справа — a task the learner has never tried, ranked by the parity-tested R06 ranker over the four YKI skills
  *      (least-practised skill first; exposure, never mastery). Every session of 20 minutes or more keeps 10 minutes for
  *      something new. Several new tasks go to different skills unless the learner chose one skill.
+ *      While the learner follows «Курс за темами» (course.ts) and picks no skill or place, the new part is the course
+ *      instead: its open return first, then its next steps in the course order; a step too long for the time left (a
+ *      message of ≈15 minutes in a 10-minute plan) waits for a longer plan and the next one that fits is taken.
  * Minutes are editorial estimates shown as «≈»: no timer, no streak, no notification, nothing stored (MOT-03/11).
  * Writing and speaking stay ungraded: the plan never produces a level, score or readiness estimate (R6-06/08).
  */
 import type { LearnerState } from "./learner.ts";
+import type { CourseStepKind } from "./course.ts";
 import { YKI_SKILLS, type PlaceId, type YkiSkill } from "./places.ts";
 import { rankR06Tasks, type R06Task } from "./r06.ts";
 
 export const SESSION_MINUTES = Object.freeze([10, 20, 30] as const);
 export type SessionMinutes = typeof SESSION_MINUTES[number];
-/** Editorial estimates in minutes (not measured): one delayed check, one phrase card, one grammar task, one short answer from memory. */
-export const REVIEW_COST = Object.freeze({ delayed: 5, phrase: 2, grammar: 3, recall: 3 } as const);
+/** Editorial estimates in minutes (not measured): one delayed check, one phrase card, one grammar task, one form check on new sentences, one short answer from memory. */
+export const REVIEW_COST = Object.freeze({ delayed: 5, phrase: 2, grammar: 3, form: 4, recall: 3 } as const);
 export const REVIEW_BLOCK_MAX = 10;
 export const WEAK_SPOT_MINUTES = 10;
 /** From 20 minutes on, this much stays free for a new task. */
@@ -33,7 +37,7 @@ export type EvidenceStore = "attempts" | "diagnostics" | "retention";
  * learner saves evidence for `done` in `store` after the plan was made — the FINAL step, so a task paused after its first
  * part (e.g. a writing draft saved before the model, rewrite and new situation) is never shown as done.
  */
-export interface PlanItem { kind: "delayed" | "phrase" | "grammar" | "recall" | "weak" | "task"; id: string; store: EvidenceStore; prefix: string; done: string }
+export interface PlanItem { kind: "delayed" | "phrase" | "grammar" | "form" | "recall" | "weak" | "task" | "course"; id: string; store: EvidenceStore; prefix: string; done: string }
 export interface SessionTask {
   id: string; skill: YkiSkill; place: PlaceId | null; minutes: number;
   /** Evidence task ids of this task start with this (listening questions share one prefix). */
@@ -46,20 +50,26 @@ export interface SessionTask {
 }
 export interface SessionCandidates {
   review: { delayed: { id: string; prefix: string }[]; phrases: string[]; grammar: string[];
+    /** Form sets whose seven-day check is open today, oldest first; done = a new record of the set. */
+    forms?: string[];
     /** Missions whose later own recall is open today (laterRecall.ts: external-source and live-voice picture missions), oldest first; done = its `-later` record. */
     recalls?: string[] };
   /** The «Майстерня» family to work on, if any: its never-seen interleaved set. */
   weakSpot: { family: string; retestDue: boolean; set: string[] } | null;
   tasks: SessionTask[];
+  /** What the course offers now, in its own order (course.ts courseMoves); empty or absent when the learner does not follow it. */
+  course?: CourseCandidate[];
 }
+/** One course step (its tasks still to do) or one open return, as a part of a plan. */
+export interface CourseCandidate { unit: string; step: CourseStepKind | "return"; skill: YkiSkill | null; place: PlaceId; minutes: number; items: PlanItem[] }
 export interface SessionChoice {
   minutes: SessionMinutes; skill?: YkiSkill | null; place?: PlaceId | null;
   /** The learner's own goal places (first run / «Моя мета»): preferred among equals, never a filter. */
   goals?: readonly PlaceId[];
 }
 export type SessionReason =
-  | "DELAYED_CHECK_DUE" | "PHRASES_DUE" | "GRAMMAR_DUE" | "RECALL_DUE" | "WEAK_SPOT_RETEST_DUE" | "WEAK_SPOT"
-  | "NEW_TASK" | "NEVER_PRACTISED_SKILL" | "LEAST_PRACTISED_SKILL" | "CHOSEN_SKILL" | "CHOSEN_PLACE" | "GOAL_PLACE";
+  | "DELAYED_CHECK_DUE" | "PHRASES_DUE" | "GRAMMAR_DUE" | "FORM_CHECK_DUE" | "RECALL_DUE" | "WEAK_SPOT_RETEST_DUE" | "WEAK_SPOT"
+  | "COURSE_STEP" | "COURSE_RETURN" | "NEW_TASK" | "NEVER_PRACTISED_SKILL" | "LEAST_PRACTISED_SKILL" | "CHOSEN_SKILL" | "CHOSEN_PLACE" | "GOAL_PLACE";
 export interface SessionBlock {
   kind: "review" | "weak_spot" | "new_task";
   minutes: number;
@@ -73,6 +83,8 @@ export interface SessionBlock {
   later: number;
   /** New task only: saved answers in this skill so far (exposure, not mastery). */
   exposure: number | null;
+  /** New task only, while the learner follows the course: the unit and the step it comes from. */
+  course?: { unit: string; step: CourseStepKind | "return" };
 }
 export interface SessionPlan {
   minutes: SessionMinutes; total: number; blocks: SessionBlock[]; createdAt: string;
@@ -105,11 +117,12 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
   let remaining: number = choice.minutes;
   const reserve = choice.minutes >= 20 ? NEW_TASK_RESERVE : 0;
 
-  // 1. Повторення: delayed checks → phrases → grammar → own recalls, within the review budget.
+  // 1. Повторення: delayed checks → phrases → grammar → form checks → own recalls, within the review budget.
   const queue: PlanItem[] = [
     ...candidates.review.delayed.map(d => ({ kind: "delayed" as const, id: d.id, store: "retention" as const, prefix: d.prefix, done: d.prefix })),
     ...candidates.review.phrases.map(id => ({ kind: "phrase" as const, id, store: "diagnostics" as const, prefix: id, done: id })),
     ...candidates.review.grammar.map(id => ({ kind: "grammar" as const, id, store: "attempts" as const, prefix: id, done: id })),
+    ...(candidates.review.forms ?? []).map(id => ({ kind: "form" as const, id, store: "attempts" as const, prefix: id, done: id })),
     ...(candidates.review.recalls ?? []).map(id => ({ kind: "recall" as const, id, store: "diagnostics" as const, prefix: `${id}-later`, done: `${id}-later` })),
   ];
   const seenReview = new Set<string>();
@@ -126,7 +139,7 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
       const kinds = new Set(taken.map(i => i.kind));
       blocks.push({ kind: "review", minutes, items: taken, skill: null, place: null, family: null, later: reviewQueue.length - taken.length, exposure: null,
         reasons: [...(kinds.has("delayed") ? ["DELAYED_CHECK_DUE" as const] : []), ...(kinds.has("phrase") ? ["PHRASES_DUE" as const] : []),
-          ...(kinds.has("grammar") ? ["GRAMMAR_DUE" as const] : []), ...(kinds.has("recall") ? ["RECALL_DUE" as const] : [])] });
+          ...(kinds.has("grammar") ? ["GRAMMAR_DUE" as const] : []), ...(kinds.has("form") ? ["FORM_CHECK_DUE" as const] : []), ...(kinds.has("recall") ? ["RECALL_DUE" as const] : [])] });
       remaining -= minutes;
     }
   }
@@ -140,7 +153,18 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
     remaining -= WEAK_SPOT_MINUTES;
   }
 
-  // 3. Нова справа: never-tried LEARN tasks, R06-ranked over four skills, each fitting the time left.
+  // 3a. Нова справа, коли веде курс: its moves in order, each fitting the time left. An own skill or place takes over (3b).
+  let newCount = 0;
+  if (choice.skill == null && choice.place == null) for (const c of candidates.course ?? []) {
+    if (newCount >= MAX_NEW_TASKS) break;
+    if (!c.items.length || !Number.isInteger(c.minutes) || c.minutes < 1 || c.minutes > remaining) continue;
+    if (c.step === "return" && blocks.some(b => b.course?.step === "return")) continue;          // one return per plan: the rest wait
+    blocks.push({ kind: "new_task", minutes: c.minutes, items: c.items, skill: c.skill, place: c.place, family: null, later: 0, exposure: null,
+      reasons: [c.step === "return" ? "COURSE_RETURN" : "COURSE_STEP"], course: { unit: c.unit, step: c.step } });
+    remaining -= c.minutes; newCount += 1;
+  }
+
+  // 3b. Нова справа: never-tried LEARN tasks, R06-ranked over four skills, each fitting the time left.
   const exposure = skillExposure(state);
   const goals = (choice.goals ?? []).filter(g => typeof g === "string");
   const least = Math.min(...YKI_SKILLS.map(s => exposure[s]));
@@ -150,8 +174,7 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
   const byId = new Map(usable.map(t => [t.id, t]));
   const usedSkills = new Set<YkiSkill>();
   const planned = new Set<string>();
-  let newCount = 0;
-  while (newCount < MAX_NEW_TASKS && remaining >= 1) {
+  while (newCount < MAX_NEW_TASKS && remaining >= 1 && !blocks.some(b => b.course)) {
     const pool = usable.filter(t => !planned.has(t.id) && (choice.skill != null || !usedSkills.has(t.skill)) && t.minutes <= remaining);
     if (!pool.length) break;
     const r06: R06Task[] = pool.map(t => ({ id: t.id, skill: t.skill, reviewStatus: t.releasable ? "editor_checked" : "labelled_draft",

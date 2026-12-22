@@ -37,6 +37,9 @@ def main():
     if lp2.is_file():
         longpack=load("learning/exercises/b1/audio-long/lessons.json")
         longfiles={e["path"] for e in longpack["lessons"]}
+    course=ROOT/"learning/exercises/b1/audio-long/course-lessons-v1.json"
+    if course.is_file():
+        longfiles|={e["path"] for e in load("learning/exercises/b1/audio-long/course-lessons-v1.json")["lessons"]}
     stories=set()
     story_manifest=ROOT/"learning/exercises/b1/audio-long/human-stories.json"
     if story_manifest.exists():

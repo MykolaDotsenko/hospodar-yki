@@ -37,9 +37,10 @@ function recallNote(r: MissionRecall, today: string): string {
   return r.state === "upcoming" ? ` · з пам'яті — ${whenUk(r.opens, today)}` : r.state === "due" ? " · з пам'яті — сьогодні" : r.state === "answered" ? " · з пам'яті — зроблено" : "";
 }
 
-export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, initialId = null }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
+export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, initialId = null, back }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
   /** From «Сьогодні», «План заняття» or a place: `<mission>-later` opens that mission's later recall (the screen itself says
-   *  when it is not open); a mission's own id opens the mission (an unfinished draft of another one still comes first). */ initialId?: string | null }) {
+   *  when it is not open); a mission's own id opens the mission (an unfinished draft of another one still comes first). */ initialId?: string | null;
+  /** Opened as the return of a course unit: finishing or leaving the mission goes back to the unit. */ back?: { label: string; go: () => void } }) {
   const [selected, setSelected] = useState<Mission | null>(() => pictureMissions.find(x => x.lesson.lesson_id === initialId) ?? null);
   const [recall, setRecall] = useState<Mission | null>(() => pictureMissions.find(x => `${x.lesson.lesson_id}-later` === initialId) ?? null);
   const [situation, setSituation] = useState<PhotoSituationEntry | null>(() => photoSituations.find(x => x.item.id === initialId) ?? null);
@@ -112,7 +113,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
   const m = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (m) return <PictureMission key={m.lesson.lesson_id} m={m} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={clear} onHome={onHome} />;
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
   const done = knownTaskIds(snapshot.state);
   const today = localDate();
   const due = recallsOpenToday(pictureMissions, x => pictureRecallSubject(x.lesson), snapshot.state, today);
@@ -213,9 +214,9 @@ function SituationList({ state, onOpen }: { state: LearnerState; onOpen: (x: Pho
   );
 }
 
-function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit, onHome }: {
+function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel = "До списку фото-місій" }: {
   m: Mission; repository: LearnerRepository; snapshot: Snap; initialDraft: PictureDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
 }) {
   const { lesson, picture, audio, illustration, words } = m;
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
@@ -458,7 +459,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
                   <span className="muted">Місія повернеться в цьому списку й у «Сьогодні» — {audio ? "без фото, запису, прикладів" : "без фото, прикладів"} і твоєї сьогоднішньої відповіді. Нагадувань поза застосунком не буде.</span></p>
               : <p data-testid="voice-later"><strong>Ідея на інший день — без прикладів:</strong> <span lang="fi">{v.later_fi}</span> <span className="muted">Нагадування не буде.</span></p>;
           })()}
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>До списку фото-місій</button></div>
+          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
         </div>
       )}
     </section>

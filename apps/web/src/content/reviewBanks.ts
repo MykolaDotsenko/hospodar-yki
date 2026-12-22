@@ -35,6 +35,8 @@ import readingLibrary from "../../../../learning/exercises/b1/reading-library/gr
 import readingGlosses from "../../../../learning/exercises/b1/contextual/reading-glosses-v1.json";
 import clinic from "../../../../learning/exercises/b1/high-yield/writing-repair-clinic.json";
 import listening from "../../../../learning/exercises/b1/audio-long/lessons.json";
+import courseLessons from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
+import coursePlan from "../../../../learning/plans/course-v1.json";
 import listeningGlosses from "../../../../learning/exercises/b1/audio-long/listening-glosses-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
 import { heldOutReading } from "./listening.ts";
@@ -180,6 +182,12 @@ export const reviewBanks: ReviewBank[] = [
   { id: "listening", title_uk: "Аудіювання: довгі записи (синтетичний голос)", skills: ["listening"], audio: true, source: ORIGINAL,
     where_uk: "Аудіювання", walk: { screen: "listening", perItem: true },
     ...rows(listening, "lessons", `${B1}/audio-long/lessons.json`) },
+  { id: "course-listening", title_uk: "Аудіювання: довгі записи курсу B1+ (синтетичний голос)", skills: ["listening"], audio: true, source: ORIGINAL,
+    where_uk: "Аудіювання і «Курс за темами»", walk: { screen: "listening", perItem: true },
+    ...rows(courseLessons, "lessons", `${B1}/audio-long/course-lessons-v1.json`) },
+  { id: "course", title_uk: "Курс за темами: цілі блоків і склад кроків", skills: ["reading", "listening", "speaking", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Курс за темами: ціль блоку, шість кроків і ситуація через тиждень (самі завдання — у своїх банках)", walk: null,
+    ...rows(coursePlan, "items", "learning/plans/course-v1.json") },
   { id: "listening-glosses", title_uk: "Переклад слова на дотик у транскриптах аудіювання", skills: ["listening", "vocabulary"], audio: false, source: ORIGINAL,
     where_uk: "Аудіювання: позначені слова транскрипту, лише після власних відповідей; одне значення за раз", walk: { screen: "listening", perItem: false },
     ...rows(listeningGlosses, "items", `${B1}/audio-long/listening-glosses-v1.json`) },

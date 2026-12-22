@@ -29,7 +29,9 @@ const OWN_ANSWER_MAX_MS = 120_000;
  * then a new situation. Only the finished card is saved (verified readback); an unfinished card is
  * short and is NOT kept across reloads — the screen says so.
  */
-export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialCardId }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialCardId?: string | null }) {
+export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialCardId, back, run }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialCardId?: string | null;
+  /** Opened as a step of «Курс за темами»: `run` names the step's cards, taken one after another; leaving goes back to the unit. */
+  back?: { label: string; go: () => void }; run?: readonly string[] }) {
   const start = spacedCards.find(c => c.id === initialCardId) ?? null;    // opened from a place or from the session plan
   const [kind, setKind] = useState<PracticeKind | null>(start?.kind ?? null);
   const [card, setCard] = useState<PracticeCard | null>(start);
@@ -48,6 +50,14 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   const open = (c: PracticeCard | null) => { setCard(c); setRunId(n => n + 1); };
   useSubScreen(card ? `card:${card.id}` : kind ? `kind:${kind}` : "kinds", card ? runId : 0);   // a card starts at its top; the list returns to its row
 
+  const step = back && run && card ? run.flatMap(id => practiceCards.find(c => c.id === id) ?? []) : null;
+  if (card && step) {
+    const left = step.filter(c => c.id !== card.id && !done.has(`${c.id}-transfer`));
+    const next = left.find(c => step.indexOf(c) > step.indexOf(card)) ?? left[0];
+    return <PracticeRun key={`${card.id}-${runId}`} card={card} review={practiceSeenBefore(snapshot.state, card)} repository={repository} snapshot={snapshot} onSaved={onSaved}
+      voiceConsent={voiceConsent} onVoiceConsent={setVoiceConsent} place={step.length > 1 ? { at: step.indexOf(card) + 1, of: step.length } : undefined}
+      onNext={next ? () => open(next) : null} onList={back!.go} listLabel={back!.label} />;
+  }
   if (card) return <PracticeRun key={`${card.id}-${runId}`} card={card} review={practiceSeenBefore(snapshot.state, card)} repository={repository} snapshot={snapshot} onSaved={onSaved}
     voiceConsent={voiceConsent} onVoiceConsent={setVoiceConsent}
     onNext={card.kind === "word" && !due.some(c => c.id !== card.id) ? null                // a word not yet due is never pushed
@@ -182,7 +192,7 @@ function WithMark({ text, mark }: { text: string; mark: string }) {
   return <>{text.slice(0, m.start)}<strong className="word-asked">{text.slice(m.start, m.end)}</strong>{text.slice(m.end)}</>;
 }
 
-function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onList, voiceConsent, onVoiceConsent }: { card: PracticeCard; review: boolean; repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null; onList: () => void; voiceConsent: boolean; onVoiceConsent: (v: boolean) => void }) {
+function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onList, listLabel = "До списку карток", place, voiceConsent, onVoiceConsent }: { card: PracticeCard; review: boolean; listLabel?: string; place?: { at: number; of: number }; repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null; onList: () => void; voiceConsent: boolean; onVoiceConsent: (v: boolean) => void }) {
   const [take, setTake] = useTakeUrl();                                   // the own spoken answer, heard again beside the model
   const [transferTake, setTransferTake] = useTakeUrl();                   // …and in the new situation; both only in this tab
   // COG-11: an unfinished card continues where it was left (and a reload never gives a first answer back).
@@ -256,7 +266,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
 
   return (
     <section className="panel" data-accent={card.attemptSkill} aria-labelledby="pr-run">
-      <Eyebrow accent={card.attemptSkill}>Практика без підказки · <UkWithFi text={meta.title} /></Eyebrow>
+      <Eyebrow accent={card.attemptSkill}>Практика без підказки · <UkWithFi text={meta.title} />{place && ` · ${place.at} з ${place.of}`}</Eyebrow>
       <h1 id="pr-run">{word ? <span lang="fi">{card.group}</span> : !namesTheCase(card) ? groupLabel(card.group)
         : s.phase === "plan" || s.phase === "attempt"                         // the case IS the answer: named only after the own one
           ? (card.kind === "rektio" ? "Відмінок вирішуєш сам(а)" : "Форму вирішуєш сам(а)")
@@ -424,10 +434,10 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
         {outcome?.kind === "not_due" && (word ? " Це слово ще не було на черзі, тож розклад повторень не змінився." : " Це завдання ще не було на черзі, тож розклад повторень не змінився.")}
         {cueNote === "saved" && (word ? " Твою зачіпку збережено разом зі словом." : " Твою зачіпку збережено разом із фразою.")}
         {cueNote === "removed" && " Зачіпку прибрано."}
-        {!onNext && " Інших слів на повторення сьогодні немає."}</p>}
+        {!onNext && word && " Інших слів на повторення сьогодні немає."}</p>}
       <div className="actions">
         {saved && onNext && <button type="button" className="btn" onClick={onNext}>Наступна картка</button>}
-        <button type="button" className="btn secondary" disabled={saving} onClick={onList}>До списку карток</button>
+        <button type="button" className={saved && !onNext && listLabel !== "До списку карток" ? "btn" : "btn secondary"} disabled={saving} onClick={onList}>{listLabel}</button>
       </div>
     </section>
   );

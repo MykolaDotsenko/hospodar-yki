@@ -1,0 +1,75 @@
+/**
+ * «Курс за темами» (LEARN-02, AC-03): learning/plans/course-v1.json joined to the LEARN pools of this build. The plan only
+ * names items; what they are, whether they are finished and how they open comes from their own banks, so the course can
+ * never show an EXAM item, an editor-withheld one in a release build, or a task that does not exist. A missing item is
+ * left out of its step (a release build); a step or a unit with nothing left is left out too.
+ */
+import { courseMoves, courseStepSkill, REVIEW_COST, type CourseCandidate, type CourseMove, type CoursePosition, type CourseStageId, type CourseStep, type CourseStepKind, type CourseTask, type CourseUnit, type LearnerState,
+  type PlaceId, type PlanItem, type YkiSkill, courseTaskDone } from "@hospodar/domain";
+import plan from "../../../../learning/plans/course-v1.json";
+import { learnerPool } from "./release.ts";
+import { sessionTasks, TASK_MINUTES } from "./session.ts";
+import { practiceCards } from "./practice.ts";
+import { inputSets } from "./structuredInput.ts";
+import { discoverySets } from "./corpusDiscovery.ts";
+import { pictureMissions, missionTitle } from "./pictureMissions.ts";
+
+type StoredUnit = { id: string; stage: CourseStageId; place: PlaceId; goal_uk: string; steps: { kind: CourseStepKind; ids: string[] }[]; return_id: string };
+type StoredStage = { id: CourseStageId; title: string; about_uk: string };
+export const courseStages = (plan as unknown as { stages: StoredStage[] }).stages;
+const stored = learnerPool((plan as unknown as { items: StoredUnit[] }).items);
+
+export type CourseView = "reading" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "pictures";
+/** One task of the course as the learner meets it: where it opens and what it is called. */
+export interface CourseTaskInfo extends CourseTask { view: CourseView; title: string; lang: "fi" | "uk"; minutes: number; skill: YkiSkill | null }
+
+/** Editorial estimates in minutes, shown as «≈» (not measured), like the ones of the session plan. */
+const CARD_MINUTES = 10, SET_MINUTES = 8, PHOTO_MINUTES = 8;
+function resolve(id: string): CourseTaskInfo | null {
+  const t = sessionTasks.find(x => x.id === id);
+  if (t) return { id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix, view: t.view, title: t.title_fi, lang: "fi", minutes: TASK_MINUTES[t.skill], skill: t.skill };
+  const card = practiceCards.find(c => c.id === id);
+  if (card) {
+    const phrase = card.kind === "chunk", line = card.prompt[0];
+    return { id, store: "diagnostics", evidence: `${id}-transfer`, view: "practice", title: line?.text ?? "", lang: line?.lang === "fi" ? "fi" : "uk",
+      minutes: phrase ? REVIEW_COST.phrase : CARD_MINUTES, skill: phrase ? null : card.attemptSkill === "writing" ? "writing" : "speaking" };
+  }
+  const input = inputSets.find(s => s.id === id), set = input ?? discoverySets.find(s => s.id === id);
+  if (set) return { id, store: "cards", evidence: id, view: input ? "meaning" : "discovery", title: set.title_uk, lang: "uk", minutes: SET_MINUTES, skill: null };
+  const photo = pictureMissions.find(m => m.lesson.lesson_id === id);
+  if (photo) return { id, store: "diagnostics", evidence: `${id}-transfer`, view: "pictures", title: missionTitle(photo), lang: "uk", minutes: PHOTO_MINUTES, skill: "speaking" };
+  return null;
+}
+const infos = new Map<string, CourseTaskInfo>();
+/** The plan's ids this build has no task for: none in a beta build (course.test.ts). */
+export const courseMissing: string[] = [];
+const use = (id: string): CourseTask[] => {
+  const info = resolve(id);
+  if (!info) { courseMissing.push(id); return []; }
+  infos.set(id, info);
+  return [{ id, store: info.store, evidence: info.evidence }];
+};
+export const courseUnits: readonly CourseUnit[] = stored.map(u => ({ id: u.id, stage: u.stage, place: u.place,
+  steps: u.steps.map(s => ({ kind: s.kind, tasks: s.ids.flatMap(use) })).filter(s => s.tasks.length > 0), back: use(u.return_id)[0] ?? null }))
+  .filter(u => u.steps.length > 0);
+export const courseTask = (id: string): CourseTaskInfo => infos.get(id)!;
+export const courseUnit = (id: string | null | undefined): CourseUnit | null => courseUnits.find(u => u.id === id) ?? null;
+export const courseGoal = (id: string): string => stored.find(u => u.id === id)?.goal_uk ?? "";
+export const courseStage = (id: CourseStageId): StoredStage => courseStages.find(s => s.id === id)!;
+/** Minutes of a step's tasks still to do (all of them when `state` is left out). */
+export const courseStepMinutes = (s: CourseStep, state?: LearnerState): number =>
+  s.tasks.filter(t => !state || !courseTaskDone(t, state).done).reduce((n, t) => n + courseTask(t.id).minutes, 0);
+
+/** The tasks a move still asks for. */
+export const moveTasks = (m: CourseMove, state: LearnerState): CourseTask[] =>
+  (m.kind === "return" ? [m.unit.back!] : [...m.unit.steps[m.step]!.tasks]).filter(t => !courseTaskDone(t, state).done);
+
+/** The course's own part of «План заняття» (sessionPlan.ts): its moves in order; a form set's record is a grammar mission. */
+export function courseCandidates(state: LearnerState, position: CoursePosition, today?: string): CourseCandidate[] {
+  return courseMoves(courseUnits, state, position, today).slice(0, 12).map(m => {
+    const tasks = moveTasks(m, state), kind = m.kind === "return" ? null : m.unit.steps[m.step]!.kind;
+    const items: PlanItem[] = tasks.map(t => ({ kind: "course", id: t.id, store: t.store === "cards" ? "attempts" : "diagnostics", prefix: t.id, done: t.evidence }));
+    return { unit: m.unit.id, step: kind ?? "return", skill: kind ? courseStepSkill(kind) : courseTask(tasks[0]!.id).skill, place: m.unit.place, items,
+      minutes: tasks.reduce((n, t) => n + courseTask(t.id).minutes, 0) };
+  });
+}
