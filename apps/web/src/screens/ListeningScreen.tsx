@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, scheduleMarkedWords, startListening,
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError, knownTaskIds } from "@hospodar/domain";
-import { alternatesFor, cuesFor, glossesFor, listeningLessons, mediaFor, type LessonCredit } from "../content/listening.ts";
+import { alternatesFor, anchorsFor, cuesFor, glossesFor, listeningLessons, mediaFor, type LessonCredit } from "../content/listening.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { listeningPayload, validListeningDraft } from "../storage/listeningDraft.ts";
@@ -165,7 +165,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   const v = listeningView(s, lesson);
   const media = mediaFor(lesson);
   // evidence-guided-listening: where each answer is said — computed always, shown only in the review after the answers.
-  const places = media.transcript ? answerPlaces(media.transcript, lesson.questions, lesson.duration_seconds) : [];
+  const places = media.transcript ? answerPlaces(media.transcript, lesson.questions, lesson.duration_seconds, anchorsFor(lesson)) : [];
   // glosses: a word's meaning on tap in the transcript — only in the review, after the own answers, so it changes no answer.
   const gloss = glossesFor(lesson);
   const glossUi = useWordGlosses(media.transcript ?? "", s.phase === "review" ? gloss?.glosses : null);

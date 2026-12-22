@@ -23,6 +23,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Зазначено 30 днів від отримання.",
+        "evidence_fi": "voivat palauttaa käyttämättömän tuotteen 30 päivän kuluessa tilauksen vastaanottamisesta",
         "id": "03-kaupat-ja-palvelut-r-q1"
       },
       {
@@ -35,6 +36,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Для дефектного товару спершу треба зв'язатися зі службою підтримки.",
+        "evidence_fi": "Jos tuote on viallinen, asiakkaan pitää ottaa ensin yhteyttä asiakaspalveluun",
         "id": "03-kaupat-ja-palvelut-r-q2"
       }
     ],
@@ -42,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-20-final",
-      "content_hash": "sha256:8ca463d3ccfa02cc90006c9bb9a2454a5a22b3e65419a9c8af86f95ad6b6a635"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:ae85ba18c0ed211c06d42fc6d9f2eecc8c85d763d247b050a246de01d6994c6c"
     }
   },
   "listening": {
@@ -89,6 +91,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "У замовленні був розмір M, а в посилці — L.",
+        "evidence_fi": "Tilasin koon M, mutta paketissa oli koko L",
         "id": "03-kaupat-ja-palvelut-l-q1"
       },
       {
@@ -101,6 +104,7 @@
         ],
         "correct_index": 2,
         "explanation_uk": "Служба підтримки пообіцяла надіслати код відстеження на електронну пошту.",
+        "evidence_fi": "Saatte seurantakoodin sähköpostiin",
         "id": "03-kaupat-ja-palvelut-l-q2"
       }
     ],
@@ -111,8 +115,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:60a06dc8a1f7e1af048ece27b7ef8c150358e0e90eaaf9a9cb800501f76cf568"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:410270e857b54a330a9dcc486fddb82ec01efd6db943fb47bbabe8a0409cc4be"
     }
   },
   "speaking": [

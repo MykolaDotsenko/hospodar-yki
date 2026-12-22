@@ -210,11 +210,42 @@ export function listeningEvidence(s: ListeningSession, lesson: ListeningLesson) 
 /**
  * evidence-guided-listening: after the answers, where each answer is said. A question's evidence counts only when it
  * occurs exactly once in the transcript. `seekSeconds` is an APPROXIMATE start for replaying that place: the start of
- * the sentence holding the evidence, mapped by its share of the transcript onto the recording, one second early.
- * The recordings have no word timing, so the screen must say "приблизно". Never available before the answers.
+ * the sentence holding the evidence, one second early. Where the lesson has time anchors (measured sentence starts of
+ * a synthetic recording, subtitle cue starts) the start comes from them; otherwise from the sentence's share of the
+ * transcript. The recordings have no word timing, so the screen must say "приблизно". Never before the answers.
  */
+/**
+ * Where the sentence holding position `at` starts: after the last ". ", "? ", "! " or line break before it. A full stop
+ * after a number and before a small letter is a Finnish ordinal ("2. marraskuuta"), not the end of a sentence.
+ */
+export function sentenceStartBefore(text: string, at: number): number {
+  let best = 0;
+  for (const m of text.matchAll(/[.?!] |\n/g)) {
+    const end = m.index + m[0].length;
+    if (end > at) break;
+    const ordinal = m[0] === ". " && /\d/.test(text[m.index - 1] ?? "") && /\p{Ll}/u.test(text[end] ?? "");
+    if (!ordinal) best = end;
+  }
+  return best;
+}
 export interface AnswerPlace { questionId: string; questionNumber: number; start: number; end: number; seekSeconds: number }
-export function answerPlaces(transcript: string, questions: readonly ListeningQuestion[], durationSeconds: number): AnswerPlace[] {
+/** A known moment of the recording: the transcript position `at` (characters) is said at `seconds`. */
+export interface TimeAnchor { at: number; seconds: number }
+/**
+ * The second at which a transcript position is said. Without anchors: its share of the transcript (a guess). With
+ * anchors (measured sentence starts, or subtitle cue starts): the share is taken only between the two known moments
+ * around it, so the guess cannot drift across the whole recording. A malformed anchor list is ignored as a whole.
+ */
+export function secondsAtPosition(position: number, transcriptLength: number, durationSeconds: number, anchors: readonly TimeAnchor[] = []): number {
+  const inner = anchors.filter(a => a.at > 0 && a.at < transcriptLength);
+  const sound = anchors.every(a => Number.isFinite(a.at) && Number.isFinite(a.seconds) && a.at >= 0 && a.at <= transcriptLength && a.seconds >= 0 && a.seconds <= durationSeconds)
+    && inner.every((a, i) => i === 0 || (a.at > inner[i - 1]!.at && a.seconds >= inner[i - 1]!.seconds));
+  const points = [{ at: 0, seconds: 0 }, ...(sound ? inner : []), { at: transcriptLength, seconds: durationSeconds }];
+  const next = Math.max(1, points.findIndex(p => p.at > position) < 0 ? points.length - 1 : points.findIndex(p => p.at > position));
+  const from = points[next - 1]!, to = points[next]!;
+  return from.seconds + ((position - from.at) / Math.max(1, to.at - from.at)) * (to.seconds - from.seconds);
+}
+export function answerPlaces(transcript: string, questions: readonly ListeningQuestion[], durationSeconds: number, anchors: readonly TimeAnchor[] = []): AnswerPlace[] {
   if (!transcript || !(durationSeconds > 0)) return [];
   const out: AnswerPlace[] = [];
   questions.forEach((q, i) => {
@@ -222,10 +253,9 @@ export function answerPlaces(transcript: string, questions: readonly ListeningQu
     if (!ev) return;
     const start = transcript.indexOf(ev);
     if (start < 0 || transcript.indexOf(ev, start + 1) >= 0) return;               // missing or ambiguous: no claim
-    const before = transcript.slice(0, start);
-    const sentence = Math.max(...[". ", "? ", "! ", "\n"].map(m => { const k = before.lastIndexOf(m); return k < 0 ? -1 : k + m.length; }), 0);
+    const sentence = sentenceStartBefore(transcript, start);
     out.push({ questionId: q.id, questionNumber: i + 1, start, end: start + ev.length,
-      seekSeconds: Math.max(0, Math.floor((durationSeconds * sentence) / transcript.length) - 1) });
+      seekSeconds: Math.max(0, Math.floor(secondsAtPosition(sentence, transcript.length, durationSeconds, anchors)) - 1) });
   });
   return out;
 }

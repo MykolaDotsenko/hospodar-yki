@@ -23,6 +23,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Чітко сказано «eikä aikaa tarvitse varata etukäteen».",
+        "evidence_fi": "eikä aikaa tarvitse varata etukäteen",
         "id": "09-yhteiskunta-r-q1"
       },
       {
@@ -35,6 +36,7 @@
         ],
         "correct_index": 2,
         "explanation_uk": "Банківські операції не виконуються.",
+        "evidence_fi": "Palvelussa ei kuitenkaan hoideta asiakkaan pankkiasioita",
         "id": "09-yhteiskunta-r-q2"
       }
     ],
@@ -42,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:1161ddc4361d8e65b236d2bf402f3f0776a63d9441a35737717cc6e0cd843be4"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:2cd8987cdcc54104facb9079d079b45985ed277ccc47618a08219fef9332eecd"
     }
   },
   "listening": {
@@ -85,6 +87,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Реєстрація починається наступного понеділка.",
+        "evidence_fi": "Ilmoittautuminen tehdään verkossa ensi maanantaista alkaen",
         "id": "09-yhteiskunta-l-q1"
       },
       {
@@ -97,6 +100,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Співробітник скеровує до бібліотечної цифрової підтримки.",
+        "evidence_fi": "Kirjastossa on digitukea tiistaisin",
         "id": "09-yhteiskunta-l-q2"
       }
     ],
@@ -107,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:352c5f041f02a6b4e9eba71ed4337950206a09db63eb7dc8dc7cb3a31d2aa48c"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:7559a2ee099871d7d5798f9263b7dc73caaf85ca00e8554674df93099830b6d2"
     }
   },
   "speaking": [

@@ -277,6 +277,48 @@ test("evidence-guided-listening: only in the review after the answers, the trans
   expect(await serious(page)).toEqual([]);
 });
 
+test("where it is said, theme recordings: after the answers both questions of a dialogue are marked in its text, and the replay starts one second before the measured start of that sentence", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const measured = (JSON.parse(readFileSync(new URL("../../../assets/audio/tts/harri/sentence-starts.json", import.meta.url), "utf8")) as
+    { lessons: Record<string, { starts: [number, number, string][] }> }).lessons["01-mina-ja-taustani-dialogue"]!.starts;
+  const script = (JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/audio-training/index.json", import.meta.url), "utf8")) as
+    { lessons: { id: string; transcript_fi: string }[] }).lessons.find(l => l.id === "01-mina-ja-taustani-dialogue")!.transcript_fi;
+  // The sentence that holds each quote, found in the script itself: «Muutin tänne…» and «Kurssin jälkeen…».
+  const startOf = (sentence: string) => measured.find(s => s[0] === script.indexOf(sentence))![1];
+  const expected = [startOf("Muutin tänne kesällä"), startOf("Kurssin jälkeen meillä")].map(t => Math.floor(t) - 1);
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await page.getByRole("button", { name: /Ensimmäinen päivä kurssilla/ }).first().click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await startedPlaying(page);
+  await page.getByRole("button", { name: "До питань" }).click();
+  await expect(page.getByTestId("answer-places")).toHaveCount(0);                                 // nothing before the own answers
+  for (let i = 0; i < 2; i++) {
+    await expect(page.getByText(`Питання ${i + 1} з 2`)).toBeVisible();
+    await page.locator('input[name="lq"]').first().check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
+  const marks = page.getByTestId("answer-places").locator("mark");
+  await expect(marks).toHaveCount(2);
+  await expect(marks.nth(0)).toContainText("Muutin tänne kesällä työn takia");
+  await expect(marks.nth(1)).toContainText("meillä on pieni keskusteluryhmä kirjastossa torstaisin");
+  const replay = page.getByRole("button", { name: /Послухати, де це сказано \(приблизно з \d+ с\)/ });
+  await expect(replay).toHaveCount(2);
+  expect((await replay.allInnerTexts()).map(t => Number(/з (\d+) с/.exec(t)![1]))).toEqual(expected);
+  expect(expected[1]).toBeGreaterThan(expected[0]!);
+  await page.locator("audio").evaluate(a => {
+    let t = 0;
+    Object.defineProperty(a, "currentTime", { configurable: true, get: () => t, set: (v: number) => { t = v; } });
+    (a as HTMLAudioElement).play = () => Promise.resolve();
+  });
+  await replay.nth(1).click();
+  expect(Math.round(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).currentTime))).toBe(expected[1]);
+  expect(await serious(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test("listening list: a clip length a learner can picture («24 с», «2 хв 24 с»), never a decimal minute; the noun agrees with the number", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-listening").click();

@@ -23,6 +23,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Навчання відбувається по понеділках після обіду, з 15 до 17 («maanantai-iltapäivänä kello 15–17»).",
+        "evidence_fi": "Koulutus alkaa maanantaina 2. marraskuuta ja jatkuu kolmena maanantai-iltapäivänä kello 15–17",
         "id": "07-tyo-r-q1"
       },
       {
@@ -34,7 +35,8 @@
           "Vaihtaa työpaikkaa"
         ],
         "correct_index": 1,
-        "explanation_uk": "Потрібно записатися у відділі кадрів.",
+        "explanation_uk": "Потрібно надіслати заявку до відділу кадрів («henkilöstöosastolle»).",
+        "evidence_fi": "Ilmoittautumiset pyydetään lähettämään henkilöstöosastolle viimeistään perjantaina",
         "id": "07-tyo-r-q2"
       }
     ],
@@ -42,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-20-final",
-      "content_hash": "sha256:bbf3b090a4fc634a75e09eec05739282173bb9b2de4960a5702bf0f477521193"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:0617b1e8ed7d11a9c99c5b350a46f178a7b638a74814547439c94d12809b3a27"
     }
   },
   "listening": {
@@ -85,6 +87,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Той, хто просить помінятися, каже, що має вечірню зміну з 14 до 22.",
+        "evidence_fi": "Minulla on iltavuoro kahdesta kymmeneen",
         "id": "07-tyo-l-q1"
       },
       {
@@ -97,6 +100,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Колега спершу має запитати керівника («esihenkilö»).",
+        "evidence_fi": "minun täytyy kysyä ensin esihenkilöltä",
         "id": "07-tyo-l-q2"
       }
     ],
@@ -107,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:02fd81943fddbc53fc1f5535ff2dba16bbf98f279fc0499b1c989a72067370a5"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:32c0362cc8a0ea32ad5ee23f3e99652bd5f636545a27bc31e1a571641dbbf619"
     }
   },
   "speaking": [

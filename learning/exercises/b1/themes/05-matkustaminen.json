@@ -23,6 +23,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Повідомлено нову колію №4.",
+        "evidence_fi": "Juna lähtee poikkeuksellisesti raiteelta neljä",
         "id": "05-matkustaminen-r-q1"
       },
       {
@@ -35,6 +36,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Затримка 15 хв може вплинути на пересадку.",
+        "evidence_fi": "juna Tampereelle on noin 15 minuuttia myöhässä",
         "id": "05-matkustaminen-r-q2"
       }
     ],
@@ -42,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:abb595a15c89ef82189d9008c63b0dc105bd0f727811775b8e41fdddffc81c04"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:42072648c670a809e67f46c472006833609e2dff85bc3a79ea969cfe131b642a"
     }
   },
   "listening": {
@@ -85,6 +87,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "Автобусом номер шість до центру можна дістатися швидше.",
+        "evidence_fi": "keskustaan pääsee nopeammin bussilla numero kuusi",
         "id": "05-matkustaminen-l-q1"
       },
       {
@@ -97,6 +100,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "У розмові сказано, що шостий автобус зупиняється «torin lähellä» — біля ринкової площі.",
+        "evidence_fi": "Se pysähtyy torin lähellä",
         "id": "05-matkustaminen-l-q2"
       }
     ],
@@ -107,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:681c1212e1cc1c66f52af64e3db49a700e87ee9a7b0dd5c4046c659e76ea96f9"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:7e5e2bdf255a9a6328b45f9b09aabc253ae42d06aa810b900890655ad251208e"
     }
   },
   "speaking": [

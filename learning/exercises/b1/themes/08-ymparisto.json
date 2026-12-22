@@ -23,6 +23,7 @@
         ],
         "correct_index": 1,
         "explanation_uk": "У новий контейнер приймають порожні пластикові упаковки.",
+        "evidence_fi": "Sinne saa laittaa tyhjät muovipakkaukset",
         "id": "08-ymparisto-r-q1"
       },
       {
@@ -35,6 +36,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Зазначено kerhohuoneessa.",
+        "evidence_fi": "Taloyhtiö järjestää ensi torstaina lyhyen lajitteluillan kerhohuoneessa",
         "id": "08-ymparisto-r-q2"
       }
     ],
@@ -42,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:3db434219c612958ef725fb31a51701ff68594e0710b168084fa0d0d56fd5356"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:66ceca0de703a0137c6a1a5cff7af7b5f9dc219f3c8176e861a6b9255e7eba23"
     }
   },
   "listening": {
@@ -84,7 +86,8 @@
           "Jätesäkit"
         ],
         "correct_index": 1,
-        "explanation_uk": "Рукавички варто принести; інструменти й пакети є у житлового товариства.",
+        "explanation_uk": "Рукавички варто принести; граблі й мішки для сміття є у житлового товариства.",
+        "evidence_fi": "Hanskat kannattaa ottaa mukaan, mutta haravat ja jätesäkit löytyvät taloyhtiöltä",
         "id": "08-ymparisto-l-q1"
       },
       {
@@ -97,6 +100,7 @@
         ],
         "correct_index": 0,
         "explanation_uk": "Початок о 10; другий співрозмовник прийде приблизно об 11.",
+        "evidence_fi": "Kello kymmeneltä",
         "id": "08-ymparisto-l-q2"
       }
     ],
@@ -107,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:0feada6735f68d8adddb9c3fac4e9862ee414e60b2a9e6e3139854e4b4c7fa08"
+      "round": "2026-12-22-evidence",
+      "content_hash": "sha256:581feda652dec9bd0e57ec5ee309f65b45b95aaeb263338bf7394577555a2be0"
     }
   },
   "speaking": [

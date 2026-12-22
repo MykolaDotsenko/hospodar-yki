@@ -1,5 +1,6 @@
 /** Listening lessons + their media, read from the single physical owners (learning/, assets/audio). */
-import { admitMedia, heldOutReadingIds, listeningParts, parseVttCues, shuffleOptions, validateListeningLesson, validWordGlosses, type ListeningLesson, type ReadingGloss, type VttCue } from "@hospodar/domain";
+import { admitMedia, heldOutReadingIds, listeningParts, parseVttCues, shuffleOptions, validateListeningLesson, validWordGlosses, type ListeningLesson, type ReadingGloss, type TimeAnchor, type VttCue } from "@hospodar/domain";
+import sentenceStarts from "../../../../assets/audio/tts/harri/sentence-starts.json";
 import data from "../../../../learning/exercises/b1/audio-long/lessons.json";
 import stories from "../../../../learning/exercises/b1/audio-long/human-stories.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
@@ -100,6 +101,30 @@ const vttRaw = import.meta.glob("../../../../assets/audio/long/b1/*.vtt", { quer
 export const cuesFor = (l: ListeningLesson): VttCue[] => {
   const raw = find(vttRaw, l.subtitles_path);
   return raw ? parseVttCues(raw) : [];
+};
+
+/**
+ * Known moments of a lesson's recording, for «Послухати, де це сказано» after the answers (evidence-guided-listening):
+ * the measured sentence starts of a synthetic theme recording (bound to this very recording and transcript), or the
+ * starts of the lesson's subtitle cues. Empty when neither fits — the replay then falls back to a share of the text.
+ */
+type MeasuredStarts = { audio_path: string; transcript_chars: number; starts: [number, number, string][] };
+const measuredStarts = (sentenceStarts as unknown as { lessons: Record<string, MeasuredStarts> }).lessons;
+export const anchorsFor = (l: ListeningLesson): TimeAnchor[] => {
+  const transcript = mediaFor(l).transcript;
+  if (!transcript) return [];
+  const measured = measuredStarts[l.id];
+  if (measured && measured.audio_path === l.path && measured.transcript_chars === transcript.length)
+    return measured.starts.map(([at, seconds]) => ({ at, seconds }));
+  const anchors: TimeAnchor[] = [];
+  let from = 0;
+  for (const cue of cuesFor(l)) {
+    const at = transcript.indexOf(cue.text, from);
+    if (at < 0) return [];                                   // the subtitles are not this transcript: no claim
+    anchors.push({ at, seconds: cue.start });
+    from = at + cue.text.length;
+  }
+  return anchors;
 };
 
 /**

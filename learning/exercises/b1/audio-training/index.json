@@ -35,6 +35,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Лео каже «työn takia» — тобто через роботу (те саме, що «työn vuoksi»).",
+          "evidence_fi": "Muutin tänne kesällä työn takia",
           "id": "01-mina-ja-taustani-l-q1"
         },
         {
@@ -47,6 +48,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Санна каже, що група збирається в бібліотеці («kirjastossa»).",
+          "evidence_fi": "meillä on pieni keskusteluryhmä kirjastossa torstaisin",
           "id": "01-mina-ja-taustani-l-q2"
         }
       ],
@@ -80,8 +82,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:da0825bc1a911ac0d968dd087d02d1ce3bfacc3fb7a9272733524ab784a08883"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:189ff2d2281f1a391bc41ede0939315b4cda894d0a6ec5afefcd873d6d7c42c3"
       }
     },
     {
@@ -100,6 +102,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "У першому реченні вказано «viime syksynä».",
+          "evidence_fi": "Nadia muutti Turkuun viime syksynä",
           "id": "01-mina-ja-taustani-r-q1"
         },
         {
@@ -111,7 +114,8 @@
             "Hän on vaihtanut työpaikkaa"
           ],
           "correct_index": 1,
-          "explanation_uk": "Кафе допомогло знайти друзів та сміливіше говорити фінською.",
+          "explanation_uk": "Мовне кафе («kielikahvila») допомогло знайти друзів та сміливіше говорити фінською.",
+          "evidence_fi": "Hän on saanut kaksi uutta ystävää ja uskaltaa nykyään kysyä neuvoa myös kaupassa",
           "id": "01-mina-ja-taustani-r-q2"
         }
       ],
@@ -154,8 +158,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:7e161f34e499a535f8b0969dd35501b0edd38c962c79b2231b3b9c575a8252ee"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:91b8f4fb017faf735c280f31b8b5b0207f05663655522b9b22c600085ec38438"
       }
     },
     {
@@ -174,6 +178,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Мешканець каже: «Hana vuotaa edelleen» — кран досі протікає.",
+          "evidence_fi": "Hana vuotaa edelleen",
           "id": "02-koti-ja-asuminen-l-q1"
         },
         {
@@ -186,6 +191,7 @@
           ],
           "correct_index": 2,
           "explanation_uk": "Час перенесли на четверту дня (16:00), бо о десятій мешканець на роботі.",
+          "evidence_fi": "Sopii hyvin. Tulen neljältä",
           "id": "02-koti-ja-asuminen-l-q2"
         }
       ],
@@ -219,8 +225,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:4d6b99804223fe414194fbfbcdf2a46dbab0dc6fd7f6b29bdc36b21ee36e01d0"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:9a2c9444e2db7f6fb9eefa298912affec939493befd0616ff402209d446fd73b"
       }
     },
     {
@@ -239,6 +245,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "У повідомленні: «kello 9–13».",
+          "evidence_fi": "keskiviikkona 4. marraskuuta kello 9–13. Tänä aikana kylmää ja lämmintä vettä ei tule asuntoihin",
           "id": "02-koti-ja-asuminen-r-q1"
         },
         {
@@ -251,6 +258,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Указано звернутися до huoltoyhtiö.",
+          "evidence_fi": "Mikäli vettä ei tule kello 14 mennessä, ottakaa yhteyttä huoltoyhtiöön",
           "id": "02-koti-ja-asuminen-r-q2"
         }
       ],
@@ -293,8 +301,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:734e686d858e0bd9d32f3e6b072318d0e7cb0990d3299aff26240379f796b794"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:225c8a98fc027aa63fecbda5aa0c41522b86c57b3c5f7d06797259378bab557f"
       }
     },
     {
@@ -313,6 +321,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "У замовленні був розмір M, а в посилці — L.",
+          "evidence_fi": "Tilasin koon M, mutta paketissa oli koko L",
           "id": "03-kaupat-ja-palvelut-l-q1"
         },
         {
@@ -325,6 +334,7 @@
           ],
           "correct_index": 2,
           "explanation_uk": "Служба підтримки пообіцяла надіслати код відстеження на електронну пошту.",
+          "evidence_fi": "Saatte seurantakoodin sähköpostiin",
           "id": "03-kaupat-ja-palvelut-l-q2"
         }
       ],
@@ -358,8 +368,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:d7a1c71d48cc754c1d12c863f1e0156aee444986cb1be856251a08fc0005dcb6"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:d3902d22911a97329a75ba586c1d66c20941c8fef02b6dba04043ea34d2a6a63"
       }
     },
     {
@@ -378,6 +388,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Зазначено 30 днів від отримання.",
+          "evidence_fi": "voivat palauttaa käyttämättömän tuotteen 30 päivän kuluessa tilauksen vastaanottamisesta",
           "id": "03-kaupat-ja-palvelut-r-q1"
         },
         {
@@ -390,6 +401,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Для дефектного товару спершу треба зв'язатися зі службою підтримки.",
+          "evidence_fi": "Jos tuote on viallinen, asiakkaan pitää ottaa ensin yhteyttä asiakaspalveluun",
           "id": "03-kaupat-ja-palvelut-r-q2"
         }
       ],
@@ -432,8 +444,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-final",
-        "content_hash": "sha256:36f34863ea046fdc94275f5106ed596cde43f45d5d55e64d052304762427a4bc"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:8522ff15a52353c3fd9a8dcc15ea4a0871b14c76ce421677c7e8b11d0259379e"
       }
     },
     {
@@ -452,6 +464,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Робоча зміна закінчується о сьомій, а сеанс починається о шостій.",
+          "evidence_fi": "Kuudelta en ehdi, koska olen töissä seitsemään",
           "id": "04-kulttuuri-l-q1"
         },
         {
@@ -464,6 +477,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Недільний сеанс починається о п'ятій (17:00).",
+          "evidence_fi": "Sunnuntaina on toinen näytös kello viisi",
           "id": "04-kulttuuri-l-q2"
         }
       ],
@@ -497,8 +511,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:e7e0ae1f2a1e00bcda905ec860e9de0ed95036b4a6533d211cf857564be337bf"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:79f0d647fcc59227fe3a0285781fc753122b8a87c37ceefbd3a1b6ce04bf64e7"
       }
     },
     {
@@ -517,6 +531,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Вимога реєстрації стосується kirjoitustyöpaja.",
+          "evidence_fi": "Työpajaan osallistuminen maksaa neljä euroa, ja siihen pitää ilmoittautua",
           "id": "04-kulttuuri-r-q1"
         },
         {
@@ -529,6 +544,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Зазначено «viimeistään torstaina».",
+          "evidence_fi": "viimeistään torstaina",
           "id": "04-kulttuuri-r-q2"
         }
       ],
@@ -571,8 +587,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:058860b9125b44c5a2a5feeddf417836c4f27c9c773c5c808953027fd46e951b"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:a355e8468592d9cdfaf36d696b9cbfcfbf39b4de401214f3f40b908c8c01e0be"
       }
     },
     {
@@ -591,6 +607,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Автобусом номер шість до центру можна дістатися швидше.",
+          "evidence_fi": "keskustaan pääsee nopeammin bussilla numero kuusi",
           "id": "05-matkustaminen-l-q1"
         },
         {
@@ -603,6 +620,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "У розмові сказано, що шостий автобус зупиняється «torin lähellä» — біля ринкової площі.",
+          "evidence_fi": "Se pysähtyy torin lähellä",
           "id": "05-matkustaminen-l-q2"
         }
       ],
@@ -636,8 +654,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:7e4007d628c218bb184c874e031249da4a9f4e427410e5f9da2cd6636228110e"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:f4cfab8035cac7677fc4b198d629fea457b6f9407732492f35167323f0a45593"
       }
     },
     {
@@ -656,6 +674,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Повідомлено нову колію №4.",
+          "evidence_fi": "Juna lähtee poikkeuksellisesti raiteelta neljä",
           "id": "05-matkustaminen-r-q1"
         },
         {
@@ -668,6 +687,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Затримка 15 хв може вплинути на пересадку.",
+          "evidence_fi": "juna Tampereelle on noin 15 minuuttia myöhässä",
           "id": "05-matkustaminen-r-q2"
         }
       ],
@@ -710,8 +730,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:ffc724245eb2a94176f856548b3b7d0649894534d70ac4794a0633f4fa264761"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:00f38c1beb63d6bc881daac98c52a8e36c8ecaf7005a6bd873d9a81663364d8d"
       }
     },
     {
@@ -729,7 +749,8 @@
             "Hän haluaa perua kaikki ajanvaraukset"
           ],
           "correct_index": 0,
-          "explanation_uk": "Мета дзвінка — перенести запис.",
+          "explanation_uk": "Мета дзвінка — перенести запис: на запитання «Haluatteko siirtää ajan toiselle päivälle?» клієнт відповідає «Kyllä».",
+          "evidence_fi": "minulla on aika torstaina kello yhdeksän, mutta en pääse silloin tulemaan",
           "id": "06-terveys-ja-hyvinvointi-l-q1"
         },
         {
@@ -742,6 +763,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Адміністратор запропонував п'ятницю о 14:30.",
+          "evidence_fi": "Perjantaina on vapaa aika kello neljätoista kolmekymmentä",
           "id": "06-terveys-ja-hyvinvointi-l-q2"
         }
       ],
@@ -775,8 +797,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:e2085a5bb67436929399f15967aa164652ae3069c62d1d914943c22e7b15ffb2"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:0e1c55178052e86c91ac245c08088090a013f4f038fd59b1d72bd8af73bdbae7"
       }
     },
     {
@@ -795,6 +817,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Група збирається щопонеділка.",
+          "evidence_fi": "Ryhmä kokoontuu kahdeksan kertaa, aina maanantaisin kello 18",
           "id": "06-terveys-ja-hyvinvointi-r-q1"
         },
         {
@@ -806,7 +829,8 @@
             "40 euroa"
           ],
           "correct_index": 1,
-          "explanation_uk": "Ціна всього циклу 20 євро.",
+          "explanation_uk": "Ціна всього циклу — 20 євро.",
+          "evidence_fi": "Osallistumismaksu on 20 euroa koko jaksolta",
           "id": "06-terveys-ja-hyvinvointi-r-q2"
         }
       ],
@@ -849,8 +873,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:169730b193fdb7af11e47ddbb09c5ceda819247b81c1440c28c02049dcbdaba7"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:cabbeb8e42bdc1fe64a519def1138e32588354ebfe7b6ba925dec734bee80ea4"
       }
     },
     {
@@ -869,6 +893,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Той, хто просить помінятися, каже, що має вечірню зміну з 14 до 22.",
+          "evidence_fi": "Minulla on iltavuoro kahdesta kymmeneen",
           "id": "07-tyo-l-q1"
         },
         {
@@ -881,6 +906,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Колега спершу має запитати керівника («esihenkilö»).",
+          "evidence_fi": "minun täytyy kysyä ensin esihenkilöltä",
           "id": "07-tyo-l-q2"
         }
       ],
@@ -914,8 +940,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:65aaa6341bc1424b7165aac8b81e1da50a341bc79515534cdf22a0f1cb9b5240"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:cef76858714e3ce573746c1544130311c6ad42a19180400aeeb6768e69c5fa1d"
       }
     },
     {
@@ -934,6 +960,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Навчання відбувається по понеділках після обіду, з 15 до 17 («maanantai-iltapäivänä kello 15–17»).",
+          "evidence_fi": "Koulutus alkaa maanantaina 2. marraskuuta ja jatkuu kolmena maanantai-iltapäivänä kello 15–17",
           "id": "07-tyo-r-q1"
         },
         {
@@ -945,7 +972,8 @@
             "Vaihtaa työpaikkaa"
           ],
           "correct_index": 1,
-          "explanation_uk": "Потрібно записатися у відділі кадрів.",
+          "explanation_uk": "Потрібно надіслати заявку до відділу кадрів («henkilöstöosastolle»).",
+          "evidence_fi": "Ilmoittautumiset pyydetään lähettämään henkilöstöosastolle viimeistään perjantaina",
           "id": "07-tyo-r-q2"
         }
       ],
@@ -988,8 +1016,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-final",
-        "content_hash": "sha256:0a7dc132f564cba2ba125ccacd8a0f06f18c9db834999f2beb3dfb27994dc323"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:688d685ba7955a1d047b1be27916f2a9ecf268f53c801093f5acbbed8ec8a584"
       }
     },
     {
@@ -1007,7 +1035,8 @@
             "Jätesäkit"
           ],
           "correct_index": 1,
-          "explanation_uk": "Рукавички варто принести; інструменти й пакети є у житлового товариства.",
+          "explanation_uk": "Рукавички варто принести; граблі й мішки для сміття є у житлового товариства.",
+          "evidence_fi": "Hanskat kannattaa ottaa mukaan, mutta haravat ja jätesäkit löytyvät taloyhtiöltä",
           "id": "08-ymparisto-l-q1"
         },
         {
@@ -1020,6 +1049,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Початок о 10; другий співрозмовник прийде приблизно об 11.",
+          "evidence_fi": "Kello kymmeneltä",
           "id": "08-ymparisto-l-q2"
         }
       ],
@@ -1053,8 +1083,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:a6ab87efbba23b76db4d3d252021e710d057ded68672667faae6001c810c9cdd"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:e26cd54c6969d14153296b0863af2a910077744f05f92a24e970fefb1847a0af"
       }
     },
     {
@@ -1073,6 +1103,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "У новий контейнер приймають порожні пластикові упаковки.",
+          "evidence_fi": "Sinne saa laittaa tyhjät muovipakkaukset",
           "id": "08-ymparisto-r-q1"
         },
         {
@@ -1085,6 +1116,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Зазначено kerhohuoneessa.",
+          "evidence_fi": "Taloyhtiö järjestää ensi torstaina lyhyen lajitteluillan kerhohuoneessa",
           "id": "08-ymparisto-r-q2"
         }
       ],
@@ -1127,8 +1159,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:956eb536f56177a97ca79622ddfdcd6ac5a1118be42c1926d06fc2345fdbc0bd"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:d6a2942898f8d83997443e79b86d86220e0a859a3df6177f4237fb2f80b0b12b"
       }
     },
     {
@@ -1147,6 +1179,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Реєстрація починається наступного понеділка.",
+          "evidence_fi": "Ilmoittautuminen tehdään verkossa ensi maanantaista alkaen",
           "id": "09-yhteiskunta-l-q1"
         },
         {
@@ -1159,6 +1192,7 @@
           ],
           "correct_index": 0,
           "explanation_uk": "Співробітник скеровує до бібліотечної цифрової підтримки.",
+          "evidence_fi": "Kirjastossa on digitukea tiistaisin",
           "id": "09-yhteiskunta-l-q2"
         }
       ],
@@ -1192,8 +1226,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:25a9b4858b082e7b25f00f5badc4d9627d45304bc05287eaef499b0b200f2a65"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:87b032c63af37e3ad2b8d875cce886d7bd6831e90e673430d6efc65b5cbd3a9b"
       }
     },
     {
@@ -1212,6 +1246,7 @@
           ],
           "correct_index": 1,
           "explanation_uk": "Чітко сказано «eikä aikaa tarvitse varata etukäteen».",
+          "evidence_fi": "eikä aikaa tarvitse varata etukäteen",
           "id": "09-yhteiskunta-r-q1"
         },
         {
@@ -1224,6 +1259,7 @@
           ],
           "correct_index": 2,
           "explanation_uk": "Банківські операції не виконуються.",
+          "evidence_fi": "Palvelussa ei kuitenkaan hoideta asiakkaan pankkiasioita",
           "id": "09-yhteiskunta-r-q2"
         }
       ],
@@ -1266,8 +1302,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:63f39b5ddf76f17d66294646a33013eee5f826a36934a01fbeaea02215af73e7"
+        "round": "2026-12-22-evidence",
+        "content_hash": "sha256:a0161b4b84524808d8e9d8efbc8570b96f18c26bac2639bf5c021d7f33953710"
       }
     },
     {
