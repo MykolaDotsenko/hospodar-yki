@@ -8802,7 +8802,7 @@
       "id": "IV2-02",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "Caption ladder: independent gist first, captions/words/replay after submit",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/listening.spec.ts",
@@ -8815,9 +8815,20 @@
         {
           "file": "apps/web/e2e/video-lesson.spec.ts",
           "contains": "video lesson: captions asked for before the answers come at once, are recorded as help first, and the answers stay ungraded"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "after a video one new recording is only heard (IV2-02): the same theme, a real voice, no picture, captions or key before the answers; one tap opens it, and it waits there after a reload"
+        },
+        {
+          "file": "apps/web/e2e/video-scenes.spec.ts",
+          "contains": "the last scene of a filmed conversation leads to one new recording that is only heard, on the same theme (IV2-02); a scene in the middle does not"
+        },
+        {
+          "file": "packages/domain/test/next-by-ear.test.ts",
+          "contains": "a recording already answered is never offered; nothing new left means no offer"
         }
-      ],
-      "gap": "Built for audio listening and for the three captioned videos; the last step of the ladder (a new audio-only passage right after the video) is not built."
+      ]
     },
     {
       "id": "IV2-03",

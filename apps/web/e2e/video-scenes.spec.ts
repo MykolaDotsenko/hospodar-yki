@@ -16,7 +16,7 @@ async function open(page: Page) {
   await page.getByTestId("nav-scenes").click();
   await expect(page.getByRole("heading", { name: "Живі сцени", level: 1 })).toBeVisible();
 }
-async function writeLines(page: Page) {
+async function writeLines(page: Page, scene = bank.scenes[2]!) {
   for (const [i, l] of scene.lines.entries()) {
     await page.getByLabel("Те саме стандартною мовою").fill(l.standard_fi);
     await page.getByRole("button", { name: "Перевірити" }).click();
@@ -149,4 +149,31 @@ test("a filmed scene: after seven days Home and its place ask for the same lines
   await expect(page.getByTestId("scene-done")).toContainText("З пам'яті, як у розмові чи стандартною мовою: 2 з 3.");
   await page.getByRole("button", { name: "До списку" }).click();
   await expect(row(page)).toContainText("пройдено · через тиждень з пам'яті 2 з 3");
+});
+
+test("the last scene of a filmed conversation leads to one new recording that is only heard, on the same theme (IV2-02); a scene in the middle does not", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const dinner = bank.scenes.filter(s => s.video === "pariskunta").sort((a, b) => a.order - b.order), offer = page.getByTestId("next-by-ear");
+  await open(page);
+  await page.getByTestId("scenes-pariskunta").locator("summary").click();
+  await row(page, dinner[0]!).click();
+  for (const [n, s] of dinner.entries()) {
+    await expect(page.getByRole("heading", { name: s.title_uk, level: 1 })).toBeVisible();
+    for (const [i, q] of s.questions.entries()) await pick(page, i, q.correct_index);
+    await page.getByRole("button", { name: "Звірити відповіді" }).click();
+    await page.getByRole("button", { name: /^Далі: \d репліки/ }).click();
+    await writeLines(page, s);
+    await page.getByLabel("Відповідь сказано вголос").check();
+    await page.getByRole("button", { name: "Завершити сцену" }).click();
+    await expect(page.getByTestId("scene-done")).toBeVisible();
+    await expect(offer).toHaveCount(n + 1 < dinner.length ? 0 : 1);
+    if (n + 1 < dinner.length) await page.getByRole("button", { name: "Наступна сцена" }).click();
+  }
+  await expect(offer).toContainText("та сама тема: Магазини та послуги");
+  expect(await serious(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await offer.getByRole("button").click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("video, track, .transcript")).toHaveCount(0);
 });

@@ -43,6 +43,29 @@ test("video lesson (A11Y-03, CURATED-10): a real speaker, own answers without ca
   await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 5 перевірених відповідей правильні; 0 без оцінки");
 });
 
+test("after a video one new recording is only heard (IV2-02): the same theme, a real voice, no picture, captions or key before the answers; one tap opens it, and it waits there after a reload", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await finishClaesLesson(page);
+  const offer = page.getByTestId("next-by-ear");
+  await expect(offer.getByRole("heading", { name: "Тепер лише на слух" })).toBeVisible();
+  await expect(offer.getByRole("button")).toHaveCount(1);
+  await expect(offer).toContainText("та сама тема: Робота та навчання");
+  await offer.scrollIntoViewIfNeeded();
+  expect(await serious(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const title = (await offer.locator("[lang=fi]").innerText()).trim();
+  await offer.getByRole("button").click();
+  await expect(page.locator("h1")).toBeFocused();                                                   // it starts at its own top, not where the row was
+  await expect(page.getByText(title).first()).toBeVisible();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await expect(page.locator("video, track, .transcript, .evidence-span")).toHaveCount(0);           // the voice only
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.getByText(/живий голос/).first()).toBeVisible();
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await expect(page.getByText(title).first()).toBeVisible();                                        // an opened recording waits for its learner
+});
+
 test("video lesson: captions asked for before the answers come at once, are recorded as help first, and the answers stay ungraded", async ({ page }) => {
   await openVideoLesson(page, /Vanha elokuvateatteri Helsingissä/);
   await page.getByRole("button", { name: "Субтитри й текст (підтримка)" }).click();

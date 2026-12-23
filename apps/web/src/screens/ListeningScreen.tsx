@@ -18,6 +18,7 @@ import { countUk, durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { LevelLists } from "../ui/LevelLists.tsx";
 import { LineNow } from "../ui/LineNow.tsx";
+import { NextByEar } from "../ui/NextByEar.tsx";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { wordCards } from "../content/words.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
@@ -101,7 +102,8 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   const lesson = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (lesson) return <ListeningMission key={lesson.id} lesson={lesson} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
+    onNext={id => setSelected(listeningLessons.find(l => l.id === id) ?? null)} />;
   if (dicto) {
     const cues = cuesFor(dicto.lesson);
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
@@ -186,9 +188,10 @@ function OwnTurn({ lesson }: { lesson: LiveVoice }) {
   );
 }
 
-function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
+function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, onNext }: {
   lesson: ListeningLesson; repository: LearnerRepository; snapshot: Snap; initialDraft: ListeningDraftRow | null;
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
+  /** Opens another recording in place of this one. */ onNext: (lessonId: string) => void;
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -661,6 +664,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
         <MediationStep itemId={lesson.id} title_fi={lesson.title_fi} source="listening" repository={repository} snapshot={snap.current}
           onSaved={saved => { snap.current = saved; onSaved(saved); }} />
       )}
+      {s.phase === "done" && video && <NextByEar topic={(video as { topic?: string }).topic} level={video.level_target} state={snapshot.state} onOpen={onNext} />}
     </section>
   );
 }

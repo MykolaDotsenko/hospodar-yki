@@ -323,7 +323,8 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         {view === "voices" && !EMPTY_IN_RELEASE.voices && snapshot && <Suspense fallback={loadingScreen}><VoiceScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId}
           back={courseBack} /></Suspense>}
         {view === "longread" && !EMPTY_IN_RELEASE.longread && snapshot && <Suspense fallback={loadingScreen}><LongReadingScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={taskBack} /></Suspense>}
-        {view === "scenes" && !EMPTY_IN_RELEASE.scenes && snapshot && <Suspense fallback={loadingScreen}><SceneScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} /></Suspense>}
+        {view === "scenes" && !EMPTY_IN_RELEASE.scenes && snapshot && <Suspense fallback={loadingScreen}><SceneScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId}
+          onListen={EMPTY_IN_RELEASE.listening ? undefined : id => goTo("listening", id)} /></Suspense>}
         {view === "external" && !EMPTY_IN_RELEASE.external && snapshot && <ExternalMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
         {view === "pictures" && !EMPTY_IN_RELEASE.pictures && snapshot && <PictureMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={courseBack} />}
         {view === "media" && snapshot && <Suspense fallback={loadingScreen}><MediaScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")}

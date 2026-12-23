@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { advanceSceneRun, completeSceneRun, createSceneRun, discoveryModeNow, discoveryStatus, isKnownWording, isStandardForm, lineCue, localDate, restoreSceneDraft, sceneCounts, sceneDraft,
   sceneLineAt, sceneOutcomes, sceneText, sceneUrl, standardForms, videoClock, type LearnerState, type SceneCounts, type SceneEvent, type SceneLine, type SceneMode, type SceneSession, type VideoScene } from "@hospodar/domain";
 import { SCENE_CREDIT, sceneVideos, videoOf, videoScenes } from "../content/videoScenes.ts";
@@ -12,6 +12,7 @@ import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import { countUk, whenUk } from "../ui/formatUk.ts";
+import { NextByEar } from "../ui/NextByEar.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
@@ -77,7 +78,7 @@ function LineKey({ line, own }: { line: SceneLine; own?: string }) {
 }
 
 /** «Живі сцени»: the three filmed conversations with their scenes in order, or one scene open. */
-export function SceneScreen({ onHome, initialId, ...saving }: Omit<R08Saving, "onNext"> & { onHome: () => void; initialId?: string | null }) {
+export function SceneScreen({ onHome, initialId, onListen, ...saving }: Omit<R08Saving, "onNext"> & { onHome: () => void; initialId?: string | null; /** Opens a recording of «Аудіювання». */ onListen?: (lessonId: string) => void }) {
   const { snapshot } = saving, today = localDate();
   const statusOf = (s: VideoScene) => discoveryStatus(s, snapshot.state, today);
   const [open, setOpen] = useState<{ scene: VideoScene; mode: SceneMode | null } | null>(() => {
@@ -92,8 +93,11 @@ export function SceneScreen({ onHome, initialId, ...saving }: Omit<R08Saving, "o
   if (open) {
     const left = videoScenes.filter(s => s.id !== open.scene.id && ["new", "due"].includes(statusOf(s).state));
     const next = left.find(s => s.video === open.scene.video && s.order > open.scene.order) ?? left[0] ?? null;
+    // The whole conversation has been watched: the next thing is only heard (IV2-02).
+    const watchedAll = open.mode === "discover" && !left.some(s => s.video === open.scene.video && statusOf(s).state === "new");
     return open.mode
-      ? <SceneRun key={`${open.scene.id}:${open.mode}`} scene={open.scene} mode={open.mode} preview={false} onExit={() => setOpen(null)} saving={{ ...saving, onNext: next ? () => go(next) : null }} />
+      ? <SceneRun key={`${open.scene.id}:${open.mode}`} scene={open.scene} mode={open.mode} preview={false} onExit={() => setOpen(null)} saving={{ ...saving, onNext: next ? () => go(next) : null }}
+          after={watchedAll && onListen && <NextByEar topic={open.scene.topic} level={open.scene.level} state={snapshot.state} onOpen={onListen} />} />
       : <SceneReread scene={open.scene} state={snapshot.state} onExit={() => setOpen(null)} />;
   }
   const note = (s: VideoScene) => {
@@ -159,7 +163,8 @@ function SceneReread({ scene, state, onExit }: { scene: VideoScene; state: Learn
  * One run of a scene. First run: watch and answer → key and script → two or three lines in standard Finnish → own reply;
  * seven days later the same lines from their meaning. In `preview` (reviewer) nothing is persisted.
  */
-export function SceneRun({ scene, mode, preview, onExit, saving }: { scene: VideoScene; mode: SceneMode; preview: boolean; onExit: () => void; saving?: R08Saving }) {
+export function SceneRun({ scene, mode, preview, onExit, saving, after }: { scene: VideoScene; mode: SceneMode; preview: boolean; onExit: () => void; saving?: R08Saving;
+  /** Shown under the result of a finished scene. */ after?: ReactNode }) {
   const learner = !preview && !!saving;
   const reviews = saving?.snapshot.state.cards[scene.id]?.reviews ?? 0;
   const [kept] = useState(() => (learner ? restoreSceneDraft(sceneDrafts.read()[scene.id], scene, saving!.snapshot.state) : null));
@@ -331,6 +336,7 @@ export function SceneRun({ scene, mode, preview, onExit, saving }: { scene: Vide
           </div>
         </div>
       )}
+      {session.phase === "done" && after}
     </section>
   );
 }

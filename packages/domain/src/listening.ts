@@ -357,3 +357,26 @@ export function printedText(raw: string): string {
   if (blocks.length > 1 && blocks[0] === blocks[0]!.toUpperCase()) blocks.shift();
   return blocks.map(b => b.replace(/\s*\n\s*/g, " ").replace(/_([^_\n]+)_/g, "$1").replace(/ ?--(?= |$)/g, " –").trim()).join("\n\n");
 }
+
+/** A recording as the choice below sees it: its everyday theme (null: none), printed level and length. */
+export interface EarRecording { readonly id: string; readonly place: string | null; readonly level: string; readonly seconds: number }
+/** Printed level labels on one line, half a step apart; a range stands at its middle. Orders recordings only, never a learner. */
+const EAR_LEVELS: Readonly<Record<string, number>> = { "A1.3": 0, "A2.1": 2, "A2.2": 4, "A2.2–B1": 5, "B1": 6, "B1.1": 6, "B1+": 8, "B1.2": 8, "B2.1": 10 };
+export const earLevel = (level: string): number | null => EAR_LEVELS[level] ?? null;
+/**
+ * IV2-02, the last step of the caption ladder: after something watched, one new recording that is only heard. Recordings
+ * already answered are never offered again. The same theme goes first, then the nearest level (the easier of two equally
+ * near ones), then the shorter one. Null when nothing new is left: then nothing is offered.
+ */
+export function nextByEar(watched: Pick<EarRecording, "place" | "level">, recordings: readonly EarRecording[], heard: ReadonlySet<string>):
+  { id: string; samePlace: boolean } | null {
+  const at = earLevel(watched.level);
+  if (at === null) throw new Error(`nextByEar: unknown level ${watched.level}`);
+  const rows = recordings.filter(r => !heard.has(r.id)).map(r => {
+    const level = earLevel(r.level);
+    if (level === null) throw new Error(`nextByEar: unknown level ${r.level}`);
+    return { r, level, away: Math.abs(level - at), samePlace: watched.place !== null && r.place === watched.place };
+  }).sort((a, b) => Number(b.samePlace) - Number(a.samePlace) || a.away - b.away || a.level - b.level
+    || a.r.seconds - b.r.seconds || (a.r.id < b.r.id ? -1 : 1));
+  return rows[0] ? { id: rows[0].r.id, samePlace: rows[0].samePlace } : null;
+}
