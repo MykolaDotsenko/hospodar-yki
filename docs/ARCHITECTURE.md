@@ -1085,7 +1085,7 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Captions as help:** «Субтитри й текст (підтримка)» is recorded before it opens, so the answers stay ungraded. Captions switch on without the browser's CC button.
 - **Media library:** before its task a video card offers the task; after the own answers the same card holds the free player, always captioned, with the open questions.
 - **Parts and quotes:** a caption id is `paragraph.line`; `cueParagraphs` joins lines into paragraphs, and `answerPlaces` starts a replay at the caption line of the quote inside a long spoken sentence.
-- **Player:** `TaskAudio` renders `<video>` under the same media rules (no autoplay, nothing loaded before the start, no browser speed menu). Caption files are never inlined, because the app's CSP refuses `data:` tracks.
+- **Player:** `TaskAudio` renders `<video>` under the same media rules (no autoplay, `preload="none"`, no browser speed menu). The preload rule is a hint to the browser: WebKit may still ask for the file before the start. Caption files are never inlined, because the app's CSP refuses `data:` tracks.
 - **Offline:** a separate pack «video»; captions belong to the app shell.
 - **Limits:** nobody checked the captions or their times by listening, and the screen says so; three videos, one speaker each; no delayed check on a video; no effect on listening is measured.
 
