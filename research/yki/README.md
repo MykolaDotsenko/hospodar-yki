@@ -1,5 +1,7 @@
 # YKI — офіційні відомості, джерела й дослідження формату
 
+**Чотири частини окремо (23.12.2026):** [де люди втрачають бали в читанні, слуханні, письмі й говорінні, що допомагає, що цьому суперечить і що будуємо](26-four-exam-parts-preparation-2026-12.md). Дні іспиту, де складають лише дві частини; дослідження з людьми не проводилося.
+
 **E07 writing genre and editor research (29.10.2026):** [source-grounded B1/B2 OPH writing rubric, 3 historically described text families, two real mini prompts and editor failure modes](25-e07-writing-genre-editor-evidence-2026-10.md), [ledger with 12 risks and 10 unpassed release gates](e07-writing-editor-evidence-2026-10.json), [reference-only writing/IME/durable receipt policy](../../app/e07-writing-evidence-policy.mjs) and [12 Node tests](../../app/tests/e07-writing-evidence-policy.test.mjs). **No new S2-approved Finnish task, live editor integration, Inspera UI observation or official grade.**
 
 Ця папка містить **доказові дослідження YKI**, а не несанкціоновану копію офіційного іспиту.

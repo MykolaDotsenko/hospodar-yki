@@ -627,5 +627,43 @@
     },
     "next_manual_audit": "Use a permitted real browser for each OPH demo; compare with current code via research/yki/20-yki-official-complete-audit-2026-10.md E01/E02 delta table; do not collect protected test content.",
     "code_hand_off": "App welcome-only hyperlinks to four ungraded OPH Inspera demos; never show as verified live exam replica."
+  },
+  "recheck_2026_12_23": {
+    "checked_at": "2026-12-23",
+    "status": "FIRST_PARTY_PARTICIPANT_PAGES_READ_LIVE_UI_NOT_OBSERVED",
+    "exact_digital_profile_status": "BLOCKED",
+    "claims": [
+      {
+        "skill": "listening",
+        "says_uk": "Усі записи keskitaso звучать двічі; перед завданням завжди є час на підготовку; час на відповідь позначено.",
+        "source_url": "https://ykitesti.solki.jyu.fi/tutustu-testiin/",
+        "learn_use": "training_routine_only"
+      },
+      {
+        "skill": "reading",
+        "says_uk": "Відповідати треба на всі питання, за помилку балів не знімають; відкриту відповідь пишуть у поле під завданням.",
+        "source_url": "https://ykitesti.solki.jyu.fi/tutustu-testiin/",
+        "learn_use": "training_routine_only"
+      },
+      {
+        "skill": "writing",
+        "says_uk": "Три різні завдання, виконати треба всі; точно дотримуватися вказівок.",
+        "source_url": "https://ykitesti.solki.jyu.fi/tutustu-testiin/",
+        "learn_use": "training_routine_only"
+      },
+      {
+        "skill": "speaking",
+        "says_uk": "Усе на комп'ютері; далі — лише після сигналу, назад не можна; у кожному завданні треба говорити на задану тему; є час на підготовку.",
+        "source_url": "https://ykitesti.solki.jyu.fi/tutustu-testiin/",
+        "learn_use": "training_routine_only"
+      },
+      {
+        "skill": "all",
+        "says_uk": "Навесні 2027 є дні, коли складають лише дві частини: 10.3 і 2.6 — читання й говоріння, 12.5 — слухання й письмо.",
+        "source_url": "https://www.oph.fi/fi/koulutus-ja-tutkinnot/sopivan-yki-testin-valinta-ja-testipaivat",
+        "learn_use": "display_confirmed"
+      }
+    ],
+    "limits_uk": "Сторінка говоріння згадує і комп'ютер, і зошит завдань. Основа 2026 року каже про слухання «один-два рази». Жодного параметра живого іспиту це не підтверджує."
   }
 }
