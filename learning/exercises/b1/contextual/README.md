@@ -7,7 +7,7 @@
 | [../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json](../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json) | 132 конструкції з українським перекладом і власним реченням |
 | [../../../../knowledge/dictionaries/b1/rektio-v1.json](../../../../knowledge/dictionaries/b1/rektio-v1.json) | 40 дієслівних моделей керування в контексті |
 | [reading-pack-v1.json](reading-pack-v1.json) | 9 коротких читальних текстів, 27 об'єктивних/відкритих питань і transfer |
-| [dialogues-v1.json](dialogues-v1.json) | 18 діалогів, 180 реплік, 45 питань: 9 зі сталим ходом (A2.2–B1) і 9, де учень сам вирішує, а далі розмова йде за його рішенням (B1); рольові transfer-підказки |
+| [dialogues-v1.json](dialogues-v1.json) | 18 діалогів, 180 реплік, 45 питань: 9 зі сталим ходом (A2.2–B1) і 9, де учень сам вирішує, а далі розмова йде за його рішенням (B1); рольові transfer-підказки; з 23.12.2026 — пояснені слова (`glosses`), до восьми на кожному шляху розмови |
 | [../lexicon/frequency](../../../../knowledge/dictionaries/b1/frequency/) | незалежний CC BY 4.0 частотний словник з 10 000 записів |
 
 **Без удаваної готовності:** короткі тексти не замінюють повні 2–3-хвилинні B1 записи; усі діалоги — script-only (НЕ слухова діагностика); приклади original draft, **S2 teacher review pending**. Немає тверджень про офіційну калібровку YKI.

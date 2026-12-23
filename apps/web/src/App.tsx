@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { GoalRecord, LearnerState } from "@hospodar/domain";
+import type { GoalRecord, LearnerState, OwnWordInput } from "@hospodar/domain";
 import { HomeScreen } from "./screens/HomeScreen.tsx";
 import type { ActiveSession } from "./screens/SessionPlanPanel.tsx";
 import { onGoalsChanged, readGoals } from "./storage/goals.ts";
@@ -10,6 +10,7 @@ import type { WordStore } from "./storage/wordStore.ts";
 import { studyWords } from "./content/myWords.ts";
 import { useWords } from "./ui/useWords.ts";
 import { WordCatcher } from "./ui/WordCatcher.tsx";
+import { WordSaverContext } from "./ui/wordSaver.ts";
 import { MissionScreen } from "./screens/MissionScreen.tsx";
 import { ImportScreen } from "./screens/ImportScreen.tsx";
 import { RetentionScreen } from "./screens/RetentionScreen.tsx";
@@ -198,6 +199,10 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   // «Мій словник»: own words live in their own store; the words marked in texts live in the learner's progress.
   const words = useWords(wordStore);
   const allWords = useMemo(() => studyWords(words.list, snapshot?.state ?? null), [words.list, snapshot]);
+  // An explained word kept with one tap (dialogues, scenes): the same store, only on LEARN screens where words are caught.
+  const canKeep = CATCH_VIEWS.includes(view) && snapshot !== null, { reload: reloadWords } = words;
+  const wordSaver = useMemo(() => (canKeep ? { words: allWords, add: async (input: OwnWordInput) => { await wordStore.add({ ...input, from: VIEW_TITLE[view] }); await reloadWords(); } } : null),
+    [canKeep, allWords, wordStore, view, reloadWords]);
   // «План заняття»: memory only for this page visit — never written to storage (MOT-11), so a reload forgets it.
   const [session, setSession] = useState<ActiveSession | null>(null);
   // The learner's goals and the first-run mark: on this device, written only by the learner's own action.
@@ -258,6 +263,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
           <span className="pill" aria-live="polite">{view === "exam" ? "02 · Симуляція YKI" : view === "mission" ? "01 · Навчання" : view === "review" ? "Рецензент" : view === "import" || view === "progress" ? "Прогрес" : view === "data" ? "Мої дані" : view === "offline" ? "Офлайн" : view === "place" ? "Моє господарство" : view === "workshop" || view === "meaning" || view === "discovery" || view === "sounds" || view === "voices" || view === "scenes" || view === "library" ? "01 · Навчання" : view === "retention" || view === "listening" || view === "diagnostic" || view === "writing" || view === "dialogue" || view === "media" || view === "pictures" || view === "reading" || view === "practice" || view === "masterclass" || view === "external" ? "01 · Навчання" : "Головна"}</span>
         </div>
       </header>
+      <WordSaverContext value={wordSaver}>
       <main id="main" className="wrap" tabIndex={-1}>
         {updateReady && view !== "exam" && (                                   // WEB-06 update guard: never offered inside the exam
           <div className="feedback" role="status"><p>Доступна нова версія застосунку. Прогрес збережено на пристрої й не зміниться.</p>
@@ -335,6 +341,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
             initialTaskId={startId} workshop={fromWorkshop ? { label: "До майстерні слабких місць", onBack: () => goTo("workshop") } : undefined} />
         )}
       </main>
+      </WordSaverContext>
       <footer className="wrap footer">
         <p>Незалежний навчальний застосунок, не пов'язаний з OPH/JYU. Не є офіційним YKI. Прогрес зберігається лише на цьому пристрої.</p>
         {!focused && <>

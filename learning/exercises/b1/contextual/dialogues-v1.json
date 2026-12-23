@@ -76,10 +76,42 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "minua vähän jännittää",
+          "gloss_uk": "я трохи хвилююся",
+          "base_uk": "minua jännittää — я хвилююся"
+        },
+        {
+          "term_fi": "tavallista",
+          "gloss_uk": "звична річ",
+          "base_uk": "tavallinen — звичайний"
+        },
+        {
+          "term_fi": "rauhassa",
+          "gloss_uk": "спокійно, без поспіху",
+          "base_uk": "rauha — спокій, мир"
+        },
+        {
+          "term_fi": "ilmoittautua",
+          "gloss_uk": "записатися",
+          "base_uk": "ilmoittautua — записуватися, реєструватися"
+        },
+        {
+          "term_fi": "keskustellaan",
+          "gloss_uk": "розмовляють",
+          "base_uk": "keskustella — розмовляти, обговорювати"
+        },
+        {
+          "term_fi": "harrastuksista",
+          "gloss_uk": "про захоплення",
+          "base_uk": "harrastus — захоплення, хобі"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-dialogue",
-        "content_hash": "sha256:f0ff49df57482bc93527589e3d72831f2ce5bbb2ab2abb43f70c89fdca354a8a"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:e5714627917cb3867c6d0465824814b368cdd1a472407c18f6fcf268194430bd"
       }
     },
     {
@@ -150,10 +182,51 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "vetää",
+          "gloss_uk": "тягне холодом",
+          "base_uk": "vetää — тягнути, дути (про протяг)"
+        },
+        {
+          "term_fi": "ilmoituksesta",
+          "gloss_uk": "за повідомлення",
+          "base_uk": "ilmoitus — повідомлення, оголошення"
+        },
+        {
+          "term_fi": "Huomasin",
+          "gloss_uk": "я помітив (помітила)",
+          "base_uk": "huomata — помічати"
+        },
+        {
+          "term_fi": "kylmeni",
+          "gloss_uk": "похолоднішало",
+          "base_uk": "kylmetä — холоднішати"
+        },
+        {
+          "term_fi": "huoltomiehen",
+          "gloss_uk": "майстра",
+          "base_uk": "huoltomies — майстер, який обслуговує будинок"
+        },
+        {
+          "term_fi": "aamupäivällä",
+          "gloss_uk": "у першій половині дня",
+          "base_uk": "aamupäivä — перша половина дня"
+        },
+        {
+          "term_fi": "valitettavasti",
+          "gloss_uk": "на жаль"
+        },
+        {
+          "term_fi": "vahvistuksen",
+          "gloss_uk": "підтвердження",
+          "base_uk": "vahvistus — підтвердження"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:470bb9565a07799f233668df443ec00edae1c6d4c4d0e89f6451783dd675849d"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:7094c3d0662655a0879098f0e9025ccc5b6c7239f3b5abdda8ad16b19f4cbf84"
       }
     },
     {
@@ -224,10 +297,52 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "käynnisty",
+          "gloss_uk": "(не) вмикається",
+          "base_uk": "käynnistyä — вмикатися, запускатися"
+        },
+        {
+          "term_fi": "samanlaiseen",
+          "gloss_uk": "на такий самий",
+          "base_uk": "samanlainen — такий самий"
+        },
+        {
+          "term_fi": "laitteen",
+          "gloss_uk": "прилад",
+          "base_uk": "laite — прилад, пристрій"
+        },
+        {
+          "term_fi": "varastossa",
+          "gloss_uk": "на складі",
+          "base_uk": "varasto — склад"
+        },
+        {
+          "term_fi": "erä",
+          "gloss_uk": "партія товару",
+          "base_uk": "erä — партія, частина"
+        },
+        {
+          "term_fi": "Siinä tapauksessa",
+          "gloss_uk": "у такому разі",
+          "base_uk": "tapaus — випадок"
+        },
+        {
+          "term_fi": "palautuksen",
+          "gloss_uk": "(дані про) повернення",
+          "base_uk": "palautus — повернення"
+        },
+        {
+          "term_fi": "hoidetaan",
+          "gloss_uk": "(як це) зроблять",
+          "base_uk": "hoitaa — залагоджувати, доглядати"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:f45cbdc7930a8e2e6e871ae2a3db95c164f8ada4fb53860b3a3ab3842383702e"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:d6c8b524f49e5a3cbca6e66cb7cc6d144efbe5c4a480bc5a642c463dbac649f6"
       }
     },
     {
@@ -298,10 +413,52 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "tilaa",
+          "gloss_uk": "вільні місця",
+          "base_uk": "tila — місце, простір"
+        },
+        {
+          "term_fi": "täynnä",
+          "gloss_uk": "заповнена, без вільних місць",
+          "base_uk": "täynnä — повний, заповнений"
+        },
+        {
+          "term_fi": "kestää",
+          "gloss_uk": "триває",
+          "base_uk": "kestää — тривати, витримувати"
+        },
+        {
+          "term_fi": "osallistujan",
+          "gloss_uk": "учасникові",
+          "base_uk": "osallistuja — учасник"
+        },
+        {
+          "term_fi": "etukäteen",
+          "gloss_uk": "ще до курсу, заздалегідь",
+          "base_uk": "etukäteen — заздалегідь"
+        },
+        {
+          "term_fi": "alkeisryhmä",
+          "gloss_uk": "група для початківців",
+          "base_uk": "alkeet — основи, перші кроки"
+        },
+        {
+          "term_fi": "Ohjaaja",
+          "gloss_uk": "інструктор",
+          "base_uk": "ohjaaja — інструктор, керівник гуртка"
+        },
+        {
+          "term_fi": "yhteystietosi",
+          "gloss_uk": "твої контакти",
+          "base_uk": "yhteystiedot — контактні дані"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:4262b48ed1a9aa39d92b4b4b52d8e82cda443b8eef35153fbe155803439551d2"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:e2a24102e582859c84081ff7826a6dd8341b40bef75abf7d690b98aa477003eb"
       }
     },
     {
@@ -372,10 +529,51 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "tapahtuma",
+          "gloss_uk": "подія, міський захід",
+          "base_uk": "tapahtuma — подія, захід"
+        },
+        {
+          "term_fi": "poikkeusreittiä",
+          "gloss_uk": "зміненим маршрутом",
+          "base_uk": "poikkeusreitti — змінений, об'їзний маршрут"
+        },
+        {
+          "term_fi": "kannattaa",
+          "gloss_uk": "варто, краще",
+          "base_uk": "kannattaa — варто, має сенс"
+        },
+        {
+          "term_fi": "jäädä pois",
+          "gloss_uk": "вийти (з автобуса)",
+          "base_uk": "jäädä pois — виходити з транспорту"
+        },
+        {
+          "term_fi": "suunnilleen",
+          "gloss_uk": "приблизно"
+        },
+        {
+          "term_fi": "Myöhästynköhän",
+          "gloss_uk": "чи не запізнюся я",
+          "base_uk": "myöhästyä — запізнюватися"
+        },
+        {
+          "term_fi": "yhteyden",
+          "gloss_uk": "рейс (наступний)",
+          "base_uk": "yhteys — сполучення, зв'язок"
+        },
+        {
+          "term_fi": "reittioppaasta",
+          "gloss_uk": "у планувальнику маршрутів",
+          "base_uk": "reittiopas — планувальник маршрутів"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:a2e1d1c00c577667587b8708072ec8cc369f3a11f64f0e0ef8fd0cedcf27e534"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:8ec507f1305a9a1c127e0d4db16b1dde4865c6bac698b241294e02bcc02acfb8"
       }
     },
     {
@@ -446,10 +644,51 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "siirtää",
+          "gloss_uk": "перенести",
+          "base_uk": "siirtää — переносити, пересувати"
+        },
+        {
+          "term_fi": "vastaanottoaikaani",
+          "gloss_uk": "мій прийом",
+          "base_uk": "vastaanottoaika — час прийому"
+        },
+        {
+          "term_fi": "syy",
+          "gloss_uk": "причина",
+          "base_uk": "syy — причина"
+        },
+        {
+          "term_fi": "muutokseen",
+          "gloss_uk": "(причина) зміни",
+          "base_uk": "muutos — зміна, переміна"
+        },
+        {
+          "term_fi": "Työvuoroni",
+          "gloss_uk": "моя робоча зміна",
+          "base_uk": "työvuoro — робоча зміна"
+        },
+        {
+          "term_fi": "pääse",
+          "gloss_uk": "(не) можу прийти",
+          "base_uk": "päästä — потрапити, мати змогу прийти"
+        },
+        {
+          "term_fi": "vasta",
+          "gloss_uk": "лише, аж",
+          "base_uk": "vasta — лише, аж"
+        },
+        {
+          "term_fi": "Valitettavasti",
+          "gloss_uk": "на жаль"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:79c01326bd51068a83294feff0ba7c8ec492d6a7657cb63438e2eb0094069fd4"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:0970de490d5bafe082c624a2ac814e8d9b88d87d701c7cf4bedf71dc7b2c4220"
       }
     },
     {
@@ -520,10 +759,42 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "työvuoroa",
+          "gloss_uk": "(помінятися) зміною",
+          "base_uk": "työvuoro — робоча зміна"
+        },
+        {
+          "term_fi": "esihenkilö",
+          "gloss_uk": "керівник",
+          "base_uk": "esihenkilö — безпосередній керівник"
+        },
+        {
+          "term_fi": "hyväksyy",
+          "gloss_uk": "погодить",
+          "base_uk": "hyväksyä — погоджувати, приймати"
+        },
+        {
+          "term_fi": "vaihdon",
+          "gloss_uk": "обмін змінами",
+          "base_uk": "vaihto — обмін, заміна"
+        },
+        {
+          "term_fi": "palaverissa",
+          "gloss_uk": "на нараді",
+          "base_uk": "palaveri — нарада"
+        },
+        {
+          "term_fi": "juttelemaan",
+          "gloss_uk": "поговорити",
+          "base_uk": "jutella — розмовляти, балакати"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:a03f8a435e1a892264570980cfc0db848b315d90f6ac5de37c3bbc74956864fb"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:eb6dfc17fb3264f150bc4299aaf89cb4319814093dd5ccb7c0dcb8baed6e2016"
       }
     },
     {
@@ -594,10 +865,52 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "Muovinkeräysastia",
+          "gloss_uk": "контейнер для пластику",
+          "base_uk": "keräysastia — контейнер для сортування"
+        },
+        {
+          "term_fi": "jätekatoksen",
+          "gloss_uk": "навісу зі смітниками",
+          "base_uk": "jätekatos — навіс, під яким стоять смітники"
+        },
+        {
+          "term_fi": "reunassa",
+          "gloss_uk": "з (правого) краю",
+          "base_uk": "reuna — край"
+        },
+        {
+          "term_fi": "paristot",
+          "gloss_uk": "батарейки",
+          "base_uk": "paristo — батарейка"
+        },
+        {
+          "term_fi": "sekajätteeseen",
+          "gloss_uk": "до змішаних відходів",
+          "base_uk": "sekajäte — змішані, несортовані відходи"
+        },
+        {
+          "term_fi": "erilliseen",
+          "gloss_uk": "до окремого",
+          "base_uk": "erillinen — окремий"
+        },
+        {
+          "term_fi": "keräyspisteeseen",
+          "gloss_uk": "пункту збору",
+          "base_uk": "keräyspiste — пункт збору"
+        },
+        {
+          "term_fi": "lähistöllä",
+          "gloss_uk": "поблизу",
+          "base_uk": "lähistö — найближча місцевість"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:5f9d7cc95163e1649e269f0f9aa7b2b36eff07f646bb40e7288c034c8ad5ae32"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:81222945d9a8ee5f5e95b7e9b92a94e7d2e8b100107d2932b17c52e5e19cefaf"
       }
     },
     {
@@ -668,10 +981,51 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "ilmoittautumisesi",
+          "gloss_uk": "твою заявку",
+          "base_uk": "ilmoittautuminen — запис, реєстрація"
+        },
+        {
+          "term_fi": "käsittelyssä",
+          "gloss_uk": "на розгляді",
+          "base_uk": "käsittely — розгляд, опрацювання"
+        },
+        {
+          "term_fi": "Juuri niin",
+          "gloss_uk": "саме так"
+        },
+        {
+          "term_fi": "varmistuu",
+          "gloss_uk": "підтвердиться",
+          "base_uk": "varmistua — підтверджуватися"
+        },
+        {
+          "term_fi": "kannattaa",
+          "gloss_uk": "варто",
+          "base_uk": "kannattaa — варто, має сенс"
+        },
+        {
+          "term_fi": "kuluessa",
+          "gloss_uk": "протягом (тижня)",
+          "base_uk": "viikon kuluessa — протягом тижня"
+        },
+        {
+          "term_fi": "ota uudelleen yhteyttä",
+          "gloss_uk": "ще раз зв'яжися",
+          "base_uk": "ottaa yhteyttä — зв'язуватися"
+        },
+        {
+          "term_fi": "neuvontaan",
+          "gloss_uk": "з довідковою службою",
+          "base_uk": "neuvonta — довідкова служба, консультація"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:d1c3a3791d0ad015ebe7e4b428923168010c5638000a56a39cafe8a1bc59fa57"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:5f063d7671576ec9e75b3f7e3e3aeb0ea27de8fc8bb3411e168837116d8c1124"
       }
     },
     {
@@ -788,10 +1142,56 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "Muutin juuri",
+          "gloss_uk": "я щойно переїхав (переїхала)",
+          "base_uk": "muuttaa — переїжджати"
+        },
+        {
+          "term_fi": "Mistä päin",
+          "gloss_uk": "з яких країв"
+        },
+        {
+          "term_fi": "pihatalkoot",
+          "gloss_uk": "толока у дворі",
+          "base_uk": "talkoot — толока, спільна праця"
+        },
+        {
+          "term_fi": "mielelläni",
+          "gloss_uk": "охоче, із задоволенням",
+          "base_uk": "mielellään — охоче"
+        },
+        {
+          "term_fi": "työhanskat",
+          "gloss_uk": "робочі рукавиці",
+          "base_uk": "työhanska — робоча рукавиця"
+        },
+        {
+          "term_fi": "Vaikka",
+          "gloss_uk": "наприклад",
+          "base_uk": "vaikka — хоча, навіть якщо, наприклад"
+        },
+        {
+          "term_fi": "Harmi",
+          "gloss_uk": "шкода",
+          "base_uk": "harmi — прикрість, шкода"
+        },
+        {
+          "term_fi": "alakerran",
+          "gloss_uk": "на нижньому поверсі",
+          "base_uk": "alakerta — нижній поверх"
+        },
+        {
+          "term_fi": "ilmoitustaululle",
+          "gloss_uk": "на дошку оголошень",
+          "base_uk": "ilmoitustaulu — дошка оголошень"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-dialogues",
-        "content_hash": "sha256:f7901c4b481b6a2756cd5fd6281099e2adbab89f204adb0d0becfcf7a8797416"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:6c8980dfc92d3292508599b6a108c8ac771fa0309912b0d612989fbfdf57e79d"
       }
     },
     {
@@ -908,10 +1308,60 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "Kuuluuko",
+          "gloss_uk": "чи входить",
+          "base_uk": "kuulua — входити (у ціну), належати"
+        },
+        {
+          "term_fi": "erikseen",
+          "gloss_uk": "окремо"
+        },
+        {
+          "term_fi": "kohti",
+          "gloss_uk": "на (кожну особу)",
+          "base_uk": "henkilöä kohti — на особу"
+        },
+        {
+          "term_fi": "lemmikkejä",
+          "gloss_uk": "домашніх тварин",
+          "base_uk": "lemmikki — домашня тварина"
+        },
+        {
+          "term_fi": "vapautuu",
+          "gloss_uk": "звільняється",
+          "base_uk": "vapautua — звільнятися"
+        },
+        {
+          "term_fi": "hakemuksen",
+          "gloss_uk": "заявку",
+          "base_uk": "hakemus — заява, заявка"
+        },
+        {
+          "term_fi": "henkeä",
+          "gloss_uk": "осіб",
+          "base_uk": "henki — особа (коли рахують людей), дух, життя"
+        },
+        {
+          "term_fi": "viimeistään",
+          "gloss_uk": "не пізніше ніж"
+        },
+        {
+          "term_fi": "Mieti",
+          "gloss_uk": "подумай",
+          "base_uk": "miettiä — думати, обмірковувати"
+        },
+        {
+          "term_fi": "saan sinuun parhaiten yhteyden",
+          "gloss_uk": "(як) з тобою найкраще зв'язатися",
+          "base_uk": "saada yhteys — зв'язатися"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-dialogues",
-        "content_hash": "sha256:a2c4c0a031767b58c64a6bf6fec09037beb49f2162a4190e3f69d56224e90b20"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:f118ffbf68254c58923e189374da071f22b6559cee4ffb1e3d2ef385056eb159"
       }
     },
     {
@@ -1028,10 +1478,46 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "huoltoon",
+          "gloss_uk": "на обслуговування",
+          "base_uk": "huolto — технічне обслуговування, ремонт"
+        },
+        {
+          "term_fi": "jarrut",
+          "gloss_uk": "гальма",
+          "base_uk": "jarru — гальмо"
+        },
+        {
+          "term_fi": "kuluneet",
+          "gloss_uk": "зносилися",
+          "base_uk": "kulua — зношуватися, минати"
+        },
+        {
+          "term_fi": "Osat",
+          "gloss_uk": "деталі",
+          "base_uk": "osa — частина, деталь"
+        },
+        {
+          "term_fi": "samalla",
+          "gloss_uk": "заодно"
+        },
+        {
+          "term_fi": "Mihin asti",
+          "gloss_uk": "до котрої години",
+          "base_uk": "asti — до (якогось часу чи місця)"
+        },
+        {
+          "term_fi": "perushuollon",
+          "gloss_uk": "звичайне обслуговування",
+          "base_uk": "perushuolto — базове обслуговування"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-dialogues",
-        "content_hash": "sha256:3bccfaf35b17659b3388bf1d662921801a8ce2c722e4a7da3a9e8b8bee7f4235"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:a90c936c7fde6c173b50977c82237050b54d1439fded3d9d7c051c0c424df0bb"
       }
     },
     {
@@ -1148,10 +1634,55 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "aiot",
+          "gloss_uk": "збираєшся",
+          "base_uk": "aikoa — збиратися, мати намір"
+        },
+        {
+          "term_fi": "kansanmusiikkiyhtye",
+          "gloss_uk": "гурт народної музики",
+          "base_uk": "yhtye — гурт, ансамбль"
+        },
+        {
+          "term_fi": "vapaa pääsy",
+          "gloss_uk": "вхід вільний",
+          "base_uk": "pääsy — вхід, доступ"
+        },
+        {
+          "term_fi": "varata",
+          "gloss_uk": "забронювати",
+          "base_uk": "varata — бронювати, резервувати"
+        },
+        {
+          "term_fi": "Mennään vain",
+          "gloss_uk": "так, ходімо"
+        },
+        {
+          "term_fi": "minun juttuni",
+          "gloss_uk": "(не) моє, (не) для мене",
+          "base_uk": "juttu — річ, справа, історія"
+        },
+        {
+          "term_fi": "Ei se mitään",
+          "gloss_uk": "нічого страшного"
+        },
+        {
+          "term_fi": "opastus",
+          "gloss_uk": "екскурсія з гідом",
+          "base_uk": "opastus — екскурсія з гідом, інструктаж"
+        },
+        {
+          "term_fi": "aulassa",
+          "gloss_uk": "у вестибюлі",
+          "base_uk": "aula — вестибюль, хол"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-dialogues",
-        "content_hash": "sha256:e41ef2f09a7db1f734de71a05a64a8423fae9b62e4106bee918b3a25d243c45f"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:b7b5c1bcc7b56d1a187bff4c5ef33f258a8137b4f6763459b51a9ba1c039356c"
       }
     },
     {
@@ -1268,10 +1799,52 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "peruttu",
+          "gloss_uk": "скасовано",
+          "base_uk": "perua — скасовувати"
+        },
+        {
+          "term_fi": "vian",
+          "gloss_uk": "(через) несправність",
+          "base_uk": "vika — несправність, вада"
+        },
+        {
+          "term_fi": "korvaavalla",
+          "gloss_uk": "(автобусом) на заміну",
+          "base_uk": "korvata — замінювати, відшкодовувати"
+        },
+        {
+          "term_fi": "vartin kuluttua",
+          "gloss_uk": "через чверть години",
+          "base_uk": "vartti — чверть години"
+        },
+        {
+          "term_fi": "laiturilta",
+          "gloss_uk": "з платформи",
+          "base_uk": "laituri — платформа, причал"
+        },
+        {
+          "term_fi": "kelpaa",
+          "gloss_uk": "дійсний",
+          "base_uk": "kelvata — бути дійсним, годитися"
+        },
+        {
+          "term_fi": "perillä",
+          "gloss_uk": "на місці (коли приїде)",
+          "base_uk": "perillä — на місці призначення"
+        },
+        {
+          "term_fi": "ruuhkaa",
+          "gloss_uk": "заторів",
+          "base_uk": "ruuhka — затор, година пік"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-dialogues",
-        "content_hash": "sha256:5c6f2c2e490855e36d206324d029e20c40a5d3edd5722d80fe8d73f014225be7"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:4608817de2c07fea261502c3ad86eb4faf6d4c8604fd6dbf1023d6ebb10c076c"
       }
     },
     {
@@ -1388,10 +1961,61 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "kuumetta",
+          "gloss_uk": "(висока) температура",
+          "base_uk": "kuume — висока температура, жар"
+        },
+        {
+          "term_fi": "Aluksi",
+          "gloss_uk": "спочатку"
+        },
+        {
+          "term_fi": "Kumman",
+          "gloss_uk": "котрий із двох",
+          "base_uk": "kumpi — котрий із двох"
+        },
+        {
+          "term_fi": "mieluummin",
+          "gloss_uk": "краще, радше",
+          "base_uk": "mieluummin — радше, охочіше"
+        },
+        {
+          "term_fi": "ilmoittaudu",
+          "gloss_uk": "зареєструйся",
+          "base_uk": "ilmoittautua — реєструватися, записуватися"
+        },
+        {
+          "term_fi": "aulan",
+          "gloss_uk": "у вестибюлі",
+          "base_uk": "aula — вестибюль, хол"
+        },
+        {
+          "term_fi": "tulkin",
+          "gloss_uk": "перекладача",
+          "base_uk": "tulkki — усний перекладач"
+        },
+        {
+          "term_fi": "vointisi",
+          "gloss_uk": "твоє самопочуття",
+          "base_uk": "vointi — самопочуття"
+        },
+        {
+          "term_fi": "huononee",
+          "gloss_uk": "погіршиться",
+          "base_uk": "huonota — погіршуватися"
+        },
+        {
+          "term_fi": "lepää",
+          "gloss_uk": "відпочивай",
+          "base_uk": "levätä — відпочивати"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-dialogues",
-        "content_hash": "sha256:2502df3898e0653c71a0b96b727924c2d62d98a1d5c3335eb0cf64c2e904fc39"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:a3f00457b0b6cbc6fbc380794e0efcf5a2b2b90a22e3ff125ec4c11edec2372b"
       }
     },
     {
@@ -1508,10 +2132,51 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "asiaa",
+          "gloss_uk": "(маєш до мене) справу",
+          "base_uk": "asia — справа, річ"
+        },
+        {
+          "term_fi": "sujunut",
+          "gloss_uk": "ішла (дуже добре)",
+          "base_uk": "sujua — іти, виходити (добре чи погано)"
+        },
+        {
+          "term_fi": "Viihdyn",
+          "gloss_uk": "почуваюся (добре)",
+          "base_uk": "viihtyä — добре почуватися десь"
+        },
+        {
+          "term_fi": "puuttuu",
+          "gloss_uk": "бракує",
+          "base_uk": "puuttua — бракувати"
+        },
+        {
+          "term_fi": "iltavuorosta",
+          "gloss_uk": "у вечірній зміні",
+          "base_uk": "iltavuoro — вечірня зміна"
+        },
+        {
+          "term_fi": "iltalisän",
+          "gloss_uk": "доплату за вечірню роботу",
+          "base_uk": "iltalisä — доплата за вечірні години"
+        },
+        {
+          "term_fi": "iltaisin",
+          "gloss_uk": "вечорами"
+        },
+        {
+          "term_fi": "tilalle",
+          "gloss_uk": "замість (цього)",
+          "base_uk": "sen tilalle — замість цього"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-dialogues",
-        "content_hash": "sha256:50875849e3a526a7fcb534c7fb7377b13567788e1c097e63fcf135f5bea25a90"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:4defe433d55dfd10658c65de39536cdaecf70b86aa0831365acc853e0285b13a"
       }
     },
     {
@@ -1628,10 +2293,59 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "kulkee",
+          "gloss_uk": "ходить (автобус)",
+          "base_uk": "kulkea — ходити, курсувати"
+        },
+        {
+          "term_fi": "harvoin",
+          "gloss_uk": "рідко"
+        },
+        {
+          "term_fi": "suunnalla",
+          "gloss_uk": "у (тому самому) районі",
+          "base_uk": "suunta — напрямок, бік"
+        },
+        {
+          "term_fi": "vuoroviikoin",
+          "gloss_uk": "по черзі (тиждень ти, тиждень я)"
+        },
+        {
+          "term_fi": "bensakulut",
+          "gloss_uk": "витрати на бензин",
+          "base_uk": "kulut — витрати"
+        },
+        {
+          "term_fi": "tasan",
+          "gloss_uk": "порівну"
+        },
+        {
+          "term_fi": "vaihtelevat",
+          "gloss_uk": "бувають різними",
+          "base_uk": "vaihdella — змінюватися, бути різним"
+        },
+        {
+          "term_fi": "Ei haittaa",
+          "gloss_uk": "нічого страшного",
+          "base_uk": "haitata — заважати, шкодити"
+        },
+        {
+          "term_fi": "pyörätie",
+          "gloss_uk": "велодоріжка",
+          "base_uk": "pyörätie — велодоріжка"
+        },
+        {
+          "term_fi": "valmistuu",
+          "gloss_uk": "буде готова",
+          "base_uk": "valmistua — завершуватися, бути готовим"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-dialogues",
-        "content_hash": "sha256:9fa00b7d4249f3e1bf0d201f110ae12b0c3580c1d286a359f9db6606db04638b"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:692e880bcd14ba0c6b137fa9d923a8bbee31f5c457f985976fcdeee7633d962f"
       }
     },
     {
@@ -1748,10 +2462,62 @@
       "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
       "source": "project_original",
       "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "vapaaehtoisia",
+          "gloss_uk": "волонтерів",
+          "base_uk": "vapaaehtoinen — волонтер, доброволець"
+        },
+        {
+          "term_fi": "läksyissä",
+          "gloss_uk": "з уроками",
+          "base_uk": "läksy — домашнє завдання"
+        },
+        {
+          "term_fi": "järjestämme",
+          "gloss_uk": "влаштовуємо",
+          "base_uk": "järjestää — організовувати, влаштовувати"
+        },
+        {
+          "term_fi": "tutustumisilta",
+          "gloss_uk": "ознайомчий вечір",
+          "base_uk": "tutustua — знайомитися, ознайомлюватися"
+        },
+        {
+          "term_fi": "Ilmoitanko sinut mukaan",
+          "gloss_uk": "записати тебе",
+          "base_uk": "ilmoittaa — повідомляти, записувати (когось)"
+        },
+        {
+          "term_fi": "Riittääkö",
+          "gloss_uk": "чи вистачить",
+          "base_uk": "riittää — вистачати"
+        },
+        {
+          "term_fi": "kielitaitoni",
+          "gloss_uk": "мого знання мови",
+          "base_uk": "kielitaito — знання мови"
+        },
+        {
+          "term_fi": "esite",
+          "gloss_uk": "буклет",
+          "base_uk": "esite — буклет, проспект"
+        },
+        {
+          "term_fi": "Mihin mennessä",
+          "gloss_uk": "до якого дня",
+          "base_uk": "mennessä — до, не пізніше ніж"
+        },
+        {
+          "term_fi": "ehdi",
+          "gloss_uk": "(не) встигнеш",
+          "base_uk": "ehtiä — встигати"
+        }
+      ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-dialogues",
-        "content_hash": "sha256:8158ae4bb8cf2a72227b8b3bfb52cf8df50de8aececf115d3552955b19c791fd"
+        "round": "2026-12-23-dialogisanat",
+        "content_hash": "sha256:e3656a35fe83f54a0695cd895e78bfd988a41c729b1e1ac4a400cac4c1a3e62a"
       }
     }
   ]

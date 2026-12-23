@@ -5869,6 +5869,98 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-dialogisanat",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-dialogisanat.md",
+      "not_checked_uk": "Словник звідси недоступний, тож словникові форми й рівень слів — судження редактора-ШІ.",
+      "files": [
+        "learning/exercises/b1/contextual/dialogues-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-01"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-02"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-03"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-04"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-05"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-06"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-07"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-08"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-09"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-10"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-11"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-12"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-13"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-14"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-15"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-16"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-17"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-18"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

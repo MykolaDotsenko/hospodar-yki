@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkSpelling, editOwnWord, firstAnswer, gapSentence, guessMark, markAt, newOwnWord, OWN_WORD_LIMIT, pairWords, parseWordList, plusLocalDays, reviewCard, selectableWord, sentenceAround, sessionWords,
+import { checkSpelling, editOwnWord, firstAnswer, gapSentence, glossEntry, guessMark, markAt, newOwnWord, OWN_WORD_LIMIT, pairWords, parseWordList, plusLocalDays, reviewCard, selectableWord, sentenceAround, sessionWords,
   shuffled, spellingDiff, startWordSession, studyWordOf, studyWordOfCard, taskOf, taskTarget, validOwnWord, validOwnWords, wordCard, wordReady, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
   type OwnWord, type OwnWordInput, type StudyWord, type WordMode, type WordSession } from "../src/index.ts";
 
@@ -25,6 +25,12 @@ describe("«Мій словник»: adding a word", () => {
     const filled = editOwnWord(w, { ...w, fi: "lääkäri", uk: "лікар" }, [w]);
     expect(filled).toMatchObject({ fi: "lääkäri", uk: "лікар", mark: "lääkäriin", id: w.id, addedAt: w.addedAt, card: w.card });
     expect(wordsDue([studyWordOf(filled)], today)).toHaveLength(1);               // due the same day
+  });
+  it("an explained word of a text becomes its dictionary form; without one it is the word itself, without a sentence's capital letter", () => {
+    expect(glossEntry("ilmoituksesta", "за повідомлення", "ilmoitus — повідомлення")).toEqual({ fi: "ilmoitus", uk: "повідомлення" });
+    expect(glossEntry("Valitettavasti", "на жаль")).toEqual({ fi: "valitettavasti", uk: "на жаль" });
+    expect(glossEntry("Kelassa", "у Kela", "Kela — Kela, служба соцстрахування")).toEqual({ fi: "Kela", uk: "Kela, служба соцстрахування" });
+    expect(glossEntry("YKI", "мовний іспит")).toEqual({ fi: "YKI", uk: "мовний іспит" });
   });
   it("finds the form the word has in its sentence, and leaves a doubtful one to the learner", () => {
     expect(appointment().mark).toBe("varata ajan");

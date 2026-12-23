@@ -3,16 +3,17 @@
  * looked up here, so a word gets its dictionary form, meaning, sentence and photo without typing; and nine life themes
  * give ready sets to choose from. Everything is read from the banks this build already shows (their release and exam
  * filters stay in force): names of things with a photo of the thing, set phrases, verbs with their case, words of the
- * photo missions, and the glosses of LEARN texts.
+ * photo missions, and the glosses of LEARN texts and dialogues (not of the filmed scenes: their lines are spoken Finnish, no model sentence).
  *
  * A gloss of a text is offered only for a word the learner looks up themselves; the theme sets hold only things,
  * phrases and photo words, so they never hand over the glosses of a text not read yet.
  */
-import { glossEntry, glossSentence, PLACE_IDS, wordKey, type ChunkItem, type OwnWordInput, type PlaceId, type ReadingGloss, type RektioItem } from "@hospodar/domain";
+import { dialogueGlosses, dialogueText, glossEntry, glossSentence, PLACE_IDS, wordKey, type ChunkItem, type OwnWordInput, type PlaceId, type ReadingGloss, type RektioItem } from "@hospodar/domain";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
 import objectWords from "../../../../knowledge/dictionaries/b1/object-words-v1.json";
 import instructionBank from "../../../../knowledge/dictionaries/b1/instruction-words-v1.json";
 import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
+import { dialogues } from "./dialogues.ts";
 import { glossesFor, listeningLessons, mediaFor } from "./listening.ts";
 import { wordPhotos } from "./media.ts";
 import { photoWordItems } from "./photoWords.ts";
@@ -100,6 +101,8 @@ const glossed = (text: string, id: string, from: string, glosses: readonly Readi
 const texts = [
   ...readingItems.flatMap(i => glossed(i.text_fi, i.id, "Читання", i.glosses ?? [])),
   ...listeningLessons.flatMap(l => { const set = glossesFor(l), text = mediaFor(l).transcript; return set && text ? glossed(text, l.id, "Аудіювання", set.glosses) : []; }),
+  // both ways of a talk with a decision; a word they share is one entry (the first)
+  ...dialogues.flatMap(d => (d.fork ? ["main", "other"] as const : ["main"] as const).flatMap(r => glossed(dialogueText(d, r), d.id, "Діалоги", dialogueGlosses(d, r)))),
 ];
 
 /** One entry per word: a thing first (its photo shows only it), then words of photo missions, phrases, verbs, words of tasks and glosses. */

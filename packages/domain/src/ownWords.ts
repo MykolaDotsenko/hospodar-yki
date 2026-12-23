@@ -227,10 +227,14 @@ export function studyWordOfCard(card: PracticeCard, schedule: Card | undefined, 
   return { key: card.id, kind: "marked", fi: base ?? at.mark, uk: (base && baseMeaning) || card.reveal[0].text, sentence_fi: at.text, mark: at.mark, sentence_uk: "", cue: schedule.ownCue ?? "",
     own_fi: "", photoId, from: card.group, card: schedule };
 }
-/** The dictionary form and meaning of a gloss, when it is a single word; else the form in the text and the gloss. */
+/**
+ * The dictionary form and meaning of a gloss, when it is a single word; else the form in the text and the gloss — without the
+ * capital letter of a sentence's first word («Valitettavasti»). A name has its dictionary form written out, so it keeps its own.
+ */
 export function glossEntry(term_fi: string, gloss_uk: string, base_uk?: string): { fi: string; uk: string } {
   const parts = glossBaseParts(base_uk);
-  return parts?.length === 1 ? parts[0]! : { fi: term_fi, uk: gloss_uk };
+  if (parts?.length === 1) return parts[0]!;
+  return { fi: /^\p{Lu}\p{Ll}/u.test(term_fi) ? term_fi[0]!.toLocaleLowerCase("fi") + term_fi.slice(1) : term_fi, uk: gloss_uk };
 }
 
 /** Learnable = the meaning is filled in. */
