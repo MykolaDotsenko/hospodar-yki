@@ -21,7 +21,7 @@ const openUnit = async (page: Page, id: string) => {
   await expect(page.locator("h1")).toBeFocused();
 };
 /** Puts finished evidence of a unit's steps on the device, as those tasks save it, on the given day. */
-const finish = (page: Page, unit: string, day: string) => page.evaluate(({ steps, day }) => new Promise<void>((done, fail) => {
+const finish = (page: Page, unit: string, day: string, only?: readonly string[]) => page.evaluate(({ steps, day }) => new Promise<void>((done, fail) => {
   const req = indexedDB.open("hospodar-yki:web:v1");
   req.onerror = () => fail(req.error);
   req.onsuccess = () => {
@@ -30,10 +30,10 @@ const finish = (page: Page, unit: string, day: string) => page.evaluate(({ steps
       const row = get.result, sample = row.state.diagnostics.at(-1), at = `${day}T09:00:00.000Z`, nextWeek = new Date(Date.parse(at) + 7 * 86400000).toISOString().slice(0, 10);
       const add = (taskId: string, skill: string) => row.state.diagnostics.push({ ...sample, taskId, skill, status: "ungraded", completedAt: at });
       for (const s of steps) for (const id of s.ids) {
-        if (s.kind === "form") {
+        if (s.kind === "form" || id.startsWith("vx-")) {
           row.state.cards[id] = { stage: 1, due: nextWeek, reviews: 1, failures: 0, lastCorrect: true, lastReviewed: at };
           row.state.attempts.push({ taskId: id, firstAnswer: "x", firstCorrect: true, finalCorrect: true, transfer: "x", completedAt: at });
-        } else if (s.kind === "listening") add(s.heard, "listening");
+        } else if (s.kind === "listening") add(s.heard[id]!, "listening");
         else add(s.kind === "speaking" && id.startsWith("ctx-") ? `${id}-roleplay` : `${id}-transfer`, s.kind === "phrases" ? "writing" : s.kind);
       }
       if (store.keyPath === null) store.put(row, "current"); else store.put(row);
@@ -42,7 +42,7 @@ const finish = (page: Page, unit: string, day: string) => page.evaluate(({ steps
     tx.oncomplete = () => { req.result.close(); done(); };
     tx.onerror = () => fail(tx.error);
   };
-}), { steps: unitOf(unit).steps.map(s => ({ ...s, heard: training.lessons.find(l => l.id === s.ids[0])?.questions[0]?.id ?? "" })), day });
+}), { steps: unitOf(unit).steps.filter(s => !only || only.includes(s.kind)).map(s => ({ ...s, heard: Object.fromEntries(s.ids.map(i => [i, training.lessons.find(l => l.id === i)?.questions[0]?.id ?? `${i}-q1`])) as Record<string, string> })), day });
 async function answerCard(page: Page, text: string, judgement = "Те саме за змістом") {
   await page.getByRole("textbox").fill(text);
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -121,7 +121,7 @@ test("LEARN-02 the learner starts the course at a stage: Home, the plan and the 
 
 test("AC-03 every step of a unit opens its own task, names the step and comes back to the unit — at each of the three stages", async ({ page }) => {
   await openCourse(page);
-  const kinds = { reading: "прочитай", listening: "послухай", phrases: "фрази теми", form: "одна форма", speaking: "скажи", writing: "напиши" } as const;
+  const kinds = { reading: "прочитай", listening: "послухай", phrases: "фрази теми", form: "граматика", speaking: "скажи", writing: "напиши" } as const;
   for (const id of ["course-a22-services", "course-b1-housing", "course-b1plus-work"]) {
     await openUnit(page, id);
     for (const [i, s] of unitOf(id).steps.entries()) {
@@ -173,7 +173,22 @@ test("LEARN-02 regular return: a finished unit comes back seven days later with 
   await expect(page.getByTestId("course-go")).toHaveText("Наступний блок: Житло та побут · B1");
 });
 
-test("a B1+ course recording plays, asks its four questions before the text and counts the step when the result is saved", async ({ page }) => {
+test("Home names the recording the button opens, also when the step has a second one (a story read aloud)", async ({ page }) => {
+  await openCourse(page);
+  await page.getByRole("radio", { name: /^B1 —/ }).check();
+  await page.getByRole("button", { name: "Почати курс" }).click();
+  await page.getByTestId("course-step-phrases").click();
+  await answerCard(page, "vietän vapaa-aikaa metsässä");
+  await finish(page, "course-b1-identity", "2026-12-01", ["reading"]);
+  await page.goto("./");
+  await expect(page.locator(".today")).toContainText("Курс · Я і моє життя · B1. Послухай:");
+  const title = (await page.locator(".today [lang=fi]").first().innerText()).trim();
+  await page.getByRole("button", { name: "Продовжити курс" }).click();                             // opens the recording itself
+  await expect(page.getByRole("heading", { level: 1, name: "Про що, на твою думку, буде запис?" })).toBeVisible();
+  await expect(page.locator("main").getByText(title, { exact: true }).first()).toBeVisible();   // Home and the task call it the same
+});
+
+test("a B1+ course recording plays, asks its four questions before the text and is counted when the result is saved; the step then goes on to the story read aloud", async ({ page }) => {
   await openCourse(page);
   await openUnit(page, "course-b1plus-identity");
   await page.getByTestId("course-step-listening").click();
@@ -192,6 +207,9 @@ test("a B1+ course recording plays, asks its four questions before the text and 
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
   await page.getByRole("button", { name: "Назад до блоку" }).last().click();
-  await expect(page.getByTestId("course-step-listening")).toHaveAttribute("data-done", "yes");
-  await expect(page.getByTestId("course-go")).toContainText("Далі: прочитай");
+  await expect(page.getByTestId("course-step-listening")).toContainText("зроблено 1 з 2");
+  await page.getByTestId("course-step-listening").click();
+  await expect(page.locator("main").getByText("Hyrisen kuin moottori").first()).toBeVisible();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await expect(page.getByText(/живий голос, повільне читання/)).toBeVisible();
 });

@@ -99,4 +99,8 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-opiskelijan-arki": "housing",
   "ytm-tyopaikan-etasaannot": "work",
   "ytm-ruokakaupan-keskustelut": "services",
+  // 23.12.2026: dialogues of the VIERKO project whose script the publisher prints (aoe.fi 4276)
+  "ytm-maria-soittaa-tyopaikalle": "work",
+  "ytm-marian-tyohaastattelu": "work",
+  "ytm-kahvipoytakeskustelu": "work",
 });

@@ -4,14 +4,15 @@ import { expect, test, type Page } from "./fixtures";
 import { openReviewer } from "./helpers.ts";
 
 /** «Відкрий правило сам(а)» (guided-corpus-discovery): real sentences → own hypothesis → rule → new sentence → own sentence; day-7 check. */
-type Gap = { prompt_fi: string; answer_fi: string; lemma_fi: string };
-type Set = { id: string; title_uk: string; focus_uk: string; examples: { text_fi: string; target_fi: string }[]; hypothesis: { options_uk: string[]; correct_index: number };
+type Gap = { prompt_fi: string; answer_fi: string; lemma_fi: string; accepted_alternatives_fi: string[] };
+type Set = { id: string; kind?: string; title_uk: string; focus_uk: string; examples: { text_fi: string; target_fi: string }[]; hypothesis: { options_uk: string[]; correct_index: number };
   rule_uk: string; new_situation: Gap; delayed_check: Gap };
 const sets: Set[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/grammar/corpus-discovery-v1.json", import.meta.url), "utf8")).sets;
 const set = sets.find(s => s.id === "cd-numeral-par")!;
 const wrongOption = set.hypothesis.options_uk.find((_, i) => i !== set.hypothesis.correct_index)!;
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
+const wordForms = sets.filter(s => !s.kind), verbForms = sets.filter(s => s.kind === "verb");
 const rows = (page: Page) => page.getByRole("list", { name: "Форма слова" }).getByRole("button");
 type ChoiceGap = Gap & { choices_fi: string[] };
 const collocations: (Set & { new_situation: ChoiceGap; delayed_check: ChoiceGap })[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/grammar/corpus-collocations-v1.json", import.meta.url), "utf8")).sets;
@@ -27,7 +28,7 @@ test("corpus discovery: hypothesis frozen before the rule, first answer before t
   await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await openList(page);
   await expect(page).toHaveTitle("Відкрий правило сам(а) — Hospodar YKI");
-  await expect(rows(page)).toHaveCount(sets.length);
+  await expect(rows(page)).toHaveCount(wordForms.length);
   await expect(page.locator("main")).toContainText("FinnTreeBank / UD Finnish-FTB (FIN-CLARIN), CC BY 4.0");   // attribution where the sentences are used
   expect(await serious(page)).toEqual([]);
   for (const x of sets) await expect(page.locator("main")).not.toContainText(x.focus_uk);       // the focus line states the rule: not before the own hypothesis
@@ -131,12 +132,37 @@ test("corpus discovery reviewer walk: the set runs from the hypothesis in a prev
   await expect(rows(page).filter({ hasText: kanssa.title_uk })).toContainText("ще не пройдено");
 });
 
+test("corpus discovery about verbs: a group of its own, closed until opened; a guess, the rule, a verb form written into a new sentence, and an accepted other form counts as right", async ({ page }) => {
+  const verb = sets.find(s => s.id === "cd-indirect-ko")!;
+  await openList(page);
+  const list = page.getByRole("list", { name: "Форма дієслова" });
+  await expect(list).toHaveCount(0);
+  await page.getByTestId("discovery-verb").locator("summary").click();
+  await expect(list.getByRole("button")).toHaveCount(verbForms.length);
+  await list.getByRole("button").filter({ hasText: verb.title_uk }).click();
+  await expect(page.getByRole("heading", { name: "Що спільного?" })).toBeFocused();
+  await expect(page.locator("main")).not.toContainText(verb.focus_uk);
+  await page.getByRole("button", { name: verb.hypothesis.options_uk[verb.hypothesis.correct_index]! }).click();
+  await expect(page.getByText(/Твоя здогадка:.*так, саме це/)).toBeVisible();
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Далі: нове речення" }).click();
+  await expect(page.locator("main")).toContainText(verb.new_situation.prompt_fi);
+  await page.getByLabel(/Впиши форму слова/).fill(verb.new_situation.accepted_alternatives_fi[0]!);
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();                 // no repair step: the first answer was right
+  await expect(page.getByText(/Перша відповідь:.*правильна/)).toBeVisible();
+  await page.getByRole("button", { name: "Далі: твоє речення" }).click();
+  await page.getByLabel(/Твоє речення фінською/).fill("En tiedä, tuleeko bussi ajoissa.");
+  await page.getByRole("button", { name: "Завершити" }).click();
+  await expect(page.getByTestId("discovery-next-check")).toContainText("через 7 днів");
+});
+
 test("collocation noticing: the verb is chosen among three forms with nothing preselected; a wrong first choice goes straight to the key (no coin-toss repair) and is named; the day-7 check is another corpus sentence before any example", async ({ page }) => {
   const col = collocations[0]!;
   const wrong = col.new_situation.choices_fi.find(c => c !== col.new_situation.answer_fi)!;
   await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await openList(page);
-  await expect(rows(page)).toHaveCount(sets.length);                                            // the word-form sets stay a group of their own
+  await expect(rows(page)).toHaveCount(wordForms.length);                                            // the word-form sets stay a group of their own
   await expect(collocationRows(page)).toHaveCount(0);                                           // one group open at a time: 19 rows are not one wall
   await page.getByTestId("discovery-collocation").locator("summary").click();
   await expect(collocationRows(page)).toHaveCount(collocations.length);

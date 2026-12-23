@@ -136,6 +136,18 @@ function mapError(e: unknown): StorageError {
 /** `close()` releases the connection — the reviewer sandbox closes its throwaway database before deleting it. */
 export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRepository & { close(): void } {
   const db = new WebDb(dbName);
+  const paused = [db.missionDraft, db.clinicDraft, db.readingDraft, db.listeningDraft, db.dialogueDraft, db.pictureDraft, db.diagnosticDraft] as const;
+  /**
+   * Saving one task leaves the learner's OTHER unfinished tasks where they were: in the same transaction, a paused draft
+   * that was current before this save is carried to the new revision. (Every save used to orphan them: a word reviewed
+   * between two halves of a text made that text «incompatible».) A draft that was already stale stays stale.
+   */
+  const keepPaused = async (before: number, after: number) => {
+    for (const table of paused as readonly Table<{ id: "active"; learnerRevision: number }, string>[]) {
+      const row = await table.get("active");
+      if (row && row.learnerRevision === before) await table.put({ ...row, learnerRevision: after });
+    }
+  };
   return {
     async read() {
       try {
@@ -145,12 +157,13 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
     },
     async commit(next, expectedRevision) {
       try {
-        return await db.transaction("rw", db.learner, async () => {
+        return await db.transaction("rw", [db.learner, ...paused], async () => {
           const row = await db.learner.get("current");
           const current = row?.revision ?? 0;
           if (current !== expectedRevision) throw new StorageError("REVISION_CONFLICT", "Progress was changed in another tab");
           const revision = current + 1;
           await db.learner.put({ id: "current", revision, state: next, updatedAt: new Date().toISOString() });
+          await keepPaused(expectedRevision, revision);
           return { state: next, revision };
         });
       } catch (e) { throw mapError(e); }
@@ -294,7 +307,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
     async finishMissionDraft(next, expectedLearnerRevision, expectedDraftRevision, taskId) {
       let saved: LearnerSnapshot;
       try {
-        saved = await db.transaction("rw", db.learner, db.missionDraft, async () => {
+        saved = await db.transaction("rw", [db.learner, ...paused], async () => {
           const learner = await db.learner.get("current");
           const draft = await db.missionDraft.get("active");
           if ((learner?.revision ?? 0) !== expectedLearnerRevision ||
@@ -304,6 +317,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
             throw new StorageError("REVISION_CONFLICT", "The unfinished draft is missing, stale or belongs to a different task");
           const revision = expectedLearnerRevision + 1;
           await db.learner.put({ id: "current", revision, state: next, updatedAt: new Date().toISOString() });
+          await keepPaused(expectedLearnerRevision, revision);
           await db.missionDraft.delete("active");
           return { state: next, revision };
         });
@@ -366,7 +380,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
     async commitClinicDraftEvidence(next, payload, expectedLearnerRevision, expectedDraftRevision) {
       let saved: { snapshot: LearnerSnapshot; draft: ClinicDraftRow };
       try {
-        saved = await db.transaction("rw", db.learner, db.clinicDraft, async () => {
+        saved = await db.transaction("rw", [db.learner, ...paused], async () => {
           const revision = (await db.learner.get("current"))?.revision ?? 0;
           const draft = await db.clinicDraft.get("active");
           if (revision !== expectedLearnerRevision || !draft || draft.revision !== expectedDraftRevision ||
@@ -378,6 +392,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
           const row: ClinicDraftRow = { ...structuredClone(payload), id: "active",
             revision: expectedDraftRevision + 1, learnerRevision: newRev, savedAt: new Date().toISOString() };
           await db.learner.put({ id: "current", revision: newRev, state: next, updatedAt: row.savedAt });
+          await keepPaused(expectedLearnerRevision, newRev);
           await db.clinicDraft.put(row);
           return { snapshot: { state: next, revision: newRev }, draft: row };
         });
@@ -398,7 +413,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
     async finishClinicDraft(next, expectedLearnerRevision, expectedDraftRevision, itemId, exactTransfer) {
       let saved: LearnerSnapshot;
       try {
-        saved = await db.transaction("rw", db.learner, db.clinicDraft, async () => {
+        saved = await db.transaction("rw", [db.learner, ...paused], async () => {
           const revision = (await db.learner.get("current"))?.revision ?? 0;
           const draft = await db.clinicDraft.get("active");
           if (revision !== expectedLearnerRevision || !draft ||
@@ -408,6 +423,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
             throw new StorageError("REVISION_CONFLICT", "Writing response is not durably saved or is stale");
           const newRev = revision + 1;
           await db.learner.put({ id: "current", revision: newRev, state: next, updatedAt: new Date().toISOString() });
+          await keepPaused(expectedLearnerRevision, newRev);
           await db.clinicDraft.delete("active");
           return { state: next, revision: newRev };
         });
@@ -471,7 +487,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
     async finishReadingDraft(next, expectedLearnerRevision, expectedDraftRevision, itemId, exactTransfer) {
       let saved: LearnerSnapshot;
       try {
-        saved = await db.transaction("rw", db.learner, db.readingDraft, async () => {
+        saved = await db.transaction("rw", [db.learner, ...paused], async () => {
           const revision = (await db.learner.get("current"))?.revision ?? 0;
           const draft = await db.readingDraft.get("active");
           if (revision !== expectedLearnerRevision || !draft ||
@@ -481,6 +497,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
             throw new StorageError("REVISION_CONFLICT", "Reading response was not durably saved or is stale");
           const nextRevision = revision + 1;
           await db.learner.put({ id: "current", revision: nextRevision, state: next, updatedAt: new Date().toISOString() });
+          await keepPaused(expectedLearnerRevision, nextRevision);
           await db.readingDraft.delete("active");
           return { state: next, revision: nextRevision };
         });
@@ -545,7 +562,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
     async finishListeningDraft(next, expectedLearnerRevision, expectedDraftRevision, lessonId) {
       let saved: LearnerSnapshot;
       try {
-        saved = await db.transaction("rw", db.learner, db.listeningDraft, async () => {
+        saved = await db.transaction("rw", [db.learner, ...paused], async () => {
           const revision = (await db.learner.get("current"))?.revision ?? 0;
           const draft = await db.listeningDraft.get("active");
           if (revision !== expectedLearnerRevision || !draft ||
@@ -555,6 +572,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
             throw new StorageError("REVISION_CONFLICT", "Listening checkpoint is missing, stale or not ready");
           const nextRevision = revision + 1;
           await db.learner.put({ id: "current", revision: nextRevision, state: next, updatedAt: new Date().toISOString() });
+          await keepPaused(expectedLearnerRevision, nextRevision);
           await db.listeningDraft.delete("active");
           return { state: next, revision: nextRevision };
         });
@@ -620,7 +638,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
     async finishDialogueDraft(next, expectedLearnerRevision, expectedDraftRevision, itemId, exactTransfer) {
       let saved: LearnerSnapshot;
       try {
-        saved = await db.transaction("rw", db.learner, db.dialogueDraft, async () => {
+        saved = await db.transaction("rw", [db.learner, ...paused], async () => {
           const revision = (await db.learner.get("current"))?.revision ?? 0;
           const draft = await db.dialogueDraft.get("active");
           if (revision !== expectedLearnerRevision || !draft ||
@@ -630,6 +648,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
             throw new StorageError("REVISION_CONFLICT", "Dialogue response is not durably saved or is stale");
           const newRevision = revision + 1;
           await db.learner.put({ id: "current", revision: newRevision, state: next, updatedAt: new Date().toISOString() });
+          await keepPaused(expectedLearnerRevision, newRevision);
           await db.dialogueDraft.delete("active");
           return { state: next, revision: newRevision };
         });
@@ -695,7 +714,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
     async finishPictureDraft(next, expectedLearnerRevision, expectedDraftRevision, lessonId, exactTransfer) {
       let saved: LearnerSnapshot;
       try {
-        saved = await db.transaction("rw", db.learner, db.pictureDraft, async () => {
+        saved = await db.transaction("rw", [db.learner, ...paused], async () => {
           const revision = (await db.learner.get("current"))?.revision ?? 0;
           const draft = await db.pictureDraft.get("active");
           if (revision !== expectedLearnerRevision || !draft ||
@@ -705,6 +724,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
             throw new StorageError("REVISION_CONFLICT", "Picture Mission checkpoint missing, stale or not ready");
           const nextRevision = revision + 1;
           await db.learner.put({ id: "current", revision: nextRevision, state: next, updatedAt: new Date().toISOString() });
+          await keepPaused(expectedLearnerRevision, nextRevision);
           await db.pictureDraft.delete("active");
           return { state: next, revision: nextRevision };
         });
@@ -770,7 +790,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
     async commitDiagnosticDraftStep(next, payload, skill, expectedLearnerRevision, expectedDraftRevision) {
       let result: { snapshot: LearnerSnapshot; draft: DiagnosticDraftRow };
       try {
-        result = await db.transaction("rw", db.learner, db.diagnosticDraft, async () => {
+        result = await db.transaction("rw", [db.learner, ...paused], async () => {
           const revision = (await db.learner.get("current"))?.revision ?? 0;
           const old = await db.diagnosticDraft.get("active");
           // PER-01: a run with a listening part goes reading → listening → writing; one without it reading → writing.
@@ -792,6 +812,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
           const draft: DiagnosticDraftRow = { ...structuredClone(payload), id: "active",
             revision: old.revision + 1, learnerRevision: newRevision, savedAt: now };
           await db.learner.put({ id: "current", revision: newRevision, state: next, updatedAt: now });
+          await keepPaused(expectedLearnerRevision, newRevision);
           await db.diagnosticDraft.put(draft);
           return { snapshot: { state: next, revision: newRevision }, draft };
         });
@@ -812,7 +833,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
     async finishDiagnosticDraft(next, expectedLearnerRevision, expectedDraftRevision, exactText, voiceOnly) {
       let saved: LearnerSnapshot;
       try {
-        saved = await db.transaction("rw", db.learner, db.diagnosticDraft, async () => {
+        saved = await db.transaction("rw", [db.learner, ...paused], async () => {
           const revision = (await db.learner.get("current"))?.revision ?? 0;
           const old = await db.diagnosticDraft.get("active");
           const speechAccepted = voiceOnly
@@ -827,6 +848,7 @@ export function createLearnerRepository(dbName: string = WEB_DB_NAME): LearnerRe
             throw new StorageError("REVISION_CONFLICT", "Diagnostic speaking evidence stale or not confirmed");
           const newRevision = revision + 1;
           await db.learner.put({ id: "current", revision: newRevision, state: next, updatedAt: new Date().toISOString() });
+          await keepPaused(expectedLearnerRevision, newRevision);
           await db.diagnosticDraft.delete("active");
           return { state: next, revision: newRevision };
         });

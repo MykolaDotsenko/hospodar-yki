@@ -9,9 +9,10 @@ hospodar-yki/
 ├── assets/
 │   ├── images/brand/            # Справжні SVG логотипи
 │   ├── images/illustrations/    # 6 справжніх навчальних SVG + маніфест
-│   ├── images/pictures/         # 11 ліцензованих JPEG + SHA256 маніфест
+│   ├── images/pictures/         # 51 фото-сцена (JPEG, відкриті ліцензії) + SHA256 маніфест
+│   ├── images/words/            # 129 фото предметів до «Мого словника» + SHA256 маніфест
 │   ├── audio/{human,long,open,segments}/  # OGG/MP3, субтитри, записи
-│   └── video/open/              # Ліцензовані локальні WebM
+│   └── video/open/              # Ліцензовані локальні WebM, їхні субтитри (.fi.vtt) і кадри-заставки
 ├── learning/
 │   ├── curriculum/             # Цільова програма A1.3 → B2.1 (не готовий курс)
 │   ├── exercises/grammar/       # Aikamuodot + kello ja aika — чернетки рівневих вправ

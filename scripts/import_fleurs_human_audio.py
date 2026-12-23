@@ -1,144 +1,196 @@
 #!/usr/bin/env python3
-"""Import a small attributed Finnish human-voice sample set from Google FLEURS.
+"""Cut phrases and whole sentences read by native speakers out of Google FLEURS (Finnish) for LEARN «Довгі й короткі
+звуки» (phrases) and «Речення двома голосами» (sentences).
 
-FLEURS: CC BY 4.0, https://huggingface.co/datasets/google/fleurs
-This importer fetches selected rows; NOT the ~GB-sized dataset and NOT a YKI mock.
-Audio speech is READ, not spontaneous conversation. Transcript is dataset-supplied.
-No scraping of Yle, paid YKI, or Common Voice.
+FLEURS: CC BY 4.0, Conneau et al. (2022), https://arxiv.org/abs/2205.12446; the sentences come from FLORES-200 (CC BY-SA 4.0).
+The dataset is READ speech, not conversation, and names no speakers. Never EXAM material.
+
+assets/audio/human/fleurs-fi/manifest.json is the cut list: for every phrase of learning/exercises/b1/listening/
+sound-length-v1.json, up to three recordings with the source file, where the phrase starts and ends, where its asked word
+sounds, and a voice label; for every sentence of voice-sentences-v1.json, two recordings of the whole sentence by two
+different voices (the silent ends cut, no asked word). Boundaries sit at the speaker's own pauses; word times come from automatic speech recognition and
+the voice labels from an automatic comparison of voices. Nobody has listened to the clips.
+
+    python3 scripts/import_fleurs_human_audio.py --check           # files, hashes, levels, phrases, credits (CI; no audio tools needed)
+    python3 scripts/import_fleurs_human_audio.py --source DIR      # cut again from an unpacked fi_fi.tar.gz (needs ffmpeg)
+
+The archive (2.4 GB) is https://storage.googleapis.com/xtreme_translations/FLEURS102/fi_fi.tar.gz; DIR holds audio/{dev,test,train}.
 """
 from __future__ import annotations
+
+import argparse
 import hashlib
 import json
 import pathlib
 import re
 import subprocess
-import sys
-import tempfile
-import urllib.error
-import urllib.parse
-import urllib.request
 
-ROOT=pathlib.Path(__file__).resolve().parents[1]
-DEST=ROOT/'assets'/'audio'/'human'/'fleurs-fi'
-OUT=ROOT/'learning'/'exercises'/'b1'/'audio-training'/'fleurs-fi.json'
-API='https://datasets-server.huggingface.co/rows'
-DATASET='google/fleurs'
-CONFIG='fi_fi'
-SPLIT='validation'
-USER_AGENT='HospodarYKI/1.0 (educational curated CC-BY-4.0 samples)'
-MAX_DOWNLOAD=4_000_000
-DESIRED=12
-
-def get(url,max_bytes=1_000_000):
-    req=urllib.request.Request(url,headers={"User-Agent":USER_AGENT,
-                                          "Accept":"application/json,audio/*,*/*"})
-    with urllib.request.urlopen(req,timeout=45) as r:
-        data=r.read(max_bytes+1)
-    if len(data)>max_bytes:raise ValueError("Too much data")
-    return data
-
-def allowed(url):
-    u=urllib.parse.urlparse(url)
-    host=u.hostname or ''
-    return u.scheme=='https' and (host=="huggingface.co" or host.endswith(".huggingface.co") or host.endswith(".hf.co"))
-
-def probe(p):
-    r=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(p)],capture_output=True,text=True,check=True)
-    return round(float(r.stdout.strip()),2)
-
-def convert(src,target):
-    target.parent.mkdir(parents=True,exist_ok=True)
-    subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-nostdin","-y","-i",str(src),
-                    "-vn","-ac","1","-c:a","libvorbis","-q:a","4",str(target)],check=True,timeout=90)
-    data=target.read_bytes()
-    if len(data)<2000 or not data.startswith(b'OggS'):
-        raise ValueError("Not valid audio")
-    return data
-
-def fetch_rows():
-    """Try modest row windows and preview API; avoid loading the huge shard.
-
-    Dataset server sometimes replies 500 to length=100 even when small
-    slices or first-rows are usable. Fail transparently if all methods fail.
-    """
-    urls=[]
-    for length in (12,3,1):
-        params=urllib.parse.urlencode({"dataset":DATASET,"config":CONFIG,"split":SPLIT,
-                                        "offset":0,"length":length})
-        urls.append(API+"?"+params)
-    params=urllib.parse.urlencode({"dataset":DATASET,"config":CONFIG,"split":SPLIT})
-    urls.append("https://datasets-server.huggingface.co/first-rows?"+params)
-    failures=[]
-    for url in urls:
-        try:
-            raw=json.loads(get(url,1_200_000))
-            rows=raw.get('rows') or []
-            if rows:
-                print(f"Fetched {len(rows)} FLEURS entries from {url.split('?')[0]}",flush=True)
-                return rows
-            failures.append("no rows")
-        except (urllib.error.HTTPError, urllib.error.URLError,ValueError,KeyError) as ex:
-            failures.append(f"{type(ex).__name__} ({getattr(ex,'code','unknown')})")
-    raise RuntimeError("FLEURS dataset preview currently unavailable: "+"; ".join(failures))
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SETS = "learning/exercises/b1/listening/sound-length-v1.json"
+SENTENCES = "learning/exercises/b1/listening/voice-sentences-v1.json"
+OUT = "assets/audio/human/fleurs-fi"
+MANIFEST = f"{OUT}/manifest.json"
+LIBRARY = "assets/audio/library.json"
+KIND = "human_fleurs_phrase"
+FADE = .02          # seconds of fade at both ends: a cut in a pause must not click
+LEVEL_DB = -20      # speech level every clip is brought to (one linear gain), with peaks kept below -1 dBFS
 
 
-def main():
-    rows=fetch_rows()
-    DEST.mkdir(parents=True,exist_ok=True)
-    OUT.parent.mkdir(parents=True,exist_ok=True)
-    entries=[]
-    names=set()
-    for item in rows:
-        if len(entries)>=DESIRED:break
-        row=item.get('row') or {}
-        transcript=(row.get("raw_transcription") or row.get("transcription") or "").strip()
-        if not (55<=len(transcript)<=225 and re.search(r'[a-zA-ZäöÄÖ]',transcript)):continue
-        audio=row.get("audio")
-        if not isinstance(audio,dict):continue
-        src=audio.get("src") or audio.get("url")
-        if not src or not allowed(src):continue
-        idpart=re.sub(r"[^0-9A-Za-z-]","",str(row.get("id",item.get("row_idx",""))))[:24]
-        if not idpart or idpart in names:continue
-        out=DEST/f"fleurs-fi-val-{idpart}.ogg"
-        try:
-            if out.is_file():
-                data=out.read_bytes()
-                if not data.startswith(b'OggS'):raise ValueError("Bad cached audio")
-            else:
-                with tempfile.TemporaryDirectory() as tmp:
-                    inf=pathlib.Path(tmp)/"audio.original"
-                    inf.write_bytes(get(src,MAX_DOWNLOAD))
-                    data=convert(inf,out)
-            sec=probe(out)
-            if sec<3 or sec>38:
-                out.unlink(missing_ok=True)
+def load(path: str):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def phrases() -> dict[str, dict]:
+    """Every phrase and sentence under its key: `<set>:<n>`, `<set>:w` (a phrase to write), `<set>:d7:<n>`, `<set>:d7:w`."""
+    out = {}
+    for s in [*load(SETS)["sets"], *load(SENTENCES)["sets"]]:
+        for mark, part in (("", s), ("d7", s["delayed_check"])):
+            for n, item in [*enumerate(part["items"]), *([("w", part["dictation"])] if "dictation" in part else [])]:
+                out[":".join(x for x in (s["id"], mark, str(n)) if x)] = item
+    return out
+
+
+def is_sentence(key: str) -> bool:
+    return key.startswith("vx-")
+
+
+def clip_name(key: str, n: int) -> str:
+    return f"{key.replace(':', '-')}-{n + 1}.ogg"
+
+
+def loudness(path: pathlib.Path, before: str = "") -> tuple[float, float]:
+    """Mean and peak level in dBFS of a decoded recording (decoding errors fail the import)."""
+    probe = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-xerror", "-i", str(path), "-af", f"{before}volumedetect", "-f", "null", "-"],
+                           capture_output=True, text=True, check=True, timeout=60).stderr
+    mean, peak = (float(re.search(rf"{k}_volume: (-?[\d.]+) dB", probe).group(1)) for k in ("mean", "max"))
+    return mean, peak
+
+
+def cut(source: pathlib.Path, clip: dict, target: pathlib.Path) -> None:
+    """One phrase, brought to a common speech level, faded at its ends, mono OGG/Vorbis."""
+    src = source / "audio" / clip["split"] / clip["source_file"]
+    length = clip["end"] - clip["start"]
+    trim = f"atrim={clip['start']}:{clip['end']},asetpts=PTS-STARTPTS"
+    mean, peak = loudness(src, f"{trim},")
+    gain = round(min(LEVEL_DB - mean, -1 - peak), 2)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", str(src), "-af",
+                    f"{trim},volume={gain}dB,afade=t=in:d={FADE},afade=t=out:st={round(length - FADE, 3)}:d={FADE}",
+                    "-ac", "1", "-ar", "16000", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact",
+                    "-c:a", "libvorbis", "-q:a", "5", str(target)], check=True, timeout=60)
+
+
+def import_all(source: pathlib.Path) -> None:
+    manifest = load(MANIFEST)
+    wanted = phrases()
+    keep = set()
+    for row in manifest["items"]:
+        row["text_fi"] = wanted[row["key"]]["text_fi"]
+        for n, clip in enumerate(row["clips"]):
+            path = f"{OUT}/{clip_name(row['key'], n)}"
+            cut(source, clip, ROOT / path)
+            data = (ROOT / path).read_bytes()
+            mean, peak = loudness(ROOT / path)
+            clip.update(mean_db=mean, peak_db=peak, path=path, seconds=round(clip["end"] - clip["start"], 2), bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+            keep.add(path)
+    for old in (ROOT / OUT).glob("*.ogg"):
+        if old.relative_to(ROOT).as_posix() not in keep:
+            old.unlink()
+    (ROOT / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_library(manifest)
+    print(f"cut {len(keep)} clips")
+
+
+def write_library(manifest: dict) -> None:
+    lib = load(LIBRARY)
+    rows = [{"id": pathlib.PurePosixPath(c["path"]).stem, "kind": KIND, "path": c["path"], "level": "B1" if is_sentence(r["key"]) else "A2.2-B1",
+             "topic": "sentence_in_two_voices" if is_sentence(r["key"]) else "long_and_short_sounds",
+             "synthetic": False, "actual_human": True, "license": "CC-BY-4.0", "author": "Google FLEURS (Conneau et al., 2022); anonymous native reader",
+             "source_page": "https://huggingface.co/datasets/google/fleurs", "duration_seconds": c["seconds"], "transcript_ref": SENTENCES if is_sentence(r["key"]) else SETS,
+             "qa": "transcript_matches_automatic_recognition_not_listened"} for r in manifest["items"] for c in r["clips"]]
+    entries = [e for e in lib["entries"] if e["kind"] != KIND]
+    lib["entries"] = entries + rows
+    lib["counts"]["human_fleurs_corpus_imported"] = len(rows)
+    lib["counts"]["total_files"] = len(lib["entries"])
+    lib.pop("fleurs_import_status", None)
+    lib["fleurs_manifest"] = MANIFEST
+    (ROOT / LIBRARY).write_text(json.dumps(lib, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def problems() -> list[str]:
+    bad, manifest, wanted = [], load(MANIFEST), phrases()
+    rows = {r["key"]: r for r in manifest["items"]}
+    if len(rows) != len(manifest["items"]):
+        bad.append("a phrase has two rows")
+    if set(rows) != set(wanted):
+        bad.append(f"phrases without recordings or recordings without phrases: {sorted(set(rows) ^ set(wanted))}")
+    if manifest.get("license") != "CC BY 4.0" or "Conneau" not in manifest.get("attribution", "") or not manifest.get("changes") or not manifest.get("limits"):
+        bad.append("licence, attribution, changes or limits are missing")
+    files = set()
+    for key, r in rows.items():
+        item = wanted.get(key)
+        if not item:
+            continue
+        if r["text_fi"] != item["text_fi"]:
+            bad.append(f"{key}: the phrase changed, its recording did not")
+        if len(r["clips"]) != 2 if is_sentence(key) else not 1 <= len(r["clips"]) <= 3:
+            bad.append(f"{key}: {len(r['clips'])} recordings")
+        if len({c["voice"] for c in r["clips"]}) != len(r["clips"]):
+            bad.append(f"{key}: one voice twice")
+        for n, c in enumerate(r["clips"]):
+            path = ROOT / c["path"]
+            files.add(c["path"])
+            if c["path"] != f"{OUT}/{clip_name(key, n)}" or not path.is_file():
+                bad.append(f"{key}: missing {c['path']}")
                 continue
-            names.add(idpart)
-            entries.append(dict(id=f"fleurs-fi-val-{idpart}",source="google/fleurs",
-                 config=CONFIG,split=SPLIT,sample_id=row.get("id",item.get("row_idx")),
-                 path=str(out.relative_to(ROOT)),bytes=len(data),duration_seconds=sec,
-                 sha256=hashlib.sha256(data).hexdigest(),text_fi=transcript,
-                 gender_corpus_label=row.get("gender"),
-                 provenance="Google FLEURS validation sample, original read Finnish",
-                 license="CC BY 4.0",license_url="https://creativecommons.org/licenses/by/4.0/",
-                 dataset_url="https://huggingface.co/datasets/google/fleurs",
-                 dataset_reference="FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech (Conneau et al., 2022)",
-                 origin_speaker="FLEURS dataset contributor (anonymous)",recording_type="human_read_speech",
-                 questions=[{"type":"dictation","prompt_fi":"Kuuntele kerran ja kirjoita, mitä kuulet.","correct_text_fi":transcript,"scoring":"normalize_case_punctuation_then_review_spelling"},
-                            {"type":"gist","prompt_fi":"Mistä äänitteessä puhutaan? Kerro se omin sanoin.","scoring":"human_or_reviewed_ai_semantic_no_answer_key"}],
-                 display_transcript_after_first_attempt=True,is_official_yki=False,
-                 level_hint="uncalibrated_A2_B1_B2",teacher_quality_check="pending"))
-            print(f"SAVED {idpart} {sec}s {len(transcript)} chars",flush=True)
-        except Exception as ex:
-            print(f"SKIPPED sample {idpart}: {type(ex).__name__}: {ex}",file=sys.stderr,flush=True)
-    if len(entries)<4:
-        raise RuntimeError(f"Only {len(entries)} downloadable samples: FLEURS importer needs >=4 for a useful pack")
-    OUT.write_text(json.dumps(dict(schema_version=1,date="2026-10-21",
-      title="FLEURS Finnish human-read dictation and gist pack",
-      license="CC BY 4.0",count=len(entries),data_type="human_read_speech",
-      about="Not an official YKI mock; level and content style not validated by a teacher.",
-      author_citation="Conneau et al. (2022), FLEURS, https://arxiv.org/abs/2205.12446",
-      items=entries),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(f"DONE {len(entries)} human speech clips with corpus transcripts",flush=True)
+            data = path.read_bytes()
+            if not data.startswith(b"OggS") or len(data) != c["bytes"] or hashlib.sha256(data).hexdigest() != c["sha256"]:
+                bad.append(f"{key}: {c['path']} is not the recorded file")
+            if is_sentence(key):
+                if "word" in c or not 3 <= c["seconds"] <= 14:
+                    bad.append(f"{key}: a sentence of {c['seconds']} s, or a sentence with an asked word")
+            elif not 0 <= c["word"][0] < c["word"][1] <= c["seconds"] + .01 or not .8 <= c["seconds"] <= 9:
+                bad.append(f"{key}: word or phrase length is impossible")
+            if not (c["peak_db"] < 0 and LEVEL_DB - 9 <= c["mean_db"] <= LEVEL_DB + 1):
+                bad.append(f"{key}: clipped, or far quieter than the other voices ({c['mean_db']} / {c['peak_db']} dBFS)")
+            if not re.fullmatch(r"\d+\.wav", c["source_file"]) or c["split"] not in ("dev", "test", "train"):
+                bad.append(f"{key}: source file is not named")
+    on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / OUT).glob("*.ogg")}
+    if on_disk != files:
+        bad.append(f"files outside the manifest: {sorted(on_disk ^ files)}")
+    for s in load(SETS)["sets"]:                    # the check measures new voices: none that this set was trained with
+        asked = lambda mark, count: {rows[f"{s['id']}:{mark}{n}"]["clips"][0]["voice"] for n in [*range(count), "w"] if f"{s['id']}:{mark}{n}" in rows}  # noqa: E731
+        trained = {c["voice"] for k, r in rows.items() if k.startswith(f"{s['id']}:") and ":d7:" not in k for c in r["clips"]}
+        if len(asked("", 8)) < 4:
+            bad.append(f"{s['id']}: fewer than four voices before the answers")
+        if asked("d7:", 4) & trained:
+            bad.append(f"{s['id']}: the check repeats a voice of the first run")
+    for s in load(SENTENCES)["sets"]:
+        voices = lambda mark, count: {c["voice"] for n in range(count) for c in rows.get(f"{s['id']}:{mark}{n}", {"clips": []})["clips"]}  # noqa: E731
+        if len(voices("", 4)) < 5:
+            bad.append(f"{s['id']}: fewer than five voices in four sentences")
+        if voices("d7:", 2) & voices("", 4):
+            bad.append(f"{s['id']}: the check repeats a voice of the first run")
+    return bad
 
-if __name__=="__main__":main()
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--source", type=pathlib.Path)
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args()
+    if args.source:
+        import_all(args.source)
+    bad = problems()
+    if bad:
+        print("\n".join(bad))
+        return 1
+    m = load(MANIFEST)
+    clips = [c for r in m["items"] for c in r["clips"]]
+    print(json.dumps({"status": "PASS", "phrases": sum(not is_sentence(r["key"]) for r in m["items"]), "sentences": sum(is_sentence(r["key"]) for r in m["items"]), "clips": len(clips), "voices": len({c["voice"] for c in clips}),
+                      "megabytes": round(sum(c["bytes"] for c in clips) / 1e6, 2)}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

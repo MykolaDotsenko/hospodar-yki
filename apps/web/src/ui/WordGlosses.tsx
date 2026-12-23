@@ -87,7 +87,7 @@ export function GlossBox({ g, draft, mark, children }: {
         </div>}
         {o && mark && <label className="radio"><input type="checkbox" checked={marked} disabled={mark.disabled} data-testid="mark-word"
           onChange={() => mark.toggle(o.term_fi)} /> Повторити це слово згодом</label>}
-        {marked && <p className="muted" data-testid="word-marked">Позначено: слово повернеться в «Практику» завтра, коли збережеш це завдання.</p>}
+        {marked && <p className="muted" data-testid="word-marked">Позначено: коли збережеш це завдання, слово з'явиться в «Моєму словнику» і повернеться завтра.</p>}
       </div>
       {children}
       {draft && <p className="muted">Переклади слів ще не вичитав мовний редактор.</p>}
@@ -107,6 +107,6 @@ function scrollAncestors(el: HTMLElement): HTMLElement[] {
 /** After a finished text: the marked words now scheduled, said once (nothing when none were marked). */
 export function WordsScheduled({ count }: { count: number }) {
   if (count < 1) return null;
-  return <p data-testid="words-scheduled">{count === 1 ? "Позначене слово повернеться" : `Позначені слова (${count}) повернуться`} в «Практику» завтра:
-    спершу згадаєш значення в реченні сам(а), потім складеш власне речення.</p>;
+  return <p data-testid="words-scheduled">{count === 1 ? "Позначене слово тепер у «Моєму словнику» і повернеться" : `Позначені слова (${count}) тепер у «Моєму словнику» і повернуться`} завтра:
+    спершу згадаєш значення в реченні без підказки.</p>;
 }

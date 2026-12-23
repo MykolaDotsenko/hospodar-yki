@@ -12,6 +12,8 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     const plan = todayPlan({ ...base, delayedDue: 2, phrasesDue: 3, grammarDue: 1 });
     expect(plan.map(a => [a.kind, a.reason, a.count])).toEqual([["delayed_check", "due_today", 2], ["phrase_review", "missed_last_time", 3], ["grammar_review", "scheduled_today", 1]]);
     expect(todayPlan({ ...base, phrasesDue: 1 })[0]).toMatchObject({ kind: "phrase_review" });
+    expect(todayPlan({ ...base, delayedDue: 1, wordsDue: 4, phrasesDue: 1 }).map(a => [a.kind, a.count])).toEqual([["delayed_check", 1], ["word_review", 4], ["phrase_review", 1]]);
+    expect(todayPlan({ ...base, wordsDue: 0 }).map(a => a.kind)).toEqual(["skill_practice"]);
   });
   it("a form worked out a week ago comes back before own recalls, course returns and anything new: new sentences while the rule is a week old", () => {
     const plan = todayPlan({ ...base, formChecksDue: 2, recallsDue: 1, course: { returnsDue: 1, hasStep: true } });

@@ -5,6 +5,8 @@ import { PLAN_DRAFTS, sessionCandidates, taskInfo } from "../content/session.ts"
 import { courseCandidates, courseTask, courseUnit } from "../content/course.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
 import { inputSets } from "../content/structuredInput.ts";
+import { soundSets } from "../content/soundLength.ts";
+import { voiceSets } from "../content/voiceSentences.ts";
 import { familyInfo } from "../content/workshop.ts";
 import { places } from "../content/places.ts";
 import { wordCards } from "../content/words.ts";
@@ -19,7 +21,7 @@ import { checkDaysUk, countUk } from "../ui/formatUk.ts";
 /** A plan lives only in memory for this page visit (MOT-11: nothing about it is stored without consent). */
 /** `course`: the unit the learner goes from while «Курс за темами» leads the new tasks (goals.ts), null when it does not. */
 export interface ActiveSession { plan: SessionPlan; choice: SessionChoice; course: { at: string | null } | null }
-export type PlanTarget = "meaning" | "discovery" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external" | "pictures";
+export type PlanTarget = "meaning" | "discovery" | "sounds" | "voices" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external" | "pictures";
 
 const KIND_UK: Record<SessionBlock["kind"], string> = { review: "Повторення", weak_spot: "Слабке місце", new_task: "Нова справа" };
 const placeTitle = (id: PlaceId | null) => (id ? places.find(p => p.id === id)?.title_uk ?? null : null);
@@ -101,7 +103,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
     if (next.kind === "delayed") return go("retention", null);
     if (next.kind === "phrase") return go("practice", next.id);
     if (next.kind === "grammar") return go("mission", next.id);
-    if (next.kind === "form") return go(inputSets.some(s => s.id === next.id) ? "meaning" : "discovery", next.id);
+    if (next.kind === "form") return go(inputSets.some(s => s.id === next.id) ? "meaning" : soundSets.some(s => s.id === next.id) ? "sounds" : voiceSets.some(s => s.id === next.id) ? "voices" : "discovery", next.id);
     // `<mission>-later`: straight into the recall, on the screen of its mission's kind
     if (next.kind === "recall") return go(pictureMissions.some(m => m.lesson.lesson_id === next.id) ? "pictures" : "external", next.done);
     const t = taskInfo(next.id);

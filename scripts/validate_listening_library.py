@@ -56,7 +56,9 @@ def main():
     for folder in ("dialogues","structured-input"):
         if (ROOT/f"assets/audio/{folder}/manifest.json").exists():
             lines|={r["path"] for r in load(f"assets/audio/{folder}/manifest.json")["items"]}
-    require(seen==actual_sources|actual_tts|librivox|longfiles|stories|exam|read_aloud|lines,"Index doesn't match actual recording manifests")
+    lines|={c["path"] for r in load("assets/audio/human/fleurs-fi/manifest.json")["items"] for c in r["clips"]}      # phrases by native speakers
+    novellas={r["path"] for r in load("assets/audio/human/selkonovellit/manifest.json")["items"]}                 # short stories read by a person
+    require(seen==actual_sources|actual_tts|librivox|longfiles|stories|exam|read_aloud|lines|novellas,"Index doesn't match actual recording manifests")
     require(len(plan["days"])==28,"Four week plan incomplete")
     ordered=[d["lesson_id"] for d in plan["days"] if d["lesson_id"]]
     require(len(ordered)==23 and len(set(ordered))==23,"Lesson coverage count")

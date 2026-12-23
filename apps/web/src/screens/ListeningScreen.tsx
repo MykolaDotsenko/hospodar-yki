@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, scheduleMarkedWords, startListening,
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError, knownTaskIds } from "@hospodar/domain";
-import { alternatesFor, anchorsFor, cuesFor, glossesFor, listeningLessons, mediaFor, type LessonCredit } from "../content/listening.ts";
+import { alternatesFor, anchorsFor, creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, novellaLessons, videoLessonOf, videoLessons, type LiveVoice } from "../content/listening.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { listeningPayload, validListeningDraft } from "../storage/listeningDraft.ts";
@@ -11,10 +11,13 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
+import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 import type { RecordingProblem } from "../ui/recording.ts";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
 import { countUk, durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { LevelLists } from "../ui/LevelLists.tsx";
+import { LineNow } from "../ui/LineNow.tsx";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { wordCards } from "../content/words.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
@@ -22,6 +25,8 @@ import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
+/** From this length on the screen advises listening in parts (an editorial threshold, not a measured one). */
+const LONG_SECONDS = 210;
 /** The transcript words a review may mark for later: the lesson's glossed words in this build. */
 const glossTermsOf = (l: ListeningLesson) => glossesFor(l)?.glosses.map(g => g.term_fi) ?? [];
 
@@ -103,17 +108,47 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
       audioUrl={mediaFor(dicto.lesson).audio!} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
   }
   const done = knownTaskIds(snapshot.state);
-  const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0 && mediaFor(l).audio !== null);
+  // Captions written line by line are too short for a dictogloss passage.
+  const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0 && lineCaptions(l).length === 0 && mediaFor(l).audio !== null);
+  const recordings = listeningLessons.filter(l => !liveVoiceOf(l));
+  const heardUk = (l: ListeningLesson) => l.questions.every(q => hasDiagnosticEvidence(snapshot.state, q.id));
   return (
     <section className="panel" data-accent="listening" aria-labelledby="lst-title">
       <Eyebrow accent="listening">Навчання · аудіювання</Eyebrow>
       <h1 id="lst-title">Обери запис</h1>
-      <p className="muted">Більшість записів синтезовано одним голосом (Piper TTS); «живий голос» — читання людиною (LibriVox, суспільне надбання). Синтезовані записи не є автентичним мовленням YKI.</p>
+      {videoLessons.length > 0 && (
+        <>
+          <h2>Живі люди на відео</h2>
+          <p className="muted">Так говорять насправді: не з аркуша, зі своїм темпом, а дехто й розмовною мовою. Це важче за записи нижче — можна дивитися частинами, а субтитри відкрити як підтримку.</p>
+          <ul className="choices" aria-label="Відео">
+            {videoLessons.map(l => (
+              <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
+                <span lang="fi">{l.title_fi}</span>
+                <small>{l.level_target} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже переглянуто" : ""}</small>
+              </button></li>
+            ))}
+          </ul>
+        </>
+      )}
+      {novellaLessons.length > 0 && (
+        <>
+          <h2>Новели живим голосом</h2>
+          <p className="muted">Короткі історії простою фінською: навчання, робота, дім, дружба. Їх читає людина, повільніше, ніж говорять у житті. Довгу історію легше слухати частинами.</p>
+          <LevelLists label="Новели" noun={["новела", "новели", "новел"]} testId="novellas" items={novellaLessons.map(l => ({
+            level: l.level_target, done: heardUk(l), row: (
+              <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
+                <span lang="fi">{l.title_fi}</span>
+                <small>{durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже прослухано" : ""}</small>
+              </button></li>) }))} />
+        </>
+      )}
+      <h2>Аудіозаписи</h2>
+      <p className="muted">Більшість записів цього списку синтезовано одним голосом (Piper TTS); «живий голос» — казка, яку читає людина (LibriVox, суспільне надбання). Синтезовані записи не є автентичним мовленням YKI.</p>
       <ul className="choices" aria-label="Аудіозаписи">
-        {listeningLessons.map(l => (
+        {recordings.map(l => (
           <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
             <span lang="fi">{l.title_fi}</span>
-            <small>{/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{l.questions.every(q => hasDiagnosticEvidence(snapshot.state, q.id)) ? " · уже прослухано" : ""}</small>
+            <small>{/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже прослухано" : ""}</small>
           </button></li>
         ))}
       </ul>
@@ -131,6 +166,22 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
         })}
       </ul>
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
+    </section>
+  );
+}
+
+/** After a real voice: the learner says the same kind of thing about themselves. Aloud, for themselves; nothing is kept or judged. */
+function OwnTurn({ lesson }: { lesson: LiveVoice }) {
+  const [consent, setConsent] = useState(false);
+  const [url, setUrl] = useTakeUrl();
+  return (
+    <section className="stepup" aria-labelledby="ot-title" data-testid="own-turn">
+      <h2 id="ot-title">Тепер ти: скажи вголос</h2>
+      <p className="prompt" lang="fi">{lesson.speak_fi}</p>
+      <details className="why"><summary>Завдання українською</summary><p>{lesson.speak_uk}</p></details>
+      <p className="muted">Говори 1–2 хвилини, фінською. Оцінки немає; запис, якщо захочеш, лишається тільки в цій вкладці.</p>
+      <OwnTakeRecorder consent={consent} onConsent={setConsent} url={url} onUrl={setUrl} maxMs={150_000} audioLabel="Твоя розповідь"
+        hint="Послухай себе: чи зрозуміло, хто, що й чому? Можна сказати ще раз." deniedHint="Можна просто сказати вголос." />
     </section>
   );
 }
@@ -217,7 +268,10 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     if (part.heard || a.currentTime < part.startSeconds - 0.3 || a.currentTime >= part.endSeconds - 0.3) a.currentTime = part.startSeconds;
     void a.play().catch(() => undefined);                // the learner pressed the button; a refused play is named under the player
   };
-  const credit = (lesson as { credit?: LessonCredit }).credit;
+  const credit = creditFor(lesson);
+  const video = videoLessonOf(lesson);                         // a real speaker on video: the same mission, with a picture
+  const live = liveVoiceOf(lesson);                            // a real voice (a video, a story read aloud): its own note and turn
+  const lines = video ? [] : lineCaptions(lesson);
   // A new phase starts at its heading; the next question of the same phase gets the focus itself, so on a phone the
   // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).
   const questionRef = useRef<HTMLSpanElement>(null);
@@ -358,23 +412,26 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   const player = v.showPlayer && media.audio && (
     <div className="audio-box">
       {/* The player loads nothing ahead (preload="none") and so reads «0:00 / 0:00» until played: say the length here. */}
-      <p className="audio-label"><Icon name="listening" /> <span lang="fi">{lesson.title_fi}</span> · {v.synthetic ? "синтетичний голос, один диктор" : "живий голос, один читець (літературний текст, не розмовна B1)"} · <span data-testid="audio-length">{durationUk(lesson.duration_seconds)}</span></p>
-      {credit && <p className="muted">Читає {credit.credit} · {credit.licence}{credit.source && <> · <a href={credit.source} target="_blank" rel="noopener noreferrer">джерело</a></>}</p>}
+      <p className="audio-label"><Icon name="listening" /> <span lang="fi">{lesson.title_fi}</span> · {v.synthetic ? "синтетичний голос, один диктор" : live ? live.voice_uk : "живий голос, один читець (літературний текст, не розмовна B1)"} · <span data-testid="audio-length">{durationUk(lesson.duration_seconds)}</span></p>
+      {credit && <p className="muted">{credit.line_uk ? <UkWithFi text={credit.line_uk} /> : <>{video ? "Відео:" : "Читає"} {credit.credit}</>} · {credit.licence}{credit.source && <> · <a href={credit.source} target="_blank" rel="noopener noreferrer">джерело</a></>}</p>}
       {/* Media rules: before the answers a slower speed by any route is help, recorded durably first (setSpeed). */}
       <TaskAudio context={mediaContext(s)} src={src!} audioRef={audioRef} onProblem={setRecProblem}
+        {...(video ? { video: { poster: media.poster, captions: v.showTranscript ? media.subtitles : null }, label: `Відео: ${lesson.title_fi}` } : {})}
         hint={(s.phase === "listen" || s.phase === "questions") && !s.support.includes("transcript")
-          ? "Зараз можна відкрити текст запису — кнопка «Показати текст» нижче; тоді відповіді збережуться з підтримкою, без оцінки." : undefined}
+          ? `Зараз можна відкрити текст запису — кнопка «${video ? "Субтитри й текст" : "Показати текст"}» нижче; тоді відповіді збережуться з підтримкою, без оцінки.` : undefined}
         supportRecorded={() => latest.current.support.includes("slow")} onSlower={() => setSpeed(0.75)}
         onStarted={() => { if (["listen", "questions", "review"].includes(latest.current.phase)) void transition({ type: "AUDIO_STARTED" }); }}>
-        {v.allowSubtitles && media.subtitles && <track kind="subtitles" srcLang="fi" label="Suomi" src={media.subtitles} default />}
+        {!video && v.allowSubtitles && media.subtitles && <track kind="subtitles" srcLang="fi" label="Suomi" src={media.subtitles} default />}
       </TaskAudio>
+      {/* A sound player shows no captions of its own: the line being said, once the text may be seen (read-while-listen-scaffold). */}
+      {lines.length > 0 && v.showTranscript && <LineNow key={s.phase} audioRef={audioRef} lines={lines} />}
       {(s.phase === "listen" || s.phase === "questions" || s.phase === "review") && (
         <div className="actions" role="group" aria-label="Швидкість">
           <button type="button" className="btn secondary" disabled={working} aria-pressed={rate === 1} onClick={() => setSpeed(1)}>1×</button>
           <button type="button" className="btn secondary" disabled={working} aria-pressed={rate === 0.75} onClick={() => setSpeed(0.75)}>{mediaContext(s) === "learn-task" ? "0,75× (підтримка)" : "0,75×"}</button>
           {(s.phase === "listen" || s.phase === "questions") && !s.support.includes("transcript") && (
             <button type="button" className="btn secondary" disabled={working}
-              onClick={() => void transition({ type: "REQUEST_SUPPORT", kind: "transcript" })}>Показати текст (підтримка)</button>
+              onClick={() => void transition({ type: "REQUEST_SUPPORT", kind: "transcript" })}>{video ? "Субтитри й текст (підтримка)" : "Показати текст (підтримка)"}</button>
           )}
         </div>
       )}
@@ -420,6 +477,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
             <button type="button" className="btn secondary" disabled={working} aria-pressed={Boolean(part)}
               onClick={() => void transition({ type: "LISTEN_IN_PARTS", on: true })}>Частинами: питання після кожної частини</button>
           </div>
+          {!part && lesson.duration_seconds >= LONG_SECONDS && <p className="muted" data-testid="long-note">Запис довгий. Якщо важко втримати все в пам'яті, слухай частинами: відповіді так само самостійні.</p>}
           {part && !part.heard && <p className="muted" data-testid="parts-note">Запис сам зупиниться наприкінці кожної частини, і ти одразу відповіси на питання про почуте. Потім запис піде далі з того самого місця. Тексту й ключів ти не бачиш, тож відповіді лишаються самостійними, як і після цілого запису.</p>}
         </div>
       )}
@@ -440,10 +498,11 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       {s.phase === "review" && v.showTranscript && media.transcript && gloss && (
         <GlossBox g={glossUi} draft={gloss.draft} mark={{ marked: s.review ?? [], toggle: markWord, disabled: working }} />
       )}
+      {live && v.showTranscript && <p className="muted" data-testid="captions-note">{live.captions_note_uk}</p>}
       {(s.phase === "listen" || s.phase === "questions") && notesBox}
       {s.phase === "listen" && !part && (
         <>
-          <p>Прослухай запис повністю, не поспішай. Питання з'являться після цього.</p>
+          <p>{video ? "Подивися відео повністю, не поспішай." : "Прослухай запис повністю, не поспішай."} Питання з'являться після цього.</p>
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="button" className="btn" disabled={working}
             onClick={() => void transition({ type: "BEGIN_QUESTIONS" })}>{working ? "Зберігаю…" : "До питань"}</button></div>
@@ -530,6 +589,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
           <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку записів"}</button></div>
         </div>
       )}
+      {s.phase === "done" && live && <OwnTurn lesson={live} />}
       {s.phase === "done" && (
         <MediationStep itemId={lesson.id} title_fi={lesson.title_fi} source="listening" repository={repository} snapshot={snap.current}
           onSaved={saved => { snap.current = saved; onSaved(saved); }} />

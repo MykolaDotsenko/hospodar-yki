@@ -10,6 +10,7 @@ describe("a recording that cannot play here is named, never counted or replaced 
     expect(audioMime("/assets/b1long-01-vesikatko-Ab12Cd.ogg")).toBe("audio/ogg; codecs=vorbis");
     expect(audioMime("./assets/skn_eurajoki-9f.mp3?v=2")).toBe("audio/mpeg");
     expect(audioMime("/x/clip.opus#t=3")).toBe("audio/ogg; codecs=opus");
+    expect(audioMime("/assets/jenni-puhekieli-DR7TKUfw.webm")).toBe('video/webm; codecs="vp9, opus"');
     expect(audioMime("/x/no-extension")).toBeNull();
     expect(formatName("/assets/a-1.ogg")).toBe("OGG");
   });
@@ -33,6 +34,7 @@ describe("a recording that cannot play here is named, never counted or replaced 
     const facts = (["unsupported", "offline_missing", "failed"] as const).map(p => recordingProblemUk(p, "/a.ogg"));
     expect(facts).toEqual(["Браузер на цьому пристрої не відтворює записи формату OGG.", "Немає мережі, а цей запис не збережений на пристрої.", "Запис не завантажився."]);
     expect(recordingNextTimeUk("offline_missing")).toContain("«Офлайн-доступ» на головній");
+    expect(recordingNextTimeUk("offline_missing", "/a.webm")).toContain("збережи відео заздалегідь");
     expect(recordingNextTimeUk("unsupported")).toContain("іншому браузері");
     expect(recordingNextTimeUk("failed")).toBeNull();                       // «Спробувати ще раз» is the whole answer
     for (const t of [...facts, recordingNextTimeUk("offline_missing")!, recordingNextTimeUk("unsupported")!]) expect(t).not.toMatch(/помилк|бал|оцін|\d\s*%/i);

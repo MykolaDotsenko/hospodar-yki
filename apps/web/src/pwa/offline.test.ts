@@ -14,12 +14,21 @@ const memCaches = () => { const all = new Map<string, MemCache>(); const c: Cach
 const abs = (u: string) => "https://app.test/" + u;
 
 describe("offline manifest (WEB-05)", () => {
-  it("shell = html/js/css/svg without sourcemaps; audio and pictures are separate opt-in packs; videos never offline", () => {
+  it("shell = html/js/css/svg without sourcemaps; audio, pictures and videos with captions are separate opt-in packs; a video without captions is never offline", () => {
     const m = planOffline(files, "abcdef0123456789");
     expect(m.shell).toEqual(["assets/clock-1.svg", "assets/index-a1.js", "assets/index-b2.css", "index.html"]);
     expect(m.packs.map(p => [p.id, p.files.map(f => f.url), p.bytes])).toEqual([
       ["audio", ["assets/story-y.mp3", "assets/talk-x.ogg"], 10000], ["pictures", ["assets/park-z.jpg"], 2000]]);
     expect(m.notOffline.videos).toBe(1);
+    // A video whose captions are in the same build is offered; the captions belong to the shell, so they are always there.
+    const withVideo = planOffline([...files, { url: "assets/jenni-puhekieli-DR7TKUfw.webm", bytes: 700 }, { url: "assets/jenni-puhekieli.fi-CAFXJ0Zd.vtt", bytes: 90 }], "abcdef0123456789");
+    expect(withVideo.packs.find(p => p.id === "video")).toMatchObject({ bytes: 700, files: [{ url: "assets/jenni-puhekieli-DR7TKUfw.webm" }] });
+    expect(withVideo.shell).toContain("assets/jenni-puhekieli.fi-CAFXJ0Zd.vtt");
+    expect(withVideo.notOffline.videos).toBe(1);                       // «video-v» still has none
+    // Stories read aloud (long recordings with captions of their own) are a pack apart from the short recordings.
+    const withStory = planOffline([...files, { url: "assets/uusi-koti-DR7TKUfw.mp3", bytes: 5000 }, { url: "assets/uusi-koti.fi-CAFXJ0Zd.vtt", bytes: 90 }, { url: "assets/talk-CAFXJ0Zd.vtt", bytes: 80 }], "abcdef0123456789");
+    expect(withStory.packs.map(p => [p.id, p.files.map(f => f.url), p.bytes])).toEqual([["audio", ["assets/story-y.mp3", "assets/talk-x.ogg"], 10000],
+      ["stories", ["assets/uusi-koti-DR7TKUfw.mp3"], 5000], ["pictures", ["assets/park-z.jpg"], 2000]]);
     expect(() => planOffline(files.filter(f => f.url !== "index.html"), "abcdef0123456789")).toThrow(/index.html/);
     expect(() => planOffline(files, "not-hex")).toThrow();
   });

@@ -73,6 +73,7 @@ function Spoken({ gap }: { gap: DiscoveryGap }) {
 /** The kinds of set: word forms (guided-corpus-discovery), verb + noun collocations (corpus-collocation-noticing), spoken and written Finnish (kirja-puhe). */
 const GROUPS = [
   { kind: "form", title: "Форма слова", note: "Чому слово в реченні має саме таку форму." },
+  { kind: "verb", title: "Форма дієслова", note: "Хто діє, чи вже сталося, чому друге дієслово має таке закінчення." },
   { kind: "collocation", title: "Сталі звороти: яке дієслово?", note: "Звороти, де українське дієслово підказує не те фінське: «прийняти рішення» — не ottaa." },
   { kind: "register", title: "Як говорять — і як пишуть", note: "Так говорять у розмові й пишуть друзям. Спершу зрозумій сказане, потім напиши те саме стандартною мовою, як в офіційному листі." },
 ] as const;

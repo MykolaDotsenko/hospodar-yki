@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { addDiagnostic, blankState, blockProgress, clinicEvidence, clinicReducer, planSession, startClinic, YKI_SKILLS, SESSION_MINUTES } from "@hospodar/domain";
 import { clinicItems } from "./writingClinic.ts";
 import { EXAM_ITEM_IDS } from "./reviewBanks.ts";
-import { PLAN_DRAFTS, sessionCandidates, sessionTasks, TASK_MINUTES } from "./session.ts";
+import { listeningLessons } from "./listening.ts";
+import { listeningMinutes, PLAN_DRAFTS, sessionCandidates, sessionTasks, TASK_MINUTES } from "./session.ts";
 
 describe("«План заняття» candidates (docs/29 stage 3; R6-10; EXAM-11)", () => {
   it("no skill is left without a proposal: for each of the four skills a 20-minute plan with that skill chosen offers a new task", () => {
@@ -20,12 +21,14 @@ describe("«План заняття» candidates (docs/29 stage 3; R6-10; EXAM-1
     const thirty = planSession(blankState(), sessionCandidates(blankState()), { minutes: 30 }, { allowDrafts: PLAN_DRAFTS }).blocks;
     expect(new Set(thirty.map(b => b.skill)).size).toBe(thirty.length);
   });
-  it("tasks come only from LEARN pools: no EXAM item, unique ids, editorial minutes per skill", () => {
+  it("tasks come only from LEARN pools: no EXAM item, unique ids, editorial minutes per skill, more for a long recording", () => {
     expect(sessionTasks.length).toBeGreaterThan(20);
     for (const t of sessionTasks) {
       expect(EXAM_ITEM_IDS.has(t.id), t.id).toBe(false);
-      expect(t.minutes).toBe(TASK_MINUTES[t.skill]);
+      if (t.skill !== "listening") expect(t.minutes, t.id).toBe(TASK_MINUTES[t.skill]);
+      else expect(t.minutes, t.id).toBe(listeningMinutes(listeningLessons.find(l => l.id === t.id)!.duration_seconds));
     }
+    expect([listeningMinutes(75), listeningMinutes(150), listeningMinutes(400)]).toEqual([8, 9, 15]);
     expect(new Set(sessionTasks.map(t => t.id)).size).toBe(sessionTasks.length);
   });
   it("a task is finished only by the evidence its screen writes at the very end (the writing clinic saves its first draft early)", () => {

@@ -8,10 +8,11 @@ import { courseMoves, courseStepSkill, REVIEW_COST, type CourseCandidate, type C
   type PlaceId, type PlanItem, type YkiSkill, courseTaskDone } from "@hospodar/domain";
 import plan from "../../../../learning/plans/course-v1.json";
 import { learnerPool } from "./release.ts";
-import { sessionTasks, TASK_MINUTES } from "./session.ts";
+import { sessionTasks } from "./session.ts";
 import { practiceCards } from "./practice.ts";
 import { inputSets } from "./structuredInput.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
+import { voiceSets } from "./voiceSentences.ts";
 import { pictureMissions, missionTitle } from "./pictureMissions.ts";
 
 type StoredUnit = { id: string; stage: CourseStageId; place: PlaceId; goal_uk: string; steps: { kind: CourseStepKind; ids: string[] }[]; return_id: string };
@@ -19,7 +20,7 @@ type StoredStage = { id: CourseStageId; title: string; about_uk: string };
 export const courseStages = (plan as unknown as { stages: StoredStage[] }).stages;
 const stored = learnerPool((plan as unknown as { items: StoredUnit[] }).items);
 
-export type CourseView = "reading" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "pictures";
+export type CourseView = "reading" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "voices" | "pictures";
 /** One task of the course as the learner meets it: where it opens and what it is called. */
 export interface CourseTaskInfo extends CourseTask { view: CourseView; title: string; lang: "fi" | "uk"; minutes: number; skill: YkiSkill | null }
 
@@ -27,7 +28,7 @@ export interface CourseTaskInfo extends CourseTask { view: CourseView; title: st
 const CARD_MINUTES = 10, SET_MINUTES = 8, PHOTO_MINUTES = 8;
 function resolve(id: string): CourseTaskInfo | null {
   const t = sessionTasks.find(x => x.id === id);
-  if (t) return { id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix, view: t.view, title: t.title_fi, lang: "fi", minutes: TASK_MINUTES[t.skill], skill: t.skill };
+  if (t) return { id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix, view: t.view, title: t.title_fi, lang: "fi", minutes: t.minutes, skill: t.skill };
   const card = practiceCards.find(c => c.id === id);
   if (card) {
     const phrase = card.kind === "chunk", line = card.prompt[0];
@@ -36,6 +37,8 @@ function resolve(id: string): CourseTaskInfo | null {
   }
   const input = inputSets.find(s => s.id === id), set = input ?? discoverySets.find(s => s.id === id);
   if (set) return { id, store: "cards", evidence: id, view: input ? "meaning" : "discovery", title: set.title_uk, lang: "uk", minutes: SET_MINUTES, skill: null };
+  const voices = voiceSets.find(s => s.id === id);
+  if (voices) return { id, store: "cards", evidence: id, view: "voices", title: voices.title_uk, lang: "uk", minutes: SET_MINUTES, skill: "listening" };
   const photo = pictureMissions.find(m => m.lesson.lesson_id === id);
   if (photo) return { id, store: "diagnostics", evidence: `${id}-transfer`, view: "pictures", title: missionTitle(photo), lang: "uk", minutes: PHOTO_MINUTES, skill: "speaking" };
   return null;
@@ -64,10 +67,11 @@ export const courseStepMinutes = (s: CourseStep, state?: LearnerState): number =
 export const moveTasks = (m: CourseMove, state: LearnerState): CourseTask[] =>
   (m.kind === "return" ? [m.unit.back!] : [...m.unit.steps[m.step]!.tasks]).filter(t => !courseTaskDone(t, state).done);
 
-/** The course's own part of «План заняття» (sessionPlan.ts): its moves in order; a form set's record is a grammar mission. */
+/** The course's own part of «План заняття» (sessionPlan.ts): its moves in order; a form set's record is a grammar mission.
+ *  A step with two tasks (a recording and two voices, two grammar sets) gives a plan one of them, so it still fits a short one. */
 export function courseCandidates(state: LearnerState, position: CoursePosition, today?: string): CourseCandidate[] {
   return courseMoves(courseUnits, state, position, today).slice(0, 12).map(m => {
-    const tasks = moveTasks(m, state), kind = m.kind === "return" ? null : m.unit.steps[m.step]!.kind;
+    const kind = m.kind === "return" ? null : m.unit.steps[m.step]!.kind, left = moveTasks(m, state), tasks = kind === "phrases" ? left : left.slice(0, 1);
     const items: PlanItem[] = tasks.map(t => ({ kind: "course", id: t.id, store: t.store === "cards" ? "attempts" : "diagnostics", prefix: t.id, done: t.evidence }));
     return { unit: m.unit.id, step: kind ?? "return", skill: kind ? courseStepSkill(kind) : courseTask(tasks[0]!.id).skill, place: m.unit.place, items,
       minutes: tasks.reduce((n, t) => n + courseTask(t.id).minutes, 0) };

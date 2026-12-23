@@ -19,7 +19,11 @@
       "width": 640,
       "height": 360,
       "bytes": 10463142,
-      "sha256": "def7813511ea15923eaace0c36608347ee907accb24a89023c22d7420f3113e0"
+      "sha256": "def7813511ea15923eaace0c36608347ee907accb24a89023c22d7420f3113e0",
+      "captions_path": "assets/video/open/jenni-puhekieli.fi.vtt",
+      "captions_source": "publisher_transcript_on_source_page (Commons page text, CC BY-SA 4.0); punctuation, line breaks and measured times added",
+      "captions_checked_by_listening": false,
+      "poster_path": "assets/video/open/jenni-puhekieli.jpg"
     },
     {
       "id": "kinola-helsinki",
@@ -37,7 +41,11 @@
       "width": 640,
       "height": 360,
       "bytes": 3448659,
-      "sha256": "7bac8917b6e7e7c06eb20e79ed9c953131b3937827113847d09c5effbb0fa335"
+      "sha256": "7bac8917b6e7e7c06eb20e79ed9c953131b3937827113847d09c5effbb0fa335",
+      "captions_path": "assets/video/open/kinola-helsinki.fi.vtt",
+      "captions_source": "two_speech_recognisers_and_acoustic_check; proofread by the AI language editor",
+      "captions_checked_by_listening": false,
+      "poster_path": "assets/video/open/kinola-helsinki.jpg"
     },
     {
       "id": "claes-esittely",
@@ -55,8 +63,12 @@
       "width": 640,
       "height": 360,
       "bytes": 3519327,
-      "sha256": "016e1500eba082f3c5cba6d5eef3a76a144c7d2eed19942eb5d4fdc979f98f83"
+      "sha256": "016e1500eba082f3c5cba6d5eef3a76a144c7d2eed19942eb5d4fdc979f98f83",
+      "captions_path": "assets/video/open/claes-esittely.fi.vtt",
+      "captions_source": "two_speech_recognisers_and_acoustic_check; proofread by the AI language editor",
+      "captions_checked_by_listening": false,
+      "poster_path": "assets/video/open/claes-esittely.jpg"
     }
   ],
-  "note": "All source material is unofficial, teacher review pending; no captions claimed"
+  "note": "Unofficial learning material. Captions: see captions_source; nobody has checked them by listening. Posters are single frames of the same videos under the same licence."
 }

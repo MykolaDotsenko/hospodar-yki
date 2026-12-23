@@ -9,6 +9,8 @@ import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsal
 import cloze from "../../../../learning/exercises/b1/grammar/contextual-cloze.json";
 import r08 from "../../../../learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json";
 import structuredInput from "../../../../learning/exercises/b1/grammar/structured-input-v1.json";
+import soundLength from "../../../../learning/exercises/b1/listening/sound-length-v1.json";
+import voiceSentences from "../../../../learning/exercises/b1/listening/voice-sentences-v1.json";
 import discovery from "../../../../learning/exercises/b1/grammar/corpus-discovery-v1.json";
 import collocations from "../../../../learning/exercises/b1/grammar/corpus-collocations-v1.json";
 import spoken from "../../../../learning/exercises/b1/grammar/corpus-spoken-v1.json";
@@ -17,6 +19,7 @@ import reactions from "../../../../learning/exercises/b1/high-yield/speaking-rea
 import speechActs from "../../../../learning/exercises/b1/high-yield/speech-acts-v1.json";
 import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argumentation-v1.json";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
+import objectWords from "../../../../knowledge/dictionaries/b1/object-words-v1.json";
 import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
 import forms from "../../../../learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json";
 import tenses from "../../../../learning/exercises/grammar/tenses/lessons.json";
@@ -36,6 +39,8 @@ import readingLibrary from "../../../../learning/exercises/b1/reading-library/gr
 import readingGlosses from "../../../../learning/exercises/b1/contextual/reading-glosses-v1.json";
 import clinic from "../../../../learning/exercises/b1/high-yield/writing-repair-clinic.json";
 import listening from "../../../../learning/exercises/b1/audio-long/lessons.json";
+import videoLessons from "../../../../learning/exercises/video/video-lessons-v1.json";
+import novellas from "../../../../learning/exercises/b1/audio-long/human-novellas-v1.json";
 import courseLessons from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
 import ownTextCues from "../../../../learning/exercises/b1/high-yield/own-text-cues-v1.json";
 import coursePlan from "../../../../learning/plans/course-v1.json";
@@ -54,7 +59,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "r08" | "input" | "discovery" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "r08" | "input" | "discovery" | "sounds" | "voices" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -134,6 +139,14 @@ export const reviewBanks: ReviewBank[] = [
   { id: "structured-input", title_uk: "Що вирішує закінчення: форма → значення", skills: ["grammar", "reading", "listening"], audio: true, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Що вирішує закінчення»: перший прохід (тут); перевірка через 7 днів іде на нових реченнях набору", walk: { screen: "input", perItem: true },
     ...rows(structuredInput, "sets", `${B1}/grammar/structured-input-v1.json`) },
+  { id: "sound-length", title_uk: "Довгі й короткі звуки: фрази носіїв із Google FLEURS (CC BY 4.0)", skills: ["listening", "speaking", "writing"], audio: true,
+    source: { kind: "licensed", license: "CC BY 4.0" },
+    where_uk: "Головна → «Довгі й короткі звуки»: перший прохід (тут); перевірка через 7 днів іде на нових фразах і голосах набору", walk: { screen: "sounds", perItem: true },
+    ...rows(soundLength, "sets", `${B1}/listening/sound-length-v1.json`) },
+  { id: "voice-sentences", title_uk: "Речення двома голосами: речення FLORES-200, читають носії з Google FLEURS (CC BY 4.0)", skills: ["listening", "speaking", "writing"], audio: true,
+    source: { kind: "licensed", license: "CC BY 4.0" },
+    where_uk: "Головна → «Речення двома голосами»: перший прохід (тут); перевірка через 7 днів іде на нових реченнях набору", walk: { screen: "voices", perItem: true },
+    ...rows(voiceSentences, "sets", `${B1}/listening/voice-sentences-v1.json`) },
   { id: "discovery", title_uk: "Відкрий правило сам(а): речення з корпусу UD Finnish-FTB (CC BY 4.0)", skills: ["grammar"], audio: false,
     source: { kind: "licensed", license: "CC BY 4.0" },
     where_uk: "Граматика → «Відкрий правило сам(а)»: перший прохід (тут); перевірка через 7 днів іде на другому реченні набору", walk: { screen: "discovery", perItem: true },
@@ -194,6 +207,14 @@ export const reviewBanks: ReviewBank[] = [
   { id: "course-listening", title_uk: "Аудіювання: довгі записи курсу B1+ (синтетичний голос)", skills: ["listening"], audio: true, source: ORIGINAL,
     where_uk: "Аудіювання і «Курс за темами»", walk: { screen: "listening", perItem: true },
     ...rows(courseLessons, "lessons", `${B1}/audio-long/course-lessons-v1.json`) },
+  { id: "video-lessons", title_uk: "Аудіювання: живі люди на відео", skills: ["listening", "speaking"], audio: true, source: ORIGINAL,
+    where_uk: "Аудіювання → «Живі люди на відео» і картка відео в медіатеці: питання з ключами, цитата з субтитрів, завдання «Тепер ти» (субтитри відео — у файлах поруч із відео)",
+    walk: { screen: "listening", perItem: true },
+    ...rows(videoLessons, "lessons", "learning/exercises/video/video-lessons-v1.json") },
+  { id: "human-novellas", title_uk: "Аудіювання: новели живим голосом", skills: ["listening", "speaking"], audio: true, source: ORIGINAL,
+    where_uk: "Аудіювання → «Новели живим голосом» і «Курс за темами»: питання з ключами, цитата з тексту, завдання «Тепер ти» (сам текст і голос — чужі, CC BY-SA 4.0)",
+    walk: { screen: "listening", perItem: true },
+    ...rows(novellas, "lessons", `${B1}/audio-long/human-novellas-v1.json`) },
   { id: "course", title_uk: "Курс за темами: цілі блоків і склад кроків", skills: ["reading", "listening", "speaking", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Курс за темами: ціль блоку, шість кроків і ситуація через тиждень (самі завдання — у своїх банках)", walk: null,
     ...rows(coursePlan, "items", "learning/plans/course-v1.json") },
@@ -250,8 +271,11 @@ export const reviewBanks: ReviewBank[] = [
     where_uk: "Місії з фото (лише ті, для яких є допущене фото)", walk: { screen: "pictures", perItem: false },
     ...rows(pictures, "items", "learning/exercises/a1/image-led/lessons.json") },
   { id: "photo-words", title_uk: "Слова з фото (після власного опису фото)", skills: ["vocabulary", "reading"], audio: false, source: ORIGINAL,
-    where_uk: "Місії з фото: крок «Приклади» після власного опису; позначені слова — у «Практиці» (без фото й перекладу)", walk: { screen: "pictures", perItem: false },
+    where_uk: "Місії з фото: крок «Приклади» після власного опису; позначені слова — у «Моєму словнику» (переклад після власної відповіді)", walk: { screen: "pictures", perItem: false },
     ...rows(photoWords, "items", "learning/exercises/a1/image-led/photo-words-v1.json") },
+  { id: "object-words", title_uk: "Предмети з фото (набори «Мого словника»)", skills: ["vocabulary"], audio: false, source: ORIGINAL,
+    where_uk: "«Мій словник»: готові набори за темами, пошук слова, картки, «Написати слово», «Що на фото?»", walk: null,
+    ...rows(objectWords, "items", "knowledge/dictionaries/b1/object-words-v1.json") },
   { id: "photo-situations", title_uk: "Фото → ситуація YKI (факт із фото, повідомлення, зміна ситуації)", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Місії з фото: розділ «Фото → ситуація YKI» (лише для допущених фото)", walk: { screen: "pictures", perItem: false },
     ...rows(photoSituations, "items", "learning/exercises/a1/image-led/photo-situations-v1.json") },

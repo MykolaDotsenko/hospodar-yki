@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), offlinePlugin(), cspPlugin()],
   base: "./",
   server: { fs: { allow: [repoRoot] } },
-  build: { outDir: "dist", sourcemap: loadEnv(mode, process.cwd(), "VITE_").VITE_HOSPODAR_CHANNEL !== "release" },
+  // Captions stay files of their own: a small one inlined as a data: URL is refused by the app's own CSP (media-src 'self').
+  build: { assetsInlineLimit: file => file.endsWith(".vtt") ? false : undefined, outDir: "dist", sourcemap: loadEnv(mode, process.cwd(), "VITE_").VITE_HOSPODAR_CHANNEL !== "release" },
   test: { environment: "node", include: ["src/**/*.test.ts"] },
 }));

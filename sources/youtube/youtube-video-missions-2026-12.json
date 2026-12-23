@@ -1858,6 +1858,96 @@
         "round": "2026-12-21-media18",
         "content_hash": "sha256:2c7ba478926544a57870ed8b10e272f0e559ebc96531f0f6c9cf2b006ad51425"
       }
+    },
+    {
+      "id": "ytm-maria-soittaa-tyopaikalle",
+      "youtube_catalog_id": "yt-r13-sKds7YpO4DY",
+      "title_fi": "Maria soittaa työpaikalle",
+      "title_uk": "Дзвінок до фірми: як сказати краще",
+      "cefr_suggested": "A2.2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "eduHelpparin Joulukalenteri",
+      "source_page": "https://www.youtube.com/watch?v=sKds7YpO4DY",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Це навчальний діалог проєкту VIERKO. Марія в ньому ще вчить фінську, і автори навмисно дали їй репліки з помилками: не бери їх за зразок. Перший раз слухай без субтитрів, якщо їх можна вимкнути.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the publisher's printed script (aoe.fi 4276, part 1, CC BY-SA 4.0) and the oEmbed title; the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele puhelu kerran. Mitä Maria haluaa, ja mitä johtaja pyytää häntä tekemään? Kirjoita omin sanoin. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Послухай ще раз. Автори навмисно дали Марії невдалі репліки, з помилками у формах слів, тож не бери їх за зразок. Чого бракує на початку її дзвінка? Скажи вголос дві її репліки так, як їх варто було сказати.",
+        "transfer_prompt_fi": "Etsit viikonlopputyötä ja soitat kahvilaan. Tervehdi, kerro nimesi ja sano, miksi soitat. Kerro, mitä opiskelet tai osaat. Kysy, miten voit hakea työtä.",
+        "delayed_recall_prompt_fi": "Huomenna: tee ilman videota Marian puhelusta parempi versio. Kerro heti alussa, kuka olet ja miksi soitat, ja lopeta puhelu kohteliaasti."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-dialogues",
+        "content_hash": "sha256:83e5a75ab55d99a6096b865f6086748f18bc825df6896ab3c59f79c4440dabdf"
+      }
+    },
+    {
+      "id": "ytm-marian-tyohaastattelu",
+      "youtube_catalog_id": "yt-r13-FJhPxcQswZ4",
+      "title_fi": "Työhaastattelu",
+      "title_uk": "Співбесіда: як відповісти краще",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "eduHelpparin Joulukalenteri",
+      "source_page": "https://www.youtube.com/watch?v=FJhPxcQswZ4",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Це навчальний діалог проєкту VIERKO. Марія в ньому ще вчить фінську, і автори навмисно дали їй репліки з помилками: не бери їх за зразок. Перший раз слухай без субтитрів, якщо їх можна вимкнути.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the publisher's printed script (aoe.fi 4276, part 1, CC BY-SA 4.0) and the oEmbed title; the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele työhaastattelu kerran. Kirjoita ainakin kolme asiaa, joita haastattelija kysyy Marialta. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Послухай ще раз. Автори навмисно дали Марії невдалі відповіді, тож не бери їх за зразок. Вибери дві з них і поясни, чому вони можуть не переконати роботодавця. Потім скажи одну з них краще.",
+        "transfer_prompt_fi": "Olet työhaastattelussa. Päätä ensin, mitä työtä haet. Haastattelija kysyy: ”Mitä vahvuuksia sinulla on tähän työhön? Missä haluaisit vielä kehittyä?” Vastaa molempiin kysymyksiin ja anna yksi esimerkki.",
+        "delayed_recall_prompt_fi": "Huomenna: ajattele työtä, jota haluaisit tehdä. Vastaa ilman videota haastattelijan kysymykseen: ”Miksi juuri sinut pitäisi valita tähän työhön?” Puhu noin minuutti."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-dialogues",
+        "content_hash": "sha256:4452a2367a538bd1def5ad89e428744391bed9f82a91feec373ee93ced761f24"
+      }
+    },
+    {
+      "id": "ytm-kahvipoytakeskustelu",
+      "youtube_catalog_id": "yt-r13-MY5rLKhZ868",
+      "title_fi": "Kahvipöytäkeskustelu",
+      "title_uk": "Розмова з колегами за кавою",
+      "cefr_suggested": "A2.2–B1",
+      "material_kind": "youtube_video",
+      "publisher": "eduHelpparin Joulukalenteri",
+      "source_page": "https://www.youtube.com/watch?v=MY5rLKhZ868",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Це навчальний діалог проєкту VIERKO. Марія в ньому ще вчить фінську, і автори навмисно дали їй репліки з помилками: не бери їх за зразок. Перший раз слухай без субтитрів, якщо їх можна вимкнути.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the publisher's printed script (aoe.fi 4276, part 1, CC BY-SA 4.0) and the oEmbed title; the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele keskustelu kerran. Mitä Maria juhli? Kirjoita kolme asiaa, jotka hän kertoo juhlista. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Послухай ще раз і перевір свої три факти. Помилки у формах слів у репліках Марії автори зробили навмисно, а колеги говорять правильно. Запам'ятай дві репліки колег, якими вони підтримують розмову: вони знадобляться в новій ситуації.",
+        "transfer_prompt_fi": "Olet kahvitauolla uudessa työpaikassa. Työkaveri kysyy: ”Mitä teit viikonloppuna?” Vastaa hänelle kolmella lauseella ja kysy sitten jotain häneltä.",
+        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, miten Marian juhlat sujuivat. Kerro sitten omista juhlistasi tai jostain mukavasta illasta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-dialogues",
+        "content_hash": "sha256:e1f240eab852662ae4bdc2e3cd978971d33588e8f438afc5f0222e633e6b7364"
+      }
     }
   ]
 }

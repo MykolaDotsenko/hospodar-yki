@@ -3,6 +3,7 @@ import { buildDataExport, DELETE_PHRASE_UK, isDeleteConfirmed, serialiseDataExpo
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import type { ExamRepository } from "../storage/examRepository.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
+import type { WordStore } from "../storage/wordStore.ts";
 import { examContentVersion } from "../content/exam.ts";
 import { inspectBrowserStorage, requestPersistentStorage, type BrowserStorageReport, type PersistenceRequest } from "../storage/browserStorageHealth.ts";
 import { Icon } from "../ui/icons.tsx";
@@ -22,6 +23,7 @@ const present = (parts: readonly (readonly [number, Forms])[]) => parts.filter((
 const F = {
   mission: ["місія", "місії", "місій"], answer: ["відповідь з діагностики й вправ", "відповіді з діагностики й вправ", "відповідей з діагностики й вправ"],
   check: ["відкладена перевірка", "відкладені перевірки", "відкладених перевірок"], card: ["картка повторення", "картки повторення", "карток повторення"],
+  word: ["слово у словнику", "слова у словнику", "слів у словнику"],
   receipt: ["запис про перенесення з попередньої версії", "записи про перенесення з попередньої версії", "записів про перенесення з попередньої версії"],
   clinic: ["майстерня письма", "майстерні письма", "майстерень письма"], reading: ["вправа читання", "вправи читання", "вправ читання"],
   listening: ["вправа аудіювання", "вправи аудіювання", "вправ аудіювання"], dialogue: ["діалог", "діалоги", "діалогів"],
@@ -47,11 +49,11 @@ async function sha256Hex(text: string) {
 }
 const codeOf = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function DataScreen({ repository, examRepository, voiceStore, snapshot, onErased, onHome }: {
-  repository: LearnerRepository; examRepository: ExamRepository; voiceStore: VoiceStore; snapshot: Snap; onErased: (s: Snap) => void; onHome: () => void;
+export function DataScreen({ repository, examRepository, voiceStore, wordStore, onWords, snapshot, onErased, onHome }: {
+  repository: LearnerRepository; examRepository: ExamRepository; voiceStore: VoiceStore; wordStore: WordStore; onWords: () => Promise<void>; snapshot: Snap; onErased: (s: Snap) => void; onHome: () => void;
 }) {
   const [loaded, setLoaded] = useState<Loaded | { error: string } | null>(null);
-  const [exported, setExported] = useState<{ sha: string; bytes: number } | { error: string } | null>(null);
+  const [exported, setExported] = useState<{ sha: string; bytes: number; leftOut: number } | { error: string } | null>(null);
   const [scope, setScope] = useState<Scope | null>(null);
   const [typed, setTyped] = useState("");
   const [erase, setErase] = useState<"idle" | "working" | { done: Scope } | { error: string }>("idle");
@@ -82,13 +84,13 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
   }
 
   async function collect() {
-    const [learn, imports, current, history, missionDraft, clinicDraft, readingDraft, listeningDraft, dialogueDraft, pictureDraft, diagnosticDraft] = await Promise.all([repository.read(), repository.listImports(), examRepository.read(), examRepository.history(), repository.readMissionDraft(), repository.readClinicDraft(), repository.readReadingDraft(), repository.readListeningDraft(), repository.readDialogueDraft(), repository.readPictureDraft(), repository.readDiagnosticDraft()]);
-    return { learn, imports, current, history, missionDraft, clinicDraft, readingDraft, listeningDraft, dialogueDraft, pictureDraft, diagnosticDraft };
+    const [stored, learn, imports, current, history, missionDraft, clinicDraft, readingDraft, listeningDraft, dialogueDraft, pictureDraft, diagnosticDraft] = await Promise.all([wordStore.all(), repository.read(), repository.listImports(), examRepository.read(), examRepository.history(), repository.readMissionDraft(), repository.readClinicDraft(), repository.readReadingDraft(), repository.readListeningDraft(), repository.readDialogueDraft(), repository.readPictureDraft(), repository.readDiagnosticDraft()]);
+    return { words: stored.words.map(w => w.word), unreadableWords: stored.unreadable, learn, imports, current, history, missionDraft, clinicDraft, readingDraft, listeningDraft, dialogueDraft, pictureDraft, diagnosticDraft };
   }
   async function refresh() {
     try {
-      const { learn, imports, current, history, missionDraft, clinicDraft, readingDraft, listeningDraft, dialogueDraft, pictureDraft, diagnosticDraft } = await collect();
-      const d = buildDataExport({ learn: { ...learn, imports }, exam: { current, history }, exportedAt: new Date() });
+      const { words, learn, imports, current, history, missionDraft, clinicDraft, readingDraft, listeningDraft, dialogueDraft, pictureDraft, diagnosticDraft } = await collect();
+      const d = buildDataExport({ learn: { ...learn, imports, ...(words.length ? { words } : {}) }, exam: { current, history }, exportedAt: new Date() });
       setLoaded({ counts: d.counts, examRevision: current?.revision ?? 0, voiceClips: await voiceStore.count().catch(() => 0), draftPresent: Boolean(missionDraft), draftRevision: missionDraft?.revision ?? 0, clinicDraftPresent: Boolean(clinicDraft), clinicDraftRevision: clinicDraft?.revision ?? 0, readingDraftPresent: Boolean(readingDraft), readingDraftRevision: readingDraft?.revision ?? 0, listeningDraftPresent: Boolean(listeningDraft), listeningDraftRevision: listeningDraft?.revision ?? 0, dialogueDraftPresent: Boolean(dialogueDraft), dialogueDraftRevision: dialogueDraft?.revision ?? 0, pictureDraftPresent: Boolean(pictureDraft), pictureDraftRevision: pictureDraft?.revision ?? 0, diagnosticDraftPresent: Boolean(diagnosticDraft), diagnosticDraftRevision: diagnosticDraft?.revision ?? 0 });
     } catch (e) { setLoaded({ error: codeOf(e) }); }
   }
@@ -97,15 +99,15 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
   async function download() {
     setExported(null);
     try {
-      const { learn, imports, current, history } = await collect();
-      const text = serialiseDataExport(buildDataExport({ learn: { ...learn, imports }, exam: { current, history }, exportedAt: new Date(), contentVersion: examContentVersion }));
+      const { words, unreadableWords, learn, imports, current, history } = await collect();
+      const text = serialiseDataExport(buildDataExport({ learn: { ...learn, imports, ...(words.length ? { words } : {}) }, exam: { current, history }, exportedAt: new Date(), contentVersion: examContentVersion }));
       const check = verifyDataExport(text);
       if (!check.ok) { setExported({ error: check.reason }); return; }              // fail closed: no unverifiable file
       const url = URL.createObjectURL(new Blob([text], { type: "application/json;charset=utf-8" }));
       const a = document.createElement("a");
       a.href = url; a.download = `hospodar-yki-my-data-${new Date().toISOString().slice(0, 10)}.json`; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setExported({ sha: await sha256Hex(text), bytes: new TextEncoder().encode(text).byteLength });
+      setExported({ sha: await sha256Hex(text), bytes: new TextEncoder().encode(text).byteLength, leftOut: unreadableWords });
     } catch (e) { setExported({ error: codeOf(e) }); }
   }
 
@@ -120,7 +122,9 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
         // erased snapshot even if a clear is refused (that error is then shown).
         // Each store is cleared on its own, research first (privacy), so one refused clear never leaves the others behind.
         const failed = ([["research", clearResearch], ["deeds", clearDeeds], ["scenario", clearScenarioChecks], ["plan", clearStudyPlan],
-          ["goals", clearGoals], ["drafts", clearPracticeDrafts]] as const).flatMap(([name, clear]) => { try { clear(); return []; } catch { return [name]; } });
+          ["goals", clearGoals], ["drafts", clearPracticeDrafts]] as const).flatMap(([name, clear]) => { try { clear(); return []; } catch { return [name as string]; } });
+        try { await wordStore.eraseAll(); } catch { failed.push("words"); }
+        await onWords();
         onErased(next);
         if (failed.length) throw Object.assign(new Error("LOCAL_CLEAR_FAILED"), { code: `LOCAL_CLEAR_FAILED: ${failed.join(", ")}` });
       }
@@ -150,7 +154,12 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
     if (!restoreCheck?.ok || !restoreConfirmed || !loaded || "error" in loaded) return;
     setRestoreStatus("working");
     try {
-      const next = await repository.restoreWebLearn(restoreCheck.state, restoreCheck.imports, snapshot.revision);
+      // Words first, into an empty dictionary only: if the progress is then refused, they are taken out again and nothing changed.
+      if (restoreCheck.words.length) await wordStore.restore(restoreCheck.words);
+      let next: Snap;
+      try { next = await repository.restoreWebLearn(restoreCheck.state, restoreCheck.imports, snapshot.revision); }
+      catch (e) { for (const w of restoreCheck.words) await wordStore.remove(w.id, 1); throw e; }
+      await onWords();
       onErased(next);                            // update the same root LEARN snapshot
       setRestoreConfirmed(false);
       setRestoreStatus("done");
@@ -160,7 +169,7 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
 
   const c = loaded && !("error" in loaded) ? loaded.counts : null;
   const draftPresent = loaded && !("error" in loaded) ? loaded.draftPresent : false;
-  const learnCount = c ? c.attempts + c.diagnostics + c.retention + c.cards + c.imports + (draftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.clinicDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.readingDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.listeningDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.dialogueDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.pictureDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.diagnosticDraftPresent ? 1 : 0) : 0;
+  const learnCount = c ? c.attempts + c.diagnostics + c.retention + c.cards + c.imports + (c.words ?? 0) + (draftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.clinicDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.readingDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.listeningDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.dialogueDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.pictureDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.diagnosticDraftPresent ? 1 : 0) : 0;
   const voiceClips = loaded && !("error" in loaded) ? loaded.voiceClips : 0;
   const examCount = c ? c.examCurrent + c.examHistory + voiceClips : 0;
   // Restore is deliberately LEARN-only. No cross-DB partial restore of exam or unavailable voice bytes.
@@ -208,7 +217,7 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
       ) : (
         <ul className="skill-lines" aria-label="Збережені дані">
           {(() => {
-            const done = present([[c!.attempts, F.mission], [c!.diagnostics, F.answer], [c!.retention, F.check], [c!.cards, F.card], [c!.imports, F.receipt]]);
+            const done = present([[c!.attempts, F.mission], [c!.diagnostics, F.answer], [c!.retention, F.check], [c!.cards, F.card], [c!.words ?? 0, F.word], [c!.imports, F.receipt]]);
             const drafts = present([[(draftPresent ? 1 : 0) + lessonDraftCounts().r08, F.mission], [loaded.clinicDraftPresent ? 1 : 0, F.clinic], [loaded.readingDraftPresent ? 1 : 0, F.reading],
               [loaded.listeningDraftPresent ? 1 : 0, F.listening], [loaded.dialogueDraftPresent ? 1 : 0, F.dialogue], [(loaded.pictureDraftPresent ? 1 : 0) + lessonDraftCounts().pictureRecall, F.picture],
               [loaded.diagnosticDraftPresent ? 1 : 0, F.diagnostic], [lessonDraftCounts().practice, F.practice], [lessonDraftCounts().masterclass, F.masterclass],
@@ -224,23 +233,23 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
       )}
 
       <h2>Завантажити копію</h2>
-      <p>Один JSON-файл із завершеними відповідями й текстами, повтореннями та історією пробних іспитів (без незавершених чернеток). Без оцінок рівня й без прогнозу YKI. Перед завантаженням файл перечитується й перевіряється.</p>
-      <p className="muted">Голосові записи (аудіо) у файл не входять, лише їхні квитанції (розмір, тривалість, контрольна сума). Також не експортуються незавершені чернетки місій навчання, майстерні письма, вправ читання, аудіювання, діалогів, фото-місій та діагностик. Заверши їх перед перенесенням браузера або пристрою. Прослухати аудіо можна в результатах репетиції.</p>
+      <p>Один JSON-файл із завершеними відповідями й текстами, повтореннями, твоїм словником та історією пробних іспитів (без незавершених чернеток). Без оцінок рівня й без прогнозу YKI. Перед завантаженням файл перечитується й перевіряється.</p>
+      <p className="muted">Голосові записи (аудіо) у файл не входять, лише їхні квитанції (розмір, тривалість, контрольна сума). Також не експортуються незавершені чернетки місій навчання, майстерні письма, вправ читання, аудіювання, діалогів, фото-місій та діагностик. Заверши їх перед перенесенням браузера або пристрою. Прослухати аудіо можна в результатах репетиції. Твої власні картинки до слів теж лишаються тільки тут.</p>
       <div className="actions"><button type="button" className="btn" onClick={() => void download()}>Завантажити мої дані (JSON)</button></div>
       {exported && ("error" in exported
         ? <p className="feedback error" role="alert">Файл НЕ створено ({exported.error}). Дані не змінено — спробуй ще раз.</p>
-        : <p className="feedback" role="status">Файл перевірено й завантажено ({exported.bytes} байт). Контрольна сума SHA-256: <code className="hash">{exported.sha}</code></p>)}
+        : <p className="feedback" role="status">Файл перевірено й завантажено ({exported.bytes} байт). Контрольна сума SHA-256: <code className="hash">{exported.sha}</code>{exported.leftOut > 0 && <> Не вдалося прочитати зі словника: {exported.leftOut}. Цього у файлі немає.</>}</p>)}
       <p className="muted">Файл може містити твої власні тексти. Зберігай його приватно.</p>
 
       <h2>Відновити прогрес навчання з копії</h2>
-      <p>Обери JSON-файл, створений кнопкою «Завантажити мої дані» в цій версії Hospodar. Відновлюємо <strong>лише навчання</strong> — завдання, перші відповіді, повторення, діагностику і старі квитанції імпорту. <strong>Пробні іспити та голосові записи з файлу не відновлюються</strong>, а пробні іспити, уже збережені тут, не змінюються.</p>
+      <p>Обери JSON-файл, створений кнопкою «Завантажити мої дані» в цій версії Hospodar. Відновлюємо <strong>лише навчання</strong> — завдання, перші відповіді, повторення, словник, діагностику і старі квитанції імпорту. <strong>Пробні іспити та голосові записи з файлу не відновлюються</strong>, а пробні іспити, уже збережені тут, не змінюються.</p>
       <p className="muted">Це не перевірка авторства файлу: JSON не має цифрового підпису. Дані перевіряються локально, без завантаження на сервер. Об'єднання двох профілів недоступне.</p>
       <label className="field" htmlFor="web-restore-file">Копія даних з цієї версії (.json, не більш як 8 МБ)</label>
       <input id="web-restore-file" type="file" accept=".json,application/json" disabled={restoreStatus === "working"}
         onChange={e => void chooseBackup(e.target.files?.[0])} />
       {restoreCheck && (restoreCheck.ok ? (
         <div className="feedback" role="status">
-          <p>Копію прочитано без втрати записів: {present([[restoreCheck.counts.attempts, F.mission], [restoreCheck.counts.diagnostics, F.answer], [restoreCheck.counts.retention, F.check], [restoreCheck.counts.cards, F.card], [restoreCheck.counts.imports, F.receipt]]).join(", ") || "записів немає"}.</p>
+          <p>Копію прочитано без втрати записів: {present([[restoreCheck.counts.attempts, F.mission], [restoreCheck.counts.diagnostics, F.answer], [restoreCheck.counts.retention, F.check], [restoreCheck.counts.cards, F.card], [restoreCheck.counts.words ?? 0, F.word], [restoreCheck.counts.imports, F.receipt]]).join(", ") || "записів немає"}.</p>
           {restoreCheck.hasExamData && <p>У копії також є пробні іспити — їх не буде відновлено.</p>}
         </div>
       ) : <p className="feedback error" role="alert">Копія непридатна для відновлення ({restoreCheck.reason}). Жодні дані не змінено.</p>)}
@@ -263,7 +272,7 @@ export function DataScreen({ repository, examRepository, voiceStore, snapshot, o
       <ResearchPanel readState={async () => (await repository.read()).state} />
 
       <h2>Видалити</h2>
-      <p>Навчання й пробні іспити видаляються окремо. Видалення навчання охоплює всі незавершені місії, письмо, читання, аудіювання, діалоги, фото-місії, діагностики, практичні картки, майстер-класи, місії із зовнішніми джерелами, твою мету, план «коли …, я …», приватні позначки «зробив(ла) це в житті», твою самоперевірку кроків «Цілої справи» та участь у дослідженні з обліком часу (вони в копію даних не входять). Видалення остаточне: копії на пристрої не лишається. Спершу краще завершити чернетку та завантажити копію.</p>
+      <p>Навчання й пробні іспити видаляються окремо. Видалення навчання охоплює всі незавершені місії, письмо, читання, аудіювання, діалоги, фото-місії, діагностики, практичні картки, майстер-класи, місії із зовнішніми джерелами, твій словник із картинками, твою мету, план «коли …, я …», приватні позначки «зробив(ла) це в житті», твою самоперевірку кроків «Цілої справи» та участь у дослідженні з обліком часу (вони в копію даних не входять). Видалення остаточне: копії на пристрої не лишається. Спершу краще завершити чернетку та завантажити копію.</p>
       <fieldset className="choices-set">
         <legend>Що видалити</legend>
         <label className="radio"><input type="radio" name="erase" checked={scope === "learn"} disabled={!c || (learnCount === 0 && snapshot.revision === 0 && !hasDeeds() && !hasScenarioChecks() && !hasStudyPlan() && !hasGoals() && !hasResearchData() && !hasPracticeDrafts())}

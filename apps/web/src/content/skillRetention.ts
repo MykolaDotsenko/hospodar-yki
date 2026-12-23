@@ -3,10 +3,10 @@
  * theme prompts are loaded by no LEARN screen; listening uses a lesson this learner has not met (first
  * exposure) and never an EXAM item. All items are editorial drafts.
  */
-import { buildSkillRetentionBank, validateSkillRetentionBank } from "@hospodar/domain";
+import { buildSkillRetentionBank, isVideoLesson, validateSkillRetentionBank } from "@hospodar/domain";
 import inference from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
-import { allListeningLessons, mediaFor } from "./listening.ts";
+import { allListeningLessons, isNovella, mediaFor } from "./listening.ts";
 import { IN_RELEASE, learnerPool } from "./release.ts";
 
 const themeFiles = import.meta.glob("../../../../learning/exercises/b1/themes/*.json", { eager: true, import: "default" }) as Record<string, { writing: never[]; speaking: never[] }>;
@@ -20,7 +20,9 @@ const built = buildSkillRetentionBank({
   themeTasks,
   writingIds: inPool(["02-koti-ja-asuminen-writing-02", "03-kaupat-ja-palvelut-writing-01", "06-terveys-ja-hyvinvointi-writing-02"]),
   speakingIds: inPool(["02-koti-ja-asuminen-speaking-01", "05-matkustaminen-speaking-01", "08-ymparisto-speaking-02"]),
-  listening: allListeningLessons as never[],              // the bank drops exam ids itself
+  // The bank drops exam ids itself. A video lesson is no check: its picture helps, and the check has a sound player only.
+  // Nor is a story read aloud: slow reading of up to eight minutes would make the later check easier and longer than the earlier one.
+  listening: allListeningLessons.filter(l => !isVideoLesson(l) && !isNovella(l)) as never[],
   examItemIds,
 });
 /** Beta: an invalid bank is a content bug and stops the build. Release: too few published items simply means no delayed

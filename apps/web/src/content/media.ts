@@ -7,6 +7,7 @@ import { admitMedia, admitVideo, type MediaEntry } from "@hospodar/domain";
 import audioManifest from "../../../../assets/audio/available.json";
 import videoManifest from "../../../../assets/video/open/available.json";
 import pictureManifest from "../../../../assets/images/pictures/available.json";
+import wordPhotoManifest from "../../../../assets/images/words/available.json";
 import illustrationManifest from "../../../../assets/images/illustrations/library.json";
 import librivoxManifest from "../../../../learning/exercises/b1/audio-training/librivox-human.json";
 import videoExercises from "../../../../learning/exercises/video/exercises.json";
@@ -14,7 +15,7 @@ import { learnerPool } from "./release.ts";
 
 const files = import.meta.glob([
   "../../../../assets/audio/open/**/*.{ogg,oga,mp3}", "../../../../assets/audio/segments/**/*.ogg", "../../../../assets/audio/human/librivox/**/*.ogg",
-  "../../../../assets/video/open/*.webm", "../../../../assets/video/open/*.vtt", "../../../../assets/images/pictures/*.jpg", "../../../../assets/images/illustrations/*.svg",
+  "../../../../assets/video/open/*.webm", "../../../../assets/video/open/*.vtt", "../../../../assets/images/pictures/*.jpg", "../../../../assets/images/words/*.jpg", "../../../../assets/images/illustrations/*.svg",
 ], { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const urlOf = (repoPath: string) => Object.entries(files).find(([k]) => k.endsWith("/" + repoPath))?.[1] ?? null;
 
@@ -80,6 +81,15 @@ export const videosWithoutCaptions = videoEntries.filter(v => !videos.some(x => 
 
 type PictureEntry = MediaEntry & { alt_fi: string; alt_uk: string; topics: string[]; levels: string[]; width: number; height: number };
 export const pictures = admit((pictureManifest as unknown as { assets: PictureEntry[] }).assets);
+/** One photo of one thing, for a word of «Мій словник» (knowledge/dictionaries/b1/object-words-v1.json); no mission of its own. */
+type WordPhotoEntry = MediaEntry & { alt_uk: string; width: number; height: number };
+export const wordPhotos = admit((wordPhotoManifest as unknown as { assets: WordPhotoEntry[] }).assets);
+const photoById = new Map<string, Admitted<WordPhotoEntry>>([...pictures, ...wordPhotos].map(p => [p.id, p]));
+/** A photo a word of the dictionary can carry: a scene of a photo mission or the photo of the thing itself. */
+export const photoOf = (id: string | null) => (id ? photoById.get(id) ?? null : null);
+const things = new Set(wordPhotos.map(p => p.id));
+/** Only the thing itself is on it, so the photo alone can ask for its word (a scene could be named in many ways). */
+export const isThingPhoto = (id: string | null) => id !== null && things.has(id);
 
 type IllustrationEntry = MediaEntry & { alt_fi: string; alt_uk: string; topic: string; has_visible_solution: boolean; mode: string };
 export const illustrations = admit((illustrationManifest as unknown as { items: IllustrationEntry[] }).items).filter(i => i.mode === "LEARN_only");

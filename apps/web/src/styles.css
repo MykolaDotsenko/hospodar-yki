@@ -304,6 +304,7 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .audio-box audio { width: 100%; }
 .audio-label { margin: 0 0 var(--space-sm); font-weight: 700; color: var(--skill-listening); }
 .btn.secondary[aria-pressed="true"] { border-bottom-width: 5px; padding-bottom: 6.5px; }   /* the chosen option stands on a thicker rule; same height as its neighbours */
+.line-now { min-height: 3.2em; margin: var(--space-sm) 0 0; padding-top: var(--space-sm); border-top: 1px solid var(--stroke); line-height: 1.6; max-width: 30em; }   /* two lines of a phone: the text does not push the page */
 .transcript { white-space: pre-wrap; font-size: 1rem; max-width: 30em; }   /* ~70 characters a line, like .reading-text (brand §9) */
 code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 
@@ -375,6 +376,8 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 .media-img { display: block; width: 100%; height: auto; background: var(--surface-subtle); }
 .media-svg { max-width: 240px; }
 .media-video { display: block; width: 100%; height: auto; background: var(--ink); }
+/* Captions keep a readable size on a phone, where the browser's own 5% of the picture height is about 8 px; full screen keeps the larger one. */
+.media-video::cue { font-size: max(.9375rem, 100%); line-height: 1.3; }
 .player { margin: var(--space-sm) 0; }
 .player figcaption { font-size: .85rem; font-weight: 700; color: var(--muted); }
 .player audio { width: 100%; }
@@ -653,6 +656,8 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .discovery-examples li p, .photo-words li p { margin: 0; }
 .discovery-examples li p[lang="fi"], .photo-words li p[lang="fi"] { max-width: 70ch; }
 .input-answered p { margin-block: var(--space-xs); }   /* a sentence, its meaning and its reason are one unit */
+.voice-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); padding-block: var(--space-xs); }   /* one speaker of a phrase (VoiceButtons) */
+.voice-row > span { min-width: 4.5rem; }
 .discovery-rule { white-space: pre-line; }   /* a longer rule is stored in short paragraphs */
 .fi-affix { white-space: nowrap; }   /* an ending such as «-a/-ä» never breaks at its hyphen */
 mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(--cue-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; }
@@ -662,3 +667,62 @@ mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(-
 .photo-text { margin: var(--space-sm) 0 0; }
 .photo-text summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .photo-text p { margin: var(--space-sm) 0 0; max-width: 70ch; }
+
+/* «Мій словник»: ruled rows with a small photo at the end; the word large in its prompt; the sentence under it. */
+.word-row { flex-direction: row; align-items: center; gap: var(--space-md); }
+.word-row-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; font-weight: 450; }
+.choice > .word-row-text { color: var(--ink); font-weight: 450; }
+.word-row-fi { font-size: 1.15rem; font-weight: 700; color: var(--navy); }
+.word-thumb { flex: none; width: 56px; height: 56px; object-fit: cover; background: var(--surface-subtle); }
+.word-big { margin: 0; font-size: clamp(1.4rem, 5vw, 1.9rem); line-height: 1.25; font-weight: 700; }
+.word-study .prompt > p { margin: 0; }
+.word-study .prompt > p + p { margin-top: var(--space-sm); font-size: 1.2rem; }
+.word-study .prompt > .muted { font-size: 1rem; }
+.word-gap { white-space: nowrap; }
+.word-sentence { font-size: 1.2rem; line-height: 1.55; }
+.word-photo { margin: var(--space-base) 0; max-width: 420px; }
+.word-photo img { max-height: 320px; object-fit: cover; }
+.word-answer { margin-top: var(--space-base); }
+.word-answer > p { margin: 0 0 var(--space-sm); }
+.word-study .feedback u { text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.say-word { align-items: center; margin-top: var(--space-sm); }
+.word-leave { margin: var(--space-lg) 0 0; }
+.word-own { margin-top: var(--space-base); border-top: 1px solid var(--stroke); }
+.word-add > :first-child { font-weight: 450; color: var(--ink); }
+.word-add > :first-child [lang="fi"] { font-weight: 700; color: var(--navy); }
+.word-saved:empty { display: none; }
+.word-more { margin-top: var(--space-base); border-top: 1px solid var(--stroke); }
+.word-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--navy); font-weight: 700; }
+.word-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.word-token { min-height: 44px; min-width: 44px; padding: 0 10px; border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+.word-token[aria-pressed="true"] { border-color: var(--navy); background: var(--learn-tint); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.word-preview { display: block; max-width: 100%; max-height: 220px; background: var(--surface-subtle); }
+.photo-pick { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--space-sm); }
+.photo-pick button { display: block; width: 100%; padding: 0; border: 3px solid transparent; background: none; cursor: pointer; }
+.photo-pick button[aria-pressed="true"] { border-color: var(--navy); }
+.photo-pick img { display: block; width: 100%; height: 84px; object-fit: cover; background: var(--surface-subtle); }
+.word-set { list-style: none; margin: 0; padding: 0; }
+.word-set li { border-bottom: 1px solid var(--stroke); }
+.word-set .radio > span { flex: 1 1 auto; min-width: 0; }
+.word-set .radio strong[lang="fi"] { font-size: 1.1rem; }
+.word-set .word-thumb { width: 72px; height: 72px; }
+.word-set small { color: var(--muted); font-size: 1rem; }
+.word-set-bar { position: sticky; bottom: 0; z-index: 2; padding: var(--space-sm) 0; background: var(--white); border-top: 1px solid var(--stroke); }
+.word-set input { scroll-margin-block: 24px 140px; }   /* a focused row is never under the bar (WCAG 2.4.11) */
+.word-set-bar p { margin: 0; }
+.word-set-bar .actions { margin-top: var(--space-xs); }
+.word-links { margin: 0; padding-left: 1.2em; }
+.word-links a { display: inline-block; min-height: 24px; padding-block: 8px; }
+.pair-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.pair-board ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--stroke); }
+.pair-cell { width: 100%; min-height: 64px; display: flex; align-items: center; gap: 6px; padding: var(--space-sm); text-align: left; border: 2px solid transparent; border-bottom: 1px solid var(--stroke); background: none; color: var(--ink); cursor: pointer; }
+.pair-cell [lang="fi"] { font-weight: 700; color: var(--navy); }
+.pair-cell[aria-pressed="true"] { border-color: var(--navy); background: var(--learn-tint); }
+.pair-cell:disabled, .pair-cell:disabled [lang="fi"] { color: var(--muted); cursor: default; }
+.pair-note { min-height: 1.6em; margin: var(--space-sm) 0 0; font-weight: 700; }
+/* «Додати в словник»: over the bottom of the screen only while a Finnish word is selected. */
+.catch-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: none; background: var(--white); border-top: 2px solid var(--navy); padding: var(--space-sm) var(--space-base); }
+.catch-bar[data-open="true"] { display: block; }
+.catch-bar p { margin: 0 auto; max-width: 46em; }
+.catch-bar .btn { width: 100%; user-select: none; -webkit-user-select: none; }
+.catch-bar p:empty { display: none; }

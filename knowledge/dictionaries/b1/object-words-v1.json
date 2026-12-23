@@ -1,0 +1,1950 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-23",
+  "name": "Hospodar YKI — object words with a photo",
+  "target_level": "A1.3-B1",
+  "method_ids": [
+    "multimedia-dual-code",
+    "spaced-retrieval"
+  ],
+  "purpose_uk": "Назви предметів із побуту, роботи, магазину, дороги й природи: слово, значення, речення, у якому слово стоїть у потрібній формі, і фото самого предмета. Учень сам обирає, які слова взяти в «Мій словник».",
+  "rights": "project_original — words, sentences and translations written for this project; photos: assets/images/words/available.json",
+  "is_official_exam": false,
+  "items": [
+    {
+      "id": "ow-avain",
+      "theme": "housing",
+      "word_fi": "avain",
+      "meaning_uk": "ключ",
+      "sentence_fi": "Unohdin avaimen sisälle ja soitin huoltoon.",
+      "mark_fi": "avaimen",
+      "sentence_uk": "Ключ лишився всередині, тож довелося дзвонити в компанію з обслуговування будинку.",
+      "image_id": "ow-avain",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:5296309c0da587e51d4acb911371c01838bf44d4c911bed145373070b7cf1112"
+      }
+    },
+    {
+      "id": "ow-lukko",
+      "theme": "housing",
+      "word_fi": "lukko",
+      "meaning_uk": "замок (дверний або навісний)",
+      "sentence_fi": "Ulko-oven lukko on rikki, joten ovi ei mene kiinni.",
+      "mark_fi": "lukko",
+      "sentence_uk": "Замок вхідних дверей зламаний, тому двері не зачиняються.",
+      "image_id": "ow-lukko",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:ab794273e3f89695e9c6d25049523d42e6a93c51c8d25f823da0b31b3d10ca8d"
+      }
+    },
+    {
+      "id": "ow-parveke",
+      "theme": "housing",
+      "word_fi": "parveke",
+      "meaning_uk": "балкон",
+      "sentence_fi": "Talossamme parvekkeella ei saa tupakoida.",
+      "mark_fi": "parvekkeella",
+      "sentence_uk": "У нашому будинку на балконі не можна курити.",
+      "image_id": "ow-parveke",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:5d2d2605fb93c3ce08de68d3d79c8f3a0382d9bed1213c0aeea63c2d38aba1e9"
+      }
+    },
+    {
+      "id": "ow-hissi",
+      "theme": "housing",
+      "word_fi": "hissi",
+      "meaning_uk": "ліфт",
+      "sentence_fi": "Hissi on epäkunnossa, joten kannamme ostokset portaita ylös.",
+      "mark_fi": "Hissi",
+      "sentence_uk": "Ліфт не працює, тож ми несемо покупки сходами нагору.",
+      "image_id": "ow-hissi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:95a550c4a0a335f16dead0e2f8efc384f42f0b1c6d758e3d090671a2f0a0ba32"
+      }
+    },
+    {
+      "id": "ow-portaat",
+      "theme": "housing",
+      "word_fi": "portaat",
+      "meaning_uk": "сходи",
+      "sentence_fi": "Portaat ovat talvella usein liukkaat.",
+      "mark_fi": "Portaat",
+      "sentence_uk": "Узимку сходи часто слизькі.",
+      "image_id": "ow-portaat",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:593e978514e07840df8637c7cfeffb3fd12723dff89fc4893f158ba0b4ec755a"
+      }
+    },
+    {
+      "id": "ow-kattila",
+      "theme": "housing",
+      "word_fi": "kattila",
+      "meaning_uk": "каструля",
+      "sentence_fi": "Keitä perunat isossa kattilassa.",
+      "mark_fi": "kattilassa",
+      "sentence_uk": "Звари картоплю у великій каструлі.",
+      "image_id": "ow-kattila",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:afe5a7dbe5afc1164c711756c9e316a9021a7363431da0f5e6d6dde7abfb00b5"
+      }
+    },
+    {
+      "id": "ow-paistinpannu",
+      "theme": "housing",
+      "word_fi": "paistinpannu",
+      "meaning_uk": "сковорідка",
+      "sentence_fi": "Paista sipulit ensin paistinpannulla.",
+      "mark_fi": "paistinpannulla",
+      "sentence_uk": "Спершу підсмаж цибулю на сковорідці.",
+      "image_id": "ow-paistinpannu",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:59009340cbe5179434c5a5cc62ac6f3d3fd4aab194bfb05635d10d42fcdf2665"
+      }
+    },
+    {
+      "id": "ow-pesukone",
+      "theme": "housing",
+      "word_fi": "pesukone",
+      "meaning_uk": "пральна машина",
+      "sentence_fi": "Taloyhtiön pesukoneen voi varata netissä.",
+      "mark_fi": "pesukoneen",
+      "sentence_uk": "Спільну пральну машину будинку можна забронювати в інтернеті.",
+      "image_id": "ow-pesukone",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:a992bab916d0b5e247431c2dc1b97f0cae88d89d0712018b69732cb6b10cfe6a"
+      }
+    },
+    {
+      "id": "ow-jaakaappi",
+      "theme": "housing",
+      "word_fi": "jääkaappi",
+      "meaning_uk": "холодильник",
+      "sentence_fi": "Laita maito takaisin jääkaappiin.",
+      "mark_fi": "jääkaappiin",
+      "sentence_uk": "Постав молоко назад у холодильник.",
+      "image_id": "ow-jaakaappi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:2b3d3fb4bd6c950d542ffa156b7045a70e04c7dc0dae54516a399f069a025181"
+      }
+    },
+    {
+      "id": "ow-pistorasia",
+      "theme": "housing",
+      "word_fi": "pistorasia",
+      "meaning_uk": "розетка",
+      "sentence_fi": "Onko sängyn vieressä pistorasiaa?",
+      "mark_fi": "pistorasiaa",
+      "sentence_uk": "Чи є біля ліжка розетка?",
+      "image_id": "ow-pistorasia",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:383f8ac49f0e09f38869f526ffef7667e277e2af810cceddcb81d9c5d6f555f3"
+      }
+    },
+    {
+      "id": "ow-vesihana",
+      "theme": "housing",
+      "word_fi": "vesihana",
+      "meaning_uk": "водопровідний кран",
+      "sentence_fi": "Keittiön vesihana vuotaa, joten teen vikailmoituksen.",
+      "mark_fi": "vesihana",
+      "sentence_uk": "Кран на кухні протікає, тому я повідомляю про несправність.",
+      "image_id": "ow-vesihana",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:505d33a51c9e96fceea36ccd4bfc5419ddf5dcb22806085a0889a62cd31dbf9a"
+      }
+    },
+    {
+      "id": "ow-polynimuri",
+      "theme": "housing",
+      "word_fi": "pölynimuri",
+      "meaning_uk": "пилосос",
+      "sentence_fi": "Voinko lainata pölynimuriasi viikonlopuksi?",
+      "mark_fi": "pölynimuriasi",
+      "sentence_uk": "Можна позичити твій пилосос на вихідні?",
+      "image_id": "ow-polynimuri",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:2a7b2a2114c19a5f94ca6c04b8eea4af5437f0ebc52e12080efd0e25a08172fa"
+      }
+    },
+    {
+      "id": "ow-tyyny",
+      "theme": "housing",
+      "word_fi": "tyyny",
+      "meaning_uk": "подушка",
+      "sentence_fi": "Niskani on kipeä, koska tyyny on liian korkea.",
+      "mark_fi": "tyyny",
+      "sentence_uk": "У мене болить шия, бо подушка зависока.",
+      "image_id": "ow-tyyny",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:23a0038e90a316819bf13c68ccc5bcfd7576abef19d79df89e341e701a54bf47"
+      }
+    },
+    {
+      "id": "ow-liesi",
+      "theme": "housing",
+      "word_fi": "liesi",
+      "meaning_uk": "плита (кухонна)",
+      "sentence_fi": "Muista sammuttaa liesi, ennen kuin lähdet kotoa.",
+      "mark_fi": "liesi",
+      "sentence_uk": "Не забудь вимкнути плиту, перш ніж вийти з дому.",
+      "image_id": "ow-liesi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:3c4767b85a4b57ed510e6e67d244f5f85b3a0f946ff228e7793a6e9e97d655d3"
+      }
+    },
+    {
+      "id": "ow-mikroaaltouuni",
+      "theme": "housing",
+      "word_fi": "mikroaaltouuni",
+      "meaning_uk": "мікрохвильова піч",
+      "sentence_fi": "Lämmitä keitto mikroaaltouunissa.",
+      "mark_fi": "mikroaaltouunissa",
+      "sentence_uk": "Підігрій суп у мікрохвильовці.",
+      "image_id": "ow-mikroaaltouuni",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:0fd8484578d71478b98d39aafaf3681fdf67bd2196d208d5bf969594e44dcd87"
+      }
+    },
+    {
+      "id": "ow-vedenkeitin",
+      "theme": "housing",
+      "word_fi": "vedenkeitin",
+      "meaning_uk": "електричний чайник",
+      "sentence_fi": "Kaada vettä vedenkeittimeen ja ota kuppi kaapista.",
+      "mark_fi": "vedenkeittimeen",
+      "sentence_uk": "Налий води в чайник і візьми чашку з шафки.",
+      "image_id": "ow-vedenkeitin",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:1bd1e458695e71294e89ba764f0f9a351af2096925b9359afe0b33a0b25d6a9f"
+      }
+    },
+    {
+      "id": "ow-kahvinkeitin",
+      "theme": "housing",
+      "word_fi": "kahvinkeitin",
+      "meaning_uk": "кавоварка",
+      "sentence_fi": "Taukohuoneen kahvinkeitin on hajonnut.",
+      "mark_fi": "kahvinkeitin",
+      "sentence_uk": "Кавоварка в кімнаті відпочинку зламалася.",
+      "image_id": "ow-kahvinkeitin",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:24787bc4c2485d9f8b9b296ec2b64a8417e63c8974c5faf2ca6ada6a4ea1ad59"
+      }
+    },
+    {
+      "id": "ow-astianpesukone",
+      "theme": "housing",
+      "word_fi": "astianpesukone",
+      "meaning_uk": "посудомийна машина",
+      "sentence_fi": "Täytä astianpesukone ennen nukkumaanmenoa.",
+      "mark_fi": "astianpesukone",
+      "sentence_uk": "Завантаж посудомийну машину перед сном.",
+      "image_id": "ow-astianpesukone",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:fc79e7877b200bd2603f9a2d61a4dbe3b60c15a86199990bc82a3f16deaf219c"
+      }
+    },
+    {
+      "id": "ow-verhot",
+      "theme": "housing",
+      "word_fi": "verhot",
+      "meaning_uk": "штори, фіранки",
+      "sentence_fi": "Ostimme olohuoneeseen uudet verhot.",
+      "mark_fi": "verhot",
+      "sentence_uk": "Ми купили у вітальню нові штори.",
+      "image_id": "ow-verhot",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:7159b73d4c12b89662d631ad87db4f9e4f4ce7bba1a6f0f30bd9918a18d241e9"
+      }
+    },
+    {
+      "id": "ow-kirjahylly",
+      "theme": "housing",
+      "word_fi": "kirjahylly",
+      "meaning_uk": "книжкова шафа, полиця",
+      "sentence_fi": "Kokosimme kirjahyllyn ohjeen mukaan.",
+      "mark_fi": "kirjahyllyn",
+      "sentence_uk": "Ми зібрали книжкову шафу за інструкцією.",
+      "image_id": "ow-kirjahylly",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:2ac1c90ad8e8554f4ef5b4453469d45a89248078692b45bb58d094e8268d23c2"
+      }
+    },
+    {
+      "id": "ow-sohva",
+      "theme": "housing",
+      "word_fi": "sohva",
+      "meaning_uk": "диван",
+      "sentence_fi": "Myyn sohvan, koska se ei mahdu uuteen asuntoon.",
+      "mark_fi": "sohvan",
+      "sentence_uk": "Продаю диван, бо він не вміщається в нову квартиру.",
+      "image_id": "ow-sohva",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:b110757cec0c2561bd62570c1cda3ea52e92d5b55ec624bbfc4a24f0f892830a"
+      }
+    },
+    {
+      "id": "ow-peili",
+      "theme": "housing",
+      "word_fi": "peili",
+      "meaning_uk": "дзеркало",
+      "sentence_fi": "Ripustamme peilin eteisen seinälle.",
+      "mark_fi": "peilin",
+      "sentence_uk": "Ми вішаємо дзеркало на стіну в передпокої.",
+      "image_id": "ow-peili",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:bee16adb0afdffc645d4108a04799ccef9b0ebc0e041a04676c8ea093e36b6a7"
+      }
+    },
+    {
+      "id": "ow-matto",
+      "theme": "housing",
+      "word_fi": "matto",
+      "meaning_uk": "килим",
+      "sentence_fi": "Mattoja saa tampata pihalla vain arkisin.",
+      "mark_fi": "Mattoja",
+      "sentence_uk": "Килими можна вибивати у дворі лише в будні.",
+      "image_id": "ow-matto",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:97cbfb986e6d43f01d37706b8ce0e9ee6ed4be28a0f8940638590552fec0aa3d"
+      }
+    },
+    {
+      "id": "ow-pesuallas",
+      "theme": "housing",
+      "word_fi": "pesuallas",
+      "meaning_uk": "умивальник, раковина",
+      "sentence_fi": "Pesuallas on tukossa, eikä vesi valu pois.",
+      "mark_fi": "Pesuallas",
+      "sentence_uk": "Раковина забилася, і вода не стікає.",
+      "image_id": "ow-pesuallas",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:ce97bb80f553ffab56e2f7e14fdf0fa3374589f2c3c2b89ca662ee3f938eff41"
+      }
+    },
+    {
+      "id": "ow-suihku",
+      "theme": "housing",
+      "word_fi": "suihku",
+      "meaning_uk": "душ",
+      "sentence_fi": "Suihkusta ei tule lämmintä vettä.",
+      "mark_fi": "Suihkusta",
+      "sentence_uk": "Із душу не тече тепла вода.",
+      "image_id": "ow-suihku",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:5c8fe308fa46cf6fed54dc5e11a7816d52faaea92d086d74fc96fa4670606285"
+      }
+    },
+    {
+      "id": "ow-lipasto",
+      "theme": "housing",
+      "word_fi": "lipasto",
+      "meaning_uk": "комод",
+      "sentence_fi": "Talvivaatteet ovat lipaston alimmassa laatikossa.",
+      "mark_fi": "lipaston",
+      "sentence_uk": "Зимовий одяг лежить у найнижчій шухляді комода.",
+      "image_id": "ow-lipasto",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:9d02656cf2d43be034388e71c8b8ae17748fe5429d8072a8495e440ae4cf9e81"
+      }
+    },
+    {
+      "id": "ow-silitysrauta",
+      "theme": "housing",
+      "word_fi": "silitysrauta",
+      "meaning_uk": "праска",
+      "sentence_fi": "Varo, silitysrauta on vielä kuuma!",
+      "mark_fi": "silitysrauta",
+      "sentence_uk": "Обережно, праска ще гаряча!",
+      "image_id": "ow-silitysrauta",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:5ab78dbd186f184dbd7c9ee46248cd7fed04b4c732df076aac8f90cd1f19818a"
+      }
+    },
+    {
+      "id": "ow-takka",
+      "theme": "housing",
+      "word_fi": "takka",
+      "meaning_uk": "камін",
+      "sentence_fi": "Takkaa ei saa käyttää ennen nuohousta.",
+      "mark_fi": "Takkaa",
+      "sentence_uk": "Каміном не можна користуватися, поки не почищено димар.",
+      "image_id": "ow-takka",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:8c991cd4fd29cd44316693d7357a63892fe0e83592ed21f85c562fa6480e4068"
+      }
+    },
+    {
+      "id": "ow-silmalasit",
+      "theme": "health",
+      "word_fi": "silmälasit",
+      "meaning_uk": "окуляри",
+      "sentence_fi": "Tarvitsen silmälaseja vain lukemiseen.",
+      "mark_fi": "silmälaseja",
+      "sentence_uk": "Окуляри потрібні мені лише для читання.",
+      "image_id": "ow-silmalasit",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:e8ac3a60a4562acf8d90b32a9e6a205c23c4dde1b28252bf82b3d7a8d2b27fd1"
+      }
+    },
+    {
+      "id": "ow-hammasharja",
+      "theme": "health",
+      "word_fi": "hammasharja",
+      "meaning_uk": "зубна щітка",
+      "sentence_fi": "Hammaslääkäri suositteli pehmeää hammasharjaa.",
+      "mark_fi": "hammasharjaa",
+      "sentence_uk": "Стоматолог порадив м'яку зубну щітку.",
+      "image_id": "ow-hammasharja",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:e3559ba888a0fceda055313cb2bb232c550d6c505092eb6cd3e14fb6035540f8"
+      }
+    },
+    {
+      "id": "ow-ambulanssi",
+      "theme": "health",
+      "word_fi": "ambulanssi",
+      "meaning_uk": "машина швидкої допомоги",
+      "sentence_fi": "Soitimme hätänumeroon, ja ambulanssi tuli kymmenessä minuutissa.",
+      "mark_fi": "ambulanssi",
+      "sentence_uk": "Ми зателефонували на екстрений номер, і швидка приїхала за десять хвилин.",
+      "image_id": "ow-ambulanssi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:c69ba4951dc99623f30c9e7f89c10a63ea03c5bf25d3da77f51bafc4d695dea1"
+      }
+    },
+    {
+      "id": "ow-stetoskooppi",
+      "theme": "health",
+      "word_fi": "stetoskooppi",
+      "meaning_uk": "стетоскоп",
+      "sentence_fi": "Lääkäri kuunteli keuhkoja stetoskoopilla.",
+      "mark_fi": "stetoskoopilla",
+      "sentence_uk": "Лікар послухав легені стетоскопом.",
+      "image_id": "ow-stetoskooppi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:2206a51f302c26f6b06728847edcc3cf560c6b69dde46e7b3cf7d06a5e1c5e23"
+      }
+    },
+    {
+      "id": "ow-ruisku",
+      "theme": "health",
+      "word_fi": "ruisku",
+      "meaning_uk": "шприц",
+      "sentence_fi": "Vie käytetyt ruiskut apteekkiin, älä heitä niitä roskiin.",
+      "mark_fi": "ruiskut",
+      "sentence_uk": "Віднеси використані шприци в аптеку, не викидай їх у смітник.",
+      "image_id": "ow-ruisku",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:d9ed47acbfbf3670d199cd84cd8bd7774a41b9d26ef7c5cf5b5f55eac9159bae"
+      }
+    },
+    {
+      "id": "ow-saippua",
+      "theme": "health",
+      "word_fi": "saippua",
+      "meaning_uk": "мило",
+      "sentence_fi": "Pese kädet saippualla ennen ruokailua.",
+      "mark_fi": "saippualla",
+      "sentence_uk": "Помий руки з милом перед їжею.",
+      "image_id": "ow-saippua",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:51543ea4808063a4a21e7492384a6f25ec62400860e70ee0448ee8835af243f0"
+      }
+    },
+    {
+      "id": "ow-kapseli",
+      "theme": "health",
+      "word_fi": "kapseli",
+      "meaning_uk": "капсула (ліки)",
+      "sentence_fi": "Kapseli pitää niellä kokonaisena.",
+      "mark_fi": "Kapseli",
+      "sentence_uk": "Капсулу треба ковтати цілою.",
+      "image_id": "ow-kapseli",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:d4edb41558eeb3443feed6744908b999bc88d3dbd1f1b67cd55490ea30ca91bd"
+      }
+    },
+    {
+      "id": "ow-ostoskarryt",
+      "theme": "services",
+      "word_fi": "ostoskärryt",
+      "meaning_uk": "візок для покупок",
+      "sentence_fi": "Palauta ostoskärryt oven viereen.",
+      "mark_fi": "ostoskärryt",
+      "sentence_uk": "Поверни візок до дверей.",
+      "image_id": "ow-ostoskarryt",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:a016b638b41cb325abf9edb89908ea56f6cbdfd1e6e4f09cf51433f41a90ee2f"
+      }
+    },
+    {
+      "id": "ow-kuitti",
+      "theme": "services",
+      "word_fi": "kuitti",
+      "meaning_uk": "чек",
+      "sentence_fi": "Säilytä kuitti, jos haluat vaihtaa tuotteen.",
+      "mark_fi": "kuitti",
+      "sentence_uk": "Збережи чек, якщо хочеш обміняти товар.",
+      "image_id": "ow-kuitti",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:a99232e53b09a4fdc551aa7e6a006a660331ce726809e15680c8fd86afc9d3ff"
+      }
+    },
+    {
+      "id": "ow-kolikko",
+      "theme": "services",
+      "word_fi": "kolikko",
+      "meaning_uk": "монета",
+      "sentence_fi": "Ostoskärryihin tarvitaan yhden euron kolikko.",
+      "mark_fi": "kolikko",
+      "sentence_uk": "Для візка потрібна монета в один євро.",
+      "image_id": "ow-kolikko",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:9a3c8eca6a10096d4a73ad27adc4ac9ba3a4f6f907c74cb6e5304e31a23bc33d"
+      }
+    },
+    {
+      "id": "ow-lompakko",
+      "theme": "services",
+      "word_fi": "lompakko",
+      "meaning_uk": "гаманець",
+      "sentence_fi": "Löysimme bussista lompakon ja veimme sen löytötavaratoimistoon.",
+      "mark_fi": "lompakon",
+      "sentence_uk": "Ми знайшли в автобусі гаманець і віднесли його в бюро знахідок.",
+      "image_id": "ow-lompakko",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:2324a27f439b42545e2dd1c0edd351aebedcc071a837703c922598936b20bb9f"
+      }
+    },
+    {
+      "id": "ow-kirjekuori",
+      "theme": "services",
+      "word_fi": "kirjekuori",
+      "meaning_uk": "конверт",
+      "sentence_fi": "Kirjoita kirjekuoreen osoite ja liimaa siihen postimerkki.",
+      "mark_fi": "kirjekuoreen",
+      "sentence_uk": "Напиши на конверті адресу й наклей марку.",
+      "image_id": "ow-kirjekuori",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:dfbe7fae216194634ae958358f69cda6e0b9d3e35d774d4ec4b8adb9415b9b68"
+      }
+    },
+    {
+      "id": "ow-postilaatikko",
+      "theme": "services",
+      "word_fi": "postilaatikko",
+      "meaning_uk": "поштова скринька",
+      "sentence_fi": "Pudota kirje postilaatikkoon ennen neljää.",
+      "mark_fi": "postilaatikkoon",
+      "sentence_uk": "Вкинь лист у поштову скриньку до четвертої.",
+      "image_id": "ow-postilaatikko",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:9e398cc3cca33adff82b411b53d91fa07dc831c6ee24380572a5a4e3fa2b9b25"
+      }
+    },
+    {
+      "id": "ow-sakset",
+      "theme": "services",
+      "word_fi": "sakset",
+      "meaning_uk": "ножиці",
+      "sentence_fi": "Voinko lainata saksia hetkeksi?",
+      "mark_fi": "saksia",
+      "sentence_uk": "Можна на хвилинку позичити ножиці?",
+      "image_id": "ow-sakset",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:07a594410f73f08c59655f2e4ec6b1408bb42e325331c24dd816efe41922feb1"
+      }
+    },
+    {
+      "id": "ow-leipa",
+      "theme": "services",
+      "word_fi": "leipä",
+      "meaning_uk": "хліб",
+      "sentence_fi": "Tuoretta leipää saa aamulla kello seitsemästä alkaen.",
+      "mark_fi": "leipää",
+      "sentence_uk": "Свіжий хліб є зранку від сьомої години.",
+      "image_id": "ow-leipa",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:56df0f9692be14c8472221eeed06a26e310a3b8bde821b25e84eec18294aa3b9"
+      }
+    },
+    {
+      "id": "ow-peruna",
+      "theme": "services",
+      "word_fi": "peruna",
+      "meaning_uk": "картопля",
+      "sentence_fi": "Osta kilo perunoita ja kaksi sipulia.",
+      "mark_fi": "perunoita",
+      "sentence_uk": "Купи кілограм картоплі й дві цибулини.",
+      "image_id": "ow-peruna",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:3e5b76beb6c7c268ebc4ec9f33a7c6c0cb4dcc580e47e1732d82fc27cc734698"
+      }
+    },
+    {
+      "id": "ow-sipuli",
+      "theme": "services",
+      "word_fi": "sipuli",
+      "meaning_uk": "цибуля",
+      "sentence_fi": "Pilko sipuli pieniksi paloiksi.",
+      "mark_fi": "sipuli",
+      "sentence_uk": "Поріж цибулю на дрібні шматочки.",
+      "image_id": "ow-sipuli",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:b8a478a17086596de5d7923ff0b3172dd40e2b9bfa67380159cbd3a947b2b0db"
+      }
+    },
+    {
+      "id": "ow-porkkana",
+      "theme": "services",
+      "word_fi": "porkkana",
+      "meaning_uk": "морква",
+      "sentence_fi": "Kotimaiset porkkanat ovat tällä viikolla tarjouksessa.",
+      "mark_fi": "porkkanat",
+      "sentence_uk": "Фінська морква цього тижня зі знижкою.",
+      "image_id": "ow-porkkana",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:9de0aacbf3eaf2e182f247c8b04590d67dcdb1baf7d9e6631c38103f4c9c06f9"
+      }
+    },
+    {
+      "id": "ow-kurkku",
+      "theme": "services",
+      "word_fi": "kurkku",
+      "meaning_uk": "огірок (ще означає «горло»)",
+      "sentence_fi": "Kurkku maksaa talvella enemmän kuin kesällä.",
+      "mark_fi": "Kurkku",
+      "sentence_uk": "Узимку огірок коштує більше, ніж улітку.",
+      "image_id": "ow-kurkku",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:97a03c09e21f3f2329bb4296a3164f362d3ad9dc42cd42444b8f8cbca433ade2"
+      }
+    },
+    {
+      "id": "ow-lohi",
+      "theme": "services",
+      "word_fi": "lohi",
+      "meaning_uk": "лосось",
+      "sentence_fi": "Kalatiskiltä saa tuoretta lohta.",
+      "mark_fi": "lohta",
+      "sentence_uk": "На рибному прилавку є свіжий лосось.",
+      "image_id": "ow-lohi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:a622a181fcdd79a1ee2990e6196445dc4ed36c8d744cb300fc9c2775e70d1aa2"
+      }
+    },
+    {
+      "id": "ow-mansikka",
+      "theme": "services",
+      "word_fi": "mansikka",
+      "meaning_uk": "полуниця",
+      "sentence_fi": "Suomalaiset mansikat ovat parhaimmillaan heinäkuussa.",
+      "mark_fi": "mansikat",
+      "sentence_uk": "Фінська полуниця найкраща в липні.",
+      "image_id": "ow-mansikka",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:f0c8c68c23bb33ce06c3b01112d07ac3e3e9d515314b70f741db16d1a42a6d27"
+      }
+    },
+    {
+      "id": "ow-keitto",
+      "theme": "services",
+      "word_fi": "keitto",
+      "meaning_uk": "суп",
+      "sentence_fi": "Keitto on liian kuumaa, odota hetki.",
+      "mark_fi": "Keitto",
+      "sentence_uk": "Суп надто гарячий, зачекай трохи.",
+      "image_id": "ow-keitto",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:eaac48381a19592df8a661a297327ea8cba72dd24ceebe026ac5579a57b8c16b"
+      }
+    },
+    {
+      "id": "ow-kanelipulla",
+      "theme": "services",
+      "word_fi": "kanelipulla",
+      "meaning_uk": "булочка з корицею",
+      "sentence_fi": "Kahvilassa tuoksuvat tuoreet kanelipullat.",
+      "mark_fi": "kanelipullat",
+      "sentence_uk": "У кав'ярні пахне свіжими булочками з корицею.",
+      "image_id": "ow-kanelipulla",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:a2b17686a663748564deab88d47dd5896876086f02e8297cc262e17ed4c912dc"
+      }
+    },
+    {
+      "id": "ow-jaatelo",
+      "theme": "services",
+      "word_fi": "jäätelö",
+      "meaning_uk": "морозиво",
+      "sentence_fi": "Onko teillä laktoositonta jäätelöä?",
+      "mark_fi": "jäätelöä",
+      "sentence_uk": "Чи є у вас безлактозне морозиво?",
+      "image_id": "ow-jaatelo",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:855042bb544d8bf22ec5cbcda46d3b1e3aa427e21bf186fce307c98d5ee976a6"
+      }
+    },
+    {
+      "id": "ow-nappaimisto",
+      "theme": "work",
+      "word_fi": "näppäimistö",
+      "meaning_uk": "клавіатура",
+      "sentence_fi": "Näppäimistö ei toimi. Voitko soittaa tekniseen tukeen?",
+      "mark_fi": "Näppäimistö",
+      "sentence_uk": "Клавіатура не працює. Можеш зателефонувати в техпідтримку?",
+      "image_id": "ow-nappaimisto",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:8a05d7612e97ff1d5b02f6ca56dee3f9d88709066aff21e51862fb5f2b7085e0"
+      }
+    },
+    {
+      "id": "ow-tulostin",
+      "theme": "work",
+      "word_fi": "tulostin",
+      "meaning_uk": "принтер",
+      "sentence_fi": "Tulostimesta on paperi loppu.",
+      "mark_fi": "Tulostimesta",
+      "sentence_uk": "У принтері закінчився папір.",
+      "image_id": "ow-tulostin",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:d74c22092f299e09ff70a0ad66c3ae6b5088526ceb9b30065f2ab4c40a1be2f5"
+      }
+    },
+    {
+      "id": "ow-tyokasineet",
+      "theme": "work",
+      "word_fi": "työkäsineet",
+      "meaning_uk": "робочі рукавички",
+      "sentence_fi": "Varastossa pitää käyttää työkäsineitä.",
+      "mark_fi": "työkäsineitä",
+      "sentence_uk": "На складі треба працювати в рукавичках.",
+      "image_id": "ow-tyokasineet",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:1e28706a66e9e0d50006a6421184dd063b3fb947b0344f44b547b3d5a8470885"
+      }
+    },
+    {
+      "id": "ow-trukki",
+      "theme": "work",
+      "word_fi": "trukki",
+      "meaning_uk": "навантажувач",
+      "sentence_fi": "Trukin ajamiseen tarvitaan kirjallinen lupa.",
+      "mark_fi": "Trukin",
+      "sentence_uk": "Щоб керувати навантажувачем, потрібен письмовий дозвіл.",
+      "image_id": "ow-trukki",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:dabe90056507dcf217ad1122190a0fe2a7545e5cf7b92d3ecaf8a37400726dc5"
+      }
+    },
+    {
+      "id": "ow-laskin",
+      "theme": "work",
+      "word_fi": "laskin",
+      "meaning_uk": "калькулятор",
+      "sentence_fi": "Kokeessa saa käyttää laskinta.",
+      "mark_fi": "laskinta",
+      "sentence_uk": "На іспиті можна користуватися калькулятором.",
+      "image_id": "ow-laskin",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:3bf5d8c2f2c5ab6d3d347083d6ec78e77824cda5b8defcbfb72433ce95cdfd2a"
+      }
+    },
+    {
+      "id": "ow-suojakypara",
+      "theme": "work",
+      "word_fi": "suojakypärä",
+      "meaning_uk": "захисна каска",
+      "sentence_fi": "Työmaalle ei pääse ilman suojakypärää.",
+      "mark_fi": "suojakypärää",
+      "sentence_uk": "На будівельний майданчик не пускають без каски.",
+      "image_id": "ow-suojakypara",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:60dcb52dce78835f93efa68988d4abcfbeec06af45275c6ab90c53b8b05152e2"
+      }
+    },
+    {
+      "id": "ow-kuulokkeet",
+      "theme": "work",
+      "word_fi": "kuulokkeet",
+      "meaning_uk": "навушники",
+      "sentence_fi": "Käytä avokonttorissa kuulokkeita, kun olet etäkokouksessa.",
+      "mark_fi": "kuulokkeita",
+      "sentence_uk": "У відкритому офісі користуйся навушниками, коли ти на онлайн-нараді.",
+      "image_id": "ow-kuulokkeet",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:f7a47824b026452825a17f812d7703b41dc94a9f46b803750ba9ba88cce2b87d"
+      }
+    },
+    {
+      "id": "ow-tikkaat",
+      "theme": "work",
+      "word_fi": "tikkaat",
+      "meaning_uk": "драбина",
+      "sentence_fi": "Tarkista tikkaat aina ennen käyttöä.",
+      "mark_fi": "tikkaat",
+      "sentence_uk": "Завжди перевіряй драбину перед використанням.",
+      "image_id": "ow-tikkaat",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:9ae0cc4f2ee7f755a34ceccf71c890e793a1bb73f3464116628bb8b525629f2a"
+      }
+    },
+    {
+      "id": "ow-nosturi",
+      "theme": "work",
+      "word_fi": "nosturi",
+      "meaning_uk": "(підіймальний) кран",
+      "sentence_fi": "Nosturi nostaa seinäelementit viidenteen kerrokseen.",
+      "mark_fi": "Nosturi",
+      "sentence_uk": "Кран підіймає стінові панелі на п'ятий поверх.",
+      "image_id": "ow-nosturi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:17bce303d6de67cc46094b000b0d96703765c0ad07b879d4e2442e57482eab7f"
+      }
+    },
+    {
+      "id": "ow-kaivinkone",
+      "theme": "work",
+      "word_fi": "kaivinkone",
+      "meaning_uk": "екскаватор",
+      "sentence_fi": "Kaivinkone aloittaa työt kello seitsemän.",
+      "mark_fi": "Kaivinkone",
+      "sentence_uk": "Екскаватор починає роботу о сьомій.",
+      "image_id": "ow-kaivinkone",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:0997279cf914c03b83e520533c0cee919720b934fd1be1df983ea246703de38b"
+      }
+    },
+    {
+      "id": "ow-kottikarryt",
+      "theme": "work",
+      "word_fi": "kottikärryt",
+      "meaning_uk": "тачка",
+      "sentence_fi": "Vie hiekka kottikärryillä pihan perälle.",
+      "mark_fi": "kottikärryillä",
+      "sentence_uk": "Відвези пісок тачкою в кінець двору.",
+      "image_id": "ow-kottikarryt",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:566516b0c77fb27565dcc7d603599f501fbdbbd39965dda4ba39eb1392e1d646"
+      }
+    },
+    {
+      "id": "ow-ompelukone",
+      "theme": "work",
+      "word_fi": "ompelukone",
+      "meaning_uk": "швейна машина",
+      "sentence_fi": "Kurssilla opetellaan käyttämään ompelukonetta.",
+      "mark_fi": "ompelukonetta",
+      "sentence_uk": "На курсі вчаться користуватися швейною машиною.",
+      "image_id": "ow-ompelukone",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:f66aa7c61114240911d31955595d8bf0f828559414d4a8e4e0ff898b9e660139"
+      }
+    },
+    {
+      "id": "ow-pakettiauto",
+      "theme": "work",
+      "word_fi": "pakettiauto",
+      "meaning_uk": "фургон",
+      "sentence_fi": "Vuokrasimme muuttoa varten pakettiauton.",
+      "mark_fi": "pakettiauton",
+      "sentence_uk": "Для переїзду ми орендували фургон.",
+      "image_id": "ow-pakettiauto",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:aefa4463f541462bc842331c4a996563d530057cb2cf919eb491f1d619e8a799"
+      }
+    },
+    {
+      "id": "ow-valkotaulu",
+      "theme": "work",
+      "word_fi": "valkotaulu",
+      "meaning_uk": "біла дошка (для маркерів)",
+      "sentence_fi": "Kirjoita kokouksen aiheet valkotaululle.",
+      "mark_fi": "valkotaululle",
+      "sentence_uk": "Напиши теми наради на дошці.",
+      "image_id": "ow-valkotaulu",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:19b3de5120bc9931e1fb27467bcfd015cc0bacfeaa85a3ac7fcdb527f9fcecf8"
+      }
+    },
+    {
+      "id": "ow-matkalaukku",
+      "theme": "travel",
+      "word_fi": "matkalaukku",
+      "meaning_uk": "валіза",
+      "sentence_fi": "Matkalaukkuni ei tullut samalla lennolla.",
+      "mark_fi": "Matkalaukkuni",
+      "sentence_uk": "Моя валіза не прилетіла тим самим рейсом.",
+      "image_id": "ow-matkalaukku",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:e0cde309b6b1bdc406307087a6c07b9b668d2c93657749966e723f618bf5a024"
+      }
+    },
+    {
+      "id": "ow-suojatie",
+      "theme": "travel",
+      "word_fi": "suojatie",
+      "meaning_uk": "пішохідний перехід",
+      "sentence_fi": "Ylitä katu aina suojatietä pitkin.",
+      "mark_fi": "suojatietä",
+      "sentence_uk": "Завжди переходь вулицю на пішохідному переході.",
+      "image_id": "ow-suojatie",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:7647d77fc86753c5f9b89a5a8c7398ca48eb5a9d2512f47cf44a3bf507476713"
+      }
+    },
+    {
+      "id": "ow-liikennevalot",
+      "theme": "travel",
+      "word_fi": "liikennevalot",
+      "meaning_uk": "світлофор",
+      "sentence_fi": "Käänny liikennevaloissa vasemmalle.",
+      "mark_fi": "liikennevaloissa",
+      "sentence_uk": "На світлофорі поверни ліворуч.",
+      "image_id": "ow-liikennevalot",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:c094c328a18b0a70ba83cad3f15fd879f402be70b855a8be254896e100f4f253"
+      }
+    },
+    {
+      "id": "ow-pyorailykypara",
+      "theme": "travel",
+      "word_fi": "pyöräilykypärä",
+      "meaning_uk": "велосипедний шолом",
+      "sentence_fi": "Käytä aina pyöräilykypärää, myös lyhyellä matkalla.",
+      "mark_fi": "pyöräilykypärää",
+      "sentence_uk": "Завжди їздь у велошоломі, навіть недалеко.",
+      "image_id": "ow-pyorailykypara",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:7a066243d875122b6afa215ce922628c07881bbf3004683c8c55c6d5c9bdbaa2"
+      }
+    },
+    {
+      "id": "ow-silta",
+      "theme": "travel",
+      "word_fi": "silta",
+      "meaning_uk": "міст",
+      "sentence_fi": "Silta on suljettu korjaustöiden takia.",
+      "mark_fi": "Silta",
+      "sentence_uk": "Міст закрито через ремонтні роботи.",
+      "image_id": "ow-silta",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:977037fbd9232fd13505521afcac6c6f207b0559ccbd6db745c34828401ab2f6"
+      }
+    },
+    {
+      "id": "ow-kartta",
+      "theme": "travel",
+      "word_fi": "kartta",
+      "meaning_uk": "мапа, карта",
+      "sentence_fi": "Katsotaan reitti kartalta.",
+      "mark_fi": "kartalta",
+      "sentence_uk": "Подивімося маршрут на мапі.",
+      "image_id": "ow-kartta",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:7b102db015b77bd2e67d2d7f81be67549566393fc698806f2261426a822889b9"
+      }
+    },
+    {
+      "id": "ow-reppu",
+      "theme": "travel",
+      "word_fi": "reppu",
+      "meaning_uk": "рюкзак",
+      "sentence_fi": "Reppuni jäi junan hattuhyllylle.",
+      "mark_fi": "Reppuni",
+      "sentence_uk": "Мій рюкзак лишився в потязі на багажній полиці.",
+      "image_id": "ow-reppu",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:4a626de4c88838f0452dde1420eb6078e1dbfc9662b4e7dc530d86e079fa80ad"
+      }
+    },
+    {
+      "id": "ow-polkupyora",
+      "theme": "travel",
+      "word_fi": "polkupyörä",
+      "meaning_uk": "велосипед",
+      "sentence_fi": "Polkupyörän voi ottaa mukaan lähijunaan.",
+      "mark_fi": "Polkupyörän",
+      "sentence_uk": "Велосипед можна взяти з собою в приміський потяг.",
+      "image_id": "ow-polkupyora",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:a6c0086df6edd56175feda1971d64e6bd3e17adaf9a02223ee055b36acebeca6"
+      }
+    },
+    {
+      "id": "ow-raitiovaunu",
+      "theme": "travel",
+      "word_fi": "raitiovaunu",
+      "meaning_uk": "трамвай",
+      "sentence_fi": "Raitiovaunu kulkee viikonloppuna poikkeusreittiä.",
+      "mark_fi": "Raitiovaunu",
+      "sentence_uk": "На вихідних трамвай іде зміненим маршрутом.",
+      "image_id": "ow-raitiovaunu",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:e1e13198aad2acafe61278573f28c5ed933677d96ab9c521a2e3016082089a9b"
+      }
+    },
+    {
+      "id": "ow-laiva",
+      "theme": "travel",
+      "word_fi": "laiva",
+      "meaning_uk": "корабель",
+      "sentence_fi": "Laiva lähtee Turusta Tukholmaan illalla.",
+      "mark_fi": "Laiva",
+      "sentence_uk": "Корабель із Турку до Стокгольма відходить увечері.",
+      "image_id": "ow-laiva",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:aefbc64a2909ebea2bffae41a0b1d130be462e3a63ee2694d7c8742c824b9152"
+      }
+    },
+    {
+      "id": "ow-laituri",
+      "theme": "travel",
+      "word_fi": "laituri",
+      "meaning_uk": "причал; платформа (на вокзалі)",
+      "sentence_fi": "Vene on kiinni laiturissa.",
+      "mark_fi": "laiturissa",
+      "sentence_uk": "Човен пришвартований до причалу.",
+      "image_id": "ow-laituri",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:41f6baf711110d4dd17f590795eb267a5b13562a5d2e6ece4e806c9e74b4c4fc"
+      }
+    },
+    {
+      "id": "ow-liikennemerkki",
+      "theme": "travel",
+      "word_fi": "liikennemerkki",
+      "meaning_uk": "дорожній знак",
+      "sentence_fi": "Liikennemerkki varoittaa tasoristeyksestä.",
+      "mark_fi": "Liikennemerkki",
+      "sentence_uk": "Дорожній знак попереджає про залізничний переїзд.",
+      "image_id": "ow-liikennemerkki",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:b5f81d959e49ea8192145c3eb7f99a7b438a5f6007cd7045b78e9f16db8385dc"
+      }
+    },
+    {
+      "id": "ow-moottorikelkka",
+      "theme": "travel",
+      "word_fi": "moottorikelkka",
+      "meaning_uk": "снігохід",
+      "sentence_fi": "Moottorikelkalla saa ajaa merkityillä reiteillä.",
+      "mark_fi": "Moottorikelkalla",
+      "sentence_uk": "Снігоходом можна їздити позначеними маршрутами.",
+      "image_id": "ow-moottorikelkka",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:a5aa1b69f92d096606bf45baf11aef15692b01943d1ba7ec73afce0c4f26fd83"
+      }
+    },
+    {
+      "id": "ow-lumiaura",
+      "theme": "environment",
+      "word_fi": "lumiaura",
+      "meaning_uk": "снігоочисна машина",
+      "sentence_fi": "Lumiaura tulee yleensä ennen aamuruuhkaa.",
+      "mark_fi": "Lumiaura",
+      "sentence_uk": "Снігоочисна машина зазвичай приїжджає перед ранковою годиною пік.",
+      "image_id": "ow-lumiaura",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:69adc17134c228587cc7e68531fba21f0926cb324d0c68c30745518805a95953"
+      }
+    },
+    {
+      "id": "ow-lumilinko",
+      "theme": "environment",
+      "word_fi": "lumilinko",
+      "meaning_uk": "снігоприбиральник, що відкидає сніг",
+      "sentence_fi": "Naapurit tekevät lumityöt lumilingolla.",
+      "mark_fi": "lumilingolla",
+      "sentence_uk": "Сусіди розчищають двір від снігу снігоприбиральником.",
+      "image_id": "ow-lumilinko",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:6bcee4db3506dfe4e9aac90a57b4dc561a8df52d06aeb6f6ecd5a59fedec84de"
+      }
+    },
+    {
+      "id": "ow-lampomittari",
+      "theme": "environment",
+      "word_fi": "lämpömittari",
+      "meaning_uk": "термометр",
+      "sentence_fi": "Katso lämpömittarista, kuinka kylmä ulkona on.",
+      "mark_fi": "lämpömittarista",
+      "sentence_uk": "Подивися на термометрі, наскільки холодно надворі.",
+      "image_id": "ow-lampomittari",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:6da20e6b8b3f909daf5cd7614a4415c151b1dfdf06fb579207694d5aff0f9939"
+      }
+    },
+    {
+      "id": "ow-ruohonleikkuri",
+      "theme": "environment",
+      "word_fi": "ruohonleikkuri",
+      "meaning_uk": "газонокосарка",
+      "sentence_fi": "Älä käytä ruohonleikkuria sunnuntaiaamuna.",
+      "mark_fi": "ruohonleikkuria",
+      "sentence_uk": "Не користуйся газонокосаркою в неділю вранці.",
+      "image_id": "ow-ruohonleikkuri",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:9a46979f42ed7808c37a8e8f92e91e7c47b4a4520959b6a1a1b7cef507025b53"
+      }
+    },
+    {
+      "id": "ow-paristo",
+      "theme": "environment",
+      "word_fi": "paristo",
+      "meaning_uk": "батарейка",
+      "sentence_fi": "Vie tyhjät paristot kaupan keräyslaatikkoon.",
+      "mark_fi": "paristot",
+      "sentence_uk": "Віднеси використані батарейки в магазин, у ящик для збору.",
+      "image_id": "ow-paristo",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:15b4d6644e11b7cd1da16394beb6f1f634ec5f2c4132d690e91413aa36c4806d"
+      }
+    },
+    {
+      "id": "ow-muovipullo",
+      "theme": "environment",
+      "word_fi": "muovipullo",
+      "meaning_uk": "пластикова пляшка",
+      "sentence_fi": "Palauta tyhjät muovipullot kauppaan, niin saat pantin takaisin.",
+      "mark_fi": "muovipullot",
+      "sentence_uk": "Здай порожні пластикові пляшки в магазин, і отримаєш заставу назад.",
+      "image_id": "ow-muovipullo",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:21e6efa9179baf701ef1e94d1c517be5d2b0c2f6ae25953c10d59d00ee3d93e3"
+      }
+    },
+    {
+      "id": "ow-roska-astia",
+      "theme": "environment",
+      "word_fi": "roska-astia",
+      "meaning_uk": "смітник, урна",
+      "sentence_fi": "Puiston roska-astiat tyhjennetään joka aamu.",
+      "mark_fi": "roska-astiat",
+      "sentence_uk": "Урни в парку спорожнюють щоранку.",
+      "image_id": "ow-roska-astia",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:1011b38b9230f8ba59c6a3c2428c24657e57bac6c6cbb4f40a4ff8ac7ed3e8cb"
+      }
+    },
+    {
+      "id": "ow-tuulivoimala",
+      "theme": "environment",
+      "word_fi": "tuulivoimala",
+      "meaning_uk": "вітрова турбіна, вітряк",
+      "sentence_fi": "Rannikolle rakennetaan uusia tuulivoimaloita.",
+      "mark_fi": "tuulivoimaloita",
+      "sentence_uk": "На узбережжі будують нові вітряки.",
+      "image_id": "ow-tuulivoimala",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:3cccaf1451386deac04d84e4631a165a416694186f3c365d4e7ee54b086d0a56"
+      }
+    },
+    {
+      "id": "ow-koivu",
+      "theme": "environment",
+      "word_fi": "koivu",
+      "meaning_uk": "береза",
+      "sentence_fi": "Pihalla kasvaa kaksi vanhaa koivua.",
+      "mark_fi": "koivua",
+      "sentence_uk": "У дворі росте дві старі берези.",
+      "image_id": "ow-koivu",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:27031ffc43107857ccf167b61d50a22e8bd343f56fa5a1c4e1fa30c0f625d046"
+      }
+    },
+    {
+      "id": "ow-sieni",
+      "theme": "environment",
+      "word_fi": "sieni",
+      "meaning_uk": "гриб",
+      "sentence_fi": "Syö vain sellaisia sieniä, jotka tunnistat varmasti.",
+      "mark_fi": "sieniä",
+      "sentence_uk": "Їж лише ті гриби, які точно впізнаєш.",
+      "image_id": "ow-sieni",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:9f5357e8b563a61ed4b70fff2fb9adf48bce13be20de97b52755cc3295b71096"
+      }
+    },
+    {
+      "id": "ow-mustikka",
+      "theme": "environment",
+      "word_fi": "mustikka",
+      "meaning_uk": "чорниця",
+      "sentence_fi": "Kävimme metsässä poimimassa mustikoita.",
+      "mark_fi": "mustikoita",
+      "sentence_uk": "Ми ходили в ліс по чорницю.",
+      "image_id": "ow-mustikka",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:a346a577c26f9f92f537b0f5b5d55b55f87a316b2aad8fc6e6a8ef7c2e1face9"
+      }
+    },
+    {
+      "id": "ow-puolukka",
+      "theme": "environment",
+      "word_fi": "puolukka",
+      "meaning_uk": "брусниця",
+      "sentence_fi": "Puolukat kypsyvät syyskuussa.",
+      "mark_fi": "Puolukat",
+      "sentence_uk": "Брусниця достигає у вересні.",
+      "image_id": "ow-puolukka",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:56e0a9976b744d8972bb5226726f00d1c86aa1f44e93109886dd1b4ffe93970a"
+      }
+    },
+    {
+      "id": "ow-lakka",
+      "theme": "environment",
+      "word_fi": "lakka",
+      "meaning_uk": "морошка (ще означає «лак»)",
+      "sentence_fi": "Lakka kasvaa suolla.",
+      "mark_fi": "Lakka",
+      "sentence_uk": "Морошка росте на болоті.",
+      "image_id": "ow-lakka",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:e31e25663b071d61e8aada29c918b674fcd1c65d0b3ae0ab459225771d97eb66"
+      }
+    },
+    {
+      "id": "ow-hirvi",
+      "theme": "environment",
+      "word_fi": "hirvi",
+      "meaning_uk": "лось",
+      "sentence_fi": "Varo hirviä, kun ajat hämärässä.",
+      "mark_fi": "hirviä",
+      "sentence_uk": "Остерігайся лосів, коли їдеш у сутінках.",
+      "image_id": "ow-hirvi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:94e7f2a0a56cfab2ecf98c6e82242d284a7ccb716e8ef8cfc3d5c8d0e2fb70a9"
+      }
+    },
+    {
+      "id": "ow-poro",
+      "theme": "environment",
+      "word_fi": "poro",
+      "meaning_uk": "північний олень",
+      "sentence_fi": "Lapissa poroja kävelee myös tiellä.",
+      "mark_fi": "poroja",
+      "sentence_uk": "У Лапландії північні олені ходять і по дорозі.",
+      "image_id": "ow-poro",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:aa4a8c145f443b9ed3bbc60c46782341d5bc869729ae1353fbc891e6bee9d358"
+      }
+    },
+    {
+      "id": "ow-karhu",
+      "theme": "environment",
+      "word_fi": "karhu",
+      "meaning_uk": "ведмідь",
+      "sentence_fi": "Karhu pelkää yleensä ihmistä ja lähtee pois.",
+      "mark_fi": "Karhu",
+      "sentence_uk": "Ведмідь зазвичай боїться людини й іде геть.",
+      "image_id": "ow-karhu",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:80b5f29c0b22009e0cea945c43d751ef8a3580ca75b38ee73f3dd967318c80d3"
+      }
+    },
+    {
+      "id": "ow-joutsen",
+      "theme": "environment",
+      "word_fi": "joutsen",
+      "meaning_uk": "лебідь",
+      "sentence_fi": "Joutsenet palaavat järvelle keväällä.",
+      "mark_fi": "Joutsenet",
+      "sentence_uk": "Навесні лебеді повертаються на озеро.",
+      "image_id": "ow-joutsen",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:8554f3ba9af2ed038dd9d50a8621552e598c340186040b9f7182e50a0b41229b"
+      }
+    },
+    {
+      "id": "ow-hyttynen",
+      "theme": "environment",
+      "word_fi": "hyttynen",
+      "meaning_uk": "комар",
+      "sentence_fi": "Hyttysiä on eniten keskikesällä.",
+      "mark_fi": "Hyttysiä",
+      "sentence_uk": "Найбільше комарів посеред літа.",
+      "image_id": "ow-hyttynen",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:ae45703aaee69808f7b563efc0f67a4f392d1cf9629ced03e89884b44c2a1424"
+      }
+    },
+    {
+      "id": "ow-passi",
+      "theme": "society",
+      "word_fi": "passi",
+      "meaning_uk": "паспорт",
+      "sentence_fi": "Hae uutta passia ajoissa ennen matkaa.",
+      "mark_fi": "passia",
+      "sentence_uk": "Подай заяву на новий паспорт завчасно перед поїздкою.",
+      "image_id": "ow-passi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:133b1294efbe7543847f90545e3755aba30b77524c7754368d097fe1bfa2da10"
+      }
+    },
+    {
+      "id": "ow-sanomalehti",
+      "theme": "society",
+      "word_fi": "sanomalehti",
+      "meaning_uk": "газета",
+      "sentence_fi": "Luen paikallisen sanomalehden joka aamu.",
+      "mark_fi": "sanomalehden",
+      "sentence_uk": "Щоранку я читаю місцеву газету.",
+      "image_id": "ow-sanomalehti",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:6e9929afeecebac823d58123d2a9b1e7f17deaee043e9f972c8c3c4e2aae8d9e"
+      }
+    },
+    {
+      "id": "ow-mikrofoni",
+      "theme": "society",
+      "word_fi": "mikrofoni",
+      "meaning_uk": "мікрофон",
+      "sentence_fi": "Puhu mikrofoniin, niin kaikki kuulevat.",
+      "mark_fi": "mikrofoniin",
+      "sentence_uk": "Говори в мікрофон, тоді всі почують.",
+      "image_id": "ow-mikrofoni",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:477b4dd0d3f273050a36768d31fbd8491a35383d066215299103630204799684"
+      }
+    },
+    {
+      "id": "ow-kirjasto",
+      "theme": "society",
+      "word_fi": "kirjasto",
+      "meaning_uk": "бібліотека",
+      "sentence_fi": "Kirjastosta voi lainata myös työkaluja.",
+      "mark_fi": "Kirjastosta",
+      "sentence_uk": "У бібліотеці можна також позичити інструменти.",
+      "image_id": "ow-kirjasto",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:70bb6d23fe37949646e175a1517ac3756207625d38e34e0e2c06334f5c7b937b"
+      }
+    },
+    {
+      "id": "ow-poliisiauto",
+      "theme": "society",
+      "word_fi": "poliisiauto",
+      "meaning_uk": "поліцейський автомобіль",
+      "sentence_fi": "Poliisiauto pysähtyi talomme eteen.",
+      "mark_fi": "Poliisiauto",
+      "sentence_uk": "Поліцейський автомобіль зупинився перед нашим будинком.",
+      "image_id": "ow-poliisiauto",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:cdf57161877d8b0764502d187f541112389ee3eb27a1338223aeacf2d553bdbd"
+      }
+    },
+    {
+      "id": "ow-paloauto",
+      "theme": "society",
+      "word_fi": "paloauto",
+      "meaning_uk": "пожежна машина",
+      "sentence_fi": "Väistä paloautoa, kun kuulet sireenin.",
+      "mark_fi": "paloautoa",
+      "sentence_uk": "Дай дорогу пожежній машині, коли чуєш сирену.",
+      "image_id": "ow-paloauto",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:b2649072f68a48066e2dd730201063817b91aa97ae4f802f78d0f44bba5b2cc1"
+      }
+    },
+    {
+      "id": "ow-taskulamppu",
+      "theme": "society",
+      "word_fi": "taskulamppu",
+      "meaning_uk": "(кишеньковий) ліхтарик",
+      "sentence_fi": "Sähkökatkon aikana tarvitaan taskulamppua.",
+      "mark_fi": "taskulamppua",
+      "sentence_uk": "Під час відключення електрики потрібен ліхтарик.",
+      "image_id": "ow-taskulamppu",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:4a5ddb013a3123d8f2a8c93796cefae645abcda830cd0f6bc697fd9d4b49dad9"
+      }
+    },
+    {
+      "id": "ow-kitara",
+      "theme": "culture",
+      "word_fi": "kitara",
+      "meaning_uk": "гітара",
+      "sentence_fi": "Kansalaisopistossa voi opetella soittamaan kitaraa.",
+      "mark_fi": "kitaraa",
+      "sentence_uk": "На курсах для дорослих можна навчитися грати на гітарі.",
+      "image_id": "ow-kitara",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:54bee1ae0f786aee4b382e7bd9ab7b646ad21a7569508105e8d512e96d93b5b2"
+      }
+    },
+    {
+      "id": "ow-sukset",
+      "theme": "culture",
+      "word_fi": "sukset",
+      "meaning_uk": "лижі",
+      "sentence_fi": "Sukset voi vuokrata hiihtokeskuksesta.",
+      "mark_fi": "Sukset",
+      "sentence_uk": "Лижі можна взяти напрокат у лижному центрі.",
+      "image_id": "ow-sukset",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:b638b4c3d029bdc4c9fe25a198ec40ad96de2acd65f24ea1f29e3e8fca6dd7f4"
+      }
+    },
+    {
+      "id": "ow-nuotio",
+      "theme": "culture",
+      "word_fi": "nuotio",
+      "meaning_uk": "вогнище",
+      "sentence_fi": "Kansallispuistossa nuotion saa tehdä vain merkitylle paikalle.",
+      "mark_fi": "nuotion",
+      "sentence_uk": "У національному парку вогнище можна розводити лише в позначеному місці.",
+      "image_id": "ow-nuotio",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:370ab1d70031176221d9256e78d2ae75e9ef60259361234b4be04e3b3801bec4"
+      }
+    },
+    {
+      "id": "ow-virveli",
+      "theme": "culture",
+      "word_fi": "virveli",
+      "meaning_uk": "спінінг, вудка з котушкою",
+      "sentence_fi": "Jos kalastat virvelillä, maksa ensin kalastonhoitomaksu.",
+      "mark_fi": "virvelillä",
+      "sentence_uk": "Якщо ловиш рибу спінінгом, спершу сплати рибальський збір.",
+      "image_id": "ow-virveli",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:7f78b8f58f9d10465e9ece5ad1d3b1bb3e4ad133cace673316047cbc6a425005"
+      }
+    },
+    {
+      "id": "ow-kynttila",
+      "theme": "culture",
+      "word_fi": "kynttilä",
+      "meaning_uk": "свічка",
+      "sentence_fi": "Älä jätä palavaa kynttilää ilman valvontaa.",
+      "mark_fi": "kynttilää",
+      "sentence_uk": "Не залишай запалену свічку без нагляду.",
+      "image_id": "ow-kynttila",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:44dd9087b9a1f66ff0c528c3315974e36a8d727194d7be6537f7a7763a2ca035"
+      }
+    },
+    {
+      "id": "ow-soutuvene",
+      "theme": "culture",
+      "word_fi": "soutuvene",
+      "meaning_uk": "гребний човен",
+      "sentence_fi": "Soutuvene kuuluu mökin vuokraan.",
+      "mark_fi": "Soutuvene",
+      "sentence_uk": "Гребний човен входить у вартість оренди дачі.",
+      "image_id": "ow-soutuvene",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:831136d69fbd147d3b4d2e1970bf173bcd29f97c1457c759ce41d700709ad511"
+      }
+    },
+    {
+      "id": "ow-joulukuusi",
+      "theme": "culture",
+      "word_fi": "joulukuusi",
+      "meaning_uk": "різдвяна ялинка",
+      "sentence_fi": "Meillä joulukuusi koristellaan aatonaattona.",
+      "mark_fi": "joulukuusi",
+      "sentence_uk": "У нас ялинку прикрашають 23 грудня, за день до Святвечора.",
+      "image_id": "ow-joulukuusi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:b4b73191febf986424e430eb7d24361c0c4df196d2880032a47a0ca7f32844c6"
+      }
+    },
+    {
+      "id": "ow-teltta",
+      "theme": "culture",
+      "word_fi": "teltta",
+      "meaning_uk": "намет",
+      "sentence_fi": "Pystytimme teltan järven rannalle.",
+      "mark_fi": "teltan",
+      "sentence_uk": "Ми поставили намет на березі озера.",
+      "image_id": "ow-teltta",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:5ac6da2691ec3ae65eaa6bb2e2aacaafb672d656f0dee1ef1a0f1c4952cec66a"
+      }
+    },
+    {
+      "id": "ow-shakki",
+      "theme": "culture",
+      "word_fi": "shakki",
+      "meaning_uk": "шахи",
+      "sentence_fi": "Pelaamme torstaisin shakkia kirjastossa.",
+      "mark_fi": "shakkia",
+      "sentence_uk": "Щочетверга ми граємо в шахи в бібліотеці.",
+      "image_id": "ow-shakki",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:f3cd07356becf51bd31296d36438e0c9069061568cc16f1277a764536630af93"
+      }
+    },
+    {
+      "id": "ow-kamera",
+      "theme": "culture",
+      "word_fi": "kamera",
+      "meaning_uk": "фотоапарат, камера",
+      "sentence_fi": "Saako museossa käyttää kameraa?",
+      "mark_fi": "kameraa",
+      "sentence_uk": "Чи можна в музеї користуватися фотоапаратом?",
+      "image_id": "ow-kamera",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:f74076b9533907a5d617fb40c8a5c95e815c7457f42359b6c9d7e919ca331f2d"
+      }
+    },
+    {
+      "id": "ow-jalkapallo",
+      "theme": "culture",
+      "word_fi": "jalkapallo",
+      "meaning_uk": "футбол; футбольний м'яч",
+      "sentence_fi": "Lapset pelaavat jalkapalloa koulun kentällä.",
+      "mark_fi": "jalkapalloa",
+      "sentence_uk": "Діти грають у футбол на шкільному майданчику.",
+      "image_id": "ow-jalkapallo",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:0ead35514aebad0ffb20c882ce8bdced5ae320fe32b1a03b4db89a7b1b3aa5c4"
+      }
+    },
+    {
+      "id": "ow-kirkko",
+      "theme": "culture",
+      "word_fi": "kirkko",
+      "meaning_uk": "церква",
+      "sentence_fi": "Kirkossa on tänään ilmainen konsertti.",
+      "mark_fi": "Kirkossa",
+      "sentence_uk": "Сьогодні в церкві безкоштовний концерт.",
+      "image_id": "ow-kirkko",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:738384df7009a536d5117edfe18d6bfbea6853eece7eaf048ac936f7134f529a"
+      }
+    },
+    {
+      "id": "ow-pyyhe",
+      "theme": "culture",
+      "word_fi": "pyyhe",
+      "meaning_uk": "рушник",
+      "sentence_fi": "Ota uimahalliin mukaan oma pyyhe.",
+      "mark_fi": "pyyhe",
+      "sentence_uk": "Візьми з собою в басейн свій рушник.",
+      "image_id": "ow-pyyhe",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:0ff29e71c8d2f9d9f802499d4bac1ca08f2ce90226edca19cdfe8f5a03273ca1"
+      }
+    },
+    {
+      "id": "ow-sormus",
+      "theme": "identity",
+      "word_fi": "sormus",
+      "meaning_uk": "каблучка, перстень",
+      "sentence_fi": "Isoäiti antoi minulle vanhan sormuksen.",
+      "mark_fi": "sormuksen",
+      "sentence_uk": "Бабуся подарувала мені стару каблучку.",
+      "image_id": "ow-sormus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:2b527480c20301ddb70165d005316536219c51e4a667ac56c468fa3da6b041d4"
+      }
+    },
+    {
+      "id": "ow-koira",
+      "theme": "identity",
+      "word_fi": "koira",
+      "meaning_uk": "собака",
+      "sentence_fi": "Koiraa pitää ulkoiluttaa monta kertaa päivässä.",
+      "mark_fi": "Koiraa",
+      "sentence_uk": "Собаку треба вигулювати кілька разів на день.",
+      "image_id": "ow-koira",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:7c85a76a05d45bb230e840e70b14d8318ad465092fc22660d5dd698f32c8cb41"
+      }
+    },
+    {
+      "id": "ow-kissa",
+      "theme": "identity",
+      "word_fi": "kissa",
+      "meaning_uk": "кіт, кішка",
+      "sentence_fi": "Kissa on naapurin hoidossa loman ajan.",
+      "mark_fi": "Kissa",
+      "sentence_uk": "На час відпустки за котом доглядають сусіди.",
+      "image_id": "ow-kissa",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:869a929fa8c718435708016059d1c5962ad2399b08a95e0cf6f5843b5fc334f2"
+      }
+    },
+    {
+      "id": "ow-villasukat",
+      "theme": "identity",
+      "word_fi": "villasukat",
+      "meaning_uk": "вовняні шкарпетки",
+      "sentence_fi": "Anoppi neuloi meille villasukat.",
+      "mark_fi": "villasukat",
+      "sentence_uk": "Свекруха (або теща) зв'язала нам вовняні шкарпетки.",
+      "image_id": "ow-villasukat",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:5c1ea6566343b5896a5d415b38198e52f82df992333260b8743ad1b646c7b38d"
+      }
+    },
+    {
+      "id": "ow-pipo",
+      "theme": "identity",
+      "word_fi": "pipo",
+      "meaning_uk": "(в'язана) шапка",
+      "sentence_fi": "Laita pipo päähän, ulkona on kova pakkanen.",
+      "mark_fi": "pipo",
+      "sentence_uk": "Одягни шапку, надворі сильний мороз.",
+      "image_id": "ow-pipo",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:847571aabc9e57c097b865c6d6e432daea1547d556ebd0be57d5cd6e6caf63d0"
+      }
+    },
+    {
+      "id": "ow-kaulahuivi",
+      "theme": "identity",
+      "word_fi": "kaulahuivi",
+      "meaning_uk": "шарф",
+      "sentence_fi": "Kaulahuivi jäi kahvilan naulakkoon.",
+      "mark_fi": "Kaulahuivi",
+      "sentence_uk": "Шарф лишився на вішаку в кав'ярні.",
+      "image_id": "ow-kaulahuivi",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:7d40a58b07fbb6ee69c0b36b55b2267e9f20a8ddb3917f074b1c983584e65554"
+      }
+    },
+    {
+      "id": "ow-kumisaappaat",
+      "theme": "identity",
+      "word_fi": "kumisaappaat",
+      "meaning_uk": "гумові чоботи",
+      "sentence_fi": "Metsään kannattaa laittaa kumisaappaat jalkaan.",
+      "mark_fi": "kumisaappaat",
+      "sentence_uk": "До лісу варто взути гумові чоботи.",
+      "image_id": "ow-kumisaappaat",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:350b743b7d030c6bf485a94128a42477029526c92ae8e2c6646ab44db60e4369"
+      }
+    },
+    {
+      "id": "ow-lahja",
+      "theme": "identity",
+      "word_fi": "lahja",
+      "meaning_uk": "подарунок",
+      "sentence_fi": "Mitä veisimme heille lahjaksi?",
+      "mark_fi": "lahjaksi",
+      "sentence_uk": "Що нам узяти їм на подарунок?",
+      "image_id": "ow-lahja",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:a00bffe2db8fd72e9809fa8f0fc55f7769d0be09613830d4d161d208282eede3"
+      }
+    },
+    {
+      "id": "ow-kukkakimppu",
+      "theme": "identity",
+      "word_fi": "kukkakimppu",
+      "meaning_uk": "букет",
+      "sentence_fi": "Viemme opettajalle kukkakimpun kurssin lopuksi.",
+      "mark_fi": "kukkakimpun",
+      "sentence_uk": "Наприкінці курсу ми подаруємо викладачеві букет.",
+      "image_id": "ow-kukkakimppu",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:3855270b27d0a81ac5de287fb8f4e96d8c94e6edd19a3925f07d8e86c62163ed"
+      }
+    },
+    {
+      "id": "ow-syntymapaivakakku",
+      "theme": "identity",
+      "word_fi": "syntymäpäiväkakku",
+      "meaning_uk": "торт на день народження",
+      "sentence_fi": "Kuka leipoo syntymäpäiväkakun?",
+      "mark_fi": "syntymäpäiväkakun",
+      "sentence_uk": "Хто спече торт на день народження?",
+      "image_id": "ow-syntymapaivakakku",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:3eaf3777475b4ef227b000876f273db39523b6b6b5bfe8b9cccdd527ab1f643f"
+      }
+    },
+    {
+      "id": "ow-aurinkolasit",
+      "theme": "identity",
+      "word_fi": "aurinkolasit",
+      "meaning_uk": "сонцезахисні окуляри",
+      "sentence_fi": "Kevätaurinko on kirkas, joten ota aurinkolasit mukaan.",
+      "mark_fi": "aurinkolasit",
+      "sentence_uk": "Весняне сонце яскраве, тож візьми сонцезахисні окуляри.",
+      "image_id": "ow-aurinkolasit",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:28d69d8a2687a54e50f4f88bb3385026843ef01258366dc89c13c27c51a9292d"
+      }
+    },
+    {
+      "id": "ow-rannekello",
+      "theme": "identity",
+      "word_fi": "rannekello",
+      "meaning_uk": "наручний годинник",
+      "sentence_fi": "Rannekelloni on viisi minuuttia edellä.",
+      "mark_fi": "Rannekelloni",
+      "sentence_uk": "Мій наручний годинник поспішає на п'ять хвилин.",
+      "image_id": "ow-rannekello",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-things",
+        "content_hash": "sha256:1be270b14d3baaf1e4dd012cd38780b88a97a4f46de90909e3a1021e690a67c4"
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "./fixtures";
+import { finishClaesLesson } from "./helpers.ts";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -65,11 +66,10 @@ test("pictures: alt text, credit + licence link, ungraded description; uncaption
   await expect(page.locator(".credit a", { hasText: "CC BY-SA 4.0" }).first()).toHaveAttribute("href", /creativecommons\.org/);
   expect(await serious(page)).toEqual([]);
   await page.getByRole("tab", { name: "Відео" }).click();
-  // A11Y-03 / WCAG 1.2.2: no uncaptioned video is ever playable; each is listed with its source instead.
-  await expect(page.locator("video")).toHaveCount(0);
-  await expect(page.locator(".media-card.unavailable")).toHaveCount(3);
-  await expect(page.getByText(/немає перевірених субтитрів/).first()).toBeVisible();
-  await expect(page.getByRole("link", { name: /Подивитися на сайті джерела/ }).first()).toHaveAttribute("href", /^https:\/\/commons\.wikimedia\.org\//);
+  // A11Y-03 / WCAG 1.2.2: no uncaptioned video is ever playable. All three have captions now; the players come after their task.
+  await expect(page.locator(".media-card.unavailable")).toHaveCount(0);
+  await expect(page.locator("video:not(:has(track[kind=captions]))")).toHaveCount(0);
+  await expect(page.locator(".credit").getByRole("link", { name: "джерело" }).first()).toHaveAttribute("href", /^https:\/\/commons\.wikimedia\.org\//);
   expect(await noAutoplay(page)).toBe(true);
   await page.getByRole("tab", { name: "Ілюстрації" }).click();
   await expect(page.locator(".media-svg")).toHaveCount(6);
@@ -125,14 +125,14 @@ test("320 px: media library reflows without horizontal page scroll", async ({ pa
 });
 
 test("video questions (CURATED-09): each open video has its gist/detail/opinion questions in Finnish, Ukrainian on request, no answer key", async ({ page }) => {
+  await finishClaesLesson(page);                                                              // the open questions come after the video's own task
   await open(page, "Відео");
-  const q = page.getByTestId("video-questions-jenni-puhekieli");
+  const q = page.getByTestId("video-questions-claes-esittely");
   await expect(q.locator("ol").first().locator("li")).toHaveCount(3);
-  await expect(q).toContainText("Mitä Jenni kertoo suomalaisista ja amerikkalaisista?");
-  await expect(q.getByText("Що Єнні розповідає про фінів та американців?")).toBeHidden();      // translation only on request
+  await expect(q).toContainText("Miten puhuja esittelee itsensä?");
+  await expect(q.getByText("Як мовець представляє себе?")).toBeHidden();      // translation only on request
   await q.locator("summary").click();
-  await expect(q.getByText("Що Єнні розповідає про фінів та американців?")).toBeVisible();
-  await expect(page.getByTestId("video-questions-claes-esittely")).toBeVisible();
+  await expect(q.getByText("Як мовець представляє себе?")).toBeVisible();
   await expect(page.getByText(/Правильна відповідь|Ключ/)).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
 });

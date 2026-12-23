@@ -260,7 +260,7 @@ def check_manifest_file_references(root: Path):
 IMPORT_WORKFLOWS = (
     "import-open-finnish-videos.yml", "import-vierko-oer.yml",
     "import-open-audio.yml", "import-librivox-human.yml",
-    "build-listening-excerpts.yml", "import-fleurs-human-audio.yml",
+    "build-listening-excerpts.yml",
     "import-prinsessa-audio.yml", "build-b1-listening.yml",
     "render-b1-long-audio.yml",
 )

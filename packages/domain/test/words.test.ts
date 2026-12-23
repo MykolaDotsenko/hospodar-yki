@@ -53,6 +53,8 @@ describe("a marked word's card: the word in its own sentence, the meaning only a
     expect(glossSentence(text, "kiss")).toBeNull();                                   // never a part of another word
     const long = `Alku. ${"sana ".repeat(80)}keskellä ${"sana ".repeat(80)}loppu.`;
     const cut = glossSentence(long, "keskellä")!;
+    // Free speech may run on without a full stop: the long sentence is cut between words, never inside one.
+    for (const w of cut.replace(/…/g, "").trim().split(" ")) expect(long.split(" ")).toContain(w);
     expect(cut.length).toBeLessThan(200);
     expect(cut).toContain("keskellä");
     expect(cut.startsWith("…") && cut.endsWith("…")).toBe(true);

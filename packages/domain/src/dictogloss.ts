@@ -8,7 +8,9 @@
  *    a different but valid form is NOT marked, so this is never a score, a percentage or a level;
  *  - the reconstruction is saved as ungraded listening/writing evidence with the learner's own judgement.
  */
-export interface VttCue { start: number; end: number; text: string }
+/** `id`: only a video caption's place, `paragraph.line` (cueParagraphs). */
+export interface VttCue { start: number; end: number; text: string; id?: string }
+const CUE_PLACE = /^\d+\.\d+$/;
 export type DictoglossPhase = "listen" | "write" | "compare" | "done";
 export type DictoglossJudgement = "most" | "main" | "little";
 export interface DictoglossSession { lessonId: string; cue: number; phase: DictoglossPhase; listens: number; text: string; judged: DictoglossJudgement | null }
@@ -38,9 +40,33 @@ export function parseVttCues(raw: string): VttCue[] {
     const [a, b] = lines[at]!.split("-->");
     const start = stamp(a ?? ""), end = stamp((b ?? "").trim().split(/\s+/)[0] ?? "");
     const text = lines.slice(at + 1).join(" ").replace(/<[^>]+>/g, "").trim();
-    if (Number.isFinite(start) && Number.isFinite(end) && end > start && text) cues.push({ start, end, text });
+    const id = at > 0 ? lines[at - 1]! : undefined;
+    if (Number.isFinite(start) && Number.isFinite(end) && end > start && text) cues.push({ start, end, text, ...(id && CUE_PLACE.test(id) ? { id } : {}) });
   }
   return cues;
+}
+
+/**
+ * Video captions are short lines (what fits under a picture); their ids say `paragraph.line`. The paragraphs are the
+ * semantic stretches of the speech — where a recording may stop for a question (UIO-02). Cues without such ids (the audio
+ * lessons, whose cues already are script paragraphs) come back unchanged.
+ */
+export function cueParagraphs(cues: readonly VttCue[]): VttCue[] {
+  if (!cues.length || !cues.every(c => c.id !== undefined)) return [...cues];
+  const out: { start: number; end: number; text: string; paragraph: string }[] = [];
+  for (const c of cues) {
+    const paragraph = c.id!.split(".")[0]!, last = out[out.length - 1];
+    if (last?.paragraph === paragraph) { last.end = c.end; last.text += ` ${c.text}`; }
+    else out.push({ start: c.start, end: c.end, text: c.text, paragraph });
+  }
+  return out.map(({ start, end, text }) => ({ start, end, text }));
+}
+
+/** The caption line being said at `seconds`: the last one that has started (it stays through the pause after it); -1 before the first. */
+export function captionLineAt(cues: readonly VttCue[], seconds: number): number {
+  let at = -1;
+  for (let i = 0; i < cues.length && cues[i]!.start <= seconds; i++) at = i;
+  return at;
 }
 
 export function startDictogloss(lessonId: string, cue: number): DictoglossSession {

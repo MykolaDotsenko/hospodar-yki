@@ -7,15 +7,17 @@ import editorChecks from "../../../../learning/editor-checks.json";
  * learners every LEARN unit except the ones a language editor withheld for a named defect; what is not proofread yet keeps
  * its «ще не вичитано» note. Every pool a learner screen draws from is loaded once as a release build and once as beta.
  */
+/** The first load reads and transforms every content file of the app; on a busy machine that alone takes more than the default 5 s. */
+vi.setConfig({ testTimeout: 30_000 });
 afterEach(() => { vi.unstubAllEnvs(); vi.doUnmock("../../../../learning/exercises/b1/grammar/contextual-cloze.json"); vi.resetModules(); });
 
 async function pools(channel: "beta" | "release") {
   vi.resetModules();
   vi.stubEnv("VITE_HOSPODAR_CHANNEL", channel);
-  const [cloze, practice, dialogues, reading, clinic, listening, pictures, transfer, retention, media, diagnostic, exam, r08, release, peer, words, input, course] = await Promise.all([
+  const [cloze, practice, dialogues, reading, clinic, listening, pictures, transfer, retention, media, diagnostic, exam, r08, release, peer, words, input, course, sounds, voices] = await Promise.all([
     import("./cloze.ts"), import("./practice.ts"), import("./dialogues.ts"), import("./reading.ts"), import("./writingClinic.ts"),
     import("./listening.ts"), import("./pictureMissions.ts"), import("./transfer.ts"), import("./skillRetention.ts"), import("./media.ts"),
-    import("./diagnostic.ts"), import("./exam.ts"), import("./r08.ts"), import("./release.ts"), import("./peerReview.ts"), import("./words.ts"), import("./structuredInput.ts"), import("./course.ts")]);
+    import("./diagnostic.ts"), import("./exam.ts"), import("./r08.ts"), import("./release.ts"), import("./peerReview.ts"), import("./words.ts"), import("./structuredInput.ts"), import("./course.ts"), import("./soundLength.ts"), import("./voiceSentences.ts")]);
   const b = retention.skillRetentionBank;
   return {
     channel: release.CHANNEL,
@@ -24,7 +26,7 @@ async function pools(channel: "beta" | "release") {
       reading: reading.readingItems.map(i => i.id), writing: clinic.clinicItems.map(i => i.id), listening: listening.listeningLessons.map(l => l.id),
       allListening: listening.allListeningLessons.map(l => l.id), pictures: pictures.pictureMissions.map(m => m.lesson.lesson_id),
       transfer: transfer.transferBank.items.map(i => i.task_id), skillChecks: [...b.reading, ...b.listening, ...b.writing, ...b.speaking].map(i => i.id),
-      librivox: media.librivoxWorks.flatMap(w => w.narrators.flatMap(n => n.parts.map(p => p.id))), r08: r08.learnerR08Tasks.map(t => t.id), input: input.inputSets.map(s => s.id),
+      librivox: media.librivoxWorks.flatMap(w => w.narrators.flatMap(n => n.parts.map(p => p.id))), r08: r08.learnerR08Tasks.map(t => t.id), input: input.inputSets.map(s => s.id), sounds: sounds.soundSets.map(s => s.id), voices: voices.voiceSets.map(s => s.id),
       course: course.courseUnits.flatMap(u => [u.id, ...[...u.steps.flatMap(x => x.tasks), ...(u.back ? [u.back] : [])].map(t => t.id)]),
       listeningGlosses: listening.allListeningLessons.flatMap(l => { const g = listening.glossesFor(l); return g ? [g.id] : []; }),
     } as Record<string, string[]>,
@@ -52,7 +54,7 @@ describe("release mode (owner decision 20.12.2026): no review gate — learners 
     expect(p.channel).toBe("release");
     for (const [pool, ids] of Object.entries(p.entries))
       for (const id of ids) expect(withheld, `${pool}: ${id} was withheld by the editor`).not.toContain(id);
-    for (const pool of ["cloze", "practice", "dialogues", "reading", "writing", "listening", "pictures", "transfer", "skillChecks", "r08", "input", "course"])
+    for (const pool of ["cloze", "practice", "dialogues", "reading", "writing", "listening", "pictures", "transfer", "skillChecks", "r08", "input", "sounds", "voices", "course"])
       expect(p.entries[pool]!.length, pool).toBeGreaterThan(0);
     expect(p.entries.writing).toContain("b1-clinic-007");
     expect(p.entries.pictures).toContain("a2-picture-pharmacy");
@@ -68,7 +70,7 @@ describe("release mode (owner decision 20.12.2026): no review gate — learners 
     for (const id of ["a2-picture-pharmacy", "a1-picture-pharmacy", "a2-picture-kela", "b1-picture-local-services", "av-a22-julkiset-1"].filter(x => !withheld.includes(x)))
       expect(ids, id).toContain(id);
     const videos = external.externalMissionGroups.find(g => g.id === "videos")?.missions ?? [];
-    expect(videos).toHaveLength(60);
+    expect(videos).toHaveLength(63);
     const newPictures = ["b2-picture-shared-outdoor-spaces", "av-a21-koirasuomea-1", "av-a22-koirasuomea-2", "av-b11-koirasuomea-3", "a2-picture-library-machine", "a1-picture-checkout", "b1-picture-laundry-reservation", "b2-picture-heritage-reuse", "av-a13-checkout-price", "av-a13-library-directions", "av-a13-neighbour-smalltalk", "av-a21-cafe-food"];
     const newVideos = ["ytm-luontosuhde", "ytm-koti-ja-naapurit", "ytm-kirjastokortti", "ytm-opiskelijan-arki", "ytm-tyopaikan-etasaannot", "ytm-ruokakaupan-keskustelut"];
     for (const id of newPictures) expect(ids).toContain(id);
