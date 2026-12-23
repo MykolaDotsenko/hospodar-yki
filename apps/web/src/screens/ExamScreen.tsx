@@ -47,11 +47,13 @@ const wordsIn = (text: string) => text.trim().split(/\s+/).filter(Boolean).lengt
 const newId = () => "sess-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 type Machine = ReturnType<typeof createExamMachine>;
 
-export function ExamScreen({ repository, voiceStore, onHome, onLearn, onWords, onFocus, instructions = false, onInstructions }: { repository: ExamRepository; voiceStore: VoiceStore; onHome: () => void; onLearn?: (skill: ExamSkill) => void;
+export function ExamScreen({ repository, voiceStore, onHome, onLearn, onWords, onFocus, instructions = false, onInstructions, preset, onPrep }: { repository: ExamRepository; voiceStore: VoiceStore; onHome: () => void; onLearn?: (skill: ExamSkill) => void;
   /** After the finish: the ready set «Слова завдань та інструкцій». */
   onWords?: () => void;
   /** The Finnish instructions between the set-up and the start are a step of the app's history: Back returns to the set-up. */
   instructions?: boolean; onInstructions?: (open: boolean) => void;
+  /** Opened from «Підготовка до YKI»: the parts already ticked in the set-up (the learner may change them) and the way back. */
+  preset?: readonly ExamSkill[]; onPrep?: () => void;
   /** Focused mode (TZ-EXAM-17): true while an attempt is open, so the app hides its own navigation. */
   onFocus?: (on: boolean) => void }) {
   const actor = useMemo(() => createActor(createExamMachine(repository, itemsFor, examBlueprints.map(b => b.id), examContentVersion, voiceStore)), [repository, voiceStore]);
@@ -122,7 +124,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onWords, o
   const navBusy = busy || snap.matches("autosaving") || recording || snap.context.composingItemId !== null;
 
   if (snap.matches("loading")) return <section className="panel exam" aria-busy="true"><p lang="fi">Ladataan…</p></section>;
-  if (snap.matches("setup")) return <ExamSetup error={error} repository={repository} instructions={instructions} onInstructions={open => onInstructions?.(open)} onStart={(blueprintId, minutes, skills, profile, practiceChoices) => actor.send({ type: "START", blueprintId, minutes, skills, now: Date.now(), sessionId: newId(), profile: pinOf(profile), practiceChoices })} onHome={onHome} />;
+  if (snap.matches("setup")) return <ExamSetup error={error} repository={repository} preset={preset} onPrep={onPrep} instructions={instructions} onInstructions={open => onInstructions?.(open)} onStart={(blueprintId, minutes, skills, profile, practiceChoices) => actor.send({ type: "START", blueprintId, minutes, skills, now: Date.now(), sessionId: newId(), profile: pinOf(profile), practiceChoices })} onHome={onHome} />;
 
   if (snap.matches("finished") || snap.matches("clearing")) {
     const r = scoreAttempt(items, session!);
@@ -374,7 +376,7 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
   );
 }
 
-function ExamSetup({ error, repository, onStart, onHome, instructions, onInstructions }: { error: string | null; repository: ExamRepository; instructions: boolean; onInstructions: (open: boolean) => void; onStart: (b: string, m: number, skills: ExamSkill[] | null, profile: ExamProfile, choices: PracticeChoices | null) => void; onHome: () => void }) {
+function ExamSetup({ error, repository, onStart, onHome, instructions, onInstructions, preset, onPrep }: { preset?: readonly ExamSkill[]; onPrep?: () => void; error: string | null; repository: ExamRepository; instructions: boolean; onInstructions: (open: boolean) => void; onStart: (b: string, m: number, skills: ExamSkill[] | null, profile: ExamProfile, choices: PracticeChoices | null) => void; onHome: () => void }) {
   const [choices, setChoices] = useState<PracticeChoices>({ plays: "unlimited", backAllowed: true, reviewScreen: false, sectionLock: false });
   const [blueprint, setBlueprint] = useState(examBlueprints[0]!.id);
   const now = new Date();
@@ -382,7 +384,7 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
   const profile = profileById(profileId)!;
   const [minutes, setMinutes] = useState(0);
   const all: ExamSkill[] = ["reading", "listening", "writing", "speaking"];
-  const [skills, setSkills] = useState<ExamSkill[]>(all);
+  const [skills, setSkills] = useState<ExamSkill[]>(() => preset?.length ? all.filter(k => preset.includes(k)) : all);
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   useEffect(() => { repository.history().then(setHistory, () => setHistory([])); }, [repository]);
   const partial = skills.length > 0 && skills.length < all.length;
@@ -505,6 +507,7 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
       {pending.length > 0 && <p className="muted" data-testid="device-pending">Ще не підтверджено: {pending.map(d => d === "headphones" ? "навушники" : "мікрофон").join(", ")}. Почати можна й так, але перевірка вбереже від технічної проблеми посеред завдання.</p>}
       <div className="actions">
         <button type="button" className="btn" disabled={skills.length === 0} onClick={() => { setAsked(true); onInstructions(true); }}><span lang="fi">Ohjeet</span> · Далі</button>
+        {onPrep && <button type="button" className="btn secondary" onClick={onPrep}>Назад до підготовки</button>}
         <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
       </div>
       <p className="muted">Далі — інструкції фінською: як діятиме саме ця репетиція. Час іще не йде, його запустить кнопка <span lang="fi">Aloita</span>. Переклад буде в результатах.</p>

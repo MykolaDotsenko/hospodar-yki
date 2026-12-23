@@ -77,6 +77,7 @@ ROWS: dict[str, object] = {
     f"{B1}/audio-long/human-novellas-v1.json": "lessons",
     f"{B1}/audio-long/human-talk-v1.json": "lessons",
     "learning/plans/course-v1.json": "items",
+    "learning/plans/yki-parts-v1.json": "items",
     f"{B1}/audio-long/listening-glosses-v1.json": "items",
     "learning/exercises/grammar/tenses/lessons.json": ["exercises", "lessons"],
     "learning/exercises/grammar/time-and-clock/lessons.json": ["exercises", "examples"],

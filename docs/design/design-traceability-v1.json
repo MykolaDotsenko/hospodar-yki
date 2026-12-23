@@ -5693,6 +5693,14 @@
         {
           "file": "apps/web/e2e/places.spec.ts",
           "contains": "Господарство: nine places, never locked; a door opens after the first own attempt and a key only for a correct first independent answer"
+        },
+        {
+          "file": "apps/web/src/content/ykiParts.test.ts",
+          "contains": "the texts promise no level, score, time or result"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "the exam day and parts are the learner's own choice: a countdown with two useful dates, kept after a reload, and Home proposes only the chosen parts"
         }
       ]
     },
@@ -5725,6 +5733,10 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "the exam day and parts are the learner's own choice: a countdown with two useful dates, kept after a reload, and Home proposes only the chosen parts"
         }
       ],
       "note": "The goal «Скласти іспит YKI» now has an effect of its own: with no rehearsal yet, Home's «02» entry says where to start (how the exam looks, then one skill); it never filters or ranks anything else."
@@ -5950,6 +5962,10 @@
         {
           "file": "packages/domain/test/goals.test.ts",
           "contains": "a damaged record reads as no record (the first run shows again); a valid one survives a round trip"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "the exam day and parts are the learner's own choice: a countdown with two useful dates, kept after a reload, and Home proposes only the chosen parts"
         }
       ]
     },
@@ -6728,6 +6744,10 @@
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
           "contains": "EXAM-03: a chosen subset (speaking only) contains exactly those items and survives a reload"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "a part's page: what is asked, what nobody knows, the exercises in turn with a way back, and a rehearsal of this part alone"
         }
       ]
     },
@@ -7107,6 +7127,14 @@
         {
           "file": "packages/domain/test/today.test.ts",
           "contains": "a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "the exam day and parts are the learner's own choice: a countdown with two useful dates, kept after a reload, and Home proposes only the chosen parts"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "a part's page: what is asked, what nobody knows, the exercises in turn with a way back, and a rehearsal of this part alone"
         }
       ],
       "gap": "A focus steers new practice (Home's next step, the skill tile, a new session plan's «Нова справа» with every new task in that skill); reviews and delayed checks of all four skills still come first, by design (spaced retrieval), and each skill mission stays within its skill."
@@ -7797,6 +7825,10 @@
         {
           "file": "apps/web/e2e/exam-rules.spec.ts",
           "contains": "exam rules: every rule of the attempt is listed with its status — all 19 practice today — and the attempt runs on them"
+        },
+        {
+          "file": "apps/web/src/content/ykiParts.test.ts",
+          "contains": "every part names confirmed facts with their source, what nobody knows, and at least three kinds of exercise that open"
         }
       ],
       "gap": "Six separate F1–F6 statuses (fidelity strip, never one %) and a status per critical rule are shown at runtime. Values themselves still await the OPH demo walkthrough."
@@ -15526,9 +15558,25 @@
         {
           "file": "apps/web/src/content/examTasks.test.ts",
           "contains": "the addressee is not given away: the right answer stands in every place, and its length says nothing"
+        },
+        {
+          "file": "apps/web/src/content/ykiParts.test.ts",
+          "contains": "every part names confirmed facts with their source, what nobody knows, and at least three kinds of exercise that open"
+        },
+        {
+          "file": "apps/web/src/content/ykiParts.test.ts",
+          "contains": "the exam days are exactly the dated OPH evidence: no day, part or registration date of our own"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "a part's page: what is asked, what nobody knows, the exercises in turn with a way back, and a rehearsal of this part alone"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "progress of a part: finished work is counted, the least tried kind comes next, and what returns today comes first"
         }
       ],
-      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule. 23.12.2026: coherence, one of the named writing criteria, has its own practice before whole texts («Зв'язати думки»); no rater has judged whether own texts became more coherent. 23.12.2026: 45 short voicemails, notices, news items and advertisements («Коротко на слух») ask for the main point and, apart from it, for exact times, prices, dates and numbers in the learner's own writing; the genres are those named for the paper exam, and how the digital exam asks is not known. 23.12.2026: telling about an event has its own practice («Розкажи, як було», 9 sets): the order of a heard story, the past tense its meaning asks for, the learner's own story twice. It is a task of the paper exam; how the digital exam asks is not known, and no rater has judged whether own stories became better. 23.12.2026: a simulated conversation that goes on after each answer has its own practice («Розмова телефоном»), with a practice window of 10–25 seconds by the learner's own choice; two samples of the paper exam in the repository are phone calls with such windows, and how the digital exam times a dialogue is not known. 23.12.2026: reading a writing task as the exam gives it has its own practice («Від завдання до тексту», 12 sets): everything asked for, the addressee and the tone, a text without a checklist, then each asked thing shown in it. The task shapes follow the public assessment material of the paper exam; how the digital exam shows a writing task is not known."
+      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule. 23.12.2026: coherence, one of the named writing criteria, has its own practice before whole texts («Зв'язати думки»); no rater has judged whether own texts became more coherent. 23.12.2026: 45 short voicemails, notices, news items and advertisements («Коротко на слух») ask for the main point and, apart from it, for exact times, prices, dates and numbers in the learner's own writing; the genres are those named for the paper exam, and how the digital exam asks is not known. 23.12.2026: telling about an event has its own practice («Розкажи, як було», 9 sets): the order of a heard story, the past tense its meaning asks for, the learner's own story twice. It is a task of the paper exam; how the digital exam asks is not known, and no rater has judged whether own stories became better. 23.12.2026: a simulated conversation that goes on after each answer has its own practice («Розмова телефоном»), with a practice window of 10–25 seconds by the learner's own choice; two samples of the paper exam in the repository are phone calls with such windows, and how the digital exam times a dialogue is not known. 23.12.2026: reading a writing task as the exam gives it has its own practice («Від завдання до тексту», 12 sets): everything asked for, the addressee and the tone, a text without a checklist, then each asked thing shown in it. The task shapes follow the public assessment material of the paper exam; how the digital exam shows a writing task is not known. 23.12.2026: «Підготовка до YKI» puts the preparation by exam part: the learner's own exam day and parts (a day may hold two of the four), and for each part a page with the confirmed facts and their source, what nobody has described, its exercises in turn and a rehearsal of this part alone. The order of exercises (the least tried kind first) is a design rule; whether it prepares better than the course by topic is not measured."
     },
     {
       "id": "human-anchor-calibration",

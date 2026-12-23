@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { YKI_SKILLS } from "@hospodar/domain";
+import audit from "../../../../research/yki/official-yki-deep-audit-v2.json";
+import { examBlueprints, itemsFor } from "./exam.ts";
+import { seriesItem } from "./reactionSeries.ts";
+import { libraryTexts } from "./reading.ts";
+import { taskById } from "./course.ts";
+import { checkedOn, isPart, officialDays, partMark, partOfMark, partSteps, partTarget, PLAN_MARK, STEP_KINDS, ykiGeneral, ykiPart } from "./ykiParts.ts";
+
+const examIds = new Set(examBlueprints.flatMap(b => itemsFor(b.id).map(i => i.id)));
+describe("«Підготовка до YKI»: the four parts (yki-constructive-alignment, EXAM-PILLAR-04, LEARN-02)", () => {
+  it("the exam days are exactly the dated OPH evidence: no day, part or registration date of our own", () => {
+    const evidence = (audit as unknown as { calendar: { date: string; skills: string[]; registration_open: string; registration_close: string }[] }).calendar;
+    expect(officialDays).toEqual(evidence.map(d => ({ date: d.date, parts: d.skills, registration_open: d.registration_open, registration_close: d.registration_close })));
+    expect(officialDays.length).toBe(8);
+    expect(checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it("every part names confirmed facts with their source, what nobody knows, and at least three kinds of exercise that open", () => {
+    expect(ykiGeneral).not.toBeNull();
+    for (const skill of YKI_SKILLS) {
+      const text = ykiPart(skill)!;
+      expect(text.facts_uk.length, skill).toBeGreaterThanOrEqual(2);
+      expect(text.watch_uk.length, skill).toBeGreaterThanOrEqual(2);
+      expect(text.unknown_uk, skill).toMatch(/не (сказано|описано)/);
+      for (const s of text.sources) expect(s.url).toMatch(/^https:\/\/(www\.oph\.fi|ykitesti\.solki\.jyu\.fi|jyx\.jyu\.fi)\//);
+      expect(partSteps(skill).map(s => s.id), skill).toEqual(text.steps.map(s => s.id));          // each kind has tasks in this build
+      expect(partSteps(skill).length, skill).toBeGreaterThanOrEqual(3);
+      for (const step of partSteps(skill)) for (const t of step.tasks) {
+        expect(examIds.has(t.id), `${t.id} is an exam item`).toBe(false);
+        const to = partTarget(step.id, t.id);
+        if (step.id === "series") expect(seriesItem(t.id)).toBeTruthy();
+        else if (step.id === "library") expect(libraryTexts.some(x => x.id === t.id)).toBe(true);
+        else expect(taskById(t.id), t.id).toMatchObject({ id: t.id, view: to.view });
+      }
+    }
+    expect(new Set(YKI_SKILLS.flatMap(s => ykiPart(s)!.steps.map(x => x.id))).size).toBe(STEP_KINDS.length);     // none left over, none in two parts
+  });
+
+  it("the texts promise no level, score, time or result", () => {
+    const all = JSON.stringify([ykiGeneral, ...YKI_SKILLS.map(ykiPart)]);
+    expect(all).not.toMatch(/гаранту|складеш|твій рівень|ти готов|прогноз|\d+\s*(хв|секунд)/i);
+  });
+
+  it("the mark of a part leads back to it and to nothing else", () => {
+    for (const s of YKI_SKILLS) expect(partOfMark(partMark(s))).toBe(s);
+    for (const other of [null, "", "yki-", PLAN_MARK, "health-b1", "writing"]) expect(partOfMark(other)).toBeNull();
+    expect([isPart("writing"), isPart("grammar"), isPart(null)]).toEqual([true, false, false]);
+  });
+});

@@ -104,7 +104,7 @@ export function MyGoals({ record, onSaved }: { record: GoalRecord | null; onSave
   const [error, setError] = useState<string | null>(null);
   const names = goalNames(record?.goals ?? []);
   function save() {
-    const next = goalRecord(draft, record?.seen ?? localDate(), focus === "course" ? null : focus, { on: focus === "course", at: record?.course?.at ?? null });   // the place in the course is kept
+    const next = goalRecord(draft, record?.seen ?? localDate(), focus === "course" ? null : focus, { on: focus === "course", at: record?.course?.at ?? null }, record?.exam);   // the place in the course and the exam day are kept
     try { writeGoals(next); onSaved(next); setEditing(false); setError(null); }
     catch { setError("Не вдалося зберегти на цьому пристрої. Попередній вибір не змінено."); }
   }

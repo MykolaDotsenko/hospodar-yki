@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { GoalRecord, LearnerState, OwnWordInput } from "@hospodar/domain";
+import { examParts as partsOf, YKI_SKILLS, type GoalRecord, type LearnerState, type OwnWordInput } from "@hospodar/domain";
 import { HomeScreen } from "./screens/HomeScreen.tsx";
 import type { ActiveSession } from "./screens/SessionPlanPanel.tsx";
 import { onGoalsChanged, readGoals } from "./storage/goals.ts";
@@ -48,6 +48,9 @@ import { OfflineScreen } from "./screens/OfflineScreen.tsx";
 import { applyUpdate, onUpdateReady } from "./pwa/offline.ts";
 import { PlaceScreen } from "./screens/PlaceScreen.tsx";
 import { CourseScreen, COURSE_STEP_UK, unitName } from "./screens/CourseScreen.tsx";
+import { SKILL_UK } from "./ui/MissionChrome.tsx";
+import { YkiPrepScreen } from "./screens/YkiPrepScreen.tsx";
+import { isPart, partMark, partOfMark, partSteps, PLAN_MARK } from "./content/ykiParts.ts";
 import { courseUnit, courseUnits } from "./content/course.ts";
 import { NotReviewedYet } from "./screens/NotReviewedYet.tsx";
 import { IN_RELEASE } from "./content/release.ts";
@@ -71,7 +74,7 @@ import { flushOnLeave } from "./ui/leaveFlush.ts";
 import { watchSteps } from "./ui/stepStart.ts";
 import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readFont, readGuide, readLetters, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
 
-type View = "words" | "course" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "scenes" | "longread" | "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
+type View = "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "scenes" | "longread" | "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
 /**
  * Screens most learners do not open on every visit load on demand, so the first screen starts faster: the exam engine
  * (XState, exam screens), the media library (with its link catalog) and the reviewer workspace (beta only). The
@@ -97,7 +100,7 @@ const initialView = (): View => (location.hash === "#review" && !IN_RELEASE ? "r
 const leaveReview = () => { try { history.pushState(null, "", location.pathname + location.search); } catch { /* stays one entry */ } };
 /** Release build: a learner screen whose pool is empty (everything withheld by the editor) shows «Тут ще порожньо» instead. */
 const EMPTY_IN_RELEASE: Partial<Record<View, boolean>> = IN_RELEASE ? {
-  course: courseUnits.length === 0, library: libraryTexts.length === 0, mission: exercises.length === 0, meaning: learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length + partsSets.length === 0, discovery: discoverySets.length === 0, sounds: soundSets.length === 0, voices: voiceSets.length === 0, briefs: briefSets.length === 0, told: toldSets.length === 0, calls: callSets.length === 0, tasktext: writingTasks.length === 0, scenes: videoScenes.length === 0, longread: longTexts.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
+  course: courseUnits.length === 0, yki: YKI_SKILLS.every(s => partSteps(s).length === 0), library: libraryTexts.length === 0, mission: exercises.length === 0, meaning: learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length + partsSets.length === 0, discovery: discoverySets.length === 0, sounds: soundSets.length === 0, voices: voiceSets.length === 0, briefs: briefSets.length === 0, told: toldSets.length === 0, calls: callSets.length === 0, tasktext: writingTasks.length === 0, scenes: videoScenes.length === 0, longread: longTexts.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
   reading: readingItems.length === 0, writing: clinicItems.length === 0, listening: listeningLessons.length === 0,
   pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, exam: examBlueprints.length === 0,
 } : {};
@@ -116,7 +119,7 @@ const STUDY_AREA: Partial<Record<View, StudyArea>> = {
  * browser history lists — not «Hospodar YKI» for every screen. A place adds its own name.
  */
 const VIEW_TITLE: Record<View, string> = {
-  home: "Головна", words: "Мій словник", course: "Курс за темами", mission: "Граматика в контексті", meaning: "Форма і значення", discovery: "Відкрий правило сам(а)", sounds: "Довгі й короткі звуки", voices: "Речення двома голосами", briefs: "Коротко на слух", told: "Розкажи, як було", calls: "Розмова телефоном", tasktext: "Від завдання до тексту", scenes: "Живі сцени", longread: "Довгі тексти", library: "Бібліотека для читання", workshop: "Майстерня слабких місць", place: "Моє господарство",
+  home: "Головна", words: "Мій словник", course: "Курс за темами", yki: "Підготовка до YKI", mission: "Граматика в контексті", meaning: "Форма і значення", discovery: "Відкрий правило сам(а)", sounds: "Довгі й короткі звуки", voices: "Речення двома голосами", briefs: "Коротко на слух", told: "Розкажи, як було", calls: "Розмова телефоном", tasktext: "Від завдання до тексту", scenes: "Живі сцени", longread: "Довгі тексти", library: "Бібліотека для читання", workshop: "Майстерня слабких місць", place: "Моє господарство",
   review: "Робоче місце рецензента", import: "Перенесення прогресу", retention: "Відкладені перевірки", progress: "Мій прогрес",
   listening: "Аудіювання", diagnostic: "Стартова діагностика", writing: "Письмо", dialogue: "Говоріння", media: "Медіатека",
   pictures: "Фото-місії", reading: "Читання", practice: "Практика без підказки", masterclass: "Майстер-класи",
@@ -155,7 +158,9 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   // self-check of the step and the next step's changed condition wait — not to the general list of that skill or Home.
   const scenarioBack = scenarioNote ? { label: "Назад до справи", go: () => { setPlace(place); goTo("place"); } } : undefined;
   const unit = courseUnit(courseFrom), unitStep = unit && startId ? unit.steps.findIndex(s => s.tasks.some(t => t.id === startId)) : -1;
-  const courseBack = unit ? { label: "Назад до блоку", go: () => goTo("course", unit.id) } : undefined;
+  // «Підготовка до YKI»: the same mark names the exam part a task or a rehearsal was opened from.
+  const prep = partOfMark(courseFrom);
+  const courseBack = unit ? { label: "Назад до блоку", go: () => goTo("course", unit.id) } : prep ? { label: "Назад до підготовки", go: () => goTo("yki", prep) } : undefined;
   const taskBack = scenarioBack ?? courseBack;
   // Research mode only (opt-in): active time on study screens, counted on this device (domain research.ts).
   useStudyMeter(EMPTY_IN_RELEASE[view] ? null : STUDY_AREA[view] ?? null);
@@ -219,6 +224,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   const [session, setSession] = useState<ActiveSession | null>(null);
   // The learner's goals and the first-run mark: on this device, written only by the learner's own action.
   const [goals, setGoals] = useState<GoalRecord | null>(readGoals);
+  const examParts = prep ? [prep] : courseFrom === PLAN_MARK ? partsOf(goals?.exam) : undefined;
   useEffect(() => onGoalsChanged(() => setGoals(readGoals())), []);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [appearance, setAppearance] = useState<Appearance>(readAppearance);
@@ -241,11 +247,11 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
     repository.read().then(setSnapshot, e => setLoadError(String(e?.code ?? e)));
   }, [repository]);
   // Home, «02 · Симуляція YKI» (TZ-EXAM-19): the rehearsal history and an open rehearsal, read from the exam's own store
-  // (never LEARN storage) each time Home opens. The first Home waits for it briefly so the entry does not grow under the
+  // (never LEARN storage) each time Home or «Підготовка до YKI» opens. The first Home waits for it briefly so the entry does not grow under the
   // learner's finger; a store that does not answer in time leaves the entry without the line (undefined → null).
   const [examCycle, setExamCycle] = useState<{ history: ExamHistoryRecord[]; unfinished: boolean } | null | undefined>(undefined);
   useEffect(() => {
-    if (view !== "home") return;
+    if (view !== "home" && view !== "yki") return;
     let live = true, late = false;
     const timer = setTimeout(() => { late = true; setExamCycle(c => c === undefined ? null : c); }, 800);
     Promise.all([examRepository.history(), examRepository.read()]).then(
@@ -295,6 +301,10 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
             {unitStep >= 0 ? `Крок ${unitStep + 1} з ${unit.steps.length}: ${COURSE_STEP_UK[unit.steps[unitStep]!.kind].toLowerCase()}.` : "Нова ситуація після блоку."}{" "}
             <button type="button" className="link-btn" onClick={courseBack!.go}>Назад до блоку</button></p>
         )}
+        {prep && startId && view !== "home" && view !== "yki" && view !== "exam" && (
+          <p className="plan-back scenario-banner" role="note" data-testid="yki-banner"><strong>Підготовка до YKI · {SKILL_UK[prep]}.</strong>{" "}
+            <button type="button" className="link-btn" onClick={courseBack!.go}>Назад до частини</button></p>
+        )}
         {loadError && <p className="feedback error" role="alert">Не вдалося прочитати локальний прогрес ({loadError}). Навчання працює, але нічого не буде збережено.</p>}
         {view === "home" && IN_RELEASE && (
           <p className="feedback" role="status" data-testid="release-notice">Збірка випуску: завдань у ній зараз {RELEASED_TASKS}.
@@ -310,6 +320,9 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
             note ? { place: places.find(p => p.id === place)?.title_uk ?? "", text: note } : null)} />}
         {view === "course" && !EMPTY_IN_RELEASE.course && snapshot && <CourseScreen unitId={startId} state={snapshot.state} goals={goals} onGoals={setGoals} onHome={() => goTo("home")}
           onUnit={id => goTo("course", id)} onTask={(t, id) => goTo(t.view, t.id, false, null, id)} />}
+        {view === "yki" && !EMPTY_IN_RELEASE.yki && snapshot && <YkiPrepScreen part={isPart(startId) ? startId : null} state={snapshot.state} goals={goals} onGoals={setGoals} history={examCycle?.history ?? null} onHome={() => goTo("home")}
+          onPart={part => goTo("yki", part)} onTask={(t, part) => goTo(t.view, t.id, false, null, partMark(part))}
+          onRehearse={part => goTo("exam", null, false, null, part ? partMark(part) : PLAN_MARK)} />}
         {view === "words" && snapshot && (words.failed ? <p className="feedback error" role="alert">Словник не вдалося прочитати. Нічого не змінено. <button type="button" className="btn secondary" onClick={() => void words.reload()}>Спробувати ще раз</button></p>
           : words.loaded ? <Suspense fallback={loadingScreen}><WordsScreen page={startId} go={id => goTo("words", id)} words={allWords} own={words.byId} unreadable={words.unreadable} store={wordStore} onWords={words.reload}
             repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} /></Suspense> : loadingScreen)}
@@ -317,7 +330,8 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         {view === "offline" && <OfflineScreen onHome={() => goTo("home")} />}
         {view === "data" && snapshot && <DataScreen repository={repository} examRepository={examRepository} voiceStore={voiceStore} wordStore={wordStore} onWords={words.reload} snapshot={snapshot} onErased={s => { setSnapshot(s); setSession(null); setGoals(readGoals()); }} onHome={() => goTo("home")} />}
         {view === "exam" && !EMPTY_IN_RELEASE.exam && <Suspense fallback={loadingScreen}><ExamScreen repository={examRepository} voiceStore={voiceStore} onHome={() => goTo("home")} onFocus={onExamFocus}
-          instructions={startId === "ohjeet"} onInstructions={open => goTo("exam", open ? "ohjeet" : null)} onWords={EMPTY_IN_RELEASE.words ? undefined : () => goTo("words", "set:instructions")}
+          instructions={startId === "ohjeet"} onInstructions={open => goTo("exam", open ? "ohjeet" : null, false, null, courseFrom)}
+          preset={examParts} onPrep={examParts ? () => goTo("yki", prep) : undefined} onWords={EMPTY_IN_RELEASE.words ? undefined : () => goTo("words", "set:instructions")}
           onLearn={skill => goTo(skill === "reading" ? "reading" : skill === "listening" ? "listening" : skill === "writing" ? "writing" : "dialogue")} /></Suspense>}
         {view === "reading" && !EMPTY_IN_RELEASE.reading && snapshot && <ReadingScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={taskBack} />}
         {view === "practice" && !EMPTY_IN_RELEASE.practice && snapshot && <PracticeScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialCardId={startId}

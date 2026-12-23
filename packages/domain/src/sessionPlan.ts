@@ -69,6 +69,9 @@ export interface SessionChoice {
   minutes: SessionMinutes; skill?: YkiSkill | null; place?: PlaceId | null;
   /** The learner's own goal places (first run / «Моя мета»): preferred among equals, never a filter. */
   goals?: readonly PlaceId[];
+  /** The YKI parts of the learner's own exam plan (examPlan.ts planParts): the new part of a plan comes from these only.
+   *  Left out or null: all four. A skill chosen for this one plan wins over it. */
+  parts?: readonly YkiSkill[] | null;
 }
 export type SessionReason =
   | "DELAYED_CHECK_DUE" | "PHRASES_DUE" | "GRAMMAR_DUE" | "FORM_CHECK_DUE" | "RECALL_DUE" | "PHOTO_REPEAT_DUE" | "WEAK_SPOT_RETEST_DUE" | "WEAK_SPOT"
@@ -172,9 +175,10 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
   // 3b. Нова справа: never-tried LEARN tasks, R06-ranked over four skills, each fitting the time left.
   const exposure = skillExposure(state);
   const goals = (choice.goals ?? []).filter(g => typeof g === "string");
-  const least = Math.min(...YKI_SKILLS.map(s => exposure[s]));
+  const taken = choice.skill == null && choice.parts?.length ? choice.parts : YKI_SKILLS;
+  const least = Math.min(...taken.map(s => exposure[s]));
   const usable = candidates.tasks.filter(t => t && !t.examOnly && (t.releasable || opts.allowDrafts) && !everTried(state, t.prefix) &&
-    (choice.skill == null || t.skill === choice.skill) && (choice.place == null || t.place === choice.place) &&
+    (choice.skill == null ? taken.includes(t.skill) : t.skill === choice.skill) && (choice.place == null || t.place === choice.place) &&
     Number.isInteger(t.minutes) && t.minutes >= 1);
   const byId = new Map(usable.map(t => [t.id, t]));
   const usedSkills = new Set<YkiSkill>();

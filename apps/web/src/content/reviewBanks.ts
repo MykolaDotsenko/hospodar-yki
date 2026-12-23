@@ -60,6 +60,7 @@ import talks from "../../../../learning/exercises/b1/audio-long/human-talk-v1.js
 import courseLessons from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
 import ownTextCues from "../../../../learning/exercises/b1/high-yield/own-text-cues-v1.json";
 import coursePlan from "../../../../learning/plans/course-v1.json";
+import ykiParts from "../../../../learning/plans/yki-parts-v1.json";
 import listeningGlosses from "../../../../learning/exercises/b1/audio-long/listening-glosses-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
 import { heldOutReading } from "./listening.ts";
@@ -278,6 +279,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "course", title_uk: "Курс за темами: цілі блоків і склад кроків", skills: ["reading", "listening", "speaking", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Курс за темами: ціль блоку, шість кроків і ситуація через тиждень (самі завдання — у своїх банках)", walk: null,
     ...rows(coursePlan, "items", "learning/plans/course-v1.json") },
+  { id: "yki-parts", title_uk: "Підготовка до YKI: що відомо про частини іспиту й навіщо кожна вправа", skills: ["reading", "listening", "speaking", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Підготовка до YKI: сторінка кожної частини – підтверджені факти, на що зважати, чого ми не знаємо, пояснення до вправ (самі завдання – у своїх банках)", walk: null,
+    ...rows(ykiParts, "items", "learning/plans/yki-parts-v1.json") },
   { id: "listening-glosses", title_uk: "Переклад слова на дотик у транскриптах аудіювання", skills: ["listening", "vocabulary"], audio: false, source: ORIGINAL,
     where_uk: "Аудіювання: позначені слова транскрипту, лише після власних відповідей; одне значення за раз", walk: { screen: "listening", perItem: false },
     ...rows(listeningGlosses, "items", `${B1}/audio-long/listening-glosses-v1.json`) },

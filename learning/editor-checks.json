@@ -9679,6 +9679,47 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-osat",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-osat.md",
+      "not_checked_uk": "Перевірено п'ять текстів «Підготовки до YKI»: мову й твердження за дослідженням №26. Сторінки OPH і SOLKI ще раз не відкривали; вони можуть змінитися.",
+      "files": [
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-general"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-reading"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-speaking"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

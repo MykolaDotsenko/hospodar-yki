@@ -1356,3 +1356,11 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **At the end:** the learner's own first descriptions of the two photos stand side by side, each with its photo. No grade, no count, no word on which is better. The earlier text is not shown before that.
 - **Nothing new is stored:** the return is derived from the saved answers. When the earlier answer has left the kept history (120 records), nothing is offered.
 - **Limits:** the week is a design choice. «Я і моя історія» has no photo missions. No effect on writing or speaking is measured.
+
+**23.12.2026 – preparation by exam part (yki-constructive-alignment, LEARN-03, EXAM-03, MOT-02, MOT-11; QL-07):** «Підготовка до YKI» opens from the first row of Home. The course goes by topic; the exam goes by part, and a learner may repeat one part only. Content `learning/plans/yki-parts-v1.json` (editor round `2026-12-23-osat`), domain `packages/domain/src/examPlan.ts`, screen `apps/web/src/screens/YkiPrepScreen.tsx`.
+
+- **The plan is the learner's own:** an official day (the eight dated days of the OPH evidence, with their parts and registration dates) or another date, and the parts to take. It is kept in `hospodar-yki:web:goals:v1` under `exam`, only after «Зберегти», and goes with «Прибрати дату». The countdown gives two useful dates: the last day on which a new set still returns after a week, and the last day for a rehearsal with its 14-day re-check. There is no forecast.
+- **A part's page:** confirmed facts with their source, what to watch for, what nobody has described, the kinds of exercise in turn, a rehearsal of this part alone. The next exercise is what returns today, else the kind with the fewest finished sets.
+- **Home and a new session plan** propose new tasks only from the chosen parts; returns of every part still come first.
+- **Way back:** an exercise opened from here carries the mark `yki-<part>` in the history entry (as a unit of the course does), says so in a banner and returns to the page.
+- **Limits:** whether this order prepares better than the course is not measured.

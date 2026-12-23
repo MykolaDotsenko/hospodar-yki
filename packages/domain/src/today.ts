@@ -14,7 +14,8 @@
  *   8. the next step of the course, while the learner follows it (LEARN-02: an explicit choice, like the focus below)
  *   9. brand-new learner → the short starting diagnostic
  *  10. without the course: the skill the learner chose as «фокус навчання» (MODE-05, LEARN-03, changeable any time);
- *      without a focus, a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity)
+ *      without a focus, a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity;
+ *      only the parts of the learner's own exam plan, when they take fewer than four)
  * Deterministic, explainable, never a level or readiness estimate. The learner can always choose something else.
  */
 import { skillTotals, type LearnerState, type Skill } from "./learner.ts";
@@ -35,6 +36,8 @@ export interface TodayInput {
   practice: Record<Skill, number>;
   /** The learner's own skill focus (goals.ts focusSkill): new practice comes from it instead of the least practised skill. */
   focus?: Skill | null;
+  /** The YKI parts the learner prepares for (examPlan.ts): new practice comes from these only. Left out or empty: all four. */
+  parts?: readonly Skill[];
   /** Form sets whose seven-day check on new sentences is open today (structuredInput.ts, corpusDiscovery.ts). */
   formChecksDue?: number;
   /** The course the learner follows (goals.ts followedCourse): how many of its returns are open and whether a step is left. */
@@ -92,8 +95,9 @@ export function todayPlan(input: TodayInput): TodayAction[] {
   else if (input.focus && SKILL_ORDER.includes(input.focus))
     plan.push({ kind: "skill_practice", reason: "chosen_focus", count: count(input.practice[input.focus]), skill: input.focus });
   else {
-    const never = SKILL_ORDER.find(s => count(input.practice[s]) === 0);
-    const least = [...SKILL_ORDER].sort((a, b) => count(input.practice[a]) - count(input.practice[b]) || SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b))[0]!;
+    const taken = SKILL_ORDER.filter(s => input.parts?.includes(s)), among = taken.length ? taken : SKILL_ORDER;
+    const never = among.find(s => count(input.practice[s]) === 0);
+    const least = [...among].sort((a, b) => count(input.practice[a]) - count(input.practice[b]) || SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b))[0]!;
     plan.push(never ? { kind: "skill_practice", reason: "never_practised", count: 0, skill: never }
       : { kind: "skill_practice", reason: "least_practised", count: count(input.practice[least]), skill: least });
   }

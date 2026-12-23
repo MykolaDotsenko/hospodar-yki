@@ -11,6 +11,7 @@
  * The record also says that the learner has seen the first-run screen, so it is shown once: a learner with no saved
  * evidence and no record sees it; anyone who has saved anything never does.
  */
+import { examPlanOf, type ExamPlan } from "./examPlan.ts";
 import type { LearnerState } from "./learner.ts";
 import { PLACE_IDS, YKI_SKILLS, type PlaceId, type YkiSkill } from "./places.ts";
 
@@ -34,6 +35,8 @@ export interface GoalRecord {
    * is kept when another focus is chosen, so coming back to the course continues where it was.
    */
   course?: { on: boolean; at: string | null };
+  /** «Підготовка до YKI» (examPlan.ts): the exam day and the parts the learner takes; no key when nothing was chosen. */
+  exam?: ExamPlan;
 }
 /** «Фокус навчання» as the learner sets it: one skill, the course, or (both empty) all four skills in turn. */
 export interface CourseChoice { on: boolean; at: string | null }
@@ -47,7 +50,7 @@ export function parseGoalRecord(raw: unknown): GoalRecord | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as { version?: unknown; goals?: unknown; seen?: unknown };
   if (r.version !== 1 || !Array.isArray(r.goals) || typeof r.seen !== "string" || !DATE.test(r.seen)) return null;
-  return { version: 1, goals: ordered(r.goals), seen: r.seen, ...routeOf((r as { focus?: unknown }).focus, (r as { course?: unknown }).course) };
+  return { version: 1, goals: ordered(r.goals), seen: r.seen, ...routeOf((r as { focus?: unknown }).focus, (r as { course?: unknown }).course), ...examOf((r as { exam?: unknown }).exam) };
 }
 
 /** A focus is kept only when it is one of the four YKI skills; anything else reads as «all four» (tolerant, never throws). */
@@ -68,9 +71,11 @@ const routeOf = (focus: unknown, course: unknown): { focus?: YkiSkill; course?: 
   return c.course?.on ? c : { ...focusOf(focus), ...c };
 };
 
-export function goalRecord(goals: readonly unknown[], today: string, focus: unknown = null, course: unknown = null): GoalRecord {
+const examOf = (raw: unknown): { exam?: ExamPlan } => { const exam = examPlanOf(raw); return exam ? { exam } : {}; };
+
+export function goalRecord(goals: readonly unknown[], today: string, focus: unknown = null, course: unknown = null, exam: unknown = null): GoalRecord {
   if (!DATE.test(today)) throw new TypeError("Invalid local date");
-  return { version: 1, goals: ordered(goals), seen: today, ...routeOf(focus, course) };
+  return { version: 1, goals: ordered(goals), seen: today, ...routeOf(focus, course), ...examOf(exam) };
 }
 
 /** The course the learner follows (its chosen unit, null before one is chosen), or null when the course does not lead. */

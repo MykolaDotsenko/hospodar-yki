@@ -1,0 +1,75 @@
+/**
+ * «Підготовка до YKI» (research/yki/26 §7): learning/plans/yki-parts-v1.json joined to the LEARN pools of this build. The
+ * file holds what is confirmed about each part, what is not known, and which kinds of exercise to take and why; the
+ * exercises themselves come from their own banks through the same registry as the course, so no EXAM item, no withheld
+ * item and no task that does not exist can stand here. A kind with nothing left in a release build is left out.
+ */
+import { YKI_SKILLS, type CourseTask, type OfficialExamDay, type PartStep, type YkiSkill } from "@hospodar/domain";
+import plan from "../../../../learning/plans/yki-parts-v1.json";
+import { learnerPool } from "./release.ts";
+import { sessionTasks } from "./session.ts";
+import { practiceCards } from "./practice.ts";
+import { libraryTexts } from "./reading.ts";
+import { linkSets } from "./linkIdeas.ts";
+import { partsSets } from "./wordParts.ts";
+import { briefSets } from "./briefs.ts";
+import { voiceSets } from "./voiceSentences.ts";
+import { toldSets } from "./toldStories.ts";
+import { callSets } from "./phoneCalls.ts";
+import { writingTasks } from "./examTasks.ts";
+import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
+import { taskById, type CourseView } from "./course.ts";
+
+export interface PartSource { title: string; url: string }
+interface StoredStep { id: string; title_uk: string; why_uk: string }
+export interface YkiPartText { id: string; skill: YkiSkill; facts_uk: string[]; watch_uk: string[]; unknown_uk: string; steps: StoredStep[]; rehearsal_uk: string; sources: PartSource[] }
+export interface YkiGeneralText { id: string; facts_uk: string[]; unknown_uk: string; sources: PartSource[] }
+type Stored = YkiPartText | YkiGeneralText;
+
+const items = learnerPool((plan as unknown as { items: Stored[] }).items);
+export const officialDays = (plan as unknown as { official_days: OfficialExamDay[] }).official_days;
+export const checkedOn = (plan as { checked_on: string }).checked_on;
+export const ykiGeneral = items.find((i): i is YkiGeneralText => !("skill" in i)) ?? null;
+export const ykiPart = (skill: YkiSkill): YkiPartText | null => items.find((i): i is YkiPartText => "skill" in i && i.skill === skill) ?? null;
+
+export type PartView = CourseView | "library";
+/** Where a task of a step opens: the screen and the id it starts with. */
+export interface PartTarget { view: PartView; id: string }
+const cardsOf = (sets: readonly { id: string }[]): CourseTask[] => sets.map(s => ({ id: s.id, store: "cards", evidence: s.id }));
+const session = (view: string): CourseTask[] => sessionTasks.filter(t => t.view === view).map(t => ({ id: t.id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix }));
+/** The tasks behind each kind of exercise, in the order of their own bank. */
+const TASKS: Record<string, () => CourseTask[]> = {
+  longread: () => session("longread"),
+  evidence: () => session("reading"),
+  parts: () => cardsOf(partsSets),
+  library: () => libraryTexts.map(t => ({ id: t.id, store: "diagnostics", evidence: `${t.id}-transfer` })),
+  briefs: () => cardsOf(briefSets),
+  lessons: () => session("listening"),
+  voices: () => cardsOf(voiceSets),
+  tasktext: () => cardsOf(writingTasks),
+  links: () => cardsOf(linkSets),
+  clinic: () => session("writing"),
+  series: () => seriesReady ? seriesItems.map(i => ({ id: i.id, store: "diagnostics", evidence: i.id })) : [],
+  calls: () => cardsOf(callSets),
+  told: () => cardsOf(toldSets),
+  opinion: () => practiceCards.filter(c => c.kind === "opinion").map(c => ({ id: c.id, store: "diagnostics", evidence: `${c.id}-transfer` })),
+};
+export const STEP_KINDS = Object.keys(TASKS);
+const built = new Map<YkiSkill, PartStep[]>(YKI_SKILLS.map(skill => [skill,
+  (ykiPart(skill)?.steps ?? []).map(s => ({ id: s.id, tasks: TASKS[s.id]!() })).filter(s => s.tasks.length > 0)]));
+export const partSteps = (skill: YkiSkill): readonly PartStep[] => built.get(skill) ?? [];
+export const stepText = (skill: YkiSkill, step: string): StoredStep => ykiPart(skill)!.steps.find(s => s.id === step)!;
+/** A situation opens as the series of five it belongs to; everything else opens as itself. */
+export function partTarget(step: string, taskId: string): PartTarget {
+  if (step === "series") return { view: "practice", id: SERIES_ID };
+  if (step === "library") return { view: "library", id: taskId };
+  return { view: taskById(taskId)!.view, id: taskId };
+}
+
+/** The way back: a task or a rehearsal opened from a part's page carries this mark in the app's history (App.tsx `course`). */
+const FROM = "yki-";
+export const partMark = (skill: YkiSkill): string => `${FROM}${skill}`;
+/** The rehearsal of every part of the plan, opened from the hub. */
+export const PLAN_MARK = `${FROM}plan`;
+export const partOfMark = (mark: string | null | undefined): YkiSkill | null => YKI_SKILLS.find(s => partMark(s) === mark) ?? null;
+export const isPart = (id: string | null | undefined): id is YkiSkill => YKI_SKILLS.some(s => s === id);

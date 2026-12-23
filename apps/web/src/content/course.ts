@@ -60,6 +60,8 @@ function resolve(id: string): CourseTaskInfo | null {
   if (photo) return { id, store: "diagnostics", evidence: `${id}-transfer`, view: "pictures", title: missionTitle(photo), lang: "uk", minutes: PHOTO_MINUTES, skill: "speaking" };
   return null;
 }
+/** Any LEARN task by its id, whether the course names it or not («Підготовка до YKI» asks for them too). */
+export const taskById = (id: string): CourseTaskInfo | null => resolve(id);
 const infos = new Map<string, CourseTaskInfo>();
 /** The plan's ids this build has no task for: none in a beta build (course.test.ts). */
 export const courseMissing: string[] = [];

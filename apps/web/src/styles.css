@@ -845,3 +845,7 @@ mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(-
 @media (min-width: 700px) { .place-builder { grid-template-columns: 1fr 1fr; } .place-builder > :last-child { grid-column: 1 / -1; } }
 @media (max-width: 359px) { .place-figure svg { width: 88px; } }   /* room for the words beside it */
 @media (forced-colors: active) { .place-figure svg { color: CanvasText; } }
+/* «Підготовка до YKI»: a row says why the exercise is there before it says how much of it is done. */
+.choice > small.step-why { color: var(--ink); }
+.part-rest > ul { margin-top: 0; }
+input.plan-notes.own-day { width: auto; max-width: 100%; min-height: 44px; }   /* a date is as wide as a date */
