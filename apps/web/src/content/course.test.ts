@@ -39,7 +39,7 @@ describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/cou
   });
 
   it("a step opens on the screen of its kind, and what a plan block waits for is the evidence the step itself counts", () => {
-    const view = { reading: ["reading"], listening: ["listening", "voices", "briefs"], phrases: ["practice"], form: ["meaning", "discovery"], speaking: ["dialogue", "practice", "told"], writing: ["writing"] } as const;
+    const view = { reading: ["reading"], listening: ["listening", "voices", "briefs"], phrases: ["practice"], form: ["meaning", "discovery"], speaking: ["dialogue", "practice", "told", "calls"], writing: ["writing"] } as const;
     for (const u of courseUnits) {
       for (const s of u.steps) for (const t of s.tasks) expect(view[s.kind] as readonly string[], `${u.id} ${s.kind} ${t.id}`).toContain(courseTask(t.id).view);
       expect(["pictures", "practice", "reading", "listening", "writing", "dialogue"], u.back!.id).toContain(courseTask(u.back!.id).view);

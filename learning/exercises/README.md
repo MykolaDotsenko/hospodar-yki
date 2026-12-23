@@ -23,6 +23,7 @@ These are real authoring files consumed by the Web MVP and validators, not catal
 | Short stories in easy Finnish read by a person | [human novellas](b1/audio-long/human-novellas-v1.json) |
 | An unscripted conversation: short passages, spoken and written forms | [human talk](b1/audio-long/human-talk-v1.json) |
 | Telling what happened: order of events, past tenses, own story told twice | [speaking](b1/speaking/README.md) |
+| Phone calls: the partner speaks, the learner answers at once | [speaking](b1/speaking/README.md) |
 | Filmed restaurant scenes (video by link, printed script) | [video scenes](b1/listening/video-scenes-v1.json) |
 | Long texts of real genres with six questions (B1, B1+) | [long texts](b1/long-texts/README.md) |
 

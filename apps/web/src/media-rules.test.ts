@@ -48,6 +48,8 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "ui/EchoPlayer.tsx", tag: "audio", context: "library", e2e: `${E2E} echo player`, why: "no controls; one phrase of a library recording, started only by the learner's button" },
   { file: "ui/VoiceButtons.tsx", tag: "audio", context: "learn-after", e2e: `${E2E} long and short sounds`, why: "no controls; a phrase or one word of it by each speaker, after the answer, started only by the learner's button" },
   { file: "ui/PassageButton.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} short recordings`, why: "no controls; one sentence of a recording already answered once, at the usual speed, started only by the learner's button" },
+  { file: "screens/CallRun.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} phone call`, why: "no controls; the partner of a phone call: one line after another at the usual speed, each after the learner's own «Готово» or at the end of the practice window the learner has chosen" },
+  { file: "screens/CallRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers of a phone call, heard again once it is over, on request, only in the tab" },
   { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
   { file: "screens/ThreeTellings.tsx", tag: "audio", context: "own-recording", e2e: "", why: "a round just told, heard again with its long stops, on request, only in the tab" },
   { file: "screens/ThreeTellings.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the rounds side by side at the end, on request, only in the tab" },
@@ -94,6 +96,7 @@ const PLAY_CALLS: Record<string, RegExp> = {
   "screens/DictoglossRun.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/EchoPlayer.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/VoiceButtons.tsx": /function play\(id[\s\S]*?a\.play\(\)/,
+  "screens/CallRun.tsx": /function play\(i: number\)[\s\S]*?a\.play\(\)/,
   "ui/PassageButton.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,
   // evidence-guided-listening: «Послухати, де це сказано» in the review after the answers
@@ -137,6 +140,7 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
     }
     expect(read("screens/DictoglossRun.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("ui/EchoPlayer.tsx")).toMatch(/onClick=\{play\}/);
+    expect(read("screens/CallRun.tsx").match(/\bplay\(at(?: \+ 1)?\)/g)).toHaveLength(4);                              // the start, the next line, once more, after a failure: each from a button of the call
     expect(read("screens/ListeningScreen.tsx")).toMatch(/s\.phase === "review"[\s\S]*?onClick=\{\(\) => playFrom\(/);   // only a button, only after the answers
     expect(read("screens/ExamReview.tsx")).toMatch(/onClick=\{\(\) => from\(/);
     expect(read("screens/ExamScreen.tsx")).toMatch(/onClick=\{start\}/);

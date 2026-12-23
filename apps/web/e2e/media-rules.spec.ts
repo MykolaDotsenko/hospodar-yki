@@ -468,6 +468,24 @@ test("media rules · told stories: quiet until started, the order cannot be hand
   await expect.poll(() => rate(page)).toBe(0.5);                                                  // after the answer the speed is the learner's own
 });
 
+test("media rules · phone call: silent until the learner calls; each line sounds once, at 1×, without controls, and stops at the own turn; nothing of its text is shown before it was asked for again", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-speaking").click();
+  await page.locator("[data-opens^='calls:pc-']").first().click();
+  const line = page.locator("audio");
+  await expect(line).toHaveCount(1);
+  await expect(line).toHaveAttribute("data-media-context", "learn-task");
+  expect(await line.evaluate(e => { const m = e as HTMLAudioElement; return [m.paused, m.autoplay, m.controls, m.preload, m.currentSrc]; })).toEqual([true, false, false, "none", ""]);
+  await page.getByRole("button", { name: /Подзвонити/ }).click();
+  await expect.poll(() => line.evaluate(e => (e as HTMLAudioElement).src)).toMatch(/\.ogg$/);
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.locator(".call-now")).toHaveAttribute("data-line", "mine", { timeout: 20_000 });       // it ends by itself, and only then is it the learner's turn
+  expect(await line.evaluate(e => (e as HTMLAudioElement).paused)).toBe(true);
+  await expect(page.getByTestId("call-line-text")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Прочитати репліку" })).toHaveCount(0);
+});
+
 test("media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-media").click();
