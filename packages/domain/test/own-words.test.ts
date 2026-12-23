@@ -131,6 +131,21 @@ describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)
     x.send({ type: "NEXT" });
     expect(x.s).toMatchObject({ phase: "done", first: { [key.key]: false }, recalled: [key.key] });
   });
+  it("by ear: a new word is understood first (the learner judges), a known one is written as it sounds in the sentence; a recording that does not play skips the word and moves no schedule", () => {
+    const word = studyWordOf(make({ fi: "avain", uk: "ключ", sentence_fi: "Unohdin avaimen sisälle.", mark: "avaimen" })), known = { ...word, key: "o-known", card: { ...word.card, stage: 1 } };
+    expect([taskOf(word, "hear"), taskOf(known, "hear")]).toEqual(["hear", "dictate"]);
+    const x = session([word, known, { ...known, key: "o-silent" }], "hear");
+    expect(x.send({ type: "WRITE", text: "avaimen" })).toMatchObject({ phase: "ask" });               // nothing to write while the sentence is only heard
+    expect(x.send({ type: "SHOW" })).toMatchObject({ phase: "shown", verdict: null });
+    expect(x.send({ type: "SKIP" })).toMatchObject({ phase: "shown" });                              // an answer that was given is not skipped away
+    expect(x.send({ type: "JUDGE", recalled: true }).first).toEqual({ [word.key]: true });
+    expect(x.send({ type: "WRITE", text: "avain" })).toMatchObject({ verdict: "base" });              // the dictionary form is not what sounded
+    x.send({ type: "NEXT" });
+    expect(x.s.queue[0]!.key).toBe("o-silent");
+    expect(x.send({ type: "SKIP" }).first).toEqual({ [word.key]: true, "o-known": false });           // the word that could not be heard has no answer
+    expect(x.send({ type: "WRITE", text: "avaimen" })).toMatchObject({ verdict: "exact" });
+    expect(x.send({ type: "NEXT" })).toMatchObject({ phase: "done" });
+  });
   it("a sentence without the word asks for the entry itself, and shows no gap", () => {
     const w = study("talo"); expect(gapSentence(w)).toBeNull(); expect(writeTarget(w)).toBe("talo");
   });

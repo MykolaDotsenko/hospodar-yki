@@ -724,6 +724,8 @@ mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(-
 .word-forms { margin: var(--space-sm) 0; line-height: 1.5; }
 .word-forms span[lang="fi"] { font-weight: 600; }
 .word-forms .nowrap { white-space: nowrap; }   /* «on häirinnyt» stays one form */
+.word-recording { margin: var(--space-sm) 0; }
+.word-recording audio { display: block; width: 100%; max-width: 480px; }
 .part-rest > .actions { margin: 0 0 var(--space-sm); }
 .word-photo { margin: var(--space-base) 0; max-width: 420px; }
 .word-photo img { max-height: 320px; object-fit: cover; }

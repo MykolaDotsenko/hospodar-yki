@@ -330,6 +330,36 @@ test("media rules · form to meaning by ear: quiet until started, the answers st
   expect(await rate(page)).toBe(0.5);
 });
 
+test("media rules · dictionary word by ear: quiet until started, no text and no way on before the sentence sounds; a slower speed goes back to 1× before the answer; afterwards the text, the forms and free speed", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-words").click();
+  await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
+  await page.getByRole("button", { name: /^Житло та побут/ }).click();
+  await page.getByRole("button", { name: "Позначити наступні 8" }).click();
+  await page.getByRole("button", { name: "Додати: 8" }).click();
+  await page.getByRole("button", { name: "Інші теми" }).click();
+  await page.getByRole("button", { name: "До словника" }).click();
+  await page.getByRole("button", { name: /^На слух/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Що ти чуєш?" })).toBeFocused();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  const show = page.getByRole("button", { name: "Показати текст і значення" });
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.locator("main")).toContainText("До відповіді запис звучить у звичайному темпі");
+  await expect(show).toBeDisabled();                                                              // a speed change is not listening
+  await expect(page.locator("main")).not.toContainText("Kova musiikki");
+  await started(page);
+  await show.click();
+  await expect(page.locator(".prompt")).toContainText("Kova musiikki häiritsee naapureita yöllä.");
+  await expect(page.getByTestId("word-forms")).toContainText("minä häiritsen");
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  await slowDownOutsideApp(page);
+  expect(await rate(page)).toBe(0.5);
+});
+
 test("media rules · long and short sounds: quiet until started, the answers stay closed until the voice sounds; a slower speed goes back to 1× before the answer, because it would stretch the very sound asked about; after it other voices sound only from the learner's button", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-sounds").click();

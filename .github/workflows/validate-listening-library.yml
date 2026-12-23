@@ -22,6 +22,9 @@ on:
       - assets/audio/structured-input/**
       - learning/exercises/b1/grammar/structured-input-v1.json
       - scripts/render_input_audio.py
+      - assets/audio/words/**
+      - knowledge/dictionaries/b1/*.json
+      - scripts/render_word_audio.py
       - assets/audio/human/fleurs-fi/**
       - learning/exercises/b1/listening/sound-length-v1.json
       - learning/exercises/b1/listening/voice-sentences-v1.json
@@ -56,6 +59,9 @@ on:
       - assets/audio/structured-input/**
       - learning/exercises/b1/grammar/structured-input-v1.json
       - scripts/render_input_audio.py
+      - assets/audio/words/**
+      - knowledge/dictionaries/b1/*.json
+      - scripts/render_word_audio.py
       - assets/audio/human/fleurs-fi/**
       - learning/exercises/b1/listening/sound-length-v1.json
       - learning/exercises/b1/listening/voice-sentences-v1.json
@@ -89,6 +95,8 @@ jobs:
       - run: python3 scripts/render_dialogue_audio.py --check
       # The sentences of the form → meaning sets: each file matches its manifest row and the printed sentence.
       - run: python3 scripts/render_input_audio.py --check
+      # The example sentences of the ready word sets: each file matches its manifest row and the printed sentence.
+      - run: python3 scripts/render_word_audio.py --check
       # Phrases and sentences read by native speakers (Google FLEURS, CC BY 4.0): files, hashes, phrases, credits, new voices in the check.
       - run: python3 scripts/import_fleurs_human_audio.py --check
       # Easy-Finnish short stories read by a person (aoe.fi 5200, CC BY-SA 4.0): the publisher's files, captions, credits, quotes.

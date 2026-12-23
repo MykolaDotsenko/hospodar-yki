@@ -142,6 +142,9 @@ export const lexicon: readonly LexiconEntry[] = (() => {
   return [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...texts].filter(e => { const k = wordKey(e.fi); return !seen.has(k) && !!seen.add(k); });
 })();
 /** Every form the banks show, with its entry: the exact form first, then the dictionary form. */
+/** Entries whose own sentence is recorded (content/wordAudio.ts); the first entry with a sentence owns its recording. */
+export const voicedEntries: readonly LexiconEntry[] = [...themed, ...objects, ...instructions, ...phrases, ...verbs];
+
 const byForm = new Map<string, LexiconEntry>();
 for (const e of [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...texts]) for (const k of [wordKey(e.form), wordKey(e.fi)]) if (!byForm.has(k)) byForm.set(k, e);
 // The learned forms of a theme word lead to it too («varasin» → varata) — except forms that are more often another word.

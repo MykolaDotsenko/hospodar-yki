@@ -1,7 +1,7 @@
 import swSource from "../sw/sw.js?raw";
 import { describe, expect, it } from "vitest";
 import { planOffline, packState } from "./manifest.ts";
-import { downloadPack, isWaitingUpdate, packStatus, removePack, type CachesLike } from "./offline.ts";
+import { downloadPack, eachFile, isWaitingUpdate, packStatus, removePack, type CachesLike } from "./offline.ts";
 
 const files = [
   { url: "index.html", bytes: 500 }, { url: "assets/index-a1.js", bytes: 9000 }, { url: "assets/index-a1.js.map", bytes: 99999 },
@@ -95,7 +95,7 @@ describe("explicit pack download", () => {
     const url = abs(pack.files[0]!.url);
     await cache.put(url, new Response(new Uint8Array(pack.files[0]!.bytes - 1)));
     const down = (async () => { throw new TypeError("offline"); }) as unknown as typeof fetch;
-    expect(await downloadPack(pack, c, () => {}, down, abs)).toMatchObject({ ok: false, failedUrl: pack.files[0]!.url, reason: "NETWORK", done: 0 });
+    expect(await downloadPack(pack, c, () => {}, down, abs)).toMatchObject({ ok: false, failedUrl: pack.files[0]!.url, reason: "NETWORK", done: 1 });   // the other file is on the device and counted
     expect(await cache.match(url)).toBeUndefined(); // the SW cannot serve stale bytes
     expect(await packStatus(pack, c, abs)).toEqual({ state: "partial", cached: 1 });
   });
@@ -104,7 +104,7 @@ describe("explicit pack download", () => {
     await downloadPack(pack, c, () => {}, okFetch, abs);
     const noHash = { ...pack, files: [{ ...pack.files[0]!, sha256: undefined }, pack.files[1]!] };
     expect(await packStatus(noHash, c, abs)).toEqual({ state: "partial", cached: 1 });
-    expect(await downloadPack(noHash, c, () => {}, okFetch, abs)).toMatchObject({ ok: false, reason: "HASH_MISMATCH", done: 0 });
+    expect(await downloadPack(noHash, c, () => {}, okFetch, abs)).toMatchObject({ ok: false, reason: "HASH_MISMATCH", failedUrl: pack.files[0]!.url, done: 1 });
     expect(await (await c.open("hospodar-media-v1")).match(abs(pack.files[0]!.url))).toBeUndefined();
   });
   it("refuses silent CacheStorage eviction after put: no false success or progress increment", async () => {
@@ -121,6 +121,29 @@ describe("explicit pack download", () => {
     expect(await downloadPack(pack, memCaches(), () => {}, down, abs)).toMatchObject({ ok: false, reason: "NETWORK" });
     const missing = (async () => new Response("no", { status: 404 })) as unknown as typeof fetch;
     expect(await downloadPack(pack, memCaches(), () => {}, missing, abs)).toMatchObject({ ok: false, reason: "HTTP" });
+  });
+});
+
+describe("several files at once", () => {
+  const file = (bytes: number, i: number) => ({ url: `f${i}.ogg`, bytes });
+  const watch = async (sizes: number[], stopAt = -1) => {
+    let now = 0, held = 0, most = 0, heldMost = 0; const started: number[] = [];
+    await eachFile(sizes.map(file), async (f, at) => {
+      started.push(at); most = Math.max(most, ++now); heldMost = Math.max(heldMost, held += f.bytes);
+      await new Promise(r => setTimeout(r, 1 + (at % 3)));
+      now--; held -= f.bytes;
+      return at !== stopAt;
+    });
+    return { most, heldMost, started, left: now };
+  };
+  it("short recordings go six at a time, a film waits for its turn alone, and every file is started once, in order", async () => {
+    expect(await watch(Array(40).fill(20_000))).toEqual({ most: 6, heldMost: 120_000, started: [...Array(40).keys()], left: 0 });
+    expect(await watch([30_000_000, 30_000_000, 5_000_000, 5_000_000, 5_000_000])).toMatchObject({ most: 2, heldMost: 30_000_000, started: [0, 1, 2, 3, 4] });
+  });
+  it("after a failure nothing new starts, and what is under way ends before the answer comes", async () => {
+    const r = await watch(Array(40).fill(20_000), 3);
+    expect(r.started.length).toBeLessThan(12);
+    expect(r.left).toBe(0);
   });
 });
 

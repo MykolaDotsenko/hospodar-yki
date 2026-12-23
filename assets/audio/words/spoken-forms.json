@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "How a printed word, number or date of a dictionary sentence is said aloud: [printed, said]. The printed sentence never changes.",
+  "items": {
+    "tw-melu": [
+      [
+        "8–16",
+        "kahdeksasta kuuteentoista"
+      ]
+    ],
+    "tw-ilmainen": [
+      [
+        "50",
+        "viidenkymmenen"
+      ]
+    ],
+    "tw-esitys": [
+      [
+        "19",
+        "yhdeksäntoista"
+      ]
+    ],
+    "tw-maksullinen": [
+      [
+        "18-vuotiaille",
+        "kahdeksantoistavuotiaille"
+      ]
+    ],
+    "tw-nopeusrajoitus": [
+      [
+        "80",
+        "kahdeksankymmentä"
+      ]
+    ],
+    "tw-hakemus": [
+      [
+        "15.",
+        "viidestoista"
+      ]
+    ],
+    "rektio-027": [
+      [
+        "YKI-testiin",
+        "ykitestiin"
+      ]
+    ]
+  }
+}

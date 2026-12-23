@@ -51,6 +51,19 @@ class MaterialUsage(unittest.TestCase):
             root = repo(Path(t), [{**IDLE, "reason": "LATER"}])
             self.assertTrue(any("reason must be one of" in e for e in v.check(root)))
 
+    def test_material_usage_a_globbed_folder_counts_only_files_named_after_an_entry_the_app_imports(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = repo(Path(t), [IDLE])
+            (root / "assets/audio/words").mkdir()
+            for n in ("tw-talo.ogg", "tw-nobody.ogg"):
+                (root / "assets/audio/words" / n).write_bytes(b"OggS")
+            (root / "assets/audio/words.json").write_text(json.dumps({"items": [{"id": "tw-talo"}]}), encoding="utf-8")
+            (root / "apps/web/src/content/words.ts").write_text(
+                'import w from "../../../../assets/audio/words.json";\nimport.meta.glob("../../../../assets/audio/words/*.ogg");\n', encoding="utf-8")
+            errors = v.check(root)
+            self.assertTrue(any("tw-nobody.ogg" in e and "not used by the app" in e for e in errors), errors)
+            self.assertFalse(any("tw-talo.ogg" in e for e in errors), errors)
+
     def test_material_search_is_logged_with_a_record_and_reported_when_due_never_failing_ci_for_time(self):
         log = [{"date": "2026-10-28", "scope_uk": "аудіо", "found": None, "added": None, "record": "sources/round.md"}]
         with tempfile.TemporaryDirectory() as t:

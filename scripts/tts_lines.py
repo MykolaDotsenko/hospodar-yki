@@ -1,7 +1,7 @@
 """Voice short printed Finnish lines of a LEARN bank with one synthetic voice, one OGG/Vorbis file per line.
 
-Shared by render_dialogue_audio.py (the partner's lines) and render_input_audio.py (the sentences of the form -> meaning
-sets). A bank names its lines, folder and texts; everything that keeps a recording honest is here: the printed line is
+Shared by render_dialogue_audio.py (the partner's lines), render_input_audio.py (the sentences of the form -> meaning
+sets) and render_word_audio.py (the example sentences of the dictionary). A bank names its lines, folder and texts; everything that keeps a recording honest is here: the printed line is
 never changed (digits are read as written out in the folder's spoken-forms.json), the manifest carries the hash of the
 printed line, of what was said and of the file, and every entry says synthetic, one speaker, not checked by ear.
 """
@@ -13,6 +13,7 @@ import json
 import pathlib
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from typing import Callable
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -76,11 +77,12 @@ def render(bank: LineBank, line: dict, said: str, tmp: pathlib.Path) -> dict:
     if not data.startswith(b"OggS") or len(data) < bank.min_bytes:
         raise ValueError(f"{line['key']}: bad Ogg payload")
     seconds = duration_of(target)
-    words = len(said.split())
+    letters = sum(c.isalpha() for c in said)
     if not 0.8 <= seconds <= 20:
         raise ValueError(f"{line['key']}: {seconds:.1f}s is outside 0.8–20 s")
-    if not 1.0 <= words / seconds <= 4.0:
-        raise ValueError(f"{line['key']}: {words} words in {seconds:.1f}s is not a speaking pace — check the synthesis")
+    # letters, not words: Finnish words differ too much in length. The recordings of this voice lie between 7.6 and 14.6 a second.
+    if not 7.0 <= letters / seconds <= 16.0:
+        raise ValueError(f"{line['key']}: {letters} letters in {seconds:.1f}s is not a speaking pace — check the synthesis")
     return {"key": line["key"], "path": f"{bank.out_dir}/{line['file']}", "duration_seconds": round(seconds, 2), "bytes": len(data),
             "sha256": hashlib.sha256(data).hexdigest(), "text_sha256": sha(line["text_fi"]), "spoken_sha256": sha(said)}
 
@@ -143,17 +145,21 @@ def main(bank: LineBank, argv: list[str]) -> int:
         raise SystemExit(f"Piper voice not found or SHA mismatch: {VOICE}")
     all_lines, forms = load_inputs(bank)
     old = {r["key"]: r for r in json.loads(bank.manifest.read_text(encoding="utf-8"))["items"]} if bank.manifest.is_file() else {}
-    rows, rendered = [], 0
-    for line, said in [(x, spoken(x, forms)) for x in all_lines]:          # every line can be said before the first one is rendered
+
+    def row(line: dict, said: str) -> tuple[dict, bool]:
         r = old.get(line["key"])
         target = bank.out / line["file"]
         fresh = r and target.is_file() and r.get("text_sha256") == sha(line["text_fi"]) and r.get("spoken_sha256") == sha(said) \
             and hashlib.sha256(target.read_bytes()).hexdigest() == r.get("sha256")
-        if not fresh:
-            with tempfile.TemporaryDirectory() as t:
-                r = render(bank, line, said, pathlib.Path(t))
-            rendered += 1
-        rows.append(r)
+        if fresh:
+            return r, False
+        with tempfile.TemporaryDirectory() as t:
+            return render(bank, line, said, pathlib.Path(t)), True
+
+    todo = [(x, spoken(x, forms)) for x in all_lines]                       # every line can be said before the first one is rendered
+    with ThreadPoolExecutor(max_workers=3) as pool:                        # each line is its own piper process; the order of the rows stays
+        done = list(pool.map(lambda x: row(*x), todo))
+    rows, rendered = [r for r, _ in done], sum(new for _, new in done)
     for stale in {p.name for p in bank.out.glob("*.ogg")} - {pathlib.Path(r["path"]).name for r in rows}:
         (bank.out / stale).unlink()
     manifest = {

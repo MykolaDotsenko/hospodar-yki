@@ -17,16 +17,31 @@ export async function loadManifest(fetchFn: typeof fetch = fetch): Promise<Offli
   } catch { return null; }
 }
 
+/** A pack holds over a thousand short recordings: one after another, each waits for a whole round trip to the server. Up to
+ * six run at once, as many as a browser opens to one server, but never more than 12 MB together (SubtleCrypto.digest is not
+ * streaming, a file sits in memory whole) – so a film still goes alone. `work` answers false to stop: nothing new starts and
+ * what is under way ends properly. */
+const AT_ONCE = 6, MEMORY_AT_ONCE = 12_000_000;
+export async function eachFile(files: readonly OfflineFile[], work: (file: OfflineFile, at: number) => Promise<boolean>): Promise<void> {
+  const running = new Map<Promise<void>, number>();
+  let go = true;
+  for (let at = 0; at < files.length && go; at++) {
+    const file = files[at]!, held = () => [...running.values()].reduce((n, b) => n + b, 0);
+    while (running.size >= AT_ONCE || (running.size > 0 && held() + file.bytes > MEMORY_AT_ONCE)) await Promise.race(running.keys());
+    if (!go) break;
+    const task: Promise<void> = work(file, at).then(ok => { if (!ok) go = false; }).finally(() => running.delete(task));
+    running.set(task, file.bytes);
+  }
+  await Promise.all(running.keys());
+}
+
 /** An offline-ready pack requires matching current content bytes, not just a cache key.
- * Recheck after deployments as unchanged URLs may contain old media. Sequential digesting
- * avoids loading an entire pack at once (SubtleCrypto.digest is not streaming).
+ * Recheck after deployments as unchanged URLs may contain old media.
  */
 export async function packStatus(pack: OfflinePack, caches: CachesLike, abs = absolute): Promise<{ state: PackState; cached: number }> {
   const cache = await caches.open(MEDIA_CACHE);
   let cached = 0;
-  for (const f of pack.files) {
-    if (await responseMatchesFile(await cache.match(abs(f.url)), f)) cached++;
-  }
+  await eachFile(pack.files, async f => { if (await responseMatchesFile(await cache.match(abs(f.url)), f)) cached++; return true; });
   return { state: packState(pack.files.length, cached), cached };
 }
 
@@ -43,8 +58,10 @@ async function responseMatchesFile(response: Response | undefined, file: Offline
   } catch { return false; }
 }
 
-/** Sequential verified download. Invalid cached entries are evicted before refetching.
- * A write only counts after fresh CacheStorage readback verifies current SHA-256.
+type Failure = Omit<Extract<DownloadResult, { ok: false }>, "done">;
+/** Verified download, several files at a time. Invalid cached entries are evicted before refetching.
+ * A write only counts after fresh CacheStorage readback verifies current SHA-256. The first failure in the order of the pack
+ * is reported, and `done` counts the files that are really on the device – also those that were under way when it failed.
  */
 export async function downloadPack(pack: OfflinePack, caches: CachesLike, onProgress: (done: number, total: number) => void,
   fetchFn: typeof fetch = fetch, abs = absolute): Promise<DownloadResult> {
@@ -52,39 +69,43 @@ export async function downloadPack(pack: OfflinePack, caches: CachesLike, onProg
   try { cache = await caches.open(MEDIA_CACHE); }
   catch { return { ok: false, failedUrl: pack.files[0]?.url ?? "", reason: "CACHE_READBACK_FAILED", done: 0 }; }
   let done = 0;
-  for (const f of pack.files) {
-    const url = abs(f.url);
+  const failures = new Map<number, Failure>();
+  const one = async (f: OfflineFile): Promise<Failure | null> => {
+    const url = abs(f.url), fail = (reason: Failure["reason"]): Failure => ({ ok: false, failedUrl: f.url, reason });
     let stored: Response | undefined;
     try { stored = await cache.match(url); }
-    catch { return { ok: false, failedUrl: f.url, reason: "CACHE_READBACK_FAILED", done }; }
+    catch { return fail("CACHE_READBACK_FAILED"); }
     if (stored) {
-      if (await responseMatchesFile(stored, f)) { onProgress(++done, pack.files.length); continue; }
+      if (await responseMatchesFile(stored, f)) return null;
       // Never let the service worker serve known-stale or corrupt media when network repair fails.
       try { await cache.delete(url); }
-      catch { return { ok: false, failedUrl: f.url, reason: "CACHE_READBACK_FAILED", done }; }
+      catch { return fail("CACHE_READBACK_FAILED"); }
     }
     let res: Response;
     try { res = await fetchFn(url, { cache: "no-store" }); }
-    catch { return { ok: false, failedUrl: f.url, reason: "NETWORK", done }; }
-    if (!res.ok) return { ok: false, failedUrl: f.url, reason: "HTTP", done };
+    catch { return fail("NETWORK"); }
+    if (!res.ok) return fail("HTTP");
     let buf: ArrayBuffer;
     try { buf = await res.arrayBuffer(); }
-    catch { return { ok: false, failedUrl: f.url, reason: "NETWORK", done }; }
-    if (buf.byteLength !== f.bytes) return { ok: false, failedUrl: f.url, reason: "SIZE_MISMATCH", done };
-    if (!/^[a-f0-9]{64}$/.test(f.sha256 ?? "") || (await sha256Hex(buf)) !== f.sha256)
-      return { ok: false, failedUrl: f.url, reason: "HASH_MISMATCH", done };
+    catch { return fail("NETWORK"); }
+    if (buf.byteLength !== f.bytes) return fail("SIZE_MISMATCH");
+    if (!/^[a-f0-9]{64}$/.test(f.sha256 ?? "") || (await sha256Hex(buf)) !== f.sha256) return fail("HASH_MISMATCH");
     try { await cache.put(url, new Response(buf, { headers: { "Content-Type": res.headers.get("content-type") ?? "application/octet-stream" } })); }
-    catch { return { ok: false, failedUrl: f.url, reason: "QUOTA_OR_DISK_FULL", done }; }
+    catch { return fail("QUOTA_OR_DISK_FULL"); }
     let verified = false;
     try { verified = await responseMatchesFile(await cache.match(url), f); }
     catch { /* readback failed: fail closed */ }
-    if (!verified) {
-      try { await cache.delete(url); } catch { /* never report a successful save */ }
-      return { ok: false, failedUrl: f.url, reason: "CACHE_READBACK_FAILED", done };
-    }
-    onProgress(++done, pack.files.length);
-  }
-  return { ok: true, files: done };
+    if (verified) return null;
+    try { await cache.delete(url); } catch { /* never report a successful save */ }
+    return fail("CACHE_READBACK_FAILED");
+  };
+  await eachFile(pack.files, async (f, at) => {
+    const failure = await one(f);
+    if (failure) failures.set(at, failure); else onProgress(++done, pack.files.length);
+    return !failure;
+  });
+  const first = [...failures.keys()].sort((x, y) => x - y)[0];
+  return first === undefined ? { ok: true, files: done } : { ...failures.get(first)!, done };
 }
 
 export async function removePack(pack: OfflinePack, caches: CachesLike, abs = absolute) {

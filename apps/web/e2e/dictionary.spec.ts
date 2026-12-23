@@ -390,3 +390,84 @@ test("«Слова теми» (R8-16): a theme's own verbs, nouns and adjectives
   await page.getByRole("button", { name: /^kuitenkin/ }).click();
   await expect(page.getByTestId("word-forms")).toHaveCount(0);                                     // a linking word has no forms to learn
 });
+
+test.describe("a recording that does not load", () => {
+  // The service worker would fetch the file itself, out of reach of page.route.
+  test.use({ serviceWorkers: "block" });
+
+  test("«На слух» (evidence-guided-listening, spaced-retrieval): offered once three words have a recording, never for an own word without one; a new word is judged after its sentence was heard, the next day it is written as it sounds; a recording that does not play is passed and stays due", async ({ page }) => {
+    let broken = "";
+    await page.route("**/*.ogg", route => broken && route.request().url().includes(broken) ? route.abort() : route.continue());
+    await page.clock.install({ time: DAY1 });
+    await page.goto("./");
+    await openWords(page);
+    await page.getByRole("button", { name: "Додати перше слово" }).click();
+    await addOwn(page, "naapuri", "сусід", "Naapuri soittaa pianoa.");
+    await page.getByRole("button", { name: "До словника" }).click();
+    await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
+    await page.getByRole("button", { name: /^Житло та побут/ }).click();
+    const pick = async (fi: string) => { await page.getByRole("checkbox", { name: new RegExp(`^${fi} — `) }).check(); };
+    await pick("häiritä"); await pick("korjata");
+    await page.getByRole("button", { name: "Додати: 2" }).click();
+    await page.getByRole("button", { name: "Інші теми" }).click();
+    await page.getByRole("button", { name: "До словника" }).click();
+    await expect(page.getByTestId("word-row")).toHaveCount(3);
+    await expect(page.getByRole("button", { name: /^На слух/ })).toHaveCount(0);                      // two recordings among three words
+    await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
+    await page.getByRole("button", { name: /^Житло та побут/ }).click();
+    await pick("remontoida");
+    await page.getByRole("button", { name: "Додати: 1" }).click();
+    await page.getByRole("button", { name: "Інші теми" }).click();
+    await page.getByRole("button", { name: "До словника" }).click();
+    await page.getByRole("button", { name: /^На слух/ }).click();
+
+    const run = page.getByTestId("word-study"), sounds = () => page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+    await expect(run).toContainText("залишилося 3 слова");                                           // the own word has no recording and is not asked here
+    expect(await serious(page)).toEqual([]);
+    for (let i = 0; i < 3; i++) {
+      await expect(run.getByRole("heading", { level: 1 })).toHaveText("Що ти чуєш?");
+      await expect(run.locator("[lang=fi]")).toHaveCount(0);                                         // no Finnish text before the ear has worked
+      await sounds();
+      await expect(async () => { await run.getByRole("button", { name: "Показати текст і значення" }).click({ timeout: 500 }); await expect(run.getByTestId("word-meaning")).toBeVisible({ timeout: 500 }); }).toPass();
+      if (i === 0) expect(await serious(page)).toEqual([]);
+      await expect(async () => { await run.getByRole("button", { name: "Так", exact: true }).click({ timeout: 500 }); await expect(run.getByRole("button", { name: "Так", exact: true })).toHaveCount(0, { timeout: 500 }); }).toPass();
+    }
+    await expect(page.getByTestId("word-done")).toContainText("З першої спроби згадано 3 з 3 слів.");
+    await expect(page.getByRole("button", { name: "Ті самі слова на слух" })).toHaveCount(0);         // they have just been heard
+    await page.getByRole("button", { name: "До словника" }).click();
+
+    await page.clock.setFixedTime(DAY2);
+    broken = "tw-korjata";
+    await page.reload();
+    await openWords(page);
+    await page.getByRole("button", { name: /^На слух/ }).click();
+    const write = page.getByLabel("Пропущене слово — так, як воно звучить"), seen: string[] = [];
+    const wanted: Record<string, string> = { "Kova musiikki": "häiritsee", "Naapuri": "remontoi" };
+    for (let i = 0; i < 3; i++) {
+      await expect(run.getByRole("heading", { level: 1 })).toHaveText("Яке слово ти чуєш?");
+      const text = (await run.locator(".prompt").textContent())!;
+      seen.push(text);
+      if (text.startsWith("Huoltomies")) {
+        await page.locator("audio").evaluate(a => { void (a as HTMLAudioElement).play().catch(() => undefined); });
+        await expect(run.getByRole("button", { name: "Пропустити слово" })).toBeVisible();
+        await expect(run.getByRole("button", { name: "Не розчути" })).toBeDisabled();
+        await run.getByRole("button", { name: "Пропустити слово" }).click();
+      } else {
+        const form = Object.entries(wanted).find(([start]) => text.startsWith(start))![1];
+        await write.fill(form);
+        await expect(run.getByRole("button", { name: "Перевірити" })).toBeDisabled();                // written, but not heard yet
+        await sounds();
+        await run.getByRole("button", { name: "Перевірити" }).click();
+        await expect(run.getByRole("heading", { level: 1 })).toHaveText("Правильно");
+        await expect(run.locator(".word-sentence")).toContainText(form);
+        await expect(async () => { await run.getByRole("button", { name: "Далі" }).click({ timeout: 500 }); await expect(run.getByRole("button", { name: "Далі" })).toHaveCount(0, { timeout: 500 }); }).toPass();
+      }
+      if (i < 2) await expect.poll(() => run.locator(".prompt").textContent()).not.toBe(text);
+    }
+    expect(new Set(seen).size).toBe(3);
+    await expect(page.getByTestId("word-done")).toContainText("З першої спроби згадано 2 з 2 слів.");  // the silent one is no answer
+    await page.getByRole("button", { name: "До словника" }).click();
+    await expect(page.getByTestId("word-row").filter({ hasText: "korjata" })).toContainText("на сьогодні");
+    await expect(page.getByTestId("word-row").filter({ hasText: "häiritä" })).not.toContainText("на сьогодні");
+  });
+});

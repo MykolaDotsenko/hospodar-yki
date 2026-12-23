@@ -52,8 +52,8 @@ def main():
     read_aloud_manifest=ROOT/"assets/audio/reading-library/manifest.json"
     if read_aloud_manifest.exists():
         read_aloud={r["path"] for r in load("assets/audio/reading-library/manifest.json")["items"]}
-    lines=set()                                   # recordings of single lines: the dialogue partner, the form -> meaning sentences
-    for folder in ("dialogues","structured-input"):
+    lines=set()                                   # recordings of single lines: the dialogue partner, the form -> meaning sentences, the dictionary sentences
+    for folder in ("dialogues","structured-input","words"):
         if (ROOT/f"assets/audio/{folder}/manifest.json").exists():
             lines|={r["path"] for r in load(f"assets/audio/{folder}/manifest.json")["items"]}
     lines|={c["path"] for r in load("assets/audio/human/fleurs-fi/manifest.json")["items"] for c in r["clips"]}      # phrases by native speakers
