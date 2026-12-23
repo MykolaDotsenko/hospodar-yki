@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { guessMark, markAt, OWN_WORD_MAX, parseWordList, sentenceWords, wordKey, type OwnWordInput, type PlaceId, type StudyWord } from "@hospodar/domain";
 import { entryInput, lookUp, suggest, themeWords, type LexiconEntry } from "../content/lexicon.ts";
-import { pictures } from "../content/media.ts";
+import { photoOf } from "../content/media.ts";
 import { places } from "../content/places.ts";
 import { preparePicture, type StoredWord, type WordPicture as PreparedPicture, type WordStore } from "../storage/wordStore.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
@@ -140,9 +140,9 @@ function PicturePick({ store, word, photoId, picture, onPhoto, onPicture }: {
     setMade(url);
     return () => URL.revokeObjectURL(url);
   }, [picture]);
-  const chosen = photoId ? pictures.find(p => p.id === photoId) : undefined;
+  const chosen = photoOf(photoId);
   const shown = made ?? kept ?? chosen?.url ?? null;
-  const offered = place ? [...new Set(themeWords(place).flatMap(e => e.photoId ? [e.photoId] : []))].flatMap(x => pictures.find(p => p.id === x) ?? []) : [];
+  const offered = place ? [...new Set(themeWords(place).flatMap(e => e.photoId ? [e.photoId] : []))].flatMap(x => photoOf(x) ?? []) : [];
   async function choose(file: File | undefined) {
     setError(false);
     if (!file) return;

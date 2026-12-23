@@ -193,6 +193,12 @@ test("«Мій словник»: a ready theme set adds chosen words with photos
   await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
   await page.getByRole("button", { name: /^Житло та побут/ }).click();
   const boxes = page.locator(".word-set input");
+  const things = page.getByRole("list", { name: "Предмети з фото" }), more = page.locator("details", { hasText: "Фрази й слова" }).last();
+  await expect(things.getByRole("listitem").locator("img")).toHaveCount(await things.getByRole("listitem").count());      // every thing has its photo
+  await expect(more).not.toHaveAttribute("open", "");                                              // a long set opens in two parts
+  await more.locator("summary").click();
+  await expect(more.getByRole("checkbox").first()).toBeVisible();
+  await more.locator("summary").click();
   for (const i of [0, 1, 2]) await boxes.nth(i).check();
   expect(await wide(page)).toBeLessThanOrEqual(0);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));                       // the bar in its own place, over no row
@@ -240,6 +246,63 @@ test("«Мій словник»: a ready theme set adds chosen words with photos
   await page.getByRole("button", { name: "Видалити" }).click();
   await page.getByRole("button", { name: "Так, видалити" }).click();
   await expect(page.getByTestId("word-row")).toHaveCount(4);
+});
+
+test("«Що на фото?»: only the photo of the thing asks for its name; the meaning is a tap away, the form from the sentence is told apart, and a scene never asks (multimedia-dual-code)", async ({ page }) => {
+  await page.clock.install({ time: DAY1 });
+  await page.goto("./");
+  await openWords(page);
+  await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
+  await page.getByRole("button", { name: /^Житло та побут/ }).click();
+  await page.getByRole("checkbox", { name: /^avain — / }).check();
+  await page.getByRole("checkbox", { name: /^hissi — / }).check();
+  await page.locator("summary", { hasText: "Фрази й слова" }).click();
+  await page.getByRole("checkbox", { name: /^kerrostalo — / }).check();                            // a word of a scene: its photo shows many things
+  await page.getByRole("button", { name: "Додати: 3" }).click();
+  await page.getByRole("button", { name: "Інші теми" }).click();
+  await page.getByRole("button", { name: "До словника" }).click();
+  const start = page.getByRole("button", { name: /^Що на фото\?/ });
+  await expect(page.getByTestId("word-count")).toContainText("На сьогодні: 3");
+  await expect(start).toHaveCount(0);                                                              // two things are not a session yet
+  await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
+  await page.getByRole("button", { name: /^Житло та побут/ }).click();
+  await page.getByRole("checkbox", { name: /^lukko — / }).check();
+  await page.getByRole("button", { name: "Додати: 1" }).click();
+  await page.getByRole("button", { name: "Інші теми" }).click();
+  await page.getByRole("button", { name: "До словника" }).click();
+  await start.click();
+
+  const run = page.getByTestId("word-study"), seen: string[] = [];
+  const NAMES: Record<string, string> = { "ow-avain": "avain", "ow-hissi": "hissi", "ow-lukko": "lukko" };
+  const answer = async (text: string) => { await run.getByLabel("Фінське слово").fill(text); await run.getByRole("button", { name: "Перевірити" }).click(); };
+  const name = async () => { const src = (await run.locator(".word-photo img").getAttribute("src"))!; return Object.values(NAMES).find(n => src.includes(`/${n}-`) || src.includes(`/${n}.`))!; };
+  await expect(run.getByRole("heading", { level: 1 })).toHaveText("Що на фото?");
+  await expect(run.locator(".prompt")).toHaveCount(0);                                             // no translation and no sentence before the answer
+  await expect(run.getByText("Значення українською")).toBeVisible();
+  await expect(run.locator("details p")).toBeHidden();
+  expect(await serious(page)).toEqual([]);
+  for (let i = 0; i < 3; i++) {
+    await expect(run.getByRole("heading", { level: 1 })).toHaveText("Що на фото?");
+    const fi = await name();
+    seen.push(fi);
+    if (fi === "avain") {
+      await answer("avaimen");
+      await expect(page.getByTestId("word-verdict")).toContainText("Слово те саме, але у формі з речення.");
+    } else {
+      await answer(fi);
+      await expect(run.getByRole("heading", { level: 1 })).toHaveText("Правильно");
+    }
+    await expect(run.locator(".word-sentence .word-asked")).toHaveCount(1);                        // then the word in its sentence
+    await run.getByRole("button", { name: "Далі" }).click();
+  }
+  expect([...seen].sort()).toEqual(["avain", "hissi", "lukko"]);
+  expect(await name()).toBe("avain");                                                              // the missed one comes back
+  await answer("avain");
+  await run.getByRole("button", { name: "Далі" }).click();
+  const done = page.getByTestId("word-done");
+  await expect(done).toContainText("З першої спроби згадано 2 з 3 слів.");
+  await expect(done.getByRole("listitem").filter({ hasText: "avain" })).toContainText("не з першої спроби · повернеться завтра");
+  expect(await serious(page)).toEqual([]);
 });
 
 test("«Мій словник» and WEB-07: own words are in the copy of my data, erased with LEARN and restored with their schedule", async ({ page }) => {

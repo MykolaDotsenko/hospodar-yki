@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { firstAnswer, gapSentence, localDate, markAt, OWN_CUE_MAX_CHARS, OWN_WORD_MAX, pairWords, sessionWords, shuffled, spellingDiff, startWordSession, withOwnCue, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
+import { firstAnswer, gapSentence, localDate, markAt, OWN_CUE_MAX_CHARS, OWN_WORD_MAX, pairWords, sessionWords, shuffled, spellingDiff, startWordSession, taskTarget, withOwnCue, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
   type LearnerState, type StudyWord, type WordEvent, type WordMode, type WordSession } from "@hospodar/domain";
+import { isThingPhoto } from "../content/media.ts";
 import { reviewedMarked } from "../content/myWords.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -21,6 +22,9 @@ export interface StudyProps {
 }
 const FORMS = ["слово", "слова", "слів"] as const;
 
+/** A photo can ask for its word when it shows only that thing: a thing of the app's sets, or the picture the learner chose. */
+export const nameable = (w: StudyWord, own: ReadonlyMap<string, StoredWord>): boolean => !!own.get(w.key)?.hasPicture || isThingPhoto(w.photoId);
+
 /** The sentence with the word emphasised in the form it has there. */
 export function InSentence({ w }: { w: Pick<StudyWord, "sentence_fi" | "mark"> }): ReactNode {
   const m = markAt(w.sentence_fi, w.mark);
@@ -32,7 +36,7 @@ export function InSentence({ w }: { w: Pick<StudyWord, "sentence_fi" | "mark"> }
  * comes back in the same session; the first answer of each word is saved at once — the rest never moves the schedule.
  */
 export function WordStudy({ mode, words, own, store, onWords, repository, snapshot, onSaved, onList, onAgain }: StudyProps & { mode: WordMode; onList: () => void; onAgain: () => void }) {
-  const chosen = useMemo(() => sessionWords(words, mode === "learn"), []);          // the set stays the same while its words are being saved
+  const chosen = useMemo(() => sessionWords(mode === "photo" ? words.filter(w => nameable(w, own)) : words, mode === "learn"), []);          // the set stays the same while its words are being saved
   const [s, setS] = useState<WordSession>(() => startWordSession(chosen, mode));
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
@@ -55,8 +59,8 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
     if (!word || !now || saving) return;
     const next = wordSessionReducer(s, word, e);
     if (next === s) return;
-    // known the moment the answer is given: by the letters in «write», by the learner's own judgement in «meaning»
-    const settled = e.type === "JUDGE" ? e.recalled : next.phase === "shown" && now.task === "write" ? next.verdict === "exact" : null;
+    // known the moment the answer is given: by the letters in a written answer, by the learner's own judgement in «meaning»
+    const settled = e.type === "JUDGE" ? e.recalled : next.phase === "shown" && now.task !== "meaning" ? next.verdict === "exact" : null;
     const first = settled === null ? null : firstAnswer(s, settled);
     if (first !== null) {
       setSaving(true); setError(null);
@@ -69,12 +73,12 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
   }
 
   if (s.phase === "done" || !word || !now) return <Done {...{ s, chosen, live, own, store, onWords, onList, onAgain, title, words }} />;
-  const left = s.queue.length, target = writeTarget(word), gap = gapSentence(word), known = own.get(word.key);
-  const asked = now.task === "meaning";
+  const left = s.queue.length, target = taskTarget(word, now.task), gap = gapSentence(word), known = own.get(word.key);
+  const asked = now.task === "meaning", naming = now.task === "name";
   return (
     <section className="panel word-study" aria-labelledby="ws-title" data-testid="word-study">
       <Eyebrow accent="reading">Мій словник · {left === 1 ? "останнє слово" : `залишилося ${countUk(left, FORMS)}`}</Eyebrow>
-      <h1 id="ws-title" ref={title} tabIndex={-1}>{s.phase === "shown" ? (asked ? "Звір значення" : s.verdict === "exact" ? "Правильно" : s.answer ? "Ще не так" : "Ось це слово") : asked ? "Згадай значення" : "Напиши фінською"}</h1>
+      <h1 id="ws-title" ref={title} tabIndex={-1}>{s.phase === "shown" ? (asked ? "Звір значення" : s.verdict === "exact" ? "Правильно" : s.answer ? "Ще не так" : "Ось це слово") : asked ? "Згадай значення" : naming ? "Що на фото?" : "Напиши фінською"}</h1>
       {now.retry > 0 && s.phase === "ask" && <p className="muted">Це слово щойно не вдалося згадати, тому воно повернулося.</p>}
 
       {asked ? (
@@ -92,11 +96,12 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
         </>
       ) : s.phase === "ask" ? (
         <form onSubmit={e => { e.preventDefault(); void send({ type: "WRITE", text }); }} autoComplete="off">
-          <div className="prompt"><p className="word-big">{word.uk}</p>
+          {naming ? <><WordPicture word={word} store={store} own={known} />
+            <details key={`${step}`} className="word-more"><summary>Значення українською</summary><p>{word.uk}</p></details></> : <><div className="prompt"><p className="word-big">{word.uk}</p>
             {gap ? <p lang="fi">{gap.before}<span className="word-gap"><span aria-hidden="true">＿＿＿</span><span className="visually-hidden" lang="uk">пропуск</span></span>{gap.after}</p> : null}
             {word.sentence_uk && <p className="muted">{word.sentence_uk}</p>}</div>
-          <WordPicture word={word} store={store} own={known} quiet />
-          <label className="field" htmlFor="ws-answer">{gap ? "Слово у формі, якої потребує речення" : "Фінське слово"}</label>
+          <WordPicture word={word} store={store} own={known} quiet /></>}
+          <label className="field" htmlFor="ws-answer">{gap && !naming ? "Слово у формі, якої потребує речення" : "Фінське слово"}</label>
           <input id="ws-answer" className="answer" lang="fi" maxLength={OWN_WORD_MAX.fi} autoCapitalize="none" autoCorrect="off" spellCheck={false} value={text} onChange={e => setText(e.target.value)} />
           <FinnishLetters target="ws-answer" />
           <div className="actions">
@@ -136,6 +141,7 @@ function Answer({ word, store, own, full = false }: { word: StudyWord; store: Wo
 const VERDICT: Record<Exclude<WordSession["verdict"], "exact" | null>, string> = {
   dots: "Літери ті самі, але крапки над ä чи ö змінюють слово.",
   base: "Це словникова форма. У реченні потрібна інша.",
+  form: "Слово те саме, але у формі з речення. Назва предмета — у словниковій формі.",
   close: "Майже. Подивись на підкреслені літери.",
   different: "У словнику записано інше.",
 };

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { localDate, PLACE_IDS, wordKey, wordReady, wordsDue, WORD_SESSION_SIZE, type PlaceId, type StudyWord } from "@hospodar/domain";
-import { entryInput, lookUp, themeWords } from "../content/lexicon.ts";
+import { entryInput, lookUp, themeWords, THINGS } from "../content/lexicon.ts";
 import { withoutMarked } from "../content/myWords.ts";
 import { places } from "../content/places.ts";
 import { SayWord, useFinnishVoice } from "../ui/DeviceVoice.tsx";
@@ -9,7 +9,7 @@ import { Icon } from "../ui/icons.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { WordPicture } from "../ui/WordPicture.tsx";
 import { WordForm, wordErrorUk, WordListPaste } from "./WordForm.tsx";
-import { InSentence, OwnSentence, WordPairs, WordStudy, type StudyProps } from "./WordStudy.tsx";
+import { InSentence, nameable, OwnSentence, WordPairs, WordStudy, type StudyProps } from "./WordStudy.tsx";
 
 const FORMS = ["слово", "слова", "слів"] as const;
 /** The dictionary's own pages; anything else in the address is the key of a word. */
@@ -31,7 +31,7 @@ export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps &
   if (page === "paste") return <WordListPaste store={p.store} words={p.words} onSaved={p.onWords} onDone={list} />;
   if (page === "sets") return <Sets words={p.words} open={x => go(at("set", x))} onList={list} />;
   if (part === "set" && PLACE_IDS.some(x => x === id)) return <ThemeSet key={id} place={id as PlaceId} {...p} onSets={() => go("sets")} onLearn={() => go("learn")} />;
-  if (page === "learn" || page === "cards" || page === "write") return <WordStudy key={`${page}${run}`} mode={page} {...p} onList={list} onAgain={() => { setRun(n => n + 1); window.scrollTo(0, 0); }} />;
+  if (page === "learn" || page === "cards" || page === "write" || page === "photo") return <WordStudy key={`${page}${run}`} mode={page} {...p} onList={list} onAgain={() => { setRun(n => n + 1); window.scrollTo(0, 0); }} />;
   if (page === "pairs") return <WordPairs words={p.words.filter(wordReady)} onList={list} onLearn={() => go("cards")} />;
   if (word) return <WordPage key={word.key} word={word} {...p} onEdit={() => go(at("edit", word.key))} onList={list} />;
   return <WordList {...p} unreadable={unreadable} missing={!!page} go={go} onHome={onHome} />;
@@ -43,7 +43,7 @@ const PAGE = 60;
 function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyProps & { go: (page: string | null) => void; onHome: () => void; unreadable: number; missing: boolean }) {
   const today = localDate();
   const [find, setFind] = useState(""), [show, setShow] = useState<Show>("all"), [limit, setLimit] = useState(PAGE);
-  const due = wordsDue(words, today), ready = words.filter(wordReady), empty = words.length - ready.length;
+  const due = wordsDue(words, today), ready = words.filter(wordReady), empty = words.length - ready.length, named = ready.filter(w => nameable(w, own)).length;
   const next = due.length === 0 ? ready.map(w => w.card.due).sort()[0] : undefined;
   const q = wordKey(find), qUk = find.trim().toLocaleLowerCase("uk");
   const hard = (w: StudyWord) => w.card.failures >= 2 && w.card.stage < 3;
@@ -75,6 +75,7 @@ function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyP
           <ul className="choices">
             <li><button type="button" className="choice" onClick={() => go("cards")}><span>Картки</span><small>Слово в реченні: згадай значення, потім звір</small></button></li>
             <li><button type="button" className="choice" onClick={() => go("write")}><span>Написати слово</span><small>Значення, фото й речення з пропуском: напиши фінською</small></button></li>
+            {named >= 3 && <li><button type="button" className="choice" onClick={() => go("photo")}><span>Що на фото?</span><small>Лише фото предмета: напиши його назву фінською</small></button></li>}
             {ready.length >= 3 && <li><button type="button" className="choice" onClick={() => go("pairs")}><span>Знайти пари</span><small>Коротка розминка</small></button></li>}
           </ul>
         </>}
@@ -168,7 +169,7 @@ function Sets({ words, open, onList }: { words: readonly StudyWord[]; open: (id:
     <section className="panel" aria-labelledby="wset-title">
       <Eyebrow accent="reading">Мій словник</Eyebrow>
       <h1 id="wset-title" tabIndex={-1}>Готові набори за темами</h1>
-      <p>Дев'ять тем іспиту. Слова й фрази вже мають речення, а багато з них — фото.</p>
+      <p>Дев'ять тем іспиту. У кожній темі є предмети з фото та фрази. Усі вже мають речення.</p>
       <ul className="choices">
         {places.map(pl => { const set = themeWords(pl.id), mine = set.filter(e => have(e.fi)).length;
           return set.length > 0 && <li key={pl.id}><button type="button" className="choice" onClick={() => open(pl.id)}><span>{pl.title_uk}</span>
@@ -181,6 +182,7 @@ function Sets({ words, open, onList }: { words: readonly StudyWord[]; open: (id:
 
 function ThemeSet({ place, words, store, onWords, onSets, onLearn }: StudyProps & { place: PlaceId; onSets: () => void; onLearn: () => void }) {
   const have = useMemo(() => inDictionary(words), [words]), set = themeWords(place);
+  const groups = [{ title: THINGS, entries: set.filter(e => e.from === THINGS) }, { title: "Фрази й слова", entries: set.filter(e => e.from !== THINGS) }].filter(g => g.entries.length > 0);
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [state, setState] = useState<{ kind: "idle" | "saving" } | { kind: "saved"; n: number } | { kind: "error"; text: string }>({ kind: "idle" });
   const toggle = (ref: string) => { setPicked(p => p.includes(ref) ? p.filter(x => x !== ref) : [...p, ref]); setState({ kind: "idle" }); };
@@ -194,12 +196,14 @@ function ThemeSet({ place, words, store, onWords, onSets, onLearn }: StudyProps 
       <Eyebrow accent="reading">Готовий набір</Eyebrow>
       <h1 id="wset-title" tabIndex={-1}>{places.find(x => x.id === place)!.title_uk}</h1>
       <p>Познач 5–8 слів, які тобі справді потрібні. Невеликий набір легше вивчити до кінця.</p>
-      <ul className="word-set" aria-label="Слова теми">
-        {set.map(e => { const mine = have(e.fi); return (
+      {groups.map((g, i) => <details key={g.title} className="part-rest" open={i === 0}>
+      <summary><span>{g.title} · {g.entries.length}</span></summary>
+      <ul className="word-set" aria-label={g.title}>
+        {g.entries.map(e => { const mine = have(e.fi); return (
           <li key={e.ref}><label className="radio"><input type="checkbox" checked={mine || picked.includes(e.ref)} disabled={mine || state.kind === "saving"} onChange={() => toggle(e.ref)} />
             <span><strong lang="fi">{e.fi}</strong> — {e.uk}{mine && <span className="muted"> · у словнику</span>}<br /><small lang="fi">{e.sentence_fi}</small></span>
             <WordPicture word={{ key: e.ref, photoId: e.photoId }} store={store} small /></label></li>); })}
-      </ul>
+      </ul></details>)}
       <div className="word-set-bar">
         <div role="status">{state.kind === "saved" && <p><Icon name="ok" /> Додано: {countUk(state.n, FORMS)}.</p>}</div>
         {state.kind === "error" && <p className="feedback error" role="alert">{state.text}</p>}

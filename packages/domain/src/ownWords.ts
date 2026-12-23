@@ -238,24 +238,27 @@ export const wordReady = (w: Pick<StudyWord, "uk">): boolean => w.uk.trim().leng
 export const wordsDue = <T extends Pick<StudyWord, "uk" | "card">>(words: readonly T[], today: LocalDate = localDate()): T[] =>
   words.filter(w => wordReady(w) && w.card.due <= today).sort((a, b) => a.card.due.localeCompare(b.card.due) || a.card.stage - b.card.stage);
 
-export type WordTask = "meaning" | "write";
-export type WordMode = "learn" | "cards" | "write";
+/** `name`: the photo of the thing is the whole question — the word itself is asked for, without a translation in between. */
+export type WordTask = "meaning" | "write" | "name";
+export type WordMode = "learn" | "cards" | "write" | "photo";
 /** «Вчити»: first recognise the word, from the second step of the schedule on produce it. */
 export const taskOf = (w: Pick<StudyWord, "card">, mode: WordMode): WordTask =>
-  mode === "cards" ? "meaning" : mode === "write" ? "write" : w.card.stage >= 1 ? "write" : "meaning";
+  mode === "cards" ? "meaning" : mode === "write" ? "write" : mode === "photo" ? "name" : w.card.stage >= 1 ? "write" : "meaning";
 
 /** What the learner writes: the form that stands in the sentence, or the entry itself. */
 export const writeTarget = (w: Pick<StudyWord, "fi" | "mark" | "sentence_fi">): string => {
   const m = markAt(w.sentence_fi, w.mark);
   return m ? w.sentence_fi.slice(m.start, m.end) : w.fi;
 };
+/** The answer of a written step: a thing on a photo is named by its dictionary form, a gap needs the form of its sentence. */
+export const taskTarget = (w: Pick<StudyWord, "fi" | "mark" | "sentence_fi">, task: WordTask): string => task === "name" ? w.fi : writeTarget(w);
 /** The sentence with the word taken out (its length is not given away); null when the word does not stand in it. */
 export function gapSentence(w: Pick<StudyWord, "sentence_fi" | "mark">): { before: string; after: string } | null {
   const m = markAt(w.sentence_fi, w.mark);
   return m ? { before: w.sentence_fi.slice(0, m.start), after: w.sentence_fi.slice(m.end) } : null;
 }
 
-export type SpellingVerdict = "exact" | "dots" | "base" | "close" | "different";
+export type SpellingVerdict = "exact" | "dots" | "base" | "form" | "close" | "different";
 const fold = (s: string) => s.replace(/[äå]/g, "a").replace(/ö/g, "o");
 function distance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -268,13 +271,15 @@ function distance(a: string, b: string): number {
 }
 /**
  * The written word against the saved one. Only the exact form counts as recalled; the other verdicts say what is
- * different: only the dots of ä/ö, the dictionary form where the sentence needs another one, or a letter or two.
+ * different: only the dots of ä/ö, the dictionary form where the sentence needs another one (or the other way round for
+ * a thing named from its photo), or a letter or two.
  */
-export function checkSpelling(answer: string, w: Pick<StudyWord, "fi" | "mark" | "sentence_fi">): SpellingVerdict {
-  const a = wordKey(answer), t = wordKey(writeTarget(w));
+export function checkSpelling(answer: string, w: Pick<StudyWord, "fi" | "mark" | "sentence_fi">, task: WordTask = "write"): SpellingVerdict {
+  const a = wordKey(answer), t = wordKey(taskTarget(w, task));
   if (a === t) return "exact";
   if (fold(a) === fold(t)) return "dots";
   if (a === wordKey(w.fi)) return "base";
+  if (a === wordKey(writeTarget(w))) return "form";
   return distance(a, t) <= (t.length >= 8 ? 2 : t.length >= 4 ? 1 : 0) ? "close" : "different";
 }
 /** The target letter by letter, each marked as given by the learner or not (longest common subsequence). */
@@ -329,13 +334,13 @@ export function wordSessionReducer(s: WordSession, word: Pick<StudyWord, "key" |
   const now = s.queue[0];
   if (!now || now.key !== word.key) return s;
   switch (e.type) {
-    case "SHOW": return s.phase === "ask" ? { ...s, phase: "shown", answer: "", verdict: now.task === "write" ? "different" : null } : s;
+    case "SHOW": return s.phase === "ask" ? { ...s, phase: "shown", answer: "", verdict: now.task === "meaning" ? null : "different" } : s;
     case "WRITE": {
       const answer = line(e.text, OWN_WORD_MAX.fi);
-      return s.phase === "ask" && now.task === "write" && answer ? { ...s, phase: "shown", answer, verdict: checkSpelling(answer, word) } : s;
+      return s.phase === "ask" && now.task !== "meaning" && answer ? { ...s, phase: "shown", answer, verdict: checkSpelling(answer, word, now.task) } : s;
     }
     case "JUDGE": return s.phase === "shown" && now.task === "meaning" ? settle(s, e.recalled) : s;
-    case "NEXT": return s.phase === "shown" && now.task === "write" ? settle(s, s.verdict === "exact") : s;
+    case "NEXT": return s.phase === "shown" && now.task !== "meaning" ? settle(s, s.verdict === "exact") : s;
   }
 }
 /** What this step's answer will count as when it is settled: the first answer of the word, or null for a retry. */

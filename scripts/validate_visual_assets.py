@@ -31,6 +31,43 @@ EXPECTED_IDS={"kauppatori-turku","s-market-kauppa","kerava-kerrostalo","espoo-bu
     "helsinki-postinjakaja","jarvenpaa-just-opasteet","helsinki-oodi-lukijat","helsinki-siivouspaiva-vaatteet",
     "helsinki-dallapenpuisto-kirpputori","helsinki-hakamaentie-tyomaa","vantaa-myyrmaki-kirjasto-varaukset","sorvaus-puutyo",
     "helsinki-herttoniemi-kuivausteline"}
+WORDS_DIR="assets/images/words"
+WORDS_BANK="knowledge/dictionaries/b1/object-words-v1.json"
+def check_word_photos(root:Path=ROOT)->list[str]:
+    """Photos of things for the dictionary's word sets: open licence, author, page, exact bytes; one photo = one word."""
+    errors=[]
+    try:
+        manifest=json.loads((root/WORDS_DIR/"available.json").read_text(encoding="utf-8"))
+        words=json.loads((root/WORDS_BANK).read_text(encoding="utf-8")).get("items",[])
+    except (ValueError,OSError) as e:
+        return [f"Invalid word photo manifest or bank: {e}"]
+    rows=manifest.get("assets",[]);ids=set();paths=set()
+    if manifest.get("verified_count")!=len(rows):errors.append("Word photo count mismatch")
+    for row in rows:
+        rid=str(row.get("id"));p=str(row.get("path",""))
+        if rid in ids or p in paths:errors.append("Repeated word photo "+rid)
+        ids.add(rid);paths.add(p)
+        if not p.startswith(WORDS_DIR+"/") or not p.endswith(".jpg") or ".." in Path(p).parts:
+            errors.append("Unsafe word photo path "+p);continue
+        if row.get("license") not in LICENSES or row.get("license_url")!=LICENSES[row["license"]]:
+            errors.append("Unapproved word photo license "+rid)
+        if not all(str(row.get(k) or "").strip() for k in ("author","title","alt_uk","changes")) or not str(row.get("source_url","")).startswith("https://"):
+            errors.append("Missing word photo attribution/alt "+rid)
+        asset=root/p
+        if not asset.is_file():errors.append("Word photo missing "+p);continue
+        raw=asset.read_bytes()
+        if not raw.startswith(b"\xff\xd8\xff") or not raw.endswith(b"\xff\xd9"):errors.append("Bad JPEG header/trailer "+p)
+        if row.get("state")!="verified_binary" or len(raw)!=row.get("bytes") or hashlib.sha256(raw).hexdigest()!=row.get("sha256"):
+            errors.append("Word photo byte count/hash mismatch "+p)
+    for orphan in sorted({p.relative_to(root).as_posix() for p in (root/WORDS_DIR).glob("*.*") if p.suffix.lower() in (".jpg",".jpeg",".png",".webp")}-paths):
+        errors.append("Unlisted word photo "+orphan)
+    used=[w.get("image_id") for w in words]
+    if len(used)!=len(set(used)) or set(used)!=ids:errors.append("Expected exactly one dictionary word per word photo")
+    for w in words:
+        mark=str(w.get("mark_fi") or "")
+        if not mark or str(w.get("sentence_fi","")).count(mark)!=1:errors.append("Word form is not once in its sentence "+str(w.get("id")))
+    return errors
+
 def check(root:Path=ROOT,require_pictures:bool=False)->list[str]:
     errors=[]
     def load(rel):
@@ -139,7 +176,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--require-pictures",action="store_true")
     args=parser.parse_args()
-    problems=check(require_pictures=args.require_pictures)
+    problems=check(require_pictures=args.require_pictures)+check_word_photos()
     for issue in problems:print("FAIL:",issue,file=sys.stderr)
     if problems:raise SystemExit(1)
     print(f"PASS visual: local lesson SVGs + {len(EXPECTED_IDS)} attributable open-licensed photos, one ungraded mission each; photo bytes checked when present.")

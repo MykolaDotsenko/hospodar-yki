@@ -3893,6 +3893,542 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-things",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-things.md",
+      "not_checked_uk": "Словники в мережі редактор не відкривав. Правила життя у Фінляндії (шприци в аптеку, велосипед у приміському потязі, дозвіл на навантажувач, рибальський збір, вогнище в національному парку) звірено лише з його знаннями.",
+      "files": [
+        "knowledge/dictionaries/b1/object-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-avain"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-lukko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-parveke"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-hissi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-portaat"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kattila"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-paistinpannu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-pesukone"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-jaakaappi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-pistorasia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-vesihana"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-polynimuri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-tyyny"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-liesi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-mikroaaltouuni"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-vedenkeitin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kahvinkeitin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-astianpesukone"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-verhot"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kirjahylly"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-sohva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-peili"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-matto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-pesuallas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-suihku"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-lipasto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-silitysrauta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-takka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-silmalasit"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-hammasharja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-ambulanssi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-stetoskooppi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-ruisku"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-saippua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kapseli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-ostoskarryt"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kuitti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kolikko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-lompakko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kirjekuori"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-postilaatikko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-sakset"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-leipa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-peruna"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-sipuli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-porkkana"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kurkku"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-lohi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-mansikka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-keitto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kanelipulla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-jaatelo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-nappaimisto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-tulostin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-tyokasineet"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-trukki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-laskin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-suojakypara"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kuulokkeet"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-tikkaat"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-nosturi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kaivinkone"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kottikarryt"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-ompelukone"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-pakettiauto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-valkotaulu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-matkalaukku"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-suojatie"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-liikennevalot"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-pyorailykypara"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-silta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kartta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-reppu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-polkupyora"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-raitiovaunu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-laiva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-laituri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-liikennemerkki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-moottorikelkka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-lumiaura"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-lumilinko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-lampomittari"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-ruohonleikkuri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-paristo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-muovipullo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-roska-astia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-tuulivoimala"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-koivu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-sieni"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-mustikka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-puolukka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-lakka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-hirvi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-poro"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-karhu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-joutsen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-hyttynen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-passi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-sanomalehti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-mikrofoni"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kirjasto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-poliisiauto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-paloauto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-taskulamppu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kitara"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-sukset"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-nuotio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-virveli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kynttila"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-soutuvene"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-joulukuusi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-teltta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-shakki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kamera"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-jalkapallo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kirkko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-pyyhe"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-sormus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-koira"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kissa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-villasukat"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-pipo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kaulahuivi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kumisaappaat"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-lahja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-kukkakimppu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-syntymapaivakakku"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-aurinkolasit"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-rannekello"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

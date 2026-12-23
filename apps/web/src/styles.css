@@ -702,6 +702,7 @@ mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(-
 .word-set li { border-bottom: 1px solid var(--stroke); }
 .word-set .radio > span { flex: 1 1 auto; min-width: 0; }
 .word-set .radio strong[lang="fi"] { font-size: 1.1rem; }
+.word-set .word-thumb { width: 72px; height: 72px; }
 .word-set small { color: var(--muted); font-size: 1rem; }
 .word-set-bar { position: sticky; bottom: 0; z-index: 2; padding: var(--space-sm) 0; background: var(--white); border-top: 1px solid var(--stroke); }
 .word-set input { scroll-margin-block: 24px 140px; }   /* a focused row is never under the bar (WCAG 2.4.11) */

@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import type { StudyWord } from "@hospodar/domain";
-import { pictures } from "../content/media.ts";
+import { photoOf } from "../content/media.ts";
 import type { WordStore } from "../storage/wordStore.ts";
 import { CreditLine } from "./CreditLine.tsx";
-
-const libraryPhoto = (id: string | null) => (id ? pictures.find(p => p.id === id) ?? null : null);
 
 /** A learner's own picture as a URL of this page (freed when the word changes); null while it loads or cannot be read. */
 export function useOwnPicture(store: WordStore, id: string | null, version: number): string | null {
@@ -31,7 +29,7 @@ export function WordPicture({ word, store, own, small = false, quiet = false }: 
   word: Pick<StudyWord, "key" | "photoId">; store: WordStore; own?: { hasPicture: boolean; revision: number } | undefined; small?: boolean; quiet?: boolean;
 }) {
   const url = useOwnPicture(store, own?.hasPicture ? word.key : null, own?.revision ?? 0);
-  const photo = own?.hasPicture ? null : libraryPhoto(word.photoId);
+  const photo = own?.hasPicture ? null : photoOf(word.photoId);
   if (small) {
     const src = url ?? photo?.url;
     return src ? <img className="word-thumb" src={src} alt="" width={56} height={56} loading="lazy" decoding="async" /> : null;

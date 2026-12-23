@@ -25,7 +25,7 @@ export function planOffline(files: OfflineFile[], buildId: string): OfflineManif
   };
   return {
     buildId, shell: shellFiles.map(f => f.url), shellBytes: shellFiles.reduce((n, f) => n + f.bytes, 0),
-    packs: [pack("audio", "Аудіо: аудіювання, записи текстів бібліотеки, медіатека й записи для іспиту", AUDIO), pack("pictures", "Фото для фото-місій і медіатеки", PICTURES)],
+    packs: [pack("audio", "Аудіо: аудіювання, записи текстів бібліотеки, медіатека й записи для іспиту", AUDIO), pack("pictures", "Фото: фото-місії, медіатека й слова словника", PICTURES)],
     notOffline: { videos: list.filter(f => VIDEO.has(ext(f.url))).length },
   };
 }

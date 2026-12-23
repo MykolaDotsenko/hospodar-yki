@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { checkSpelling, editOwnWord, firstAnswer, gapSentence, guessMark, markAt, newOwnWord, OWN_WORD_LIMIT, pairWords, parseWordList, plusLocalDays, reviewCard, selectableWord, sentenceAround, sessionWords,
-  shuffled, spellingDiff, startWordSession, studyWordOf, studyWordOfCard, taskOf, validOwnWord, validOwnWords, wordCard, wordReady, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
-  type OwnWord, type OwnWordInput, type StudyWord, type WordSession } from "../src/index.ts";
+  shuffled, spellingDiff, startWordSession, studyWordOf, studyWordOfCard, taskOf, taskTarget, validOwnWord, validOwnWords, wordCard, wordReady, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
+  type OwnWord, type OwnWordInput, type StudyWord, type WordMode, type WordSession } from "../src/index.ts";
 
 const now = new Date(2026, 11, 22, 12);
 const today = "2026-12-22";
@@ -10,7 +10,7 @@ const appointment = () => make({ fi: "varata aika", uk: "записатися н
 const study = (fi: string, uk = "слово", over: Partial<OwnWord["card"]> = {}, id = `o-${fi}`): StudyWord => {
   const w = make({ fi, uk }, [], id); return studyWordOf({ ...w, card: { ...w.card, ...over } });
 };
-const session = (words: StudyWord[], mode: "learn" | "cards" | "write" = "learn") => {
+const session = (words: StudyWord[], mode: WordMode = "learn") => {
   const byKey = new Map(words.map(w => [w.key, w])); let s = startWordSession(words, mode);
   return { get s(): WordSession { return s; }, get word() { return byKey.get(s.queue[0]!.key)!; },
     send(e: Parameters<typeof wordSessionReducer>[2]) { s = wordSessionReducer(s, this.word, e); return s; } };
@@ -112,6 +112,18 @@ describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)
     expect(x.send({ type: "NEXT" }).first).toEqual({ [w.key]: false });
     x.send({ type: "WRITE", text: "varata ajan" }); x.send({ type: "NEXT" });
     expect(x.s).toMatchObject({ phase: "done", first: { [w.key]: false }, recalled: [w.key] });
+  });
+  it("a thing on a photo is named by its dictionary form: the form from the sentence is told apart, and the first answer counts like any other", () => {
+    const key = studyWordOf(make({ fi: "avain", uk: "ключ", sentence_fi: "Unohdin avaimen sisälle.", photoId: "ow-avain" }));
+    expect([taskOf(key, "photo"), taskOf({ card: { ...key.card, stage: 4 } }, "photo")]).toEqual(["name", "name"]);
+    expect([taskTarget(key, "name"), taskTarget(key, "write")]).toEqual(["avain", "avaimen"]);
+    expect([checkSpelling("Avain", key, "name"), checkSpelling("avaimen", key, "name"), checkSpelling("avain", key)]).toEqual(["exact", "form", "base"]);
+    const x = session([key], "photo");
+    expect(x.send({ type: "SHOW" })).toMatchObject({ phase: "shown", verdict: "different" });         // not remembered: the word is shown
+    expect(x.send({ type: "NEXT" }).first).toEqual({ [key.key]: false });
+    expect(x.send({ type: "WRITE", text: "avain" })).toMatchObject({ verdict: "exact" });
+    x.send({ type: "NEXT" });
+    expect(x.s).toMatchObject({ phase: "done", first: { [key.key]: false }, recalled: [key.key] });
   });
   it("a sentence without the word asks for the entry itself, and shows no gap", () => {
     const w = study("talo"); expect(gapSentence(w)).toBeNull(); expect(writeTarget(w)).toBe("talo");

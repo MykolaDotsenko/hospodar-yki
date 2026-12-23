@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from validate_visual_assets import check,ROOT
+from validate_visual_assets import check,check_word_photos,ROOT,WORDS_BANK,WORDS_DIR
 
 class VisualAssetTests(unittest.TestCase):
     def setUp(self):
@@ -82,6 +82,49 @@ class VisualAssetTests(unittest.TestCase):
         data["items"]=[x for x in data["items"] if x["image_id"]!="oulu-apteekki"]
         p.write_text(json.dumps(data))
         self.assertTrue(any("one image-driven" in e for e in check(self.root)))
+
+class WordPhotoTests(unittest.TestCase):
+    """Photos of things for the dictionary's word sets (assets/images/words)."""
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name)
+        manifest=json.loads((ROOT/WORDS_DIR/"available.json").read_text(encoding="utf-8"))
+        bank=json.loads((ROOT/WORDS_BANK).read_text(encoding="utf-8"))
+        manifest["assets"]=manifest["assets"][:3];manifest["verified_count"]=3
+        ids={a["id"] for a in manifest["assets"]}
+        bank["items"]=[i for i in bank["items"] if i["image_id"] in ids]
+        (self.root/WORDS_DIR).mkdir(parents=True);(self.root/WORDS_BANK).parent.mkdir(parents=True)
+        for a in manifest["assets"]:shutil.copy2(ROOT/a["path"],self.root/a["path"])
+        self.manifest=manifest;self.bank=bank
+        self.write()
+    def write(self):
+        (self.root/WORDS_DIR/"available.json").write_text(json.dumps(self.manifest),encoding="utf-8")
+        (self.root/WORDS_BANK).write_text(json.dumps(self.bank),encoding="utf-8")
+    def problems(self):
+        self.write()
+        return " | ".join(check_word_photos(self.root))
+    def test_the_repository_and_a_small_copy_of_it_are_valid(self):
+        self.assertEqual(check_word_photos(),[])
+        self.assertEqual(check_word_photos(self.root),[])
+    def test_a_photo_needs_an_open_licence_an_author_and_its_page(self):
+        self.manifest["assets"][0]["license"]="CC BY-NC 2.0"
+        self.manifest["assets"][1]["author"]=" "
+        self.manifest["assets"][2]["source_url"]=""
+        found=self.problems()
+        self.assertIn("Unapproved word photo license",found)
+        self.assertEqual(found.count("Missing word photo attribution"),2)
+    def test_changed_bytes_and_an_unlisted_file_are_found(self):
+        path=self.root/self.manifest["assets"][0]["path"]
+        path.write_bytes(path.read_bytes()[:-2]+b"\x00\xff\xd9")
+        shutil.copy2(self.root/self.manifest["assets"][1]["path"],self.root/WORDS_DIR/"extra.jpg")
+        found=self.problems()
+        self.assertIn("hash mismatch",found);self.assertIn("Unlisted word photo",found)
+    def test_one_photo_is_one_word_that_stands_in_its_sentence(self):
+        self.bank["items"][0]["mark_fi"]="puuttuu"
+        self.bank["items"][1]["image_id"]=self.bank["items"][2]["image_id"]
+        found=self.problems()
+        self.assertIn("Word form is not once in its sentence",found);self.assertIn("exactly one dictionary word per word photo",found)
 
 if __name__=="__main__":
     unittest.main()

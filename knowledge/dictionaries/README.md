@@ -4,6 +4,7 @@
 
 - [b1/contextual-chunks-v1.json](b1/contextual-chunks-v1.json) — мовні конструкції та приклади для реальних ситуацій;
 - [b1/rektio-v1.json](b1/rektio-v1.json) — керування фінських дієслів (rektion);
+- [b1/object-words-v1.json](b1/object-words-v1.json) — 129 назв предметів за дев'ятьма темами: слово, значення, речення з перекладом і [фото предмета](../../assets/images/words/README.md); готові набори «Мого словника»;
 - [b1/word-forms-v1.json](b1/word-forms-v1.json) — перелік поширених форм слів **для правил «Придивись до свого тексту»**, не словник для учня: іменники в основній формі однини й множини, інфінітиви, кілька справжніх слів, схожих на помилку. Лише форми з одним-єдиним прочитанням. Вибірка й скорочення з Yle frequency dictionary (CC BY 4.0), UD Finnish-FTB (CC BY 4.0) та UD Finnish-TDT (CC BY-SA 4.0); сам файл — CC BY-SA 4.0. Збирає [scripts/build_word_forms.py](../../scripts/build_word_forms.py); вручну не редагувати;
 - [b1/frequency/](b1/frequency/README.md) — частотність і корпусні джерела.
 
