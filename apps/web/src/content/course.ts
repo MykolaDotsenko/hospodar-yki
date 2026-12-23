@@ -11,6 +11,7 @@ import { learnerPool } from "./release.ts";
 import { sessionTasks } from "./session.ts";
 import { practiceCards } from "./practice.ts";
 import { inputSets } from "./structuredInput.ts";
+import { stemSets } from "./stemForms.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
 import { voiceSets } from "./voiceSentences.ts";
 import { pictureMissions, missionTitle } from "./pictureMissions.ts";
@@ -35,7 +36,7 @@ function resolve(id: string): CourseTaskInfo | null {
     return { id, store: "diagnostics", evidence: `${id}-transfer`, view: "practice", title: line?.text ?? "", lang: line?.lang === "fi" ? "fi" : "uk",
       minutes: phrase ? REVIEW_COST.phrase : CARD_MINUTES, skill: phrase ? null : card.attemptSkill === "writing" ? "writing" : "speaking" };
   }
-  const input = inputSets.find(s => s.id === id), set = input ?? discoverySets.find(s => s.id === id);
+  const input = inputSets.find(s => s.id === id) ?? stemSets.find(s => s.id === id), set = input ?? discoverySets.find(s => s.id === id);
   if (set) return { id, store: "cards", evidence: id, view: input ? "meaning" : "discovery", title: set.title_uk, lang: "uk", minutes: SET_MINUTES, skill: null };
   const voices = voiceSets.find(s => s.id === id);
   if (voices) return { id, store: "cards", evidence: id, view: "voices", title: voices.title_uk, lang: "uk", minutes: SET_MINUTES, skill: "listening" };

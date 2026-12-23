@@ -4934,6 +4934,183 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-stems",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-stems.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto та граматика VISK звідси недоступні; форми звірено з корпусами UD, природність речень — судження редактора-ШІ.",
+      "files": [
+        "learning/exercises/b1/grammar/stem-forms-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-kauppa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-katu"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-ilta"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-ovi"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-vesi"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-nainen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-huone"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-lukea"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-ajatella"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-tavata"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-kallis"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-kysymys"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-terveys"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-tarvita"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-maksaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-taloja"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-ravintoloita"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-puhelin"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-sekoitus-sanat"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-sekoitus-verbit"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-sekoitus-pitkat"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-society"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

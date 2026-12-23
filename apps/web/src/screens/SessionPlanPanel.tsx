@@ -4,9 +4,7 @@ import { blockProgress, localDate, delayedTransferQueue, dueCheckDays, planSessi
 import { PLAN_DRAFTS, sessionCandidates, taskInfo } from "../content/session.ts";
 import { courseCandidates, courseTask, courseUnit } from "../content/course.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
-import { inputSets } from "../content/structuredInput.ts";
-import { soundSets } from "../content/soundLength.ts";
-import { voiceSets } from "../content/voiceSentences.ts";
+import { formView } from "../content/formChecks.ts";
 import { familyInfo } from "../content/workshop.ts";
 import { places } from "../content/places.ts";
 import { wordCards } from "../content/words.ts";
@@ -103,7 +101,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
     if (next.kind === "delayed") return go("retention", null);
     if (next.kind === "phrase") return go("practice", next.id);
     if (next.kind === "grammar") return go("mission", next.id);
-    if (next.kind === "form") return go(inputSets.some(s => s.id === next.id) ? "meaning" : soundSets.some(s => s.id === next.id) ? "sounds" : voiceSets.some(s => s.id === next.id) ? "voices" : "discovery", next.id);
+    if (next.kind === "form") return go(formView(next.id), next.id);
     // `<mission>-later`: straight into the recall, on the screen of its mission's kind
     if (next.kind === "recall") return go(pictureMissions.some(m => m.lesson.lesson_id === next.id) ? "pictures" : "external", next.done);
     const t = taskInfo(next.id);

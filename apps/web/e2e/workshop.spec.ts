@@ -107,6 +107,36 @@ test("at a weak spot the ending is understood first: the family offers its «wha
   await expect(first).toHaveCount(0);                                                               // a check has no hint beside it
 });
 
+test("at a weak spot of verb forms the set about the stem of that very verb type stands beside the practice, runs there and returns; a family missed for its cases gets none", async ({ page }) => {
+  const { sets } = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/grammar/stem-forms-v1.json", import.meta.url), "utf8")) as { sets: { id: string; title_uk: string; words: { answer_fi: string }[] }[] };
+  await page.clock.install({ time: T0 });
+  await openWorkshop(page);
+  await expect(page.locator("[data-testid^=workshop-stem-]")).toHaveCount(0);
+  for (let n = 0; n < 2; n++) { await page.getByTestId("workshop-location").click(); await wrongMission(page); }
+  await expect(page.locator(".workshop-family[data-family=location]")).toHaveAttribute("data-bottleneck", "yes");
+  await expect(page.locator("[data-testid^=workshop-stem-]")).toHaveCount(0);                  // a wrong case is not a wrong stem (M3-02)
+  const other = page.locator(".workshop-family[data-family=verbs]"), stem = page.getByTestId("workshop-stem-verbs");
+  for (let n = 0; n < 2; n++) { await page.getByTestId("workshop-verbs").click(); await wrongMission(page); }
+  await expect(other).toHaveAttribute("data-bottleneck", "yes");
+  await expect(stem).toContainText("Основа слова:");
+  const title = (await stem.locator("span").first().innerText()).replace("Основа слова: ", ""), set = sets.find(s => s.title_uk === title)!;
+  expect(["st-lukea", "st-tavata"]).toContain(set.id);
+  expect(await serious(page)).toEqual([]);
+
+  await stem.click();
+  await expect(page.getByRole("heading", { name: "Слово 1 з 6" })).toBeFocused();
+  for (const [n, w] of set.words.entries()) {
+    await page.getByLabel(/Впиши форму слова/).fill(w.answer_fi);
+    await page.getByRole("button", { name: "Перевірити" }).click();
+    await page.getByRole("button", { name: n < 5 ? `Далі: слово ${n + 2} з 6` : "Далі: твій текст" }).click();
+  }
+  await page.getByLabel(/Твій текст фінською/).fill("Luen kirjaa.");
+  await page.getByRole("button", { name: "Завершити" }).click();
+  await page.getByRole("button", { name: "До майстерні слабких місць" }).click();
+  await expect(page.getByRole("heading", { name: "Майстерня слабких місць", level: 1 })).toBeVisible();
+  await expect(stem).not.toContainText(title);                                                  // the next set of the missed forms, not the same one
+});
+
 test("workshop never appears in the exam, and a normal mission keeps its own LEARN label", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();

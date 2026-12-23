@@ -2401,6 +2401,10 @@
         {
           "file": "apps/web/e2e/course.spec.ts",
           "contains": "LEARN-02 regular return: a finished unit comes back seven days later with a new situation of the same place, first on Home; done, it leaves the way to the next unit"
+        },
+        {
+          "file": "apps/web/e2e/stem-forms.spec.ts",
+          "contains": "the stem of a word: seven days later four new words come before any key or rule, Home counts the check"
         }
       ]
     },
@@ -4487,6 +4491,14 @@
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "first-attempt evidence (meaning, form, error family) is identical to the reference"
+        },
+        {
+          "file": "packages/domain/test/stem-forms.test.ts",
+          "contains": "a wrong form is named only as far as it can be told"
+        },
+        {
+          "file": "apps/web/src/content/stemForms.test.ts",
+          "contains": "«Майстерня» offers the set behind the form missed most often, and nothing for a mistake that is not about the stem"
         }
       ]
     },
@@ -4515,6 +4527,14 @@
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "validation matches on all 14 drafts, approved copies and malformed variants"
+        },
+        {
+          "file": "packages/domain/test/stem-forms.test.ts",
+          "contains": "every set is valid: three examples, six words, four new words a week later"
+        },
+        {
+          "file": "apps/web/e2e/stem-forms.spec.ts",
+          "contains": "the stem of a word: seven days later four new words come before any key or rule, Home counts the check"
         }
       ],
       "gap": "Learner content is proofread by an AI language editor (owner decision 20.12.2026), a unit not proofread yet says so; no person who teaches Finnish has read it."
@@ -4546,6 +4566,10 @@
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "keys stay hidden before feedback; unknown wrong forms are 'unclassified', never regex-guessed"
+        },
+        {
+          "file": "packages/domain/test/stem-forms.test.ts",
+          "contains": "a wrong form is named only as far as it can be told"
         }
       ]
     },
@@ -4558,6 +4582,10 @@
         {
           "file": "packages/domain/test/parity.test.ts",
           "contains": "normalizeFinnish matches on tricky Finnish input"
+        },
+        {
+          "file": "packages/domain/test/stem-forms.test.ts",
+          "contains": "every correct variant passes, whatever the case of the letters"
         }
       ],
       "gap": "Accepted alternatives supported in cloze checks; no teacher has vetted them."
@@ -4575,6 +4603,14 @@
         {
           "file": "packages/domain/test/retention-parity.test.ts",
           "contains": "records match; duplicate, early, wrong-day and empty submissions fail in both"
+        },
+        {
+          "file": "packages/domain/test/stem-forms.test.ts",
+          "contains": "the check a week later asks four new words with no verdict and no key until the last one is written"
+        },
+        {
+          "file": "apps/web/e2e/stem-forms.spec.ts",
+          "contains": "the stem of a word: seven days later four new words come before any key or rule, Home counts the check"
         }
       ]
     },
@@ -6783,7 +6819,7 @@
         },
         {
           "file": "apps/web/src/content/course.test.ts",
-          "contains": "every grammar discovery set and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time"
+          "contains": "every grammar discovery set, every stem set of one type and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time"
         },
         {
           "file": "apps/web/src/content/novellas.test.ts",
@@ -9635,7 +9671,7 @@
         },
         {
           "file": "apps/web/src/content/course.test.ts",
-          "contains": "every grammar discovery set and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time"
+          "contains": "every grammar discovery set, every stem set of one type and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time"
         }
       ],
       "gap": "Each unit shows its goal, its six steps with minutes and what is done. Writing and speaking steps stay ungraded."
@@ -15006,6 +15042,14 @@
         {
           "file": "apps/web/src/content/ownText.test.ts",
           "contains": "short own texts of other tasks count too, and only the written ones: a reply practised for speaking and a retell after the key do not"
+        },
+        {
+          "file": "apps/web/e2e/workshop.spec.ts",
+          "contains": "at a weak spot of verb forms the set about the stem of that very verb type stands beside the practice"
+        },
+        {
+          "file": "apps/web/src/content/stemForms.test.ts",
+          "contains": "«Майстерня» offers the set behind the form missed most often, and nothing for a mistake that is not about the stem"
         }
       ],
       "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 22.12.2026 the families draw on 71 cloze tasks (9–21 per family; 8 new place tasks for -lla/-lta/-lle b1-g-064…071, round 2026-12-22-location; before that 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. At a weak spot the family first offers its «Що вирішує закінчення» set (understand the ending, then write it; structured-input-grammar) and returns to the workshop afterwards; it is never offered beside a due delayed check, and its answers do not count as practice of the family. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
@@ -15176,9 +15220,17 @@
         {
           "file": "apps/web/src/content/repairCues.test.ts",
           "contains": "each cue was read against every task of its tag; a new task of a tag fails until its cue is read again"
+        },
+        {
+          "file": "apps/web/e2e/stem-forms.spec.ts",
+          "contains": "the stem of a word: examples first and no rule before the first own form; a wrong form is named without the key, repaired once, and an unfinished run resumes"
+        },
+        {
+          "file": "apps/web/e2e/stem-forms.spec.ts",
+          "contains": "the stem of a word: seven days later four new words come before any key or rule, Home counts the check"
         }
       ],
-      "gap": "Contextual cloze with tag-specific repair. Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row «Форма і значення», apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. The rule is one short text beside the contrasting forms, shown after two answers without it and tested on new sentences after 7 days. Still missing: the 14 R08 tasks themselves have no delayed unseen test; no measured learning effect."
+      "gap": "Contextual cloze with tag-specific repair. Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row «Форма і значення», apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. The rule is one short text beside the contrasting forms, shown after two answers without it and tested on new sentences after 7 days. Since 23.12.2026 «Основа слова» adds 21 sets on the stem in front of a given ending: the rule comes with the key of the first word, never before an own form, and is tested on unseen words after 7 days. Still missing: the 14 R08 tasks themselves have no delayed unseen test; no measured learning effect."
     },
     {
       "id": "metacognitive-listening",
@@ -15383,7 +15435,7 @@
         },
         {
           "file": "apps/web/src/content/course.test.ts",
-          "contains": "every grammar discovery set and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time"
+          "contains": "every grammar discovery set, every stem set of one type and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time"
         }
       ],
       "gap": "Since 20.12.2026 «Відкрий правило сам(а)» (Home row, apps/web view `discovery`): 17 sets (6 on 20.12, 11 on 23.12.2026), 102 real sentences from UD Finnish-FTB (CC BY 4.0, attribution on screen), proofread by the AI language editor (rounds 2026-12-20-corpus and 2026-12-23-discovery). Four sentences with the form highlighted → own hypothesis (frozen; «Не знаю — покажи правило» is an honest path) → rule → one gap in an unseen sentence (first answer frozen, exact key + listed alternatives) → guided repair → key → own sentence (ungraded); 7 days later a check on a second unseen sentence before any example or rule — the method's measurement, recorded as `corpus d7`. Eleven new sets: passive, necessive, joka, essive, translative, ennen/jälkeen, comparative, paljon/vähän, -maan, indirect -ko, perfect; all stand in the course. Partial: one check per set, no further spacing; the corpus sentences are selected by hand, not levelled; no learner study of whether discovery beats a stated rule for these learners (DDL meta-analyses: benefits with wide heterogeneity, mostly short-term)."
@@ -15906,9 +15958,33 @@
         {
           "file": "apps/web/e2e/r08-learner.spec.ts",
           "contains": "R08 learner route: a task done today comes back the next day — first in the list and counted on Home — and a right first form is said as such; the same word in another meaning appears beside the key only once that task is done"
+        },
+        {
+          "file": "apps/web/e2e/stem-forms.spec.ts",
+          "contains": "the stem of a word: examples first and no rule before the first own form; a wrong form is named without the key, repaired once, and an unfinished run resumes"
+        },
+        {
+          "file": "apps/web/e2e/stem-forms.spec.ts",
+          "contains": "the stem of a word: seven days later four new words come before any key or rule, Home counts the check"
+        },
+        {
+          "file": "packages/domain/test/stem-forms.test.ts",
+          "contains": "every set is valid: three examples, six words, four new words a week later"
+        },
+        {
+          "file": "packages/domain/test/stem-forms.test.ts",
+          "contains": "the pattern is a decision, not a copy"
+        },
+        {
+          "file": "packages/domain/test/stem-forms.test.ts",
+          "contains": "a wrong form is named only as far as it can be told"
+        },
+        {
+          "file": "apps/web/src/content/stemForms.test.ts",
+          "contains": "neither the examples nor the rule give away a form the learner still has to build"
         }
       ],
-      "gap": "R08 separates case meaning, stem and rektio causes. In «Значення → форма» (since 20.12.2026) learners meet the same word in contrasting cases as separate tasks (kauppa: kaupassa/kauppaan/kaupasta; laukku: laukussa/laukkuun/laukusta; vesi: vedessä/vedeksi; ovi: ovea/oven), and after each key the forms of that word from tasks they already finished stand beside it with their meaning; untried ones are only counted, so no key is shown before an own answer. Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. After the second answer the contrasting forms stand together with their meanings and the deciding word marked by more than colour; the day-7 check uses new sentences. Still missing: stem contrasts beyond the 14 R08 tasks, a measured effect."
+      "gap": "R08 separates case meaning, stem and rektio causes. In «Значення → форма» (since 20.12.2026) learners meet the same word in contrasting cases as separate tasks (kauppa: kaupassa/kauppaan/kaupasta; laukku: laukussa/laukkuun/laukusta; vesi: vedessä/vedeksi; ovi: ovea/oven), and after each key the forms of that word from tasks they already finished stand beside it with their meaning; untried ones are only counted, so no key is shown before an own answer. Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. After the second answer the contrasting forms stand together with their meanings and the deciding word marked by more than colour; the day-7 check uses new sentences. Since 23.12.2026 «Основа слова» (second group) trains the stem itself: 21 proofread sets, 273 forms — consonant gradation (kauppa, katu, ilta types), -i, -si, -nen, -e, -as/-is, -us/-ys, -uus/-yys, plural partitive, verb types 1, 3, 4, 6 and the -i- past — with the ending given, unchanged words among the changing ones, a wrong stem told apart from a wrong ending, and four unseen words after 7 days. Still missing: these forms are written one word at a time, their use in free text and speech is not followed; no measured effect."
     },
     {
       "id": "real-world-interaction",
@@ -16315,9 +16391,17 @@
         {
           "file": "packages/domain/test/bottleneck.test.ts",
           "contains": "interleaving for real: the next task is never the form just practised while another form has a new task — a fresh family goes round its forms, a missed form alternates with the others"
+        },
+        {
+          "file": "packages/domain/test/stem-forms.test.ts",
+          "contains": "a mixed set asks only words that no set of one type has asked"
+        },
+        {
+          "file": "packages/domain/test/stem-forms.test.ts",
+          "contains": "the pattern is a decision, not a copy"
         }
       ],
-      "gap": "Interleaving across confusable forms is built into the workshop sets (cloze families); since 22.12.2026 the order holds across missions too — the workshop opens the first task of a set recomputed after every mission, and before that the first task was always the first form with a new task (inessiivi, inessiivi, inessiivi …) or the most-missed form back to back; now the form just practised never opens the next set while another form has a new task; the rektio practice cards are interleaved by case — due problem phrases and the next new card switch case (elatiivi / illatiivi / partitiivi …) instead of repeating one case in a block; chunks are deliberately not interleaved (research #27: forced interleaving of plain word lists did not help). Ordinary R06 cloze missions are now interleaved by grammar form too: the R06 order is kept, except that the next mission is never a second block of the form just finished today (the R06 top task moves one place and the learner sees why); a new day starts with the plain R06 order. Limits: the cloze bank has 2–5 tasks per form (71 tasks since 22.12.2026), so such blocks stay rare; no comparison with blocked order has been run (research #27 counter-evidence applies)."
+      "gap": "Interleaving across confusable forms is built into the workshop sets (cloze families); since 22.12.2026 the order holds across missions too — the workshop opens the first task of a set recomputed after every mission, and before that the first task was always the first form with a new task (inessiivi, inessiivi, inessiivi …) or the most-missed form back to back; now the form just practised never opens the next set while another form has a new task; the rektio practice cards are interleaved by case — due problem phrases and the next new card switch case (elatiivi / illatiivi / partitiivi …) instead of repeating one case in a block; chunks are deliberately not interleaved (research #27: forced interleaving of plain word lists did not help). Ordinary R06 cloze missions are now interleaved by grammar form too: the R06 order is kept, except that the next mission is never a second block of the form just finished today (the R06 top task moves one place and the learner sees why); a new day starts with the plain R06 order. Three mixed sets of «Основа слова» (23.12.2026) ask stem types side by side with words no single-type set has used, so the type has to be recognised; the single-type sets stay blocked on purpose, as a first meeting. Limits: the cloze bank has 2–5 tasks per form (71 tasks since 22.12.2026), so such blocks stay rare; no comparison with blocked order has been run (research #27 counter-evidence applies)."
     },
     {
       "id": "yki-mock",

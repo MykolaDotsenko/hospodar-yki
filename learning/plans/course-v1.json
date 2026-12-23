@@ -52,7 +52,8 @@
         {
           "kind": "form",
           "ids": [
-            "si-ystavani"
+            "si-ystavani",
+            "st-nainen"
           ]
         },
         {
@@ -71,8 +72,8 @@
       "return_id": "b1-clinic-013",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:322950f39729f9cb1649a27727facd8595fac9ba6d248f302c90e9c92694b29c"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:a8de14d3495e5b20be0bde84cb8faa784df30631554a8c5e11de6042e77df978"
       }
     },
     {
@@ -105,7 +106,8 @@
         {
           "kind": "form",
           "ids": [
-            "si-henkilo"
+            "si-henkilo",
+            "st-huone"
           ]
         },
         {
@@ -124,8 +126,8 @@
       "return_id": "a2-picture-waste-yard",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:78f6bcde9369018642eb92ce66c326321c372fd8a2b389c95f37fc3e58c37d77"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:0641576c124bd9529ecd7d00a408cbe04cb8e4891429396153129c75bdab7c80"
       }
     },
     {
@@ -159,7 +161,8 @@
         {
           "kind": "form",
           "ids": [
-            "cd-numeral-par"
+            "cd-numeral-par",
+            "st-kauppa"
           ]
         },
         {
@@ -178,8 +181,8 @@
       "return_id": "a2-picture-parcel-locker",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:a83828e94c14832b37be99fa5ebb6789c50d904b2eeb831dc205c4e251759677"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:38eb5d59ea3d4e81b7c54e818dc2625857716a62881783bfb2ac4e68e8aa7c19"
       }
     },
     {
@@ -213,7 +216,8 @@
         {
           "kind": "form",
           "ids": [
-            "cd-illative-direction"
+            "cd-illative-direction",
+            "st-ovi"
           ]
         },
         {
@@ -232,8 +236,8 @@
       "return_id": "a2-picture-library-reservations",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:5cda3e5b29b0f0059fcab7edaa04c8b51b3494cf303427b1c4380921ab1faf80"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:c4ac7193f3551ca1e8309dc37091aabfed0d605b81d145284103050953e971e4"
       }
     },
     {
@@ -267,7 +271,8 @@
         {
           "kind": "form",
           "ids": [
-            "si-paikka"
+            "si-paikka",
+            "st-ilta"
           ]
         },
         {
@@ -286,8 +291,8 @@
       "return_id": "a2-picture-tram-winter",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:05fe3871690e100840e452dc636591c1e7b195cd1b0cdd61e81bd401b0d56086"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:8973e3df24e13e7d86e54020d101fd69e005450b00a8b85239cbeed1777ff954"
       }
     },
     {
@@ -320,7 +325,8 @@
         {
           "kind": "form",
           "ids": [
-            "si-kello"
+            "si-kello",
+            "st-vesi"
           ]
         },
         {
@@ -339,8 +345,8 @@
       "return_id": "a2-picture-health-centre-doors",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:c9c639f7f802c54e3f85085d143805d84894f20b4f56aff99767e54010ef4c96"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:ea5ae07175278a96e27a99a4e7aba6d5aa7f8afab05da6f402dc836ab3328171"
       }
     },
     {
@@ -374,7 +380,8 @@
         {
           "kind": "form",
           "ids": [
-            "si-kuka-tekee"
+            "si-kuka-tekee",
+            "st-lukea"
           ]
         },
         {
@@ -393,8 +400,8 @@
       "return_id": "a2-picture-construction-site",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:5332942fd8294ae6bfbc4c76e59083cb64128d193e9ddd298bf488a55cc277e2"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:a47ba3bbc5bea81cd6827cfcf30a48d63a9fcb77545766bc6f602b606bd604bb"
       }
     },
     {
@@ -428,7 +435,8 @@
         {
           "kind": "form",
           "ids": [
-            "si-aika"
+            "si-aika",
+            "st-katu"
           ]
         },
         {
@@ -447,8 +455,8 @@
       "return_id": "a2-picture-ecopoint",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:10887f56595216577ed2421b9bd316605a594b2f99fb662ab41ac972a249035f"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:95fda477a20f3a22c7090c5aceb374c4de6cfc7501b31222be6e1b2659321dce"
       }
     },
     {
@@ -481,7 +489,8 @@
         {
           "kind": "form",
           "ids": [
-            "cd-kanssa-gen"
+            "cd-kanssa-gen",
+            "st-ajatella"
           ]
         },
         {
@@ -500,8 +509,8 @@
       "return_id": "a2-picture-kela",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:39e321d126776aae326cd23c52d569b038c0579e153985dcdad96c1271db80ef"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:11a584e17f9e86b39aff9609c43244b2676bd1bfe4c01c78754d806d1a13ffd6"
       }
     },
     {
@@ -755,7 +764,8 @@
           "kind": "form",
           "ids": [
             "cd-partitive-object",
-            "cd-maan"
+            "cd-maan",
+            "st-tavata"
           ]
         },
         {
@@ -774,8 +784,8 @@
       "return_id": "b1-picture-closed-underpass",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:ff96ffe9bfb4d6339fe720f0fd2fd20be5b3b1f26dc294dce85626f3d219a41b"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:8799f01515d807def45f32ee466a1d89243ddae301b1a7647192ff99eccfdcfd"
       }
     },
     {
@@ -919,7 +929,8 @@
           "kind": "form",
           "ids": [
             "cd-neg-existential",
-            "cd-paljon"
+            "cd-paljon",
+            "st-kallis"
           ]
         },
         {
@@ -938,8 +949,8 @@
       "return_id": "b1-picture-airport-recycling",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:8bbc34b4d17a5d4c0e3e4c4cde2e8cd9e556e3fc164fbc93e70cb3b14aab3cb0"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:5e6024ca0c625927fd6954c9fb4e00e06dc549ad3a3e7b7c66732bd4001b1e46"
       }
     },
     {
@@ -1136,7 +1147,8 @@
         {
           "kind": "form",
           "ids": [
-            "pk-onks"
+            "pk-onks",
+            "st-ravintoloita"
           ]
         },
         {
@@ -1155,8 +1167,8 @@
       "return_id": "opinion-006",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:be86ab610774e4b52262047708f6864850bd84e72c2b6f69f4c328d5cd13a69f"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:813b84e4b2a64d735d69614d4fb804edbf090da2cbf7062aa43d9f6a47318a57"
       }
     },
     {
@@ -1190,7 +1202,8 @@
         {
           "kind": "form",
           "ids": [
-            "pk-eiku"
+            "pk-eiku",
+            "st-maksaa"
           ]
         },
         {
@@ -1209,8 +1222,8 @@
       "return_id": "opinion-008",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:868ed65d28162e3d14162f402bbeaae532eb799a4a663eea7e7189b1a582d9d5"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:a54c74c8ae53c66703f7cb00ccd7cf7e402ac1b5a30d181cf72b57b7a62884ad"
       }
     },
     {
@@ -1244,7 +1257,8 @@
         {
           "kind": "form",
           "ids": [
-            "pk-me-mennaan"
+            "pk-me-mennaan",
+            "st-tarvita"
           ]
         },
         {
@@ -1263,8 +1277,8 @@
       "return_id": "opinion-010",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:c7b6ad2b624240a78ad988dc4ad6b6726cb220a9034c1c045f60c37505db4cb6"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:1f597226b15a8b5e6538e4a8750952ec57e96548eabcf056acdc26df172300ba"
       }
     },
     {
@@ -1298,7 +1312,8 @@
         {
           "kind": "form",
           "ids": [
-            "pk-oon"
+            "pk-oon",
+            "st-terveys"
           ]
         },
         {
@@ -1317,8 +1332,8 @@
       "return_id": "opinion-012",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:56903a89f8891aa8fab889dfc1175b436d59d75a6d0a3cb3153e6aacb4318ca0"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:926e2ff5e35fb21263049e1988f190453fbb71119326271e94fc9ea9049b9b95"
       }
     },
     {
@@ -1352,7 +1367,8 @@
         {
           "kind": "form",
           "ids": [
-            "col-tehda"
+            "col-tehda",
+            "st-kysymys"
           ]
         },
         {
@@ -1371,8 +1387,8 @@
       "return_id": "b1-react-009",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:8b4a7e841c534a84453a1157965e43a9600633918b8a21bfbb7f511b992c247f"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:5db6844cbd4bb5ce2f44a3b2f8687ce4e39510bcd74cac001d94d1763ae93ac0"
       }
     },
     {
@@ -1406,7 +1422,8 @@
         {
           "kind": "form",
           "ids": [
-            "col-huomio"
+            "col-huomio",
+            "st-taloja"
           ]
         },
         {
@@ -1425,8 +1442,8 @@
       "return_id": "opinion-015",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:b97cb151405f4c76151ca1bdb3ae7265e9abc2d26b20ad0544a18774863f4fe4"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:539da4f39697f54a61c3c34c97d6b9ba6dcd6e5a549fb34bf9bf20d5ecfb1d2d"
       }
     },
     {
@@ -1460,7 +1477,8 @@
         {
           "kind": "form",
           "ids": [
-            "col-ottaa"
+            "col-ottaa",
+            "st-puhelin"
           ]
         },
         {
@@ -1479,8 +1497,8 @@
       "return_id": "opinion-018",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:1b676049e6c98dc8bf3b6a9b9f76197d1f9dc35de99f9c2e9f8d61e5a947e4e6"
+        "round": "2026-12-23-stems",
+        "content_hash": "sha256:ac28b4d3835de7392545b98b4cf568e14813648ff7c431551d91eeca1c76ae3c"
       }
     }
   ]

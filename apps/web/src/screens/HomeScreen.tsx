@@ -7,6 +7,7 @@ import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { learnerR08Tasks } from "../content/r08.ts";
 import { inputSets } from "../content/structuredInput.ts";
+import { stemSets } from "../content/stemForms.ts";
 import { soundSets } from "../content/soundLength.ts";
 import { voiceSets } from "../content/voiceSentences.ts";
 import { discoverySets } from "../content/corpusDiscovery.ts";
@@ -153,8 +154,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
       note: `${countUk(libraryTexts.length, ["текст", "тексти", "текстів"])} ${LIBRARY_LEVELS[0]}–${LIBRARY_LEVELS[LIBRARY_LEVELS.length - 1]}: обери один із трьох і читай заради змісту`, to: "library" as HomeTarget }] : []),
     { id: "workshop", icon: "grammar", label: `Майстерня слабких місць${retestToday ? " · перевірка сьогодні" : weakSpots ? ` · слабких місць: ${weakSpots}` : ""}`,
       note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
-    ...(learnerR08Tasks.length + inputSets.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Форма і значення${r08Due + inputDue > 0 ? ` · на сьогодні: ${r08Due + inputDue}` : ""}`,
-      note: "Що змінює одне закінчення: спершу зрозуміти, потім написати", to: "meaning" as HomeTarget }] : []),
+    ...(learnerR08Tasks.length + inputSets.length + stemSets.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Форма і значення${r08Due + inputDue > 0 ? ` · на сьогодні: ${r08Due + inputDue}` : ""}`,
+      note: "Що змінює одне закінчення і як перед ним змінюється саме слово", to: "meaning" as HomeTarget }] : []),
     ...(discoverySets.length > 0 ? [{ id: "discovery", icon: "grammar" as IconName, label: `Відкрий правило сам(а)${discoveryDue > 0 ? ` · перевірка сьогодні: ${discoveryDue}` : ""}`,
       note: "Справжні фінські речення: форми слів, сталі звороти, розмовна мова — спершу твоя здогадка, потім правило", to: "discovery" as HomeTarget }] : []),
     ...(soundSets.length > 0 ? [{ id: "sounds", icon: "listening" as IconName, label: `Довгі й короткі звуки${soundDue > 0 ? ` · перевірка сьогодні: ${soundDue}` : ""}`,

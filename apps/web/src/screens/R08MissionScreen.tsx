@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceR08, completeMission, createR08Trial, discoveryModeNow, discoveryStatus, dueCards, inputOutcomes, localDate, restoreInputDraft, r08Draft, r08MeaningOf, r08MissionResult, r08ContrastSet, r08View, restoreR08Draft,
-  R08_CHOICE_UK, R08_FAMILY_UK, type InputMode, type InputSet, type LearnerState, type R08Event, type R08Session, type R08Task } from "@hospodar/domain";
+import { advanceR08, completeMission, createR08Trial, discoveryModeNow, discoveryStatus, dueCards, inputOutcomes, localDate, restoreInputDraft, r08Draft, r08MeaningOf, r08MissionResult, r08ContrastSet, r08View, restoreR08Draft, restoreStemDraft, stemOutcomes,
+  R08_CHOICE_UK, R08_FAMILY_UK, type InputMode, type InputSet, type LearnerState, type R08Event, type R08Session, type R08Task, type StemMode, type StemSet } from "@hospodar/domain";
 import { learnerR08Tasks } from "../content/r08.ts";
 import { inputByEar, inputSets } from "../content/structuredInput.ts";
+import { STEM_GROUPS, stemSets } from "../content/stemForms.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
-import { inputDrafts, r08Drafts } from "../storage/practiceDrafts.ts";
+import { inputDrafts, r08Drafts, stemDrafts } from "../storage/practiceDrafts.ts";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
@@ -14,6 +15,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { Uk } from "./DiscoveryScreen.tsx";
 import { InputReread, meaningUk, StructuredInputRun } from "./StructuredInputRun.tsx";
+import { StemReread, StemRun } from "./StemRun.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 /** A learner run saves through the ordinary mission store; a reviewer preview has none and records nothing. */
@@ -21,9 +23,11 @@ export interface R08Saving { repository: LearnerRepository; snapshot: Snap; onSa
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 /**
- * «Форма і значення»: two groups in the order input processing asks for — first understand what an ending says, then write it.
+ * «Форма і значення»: three groups — understand what an ending says, build the word in front of it, then decide and write both.
  * - «Що вирішує закінчення» (structured-input-grammar): sets of sentences whose meaning only one ending decides, read or
  *   heard; a day-7 check on new sentences (StructuredInputRun.tsx).
+ * - «Основа слова» (finnish-morph-contrast): the ending is given, the stem changes (kauppa → kaupassa); a day-7 check on
+ *   new words (StemRun.tsx).
  * - «Значення → форма» (R03/R08; explicit-context-grammar, finnish-morph-contrast): the proofread meaning → form tasks. A
  *   row is new, unfinished, due again today (1/3/7/14/30 after a wrong first form) or done.
  */
@@ -32,27 +36,40 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
   /** Opened from «Майстерня слабких місць» or a step of «Курс за темами» on one set: finishing or leaving it goes back there. */
   workshop?: { label: string; onBack: () => void } }) {
   const today = localDate();
-  const statusOf = (s: InputSet) => discoveryStatus(s, snapshot.state, today);
+  const statusOf = (s: { id: string }) => discoveryStatus(s, snapshot.state, today);
   const [open, setOpen] = useState<R08Task | null>(() => learnerR08Tasks.find(t => t.id === initialId) ?? null);
   const [run, setRun] = useState<{ set: InputSet; mode: InputMode } | null>(() => {
     const set = inputSets.find(s => s.id === initialId), mode = set ? discoveryModeNow(statusOf(set)) : null;
     return set && mode ? { set, mode } : null;
   });
+  const [stem, setStem] = useState<{ set: StemSet; mode: StemMode } | null>(() => {
+    const set = stemSets.find(s => s.id === initialId), mode = set ? discoveryModeNow(statusOf(set)) : null;
+    return set && mode ? { set, mode } : null;
+  });
+  const [stemRead, setStemRead] = useState<StemSet | null>(() => { const s = workshop ? stemSets.find(x => x.id === initialId) : null; return s && !discoveryModeNow(statusOf(s)) ? s : null; });
   const [reread, setReread] = useState<InputSet | null>(() => { const s = workshop ? inputSets.find(x => x.id === initialId) : null; return s && !discoveryModeNow(statusOf(s)) ? s : null; });
   const [byEar, setByEar] = useState(false);                                  // the learner's choice on this screen; not stored
-  const [last, setLast] = useState<"input" | "form" | null>(null);
-  useSubScreen(run ? `input:${run.set.id}` : reread ? `input:${reread.id}` : open ? `r08:${open.id}` : "list");
+  const [last, setLast] = useState<"input" | "stem" | "form" | null>(null);
+  useSubScreen(stem ? `stem:${stem.set.id}` : stemRead ? `stem:${stemRead.id}` : run ? `input:${run.set.id}` : reread ? `input:${reread.id}` : open ? `r08:${open.id}` : "list");
   // A finished run is a grammar mission: its card (kept beyond the recent history) or its record marks it as done.
   const known = new Set([...Object.keys(snapshot.state.cards), ...snapshot.state.attempts.map(a => a.taskId)]);
   const due = new Set(dueCards(snapshot.state, today).map(c => c.id));
   // Only a draft that would really be restored counts as unfinished (not one left behind by a run already saved).
-  const stored = r08Drafts.read(), storedInput = inputDrafts.read();
+  const stored = r08Drafts.read(), storedInput = inputDrafts.read(), storedStem = stemDrafts.read();
   const unfinished = new Set([...learnerR08Tasks.filter(t => restoreR08Draft(stored[t.id], t, snapshot.state.attempts)).map(t => t.id),
-    ...inputSets.filter(s => restoreInputDraft(storedInput[s.id], s, snapshot.state, today)).map(s => s.id)]);
+    ...inputSets.filter(s => restoreInputDraft(storedInput[s.id], s, snapshot.state, today)).map(s => s.id),
+    ...stemSets.filter(s => restoreStemDraft(storedStem[s.id], s, snapshot.state, today)).map(s => s.id)]);
   const rank = (t: R08Task) => unfinished.has(t.id) ? 0 : due.has(t.id) ? 1 : !known.has(t.id) ? 2 : 3;
   const ordered = [...learnerR08Tasks].sort((a, b) => rank(a) - rank(b));
-  const inputRank = (s: InputSet) => { const st = statusOf(s).state; return unfinished.has(s.id) ? 0 : st === "due" ? 1 : st === "new" ? 2 : st === "waiting" ? 3 : 4; };
+  const inputRank = (s: { id: string }) => { const st = statusOf(s).state; return unfinished.has(s.id) ? 0 : st === "due" ? 1 : st === "new" ? 2 : st === "waiting" ? 3 : 4; };
   const sets = [...inputSets].sort((a, b) => inputRank(a) - inputRank(b));
+  const stems = [...stemSets].sort((a, b) => inputRank(a) - inputRank(b) || Number(!!a.mixed) - Number(!!b.mixed));
+  if (stem) {
+    const next = stems.find(s => s.id !== stem.set.id && inputRank(s) < 3) ?? null;
+    return <StemRun key={`${stem.set.id}:${stem.mode}`} set={stem.set} mode={stem.mode} preview={false} onExit={workshop ? workshop.onBack : () => setStem(null)} exitLabel={workshop?.label}
+      saving={{ repository, snapshot, onSaved, onNext: next && !workshop ? () => setStem({ set: next, mode: discoveryModeNow(statusOf(next)) ?? "discover" }) : null }} />;
+  }
+  if (stemRead) return <StemReread set={stemRead} status={statusOf(stemRead)} state={snapshot.state} onExit={workshop ? workshop.onBack : () => setStemRead(null)} exitLabel={workshop?.label} />;
   if (run) {
     const next = sets.find(s => s.id !== run.set.id && inputRank(s) < 3) ?? null;
     return <StructuredInputRun key={`${run.set.id}:${run.mode}`} set={run.set} mode={run.mode} byEar={byEar && inputByEar(run.set)} preview={false} onExit={workshop ? workshop.onBack : () => setRun(null)} exitLabel={workshop?.label}
@@ -65,9 +82,9 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
       saving={{ repository, snapshot, onSaved, onNext: next ? () => setOpen(next) : null }} />;
   }
   // One group at a time: the one the learner came back from, else understanding first; a group with something due or unfinished is always open.
-  const busyInput = sets.some(s => inputRank(s) < 2), busyForm = ordered.some(t => rank(t) < 2);
-  const first = sets.some(s => inputRank(s) === 2) ? "input" : "form";
-  const isOpen = (g: "input" | "form") => (g === "input" ? busyInput : busyForm) || (last ? last === g : !busyInput && !busyForm && first === g);
+  const busyInput = sets.some(s => inputRank(s) < 2), busyStem = stems.some(s => inputRank(s) < 2), busyForm = ordered.some(t => rank(t) < 2);
+  const first = sets.some(s => inputRank(s) === 2) ? "input" : stems.some(s => inputRank(s) === 2) ? "stem" : "form";
+  const isOpen = (g: "input" | "stem" | "form") => ({ input: busyInput, stem: busyStem, form: busyForm })[g] || (last ? last === g : !busyInput && !busyStem && !busyForm && first === g);
   const tally = (dueToday: number, done: number) => `${dueToday > 0 ? ` · на сьогодні: ${dueToday}` : ""}${done > 0 ? ` · пройдено ${done}` : ""}`;
   const inputNote = (s: InputSet) => {
     const st = statusOf(s);
@@ -78,12 +95,21 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const o = inputOutcomes(s.id, snapshot.state.attempts).check;
     return o ? `пройдено · через тиждень: зрозуміло ${meaningUk(o.meaning)}, форма ${o.form ? "з першої спроби" : "ще не та"}` : "пройдено";
   };
+  const stemNote = (s: StemSet) => {
+    const st = statusOf(s);
+    if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
+    if (st.state === "new") return "ще не пройдено";
+    if (st.state === "due") return "перевірка сьогодні: нові слова, без правила";
+    if (st.state === "waiting") return `перевірка на нових словах — ${whenUk(st.opens, today)}`;
+    const o = stemOutcomes(s.id, snapshot.state.attempts).check;
+    return o ? `пройдено · через тиждень з першої спроби: ${o.right} з ${o.of}` : "пройдено";
+  };
   return (
     <section className="panel" data-accent="grammar" aria-labelledby="r08-list-title">
       <Eyebrow accent="grammar">Навчання · граматика</Eyebrow>
       <h1 id="r08-list-title">Форма і значення</h1>
-      <p>Одне закінчення змінює те, що сказано. Спершу навчися його помічати, потім пиши форму без підказки.</p>
-      <TrustNote many of={[...inputSets, ...learnerR08Tasks]}>Твій текст у кінці не оцінюється автоматично.</TrustNote>
+      <p>Одне закінчення змінює те, що сказано, а перед ним часто змінюється й саме слово. Спершу навчися це помічати, потім пиши форму без підказки.</p>
+      <TrustNote many of={[...inputSets, ...stemSets, ...learnerR08Tasks]}>Твій текст у кінці не оцінюється автоматично.</TrustNote>
       {sets.length > 0 && (
         <details className="part-rest" open={isOpen("input")} data-testid="meaning-input">
           <summary><span>Що вирішує закінчення · {countUk(sets.length, ["набір", "набори", "наборів"])}{tally(sets.filter(s => inputRank(s) === 1).length, sets.filter(s => statusOf(s).state === "done").length)}</span></summary>
@@ -108,6 +134,30 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
               );
             })}
           </ul>
+        </details>
+      )}
+      {stems.length > 0 && (
+        <details className="part-rest" open={isOpen("stem")} data-testid="meaning-stem">
+          <summary><span>Основа слова · {countUk(stems.length, ["набір", "набори", "наборів"])}{tally(stems.filter(s => inputRank(s) === 1).length, stems.filter(s => statusOf(s).state === "done").length)}</span></summary>
+          <p className="muted">Закінчення дано, а слово перед ним треба змінити. Шість слів у реченнях, правило й твій текст. Через 7 днів — чотири нові слова.</p>
+          {STEM_GROUPS.map(g => ({ ...g, sets: stems.filter(g.of) })).filter(g => g.sets.length > 0).map(g => (
+            <div key={g.id}>
+              <h2 className="stem-group">{g.title_uk}</h2>
+              <ul className="choices" aria-label={g.title_uk}>
+                {g.sets.map(s => {
+                  const st = statusOf(s), runs = unfinished.has(s.id) || discoveryModeNow(st) !== null;
+                  return (
+                    <li key={s.id}><button type="button" className="choice" data-opens={`stem:${s.id}`}
+                      onClick={() => { setLast("stem"); if (runs) setStem({ set: s, mode: discoveryModeNow(st) ?? "discover" }); else setStemRead(s); }}>
+                      <span><Uk text={s.title_uk} /></span>
+                      {(st.state === "waiting" || st.state === "done") && <span className="choice-uk"><Uk text={s.focus_uk} /></span>}   {/* the focus shows the change: only after the first run, never before the check */}
+                      <small>{s.level} · {stemNote(s)}{runs ? "" : " · переглянути слова і правило"}</small>
+                    </button></li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </details>
       )}
       <details className="part-rest" open={isOpen("form")} data-testid="meaning-form">

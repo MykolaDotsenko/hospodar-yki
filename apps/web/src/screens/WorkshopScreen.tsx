@@ -1,5 +1,6 @@
 import { HOSPODAR_WORKSHOP, localDate, workshopStatus, type FamilyStatus, type LearnerState } from "@hospodar/domain";
 import { exercises } from "../content/cloze.ts";
+import { familyStems } from "../content/stemForms.ts";
 import { FAMILIES, familyInfo, familyInput, tagLabel, workshopItems } from "../content/workshop.ts";
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
@@ -43,7 +44,7 @@ export function WorkshopScreen({ state, guide = false, open, onMeaning, onHome }
       )}
       <OwnTextRepeats {...repeats} statuses={statuses} open={open} />
       <ul className="workshop-list">
-        {statuses.map(s => <Family key={s.family} s={s} primary={s.family === firstBottleneck} open={open} input={onMeaning ? familyInput(s.family, state) : null} onMeaning={onMeaning} />)}
+        {statuses.map(s => <Family key={s.family} s={s} primary={s.family === firstBottleneck} open={open} input={onMeaning ? familyInput(s.family, state) : null} stems={onMeaning ? familyStems(s, state) : null} onMeaning={onMeaning} />)}
       </ul>
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
@@ -76,8 +77,8 @@ function OwnTextRepeats({ rows, of, statuses, open }: ReturnType<typeof repeatsI
   );
 }
 
-function Family({ s, primary, open, input, onMeaning }: { s: FamilyStatus; primary: boolean; open: (id: string) => void;
-  input: ReturnType<typeof familyInput>; onMeaning?: (setId: string) => void }) {
+function Family({ s, primary, open, input, stems, onMeaning }: { s: FamilyStatus; primary: boolean; open: (id: string) => void;
+  input: ReturnType<typeof familyInput>; stems: ReturnType<typeof familyStems>; onMeaning?: (setId: string) => void }) {
   const info = familyInfo(s.family);
   const cta = s.retestDue ? "Пройти перевірку на новому завданні" : s.isBottleneck ? "Почати набір" : "Потренувати";
   return (
@@ -99,6 +100,13 @@ function Family({ s, primary, open, input, onMeaning }: { s: FamilyStatus; prima
         <button type="button" className="choice" data-testid={`workshop-meaning-${s.family}`} onClick={() => onMeaning(input.set.id)}>
           <span>{input.due ? "Перевірка сьогодні" : "Спершу зрозумій"}: <Uk text={input.set.title_uk} /></span>
           <small>{input.due ? "Нові речення, без правила" : "П'ять речень, у яких усе вирішує закінчення, потім твоя форма"}</small>
+        </button>
+      )}
+      {/* …and where the missed forms are about the stem itself (finnish-morph-contrast), the set of that type */}
+      {s.isBottleneck && !s.retestDue && stems && onMeaning && (
+        <button type="button" className="choice" data-testid={`workshop-stem-${s.family}`} onClick={() => onMeaning(stems.set.id)}>
+          <span>{stems.due ? "Перевірка сьогодні" : "Основа слова"}: <Uk text={stems.set.title_uk} /></span>
+          <small>{stems.due ? "Чотири нові слова, без правила" : "Що змінюється перед закінченням: шість слів у реченнях"}</small>
         </button>
       )}
       {s.set.length > 0 ? (
