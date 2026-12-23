@@ -9117,6 +9117,173 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-keskustelu",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-keskustelu.md",
+      "not_checked_uk": "Перевірено субтитри 15 уривків, 45 питань із ключами, цитатами й поясненнями, розмовні форми, пояснення слів, завдання «Тепер ти» і шість тем курсу, куди додано уривки. Запису ніхто не слухав: субтитри звірено з трьома програмами розпізнавання й автоматично зі звуком.",
+      "files": [
+        "learning/exercises/b1/audio-long/human-talk-v1.json",
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-puheen-perusteella"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-haastattelu"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-puhumaan-oppii-puhumalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kitara"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-jatsibandi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kielisopimus"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-viisi-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-nyt-puhutaankin-englantia"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-hyvaa-huomenta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-joka-paiva-suomeksi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-luokka-ja-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ensi-viikon-tavoite"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-jokainen-voi-auttaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-selviytymisen-taso"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-viesti-menee-perille"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-puheen-perusteella"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-haastattelu"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-puhumaan-oppii-puhumalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kitara"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-jatsibandi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kielisopimus"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-viisi-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-nyt-puhutaankin-englantia"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-hyvaa-huomenta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-joka-paiva-suomeksi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-luokka-ja-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-ensi-viikon-tavoite"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-jokainen-voi-auttaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-selviytymisen-taso"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-viesti-menee-perille"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-society"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

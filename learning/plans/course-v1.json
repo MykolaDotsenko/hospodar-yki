@@ -542,7 +542,8 @@
           "kind": "listening",
           "ids": [
             "01-mina-ja-taustani-notice",
-            "novella-serhiin-unelma"
+            "novella-serhiin-unelma",
+            "talk-kitara"
           ]
         },
         {
@@ -579,8 +580,8 @@
       "return_id": "b1-react-007",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kertomukset",
-        "content_hash": "sha256:286d06da6e7d5b6b4fc6c541dbbab7226b30034b835c411c57de41f847ee08cb"
+        "round": "2026-12-23-keskustelu",
+        "content_hash": "sha256:b48dddddf6f26494409d9167be6f0d0cd6b8677a7410b66e267f71ef8c1467e7"
       }
     },
     {
@@ -656,7 +657,8 @@
           "kind": "listening",
           "ids": [
             "03-kaupat-ja-palvelut-notice",
-            "novella-hengeton"
+            "novella-hengeton",
+            "talk-joka-paiva-suomeksi"
           ]
         },
         {
@@ -693,8 +695,8 @@
       "return_id": "b1-picture-local-services",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kertomukset",
-        "content_hash": "sha256:eff6f9f638039bc2e8d27f03c51835039613b6bd0d05d4f09a7dccff54082403"
+        "round": "2026-12-23-keskustelu",
+        "content_hash": "sha256:92fdc27c8b585276922015d090760958fd014c51f10dee481785e6a98d5e21a7"
       }
     },
     {
@@ -998,7 +1000,8 @@
           "kind": "listening",
           "ids": [
             "09-yhteiskunta-notice",
-            "novella-arviointi-yllattaa"
+            "novella-arviointi-yllattaa",
+            "talk-hyvaa-huomenta"
           ]
         },
         {
@@ -1035,8 +1038,8 @@
       "return_id": "b1-picture-police",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kertomukset",
-        "content_hash": "sha256:7f2b61f7f28b355ce059424cb2f94460e99bab74588e21a3014d942138afb977"
+        "round": "2026-12-23-keskustelu",
+        "content_hash": "sha256:b58bba9d0148dfae63891bf6411eec9fa84f103bc8c41210205701550eecb38d"
       }
     },
     {
@@ -1055,7 +1058,8 @@
           "kind": "listening",
           "ids": [
             "b1plus-nimi",
-            "novella-hyrisen-kuin-moottori"
+            "novella-hyrisen-kuin-moottori",
+            "talk-viisi-kielta"
           ]
         },
         {
@@ -1091,8 +1095,8 @@
       "return_id": "opinion-002",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-objekti",
-        "content_hash": "sha256:1484e30ba42d212e5115e7f5844a66c309c0cb8f3a6acf2b1bcc251be7ba9657"
+        "round": "2026-12-23-keskustelu",
+        "content_hash": "sha256:953969ba82a42afcf92834257fe87d0c16aa2218a7dc76bda37122e0e26d801a"
       }
     },
     {
@@ -1393,7 +1397,8 @@
           "kind": "listening",
           "ids": [
             "b1plus-kehityskeskustelu",
-            "vx-tyo"
+            "vx-tyo",
+            "talk-haastattelu"
           ]
         },
         {
@@ -1430,8 +1435,8 @@
       "return_id": "b1-react-009",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-sanan",
-        "content_hash": "sha256:506014fce67293dd5ed56806eb44177a7487bcd4c783a68e7fa3829bf274e0e5"
+        "round": "2026-12-23-keskustelu",
+        "content_hash": "sha256:1dbe78fcb843823b59d9eb185a86cfd25bea80f58bcd72dee4fb6ad21ee4df7b"
       }
     },
     {
@@ -1506,7 +1511,8 @@
           "kind": "listening",
           "ids": [
             "b1-read-inference-005-audio",
-            "vx-viranomaiset"
+            "vx-viranomaiset",
+            "talk-nyt-puhutaankin-englantia"
           ]
         },
         {
@@ -1542,8 +1548,8 @@
       "return_id": "opinion-018",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-ajatukset",
-        "content_hash": "sha256:bc60bbd1462786fbf5bdba7e3bfc1f25a42657241b51af9615a88e40dd99842e"
+        "round": "2026-12-23-keskustelu",
+        "content_hash": "sha256:cf0aa03a5118d5956312c318d6ff876977a22abd2abe61b2649777dd996f509e"
       }
     }
   ]

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { listeningReducer, secondListens, startListening, type ListeningSession } from "@hospodar/domain";
-import { listeningLessons, novellaLessons } from "../content/listening.ts";
+import { listeningLessons, novellaLessons, talkLessons } from "../content/listening.ts";
 import { listeningFingerprint, listeningPayload, validListeningDraft } from "./listeningDraft.ts";
 
 const lesson = listeningLessons[0]!;
@@ -109,7 +109,7 @@ describe("LEARN listening in parts (UIO-02): the checkpoint replays the alternat
   it("every LEARN long lesson with cues and evidence has parts; a lesson without them has none", () => {
     expect(listeningLessons.filter(l => l.parts).map(l => l.id)).toEqual(
       ["b1long-03-verkkokaupan-palautus", "b1long-04-muuttunut-bussireitti", "b1long-05-taloyhtion-pihatalkoot", "b1long-06-uimahallin-uusi-ryhma",
-        "b1plus-nimi", "b1plus-yksio", "b1plus-kehityskeskustelu", "video-jenni", "video-claes", "video-kinola", ...novellaLessons.map(l => l.id)]);
+        "b1plus-nimi", "b1plus-yksio", "b1plus-kehityskeskustelu", "video-jenni", "video-claes", "video-kinola", ...novellaLessons.map(l => l.id), ...talkLessons.map(l => l.id)]);
     expect(P.parts!.map(p => p.questionIds.length)).toEqual([1, 2, 1]);
     expect(whole.parts).toBeUndefined();
     // Derived, not content: the unit serialises exactly as its repository file (the editor check is bound to that hash).

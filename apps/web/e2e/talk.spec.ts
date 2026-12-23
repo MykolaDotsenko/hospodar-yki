@@ -1,0 +1,62 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "./fixtures";
+import { answerLessonQuestions } from "./helpers.ts";
+
+/** Passages of an unscripted conversation (CURATED-09, kirja-puhe, evidence-guided-listening). */
+const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
+  .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
+async function openTalk(page: Page, level: string, title: RegExp) {
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  const group = page.getByTestId(`talks-${level}`);
+  await group.waitFor({ state: "attached" });
+  for (const d of [group, ...await group.locator("details").all()]) await d.evaluate(x => { (x as HTMLDetailsElement).open = true; });
+  await group.getByRole("button", { name: title }).click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();
+}
+
+test("unscripted conversation (kirja-puhe): own answers without the text; then the text as it was said, the written forms recalled before they are shown, and an own turn aloud", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openTalk(page, "B1", /Esimerkki opiskelijoille/);
+  await expect(page.getByText(/жива розмова без сценарію, звичайний темп/)).toBeVisible();
+  await expect(page.getByText(/Johanna Granlund, Terhi Tapaninen, Maiju Paldán/)).toBeVisible();
+  await expect(page.getByText(/CC BY 4\.0/)).toBeVisible();
+  await expect(page.locator(".transcript, .line-now, audio track")).toHaveCount(0);                 // nothing of the text in the task
+  await expect(page.getByTestId("spoken-forms")).toHaveCount(0);
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  await page.getByRole("button", { name: "До питань" }).click();
+  await answerLessonQuestions(page, 2);
+  await page.getByRole("button", { name: /Послухати ще раз із текстом і субтитрами/ }).click();
+  await expect(page.getByTestId("answer-places").locator("mark")).toHaveCount(2);
+  await expect(page.getByTestId("captions-note")).toContainText("на слух текст ніхто не звіряв");
+  const forms = page.getByTestId("spoken-forms");
+  await expect(forms.getByText("semmonen", { exact: true })).toBeVisible();
+  await expect(forms.getByText("sellainen", { exact: true })).toHaveCount(0);                       // the learner recalls first
+  await forms.getByRole("button", { name: "Показати, як пишуть" }).click();
+  await expect(forms.getByText("sellainen", { exact: true })).toBeVisible();
+  await expect(forms).toContainText("Обидві форми правильні");
+  await expect.poll(() => page.evaluate(() => document.activeElement !== document.body)).toBe(true);           // the pressed button is gone, the focus is not
+  expect(await serious(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
+  await expect(page.getByTestId("own-turn")).toContainText("Оцінки немає");
+});
+
+test("unscripted conversation: the list groups the passages by level at 320 px, and a real playback runs (Chromium decodes the MP3)", async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await expect(page.getByRole("heading", { name: "Жива розмова" })).toBeVisible();
+  await expect(page.getByTestId("talks").locator(":scope > details")).toHaveCount(3);
+  expect(await serious(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await openTalk(page, "B1+", /^Kumpaa kieltä nyt puhutaan/);
+  test.skip(browserName !== "chromium", "real decoding of MP3 is checked where the browser build has the codec");
+  await page.getByRole("button", { name: /текст \(підтримка\)/i }).first().click();
+  const audio = page.locator("audio");
+  await audio.evaluate(a => { (a as HTMLAudioElement).muted = true; void (a as HTMLAudioElement).play(); });
+  await expect.poll(() => audio.evaluate(a => (a as HTMLAudioElement).currentTime), { timeout: 15_000 }).toBeGreaterThan(1);
+  await expect(page.getByTestId("line-now").locator("[lang=fi]")).toBeVisible({ timeout: 10_000 });
+});
