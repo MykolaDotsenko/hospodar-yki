@@ -15,7 +15,7 @@ import { clinicItems } from "./writingClinic.ts";
 import { PRACTICE_KINDS, practiceCards } from "./practice.ts";
 import { briefSets } from "./briefs.ts";
 import { toldSets } from "./toldStories.ts";
-import { listeningLessons, isNovella } from "./listening.ts";
+import { listeningLessons, isNovella, isTalk } from "./listening.ts";
 import { externalMissions } from "./externalMissions.ts";
 import { EXTERNAL_MISSION_PLACE } from "./externalMissionPlaces.ts";
 import { missionTitle, pictureMissions } from "./pictureMissions.ts";
@@ -91,7 +91,7 @@ for (const l of listeningLessons) {
   const p = placeOfTheme((l as unknown as { topic?: string }).topic); if (!p) continue;      // literature stories belong to no place
   const prefix = questionPrefix(l.questions.map(q => q.id));
   indexItems.push({ itemId: prefix, place: p, skill: "listening" });
-  questsBy.get(p)!.push({ view: "listening", part: "listening", skill: "listening", itemId: l.id, taskPrefix: prefix, kindUk: isVideoLesson(l) ? "Відео" : isNovella(l) ? "Новела" : "Аудіювання", title: l.title_fi, titleLang: "fi" });
+  questsBy.get(p)!.push({ view: "listening", part: "listening", skill: "listening", itemId: l.id, taskPrefix: prefix, kindUk: isVideoLesson(l) ? "Відео" : isNovella(l) ? "Новела" : isTalk(l) ? "Жива розмова" : "Аудіювання", title: l.title_fi, titleLang: "fi" });
 }
 /** «Коротко на слух»: one set per theme. Its record is a mission, so it opens the door like any own attempt; never a step of «Ціла справа». */
 for (const s of briefSets) {

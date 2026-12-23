@@ -108,7 +108,7 @@ test("A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts 
   await expect(page.locator("img")).toHaveCount(1);                                             // only the brand mark remains
   await expect(page.getByText(/Kuuntele ilmaus/)).toHaveCount(0);
   await expect(page.getByText("Voisitko sanoa uudelleen, kiitos?")).toHaveCount(0);
-  await expect(page.getByText("Тепер автобус: попроси повторити назву зупинки.")).toBeVisible();
+  await expect(page.getByText("Тепер кав'ярня: попроси повторити ціну.")).toBeVisible();
   await expect(page.getByTestId("voice-later")).toHaveCount(0);
   await page.getByLabel(/без фото й підказок/).fill("Anteeksi, voitko sanoa pysäkin nimen uudelleen?");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();

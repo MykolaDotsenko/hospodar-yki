@@ -9,7 +9,8 @@ import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
 import { Icon } from "../ui/icons.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { WordPicture } from "../ui/WordPicture.tsx";
-import { WordForm, wordErrorUk, WordListPaste } from "./WordForm.tsx";
+import { WordForm, WordListPaste } from "./WordForm.tsx";
+import { wordErrorUk } from "../ui/wordErrorUk.ts";
 import { InSentence, nameable, OwnSentence, SentenceRecording, WordForms, WordPairs, WordStudy, type StudyProps } from "./WordStudy.tsx";
 
 const FORMS = ["слово", "слова", "слів"] as const;

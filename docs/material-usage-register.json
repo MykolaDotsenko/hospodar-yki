@@ -156,6 +156,20 @@
       "found": 17,
       "added": 8,
       "record": "sources/audio/SEARCH-ROUND-2026-12-23-KOHTAUKSET.md"
+    },
+    {
+      "date": "2026-12-23",
+      "scope_uk": "Жива розмова без сценарію: із подкасту трьох викладачів фінської (TAMK, aoe.fi 4870, CC BY 4.0) вирізано 15 уривків, 10 хв. Текст, питання, пояснення слів і пари «так кажуть — так пишуть» зроблено тут.",
+      "found": 1,
+      "added": 1,
+      "record": "sources/audio/SEARCH-ROUND-2026-12-23-KESKUSTELU.md"
+    },
+    {
+      "date": "2026-12-23",
+      "scope_uk": "Нові голоси для «Живої розмови»: з двох подкастів на aoe.fi (657, Sotepeda 24/7; 2606, LAB-ammattikorkeakoulu; обидва CC BY-SA 4.0) вирізано 16 уривків, 10,7 хв, про справи в інтернеті, навчання й дім зустрічей у Тампере. Текст, питання й пояснення слів зроблено тут.",
+      "found": 53,
+      "added": 2,
+      "record": "sources/audio/SEARCH-ROUND-2026-12-23-AANET.md"
     }
   ],
   "items": [

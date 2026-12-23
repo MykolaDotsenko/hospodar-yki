@@ -207,7 +207,7 @@ test("a B1+ course recording plays, asks its four questions before the text and 
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
   await page.getByRole("button", { name: "Назад до блоку" }).last().click();
-  await expect(page.getByTestId("course-step-listening")).toContainText("зроблено 1 з 2");
+  await expect(page.getByTestId("course-step-listening")).toContainText("зроблено 1 з 3");
   await page.getByTestId("course-step-listening").click();
   await expect(page.locator("main").getByText("Hyrisen kuin moottori").first()).toBeVisible();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();

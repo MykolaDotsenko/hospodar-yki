@@ -615,6 +615,9 @@ textarea.plan-notes { width: 100%; padding: 12px 14px; border: 1.5px solid var(-
 .scenario-steps li[data-status="todo"] { color: var(--ink); }
 /* Graduated task sequencing: same situation, constraints added one at a time */
 .stepup { border-top: 2px solid var(--ink); padding-top: var(--space-sm); margin: var(--space-lg) 0; }
+/* Speaking and silence of a recorded round (fluency-432): one time scale for all rounds; the numbers stand beside it in words */
+.pause-strip { display: block; width: 100%; height: 12px; margin: var(--space-sm) 0; border-bottom: 1px solid var(--stroke); fill: var(--navy); }
+.stops li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-sm); }
 .stepup-constraints { padding-left: 1.4rem; display: grid; gap: var(--space-xs); }
 .stepup-constraints li[data-new="yes"] { font-weight: 700; }
 /* Strategic audio notes: quiet, optional, like exam note paper */

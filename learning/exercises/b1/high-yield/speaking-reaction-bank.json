@@ -956,7 +956,7 @@
       ],
       "model_answer_fi": "Hei, soitan huoneesta 214. Täällä on todella kylmä, eikä lämmitys toimi. Voisiko joku tulla katsomaan sitä, tai voisinko saada toisen huoneen?",
       "feedback_uk": "Запропонуй два рішення: тоді легше погодитися.",
-      "transfer_prompt_fi": "Hotellin naapurihuoneessa juhlitaan vielä puoliltaöin.",
+      "transfer_prompt_fi": "Vuokrasit lomalla polkupyörän, mutta sen jarrut eivät toimi.",
       "mode": "speaking_roleplay",
       "training_only": true,
       "model_is_official_yki_answer": false,
@@ -964,8 +964,8 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-reactions",
-        "content_hash": "sha256:82f2bbd1bc1d5e6fc8f13ae5478981e50b27ffc35de079f9b024613763842f74"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:9983cf1d09080181db8b40eb68b29130a8d0e4743ae899804595e4f626d31e92"
       }
     },
     {
@@ -1155,16 +1155,16 @@
       "level": "A2.2-B1+",
       "domain": "work",
       "act": "congratulate",
-      "stimulus_fi": "Työkaverisi kertoo, että hän on saanut vakituisen työpaikan.",
+      "stimulus_fi": "Työkaverisi kertoo, että hänet on valittu vuoden työntekijäksi.",
       "objective_uk": "Привітай, скажи, чому це заслужено, і запропонуй відсвяткувати.",
       "required_functions_fi": [
         "onnittele tai kehu",
         "kerro, mikä ilahdutti",
         "jatka keskustelua"
       ],
-      "model_answer_fi": "Hienoa, onneksi olkoon! Olet todella ansainnut sen, koska teet niin hyvää työtä. Pitäisikö meidän juhlia sitä perjantaina yhteisellä lounaalla?",
+      "model_answer_fi": "Hienoa, onneksi olkoon! Olet todella ansainnut sen, koska osaat kuunnella muita. Pitäisikö meidän juhlia sitä perjantaina yhteisellä lounaalla?",
       "feedback_uk": "«Olet ansainnut sen» — фраза, яку варто мати напоготові.",
-      "transfer_prompt_fi": "Työkaverisi jää eläkkeelle, ja tänään on hänen viimeinen työpäivänsä.",
+      "transfer_prompt_fi": "Kurssikaverisi kertoo, että hän pääsi ajokokeesta läpi kolmannella kerralla.",
       "mode": "speaking_roleplay",
       "training_only": true,
       "model_is_official_yki_answer": false,
@@ -1172,8 +1172,8 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-reactions",
-        "content_hash": "sha256:7af5af26dd3c449e34f1a321fcb58ceb28ab7c10868ef17e635c48abee9ba07e"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:bfeea926594ac5b2ef20177a6b17b7e28499b4efea14567a27867722564a455a"
       }
     },
     {
@@ -1320,7 +1320,7 @@
       ],
       "model_answer_fi": "Hei, sain teiltä kirjeen, mutta en ymmärrä, mitä minun pitää tehdä. Voisitteko selittää sen helpommalla suomella? Onko asialla kiire?",
       "feedback_uk": "Попросити простіших слів — нормально, це не слабкість.",
-      "transfer_prompt_fi": "Virkailija puhuu niin nopeasti, ettet ymmärrä häntä.",
+      "transfer_prompt_fi": "Täytät virastossa lomaketta etkä tiedä, mitä yhteen kohtaan pitää kirjoittaa. Kysy virkailijalta.",
       "mode": "speaking_roleplay",
       "training_only": true,
       "model_is_official_yki_answer": false,
@@ -1328,8 +1328,8 @@
       "audio_status": "text_only_can_be_read_by_fi_voice",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-reactions",
-        "content_hash": "sha256:35c82349934ab3b33c27ccc489f60f9b3fe66b815cc81dcfab3ad97db5c54d7f"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:ffff8a7cc4decaaa405b1acaaef1b922f750de72fdc19df010dc06b3b62ca17e"
       }
     },
     {

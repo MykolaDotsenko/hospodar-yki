@@ -1288,7 +1288,7 @@
         }
       ],
       "model_fi": "Moi Emma!\n\nHyvää syntymäpäivää! Olen todella pahoillani, mutta en pääse juhliisi tänä iltana. Minulla on kuumetta ja kurkku on kipeä, enkä halua, että muutkin sairastuvat.\n\nHaluaisin silti juhlia kanssasi. Sopisiko sinulle, että vien sinut ensi viikolla kahville ja kakulle, kun olen terve? Minulle käy esimerkiksi keskiviikko tai perjantai.\n\nPidä hauskaa illalla!\n\nTerveisin\nNadiia",
-      "transfer_fi": "Kirjoita ystävällesi, joka on sairaana kotona. Kysy hänen vointiaan, tarjoa konkreettista apua ja kerro, milloin voit tulla.",
+      "transfer_fi": "Lupasit auttaa ystävääsi muutossa lauantaina, mutta et pääsekään. Kirjoita hänelle. Pahoittele, kerro syy ja ehdota, miten voit auttaa jonain toisena päivänä.",
       "feedback_uk": "Відмова другові: вибачення, коротка причина, привітання і одразу пропозиція, коли надолужите.",
       "model_visibility": "after_attempt",
       "draft_status": "deliberately_incomplete_with_errors",
@@ -1302,8 +1302,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-writing",
-        "content_hash": "sha256:4e77781df7c0c2aa051e81fe8211857ad19a86e0c00837829f07a7ce91f15d3f"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:3acb49878d71cfd101faf39f0a37ad7d894dd3322dee51a2eb7d9a2061667537"
       }
     },
     {
@@ -1538,7 +1538,7 @@
         }
       ],
       "model_fi": "Minun mielestäni paras ratkaisu on tehdä osa viikosta töitä kotona ja osa työpaikalla. Etätyössä säästyy aikaa, koska ei tarvitse matkustaa töihin, ja kotona on helpompi keskittyä vaikeisiin tehtäviin. Toisaalta kotona on yksin, eikä kieli kehity, jos ei puhu työkavereiden kanssa. Minulle se on tärkeää, koska opin suomea juuri kahvitauoilla. Siksi tekisin etätyötä korkeintaan kaksi päivää viikossa.",
-      "transfer_fi": "Kirjoita mielipide siitä, pitäisikö työpaikalla puhua vain suomea, vaikka kaikki osaisivat englantia.",
+      "transfer_fi": "Kirjoita mielipide siitä, onko parempi työskennellä yksin vai yhdessä muiden kanssa.",
       "feedback_uk": "На питання «А краще за Б?» можна відповісти й «частково»: головне — сказати це прямо і пояснити.",
       "model_visibility": "after_attempt",
       "draft_status": "deliberately_incomplete_with_errors",
@@ -1552,8 +1552,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-writing",
-        "content_hash": "sha256:e1ead6489c08ae1476f53acbc66ccd7ffea7808de56f4ebea17c66aa8a154ec7"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:f3bda83f045c9bfc40f2978917466b605cc406fe7bd7fe3052230458f8cef584"
       }
     },
     {
@@ -1688,7 +1688,7 @@
         }
       ],
       "model_fi": "Minun mielestäni vaatteet ja huonekalut kannattaa ostaa käytettyinä aina, kun se on mahdollista. Ensinnäkin käytetty tavara on paljon halvempaa: ostin sohvan kirpputorilta kahdellakymmenellä eurolla. Toiseksi se säästää luontoa, koska uutta tavaraa ei tarvitse valmistaa eikä vanhaa heittää pois. Patjan ostaisin kuitenkin uutena, koska sen pitää olla puhdas ja sopia juuri minulle. Muuten valitsen ensin käytetyn.",
-      "transfer_fi": "Kirjoita mielipide siitä, pitäisikö kaupoissa kieltää muovikassit kokonaan.",
+      "transfer_fi": "Kirjoita mielipide siitä, kannattaako rikkinäinen puhelin korjata vai ostaa tilalle uusi.",
       "feedback_uk": "Власний приклад (диван за двадцять євро) переконує краще, ніж загальне «це дешево».",
       "model_visibility": "after_attempt",
       "draft_status": "deliberately_incomplete_with_errors",
@@ -1702,8 +1702,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-writing",
-        "content_hash": "sha256:68a19fbdde0d9530d235bbfb8eda80b42bf7469fa342019465f1abacf6d2a7cd"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:9adf1a7d58637f8078ddccbdbf844f732ba733beb5d22991cc4cf52e77aaa910"
       }
     },
     {
@@ -1788,7 +1788,7 @@
         }
       ],
       "model_fi": "Hei!\n\nOlen Marko Petrenkon äiti luokalta 3B. Pyydän Markolle lupaa olla poissa koulusta 14.–16.5. Matkustamme sukulaisten luo Puolaan, koska isoäitini täyttää 80 vuotta ja koko suku kokoontuu.\n\nVoisitko kertoa, mitä tehtäviä Markon pitää tehdä matkan aikana? Huolehdin siitä, että hän tekee ne. Marko palaa kouluun maanantaina 19.5.\n\nYstävällisin terveisin\nOksana Petrenko",
-      "transfer_fi": "Kirjoita päiväkodin johtajalle ja kysy vapaata hoitopaikkaa lapsellesi. Kerro lapsen ikä, milloin tarvitset paikan ja mitä kieliä lapsi puhuu.",
+      "transfer_fi": "Haluaisit järjestää lapsesi luokalle pelipäivän koulun liikuntasalissa lauantaina. Kirjoita rehtorille. Kerro, mihin aikaan ja miksi tarvitset salia, pyydä lupaa ja kysy, mitä salin käyttö maksaa.",
       "feedback_uk": "Лист учителеві: чия дитина і з якого класу, точні дні, причина, прохання про дозвіл і питання про завдання.",
       "model_visibility": "after_attempt",
       "draft_status": "deliberately_incomplete_with_errors",
@@ -1802,8 +1802,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-writing",
-        "content_hash": "sha256:5aa499478d3411c4ecffb598d3440e5c83253ab62d67f74025676568556f440e"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:ace0c852a272fab403bbaef709cf19a7b5caa996a11c7e87b7f516093e4422ce"
       }
     },
     {

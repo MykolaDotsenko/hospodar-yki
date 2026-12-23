@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, scheduleMarkedWords, startListening,
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError, knownTaskIds } from "@hospodar/domain";
-import { alternatesFor, anchorsFor, creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, novellaLessons, videoLessonOf, videoLessons, type LiveVoice } from "../content/listening.ts";
+import { alternatesFor, anchorsFor, creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, novellaLessons, sceneOf, talkAbout, talkLessons, videoLessonOf, videoLessons, type LiveVoice, type SpokenForm } from "../content/listening.ts";
 import { briefSets, briefsNext } from "../content/briefs.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
 import { MediationStep } from "./MediationStep.tsx";
@@ -150,6 +150,18 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
           </ul>
         </>
       )}
+      {talkLessons.length > 0 && (
+        <>
+          <h2>Жива розмова</h2>
+          <p className="muted">Справжні розмови з подкастів: викладачі про мову на роботі, чоловік, який дорослим навчився робити справи в інтернеті, і дім зустрічей у Тампере. Уривки до хвилини. Говорять швидко й розмовною мовою, тож слухай кілька разів.</p>
+          <LevelLists label="Жива розмова" noun={["уривок", "уривки", "уривків"]} testId="talks" items={talkLessons.map(l => ({
+            level: l.level_target, done: heardUk(l), row: (
+              <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
+                <span lang="fi">{l.title_fi}</span>
+                <small>{talkAbout(l)} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже прослухано" : ""}</small>
+              </button></li>) }))} />
+        </>
+      )}
       {novellaLessons.length > 0 && (
         <>
           <h2>Новели живим голосом</h2>
@@ -186,6 +198,21 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
         })}
       </ul>
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
+    </section>
+  );
+}
+
+/** Words of an unscripted conversation as they are said: the learner recalls the written form first, then sees it (kirja-puhe). Nothing is kept. */
+function SpokenForms({ forms }: { forms: SpokenForm[] }) {
+  const [shown, setShown] = useState(false);
+  return (
+    <section aria-labelledby="sf-title" data-testid="spoken-forms">
+      <h2 id="sf-title">Так кажуть — а як пишуть?</h2>
+      <p className="muted">{shown ? "Обидві форми правильні: перша — у розмові, друга — на письмі й в офіційній ситуації." : "Ці форми щойно прозвучали. Спершу згадай, як їх пишуть, і лише потім перевір."}</p>
+      <ul className="skill-lines">
+        {forms.map(f => <li key={f.said_fi}><span lang="fi">{f.said_fi}</span>{shown && <> → <strong lang="fi">{f.written_fi}</strong></>}</li>)}
+      </ul>
+      {!shown && <div className="actions"><button type="button" className="btn secondary" onClick={() => setShown(true)}>Показати, як пишуть</button></div>}
     </section>
   );
 }
@@ -313,6 +340,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   }, [second?.id]);
   const credit = creditFor(lesson);
   const video = videoLessonOf(lesson);                         // a real speaker on video: the same mission, with a picture
+  const scene = sceneOf(lesson);
   const live = liveVoiceOf(lesson);                            // a real voice (a video, a story read aloud): its own note and turn
   const lines = video ? [] : lineCaptions(lesson);
   // A new phase starts at its heading; the next question of the same phase gets the focus itself, so on a phone the
@@ -502,6 +530,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       <ThresholdRoute steps={["Прогноз", "Слухання", "Питання", "Перевірка", "З текстом"]} current={{ predict: 0, listen: 1, questions: 2, second: 3, feedback: 3, review: 4, done: 5 }[s.phase]} accent="listening" />
       <TrustNote of={lesson} />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене аудіювання відновлено з цього пристрою.</p>}
+      {scene && (s.phase === "predict" || s.phase === "listen") && <p data-testid="scene">{scene}</p>}
       {s.phase === "predict" && (
         <form onSubmit={(e: FormEvent) => { e.preventDefault(); void transition(inputRef.current.trim()
           ? { type: "SUBMIT_PREDICTION", text: inputRef.current } : { type: "SKIP_PREDICTION" }); }}>
@@ -587,6 +616,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
         <GlossBox g={glossUi} draft={gloss.draft} mark={{ marked: s.review ?? [], toggle: markWord, disabled: working }} />
       )}
       {live && v.showTranscript && <p className="muted" data-testid="captions-note">{live.captions_note_uk}</p>}
+      {s.phase === "review" && v.showTranscript && live?.spoken_forms && <SpokenForms forms={live.spoken_forms} />}
       {(s.phase === "listen" || s.phase === "questions") && notesBox}
       {s.phase === "listen" && !part && (
         <>

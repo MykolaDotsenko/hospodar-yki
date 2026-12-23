@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import longListening from "../../../../learning/exercises/b1/audio-long/lessons.json";
 import courseAudio from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
 import novellas from "../../../../learning/exercises/b1/audio-long/human-novellas-v1.json";
+import talks from "../../../../learning/exercises/b1/audio-long/human-talk-v1.json";
 import themeAudio from "../../../../learning/exercises/b1/audio-training/index.json";
 import scenes from "../../../../learning/exercises/b1/listening/video-scenes-v1.json";
 import shortRecordings from "../../../../learning/exercises/b1/listening/short-recordings-v1.json";
@@ -35,7 +36,7 @@ const keyed = (node: unknown, found: Item[] = []): Item[] => {
   return found;
 };
 const BANKS: [string, unknown][] = [
-  ["long recordings", longListening], ["course recordings", courseAudio], ["novellas", novellas], ["theme recordings", themeAudio],
+  ["long recordings", longListening], ["course recordings", courseAudio], ["novellas", novellas], ["conversation", talks], ["theme recordings", themeAudio],
   ["filmed scenes", scenes], ["short recordings", shortRecordings], ["voice sentences", voices], ["video lessons", videos], ["reading library", library],
   ["reading pack and inference texts", [pack, inference]], ["the same in other words", paraphrase], ["masterclasses", masterclasses],
   ["practice exam", practiceForms], ["what the examples have in common (Ukrainian)", [discovery, collocations]],

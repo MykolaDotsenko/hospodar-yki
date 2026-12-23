@@ -36,8 +36,13 @@ on:
       - scripts/import_fleurs_human_audio.py
       - assets/audio/human/selkonovellit/**
       - learning/exercises/b1/audio-long/human-novellas-v1.json
+      - assets/audio/human/tamk-keskustelu/**
+      - assets/audio/human/sotepeda-digitaidot/**
+      - assets/audio/human/miestamo-mattila/**
+      - learning/exercises/b1/audio-long/human-talk-v1.json
       - learning/exercises/b1/audio-long/listening-glosses-v1.json
       - scripts/validate_human_novellas.py
+      - scripts/validate_human_talk.py
       - scripts/tts_lines.py
       - assets/audio/tts/harri/**
       - learning/exercises/b1/audio-training/index.json
@@ -78,8 +83,13 @@ on:
       - scripts/import_fleurs_human_audio.py
       - assets/audio/human/selkonovellit/**
       - learning/exercises/b1/audio-long/human-novellas-v1.json
+      - assets/audio/human/tamk-keskustelu/**
+      - assets/audio/human/sotepeda-digitaidot/**
+      - assets/audio/human/miestamo-mattila/**
+      - learning/exercises/b1/audio-long/human-talk-v1.json
       - learning/exercises/b1/audio-long/listening-glosses-v1.json
       - scripts/validate_human_novellas.py
+      - scripts/validate_human_talk.py
       - scripts/tts_lines.py
       - assets/audio/tts/harri/**
       - learning/exercises/b1/audio-training/index.json
@@ -113,5 +123,7 @@ jobs:
       - run: python3 scripts/import_fleurs_human_audio.py --check
       # Easy-Finnish short stories read by a person (aoe.fi 5200, CC BY-SA 4.0): the publisher's files, captions, credits, quotes.
       - run: python3 scripts/validate_human_novellas.py
+      # An unscripted conversation of three lecturers (aoe.fi 4870, CC BY 4.0): cuts, captions, credits, quotes, spoken forms.
+      - run: python3 scripts/validate_human_talk.py
       # Measured sentence starts of the synthetic theme recordings: still bound to today's transcripts and recordings (hashes), well formed.
       - run: python3 scripts/measure_tts_sentence_starts.py --check

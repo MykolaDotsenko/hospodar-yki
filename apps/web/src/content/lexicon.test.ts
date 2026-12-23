@@ -32,6 +32,12 @@ describe("the app's own words for «Мій словник»", () => {
     expect(lookUp("epäjärjestelmällisyys")).toBeNull();
     expect(suggest("apt").map(e => e.fi)).toContain("apteekki");
     expect([suggest("a"), suggest("qqqq")]).toEqual([[], []]);
+    // typed in Ukrainian: the same words found by their meaning (fluency-432: the word that was missing while speaking)
+    expect(suggest("Аптека")[0]?.fi).toBe("apteekki");
+    expect(suggest("скаржитися")[0]?.fi).toBe("valittaa");
+    expect(suggest("безробіття")[0]?.fi).toBe("työttömyys");
+    expect(suggest("довкіл").map(e => e.uk).join()).toContain("довкілля");
+    expect([suggest("ап"), suggest("ґґґґ")]).toEqual([[], []]);
   });
 
   it("each of the nine themes has a ready set of phrases and photo words, without glosses of texts and without exam items", () => {

@@ -49,6 +49,8 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "ui/VoiceButtons.tsx", tag: "audio", context: "learn-after", e2e: `${E2E} long and short sounds`, why: "no controls; a phrase or one word of it by each speaker, after the answer, started only by the learner's button" },
   { file: "ui/PassageButton.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} short recordings`, why: "no controls; one sentence of a recording already answered once, at the usual speed, started only by the learner's button" },
   { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
+  { file: "screens/ThreeTellings.tsx", tag: "audio", context: "own-recording", e2e: "", why: "a round just told, heard again with its long stops, on request, only in the tab" },
+  { file: "screens/ThreeTellings.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the rounds side by side at the end, on request, only in the tab" },
   { file: "screens/PracticeScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own spoken practice answer again beside the model, on request, only in the tab" },
   { file: "screens/SeriesRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer to a situation, heard again when looking back, on request, only in the tab" },
   { file: "screens/DialogueScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own role-play again beside «Ти сказав(ла)» when the condition changes, on request, only in the tab" },

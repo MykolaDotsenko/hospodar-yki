@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { answerPlaces, sentenceStartBefore } from "@hospodar/domain";
 import starts from "../../../../assets/audio/tts/harri/sentence-starts.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
-import { alternatesFor, anchorsFor, cuesFor, listeningLessons, mediaFor, novellaLessons, trainingLessons } from "./listening.ts";
+import { alternatesFor, anchorsFor, cuesFor, listeningLessons, mediaFor, novellaLessons, talkLessons, trainingLessons } from "./listening.ts";
 
 type Row = { audio_path: string; audio_sha256: string; transcript_chars: number; duration_seconds: number; starts: [number, number, string][] };
 const table = (starts as unknown as { checked_by_ear: boolean; lessons: Record<string, Row> }).lessons;
@@ -13,7 +13,7 @@ describe("where it is said (evidence-guided-listening): every LEARN recording wi
   it("where it is said: every question of every synthetic theme recording and of every long lesson has its place in the transcript — one quote, said once, no two quotes of a lesson overlapping", () => {
     const withPlaces = listeningLessons.filter(l => l.narrators_type !== "human_single_narrator_public_domain_reading");
     expect(trainingLessons.length).toBeGreaterThanOrEqual(18 + 2);                          // nine dialogues, nine notices, the LEARN inference texts
-    expect(withPlaces.length).toBe(trainingLessons.length + 4 + 3 + 3 + novellaLessons.length);   // + the four LEARN long lessons, the three of the course, the three videos and the stories read aloud
+    expect(withPlaces.length).toBe(trainingLessons.length + 4 + 3 + 3 + novellaLessons.length + talkLessons.length);   // + the four LEARN long lessons, the three of the course, the three videos, the stories read aloud and the conversation
     for (const l of withPlaces) {
       const places = placesOf(l);
       expect(places.map(p => p.questionId), l.id).toEqual(l.questions.map(q => q.id));
@@ -69,7 +69,7 @@ describe("where it is said (evidence-guided-listening): every LEARN recording wi
 
   it("where it is said: in a long lesson the replay starts inside the subtitle cue that holds the quote, never after the quote's own cue began to end", () => {
     const long = listeningLessons.filter(l => cuesFor(l).length > 0);
-    expect(long.length).toBe(4 + 3 + 3 + novellaLessons.length);                             // the videos and the stories: their cues are single caption lines
+    expect(long.length).toBe(4 + 3 + 3 + novellaLessons.length + talkLessons.length);        // the videos, the stories and the conversation: their cues are single caption lines
     for (const l of long) {
       const text = mediaFor(l).transcript!, cues = cuesFor(l), anchors = anchorsFor(l);
       expect(anchors.map(a => a.seconds), l.id).toEqual(cues.map(c => c.start));
