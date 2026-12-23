@@ -24,7 +24,7 @@ export function useTakeUrl(): readonly [string | null, (url: string | null) => v
 }
 
 /** The recorder behind every own take: one at a time, cut off after `maxMs`, nothing outlives its owner. */
-export function useTakeRecorder(onUrl: (url: string) => void, maxMs: number) {
+export function useTakeRecorder(onUrl: (url: string, sound: Blob) => void, maxMs: number) {
   const supported = typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
   const [state, setState] = useState<"idle" | "recording" | "denied">("idle");
   const recorder = useRef<MediaRecorder | null>(null);
@@ -37,24 +37,27 @@ export function useTakeRecorder(onUrl: (url: string) => void, maxMs: number) {
     alive.current = true;
     return () => { alive.current = false; if (recorder.current?.state === "recording") recorder.current.stop(); release(); };
   }, []);
-  async function start() {
-    if (asking.current || recorder.current?.state === "recording") return;
+  /** True once the recording runs; false when the microphone is missing or refused. */
+  async function start(): Promise<boolean> {
+    if (asking.current || recorder.current?.state === "recording") return false;
     asking.current = true;
     try {
       const s = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (!alive.current) { s.getTracks().forEach(t => t.stop()); return; }      // the owner went while the browser asked
+      if (!alive.current) { s.getTracks().forEach(t => t.stop()); return false; }      // the owner went while the browser asked
       stream.current = s;
       const r = new MediaRecorder(s); const chunks: Blob[] = [];
       r.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
       r.onstop = () => {
         release();
         if (!alive.current) return;                                                 // nothing outlives its owner
-        onUrl(URL.createObjectURL(new Blob(chunks, { type: r.mimeType || "audio/webm" })));
+        const sound = new Blob(chunks, { type: r.mimeType || "audio/webm" });
+        onUrl(URL.createObjectURL(sound), sound);
         setState("idle");
       };
       recorder.current = r; r.start(); setState("recording");
       timer.current = window.setTimeout(() => { if (r.state === "recording") r.stop(); }, maxMs);
-    } catch { release(); if (alive.current) setState("denied"); }
+      return true;
+    } catch { release(); if (alive.current) setState("denied"); return false; }
     finally { asking.current = false; }
   }
   const stop = () => { if (recorder.current?.state === "recording") recorder.current.stop(); };

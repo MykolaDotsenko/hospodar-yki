@@ -1120,9 +1120,13 @@
         {
           "file": "apps/web/src/screens/DiagnosticScreen.tsx",
           "contains": "Мікрофон недоступний — напиши свій усний план чи відповідь"
+        },
+        {
+          "file": "apps/web/e2e/diagnostic-restore.spec.ts",
+          "contains": "Diagnostic v9: independent answers, text, self-check and skill-evidence are replayed across real reloads"
         }
       ],
-      "gap": "Diagnostic: mic optional (consent, text fallback) and each step persisted before moving on. No adaptive 4-skill daily mix yet; an interrupted diagnostic restarts at reading (saved steps kept, in-progress text not)."
+      "gap": "Diagnostic: mic optional (consent, text fallback) and each step persisted before moving on. No adaptive 4-skill daily mix yet; an interrupted diagnostic continues at the same step with the text typed so far."
     },
     {
       "id": "UX-07",
@@ -7267,9 +7271,13 @@
         {
           "file": "apps/web/e2e/skill-retention.spec.ts",
           "contains": "GL-03 speaking: the delayed check is answered aloud — an own take after consent, heard again beside the task points once saved; said without recording or typed also counts; no sound is stored"
+        },
+        {
+          "file": "apps/web/e2e/three-tellings.spec.ts",
+          "contains": "fluency-432: after consent every round is heard again — its long stops, the missing word for «Мій словник», the rounds side by side, then a new topic; no sound and no counts are stored"
         }
       ],
-      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Since 22.12.2026 the same optional recording runs through a series of five situations: one take per answer, heard again before the model. Since 23.12.2026 the delayed speaking checks (day 7, 14, 30) are answered aloud too, with the own take heard again beside the task points. Still missing: turn-taking with audio replies from the partner, any feedback on the recording (no ASR, no human listener — R04: no raw-audio access, no assessment), and real-device microphone tests."
+      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Since 22.12.2026 the same optional recording runs through a series of five situations: one take per answer, heard again before the model. Since 23.12.2026 the delayed speaking checks (day 7, 14, 30) are answered aloud too, with the own take heard again beside the task points. The same day the three tellings of an opinion can be recorded round by round and heard again with their longest stops (fluency-432). Still missing: turn-taking with audio replies from the partner, any feedback on the recording (no ASR, no human listener — R04: no raw-audio access, no assessment), and real-device microphone tests."
     },
     {
       "id": "LEARN-11",
@@ -17311,10 +17319,26 @@
         },
         {
           "file": "packages/domain/test/fluency.test.ts",
-          "contains": "saves only the learner's report — speech is never recorded or graded"
+          "contains": "saves only the learner's report — no sound, no counted pauses, no grade"
+        },
+        {
+          "file": "apps/web/e2e/three-tellings.spec.ts",
+          "contains": "fluency-432: after consent every round is heard again — its long stops, the missing word for «Мій словник», the rounds side by side, then a new topic; no sound and no counts are stored"
+        },
+        {
+          "file": "apps/web/e2e/three-tellings.spec.ts",
+          "contains": "fluency-432: withdrawing the consent removes the rounds at once; a refused microphone says so and the telling goes on without it"
+        },
+        {
+          "file": "packages/domain/test/speech-pauses.test.ts",
+          "contains": "a long Finnish consonant is never shown as a stop: silence under half a second is part of speaking"
+        },
+        {
+          "file": "packages/domain/test/speech-pauses.test.ts",
+          "contains": "gives no numbers when it cannot know: a loud room, near silence, a few seconds"
         }
       ],
-      "gap": "Optional repeated telling after a saved opinion card: the same opinion aloud three times with shrinking practice windows (120/90/60 s, a shortened 4/3/2 labelled practice), early stop allowed; speech is not recorded; only the learner's report of the last round is saved, ungraded. No listener (classic 4/3/2 tells to a new partner each round), no fluency measure (speech rate, pauses) and no measured effect."
+      "gap": "Optional repeated telling after a saved opinion card: the same opinion aloud three times with shrinking practice windows (120/90/60 s, a shortened 4/3/2 labelled practice), then one minute on a topic of another theme without preparation. Since 23.12.2026 the learner may record the rounds (own consent, only in the tab): after each round the own voice and its two longest stops can be heard again and the missing word looked up by its Ukrainian meaning and kept in «Мій словник»; at the end the rounds stand side by side with silence per minute and the mean stretch without a stop, counted on the device. Never a grade, a norm or a level; neither sound nor counts are saved, only the learner's report. Missing: a listener who changes every round (classic 4/3/2), speech rate (words are not recognised), a comparison over weeks, a check of the pause count on learners' own phones, and a measured effect."
     },
     {
       "id": "keyword-mnemonic-retrieval",

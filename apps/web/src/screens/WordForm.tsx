@@ -8,20 +8,8 @@ import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { countUk } from "../ui/formatUk.ts";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { useOwnPicture } from "../ui/WordPicture.tsx";
-import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
+import { wordErrorUk } from "../ui/wordErrorUk.ts";
 
-/** Why a word was not saved, in the learner's words. */
-export function wordErrorUk(e: unknown): string {
-  switch ((e as { code?: string })?.code) {
-    case "EMPTY": return "Напиши фінське слово.";
-    case "NOT_FINNISH": return "У полі для фінської стоїть кирилиця. Фінське слово — у перше поле, значення — у друге.";
-    case "NOT_UKRAINIAN": return "Напиши значення словами.";
-    case "DUPLICATE": return "Це слово вже є у словнику.";
-    case "FULL": return "Словник заповнено: 3000 слів. Видали слова, які вже знаєш.";
-    case "REVISION_CONFLICT": return "Це слово змінено в іншій вкладці. Відкрий його ще раз і повтори зміну.";
-    default: return `Слово НЕ збережено. ${writeFailureAdvice(e)}`;
-  }
-}
 const said = (words: readonly Pick<StudyWord, "fi">[], fi: string) => words.some(w => wordKey(w.fi) === wordKey(fi));
 
 const EMPTY = { fi: "", uk: "", sentence_fi: "", mark: "", sentence_uk: "", cue: "", photoId: null as string | null, own_fi: "" };
@@ -78,7 +66,7 @@ export function WordForm({ store, words, word, onSaved, onOpen, onDone }: {
         <input ref={field} id={`${id}-fi`} className="answer" lang="fi" maxLength={OWN_WORD_MAX.fi} autoCapitalize="none" autoCorrect="off" spellCheck={false}
           value={f.fi} onChange={e => set({ fi: e.target.value })} aria-describedby={`${id}-fi-help`} />
         <FinnishLetters target={`${id}-fi`} />
-        <p id={`${id}-fi-help`} className="muted">{w ? "Найкраще — словникова форма." : "Почни писати: слова, які вже є в застосунку, з'являться нижче зі значенням і реченням."}</p>
+        <p id={`${id}-fi-help`} className="muted">{w ? "Найкраще — словникова форма." : "Почни писати фінською або українською: слова, які вже є в застосунку, з'являться нижче зі значенням і реченням."}</p>
         {found.length > 0 && (
           <ul className="choices" aria-label="Слова із застосунку: додати одним дотиком">
             {found.map(e => <li key={e.ref}><button type="button" className="choice word-add" disabled={state.kind === "saving"} onClick={() => pick(e)}>

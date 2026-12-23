@@ -153,8 +153,25 @@ for (const i of themeItems) for (const f of (i.forms_fi ?? "").split(", ")) if (
 
 /** The entry of exactly this word or form, or null. */
 export const lookUp = (fi: string): LexiconEntry | null => byForm.get(wordKey(fi)) ?? null;
-/** Entries whose word (or one of its words) begins with what was typed; the shortest first. */
+/** A meaning as it is searched: small letters, no apostrophes or stress marks, no notes in brackets. */
+const meaning = (uk: string) => uk.normalize("NFD").replace(/\u0301/g, "").normalize("NFC").toLocaleLowerCase("uk").replace(/['’ʼ]/g, "").replace(/\([^)]*\)/g, " ").trim();
+/**
+ * The word a learner looked for while speaking or writing, found by its Ukrainian meaning: a whole meaning first, then a
+ * meaning that begins with what was typed, then one with a word that does.
+ */
+export function suggestByMeaning(typed: string, limit = 4): LexiconEntry[] {
+  const q = meaning(typed).replace(/\s+/g, " ");
+  if (q.length < 3) return [];
+  const rank = (e: LexiconEntry) => {
+    const senses = meaning(e.uk).split(/\s*[;,/—]\s*/);
+    return senses.includes(q) ? 0 : senses.some(x => x.startsWith(q)) ? 1 : senses.some(x => x.split(/[^\p{L}]+/u).some(w => w.startsWith(q))) ? 2 : 3;
+  };
+  return lexicon.map(e => ({ e, r: rank(e) })).filter(x => x.r < 3)
+    .sort((a, b) => a.r - b.r || a.e.uk.length - b.e.uk.length || a.e.fi.localeCompare(b.e.fi, "fi")).map(x => x.e).slice(0, limit);
+}
+/** Entries whose word (or one of its words) begins with what was typed, the shortest first; typed in Ukrainian, those with that meaning. */
 export function suggest(typed: string, limit = 4): LexiconEntry[] {
+  if (/\p{Script=Cyrillic}/u.test(typed)) return suggestByMeaning(typed, limit);
   const q = wordKey(typed);
   if (q.length < 2) return [];
   const starts = (e: LexiconEntry) => { const k = wordKey(e.fi); return k.startsWith(q) ? 0 : k.split(/[\s/]+/).some(w => w.startsWith(q)) ? 1 : 2; };
