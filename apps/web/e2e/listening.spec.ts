@@ -121,6 +121,27 @@ test("mediation after listening: explain what you heard to a friend without Finn
   await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 1 без оцінки");
 });
 
+test("the fairy tale read by a person: its text comes after the answers as whole paragraphs, without the marks of its plain-text edition, with explained words", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await page.getByRole("button", { name: /Todellinen prinsessa/ }).click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await startedPlaying(page);
+  await page.getByRole("button", { name: "До питань" }).click();
+  await expect(page.locator(".transcript")).toHaveCount(0);
+  await answerAll(page);
+  await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
+  const text = page.locator(".transcript");
+  await expect(text).toContainText("Oli kerran prinssi, joka tahtoi puolisokseen prinsessaa, mutta ei hän olisi huolinut kuin todellisesta prinsessasta.");
+  await expect(text).not.toContainText(/_|--|PRINSESA/);
+  await text.locator(".gloss-term", { hasText: /^herneen$/ }).click();
+  const box = page.getByTestId("gloss-box");
+  await expect(box.getByRole("status")).toHaveText("herneen — горошину");
+  await box.getByRole("button", { name: "Словникова форма" }).click();
+  await expect(box).toContainText("Словникова форма: herne — горошина, горох");
+});
+
 test("glosses in a listening transcript: none before the own answers, not even in the support transcript; after them one meaning at a time, the dictionary form on request, a draft label only while unchecked, and the answers stay independent", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page);

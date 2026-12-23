@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, isVideoLesson, listeningEvidence, listeningParts, parseVttCues, AUDIO_NOTE_FIELDS_UK, AUDIO_NOTE_MAX_CHARS, listeningReducer, listeningView, startListening, validateListeningLesson,
+import { addDiagnostic, blankState, isVideoLesson, listeningEvidence, listeningParts, parseVttCues, AUDIO_NOTE_FIELDS_UK, AUDIO_NOTE_MAX_CHARS, listeningReducer, listeningView, printedText, startListening, validateListeningLesson,
   ListeningError, type ListeningLesson } from "../src/index.ts";
 
 const lessons: ListeningLesson[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/audio-long/lessons.json", import.meta.url), "utf8")).lessons;
@@ -155,5 +155,21 @@ describe("listening in parts (UIO-02 active media boundaries, LEARN only)", () =
     expect([s.phase, s.parts]).toEqual(["listen", 0]);
     const done = go([{ type: "BEGIN_QUESTIONS" }, answer(1), answer(2), { type: "BEGIN_QUESTIONS" }, answer(3), { type: "FINISH" }], s);
     expect(listeningEvidence(done, P).every(e => e.status === "ungraded")).toBe(true);
+  });
+});
+
+describe("text of a printed book on the screen", () => {
+  it("line ends of the edition, its italics marks, its dash and the heading in capitals go; every word of the story stays", () => {
+    const raw = readFileSync(new URL("../../../assets/audio/human/short-stories/todellinen-prinsessa-original-text-fi.txt", import.meta.url), "utf8");
+    const text = printedText(raw);
+    expect(text.startsWith("Oli kerran prinssi, joka tahtoi puolisokseen prinsessaa, mutta ei hän olisi huolinut kuin todellisesta prinsessasta.")).toBe(true);
+    expect(text).not.toMatch(/_|--|[^\n]\n[^\n]/);
+    expect(text).toContain("vanha kuningas meni avaamaan. – Portin takana");
+    const words = (t: string) => t.match(/\p{L}+/gu)!;
+    expect(words(text)).toEqual(words(raw).slice(2));                       // only the two words of the heading are left out
+  });
+  it("a text without a heading, or of one paragraph only, keeps everything", () => {
+    expect(printedText("Yksi rivi\njatkuu.\n\nToinen kappale.")).toBe("Yksi rivi jatkuu.\n\nToinen kappale.");
+    expect(printedText("HÄTÄ-SEIS")).toBe("HÄTÄ-SEIS");
   });
 });

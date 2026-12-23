@@ -1161,3 +1161,11 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Course:** a B1 unit now has two grammar sets, a B1+ unit a recording and «Речення двома голосами» (`course-v1.json`, 17 new ids; 57–65 minutes a unit by the author's estimate). The step is called «Граматика», names the task that is still to do and shows how many are done. A plan takes one task of such a step, so it still fits a ten-minute session.
 - **A finished unit from before** shows its step as «зроблено 1 з 2»: the unit counts as finished again after the new task. Nothing saved is changed.
 - **Limits:** one check per set after seven days; the sentences are chosen by hand, not levelled; no learning effect is measured.
+
+## 23.12.2026: explained words in every recording, and a printed story without its edition's marks (methods `glosses`, `spaced-retrieval`)
+
+- **What was missing:** 21 LEARN recordings had a text after the answers but no explained words: the 18 theme recordings, two everyday recordings and the fairy tale. A learner met *voimassa* or *mennessä* in an announcement and had nothing to tap.
+- **What is there now:** 158 words in `listening-glosses-v1.json`, five to eight a recording, shown only after the learner's own answers like the others. A marked one returns in «Мій словник» with its sentence. `listeningGlosses.test.ts` fails when a recording of the learning pool has a text and no words.
+- **The fairy tale** is stored as Project Gutenberg prints it. Its line ends cut a sentence in the middle, on the screen and on a word card, and `_todellisesta_` and `--` stood in the text. `printedText` (`packages/domain/src/listening.ts`) removes these and the heading in capitals when the text is shown; the stored file and every word of the story stay.
+- **A filmed scene opens its place:** the place index can hold a mission without a key (`PlaceItem.mission` in `packages/domain/src/places.ts`). A finished scene opens the door of «Послуги» as the learner's own attempt and never counts as a checked answer.
+- **Limits:** one meaning a word, for this sentence; nobody checked the words against a dictionary or the recordings by ear; no delayed vocabulary use is measured. The 18 dialogues still have no explained words.

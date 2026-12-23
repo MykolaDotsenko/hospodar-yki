@@ -28,6 +28,14 @@ describe("places: «Господарство» — nine everyday places, honest 
     const s = withDiag(own("ctx-dialog-02-roleplay"), own("ctx-dialog-02-change"));
     expect(of(s, "housing")).toMatchObject({ keys: 0, practice: 2, doorOpen: true });
   });
+  it("a mission without a key (a filmed scene) opens the door once it is finished, as one own attempt and never as a key; an unfinished or unknown one does nothing", () => {
+    const withScene = buildPlaceIndex([{ itemId: "vs-1", place: "services", mission: true }, { itemId: "read-1", place: "services" }]);
+    const card = { box: 1, due: "2026-12-30T10:00:00Z" } as unknown as LearnerState["cards"][string];
+    const services = (s: LearnerState) => placeProgress(s, withScene).find(p => p.place === "services")!;
+    expect(services(blankState())).toMatchObject({ doorOpen: false, keys: 0, practice: 0, itemsTried: 0, itemsTotal: 2 });
+    expect(services({ ...blankState(), cards: { "vs-1": card } })).toMatchObject({ doorOpen: true, keys: 0, practice: 1, itemsTried: 1 });
+    expect(services({ ...blankState(), cards: { "read-1": card, "vs-2": card } })).toMatchObject({ doorOpen: false, itemsTried: 0 });      // a scheduled card alone is no attempt
+  });
   it("an untouched place is open to enter but its door is still closed; nothing is locked or hidden", () => {
     const p = of(blankState(), "health");
     expect(p).toMatchObject({ keys: 0, practice: 0, doorOpen: false, itemsTotal: 1 });

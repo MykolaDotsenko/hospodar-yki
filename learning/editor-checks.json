@@ -5765,6 +5765,110 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-sanat",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-sanat.md",
+      "not_checked_uk": "Записів редактор не слухав; словник звідси недоступний, тож словникові форми й рівень слів — судження редактора-ШІ.",
+      "files": [
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-01-mina-ja-taustani-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-01-mina-ja-taustani-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-02-koti-ja-asuminen-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-02-koti-ja-asuminen-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-03-kaupat-ja-palvelut-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-03-kaupat-ja-palvelut-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-04-kulttuuri-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-04-kulttuuri-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-05-matkustaminen-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-05-matkustaminen-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-06-terveys-ja-hyvinvointi-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-06-terveys-ja-hyvinvointi-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-07-tyo-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-07-tyo-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-08-ymparisto-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-08-ymparisto-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-09-yhteiskunta-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-09-yhteiskunta-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-b1-read-inference-004-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-b1-read-inference-005-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-human-prinsessa-complete"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

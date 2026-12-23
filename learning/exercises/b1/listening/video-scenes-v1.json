@@ -836,14 +836,14 @@
         {
           "term_fi": "kaipais",
           "gloss_uk": "не завадило б",
-          "base_uk": "kaivata — потребувати; сумувати"
+          "base_uk": "kaivata — потребувати, сумувати"
         }
       ],
       "own_fi": "Tarjoilija kysyy, miltä ruoka maistui. Kerro, mikä oli hyvää ja mikä ei. Kysy sitten jälkiruuasta ja kerro, mille olet allerginen.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:c0c7e6513a4443b0aa539a766dcf6e213db3de6211b3657f0db27eb116ccc8c2"
+        "content_hash": "sha256:c47af9e184e4dd51aff168b0640e428ac3b2519b7fb573e60697ec6fb9ccd38e"
       }
     },
     {

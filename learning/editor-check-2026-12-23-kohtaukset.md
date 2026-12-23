@@ -121,7 +121,7 @@
 | vs-kaverit-3 | sisällä · містять (у запереченні: eivät sisällä — не містять) · sisältää — містити | eivät sisällä · не містять · sisältää — містити |
 | vs-kaverit-3 | — | lattialle · на підлогу · lattia — підлога |
 | vs-kaverit-4 | — | maistunut · смакувала · maistua — смакувати |
-| vs-kaverit-4 | — | kaipais · не завадило б · kaivata — потребувати; сумувати |
+| vs-kaverit-4 | — | kaipais · не завадило б · kaivata — потребувати, сумувати |
 | vs-kaverit-5 | — | vatsakivun · болю в животі · vatsakipu — біль у животі |
 | vs-kaverit-5 | — | tarkempia · уважніші · tarkka — уважний, точний |
 | vs-kaverit-6 | piikkiin · на рахунок закладу: mennä talon piikkiin — за рахунок закладу | talon piikkiin · за рахунок закладу · piikki — тут: рахунок у закладі (розмовне) |

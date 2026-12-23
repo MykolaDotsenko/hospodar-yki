@@ -1,5 +1,5 @@
 /** Listening lessons + their media, read from the single physical owners (learning/, assets/audio). */
-import { admitMedia, admitVideo, cueParagraphs, heldOutReadingIds, isVideoLesson, listeningParts, parseVttCues, shuffleOptions, validateListeningLesson, validWordGlosses, type ListeningLesson, type ReadingGloss, type TimeAnchor, type VttCue } from "@hospodar/domain";
+import { admitMedia, admitVideo, cueParagraphs, heldOutReadingIds, isVideoLesson, listeningParts, parseVttCues, printedText, shuffleOptions, validateListeningLesson, validWordGlosses, type ListeningLesson, type ReadingGloss, type TimeAnchor, type VttCue } from "@hospodar/domain";
 import sentenceStarts from "../../../../assets/audio/tts/harri/sentence-starts.json";
 import data from "../../../../learning/exercises/b1/audio-long/lessons.json";
 import courseData from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
@@ -149,7 +149,9 @@ const posters = import.meta.glob("../../../../assets/video/open/*.jpg", { query:
 /** `audio` is the lesson's recording — for a video lesson the video itself, with a still picture to show before it starts. */
 export const mediaFor = (l: ListeningLesson) => ({ audio: find(audio, l.path), subtitles: find(vtt, l.subtitles_path),
   poster: find(posters, videoLessonOf(l)?.poster_path),
-  transcript: (l as Partial<TrainingListening>).transcript_text ?? (l.transcript_path ? find(txt, l.transcript_path) : captionText(l)) });
+  transcript: (l as Partial<TrainingListening>).transcript_text ?? (l.transcript_path ? fileText(l.transcript_path) : captionText(l)) });
+/** A story of a printed book comes without the marks and line ends of its plain-text edition. */
+const fileText = (path: string): string | null => { const t = find(txt, path); return t && path.includes("/human/short-stories/") ? printedText(t) : t; };
 /** Other-tempo recordings of a lesson, for replaying after the answers (never during the task). */
 export const alternatesFor = (l: ListeningLesson) => ((l as Partial<TrainingListening>).alternates ?? [])
   .map(a => ({ ...a, url: find(audio, a.path) })).filter((a): a is AltRecording & { url: string } => a.url !== null);

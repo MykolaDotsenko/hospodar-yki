@@ -281,3 +281,14 @@ export function answerPlaceSegments(transcript: string, evidence: readonly Answe
   if (pos < transcript.length) out.push({ text: transcript.slice(pos), questionNumber: null });
   return out;
 }
+
+/**
+ * The text of a printed book as the learner reads it. The stored file stays the source's own (Project Gutenberg); on the screen its
+ * line ends go (they cut a sentence in the middle, also on a word card), and so do the marks of a plain-text edition: «_word_» for
+ * italics, «--» for a dash, and a heading in capitals, because the lesson's title already stands above. No word of the story changes.
+ */
+export function printedText(raw: string): string {
+  const blocks = raw.replace(/\r/g, "").trim().split(/\n[ \t]*\n+/);
+  if (blocks.length > 1 && blocks[0] === blocks[0]!.toUpperCase()) blocks.shift();
+  return blocks.map(b => b.replace(/\s*\n\s*/g, " ").replace(/_([^_\n]+)_/g, "$1").replace(/ ?--(?= |$)/g, " –").trim()).join("\n\n");
+}
