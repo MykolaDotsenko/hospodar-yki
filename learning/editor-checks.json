@@ -9720,6 +9720,80 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-puhuminen",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-puhuminen.md",
+      "not_checked_uk": "Перевірено 12 наборів для говоріння й перший крок частини «Говоріння». Записи відповідей зробив синтетичний голос, на слух їх ніхто не перевіряв.",
+      "files": [
+        "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-ensiapu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-tallinna"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-talkoot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-tiskit"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-tapaaminen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-siivous"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-kansalaisuus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-elakkeelle"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-nayttely"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-niska"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-asunto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-rahat"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-speaking"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

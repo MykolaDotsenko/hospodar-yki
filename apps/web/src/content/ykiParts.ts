@@ -17,6 +17,7 @@ import { voiceSets } from "./voiceSentences.ts";
 import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
 import { writingTasks } from "./examTasks.ts";
+import { speakingTasks } from "./speakingTasks.ts";
 import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
 import { taskById, type CourseView } from "./course.ts";
 
@@ -49,6 +50,7 @@ const TASKS: Record<string, () => CourseTask[]> = {
   tasktext: () => cardsOf(writingTasks),
   links: () => cardsOf(linkSets),
   clinic: () => session("writing"),
+  taskspeak: () => cardsOf(speakingTasks),
   series: () => seriesReady ? seriesItems.map(i => ({ id: i.id, store: "diagnostics", evidence: i.id })) : [],
   calls: () => cardsOf(callSets),
   told: () => cardsOf(toldSets),

@@ -486,6 +486,31 @@ test("media rules · phone call: silent until the learner calls; each line sound
   await expect(page.getByRole("button", { name: "Прочитати репліку" })).toHaveCount(0);
 });
 
+test("media rules · speaking task: no sample answer exists before the own one is there; then it stays quiet until started, beside its text, and any speed is the learner's own", async ({ page }) => {
+  await page.goto("./");
+  await openTile(page, "nav-speaking");
+  await page.locator("[data-opens^='taskspeak:yt-']").first().click();
+  await page.locator(".task-marks input").nth(1).check();
+  await page.locator("[name=tt-to]").first().check();
+  await page.getByRole("button", { name: "Перевірити", exact: true }).click();
+  await page.getByRole("button", { name: "Далі: відповідати", exact: true }).click();
+  await expect(page.locator("audio")).toHaveCount(0);
+  await page.getByRole("button", { name: "Почати відповідь" }).click();
+  await page.getByRole("button", { name: "Готово", exact: true }).click();
+  for (const row of await page.locator(".own-row").all()) await row.getByLabel("Є", { exact: true }).check();
+  await page.getByRole("button", { name: "Далі", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Слабша відповідь" })).toBeVisible();
+  await expect(page.locator("audio")).toHaveCount(0);
+  await page.locator("fieldset input").nth(0).check();
+  await page.locator("fieldset input").nth(1).check();
+  await page.getByRole("button", { name: "Перевірити", exact: true }).click();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  expect(await quiet(page)).toBe(true);
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(0.5);
+});
+
 test("media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-media");

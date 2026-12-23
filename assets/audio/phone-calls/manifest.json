@@ -14,8 +14,8 @@
   },
   "limits": "One synthetic voice speaks for every partner: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
   "sentences": "[start, end] of each sentence in seconds, in the order of the text",
-  "total_seconds": 774.54,
-  "total_bytes": 4089795,
+  "total_seconds": 768.19,
+  "total_bytes": 4063128,
   "items": [
     {
       "id": "pc-identity-1-r1",

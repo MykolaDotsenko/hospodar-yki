@@ -1,0 +1,73 @@
+import { describe, expect, it } from "vitest";
+import { advanceExamTask, blankState, completeExamTask, createExamTask, ownSentences, plusLocalDays, taskPoints, type ExamTask, type ExamTaskEvent, type ExamTaskSet } from "@hospodar/domain";
+import { examBlueprints } from "./exam.ts";
+import { writingTasks } from "./examTasks.ts";
+import { places } from "./places.ts";
+import { showsDraft } from "./release.ts";
+import { SPEAKING_KINDS, speakingTaskNext, speakingTasks, speakingTasksAll, taskAnswerAudio } from "./speakingTasks.ts";
+import manifest from "../../../../assets/audio/task-answers/manifest.json";
+
+const both = (s: ExamTaskSet): ExamTask[] => [s.task, s.delayed_check.task];
+const instruction = (t: ExamTask) => t.parts.map(p => p.fi).join(" ");
+const wordCount = (s: string) => s.match(/[\p{L}\p{N}]+/gu)!.length;
+const run = (s: ExamTaskSet) => ([{ type: "READ", marked: taskPoints(s.task).map(p => p.part), to: s.task.to.answer }, { type: "CONTINUE" }, { type: "ANSWER", aloud: true }, { type: "COVER", at: taskPoints(s.task).map(() => 0) },
+  { type: "WEAK", reasons: [0, 1] }, { type: "TAKE", which: 0 }, { type: "SKIP" }] as ExamTaskEvent[]).reduce((x, e) => advanceExamTask(x, s, e), createExamTask(s, "discover"));
+
+describe("«Від завдання до відповіді» in the app (LEARN-10, yki-constructive-alignment, pre-task-planning)", () => {
+  it("twelve proofread sets, three of each kind that was hard in the 2011 data, and every life theme has at least one", () => {
+    expect(speakingTasks.length).toBe(speakingTasksAll.length);
+    for (const k of SPEAKING_KINDS) expect(speakingTasks.filter(s => s.kind === k.kind), k.kind).toHaveLength(3);
+    expect([...new Set(speakingTasks.map(s => s.place))].sort()).toEqual(places.map(p => p.id).sort());
+    for (const s of speakingTasks) expect(showsDraft(s.id), s.id).toBe(false);
+  });
+
+  it("no situation repeats a rehearsal or a writing task word for word, and none asks for a rehearsal's topic", () => {
+    const known = `${JSON.stringify(examBlueprints)} ${JSON.stringify(writingTasks)}`;
+    for (const t of speakingTasks.flatMap(both)) {
+      for (const p of t.parts) if (p.fi.split(/\s+/).length > 4) expect(known, p.fi).not.toContain(p.fi);
+      expect(instruction(t), t.id).not.toMatch(/pesukone|kesätyö|teatteri|äänikirj|sosiaalisen median|avaime|pöytävarau/i);
+    }
+  });
+
+  it("the addressee is not given away: the right answer stands in every place, and its length says nothing", () => {
+    const all = speakingTasks.flatMap(both);
+    for (const i of [0, 1, 2]) expect(all.filter(t => t.to.answer === i).length, `place ${i}`).toBeGreaterThanOrEqual(6);
+    const longest = all.filter(t => t.to.options_uk[t.to.answer]!.length === Math.max(...t.to.options_uk.map(o => o.length)));
+    expect(longest.length).toBeLessThan(all.length * 0.5);
+    expect(longest.length, "nor is the longest one always wrong").toBeGreaterThan(all.length * 0.2);
+  });
+
+  it("the stronger answer can be said in one go: 40–70 words in more sentences than there are asked things; the weaker one is shorter", () => {
+    for (const s of speakingTasks) {
+      for (const t of both(s)) {
+        const n = wordCount(t.model_fi);
+        expect(n, t.id).toBeGreaterThanOrEqual(40); expect(n, t.id).toBeLessThanOrEqual(70);
+        expect(ownSentences(t.model_fi).length, t.id).toBeGreaterThan(taskPoints(t).length);
+      }
+      expect(wordCount(s.compare.weaker_fi), s.id).toBeLessThan(wordCount(s.task.model_fi));
+    }
+  });
+
+  it("every possible answer has one recording that can be said in a minute, by one synthetic voice that is named as such (its text: scripts/render_brief_audio.py --check)", () => {
+    const rows = new Set(manifest.items.map(r => r.id)), all = speakingTasksAll.flatMap(both);
+    expect([...rows].sort()).toEqual(all.map(t => t.id).sort());
+    expect([manifest.synthetic, manifest.speakers, manifest.checked_by_ear]).toEqual([true, 1, false]);
+    for (const t of all) {
+      expect(taskAnswerAudio(t).src, t.id).toMatch(/\.ogg/);
+      expect(taskAnswerAudio(t).seconds, t.id).toBeGreaterThan(12); expect(taskAnswerAudio(t).seconds, t.id).toBeLessThan(60);
+    }
+  });
+
+  it("beside other speaking stands one situation: one due today first, else the next new one, else nothing; in its place it stands under speaking", () => {
+    const day = new Date("2026-12-07T09:00:00");
+    let state = blankState();
+    expect(speakingTaskNext(state, "2026-12-07")).toEqual({ set: speakingTasks[0], due: false });
+    state = completeExamTask(state, run(speakingTasks[0]!), speakingTasks[0]!, day);
+    expect(speakingTaskNext(state, "2026-12-08")).toEqual({ set: speakingTasks[1], due: false });
+    expect(speakingTaskNext(state, plusLocalDays(day, 7))).toEqual({ set: speakingTasks[0], due: true });
+    for (const s of speakingTasks) {
+      const p = places.find(x => x.id === s.place)!, q = p.quests.find(x => x.itemId === s.id);
+      expect([q?.view, q?.part], s.id).toEqual(["taskspeak", "speaking"]);
+    }
+  });
+});

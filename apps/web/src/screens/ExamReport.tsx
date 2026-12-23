@@ -49,13 +49,13 @@ const HELP: Record<ExamSkill, Partial<Record<WeakFocus, { tip: string; kinds: re
     forms: { tip: "Залиш п'ять хвилин на перевірку: особа дієслова, час, закінчення.", kinds: ["clinic", "links"] },
   },
   speaking: {
-    points: { tip: "За час підготовки назви подумки кожен пункт завдання й кажи їх по черзі.", kinds: ["calls", "series"] },
+    points: { tip: "За час підготовки назви подумки кожен пункт завдання й кажи їх по черзі.", kinds: ["taskspeak", "calls"] },
     topic: { tip: "Почни відповідь словами з питання — так легше втримати тему.", kinds: ["series", "calls"] },
     example: { tip: "Після першого речення додай «koska…» або «esimerkiksi…».", kinds: ["told", "opinion"] },
     clear: { tip: "Кажи короткими реченнями й кожне доводь до кінця. Пауза між реченнями — це нормально.", kinds: ["told", "calls"] },
   },
 };
-const EMPTY_KINDS: Record<ExamSkill, readonly string[]> = { reading: ["longread", "evidence"], listening: ["briefs", "lessons"], writing: ["tasktext", "clinic"], speaking: ["series", "calls"] };
+const EMPTY_KINDS: Record<ExamSkill, readonly string[]> = { reading: ["longread", "evidence"], listening: ["briefs", "lessons"], writing: ["tasktext", "clinic"], speaking: ["taskspeak", "series"] };
 export const moveKinds = (m: NextMove): readonly string[] => m.kind === "empty" ? EMPTY_KINDS[m.skill] : HELP[m.skill][m.focus]!.kinds;
 export const focusUk = (w: Pick<WeakSpot, "skill" | "focus">): string => FOCUS_UK[w.skill][w.focus]!;
 

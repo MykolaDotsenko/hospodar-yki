@@ -770,7 +770,8 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 /* «Розмова телефоном»: whose turn it is, what to say, the seconds left; afterwards the call as ruled lines */
 .call-now { display: flex; justify-content: space-between; gap: var(--space-md); margin: 0; padding-block: var(--space-sm); border-block: 1px solid var(--stroke); font-weight: 700; min-height: 1.5em; }
 .call-now[data-line="mine"] { background: var(--learn-tint); padding-inline: var(--space-sm); }
-.call-left { font-variant-numeric: tabular-nums; }
+.call-left { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.task-text + .call-now { border-top: 0; }
 .call-cue { font-size: 1.25rem; line-height: 1.45; margin-block: var(--space-md); max-width: 34em; }
 .call-plan li { padding-block: var(--space-xs); }
 .call-script { padding: 0; list-style: none; }
@@ -784,6 +785,7 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 /* A task from the exam's point of view: the instruction and the letter it comes with, then what each place of it asks for */
 .task-text { padding-block: var(--space-sm); border-block: 1px solid var(--stroke); font-size: 1.1rem; max-width: 34em; }
 .task-text p { margin: 0; }
+.task-text .task-said { margin-top: var(--space-md); font-size: 1rem; }
 .task-text blockquote { margin: var(--space-md) 0 0; padding: var(--space-md); background: var(--surface-subtle); }
 .task-marks { border-top: 1px solid var(--stroke); }
 .task-marks legend { padding-top: var(--space-sm); }
