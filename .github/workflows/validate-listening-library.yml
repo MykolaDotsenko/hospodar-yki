@@ -37,6 +37,8 @@ on:
       - assets/audio/human/selkonovellit/**
       - learning/exercises/b1/audio-long/human-novellas-v1.json
       - assets/audio/human/tamk-keskustelu/**
+      - assets/audio/human/sotepeda-digitaidot/**
+      - assets/audio/human/miestamo-mattila/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - learning/exercises/b1/audio-long/listening-glosses-v1.json
       - scripts/validate_human_novellas.py
@@ -82,6 +84,8 @@ on:
       - assets/audio/human/selkonovellit/**
       - learning/exercises/b1/audio-long/human-novellas-v1.json
       - assets/audio/human/tamk-keskustelu/**
+      - assets/audio/human/sotepeda-digitaidot/**
+      - assets/audio/human/miestamo-mattila/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - learning/exercises/b1/audio-long/listening-glosses-v1.json
       - scripts/validate_human_novellas.py

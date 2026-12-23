@@ -1170,7 +1170,8 @@
         {
           "kind": "listening",
           "ids": [
-            "b1long-03-verkkokaupan-palautus"
+            "b1long-03-verkkokaupan-palautus",
+            "talk-arki-muuttuu"
           ]
         },
         {
@@ -1207,8 +1208,8 @@
       "return_id": "opinion-006",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-sanan",
-        "content_hash": "sha256:8f98dbcf80b5e96cea77640daf65cf451a50ca8ee8986b4597525a95dbfa0827"
+        "round": "2026-12-23-aanet",
+        "content_hash": "sha256:6123333ad55031c30fab675901059fdd96c5082ea6bf7715b0bba2b0b4cc63af"
       }
     },
     {

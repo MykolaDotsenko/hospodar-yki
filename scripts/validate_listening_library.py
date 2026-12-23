@@ -58,7 +58,7 @@ def main():
             lines|={r["path"] for r in load(f"assets/audio/{folder}/manifest.json")["items"]}
     lines|={c["path"] for r in load("assets/audio/human/fleurs-fi/manifest.json")["items"] for c in r["clips"]}      # phrases by native speakers
     novellas={r["path"] for r in load("assets/audio/human/selkonovellit/manifest.json")["items"]}                 # short stories read by a person
-    talk={r["path"] for r in load("assets/audio/human/tamk-keskustelu/manifest.json")["items"]}                    # passages of an unscripted conversation
+    talk={r["path"] for folder in ("tamk-keskustelu","sotepeda-digitaidot","miestamo-mattila") for r in load(f"assets/audio/human/{folder}/manifest.json")["items"]}  # passages of real conversations
     require(seen==actual_sources|actual_tts|librivox|longfiles|stories|exam|read_aloud|lines|novellas|talk,"Index doesn't match actual recording manifests")
     require(len(plan["days"])==28,"Four week plan incomplete")
     ordered=[d["lesson_id"] for d in plan["days"] if d["lesson_id"]]

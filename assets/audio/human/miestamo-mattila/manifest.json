@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-23",
+  "purpose": "Ten short passages of a podcast recorded at Mattila, a community house for men in Tampere, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Miestämö podcastit, osat 1–3 (2022)",
+  "speakers": "Markus Halonen and the guests of the podcast at Mattila, Tampere",
+  "publisher": "LAB-ammattikorkeakoulu",
+  "source_page": "https://aoe.fi/#/materiaali/2606",
+  "source_files": [
+    {
+      "part": 1,
+      "file": "https://aoe.fi/api/v1/download/file/miestamopodcastosa11-1670937701198.mp3",
+      "sha256": "e18ed4d828811f3aef06248c1db56ab803f48dac02c928f5f2d10c822940962d",
+      "bytes": 14495902
+    },
+    {
+      "part": 2,
+      "file": "https://aoe.fi/api/v1/download/file/miestamopodcastosa2-1670937701256.mp3",
+      "sha256": "2289346930b10dccd866f0c16799122c629f6474aa4d4573deb327a714bfacb4",
+      "bytes": 16405273
+    },
+    {
+      "part": 3,
+      "file": "https://aoe.fi/api/v1/download/file/miestamopodcastosa3-1670937701302.mp3",
+      "sha256": "d211261783e5cf475f4a02c55356386999885c8bfac2684b3dab7828bd1b00b1",
+      "bytes": 15540364
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The publisher's page names the authors of the material, not the guests; the app does not guess who says which sentence.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "дім зустрічей",
+  "voice_uk": "жива розмова, звичайний темп",
+  "credit_uk": "Розмовляють ведучий і гості дому Mattila в Тампере. Уривок із подкасту «Miestämö»: Markus Halonen, Harri Sarjanoja, Kati Ojala, LAB-ammattikorkeakoulu",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 348.35,
+  "total_bytes": 4183694,
+  "items": [
+    {
+      "id": "ovesta-sisaan",
+      "title_fi": "Kun ovi avautuu",
+      "path": "assets/audio/human/miestamo-mattila/ovesta-sisaan.mp3",
+      "captions_path": "assets/audio/human/miestamo-mattila/ovesta-sisaan.fi.vtt",
+      "part": 1,
+      "start_seconds": 66.1,
+      "end_seconds": 120.94,
+      "duration_seconds": 54.88,
+      "gain_db": 1.4,
+      "bytes": 658957,
+      "sha256": "254a55f3f7a2887b6235d39f538cc2085ba986e1e0eb03ef9805f322440f4eb4"
+    },
+    {
+      "id": "ei-tiskia",
+      "title_fi": "Ei tiskiä, ei kylttejä",
+      "path": "assets/audio/human/miestamo-mattila/ei-tiskia.mp3",
+      "captions_path": "assets/audio/human/miestamo-mattila/ei-tiskia.fi.vtt",
+      "part": 1,
+      "start_seconds": 157.12,
+      "end_seconds": 182.58,
+      "duration_seconds": 25.5,
+      "gain_db": 3.1,
+      "bytes": 306304,
+      "sha256": "3cc328e41911d97d5bc86328f000f2832eed60c5a2f0ad6af5e6de01ab76b8b9"
+    },
+    {
+      "id": "miten-kaikki-alkoi",
+      "title_fi": "Miten kaikki alkoi",
+      "path": "assets/audio/human/miestamo-mattila/miten-kaikki-alkoi.mp3",
+      "captions_path": "assets/audio/human/miestamo-mattila/miten-kaikki-alkoi.fi.vtt",
+      "part": 2,
+      "start_seconds": 28.31,
+      "end_seconds": 73.76,
+      "duration_seconds": 45.48,
+      "gain_db": 7.5,
+      "bytes": 546108,
+      "sha256": "819aac18a85e197caaf6108b12d654b2f95eb8c45e93bed119dc5d5e13c50370"
+    },
+    {
+      "id": "avoimet-ovet",
+      "title_fi": "Avoimet ovet",
+      "path": "assets/audio/human/miestamo-mattila/avoimet-ovet.mp3",
+      "captions_path": "assets/audio/human/miestamo-mattila/avoimet-ovet.fi.vtt",
+      "part": 2,
+      "start_seconds": 166.16,
+      "end_seconds": 197.04,
+      "duration_seconds": 30.93,
+      "gain_db": 6.6,
+      "bytes": 371506,
+      "sha256": "3c95e123cf4ba40e0da7d1c51e28b2b23cb0295f8741b88fa9b2b65c1b8de1e5"
+    },
+    {
+      "id": "kuinka-pitkalle",
+      "title_fi": "Kuinka pitkälle?",
+      "path": "assets/audio/human/miestamo-mattila/kuinka-pitkalle.mp3",
+      "captions_path": "assets/audio/human/miestamo-mattila/kuinka-pitkalle.fi.vtt",
+      "part": 2,
+      "start_seconds": 364.3,
+      "end_seconds": 385.7,
+      "duration_seconds": 21.45,
+      "gain_db": 7.0,
+      "bytes": 257716,
+      "sha256": "d5b1761a73903ef052422613cfcbfb40a9bf49f20dc8907e0e02e5237c5cde21"
+    },
+    {
+      "id": "keskustelun-jalkeen",
+      "title_fi": "Keskustelun jälkeen",
+      "path": "assets/audio/human/miestamo-mattila/keskustelun-jalkeen.mp3",
+      "captions_path": "assets/audio/human/miestamo-mattila/keskustelun-jalkeen.fi.vtt",
+      "part": 2,
+      "start_seconds": 578.06,
+      "end_seconds": 615.82,
+      "duration_seconds": 37.8,
+      "gain_db": 7.2,
+      "bytes": 453948,
+      "sha256": "bea4ebb983e2cf6f1306facf073600e68b1f4f65942c09a4a1f25ba1934f2558"
+    },
+    {
+      "id": "maanantai-toissa",
+      "title_fi": "Maanantai töissä",
+      "path": "assets/audio/human/miestamo-mattila/maanantai-toissa.mp3",
+      "captions_path": "assets/audio/human/miestamo-mattila/maanantai-toissa.fi.vtt",
+      "part": 3,
+      "start_seconds": 57.66,
+      "end_seconds": 88.66,
+      "duration_seconds": 31.03,
+      "gain_db": 17.7,
+      "bytes": 372760,
+      "sha256": "3637ea43b2b819a41b662bc3fdbad95001b5f007e7c0eb95e4bc9fd90ea57539"
+    },
+    {
+      "id": "iltapaiva-talolla",
+      "title_fi": "Iltapäivä talolla",
+      "path": "assets/audio/human/miestamo-mattila/iltapaiva-talolla.mp3",
+      "captions_path": "assets/audio/human/miestamo-mattila/iltapaiva-talolla.fi.vtt",
+      "part": 3,
+      "start_seconds": 120.96,
+      "end_seconds": 156.34,
+      "duration_seconds": 35.42,
+      "gain_db": 17.9,
+      "bytes": 425423,
+      "sha256": "def436a51d863d0546ef99e69f042bb85eab47e04cdb049d82b1421ecdae14f1"
+    },
+    {
+      "id": "ensimmaiset-paivat",
+      "title_fi": "Ensimmäiset päivät",
+      "path": "assets/audio/human/miestamo-mattila/ensimmaiset-paivat.mp3",
+      "captions_path": "assets/audio/human/miestamo-mattila/ensimmaiset-paivat.fi.vtt",
+      "part": 3,
+      "start_seconds": 269.7,
+      "end_seconds": 311.26,
+      "duration_seconds": 41.59,
+      "gain_db": 20.0,
+      "bytes": 499401,
+      "sha256": "1c51a215ff86237f08e56eb7a69c4428d941567e308efd9a4487418488899cd4"
+    },
+    {
+      "id": "kaksi-sukupolvea",
+      "title_fi": "Kaksi sukupolvea",
+      "path": "assets/audio/human/miestamo-mattila/kaksi-sukupolvea.mp3",
+      "captions_path": "assets/audio/human/miestamo-mattila/kaksi-sukupolvea.fi.vtt",
+      "part": 3,
+      "start_seconds": 446.78,
+      "end_seconds": 471.0,
+      "duration_seconds": 24.27,
+      "gain_db": 14.1,
+      "bytes": 291571,
+      "sha256": "edf0d28dc2d9d41b6440c0d5e96196ecdf1ec16d63671c55d7983d76adab7bc1"
+    }
+  ]
+}

@@ -9,7 +9,9 @@ import videoManifest from "../../../../assets/video/open/available.json";
 import novellaData from "../../../../learning/exercises/b1/audio-long/human-novellas-v1.json";
 import novellaManifest from "../../../../assets/audio/human/selkonovellit/manifest.json";
 import talkData from "../../../../learning/exercises/b1/audio-long/human-talk-v1.json";
-import talkManifest from "../../../../assets/audio/human/tamk-keskustelu/manifest.json";
+import talkLecturers from "../../../../assets/audio/human/tamk-keskustelu/manifest.json";
+import talkDigital from "../../../../assets/audio/human/sotepeda-digitaidot/manifest.json";
+import talkMattila from "../../../../assets/audio/human/miestamo-mattila/manifest.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
 import inferenceBank from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
@@ -129,30 +131,37 @@ const novellaIds = new Set(novellaLessons.map(l => l.id));
 export const isNovella = (l: { id: string }): boolean => novellaIds.has(l.id);
 
 /**
- * Passages of an unscripted conversation (assets/audio/human/tamk-keskustelu, CC BY 4.0; kirja-puhe, evidence-guided-
- * listening): three lecturers of Finnish at an ordinary speaking rate. The publisher names the three for the whole
- * conversation, not who says what, so the app does not guess. `spoken_forms` are words of the passage as they are said,
- * beside the form one writes; the learner recalls the written form before it is shown.
+ * Passages of real conversations at an ordinary speaking rate (assets/audio/human/<source>, open licences; kirja-puhe,
+ * evidence-guided-listening). Each source keeps its own manifest: who speaks, the licence, where every passage was cut, and
+ * the two sentences the screen says about the voices and about the text. Where the publisher does not say who says what, the
+ * app does not guess. `spoken_forms` are words of the passage as they are said, beside the form one writes; the learner
+ * recalls the written form before it is shown.
  */
 export interface SpokenForm { said_fi: string; written_fi: string }
-export type TalkListening = ListeningLesson & { recording_id: string; level_target: string; speak_fi: string; speak_uk: string; spoken_forms: SpokenForm[] };
+export type TalkListening = ListeningLesson & { recording_id: string; level_target: string; scene_uk?: string; speak_fi: string; speak_uk: string; spoken_forms: SpokenForm[] };
+type TalkSource = { speakers: string; license: string; source_page: string; about_uk: string; voice_uk: string; credit_uk: string; captions_note_uk: string; items: { id: string; path: string; captions_path: string }[] };
+const talkSources: TalkSource[] = [talkLecturers, talkDigital, talkMattila];
+const talkSourceOf = (l: { path: string }): TalkSource | undefined => talkSources.find(m => m.items.some(x => x.path === l.path));
 const talkCredit = new Map<string, LessonCredit>();
 export const talkLessons: TalkListening[] = learnerPool((talkData as unknown as { lessons: TalkListening[] }).lessons).filter(l => {
-  const source = talkManifest.items.find(x => x.id === l.recording_id);
-  const gate = source ? admitMedia({ id: source.id, path: source.path, author: talkManifest.speakers, license: talkManifest.license, source_page: talkManifest.source_page }) : null;
+  const from = talkSourceOf(l), source = from?.items.find(x => x.id === l.recording_id);
+  const gate = source ? admitMedia({ id: source.id, path: source.path, author: from!.speakers, license: from!.license, source_page: from!.source_page }) : null;
   if (!gate?.ok || source!.path !== l.path || source!.captions_path !== l.subtitles_path || !validateListeningLesson(l)) return false;
-  talkCredit.set(l.id, { credit: gate.credit, licence: gate.licence, source: gate.source,
-    line_uk: `Розмовляють ${talkManifest.speakers}, викладачі фінської мови. Уривок із подкасту «${talkManifest.work.replace(/ \(podcast\)$/, "")}», Tampereen ammattikorkeakoulu` });
+  talkCredit.set(l.id, { credit: gate.credit, licence: gate.licence, source: gate.source, line_uk: from!.credit_uk });
   return true;
 });
 const talkIds = new Set(talkLessons.map(l => l.id));
 export const isTalk = (l: { id: string }): boolean => talkIds.has(l.id);
+/** The subject of the recording a passage was cut from, for the list. */
+export const talkAbout = (l: { path: string }): string => talkSourceOf(l)!.about_uk;
+/** Who speaks and about what, shown before listening, as an exam task also says it; never an answer. Null where the title is enough. */
+export const sceneOf = (l: { id: string }): string | null => talkLessons.find(x => x.id === l.id)?.scene_uk ?? null;
 
 /** A lesson with a real voice that ends in the learner's own turn aloud; what the screen says about its voice and its text. */
 export interface LiveVoice { voice_uk: string; captions_note_uk: string; speak_fi: string; speak_uk: string; spoken_forms?: SpokenForm[] }
 export const liveVoiceOf = (l: ListeningLesson): LiveVoice | null => videoLessonOf(l) ?? (isTalk(l) ? {
-  voice_uk: "жива розмова без сценарію, звичайний темп",
-  captions_note_uk: "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  voice_uk: talkSourceOf(l)!.voice_uk,
+  captions_note_uk: talkSourceOf(l)!.captions_note_uk,
   speak_fi: (l as TalkListening).speak_fi, speak_uk: (l as TalkListening).speak_uk, spoken_forms: (l as TalkListening).spoken_forms } : isNovella(l) ? {
   voice_uk: "живий голос, повільне читання",
   captions_note_uk: "Текст новели — авторський. Де голос каже інакше, ніж надруковано, тут записано сказане. Час рядків виміряно автоматично, на слух його ніхто не звіряв.",
@@ -165,9 +174,9 @@ export const allListeningLessons: (ListeningLesson & { credit?: LessonCredit })[
   [...learnerPool((data as unknown as { lessons: ListeningLesson[] }).lessons), ...courseLessons, ...human, ...trainingLessons, ...videoLessons, ...novellaLessons, ...talkLessons];
 /** The LEARN listening pool: never a lesson an EXAM blueprint uses (EXAM-11 held-out isolation). */
 export const listeningLessons = allListeningLessons.filter(l => !examIds.has(l.id));
-const audio = import.meta.glob(["../../../../assets/audio/long/b1/*.ogg", "../../../../assets/audio/human/short-stories/*.mp3", "../../../../assets/audio/human/selkonovellit/*.mp3", "../../../../assets/audio/human/tamk-keskustelu/*.mp3", "../../../../assets/audio/tts/harri/*.ogg", "../../../../assets/video/open/*.webm"],
+const audio = import.meta.glob(["../../../../assets/audio/long/b1/*.ogg", "../../../../assets/audio/human/short-stories/*.mp3", "../../../../assets/audio/human/selkonovellit/*.mp3", "../../../../assets/audio/human/tamk-keskustelu/*.mp3", "../../../../assets/audio/human/sotepeda-digitaidot/*.mp3", "../../../../assets/audio/human/miestamo-mattila/*.mp3", "../../../../assets/audio/tts/harri/*.ogg", "../../../../assets/video/open/*.webm"],
   { query: "?url", import: "default", eager: true }) as Record<string, string>;
-const vtt = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?url", import: "default", eager: true }) as Record<string, string>;
+const vtt = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/audio/human/sotepeda-digitaidot/*.vtt", "../../../../assets/audio/human/miestamo-mattila/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const txt = import.meta.glob(["../../../../assets/audio/long/b1/*.txt", "../../../../assets/audio/human/short-stories/*.txt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const find = (m: Record<string, string>, repoPath?: string) => repoPath ? Object.entries(m).find(([k]) => k.endsWith("/" + repoPath))?.[1] ?? null : null;
 const posters = import.meta.glob("../../../../assets/video/open/*.jpg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
@@ -182,7 +191,7 @@ export const alternatesFor = (l: ListeningLesson) => ((l as Partial<TrainingList
   .map(a => ({ ...a, url: find(audio, a.path) })).filter((a): a is AltRecording & { url: string } => a.url !== null);
 
 /** Subtitle cues of a lesson (its own transcript chunks with timing) — the segments for dictogloss. */
-const vttRaw = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const vttRaw = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/audio/human/sotepeda-digitaidot/*.vtt", "../../../../assets/audio/human/miestamo-mattila/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 export const cuesFor = (l: ListeningLesson): VttCue[] => {
   const raw = find(vttRaw, l.subtitles_path);
   return raw ? parseVttCues(raw) : [];

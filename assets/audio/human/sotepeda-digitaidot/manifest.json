@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-23",
+  "purpose": "Six short passages of an interview about learning digital skills as an adult, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Kokemuksia kiinnittymisestä digitalisoituvaan yhteiskuntaan (podcast, 2020)",
+  "speakers": "Eeva-Mari Miettinen, Pete",
+  "publisher": "Sotepeda 24/7, Tampereen ammattikorkeakoulu (TAMK)",
+  "source_page": "https://aoe.fi/#/materiaali/657",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/podcastlisenssillaaeo-1600799773021.mp4",
+      "sha256": "1d7de2e6d5e3bb13e8462b901afcfb0f4580dc3c4bfd0deab968ee6a362acb21",
+      "bytes": 40428828
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The publisher names the interviewer and the interviewee (first name only); the app adds nothing about the interviewee beyond what the publisher's page and the recording say.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The publisher also gives a text, but it is an edited one; the captions here follow what is said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "справи в інтернеті",
+  "voice_uk": "жива розмова, звичайний темп",
+  "credit_uk": "Eeva-Mari Miettinen розпитує Pete. Уривок із подкасту «Kokemuksia kiinnittymisestä digitalisoituvaan yhteiskuntaan», Sotepeda 24/7, Tampereen ammattikorkeakoulu",
+  "captions_note_uk": "Видавець дає відредагований текст, а тут записано так, як сказано. Слова взято з трьох програм розпізнавання й автоматично звірено зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 292.89,
+  "total_bytes": 3516766,
+  "items": [
+    {
+      "id": "nettiin-luvalla",
+      "title_fi": "Nettiin vain luvalla",
+      "path": "assets/audio/human/sotepeda-digitaidot/nettiin-luvalla.mp3",
+      "captions_path": "assets/audio/human/sotepeda-digitaidot/nettiin-luvalla.fi.vtt",
+      "start_seconds": 308.24,
+      "end_seconds": 356.54,
+      "duration_seconds": 48.33,
+      "gain_db": 13.0,
+      "bytes": 580276,
+      "sha256": "4f9a8bfe84212283152d069111fff13e8437280f2443b2a6f1f9332569ad9c49"
+    },
+    {
+      "id": "kadesta-pitaen",
+      "title_fi": "Ensimmäiset askeleet netissä",
+      "path": "assets/audio/human/sotepeda-digitaidot/kadesta-pitaen.mp3",
+      "captions_path": "assets/audio/human/sotepeda-digitaidot/kadesta-pitaen.fi.vtt",
+      "start_seconds": 524.84,
+      "end_seconds": 570.16,
+      "duration_seconds": 45.35,
+      "gain_db": 12.2,
+      "bytes": 544541,
+      "sha256": "a30f52c5ec990da24b141af0adf41e997f67986dc9aaf9f9d6ee8bf5cde19856"
+    },
+    {
+      "id": "arki-muuttuu",
+      "title_fi": "Mikä arjessa muuttui?",
+      "path": "assets/audio/human/sotepeda-digitaidot/arki-muuttuu.mp3",
+      "captions_path": "assets/audio/human/sotepeda-digitaidot/arki-muuttuu.fi.vtt",
+      "start_seconds": 663.52,
+      "end_seconds": 717.62,
+      "duration_seconds": 54.15,
+      "gain_db": 13.6,
+      "bytes": 650180,
+      "sha256": "2dc13e6444c0df5200cb2edc7900466209c60144b8be9f9c4ce6e699f9d8bcce"
+    },
+    {
+      "id": "lahihoitajan-opinnot",
+      "title_fi": "Lähihoitajan opinnot",
+      "path": "assets/audio/human/sotepeda-digitaidot/lahihoitajan-opinnot.mp3",
+      "captions_path": "assets/audio/human/sotepeda-digitaidot/lahihoitajan-opinnot.fi.vtt",
+      "start_seconds": 720.92,
+      "end_seconds": 764.58,
+      "duration_seconds": 43.7,
+      "gain_db": 13.5,
+      "bytes": 524792,
+      "sha256": "c8238047dc133a54fc5fe538bf377d4c1c6f7993cb15c99e5e8e210036793199"
+    },
+    {
+      "id": "nelikymppisena",
+      "title_fi": "Uutta nelikymppisenä",
+      "path": "assets/audio/human/sotepeda-digitaidot/nelikymppisena.mp3",
+      "captions_path": "assets/audio/human/sotepeda-digitaidot/nelikymppisena.fi.vtt",
+      "start_seconds": 765.2,
+      "end_seconds": 810.6,
+      "duration_seconds": 45.43,
+      "gain_db": 15.2,
+      "bytes": 545481,
+      "sha256": "ae8245b8a3555aa025f6a6f41bbdc8cda09f418426ad6356fa163bfbc2ad71f0"
+    },
+    {
+      "id": "mita-jo-osaan",
+      "title_fi": "Mitä jo osaan?",
+      "path": "assets/audio/human/sotepeda-digitaidot/mita-jo-osaan.mp3",
+      "captions_path": "assets/audio/human/sotepeda-digitaidot/mita-jo-osaan.fi.vtt",
+      "start_seconds": 814.74,
+      "end_seconds": 870.64,
+      "duration_seconds": 55.93,
+      "gain_db": 12.7,
+      "bytes": 671496,
+      "sha256": "31b1270b63b81d1b82d15f730d9e8ee32dbf88566e48d116bed74ace962431d2"
+    }
+  ]
+}

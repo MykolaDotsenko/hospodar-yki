@@ -264,7 +264,7 @@ export const reviewBanks: ReviewBank[] = [
     walk: { screen: "listening", perItem: true },
     ...rows(novellas, "lessons", `${B1}/audio-long/human-novellas-v1.json`) },
   { id: "human-talk", title_uk: "Аудіювання: жива розмова", skills: ["listening", "speaking"], audio: true, source: ORIGINAL,
-    where_uk: "Аудіювання → «Жива розмова» і «Курс за темами»: питання з ключами, цитата з розмови, пари «так кажуть — так пишуть», завдання «Тепер ти» (сама розмова — чужа, CC BY 4.0)",
+    where_uk: "Аудіювання → «Жива розмова» і «Курс за темами»: питання з ключами, цитата з розмови, пари «так кажуть — так пишуть», завдання «Тепер ти» (самі розмови — чужі, CC BY 4.0 і CC BY-SA 4.0)",
     walk: { screen: "listening", perItem: true },
     ...rows(talks, "lessons", `${B1}/audio-long/human-talk-v1.json`) },
   { id: "course", title_uk: "Курс за темами: цілі блоків і склад кроків", skills: ["reading", "listening", "speaking", "writing"], audio: false, source: ORIGINAL,

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Check the passages of an unscripted conversation (LEARN listening, never EXAM material).
+"""Check the passages of real conversations (LEARN listening, never EXAM material).
 
-assets/audio/human/tamk-keskustelu holds passages cut without re-encoding out of the publisher's own recording (aoe.fi,
-material 4870, CC BY 4.0), captions made for this app and manifest.json with speakers, source, licence and the time of each
-cut. The lessons are learning/exercises/b1/audio-long/human-talk-v1.json, their word explanations are in
-listening-glosses-v1.json.
+Each folder of SOURCES holds passages cut out of a publisher's own recording (aoe.fi), captions made for this app and
+manifest.json with speakers, source, licence and the time of each cut. The lessons are
+learning/exercises/b1/audio-long/human-talk-v1.json, their word explanations are in listening-glosses-v1.json.
 
 This check needs no audio tools: files, sizes and hashes, credits, cuts that do not overlap, the order of the caption lines,
-and that every quote, explained word and spoken form really stands in the captions. It does not listen: the publisher gives
-no text, the words come from speech recognisers, and nobody has confirmed them by ear (checked_by_ear must stay false until
+and that every quote, explained word and spoken form really stands in the captions. It does not listen: the words
+come from speech recognisers, and nobody has confirmed them by ear (checked_by_ear must stay false until
 somebody has).
 """
 from __future__ import annotations
@@ -23,12 +22,17 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import validate_human_novellas as captions  # noqa: E402
 
 ROOT = captions.ROOT
-FOLDER = "assets/audio/human/tamk-keskustelu"
+# folder -> page of the material and its licence, as the publisher gives them
+SOURCES = {
+    "assets/audio/human/tamk-keskustelu": ("https://aoe.fi/#/materiaali/4870", "CC BY 4.0"),
+    "assets/audio/human/sotepeda-digitaidot": ("https://aoe.fi/#/materiaali/657", "CC BY-SA 4.0"),
+    "assets/audio/human/miestamo-mattila": ("https://aoe.fi/#/materiaali/2606", "CC BY-SA 4.0"),
+}
 BANK = "learning/exercises/b1/audio-long/human-talk-v1.json"
 KIND = "human_spontaneous_conversation"
-PAGE = "https://aoe.fi/#/materiaali/4870"
 MAX_SECONDS = 75                 # an unscripted passage is heard several times, so it stays short
 MAX_CHARS_PER_SECOND = 30        # ordinary speech is faster than a story read slowly
+FILLER = r"(?<!\w)(niinkun?|tota(?! (asiaa|puolta)))(?!\w)"   # «tota asiaa» is the pronoun (tuota asiaa), not the filler
 load = captions.load
 
 
@@ -46,31 +50,49 @@ def caption_problems(lines, duration: float) -> list[str]:
             bad.append(f"line {at}: times do not follow one another inside the recording")
         elif len(text) / (end - start) > MAX_CHARS_PER_SECOND:
             bad.append(f"line {at}: too fast to be read")
-        if re.search(r"(?<!\w)(niinku|niinkun|tota)(?!\w)", text, re.I):
+        if re.search(FILLER, text, re.I):
             bad.append(f"line {at}: the captions leave out fillers")
         before, last = (paragraph, line), end
     return bad
 
 
-def problems() -> list[str]:
-    bad: list[str] = []
-    manifest, lessons = load(f"{FOLDER}/manifest.json"), load(BANK)["lessons"]
-    items = {x["id"]: x for x in manifest["items"]}
-    if manifest["license"] != "CC BY 4.0" or manifest["source_page"] != PAGE or not manifest["speakers"]:
+def source_problems(folder: str, page: str, licence: str) -> list[str]:
+    """One recording: rights, files of its folder, passages that do not overlap within one part of the recording."""
+    bad, manifest = [], load(f"{folder}/manifest.json")
+    items = manifest["items"]
+    if manifest["license"] != licence or manifest["source_page"] != page or not manifest["speakers"]:
         bad.append("licence, source page or speakers of the conversation changed")
+    if not all(manifest.get(k) for k in ("about_uk", "voice_uk", "credit_uk", "captions_note_uk")):
+        bad.append("the learner must see whose voice it is and where the text comes from")
     if manifest["checked_by_ear"] is not False:
         bad.append("checked_by_ear: say so only when a person has listened")
-    if {p.name for p in (ROOT / FOLDER).iterdir()} != {"manifest.json"} | {f"{i}{ext}" for i in items for ext in (".mp3", ".fi.vtt")}:
+    if {p.name for p in (ROOT / folder).iterdir()} != {"manifest.json"} | {f"{x['id']}{ext}" for x in items for ext in (".mp3", ".fi.vtt")}:
         bad.append("files of the folder and rows of the manifest differ")
+    ordered = sorted(items, key=lambda x: (x.get("part", 1), x["start_seconds"]))
+    for a, b in zip(ordered, ordered[1:]):
+        if a.get("part", 1) == b.get("part", 1) and b["start_seconds"] < a["end_seconds"] - .5:
+            bad.append(f"{a['id']} and {b['id']} overlap")
+    return bad
+
+
+def problems() -> list[str]:
+    bad: list[str] = []
+    lessons = load(BANK)["lessons"]
+    items: dict[str, dict] = {}
+    licence_of: dict[str, str] = {}
+    for folder, (page, licence) in SOURCES.items():
+        bad += [f"{folder}: {p}" for p in source_problems(folder, page, licence)]
+        for x in load(f"{folder}/manifest.json")["items"]:
+            if x["id"] in items:
+                bad.append(f"{x['id']}: two passages share an id")
+            items[x["id"]], licence_of[x["path"]] = x, licence
     if sorted(x["recording_id"] for x in lessons) != sorted(items):
         bad.append("every passage has exactly one lesson")
     library = {x["path"]: x for x in load(captions.LIBRARY)["entries"] if x["kind"] == KIND}
     if set(library) != {x["path"] for x in items.values()}:
         bad.append("library.json does not list exactly these passages")
-    ordered = sorted(items.values(), key=lambda x: x["start_seconds"])
-    for a, b in zip(ordered, ordered[1:]):
-        if b["start_seconds"] < a["end_seconds"] - .5:
-            bad.append(f"{a['id']} and {b['id']} overlap")
+    bad += [f"library.json gives another licence for {path}" for path, row in library.items()
+            if path in licence_of and row["license"].replace("-", " ").replace("BY SA", "BY-SA") != licence_of[path]]
     glosses = {x["lesson_id"]: x["glosses"] for x in load(captions.GLOSSES)["items"]}
     texts: dict[str, str] = {}
     for i, row in items.items():
@@ -116,9 +138,9 @@ def main() -> None:
     bad = problems()
     if bad:
         raise SystemExit("FAIL human talk:\n" + "\n".join(f"  {b}" for b in bad))
-    m = load(f"{FOLDER}/manifest.json")
-    print(f"PASS: {len(m['items'])} passages of an unscripted conversation, {m['total_seconds'] / 60:.1f} min, "
-          f"{m['total_bytes'] / 1e6:.1f} MB, {sum(len(x['questions']) for x in load(BANK)['lessons'])} questions")
+    ms = [load(f"{f}/manifest.json") for f in SOURCES]
+    print(f"PASS: {sum(len(m['items']) for m in ms)} passages of {len(ms)} real conversations, {sum(m['total_seconds'] for m in ms) / 60:.1f} min, "
+          f"{sum(m['total_bytes'] for m in ms) / 1e6:.1f} MB, {sum(len(x['questions']) for x in load(BANK)['lessons'])} questions")
 
 
 if __name__ == "__main__":

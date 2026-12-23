@@ -60,3 +60,26 @@ test("unscripted conversation: the list groups the passages by level at 320 px, 
   await expect.poll(() => audio.evaluate(a => (a as HTMLAudioElement).currentTime), { timeout: 15_000 }).toBeGreaterThan(1);
   await expect(page.getByTestId("line-now").locator("[lang=fi]")).toBeVisible({ timeout: 10_000 });
 });
+
+test("another recording: who speaks and about what stays above the player until the questions; the passage keeps the credit and licence of its own source", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  const group = page.getByTestId("talks-B1");
+  await group.waitFor({ state: "attached" });
+  for (const d of [group, ...await group.locator("details").all()]) await d.evaluate(x => { (x as HTMLDetailsElement).open = true; });
+  await expect(group.getByRole("button", { name: /^Avoimet ovet/ })).toContainText("дім зустрічей");            // the list says what each conversation is about
+  await group.getByRole("button", { name: /^Avoimet ovet/ }).click();
+  await expect(page.getByTestId("scene")).toContainText("дім зустрічей для чоловіків у Тампере");
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();
+  await expect(page.getByTestId("scene")).toBeVisible();
+  await expect(page.getByText(/CC BY-SA 4\.0/)).toBeVisible();
+  await expect(page.getByText(/LAB-ammattikorkeakoulu/)).toBeVisible();
+  await expect(page.getByText(/без сценарію/)).toHaveCount(0);                                      // the publisher does not say so about this one
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  await page.getByRole("button", { name: "До питань" }).click();
+  await expect(page.getByTestId("scene")).toHaveCount(0);
+});

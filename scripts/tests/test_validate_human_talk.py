@@ -16,6 +16,7 @@ class HumanTalk(unittest.TestCase):
         self.assertEqual(v.caption_problems(v.captions.cues(GOOD), 4.1), [])
         self.assertTrue(v.caption_problems(v.captions.cues(GOOD.replace("ku mä", "ku niinku mä")), 4.1))
         self.assertTrue(v.caption_problems(v.captions.cues(GOOD.replace("ku mä", "ku tota mä")), 4.1))
+        self.assertEqual(v.caption_problems(v.captions.cues(GOOD.replace("ku mä puhun", "ku mietin tota asiaa")), 4.1), [])
 
     def test_refuses_wrong_times_and_speed(self):
         self.assertTrue(v.caption_problems(v.captions.cues(GOOD), 3))
@@ -24,6 +25,12 @@ class HumanTalk(unittest.TestCase):
     def test_a_word_is_found_only_as_a_whole_word(self):
         self.assertTrue(v.word_in("mä", "ku mä puhun"))
         self.assertFalse(v.word_in("mä", "tämä on"))
+
+    def test_a_source_keeps_its_own_page_and_licence(self):
+        for folder, (page, licence) in v.SOURCES.items():
+            self.assertEqual(v.source_problems(folder, page, licence), [])
+            other = "CC BY 4.0" if licence != "CC BY 4.0" else "CC BY-SA 4.0"
+            self.assertTrue(v.source_problems(folder, page, other))
 
 
 if __name__ == "__main__":
