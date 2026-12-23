@@ -59,9 +59,11 @@ jobs:
   # The same full E2E suite on each engine, in parallel jobs (19.11.2026: one serial job for all three engines
   # outgrew 35 min; 23.12.2026: WebKit alone did, so each engine runs in two halves split by test file). Every test still
   # runs on Chromium, Firefox and WebKit; within a job tests stay serial (workers: 1).
+  # Installing the browser's system libraries has its own time (23.12.2026: a runner got about 60 KB/s from the Ubuntu
+  # mirror, 21 min for 140 MB, and the common limit cut the tests off half way). The tests keep their 35 min.
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
@@ -77,10 +79,14 @@ jobs:
         run: |
           corepack enable
           pnpm install --frozen-lockfile
+      - name: Install ${{ matrix.browser }} and its system libraries
+        working-directory: apps/web
+        timeout-minutes: 35
+        run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
       - name: Playwright E2E + axe on ${{ matrix.browser }}
         working-directory: apps/web
+        timeout-minutes: 35
         run: |
-          pnpm exec playwright install --with-deps ${{ matrix.browser }}
           # A headless Ubuntu runner has no physical audio output. Firefox otherwise reports
           # OnMediaSinkAudioError (code 3) even after a valid full 206 response and decoding.
           # Give the actual decoder/player a software sink; keep all playback assertions enabled.
