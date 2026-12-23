@@ -8,7 +8,7 @@ import { clinicItems } from "./writingClinic.ts";
 import { listeningLessons } from "./listening.ts";
 import { r08Drafts, r08SentencesAll } from "./r08.ts";
 import { inputAll } from "./structuredInput.ts";
-import { governmentAll, stemAll } from "./stemForms.ts";
+import { wordSetsAll } from "./stemForms.ts";
 import { soundAll } from "./soundLength.ts";
 import { voiceAll } from "./voiceSentences.ts";
 import { discoveryAll } from "./corpusDiscovery.ts";
@@ -59,7 +59,7 @@ describe("S2 reviewer workspace banks (docs/29 stage 1, QL-01)", () => {
     const pools: Record<string, Set<string>> = {
       mission: new Set(exercises.map(e => e.id)), practice: new Set(practiceCards.map(c => c.id)), dialogue: new Set(dialogues.map(d => d.id)),
       reading: new Set(readingItems.map(i => i.id)), writing: new Set(clinicItems.map(i => i.id)), listening: new Set(listeningLessons.map(l => l.id)),
-      r08: new Set([...r08Drafts, ...r08SentencesAll].map(t => t.id)), discovery: new Set(discoveryAll.map(s => s.id)), input: new Set(inputAll.map(s => s.id)), stem: new Set([...stemAll, ...governmentAll].map(s => s.id)), sounds: new Set(soundAll.map(s => s.id)), voices: new Set(voiceAll.map(s => s.id)),
+      r08: new Set([...r08Drafts, ...r08SentencesAll].map(t => t.id)), discovery: new Set(discoveryAll.map(s => s.id)), input: new Set(inputAll.map(s => s.id)), stem: new Set(wordSetsAll.map(s => s.id)), sounds: new Set(soundAll.map(s => s.id)), voices: new Set(voiceAll.map(s => s.id)),
     };
     for (const b of reviewBanks.filter(x => x.walk?.perItem)) {
       for (const u of b.units) expect(pools[b.walk!.screen]?.has(u.id), `${b.id}:${u.id}`).toBe(true);

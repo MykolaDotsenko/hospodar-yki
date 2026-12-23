@@ -108,7 +108,8 @@
           "kind": "form",
           "ids": [
             "si-henkilo",
-            "st-huone"
+            "st-huone",
+            "ob-kielto"
           ]
         },
         {
@@ -127,8 +128,8 @@
       "return_id": "a2-picture-waste-yard",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:0641576c124bd9529ecd7d00a408cbe04cb8e4891429396153129c75bdab7c80"
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:899758fe2ff32d2fdd99367b26a44b9e9e47302d1758737e0f24a7bd57a11760"
       }
     },
     {
@@ -163,7 +164,8 @@
           "kind": "form",
           "ids": [
             "cd-numeral-par",
-            "st-kauppa"
+            "st-kauppa",
+            "ob-paljonko"
           ]
         },
         {
@@ -182,8 +184,8 @@
       "return_id": "a2-picture-parcel-locker",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:38eb5d59ea3d4e81b7c54e818dc2625857716a62881783bfb2ac4e68e8aa7c19"
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:bd92c2829b870e3e3748ee6128cf0e02bce18cf8a296bd48920440f7a7a0c610"
       }
     },
     {
@@ -715,8 +717,8 @@
           "kind": "form",
           "ids": [
             "si-objekti",
-            "cd-ennen-jalkeen",
-            "rk-oppia"
+            "ob-kesken",
+            "cd-ennen-jalkeen"
           ]
         },
         {
@@ -735,8 +737,8 @@
       "return_id": "b1-picture-sauna-sign",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-rektio",
-        "content_hash": "sha256:016ddcbb36e1b7016a091d95d51df1a058d7e2a4537227cd444a07bbc6c53944"
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:097b89cfff25653e986eda113f15c6b0ffc16587c7888a0f52e8f0cd587dc732"
       }
     },
     {
@@ -882,7 +884,8 @@
           "kind": "form",
           "ids": [
             "si-ehto",
-            "cd-translative"
+            "cd-translative",
+            "ob-kasky"
           ]
         },
         {
@@ -901,8 +904,8 @@
       "return_id": "b1-picture-woodturning",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:4e7f5bea57406a1040d8fb7c397db0a6bc2fc866216fb8cb4017bb6c22e1e51d"
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:4afeb91bed38f18a438933b58d71ac4046aae08848706edff1eeda0c914021b5"
       }
     },
     {
@@ -1048,7 +1051,8 @@
           "kind": "form",
           "ids": [
             "pk-persoonat",
-            "cd-relative"
+            "cd-relative",
+            "rk-oppia"
           ]
         },
         {
@@ -1067,8 +1071,8 @@
       "return_id": "opinion-002",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:567b0cf03d4ee4698114365bacf2388589e426aa51ddf1affe5f86a67394cdd5"
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:1484e30ba42d212e5115e7f5844a66c309c0cb8f3a6acf2b1bcc251be7ba9657"
       }
     },
     {
@@ -1102,7 +1106,8 @@
           "kind": "form",
           "ids": [
             "col-pitaa",
-            "cd-comparative"
+            "cd-comparative",
+            "ob-monikko"
           ]
         },
         {
@@ -1121,8 +1126,8 @@
       "return_id": "opinion-004",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:146ccc7867160ed74d2d2b4afa536ada8f54d3e8d682f170c9f92d325b8385ea"
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:5a5449f928943615d50bed47e9b404a7c24a71d3b9312afa74ff45c7cc56315b"
       }
     },
     {

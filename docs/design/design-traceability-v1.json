@@ -4511,6 +4511,10 @@
         {
           "file": "apps/web/e2e/workshop.spec.ts",
           "contains": "at a weak spot of verb government the set about the case after verbs stands beside the practice, named for what it is"
+        },
+        {
+          "file": "packages/domain/test/object-case.test.ts",
+          "contains": "a right word in another form is named by that form; a wrong stem, a wrong ending and an unknown form stay apart"
         }
       ]
     },
@@ -4563,8 +4567,22 @@
       "id": "M3-05",
       "source": "research/pedagogy/30-r03-finnish-morphology-ukrainian-learner-evidence-2026-10.md",
       "summary": "Partitive negation/aspect/quantity contexts accept valid alternatives",
-      "status": "NOT_YET",
-      "plan": "More partitive items with alternatives, each through an editor round."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/object-case.test.ts",
+          "contains": "the sentence or its translation decides every form: the deciding words are quoted, and the key has the ending its reason asks for"
+        },
+        {
+          "file": "packages/domain/test/object-case.test.ts",
+          "contains": "a sentence that leaves two forms open is refused: no deciding words, words that are not there, or another right form listed as wrong"
+        },
+        {
+          "file": "apps/web/e2e/object-case.spec.ts",
+          "contains": "object case: the sentence decides the form; a right word in another form is named, the set's question is asked again and the reason comes only with the key"
+        }
+      ],
+      "gap": "Negation, quantity and boundedness each have their own sets in «Весь предмет чи частина» (23.12.2026), every item quotes the words that decide its form, and other right forms are accepted. Missing: the older cloze tasks on the object and the partitive quote no deciding words, and a sentence where two forms are both right with different meanings is only read («Що вирішує закінчення»), not yet written both ways."
     },
     {
       "id": "M3-06",
@@ -4665,6 +4683,10 @@
         {
           "file": "apps/web/e2e/verb-government.spec.ts",
           "contains": "verb government: seven days later the same six verbs come back in new sentences, without a verdict or the rule before the last one"
+        },
+        {
+          "file": "apps/web/e2e/object-case.spec.ts",
+          "contains": "object case: seven days later four new sentences, no verdict and no rule before the last one"
         }
       ]
     },
@@ -14913,6 +14935,10 @@
         {
           "file": "apps/web/e2e/verb-government.spec.ts",
           "contains": "verb government: seven days later the same six verbs come back in new sentences, without a verdict or the rule before the last one"
+        },
+        {
+          "file": "apps/web/e2e/object-case.spec.ts",
+          "contains": "object case: seven days later four new sentences, no verdict and no rule before the last one"
         }
       ],
       "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review). 23.12.2026: «Мій словник» gives the learner's own words the same 1/3/7/14/30 days: recognition first, writing the word from the second step on, a missed word again in the same session; the schedule was not compared with another one."
@@ -15322,6 +15348,10 @@
         {
           "file": "apps/web/e2e/verb-government.spec.ts",
           "contains": "verb government: seven days later the same six verbs come back in new sentences, without a verdict or the rule before the last one"
+        },
+        {
+          "file": "apps/web/e2e/object-case.spec.ts",
+          "contains": "object case: the sentence decides the form; a right word in another form is named, the set's question is asked again and the reason comes only with the key"
         }
       ],
       "gap": "Contextual cloze with tag-specific repair. Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row «Форма і значення», apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. The rule is one short text beside the contrasting forms, shown after two answers without it and tested on new sentences after 7 days. Since 23.12.2026 «Основа слова» adds 21 sets on the stem in front of a given ending: the rule comes with the key of the first word, never before an own form, and is tested on unseen words after 7 days. Since 23.12.2026 each of the 14 R08 tasks also returns with a new sentence: the same meaning with another word on days 7, 14 and 30 (42 proofread sentences), so a remembered answer no longer passes for a known form. Limits: one sentence at a time, in writing, and the row names the question; use in free text and speech is not followed; no measured learning effect. Since 23.12.2026 «Дієслово вирішує відмінок» adds 11 sets on the case a verb asks for: here the rule waits for the last word, because it lists the very verbs still to come."
@@ -16505,6 +16535,10 @@
         {
           "file": "packages/domain/test/verb-government.test.ts",
           "contains": "the order of the words is no hint: never three equal questions in a row, and the check has another order"
+        },
+        {
+          "file": "packages/domain/test/object-case.test.ts",
+          "contains": "every run is a decision: partitive and not, never three alike in a row, and no sentence comes twice"
         }
       ],
       "gap": "Interleaving across confusable forms is built into the workshop sets (cloze families); since 22.12.2026 the order holds across missions too — the workshop opens the first task of a set recomputed after every mission, and before that the first task was always the first form with a new task (inessiivi, inessiivi, inessiivi …) or the most-missed form back to back; now the form just practised never opens the next set while another form has a new task; the rektio practice cards are interleaved by case — due problem phrases and the next new card switch case (elatiivi / illatiivi / partitiivi …) instead of repeating one case in a block; chunks are deliberately not interleaved (research #27: forced interleaving of plain word lists did not help). Ordinary R06 cloze missions are now interleaved by grammar form too: the R06 order is kept, except that the next mission is never a second block of the form just finished today (the R06 top task moves one place and the learner sees why); a new day starts with the plain R06 order. Three mixed sets of «Основа слова» (23.12.2026) ask stem types side by side with words no single-type set has used, so the type has to be recognised; the single-type sets stay blocked on purpose, as a first meeting. Limits: the cloze bank has 2–5 tasks per form (71 tasks since 22.12.2026), so such blocks stay rare; no comparison with blocked order has been run (research #27 counter-evidence applies)."
@@ -16776,9 +16810,13 @@
         {
           "file": "apps/web/e2e/verb-government.spec.ts",
           "contains": "verb government: the case is the learner's own decision; a right word in another case is named as such without the key, and the list of verbs stays closed until the last word"
+        },
+        {
+          "file": "apps/web/e2e/object-case.spec.ts",
+          "contains": "object case: the sentence decides the form; a right word in another form is named, the set's question is asked again and the reason comes only with the key"
         }
       ],
-      "gap": "Ukrainian explanations with Finnish examples exist. Since 23.12.2026 the key of a verb in «Дієслово вирішує відмінок» sets the Ukrainian question beside the Finnish one where they differ («дякую кому?» – kiittää ketä?; «знайти де?» – löytää mistä?). It is an editorial comparison of two languages, not a ranking of what Ukrainian speakers get wrong (R03: no verified UA-L1 error ranking); other areas of grammar have no systematic contrast notes."
+      "gap": "Ukrainian explanations with Finnish examples exist. Since 23.12.2026 the key of a verb in «Дієслово вирішує відмінок» sets the Ukrainian question beside the Finnish one where they differ («дякую кому?» – kiittää ketä?; «знайти де?» – löytää mistä?). «Весь предмет чи частина» sets «читати / прочитати» and «випити молока / все молоко» beside the two Finnish object forms. It is an editorial comparison of two languages, not a ranking of what Ukrainian speakers get wrong (R03: no verified UA-L1 error ranking); other areas of grammar have no systematic contrast notes."
     },
     {
       "id": "immersive-vr-roleplay",

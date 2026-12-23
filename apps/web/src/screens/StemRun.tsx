@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceStem, completeStem, createStem, isGovernment, localDate, normalizeFinnish, restoreStemDraft, stemAt, stemDraft, stemLeft, stemOtherForm, stemOutcomes, stemPart, stemResult, stemSlip,
+import { advanceStem, choosesForm, completeStem, createStem, isGovernment, localDate, normalizeFinnish, restoreStemDraft, stemAt, stemDraft, stemLeft, stemOtherForm, stemOutcomes, stemPart, stemResult, stemSlip,
   type DiscoveryStatus, type LearnerState, type StemAnswer, type StemEvent, type StemMode, type StemSession, type StemSet, type StemWord } from "@hospodar/domain";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { stemDrafts } from "../storage/practiceDrafts.ts";
@@ -12,7 +12,8 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** What the pair starts from: the dictionary form (kauppa → kaupassa), in a government set the verb and its question (pitää mistä? → kahvista). */
 const fromOf = (w: { lemma_fi: string; verb_fi?: string; governs_fi?: string }) => (w.verb_fi ? `${w.verb_fi} ${w.governs_fi}` : w.lemma_fi);
-const Pair = ({ from, to }: { from: string; to: string }) => <span lang="fi" className="stem-pair">{from} → {to}</span>;
+/** An object that keeps its dictionary form (Ota avain!) has nothing to point an arrow at. */
+const Pair = ({ from, to }: { from: string; to: string }) => <span lang="fi" className="stem-pair">{from === to ? to : `${from} → ${to}`}</span>;
 
 function Examples({ set }: { set: StemSet }) {
   return (
@@ -44,19 +45,21 @@ function Keyed({ word, answer }: { word: StemWord; answer?: StemAnswer }) {
 function Slip({ set, word, answer }: { set: StemSet; word: StemWord; answer: string }) {
   const slip = stemSlip(word, answer, set.part), ending = `-${word.ending_fi}`;
   const same = normalizeFinnish(word.stem_fi) === normalizeFinnish(word.lemma_fi);
-  const other = slip === "case" ? stemOtherForm(word, answer)!.case_uk : "";
-  const text = slip === "case" ? `Слово правильне, але це ${/^(форма|партитив)/.test(other) ? other : `форма «${other}»`}. Після ${word.verb_fi} потрібна інша форма.`
+  const label = slip === "case" ? stemOtherForm(word, answer)!.case_uk : "", other = /^(форма|партитив|множина|словникова)/.test(label) ? label : `форма «${label}»`;
+  const cue = set.cue_uk ?? "", asked = set.part === "object" ? cue : `Потрібна така: ${word.ask_uk}.`;     // an object set asks its question again, never says the reason
+  const text = slip === "case" && set.part === "object" ? `Слово правильне, але це ${other}. ${cue}`
+    : slip === "case" ? `Слово правильне, але це ${other}. Після ${word.verb_fi} потрібна інша форма.`
     : slip === "spoken" ? "Так кажуть у розмові. У листі чи офіційному тексті потрібна інша форма."
     : slip === "dots" ? "Літери правильні, але крапки над ä чи ö змінюють слово."
-    : slip === "lemma" ? `Це словникова форма. Тут потрібна інша: ${word.ask_uk}.`
+    : slip === "lemma" ? set.part === "object" ? `Це словникова форма. ${cue}` : `Це словникова форма. Тут потрібна інша: ${word.ask_uk}.`
     : slip === "glued" ? `Закінчення ${ending} правильне, але перед ним саме слово теж змінюється.`
     : slip === "stem" ? same ? `Закінчення ${ending} правильне. Перевір те, що перед ним: чи справді це слово змінюється?` : `Закінчення ${ending} правильне. Інакшим має бути те, що перед ним.`
-    : slip === "ending" ? `Початок правильний: ${word.stem_fi}-. Подивися на закінчення: ${word.ask_uk}.`
-    : `Ще не та форма. Потрібна така: ${word.ask_uk}.`;
+    : slip === "ending" ? `Початок правильний: ${word.stem_fi}-. Подивися на закінчення${set.part === "object" ? `. ${cue}` : `: ${word.ask_uk}.`}`
+    : `Ще не та форма. ${asked}`;
   return <p data-testid="stem-slip" data-slip={slip}><Uk text={text} /></p>;
 }
 
-const kindUk = (set: StemSet) => (isGovernment(set) ? "дієслово й відмінок" : "основа слова");
+const kindUk = (set: StemSet) => ({ government: "дієслово й відмінок", object: "форма додатка", nominal: "основа слова", verb: "основа слова" })[set.part];
 
 /** A set between its runs: the examples, the rule and the words already met; the words of the check only once it was answered. */
 export function StemReread({ set, status, state, onExit, exitLabel = "До списку" }: { set: StemSet; status: DiscoveryStatus; state: LearnerState; onExit: () => void; exitLabel?: string }) {
@@ -68,7 +71,7 @@ export function StemReread({ set, status, state, onExit, exitLabel = "До сп�
     <section className="panel" aria-labelledby="stem-read-title">
       <p className="eyebrow">Навчання · {kindUk(set)}</p>
       <h1 id="stem-read-title" ref={heading} tabIndex={-1}><Uk text={set.title_uk} /></h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Перевірка на нових {isGovernment(set) ? "реченнях" : "словах"} — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
+      {status.state === "waiting" && <p className="feedback" role="status">Перевірка на нових {choosesForm(set) ? "реченнях" : "словах"} — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
       <p className="discovery-rule"><Uk text={set.rule_uk} /></p>
       <Examples set={set} />
       {parts.map(p => (
@@ -99,7 +102,7 @@ export function StemRun({ set, mode, preview, onExit, exitLabel = "До спис
   const heading = useRef<HTMLHeadingElement>(null);
   const { words, transfer_prompt_uk } = stemPart(set, session.mode);
   // A government set never lists its verbs while words are still to come: the list would answer them.
-  const gov = isGovernment(set);
+  const gov = isGovernment(set), object = set.part === "object";
   const check = session.mode === "check", { phase } = session;
   const asked = phase === "word" || phase === "repair" || phase === "again", keyed = phase === "key" || phase === "again_key";
   const at = asked || keyed ? stemAt(session) : -1, word = words[at], answer = session.answers[at];
@@ -167,8 +170,9 @@ export function StemRun({ set, mode, preview, onExit, exitLabel = "До спис
       {asked && word && (
         <form onSubmit={submit} noValidate>
           {phase === "word" && at === 0 && (check
-            ? <p>{gov ? "Ті самі шість дієслів у нових реченнях." : "Чотири нові слова."} Спершу всі твої відповіді, ключі й правило — у кінці.</p>
-            : <><p>{gov ? "Кожне дієслово ставить своє запитання, і відмінок залежить від нього. Подивися на три приклади, а далі буде шість інших дієслів." : "Подивися, що стається зі словом перед закінченням."}</p><Examples set={set} /><h2>Твоя черга</h2></>)}
+            ? <p>{gov ? "Ті самі шість дієслів у нових реченнях." : object ? "Чотири нові речення." : "Чотири нові слова."} Спершу всі твої відповіді, ключі й правило — у кінці.</p>
+            : <><p>{gov ? "Кожне дієслово ставить своє запитання, і відмінок залежить від нього. Подивися на три приклади, а далі буде шість інших дієслів."
+              : object ? "Форму додатка вирішує те, що сказано в реченні. Порівняй три приклади, а далі вирішуй сам(а)." : "Подивися, що стається зі словом перед закінченням."}</p><Examples set={set} /><h2>Твоя черга</h2></>)}
           <p>{word.translation_uk}</p>
           <p className="prompt" lang="fi">{word.prompt_fi}</p>
           {phase === "repair" && answer && (
@@ -178,7 +182,7 @@ export function StemRun({ set, mode, preview, onExit, exitLabel = "До спис
               <details className="why"><summary>Приклади{at > 0 && !gov && " й правило"}</summary><Examples set={set} />{at > 0 && !gov && <p className="discovery-rule"><Uk text={set.rule_uk} /></p>}</details>
             </div>
           )}
-          <label className="field" htmlFor="stem-form">Впиши форму слова <span lang="fi">«{word.lemma_fi}»</span> ({word.meaning_uk}): <Uk text={word.ask_uk} />{phase === "repair" && " (необов'язково, не оцінюється)"}</label>
+          <label className="field" htmlFor="stem-form">Впиши форму слова <span lang="fi">«{word.lemma_fi}»</span> ({word.meaning_uk}){object ? ", яка потрібна в цьому реченні" : <>: <Uk text={word.ask_uk} /></>}{phase === "repair" && " (необов'язково, не оцінюється)"}</label>
           <input id="stem-form" key={`${phase}:${at}`} className="answer" lang="fi" autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={60} value={input} onChange={e => setInput(e.target.value)} />
           <FinnishLetters target="stem-form" />
           {error && <p className="feedback error" role="alert">{error}</p>}
@@ -221,10 +225,10 @@ export function StemRun({ set, mode, preview, onExit, exitLabel = "До спис
       {phase === "done" && (
         <div className="feedback" role="status" data-testid="stem-done">
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
-          <p>Правильно з першої спроби: {result.right} з {result.of}.{(result.case ?? 0) > 0 && ` Слово правильне, а відмінок інший: ${result.case}.`}{result.stem > 0 && ` Закінчення правильне, а основа ще ні: ${result.stem}.`} Твій текст — без автоматичної оцінки.</p>
+          <p>Правильно з першої спроби: {result.right} з {result.of}.{(result.case ?? 0) > 0 && ` Слово правильне, а ${object ? "форма інша" : "відмінок інший"}: ${result.case}.`}{result.stem > 0 && ` Закінчення правильне, а основа ще ні: ${result.stem}.`} Твій текст — без автоматичної оцінки.</p>
           <p>Твій текст: <span lang="fi">{session.transfer?.answer}</span></p>
           {gov && !check && <p className="discovery-rule"><Uk text={set.rule_uk} /></p>}
-          {learner && !check && savedDue && <p>Перевірка — {whenUk(savedDue, localDate())}: {gov ? "ті самі дієслова в нових реченнях" : "чотири нові слова"}, правило після них.</p>}
+          {learner && !check && savedDue && <p>Перевірка — {whenUk(savedDue, localDate())}: {gov ? "ті самі дієслова в нових реченнях" : object ? "чотири нові речення" : "чотири нові слова"}, правило після них.</p>}
           {learner && check && <p>Цей набір завершено.</p>}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний набір</button>}

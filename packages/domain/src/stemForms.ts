@@ -16,6 +16,12 @@
  * later the SAME six verbs come back with new words in new sentences. The list of the set's verbs is shown only after the
  * last word; a right word in another case is told apart from a wrong stem, and a colloquial form from both.
  *
+ * «Весь предмет чи частина» (part `object`; explicit-context-grammar, contrast-uk-fi; #30 M03, M3-05): the form of the
+ * object is decided by the sentence – negation, an amount, an action still going on, a whole thing done, a request or a
+ * passive. The rule is about meaning and names none of the words to come, so it stands with the first key as in the stem
+ * sets, and the check asks new words. Every sentence quotes what decides its form (`decided_by`): one that leaves two
+ * forms open is refused (M3-05), and a wrong answer meets the set's question (`cue_uk`), not the reason.
+ *
  * Evidence limits: the one controlled study with adult beginners of Finnish that trained word forms (#30, R03-E01) was
  * short (three weeks), analysed 71 of 173 enrolled people and says nothing about writing or speaking at B1; it had no
  * Ukrainian group.
@@ -34,6 +40,10 @@ export const STEM_CHECK_WORDS = 4;
 /** The same six verbs return in the check of a government set. */
 export const GOVERNMENT_CHECK_WORDS = 6;
 
+/** Why the object has its form. The first three ask for the partitive; `no_n` is the dictionary form after a request, a must and in the passive. */
+export type ObjectReason = "negation" | "quantity" | "ongoing" | "whole" | "whole_plural" | "no_n";
+export const PARTITIVE_REASONS: readonly ObjectReason[] = Object.freeze(["negation", "quantity", "ongoing"]);
+
 export interface StemExample { lemma_fi: string; form_fi: string; text_fi: string; gloss_uk: string; verb_fi?: string; governs_fi?: string }
 export interface StemWord {
   lemma_fi: string; meaning_uk: string;
@@ -47,12 +57,16 @@ export interface StemWord {
   other_forms?: Array<{ form_fi: string; case_uk: string }>;
   /** Heard in everyday speech after this verb; told apart from an error, not taken for the written form (M3-06). */
   spoken_forms_fi?: string[];
+  /** Object sets: why this form, and the words of the sentence (fi) or of its translation (uk) that decide it (M3-05). */
+  reason?: ObjectReason; decided_by?: { fi?: string; uk?: string };
 }
 export interface StemPart { words: StemWord[]; transfer_prompt_uk: string }
 export interface StemSet extends StemPart {
-  id: string; level: string; part: "nominal" | "verb" | "government";
+  id: string; level: string; part: "nominal" | "verb" | "government" | "object";
   /** Several types together (interleaving): offered after the sets of one type, never locked. */
   mixed?: boolean;
+  /** Object sets: the question a learner asks the sentence; shown after a wrong first answer. */
+  cue_uk?: string;
   title_uk: string; focus_uk: string; examples: StemExample[]; rule_uk: string; delayed_check: StemPart;
 }
 
@@ -80,6 +94,8 @@ const filled = (x: unknown): x is string => typeof x === "string" && x.trim().le
 const fold = (s: string) => normalizeFinnish(s).replace(/[äå]/g, "a").replace(/ö/g, "o");
 const keysOf = (w: StemWord) => [w.answer_fi, ...w.accepted_alternatives_fi].map(k => normalizeFinnish(k));
 export const isGovernment = (set: Pick<StemSet, "part">): boolean => set.part === "government";
+/** The ending is the learner's to choose, so a right word in another form is a finding of its own. */
+export const choosesForm = (set: Pick<StemSet, "part">): boolean => set.part === "government" || set.part === "object";
 export const stemPart = (set: StemSet, mode: StemMode): StemPart => mode === "check" ? set.delayed_check : set;
 export function checkStemWord(w: StemWord, answer: unknown): boolean {
   const typed = normalizeFinnish(answer);
@@ -93,16 +109,17 @@ export function checkStemWord(w: StemWord, answer: unknown): boolean {
  *  glued   — the ending was added to the dictionary form (or, for a verb, to it without its last letter);
  *  stem    — the ending is right, another stem stands before it;
  *  ending  — the stem is right, the ending is not.
- * Only in government sets:
- *  case    — the word is built correctly, but in another case (`stemOtherForm` names it);
+ * Only where the learner chooses the form (`choosesForm`):
+ *  case    — the word is built correctly, but in another form (`stemOtherForm` names it);
  *  spoken  — people say it so; the written form is another one.
  */
 export type StemSlip = "dots" | "lemma" | "glued" | "stem" | "ending" | "other" | "case" | "spoken";
 /** The listed other form of the word the learner wrote, if it is one. */
 export const stemOtherForm = (w: StemWord, answer: unknown) => { const typed = normalizeFinnish(answer); return w.other_forms?.find(o => normalizeFinnish(o.form_fi) === typed); };
 /** Does the typed form really carry the key's ending? A short ending also closes other cases: auton ~ -n, kahvissa ~ -a. */
-function carriesEnding(typed: string, ending: string): boolean {
-  if (!typed.endsWith(ending) || typed.length <= ending.length) return false;
+function carriesEnding(typed: string, ending: string, stem: string): boolean {
+  if (!ending || !typed.endsWith(ending) || typed.length <= ending.length) return false;
+  if (ending === "n") return !/([aeiouyäö])\1n$/.test(typed) || /([aeiouyäö])\1$/.test(stem);   // asuntoon is «куди?», huoneen is not
   if (/^[aeiouyäö]n$/.test(ending)) return typed.at(-3) === ending[0];               // «куди?» = the same vowel twice + n
   return !/^t?[aä]$/.test(ending) || !/(?:s[st]|l[lt])[aä]$/.test(typed);            // the partitive is not -ssa, -sta, -lla, -lta
 }
@@ -110,41 +127,55 @@ export function stemSlip(w: StemWord, answer: unknown, part: StemSet["part"]): S
   const typed = normalizeFinnish(answer);
   if (!typed || keysOf(w).includes(typed)) return null;
   const lemma = normalizeFinnish(w.lemma_fi), stem = normalizeFinnish(w.stem_fi), ending = normalizeFinnish(w.ending_fi);
-  if (part === "government") {
+  const chosen = choosesForm({ part });
+  if (chosen) {
     if (w.spoken_forms_fi?.some(f => normalizeFinnish(f) === typed)) return "spoken";
     if (stemOtherForm(w, answer)) return "case";
   }
   if (keysOf(w).some(k => fold(k) === fold(typed))) return "dots";
   if (typed === lemma) return "lemma";
-  if (part === "government" ? carriesEnding(typed, ending) : typed.length > ending.length && typed.endsWith(ending)) {
+  if (chosen ? carriesEnding(typed, ending, stem) : typed.length > ending.length && typed.endsWith(ending)) {
     const before = typed.slice(0, -ending.length);
     return before === lemma || (part === "verb" && before === lemma.slice(0, -1)) ? "glued" : "stem";
   }
-  return typed.startsWith(stem) ? "ending" : "other";
+  return ending && typed.startsWith(stem) ? "ending" : "other";                // a key without an ending: «right so far» would be the key itself
 }
 
-const validGovernment = (w: StemWord) => filled(w.verb_fi) && filled(w.governs_fi) && Array.isArray(w.other_forms) && w.other_forms.length >= 2 &&
+const validOthers = (w: StemWord) => Array.isArray(w.other_forms) && w.other_forms.length >= 2 &&
   w.other_forms.every(o => filled(o.form_fi) && filled(o.case_uk) && !keysOf(w).includes(normalizeFinnish(o.form_fi))) &&
   (w.spoken_forms_fi ?? []).every(f => filled(f) && !keysOf(w).includes(normalizeFinnish(f)));
-function validPart(p: StemPart | undefined, count: number, government: boolean): boolean {
+const REASONS: readonly ObjectReason[] = [...PARTITIVE_REASONS, "whole", "whole_plural", "no_n"];
+/** The form follows from the sentence: the deciding words really stand in it or in its translation, and the key has the ending its reason asks for. */
+const validObject = (w: StemWord) => validOthers(w) && !!w.reason && REASONS.includes(w.reason) &&
+  (filled(w.decided_by?.fi) ? w.prompt_fi.includes(w.decided_by!.fi!) : filled(w.decided_by?.uk) && w.translation_uk.includes(w.decided_by!.uk!)) &&
+  (w.reason === "no_n" ? w.ending_fi === "" && w.answer_fi === w.lemma_fi : w.reason === "whole" ? w.ending_fi === "n" : w.reason === "whole_plural" ? w.ending_fi === "t" : /[aä]$/.test(w.ending_fi));
+const VALID_WORD: Record<StemSet["part"], (w: StemWord) => boolean> = {
+  nominal: w => normalizeFinnish(w.answer_fi) !== normalizeFinnish(w.lemma_fi), verb: w => normalizeFinnish(w.answer_fi) !== normalizeFinnish(w.lemma_fi),
+  government: w => filled(w.verb_fi) && filled(w.governs_fi) && validOthers(w), object: validObject,
+};
+const ID: Record<StemSet["part"], RegExp> = { nominal: /^st-[a-z-]+$/, verb: /^st-[a-z-]+$/, government: /^rk-[a-z-]+$/, object: /^ob-[a-z-]+$/ };
+function validPart(p: StemPart | undefined, count: number, part: StemSet["part"]): boolean {
   return !!p && Array.isArray(p.words) && p.words.length === count && filled(p.transfer_prompt_uk) &&
-    p.words.every(w => filled(w.lemma_fi) && filled(w.meaning_uk) && filled(w.ask_uk) && filled(w.stem_fi) && filled(w.ending_fi) &&
+    p.words.every(w => filled(w.lemma_fi) && filled(w.meaning_uk) && filled(w.ask_uk) && filled(w.stem_fi) && (part === "object" ? typeof w.ending_fi === "string" : filled(w.ending_fi)) &&
       w.answer_fi === w.stem_fi + w.ending_fi && w.answer_fi.length <= MAX_WORD &&
-      (government ? validGovernment(w) : normalizeFinnish(w.answer_fi) !== normalizeFinnish(w.lemma_fi)) &&
       w.prompt_fi?.split("___").length === 2 && Array.isArray(w.accepted_alternatives_fi) && w.accepted_alternatives_fi.every(filled) &&
-      filled(w.translation_uk) && filled(w.why_uk));
+      filled(w.translation_uk) && filled(w.why_uk) && VALID_WORD[part](w));
 }
 export function validateStemSet(s: StemSet): boolean {
-  if (!s || !(s.part === "government" ? /^rk-[a-z-]+$/ : /^st-[a-z-]+$/).test(s.id ?? "") || !filled(s.level) || !["nominal", "verb", "government"].includes(s.part) || !filled(s.title_uk) || !filled(s.focus_uk) || !filled(s.rule_uk)) return false;
+  if (!s || !ID[s.part]?.test(s.id ?? "") || !filled(s.level) || !filled(s.title_uk) || !filled(s.focus_uk) || !filled(s.rule_uk)) return false;
   if (!Array.isArray(s.examples) || s.examples.length !== 3 || !s.examples.every(e => filled(e.lemma_fi) && filled(e.form_fi) && filled(e.gloss_uk) &&
     normalizeFinnish(e.text_fi).includes(normalizeFinnish(e.form_fi)))) return false;
   const government = isGovernment(s);
-  if (!validPart(s, STEM_WORDS, government) || !validPart(s.delayed_check, government ? GOVERNMENT_CHECK_WORDS : STEM_CHECK_WORDS, government)) return false;
+  if (!validPart(s, STEM_WORDS, s.part) || !validPart(s.delayed_check, government ? GOVERNMENT_CHECK_WORDS : STEM_CHECK_WORDS, s.part)) return false;
   if (government) {                                                            // the check asks exactly the practised verbs; the examples show others
     const verbs = s.words.map(w => w.verb_fi!), again = s.delayed_check.words.map(w => w.verb_fi!), shown = s.examples.map(e => e.verb_fi);
     if (!s.examples.every(e => filled(e.verb_fi) && filled(e.governs_fi)) || new Set([...verbs, ...shown]).size !== verbs.length + shown.length ||
       [...verbs].sort().join("|") !== [...again].sort().join("|") || verbs.join("|") === again.join("|")) return false;
   }
+  if (s.part === "object" && (!filled(s.cue_uk) || ![s.words, s.delayed_check.words].every(list => {       // a decision in every run: partitive and not, never three alike in a row
+    const partitive = list.map(w => PARTITIVE_REASONS.includes(w.reason!));
+    return partitive.filter(Boolean).length >= 2 && partitive.filter(x => !x).length >= 2 && !partitive.some((x, i) => i > 1 && x === partitive[i - 1] && x === partitive[i - 2]);
+  }))) return false;
   // the words of the check are new: never an example or a practised word of the same set (M3-04, M3-09)
   const all = [...s.examples, ...s.words, ...s.delayed_check.words].map(w => normalizeFinnish(w.lemma_fi));
   return new Set(all).size === all.length;
@@ -198,13 +229,13 @@ export function advanceStem(s: StemSession, set: StemSet, ev: StemEvent): StemSe
   }
 }
 
-/** Right FIRST answers of a run, how many had the right ending on a wrong stem and – government sets only – how many were the right word in another case. */
+/** Right FIRST answers of a run, how many had the right ending on a wrong stem and – where the learner chooses the form – how many were the right word in another form. */
 export interface StemResult { right: number; of: number; stem: number; case?: number }
 export function stemResult(s: Pick<StemSession, "answers" | "mode">, set: StemSet): StemResult {
   const { words } = stemPart(set, s.mode);
   const slips = s.answers.map((a, i) => a.correct ? null : stemSlip(words[i]!, a.answer, set.part));
   return { right: s.answers.filter(a => a.correct).length, of: s.answers.length, stem: slips.filter(x => x === "stem" || x === "glued").length,
-    ...(isGovernment(set) ? { case: slips.filter(x => x === "case").length } : {}) };
+    ...(choosesForm(set) ? { case: slips.filter(x => x === "case").length } : {}) };
 }
 
 /** The mission record of a finished learner run. Only first answers count; repairs and the last round stay out of it. */

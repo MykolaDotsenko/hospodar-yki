@@ -102,11 +102,12 @@ function Family({ s, primary, open, input, stems, onMeaning }: { s: FamilyStatus
           <small>{input.due ? "Нові речення, без правила" : "П'ять речень, у яких усе вирішує закінчення, потім твоя форма"}</small>
         </button>
       )}
-      {/* …and where the missed forms are about the stem itself (finnish-morph-contrast) or the case a verb asks for (M3-06), that set */}
+      {/* …and where the missed forms are about the stem itself (finnish-morph-contrast) the case a verb asks for (M3-06) or the form of the object (M3-05), that set */}
       {s.isBottleneck && !s.retestDue && stems && onMeaning && (
         <button type="button" className="choice" data-testid={`workshop-stem-${s.family}`} onClick={() => onMeaning(stems.set.id)}>
-          <span>{stems.due ? "Перевірка сьогодні" : isGovernment(stems.set) ? "Дієслово й відмінок" : "Основа слова"}: <Uk text={stems.set.title_uk} /></span>
+          <span>{stems.due ? "Перевірка сьогодні" : isGovernment(stems.set) ? "Дієслово й відмінок" : stems.set.part === "object" ? "Форма додатка" : "Основа слова"}: <Uk text={stems.set.title_uk} /></span>
           <small>{isGovernment(stems.set) ? (stems.due ? "Ті самі дієслова в нових реченнях, без правила" : "Якого відмінка вимагає дієслово: шість дієслів у реченнях")
+            : stems.set.part === "object" ? (stems.due ? "Чотири нові речення, без правила" : "Весь предмет чи частина: шість речень, у яких форму вирішує зміст")
             : stems.due ? "Чотири нові слова, без правила" : "Що змінюється перед закінченням: шість слів у реченнях"}</small>
         </button>
       )}

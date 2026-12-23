@@ -5,7 +5,7 @@ import { courseUnits } from "./course.ts";
 import { exercises } from "./cloze.ts";
 import { formChecksDue, formView } from "./formChecks.ts";
 import { showsDraft } from "./release.ts";
-import { familyStems, governmentAll, governmentSets, STEM_GROUPS, stemAll, stemSets, TAG_STEMS, wordSets } from "./stemForms.ts";
+import { familyStems, governmentAll, governmentSets, objectAll, objectSets, STEM_GROUPS, stemAll, stemSets, TAG_STEMS, wordSets } from "./stemForms.ts";
 
 const card = (due: string, reviews = 1) => ({ stage: 1, due, reviews, failures: 0, lastCorrect: true, lastReviewed: null }) as unknown as LearnerState["cards"][string];
 
@@ -53,7 +53,9 @@ describe("«Основа слова»: the bank as learners meet it (finnish-mor
     expect(familyStems({ wrongByTag: { verb_type_4: 2 } }, { cards: { "st-tavata": card("2026-12-30") } }, today)).toBeNull();
     // a case a verb asks for: its own sets, never one about the stem
     expect(familyStems({ wrongByTag: { rektio_partitiivi: 2 } }, { cards: { "rk-pitaa": card("2026-12-30") } }, today)).toMatchObject({ set: { id: "rk-auttaa" }, due: false });
-    for (const [tag, ids] of Object.entries(TAG_STEMS)) for (const id of ids) expect(id.startsWith("rk-"), `${tag} ${id}`).toBe(tag.startsWith("rektio_"));
+    // …and the form of the object: understood by meaning, so again its own sets
+    expect(familyStems({ wrongByTag: { object: 2, plural: 1 } }, none, today)).toMatchObject({ set: { id: "ob-kesken" }, due: false });
+    for (const [tag, ids] of Object.entries(TAG_STEMS)) for (const id of ids) expect(id.slice(0, 3), `${tag} ${id}`).toBe(tag.startsWith("rektio_") ? "rk-" : tag === "object" ? "ob-" : "st-");
   });
 });
 
@@ -80,5 +82,18 @@ describe("«Дієслово вирішує відмінок»: the bank as lear
     const text = governmentAll.map(s => [s.rule_uk, ...[...s.words, ...s.delayed_check.words].map(w => w.why_uk)].join(" ")).join(" ");
     expect(text).toMatch(/pystyn tehdä/);
     expect(text).not.toMatch(/неправильн|помилк|не можна/i);
+  });
+});
+
+describe("«Весь предмет чи частина»: the bank as learners meet it (explicit-context-grammar, contrast-uk-fi, M3-05)", () => {
+  it("every set reaches learners proofread, has its seven-day check on the common list, and every set of one kind stands in the course", () => {
+    expect(objectSets.length).toBe(objectAll.length);
+    const used = new Set(courseUnits.flatMap(u => u.steps.flatMap(s => s.tasks.map(t => t.id))));
+    for (const s of objectSets) {
+      expect(showsDraft(s.id), s.id).toBe(false);
+      expect(formView(s.id)).toBe("meaning");
+      if (!s.mixed) expect(used.has(s.id), s.id).toBe(true);
+    }
+    expect(formChecksDue({ ...blankState(), cards: { "ob-kielto": card("2026-12-20") } }, "2026-12-23").map(f => f.id)).toEqual(["ob-kielto"]);
   });
 });

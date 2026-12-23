@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceR08, completeMission, createR08Trial, discoveryModeNow, discoveryStatus, dueCards, inputOutcomes, isGovernment, localDate, restoreInputDraft, r08Draft, r08MeaningOf, r08MissionResult, r08ContrastSet, r08SameMeaning, r08SeenSentence, r08SentenceNow, r08SentenceOf, r08View, restoreR08Draft, restoreStemDraft, stemOutcomes,
+import { advanceR08, choosesForm, completeMission, createR08Trial, discoveryModeNow, discoveryStatus, dueCards, inputOutcomes, isGovernment, localDate, restoreInputDraft, r08Draft, r08MeaningOf, r08MissionResult, r08ContrastSet, r08SameMeaning, r08SeenSentence, r08SentenceNow, r08SentenceOf, r08View, restoreR08Draft, restoreStemDraft, stemOutcomes,
   R08_CHOICE_UK, R08_FAMILY_UK, type InputMode, type InputSet, type LearnerState, type R08Event, type R08Session, type R08Task, type StemMode, type StemSet } from "@hospodar/domain";
 import { learnerR08Sentences, learnerR08Tasks, r08TaskNow } from "../content/r08.ts";
 import { inputByEar, inputSets } from "../content/structuredInput.ts";
-import { governmentSets, STEM_GROUPS, stemSets, wordSets } from "../content/stemForms.ts";
+import { governmentSets, objectSets, STEM_GROUPS, stemSets, wordSets } from "../content/stemForms.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { inputDrafts, r08Drafts, stemDrafts } from "../storage/practiceDrafts.ts";
@@ -20,19 +20,21 @@ import { StemReread, StemRun } from "./StemRun.tsx";
 type Snap = { state: LearnerState; revision: number };
 /** A learner run saves through the ordinary mission store; a reviewer preview has none and records nothing. */
 export interface R08Saving { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null }
-/** The four groups of the list. */
-type Group = "input" | "stem" | "rektio" | "form";
+/** The five groups of the list. */
+type Group = "input" | "stem" | "rektio" | "object" | "form";
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 /**
- * «Форма і значення»: four groups — understand what an ending says, build the word in front of it, recall the case a verb
- * asks for, then decide and write the form a meaning needs.
+ * «Форма і значення»: five groups — understand what an ending says, build the word in front of it, recall the case a verb
+ * asks for, choose the form of the object, then decide and write the form a meaning needs.
  * - «Що вирішує закінчення» (structured-input-grammar): sets of sentences whose meaning only one ending decides, read or
  *   heard; a day-7 check on new sentences (StructuredInputRun.tsx).
  * - «Основа слова» (finnish-morph-contrast): the ending is given, the stem changes (kauppa → kaupassa); a day-7 check on
  *   new words (StemRun.tsx).
  * - «Дієслово вирішує відмінок» (chunk-learning, contrast-uk-fi; M04, M3-06): the same steps with the ending left to the
  *   learner; the day-7 check asks the same verbs in new sentences.
+ * - «Весь предмет чи частина» (explicit-context-grammar, contrast-uk-fi; M03, M3-05): what the sentence says decides the
+ *   form of the object – negation, an amount, an action going on, a whole thing done, a request; day-7 check on new sentences.
  * - «Значення → форма» (R03/R08; explicit-context-grammar, finnish-morph-contrast): the proofread meaning → form tasks. A
  *   row is new, unfinished, due again today (1/3/7/14/30 after a wrong first form) or done.
  */
@@ -69,9 +71,9 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
   const inputRank = (s: { id: string }) => { const st = statusOf(s).state; return unfinished.has(s.id) ? 0 : st === "due" ? 1 : st === "new" ? 2 : st === "waiting" ? 3 : 4; };
   const sets = [...inputSets].sort((a, b) => inputRank(a) - inputRank(b));
   const inOrder = (list: readonly StemSet[]) => [...list].sort((a, b) => inputRank(a) - inputRank(b) || Number(!!a.mixed) - Number(!!b.mixed));
-  const stems = inOrder(stemSets), rektio = inOrder(governmentSets);
+  const stems = inOrder(stemSets), rektio = inOrder(governmentSets), objects = inOrder(objectSets);
   if (stem) {
-    const next = (isGovernment(stem.set) ? rektio : stems).find(s => s.id !== stem.set.id && inputRank(s) < 3) ?? null;
+    const next = (isGovernment(stem.set) ? rektio : stem.set.part === "object" ? objects : stems).find(s => s.id !== stem.set.id && inputRank(s) < 3) ?? null;
     return <StemRun key={`${stem.set.id}:${stem.mode}`} set={stem.set} mode={stem.mode} preview={false} onExit={workshop ? workshop.onBack : () => setStem(null)} exitLabel={workshop?.label}
       saving={{ repository, snapshot, onSaved, onNext: next && !workshop ? () => setStem({ set: next, mode: discoveryModeNow(statusOf(next)) ?? "discover" }) : null }} />;
   }
@@ -88,8 +90,8 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
       saving={{ repository, snapshot, onSaved, onNext: next ? () => setOpen(next) : null }} />;
   }
   // One group at a time: the one the learner came back from, else understanding first; a group with something due or unfinished is always open.
-  const busy: Record<Group, boolean> = { input: sets.some(s => inputRank(s) < 2), stem: stems.some(s => inputRank(s) < 2), rektio: rektio.some(s => inputRank(s) < 2), form: ordered.some(t => rank(t) < 2) };
-  const first: Group = sets.some(s => inputRank(s) === 2) ? "input" : stems.some(s => inputRank(s) === 2) ? "stem" : rektio.some(s => inputRank(s) === 2) ? "rektio" : "form";
+  const busy: Record<Group, boolean> = { input: sets.some(s => inputRank(s) < 2), stem: stems.some(s => inputRank(s) < 2), rektio: rektio.some(s => inputRank(s) < 2), object: objects.some(s => inputRank(s) < 2), form: ordered.some(t => rank(t) < 2) };
+  const first: Group = sets.some(s => inputRank(s) === 2) ? "input" : stems.some(s => inputRank(s) === 2) ? "stem" : rektio.some(s => inputRank(s) === 2) ? "rektio" : objects.some(s => inputRank(s) === 2) ? "object" : "form";
   const isOpen = (g: Group) => busy[g] || (last ? last === g : !Object.values(busy).some(Boolean) && first === g);
   const tally = (dueToday: number, done: number) => `${dueToday > 0 ? ` · на сьогодні: ${dueToday}` : ""}${done > 0 ? ` · пройдено ${done}` : ""}`;
   const inputNote = (s: InputSet) => {
@@ -105,8 +107,8 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
-    if (st.state === "due") return `перевірка сьогодні: ${isGovernment(s) ? "ті самі дієслова, нові речення" : "нові слова"}, без правила`;
-    if (st.state === "waiting") return `перевірка на нових ${isGovernment(s) ? "реченнях" : "словах"} — ${whenUk(st.opens, today)}`;
+    if (st.state === "due") return `перевірка сьогодні: ${isGovernment(s) ? "ті самі дієслова, нові речення" : choosesForm(s) ? "нові речення" : "нові слова"}, без правила`;
+    if (st.state === "waiting") return `перевірка на нових ${choosesForm(s) ? "реченнях" : "словах"} — ${whenUk(st.opens, today)}`;
     const o = stemOutcomes(s.id, snapshot.state.attempts).check;
     return o ? `пройдено · через тиждень з першої спроби: ${o.right} з ${o.of}` : "пройдено";
   };
@@ -119,7 +121,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
             onClick={() => { setLast(group); if (runs) setStem({ set: s, mode: discoveryModeNow(st) ?? "discover" }); else setStemRead(s); }}>
             <span><Uk text={s.title_uk} /></span>
             {(st.state === "waiting" || st.state === "done") && <span className="choice-uk"><Uk text={s.focus_uk} /></span>}   {/* the focus shows the answer: only after the first run, never before the check */}
-            <small>{s.level} · {stemNote(s)}{runs ? "" : isGovernment(s) ? " · переглянути дієслова і правило" : " · переглянути слова і правило"}</small>
+            <small>{s.level} · {stemNote(s)}{runs ? "" : isGovernment(s) ? " · переглянути дієслова і правило" : choosesForm(s) ? " · переглянути речення і правило" : " · переглянути слова і правило"}</small>
           </button></li>
         );
       })}
@@ -174,6 +176,13 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
           <summary><span>Дієслово вирішує відмінок · {countUk(rektio.length, ["набір", "набори", "наборів"])}{tally(rektio.filter(s => inputRank(s) === 1).length, rektio.filter(s => statusOf(s).state === "done").length)}</span></summary>
           <p className="muted">Українською «користуюся чим?», а фінською <span lang="fi">käytän mitä?</span> Закінчення тут не дано: згадай його сам(а). Шість дієслів у реченнях і твій текст, а через 7 днів — ті самі дієслова в нових реченнях.</p>
           {wordRows(rektio, "rektio", "Дієслово вирішує відмінок")}
+        </details>
+      )}
+      {objects.length > 0 && (
+        <details className="part-rest" open={isOpen("object")} data-testid="meaning-object">
+          <summary><span>Весь предмет чи частина · {countUk(objects.length, ["набір", "набори", "наборів"])}{tally(objects.filter(s => inputRank(s) === 1).length, objects.filter(s => statusOf(s).state === "done").length)}</span></summary>
+          <p className="muted">«Читати» й «прочитати» фінською — одне дієслово, а різницю показує форма додатка. Шість речень: заперечення, кількість, дія триває чи завершена. Через 7 днів — чотири нові речення.</p>
+          {wordRows(objects, "object", "Весь предмет чи частина")}
         </details>
       )}
       <details className="part-rest" open={isOpen("form")} data-testid="meaning-form">

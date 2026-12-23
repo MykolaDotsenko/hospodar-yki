@@ -155,7 +155,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
     { id: "workshop", icon: "grammar", label: `Майстерня слабких місць${retestToday ? " · перевірка сьогодні" : weakSpots ? ` · слабких місць: ${weakSpots}` : ""}`,
       note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
     ...(learnerR08Tasks.length + inputSets.length + wordSets.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Форма і значення${r08Due + inputDue > 0 ? ` · на сьогодні: ${r08Due + inputDue}` : ""}`,
-      note: "Що змінює закінчення, як змінюється саме слово і який відмінок вибирає дієслово", to: "meaning" as HomeTarget }] : []),
+      note: "Що змінює закінчення, як змінюється саме слово, який відмінок вибирає дієслово і що вирішує зміст речення", to: "meaning" as HomeTarget }] : []),
     ...(discoverySets.length > 0 ? [{ id: "discovery", icon: "grammar" as IconName, label: `Відкрий правило сам(а)${discoveryDue > 0 ? ` · перевірка сьогодні: ${discoveryDue}` : ""}`,
       note: "Справжні фінські речення: форми слів, сталі звороти, розмовна мова — спершу твоя здогадка, потім правило", to: "discovery" as HomeTarget }] : []),
     ...(soundSets.length > 0 ? [{ id: "sounds", icon: "listening" as IconName, label: `Довгі й короткі звуки${soundDue > 0 ? ` · перевірка сьогодні: ${soundDue}` : ""}`,

@@ -1,5 +1,5 @@
 /**
- * The seven-day checks of the form sets («Що вирішує закінчення», «Основа слова», «Дієслово вирішує відмінок», «Відкрий правило сам(а)») and of the two sets with live voices («Довгі й короткі звуки», «Речення двома голосами») that are open today, oldest
+ * The seven-day checks of the form sets («Що вирішує закінчення», «Основа слова», «Дієслово вирішує відмінок», «Весь предмет чи частина», «Відкрий правило сам(а)») and of the two sets with live voices («Довгі й короткі звуки», «Речення двома голосами») that are open today, oldest
  * first: new sentences on a form the learner worked out a week ago, asked before the examples and the rule. One list for
  * Home, «План заняття» and the course, so a check named in one place is never missing in another (MEM-01, LEARN-02).
  */

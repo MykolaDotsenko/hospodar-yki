@@ -54,13 +54,14 @@ describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/cou
     const used = new Set(courseUnits.flatMap(u => u.steps.flatMap(s => s.tasks.map(t => t.id))));
     for (const s of [...discoverySets.filter(s => s.kind !== "register"), ...wordSets.filter(s => !s.mixed), ...voiceSets]) expect(used.has(s.id), s.id).toBe(true);
     const work = courseUnits.find(u => u.id === "course-b1-work")!, at = work.steps.findIndex(s => s.kind === "form"), step = { kind: "step" as const, unit: work, step: at };
-    const [first, second] = work.steps[at]!.tasks.map(t => t.id) as [string, string], state = blankState();
-    expect(moveTasks(step, state).map(t => t.id)).toEqual([first, second]);
+    const [first, ...rest] = work.steps[at]!.tasks.map(t => t.id) as [string, ...string[]], state = blankState();
+    expect(rest.length).toBeGreaterThan(0);
+    expect(moveTasks(step, state).map(t => t.id)).toEqual([first, ...rest]);
     const block = courseCandidates(state, { at: work.id }).find(c => c.unit === work.id && c.step === "form")!;
     expect(block.items.map(i => i.id)).toEqual([first]);
     expect(block.minutes).toBeLessThanOrEqual(10);
     state.cards[first] = { stage: 1, due: "2026-12-30", reviews: 1, failures: 0, lastCorrect: true, lastReviewed: "2026-12-23T09:00:00.000Z" };
-    expect(moveTasks(step, state).map(t => t.id)).toEqual([second]);
-    expect(courseCandidates(state, { at: work.id }).find(c => c.unit === work.id && c.step === "form")!.items.map(i => i.id)).toEqual([second]);
+    expect(moveTasks(step, state).map(t => t.id)).toEqual(rest);
+    expect(courseCandidates(state, { at: work.id }).find(c => c.unit === work.id && c.step === "form")!.items.map(i => i.id)).toEqual([rest[0]]);
   });
 });
