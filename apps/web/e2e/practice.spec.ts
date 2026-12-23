@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 async function open(page: Page, kind: RegExp) {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: kind }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
 }
@@ -29,7 +29,7 @@ test("Paraphrase: frozen choice, key only after it, retell without options, veri
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/Картку збережено на цьому пристрої/)).toBeVisible();
   await page.reload();
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await expect(page.getByRole("button", { name: /Те саме іншими словами/ })).toContainText("пройдено 1 з 24");
 });
 
@@ -66,8 +66,8 @@ test("Spaced retrieval: a phrase judged 'partly' returns the next day; a recalle
 
   await page.clock.setFixedTime(new Date("2026-11-12T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-practice").filter({ hasText: "повторити 1" })).toBeVisible();
-  await page.getByTestId("nav-practice").click();
+  await tileSays(page, "nav-practice", "повторити 1");
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: "Повторити" }).click();
   await expect(page.getByText("Повторення: згадай без зразка.")).toBeVisible();
   await expect(page.getByText("muuttaa Suomeen")).toHaveCount(0);
@@ -99,8 +99,8 @@ test("Spaced retrieval of grammar choices: a wrong tense choice returns the next
 
   await page.clock.setFixedTime(new Date("2026-11-12T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-practice").filter({ hasText: "повторити 1" })).toBeVisible();
-  await page.getByTestId("nav-practice").click();
+  await tileSays(page, "nav-practice", "повторити 1");
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: "Повторити" }).click();
   await expect(page.getByText("Повторення: згадай без зразка.")).toBeVisible();
   await expect(page.getByText("Ще не так")).toHaveCount(0);                              // the key is hidden again until the choice
@@ -164,7 +164,7 @@ test("own memory cue (keyword-mnemonic-retrieval): offered only for a phrase jud
 
   await page.clock.setFixedTime(new Date("2026-11-12T09:00:00+02:00"));
   await page.reload();
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: "Повторити" }).click();
   await expect(page.getByText("Повторення: згадай без зразка.")).toBeVisible();
   await expect(page.getByText(/мітла мете/)).toHaveCount(0);                          // hidden until the learner asks
@@ -373,7 +373,7 @@ test("repeated telling 4/3/2 after an opinion card: three rounds aloud with shri
 
 test("corpus form card (CURATED-09): write the form, then the source form, the whole sentence and the CC BY attribution; self-compared, never scored; the case named only after", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Форма слова в реченні/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await expect(page.getByText(/muutti ___\. \(mieli\)/)).toBeVisible();
@@ -397,7 +397,7 @@ test("corpus form card (CURATED-09): write the form, then the source form, the w
 
 test("clock card (CURATED-09): choose the time first; the clock face that shows the answer appears only after; then an own sentence", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Час дієслова й годинник/ }).click();
   await page.getByRole("button", { name: /^Картка 9 .*Годинник і час/ }).click();                    // the first clock card, after 8 tense cards
   await expect(page.getByText("Kello on puoli neljä. Mikä kellonaika se on?")).toBeVisible();
@@ -415,7 +415,7 @@ test("clock card (CURATED-09): choose the time first; the clock face that shows 
 
 test("rektio interleaving (interleaving-grammar): after a finished rektio card the next card asks for a different case; the case is named only after the own answer, never in the heading or the list", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Керування дієслів/ }).click();
   const list = page.getByRole("list", { name: "Керування дієслів (rektio)" });
   await expect(list.getByRole("listitem")).toHaveCount(40);
@@ -449,7 +449,7 @@ test("pause and resume (COG-11): an unfinished card survives a reload at the sam
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("Ще не так")).toBeVisible();                                         // the key is now seen
   await page.reload();
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Те саме іншими словами/ }).click();
   await expect(page.getByRole("button", { name: /^Картка 1 / })).toContainText("незавершена — продовжиться з того самого місця");
   await page.getByRole("button", { name: /^Картка 1 / }).click();
@@ -460,7 +460,7 @@ test("pause and resume (COG-11): an unfinished card survives a reload at the sam
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByRole("textbox").fill("Kaupan aukioloajat muuttuvat");                            // typing is kept too
   await page.reload();
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Те саме іншими словами/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await expect(page.getByRole("textbox")).toHaveValue("Kaupan aukioloajat muuttuvat");
@@ -485,7 +485,7 @@ test("pause and resume (COG-11): an unfinished card survives a reload at the sam
 
 test("card list (UIO-08): each row says what the card is about — its prompt, never the answer; a long list filters by theme and by not yet done, numbers stay", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
   const first = page.getByRole("button", { name: /^Картка 1 / });
   await expect(first).toContainText("переїхати до Фінляндії");

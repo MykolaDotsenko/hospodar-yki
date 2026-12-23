@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exposure, homeExamStatus, learnFocus, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, type PrepAttempt } from "../src/index.ts";
+import { exposure, homeExamStatus, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, type PrepAttempt } from "../src/index.ts";
 
 const sets = ["yki-mini-a", "yki-mini-b"];
 const zero = { correct: 0, objective: 0, ungraded: 0, unanswered: 0 };
@@ -58,12 +58,6 @@ describe("YKI preparation cycle: unseen sets, labelled repeats, day-14 re-check,
     const speakingOnly = [attempt("s1", "yki-mini-a", ["speaking"], "2026-11-01T10:00:00Z")];        // A's reading is still unseen
     expect(usesUpRetest(speakingOnly, sets, "yki-mini-b", ["reading"], "2026-11-02")).toBe(false);
     expect(usesUpRetest(speakingOnly, sets, "yki-mini-b", ["speaking"], "2026-11-02")).toBe(true);
-  });
-  it("LEARN focus lists only skills with wrong or unanswered keyed tasks or ungraded productions — counts, no grade", () => {
-    const f = learnFocus({ reading: { correct: 2, objective: 3, ungraded: 0, unanswered: 1 }, listening: { correct: 4, objective: 4, ungraded: 0, unanswered: 0 },
-      writing: { correct: 0, objective: 0, ungraded: 1, unanswered: 0 }, speaking: zero });
-    expect(f).toEqual([{ skill: "reading", wrong: 1, unanswered: 1, ungraded: 0, unheard: 0 }, { skill: "writing", wrong: 0, unanswered: 0, ungraded: 1, unheard: 0 }]);
-    expect(Object.keys(f[0]!)).not.toContain("level");
   });
   it("Home names the rehearsal cycle: an unfinished rehearsal first, then the last rehearsal with its re-check date, the re-check today, or no unseen set left; with no rehearsal only the YKI goal gets a start line — never a grade", () => {
     const h = [attempt("s1", "yki-mini-a", null, "2026-11-01T10:00:00Z", { reading: { correct: 3, objective: 4, ungraded: 0, unanswered: 0 } })];

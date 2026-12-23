@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 import { openReviewer } from "./helpers.ts";
 
 /** «Відкрий правило сам(а)» (guided-corpus-discovery): real sentences → own hypothesis → rule → new sentence → own sentence; day-7 check. */
@@ -20,7 +20,7 @@ const collocationRows = (page: Page) => page.getByRole("list", { name: "Стал
 async function openList(page: Page) {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByTestId("nav-discovery").click();
+  await openTile(page, "nav-discovery");
   await expect(page.getByRole("heading", { name: "Відкрий правило сам(а)", level: 1 })).toBeVisible();
 }
 
@@ -46,7 +46,7 @@ test("corpus discovery: hypothesis frozen before the rule, first answer before t
 
   // A reload on the rule step: the run continues there; the hypothesis cannot be answered again.
   await page.reload();
-  await page.getByTestId("nav-discovery").click();
+  await openTile(page, "nav-discovery");
   await expect(rows(page).filter({ hasText: set.title_uk })).toContainText("незавершене — продовжиться з того самого кроку");
   await rows(page).filter({ hasText: set.title_uk }).click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
@@ -84,13 +84,13 @@ test("corpus discovery: hypothesis frozen before the rule, first answer before t
   // Day 7: Home names the check; the run starts at the new sentence, with no example and no rule before the answer.
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
   await page.goto("./");
-  await expect(page.getByTestId("nav-discovery")).toContainText("перевірка сьогодні: 1");
+  await tileSays(page, "nav-discovery", "перевірка сьогодні: 1");
   await expect(page.locator(".today")).toContainText(`Перевір на нових реченнях, без правила: «${set.title_uk}».`);     // the next step, not only a list row
   await expect(page.locator(".today")).toContainText("Чому зараз: минув тиждень, відколи ти розбирав(ла) цю форму.");
   await page.getByRole("button", { name: "Перевірити форму" }).click();
   await expect(page.getByRole("heading", { name: "Перевірка через тиждень" })).toBeFocused();
   await page.goto("./");
-  await page.getByTestId("nav-discovery").click();
+  await openTile(page, "nav-discovery");
   const row = rows(page).filter({ hasText: set.title_uk });
   await expect(row).toContainText("перевірка сьогодні");
   await row.click();
@@ -128,7 +128,7 @@ test("corpus discovery reviewer walk: the set runs from the hypothesis in a prev
   await expect(page.getByText("Перегляд завершено. Нічого не збережено.")).toBeVisible();
   expect(await serious(page)).toEqual([]);
   await page.goto("./");
-  await page.getByTestId("nav-discovery").click();
+  await openTile(page, "nav-discovery");
   await expect(rows(page).filter({ hasText: kanssa.title_uk })).toContainText("ще не пройдено");
 });
 
@@ -195,7 +195,7 @@ test("collocation noticing: the verb is chosen among three forms with nothing pr
 
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
   await page.goto("./");
-  await page.getByTestId("nav-discovery").click();
+  await openTile(page, "nav-discovery");
   await collocationRows(page).filter({ hasText: col.title_uk }).click();
   await expect(page.getByRole("heading", { name: "Перевірка через тиждень" })).toBeFocused();
   await expect(page.locator(".discovery-examples")).toHaveCount(0);
@@ -262,7 +262,7 @@ test("spoken and written Finnish: what was said is answered before any translati
 
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
   await page.goto("./");
-  await page.getByTestId("nav-discovery").click();
+  await openTile(page, "nav-discovery");
   await spokenRows(page).filter({ hasText: sp.title_uk }).click();
   await expect(page.getByRole("heading", { name: "Перевірка через тиждень" })).toBeFocused();
   await expect(page.locator(".discovery-examples")).toHaveCount(0);

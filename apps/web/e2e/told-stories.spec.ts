@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /** «Розкажи, як було» (yki-constructive-alignment, task-repetition-transfer, pre-task-planning, explicit-context-grammar): what happened when, the tense a meaning asks for, the learner's own story told twice. */
 interface Gap { sense: string; before_fi: string; after_fi: string; forms_fi: Record<string, string>; why_uk: string }
@@ -20,7 +20,7 @@ const place = async (page: Page, order: number[]) => { for (const i of order) aw
 
 async function openList(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.locator('[data-opens="told:all"]').click();
   await expect(heading(page, "Розкажи, як було")).toBeVisible();
 }
@@ -143,10 +143,10 @@ test("told stories: seven days later a new own story first, then three new sente
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.goto("./");
   await expect(main(page)).toContainText("Розкажи нову історію");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   await expect(page.locator("li button", { hasText: "Розкажи, як було" })).toContainText("сьогодні — нова історія");
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await expect(row(page)).toContainText("сьогодні: твоя нова історія");
   await row(page).click();
   await expect(heading(page, "Твоя нова історія")).toBeFocused();

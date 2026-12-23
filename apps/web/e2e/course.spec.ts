@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 import plan from "../../../learning/plans/course-v1.json" with { type: "json" };
 import training from "../../../learning/exercises/b1/audio-training/index.json" with { type: "json" };
 import lessons from "../../../learning/exercises/b1/audio-long/course-lessons-v1.json" with { type: "json" };
@@ -11,7 +11,7 @@ const unitOf = (id: string) => plan.items.find(u => u.id === id)!;
 const openCourse = async (page: Page) => {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByTestId("nav-course").click();
+  await openTile(page, "nav-course");
   await expect(page.getByRole("heading", { name: "Курс за темами", level: 1 })).toBeFocused();
 };
 const openUnit = async (page: Page, id: string) => {
@@ -78,7 +78,7 @@ test("LEARN-02 the learner starts the course at a stage: Home, the plan and the 
   await expect(today).toContainText("Курс · Я і моє життя · B1. Прочитай: Tyttäreni opettaa minulle suomea");
   await expect(today).toContainText("Чому це: наступний крок твого курсу, 1 з 6 у цьому блоці.");
   await expect(today).not.toContainText("Потренуй");
-  await expect(page.getByTestId("nav-course")).toContainText("Ти тут: Я і моє життя · B1 · кроків зроблено: 0 з 6");
+  await tileSays(page, "nav-course", "Ти тут: Я і моє життя · B1 · кроків зроблено: 0 з 6");
   await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: курс за темами (Я і моє життя · B1).");
   await page.getByRole("group", { name: "Або склади план заняття:" }).getByRole("button", { name: "30 хв" }).click();
   const blocks = page.locator("[data-testid=plan-block]");
@@ -146,7 +146,7 @@ test("LEARN-02 regular return: a finished unit comes back seven days later with 
   await finish(page, "course-b1-identity", "2026-12-01");
   await page.goto("./");
   await expect(page.locator(".today")).toContainText("Курс · Житло та побут · B1.");               // the unit is finished: the next one leads
-  await page.getByTestId("nav-course").click();
+  await openTile(page, "nav-course");
   await expect(page.getByTestId("course-b1-identity")).toContainText("пройдено · нова ситуація — через 7 днів");
   await page.getByTestId("course-b1-identity").click();
   await expect(page.getByTestId("course-unit-done")).toContainText("Блок пройдено. Тема повернеться новою ситуацією через 7 днів (08.12.2026).");

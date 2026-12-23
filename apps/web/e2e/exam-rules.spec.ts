@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openExam, ownSettings } from "./fixtures";
 import { openConditions } from "./helpers.ts";
 
 /** docs/29 stage 4: the exam runs by rules from its pinned profile, each with its status on screen; focused mode. */
@@ -7,7 +7,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => `${v.id}: ${v.nodes.map(n => n.target.join(" ")).join(", ")}`);
 async function start(page: Page, only?: string, choose?: (page: Page) => Promise<void>) {
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   if (only) for (const s of ["Читання", "Аудіювання", "Письмо", "Говоріння"].filter(x => x !== only)) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   if (choose) { await openConditions(page); await choose(page); }
   await startRehearsal(page);
@@ -60,7 +60,7 @@ test("focused mode: inside an attempt no app navigation or settings; «Keskeytä
   await expect(page.locator("a.brand")).toHaveCount(1);                                     // back to the app
   await expect(page.locator("#theme")).toHaveCount(1);
 
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.getByText("Jatkat keskeytynyttä harjoitusta. Vastauksesi on tallennettu.")).toBeVisible();
   await expect(page.getByRole("textbox")).toHaveValue("Sopisiko perjantai kello kymmenen?");
   await expect(page.locator("a.brand")).toHaveCount(0);
@@ -83,7 +83,7 @@ test("practice choices: one play per recording, counted before it plays, kept af
   await play.click();
   await expect(page.getByText("Tallennettu.", { exact: true })).toBeVisible({ timeout: 5000 });
   await page.reload();                                                                       // a reload never gives the play back
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.getByText("Jatkat keskeytynyttä harjoitusta. Vastauksesi on tallennettu.")).toBeVisible();
   await expect(page.getByRole("button", { name: /\(jäljellä 0\)/ })).toBeDisabled();
   await page.getByRole("button", { name: "Seuraava" }).click();                               // the next question uses the same recording
@@ -131,6 +131,8 @@ test("practice choices: no going back, and a review screen of every task before 
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
 
   await page.getByRole("button", { name: "Нова репетиція" }).click();
+
+  await page.locator("#ex-setup").waitFor(); await ownSettings(page);
   for (const s of ["Аудіювання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await openConditions(page);
   await page.getByLabel("Перед завершенням — екран огляду всіх відповідей").check();       // going back stays on
@@ -143,7 +145,7 @@ test("practice choices: no going back, and a review screen of every task before 
 
 test("exam look (CURATED-09): the set-up screen links OPH pages, organizer examples and practice videos, labelled and link-only; nothing of it inside the attempt", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   const look = page.getByTestId("exam-look");
   await look.locator("summary").click();
   await expect(look.getByRole("link")).toHaveCount(12);
@@ -161,7 +163,7 @@ test("exam look (CURATED-09): the set-up screen links OPH pages, organizer examp
 
 test("model-answer exposure (MOCK-VID-08): marking that the model answers were watched turns a practice video into an example, not a fresh check; kept, removable, erased with the exam data", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   const look = page.getByTestId("exam-look");
   await look.locator("summary").click();
   const row = look.getByTestId("exposure-yki-harjoitus-timed-speaking-2022");
@@ -170,7 +172,7 @@ test("model-answer exposure (MOCK-VID-08): marking that the model answers were w
   await row.getByRole("button", { name: "Я вже бачив(ла) зразки відповідей" }).click();
   await expect(row).toContainText("тепер це приклад, а не нова перевірка");
   await page.reload();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await page.getByTestId("exam-look").locator("summary").click();
   await expect(page.getByTestId("exposure-yki-harjoitus-timed-speaking-2022")).toContainText("тепер це приклад");   // kept on this device
 
@@ -185,7 +187,7 @@ test("model-answer exposure (MOCK-VID-08): marking that the model answers were w
 
 test("exam coverage (TZ-EXAM-06/15): the chosen set says which of the 13 task types it covers and that it is a practice mini-form, not a full exam; nothing of it inside the attempt", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   const cov = page.getByTestId("exam-coverage");
   await expect(cov.locator("summary")).toContainText("6 з 13 типів завдань — тренувальна міні-форма, не повний іспит");
   await cov.locator("summary").click();
@@ -201,7 +203,7 @@ test("exam coverage (TZ-EXAM-06/15): the chosen set says which of the 13 task ty
 
 test("section lock (TZ-EXAM-08): with the practice choice on, moving on to the next part closes the finished one — no going back, no review jump, kept after a reload", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   for (const s of ["Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await openConditions(page);
   await page.getByLabel(/Завершену частину закрито/).check();
@@ -225,7 +227,7 @@ test("section lock (TZ-EXAM-08): with the practice choice on, moving on to the n
   await expect(page.getByRole("button", { name: "Edellinen" })).toBeDisabled();                   // the reading part is closed
   expect(await serious(page)).toEqual([]);
   await page.reload();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.getByText(`Tehtävä ${total} / ${total}`)).toBeVisible();
   await expect(page.getByRole("button", { name: "Edellinen" })).toBeDisabled();                   // still closed after a reload
   await page.getByRole("button", { name: "Lopeta koe" }).click();
@@ -241,7 +243,7 @@ test("section lock (TZ-EXAM-08): with the practice choice on, moving on to the n
 test("part timers (TZ-EXAM-07): a part's own practice time is shown; when it runs out the part closes and the next part starts, kept after a reload", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-11-19T09:00:00+02:00") });
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   for (const s of ["Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await openConditions(page);
   await page.getByTestId("part-minutes").getByLabel(/Читання/).selectOption("10");
@@ -260,7 +262,7 @@ test("part timers (TZ-EXAM-07): a part's own practice time is shown; when it run
   await page.clock.resume();                                                                     // axe needs running timers
   expect(await serious(page)).toEqual([]);
   await page.reload();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.getByText(`Tehtävä ${total} / ${total}`)).toBeVisible();
   await expect(page.getByRole("button", { name: "Edellinen" })).toBeDisabled();
   const rules = page.getByTestId("exam-rules");
@@ -270,7 +272,7 @@ test("part timers (TZ-EXAM-07): a part's own practice time is shown; when it run
 
 test("keyboard check (digital-task-literacy): on the set-up screen one sample sentence says whether ä/ö can be typed and whether the Ukrainian layout is on; nothing stored, nothing inside the attempt", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   const box = page.getByTestId("keyboard-check");
   await expect(box.getByLabel("Набери це речення")).toBeHidden();                               // optional: collapsed until opened
   await box.locator("summary").first().click();
@@ -296,7 +298,7 @@ test("keyboard check (digital-task-literacy): on the set-up screen one sample se
 
 test("audio guide for YKI listening (CURATED-09): on the set-up screen, link-only publisher pages by band with a listening routine; refused downloads absent; never inside the attempt", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   const guide = page.getByTestId("yki-audio-guide");
   await guide.locator("summary").click();
   await expect(guide).toContainText("не симуляція YKI");
@@ -323,7 +325,7 @@ test("audio guide for YKI listening (CURATED-09): on the set-up screen, link-onl
 test("step route on a phone: a step number never splits over two lines when the part name wraps (exam route)", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   for (const width of [320, 390]) {
@@ -341,7 +343,7 @@ test("step route on a phone: a step number never splits over two lines when the 
 test("exam reading passage keeps a readable measure at desktop width (about 65–70 characters per line, like LEARN reading)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await startRehearsal(page);
   const passage = page.locator(".exam-passage").first();
   await expect(passage).toBeVisible();
@@ -354,14 +356,15 @@ test("exam reading passage keeps a readable measure at desktop width (about 65�
   expect(perLine).toBeLessThanOrEqual(75);
 });
 
-test("set-up on a phone: the usual practice conditions are one summary line (open to change), so the way on is within three screens; the fidelity strip stays visible", async ({ page }) => {
+test("set-up on a phone: the usual practice conditions are one summary line (open to change), so the way on is within three screens; how close it is to the real exam stands in one line with the six statuses behind it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   const now = page.getByTestId("exam-conditions-now");
   await expect(now).toHaveText("Тренувальний · без таймера · запис без обмеження · можна повертатися");
   await expect(page.getByTestId("practice-choices")).toBeHidden();                          // collapsed until the learner opens it
-  await expect(page.locator(".exam-fidelity [data-dimension]")).toHaveCount(6);               // honesty about fidelity stays in view
+  await expect(page.locator(".exam-fidelity > summary")).toContainText("підтверджено 0 з 19 правил");   // honesty about fidelity stays in view
+  await expect(page.locator(".exam-fidelity [data-dimension]")).toHaveCount(6);
   const top = await page.getByRole("button", { name: /Ohjeet/ }).evaluate(e => e.getBoundingClientRect().top + scrollY);
   expect(top).toBeLessThanOrEqual(3 * 844);
   await openConditions(page);
@@ -372,9 +375,11 @@ test("set-up on a phone: the usual practice conditions are one summary line (ope
   expect(await serious(page)).toEqual([]);
 });
 
-// From task 3 on, the next task's «Seuraava» opens exactly where the last one was (scrolled to it): a second tap lands on it.
-async function toTask3(page: Page) {
-  for (const n of [2, 3]) { await page.getByRole("button", { name: "Seuraava" }).click(); await expect(page.getByText(`Tehtävä ${n} / 9`)).toBeVisible(); }
+// Two questions about one recording look alike: with the whole page in view, the «Seuraava» of task 5 stands exactly where that of
+// task 4 was, so a second tap lands on it.
+async function toTask4(page: Page) {
+  await page.setViewportSize({ width: 1280, height: 1400 });
+  for (const n of [2, 3, 4]) { await page.getByRole("button", { name: "Seuraava" }).click(); await expect(page.getByText(`Tehtävä ${n} / 9`)).toBeVisible(); }
   const next = page.getByRole("button", { name: "Seuraava" });
   await next.scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);                                                               // the earlier clicks are long past
@@ -384,20 +389,20 @@ async function toTask3(page: Page) {
 
 test("a double tap on «Seuraava» moves one task, never two: the second tap does not act on the task that appeared under it", async ({ page }) => {
   await start(page);
-  const { next, x, y } = await toTask3(page);
+  const { next, x, y } = await toTask4(page);
   // A real double click: the first click moves on; the second, counted by the browser as its second (detail 2), lands
-  // after task 4 has arrived, on its «Seuraava» — enabled again by then.
+  // after task 5 has arrived, on its «Seuraava» — enabled again by then.
   const t0 = Date.now();
   await page.mouse.click(x, y);
-  await expect(page.getByText("Tehtävä 4 / 9")).toBeVisible();
+  await expect(page.getByText("Tehtävä 5 / 9")).toBeVisible();
   await expect(next).toBeEnabled();
   expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.textContent, [x, y])).toBe("Seuraava");   // what is under the pointer now
   await page.mouse.down({ clickCount: 2 }); await page.mouse.up({ clickCount: 2 });              // the second press of the double click
   expect(Date.now() - t0).toBeLessThan(500);                                                    // still one double click
   await page.waitForTimeout(600);
-  await expect(page.getByText("Tehtävä 4 / 9")).toBeVisible();                                   // not 5: no task skipped
+  await expect(page.getByText("Tehtävä 5 / 9")).toBeVisible();                                   // not 6: no task skipped
   await next.click();                                                                            // a deliberate later click still works
-  await expect(page.getByText("Tehtävä 5 / 9")).toBeVisible();
+  await expect(page.getByText("Tehtävä 6 / 9")).toBeVisible();
 });
 
 test.describe("touch", () => {
@@ -405,16 +410,16 @@ test.describe("touch", () => {
   test("two quick touches on the same spot of «Seuraava» move one task; a later touch moves on", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "touch emulation is checked in Chromium");
     await start(page);
-    const { next, x, y } = await toTask3(page);
+    const { next, x, y } = await toTask4(page);
     const t0 = Date.now();
     await page.touchscreen.tap(x, y);
-    await expect(page.getByText("Tehtävä 4 / 9")).toBeVisible();
+    await expect(page.getByText("Tehtävä 5 / 9")).toBeVisible();
     await expect(next).toBeEnabled();
     await page.touchscreen.tap(x, y);
     expect(Date.now() - t0).toBeLessThan(500);
     await page.waitForTimeout(600);
-    await expect(page.getByText("Tehtävä 4 / 9")).toBeVisible();
-    await page.touchscreen.tap(x, y);
     await expect(page.getByText("Tehtävä 5 / 9")).toBeVisible();
+    await page.touchscreen.tap(x, y);
+    await expect(page.getByText("Tehtävä 6 / 9")).toBeVisible();
   });
 });

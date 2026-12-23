@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 import { answerLessonQuestions } from "./helpers.ts";
 
 /** Passages of an unscripted conversation (CURATED-09, kirja-puhe, evidence-guided-listening). */
@@ -7,7 +7,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 async function openTalk(page: Page, level: string, title: RegExp) {
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   const group = page.getByTestId(`talks-${level}`);
   await group.waitFor({ state: "attached" });
   for (const d of [group, ...await group.locator("details").all()]) await d.evaluate(x => { (x as HTMLDetailsElement).open = true; });
@@ -47,7 +47,7 @@ test("unscripted conversation (kirja-puhe): own answers without the text; then t
 test("unscripted conversation: the list groups the passages by level at 320 px, and a real playback runs (Chromium decodes the MP3)", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await expect(page.getByRole("heading", { name: "Жива розмова" })).toBeVisible();
   await expect(page.getByTestId("talks").locator(":scope > details")).toHaveCount(3);
   expect(await serious(page)).toEqual([]);
@@ -64,7 +64,7 @@ test("unscripted conversation: the list groups the passages by level at 320 px, 
 test("another recording: who speaks and about what stays above the player until the questions; the passage keeps the credit and licence of its own source", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   const group = page.getByTestId("talks-B1");
   await group.waitFor({ state: "attached" });
   for (const d of [group, ...await group.locator("details").all()]) await d.evaluate(x => { (x as HTMLDetailsElement).open = true; });

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /**
  * «П'ять ситуацій поспіль» (pragmatic-speech-acts, yki-constructive-alignment, chunk-learning; LEARN-10, R04-L2): five short
@@ -33,7 +33,7 @@ const ticks = (page: Page) => page.locator("fieldset").getByRole("checkbox");
 const heading = (page: Page) => page.locator("h1#sr-title");
 async function openSeries(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByTestId("to-series").click();
   await expect(heading(page)).toHaveText("П'ять ситуацій поспіль");
 }
@@ -133,7 +133,7 @@ test("five situations in a row, in writing: an unfinished series continues at th
   const third = await page.getByTestId("series-situation").innerText();
 
   await page.reload();
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await expect(page.getByTestId("to-series")).toContainText("незавершена серія продовжиться");
   await page.getByTestId("to-series").click();
   await expect(page.getByTestId("lesson-restored")).toContainText("з того самого місця");
@@ -166,7 +166,7 @@ test("the own 30 seconds: they start with the learner's own tap, end with a calm
   await fakeMicrophone(page);
   await page.clock.install({ time: new Date("2026-12-22T09:00:00") });
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByTestId("dialogue-to-series").click();
   await page.getByLabel(/Записати мене/).check();
   await page.getByLabel(/30 секунд на відповідь/).check();
@@ -208,7 +208,7 @@ test("set phrases marked while looking back return the next day: asked from the 
   const fi = await row.locator('[lang="fi"]').innerText(), uk = await row.locator("small").innerText();
   await phrases.nth(0).check();
   await page.reload();                                                                               // the mark is part of the kept series
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await expect(page.getByTestId("my-phrases")).toHaveCount(0);                                        // nothing scheduled before the save
   await page.getByTestId("to-series").click();
   await expect(phrases.nth(0)).toBeChecked();
@@ -235,7 +235,7 @@ test("set phrases marked while looking back return the next day: asked from the 
 
   await page.clock.setFixedTime(new Date("2026-12-23T09:00:00"));
   await page.reload();
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await expect(page.getByText(/^Сьогодні на повторення/)).toContainText("5 — фрази й завдання, які час згадати");
   await expect(page.locator(".draft-note")).toHaveCount(0);                                            // a withheld corpus sentence elsewhere labels only its own list
   await page.getByTestId("my-phrases").click();
@@ -260,7 +260,7 @@ test("set phrases marked while looking back return the next day: asked from the 
 
 test("set phrases beside a single reaction card: ticks with their meaning, saved with the card", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Реакція в ситуації/ }).click();
   await page.getByRole("button", { name: /^Картка 20 / }).click();
   await expect(page.getByTestId("act-phrases")).toHaveCount(0);

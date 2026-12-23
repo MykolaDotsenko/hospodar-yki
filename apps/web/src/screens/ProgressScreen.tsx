@@ -67,7 +67,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const practiceReviews = practiceDueNow.length;
   const wordReviews = practiceDueNow.filter(c => c.kind === "word").length;
   const today = localDate();
-  // TZ-EXAM-19: the same rehearsal-cycle line as Home's «02» entry — an open rehearsal or the re-check today gets a row
+  // TZ-EXAM-19: the same rehearsal-cycle line as Home's «03» entry — an open rehearsal or the re-check today gets a row
   // to the exam; a planned date or «no unseen set left» is only said. No goal here: with no rehearsal there is no line.
   const examStatus = history ? homeExamStatus({ history, blueprintIds: examBlueprints.map(b => b.id), today, ykiGoal: false, unfinished }) : null;
   const examLine = examStatus ? examCycleLine(examStatus, today) : null;

@@ -34,18 +34,18 @@ test("DESIGN-16 calm mode: fewer fills, no decoration, same content and answer p
   expect(await page.locator(".mode-entry").first().evaluate(e => getComputedStyle(e, "::after").display)).toBe("none");
 });
 
-test("DESIGN-16 calm mode stays reachable on a phone: at 320 and 390 px the header keeps the switch (≥ 44 px, inside the page, below the brand) while only the mode label steps back; it switches and persists", async ({ page }) => {
+test("DESIGN-16 calm mode stays reachable on a phone: at 320 and 390 px the header keeps the switch (≥ 44 px, inside the page, beside the brand, never over it) while only the mode label steps back; it switches and persists", async ({ page }) => {
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 720 });
     await page.goto("./");
     const toggle = page.locator("header").getByRole("button", { name: "Спокійний режим" });
     await expect(toggle).toBeVisible();                                         // it used to vanish below 561 px with the mode label
-    await expect(page.locator("header .pill:not(.toggle)")).toBeHidden();       // the label «Головна» / «01 · Навчання» does step back
+    await expect(page.locator("header .pill:not(.toggle)")).toBeHidden();       // on a phone the section menu names the section
     const box = (await toggle.boundingBox())!;
     const brand = (await page.locator("header .brand").boundingBox())!;
     expect(box.height).toBeGreaterThanOrEqual(44);                              // WCAG 2.5.8 / DESIGN-14 main target
     expect(box.x + box.width).toBeLessThanOrEqual(width);
-    expect(box.y).toBeGreaterThanOrEqual(brand.y + brand.height);               // its own row under the brand, never over it
+    expect(box.x >= brand.x + brand.width || box.y >= brand.y + brand.height).toBe(true);   // beside the brand (under it when the text is enlarged), never over it
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   }
   const toggle = page.locator("header").getByRole("button", { name: "Спокійний режим" });

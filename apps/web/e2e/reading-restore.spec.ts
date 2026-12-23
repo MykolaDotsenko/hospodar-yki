@@ -1,10 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 const FIRST_TEXT = "He tutustuvat toisiinsa.";
 const TRANSFER = "Hei! Haluaisin tulla kielikahvilaan keskiviikkona, koska haluan puhua enemmän.";
 async function openReading(page: Page) {
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
 }
 async function start(page: Page) {
   await page.goto("./");
@@ -94,6 +94,6 @@ test("Reading: privacy inventory, fail-closed restore and explicit erasure inclu
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();
   await expect(page.getByRole("status").filter({ hasText: /Прогрес навчання видалено/ })).toBeVisible();
   await page.reload();
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await expect(page.getByRole("heading", { name: "Читання з доказами" })).toBeVisible();
 });

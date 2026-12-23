@@ -23,8 +23,6 @@ export interface PrepAttempt {
 }
 export interface SetStatus { blueprintId: string; seen: PrepSkill[]; unseenForChoice: boolean }
 export interface RetestPlan { lastOn: string | null; retestOn: string | null; due: boolean; unseenBlueprint: string | null; noneLeft: boolean }
-/** `unheard`: listening answers not counted because the recording never sounded on the device (R11-13, examAudio.ts). */
-export interface LearnFocus { skill: PrepSkill; wrong: number; unanswered: number; ungraded: number; unheard: number }
 
 const skillsOf = (a: { skills: PrepSkill[] | null }): PrepSkill[] => a.skills ?? [...EXAM_SKILLS];
 const localDay = (iso: string) => {
@@ -102,16 +100,8 @@ export function usesUpRetest(history: readonly PrepAttempt[], blueprintIds: read
   return !statuses.some(s => s.blueprintId !== blueprintId && s.unseenForChoice);
 }
 
-/** What to review in LEARN after a rehearsal, per skill — counts, never a level or a grade. */
-export function learnFocus(bySkill: PrepAttempt["bySkill"]): LearnFocus[] {
-  return EXAM_SKILLS.map(skill => {
-    const b = bySkill[skill];
-    return { skill, wrong: Math.max(0, b.objective - b.correct), unanswered: b.unanswered, ungraded: b.ungraded, unheard: b.unheard ?? 0 };   // unanswered is not part of objective
-  }).filter(f => f.wrong + f.unanswered + f.ungraded + f.unheard > 0);
-}
-
 /**
- * Home, row «02 · Симуляція YKI» (MOT-02 the learner's own goal steers what comes first; TZ-EXAM-19 the delayed
+ * Home, row «03 · Симуляція YKI» (MOT-02 the learner's own goal steers what comes first; TZ-EXAM-19 the delayed
  * re-check): what the rehearsals so far mean today, so the re-check 14 days after a rehearsal is not found only by
  * opening the exam screen on the right day.
  *  - an unfinished rehearsal is named first: the exam screen continues it, so the entry must not say «start»;

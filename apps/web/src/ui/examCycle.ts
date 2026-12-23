@@ -2,7 +2,7 @@ import type { HomeExamStatus } from "@hospodar/domain";
 import { dateUk, daysBetween, daysUk } from "./formatUk.ts";
 
 /**
- * The rehearsal cycle in words (TZ-EXAM-19, MOT-02): Home's «02» entry and the «Пробні іспити» tab of «Мій прогрес»
+ * The rehearsal cycle in words (TZ-EXAM-19, MOT-02): Home's «03» entry and the «Пробні іспити» tab of «Мій прогрес»
  * say the same thing — an open rehearsal, the re-check date or the re-check today — and never a grade.
  */
 export function examCycleLine(s: HomeExamStatus, today: string): { text: string; cta: string } {

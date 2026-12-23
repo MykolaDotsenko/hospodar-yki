@@ -34,11 +34,11 @@ async function storedClozeInput(page: Page): Promise<string | null> {
   });
 }
 
-test("home: two modes, honest exam status, no serious axe violations", async ({ page }) => {
+test("home: three sections, honest exam status, no serious axe violations", async ({ page }) => {
   await page.goto("./");
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await expect(page.getByText("01")).toBeVisible();
-  await expect(page.getByText(/Симуляція YKI/)).toBeVisible();
+  await expect(page.getByTestId("door-exam")).toContainText("Симуляція YKI");
   await expect(page.getByText(/Не офіційний YKI: правила цифрового іспиту 2027 ще не підтверджено/)).toBeVisible();
   expect(await axe(page)).toEqual([]);
 });
@@ -111,10 +111,14 @@ test("AC-47 first answer frozen: past it there is no discard that would restart 
 test("empty answer is refused with an accessible error; keyboard-only flow works", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();      // progress loaded: the tab order no longer shifts under the keyboard
-  for (let i = 0; i < 8; i++) {                       // reach the learn entry with Tab only
-    await page.keyboard.press("Tab");
-    if ((await page.evaluate(() => document.activeElement?.textContent ?? "")).includes("Навчання")) break;
-  }
+  const tabTo = async (testId: string) => {                  // reach the entry with Tab only
+    for (let i = 0; i < 40; i++) { await page.keyboard.press("Tab"); if (await page.evaluate(id => document.activeElement?.getAttribute("data-testid") === id, testId)) return; }
+    throw new Error(`${testId} is not in the tab order`);
+  };
+  await tabTo("door-learn");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#learn-title")).toBeFocused();
+  await tabTo("nav-mission");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Твоя відповідь" })).toBeFocused();
   await page.getByRole("button", { name: "Перевірити" }).click();

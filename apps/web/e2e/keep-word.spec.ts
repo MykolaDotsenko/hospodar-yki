@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /** Explained words of a talk (method glosses): a meaning on the learner's own tap, and one more tap keeps the word in «Мій словник» with its sentence. */
 interface Gloss { term_fi: string; gloss_uk: string; base_uk?: string }
@@ -16,7 +16,7 @@ const next = (page: Page) => page.getByRole("button", { name: "Далі", exact:
 test("explained words in a dialogue: only in lines already in view, one meaning at a time; one tap keeps the word with its sentence in «Мій словник», where it is learned", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: new RegExp(dialogue.title_fi) }).click();
   await expect(box(page)).toHaveCount(0);                                                        // no line of the talk yet, so no word to explain
   await page.getByLabel(/Твоя репліка фінською/).fill("Hei, ikkunasta tulee kylmää ilmaa.");
@@ -40,7 +40,7 @@ test("explained words in a dialogue: only in lines already in view, one meaning 
   await expect(page.getByTestId("keep-word")).toHaveCount(0);
 
   await page.goto("./");
-  await page.getByTestId("nav-words").click();
+  await openTile(page, "nav-words");
   const row = page.locator("main li", { hasText: w.base }).first();
   await expect(row).toContainText(w.meaning);
   await row.getByRole("button").first().click();
@@ -50,7 +50,7 @@ test("explained words in a dialogue: only in lines already in view, one meaning 
 
 test("explained words by ear: a line that is only heard shows no word and no meaning until its text is shown", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: "На слух" }).click();
   await page.getByRole("button", { name: new RegExp(dialogue.title_fi) }).click();
   await page.getByRole("button", { name: "Пропустити й подивитися сценарій" }).click();
@@ -65,7 +65,7 @@ test("explained words by ear: a line that is only heard shows no word and no mea
 
 test("a word of a filmed scene is kept with one tap too, after the own answers", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-scenes").click();
+  await openTile(page, "nav-scenes");
   await page.locator(`[data-opens="scenes:${scene.id}"]`).click();
   for (const [i, q] of scene.questions.entries()) await page.locator("fieldset.choices-set").nth(i).getByRole("radio").nth(q.correct_index).check();
   await expect(page.locator(".gloss-term")).toHaveCount(0);
@@ -79,7 +79,7 @@ test("a word of a filmed scene is kept with one tap too, after the own answers",
 test("WCAG 2.4.11 on a small phone: the meaning never lies over the word that was tapped, also after its dictionary form opens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: new RegExp(dialogue.title_fi) }).click();
   await page.getByLabel(/Твоя репліка фінською/).fill("Hei, ikkunasta tulee kylmää ilmaa.");
   await page.getByRole("button", { name: "Сказати" }).click();

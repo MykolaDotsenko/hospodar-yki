@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «З чого складене слово» (chunk-learning, productive-paraphrasing, comprehensible-input, prompted-self-repair): a long word is understood in its sentence, then words are built. */
 interface Word { text_fi: string; word_fi: string; base_fi: string; parts: { fi: string; uk: string }[]; options_uk: string[]; correct_index: number; why_uk: string }
@@ -22,7 +22,7 @@ const type = async (page: Page, text: string, button = "Перевірити") =
 
 async function open(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   const group = page.getByTestId("meaning-parts");
   if (await group.getAttribute("open") === null) await group.locator("summary").click();
 }
@@ -80,7 +80,7 @@ test("word parts: the meaning is chosen before any help; a miss brings the parts
   await press(page, three.options_uk[(three.correct_index + 2) % 3]!);                             // missed twice: the key says so plainly
   await expect(heading(page, "Тут інше значення")).toBeFocused();
   await page.goto("./");
-  await page.getByTestId("nav-words").click();
+  await openTile(page, "nav-words");
   await expect(page.locator("main")).toContainText(one.base_fi);
 });
 
@@ -102,7 +102,7 @@ test("word parts: a word built wrong gets the hint its letters allow, never the 
 
   await page.locator("#parts-build").fill("lomaas");
   await page.reload();
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await expect(row(page, pitka.id)).toContainText("незавершене");
   await row(page, pitka.id).click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
@@ -130,7 +130,7 @@ test("word parts: a word built wrong gets the hint its letters allow, never the 
 test("word parts: seven days later new words, no part, key or rule before the last answer; the long texts offer the check (spaced-retrieval)", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-23T09:00:00+02:00") });
   await page.goto("./");
-  await page.getByTestId("nav-longread").click();
+  await openTile(page, "nav-longread");
   await page.getByRole("list", { name: "Перед текстом" }).getByRole("button", { name: /Як зрозуміти довге незнайоме слово/ }).click();
   await words(page, set);
   await builds(page, set);
@@ -146,8 +146,8 @@ test("word parts: seven days later new words, no part, key or rule before the la
 
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-meaning")).toContainText("на сьогодні: 1");
-  await page.getByTestId("nav-longread").click();
+  await tileSays(page, "nav-meaning", "на сьогодні: 1");
+  await openTile(page, "nav-longread");
   await expect(page.getByRole("list", { name: "Перед текстом" })).toContainText("перевірка сьогодні: нові слова");
   await page.getByRole("list", { name: "Перед текстом" }).getByRole("button").click();
   const { words: [a, b, c], build: [d, e] } = set.delayed_check as unknown as { words: [Word, Word, Word]; build: [Build, Build] };

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Locator, type Page } from "./fixtures";
+import { expect, test, type Locator, type Page, openTile } from "./fixtures";
 
 /**
  * Echo player (method shadowing, docs/29 stage 5) on licensed human recordings in the media library: one phrase at a
@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
 
 async function openEcho(page: Page, id: string): Promise<Locator> {
   await page.goto("./");
-  await page.getByTestId("nav-media").click();
+  await openTile(page, "nav-media");
   const box = page.getByTestId(`echo-${id}`);
   await box.locator("summary").click();
   // No real playback in CI and an engine may not decode Ogg: record what the learner's buttons ask of the element.
@@ -98,7 +98,7 @@ test("echo player: a long phrase may be spoken along with the voice; a recording
 test("echo player from the speaking area: «Діалоги» → «Вимова» opens the media library at the first echo player — card title in view, phrases open, focus on them; back returns to the dialogues", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await expect(page.getByRole("heading", { name: "Діалоги: твоя репліка" })).toBeVisible();
   const row = page.getByRole("list", { name: "Вимова" }).getByRole("button", { name: /Повторювати за живим голосом — фраза за фразою/ });
   await row.click();
@@ -118,7 +118,7 @@ test("echo player from the speaking area: «Діалоги» → «Вимова�
   await expect(page.getByRole("heading", { name: "Діалоги: твоя репліка" })).toBeVisible();
   // From Home the library opens as before: at its top, nothing unfolded.
   await page.getByRole("button", { name: "На головну" }).click();
-  await page.getByTestId("nav-media").click();
+  await openTile(page, "nav-media");
   await expect(page.locator('details[data-testid^="echo-"][open]')).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Назад до діалогів" })).toHaveCount(0);
 });

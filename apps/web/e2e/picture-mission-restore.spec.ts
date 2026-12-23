@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 import { readFileSync } from "node:fs";
 
 const FIRST = "Tässä on tori ja monia ihmisiä. He ostavat ruokaa.";
@@ -7,7 +7,7 @@ const TRANSFER = "Anteeksi, paljonko yksi omena maksaa?";
 const PRIVATE = "Tämä on minun keskeneräinen yksityinen kuvavastaukseni.";
 
 async function open(page: Page) {
-  await page.getByTestId("nav-pictures").click();
+  await openTile(page, "nav-pictures");
 }
 async function start(page: Page) {
   await page.goto("./"); await open(page);

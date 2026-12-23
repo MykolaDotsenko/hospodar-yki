@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openTile, openExam } from "./fixtures";
 import { openConditions } from "./helpers.ts";
 
 /**
@@ -11,7 +11,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 
 async function openListening(page: Page) {
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();
@@ -31,18 +31,17 @@ async function answerAllAndFinish(page: Page) {
   await expect(page.getByRole("heading", { name: "Tulokset · Результати" })).toBeVisible();
   return total;
 }
-const forms = (n: number) => n % 10 === 1 && n % 100 !== 11 ? "відповідь" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "відповіді" : "відповідей";
 /** R11-13: the results never count a listening answer given while its recording did not sound here. */
 async function expectUnheard(page: Page, total: number, reason: string) {
-  await expect(page.locator(".skill-lines li").filter({ hasText: "Аудіювання" }).first()).toHaveText(new RegExp(`${total} не враховано`));
-  await expect(page.locator(".skill-lines li").filter({ hasText: "Аудіювання" }).first()).not.toContainText("із ключем правильні");
+  await expect(page.getByTestId("exam-points").locator("[data-skill=listening]")).toContainText(`${total} не враховано: запис не прозвучав`);
+  await expect(page.getByTestId("exam-points").locator("[data-skill=listening]")).not.toContainText(/\d з \d/);
   await expect(page.getByTestId("exam-unheard-note")).toContainText("так і не прозвучав");
   const rows = page.locator("ol.skill-lines li").filter({ hasText: "Не враховано" });
   await expect(rows).toHaveCount(total);
   await expect(rows.first()).toContainText(reason);
   await expect(rows.first()).toContainText("твоя відповідь:");
   await expect(rows.first()).toContainText("ключ:");
-  await expect(page.locator(".exam-next")).toContainText(`${total} ${forms(total)} не враховано: запис не прозвучав`);
+  await expect(page.locator(".exam-moves")).toHaveCount(0);                                 // silence is no weak spot: nothing to «improve»
   expect(await serious(page)).toEqual([]);
 }
 
@@ -77,7 +76,7 @@ test.describe("offline", () => {
     await page.getByRole("button", { name: "На головну" }).click();
     await context.setOffline(true);
     await expect(page.locator(".today")).toBeVisible();
-    await page.getByTestId("nav-listening").click();                              // the saved draft resumes at once
+    await openTile(page, "nav-listening");                              // the saved draft resumes at once
     await expect(page.getByRole("heading", { name: "Головне: про що це?" })).toBeVisible();
     const played = await page.locator("audio").evaluate(async a => {
       const m = a as HTMLAudioElement;
@@ -103,7 +102,7 @@ test("a format this browser cannot play: the LEARN player names it; in the EXAM 
   await expect(notice).toHaveAttribute("role", "status");
 
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await openConditions(page);
   await page.getByLabel("1 раз").check();
@@ -116,7 +115,7 @@ test("a format this browser cannot play: the LEARN player names it; in the EXAM 
   await expect(exam).toContainText("Прослуховування не витрачено.");
   expect(await serious(page)).toEqual([]);
   await page.reload();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.getByRole("button", { name: /Kuuntele äänite \(jäljellä 1\)/ })).toBeDisabled();   // still one left
   // Answered anyway (guessing): the practice result does not count what was never heard (R11-13).
   const total = await answerAllAndFinish(page);
@@ -154,7 +153,7 @@ test.describe("failed load", () => {
     let fail = true;
     await page.route("**/*.ogg", route => fail ? route.abort() : route.continue());
     await page.goto("./");
-    await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+    await openExam(page);
     for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
     await openConditions(page);
     await page.getByLabel("2 рази").check();
@@ -177,14 +176,14 @@ test.describe("failed load", () => {
     await expect(page.getByRole("button", { name: /Kuuntele äänite \(jäljellä 0\)/ })).toBeDisabled();
     await expect(page.getByRole("group", { name: /^Äänite:/ })).toBeFocused();
     const total = await answerAllAndFinish(page);
-    await expect(page.locator(".skill-lines li").filter({ hasText: "Аудіювання" }).first()).toContainText(`з ${total} із ключем`);
+    await expect(page.getByTestId("exam-points").locator("[data-skill=listening]")).toContainText(` з ${total}`);
     await expect(page.getByTestId("exam-unheard-note")).toHaveCount(0);
   });
 
   test("R11-13 exam: a recording that failed to load is remembered across a reload, and its answers are not counted in the practice result", async ({ page }) => {
     await page.route("**/*.ogg", route => route.abort());
     await page.goto("./");
-    await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+    await openExam(page);
     for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
     await startRehearsal(page);
     await expect(page.getByText(/^Tehtävä 1 \//)).toBeVisible();
@@ -196,12 +195,12 @@ test.describe("failed load", () => {
     await page.getByRole("button", { name: "Seuraava", exact: true }).click();          // saved with the move
     await expect(page.getByText(/^Tehtävä 2 \//)).toBeVisible();
     await page.reload();                                                               // nothing loads again by itself after a reload
-    await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+    await openExam(page);
     await expect(page.getByText(/^Tehtävä 2 \//)).toBeVisible();
     await expect(page.getByTestId("recording-problem")).toHaveCount(0);
     const total = await answerAllAndFinish(page);
     await expectUnheard(page, total, "запис не завантажився");
-    await expect(page.locator("ul.skill-lines").first().locator("> li")).toHaveCount(1);   // a listening-only subtest lists only its own part
+    await expect(page.getByTestId("exam-points").locator("> li")).toHaveCount(1);   // a listening-only subtest lists only its own part
     await page.getByRole("button", { name: "Нова репетиція" }).click();                // the history keeps it the same way
     await expect(page.locator(".exam-history li").first()).toContainText(`Аудіювання: ${total} не враховано (запис не прозвучав)`);
   });
@@ -210,7 +209,7 @@ test.describe("failed load", () => {
     let fail = true;
     await page.route("**/*.ogg", route => fail ? route.abort() : route.continue());
     await page.goto("./");
-    await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+    await openExam(page);
     for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
     await startRehearsal(page);
     await expect(page.getByText(/^Tehtävä 1 \//)).toBeVisible();
@@ -221,7 +220,7 @@ test.describe("failed load", () => {
     await expect(page.getByTestId("recording-problem")).toHaveCount(0);
     await page.locator("audio").evaluate(async a => { const m = a as HTMLAudioElement; m.muted = true; await m.play(); });   // it sounds now
     const total = await answerAllAndFinish(page);
-    await expect(page.locator(".skill-lines li").filter({ hasText: "Аудіювання" }).first()).toContainText(`з ${total} із ключем`);
+    await expect(page.getByTestId("exam-points").locator("[data-skill=listening]")).toContainText(` з ${total}`);
     await expect(page.getByTestId("exam-unheard-note")).toHaveCount(0);
     await expect(page.locator("ol.skill-lines li").filter({ hasText: "Не враховано" })).toHaveCount(0);
   });

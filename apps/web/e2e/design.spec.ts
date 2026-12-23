@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openTile, openExam, openLearnPage } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -7,7 +7,7 @@ const px = (page: Page, sel: string, prop: string) => page.locator(sel).first().
 
 test("Finnish first: the Finnish task is the largest text, carries the skill-coloured rule and hyphenates; Ukrainian helpers step back", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.locator(".choice").first().click();
   const fi = parseFloat(await px(page, ".prompt[lang=fi]", "font-size"));
   const label = parseFloat(await px(page, "legend", "font-size"));
@@ -27,9 +27,10 @@ test("DESIGN-12 exam skin: neutral page, navy subtest route, compact six-cell fi
   await page.goto("./");
   const learnBg = await px(page, "body", "background-color");
   await expect(page.locator("html")).toHaveAttribute("data-mode", "learn");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.locator("html")).toHaveAttribute("data-mode", "exam");
   expect(await px(page, "body", "background-color")).not.toBe(learnBg);
+  await page.locator(".exam-fidelity > summary").click();
   const cells = page.locator(".fidelity-strip li");
   await expect(cells).toHaveCount(6);
   const tops = await cells.evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)));
@@ -56,13 +57,15 @@ test("DESIGN-11 authored form language: two typefaces loaded from the app itself
   page.on("request", r => { if (/^https?:/.test(r.url()) && !r.url().startsWith("http://127.0.0.1:")) external.push(r.url()); });
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
+  await openLearnPage(page);                                                          // both languages stand here side by side
+  expect(await px(page, ".skill-tile-fi[lang=fi]", "font-family")).toMatch(/^"?Finlandica/);
   await page.evaluate(() => document.fonts.ready);
   // Two voices: Ukrainian in Arsenal, Finnish in Finlandica — real loaded faces, not a fallback.
   const faces = await page.evaluate(() => [...document.fonts].filter(f => f.status === "loaded").map(f => f.family.replace(/"/g, "")));
   expect(new Set(faces)).toEqual(new Set(["Arsenal", "Finlandica"]));
   expect(await px(page, "h1", "font-family")).toMatch(/^"?Arsenal/);
-  expect(await px(page, ".skill-tile-fi[lang=fi]", "font-family")).toMatch(/^"?Finlandica/);
   expect(external).toEqual([]);                                                       // nothing fetched from another origin
+  await page.locator("header .brand").click();
 
   const audit = () => page.evaluate(() => {
     const els = [...document.querySelectorAll<HTMLElement>("body *")].filter(e => e.getClientRects().length > 0);
@@ -77,8 +80,9 @@ test("DESIGN-11 authored form language: two typefaces loaded from the app itself
   // SD-G08: the bundled faces really contain the Finnish and Ukrainian letters (no silent fallback for ä ö å or і ї є ґ).
   expect(await page.evaluate(() => [document.fonts.check('16px "Finlandica"', "äöåÄÖÅ"), document.fonts.check('16px "Arsenal"', "іїєґІЇЄҐ")])).toEqual([true, true]);
   // A ruled row still shows that it opens something.
+  await openLearnPage(page);
   for (const row of [".place-tile", ".more-tile", ".skill-tile"]) expect(await page.locator(row).first().evaluate(e => getComputedStyle(e, "::after").borderTopWidth), row).toBe("2px");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.locator(".choice").first().click();
   await expect(page.locator(".prompt[lang=fi]")).toBeVisible();
   expect(await audit()).toEqual({ round: [], stripes: [], upper: [], cuts: ["panel"], gold: 0 });     // a task: the quiet cut only — no gold, no decoration (COG-07)
@@ -99,7 +103,7 @@ test("DESIGN-11 authored form language: two typefaces loaded from the app itself
   expect(await serious(page)).toEqual([]);
 
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.locator("html")).toHaveAttribute("data-mode", "exam");
   const exam = await audit();
   expect([exam.round, exam.stripes, exam.upper, exam.cuts, exam.gold]).toEqual([[], [], [], [], 0]);   // DESIGN-12: a plain sheet, no gold in the exam
@@ -107,7 +111,7 @@ test("DESIGN-11 authored form language: two typefaces loaded from the app itself
 
 test("typeface is the learner's choice: the device font for both languages, kept after reload; nothing else changes", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator(".today")).toBeVisible();
+  await openLearnPage(page);
   const text = await page.locator("main").innerText();
   expect(await px(page, "h1", "font-family")).toMatch(/^"?Arsenal/);
   await page.getByLabel("Шрифт").selectOption({ label: "Звичний шрифт пристрою" });

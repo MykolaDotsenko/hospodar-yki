@@ -62,7 +62,6 @@ function Overview({ state, goals, onGoals, onPart, onRehearse, onHome, today, du
   };
   return (
     <section className="panel course" aria-labelledby="yki-title">
-      <p className="eyebrow">Навчання</p>
       <h1 id="yki-title">Підготовка до YKI</h1>
       <p>Кожна частина іспиту окремо: що в ній просять, на що зважати, які вправи робити й репетиція лише цієї частини.</p>
       <ExamDay goals={goals} onGoals={onGoals} today={today} />

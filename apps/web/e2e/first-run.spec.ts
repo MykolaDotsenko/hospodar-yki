@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays, tileSilentOn } from "./fixtures";
 
 /** «Перший запуск» (docs/29 stage 3, code queue 8; MOT-02, MOT-11; R08-MOT §3). A truly new learner: nothing stored. */
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -10,13 +10,14 @@ const GOALS = "hospodar-yki:web:goals:v1";
 const stored = (page: Page) => page.evaluate(k => localStorage.getItem(k), GOALS);
 const welcome = (page: Page) => page.getByRole("region", { name: "Перший раз тут" });
 
-test("first run: what the app is, the two modes, an optional real-life goal and an optional diagnostic; no level asked; one main action", async ({ page }) => {
+test("first run: what the app is, the three sections, an optional real-life goal and an optional diagnostic; no level asked; one main action", async ({ page }) => {
   await page.goto("./");
   await expect(welcome(page)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Перший раз тут" })).toBeFocused();
   await expect(page.getByRole("heading", { name: "Твій наступний крок" })).toHaveCount(0);   // the first run takes the card's place
-  await expect(welcome(page)).toContainText("01 · Навчання");
-  await expect(welcome(page)).toContainText("02 · Симуляція YKI");
+  await expect(welcome(page)).toContainText("01 · Вивчення фінської");
+  await expect(welcome(page)).toContainText("02 · Підготовка до YKI");
+  await expect(welcome(page)).toContainText("03 · Симуляція YKI");
   await expect(welcome(page)).toContainText("Це не офіційний YKI");
   await expect(welcome(page).getByRole("checkbox")).toHaveCount(10);                        // nine life places + YKI
   await expect(welcome(page).locator(".btn:not(.secondary)")).toHaveCount(1);
@@ -32,9 +33,9 @@ test("first run: what the app is, the two modes, an optional real-life goal and 
   await expect(welcome(page)).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Твій наступний крок" })).toBeVisible();
   await expect(page.locator(".my-goals")).toContainText("Житло та побут, Робота та навчання");
-  await expect(page.getByTestId("place-housing")).toContainText("твоя мета");
-  await expect(page.getByTestId("place-work")).toContainText("твоя мета");
-  await expect(page.getByTestId("place-health")).not.toContainText("твоя мета");
+  await tileSays(page, "place-housing", "твоя мета");
+  await tileSays(page, "place-work", "твоя мета");
+  await tileSilentOn(page, "place-health", "твоя мета");
   expect(JSON.parse((await stored(page))!)).toMatchObject({ version: 1, goals: ["housing", "work"] });
 
   await page.reload();
@@ -70,7 +71,7 @@ test("goals can be changed or cleared at any time, steer the session plan with a
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Зберегти" }).click();
   await expect(page.locator(".my-goals")).toContainText("Скласти іспит YKI");
-  await expect(page.getByTestId("place-work")).not.toContainText("твоя мета");
+  await tileSilentOn(page, "place-work", "твоя мета");
   expect(JSON.parse((await stored(page))!)).toMatchObject({ goals: ["yki"] });
 
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
@@ -118,7 +119,7 @@ test("320 px first run: no horizontal scroll, every goal and both buttons reacha
 test("a learner who has already saved something never sees the first run", async ({ page }) => {
   await page.goto("./");
   await welcome(page).getByRole("button", { name: "Без знайомства — одразу до справ" }).click();
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await page.getByRole("textbox").fill("muuttaa Suomeen");

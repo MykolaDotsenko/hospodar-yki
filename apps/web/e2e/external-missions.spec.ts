@@ -1,13 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { allQuests } from "./helpers.ts";
-import { expect, test } from "./fixtures";
+import { expect, test, openTile } from "./fixtures";
 
 const serious = async (page: import("@playwright/test").Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 
 test("external mission (CURATED-09): the publisher's audio index first; own words; the teacher answer page only after; a new situation; nothing scored", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toBeVisible();
   expect(await page.locator("section ul.choices > li").count()).toBe(92);                         // 27 publisher missions + 65 video missions
   expect(await serious(page)).toEqual([]);
@@ -37,7 +37,7 @@ test("external mission (CURATED-09): the publisher's audio index first; own word
 test("video mission (CURATED-10): a YouTube video in its life place — opened only as a link, own answer about what was heard first, self-check after, a new situation without the video, a recall in a week; nothing scored", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await page.goto("./");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   await allQuests(page);
   const row = (await allQuests(page)).getByRole("button", { name: /Місія з джерелом · Kuuntelu \(B1\/B2\): Asumiskustannukset/ });
   await expect(row).toBeVisible();
@@ -64,14 +64,14 @@ test("video mission (CURATED-10): a YouTube video in its life place — opened o
   await expect(page.getByTestId("ext-later")).toContainText("через 7 днів");
   expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|бал:|рівень B/);
   await page.goto("./");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   await allQuests(page);
   await expect(row).toContainText("з пам'яті — через 7 днів (08.12.2026)");
 });
 
 test("video mission: a video that does not open ends the mission honestly — said in its own words, nothing saved", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   await page.getByRole("list", { name: /Відео на YouTube/ }).getByRole("button", { name: /Työvuoron vaihtaminen/ }).click();
   await page.getByRole("button", { name: "Відео не відкривається" }).click();
   await expect(page.getByTestId("ext-not-found")).toContainText("Відео на YouTube іноді прибирають");
@@ -79,7 +79,7 @@ test("video mission: a video that does not open ends the mission honestly — sa
 
 test("video mission (chapters and time codes): a long video names its part with player times; the link opens at that part, before and after the own answer", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   await page.getByRole("list", { name: /Відео на YouTube/ }).getByRole("button", { name: /Yhteisöllisyys Suomessa/ }).click();
   await expect(page.getByTestId("ext-segment")).toHaveText("Дивись лише розділ «Maaseutu ja Helsinki»: 7:32–10:00. Посилання відкриває відео одразу з 7:32.");
   await expect(page.getByTestId("ext-segment").locator("span[lang=fi]")).toHaveText("«Maaseutu ja Helsinki»");
@@ -99,7 +99,7 @@ test("video mission (chapters and time codes): a long video names its part with 
 
 test("external mission (CURATED-09): a track that cannot be found ends the mission honestly — nothing saved, nothing invented", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
   await page.getByRole("button", { name: "Не можу знайти запис чи матеріал" }).click();
   await expect(page.getByTestId("ext-not-found")).toContainText("нічого не збережено");
@@ -111,7 +111,7 @@ test("external mission (CURATED-09): a track that cannot be found ends the missi
 test("external missions in their places (docs/29 queue 10): a place lists its source missions; one opens straight into that mission; a done mission says so in its place", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await page.goto("./");
-  await page.getByTestId("place-health").click();
+  await openTile(page, "place-health");
   await allQuests(page);
   const quests = await allQuests(page);
   const mission = quests.getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ });
@@ -127,7 +127,7 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
   await page.getByRole("button", { name: /Зберегти/ }).click();
   await expect(page.getByText(/Місію збережено на цьому пристрої — без оцінки/)).toBeVisible();
   await page.goto("./");
-  await page.getByTestId("place-health").click();
+  await openTile(page, "place-health");
   await allQuests(page);
   const done = () => page.getByTestId("place-quests").getByRole("button", { name: /Місія з джерелом · Terveyskeskuksessa/ });
   // «Kerro seuraavalla viikolla …»: the place names the day of the own recall …
@@ -136,7 +136,7 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
   // … and on that day the same row opens the recall itself, not the source mission again.
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
   await page.goto("./");
-  await page.getByTestId("place-health").click();
+  await openTile(page, "place-health");
   await allQuests(page);
   await expect(done()).toContainText("сьогодні — з пам'яті, без зразка");
   await done().click();
@@ -146,13 +146,13 @@ test("external missions in their places (docs/29 queue 10): a place lists its so
 
 test("pause and resume (COG-11): an unfinished external mission keeps the own answer after a reload; the teacher page stays after-only; «not found» keeps nothing", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
   await page.getByLabel(/Твоя відповідь фінською/).fill("Asiakas haluaa varata paikan.");
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByTestId("ext-reflection")).toBeVisible();
   await page.reload();
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toContainText("незавершена — продовжиться з того самого місця");
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
@@ -160,7 +160,7 @@ test("pause and resume (COG-11): an unfinished external mission keeps the own an
   await expect(page.getByText("Asiakas haluaa varata paikan.")).toBeVisible();                        // the own answer, unchanged
   await expect(page.getByLabel(/Твоя відповідь фінською/)).toHaveCount(0);                           // not asked again
   await page.goto("./");
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   await page.getByRole("button", { name: /Terveyskeskuksessa/ }).click();
   await page.getByRole("button", { name: /Не можу знайти/ }).click();
   const drafts = await page.evaluate(() => JSON.parse(localStorage.getItem("hospodar-yki:web:external-drafts:v1") ?? "{}"));
@@ -169,7 +169,7 @@ test("pause and resume (COG-11): an unfinished external mission keeps the own an
 
 test("external mission list: each row says the situation in Ukrainian; a group of one publisher names it once, not in every row", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   const row = page.getByRole("button", { name: /^Kurssivaraus/ });
   await expect(row).toContainText("запис на курс");
   await expect(row).not.toContainText("Слухання");
@@ -191,7 +191,7 @@ test("external mission list: each row says the situation in Ukrainian; a group o
 async function finishKurssivaraus(page: import("@playwright/test").Page) {
   await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await page.goto("./");
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   await page.getByRole("button", { name: /Kurssivaraus/ }).click();
   await page.getByLabel(/Твоя відповідь фінською/).fill("Asiakas haluaa varata paikan kurssilta.");
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -231,7 +231,7 @@ test("external recall (spaced retrieval, MEM-01): on the day the task names, the
   await expect(page.getByRole("alert")).toContainText("Спершу напиши");
   await page.getByLabel(/Скажи вголос і запиши/).fill("Voinko vielä ilmoittautua");
   await page.reload();                                                                             // a break keeps the text
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   await expect(page.getByTestId("ext-recalls-due")).toContainText("незавершена відповідь — продовжиться");
   await page.getByTestId("ext-recalls-due").getByRole("button", { name: /Kurssivaraus/ }).click();
   await expect(page.getByTestId("ext-recall-restored")).toBeVisible();
@@ -272,7 +272,7 @@ test("external recall in «План заняття»: the review block names it 
 
 test("everyday intake: remote-work mission opens the publisher chapter as a link and hides it on transfer", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("place-work").click();
+  await openTile(page, "place-work");
   await allQuests(page);
   await (await allQuests(page)).getByRole("button", { name: /Місія з джерелом · Etätyöstä sopiminen/ }).click();
   await expect(page.getByTestId("ext-source")).toHaveAttribute("href", "https://www.youtube.com/watch?v=Pr8vZqbZI1w&t=875s");

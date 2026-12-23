@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -11,7 +11,7 @@ async function openData(page: Page) {
 }
 /** A phrase card with about a minute of active work on the screen (input, then 60 s of 5-second ticks). */
 async function phraseCard(page: Page) {
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await page.getByRole("textbox").fill(SECRET);
@@ -113,7 +113,7 @@ test("research mode: an idle screen stops counting 2 minutes after the last inpu
   for (const box of await panel.getByRole("checkbox").all()) await box.check();
   await panel.getByRole("button", { name: "Почати участь" }).click();
   await page.getByRole("button", { name: "На головну" }).click();
-  await page.getByTestId("nav-practice").click();                           // the last input: this click
+  await openTile(page, "nav-practice");                           // the last input: this click
   await page.clock.runFor(10 * 60_000);                                     // ten idle minutes on a study screen
   await page.getByRole("button", { name: "На головну" }).click();
   await openData(page);
@@ -124,7 +124,7 @@ test("research mode: enrolling in another tab starts counting on a study screen 
   const T = new Date("2026-11-10T09:00:00+02:00");
   await page.clock.install({ time: T });
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();                           // a study screen, not enrolled yet
+  await openTile(page, "nav-practice");                           // a study screen, not enrolled yet
 
   const other = await context.newPage();
   await other.clock.install({ time: T });

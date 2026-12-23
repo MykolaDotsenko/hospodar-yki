@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /**
  * «Розмова телефоном» (LEARN-10, negotiation-repair-dialogues, yki-constructive-alignment, pre-task-planning, spaced-retrieval):
@@ -65,7 +65,7 @@ test.beforeEach(async ({ page }) => {
 
 async function openCall(page: Page, id = set.id) {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.locator('[data-opens="calls:all"]').click();
   await expect(heading(page, "Розмова телефоном")).toBeVisible();
   await page.locator(`[data-opens="calls:${id}"]`).click();
@@ -179,7 +179,7 @@ test("phone call: written answers go the same way; after a reload the call waits
   await lineEnds(page);
   await field.fill("Se alkoi maanantaina");
   await page.reload();
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.locator('[data-opens="calls:all"]').click();
   const row = page.locator('[data-opens="calls:pc-health"]');
   await expect(row).toContainText("незавершене");
@@ -246,7 +246,7 @@ test("phone call: after seven days another call of the same theme, with the goal
 
   await page.clock.setFixedTime(new Date("2026-12-30T10:00:00"));
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await expect(page.locator(`[data-opens="calls:${set.id}"]`)).toContainText("сьогодні: новий дзвінок");
   await page.locator(`[data-opens="calls:${set.id}"]`).click();
   const next = set.delayed_check.call;

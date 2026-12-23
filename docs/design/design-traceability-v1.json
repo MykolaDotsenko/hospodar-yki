@@ -1063,7 +1063,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         }
       ]
     },
@@ -1075,7 +1075,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "packages/domain/test/exam-profile.test.ts",
@@ -1100,6 +1100,10 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "UX-05 three sections: Home offers learning Finnish, preparing for YKI and the simulation as three doors"
         }
       ]
     },
@@ -1719,7 +1723,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/places.spec.ts",
-          "contains": "Господар persona: guides on home and place screens only — never while answering, in feedback or in EXAM; hide and calm mode remove him"
+          "contains": "Господар persona: guides on the learning page and place screens only — never while answering, in feedback or in EXAM; hide and calm mode remove him"
         },
         {
           "file": "apps/web/e2e/places.spec.ts",
@@ -1752,7 +1756,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "apps/web/e2e/focus.spec.ts",
@@ -1813,7 +1817,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         }
       ]
     },
@@ -2805,7 +2809,7 @@
         },
         {
           "file": "apps/web/e2e/first-run.spec.ts",
-          "contains": "first run: what the app is, the two modes, an optional real-life goal and an optional diagnostic; no level asked; one main action"
+          "contains": "first run: what the app is, the three sections, an optional real-life goal and an optional diagnostic; no level asked; one main action"
         },
         {
           "file": "apps/web/e2e/first-run.spec.ts",
@@ -5724,7 +5728,7 @@
         },
         {
           "file": "apps/web/e2e/first-run.spec.ts",
-          "contains": "first run: what the app is, the two modes, an optional real-life goal and an optional diagnostic; no level asked; one main action"
+          "contains": "first run: what the app is, the three sections, an optional real-life goal and an optional diagnostic; no level asked; one main action"
         },
         {
           "file": "packages/domain/test/goals.test.ts",
@@ -5732,7 +5736,7 @@
         },
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
-          "contains": "Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
+          "contains": "Home names the rehearsal cycle on the «Симуляція YKI» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
         },
         {
           "file": "apps/web/e2e/yki-prep.spec.ts",
@@ -6529,9 +6533,13 @@
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
           "contains": "exam bank form (speaking dialogue): every turn is its own task with the situation in view, in the order of the conversation; three writing tasks and four speaking parts in the large set; results name the part, nothing is marked"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the simulation starts from one choice: full or short, each with its size, own practice time and an unseen set"
         }
       ],
-      "gap": "Full and subset practice sessions exist on eight sets (two older mini rehearsals, three mini sets and three large sets of 37 tasks from the EXAM-only bank, 21.–23.12.2026); none has the length or timing of the real exam; official partial-day profiles not modelled."
+      "gap": "Full and subset practice sessions exist on eight sets (two older mini rehearsals, three mini sets and three large sets of 37 tasks from the EXAM-only bank, 21.–23.12.2026); since 23.12.2026 one choice starts a full simulation (a large set, own practice time per part) or a short one; none has a confirmed length or timing of the real exam; official partial-day profiles not modelled."
     },
     {
       "id": "EXAM-PILLAR-02",
@@ -6596,9 +6604,13 @@
         {
           "file": "apps/web/e2e/exam-instructions.spec.ts",
           "contains": "EXAM-PILLAR-04: inside the attempt the instructions stay Finnish and closed; their Ukrainian meaning and the word set come only with the results"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the simulation starts from one choice: full or short, each with its size, own practice time and an unseen set"
         }
       ],
-      "gap": "Finnish instructions before the start and again, closed, inside a part (23.12.2026); their Ukrainian meaning only in the results. No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields. Still open: moving back, time and number of plays come from a versioned profile, but no value in it has OPH evidence yet, so all of them are practice rules."
+      "gap": "Finnish instructions before the start and again, closed, inside a part (23.12.2026); their Ukrainian meaning only in the results. No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields. Still open: moving back, time and number of plays come from a versioned profile, but no value in it has OPH evidence yet, so all of them are practice rules. 23.12.2026: the two ready formats follow what the YKI site of the University of Jyväskylä says about the test (each recording twice, no way back in speaking), still shown as practice rules because no profile value is confirmed from the demo."
     },
     {
       "id": "EXAM-PILLAR-05",
@@ -6646,6 +6658,14 @@
         {
           "file": "packages/domain/test/exam-answer-groups.test.ts",
           "contains": "every answer exactly once, parts in route order, each text or recording once with its title"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "results: points per part, weak spots and at most three things to improve, each opening an exercise of that part"
+        },
+        {
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "points per part: only questions with a key count, a missing answer is a lost point"
         }
       ]
     },
@@ -6678,7 +6698,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "app/tests/e01-e02-official-demo-entrypoints.test.mjs",
@@ -6881,9 +6901,17 @@
         {
           "file": "packages/domain/test/exam-forms.test.ts",
           "contains": "no button is a safe guess in the bank: the place of the key is spread over the three options, and the longest option is the key no more often than half the time (EXAM-09, QL-07)"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "results: points per part, weak spots and at most three things to improve, each opening an exercise of that part"
+        },
+        {
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "points per part: only questions with a key count, a missing answer is a lost point"
         }
       ],
-      "gap": "History records date, set, scope, content version and per-skill objective counts with the skipped tasks of each part (a skipped task is never hidden behind «0/1 із ключем»), and labels repeats of familiar material; unseen material is eight practice sets (three large ones, 23.12.2026), not equated in difficulty."
+      "gap": "History records date, set, scope, content version and per-skill objective counts with the skipped tasks of each part (a skipped task is never hidden behind «0/1 із ключем»), and labels repeats of familiar material; unseen material is eight practice sets (three large ones, 23.12.2026), not equated in difficulty. 23.12.2026: the results give points per part, weak spots by kind of question and at most three things to improve; points of two sets are not compared."
     },
     {
       "id": "EXAM-10",
@@ -6987,7 +7015,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "app/tests/e01-e02-official-demo-entrypoints.test.mjs",
@@ -7376,7 +7404,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
@@ -7770,7 +7798,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         }
       ],
       "gap": "10/20/30-minute plans with «Продовжити» on a half-done block and no streak exist. No reminders at all: opt-in reminders are not built (MOT-03 keeps the default at zero)."
@@ -7991,7 +8019,11 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "UX-05 three sections: Home offers learning Finnish, preparing for YKI and the simulation as three doors"
         }
       ]
     },
@@ -8118,7 +8150,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         }
       ],
       "gap": "Single-skill choices in both modes not built; Screen reader (TalkBack/VoiceOver) and real devices not tested."
@@ -8558,7 +8590,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "app/tests/e01-e02-official-demo-entrypoints.test.mjs",
@@ -8852,7 +8884,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "app/tests/e01-e02-official-demo-entrypoints.test.mjs",
@@ -9578,7 +9610,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/places.spec.ts",
-          "contains": "Господар persona: guides on home and place screens only — never while answering, in feedback or in EXAM; hide and calm mode remove him"
+          "contains": "Господар persona: guides on the learning page and place screens only — never while answering, in feedback or in EXAM; hide and calm mode remove him"
         },
         {
           "file": "packages/domain/test/hospodar.test.ts",
@@ -10032,7 +10064,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         }
       ]
     },
@@ -10250,8 +10282,8 @@
           "contains": "results lead into LEARN on other material; an interrupted rehearsal continues with a Finnish notice (EXAM-10)"
         },
         {
-          "file": "packages/domain/test/examPrep.test.ts",
-          "contains": "LEARN focus lists only skills with wrong or unanswered keyed tasks or ungraded productions — counts, no grade"
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "at most three things to do: first the tasks left empty, then the largest weak spot of each part"
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
@@ -10260,6 +10292,10 @@
         {
           "file": "apps/web/src/content/examReview.test.ts",
           "contains": "every reading and listening question of every practice set has one place in its text or recording and one Ukrainian reason; no note is left over"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "results: points per part, weak spots and at most three things to improve, each opening an exercise of that part"
         }
       ]
     },
@@ -10344,7 +10380,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "apps/web/e2e/focus.spec.ts",
@@ -10872,7 +10908,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "app/tests/r08-motivation-core.test.mjs",
@@ -11411,7 +11447,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "apps/web/e2e/offline.spec.ts",
@@ -12085,7 +12121,7 @@
         },
         {
           "file": "apps/web/e2e/exam.spec.ts",
-          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer"
+          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks and a word count, in view beside the points to check and foldable; never before the finish, never for a choice or an empty answer"
         }
       ]
     },
@@ -13680,7 +13716,7 @@
         },
         {
           "file": "apps/web/e2e/back-navigation.spec.ts",
-          "contains": "Back and Forward move between the app's own screens: a place, «Мій прогрес» and a skill list return to Home where the learner left it, focus on the heading; the app is never left"
+          "contains": "Back and Forward move between the app's own screens: a place, «Мій прогрес» and a skill list return to the screen they were opened from, where the learner left it, focus on the heading; the app is never left"
         },
         {
           "file": "apps/web/e2e/back-navigation.spec.ts",
@@ -14727,9 +14763,17 @@
         {
           "file": "packages/domain/test/exam-rules.test.ts",
           "contains": "exam rules: a verified rule the engine does not reproduce yet is said so, and the attempt keeps the practice behaviour"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the simulation starts from one choice: full or short, each with its size, own practice time and an unseen set"
+        },
+        {
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "the ready formats: times follow the size of the part"
         }
       ],
-      "gap": "Monotonic practice timer with deadline refusal, speaking prep/response windows from the profile, and the interrupted (resumed) status exist. Per-part timers are now applied: timing.<part>_minutes comes from a verified profile record, else the learner may give each part its own practice time (10–60 min, set-up screen); the part clock starts when the part is first entered, runs on the wall clock with a high-watermark (a clock moved back gives no time back), is shown inside the attempt («Osan aika»), and survives a reload (a damaged clock fails closed). When it runs out, timing.on_expiry decides: practice «lock» closes the part and moves to the next open part (its own clock starts), a Finnish notice says so, and the closed part is never entered again; with no part left only finishing remains; a verified «submit» finishes the attempt. All values stay practice: no OPH 2027 part times are verified."
+      "gap": "Monotonic practice timer with deadline refusal, speaking prep/response windows from the profile, and the interrupted (resumed) status exist. Per-part timers are now applied: timing.<part>_minutes comes from a verified profile record, else the learner may give each part its own practice time (10–60 min, set-up screen); the part clock starts when the part is first entered, runs on the wall clock with a high-watermark (a clock moved back gives no time back), is shown inside the attempt («Osan aika»), and survives a reload (a damaged clock fails closed). When it runs out, timing.on_expiry decides: practice «lock» closes the part and moves to the next open part (its own clock starts), a Finnish notice says so, and the closed part is never entered again; with no part left only finishing remains; a verified «submit» finishes the attempt. All values stay practice: no OPH 2027 part times are verified. 23.12.2026: the full simulation sets an own practice time for every part, computed from the size of the part and always called practice time."
     },
     {
       "id": "TZ-EXAM-08",
@@ -14951,18 +14995,26 @@
         },
         {
           "file": "apps/web/e2e/exam.spec.ts",
-          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer"
+          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks and a word count, in view beside the points to check and foldable; never before the finish, never for a choice or an empty answer"
         },
         {
           "file": "apps/web/e2e/exam.spec.ts",
-          "contains": "an answered open reading question shows its authored example after the finish, beside «Без оцінки» (TZ-EXAM-16) — never a mark, never inside the attempt"
+          "contains": "an answered open reading question shows its authored example after the finish, beside «Без ключа» (TZ-EXAM-16) — never a mark, never inside the attempt"
         },
         {
           "file": "packages/domain/test/exam-answer-groups.test.ts",
           "contains": "every answer exactly once, parts in route order, each text or recording once with its title"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "results: points per part, weak spots and at most three things to improve, each opening an exercise of that part"
+        },
+        {
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "weak spots are kinds of question, the most missed first"
         }
       ],
-      "gap": "No grade is ever produced (tested); a package for a human S2 rater now exists — after a finished rehearsal the learner may download their writing and typed speaking answers with the prompts, the OPH criterion dimension names with links to the official PDFs and an empty rating form (the app never rates; voice stays on the device). Double-marked calibration does not exist (needs S2 raters). After the finish the learner can read each own writing/typed speaking answer again, collapsed, with its word count and line breaks — never a grade, never before the finish. An answered open reading question shows its authored example answer (S2-pending like every key) after the finish, beside «Без оцінки» and the learner's own words — an example to compare with, never a mark; an unanswered one shows none, as an unanswered choice shows no key."
+      "gap": "No grade is ever produced (tested); a package for a human S2 rater now exists — after a finished rehearsal the learner may download their writing and typed speaking answers with the prompts, the OPH criterion dimension names with links to the official PDFs and an empty rating form (the app never rates; voice stays on the device). Double-marked calibration does not exist (needs S2 raters). After the finish the learner can read each own writing/typed speaking answer again, collapsed, with its word count and line breaks — never a grade, never before the finish. An answered open reading question shows its authored example answer (S2-pending like every key) after the finish, beside «Без оцінки» and the learner's own words — an example to compare with, never a mark; an unanswered one shows none, as an unanswered choice shows no key. 23.12.2026: writing, speaking and open questions are checked by the learner against the points of the task, kept with the attempt's history and named as the learner's own check; never a grade."
     },
     {
       "id": "TZ-EXAM-17",
@@ -15033,8 +15085,8 @@
           "contains": "14 calendar days after the latest rehearsal an unseen set is the delayed re-check; when none is left the plan says so"
         },
         {
-          "file": "packages/domain/test/examPrep.test.ts",
-          "contains": "LEARN focus lists only skills with wrong or unanswered keyed tasks or ungraded productions — counts, no grade"
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "at most three things to do: first the tasks left empty, then the largest weak spot of each part"
         },
         {
           "file": "packages/domain/test/examPrep.test.ts",
@@ -15042,7 +15094,7 @@
         },
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
-          "contains": "Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
+          "contains": "Home names the rehearsal cycle on the «Симуляція YKI» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
         },
         {
           "file": "packages/domain/test/examPrep.test.ts",
@@ -15055,9 +15107,13 @@
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
           "contains": "review after a finished rehearsal (AC-20): nothing of it during the attempt; a wrong and a blank answer say why; the text comes back closed, with every answer's place marked by its question number"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "results: points per part, weak spots and at most three things to improve, each opening an exercise of that part"
         }
       ],
-      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Home's «02» entry names the cycle (an open rehearsal to continue, the last rehearsal with its re-check date, «Пройти повторну перевірку» from day 14 with the days since, or no unseen set left), and the results of the latest rehearsal say on that day where the re-check starts. «Мій прогрес» → «Пробні іспити» says the same under «Далі», with a row to the exam only when a rehearsal is open or the re-check is due. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built. Since 23.12.2026 the results also explain the finished tasks themselves: why each wrong, blank or open answer is what it is, and the text or recording once more with every answer's place marked — shown only after the finish, never saved, and never in LEARN, where training goes on with other material."
+      "gap": "After a rehearsal the results name at most three things to improve, each with an exercise of that part on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Home's «Симуляція YKI» entry names the cycle (an open rehearsal to continue, the last rehearsal with its re-check date, «Пройти повторну перевірку» from day 14 with the days since, or no unseen set left), and the results of the latest rehearsal say on that day where the re-check starts. «Мій прогрес» → «Пробні іспити» says the same under «Далі», with a row to the exam only when a rehearsal is open or the re-check is due. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built. Since 23.12.2026 the results also explain the finished tasks themselves: why each wrong, blank or open answer is what it is, and the text or recording once more with every answer's place marked — shown only after the finish, never saved, and never in LEARN, where training goes on with other material."
     },
     {
       "id": "TZ-EXAM-20",
@@ -17020,7 +17076,7 @@
         },
         {
           "file": "apps/web/e2e/exam-rules.spec.ts",
-          "contains": "set-up on a phone: the usual practice conditions are one summary line (open to change), so the way on is within three screens; the fidelity strip stays visible"
+          "contains": "set-up on a phone: the usual practice conditions are one summary line (open to change), so the way on is within three screens; how close it is to the real exam stands in one line with the six statuses behind it"
         }
       ],
       "gap": "Neutral computer-based rehearsal with labelled unofficial timer, per-part practice timers, practice navigation rules (back, review screen, section lock), focused mode, a headphone/microphone check and now a keyboard check on the set-up screen: one sample sentence tells whether ä/ö can be typed and whether the Ukrainian layout is on (Cyrillic look-alike letters), with how-to tips per system; advisory, never blocks, stores nothing, never inside the attempt. OPH 2027 UI (editor, special-letter buttons, layout) not verified (R02, human queue TZ-EXAM-01); no measure of whether this rehearsal reduces digital-format problems on the real exam."

@@ -1,12 +1,12 @@
 import { expect, type Page } from "@playwright/test";
+import { openTile } from "./fixtures";
 
 /**
  * Open the LEARN cloze mission from Home. Home re-lays out once the stored progress has loaded (`.today` appears);
  * a click sent before that layout shift can land on another button (seen on CI Firefox). Always wait for Home first.
  */
 export async function openLearn(page: Page) {
-  await expect(page.locator(".today")).toBeVisible();
-  await page.getByRole("button", { name: /Навчання/ }).click();
+  await openTile(page, "nav-mission");
 }
 
 /** S2 reviewer workspace: pass the learner warning first (it shows keys to every task). */
@@ -99,14 +99,14 @@ export async function unfoldPictures(page: Page) {
   while (await folded.count()) await folded.first().click();
 }
 export async function openPictures(page: Page) {
-  await page.getByTestId("nav-pictures").click();
+  await openTile(page, "nav-pictures");
   await unfoldPictures(page);
 }
 
 /** A video lesson (Listening → «Живі люди на відео») up to the listening step, nothing started yet. */
 export async function openVideoLesson(page: Page, title: RegExp) {
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await page.getByRole("list", { name: "Відео" }).getByRole("button", { name: title }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «Живі сцени» (comprehensible-input, evidence-guided-listening, kirja-puhe, pragmatic-speech-acts, spaced-retrieval): filmed restaurant scenes on YouTube. */
 interface Scene { id: string; video: string; order: number; title_uk: string; situation_uk: string; start_seconds: number; script: { text_fi: string }[]; own_fi: string;
@@ -13,7 +13,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 const pick = (page: Page, q: number, option: number) => page.locator("fieldset.choices-set").nth(q).getByRole("radio").nth(option).check();
 async function open(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-scenes").click();
+  await openTile(page, "nav-scenes");
   await expect(page.getByRole("heading", { name: "Живі сцени", level: 1 })).toBeVisible();
 }
 async function writeLines(page: Page, scene = bank.scenes[2]!) {
@@ -43,7 +43,7 @@ test("a filmed scene: YouTube opens at its second and nothing of it loads here; 
   await pick(page, 0, scene.questions[0]!.correct_index);
   expect(await serious(page)).toEqual([]);
   await page.reload();                                                                           // the phone dropped the app while YouTube was open
-  await page.getByTestId("nav-scenes").click();
+  await openTile(page, "nav-scenes");
   await expect(row(page)).toContainText("незавершене — продовжиться з того самого кроку");
   await row(page).click();
   await expect(page.locator("fieldset.choices-set").first().getByRole("radio").nth(scene.questions[0]!.correct_index)).toBeChecked();
@@ -127,9 +127,9 @@ test("a filmed scene: after seven days Home and its place ask for the same lines
 
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.goto("./");
-  await expect(page.getByTestId("nav-scenes")).toContainText("з пам'яті сьогодні: 1");
+  await tileSays(page, "nav-scenes", "з пам'яті сьогодні: 1");
   await expect(main(page)).toContainText(`Скажи з пам'яті репліки зі сцени «${scene.title_uk}»`);
-  await page.getByRole("button", { name: /Kaupat ja palvelut|Магазини|послуги/i }).first().click();
+  await openTile(page, "place-services");
   await expect(main(page)).toContainText(/сцен.* на YouTube · пройдено 1 · сьогодні — з пам'яті: 1/);
   await page.getByRole("button", { name: new RegExp(`Живі сцени · ${video.title_uk}`) }).first().click();
   for (const [i, l] of scene.lines.entries()) {

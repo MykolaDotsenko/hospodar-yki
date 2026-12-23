@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 import { throughSecondListen } from "./helpers.ts";
 
 /**
@@ -15,7 +15,7 @@ const DAY1 = new Date("2026-12-20T09:00:00+02:00"), DAY2 = new Date("2026-12-21T
 test("words met in reading come back the next day: marked after the gloss (kept over a reload), scheduled by the final save; the card asks the meaning in its sentence first, the gloss only after", async ({ page }) => {
   await page.clock.install({ time: DAY1 });
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   const box = page.getByTestId("gloss-box");
   await expect(page.getByTestId("mark-word")).toHaveCount(0);                                        // nothing to mark before a meaning is open
@@ -35,9 +35,9 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   expect(await serious(page)).toEqual([]);
 
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();                               // a verified save of the unfinished text
-  await expect(page.getByTestId("nav-reading")).toBeVisible();
+  await expect(page.getByTestId("door-learn")).toBeVisible();
   await page.reload();                                                                                 // the mark is kept with it
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await expect(page.getByText("Незавершене читання відновлено з цього пристрою.")).toBeVisible();
   await page.getByRole("button", { name: "kokoontuu" }).click();
   await expect(box.getByRole("checkbox", { name: "Повторити це слово згодом" })).toBeChecked();
@@ -53,7 +53,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
 
   // The same day: listed as the learner's own word with its date, not yet due, never pushed.
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await expect(page.getByText(/Сьогодні на повторення/)).toHaveCount(0);
   await expect(page.getByTestId("my-words")).toContainText("позначено 1");
   await page.getByTestId("my-words").click();
@@ -66,7 +66,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   await page.clock.setFixedTime(DAY2);
   await page.goto("./");
   await expect(page.getByText("Повтори слова зі свого словника: 1 слово.")).toBeVisible();
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await expect(page.getByRole("status").filter({ hasText: "Сьогодні на повторення" })).toContainText("1 — слова, які ти позначив(ла).");
   await page.getByRole("button", { name: "Повторити" }).click();
   await expect(page.locator("#pr-run [lang=fi]")).toHaveText("Kirjaston kielikahvila");
@@ -101,7 +101,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
 test("a word met in a listening transcript: marked in the review after the own answers, kept over a reload, back the next day as a sentence from the recording", async ({ page }) => {
   await page.clock.install({ time: DAY1 });
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
@@ -121,9 +121,9 @@ test("a word met in a listening transcript: marked in the review after the own a
   await expect(page.getByText(/Переклади слів — чернетка/)).toHaveCount(0);                    // editor-checked glosses: no draft label
 
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
-  await expect(page.getByTestId("nav-listening")).toBeVisible();
+  await expect(page.getByTestId("door-learn")).toBeVisible();
   await page.reload();
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await page.locator(".transcript .gloss-term").first().click();
   await expect(page.getByTestId("gloss-box").getByRole("checkbox", { name: "Повторити це слово згодом" })).toBeChecked();
   await page.getByRole("button", { name: "Зберегти результат" }).click();
@@ -132,7 +132,7 @@ test("a word met in a listening transcript: marked in the review after the own a
 
   await page.clock.setFixedTime(DAY2);
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: "Повторити" }).click();
   await expect(page.locator(".skill-lines")).toContainText("Речення із запису, який ти слухав(ла)");
   await expect(page.locator(".word-asked")).toHaveText("kokotaulukon");

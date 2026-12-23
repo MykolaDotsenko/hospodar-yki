@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openExam } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /** Reports the failing element too, so a browser-specific violation is diagnosable from the CI log alone. */
@@ -27,7 +27,7 @@ async function oneMission(page: Page) {
   await page.getByRole("button", { name: "На головну" }).click();
 }
 async function speakingSubtest(page: Page) {
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   // Wait for the task screen: until it renders, the set-up screen (with its own text fields) is still the page.
@@ -83,7 +83,7 @@ test("LEARN-16/WEB-07: my data — verified JSON export, then separate typed-con
 
   await page.reload();                                                        // durable, not just UI state
   await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 1 з \d+/);
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.getByText("Ще немає завершених репетицій.")).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
 

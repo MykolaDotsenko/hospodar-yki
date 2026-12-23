@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 import { brokenWords, openLearn } from "./helpers.ts";
 
 /** UIO-06: one meaningful picture of a place (in / out of / into), on request after the first attempt, with a static table. */
@@ -96,7 +96,7 @@ test("UIO-06 outer cases: a place task in -lla/-lta/-lle gets a platform, not a 
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByTestId("nav-workshop").click();
+  await openTile(page, "nav-workshop");
   const open = () => page.getByTestId("workshop-location").click();
   const prompt = page.locator(".prompt[lang=fi]");
   // interleaving-grammar: the workshop never serves the form just practised again while another form has a new task.

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «Весь предмет чи частина» (explicit-context-grammar, contrast-uk-fi; M03, M3-05): the sentence decides the form of the object; a week later four new sentences. */
 interface Word { lemma_fi: string; prompt_fi: string; answer_fi: string; accepted_alternatives_fi: string[]; reason: string; why_uk: string; other_forms: { form_fi: string; case_uk: string }[] }
@@ -16,7 +16,7 @@ const rule = (page: Page) => page.locator(".discovery-rule").filter({ visible: t
 
 async function open(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   const group = page.getByTestId("meaning-object");
   if (await group.getAttribute("open") === null) await group.locator("summary").click();
 }
@@ -84,8 +84,8 @@ test("object case: seven days later four new sentences, no verdict and no rule b
 
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-meaning")).toContainText("на сьогодні: 1");
-  await page.getByTestId("nav-meaning").click();
+  await tileSays(page, "nav-meaning", "на сьогодні: 1");
+  await openTile(page, "nav-meaning");
   await expect(row(page)).toContainText("перевірка сьогодні: нові речення, без правила");
   await row(page).click();
   const words = set.delayed_check.words;

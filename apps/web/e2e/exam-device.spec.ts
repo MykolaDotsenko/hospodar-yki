@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openExam } from "./fixtures";
 
 /** TZ-EXAM-17 (headphone/mic part): advisory device check before the rehearsal; measures loudness only, never records. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -44,8 +44,8 @@ async function streamable(page: Page) {
 async function openSetup(page: Page) {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeVisible();
+  await openExam(page);
+  await expect(page.getByRole("heading", { name: "Симуляція YKI" })).toBeVisible();
 }
 const check = (page: Page) => page.locator("fieldset.device-check");
 

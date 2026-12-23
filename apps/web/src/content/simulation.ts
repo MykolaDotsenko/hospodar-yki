@@ -1,0 +1,31 @@
+/**
+ * The two ready formats of «Симуляція YKI» (EXAM-PILLAR-01/04, TZ-EXAM-07/13/14): a full one (a large set, own practice
+ * time for every part) and a short one (a mini set, no clock). Which tasks: a set of that size the learner has not seen
+ * for these parts; when none is left, the one seen longest ago, and the screen says that it is a repeat.
+ */
+import { partVolume, preferredBlueprint, setStatuses, simulationChoices, simulationMinutes, usesUpRetest, type ExamSkill, type PracticeChoices, type PrepAttempt } from "@hospodar/domain";
+import { audioSecondsFor, examBlueprints, itemsFor, setSizeOf } from "./exam.ts";
+
+export interface ReadyPart { skill: ExamSkill; tasks: number; minutes: number }
+export interface ReadyFormat {
+  size: "large" | "mini"; blueprintId: string; title: string; tasks: number;
+  /** Practice minutes of each part; in the short format they only say how long it roughly takes. */
+  parts: ReadyPart[]; total: number; timed: boolean;
+  seen: ExamSkill[]; spendsRetest: boolean; choices: PracticeChoices;
+}
+const lastUse = (history: readonly PrepAttempt[], id: string) => history.filter(h => h.blueprintId === id).map(h => h.finishedAt).sort().at(-1) ?? "";
+
+export function readyFormats(history: readonly PrepAttempt[], skills: readonly ExamSkill[], today: string): ReadyFormat[] {
+  const all = examBlueprints.map(b => b.id);
+  return (["large", "mini"] as const).flatMap(size => {
+    const ids = all.filter(id => setSizeOf(id) === size);
+    const id = preferredBlueprint(history, ids, skills) ?? [...ids].sort((a, b) => lastUse(history, a).localeCompare(lastUse(history, b)))[0];
+    if (!id) return [];
+    const items = itemsFor(id, [...skills]);
+    const parts = skills.map(skill => { const v = partVolume(items, skill, audioSecondsFor); return { skill, tasks: v.tasks, minutes: simulationMinutes(skill, v) }; });
+    const timed = size === "large";
+    return [{ size, blueprintId: id, title: examBlueprints.find(b => b.id === id)!.title_uk, tasks: items.length, parts, total: parts.reduce((n, p) => n + p.minutes, 0), timed,
+      seen: setStatuses(history, [id], skills)[0]!.seen.filter(k => skills.includes(k)), spendsRetest: usesUpRetest(history, all, id, skills, today),
+      choices: simulationChoices(timed ? Object.fromEntries(parts.map(p => [p.skill, p.minutes])) : null) }];
+  });
+}

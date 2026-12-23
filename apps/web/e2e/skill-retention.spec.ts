@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening, throughSecondListen } from "./helpers";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00");
@@ -9,7 +9,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 
 /** A paraphrase card leaves reading (scored choice) and writing (retell, transfer) evidence = both skills start counting. */
 async function paraphraseCard(page: Page) {
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Те саме іншими словами/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await page.getByLabel("Liike palvelee eri aikoihin ensi viikosta lähtien.").check();
@@ -105,7 +105,7 @@ test("GL-03 speaking: the delayed check is answered aloud — an own take after 
   });
   await page.clock.install({ time: T0 });
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();                                          // the first speaking evidence starts the count
+  await openTile(page, "nav-practice");                                          // the first speaking evidence starts the count
   await page.getByRole("button", { name: /Реакція в ситуації/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await page.getByLabel("Скажи вголос і запиши свої репліки фінською (без оцінки)").fill("Anteeksi, voisitteko auttaa?");
@@ -163,7 +163,7 @@ test("GL-03 speaking: the delayed check is answered aloud — an own take after 
 test("GL-03 listening: audio first, a lesson never met before; text support saves ungraded", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
@@ -198,7 +198,7 @@ test("GL-03 listening: audio first, a lesson never met before; text support save
 test("LE-01 after a delayed listening check showed its keys, the same recording opened in «Аудіювання» is a repeat: no new first answers, no new key", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
@@ -237,7 +237,7 @@ test("LE-01 after a delayed listening check showed its keys, the same recording 
 
   // The same recording in LEARN: said to be a repeat before the first answer; saved without points.
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   const row = page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: title }).first();
   await expect(row).toContainText("уже прослухано");                    // the list knows it too, before it is opened
   await row.click();
@@ -261,7 +261,7 @@ test("LE-01 after a delayed listening check showed its keys, the same recording 
 test("unseen-diagnostics: per-skill line in progress — the start and each new-task check are separate points, no %, no level", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await page.goto("./");
-  await page.getByRole("button", { name: "Стартова діагностика" }).click();
+  await openTile(page, "nav-diagnostic");
   await page.getByLabel("Tapaamispäivä").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Täydellinen kielitaito").check();                                // wrong on purpose
@@ -312,7 +312,7 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
 test("one main action on the checks screen (UIO-01): a due grammar check above keeps its save as the filled button; every skill check below is secondary", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await page.goto("./");
-  await page.getByRole("button", { name: /Навчання/ }).click();
+  await openTile(page, "nav-mission");
   await page.getByLabel("Впиши пропущену форму фінською").fill("kirjasto");
   await page.getByRole("button", { name: "Перевірити" }).click();
   await page.getByLabel("Впиши пропущену форму фінською").fill("kirjastoon");

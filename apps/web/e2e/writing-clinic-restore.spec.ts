@@ -1,10 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 const DRAFT = "Hei! Kylpyhuoneen seinässä on tumma läikkä. Voitteko tulla katsomaan?";
 const TRANSFER = "Hei! Keittiön ikkunasta vetää kylmää. Sopiiko huolto tiistaina tai torstaina?";
 async function openClinic(page: Page) {
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
 }
 async function start(page: Page) {
   await page.goto("./");

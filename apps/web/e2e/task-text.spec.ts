@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /**
  * «Від завдання до тексту» (LEARN-11, yki-constructive-alignment, writing-revision, prompted-self-repair, spaced-retrieval;
@@ -30,7 +30,7 @@ const OWN = "Moi Oona!\n\nOlen nyt töissä päiväkodissa. Pidän siitä, että
 
 async function openTask(page: Page, id = set.id) {
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.locator('[data-opens="tasktext:all"]').click();
   await expect(heading(page, "Від завдання до тексту")).toBeVisible();
   await page.locator(`[data-opens="tasktext:${id}"]`).click();

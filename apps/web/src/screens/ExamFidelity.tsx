@@ -11,8 +11,9 @@ const STATUS_UK = { verified: "підтверджено", partial: "частко
 export function ExamFidelity({ profile, compact = false }: { profile: ExamProfile; compact?: boolean }) {
   const panel = fidelityPanel(profile, examProfileFile);
   return (
-    <section className="exam-fidelity" aria-labelledby={`fid-${profile.id}`}>
-      <h2 id={`fid-${profile.id}`}>Наскільки ця репетиція схожа на справжній іспит</h2>
+    <details className="exam-fidelity" data-testid="exam-fidelity">
+      {/* One honest line in view, the six statuses one tap away: the start and the results stay near. */}
+      <summary><strong>Наскільки це схоже на справжній іспит</strong> <span className="muted">· підтверджено {panel.verified} з {panel.total} правил</span></summary>
       <ul className="fidelity-strip">
         {panel.rows.map(r => (
           <li key={r.dimension} data-dimension={r.dimension} data-status={r.status}>
@@ -35,6 +36,6 @@ export function ExamFidelity({ profile, compact = false }: { profile: ExamProfil
           <ul>{panel.gaps.map(g => <li key={g}>{g}</li>)}</ul>
         </details>
       )}
-    </section>
+    </details>
   );
 }

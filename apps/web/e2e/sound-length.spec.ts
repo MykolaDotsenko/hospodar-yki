@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «Довгі й короткі звуки» (high-variability-phonetics, finnish-quantity-dual-track): the ear decides first, on real voices. */
 interface Pair { short_fi: string; long_fi: string }
@@ -19,7 +19,7 @@ async function hear(page: Page) { await page.locator("audio[data-media-context=l
 async function choose(page: Page, i: Item, right = true) { await hear(page); await answers(page).nth(isLong(i) === right ? 1 : 0).click(); }
 async function open(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-sounds").click();
+  await openTile(page, "nav-sounds");
   await expect(page.getByRole("heading", { name: "Довгі й короткі звуки", level: 1 })).toBeVisible();
 }
 async function run(page: Page) {
@@ -64,7 +64,7 @@ test("long and short sounds: the phrase stays unwritten until the ear has decide
   await expect(page.getByRole("heading", { name: "На що зважати" })).toBeVisible();
 
   await page.reload();                                                                           // mid-run: the same step, the first answers kept
-  await page.getByTestId("nav-sounds").click();
+  await openTile(page, "nav-sounds");
   await expect(row(page)).toContainText("незавершене — продовжиться з того самого кроку");
   await row(page).click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
@@ -114,9 +114,9 @@ test("long and short sounds: after seven days new phrases in new voices come wit
 
   await page.clock.setFixedTime(new Date("2026-12-29T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-sounds")).toContainText("перевірка сьогодні: 1");
+  await tileSays(page, "nav-sounds", "перевірка сьогодні: 1");
   await expect(page.locator("main")).toContainText("Перевір слух на нових голосах");
-  await page.getByTestId("nav-sounds").click();
+  await openTile(page, "nav-sounds");
   await expect(row(page)).toContainText("перевірка сьогодні: нові фрази, нові голоси");
   await row(page).click();
   const { items, dictation } = set.delayed_check;

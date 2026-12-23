@@ -206,6 +206,8 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
             { guard: ({ context }) => context.composingItemId !== null },
             { guard: "runningExpired", target: "expired" },
             { guard: ({ context, event }) => event.index < 0 || event.index >= context.items.length || event.index === context.session!.index },
+            // Speaking without a way back: a step back from a speaking task is ignored, nothing is saved.
+            { guard: ({ context, event }) => event.index < context.session!.index && context.items[context.session!.index]!.skill === "speaking" && rulesOf(context.session!).speakingForward },
             // A closed part (section lock) is never entered again: the event is ignored, nothing is saved.
             { guard: ({ context, event }) => isPartClosed(context.session!, context.items.map(i => i.skill), event.index) },
             { target: "saving", actions: assign(({ context, event }) => ({ after: "active" as const,

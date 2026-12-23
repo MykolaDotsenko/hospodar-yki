@@ -7,7 +7,7 @@ async function stepChecks(page: Page) {
   await expect(primary).toHaveCount(1);                                            // one primary action
   await expect(page.locator(".threshold-route [aria-current=step]")).toHaveCount(1); // real current step
   await expect(page.locator(".threshold-route .visually-hidden").first()).toHaveText(/пройдено|зараз|попереду/);
-  await expect(page.locator("header .pill").last()).toHaveText("01 · Навчання");  // mode badge
+  await expect(page.getByTestId("section-learn")).toHaveAttribute("aria-current", "page");  // which section this is
   const small = await page.locator("main .btn:visible, main .choice:visible, header .toggle").evaluateAll(els =>
     els.filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent));
   expect(small).toEqual([]);                                                        // ≥44 px targets

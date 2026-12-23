@@ -1,12 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening, throughSecondListen } from "./helpers";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 async function throughReading(page: Page, listening: readonly string[] = DIAGNOSTIC_LISTENING_KEYS) {
   await page.goto("./");
-  await page.getByRole("button", { name: "Стартова діагностика" }).click();
+  await openTile(page, "nav-diagnostic");
   await expect(page.locator(".learning-cue")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);   // nothing to discard yet
   await page.getByLabel("Tapaamispäivä").check();
@@ -95,7 +95,7 @@ test("speaking voice needs explicit consent; recording stays in the tab and only
 test("on a phone the second reading question takes the focus in place; the step still opens at its heading", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByRole("button", { name: "Стартова діагностика" }).click();
+  await openTile(page, "nav-diagnostic");
   await expect(page.getByRole("heading", { name: "Читання" })).toBeFocused();
   await page.getByLabel("Tapaamispäivä").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -154,7 +154,7 @@ test("PER-01 diagnostic listening: the recording answered here is «уже пр�
 test("PER-01 diagnostic listening: a recording this browser cannot play is said so; before the first answer the part may be skipped — nothing is scored, the summary says why and the listening start waits for a real recording", async ({ page }) => {
   await page.addInitScript(() => { HTMLMediaElement.prototype.canPlayType = () => ""; });
   await page.goto("./");
-  await page.getByRole("button", { name: "Стартова діагностика" }).click();
+  await openTile(page, "nav-diagnostic");
   await page.getByLabel("Tapaamispäivä").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Ei kumpaakaan näistä").check();
@@ -181,7 +181,7 @@ test("PER-01 diagnostic listening: a recording this browser cannot play is said 
 
 test("strategic audio notes in the diagnostic listening: own notes while listening (answers stay scored), back next to the keys, never stored — not even in the draft", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: "Стартова діагностика" }).click();
+  await openTile(page, "nav-diagnostic");
   await page.getByLabel("Tapaamispäivä").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Ei kumpaakaan näistä").check();
@@ -216,7 +216,7 @@ test("PER-01 at 320 px the diagnostic's listening step and its review reflow wit
   await page.setViewportSize({ width: 320, height: 720 });
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
   await page.goto("./");
-  await page.getByRole("button", { name: "Стартова діагностика" }).click();
+  await openTile(page, "nav-diagnostic");
   await page.getByLabel("Tapaamispäivä").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Ei kumpaakaan näistä").check();

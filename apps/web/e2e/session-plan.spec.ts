@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /** «План заняття» on 10, 20 or 30 minutes (docs/29 stage 3; DEC-01; UIO-07; R6-04; R6-10; MOT-02/04/11). */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -48,7 +48,7 @@ test("a plan block opens its exact task", async ({ page }) => {
 test("review first: a phrase due today opens directly; back on Home the block is done and the next block becomes the main action", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-11-11T09:00:00+02:00") });
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await page.getByRole("textbox").fill("mennä Suomeen");

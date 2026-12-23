@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, ownSettings } from "./fixtures";
 import { blankState } from "@hospodar/domain";
 import plan from "../../../learning/plans/yki-parts-v1.json" with { type: "json" };
 
@@ -46,8 +46,8 @@ test("the exam day and parts are the learner's own choice: a countdown with two 
   expect(await page.locator("main").innerText()).not.toMatch(/твій рівень|ти готов|прогноз|\d\s*%/i);   // a count of days, never a forecast
   expect(await serious(page)).toEqual([]);
   await page.reload();
-  await expect(page.getByTestId("nav-yki")).toContainText("Підготовка до YKI · до іспиту 52 дні");
-  await expect(page.getByTestId("nav-yki")).toContainText("13.02.2027 · письмо й говоріння");
+  await expect(page.getByTestId("nav-yki")).toContainText("До іспиту 52 дні");
+  await expect(page.getByTestId("nav-yki")).toContainText("13.02.2027, письмо й говоріння");
   expect(await stored()).toEqual({ date: "2027-02-13", parts: ["writing", "speaking"] });
   // A day behind asks for the next one; «Прибрати дату» leaves no plan.
   await page.clock.setFixedTime(new Date("2027-02-14T10:00:00"));
@@ -102,7 +102,9 @@ test("a part's page: what is asked, what nobody knows, the exercises in turn wit
 
   // The rehearsal opens with this part alone; the instructions keep it, and the way back is the part's page.
   await page.getByTestId("yki-rehearse").click();
-  await expect(page.getByRole("heading", { name: "Тренувальна репетиція", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Симуляція YKI: письмо", level: 1 })).toBeVisible();
+  await expect(page.getByTestId("format-large")).toContainText("3 завдання");
+  await ownSettings(page);
   const skills = page.getByRole("group", { name: "Навички: усі чотири або частина" });
   await expect(skills.getByRole("checkbox", { checked: true })).toHaveCount(1);
   await expect(skills.getByRole("checkbox", { name: /Письмо/ })).toBeChecked();

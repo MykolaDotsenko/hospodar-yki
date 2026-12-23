@@ -62,7 +62,8 @@ export function examInstructions({ items, rules, minutes, windows }: {
       : "Час на частину йде від її початку. Коли він вийде, змінити відповіді вже не можна буде.");
   if (minutes === 0 && ownTime.length === 0) say("no-time", "Kokeessa ei ole aikarajaa.", "Часового обмеження немає.");
 
-  if (!rules.backAllowed) say("back", "Et voi palata edellisiin tehtäviin.", "Повернутися до попередніх завдань не можна.");
+  const onlySpeaking = !several && skills[0] === "speaking";
+  if (!rules.backAllowed || (rules.speakingForward && onlySpeaking)) say("back", "Et voi palata edellisiin tehtäviin.", "Повернутися до попередніх завдань не можна.");
   else if (rules.sectionLock && several) say("back", "Voit palata saman osan edellisiin tehtäviin. Kun siirryt seuraavaan osaan, et voi enää palata edelliseen osaan.",
     "Можна повертатися до попередніх завдань тієї самої частини. Коли перейдеш до наступної частини, повернутися до попередньої вже не можна буде.");
   else say("back", "Voit palata edellisiin tehtäviin ja muuttaa vastauksiasi.", "Можна повертатися до попередніх завдань і змінювати відповіді.");
@@ -113,6 +114,7 @@ export function examInstructions({ items, rules, minutes, windows }: {
         "Говори фінською й запиши свою відповідь. Запис вмикаєш ти. Відповідь можна записати ще раз.");
       add("timed", `Voit valita myös ajastetun tehtävän: sinulla on ${windows.prepSeconds} sekuntia aikaa valmistautua, ja merkkiäänen jälkeen voit puhua enintään ${windows.responseSeconds} sekuntia.`,
         `Можна обрати й завдання з таймером: ${secondsUk(windows.prepSeconds)} на підготовку, а після сигналу можна говорити щонайбільше ${secondsUk(windows.responseSeconds)}.`);
+      if (rules.backAllowed && rules.speakingForward && several) add("forward", "Puhumisen osassa et voi palata edelliseen tehtävään.", "У частині говоріння повернутися до попереднього завдання не можна.");
       add("typed", "Jos et voi nauhoittaa, kirjoita, mitä sanoisit.", "Якщо записати не вдається, напиши свою відповідь текстом.");
     }
     return { skill, tasks: own.length, minutes: rules.partMinutes[skill] ?? null, lines };

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «Що вирішує закінчення» (structured-input-grammar): understand the ending first, then write it; a day-7 check before the rule. */
 interface Item { text_fi: string; cue_fi: string; question_uk: string; options_uk: string[]; correct_index: number }
@@ -15,7 +15,7 @@ const choose = (page: Page, i: Item, right = true) => page.getByRole("group", { 
 
 async function open(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await expect(page.getByRole("heading", { name: "Форма і значення", level: 1 })).toBeVisible();
 }
 
@@ -42,7 +42,7 @@ test("what an ending decides: understanding comes first and open; two answers wi
   await expect(page.getByRole("list", { name: "Закінчення і значення" })).toBeVisible();
 
   await page.reload();                                                                          // mid-run: the same step, the first answer kept
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await expect(row(page)).toContainText("незавершене — продовжиться з того самого кроку");
   await row(page).click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
@@ -122,8 +122,8 @@ test("what an ending decides: after seven days new sentences and a new form come
 
   await page.clock.setFixedTime(new Date("2026-12-29T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-meaning")).toContainText("на сьогодні: 1");
-  await page.getByTestId("nav-meaning").click();
+  await tileSays(page, "nav-meaning", "на сьогодні: 1");
+  await openTile(page, "nav-meaning");
   await expect(row(page)).toContainText("перевірка сьогодні: нові речення, без правила");
   await expect(row(page)).not.toContainText(set.focus_uk);
   await row(page).click();

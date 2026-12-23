@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays, tileSilentOn } from "./fixtures";
 
 /** Graded reading library (extensive-reading, comprehensible-input): choose one of three → own gist → main idea → why → keys + place → new situation. */
 type Q = { prompt_fi: string; options_fi?: string[]; correct_index?: number; evidence_fi: string };
@@ -15,7 +15,7 @@ const choice = (page: Page) => page.getByRole("list", { name: "На вибір �
 async function openLibrary(page: Page) {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByTestId("nav-library").click();
+  await openTile(page, "nav-library");
   await expect(page.getByRole("heading", { name: "Бібліотека для читання", level: 1 })).toBeVisible();
 }
 
@@ -40,7 +40,7 @@ test("reading library: one of three texts at the suggested level, own gist then 
 
   // A reload after the first answer: the library names the unfinished text, and it opens at the same question.
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openTile(page, "nav-library");
   const unfinished = page.getByRole("list", { name: "Незавершене читання" }).getByRole("button");
   await expect(unfinished).toContainText(notice.title_fi);
   await expect(unfinished).toContainText("незавершене");
@@ -79,11 +79,11 @@ test("reading library: one of three texts at the suggested level, own gist then 
   // Six days later: no weekly return yet. Seven days later: Home names it, and a new notice comes first.
   await page.clock.setFixedTime(new Date("2026-12-07T09:00:00"));
   await page.goto("./");
-  await expect(page.getByTestId("nav-library")).not.toContainText("того ж типу");
+  await tileSilentOn(page, "nav-library", "того ж типу");
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
   await page.goto("./");
-  await expect(page.getByTestId("nav-library")).toContainText("новий текст того ж типу, що тиждень тому");
-  await page.getByTestId("nav-library").click();
+  await tileSays(page, "nav-library", "новий текст того ж типу, що тиждень тому");
+  await openTile(page, "nav-library");
   await expect(choice(page).first()).toContainText(nextNotice.title_fi);
   await expect(choice(page).first()).toContainText("тиждень тому ти читав(ла) такий самий тип тексту");
 
@@ -169,7 +169,7 @@ test("reading library by ear (comprehensible-input, extensive-reading): «Чит
 
   // A reload: the reading resumes at its question with the text — it never goes back to «by ear», whatever the mode.
   await page.reload();
-  await page.getByTestId("nav-library").click();
+  await openTile(page, "nav-library");
   await page.getByRole("button", { name: "Спершу послухати" }).click();
   await page.getByRole("list", { name: "Незавершене читання" }).getByRole("button").click();
   await expect(page.getByRole("heading", { name: "Прочитай і відповідай" })).toBeVisible();

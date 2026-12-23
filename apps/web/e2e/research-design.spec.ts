@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openTile, openExam } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /**
@@ -10,7 +10,7 @@ import { openLearn } from "./helpers.ts";
  */
 type Screen = { name: string; open: (p: Page) => Promise<void> };
 const nav = (id: string, then?: (p: Page) => Promise<void>) => async (p: Page) => {
-  await p.getByTestId(`nav-${id}`).click();
+  await openTile(p, `nav-${id}`);
   if (then) await then(p);
 };
 const firstChoice = async (p: Page) => { await p.locator(".choice").first().click(); };
@@ -27,8 +27,8 @@ const SCREENS: Screen[] = [
   { name: "linking two thoughts (from writing)", open: nav("writing", async p => { await p.locator("[data-opens^='link:']").click(); }) },
   { name: "dialogue item", open: nav("speaking", async p => { await p.getByRole("button", { name: /Uusi naapuri/ }).first().click(); }) },
   { name: "phone call", open: nav("speaking", async p => { await p.locator("[data-opens^='calls:pc-']").first().click(); }) },
-  { name: "exam preparation", open: nav("yki", async () => {}) },
-  { name: "exam preparation, one part", open: nav("yki", async p => { await p.getByTestId("yki-writing").click(); }) },
+  { name: "exam preparation", open: async p => { await p.getByTestId("nav-yki").click(); } },
+  { name: "exam preparation, one part", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-writing").click(); } },
   { name: "task to text", open: nav("writing", async p => { await p.locator("[data-opens^='tasktext:yt-']").first().click(); }) },
   { name: "told story", open: nav("speaking", async p => { await p.locator("[data-opens^='told:ta-']").first().click(); }) },
   { name: "five situations: start", open: nav("speaking", async p => { await p.getByTestId("dialogue-to-series").click(); }) },
@@ -50,15 +50,15 @@ const SCREENS: Screen[] = [
   }) },
   { name: "picture mission", open: nav("pictures", firstChoice) },
   { name: "media library", open: nav("media") },
-  { name: "place (Моє господарство)", open: async p => { await p.getByTestId("place-housing").click(); } },
-  { name: "workshop (слабкі місця)", open: async p => { await p.getByTestId("nav-workshop").click(); } },
+  { name: "place (Моє господарство)", open: async p => { await openTile(p, "place-housing"); } },
+  { name: "workshop (слабкі місця)", open: async p => { await openTile(p, "nav-workshop"); } },
   { name: "diagnostic", open: nav("diagnostic") },
   { name: "progress", open: link("Мій прогрес") },
   { name: "my data", open: link("Мої дані: копія й видалення") },
   { name: "offline", open: link("Офлайн-доступ") },
-  { name: "exam setup", open: async p => { await p.getByRole("button", { name: /Симуляція YKI/ }).click(); } },
+  { name: "exam setup", open: async p => { await openExam(p); } },
   { name: "exam item", open: async p => {
-    await p.getByRole("button", { name: /Симуляція YKI/ }).click();
+    await openExam(p);
     await startRehearsal(p);
     await expect(p.getByText("Tehtävä 1 / 9")).toBeVisible();
   } },
@@ -235,7 +235,7 @@ test("SD-G08 theme choice: explicit light or dark wins over the system and persi
   await page.getByLabel("Тема").selectOption("dark");
   expect(await scheme()).toBe("dark");
   const learnBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.locator("html")).toHaveAttribute("data-mode", "exam");
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(learnBg);
   await page.getByLabel("Тема").selectOption("system");

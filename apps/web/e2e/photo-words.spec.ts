@@ -1,6 +1,6 @@
 import { openPictures } from "./helpers.ts";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /**
  * Words of this photo (methods multimedia-dual-code, glosses, spaced-retrieval): after the own description, things
@@ -45,9 +45,9 @@ test("words of this photo: only after the own description, beside the photo; a m
   await expect(page.getByText("Чернетка збережена на цьому пристрої.")).toBeVisible();
 
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
-  await expect(page.getByTestId("nav-pictures")).toBeVisible();
+  await expect(page.getByTestId("door-learn")).toBeVisible();
   await page.reload();
-  await page.getByTestId("nav-pictures").click();
+  await openTile(page, "nav-pictures");
   await expect(page.getByText("Незавершену фото-місію відновлено з цього пристрою.")).toBeVisible();
   await expect(page.getByTestId("photo-words").getByRole("listitem").filter({ hasText: "Torin reunalla" })
     .getByRole("checkbox", { name: "Повторити згодом" })).toBeChecked();
@@ -58,7 +58,7 @@ test("words of this photo: only after the own description, beside the photo; a m
   await expect(page.getByTestId("words-scheduled")).toContainText("Позначене слово тепер у «Моєму словнику» і повернеться завтра");
 
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByTestId("my-words").click();
   const mine = page.getByRole("list", { name: "Мої слова" }).getByRole("button");
   await expect(mine).toHaveCount(1);
@@ -68,7 +68,7 @@ test("words of this photo: only after the own description, beside the photo; a m
   await page.clock.setFixedTime(DAY2);
   await page.goto("./");
   await expect(page.getByText("Повтори слова зі свого словника: 1 слово.")).toBeVisible();
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: "Повторити" }).click();
   await expect(page.locator(".skill-lines")).toContainText("Речення про фото, яке ти описував(ла)");
   await expect(page.locator(".skill-lines")).toContainText("Torin reunalla on bussipysäkki.");

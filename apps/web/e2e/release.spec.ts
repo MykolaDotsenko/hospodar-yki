@@ -1,6 +1,6 @@
 import { openPictures } from "./helpers.ts";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, openExam, openLearnPage } from "./fixtures";
 
 /**
  * Release build (docs/29 stage 1, code queue 2; QL-01; owner decision 20.12.2026): no teacher-review gate. Learners get
@@ -26,13 +26,13 @@ test.describe("beta build (today's default)", () => {
       ["nav-reading", /Kirjaston kielikahvila/], ["nav-writing", /Kosteusvaurio epäilyttää/], ["nav-listening", /Yhteinen piha, yhteinen päätös/]];
     for (const [nav, item] of checked) {
       await home(page);
-      await page.getByTestId(nav).click();
+      await openTile(page, nav);
       await page.getByRole("button", { name: item }).first().click();
       await expect(page.locator(".draft-note"), String(item)).toHaveCount(0);
       await expect(page.locator("body"), String(item)).not.toContainText("S2");
     }
     await home(page);
-    await page.getByRole("button", { name: /Почати місію/ }).click();
+    await openTile(page, "nav-mission");
     await expect(page.locator(".draft-note")).toHaveCount(0);
   });
 });
@@ -75,24 +75,26 @@ test.describe("release build", () => {
   });
 
   test("release build: every learning section and the YKI rehearsal open with tasks — no section is empty, no teacher review mentioned", async ({ page }) => {
-    const entries = [/Почати місію/, /Майстерня слабких місць/, /Практика без підказки/, /Фото-місії/, /Майстер-класи/, /^Читання/, /^Аудіювання/, /^Письмо/, /^Говоріння/, /Почати репетицію/];
-    for (const name of entries) {
+    const tiles = ["nav-mission", "nav-workshop", "nav-practice", "nav-pictures", "nav-masterclass", "nav-reading", "nav-listening", "nav-writing", "nav-speaking"];
+    const entries: [string, () => Promise<void>][] = [...tiles.map((id): [string, () => Promise<void>] => [id, () => openTile(page, id)]),
+      ["learn", () => page.getByTestId("door-learn").click()], ["yki", () => page.getByTestId("nav-yki").click()], ["exam", () => openExam(page)]];
+    for (const [name, open] of entries) {
       await home(page);
-      await page.locator("main button").filter({ hasText: name }).first().click();
-      await expect(page.locator("main h1, main h2").first(), String(name)).toBeVisible();
-      await expect(page.getByRole("heading", { name: "Тут ще порожньо" }), String(name)).toHaveCount(0);
-      await expect(page.locator("body"), String(name)).not.toContainText("S2");
+      await open();
+      await expect(page.locator("main h1, main h2").first(), name).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Тут ще порожньо" }), name).toHaveCount(0);
+      await expect(page.locator("body"), name).not.toContainText("S2");
     }
     expect(await axe(page)).toEqual([]);
   });
 
   test("release build: units proofread in the last round reach learners — a recording once held back, the new writing tasks", async ({ page }) => {
     await home(page);
-    await page.getByTestId("nav-listening").click();
+    await openTile(page, "nav-listening");
     await expect(page.getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).first()).toBeVisible();
     await expect(page.getByRole("button", { name: /Yhteinen piha, yhteinen päätös/ }).first()).toBeVisible();
     await home(page);
-    await page.getByTestId("nav-writing").click();
+    await openTile(page, "nav-writing");
     await expect(page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).first()).toBeVisible();
     await expect(page.getByRole("button", { name: /Ensimmäinen viesti uudelle ystävälle/ }).first()).toBeVisible();
     await expect(draftLabels(page)).toHaveCount(0);
@@ -100,7 +102,7 @@ test.describe("release build", () => {
 
   test("release build: speaking keeps the echo player of licensed live voices — «Вимова» opens it in the media library, no draft label", async ({ page }) => {
     await home(page);
-    await page.getByTestId("nav-speaking").click();
+    await openTile(page, "nav-speaking");
     await page.getByRole("list", { name: "Вимова" }).getByRole("button", { name: /Повторювати за живим голосом — фраза за фразою/ }).click();
     await expect(page.locator('details[data-testid^="echo-"][open]').first()).toBeVisible();
     await expect(page.locator('details[data-testid^="echo-"] > summary').first()).toBeFocused();
@@ -113,7 +115,7 @@ test.describe("release build", () => {
     await expect(page.locator(".today")).toBeVisible();
     await expect(page.locator("body")).not.toContainText("Робоче місце рецензента");
     await home(page);
-    await page.locator("main button").filter({ hasText: "Медіатека" }).click();
+    await openTile(page, "nav-media");
     await expect(page.getByRole("heading", { name: "Медіатека" })).toBeVisible();
     await page.getByRole("tab", { name: "Зовнішні джерела" }).click();
     await expect(page.locator("body")).toContainText("Питання до перегляду:");
@@ -121,6 +123,7 @@ test.describe("release build", () => {
     // Publisher titles may name the subject «S2» (suomi toisena kielenä, e.g. the VIERKO S2 textbook); no teacher review is mentioned.
     await expect(page.locator("body")).not.toContainText(/S2-викладач|викладач\S* S2|рецензі/);
     await home(page);
+    await openLearnPage(page);
     await page.locator("main button").filter({ hasText: "Я і моє життя" }).click();
     await expect(page.getByRole("heading", { name: "Я і моє життя" })).toBeVisible();
     await expect(draftLabels(page)).toHaveCount(0);

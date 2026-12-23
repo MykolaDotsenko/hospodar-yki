@@ -80,6 +80,7 @@ export * from "./readingLibrary.ts";
 export * from "./photoSituation.ts";
 export * from "./course.ts";
 export * from "./examPlan.ts";
+export * from "./examReport.ts";
 export * from "./ownText.ts";
 export * from "./reactionSeries.ts";
 export * from "./actPhrases.ts";
