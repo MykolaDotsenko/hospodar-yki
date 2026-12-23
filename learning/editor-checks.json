@@ -4889,6 +4889,51 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-dialogues",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-dialogues.md",
+      "not_checked_uk": "Відео ніхто не дивився й не слухав: завдання звірено лише з надрукованим сценарієм видавця.",
+      "files": [
+        "sources/youtube/youtube-video-missions-2026-12.json",
+        "sources/youtube/youtube-catalog.json"
+      ],
+      "units": [
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-maria-soittaa-tyopaikalle"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-marian-tyohaastattelu"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kahvipoytakeskustelu"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r13-sKds7YpO4DY"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r13-FJhPxcQswZ4"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r13-MY5rLKhZ868"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

@@ -6968,6 +6968,145 @@
         "round": "2026-12-21-medialibrary",
         "content_hash": "sha256:cf5ed17634772048886e165b61079ebc5b9c79dad5b6685c54472a3e23dc4760"
       }
+    },
+    {
+      "id": "yt-r13-sKds7YpO4DY",
+      "provider": "youtube",
+      "youtube_video_id": "sKds7YpO4DY",
+      "watch_url": "https://www.youtube.com/watch?v=sKds7YpO4DY",
+      "creator": "eduHelpparin Joulukalenteri",
+      "title": "Maria soittaa työpaikalle",
+      "publication_date": null,
+      "cefr_estimate": "A2.2–B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "services",
+        "phone"
+      ],
+      "product_fit_score_100": 84,
+      "why_useful": "Publisher prints the whole script (aoe.fi material 4276, part 1, pages 8, 23 and 29–30, CC BY-SA 4.0); title and channel checked with YouTube oEmbed; nobody has listened, voices and captions not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r13-sKds7YpO4DY-draft-1",
+          "prompt_fi": "Kuuntele puhelu kerran. Mitä Maria haluaa, ja mitä johtaja pyytää häntä tekemään? Kirjoita omin sanoin. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists its material as CC BY-SA 4.0 on aoe.fi/#/materiaali/4276; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-dialogues",
+        "content_hash": "sha256:b587929593685d17116f2b16e0b767989580e966cd3520bd99ed06b5a222182b"
+      }
+    },
+    {
+      "id": "yt-r13-FJhPxcQswZ4",
+      "provider": "youtube",
+      "youtube_video_id": "FJhPxcQswZ4",
+      "watch_url": "https://www.youtube.com/watch?v=FJhPxcQswZ4",
+      "creator": "eduHelpparin Joulukalenteri",
+      "title": "Työhaastattelu",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "interview"
+      ],
+      "product_fit_score_100": 84,
+      "why_useful": "Publisher prints the whole script (aoe.fi material 4276, part 1, pages 8, 23 and 29–30, CC BY-SA 4.0); title and channel checked with YouTube oEmbed; nobody has listened, voices and captions not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r13-FJhPxcQswZ4-draft-1",
+          "prompt_fi": "Kuuntele työhaastattelu kerran. Kirjoita ainakin kolme asiaa, joita haastattelija kysyy Marialta. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists its material as CC BY-SA 4.0 on aoe.fi/#/materiaali/4276; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-dialogues",
+        "content_hash": "sha256:36e381da70392ace574c8e1d5f25cb71e84ec4db157f8e7482d02b48631ed6b1"
+      }
+    },
+    {
+      "id": "yt-r13-MY5rLKhZ868",
+      "provider": "youtube",
+      "youtube_video_id": "MY5rLKhZ868",
+      "watch_url": "https://www.youtube.com/watch?v=MY5rLKhZ868",
+      "creator": "eduHelpparin Joulukalenteri",
+      "title": "Kahvipöytäkeskustelu",
+      "publication_date": null,
+      "cefr_estimate": "A2.2–B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "small talk"
+      ],
+      "product_fit_score_100": 84,
+      "why_useful": "Publisher prints the whole script (aoe.fi material 4276, part 1, pages 8, 23 and 29–30, CC BY-SA 4.0); title and channel checked with YouTube oEmbed; nobody has listened, voices and captions not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r13-MY5rLKhZ868-draft-1",
+          "prompt_fi": "Kuuntele keskustelu kerran. Mitä Maria juhli? Kirjoita kolme asiaa, jotka hän kertoo juhlista. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists its material as CC BY-SA 4.0 on aoe.fi/#/materiaali/4276; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-dialogues",
+        "content_hash": "sha256:2436a8166aae6a66a667c95ea3184ecf4f0f296f1b6629910d403aef30931d08"
+      }
     }
   ],
   "last_curated_update": "2026-12-20",
