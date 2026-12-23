@@ -18,8 +18,8 @@
         "prompt_fi": "Mihin aikaan vettä ei suunnitelman mukaan tule?",
         "options": [
           "Kello 9–13",
-          "Kello 13–17",
-          "Koko päivän"
+          "Kello 9–14",
+          "Kello 13–17"
         ],
         "correct_index": 0,
         "explanation_uk": "У повідомленні: «kello 9–13».",
@@ -30,12 +30,12 @@
         "type": "single_choice",
         "prompt_fi": "Mitä pitää tehdä, jos vettä ei tule vielä kello 14?",
         "options": [
-          "Käyttää pesukonetta",
+          "Varata juomavettä astioihin",
           "Soittaa huoltoyhtiöön",
           "Odottaa seuraavaan päivään"
         ],
         "correct_index": 1,
-        "explanation_uk": "Указано звернутися до huoltoyhtiö.",
+        "explanation_uk": "У повідомленні сказано звернутися до обслуговувальної компанії («huoltoyhtiö»).",
         "evidence_fi": "Mikäli vettä ei tule kello 14 mennessä, ottakaa yhteyttä huoltoyhtiöön",
         "id": "02-koti-ja-asuminen-r-q2"
       }
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:ad0277382fb72ac500edbb436520afc8e71944aa1a8b39a81484d9c39b88cc19"
+      "round": "2026-12-23-vaihtoehdot",
+      "content_hash": "sha256:8a1229f8c2520e50676e33009396f4f16b19d7bfa32e759ec41cb1586369c398"
     }
   },
   "listening": {

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { advanceSituation, completeSituation, restoreSituationDraft, situationDraft, situationView, startSituation, SITUATION_MAX_CHARS,
-  type LearnerState, type SituationEvent, type SituationSession } from "@hospodar/domain";
+  shownChoices, type LearnerState, type SituationEvent, type SituationSession } from "@hospodar/domain";
 import type { PhotoSituationEntry } from "../content/photoSituations.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -110,8 +110,8 @@ export function PhotoSituationRun({ entry, repository, snapshot, onSaved, onExit
               <p><UkWithFi text={item.role_uk} /></p>
               <fieldset className="choices-set">
                 <legend lang="fi">{item.notice.question_fi}</legend>
-                {item.notice.options_fi.map((o, i) => (
-                  <button key={o} type="button" className="choice" onClick={() => act({ type: "CHOOSE", index: i })}><span className="choice-plain" lang="fi">{o}</span></button>
+                {shownChoices(`${item.id}-notice`, item.notice.options_fi).map(o => (
+                  <button key={o.index} type="button" className="choice" onClick={() => act({ type: "CHOOSE", index: o.index })}><span className="choice-plain" lang="fi">{o.text_fi}</span></button>
                 ))}
               </fieldset>
               <p className="muted">Відповідь шукай на фото. Її не можна буде змінити; де це на фото — покажемо одразу після неї.</p>

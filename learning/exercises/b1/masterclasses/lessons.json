@@ -79,9 +79,9 @@
           "kind": "multiple_choice",
           "question_fi": "Voiko ilmoittautuminen sulkeutua aikaisemmin?",
           "options_fi": [
-            "Ei koskaan",
-            "Kyllä, jos ryhmä täyttyy",
-            "Vain peruutuksen vuoksi"
+            "Ei, se on auki maanantaihin asti",
+            "Kyllä, jos ryhmä tulee täyteen",
+            "Kyllä, jos joku peruu paikkansa"
           ],
           "correct_index": 1,
           "evidence_fi": "mikäli ryhmä täyttyy",
@@ -117,8 +117,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:0897d22fa991b23bcaea79352c31f1704ec24730f41e78920def92f9de7e7b00"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:181afe9ee4b4009c962060a971b5d1771bf5becb8217eef3667868d00e0c6999"
       }
     },
     {
@@ -169,9 +169,9 @@
           "kind": "multiple_choice",
           "question_fi": "Milloin varaus vahvistuu?",
           "options_fi": [
-            "Kun verkkosivu avataan",
-            "Kun työkalu palautetaan",
-            "Kun vahvistussähköposti saapuu"
+            "Kun lähetät lomakkeen verkossa",
+            "Kun haet työkalun kirjastosta",
+            "Kun saat siitä sähköpostin"
           ],
           "correct_index": 2,
           "evidence_fi": "Varaus vahvistuu vasta, kun saat sähköpostin",
@@ -182,9 +182,9 @@
           "kind": "multiple_choice",
           "question_fi": "Tuleeko myöhästymismaksu aina?",
           "options_fi": [
-            "Ei, vain mahdollisesti",
-            "Kyllä, aina",
-            "Ei, koskaan ei"
+            "Ei, mutta se on mahdollinen",
+            "Kyllä, jokaisesta päivästä",
+            "Ei, myöhästyminen on ilmaista"
           ],
           "correct_index": 0,
           "evidence_fi": "mutta ei automaattisesti",
@@ -220,8 +220,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:fc22cdc507a0019ccb3b4c640cbdc139b2cc814455fa78c27395de80778947b9"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:3c063a09a3ba1b1bccf5fc7df3bd49e86266d7f84fb7e96f0f5c55e7e1cf90c1"
       }
     },
     {
@@ -273,9 +273,9 @@
           "kind": "multiple_choice",
           "question_fi": "Mitä ilmoitus koskee?",
           "options_fi": [
-            "Uutta uimahallia",
+            "Sähkökatkoa",
             "Vesikatkoa",
-            "Taloyhtiön kokousta"
+            "Saunavuoroja"
           ],
           "correct_index": 1,
           "evidence_fi": "Vettä ei silloin tule asuntoihin",
@@ -286,8 +286,8 @@
           "kind": "multiple_choice",
           "question_fi": "Mitä pitää tehdä, jos vettä ei tule vielä kahdelta?",
           "options_fi": [
-            "Käyttää pesukonetta",
-            "Sulkea postilaatikko",
+            "Varata lisää vettä astioihin",
+            "Odottaa seuraavaan aamuun",
             "Ottaa yhteyttä huoltoyhtiöön"
           ],
           "correct_index": 2,
@@ -324,8 +324,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:44a51f9a9d4b6f60c5d70f019364777e4ae0784776448153b6abff5dc72869d9"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:a1ce0a1c2b88f50184e121c3f88dd44c943712fede36ea710e11e785e42564f7"
       }
     },
     {
@@ -377,8 +377,8 @@
           "question_fi": "Mikä asiakkaan ongelma on?",
           "options_fi": [
             "Väärä koko",
-            "Myöhäinen bussi",
-            "Laskun puuttuminen"
+            "Väärä väri",
+            "Myöhäinen toimitus"
           ],
           "correct_index": 0,
           "evidence_fi": "tilasin koon M ja paketissa oli koko L",
@@ -389,9 +389,9 @@
           "kind": "multiple_choice",
           "question_fi": "Mitä asiakas kysyy lopuksi?",
           "options_fi": [
-            "Tuotteen väriä",
-            "Palautusohjetta",
-            "Myymälän sijaintia"
+            "Milloin oikea takki lähetetään",
+            "Miten väärä takki palautetaan",
+            "Paljonko palauttaminen maksaa"
           ],
           "correct_index": 1,
           "evidence_fi": "Miten palautan väärän takin?",
@@ -427,8 +427,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:244eb989e2b93adfcda8c794f92b9e100c926e72ca525bd7ecd4746b7c1289f6"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:6122d7fc056d9fe8796682fa65c2fa181d2e2bd36e1a0b0a1586381f068727e0"
       }
     },
     {
@@ -479,9 +479,9 @@
           "kind": "multiple_choice",
           "question_fi": "Mikä pitää sopia?",
           "options_fi": [
-            "Uusi oppikirja",
-            "Uusi työpaikka",
-            "Uusi sopiva aika"
+            "Uusi kurssipaikka",
+            "Uusi työvuoro",
+            "Uusi tapaamisaika"
           ],
           "correct_index": 2,
           "evidence_fi": "Käykö se sinulle?",
@@ -490,10 +490,10 @@
         {
           "id": "check-2",
           "kind": "multiple_choice",
-          "question_fi": "Mikä vaihtoehto torstaille käy?",
+          "question_fi": "Mikä kellonaika käy torstaina?",
           "options_fi": [
             "Kello seitsemän",
-            "Kello neljä",
+            "Kello kuusi",
             "Kello viisi"
           ],
           "correct_index": 0,
@@ -530,8 +530,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:3120f8c9291c56b4f76244378294d865c04818700305d7149afa914f59ab5a93"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:fd0af22ac2b24602a3767ffbe757ff01b96781342d8d616d26250b0175dc7990"
       }
     },
     {
@@ -582,9 +582,9 @@
           "kind": "multiple_choice",
           "question_fi": "Mikä tekee tarinasta kokonaisen?",
           "options_fi": [
-            "Vain yksi nimi",
+            "Tarkat kellonajat, paikat, nimet ja hinnat",
             "Alku, ongelma, ratkaisu ja lopputulos",
-            "Luettelo irtonaisia numeroita"
+            "Vaikeat sanat ja pitkät virkkeet"
           ],
           "correct_index": 1,
           "evidence_fi": "Kerro lopuksi, mitä opit",
@@ -595,8 +595,8 @@
           "kind": "multiple_choice",
           "question_fi": "Mihin kohtaan ratkaisu kuuluu?",
           "options_fi": [
-            "Ennen alkua",
-            "Vasta tehtävän ulkopuolelle",
+            "Ennen ongelmaa",
+            "Aivan tarinan alkuun",
             "Ongelman jälkeen"
           ],
           "correct_index": 2,
@@ -633,8 +633,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:f1014d91a7b89e7a24c9579ccc61470be173d8b9c6dd2ca508e0a8d2ee2b73c7"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:d30d5bf8457822da725f1da22f02f74f0633e8afd22c08b3cc616c33d3c08fb6"
       }
     },
     {
@@ -685,9 +685,9 @@
           "kind": "multiple_choice",
           "question_fi": "Mitä tehtävä pyytää mielipiteen lisäksi?",
           "options_fi": [
-            "Kaksi syytä ja yksi haitta",
-            "Vain kaksi nimeä",
-            "Kolme irrallista päivämäärää"
+            "Kaksi syytä ja yhden haitan",
+            "Yhden syyn ja kaksi haittaa",
+            "Kaksi ratkaisua ja yhden syyn"
           ],
           "correct_index": 0,
           "evidence_fi": "anna kaksi erilaista syytä",
@@ -696,11 +696,11 @@
         {
           "id": "check-2",
           "kind": "multiple_choice",
-          "question_fi": "Mikä on sopiva vastaväite?",
+          "question_fi": "Mikä on sopiva vastaväite sunnuntaiaukiololle?",
           "options_fi": [
-            "Kaikki ovat aina samaa mieltä",
+            "Työssäkäyvät ehtivät kirjastoon sunnuntaina",
             "Sunnuntaiaukiolo voi lisätä henkilöstökuluja",
-            "Kirjasto on rakennus"
+            "Kirjastosta saa rauhallisen opiskelupaikan"
           ],
           "correct_index": 1,
           "evidence_fi": "huomioi yksi mahdollinen haitta",
@@ -736,8 +736,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:88d1f6de0339a35125fdea78a2f6b93b4683f6db4302570578a60a1117464af0"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:a888d8af97b3276c31bec27c0c7deb2641133fdfe257d76681769edfdfb67e51"
       }
     },
     {
@@ -788,8 +788,8 @@
           "kind": "multiple_choice",
           "question_fi": "Miksi viesti lähetetään?",
           "options_fi": [
-            "Juhlien varaamiseksi",
-            "Uuden auton ostamiseksi",
+            "Uuden avaimen saamiseksi",
+            "Melusta valittamiseksi",
             "Korjauksen pyytämiseksi"
           ],
           "correct_index": 2,
@@ -802,8 +802,8 @@
           "question_fi": "Mikä tieto pitää mainita?",
           "options_fi": [
             "Ongelman alkamisajankohta",
-            "Lempiruoka",
-            "Lomamatkan hinta"
+            "Oven hankintavuosi ja hinta",
+            "Naapurien puhelinnumerot"
           ],
           "correct_index": 0,
           "evidence_fi": "Ongelma alkoi viime viikonloppuna",
@@ -839,8 +839,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:aa9cd7e539a6b414f363a31987b4c46a344e957587a547bba09f09dd087850f5"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:3ccba48c5249ffa5162b805c051bb032f816620f67e9a8c7338aabfebcce2671"
       }
     },
     {
@@ -892,9 +892,9 @@
           "kind": "multiple_choice",
           "question_fi": "Mitä ystävälle pitää ehdottaa?",
           "options_fi": [
-            "Työhakemusta",
+            "Uutta tapaamispaikkaa",
             "Kahta uutta aikaa",
-            "Vain anteeksipyyntöä ilman muuta"
+            "Apua muutossa"
           ],
           "correct_index": 1,
           "evidence_fi": "ehdota kahta uutta tapaamisaikaa",
@@ -905,8 +905,8 @@
           "kind": "multiple_choice",
           "question_fi": "Miksi tapaaminen ei onnistu?",
           "options_fi": [
-            "Junat ovat lakossa",
-            "Olet muuttamassa ulkomaille",
+            "Olet itse muuttamassa lauantaina",
+            "Sukulainen tulee käymään luonasi",
             "Autat sukulaista muutossa"
           ],
           "correct_index": 2,
@@ -943,8 +943,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:0df110268c0abcd77ff1fc8ce410a101765bce0ea4fe4bf53280e8da4fc511c5"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:980fe3c30d1d4466436d2c97b20899f91b44ab51a17719bcac1532321ddd9d33"
       }
     },
     {
@@ -996,8 +996,8 @@
           "question_fi": "Mitä ”mä en kerkee” tarkoittaa?",
           "options_fi": [
             "Minä en ehdi",
-            "Minä en keksi",
-            "Minä en kirjoita"
+            "Minä en jaksa",
+            "Minä en halua"
           ],
           "correct_index": 0,
           "evidence_fi": "Mä en kerkee",
@@ -1010,7 +1010,7 @@
           "options_fi": [
             "Ennen kuutta",
             "Seitsemän jälkeen",
-            "Keskipäivällä"
+            "Kuuden ja seitsemän välillä"
           ],
           "correct_index": 1,
           "evidence_fi": "vasta seiskan jälkeen",
@@ -1046,8 +1046,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:f354bfab600fb04e3a51d63de0d972a04b9d23939f4055465d32f029a1714720"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:bd40851767745a0ba83dac49939bf22a2e1c48301215629a4a06cd3885c65369"
       }
     },
     {
@@ -1098,8 +1098,8 @@
           "kind": "multiple_choice",
           "question_fi": "Mitä tehtävässä pitää tehdä?",
           "options_fi": [
-            "Tilata kirja",
-            "Ilmoittautua kokeeseen",
+            "Ilmoittautua ryhmään ja kysyä luokan numeroa",
+            "Kiittää ryhmästä ja pyytää jatkokurssia",
             "Antaa palaute ja ehdottaa parannusta"
           ],
           "correct_index": 2,
@@ -1112,8 +1112,8 @@
           "question_fi": "Mikä olisi käytännöllinen parannus?",
           "options_fi": [
             "Selkeä opaste sisäänkäynnille",
-            "Kieliryhmän lopettaminen",
-            "Sivujen poistaminen"
+            "Edullisempi osallistumismaksu",
+            "Suurempi ryhmä samassa luokassa"
           ],
           "correct_index": 0,
           "evidence_fi": "koska opasteet puuttuvat",
@@ -1149,8 +1149,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:96127f337233c7fdcd79b70d3a1452d47fabc3385730f3dc8d70aacbbd5707a3"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:284522a1e1f2a83ed4502c0cf18407c235a7bed2ed93de2abc7fb667d9da3e61"
       }
     },
     {
@@ -1205,7 +1205,7 @@
           "options_fi": [
             "Neuvontapisteessä",
             "Verkossa",
-            "Kirjaston kahvilassa"
+            "Kirjastossa"
           ],
           "correct_index": 1,
           "evidence_fi": "ilmoittaudutaan verkossa",
@@ -1216,9 +1216,9 @@
           "kind": "multiple_choice",
           "question_fi": "Mistä saa apua lomakkeen kanssa?",
           "options_fi": [
-            "Ravintolasta",
-            "Bussikuskilta",
-            "Kirjaston digituesta"
+            "Neuvontapisteestä maanantaisin",
+            "Kurssin opettajalta ensi viikolla",
+            "Kirjaston digituesta tiistaisin"
           ],
           "correct_index": 2,
           "evidence_fi": "kirjaston digituki auttaa",
@@ -1254,8 +1254,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:e7b999b7c1ccd1e6a48005643d338f824fa79b0f6dcebc21cfd181ce7fe45c82"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:adec721eb9293e12c25714552f9c4a9f4d4d84c6066d4d18d5fdc5c1554ceeb6"
       }
     }
   ]

@@ -31,11 +31,11 @@
         "prompt_fi": "Missä lajitteluilta pidetään?",
         "options": [
           "Kerhohuoneessa",
-          "Kirjastossa",
-          "Pysäköintialueella"
+          "Jätehuoneessa",
+          "Sisäpihalla"
         ],
         "correct_index": 0,
-        "explanation_uk": "Зазначено kerhohuoneessa.",
+        "explanation_uk": "У тексті сказано: «kerhohuoneessa» — у клубній кімнаті будинку.",
         "evidence_fi": "Taloyhtiö järjestää ensi torstaina lyhyen lajitteluillan kerhohuoneessa",
         "id": "08-ymparisto-r-q2"
       }
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:66ceca0de703a0137c6a1a5cff7af7b5f9dc219f3c8176e861a6b9255e7eba23"
+      "round": "2026-12-23-vaihtoehdot",
+      "content_hash": "sha256:5585ac0a310d2992e80de5ba251147463c8f8bf24e812a378147772c26cb4412"
     }
   },
   "listening": {

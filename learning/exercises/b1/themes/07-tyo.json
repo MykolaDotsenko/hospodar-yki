@@ -18,8 +18,8 @@
         "prompt_fi": "Milloin koulutus järjestetään?",
         "options": [
           "Maanantaisin iltapäivällä",
-          "Perjantaisin aamupäivällä",
-          "Joka arkipäivä"
+          "Perjantaisin iltapäivällä",
+          "Maanantaisin aamupäivällä"
         ],
         "correct_index": 0,
         "explanation_uk": "Навчання відбувається по понеділках після обіду, з 15 до 17 («maanantai-iltapäivänä kello 15–17»).",
@@ -30,9 +30,9 @@
         "type": "single_choice",
         "prompt_fi": "Mitä osallistujan pitää tehdä ennen koulutusta?",
         "options": [
-          "Ostaa oppikirja",
+          "Maksaa osallistumismaksu",
           "Ilmoittautua henkilöstöosastolle",
-          "Vaihtaa työpaikkaa"
+          "Valita itselleen työpari"
         ],
         "correct_index": 1,
         "explanation_uk": "Потрібно надіслати заявку до відділу кадрів («henkilöstöosastolle»).",
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:0617b1e8ed7d11a9c99c5b350a46f178a7b638a74814547439c94d12809b3a27"
+      "round": "2026-12-23-vaihtoehdot",
+      "content_hash": "sha256:7a31dc3fd2f395a7b7d16f07463ca10d1ac90c7a97e699c959ceb322d1f4062a"
     }
   },
   "listening": {
@@ -95,8 +95,8 @@
         "prompt_fi": "Mitä toinen puhuja tekee ennen päätöstä?",
         "options": [
           "Kysyy esihenkilöltä",
-          "Varaa lomamatkan",
-          "Lopettaa vuoronsa aikaisemmin"
+          "Tarkistaa vuorolistan",
+          "Kysyy toiselta työkaverilta"
         ],
         "correct_index": 0,
         "explanation_uk": "Колега спершу має запитати керівника («esihenkilö»).",
@@ -111,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:32c0362cc8a0ea32ad5ee23f3e99652bd5f636545a27bc31e1a571641dbbf619"
+      "round": "2026-12-23-vaihtoehdot",
+      "content_hash": "sha256:1b5f41d05616b1e48e61f9bc0e60f54932b1940a75ca796e12e55a746007ea25"
     }
   },
   "speaking": [

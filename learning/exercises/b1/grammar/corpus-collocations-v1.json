@@ -149,8 +149,8 @@
       "hypothesis": {
         "question_uk": "Що спільного в цих зворотах?",
         "options_uk": [
-          "Усі вони з ottaa, хоча українською дієслова різні: з'ясувати, ризикувати, зв'язатися",
-          "ottaa тут означає лише «взяти щось у руки»",
+          "Усі вони з ottaa, хоча українською дієслова різні",
+          "Усі вони означають «взяти щось у руки»",
           "Після ottaa іменник завжди стоїть у формі «куди» (-an, -een)"
         ],
         "correct_index": 0
@@ -189,8 +189,8 @@
       "transfer_prompt_uk": "Напиши фінською, що тобі треба з'ясувати цього тижня (ottaa selvää) або з ким зв'язатися (ottaa yhteyttä).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-collocations",
-        "content_hash": "sha256:fddfd0c24f98f35f8aed104b3fbd25451008ab20bdffcb25995176699ed8d8dd"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:822e9c4c07bc4cc2c4dc3b23755233a3c4b4b650bade1c0774028bcf4a140611"
       }
     },
     {
@@ -235,9 +235,9 @@
       "hypothesis": {
         "question_uk": "Що спільного в цих зворотах?",
         "options_uk": [
-          "pitää тут означає «мусити»",
-          "Усі вони з pitää, хоча українською — «піклуватися», «бути на зв'язку», «розважатися»",
-          "Усі ці речення — у минулому часі"
+          "Усі вони означають, що хтось мусить щось зробити",
+          "Усі вони з pitää, хоча українською дієслова різні",
+          "Усі ці речення розповідають про минуле"
         ],
         "correct_index": 1
       },
@@ -275,8 +275,8 @@
       "transfer_prompt_uk": "Напиши фінською, з ким ти підтримуєш зв'язок (pitää yhteyttä) або про кого піклуєшся (pitää huolta).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-collocations",
-        "content_hash": "sha256:6ef9f6797e0611e49d7b4f80dd726c1f5848f095e8b150c71a2a8aaa92e477aa"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:895842462bfa099a8d8ccbdfb6e942724d960db4bfd98e4eba3c4d8333631a23"
       }
     },
     {
@@ -319,11 +319,11 @@
         }
       ],
       "hypothesis": {
-        "question_uk": "Що помічаєш у формі місця після käydä у значенні «сходити»?",
+        "question_uk": "Подивися на перші два приклади: у якій формі місце після käydä («сходити»)?",
         "options_uk": [
-          "Після käydä у значенні «сходити» місце стоїть у формі «де» (kaupassa, lääkärillä), а не «куди»",
-          "käydä означає просто «йти», тому можна сказати й käydä kauppaan",
-          "käydä вживають лише тоді, коли йдеться про людей"
+          "Місце стоїть у формі «де»: kaupassa, lääkärillä",
+          "Місце стоїть у формі «куди»: kauppaan, lääkärille",
+          "Місце стоїть у формі «звідки»: kaupasta, lääkäriltä"
         ],
         "correct_index": 0
       },
@@ -361,8 +361,8 @@
       "transfer_prompt_uk": "Напиши фінською, куди ти зазвичай ходиш протягом тижня (käydä): магазин, робота, курси, лікар.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-collocations",
-        "content_hash": "sha256:ccae2dfda4979a9425288688edbb358642821f620066f3b65a55eee1ce253704"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:84988c5dfc360fcd7275c9f3ae2a03b2b1cddda481f5caa3a31c32c4911e4d5d"
       }
     },
     {
@@ -405,11 +405,11 @@
         }
       ],
       "hypothesis": {
-        "question_uk": "Як фінською «звернути увагу на щось» (приділити чомусь увагу)?",
+        "question_uk": "Яке дієслово вжито в першому прикладі, щоб сказати «звернути увагу на щось»?",
         "options_uk": [
-          "tehdä huomio johonkin — як «зробити увагу»",
-          "kiinnittää huomiota johonkin — дослівно «прикріпити увагу»",
-          "ottaa huomiota johonkin — як «взяти увагу»"
+          "tehdä huomio johonkin — «зробити увагу»",
+          "kiinnittää huomiota johonkin — «прикріпити увагу»",
+          "ottaa huomiota johonkin — «взяти увагу»"
         ],
         "correct_index": 1
       },
@@ -447,8 +447,8 @@
       "transfer_prompt_uk": "Напиши фінською, на що варто звернути увагу (kiinnittää huomiota), коли шукаєш житло у Фінляндії.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-collocations",
-        "content_hash": "sha256:4b179d39f658a5d39886fbffdfb164773338b7bdbf64c01d5eea8a9894fb2b18"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:ee163392e47075901e745e5eb05ebdbf535862545d703283b753f5279815af9a"
       }
     },
     {

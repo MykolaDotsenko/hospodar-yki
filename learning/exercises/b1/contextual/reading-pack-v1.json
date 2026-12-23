@@ -21,7 +21,7 @@
           "options_fi": [
             "Kyllä, joka kerta",
             "Ei tarvitse",
-            "Vain ensimmäisellä kerralla"
+            "Kyllä, ensimmäisellä kerralla"
           ],
           "correct_index": 1,
           "evidence_fi": "eikä osallistuminen maksa mitään",
@@ -52,8 +52,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:417d52e6782214294fb56f7b380a449f5f87b27a0509f7e25b6f3d0e75523cfa"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:9235fd191e7081a0aff6cd146300e5e22a652273fe2637e1216ef323388c8125"
       }
     },
     {
@@ -69,7 +69,7 @@
           "prompt_fi": "Missä huoltotyöt tehdään?",
           "options_fi": [
             "Kellarissa",
-            "Jokaisen asunnon keittiössä",
+            "Asunnoissa",
             "Pihalla"
           ],
           "correct_index": 0,
@@ -101,8 +101,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-final",
-        "content_hash": "sha256:38e727335e8e5bc98bf71ba8bc4c7b54209201b46d688b4cda035dca8bba42ce"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:c9a00dfa3a0d5cfcf66a79e0d767ca982899273ec2cbdc7905a1e2b7237b99ad"
       }
     },
     {
@@ -118,8 +118,8 @@
           "prompt_fi": "Mitä vaihtoehtoja asiakkaalla on, kun palautettu tuote on saapunut?",
           "options_fi": [
             "Uusi laite tai rahat takaisin",
-            "Vain uusi laite",
-            "Maksullinen korjaus"
+            "Uusi laite tai ilmainen korjaus",
+            "Rahat takaisin tai lahjakortti"
           ],
           "correct_index": 0,
           "evidence_fi": "voit valita uuden laitteen tai rahojen palautuksen",
@@ -150,8 +150,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-final",
-        "content_hash": "sha256:60321e8d4d5a50980936a0c8fb2d1e25aaaefc8d00d57e896f1b5b2349a1bca8"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:dfc1f53db5182c1a2d4be0c6b9e179e5351c0aad445552f61f7d43a06c2a8618"
       }
     },
     {
@@ -215,7 +215,7 @@
           "type": "single_choice",
           "prompt_fi": "Mikä pysäkki korvaa Kauppatorin?",
           "options_fi": [
-            "Aseman pysäkki",
+            "Rautatieaseman vieressä oleva pysäkki",
             "Kirjaston edessä oleva pysäkki",
             "Terveyskeskuksen pysäkki"
           ],
@@ -248,8 +248,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:e2af86c98d0f97ed32eb5b02e87f8aa53b76153c0138752405b623dc63d2792f"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:5c06b41b17c434f0b601cb65d76dc003a009a5789b0314711284769431ff3c18"
       }
     },
     {
@@ -266,7 +266,7 @@
           "options_fi": [
             "Se peruuntuu automaattisesti",
             "Se pysyy voimassa",
-            "Siitä täytyy maksaa uudelleen"
+            "Se täytyy varata uudelleen"
           ],
           "correct_index": 1,
           "evidence_fi": "Aiemmat varaukset pysyvät voimassa",
@@ -297,8 +297,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:d122b247d6a708aff693aeabbd7cca27cdb103911f482b62c4fa907fcab14f46"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:1e8555699d7e5795ae4dc37e89d55a05335abf9046464117d9d4ffd5ee5aabed"
       }
     },
     {
@@ -314,8 +314,8 @@
           "prompt_fi": "Mitä tehdään koulutuksen lopussa?",
           "options_fi": [
             "Harjoitellaan keskustelua pienryhmässä",
-            "Kirjoitetaan pitkä koe",
-            "Vaihdetaan työpaikkaa"
+            "Katsotaan esimerkkejä asiakastilanteista",
+            "Sovitaan seuraavista työvuoroista"
           ],
           "correct_index": 0,
           "evidence_fi": "lopuksi jokainen osallistuja harjoittelee keskustelua pienessä ryhmässä",
@@ -346,8 +346,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:bedfd8187392c88a0e58fed09fff9bd93fc9cb499a9abd6cfef952b787f30c41"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:c11f8b7b70a6cb5cff4efabd178a2447e93f9489e6460fd11210f4b64de35a11"
       }
     },
     {
@@ -363,8 +363,8 @@
           "prompt_fi": "Mikä uusi astia jätekatokseen tulee?",
           "options_fi": [
             "Muovipakkausten keräysastia",
-            "Paristokeräysastia",
-            "Lasipullojen keräysastia"
+            "Pienten sähkölaitteiden keräysastia",
+            "Kartongin keräysastia"
           ],
           "correct_index": 0,
           "evidence_fi": "uusi keräysastia muovipakkauksille",
@@ -395,8 +395,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:2d6c76ec6dc6d77b97c17b34c2d03058023cdf2febefc262ea644eda49583ddf"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:f624b9f3790d4b51da0f5cd2cbb0603b8daf4e16b5a6b1c4684171504e83baf8"
       }
     },
     {
@@ -411,9 +411,9 @@
           "type": "single_choice",
           "prompt_fi": "Milloin kurssipaikka on vahvistettu?",
           "options_fi": [
-            "Kun lomake on avattu",
+            "Kun ilmoittautumislomake on lähetetty",
             "Kun vahvistusviesti on saapunut",
-            "Kun näet kurssin hinnan"
+            "Kun kurssimaksu on maksettu"
           ],
           "correct_index": 1,
           "evidence_fi": "Saat erillisen vahvistusviestin, kun ilmoittautuminen on käsitelty",
@@ -444,8 +444,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:4422003ba6f8597649aa34031d10601169e7d7ccde5cf0df23a2bf1174075f6e"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:3ff22192093f45201db1e75ae2cde2f00c133589a6bbdbe5ad4c0ef9614254a3"
       }
     }
   ]

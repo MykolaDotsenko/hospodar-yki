@@ -71,8 +71,8 @@
           "prompt_fi": "Miksi työvuorolistat julkaistaan aikaisemmin?",
           "options_fi": [
             "Jotta vapaa-aikaa olisi helpompi suunnitella",
-            "Jotta työpäivät olisivat pidempiä",
-            "Koska työntekijöitä on vähemmän"
+            "Jotta vuoroja voisi vaihtaa ilman hyväksyntää",
+            "Jotta sairauspoissaoloja tulisi vähemmän"
           ],
           "correct_index": 0,
           "evidence_fi": "helpottaa työntekijöiden vapaa-ajan suunnittelua",
@@ -112,8 +112,8 @@
       "authorship": "original_non_official",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:1f3f10fbb0216896d0f51836800704eb5219c0396288f49ebe126163a0daf60c"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:36373146415b8b081461c4a9ab38eea3f3ca4e5da4be1ea7cce85df5c143f2f3"
       }
     },
     {
@@ -126,8 +126,8 @@
           "prompt_fi": "Miksi paketti vietiin lähikauppaan?",
           "options_fi": [
             "Automaatti oli täynnä",
-            "Asiakas tilasi kotiinkuljetuksen",
-            "Noutopiste oli suljettu"
+            "Asiakas valitsi noutopisteen",
+            "Automaatti oli rikki"
           ],
           "correct_index": 0,
           "evidence_fi": "automaatti oli täynnä toimituspäivänä",
@@ -167,8 +167,8 @@
       "authorship": "original_non_official",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-final",
-        "content_hash": "sha256:7019f6d5bdeaf9522b44a2b51a36e630d8ab3228bbee8e6ef932697fc0b221bb"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:afceb2359dc20353791522328106f7dff9634d862cfae428693655b79679d2e9"
       }
     },
     {
@@ -182,11 +182,11 @@
           "options_fi": [
             "Keskustorin tavalliselta pysäkiltä",
             "Torin pohjoispuolen väliaikaiselta pysäkiltä",
-            "Vain rautatieasemalta"
+            "Torin eteläpuolen väliaikaiselta pysäkiltä"
           ],
           "correct_index": 1,
           "evidence_fi": "torin pohjoispuolella sijaitsevalta väliaikaiselta pysäkiltä",
-          "explanation_uk": "Правильне місце — тимчасова зупинка.",
+          "explanation_uk": "Правильне місце — тимчасова зупинка з північного боку площі («torin pohjoispuolella»).",
           "id": "b1-read-inference-004-q1"
         },
         {
@@ -222,8 +222,8 @@
       "authorship": "original_non_official",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:4b2d0eeef4c57d633ccb9d8796ba08831b332392dcb0ac25ac63711f0b95482b"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:dcbf09ee4bb2f97cf6d6efc4b8defbca4d0db046dd36cbadc21e8f570399261d"
       }
     },
     {
@@ -235,9 +235,9 @@
           "type": "single_choice",
           "prompt_fi": "Milloin digitukeen voi tulla ilman ajanvarausta?",
           "options_fi": [
-            "Tiistai-iltapäivänä",
+            "Tiistaisin",
             "Torstaisin",
-            "Aina"
+            "Perjantaisin"
           ],
           "correct_index": 1,
           "evidence_fi": "Torstaisin järjestetään lyhyt avoin neuvonta, johon voi osallistua ilman ajanvarausta.",
@@ -277,8 +277,8 @@
       "authorship": "original_non_official",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:66b8770ecacfc729013c39ed73bb01e5ba7a89e9b367f3ccecc65a95bc66a9a6"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:87ed6882b6b0089fe5a2a2b728e3ac208016d8f0b2fec35cc16e452c8cb7d72b"
       }
     }
   ]

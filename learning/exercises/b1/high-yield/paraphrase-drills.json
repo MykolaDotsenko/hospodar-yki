@@ -13,17 +13,18 @@
       "source_fi": "Aukioloajat muuttuvat ensi maanantaista alkaen.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Liike palvelee asiakkaita eri aikoihin ensi viikosta lähtien.",
-        "Liike on kokonaan kiinni ensi viikolla."
+        "Liike palvelee eri aikoihin ensi viikosta lähtien.",
+        "Liike on kiinni ensi maanantaina muutoksen takia.",
+        "Liike muuttaa uuteen paikkaan ensi viikon alussa."
       ],
       "correct_index": 0,
-      "explanation_uk": "«Aukioloajat muuttuvat» означає, що змінюються години роботи, а не що заклад зачиняється.",
+      "explanation_uk": "«Aukioloajat muuttuvat» означає, що змінюються години роботи. Заклад не зачиняється й нікуди не переїжджає.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:03afebc59afdc02e8abc8beba668cccc209a0bc29a159eccf9017080b6ae7ac7"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:70a9bfd98d0e887c087120c0f521b46ba44f6f0dfedc7e4e8a34cccb8ff09e53"
       }
     },
     {
@@ -33,8 +34,9 @@
       "source_fi": "Kurssille ei tarvitse ilmoittautua etukäteen.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Osallistuminen on mahdollista vain ilmoittautuneille.",
-        "Voit osallistua ilman ennakkoilmoittautumista."
+        "Ilmoittautuminen päättyy ennen kurssin alkua.",
+        "Voit tulla mukaan varaamatta paikkaa.",
+        "Kurssille ei oteta enää uusia osallistujia."
       ],
       "correct_index": 1,
       "explanation_uk": "«Ei tarvitse» = не обов'язково: взяти участь можна й без попереднього запису.",
@@ -42,8 +44,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:eecaa4514af60f54995c7edecad110727d76b9c0e32cc17f006810ed80474f13"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:acfcda601c8f1e332c97847ced3dbbc6bd1cceeb9c68c300057bca7bd62dfa3d"
       }
     },
     {
@@ -53,8 +55,9 @@
       "source_fi": "Hakemus pitää lähettää viimeistään perjantaina.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Perjantai on viimeinen päivä, jolloin hakemuksen voi lähettää.",
-        "Hakemus käsitellään varmasti perjantaina."
+        "Perjantai on viimeinen päivä lähettää hakemus.",
+        "Hakemukseen vastataan perjantaihin mennessä.",
+        "Hakemuksen voi lähettää aikaisintaan perjantaina."
       ],
       "correct_index": 0,
       "explanation_uk": "«Viimeistään» називає останній день подання, а не день розгляду заяви.",
@@ -62,8 +65,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:6b9d0d8f106ee51924a2e3ef87c8192a73b761ddda570b6e758872af810cd24b"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:2b42f37f8b760574bde3dcea4c130b603ba3c2735a69304286c5e9a6a36654d9"
       }
     },
     {
@@ -73,8 +76,9 @@
       "source_fi": "Voitte perua varauksen maksutta viimeistään kaksi päivää ennen tapahtumaa.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Varauksen voi perua maksutta vain tapahtumapäivänä.",
-        "Peruutuksesta ei tule maksua, jos teette sen vähintään kaksi päivää aikaisemmin."
+        "Varauksen voi perua ilmaiseksi vielä tapahtumaa edeltävänä päivänä.",
+        "Peruminen on ilmaista, kun tapahtumaan on vähintään kaksi päivää.",
+        "Varaus maksetaan viimeistään kaksi päivää ennen tapahtumaa."
       ],
       "correct_index": 1,
       "explanation_uk": "Безкоштовне скасування можливе лише тоді, коли зробити це достатньо завчасно.",
@@ -82,8 +86,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:6fbdab317bcb522b8f1aaf6f9977ec88c41a35cf06a49615830a190fa7d39fc9"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:fe3e48570b1183cf84e5a4cda0e15353cff439352578f65b525a2ab5dd603c22"
       }
     },
     {
@@ -93,8 +97,9 @@
       "source_fi": "Bussi lähtee poikkeuksellisesti pysäkiltä viisi.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Tällä kertaa bussi lähtee pysäkiltä numero viisi.",
-        "Bussi kulkee aina pysäkin viisi kautta."
+        "Tällä kertaa lähtöpaikka on pysäkki numero viisi.",
+        "Bussi lähtee tavalliseen tapaan pysäkiltä viisi.",
+        "Bussi lähtee pysäkiltään poikkeuksellisesti kello viisi."
       ],
       "correct_index": 0,
       "explanation_uk": "«Poikkeuksellisesti» = як виняток, не так, як зазвичай.",
@@ -102,8 +107,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:3d0239b218f0f7049431280d101cf6ed127b9c0f4a1453af636f732a1d5ba79f"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:9866122d9f8d555dd513487b0dc90ea9a2ae6dad0adb87735a74200ba46cbb57"
       }
     },
     {
@@ -114,7 +119,8 @@
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
         "Asiakas ei saa tulla ilman kuittia.",
-        "Kuitin mukaan ottaminen on suositeltavaa."
+        "On hyvä, jos asiakkaalla on kuitti.",
+        "Asiakas saa kuitin, jos hän pyytää sitä."
       ],
       "correct_index": 1,
       "explanation_uk": "«Kannattaa» — це порада («варто»), а не суворий обов'язок.",
@@ -122,8 +128,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:9f856b06c04619f70aa128760c0fb1ddc00f6c75939715e23c6c0a73e9d4f2d4"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:7a23a9fb9ab1e9a6ebb0486ca2729ead0d75935ddf562b105d4575d2c420a3e7"
       }
     },
     {
@@ -133,17 +139,18 @@
       "source_fi": "Tapaamista on siirretty puoli tuntia myöhemmäksi.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Tapaaminen alkaa kolmekymmentä minuuttia suunniteltua myöhemmin.",
-        "Tapaaminen päättyy puoli tuntia aikaisemmin."
+        "Tapaaminen alkaa 30 minuuttia suunniteltua myöhemmin.",
+        "Tapaaminen kestää puoli tuntia pidempään kuin suunniteltiin.",
+        "Tapaaminen alkaa puoli tuntia suunniteltua aikaisemmin."
       ],
       "correct_index": 0,
-      "explanation_uk": "«Siirretty myöhemmäksi» означає, що початок перенесли на пізніший час.",
+      "explanation_uk": "«Siirretty myöhemmäksi» означає, що початок перенесли на пізніший час. Про те, скільки триватиме зустріч, речення не говорить.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:6b9a661ec84c02e57309cdbad25bf088f6f44744bb102cc5e9af5f7254584816"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:e47d2fb868e93b389f8aec0b6e4b12ade71a4d6c7e027a528544e0892edcff91"
       }
     },
     {
@@ -153,17 +160,18 @@
       "source_fi": "Koulutus järjestetään vain, jos osallistujia on riittävästi.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Koulutus toteutuu riippumatta osallistujamäärästä.",
-        "Koulutus toteutuu, mikäli ilmoittautuneita on tarpeeksi."
+        "Koulutus pidetään osallistujien määrästä riippumatta.",
+        "Koulutus pidetään, jos tarpeeksi moni ilmoittautuu.",
+        "Koulutukseen mahtuu vielä muutama uusi osallistuja."
       ],
       "correct_index": 1,
-      "explanation_uk": "«Jos» і «mikäli» виражають умову.",
+      "explanation_uk": "«Vain, jos» — лише за умови: навчання відбудеться, тільки якщо набереться досить учасників.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:68c1503affc368cf281e1791c88aa2b360462ccd7a9e21fae68859b559cf67cd"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:4d04e2c286f29f46153755eb43bbc29f1c3230c7dc9a9cfeb40f99115100aa1f"
       }
     },
     {
@@ -173,8 +181,9 @@
       "source_fi": "Laitteessa ilmeni vika heti ensimmäisellä käyttökerralla.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Laite ei toiminut kunnolla, kun sitä käytettiin ensimmäistä kertaa.",
-        "Laite alkoi toimia paremmin ensimmäisen kerran jälkeen."
+        "Laite ei toiminut kunnolla, kun se otettiin käyttöön.",
+        "Laite lakkasi toimimasta vasta pitkän käytön jälkeen.",
+        "Laitteen vika korjattiin heti ensimmäisellä kerralla."
       ],
       "correct_index": 0,
       "explanation_uk": "«Ilmeni vika» = виявилася несправність, тобто помітили проблему.",
@@ -182,8 +191,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:00d2e37ebd7996dcc84e386dfca74a79e7604b5ea4348e08070dfde89aa60b9e"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:93aee88ef0f7cd1b95887f4f3899ae1a7c3f0788a2d33e84a84a16bd6c191a5b"
       }
     },
     {
@@ -193,8 +202,9 @@
       "source_fi": "Työvuoroja voidaan vaihtaa esihenkilön luvalla.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Jokainen työntekijä voi vaihtaa vuoroa ilman lupaa.",
-        "Vuoron vaihto on mahdollista, jos esihenkilö hyväksyy sen."
+        "Työntekijät voivat vaihtaa vuoroja keskenään ilman lupaa.",
+        "Vuoron vaihto on mahdollista, jos esihenkilö hyväksyy sen.",
+        "Esihenkilö voi vaihtaa työvuoroja kysymättä työntekijöiltä."
       ],
       "correct_index": 1,
       "explanation_uk": "Конструкція «-n luvalla» (з чийогось дозволу) ставить умову.",
@@ -202,8 +212,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:1abf7843a199f9bf1cff966134840a37f109855595cab0876b9f2e0bd1cc225b"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:efd778168b7ef3e3e7ad10c1ac4a1964e4ce64ce34fe8eeacf163d196634d538"
       }
     },
     {
@@ -213,8 +223,9 @@
       "source_fi": "Taloyhtiö pyytää asukkaita välttämään veden käyttöä huollon aikana.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Asukkaita kehotetaan käyttämään mahdollisimman vähän vettä, kun huoltotöitä tehdään.",
-        "Asukkaita pyydetään käyttämään tavallista enemmän vettä."
+        "Asukkaiden toivotaan käyttävän vettä vain vähän huoltotöiden aikana.",
+        "Vesi on poikki koko huollon ajan, joten asukkaat eivät voi käyttää sitä.",
+        "Asukkaita pyydetään laskemaan vettä hanoista ennen huoltotöiden alkua."
       ],
       "correct_index": 0,
       "explanation_uk": "«Välttää» = намагатися не робити чогось; це не обов'язково повна заборона.",
@@ -222,8 +233,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:9ff47abfd29c3fac11074ab83ddfac83c2437eb4405857d1adba2184ba1011c7"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:299602a70dd48eb0553a751692d25bc6feb018254c52c4d470cb8ecb90ce4fae"
       }
     },
     {
@@ -233,8 +244,9 @@
       "source_fi": "Jos et saa vahvistusviestiä, ota yhteyttä asiakaspalveluun.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Asiakaspalvelu ottaa varmasti itse yhteyttä.",
-        "Asiakaspalveluun kannattaa olla yhteydessä, mikäli vahvistusta ei tule."
+        "Asiakaspalvelu soittaa sinulle, jos vahvistus puuttuu.",
+        "Kysy asiakaspalvelusta, mikäli vahvistusta ei tule.",
+        "Vastaa vahvistusviestiin, jos tarvitset asiakaspalvelua."
       ],
       "correct_index": 1,
       "explanation_uk": "Умова: підтвердження не надійшло; дія: звернутися до служби підтримки.",
@@ -242,8 +254,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:be86bc9ca744d4ab14485027f16b57cdef86ac118bdb7b562317f8c2bcf5f601"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:f5b331ae717f8c1db7c43d8aa5e07675faa4be98207235f22437f18b31738415"
       }
     },
     {
@@ -253,8 +265,9 @@
       "source_fi": "Uimahalli suljetaan remontin ajaksi.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Uimahalli ei ole käytössä niin kauan kuin sitä korjataan.",
-        "Uimahalli on avoinna koko remontin ajan."
+        "Uimahalliin ei pääse niin kauan kuin sitä korjataan.",
+        "Uimahalli on remontin aikana avoinna lyhyemmän ajan.",
+        "Uimahalli avataan uudelleen jo ennen remontin loppua."
       ],
       "correct_index": 0,
       "explanation_uk": "«Remontin ajaksi» означає тимчасове закриття — на час ремонту.",
@@ -262,8 +275,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:466569b6f50ab766350ad4cc4e762c53ab792be0e99eb701a4d0f6b6814cd5c4"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:6afda217666144275db6de2ef4d3e16e70156454429f07c4dc5cea7e3ecc5ec9"
       }
     },
     {
@@ -273,8 +286,9 @@
       "source_fi": "Vastaanotolle pääsee vain ajanvarauksella.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Vastaanotolle voi tulla koska tahansa ilman varausta.",
-        "Vastaanotolle pitää varata aika etukäteen."
+        "Vastaanotolle voi tulla varaamatta aikaa.",
+        "Vastaanotolle pitää varata aika etukäteen.",
+        "Vastaanotolla on nyt vapaita aikoja jäljellä."
       ],
       "correct_index": 1,
       "explanation_uk": "«Vain ajanvarauksella» = без попереднього запису не приймуть.",
@@ -282,8 +296,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:71f69b186573c3e747296699ffaa9e6d35cdf9b6f710edc3834c3fb33a8665b2"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:2183a784388165cc197005633ca31c1f4b51ac0385bb30e060c991678fccf5d0"
       }
     },
     {
@@ -294,7 +308,8 @@
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
         "Paketin odotetaan saapuvan noin viidessä työpäivässä.",
-        "Paketti saapuu varmasti tasan viidentenä kalenteripäivänä."
+        "Paketti lähetetään viidentenä päivänä tilauksesta.",
+        "Paketin voi palauttaa viiden työpäivän kuluessa ostosta."
       ],
       "correct_index": 0,
       "explanation_uk": "«Arviolta» — це приблизна оцінка, а «arkipäivä» (будній день) — не те саме, що календарний день.",
@@ -302,8 +317,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:c3a41417b33dc23c6539f5a340c4a838d3569f5cdcd793bd593add11ce493d27"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:6c0b5774b1864157f8f90f8b1c8e44ccfa067af7e2c2b2844506c766a49e0138"
       }
     },
     {
@@ -313,8 +328,9 @@
       "source_fi": "Ilmoitamme mahdollisista muutoksista sähköpostitse.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Jokaiselle asiakkaalle lähetetään paperikirje.",
-        "Jos jokin muuttuu, lähetämme siitä tiedon sähköpostilla."
+        "Ilmoita meille sähköpostilla, jos tietosi muuttuvat.",
+        "Jos jokin muuttuu, lähetämme sinulle sähköpostia.",
+        "Muutimme sähköpostiosoitettamme, joten tarkista se."
       ],
       "correct_index": 1,
       "explanation_uk": "«Mahdollisista muutoksista» — ідеться лише про зміни, які справді відбудуться.",
@@ -322,8 +338,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:6e41cbcd070f000db57b3776f66b2a132d6be040e65c7c69bf62cf707d65eb48"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:bfa623b7ef78068a352f1ac24c38de059c5039594e98ed177a36e8a384a970a1"
       }
     },
     {
@@ -334,7 +350,8 @@
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
         "Saat maksun takaisin, mikäli järjestäjä peruu tapahtuman.",
-        "Saat maksun takaisin aina, jos päätät itse olla tulematta."
+        "Saat maksun takaisin, mikäli perut osallistumisesi ajoissa.",
+        "Järjestäjä peruu osallistumisesi, jos maksu ei tule ajoissa."
       ],
       "correct_index": 0,
       "explanation_uk": "«Järjestäjän toimesta» означає, що захід скасовує сам організатор.",
@@ -342,8 +359,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:b7dcc6b2bbf3bf0d5f52c6b25c39408eebb1267b9e4013681543770fe116918d"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:c46a57bbde71ebf77b11b536ffc04cedc7529c3f198d994063dcaaf3bb5ed74d"
       }
     },
     {
@@ -353,17 +370,18 @@
       "source_fi": "Luennon alkaminen viivästyy teknisen ongelman vuoksi.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Luento loppuu teknisen ongelman takia tavallista aikaisemmin.",
-        "Tekninen ongelma aiheuttaa luennon myöhästymisen."
+        "Luento loppuu teknisen ongelman takia aikaisemmin.",
+        "Luento alkaa myöhässä, koska tekniikka ei toimi.",
+        "Luento perutaan, koska tekniikkaa ei saada kuntoon."
       ],
       "correct_index": 1,
-      "explanation_uk": "«Vuoksi» вказує на причину.",
+      "explanation_uk": "«Alkaminen viivästyy» — початок затримується: подія відбудеться, але почнеться пізніше. «Vuoksi» вказує на причину.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:be1a9326f4acab84dcd8bab21532647854b11e8da9ce42e30f29a905713e2928"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:2239b288f69be80b615284c2ef103010fd5387b5e953d7b08eb7f5ee0bb6ca7b"
       }
     },
     {
@@ -373,8 +391,9 @@
       "source_fi": "Kirjastossa voi käyttää tietokonetta korkeintaan tunnin kerrallaan.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Tietokonetta saa käyttää yhdellä kertaa enintään 60 minuuttia.",
-        "Tietokonetta pitää käyttää vähintään tunnin."
+        "Tietokoneella saa olla yhdellä kertaa enintään tunnin.",
+        "Tietokoneen saa käyttöönsä vähintään tunniksi kerrallaan.",
+        "Tietokone pitää varata vähintään tuntia ennen käyttöä."
       ],
       "correct_index": 0,
       "explanation_uk": "«Korkeintaan» = «enintään» (щонайбільше), а не «vähintään» (щонайменше).",
@@ -382,8 +401,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:0e52f64421a8728c365461d3759da69cc2915868e57bcaf84455cf099e891263"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:50883cf4ebab150afa717b6d55d8f4b5baab3e67adc5419f67e770dc4ce37586"
       }
     },
     {
@@ -393,8 +412,9 @@
       "source_fi": "Asunnon tarkastus tehdään poismuuton jälkeen.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Huoneisto tarkastetaan ennen muuttoa.",
-        "Huoneisto tarkastetaan vasta sen jälkeen, kun asukas on muuttanut pois."
+        "Huoneisto tarkastetaan, ennen kuin asukas muuttaa pois.",
+        "Huoneisto tarkastetaan, kun asukas on jo lähtenyt.",
+        "Asukas tarkastaa uuden huoneiston ennen muuttoa."
       ],
       "correct_index": 1,
       "explanation_uk": "«Jälkeen» вказує на пізніший момент — після події.",
@@ -402,8 +422,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:0d04c9de6cffd0bc466c4a2ba73632e288ec74d592d7b78d1bdbf7842af95ee2"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:aba6af473a58b9d99634a20af24ff4deff3a93ea21ad109a3fb514cf8fd290ea"
       }
     },
     {
@@ -413,8 +433,9 @@
       "source_fi": "Kurssi on tarkoitettu aikuisille, joilla on jo perustiedot suomesta.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Kurssin osallistujien pitää olla aikuisia ja osata suomea jonkin verran.",
-        "Kurssi sopii vain täysin aloittelijoille."
+        "Kurssille voi tulla aikuinen, joka osaa jo vähän suomea.",
+        "Kurssilla aikuiset aloittavat suomen opiskelun aivan alusta.",
+        "Kurssilla kerrotaan aikuisille perustietoja Suomesta."
       ],
       "correct_index": 0,
       "explanation_uk": "«Perustiedot» = базові знання: дещо вже треба вміти.",
@@ -422,8 +443,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:2f041d542a29c73acecd85664e57f2494fb54679b5838967d081eadd020e4a6e"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:9cdb10caa0c5013a68f890b46cdfc35b88df2d8079358ff659990626a85e346e"
       }
     },
     {
@@ -433,8 +454,9 @@
       "source_fi": "Autopaikat jaetaan ilmoittautumisjärjestyksessä.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Autopaikat arvotaan hakijoiden kesken.",
-        "Paikan saamiseen vaikuttaa se, kuinka aikaisin ilmoittauduit."
+        "Paikat arvotaan kaikkien ilmoittautuneiden kesken.",
+        "Paikan saa se, joka ilmoittautuu ensimmäisten joukossa.",
+        "Paikat jaetaan asuntojen numeroiden mukaisessa järjestyksessä."
       ],
       "correct_index": 1,
       "explanation_uk": "«Ilmoittautumisjärjestys» = хто записався раніше, той раніше й отримує місце.",
@@ -442,8 +464,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:097941b516d1e062b42899899a68f741277805346ccf5958c06dead8381bbf3c"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:da60d316bcc5975712ff2ef3dce25c1346b60f4c1839fe1fc2e5694fbb694a23"
       }
     },
     {
@@ -453,8 +475,9 @@
       "source_fi": "Mikäli oireet jatkuvat, varatkaa uusi aika.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Jos oireet eivät mene ohi, varatkaa uusi vastaanottoaika.",
-        "Varatkaa uusi aika vain, jos oireet loppuvat."
+        "Jos olo ei parane, varatkaa vastaanotolle uusi aika.",
+        "Kun oireet ovat loppuneet, varatkaa aika tarkastukseen.",
+        "Jos oireet pahenevat yöllä, soittakaa hätänumeroon."
       ],
       "correct_index": 0,
       "explanation_uk": "«Jatkuvat» = тривають, не минають.",
@@ -462,8 +485,8 @@
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:2c14d117812caa6ba3517b55a6fc9271b58ee6d1d96cade97e0184c977d7cdb6"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:bae6317721a4a3dd586ba2d28b1c733d6fb23ced84c242757fa865182a19b901"
       }
     },
     {
@@ -473,17 +496,18 @@
       "source_fi": "Päätöksestä voi valittaa kirjallisesti 30 päivän kuluessa.",
       "task_fi": "Valitse vaihtoehto, joka tarkoittaa samaa kuin alkuperäinen virke.",
       "choices_fi": [
-        "Päätöstä voi muuttaa suullisesti milloin vain.",
-        "Muutosta voi hakea kirjallisesti kuukauden määräajassa."
+        "Päätös lähetetään hakijalle kirjallisesti kuukauden kuluessa.",
+        "Muutosta voi hakea kirjallisesti kuukauden määräajassa.",
+        "Päätöksestä saa lisätietoa puhelimitse 30 päivän ajan."
       ],
       "correct_index": 1,
-      "explanation_uk": "Оскаржити письмово у визначений строк — не те саме, що скаржитися усно будь-коли.",
+      "explanation_uk": "«Valittaa päätöksestä» — оскаржити рішення, тобто просити його змінити. Це роблять письмово й у визначений строк.",
       "recall_prompt_uk": "Перекажи оригінальне речення фінською іншими словами, не дивлячись на варіанти.",
       "transfer_prompt_fi": "Keksi oma arkinen lause, jossa sama merkitysero on tärkeä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:4016b43f45e6e6aa75ab2fd6312ef1bb5a045d7d65995f3a413e7dd0b755273c"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:f9d0d1a6fb8b68804748abc245237fd546c2ad2f456cfcf965f4afbbe3caf762"
       }
     }
   ]

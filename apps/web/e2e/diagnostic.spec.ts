@@ -33,7 +33,7 @@ async function throughWriting(page: Page) {
 
 test("UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step", async ({ page }) => {
   const [k1, , k3, k4] = DIAGNOSTIC_LISTENING_KEYS;
-  await throughReading(page, [k1, "Odottamaan seuraavaa päivää", k3, k4]);
+  await throughReading(page, [k1, "Vaihtamaan toiseen bussiin", k3, k4]);
   await expect(page.getByRole("heading", { name: "Письмо" })).toBeVisible();
   expect(await serious(page)).toEqual([]);
   await throughWriting(page);

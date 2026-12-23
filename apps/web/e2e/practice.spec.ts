@@ -14,10 +14,10 @@ const axe = async (page: Page) => {
 
 test("Paraphrase: frozen choice, key only after it, retell without options, verified save survives reload", async ({ page }) => {
   await open(page, /Те саме іншими словами/);
-  await expect(page.getByText("Liike palvelee asiakkaita eri aikoihin ensi viikosta lähtien.")).toBeVisible();
+  await expect(page.getByText("Liike palvelee eri aikoihin ensi viikosta lähtien.")).toBeVisible();
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);
   await axe(page);
-  await page.getByLabel("Liike on kokonaan kiinni ensi viikolla.").check();
+  await page.getByLabel("Liike on kiinni ensi maanantaina muutoksen takia.").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("Ще не так")).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
@@ -445,7 +445,7 @@ test("rektio interleaving (interleaving-grammar): after a finished rektio card t
 
 test("pause and resume (COG-11): an unfinished card survives a reload at the same step; the first answer stays frozen; a finished card leaves no draft; LEARN erase removes drafts", async ({ page }) => {
   await open(page, /Те саме іншими словами/);
-  await page.getByLabel("Liike on kokonaan kiinni ensi viikolla.").check();
+  await page.getByLabel("Liike on kiinni ensi maanantaina muutoksen takia.").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("Ще не так")).toBeVisible();                                         // the key is now seen
   await page.reload();

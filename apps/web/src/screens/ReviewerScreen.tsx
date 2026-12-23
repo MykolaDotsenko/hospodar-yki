@@ -306,7 +306,7 @@ function FieldList({ value, stimulus = null }: { value: Record<string, unknown>;
             <dt>{k}{keyField && <span className="draft-note">ключ / зразок</span>}</dt>
             {/_fi$|^fi$/.test(k) && typeof v === "string" && CYRILLIC.test(v)
               ? <dd><FieldValue v={v} /> <span className="draft-note" data-testid="review-uk-in-fi">поле фінське, а текст український — поверни з причиною або підтверди свідомо</span></dd>
-              : <dd lang={/_fi$|^fi$/.test(k) ? "fi" : undefined}><FieldValue v={v} stimulus={stimulus} />{resolved && <KeyTarget r={resolved} />}
+              : <dd lang={/_fi$|^fi$/.test(k) ? "fi" : undefined}><FieldValue v={v} stimulus={stimulus} uk={/_uk$/.test(k)} />{resolved && <KeyTarget r={resolved} />}
                 {cues.map(c => <span key={c} className="draft-note" data-testid="review-key-cue" lang="uk">{c}; вирішуєш ти</span>)}</dd>}
           </div>
         );
@@ -320,11 +320,12 @@ function KeyTarget({ r }: { r: NonNullable<ResolvedKey> }) {
     ? <span className="review-key-target" data-testid="review-key-option"> → «<span lang={"uk" in r && r.uk ? undefined : "fi"}>{r.option}</span>»</span>
     : <span className="draft-note" data-testid="review-key-problem" lang="uk">{r.problem} — поверни з причиною</span>;
 }
-function FieldValue({ v, stimulus = null }: { v: unknown; stimulus?: string | null }) {
+/** `uk`: the value of a `*_uk` field — the Finnish it quotes is marked as Finnish, as on the learner's screen. */
+function FieldValue({ v, stimulus = null, uk = false }: { v: unknown; stimulus?: string | null; uk?: boolean }) {
   if (v === null || v === undefined) return <span className="muted">—</span>;
-  if (typeof v === "string") return <span className="review-text">{v}</span>;
+  if (typeof v === "string") return <span className="review-text">{uk ? <UkWithFi text={v} /> : v}</span>;
   if (typeof v !== "object") return <code>{String(v)}</code>;
-  if (Array.isArray(v)) return v.length === 0 ? <span className="muted">[]</span> : <ol start={0}>{v.map((x, i) => <li key={i}><FieldValue v={x} stimulus={stimulus} /></li>)}</ol>;
+  if (Array.isArray(v)) return v.length === 0 ? <span className="muted">[]</span> : <ol start={0}>{v.map((x, i) => <li key={i}><FieldValue v={x} stimulus={stimulus} uk={uk} /></li>)}</ol>;
   return <FieldList value={v as Record<string, unknown>} stimulus={stimulus} />;
 }
 

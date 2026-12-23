@@ -1253,3 +1253,11 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Which recording:** `nextByEar` (`packages/domain/src/listening.ts`): same theme first, then the nearest printed level (the easier of two equally near), then the shorter one. The row says whether the theme is the same. A story with any answered question is never offered; when nothing new is left, there is no row.
 - **Only the stories** (`apps/web/src/content/nextByEar.ts`): the other recordings stay unheard for the delayed listening checks (`skillRetention`).
 - **Limits:** nobody has measured whether the step improves listening without a picture. The stories are read slowly, not at everyday speed.
+
+## 23.12.2026: options that do not give the key away (E03-G05; methods `evidence-guided-listening`, `yki-constructive-alignment`)
+
+- **What was wrong:** in many keyed questions the key was the longest or the only careful option, and «aina», «vain» and «ei koskaan» stood only in wrong ones. A learner could be right without having understood the text, and the schedule then took the material for known.
+- **What changed:** the options of 185 questions, content only; every key kept its place. `paraphrase-drills.json` now has three options instead of two. Five sets of «Відкрий правило сам(а)» have a new title, because the old one stood over the question and told its answer. A photo situation shows its options through `shownChoices`, like the other questions, because in the file the key stands first in two of three.
+- **What guards it:** `apps/web/src/content/optionCues.test.ts` measures 13 banks. «Take the longest» and «take the shortest» may be right in at most 42 % of the questions of a bank (chance is 33 %), a key may be 1.3 times longer than the rest in at most 15 %, and absolute words may not mark the wrong options.
+- **What it does not guard:** whether a wrong option is believable. That was read by an AI language editor who first solved the questions with the text (round `2026-12-23-vaihtoehdot`).
+- **Limits:** no learner has answered these questions. Evidence and counter-evidence: `research/pedagogy/26-global-effective-language-learning-2026-10.md` §12.

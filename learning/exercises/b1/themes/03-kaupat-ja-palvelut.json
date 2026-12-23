@@ -17,9 +17,9 @@
         "type": "single_choice",
         "prompt_fi": "Milloin käyttämättömän tuotteen voi palauttaa kaupan ohjeen mukaan?",
         "options": [
-          "Seitsemän päivän aikana",
-          "30 päivän aikana vastaanottamisesta",
-          "Vain ostopäivänä"
+          "30 päivän kuluessa tilaamisesta",
+          "30 päivän kuluessa vastaanottamisesta",
+          "Kahden työpäivän kuluessa vastaanottamisesta"
         ],
         "correct_index": 1,
         "explanation_uk": "Зазначено 30 днів від отримання.",
@@ -31,8 +31,8 @@
         "prompt_fi": "Mitä asiakkaan pitää tehdä ensin, jos tuote on viallinen?",
         "options": [
           "Olla yhteydessä asiakaspalveluun",
-          "Heittää pakkaus pois",
-          "Tilata heti toinen"
+          "Täyttää lomake verkkosivulla",
+          "Palauttaa tuote osoitekortilla"
         ],
         "correct_index": 0,
         "explanation_uk": "Для дефектного товару спершу треба зв'язатися зі службою підтримки.",
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:ae85ba18c0ed211c06d42fc6d9f2eecc8c85d763d247b050a246de01d6994c6c"
+      "round": "2026-12-23-vaihtoehdot",
+      "content_hash": "sha256:8cb557c9fa512cec967cfd951ce14836470e73fd3ecf9148285ac432a2d7fca9"
     }
   },
   "listening": {
@@ -87,7 +87,7 @@
         "options": [
           "Koon L takin",
           "Koon M takin",
-          "Kengät"
+          "Koon S takin"
         ],
         "correct_index": 1,
         "explanation_uk": "У замовленні був розмір M, а в посилці — L.",
@@ -98,9 +98,9 @@
         "type": "single_choice",
         "prompt_fi": "Miten uusi toimitus vahvistetaan?",
         "options": [
-          "Tekstiviestillä ilman koodia",
-          "Postitse tulevalla kirjeellä",
-          "Sähköpostiin tulevalla seurantakoodilla"
+          "Tekstiviestillä, jossa on noutokoodi",
+          "Kirjeellä, jossa on palautustarra",
+          "Sähköpostilla, jossa on seurantakoodi"
         ],
         "correct_index": 2,
         "explanation_uk": "Служба підтримки пообіцяла надіслати код відстеження на електронну пошту.",
@@ -115,8 +115,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:410270e857b54a330a9dcc486fddb82ec01efd6db943fb47bbabe8a0409cc4be"
+      "round": "2026-12-23-vaihtoehdot",
+      "content_hash": "sha256:dbff8061eaa4afb2f3e78d314daa3fbc77ebbeb74da834950e80a77d96aaffcd"
     }
   },
   "speaking": [

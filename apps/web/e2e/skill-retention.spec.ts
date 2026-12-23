@@ -12,7 +12,7 @@ async function paraphraseCard(page: Page) {
   await page.getByTestId("nav-practice").click();
   await page.getByRole("button", { name: /Те саме іншими словами/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
-  await page.getByLabel("Liike palvelee asiakkaita eri aikoihin ensi viikosta lähtien.").check();
+  await page.getByLabel("Liike palvelee eri aikoihin ensi viikosta lähtien.").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByRole("textbox").fill("Kauppa on auki eri aikaan.");
@@ -268,7 +268,7 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   const [k1, k2, , k4] = DIAGNOSTIC_LISTENING_KEYS;
-  await throughDiagnosticListening(page, [k1, k2, "Hän oli sairas", k4]);                  // one wrong on purpose
+  await throughDiagnosticListening(page, [k1, k2, "Hän haluaisi siirtää palaveria", k4]);                  // one wrong on purpose
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   const reading = page.getByTestId("check-line-reading");

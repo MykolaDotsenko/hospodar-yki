@@ -14038,8 +14038,27 @@
       "id": "E03-G05",
       "source": "research/yki/e03-construct-task-coverage-audit-2026-10.json",
       "summary": "Distractors require understanding intent/gist/detail/inference not keyword spotting; review alternative correct interpretations",
-      "status": "NOT_YET",
-      "plan": "Open gate in the audit (NOT_DONE)."
+      "status": "PARTIAL",
+      "plan": "Item statistics from consented learners, with and without the text.",
+      "evidence": [
+        {
+          "file": "apps/web/src/content/optionCues.test.ts",
+          "contains": "%s: neither «take the longest» nor «take the shortest» works, and a key is rarely much longer than the rest"
+        },
+        {
+          "file": "apps/web/src/content/optionCues.test.ts",
+          "contains": "%s: «always», «only» and «never» do not mark the wrong options"
+        },
+        {
+          "file": "apps/web/src/content/optionCues.test.ts",
+          "contains": "the title of a set names no word that only the right hypothesis has"
+        },
+        {
+          "file": "apps/web/src/content/optionCues.test.ts",
+          "contains": "a photo situation shows its options in the mixed order, not in the order of the file"
+        }
+      ],
+      "gap": "Guarded are the cues a program can see (length, absolute words, a telling title, the order of the file) over the banks with three written options; the long texts keep their own trap notes. An AI editor solved the changed questions with the text (197 answers, none against the key) and named doubtful options (round 2026-12-23-vaihtoehdot). No learner has answered them: many items can still be guessed from general knowledge — a language model without the text got 98 of 109 on the new wording, 104 of 109 on the old one."
     },
     {
       "id": "E03-G06",
@@ -15347,6 +15366,10 @@
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
           "contains": "review after a finished rehearsal (AC-20): nothing of it during the attempt; a wrong and a blank answer say why; the text comes back closed, with every answer's place marked by its question number"
+        },
+        {
+          "file": "apps/web/src/content/optionCues.test.ts",
+          "contains": "%s: neither «take the longest» nor «take the shortest» works, and a key is rarely much longer than the rest"
         }
       ],
       "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule."
@@ -16258,6 +16281,10 @@
         {
           "file": "apps/web/e2e/dictionary.spec.ts",
           "contains": "«На слух» (evidence-guided-listening, spaced-retrieval): offered once three words have a recording, never for an own word without one; a new word is judged after its sentence was heard, the next day it is written as it sounds; a recording that does not play is passed and stays due"
+        },
+        {
+          "file": "apps/web/src/content/optionCues.test.ts",
+          "contains": "%s: neither «take the longest» nor «take the shortest» works, and a key is rarely much longer than the rest"
         }
       ],
       "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE (the screen says so). Since 22.12.2026 it comes from known moments of the recording where they exist: for the 23 synthetic theme recordings the measured start of every sentence (assets/audio/tts/harri/sentence-starts.json: each sentence synthesised alone with the same Piper speaker, shares scaled to the real length, 69 of 193 starts confirmed by a silence in the recording itself; bound to the transcript and recording by hash; NOT checked by ear), for the four long lessons the subtitle cue that holds the quote; a recording with neither still uses the sentence's share of the transcript. The replay begins one second before that start. Every LEARN recording whose transcript is its own script now has it: the inference-text recordings, the four long lessons (16 quotes, AI-editor round 2026-12-22-listening) and, since 22.12.2026, the nine theme dialogues and nine theme notices (36 quotes, round 2026-12-22-evidence). The LibriVox story has none: its transcript is the printed book, not a transcription of the reading. Not yet: word-level alignment, and any check of the starts by ear (needs a person). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: three open-licence videos of real speakers (1–3 minutes) are listening lessons too, with captions, parts, quotes and replays; nobody checked their captions or times by listening. The 20 stories read aloud (23.12.2026) have quotes and replays from the caption line of each quote; their times come from automatic alignment, nobody checked them by ear. «Живі сцени» (23.12.2026): the quote of each answer comes from the printed script of the scene; the film itself opens on YouTube and the app cannot see whether it was watched. Since 23.12.2026 the place of the answer is used before the key as well: after a miss the learner hears that stretch again without the text and chooses once more (191 questions, 47 of 48 LEARN recordings); the stretches are as approximate as the times they come from. Since 23.12.2026 also after a finished rehearsal: the script of each of its recordings with the places of the answers and a replay from the measured start of the segment (0.6 s silences in the 12 bank recordings, subtitle cues in the two older ones), inside a segment by share of the text; not checked by ear. 23.12.2026: «На слух» in «Мій словник» meets a word in the recording of its sentence before its text (696 sentences, one synthetic voice, heard by a speech recogniser and not by a person; 17 words it did not make out are not asked by ear); the learner's own words have no recording."

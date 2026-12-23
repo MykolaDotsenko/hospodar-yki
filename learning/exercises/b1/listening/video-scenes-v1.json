@@ -122,7 +122,7 @@
         {
           "prompt_fi": "Onko asiakkailla pöytävaraus?",
           "options_fi": [
-            "On, kolmelle hengelle.",
+            "On, ja pöytä on kolmelle hengelle.",
             "Ei ole, mutta vapaa pöytä löytyy.",
             "Ei ole, ja ravintola on täynnä."
           ],
@@ -145,8 +145,8 @@
           "prompt_fi": "Mitä Skånen perunat ovat?",
           "options_fi": [
             "Paistettuja perunakuutioita, joissa on sipulia",
-            "Kokonaisia uuniperunoita",
-            "Kylmää perunasalaattia"
+            "Kokonaisia uuniperunoita, joiden päällä on persiljaa",
+            "Kylmää perunasalaattia, jossa on valkoviiniä"
           ],
           "correct_index": 0,
           "evidence_fi": "kuutioituja perunoita, jotka on paistettu sipulin ja valkosipulin kanssa",
@@ -230,8 +230,8 @@
       "own_fi": "Tulet ravintolaan ystäväsi kanssa ilman varausta. Kysy, onko tilaa. Pyydä sitten tarjoilijaa kertomaan yhdestä annoksesta, jota et tunne.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:718ad35c361703672079ac66a8aa991afffb699ede61f6ba945ba8d6ed7e0060"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:667344fe1e35870795b3701eb4c52f67460d326e375ebec026b18c8c466a7943"
       }
     },
     {
@@ -343,8 +343,8 @@
           "prompt_fi": "Yksi asiakas muuttaa tilaustaan. Mitä hän ottaa lohen sijasta?",
           "options_fi": [
             "Selleripihvin",
-            "Possua",
-            "Salaatin"
+            "Possunniskan",
+            "Katkarapusalaatin"
           ],
           "correct_index": 0,
           "evidence_fi": "Vaihdetaan lohi selleripihviin",
@@ -353,8 +353,8 @@
         {
           "prompt_fi": "Mitä asiakkaat juovat?",
           "options_fi": [
-            "Kaikki ottavat vettä.",
-            "Kaksi ottaa kokiksen ja yksi vettä.",
+            "Kaksi ottaa kuplavettä jäillä ja yksi kokiksen.",
+            "Kaksi ottaa tavallista vettä ja yksi kokiksen jäillä.",
             "Yksi ottaa vettä, yksi kokiksen ja yksi kuplavettä."
           ],
           "correct_index": 2,
@@ -445,8 +445,8 @@
       "own_fi": "Olet lounaalla ravintolassa. Tilaa ruoka ja juoma. Kerro myös, mitä et voi syödä. Muuta sitten mielesi ja pyydä tarjoilijaa vaihtamaan annos toiseen.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:a477acf0316e0240ffe0c7f156e667940db0f8c10e3e9319c3fa7d42d9382e13"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:fe1448b6e8f7c94c2fc4955e8013cdeba84bb53a258660c8973344a7617a468f"
       }
     },
     {
@@ -521,8 +521,8 @@
         {
           "prompt_fi": "Onko alkuruuassa sipulia?",
           "options_fi": [
-            "On, mutta vain vähän.",
-            "Tarjoilija ei tiedä.",
+            "On, ja tarjoilija lupaa vaihtaa annoksen.",
+            "Ehkä. Tarjoilija lähtee kysymään keittiöstä.",
             "Ei ole. Tarjoilija on kysynyt keittiöltä."
           ],
           "correct_index": 2,
@@ -612,8 +612,8 @@
       "own_fi": "Olet ravintolassa ja saat annoksen, jossa on jotain, mitä et voi syödä. Kerro ongelmasta tarjoilijalle ja pyydä uusi annos.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:60298428d9c06bb09a4fd0ec5666023cd13063ea6ff1a7e6b3176fcbde497fec"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:06dd8351c76daaf33e9b622b89ccf3a1791bf61ec45f35c6aadfc2ffb6977079"
       }
     },
     {
@@ -733,8 +733,8 @@
         {
           "prompt_fi": "Mitä tarjoilija tuo asiakkaalle, jonka annoksessa oli sipulia?",
           "options_fi": [
-            "Pelkkää riisiä",
-            "Rahat takaisin",
+            "Suolasirottimen",
+            "Vaniljamuffinssin",
             "Uuden lohiannoksen"
           ],
           "correct_index": 2,
@@ -755,9 +755,9 @@
         {
           "prompt_fi": "Miksi yksi asiakas ei ota omenastruudelia?",
           "options_fi": [
-            "Se on loppunut.",
+            "Hän ei pidä lehtitaikinasta.",
             "Hän on allerginen omenalle.",
-            "Hän ei syö jälkiruokia."
+            "Hän on jo aivan kylläinen."
           ],
           "correct_index": 1,
           "evidence_fi": "mä oon allerginen omenalle",
@@ -842,8 +842,8 @@
       "own_fi": "Tarjoilija kysyy, miltä ruoka maistui. Kerro, mikä oli hyvää ja mikä ei. Kysy sitten jälkiruuasta ja kerro, mille olet allerginen.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:c47af9e184e4dd51aff168b0640e428ac3b2519b7fb573e60697ec6fb9ccd38e"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:1171970955bd46dde32075cf8da378a1fe0c52fbb93130c255eaac75719416c1"
       }
     },
     {
@@ -942,8 +942,8 @@
         {
           "prompt_fi": "Mitä olisi voinut tapahtua, jos asiakas ei olisi huomannut sipulia?",
           "options_fi": [
-            "Hän olisi maksanut liikaa.",
-            "Hän olisi myöhästynyt töistä.",
+            "Hän olisi joutunut odottamaan kauemmin.",
+            "Hän olisi saanut väärän jälkiruuan.",
             "Hänen vatsansa olisi tullut kipeäksi."
           ],
           "correct_index": 2,
@@ -1058,8 +1058,8 @@
       "own_fi": "Olet ravintolassa, ja tilauksessasi on ollut jo kaksi virhettä. Kerro tarjoilijalle kohteliaasti, mitä on tapahtunut ja mitä toivot.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:37ef9cb6d1538bd78a05bb11b61100e128eb8a8cc69e2f2cbb82bb5184fa2768"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:8dadf0c130d2004aefc2e1b38ceaa95f4756982de5db4e21bf2ac5408d3a2730"
       }
     },
     {
@@ -2123,9 +2123,9 @@
         {
           "prompt_fi": "Millainen sää on?",
           "options_fi": [
-            "Aurinkoinen",
+            "Lämmin ja aurinkoinen",
             "Huono ja märkä",
-            "Hyvin kylmä"
+            "Kylmä mutta kuiva"
           ],
           "correct_index": 1,
           "evidence_fi": "Tuol on kyllä aika huono sää",
@@ -2135,8 +2135,8 @@
           "prompt_fi": "Miksi perhe odottaa hetken?",
           "options_fi": [
             "Pöytä vapautuu vasta hetken päästä.",
-            "Keittiö ei ole vielä auki.",
-            "Yksi perheenjäsen puuttuu."
+            "Keittiö avataan vasta myöhemmin.",
+            "Yksi perheenjäsen on vielä autossa."
           ],
           "correct_index": 0,
           "evidence_fi": "vapautuu just kohta yks pöytä",
@@ -2145,8 +2145,8 @@
         {
           "prompt_fi": "Mitä lapsi haluaisi syödä?",
           "options_fi": [
-            "Kalakeittoa",
-            "Salaattia",
+            "Samaa lohta kuin kotona",
+            "Kevyen gluteenittoman annoksen",
             "Hampurilaisen ja ranskalaisia"
           ],
           "correct_index": 2,
@@ -2233,8 +2233,8 @@
       "own_fi": "Tulet lounaalle perheesi kanssa ilman varausta. Kysy, onko tilaa neljälle. Kerro sitten, mitä kukin teistä haluaisi syödä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:0c75128d0ed13176be49fc1ae1d2ccdbaf889bc2e3e3c1214398b6c00e8c3259"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:596de6bf701e2a409b57d651242dcbba8091835b73cb111785ebf05e259c8382"
       }
     },
     {
@@ -2278,8 +2278,8 @@
         {
           "prompt_fi": "Mitä lounaan hintaan kuuluu?",
           "options_fi": [
-            "Pääruoka ja juoma",
-            "Kolme eri pääruokaa",
+            "Pääruoka, juoma ja lasten annos",
+            "Keitto ja kolme eri pääruokaa",
             "Alkuruoka, pääruoka ja jälkiruoka"
           ],
           "correct_index": 2,
@@ -2370,8 +2370,8 @@
       "own_fi": "Olet lounasravintolassa. Kysy, mitä lounaan hintaan kuuluu ja mitä tänään on tarjolla. Kysy myös pienempää annosta lapselle.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:dee8b44296698d10e31d5ffabc784b4cabde5fe69361dacf9942c51f65e12cbe"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:f52ff5defcea6d0eec523601ac1f442d75c4894a1a3a42959fbbf6db61471f48"
       }
     },
     {
@@ -2528,7 +2528,7 @@
           "options_fi": [
             "Se on vegaaninen ja halpa.",
             "Se on kevyt ja gluteeniton.",
-            "Siinä on lohta."
+            "Siinä on lohta ja perunaa."
           ],
           "correct_index": 1,
           "evidence_fi": "Meidän kevyin ruoka on toi vuohenjuustosalaatti ja se on myös gluteeniton",
@@ -2622,8 +2622,8 @@
       "own_fi": "Olet lounaalla. Kerro, millaista ruokaa haluat ja mitä et syö. Pyydä tarjoilijaa auttamaan valinnassa ja tilaa myös juoma.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:4d7bbc09bc6f62c44042186e23565d24ad381a559035aa3f048afe5b1ef0e28b"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:d956f9d963fc1f5a5271e4457440af6e7a9d23508e53c967c9cc171ba1a1c8d4"
       }
     },
     {
@@ -2721,8 +2721,8 @@
         {
           "prompt_fi": "Mitkä maut isoäidin mielestä sopivat yhteen?",
           "options_fi": [
-            "Kala ja sitruuna",
-            "Tomaatti ja juusto",
+            "Verkkomeloni ja paprika",
+            "Tomaatti ja vuohenjuusto",
             "Hunaja ja vuohenjuusto"
           ],
           "correct_index": 2,
@@ -2849,8 +2849,8 @@
       "own_fi": "Kerro ystävällesi ravintolasta, jossa kävit. Mitä söit? Mistä pidit ja mistä et pitänyt? Kerro myös, miksi.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:0582c3160ffe467417f90960976f161e58b56e645761f3454455f0df310ef8ed"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:b0303005a3bc21c787be6a50830c3a14fd442e5515e73862eb91929483835603"
       }
     },
     {
@@ -3137,7 +3137,7 @@
           "options_fi": [
             "Lounassetelillä",
             "Käteisellä",
-            "Puhelimella"
+            "Pankkikortilla"
           ],
           "correct_index": 0,
           "evidence_fi": "oman aterian lounarilla",
@@ -3249,8 +3249,8 @@
       "own_fi": "Pyydä lasku. Kerro, että haluat maksaa oman osasi erikseen, ja kysy, käykö lounasseteli. Kiitä lopuksi ja kerro, mitä pidit ruuasta.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:34b71d29fb99921a61c1e5c919a453e555e1f4726a4c2c4df10e4e027eacedac"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:b0beb6f46fd7cecc2fba6cbbd37aa52dc206873571cd874f7a73f10d635662dd"
       }
     }
   ]
