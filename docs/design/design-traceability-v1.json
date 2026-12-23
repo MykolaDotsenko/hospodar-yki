@@ -770,6 +770,10 @@
         {
           "file": "apps/web/e2e/video-lesson.spec.ts",
           "contains": "video lesson in parts (UIO-02): a real playback stops by itself after a paragraph, then the question comes (Chromium decodes the video)"
+        },
+        {
+          "file": "apps/web/src/content/novellas.test.ts",
+          "contains": "a long story can be heard in parts: each question is about the part just heard, and a part ends where a paragraph ends"
         }
       ],
       "gap": "Built 22.12.2026 for LEARN listening as an optional way to listen («Частинами»), chosen before the first answer: the recording stops by itself at the end of a part (a subtitle cue end = a script paragraph; one cue after the answer where that does not run into the next answer), its position is kept, the question about what was just heard comes only after the part was played to the boundary, then the recording goes on; replay of a part is free; text and keys stay hidden, so the answers are scored as independent first answers like after the whole recording. Limits: only the four LEARN long lessons and, since 23.12.2026, the three open-licence videos have cues and answer evidence; YouTube is link-only and cannot be paused by the app; the pause tells the learner that the answer was in the part just heard, which a whole-recording listen does not; boundaries come from cue timestamps and nobody checked by ear that every stop falls in a pause (Chromium test: one boundary); one synthetic voice. The comparison with listening to the whole recording (PSY-E01, UX-I studies) is NOT RUN. EXAM never uses it."
@@ -4946,9 +4950,17 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "human-voiced story is a listening mission with credit; options are not always in the first position"
+        },
+        {
+          "file": "apps/web/e2e/novella.spec.ts",
+          "contains": "story read aloud (CURATED-09): own answers without the text; then the line being said, the quotes in the text and an own turn aloud"
+        },
+        {
+          "file": "apps/web/src/content/novellas.test.ts",
+          "contains": "every saved story is a listening lesson with its own captions, writer, licence and source; a reader is named only where the publisher names one; none is exam or delayed-check material"
         }
       ],
-      "gap": "Literary human readings + dialects; modern puhekieli dialogues not yet licensed (AUD-01)."
+      "gap": "Literary human readings, dialects, FLEURS sentences in several voices, three videos of real speakers and 20 easy-Finnish stories in one reading voice; modern puhekieli dialogues between people not yet licensed (AUD-01)."
     },
     {
       "id": "QL-03",
@@ -6133,6 +6145,10 @@
         {
           "file": "apps/web/src/content/externalMissionPlaces.test.ts",
           "contains": "everyday video intake: four distinct link-only missions and a publisher-sourced timed work segment"
+        },
+        {
+          "file": "apps/web/src/content/novellas.test.ts",
+          "contains": "every saved story is a listening lesson with its own captions, writer, licence and source; a reader is named only where the publisher names one; none is exam or delayed-check material"
         }
       ],
       "gap": "The rule is guarded (CI fails on an unregistered unused material or a stale entry). Connected 16.11.2026: 31 of 37 synthetic recordings (18 theme lessons in their places + 2 inference texts; slower/faster versions as after-answer replays); 6 recordings of the withheld delayed-check texts are HELD_OUT. The 120 corpus form items (UD Finnish FTB, CC BY 4.0) are practice cards «Форма слова в реченні» (self-compared, never scored, source named). Tense and clock lessons are practice cards «Час дієслова й годинник» with the timeline and clock pictures after the attempt. The video exercises are each open video's questions in the media library (Finnish, Ukrainian on request, no key); the writing rubric's criteria labels (no weights) are a wider self-check on the rewrite step. The 12 masterclasses are a lesson type «Майстер-класи» (two keyed questions as reading, then own repair, own answer before the model, new situation without either; listening masterclasses open their recording's own lesson). «Де вчитися далі» in the media library: publisher series, Yle Areena episodes and open materials as link rows (admitCatalogLink: https, reviewed learning hosts, not official YKI; the competitor platforms in independent-sources.json are comparison-only and never shown). The 27 saved missions with an external source (OPH Päivää!, Helppoa suomea, VIERKO, Kielibuusti) are a lesson type «Місії із зовнішніми джерелами»: link only, own words first, the publisher's teacher answer page only after, a new situation, nothing scored; their Finnish task drafts are reviewable (REVIEWABLE_SOURCE_CATALOGS: three reviewer banks; apply and publish scripts accept these three sources/ files and no other) and reach a release build only once published. «Як виглядає іспит» on the rehearsal set-up screen (never inside an attempt): OPH pages, SOLKI organizer examples and practice videos with the time their model answers start; the A1–A2 story videos are left out. External-source missions also appear in their life places (21 of 27; 6 general ones stay in the missions list only): an editorial place map kept in apps/web so the catalogs' review hashes do not change; they never count as a door, key or YKI map cell. The YKI listening audio guide is connected too: on the rehearsal set-up screen (only with listening chosen, never inside an attempt) 14 publisher pages (VIERKO/aoe.fi, Kielibuusti, Yle, Sitra, Selkosanomat, Papunet), link-only, grouped warm-up / B1 / stretch by their level label, each labelled not an exam simulation, with the catalog's listening routine (first without text → gist and details → again → text on the publisher page → a new recording); the two script downloads are refused. Still registered: 2 logo variants (not for learners), 3 link catalogs (recording lists, exercises, a research index), 1 synthesis source. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
@@ -6218,6 +6234,10 @@
         {
           "file": "apps/web/e2e/video-lesson.spec.ts",
           "contains": "video lesson (A11Y-03, CURATED-10): a real speaker, own answers without captions; then the keys, the captions on, the quotes in the text and an own turn aloud; scored as own answers"
+        },
+        {
+          "file": "scripts/tests/test_validate_human_novellas.py",
+          "contains": "test_refuses_wrong_times_order_and_speed"
         }
       ],
       "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). Since 20.12.2026, 46 Finnish-language situational YouTube videos (in media round 3: 17 more catalog videos and 11 new ones found by web search, title and channel confirmed by oEmbed, for culture, environment, housing, society and identity, which had few) of the catalog are learning missions in their life places (own answer about what was heard → self-check after a second viewing → new situation without the video → recall in 1/3/7 days; ungraded; link only; tasks written from title, channel and topic tags — the task author did not watch the videos; separate AI-editor check); the other 54 of the 100 catalog links (two link-only outdoor videos of the parallel intake are missions too) stay in the media library (four Daily Finnish videos answered 401 on oEmbed and were left out). Nine long videos name one part by the catalog's chapter time (publisher chapter titles where the description gives them, otherwise an editorial label); the link opens the watch page at that time with YouTube's own «t» parameter, and the self-check offers the same part again; the times come from the catalog, not from playback — a person must confirm them. The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication. The second intake of 20.12.2026 added three further photo missions, six CC BY transport voice missions and six link-only videos, including two publisher-described interviews; verified source metadata and chapter starts are not a playback check. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. No automatic recurring search is claimed. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: Finnish captions, listening lessons, places and an own turn aloud for the three licensed videos that could not be played before (sources/audio/SEARCH-ROUND-2026-12-23-VIDEO.md)."
@@ -6764,6 +6784,10 @@
         {
           "file": "apps/web/src/content/course.test.ts",
           "contains": "every grammar discovery set and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time"
+        },
+        {
+          "file": "apps/web/src/content/novellas.test.ts",
+          "contains": "the course by themes gives a story at its own level: fourteen units listen to one, each story once"
         }
       ],
       "gap": "«Курс за темами» since 22.12.2026: 27 units (nine places at A2.2, B1 and B1+), six steps each, a new situation seven days after the last step. Since 23.12.2026 a B1 unit has two grammar sets and a B1+ unit also a set of sentences in two natural voices. The stage is the author's estimate of the materials, not a measured level of the learner; the starting diagnostic does not advise a stage; each unit returns once; no learning effect is measured."
@@ -15051,9 +15075,17 @@
         {
           "file": "apps/web/e2e/structured-input.spec.ts",
           "contains": "what an ending decides: by ear the sentence is hidden and cannot be answered before it sounds; asking for the text counts as reading, and the screen names the synthetic voice"
+        },
+        {
+          "file": "apps/web/e2e/novella.spec.ts",
+          "contains": "story read aloud (CURATED-09): own answers without the text; then the line being said, the quotes in the text and an own turn aloud"
+        },
+        {
+          "file": "apps/web/src/content/novellas.test.ts",
+          "contains": "every saved story is a listening lesson with its own captions, writer, licence and source; a reader is named only where the publisher names one; none is exam or delayed-check material"
         }
       ],
-      "gap": "Graded reading library A2.2→B2.1 (43 texts), each with a read-aloud recording (58 min; ONE synthetic voice, not checked by ear — not multi-talker audio), and a small pool of listening lessons; no graded library of human recordings; levels not calibrated on learners."
+      "gap": "Graded reading library A2.2→B2.1 (43 texts), each with a read-aloud recording (58 min; ONE synthetic voice, not checked by ear — not multi-talker audio), and a small pool of listening lessons; since 23.12.2026 also 20 easy-Finnish short stories read by a person (A2.2 6, B1 13, B1+ 1; 96 min; one slow reading voice, captions aligned automatically and not checked by ear); levels not calibrated on learners."
     },
     {
       "id": "feedback-uptake-not-rewriting",
@@ -15394,7 +15426,7 @@
           "contains": "spoken forms in a formal message: named next to the learner's own text only after the draft is in, as a cue for the own rewrite; a text without them and a message to a friend get no such line"
         }
       ],
-      "gap": "Since 22.12.2026 «Відкрий правило сам(а)» has a third group «Як говорять — і як пишуть»: 7 sets of attested colloquial sentences (UD Finnish-FTB, CC BY 4.0): what was said is answered first, without translation → rule → pairs with standard counterparts written for the app → the learner writes the standard form of a held-out sentence → key → own message in standard Finnish (ungraded) → day-7 check on another sentence. Colloquial forms left in that message, and in a formal message of the writing clinic, are named from a closed list as a cue, never a score. Proofread by the AI language editor (round 2026-12-22-spoken). Four sets lead to existing Kielibuusti recordings where the publisher's script has the form. Still open: the same sentence spoken and read by human speakers side by side (paired audio), regional varieties beyond a mention, more than one voice per form; the transport recordings' exact wording is not verified by ear; no delayed transfer to real conversations measured.",
+      "gap": "Since 22.12.2026 «Відкрий правило сам(а)» has a third group «Як говорять — і як пишуть»: 7 sets of attested colloquial sentences (UD Finnish-FTB, CC BY 4.0): what was said is answered first, without translation → rule → pairs with standard counterparts written for the app → the learner writes the standard form of a held-out sentence → key → own message in standard Finnish (ungraded) → day-7 check on another sentence. Colloquial forms left in that message, and in a formal message of the writing clinic, are named from a closed list as a cue, never a score. Proofread by the AI language editor (round 2026-12-22-spoken). Four sets lead to existing Kielibuusti recordings where the publisher's script has the form. Still open: the same sentence spoken and read by human speakers side by side (paired audio), regional varieties beyond a mention, more than one voice per form; the transport recordings' exact wording is not verified by ear; no delayed transfer to real conversations measured. One of the stories read aloud (23.12.2026, «Hyrisen kuin moottori») is written in colloquial Finnish, with eight glossed words; it has no paired standard version.",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
@@ -15625,9 +15657,13 @@
         {
           "file": "apps/web/e2e/video-lesson.spec.ts",
           "contains": "video lesson in parts (UIO-02): a real playback stops by itself after a paragraph, then the question comes (Chromium decodes the video)"
+        },
+        {
+          "file": "apps/web/e2e/novella.spec.ts",
+          "contains": "story read aloud (CURATED-09): own answers without the text; then the line being said, the quotes in the text and an own turn aloud"
         }
       ],
-      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE (the screen says so). Since 22.12.2026 it comes from known moments of the recording where they exist: for the 23 synthetic theme recordings the measured start of every sentence (assets/audio/tts/harri/sentence-starts.json: each sentence synthesised alone with the same Piper speaker, shares scaled to the real length, 69 of 193 starts confirmed by a silence in the recording itself; bound to the transcript and recording by hash; NOT checked by ear), for the four long lessons the subtitle cue that holds the quote; a recording with neither still uses the sentence's share of the transcript. The replay begins one second before that start. Every LEARN recording whose transcript is its own script now has it: the inference-text recordings, the four long lessons (16 quotes, AI-editor round 2026-12-22-listening) and, since 22.12.2026, the nine theme dialogues and nine theme notices (36 quotes, round 2026-12-22-evidence). The LibriVox story has none: its transcript is the printed book, not a transcription of the reading. Not yet: word-level alignment, and any check of the starts by ear (needs a person). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: three open-licence videos of real speakers (1–3 minutes) are listening lessons too, with captions, parts, quotes and replays; nobody checked their captions or times by listening."
+      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE (the screen says so). Since 22.12.2026 it comes from known moments of the recording where they exist: for the 23 synthetic theme recordings the measured start of every sentence (assets/audio/tts/harri/sentence-starts.json: each sentence synthesised alone with the same Piper speaker, shares scaled to the real length, 69 of 193 starts confirmed by a silence in the recording itself; bound to the transcript and recording by hash; NOT checked by ear), for the four long lessons the subtitle cue that holds the quote; a recording with neither still uses the sentence's share of the transcript. The replay begins one second before that start. Every LEARN recording whose transcript is its own script now has it: the inference-text recordings, the four long lessons (16 quotes, AI-editor round 2026-12-22-listening) and, since 22.12.2026, the nine theme dialogues and nine theme notices (36 quotes, round 2026-12-22-evidence). The LibriVox story has none: its transcript is the printed book, not a transcription of the reading. Not yet: word-level alignment, and any check of the starts by ear (needs a person). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: three open-licence videos of real speakers (1–3 minutes) are listening lessons too, with captions, parts, quotes and replays; nobody checked their captions or times by listening. The 20 stories read aloud (23.12.2026) have quotes and replays from the caption line of each quote; their times come from automatic alignment, nobody checked them by ear."
     },
     {
       "id": "finnish-quantity-dual-track",
@@ -15837,7 +15873,7 @@
           "contains": "library read-aloud: every library text has a recording made from exactly its printed title and text"
         }
       ],
-      "gap": "43 original texts (A2.2 10, B1.1 11, B1.2 12, B2.1 10); levels are the authors' grading, not calibrated on learners; the audio version is one synthetic voice nobody has listened to (human recordings wait for people); study R-L04 (graded extensive reading vs time-matched short reading, day-14 unseen inference) NOT RUN."
+      "gap": "43 original texts (A2.2 10, B1.1 11, B1.2 12, B2.1 10); levels are the authors' grading, not calibrated on learners; the audio version is one synthetic voice nobody has listened to (human recordings wait for people); study R-L04 (graded extensive reading vs time-matched short reading, day-14 unseen inference) NOT RUN. 23.12.2026: twenty easy-Finnish stories read aloud by a person are listening lessons whose text opens after the answers; they are not part of the reading count."
     },
     {
       "id": "finnish-morph-contrast",
@@ -16457,6 +16493,10 @@
         {
           "file": "apps/web/e2e/reading-library.spec.ts",
           "contains": "reading library by ear (comprehensible-input, extensive-reading): «Читати одразу» is the default and unchanged; «Спершу послухати» opens the recording without the text or the questions, names the synthetic voice nobody listened to, starts nothing by itself and stores nothing; the text and the frozen-first-answer questions follow, the recording returns beside the text only after the keys; a resumed reading never starts by ear"
+        },
+        {
+          "file": "apps/web/e2e/novella.spec.ts",
+          "contains": "story read aloud (CURATED-09): own answers without the text; then the line being said, the quotes in the text and an own turn aloud"
         }
       ]
     },

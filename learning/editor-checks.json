@@ -4651,6 +4651,244 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-novellas",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-novellas.md",
+      "not_checked_uk": "На слух записів ніхто не звіряв. Тексти новел чужі й не редагувалися. У курсі перевірено лише рівень доданих новел, а не всі тексти блоку.",
+      "files": [
+        "learning/exercises/b1/audio-long/human-novellas-v1.json",
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-paivan-yllatys"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-ihan-yksinkertaista"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-sola-ravintolassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-lampimampi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-minusta-tulee-myyja"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-mina-pidan-kokkaamisesta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-leo-ja-mats"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-uusi-koti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-autohallin-siivouspaiva"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-hoitaja-puhelimessa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-cola-maistuu-ihmeelta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-mahmud-ja-tyokaverin-sormi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-hoitaja-nakee-kaiken"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-hengeton"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-serhiin-unelma"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-unelmia-tietokoneluokassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-mina-ymmarsin-kaiken"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-arviointi-yllattaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-aina-kannattaa-yrittaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-hyrisen-kuin-moottori"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-paivan-yllatys"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-ihan-yksinkertaista"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-sola-ravintolassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-lampimampi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-minusta-tulee-myyja"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-mina-pidan-kokkaamisesta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-leo-ja-mats"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-uusi-koti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-autohallin-siivouspaiva"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-hoitaja-puhelimessa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-cola-maistuu-ihmeelta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-mahmud-ja-tyokaverin-sormi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-hoitaja-nakee-kaiken"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-hengeton"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-serhiin-unelma"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-unelmia-tietokoneluokassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-mina-ymmarsin-kaiken"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-arviointi-yllattaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-aina-kannattaa-yrittaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-novella-hyrisen-kuin-moottori"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-identity"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

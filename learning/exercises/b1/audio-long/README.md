@@ -17,11 +17,12 @@
 
 **Також 1 повний людський MP3 2:38,6:** [Todellinen prinsessa](../../../../assets/audio/human/short-stories/todellinen-prinsessa-cygnaeus.mp3), диктор Cygnaeus, і [повний фінський друкований текст](../../../../assets/audio/human/short-stories/todellinen-prinsessa-original-text-fi.txt) за Project Gutenberg. Запис історичної казки — **B1+/B2, літературна фінська**, не приклад сучасного YKI. Друкований текст не є синхронізованими субтитрами; можливий вступ/відмінності в читанні.
 
-**Поточна загальна бібліотека: 85 реальних аудіофайлів** — [assets/audio/library.json](../../../../assets/audio/library.json). Перевірка тривалості та хешів 6 нових OGG пройшла в workflow збірки.
+**Уся бібліотека: 545 аудіофайлів** (станом на 23.12.2026) — [assets/audio/library.json](../../../../assets/audio/library.json). Перевірка тривалості та хешів 6 нових OGG пройшла в workflow збірки.
 
 
 
 - [course-lessons-v1.json](course-lessons-v1.json): 3 записи рівня B1+ для курсу за темами (22.12.2026) — як змінюють прізвище (радіорозмова), однокімнатна чи кімната у спільному житлі, що сказати на розмові про розвиток на роботі. Тривалість 142–153 с, по 4 питання, у кожного — цитата «де це сказано». Один синтетичний голос на всі ролі; на слух ніхто не перевіряв. Збірка й перевірка: [scripts/render_course_listening.py](../../../../scripts/render_course_listening.py) (`--check` у CI).
+- [human-novellas-v1.json](human-novellas-v1.json): 20 уроків A2.2–B1+ на [новелах простою фінською](../../../../assets/audio/human/selkonovellit/manifest.json), які читає людина (CC BY-SA 4.0, 23.12.2026): 108 питань із цитатами, завдання «Тепер ти». Слова пояснено в [listening-glosses-v1.json](listening-glosses-v1.json); перевірка — [validate_human_novellas.py](../../../../scripts/validate_human_novellas.py).
 - [source-lessons.json](source-lessons.json): 6 повних фінських сценаріїв, 24 запитання з правильними відповідями й українськими поясненнями.
 - [lessons.json](lessons.json) створюється після успішного аудіоімпорту: реальна тривалість, пов'язані файли й контрольні суми. Поки не створений, фізичні файли не зараховувати.
 - [assets/audio/long/b1](../../../../assets/audio/long/b1): кожна історія у форматі **OGG**, точний **.txt транскрипт**, **.vtt субтитри**, часові межі яких взято з фактично згенерованих сегментів.

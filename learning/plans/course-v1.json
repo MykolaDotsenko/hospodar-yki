@@ -36,7 +36,8 @@
         {
           "kind": "listening",
           "ids": [
-            "01-mina-ja-taustani-dialogue"
+            "01-mina-ja-taustani-dialogue",
+            "novella-mina-pidan-kokkaamisesta"
           ]
         },
         {
@@ -70,8 +71,8 @@
       "return_id": "b1-clinic-013",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:c75e7168cdd64041542af83fa255c26a2709e96cee7e5795b197b019c7bb7e36"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:322950f39729f9cb1649a27727facd8595fac9ba6d248f302c90e9c92694b29c"
       }
     },
     {
@@ -142,7 +143,8 @@
         {
           "kind": "listening",
           "ids": [
-            "03-kaupat-ja-palvelut-dialogue"
+            "03-kaupat-ja-palvelut-dialogue",
+            "novella-sola-ravintolassa"
           ]
         },
         {
@@ -176,8 +178,8 @@
       "return_id": "a2-picture-parcel-locker",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:a635c0628111afc23ff4606ea67f93aa41e3549188c78b29f2f972623be716a1"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:a83828e94c14832b37be99fa5ebb6789c50d904b2eeb831dc205c4e251759677"
       }
     },
     {
@@ -195,7 +197,8 @@
         {
           "kind": "listening",
           "ids": [
-            "04-kulttuuri-dialogue"
+            "04-kulttuuri-dialogue",
+            "novella-ihan-yksinkertaista"
           ]
         },
         {
@@ -229,8 +232,8 @@
       "return_id": "a2-picture-library-reservations",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:5293a09cdabf04bcbf8ceecaadf76ab3262bfafbc6301b3eff056adcd727472c"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:5cda3e5b29b0f0059fcab7edaa04c8b51b3494cf303427b1c4380921ab1faf80"
       }
     },
     {
@@ -248,7 +251,8 @@
         {
           "kind": "listening",
           "ids": [
-            "05-matkustaminen-dialogue"
+            "05-matkustaminen-dialogue",
+            "novella-paivan-yllatys"
           ]
         },
         {
@@ -282,8 +286,8 @@
       "return_id": "a2-picture-tram-winter",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:24c58c4d4da93977cda4a8e169e073818aecb3622534a4dedb64587f2b9c0a01"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:05fe3871690e100840e452dc636591c1e7b195cd1b0cdd61e81bd401b0d56086"
       }
     },
     {
@@ -354,7 +358,8 @@
         {
           "kind": "listening",
           "ids": [
-            "07-tyo-dialogue"
+            "07-tyo-dialogue",
+            "novella-minusta-tulee-myyja"
           ]
         },
         {
@@ -388,8 +393,8 @@
       "return_id": "a2-picture-construction-site",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:9ebd3cfde2fb14fbc7146bb3f2abc311530c0d5f3cf4ce86c1bec84f692ba9a8"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:5332942fd8294ae6bfbc4c76e59083cb64128d193e9ddd298bf488a55cc277e2"
       }
     },
     {
@@ -407,7 +412,8 @@
         {
           "kind": "listening",
           "ids": [
-            "08-ymparisto-dialogue"
+            "08-ymparisto-dialogue",
+            "novella-lampimampi"
           ]
         },
         {
@@ -441,8 +447,8 @@
       "return_id": "a2-picture-ecopoint",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:039b19239d12d31ebb55821d0bcca3a91274e3e67a7d7fc982928a7dc7181dd8"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:10887f56595216577ed2421b9bd316605a594b2f99fb662ab41ac972a249035f"
       }
     },
     {
@@ -513,7 +519,8 @@
         {
           "kind": "listening",
           "ids": [
-            "01-mina-ja-taustani-notice"
+            "01-mina-ja-taustani-notice",
+            "novella-serhiin-unelma"
           ]
         },
         {
@@ -548,8 +555,8 @@
       "return_id": "b1-react-007",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:2dd0e6219fda97f55e7ddc25fceafc045155dcc9179e2f9404ac462187a46623"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:b61a1b9add5d4c7e1383040c2e0091c997fd7f3ee6eb9fcdae9b9f6ebc623a5d"
       }
     },
     {
@@ -567,7 +574,8 @@
         {
           "kind": "listening",
           "ids": [
-            "02-koti-ja-asuminen-notice"
+            "02-koti-ja-asuminen-notice",
+            "novella-leo-ja-mats"
           ]
         },
         {
@@ -602,8 +610,8 @@
       "return_id": "b1-picture-laundry-reservation",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:c3f50035abfa66401496c0ae3e9ae84596454491bdc75bdc98e21591ba861418"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:ff126ac284d68e48a4fd56c8c7924073ecda38c6daf7b653381b58c2e96dc0f2"
       }
     },
     {
@@ -621,7 +629,8 @@
         {
           "kind": "listening",
           "ids": [
-            "03-kaupat-ja-palvelut-notice"
+            "03-kaupat-ja-palvelut-notice",
+            "novella-hengeton"
           ]
         },
         {
@@ -656,8 +665,8 @@
       "return_id": "b1-picture-local-services",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:ec414d1559397f559a22a35f427b03d2561e246b0a891b1847eabd9bc34832c0"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:1a0e05e38361d1ce71cf80405d2aa8952a931fa4d192830b529b60ab313d2b9a"
       }
     },
     {
@@ -675,7 +684,8 @@
         {
           "kind": "listening",
           "ids": [
-            "04-kulttuuri-notice"
+            "04-kulttuuri-notice",
+            "novella-uusi-koti"
           ]
         },
         {
@@ -710,8 +720,8 @@
       "return_id": "b1-picture-sauna-sign",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:04c99e8496fc5be09d803b3d64fc5cd26f70d62b96ffbf5a1899be607cc76cea"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:17b382748c05304a60a938d0ff5032a02a46ccf7769c41e33799608c5f26399f"
       }
     },
     {
@@ -783,7 +793,8 @@
         {
           "kind": "listening",
           "ids": [
-            "06-terveys-ja-hyvinvointi-notice"
+            "06-terveys-ja-hyvinvointi-notice",
+            "novella-mahmud-ja-tyokaverin-sormi"
           ]
         },
         {
@@ -818,8 +829,8 @@
       "return_id": "b1-picture-emergency",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:b055276aa08dc2793f5ef31a217d69f3469d0f19dc45a3926f9678b2f18db902"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:d7fe910635d57be7b3ee17e366cf846b2bf7dfdafd3a10819e41b1f68a5e2ebd"
       }
     },
     {
@@ -837,7 +848,8 @@
         {
           "kind": "listening",
           "ids": [
-            "07-tyo-notice"
+            "07-tyo-notice",
+            "novella-hoitaja-puhelimessa"
           ]
         },
         {
@@ -872,8 +884,8 @@
       "return_id": "b1-picture-woodturning",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:c6e1832f09e70dd63efef85848b8537235d578d50b5a556699fed71267647264"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:4e7f5bea57406a1040d8fb7c397db0a6bc2fc866216fb8cb4017bb6c22e1e51d"
       }
     },
     {
@@ -945,7 +957,8 @@
         {
           "kind": "listening",
           "ids": [
-            "09-yhteiskunta-notice"
+            "09-yhteiskunta-notice",
+            "novella-arviointi-yllattaa"
           ]
         },
         {
@@ -980,8 +993,8 @@
       "return_id": "b1-picture-police",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:542130b57f0c0cffa133e352e713d63e68808b06bf2416b2505cd6d63b35a140"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:d361caa46eff3773847c44fe396502210ed9a438957430951eeae3688c5c46e2"
       }
     },
     {
@@ -999,7 +1012,8 @@
         {
           "kind": "listening",
           "ids": [
-            "b1plus-nimi"
+            "b1plus-nimi",
+            "novella-hyrisen-kuin-moottori"
           ]
         },
         {
@@ -1034,8 +1048,8 @@
       "return_id": "opinion-002",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:86ac08e66fe5de724762e4d001522e382b7247cb87d80b4e37b426c3011e7d1b"
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:567b0cf03d4ee4698114365bacf2388589e426aa51ddf1affe5f86a67394cdd5"
       }
     },
     {

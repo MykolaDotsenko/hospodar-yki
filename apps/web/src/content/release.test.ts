@@ -7,6 +7,8 @@ import editorChecks from "../../../../learning/editor-checks.json";
  * learners every LEARN unit except the ones a language editor withheld for a named defect; what is not proofread yet keeps
  * its «ще не вичитано» note. Every pool a learner screen draws from is loaded once as a release build and once as beta.
  */
+/** The first load reads and transforms every content file of the app; on a busy machine that alone takes more than the default 5 s. */
+vi.setConfig({ testTimeout: 30_000 });
 afterEach(() => { vi.unstubAllEnvs(); vi.doUnmock("../../../../learning/exercises/b1/grammar/contextual-cloze.json"); vi.resetModules(); });
 
 async function pools(channel: "beta" | "release") {

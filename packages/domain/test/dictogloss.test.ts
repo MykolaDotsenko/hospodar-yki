@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { dictoglossEvidence, dictoglossReducer, cueParagraphs, dictoglossView, markShared, nextDictoglossCue, parseVttCues, startDictogloss,
+import { captionLineAt, dictoglossEvidence, dictoglossReducer, cueParagraphs, dictoglossView, markShared, nextDictoglossCue, parseVttCues, startDictogloss,
   DICTOGLOSS_MAX_LISTENS, type DictoglossSession } from "../src/index.ts";
 
 const vtt = readFileSync(new URL("../../../assets/audio/long/b1/b1long-03-verkkokaupan-palautus.vtt", import.meta.url), "utf8");
@@ -23,6 +23,11 @@ describe("dictogloss: listen to a segment (max twice) → reconstruct → compar
     expect(cueParagraphs(plain)).toEqual(plain);
     expect(cueParagraphs([])).toEqual([]);
     expect(cueParagraphs([lines[0]!, plain[0]!])).toEqual([lines[0], plain[0]]);          // half-numbered: nothing is guessed
+  });
+  it("names the caption line being said: none before the first, the last one through a pause and to the end", () => {
+    const lines = [{ start: 0.5, end: 2, text: "Otsikko" }, { start: 3, end: 6, text: "Tulen kouluun aikaisin," }, { start: 6, end: 8, text: "ja ovi on kiinni." }];
+    expect([0, 0.5, 1.9, 2.5, 3, 5.99, 6, 60].map(t => captionLineAt(lines, t))).toEqual([-1, 0, 0, 0, 1, 1, 2, 2]);
+    expect(captionLineAt([], 5)).toBe(-1);
   });
   it("the transcript stays hidden until the own reconstruction; at most two listens; writing needs a listen first", () => {
     const cue = parseVttCues(vtt)[0]!;

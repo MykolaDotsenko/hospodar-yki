@@ -62,6 +62,13 @@ export function cueParagraphs(cues: readonly VttCue[]): VttCue[] {
   return out.map(({ start, end, text }) => ({ start, end, text }));
 }
 
+/** The caption line being said at `seconds`: the last one that has started (it stays through the pause after it); -1 before the first. */
+export function captionLineAt(cues: readonly VttCue[], seconds: number): number {
+  let at = -1;
+  for (let i = 0; i < cues.length && cues[i]!.start <= seconds; i++) at = i;
+  return at;
+}
+
 export function startDictogloss(lessonId: string, cue: number): DictoglossSession {
   if (!Number.isInteger(cue) || cue < 0) throw new RangeError("cue");
   return { lessonId, cue, phase: "listen", listens: 0, text: "", judged: null };

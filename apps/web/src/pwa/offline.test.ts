@@ -25,6 +25,10 @@ describe("offline manifest (WEB-05)", () => {
     expect(withVideo.packs.find(p => p.id === "video")).toMatchObject({ bytes: 700, files: [{ url: "assets/jenni-puhekieli-DR7TKUfw.webm" }] });
     expect(withVideo.shell).toContain("assets/jenni-puhekieli.fi-CAFXJ0Zd.vtt");
     expect(withVideo.notOffline.videos).toBe(1);                       // «video-v» still has none
+    // Stories read aloud (long recordings with captions of their own) are a pack apart from the short recordings.
+    const withStory = planOffline([...files, { url: "assets/uusi-koti-DR7TKUfw.mp3", bytes: 5000 }, { url: "assets/uusi-koti.fi-CAFXJ0Zd.vtt", bytes: 90 }, { url: "assets/talk-CAFXJ0Zd.vtt", bytes: 80 }], "abcdef0123456789");
+    expect(withStory.packs.map(p => [p.id, p.files.map(f => f.url), p.bytes])).toEqual([["audio", ["assets/story-y.mp3", "assets/talk-x.ogg"], 10000],
+      ["stories", ["assets/uusi-koti-DR7TKUfw.mp3"], 5000], ["pictures", ["assets/park-z.jpg"], 2000]]);
     expect(() => planOffline(files.filter(f => f.url !== "index.html"), "abcdef0123456789")).toThrow(/index.html/);
     expect(() => planOffline(files, "not-hex")).toThrow();
   });

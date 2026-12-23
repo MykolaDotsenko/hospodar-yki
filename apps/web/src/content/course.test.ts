@@ -28,10 +28,10 @@ describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/cou
       expect(u.back, u.id).not.toBeNull();
       expect(u.steps.flatMap(s => s.tasks.map(t => t.id)), u.id).not.toContain(u.back!.id);
     }
-    for (const u of courseUnits) {                                                    // the list promises «близько години»
+    for (const u of courseUnits) {                                                    // the list promises «від години до півтори»
       const minutes = u.steps.reduce((n, s) => n + courseStepMinutes(s), 0);
-      expect(minutes, u.id).toBeGreaterThanOrEqual(45);
-      expect(minutes, u.id).toBeLessThanOrEqual(75);
+      expect(minutes, u.id).toBeGreaterThanOrEqual(55);
+      expect(minutes, u.id).toBeLessThanOrEqual(90);
     }
     for (const u of plan.items) expect(showsDraft(u.id), u.id).toBe(false);          // every goal is proofread
   });

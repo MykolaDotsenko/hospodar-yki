@@ -1089,6 +1089,16 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Offline:** a separate pack «video»; captions belong to the app shell.
 - **Limits:** nobody checked the captions or their times by listening, and the screen says so; three videos, one speaker each; no delayed check on a video; no effect on listening is measured.
 
+**23.12.2026 – easy-Finnish stories read by a person (comprehensible-input, read-while-listen-scaffold, evidence-guided-listening; CURATED-09, CURATED-10, UIO-02, LEARN-02; QL-02):** twenty short stories of «Opiskelijan hetkiä» (VIERKO 2, aoe.fi, CC BY-SA 4.0; 96 min, A2.2–B1+) are listening lessons. Bank `learning/exercises/b1/audio-long/human-novellas-v1.json`, recordings with captions and `manifest.json` in `assets/audio/human/selkonovellit/`, record `sources/audio/SEARCH-ROUND-2026-12-23-NOVELLAT.md`, editor round `2026-12-23-novellas`.
+- **Lesson:** «Аудіювання» → «Новели живим голосом», grouped by level (`LevelLists`, shared with the photo missions). The steps are those of any long recording: 108 questions with a quote each, eight explained words a story, an own turn aloud at the end (`OwnTurn`, shared with the videos).
+- **Text beside the voice:** `LineNow` shows the caption line being said under the sound player, only when the text may be seen: after the answers, or asked for as recorded help. It is no live region, so a screen reader does not talk over the recording.
+- **Long recordings:** from 3.5 minutes on the screen advises listening in parts; the plan counts their real length (`listeningMinutes`).
+- **Course:** fourteen units have a story of their own level as a second recording. A unit finished before this change asks for that one more task before its new situation opens. Home names the recording the button opens instead of counting «картки».
+- **Not used for:** the exam, the delayed 7/14/30 listening checks and dictogloss.
+- **Offline:** a separate pack «Новели живим голосом» (74.5 MB); captions belong to the app shell.
+- **Guard:** `scripts/validate_human_novellas.py` (the publisher's exact files, writers, licence, caption order and speed, quotes and explained words really said).
+- **Limits:** nobody has listened to the recordings or captions, and the screen says so; one slow reading voice, not conversation; the publisher names the reader of five stories only; levels are an editorial estimate; no effect on listening is measured.
+
 **23.12.2026 – one sentence in two voices (high-variability-phonetics, shadowing; R05, R5-05, R5-06, GL-04; QL-02):** «Речення двома голосами» (`packages/domain/src/voiceSentences.ts`, `apps/web/src/screens/VoiceRun.tsx`, bank `learning/exercises/b1/listening/voice-sentences-v1.json`, editor round `2026-12-23-voices`). Six sets of 4 + 2 whole sentences from Google FLEURS (CC BY 4.0; texts FLORES-200, CC BY-SA 4.0), each read by two different people: 72 recordings, 24 voices, 3.1 MB beside the phrases of «Довгі й короткі звуки».
 
 - **One sentence, two jobs:** the first voice carries the meaning (one of three options, no text on the screen); the second voice carries the words (2–4 missing words written into the rest of the sentence). Both answers are frozen before the key with the text, the translation, an explanation and both voices.

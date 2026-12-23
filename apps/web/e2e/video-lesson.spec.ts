@@ -33,7 +33,7 @@ test("video lesson (A11Y-03, CURATED-10): a real speaker, own answers without ca
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
-  const turn = page.getByTestId("video-turn");
+  const turn = page.getByTestId("own-turn");
   await expect(turn.getByRole("heading", { name: "Тепер ти: скажи вголос" })).toBeVisible();
   await expect(turn).toContainText("Оцінки немає");
   await expect(turn.locator("[lang=fi]").first()).toContainText("Esittele itsesi");

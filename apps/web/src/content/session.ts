@@ -36,15 +36,17 @@ const listeningPrefix = (l: { id: string; questions: { id: string }[] }) => {
   const prefixes = new Set(l.questions.map(q => q.id.replace(/-q\d+$/, "")));
   return prefixes.size === 1 ? [...prefixes][0]! : l.id;
 };
-const info = (item: unknown, id: string, skill: YkiSkill, view: SessionView, title_fi: string, prefix: string): SessionTaskInfo => ({
-  id, skill, view, title_fi, prefix, donePrefix: `${prefix}${DONE_SUFFIX[skill]}`, minutes: TASK_MINUTES[skill], place: placeOfTask(placeIndex, prefix)?.place ?? null,
+/** A long recording is heard once and once more in places, then come the questions: about 1.5 times its length and five minutes. */
+export const listeningMinutes = (seconds: number): number => Math.max(TASK_MINUTES.listening, Math.round(seconds / 60 * 1.5 + 5));
+const info = (item: unknown, id: string, skill: YkiSkill, view: SessionView, title_fi: string, prefix: string, minutes = TASK_MINUTES[skill]): SessionTaskInfo => ({
+  id, skill, view, title_fi, prefix, donePrefix: `${prefix}${DONE_SUFFIX[skill]}`, minutes, place: placeOfTask(placeIndex, prefix)?.place ?? null,
   // From what the entry is built from (builtFrom), as the draft note is: a lesson made from checked units (the training
   // recordings) is checked although the entry itself carries no marker. Anything untraceable stays a draft (fail closed).
   releasable: !showsDraft(item),
 });
 export const sessionTasks: SessionTaskInfo[] = [
   ...readingItems.map(i => info(i, i.id, "reading", "reading", i.title_fi, i.id)),
-  ...listeningLessons.map(l => info(l, l.id, "listening", "listening", l.title_fi, listeningPrefix(l))),
+  ...listeningLessons.map(l => info(l, l.id, "listening", "listening", l.title_fi, listeningPrefix(l), listeningMinutes(l.duration_seconds))),
   ...clinicItems.map(c => info(c, c.id, "writing", "writing", c.title_fi, c.id)),
   ...dialogues.map(d => info(d, d.id, "speaking", "dialogue", d.title_fi, d.id)),
 ];

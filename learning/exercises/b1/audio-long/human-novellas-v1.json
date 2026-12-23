@@ -1,0 +1,1724 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-23",
+  "purpose": "Listening lessons on twenty easy-Finnish short stories read aloud by a person (assets/audio/human/selkonovellit, CC BY-SA 4.0). LEARN only, never an EXAM item; the shape of a listening lesson, so the same mission, keys and evidence apply. The text stays hidden until the own answers or until the learner asks for help. The questions, keys, explanations, glosses and speaking turns are project originals; the stories are not.",
+  "captions": "WebVTT beside each recording; cue ids are paragraph.line, and a paragraph is where the recording may stop.",
+  "lessons": [
+    {
+      "id": "novella-paivan-yllatys",
+      "recording_id": "paivan-yllatys",
+      "title_fi": "Päivän yllätys",
+      "topic": "travel",
+      "level_target": "A2.2",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/paivan-yllatys.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/paivan-yllatys.fi.vtt",
+      "duration_seconds": 128.6,
+      "questions": [
+        {
+          "id": "novella-paivan-yllatys-q1",
+          "prompt_fi": "Mitä Mark huomaa, kun hän herää?",
+          "options_fi": [
+            "Hän on myöhässä.",
+            "Ulkona on pimeää.",
+            "Kello soi."
+          ],
+          "correct_index": 0,
+          "why_uk": "Сонце вже світить, отже Mark спізнюється.",
+          "evidence_fi": "Se tarkoittaa, että Mark on myöhässä"
+        },
+        {
+          "id": "novella-paivan-yllatys-q2",
+          "prompt_fi": "Mitä Mark ei ehdi tehdä?",
+          "options_fi": [
+            "Pukea vaatteita",
+            "Käydä suihkussa",
+            "Katsoa kelloa"
+          ],
+          "correct_index": 1,
+          "why_uk": "Уже чверть на дев'яту, тож на душ часу немає: Mark швидко вдягається й вибігає надвір.",
+          "evidence_fi": "Hän ei ehdi suihkuun"
+        },
+        {
+          "id": "novella-paivan-yllatys-q3",
+          "prompt_fi": "Miksi Mark kävelee kouluun?",
+          "options_fi": [
+            "Bussi on rikki.",
+            "Hän ei löydä pysäkkiä.",
+            "Bussi ajaa ohi."
+          ],
+          "correct_index": 2,
+          "why_uk": "Mark біжить до зупинки, але автобус проїжджає повз.",
+          "evidence_fi": "Linja-auto kaahaa ohi"
+        },
+        {
+          "id": "novella-paivan-yllatys-q4",
+          "prompt_fi": "Millainen Mark on, kun hän tulee koululle?",
+          "options_fi": [
+            "Märkä",
+            "Iloinen",
+            "Sairas"
+          ],
+          "correct_index": 0,
+          "why_uk": "Падав мокрий сніг, а йти довелося три кілометри.",
+          "evidence_fi": "Mark on ihan märkä"
+        },
+        {
+          "id": "novella-paivan-yllatys-q5",
+          "prompt_fi": "Miksi koulussa ei ole ketään?",
+          "options_fi": [
+            "Muut ovat myöhässä.",
+            "On vapaapäivä.",
+            "Tunti on ulkona."
+          ],
+          "correct_index": 1,
+          "why_uk": "Mark згадує, що сьогодні вихідний.",
+          "evidence_fi": "tänään on vapaapäivä"
+        }
+      ],
+      "speak_fi": "Kerro aamusta, jolloin sinulla oli kiire. Mihin olit menossa? Mitä tapahtui? Miten aamu päättyi?",
+      "speak_uk": "Розкажи про ранок, коли треба було поспішати. Куди треба було встигнути? Що сталося? Чим закінчився той ранок?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:a1a4e5a51bcfb94bbc006b9eb7993d7d41af2f4c18c2397c78de424d49ba685c"
+      }
+    },
+    {
+      "id": "novella-ihan-yksinkertaista",
+      "recording_id": "ihan-yksinkertaista",
+      "title_fi": "Ihan yksinkertaista",
+      "topic": "culture",
+      "level_target": "A2.2",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/ihan-yksinkertaista.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/ihan-yksinkertaista.fi.vtt",
+      "duration_seconds": 223.06,
+      "questions": [
+        {
+          "id": "novella-ihan-yksinkertaista-q1",
+          "prompt_fi": "Mitä Annie haluaa tietää?",
+          "options_fi": [
+            "Mitä ”no niin” tarkoittaa",
+            "Miten ”no niin” kirjoitetaan",
+            "Kuka sanoi ”no niin”"
+          ],
+          "correct_index": 0,
+          "why_uk": "На уроці фінської Annie питає, що означає вислів «no niin».",
+          "evidence_fi": "mitä tarkoittaa no niin"
+        },
+        {
+          "id": "novella-ihan-yksinkertaista-q2",
+          "prompt_fi": "Mikä on opettajan ensimmäinen esimerkki?",
+          "options_fi": [
+            "Lasi kaatuu.",
+            "Oppitunti alkaa.",
+            "Joku voittaa pelin."
+          ],
+          "correct_index": 1,
+          "why_uk": "Так починають урок: «No niin, aloitetaan!» — «Ну що, починаймо!»",
+          "evidence_fi": "Esimerkiksi aloitan oppitunnin"
+        },
+        {
+          "id": "novella-ihan-yksinkertaista-q3",
+          "prompt_fi": "Mitä ”no niin” kertoo, jos maito kaatuu?",
+          "options_fi": [
+            "Puhuja on iloinen.",
+            "Puhujalla on kiire.",
+            "Puhuja on harmissaan."
+          ],
+          "correct_index": 2,
+          "why_uk": "Тут «no niin» означає, що людина засмучена або роздратована.",
+          "evidence_fi": "olet pettynyt tai harmistunut"
+        },
+        {
+          "id": "novella-ihan-yksinkertaista-q4",
+          "prompt_fi": "Mitä voi kysyä sanoilla ”no niin”?",
+          "options_fi": [
+            "Onko joku valmis",
+            "Onko joku myöhässä",
+            "Onko joku kotona"
+          ],
+          "correct_index": 0,
+          "why_uk": "Третє значення: питаєш, чи хтось уже готовий.",
+          "evidence_fi": "kysyt, onko joku valmis"
+        },
+        {
+          "id": "novella-ihan-yksinkertaista-q5",
+          "prompt_fi": "Mitä Annie ajattelee asiasta lopussa?",
+          "options_fi": [
+            "Se on hauska.",
+            "Se on vaikea.",
+            "Se on selvä."
+          ],
+          "correct_index": 1,
+          "why_uk": "Annie має такий вигляд, наче нічого не зрозуміла, і ховає обличчя в долонях. Останнє «ihan yksinkertaista» — іронія.",
+          "evidence_fi": "Annie näyttää siltä, ettei ymmärrä mitään"
+        }
+      ],
+      "speak_fi": "Mikä suomen sana tai ilmaus on sinusta hankala? Kerro, missä kuulit sen ja mitä se tarkoittaa. Kerro myös yksi esimerkki.",
+      "speak_uk": "Яке фінське слово або який вислів здається тобі складним? Розкажи, де тобі довелося це почути і що це означає. Наведи також один приклад.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:ddc508de07888e981a4d02edcb03475121656431654c5063ef2740d700df0cdb"
+      }
+    },
+    {
+      "id": "novella-sola-ravintolassa",
+      "recording_id": "sola-ravintolassa",
+      "title_fi": "Sola ravintolassa",
+      "topic": "services",
+      "level_target": "A2.2",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/sola-ravintolassa.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/sola-ravintolassa.fi.vtt",
+      "duration_seconds": 88.76,
+      "questions": [
+        {
+          "id": "novella-sola-ravintolassa-q1",
+          "prompt_fi": "Mistä Sola oli saanut rahan?",
+          "options_fi": [
+            "Kadulta",
+            "Ystävältä",
+            "Pankista"
+          ],
+          "correct_index": 0,
+          "why_uk": "Sola знаходить на вулиці купюру у 20 євро.",
+          "evidence_fi": "Hän oli löytänyt setelin kadulta"
+        },
+        {
+          "id": "novella-sola-ravintolassa-q2",
+          "prompt_fi": "Mitä Sola tilasi?",
+          "options_fi": [
+            "Kalaa ja kahvia",
+            "Salaattia ja vettä",
+            "Pihvin ja mehua"
+          ],
+          "correct_index": 1,
+          "why_uk": "Замовлення просте: зелений салат і вода.",
+          "evidence_fi": "Syön vihreän salaatin ja juon vettä"
+        },
+        {
+          "id": "novella-sola-ravintolassa-q3",
+          "prompt_fi": "Mitä tapahtui, kun Sola tilasi ruokaa?",
+          "options_fi": [
+            "Tarjoilija kirjoitti kaiken.",
+            "Tarjoilija haki apua.",
+            "Tarjoilija ei ymmärtänyt."
+          ],
+          "correct_index": 2,
+          "why_uk": "«Näytti kysymysmerkiltä» — образно: було видно, що замовлення незрозуміле. Тому Sola показує страву пальцем у меню.",
+          "evidence_fi": "Tarjoilija näytti kysymysmerkiltä"
+        },
+        {
+          "id": "novella-sola-ravintolassa-q4",
+          "prompt_fi": "Miksi ruoka ei sopinut Solalle?",
+          "options_fi": [
+            "Sola ei syö lihaa.",
+            "Ruoka oli kylmää.",
+            "Ruoka oli liian suolaista."
+          ],
+          "correct_index": 0,
+          "why_uk": "На тарілці стейк із кров'ю, а Sola взагалі не їсть м'яса.",
+          "evidence_fi": "Sola oli kasvissyöjä"
+        }
+      ],
+      "speak_fi": "Olet ravintolassa ja saat väärän ruoan. Mitä sanot tarjoilijalle? Kerro, mitä tilasit ja mitä haluat nyt.",
+      "speak_uk": "Ти в ресторані, і тобі принесли не ту страву. Що ти скажеш офіціантові? Поясни, що було замовлено і чого тобі хочеться тепер.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:1737760045bd2e047f5d1add331d23999784c3caafcb4bb325ffe4b5478a09a2"
+      }
+    },
+    {
+      "id": "novella-lampimampi",
+      "recording_id": "lampimampi",
+      "title_fi": "Lämpimämpi",
+      "topic": "environment",
+      "level_target": "A2.2",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/lampimampi.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/lampimampi.fi.vtt",
+      "duration_seconds": 153.55,
+      "questions": [
+        {
+          "id": "novella-lampimampi-q1",
+          "prompt_fi": "Millainen sää on viimeisenä koulupäivänä?",
+          "options_fi": [
+            "Viileä",
+            "Kuuma",
+            "Sateinen"
+          ],
+          "correct_index": 0,
+          "why_uk": "Літні канікули вже близько, але ще прохолодно.",
+          "evidence_fi": "Sää on vielä viileä"
+        },
+        {
+          "id": "novella-lampimampi-q2",
+          "prompt_fi": "Mitä Ali tekee kesällä?",
+          "options_fi": [
+            "Hän matkustaa.",
+            "Hän opiskelee.",
+            "Hän on töissä."
+          ],
+          "correct_index": 2,
+          "why_uk": "У нього немає канікул: улітку він працює в будинку для людей похилого віку.",
+          "evidence_fi": "olen kesällä palvelutalossa töissä"
+        },
+        {
+          "id": "novella-lampimampi-q3",
+          "prompt_fi": "Kenet Alina tapaa kesällä?",
+          "options_fi": [
+            "Ystävän",
+            "Siskon",
+            "Opettajan"
+          ],
+          "correct_index": 1,
+          "why_uk": "Вони не бачилися два роки.",
+          "evidence_fi": "tapaan minun siskon"
+        },
+        {
+          "id": "novella-lampimampi-q4",
+          "prompt_fi": "Mikä sana on opiskelijoille vaikea?",
+          "options_fi": [
+            "”Kesäloma”",
+            "”Läppäri”",
+            "”Lämpimämpi”"
+          ],
+          "correct_index": 2,
+          "why_uk": "Слово «lämpimämpi» (тепліший) важко почути й вимовити: студенти перепитують «Lämpi-pämpi? Mikä?»",
+          "evidence_fi": "Lämpi-pämpi? Mikä?"
+        },
+        {
+          "id": "novella-lampimampi-q5",
+          "prompt_fi": "Miten opettaja auttaa?",
+          "options_fi": [
+            "Hän kirjoittaa ja piirtää.",
+            "Hän laulaa sanan.",
+            "Hän näyttää videon."
+          ],
+          "correct_index": 0,
+          "why_uk": "Слово на дошці показує, як воно пишеться, а намальоване сонце — що воно означає.",
+          "evidence_fi": "Hän kirjoittaa sanan taululle ja piirtää auringon"
+        }
+      ],
+      "speak_fi": "Mitä teet vapaa-ajalla, kun on lämmin? Entä kun on kylmä? Kumpi on sinusta mukavampaa ja miksi?",
+      "speak_uk": "Що ти робиш у вільний час, коли тепло? А коли холодно? Що тобі подобається більше й чому?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:02a3b0f2cc88fd386f3baedeeba4dea2db21063f2b24d4a8e2f369e8691c498d"
+      }
+    },
+    {
+      "id": "novella-minusta-tulee-myyja",
+      "recording_id": "minusta-tulee-myyja",
+      "title_fi": "Minusta tulee myyjä",
+      "topic": "work",
+      "level_target": "A2.2",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/minusta-tulee-myyja.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/minusta-tulee-myyja.fi.vtt",
+      "duration_seconds": 248.27,
+      "questions": [
+        {
+          "id": "novella-minusta-tulee-myyja-q1",
+          "prompt_fi": "Missä Zehra on harjoittelussa?",
+          "options_fi": [
+            "Ruokakaupassa",
+            "Vaatekaupassa",
+            "Kirjakaupassa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Zehra проходить практику в невеликій продуктовій крамниці.",
+          "evidence_fi": "Nyt olen työharjoittelussa pienessä ruokakaupassa"
+        },
+        {
+          "id": "novella-minusta-tulee-myyja-q2",
+          "prompt_fi": "Mitä Saara pyytää Zehraa tekemään?",
+          "options_fi": [
+            "Siivoamaan varaston",
+            "Avaamaan kassan",
+            "Hyllyttämään piimät"
+          ],
+          "correct_index": 2,
+          "why_uk": "Треба розставити на полиці кисломолочні продукти. Piimä — густий кисломолочний напій, схожий на кефір.",
+          "evidence_fi": "Voisitko hyllyttää piimätuotteet"
+        },
+        {
+          "id": "novella-minusta-tulee-myyja-q3",
+          "prompt_fi": "Mitä Zehra laittaa hyllylle ensin?",
+          "options_fi": [
+            "Leipää",
+            "Liimaa",
+            "Maitoa"
+          ],
+          "correct_index": 1,
+          "why_uk": "Zehra чує «liima» замість «piimä» й розкладає клей.",
+          "evidence_fi": "Järjestän hyllylle paperiliimaa"
+        },
+        {
+          "id": "novella-minusta-tulee-myyja-q4",
+          "prompt_fi": "Miten Saara puhuu virheen jälkeen?",
+          "options_fi": [
+            "Ystävällisesti",
+            "Vihaisesti",
+            "Surullisesti"
+          ],
+          "correct_index": 0,
+          "why_uk": "Saara не сердиться, а сміється й допомагає.",
+          "evidence_fi": "Saara nauraa ja sanoo ystävällisesti"
+        },
+        {
+          "id": "novella-minusta-tulee-myyja-q5",
+          "prompt_fi": "Mitä Zehra oppi tänään?",
+          "options_fi": [
+            "Kassalla pitää hymyillä.",
+            "Töihin pitää tulla ajoissa.",
+            "Yksi kirjain muuttaa paljon."
+          ],
+          "correct_index": 2,
+          "why_uk": "Piimä — кисломолочний напій, а liima — клей: слова звучать майже однаково, а речі зовсім різні.",
+          "evidence_fi": "Jo yksi kirjain ja äänne muuttavat paljon"
+        }
+      ],
+      "speak_fi": "Kerro tilanteesta, jossa kuulit suomen sanan väärin. Mitä sanottiin? Mitä sinä kuulit? Mitä sitten tapahtui?",
+      "speak_uk": "Розкажи, як фінське слово почулося тобі неправильно. Що сказали? Що почулося? Що було далі?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:83a02bd1a704dfdbb6d2317e2404424772766bd5b7eee6a6d5bbf1c1d1cb6696"
+      }
+    },
+    {
+      "id": "novella-mina-pidan-kokkaamisesta",
+      "recording_id": "mina-pidan-kokkaamisesta",
+      "title_fi": "Minä pidän kokkaamisesta",
+      "topic": "identity",
+      "level_target": "A2.2",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/mina-pidan-kokkaamisesta.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/mina-pidan-kokkaamisesta.fi.vtt",
+      "duration_seconds": 399.99,
+      "questions": [
+        {
+          "id": "novella-mina-pidan-kokkaamisesta-q1",
+          "prompt_fi": "Miksi kertoja tulee isoon rakennukseen?",
+          "options_fi": [
+            "Hän etsii työtä.",
+            "Hän haluaa oppia suomea.",
+            "Hän vie lapsen kouluun."
+          ],
+          "correct_index": 1,
+          "why_uk": "Це перший день навчання в групі TUVA, а мета — вивчити фінську мову.",
+          "evidence_fi": "Haluan oppia suomen kieltä"
+        },
+        {
+          "id": "novella-mina-pidan-kokkaamisesta-q2",
+          "prompt_fi": "Mitä HOKS-keskustelussa tehdään?",
+          "options_fi": [
+            "Suunnitelma",
+            "Kielitesti",
+            "Ruokaa"
+          ],
+          "correct_index": 0,
+          "why_uk": "HOKS — це особистий план навчання; під час такої розмови його складають разом.",
+          "evidence_fi": "HOKS-keskustelussa me juttelemme ja teemme suunnitelman"
+        },
+        {
+          "id": "novella-mina-pidan-kokkaamisesta-q3",
+          "prompt_fi": "Mitä kertoja ei vielä tiedä?",
+          "options_fi": [
+            "Mikä ammatti sopii hänelle",
+            "Missä hän haluaa asua",
+            "Kuka hoitaa lapsia"
+          ],
+          "correct_index": 0,
+          "why_uk": "Багато назв професій фінською вже вивчено, але яка з них — професія мрії, ще не ясно.",
+          "evidence_fi": "En vain tiedä vielä, mikä unelma-ammattini on"
+        },
+        {
+          "id": "novella-mina-pidan-kokkaamisesta-q4",
+          "prompt_fi": "Miksi kertoja lukee illalla ääneen?",
+          "options_fi": [
+            "Hän ei saa unta.",
+            "Hän pitää saduista.",
+            "Se on kotiläksy."
+          ],
+          "correct_index": 2,
+          "why_uk": "Читати вголос — домашнє завдання, а для дітей це ще й казка на ніч.",
+          "evidence_fi": "koska opettaja on antanut sen kotiläksyksi"
+        },
+        {
+          "id": "novella-mina-pidan-kokkaamisesta-q5",
+          "prompt_fi": "Mitä opiskelijat tekevät joulukuussa?",
+          "options_fi": [
+            "He leipovat.",
+            "He siivoavat.",
+            "He laulavat."
+          ],
+          "correct_index": 0,
+          "why_uk": "Вони разом печуть імбирне печиво.",
+          "evidence_fi": "Teemme yhdessä pipareita"
+        },
+        {
+          "id": "novella-mina-pidan-kokkaamisesta-q6",
+          "prompt_fi": "Mikä kertojasta tulee?",
+          "options_fi": [
+            "Opettaja",
+            "Kokki",
+            "Sairaanhoitaja"
+          ],
+          "correct_index": 1,
+          "why_uk": "Заяву подано на ресторанну справу — це шлях до професії кухаря.",
+          "evidence_fi": "Minusta tulee kokki"
+        }
+      ],
+      "speak_fi": "Mitä työtä haluaisit tehdä? Kerro, miksi se kiinnostaa sinua. Kerro myös, mitä sinun täytyy vielä oppia.",
+      "speak_uk": "Яку роботу тобі хотілося б мати? Поясни, чим вона цікава. Скажи також, чого ще треба навчитися.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:fac29c50d6d93889768cd813213f0187f21eb5fca89d9878a6aba1a538f76516"
+      }
+    },
+    {
+      "id": "novella-leo-ja-mats",
+      "recording_id": "leo-ja-mats",
+      "title_fi": "Leo ja Mats",
+      "topic": "housing",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/leo-ja-mats.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/leo-ja-mats.fi.vtt",
+      "duration_seconds": 471.98,
+      "questions": [
+        {
+          "id": "novella-leo-ja-mats-q1",
+          "prompt_fi": "Kuinka kauan Leo ja Mats olivat asuneet yhdessä?",
+          "options_fi": [
+            "Muutaman viikon",
+            "Puoli vuotta",
+            "Yli vuoden"
+          ],
+          "correct_index": 2,
+          "why_uk": "Вони жили разом уже понад рік.",
+          "evidence_fi": "He olivat asuneet yhdessä jo yli vuoden"
+        },
+        {
+          "id": "novella-leo-ja-mats-q2",
+          "prompt_fi": "Mitä Mats teki, kun Leo söi aamupalaa?",
+          "options_fi": [
+            "Hän söi suklaamuroja.",
+            "Hän istui ja katsoi.",
+            "Hän luki lehteä."
+          ],
+          "correct_index": 1,
+          "why_uk": "Пластівці їв Leo, а Mats сидів і дивився.",
+          "evidence_fi": "Mats istui ja katsoi, kun Leo söi suklaamuroja"
+        },
+        {
+          "id": "novella-leo-ja-mats-q3",
+          "prompt_fi": "Mikä ärsytti Leoa aamulla?",
+          "options_fi": [
+            "Mats ei auttanut häntä.",
+            "Mats lauloi liian kovaa.",
+            "Mats heräsi myöhään."
+          ],
+          "correct_index": 0,
+          "why_uk": "Leo шукав ключі, а Mats ніколи не допомагав шукати речі.",
+          "evidence_fi": "Mats ei koskaan auttanut etsimään tavaroita"
+        },
+        {
+          "id": "novella-leo-ja-mats-q4",
+          "prompt_fi": "Mitä Leo opiskeli koulussa sinä päivänä?",
+          "options_fi": [
+            "Markkinointia",
+            "Matematiikkaa",
+            "Musiikkia"
+          ],
+          "correct_index": 0,
+          "why_uk": "Того дня був маркетинг: студенти самі готували рекламу.",
+          "evidence_fi": "Leo opiskeli tänään koulussa markkinointia"
+        },
+        {
+          "id": "novella-leo-ja-mats-q5",
+          "prompt_fi": "Mitä Leo ajatteli koulussa koko päivän?",
+          "options_fi": [
+            "Bussin aikataulua",
+            "Uutta työpaikkaa",
+            "Matsin elämää"
+          ],
+          "correct_index": 2,
+          "why_uk": "Він цілий день питав себе, що робить Mats і чи йому добре вдома самому.",
+          "evidence_fi": "Silti Leo vain ajatteli Matsia"
+        },
+        {
+          "id": "novella-leo-ja-mats-q6",
+          "prompt_fi": "Kuka Mats on?",
+          "options_fi": [
+            "Leon pikkuveli",
+            "Leon kissa",
+            "Leon opettaja"
+          ],
+          "correct_index": 1,
+          "why_uk": "Mats нявкає й муркоче: це кіт. Оповідач довго цього не каже.",
+          "evidence_fi": "Leo otti nälkäisen kissan syliin"
+        }
+      ],
+      "speak_fi": "Kerro ihmisestä tai eläimestä, jonka kanssa asut tai olet asunut. Mitä te teette yhdessä? Mikä on mukavaa, mikä joskus ärsyttää?",
+      "speak_uk": "Розкажи про людину або тварину, з якою ти живеш або з якою доводилося жити раніше. Що ви робите разом? Що приємно, а що часом дратує?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:d9fd3fbf288f4385b1298ce2c4435b5b834d49bccd824d44d665f4df648d01bd"
+      }
+    },
+    {
+      "id": "novella-uusi-koti",
+      "recording_id": "uusi-koti",
+      "title_fi": "Uusi koti",
+      "topic": "culture",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/uusi-koti.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/uusi-koti.fi.vtt",
+      "duration_seconds": 400.98,
+      "questions": [
+        {
+          "id": "novella-uusi-koti-q1",
+          "prompt_fi": "Miksi Azizollah ajattelee äitiään opon luona?",
+          "options_fi": [
+            "Opon hymy muistuttaa äidistä.",
+            "Opo tuntee hänen äitinsä.",
+            "Opo kysyy hänen perheestään."
+          ],
+          "correct_index": 0,
+          "why_uk": "Azizollah бачить усмішку opo й згадує маму: мамина усмішка — найкращий спогад про батьківщину.",
+          "evidence_fi": "Ajattelen usein minun äitiä, kun näen opon hymyn"
+        },
+        {
+          "id": "novella-uusi-koti-q2",
+          "prompt_fi": "Missä Azizollahin on vaikea ymmärtää suomea?",
+          "options_fi": [
+            "Koulussa",
+            "Kaupassa",
+            "Teatterissa"
+          ],
+          "correct_index": 1,
+          "why_uk": "У школі він розуміє, а в крамниці й автобусі — мало що.",
+          "evidence_fi": "minä en ymmärrä paljon kaupassa tai bussissa"
+        },
+        {
+          "id": "novella-uusi-koti-q3",
+          "prompt_fi": "Mitä Azizollah kertoo lavastajan työstä?",
+          "options_fi": [
+            "Lavastaja laulaa esityksissä.",
+            "Lavastaja myy lippuja.",
+            "Lavastaja tekee huonekaluja."
+          ],
+          "correct_index": 2,
+          "why_uk": "Відповідь швидка: художник-декоратор робить меблі для театру. Opo додає: і все інше, що потрібно для вистав.",
+          "evidence_fi": "Hän tekee huonekaluja teatteriin"
+        },
+        {
+          "id": "novella-uusi-koti-q4",
+          "prompt_fi": "Miksi Pete tulee myöhässä?",
+          "options_fi": [
+            "Hänen kissansa karkasi.",
+            "Hänen pyöränsä hajosi.",
+            "Hän heräsi liian myöhään."
+          ],
+          "correct_index": 0,
+          "why_uk": "Pete каже розмовною мовою: «Mun kissa karkasi» — його кіт утік надвір.",
+          "evidence_fi": "Mun kissa karkasi ulko-ovesta pihalle"
+        },
+        {
+          "id": "novella-uusi-koti-q5",
+          "prompt_fi": "Mitä Azizollah näkee näyttämöllä?",
+          "options_fi": [
+            "Vanhan junan",
+            "Punaisen sohvan",
+            "Keltaisen auton"
+          ],
+          "correct_index": 2,
+          "why_uk": "На сцені реклама й жовте авто, а на задній стіні — зображення статуї Свободи: справжній Нью-Йорк.",
+          "evidence_fi": "Näyttämöllä on suuri, värikäs mainos ja hieno, keltainen auto"
+        },
+        {
+          "id": "novella-uusi-koti-q6",
+          "prompt_fi": "Miltä Azizollahista tuntuu esityksen aikana?",
+          "options_fi": [
+            "Hän haluaa lähteä pois.",
+            "Hän on löytänyt kodin.",
+            "Hän on hyvin väsynyt."
+          ],
+          "correct_index": 1,
+          "why_uk": "Йому хочеться плакати й сміятися водночас: у театрі йому як удома.",
+          "evidence_fi": "Olen löytänyt uuteen kotiin"
+        }
+      ],
+      "speak_fi": "Missä paikassa sinulla on hyvä olla? Kuvaile paikkaa ja kerro, miksi viihdyt siellä.",
+      "speak_uk": "У якому місці тобі добре? Опиши його й поясни, чому тобі там подобається.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:429564727c423e7e47410be9fe47307dde781ec7e0b3fa0d4c5a59e25438883a"
+      }
+    },
+    {
+      "id": "novella-autohallin-siivouspaiva",
+      "recording_id": "autohallin-siivouspaiva",
+      "title_fi": "Autohallin siivouspäivä",
+      "topic": "work",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/autohallin-siivouspaiva.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/autohallin-siivouspaiva.fi.vtt",
+      "duration_seconds": 275.38,
+      "questions": [
+        {
+          "id": "novella-autohallin-siivouspaiva-q1",
+          "prompt_fi": "Mitä ryhmä tekee perjantaisin?",
+          "options_fi": [
+            "Se siivoaa hallin.",
+            "Se korjaa Vennin autoa.",
+            "Se käy ajotunnilla."
+          ],
+          "correct_index": 0,
+          "why_uk": "Щоп'ятниці після обіду група прибирає автомайстерню.",
+          "evidence_fi": "joka perjantaina iltapäivällä meidän ryhmä siivoaa hallin"
+        },
+        {
+          "id": "novella-autohallin-siivouspaiva-q2",
+          "prompt_fi": "Mitä Venni sanoo itsestään?",
+          "options_fi": [
+            "Hänellä ei ole ajokorttia.",
+            "Hän on ollut mekaanikko.",
+            "Hän ei ymmärrä autoista mitään."
+          ],
+          "correct_index": 2,
+          "why_uk": "Venni викладає фінську й каже, що зовсім не розуміється на автомобілях.",
+          "evidence_fi": "hän ei ymmärrä autoista mitään"
+        },
+        {
+          "id": "novella-autohallin-siivouspaiva-q3",
+          "prompt_fi": "Mitä Markku kysyy, kun hän sanoo: ”Putositteko kärryiltä?”",
+          "options_fi": [
+            "Sattuiko teihin?",
+            "Ymmärsittekö te?",
+            "Oletteko myöhässä?"
+          ],
+          "correct_index": 1,
+          "why_uk": "Це образний вислів: «випасти з воза» — перестати розуміти, «втриматися на возі» — розуміти.",
+          "evidence_fi": "Silloin me ymmärrämme: pysymme kärryillä"
+        },
+        {
+          "id": "novella-autohallin-siivouspaiva-q4",
+          "prompt_fi": "Millainen akku on, jos sillä voi ”heittää vesilintua”?",
+          "options_fi": [
+            "Huono",
+            "Uusi",
+            "Kallis"
+          ],
+          "correct_index": 0,
+          "why_uk": "Акумулятор поганий. «Кинути річчю у водяного птаха» кажуть про те, що вже ні на що не придатне.",
+          "evidence_fi": "Huono se on, kun sillä voi heittää vesilintua"
+        },
+        {
+          "id": "novella-autohallin-siivouspaiva-q5",
+          "prompt_fi": "Miksi Venni kiljaisee?",
+          "options_fi": [
+            "Akku putoaa hänen jalalleen.",
+            "Hän näkee ison hämähäkin.",
+            "Hänen sukkansa on sulanut."
+          ],
+          "correct_index": 2,
+          "why_uk": "Акумулятор протікав, і рідина роз'їла шкарпетку.",
+          "evidence_fi": "akkuneste on sulattanut suomen opettajan sukan"
+        }
+      ],
+      "speak_fi": "Mitä sääntöjä sinun työpaikallasi tai koulussasi on? Kerro kaksi sääntöä ja selitä, miksi ne ovat tärkeitä.",
+      "speak_uk": "Які правила є в тебе на роботі чи в навчальному закладі? Назви два й поясни, чому вони важливі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:fb8d88693e316cc3acb0cca0fc6fb6553583cb674df94bdb8427a47bece2bc95"
+      }
+    },
+    {
+      "id": "novella-hoitaja-puhelimessa",
+      "recording_id": "hoitaja-puhelimessa",
+      "title_fi": "Hoitaja puhelimessa",
+      "topic": "work",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/hoitaja-puhelimessa.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/hoitaja-puhelimessa.fi.vtt",
+      "duration_seconds": 315.01,
+      "questions": [
+        {
+          "id": "novella-hoitaja-puhelimessa-q1",
+          "prompt_fi": "Keitä kertoja hoitaa työssään?",
+          "options_fi": [
+            "Vanhoja ihmisiä",
+            "Pieniä lapsia",
+            "Sairaita eläimiä"
+          ],
+          "correct_index": 0,
+          "why_uk": "Mei Li працює в будинку, де літні люди живуть із доглядом.",
+          "evidence_fi": "jossa hoidin vanhoja ihmisiä"
+        },
+        {
+          "id": "novella-hoitaja-puhelimessa-q2",
+          "prompt_fi": "Mitä työkaverit kehuivat?",
+          "options_fi": [
+            "Hänen kielitaitoaan",
+            "Hänen lauluääntään",
+            "Hänen tapaansa hoitaa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Колеги хвалили те, як Mei Li поводиться з літніми людьми. Фінська тоді ще була не дуже добра.",
+          "evidence_fi": "osasin olla hyvin vanhusten kanssa"
+        },
+        {
+          "id": "novella-hoitaja-puhelimessa-q3",
+          "prompt_fi": "Miksi puhelimessa oli kamala puhua?",
+          "options_fi": [
+            "Puhelin ei toiminut hyvin.",
+            "Soittajaa ei voinut nähdä.",
+            "Soittajat olivat vihaisia."
+          ],
+          "correct_index": 1,
+          "why_uk": "Страшно говорити з людиною, якої не бачиш і не знаєш.",
+          "evidence_fi": "Oli hirveää puhua ihmiselle, jota en nähnyt enkä tuntenut"
+        },
+        {
+          "id": "novella-hoitaja-puhelimessa-q4",
+          "prompt_fi": "Mitä Veikon poika halusi tietää?",
+          "options_fi": [
+            "Milloin isälle luetaan",
+            "Milloin isä pääsee kotiin",
+            "Milloin lääkäri tulee"
+          ],
+          "correct_index": 0,
+          "why_uk": "Він питає, коли прийде організатор культурних занять і читатиме мешканцям.",
+          "evidence_fi": "Milloin kulttuuriohjaaja tulee sinne ja pitää lukutuokion"
+        },
+        {
+          "id": "novella-hoitaja-puhelimessa-q5",
+          "prompt_fi": "Mistä kertoja sai vastauksen?",
+          "options_fi": [
+            "Internetistä",
+            "Veikolta",
+            "Työkaverilta"
+          ],
+          "correct_index": 2,
+          "why_uk": "Колега показує папір із годинами занять.",
+          "evidence_fi": "Työkaveri näytti minulle paperin"
+        }
+      ],
+      "speak_fi": "Mikä on vaikeaa, kun puhut suomea puhelimessa? Mitä sanot, jos et ymmärrä tai tarvitset aikaa? Kerro esimerkki.",
+      "speak_uk": "Що складно, коли говориш фінською по телефону? Що ти кажеш, якщо не розумієш або потрібен час? Наведи приклад.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:ec0e80b09b756ef4a6376a940ec325d8f7e89a5a39b33d7dc9142d3aae14ad15"
+      }
+    },
+    {
+      "id": "novella-cola-maistuu-ihmeelta",
+      "recording_id": "cola-maistuu-ihmeelta",
+      "title_fi": "Cola maistuu ihmeeltä",
+      "topic": "work",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/cola-maistuu-ihmeelta.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/cola-maistuu-ihmeelta.fi.vtt",
+      "duration_seconds": 394.16,
+      "questions": [
+        {
+          "id": "novella-cola-maistuu-ihmeelta-q1",
+          "prompt_fi": "Mikä ongelma Confidencella oli?",
+          "options_fi": [
+            "Hän ei viihtynyt koulussa.",
+            "Hän ei löytänyt harjoittelupaikkaa.",
+            "Hän ei saanut opiskelupaikkaa."
+          ],
+          "correct_index": 1,
+          "why_uk": "У школі було добре, але місце для практики не знаходилося, а без практики навчання не продовжити.",
+          "evidence_fi": "hän ei löytänyt työharjoitteluun työpaikkaa"
+        },
+        {
+          "id": "novella-cola-maistuu-ihmeelta-q2",
+          "prompt_fi": "Miksi Confidence lopetti ensimmäisen harjoittelun?",
+          "options_fi": [
+            "Hän sairastui talvella.",
+            "Työmatka oli liian pitkä.",
+            "Työ ei ollut rakentamista."
+          ],
+          "correct_index": 2,
+          "why_uk": "Там доводилося лише носити речі, а справжньої будівельної роботи не давали.",
+          "evidence_fi": "koska hän ei saanut tehdä oikeita rakennustöitä"
+        },
+        {
+          "id": "novella-cola-maistuu-ihmeelta-q3",
+          "prompt_fi": "Missä Confidence tapasi Keijon?",
+          "options_fi": [
+            "Saunassa",
+            "Koulussa",
+            "Työmaalla"
+          ],
+          "correct_index": 0,
+          "why_uk": "Сусід Keijo був у спільній сауні будинку.",
+          "evidence_fi": "Saunassa oli naapurin Keijo"
+        },
+        {
+          "id": "novella-cola-maistuu-ihmeelta-q4",
+          "prompt_fi": "Miksi Keijo pystyi auttamaan?",
+          "options_fi": [
+            "Hänellä oli oma firma.",
+            "Hän tunsi alan ihmisiä.",
+            "Hän opetti koulussa."
+          ],
+          "correct_index": 1,
+          "why_uk": "Keijo вже на пенсії, але знає людей у будівельній галузі.",
+          "evidence_fi": "Keijo tunsi rakennusalan ihmisiä"
+        },
+        {
+          "id": "novella-cola-maistuu-ihmeelta-q5",
+          "prompt_fi": "Mitä rakennusfirma rakensi vanhan talon ullakolle?",
+          "options_fi": [
+            "Asuntoja",
+            "Saunan",
+            "Ravintolan"
+          ],
+          "correct_index": 0,
+          "why_uk": "На горищі старого будинку робили нові квартири.",
+          "evidence_fi": "Rakennusfirma rakensi uusia asuntoja vanhan talon ullakolle"
+        },
+        {
+          "id": "novella-cola-maistuu-ihmeelta-q6",
+          "prompt_fi": "Miltä Confidencesta tuntui kesällä työmaalla?",
+          "options_fi": [
+            "Hän ikävöi kotimaahan.",
+            "Hän oli pettynyt työhön.",
+            "Hän tunsi olevansa kotona."
+          ],
+          "correct_index": 2,
+          "why_uk": "Кола з колегами, море за вікном — і відчуття: я вдома, у мене є власне життя.",
+          "evidence_fi": "Hän tunsi, että hän oli kotona"
+        }
+      ],
+      "speak_fi": "Kerro hyvästä hetkestä työssä tai koulussa. Missä olit, keitä siellä oli ja mitä te teitte? Miltä sinusta tuntui?",
+      "speak_uk": "Розкажи про гарну мить на роботі чи навчанні. Де це було, хто був поруч, що ви робили? Що тоді відчувалося?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:98a6c87496731e552129e3a9207f16002714ce162d62b4eb8ed98648531eade3"
+      }
+    },
+    {
+      "id": "novella-mahmud-ja-tyokaverin-sormi",
+      "recording_id": "mahmud-ja-tyokaverin-sormi",
+      "title_fi": "Mahmud ja työkaverin sormi",
+      "topic": "health",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/mahmud-ja-tyokaverin-sormi.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/mahmud-ja-tyokaverin-sormi.fi.vtt",
+      "duration_seconds": 346.72,
+      "questions": [
+        {
+          "id": "novella-mahmud-ja-tyokaverin-sormi-q1",
+          "prompt_fi": "Mitä on tapahtunut?",
+          "options_fi": [
+            "Työkaveri on loukannut sormensa.",
+            "Mahmud on kaatunut.",
+            "Työkaverin puhelin on hukassa."
+          ],
+          "correct_index": 0,
+          "why_uk": "На руці колеги кров: палець уже не цілий.",
+          "evidence_fi": "Työkaverin sormi: se ei ole enää kokonainen"
+        },
+        {
+          "id": "novella-mahmud-ja-tyokaverin-sormi-q2",
+          "prompt_fi": "Mistä Mahmud tietää, mitä pitää tehdä?",
+          "options_fi": [
+            "Hän katsoo ohjeen netistä.",
+            "Työkaveri neuvoo häntä.",
+            "Hän on käynyt kurssin."
+          ],
+          "correct_index": 2,
+          "why_uk": "Минулого тижня в школі були курси першої допомоги.",
+          "evidence_fi": "Viime viikolla oli ensiapukurssi koulussa"
+        },
+        {
+          "id": "novella-mahmud-ja-tyokaverin-sormi-q3",
+          "prompt_fi": "Mitä Mahmud on tehnyt haavalle?",
+          "options_fi": [
+            "Pessyt sen",
+            "Sitonut sen",
+            "Kuvannut sen"
+          ],
+          "correct_index": 1,
+          "why_uk": "Він перев'язав палець футболкою.",
+          "evidence_fi": "Minä sidoin sormeen t-paidan"
+        },
+        {
+          "id": "novella-mahmud-ja-tyokaverin-sormi-q4",
+          "prompt_fi": "Milloin ambulanssi tulee?",
+          "options_fi": [
+            "Alle 10 minuutissa",
+            "Noin puolessa tunnissa",
+            "Vasta tunnin päästä"
+          ],
+          "correct_index": 0,
+          "why_uk": "Vajaan 10 minuutin — менш ніж за десять хвилин.",
+          "evidence_fi": "Se on siellä vajaan 10 minuutin kuluttua"
+        },
+        {
+          "id": "novella-mahmud-ja-tyokaverin-sormi-q5",
+          "prompt_fi": "Mitä pitää tehdä, jos tilanne pahenee?",
+          "options_fi": [
+            "Viedä työkaveri sairaalaan",
+            "Soittaa uudelleen",
+            "Antaa työkaverille vettä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Якщо стане гірше, треба знову зателефонувати до служби 112.",
+          "evidence_fi": "jos tilanne pahenee, Mahmudin täytyy soittaa uudelleen hätäkeskukseen"
+        },
+        {
+          "id": "novella-mahmud-ja-tyokaverin-sormi-q6",
+          "prompt_fi": "Mitä ensihoitaja sanoo Mahmudille?",
+          "options_fi": [
+            "Hän soitti liian myöhään.",
+            "Hän odotti väärässä paikassa.",
+            "Hän teki kaiken oikein."
+          ],
+          "correct_index": 2,
+          "why_uk": "Медик хвалить: футболка була добрим рішенням.",
+          "evidence_fi": "Sinä toimit oikein"
+        }
+      ],
+      "speak_fi": "Soitat hätänumeroon 112. Ystäväsi on kaatunut pyörällä, ja hänen jalkansa on kipeä. Kerro, kuka olet, mitä on tapahtunut ja missä olette.",
+      "speak_uk": "Ти телефонуєш на номер 112. Хтось із твоїх друзів упав із велосипеда, і в нього болить нога. Скажи, хто ти, що сталося й де ви.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:50eece1276f11d9ff8a8aaf0cf887ebb5ae5d3c403d27384fe74991df4cb18f5"
+      }
+    },
+    {
+      "id": "novella-hoitaja-nakee-kaiken",
+      "recording_id": "hoitaja-nakee-kaiken",
+      "title_fi": "Hoitaja näkee kaiken",
+      "topic": "health",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/hoitaja-nakee-kaiken.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/hoitaja-nakee-kaiken.fi.vtt",
+      "duration_seconds": 118.05,
+      "questions": [
+        {
+          "id": "novella-hoitaja-nakee-kaiken-q1",
+          "prompt_fi": "Missä Selma on?",
+          "options_fi": [
+            "Hoitokodissa",
+            "Hotellissa",
+            "Koulussa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Selma сьогодні вперше в будинку з доглядом, тому все тут чуже.",
+          "evidence_fi": "On Selman ensimmäinen päivä hoitokodissa"
+        },
+        {
+          "id": "novella-hoitaja-nakee-kaiken-q2",
+          "prompt_fi": "Millainen olo Selmalla on aluksi?",
+          "options_fi": [
+            "Rauhallinen",
+            "Hämmentynyt",
+            "Vihainen"
+          ],
+          "correct_index": 1,
+          "why_uk": "Усе чуже: стіни, люди. Selma почувається загубленою.",
+          "evidence_fi": "Selma on eksynyt ja hämmentynyt"
+        },
+        {
+          "id": "novella-hoitaja-nakee-kaiken-q3",
+          "prompt_fi": "Kenen luo Selma juoksee?",
+          "options_fi": [
+            "Hoitajan",
+            "Poikansa",
+            "Ison miehen"
+          ],
+          "correct_index": 2,
+          "why_uk": "Великий чоловік, схожий на ведмедя, розкриває обійми.",
+          "evidence_fi": "Iso karhumainen mies avaa sylin"
+        },
+        {
+          "id": "novella-hoitaja-nakee-kaiken-q4",
+          "prompt_fi": "Miksi toinen nainen huutaa miehelle?",
+          "options_fi": [
+            "Hän sanoo, että mies on hänen.",
+            "Hän on kaatunut lattialle.",
+            "Hän ei löydä huonettaan."
+          ],
+          "correct_index": 0,
+          "why_uk": "Для неї цей самий чоловік — Pertti, і вона кричить: «Ти мій!»",
+          "evidence_fi": "Sinä olet minun. Minun!"
+        },
+        {
+          "id": "novella-hoitaja-nakee-kaiken-q5",
+          "prompt_fi": "Mitä Selma huomaa lopussa?",
+          "options_fi": [
+            "Hoitaja on lähtenyt.",
+            "Mies ei ole Eki.",
+            "Ovi on lukossa."
+          ],
+          "correct_index": 1,
+          "why_uk": "Щойно це був рідний Eki, а тепер перед нею чужий чоловік, якийсь Pertti.",
+          "evidence_fi": "Eki ei ole Eki"
+        }
+      ],
+      "speak_fi": "Millainen on hyvä paikka vanhalle ihmiselle, joka ei muista kaikkea? Kerro kaksi asiaa, jotka auttavat häntä.",
+      "speak_uk": "Яким має бути добре місце для літньої людини, яка вже не все пам'ятає? Назви дві речі, що їй допомагають.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:50bc10b0e66ea231701d8972b099fdd83a3b12f6ec124297a7fcfd51e271e6e3"
+      }
+    },
+    {
+      "id": "novella-hengeton",
+      "recording_id": "hengeton",
+      "title_fi": "Hengetön",
+      "topic": "services",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/hengeton.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/hengeton.fi.vtt",
+      "duration_seconds": 183.77,
+      "questions": [
+        {
+          "id": "novella-hengeton-q1",
+          "prompt_fi": "Missä kertoja on?",
+          "options_fi": [
+            "Kampaamossa",
+            "Sairaalassa",
+            "Kirjakaupassa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Тут показують перукарське приладдя: затискачі, валики, шпильки.",
+          "evidence_fi": "kun hän näyttää kampaamon työkaluja"
+        },
+        {
+          "id": "novella-hengeton-q2",
+          "prompt_fi": "Mikä on hengetön?",
+          "options_fi": [
+            "Vanha tuoli",
+            "Terävä pinni",
+            "Kuollut kala"
+          ],
+          "correct_index": 1,
+          "why_uk": "Це шпилька з гострими кінцями. Дослівно слово означає «бездиханний».",
+          "evidence_fi": "se on pinni, jonka päät ovat tosi terävät"
+        },
+        {
+          "id": "novella-hengeton-q3",
+          "prompt_fi": "Miksi kertoja keksii kauhean tarinan?",
+          "options_fi": [
+            "Hän näki onnettomuuden.",
+            "Hän katsoi elokuvan.",
+            "Hän luki rikoskirjaa."
+          ],
+          "correct_index": 2,
+          "why_uk": "Увечері він читав книжку про вбивцю та злочини.",
+          "evidence_fi": "koska luin illalla kirjaa, jossa oli murhaaja ja rikoksia"
+        },
+        {
+          "id": "novella-hengeton-q4",
+          "prompt_fi": "Mitä tarinan asiakas tekee?",
+          "options_fi": [
+            "Hän valittaa kaikesta.",
+            "Hän jättää laskun maksamatta.",
+            "Hän nukahtaa tuoliin."
+          ],
+          "correct_index": 0,
+          "why_uk": "Клієнт весь час скаржиться: на погоду, на сусідів і на роботу самого оповідача.",
+          "evidence_fi": "Hän valittaa koko ajan"
+        },
+        {
+          "id": "novella-hengeton-q5",
+          "prompt_fi": "Mistä ohjaaja puhui, kun kertoja ei kuunnellut?",
+          "options_fi": [
+            "Pinnien hinnasta",
+            "Asiakaspalvelusta",
+            "Kahvitauosta"
+          ],
+          "correct_index": 1,
+          "why_uk": "Запитання було про те, яким має бути добре обслуговування.",
+          "evidence_fi": "millaista on hyvä asiakaspalvelu"
+        }
+      ],
+      "speak_fi": "Millaista on sinusta hyvä asiakaspalvelu? Kerro mielipiteesi ja yksi hyvä tai huono esimerkki.",
+      "speak_uk": "Яким має бути добре обслуговування? Вислови свою думку й наведи один вдалий чи невдалий приклад.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:1bb6a336dfd2a8eac267f13640708540b6ec68ea91e83dfea5c7b9b4f0fd217f"
+      }
+    },
+    {
+      "id": "novella-serhiin-unelma",
+      "recording_id": "serhiin-unelma",
+      "title_fi": "Serhiin unelma",
+      "topic": "identity",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/serhiin-unelma.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/serhiin-unelma.fi.vtt",
+      "duration_seconds": 242.1,
+      "questions": [
+        {
+          "id": "novella-serhiin-unelma-q1",
+          "prompt_fi": "Mikä on Serhiille vaikeaa luokassa?",
+          "options_fi": [
+            "Laskeminen",
+            "Pitkät sanat",
+            "Kova melu"
+          ],
+          "correct_index": 1,
+          "why_uk": "Учитель каже довгі слова, які важко повторити й запам'ятати.",
+          "evidence_fi": "sanoja, jotka ovat pitkiä. Ne ovat hankalia toistaa ja muistaa"
+        },
+        {
+          "id": "novella-serhiin-unelma-q2",
+          "prompt_fi": "Mitä Serhii teki Ukrainassa?",
+          "options_fi": [
+            "Hän opiskeli kieliä.",
+            "Hän opetti koulussa.",
+            "Hän oli hitsari."
+          ],
+          "correct_index": 2,
+          "why_uk": "Він десять років був зварником: працював добре, і всі йому довіряли.",
+          "evidence_fi": "Kotimaassani Ukrainassa olin hitsari kymmenen vuotta"
+        },
+        {
+          "id": "novella-serhiin-unelma-q3",
+          "prompt_fi": "Miksi Serhii pitää työsalista?",
+          "options_fi": [
+            "Hän osaa siellä työnsä.",
+            "Siellä on hiljaista.",
+            "Siellä saa levätä."
+          ],
+          "correct_index": 0,
+          "why_uk": "Щойно він одягає маску й рукавиці, руки самі все пам'ятають.",
+          "evidence_fi": "Siinä hetkessä minun käteni muistavat kaiken"
+        },
+        {
+          "id": "novella-serhiin-unelma-q4",
+          "prompt_fi": "Mitä opettaja sanoo Serhiin työstä?",
+          "options_fi": [
+            "Se on liian hidasta.",
+            "Se on hyvää.",
+            "Se on vaarallista."
+          ],
+          "correct_index": 1,
+          "why_uk": "Похвала звучить двічі: «Ти добре зварюєш» і «Ти добре працюєш».",
+          "evidence_fi": "Sinä osaat hitsata hyvin"
+        },
+        {
+          "id": "novella-serhiin-unelma-q5",
+          "prompt_fi": "Mitä Serhii ajattelee lopussa?",
+          "options_fi": [
+            "Hän vaihtaa alaa.",
+            "Hän palaa kotimaahan.",
+            "Hän jatkaa opintojaan."
+          ],
+          "correct_index": 2,
+          "why_uk": "Шлях довгий, але він іде далі.",
+          "evidence_fi": "Mutta minä jatkan"
+        }
+      ],
+      "speak_fi": "Mitä sinä osaat tehdä hyvin? Kerro työstäsi tai harrastuksestasi. Selitä kolme suomen sanaa, joita siinä tarvitaan.",
+      "speak_uk": "Що ти добре вмієш робити? Розкажи про роботу чи захоплення. Поясни три фінські слова, які там потрібні.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:01820e57384c7be2b4ec8bad696121ce1a376fbaf2f7e11f8170cf0dde8b1686"
+      }
+    },
+    {
+      "id": "novella-unelmia-tietokoneluokassa",
+      "recording_id": "unelmia-tietokoneluokassa",
+      "title_fi": "Unelmia tietokoneluokassa",
+      "topic": "society",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/unelmia-tietokoneluokassa.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/unelmia-tietokoneluokassa.fi.vtt",
+      "duration_seconds": 410.31,
+      "questions": [
+        {
+          "id": "novella-unelmia-tietokoneluokassa-q1",
+          "prompt_fi": "Mitä opettaja luulee Hinatasta?",
+          "options_fi": [
+            "Hän osaa asian jo.",
+            "Hän on väsynyt.",
+            "Hän tarvitsee apua."
+          ],
+          "correct_index": 0,
+          "why_uk": "Учитель каже: ти це вже вмієш. Але насправді це не так.",
+          "evidence_fi": "Sinä osaat jo tämän asian"
+        },
+        {
+          "id": "novella-unelmia-tietokoneluokassa-q2",
+          "prompt_fi": "Missä Hinatan salasana on?",
+          "options_fi": [
+            "Paperilla",
+            "Puhelimessa",
+            "Vihkossa"
+          ],
+          "correct_index": 1,
+          "why_uk": "У багатьох логін і пароль записані на папері, а Hinata зберігає їх у телефоні.",
+          "evidence_fi": "Hinata oli tallentanut ne puhelimeen"
+        },
+        {
+          "id": "novella-unelmia-tietokoneluokassa-q3",
+          "prompt_fi": "Mitä piti tehdä, ennen kuin kone oli valmis?",
+          "options_fi": [
+            "Syöttää koodi",
+            "Vaihtaa paikkaa",
+            "Kutsua opettaja"
+          ],
+          "correct_index": 0,
+          "why_uk": "Після підтвердження в телефоні треба було ще ввести PIN-код.",
+          "evidence_fi": "Vielä täytyi syöttää PIN-koodi"
+        },
+        {
+          "id": "novella-unelmia-tietokoneluokassa-q4",
+          "prompt_fi": "Mitä Hinata teki, kun muut etenivät hitaasti?",
+          "options_fi": [
+            "Hän auttoi muita.",
+            "Hän lähti kotiin.",
+            "Hän luki uutisia."
+          ],
+          "correct_index": 2,
+          "why_uk": "Замість завдання Hinata відкриває спортивні новини.",
+          "evidence_fi": "Hinata avasi netin ja katsoi urheilu-uutisia"
+        },
+        {
+          "id": "novella-unelmia-tietokoneluokassa-q5",
+          "prompt_fi": "Miksi opettaja luuli väärin?",
+          "options_fi": [
+            "Hinata ei pyytänyt apua.",
+            "Hinata sanoi osaavansa.",
+            "Hinata oli aina ensimmäinen."
+          ],
+          "correct_index": 0,
+          "why_uk": "Учитель пояснює: ти не просиш допомоги, тож я думаю, що вмієш.",
+          "evidence_fi": "Luulin, että osaat, koska et ole pyytänyt apua"
+        },
+        {
+          "id": "novella-unelmia-tietokoneluokassa-q6",
+          "prompt_fi": "Mitä Hinata kirjoitti lopuksi?",
+          "options_fi": [
+            "Viestiä ystävälle",
+            "Työhakemusta",
+            "Uutista"
+          ],
+          "correct_index": 1,
+          "why_uk": "Нове завдання — заява на роботу.",
+          "evidence_fi": "Hän kirjoitti työhakemusta"
+        }
+      ],
+      "speak_fi": "Mitä teet tietokoneella tai puhelimella joka päivä? Mikä on helppoa, mikä vaikeaa? Keneltä pyydät apua?",
+      "speak_uk": "Що ти щодня робиш на комп'ютері чи телефоні? Що легко, а що складно? У кого просиш допомоги?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:153032714a6d4c984a262f5a63c723e746d4a6eda4d32f09c71fca47606d7f54"
+      }
+    },
+    {
+      "id": "novella-mina-ymmarsin-kaiken",
+      "recording_id": "mina-ymmarsin-kaiken",
+      "title_fi": "Minä ymmärsin kaiken",
+      "topic": "society",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/mina-ymmarsin-kaiken.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/mina-ymmarsin-kaiken.fi.vtt",
+      "duration_seconds": 371.91,
+      "questions": [
+        {
+          "id": "novella-mina-ymmarsin-kaiken-q1",
+          "prompt_fi": "Miksi Amina opiskelee kotona verkossa?",
+          "options_fi": [
+            "Uudet ihmiset jännittävät.",
+            "Koulu on liian kaukana.",
+            "Hän on päivät töissä."
+          ],
+          "correct_index": 0,
+          "why_uk": "Amina хвилюється серед нових людей, тому вчиться онлайн.",
+          "evidence_fi": "koska hän jännittää uusia ihmisiä"
+        },
+        {
+          "id": "novella-mina-ymmarsin-kaiken-q2",
+          "prompt_fi": "Mitä Aminalla on tänään?",
+          "options_fi": [
+            "Tentti",
+            "Lääkäriaika",
+            "Videotapaaminen"
+          ],
+          "correct_index": 2,
+          "why_uk": "Сьогодні відеозустріч із новим викладачем чи викладачкою.",
+          "evidence_fi": "Aminalla on videotapaaminen uuden verkko-opettajan kanssa"
+        },
+        {
+          "id": "novella-mina-ymmarsin-kaiken-q3",
+          "prompt_fi": "Mitä Amina pelkää?",
+          "options_fi": [
+            "Kone menee rikki.",
+            "Hän ei ymmärrä puhetta.",
+            "Hän myöhästyy."
+          ],
+          "correct_index": 1,
+          "why_uk": "Найгірше, що уявляє Amina: не зрозуміти чогось і почути: «Ти що, не знаєш фінської?».",
+          "evidence_fi": "Amina pelkää, että hän ei ymmärrä, mitä opettaja sanoo"
+        },
+        {
+          "id": "novella-mina-ymmarsin-kaiken-q4",
+          "prompt_fi": "Minkä syyn Amina voisi keksiä?",
+          "options_fi": [
+            "Että hän on töissä",
+            "Että hän on sairas",
+            "Että hän on matkalla"
+          ],
+          "correct_index": 1,
+          "why_uk": "Amina думає, чи не написати, що хворіє. Але тоді зустріч просто перенесли б на інший день.",
+          "evidence_fi": "Ehkä hän voisi olla kipeänä?"
+        },
+        {
+          "id": "novella-mina-ymmarsin-kaiken-q5",
+          "prompt_fi": "Miksi Aminan täytyy tulla kokoukseen?",
+          "options_fi": [
+            "Hän ei muuten saa arvosanaa.",
+            "Opettaja on jo suuttunut hänelle.",
+            "Hän on luvannut sen ystävälle."
+          ],
+          "correct_index": 0,
+          "why_uk": "Без участі в розмові оцінки не буде.",
+          "evidence_fi": "Amina ei saa arvosanaa, jos hän ei osallistu keskusteluun"
+        },
+        {
+          "id": "novella-mina-ymmarsin-kaiken-q6",
+          "prompt_fi": "Mistä opettaja tietää, että Amina miettii jotakin?",
+          "options_fi": [
+            "Hänen viesteistään",
+            "Hänen äänestään",
+            "Hänen ilmeestään"
+          ],
+          "correct_index": 2,
+          "why_uk": "Під час відеозустрічі видно обличчя, і саме його вираз виказує хвилювання.",
+          "evidence_fi": "Minä näen sen sinun ilmeestäsi"
+        },
+        {
+          "id": "novella-mina-ymmarsin-kaiken-q7",
+          "prompt_fi": "Mitä opettaja sanoo jännittämisestä?",
+          "options_fi": [
+            "Se menee pian ohi.",
+            "Se on hyvä asia.",
+            "Se on aivan turhaa."
+          ],
+          "correct_index": 1,
+          "why_uk": "Хвилювання означає, що справа для тебе важлива.",
+          "evidence_fi": "On tosi hyvä, että sinua jännittää"
+        }
+      ],
+      "speak_fi": "Milloin sinua jännittää puhua suomea? Kerro yksi tilanne. Mikä auttaa sinua silloin?",
+      "speak_uk": "Коли ти хвилюєшся, говорячи фінською? Розкажи про одну ситуацію. Що тоді допомагає?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:f8aa792e0fb752161dcf85435d791a189cbd62bc4f3d3f1a9c3c5976411a8d08"
+      }
+    },
+    {
+      "id": "novella-arviointi-yllattaa",
+      "recording_id": "arviointi-yllattaa",
+      "title_fi": "Arviointi yllättää",
+      "topic": "society",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/arviointi-yllattaa.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/arviointi-yllattaa.fi.vtt",
+      "duration_seconds": 305.48,
+      "questions": [
+        {
+          "id": "novella-arviointi-yllattaa-q1",
+          "prompt_fi": "Missä kertoja oli harjoittelussa?",
+          "options_fi": [
+            "Päiväkodissa",
+            "Kirjastossa",
+            "Vanhainkodissa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Після навчання в класі була практика в дитячому садку, без зарплати.",
+          "evidence_fi": "Pääsin töihin päiväkotiin"
+        },
+        {
+          "id": "novella-arviointi-yllattaa-q2",
+          "prompt_fi": "Mitä kertoja teki, kun hän ei ymmärtänyt?",
+          "options_fi": [
+            "Hän pyysi uuden ohjaajan.",
+            "Hän kirjoitti sanat vihkoon.",
+            "Hän sanoi vain ”juu, kyllä”."
+          ],
+          "correct_index": 2,
+          "why_uk": "Замість докладних запитань — щоразу ввічливе «juu, kyllä», тож складні слова так і лишаються незрозумілими.",
+          "evidence_fi": "Minä vain sanoin ystävällisesti: – Juu, kyllä, kyllä"
+        },
+        {
+          "id": "novella-arviointi-yllattaa-q3",
+          "prompt_fi": "Mitä kertoja halusi tehdä näytössä?",
+          "options_fi": [
+            "Puhua vanhempien kanssa",
+            "Leikkiä lasten kanssa",
+            "Suunnitella uuden pihan"
+          ],
+          "correct_index": 1,
+          "why_uk": "План такий: доглядати дітей і гратися з ними.",
+          "evidence_fi": "Minä halusin hoitaa lapsia ja leikkiä lasten kanssa"
+        },
+        {
+          "id": "novella-arviointi-yllattaa-q4",
+          "prompt_fi": "Minkä numeron kertoja halusi?",
+          "options_fi": [
+            "Viitosen",
+            "Nelosen",
+            "Kolmosen"
+          ],
+          "correct_index": 0,
+          "why_uk": "Мета — п'ятірка, найвища оцінка в професійній освіті Фінляндії.",
+          "evidence_fi": "Minä halusin numeron 5"
+        },
+        {
+          "id": "novella-arviointi-yllattaa-q5",
+          "prompt_fi": "Miten kertoja vastasi, kun häneltä kysyttiin vaikeita sanoja?",
+          "options_fi": [
+            "Hän osasi kaiken.",
+            "Hän osasi vain vähän.",
+            "Hän ei sanonut mitään."
+          ],
+          "correct_index": 1,
+          "why_uk": "Складні слова весь час лишалися незрозумілими, і це видно на оцінюванні.",
+          "evidence_fi": "Minä osasin vastata vain vähän"
+        }
+      ],
+      "speak_fi": "Mitä sinä teet, jos et ymmärrä opettajaa tai esihenkilöä? Kerro yksi esimerkki. Mitä voi sanoa ja kysyä?",
+      "speak_uk": "Що ти робиш, якщо не розумієш викладача чи керівника? Наведи один приклад. Що можна сказати й запитати?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:5aa904516ae4dccf0b8806ad2cc5fbce505700099bc3469366cda5ce9dc7d467"
+      }
+    },
+    {
+      "id": "novella-aina-kannattaa-yrittaa",
+      "recording_id": "aina-kannattaa-yrittaa",
+      "title_fi": "Aina kannattaa yrittää",
+      "topic": "society",
+      "level_target": "B1",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/aina-kannattaa-yrittaa.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/aina-kannattaa-yrittaa.fi.vtt",
+      "duration_seconds": 371.83,
+      "questions": [
+        {
+          "id": "novella-aina-kannattaa-yrittaa-q1",
+          "prompt_fi": "Miksi Anders ei usko, että hänestä tulee yrittäjä?",
+          "options_fi": [
+            "Hän on liian vanha.",
+            "Hän ei osaa hyvin alan kieltä.",
+            "Hän ei pidä työstään."
+          ],
+          "correct_index": 1,
+          "why_uk": "Він думає, що погано знає професійну мову й не вміє говорити з клієнтами.",
+          "evidence_fi": "En osaa hyvin ammattikieltä"
+        },
+        {
+          "id": "novella-aina-kannattaa-yrittaa-q2",
+          "prompt_fi": "Miksi Anders käy kuntosalilla?",
+          "options_fi": [
+            "Hän haluaa nähdä ihmisiä.",
+            "Hänen selkänsä on kipeä.",
+            "Hän on siellä töissä."
+          ],
+          "correct_index": 0,
+          "why_uk": "Він багато сидить сам удома, а там є люди.",
+          "evidence_fi": "että hän näkisi muita ihmisiä"
+        },
+        {
+          "id": "novella-aina-kannattaa-yrittaa-q3",
+          "prompt_fi": "Mitä asiakkaat sanoivat Andersin työstä kotimaassa?",
+          "options_fi": [
+            "Se oli hidasta.",
+            "Se oli kallista.",
+            "Se oli hienoa."
+          ],
+          "correct_index": 2,
+          "why_uk": "Клієнти хвалили якість ремонту.",
+          "evidence_fi": "Työn jälki on upeaa"
+        },
+        {
+          "id": "novella-aina-kannattaa-yrittaa-q4",
+          "prompt_fi": "Mihin Anders hakee rahaa?",
+          "options_fi": [
+            "Auton ostamiseen",
+            "Yrityksen aloitukseen",
+            "Suomen kurssiin"
+          ],
+          "correct_index": 1,
+          "why_uk": "Starttiraha — допомога для тих, хто починає свою справу.",
+          "evidence_fi": "hakee yrityksen aloitukseen starttirahaa"
+        },
+        {
+          "id": "novella-aina-kannattaa-yrittaa-q5",
+          "prompt_fi": "Mitä Marketta haluaa?",
+          "options_fi": [
+            "Uuden lattian",
+            "Uuden parvekkeen",
+            "Uuden naapurin"
+          ],
+          "correct_index": 0,
+          "why_uk": "Marketta хоче нову підлогу й пофарбовані стіни та шафки на кухні.",
+          "evidence_fi": "Marketta toivoo, että Anders vaihtaa asunnon lattian"
+        }
+      ],
+      "speak_fi": "Haluaisitko olla yrittäjä? Kerro mielipiteesi. Mitä hyvää ja mitä vaikeaa yrittäjän työssä on?",
+      "speak_uk": "Чи хотілося б тобі мати власну справу? Вислови свою думку. Що в роботі підприємця добре, а що важко?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:7087d380411c2e41120bced601557b2147f100d8be15ab941570406970f26708"
+      }
+    },
+    {
+      "id": "novella-hyrisen-kuin-moottori",
+      "recording_id": "hyrisen-kuin-moottori",
+      "title_fi": "Hyrisen kuin moottori",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "easy_finnish_short_story_read_aloud",
+      "narrators_type": "human_single_reader_easy_finnish",
+      "path": "assets/audio/human/selkonovellit/hyrisen-kuin-moottori.mp3",
+      "subtitles_path": "assets/audio/human/selkonovellit/hyrisen-kuin-moottori.fi.vtt",
+      "duration_seconds": 334.92,
+      "questions": [
+        {
+          "id": "novella-hyrisen-kuin-moottori-q1",
+          "prompt_fi": "Mitä koulun pihalla tapahtuu?",
+          "options_fi": [
+            "Kampaamo muuttaa koululle.",
+            "Opettajat myyvät mopon.",
+            "Koululla on siivouspäivä."
+          ],
+          "correct_index": 0,
+          "why_uk": "До школи переїжджають перукарня й студенти, які вчаться на перукарів.",
+          "evidence_fi": "kouluun tulee kampaamo ja hiusalan opiskelijoita"
+        },
+        {
+          "id": "novella-hyrisen-kuin-moottori-q2",
+          "prompt_fi": "Miksi kertoja innostuu?",
+          "options_fi": [
+            "Hän haluaa kampaajaksi.",
+            "Hän tuntee yhden opiskelijan.",
+            "Hän saa ajaa pakettiautoa."
+          ],
+          "correct_index": 1,
+          "why_uk": "Його сусідка Ella вчиться на перукарку.",
+          "evidence_fi": "Mun naapuri Ella opiskeli hiusalalla"
+        },
+        {
+          "id": "novella-hyrisen-kuin-moottori-q3",
+          "prompt_fi": "Mitä kertoja harjoitteli monta päivää?",
+          "options_fi": [
+            "Miten hiukset leikataan",
+            "Miten mopoa korjataan",
+            "Miten hän pyytäisi Ellaa kyytiin"
+          ],
+          "correct_index": 2,
+          "why_uk": "Оповідач кілька днів добирає слова: хоче, щоб Ella погодилася проїхатися на мопеді.",
+          "evidence_fi": "miten kysyisin Ellaa mopon kyytiin"
+        },
+        {
+          "id": "novella-hyrisen-kuin-moottori-q4",
+          "prompt_fi": "Mitä kertoja teki kahvilassa?",
+          "options_fi": [
+            "Hän antoi Ellalle juomansa.",
+            "Hän maksoi Ellan ruoan.",
+            "Hän lähti pois jonosta."
+          ],
+          "correct_index": 0,
+          "why_uk": "Останній смузі отримує Ella: оповідач віддає його й каже, що візьме булочку.",
+          "evidence_fi": "Annoin Ellalle smoothien"
+        },
+        {
+          "id": "novella-hyrisen-kuin-moottori-q5",
+          "prompt_fi": "Kenen hiukset Ella leikkasi aamulla?",
+          "options_fi": [
+            "Kertojan äidin",
+            "Kertojan siskon",
+            "Oman opettajansa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Зранку в шкільній перукарні була мама оповідача, і стригла її Ella.",
+          "evidence_fi": "Mä leikkasin sun äidin hiukset"
+        },
+        {
+          "id": "novella-hyrisen-kuin-moottori-q6",
+          "prompt_fi": "Kuka oli poika koulun pihalla?",
+          "options_fi": [
+            "Ellan poikaystävä",
+            "Ellan serkku",
+            "Ellan opettaja"
+          ],
+          "correct_index": 1,
+          "why_uk": "Ella згадує, що вчора стригла двоюрідного брата, і оповідач розуміє, хто був той хлопець.",
+          "evidence_fi": "Se oli Ellan serkku"
+        }
+      ],
+      "speak_fi": "Kerro tilanteesta, jossa sinun piti olla rohkea. Mitä halusit sanoa tai tehdä? Miten siinä kävi?",
+      "speak_uk": "Розкажи про ситуацію, коли потрібна була сміливість. Що хотілося сказати чи зробити? Чим усе закінчилося?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:becf5f1f0a46c2050fd37a028b8117d0b9ef57ce8d5cfff8896eab43899a262b"
+      }
+    }
+  ]
+}

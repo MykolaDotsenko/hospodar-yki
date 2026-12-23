@@ -534,6 +534,1066 @@
         "round": "2026-12-23-video",
         "content_hash": "sha256:3c0670164a9b1dd86a9f41b77108bfed9e3bf77b316016d8a1aca4c851d7e39e"
       }
+    },
+    {
+      "id": "gloss-novella-paivan-yllatys",
+      "lesson_id": "novella-paivan-yllatys",
+      "glosses": [
+        {
+          "term_fi": "myöhässä",
+          "gloss_uk": "із запізненням (тут: він спізнюється)",
+          "base_uk": "olla myöhässä — спізнюватися"
+        },
+        {
+          "term_fi": "suihkuun",
+          "gloss_uk": "у душ",
+          "base_uk": "suihku — душ"
+        },
+        {
+          "term_fi": "räntää",
+          "gloss_uk": "мокрий сніг",
+          "base_uk": "räntä — мокрий сніг, сніг із дощем"
+        },
+        {
+          "term_fi": "hupun",
+          "gloss_uk": "капюшон",
+          "base_uk": "huppu — капюшон"
+        },
+        {
+          "term_fi": "kaahaa",
+          "gloss_uk": "мчить на великій швидкості",
+          "base_uk": "kaahata — гнати, мчати"
+        },
+        {
+          "term_fi": "kura",
+          "gloss_uk": "рідка грязюка",
+          "base_uk": "kura — рідка грязюка"
+        },
+        {
+          "term_fi": "ryntää",
+          "gloss_uk": "кидається, вбігає",
+          "base_uk": "rynnätä — кинутися, забігти"
+        },
+        {
+          "term_fi": "oudon",
+          "gloss_uk": "дивно (дивно тихо)",
+          "base_uk": "outo — дивний, незвичний"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:40d9c1cea596ee6c44ac0891800a192a54a65794ae404274b973d63e92eee743"
+      }
+    },
+    {
+      "id": "gloss-novella-ihan-yksinkertaista",
+      "lesson_id": "novella-ihan-yksinkertaista",
+      "glosses": [
+        {
+          "term_fi": "siirtyä",
+          "gloss_uk": "переходити",
+          "base_uk": "siirtyä — переходити, пересуватися"
+        },
+        {
+          "term_fi": "kohottaa",
+          "gloss_uk": "підіймає (брови)",
+          "base_uk": "kohottaa — підіймати"
+        },
+        {
+          "term_fi": "pettynyt",
+          "gloss_uk": "розчарований",
+          "base_uk": "pettyä — розчаруватися"
+        },
+        {
+          "term_fi": "harmistunut",
+          "gloss_uk": "засмучений, роздратований",
+          "base_uk": "harmistua — засмутитися, роздратуватися"
+        },
+        {
+          "term_fi": "huokaat",
+          "gloss_uk": "зітхаєш",
+          "base_uk": "huoata — зітхнути"
+        },
+        {
+          "term_fi": "kurtistaa",
+          "gloss_uk": "хмурить (брови)",
+          "base_uk": "kurtistaa kulmia — насупити брови"
+        },
+        {
+          "term_fi": "merkitys",
+          "gloss_uk": "значення",
+          "base_uk": "merkitys — значення"
+        },
+        {
+          "term_fi": "varovasti",
+          "gloss_uk": "обережно",
+          "base_uk": "varovasti — обережно"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:08d4ed6f0c0e677a85e5ba23824d9c2dffaaa8f8b5879eaaee2fe4aac7716f5b"
+      }
+    },
+    {
+      "id": "gloss-novella-sola-ravintolassa",
+      "lesson_id": "novella-sola-ravintolassa",
+      "glosses": [
+        {
+          "term_fi": "setelin",
+          "gloss_uk": "купюру",
+          "base_uk": "seteli — купюра"
+        },
+        {
+          "term_fi": "kurni",
+          "gloss_uk": "бурчав (у животі)",
+          "base_uk": "kurnia — бурчати (про живіт)"
+        },
+        {
+          "term_fi": "Tarjoilija",
+          "gloss_uk": "офіціант (офіціантка)",
+          "base_uk": "tarjoilija — офіціант"
+        },
+        {
+          "term_fi": "aterioista",
+          "gloss_uk": "страв",
+          "base_uk": "ateria — страва, прийом їжі"
+        },
+        {
+          "term_fi": "sieniä",
+          "gloss_uk": "гриби (тут: як гриби після дощу)",
+          "base_uk": "kuin sieniä sateella — як гриби після дощу"
+        },
+        {
+          "term_fi": "tirisi",
+          "gloss_uk": "шкварчав",
+          "base_uk": "tiristä — шкварчати"
+        },
+        {
+          "term_fi": "verinen",
+          "gloss_uk": "з кров'ю",
+          "base_uk": "verinen — кривавий"
+        },
+        {
+          "term_fi": "kasvissyöjä",
+          "gloss_uk": "вегетаріанець (вегетаріанка)",
+          "base_uk": "kasvissyöjä — вегетаріанець"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:3f13822ed7591b8413d32fd29958303d1567215e174f5fb3ba635cffbf1cb87c"
+      }
+    },
+    {
+      "id": "gloss-novella-lampimampi",
+      "lesson_id": "novella-lampimampi",
+      "glosses": [
+        {
+          "term_fi": "tauolta",
+          "gloss_uk": "з перерви",
+          "base_uk": "tauko — перерва"
+        },
+        {
+          "term_fi": "nahkatakki",
+          "gloss_uk": "шкіряна куртка",
+          "base_uk": "nahkatakki — шкіряна куртка"
+        },
+        {
+          "term_fi": "kiharoita",
+          "gloss_uk": "кучерів (волосся — як хмара кучерів)",
+          "base_uk": "kihara — кучерик, завиток волосся"
+        },
+        {
+          "term_fi": "tiivis",
+          "gloss_uk": "згуртована",
+          "base_uk": "tiivis — щільний, згуртований"
+        },
+        {
+          "term_fi": "iltavuorossa",
+          "gloss_uk": "у вечірню зміну",
+          "base_uk": "iltavuoro — вечірня зміна"
+        },
+        {
+          "term_fi": "läppärit",
+          "gloss_uk": "ноутбуки (розм.)",
+          "base_uk": "läppäri — ноутбук"
+        },
+        {
+          "term_fi": "sähköpotkulaudalla",
+          "gloss_uk": "на електросамокаті",
+          "base_uk": "sähköpotkulauta — електросамокат"
+        },
+        {
+          "term_fi": "vilkuttaa",
+          "gloss_uk": "махає рукою",
+          "base_uk": "vilkuttaa — махати рукою"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:dee7929c625a1eefadbadab8f7c717bf8bcb3f26c719eca9c3dfc578244ebd20"
+      }
+    },
+    {
+      "id": "gloss-novella-minusta-tulee-myyja",
+      "lesson_id": "novella-minusta-tulee-myyja",
+      "glosses": [
+        {
+          "term_fi": "Esihenkilö",
+          "gloss_uk": "керівниця, начальниця",
+          "base_uk": "esihenkilö — керівник, безпосередній начальник"
+        },
+        {
+          "term_fi": "hyllyttää",
+          "gloss_uk": "розкласти на полиці",
+          "base_uk": "hyllyttää — розкладати товар на полиці"
+        },
+        {
+          "term_fi": "piimätuotteet",
+          "gloss_uk": "кисломолочні продукти",
+          "base_uk": "piimä — кисле молоко для пиття"
+        },
+        {
+          "term_fi": "varastosta",
+          "gloss_uk": "зі складу",
+          "base_uk": "varasto — склад"
+        },
+        {
+          "term_fi": "punastun",
+          "gloss_uk": "червонію",
+          "base_uk": "punastua — почервоніти"
+        },
+        {
+          "term_fi": "lohduttaa",
+          "gloss_uk": "втішає",
+          "base_uk": "lohduttaa — втішати"
+        },
+        {
+          "term_fi": "rasvatonta",
+          "gloss_uk": "знежирене",
+          "base_uk": "rasvaton — без жиру"
+        },
+        {
+          "term_fi": "äänne",
+          "gloss_uk": "звук (мови)",
+          "base_uk": "äänne — звук мови"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:01d4726563ba7673a53d7b8c15de1d8e774d6bca9546ab14193d978269e35beb"
+      }
+    },
+    {
+      "id": "gloss-novella-mina-pidan-kokkaamisesta",
+      "lesson_id": "novella-mina-pidan-kokkaamisesta",
+      "glosses": [
+        {
+          "term_fi": "selässä",
+          "gloss_uk": "на спині",
+          "base_uk": "selkä — спина"
+        },
+        {
+          "term_fi": "Tuvassa",
+          "gloss_uk": "на підготовчому навчанні TUVA",
+          "base_uk": "TUVA — підготовка до професійного навчання"
+        },
+        {
+          "term_fi": "HOKS",
+          "gloss_uk": "індивідуальний план навчання (скорочення)",
+          "base_uk": "HOKS — особистий план навчання у профосвіті"
+        },
+        {
+          "term_fi": "kotiläksyksi",
+          "gloss_uk": "як домашнє завдання",
+          "base_uk": "kotiläksy — домашнє завдання"
+        },
+        {
+          "term_fi": "iltasatunsa",
+          "gloss_uk": "їхня казка на ніч",
+          "base_uk": "iltasatu — казка на ніч"
+        },
+        {
+          "term_fi": "pipareita",
+          "gloss_uk": "імбирне печиво",
+          "base_uk": "pipari — імбирне печиво"
+        },
+        {
+          "term_fi": "hassulta",
+          "gloss_uk": "кумедно",
+          "base_uk": "hassu — кумедний"
+        },
+        {
+          "term_fi": "hakemuksen",
+          "gloss_uk": "заяву",
+          "base_uk": "hakemus — заява"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:b57d9085215822f5109a6a679ec69b16230ba90059ad7160586c7a62907611cb"
+      }
+    },
+    {
+      "id": "gloss-novella-leo-ja-mats",
+      "lesson_id": "novella-leo-ja-mats",
+      "glosses": [
+        {
+          "term_fi": "kämppäkavereita",
+          "gloss_uk": "сусідами по квартирі",
+          "base_uk": "kämppäkaveri, kämppis — сусід або сусідка по квартирі"
+        },
+        {
+          "term_fi": "haukotteli",
+          "gloss_uk": "позіхав",
+          "base_uk": "haukotella — позіхати"
+        },
+        {
+          "term_fi": "eteisessä",
+          "gloss_uk": "у передпокої",
+          "base_uk": "eteinen — передпокій"
+        },
+        {
+          "term_fi": "kaipasiko",
+          "gloss_uk": "чи бракувало йому",
+          "base_uk": "kaivata — сумувати, потребувати"
+        },
+        {
+          "term_fi": "väänsi",
+          "gloss_uk": "крутив, повертав (ключ)",
+          "base_uk": "vääntää — крутити, повертати"
+        },
+        {
+          "term_fi": "nuuhki",
+          "gloss_uk": "обнюхував",
+          "base_uk": "nuuhkia — обнюхувати"
+        },
+        {
+          "term_fi": "kehräsi",
+          "gloss_uk": "муркотів",
+          "base_uk": "kehrätä — муркотіти, прясти"
+        },
+        {
+          "term_fi": "maukui",
+          "gloss_uk": "нявкав",
+          "base_uk": "maukua — нявкати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:5d7088887328885490d28cfdfd18ee1598bc33288f4060fc7b16ff7cc2d763f1"
+      }
+    },
+    {
+      "id": "gloss-novella-uusi-koti",
+      "lesson_id": "novella-uusi-koti",
+      "glosses": [
+        {
+          "term_fi": "opo",
+          "gloss_uk": "консультант із навчання (розм.)",
+          "base_uk": "opo = opinto-ohjaaja — консультант із навчання"
+        },
+        {
+          "term_fi": "harjoittelu",
+          "gloss_uk": "практика",
+          "base_uk": "harjoittelu — практика, стажування"
+        },
+        {
+          "term_fi": "lavastaja",
+          "gloss_uk": "художник-декоратор у театрі",
+          "base_uk": "lavastaja — художник-декоратор"
+        },
+        {
+          "term_fi": "puhekieli",
+          "gloss_uk": "розмовна мова",
+          "base_uk": "puhekieli — розмовна мова"
+        },
+        {
+          "term_fi": "karkasi",
+          "gloss_uk": "утік (утекла)",
+          "base_uk": "karata — утекти"
+        },
+        {
+          "term_fi": "peruukkeja",
+          "gloss_uk": "перуки",
+          "base_uk": "peruukki — перука"
+        },
+        {
+          "term_fi": "samettituolille",
+          "gloss_uk": "на оксамитове крісло",
+          "base_uk": "samettituoli — оксамитове крісло"
+        },
+        {
+          "term_fi": "Näyttämöllä",
+          "gloss_uk": "на сцені",
+          "base_uk": "näyttämö — сцена"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:8ae228176d527f9c3313ca3fa03168eced1c8cb1abbc7dbc7c7e18ec99f5f268"
+      }
+    },
+    {
+      "id": "gloss-novella-autohallin-siivouspaiva",
+      "lesson_id": "novella-autohallin-siivouspaiva",
+      "glosses": [
+        {
+          "term_fi": "työkalukärryssä",
+          "gloss_uk": "у візку для інструментів",
+          "base_uk": "työkalukärry — візок для інструментів"
+        },
+        {
+          "term_fi": "vitsaili",
+          "gloss_uk": "жартував (жартувала)",
+          "base_uk": "vitsailla — жартувати"
+        },
+        {
+          "term_fi": "sanonta",
+          "gloss_uk": "вислів, приказка",
+          "base_uk": "sanonta — усталений вислів"
+        },
+        {
+          "term_fi": "pukukoppiin",
+          "gloss_uk": "до роздягальні",
+          "base_uk": "pukukoppi — роздягальня"
+        },
+        {
+          "term_fi": "turvakengät",
+          "gloss_uk": "захисне взуття",
+          "base_uk": "turvakengät — захисне взуття для роботи"
+        },
+        {
+          "term_fi": "haalari",
+          "gloss_uk": "комбінезон",
+          "base_uk": "haalari — робочий комбінезон"
+        },
+        {
+          "term_fi": "akku",
+          "gloss_uk": "акумулятор",
+          "base_uk": "akku — акумулятор"
+        },
+        {
+          "term_fi": "moittii",
+          "gloss_uk": "докоряє",
+          "base_uk": "moittia — докоряти, сварити"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:e813a7e3603bab6ca2873dde5218b17416acfe063cbdc3c3a01099788e3f86d2"
+      }
+    },
+    {
+      "id": "gloss-novella-hoitaja-puhelimessa",
+      "lesson_id": "novella-hoitaja-puhelimessa",
+      "glosses": [
+        {
+          "term_fi": "palvelutalossa",
+          "gloss_uk": "у будинку для літніх людей із доглядом",
+          "base_uk": "palvelutalo — будинок, де літні люди живуть із доглядом"
+        },
+        {
+          "term_fi": "kehuivat",
+          "gloss_uk": "хвалили",
+          "base_uk": "kehua — хвалити"
+        },
+        {
+          "term_fi": "omainen",
+          "gloss_uk": "близький родич",
+          "base_uk": "omainen — близький родич"
+        },
+        {
+          "term_fi": "raportin",
+          "gloss_uk": "звіт (про зміну)",
+          "base_uk": "raportti — звіт"
+        },
+        {
+          "term_fi": "peukalon",
+          "gloss_uk": "великий палець",
+          "base_uk": "peukalo — великий палець руки"
+        },
+        {
+          "term_fi": "kulttuuriohjaaja",
+          "gloss_uk": "організатор культурних занять",
+          "base_uk": "kulttuuriohjaaja — людина, яка проводить культурні заняття"
+        },
+        {
+          "term_fi": "lukutuokion",
+          "gloss_uk": "час читання вголос",
+          "base_uk": "lukutuokio — коротке заняття з читанням"
+        },
+        {
+          "term_fi": "terveiset",
+          "gloss_uk": "вітання (передати вітання)",
+          "base_uk": "terveiset — вітання, привіт"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:7c4eb585e36ef9b46cc16e936872199a9160dcc3f220241c608bdd8a402ce6cd"
+      }
+    },
+    {
+      "id": "gloss-novella-cola-maistuu-ihmeelta",
+      "lesson_id": "novella-cola-maistuu-ihmeelta",
+      "glosses": [
+        {
+          "term_fi": "hakemusta",
+          "gloss_uk": "заяв (кілька заяв)",
+          "base_uk": "hakemus — заява, заявка"
+        },
+        {
+          "term_fi": "taloyhtiön",
+          "gloss_uk": "житлового товариства (мешканців будинку)",
+          "base_uk": "taloyhtiö — житлове товариство, спільнота власників будинку"
+        },
+        {
+          "term_fi": "saunavuorolle",
+          "gloss_uk": "на спільний час у сауні будинку",
+          "base_uk": "saunavuoro — зарезервований час у спільній сауні"
+        },
+        {
+          "term_fi": "eläkkeellä",
+          "gloss_uk": "на пенсії",
+          "base_uk": "eläke — пенсія"
+        },
+        {
+          "term_fi": "ullakolle",
+          "gloss_uk": "на горищі (де будували квартири)",
+          "base_uk": "ullakko — горище"
+        },
+        {
+          "term_fi": "hämärä",
+          "gloss_uk": "напівтемне (горище)",
+          "base_uk": "hämärä — напівтемний"
+        },
+        {
+          "term_fi": "porukkaa",
+          "gloss_uk": "компанії, гурту",
+          "base_uk": "porukka — компанія, гурт (розм.)"
+        },
+        {
+          "term_fi": "näköalasta",
+          "gloss_uk": "краєвидом",
+          "base_uk": "näköala — краєвид"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:3710e04c15b2bb82e71ff7c536de1511f414db018c1be7522432928efcdbd8fa"
+      }
+    },
+    {
+      "id": "gloss-novella-mahmud-ja-tyokaverin-sormi",
+      "lesson_id": "novella-mahmud-ja-tyokaverin-sormi",
+      "glosses": [
+        {
+          "term_fi": "ensiapukurssi",
+          "gloss_uk": "курси першої допомоги",
+          "base_uk": "ensiapukurssi — курси першої допомоги"
+        },
+        {
+          "term_fi": "vapisevat",
+          "gloss_uk": "тремтять",
+          "base_uk": "vapista — тремтіти"
+        },
+        {
+          "term_fi": "Hätäkeskus",
+          "gloss_uk": "служба 112",
+          "base_uk": "hätäkeskus — центр екстрених викликів 112"
+        },
+        {
+          "term_fi": "Sirkkeli",
+          "gloss_uk": "циркулярна пила",
+          "base_uk": "sirkkeli — циркулярна пила"
+        },
+        {
+          "term_fi": "tajuissaan",
+          "gloss_uk": "при тямі",
+          "base_uk": "olla tajuissaan — бути при тямі"
+        },
+        {
+          "term_fi": "pyörtyi",
+          "gloss_uk": "знепритомнів",
+          "base_uk": "pyörtyä — знепритомніти"
+        },
+        {
+          "term_fi": "vajaan",
+          "gloss_uk": "неповних (менше ніж)",
+          "base_uk": "vajaa — неповний"
+        },
+        {
+          "term_fi": "suojusta",
+          "gloss_uk": "захисного кожуха",
+          "base_uk": "suojus — захисний кожух"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:941a30fd56f5ff54264e6af9f053c9a01766cbd55598a1b953b9ecc8f9de8c0e"
+      }
+    },
+    {
+      "id": "gloss-novella-hoitaja-nakee-kaiken",
+      "lesson_id": "novella-hoitaja-nakee-kaiken",
+      "glosses": [
+        {
+          "term_fi": "hoitokodissa",
+          "gloss_uk": "у будинку з доглядом",
+          "base_uk": "hoitokoti — будинок із доглядом"
+        },
+        {
+          "term_fi": "aulassa",
+          "gloss_uk": "у вестибюлі",
+          "base_uk": "aula — вестибюль"
+        },
+        {
+          "term_fi": "hämmentynyt",
+          "gloss_uk": "розгублена",
+          "base_uk": "hämmentyä — розгубитися"
+        },
+        {
+          "term_fi": "kirkastuvat",
+          "gloss_uk": "яснішають",
+          "base_uk": "kirkastua — яснішати"
+        },
+        {
+          "term_fi": "karhumainen",
+          "gloss_uk": "схожий на ведмедя",
+          "base_uk": "karhumainen — схожий на ведмедя (від karhu, ведмідь)"
+        },
+        {
+          "term_fi": "sylin",
+          "gloss_uk": "обійми",
+          "base_uk": "syli — обійми, коліна (сидіти в когось на колінах)"
+        },
+        {
+          "term_fi": "kirkaisu",
+          "gloss_uk": "крик",
+          "base_uk": "kirkaisu — пронизливий крик"
+        },
+        {
+          "term_fi": "turva",
+          "gloss_uk": "безпека, захист",
+          "base_uk": "turva — безпека, захист"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:ef26deb157b0649dadb75c585297e3974ba223f2ce64c2d2d75a52395b7c7ccb"
+      }
+    },
+    {
+      "id": "gloss-novella-hengeton",
+      "lesson_id": "novella-hengeton",
+      "glosses": [
+        {
+          "term_fi": "välineitä",
+          "gloss_uk": "приладдя",
+          "base_uk": "väline — засіб, приладдя"
+        },
+        {
+          "term_fi": "nutturoissa",
+          "gloss_uk": "у зачісках із вузлом волосся",
+          "base_uk": "nuttura — вузол волосся, «гулька»"
+        },
+        {
+          "term_fi": "terävät",
+          "gloss_uk": "гострі",
+          "base_uk": "terävä — гострий"
+        },
+        {
+          "term_fi": "mielikuvitukseni",
+          "gloss_uk": "моя уява",
+          "base_uk": "mielikuvitus — уява"
+        },
+        {
+          "term_fi": "ilkeä",
+          "gloss_uk": "злий",
+          "base_uk": "ilkeä — злий, лихий"
+        },
+        {
+          "term_fi": "valittaa",
+          "gloss_uk": "скаржиться",
+          "base_uk": "valittaa — скаржитися"
+        },
+        {
+          "term_fi": "potkut",
+          "gloss_uk": "звільнення (вимагає звільнити)",
+          "base_uk": "saada potkut — бути звільненим із роботи"
+        },
+        {
+          "term_fi": "vaeltaa",
+          "gloss_uk": "блукає",
+          "base_uk": "vaeltaa — блукати, мандрувати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:9dfec5102e24932f1703b96af78e54192deb0837b66f27f9716e3ad4a7f5a775"
+      }
+    },
+    {
+      "id": "gloss-novella-serhiin-unelma",
+      "lesson_id": "novella-serhiin-unelma",
+      "glosses": [
+        {
+          "term_fi": "levyseppähitsaaja",
+          "gloss_uk": "зварник, який працює з листовим металом",
+          "base_uk": "levyseppähitsaaja — зварник-бляхар, фахівець із листового металу"
+        },
+        {
+          "term_fi": "työsalissa",
+          "gloss_uk": "у навчальній майстерні",
+          "base_uk": "työsali — навчальна майстерня"
+        },
+        {
+          "term_fi": "suojavaruste",
+          "gloss_uk": "захисне спорядження",
+          "base_uk": "suojavaruste — засіб захисту на роботі"
+        },
+        {
+          "term_fi": "hankalia",
+          "gloss_uk": "важкі, незручні",
+          "base_uk": "hankala — складний, незручний"
+        },
+        {
+          "term_fi": "uudestaan",
+          "gloss_uk": "ще раз",
+          "base_uk": "uudestaan — ще раз, знову"
+        },
+        {
+          "term_fi": "hehkuu",
+          "gloss_uk": "світиться від жару",
+          "base_uk": "hehkua — розжарено світитися"
+        },
+        {
+          "term_fi": "sauma",
+          "gloss_uk": "шов",
+          "base_uk": "sauma — шов"
+        },
+        {
+          "term_fi": "ammattilainen",
+          "gloss_uk": "фахівець",
+          "base_uk": "ammattilainen — фахівець, професіонал"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:421dea5a56f96219cf544b895ed27e1da0130a3f6f48a0569509e911d2127ced"
+      }
+    },
+    {
+      "id": "gloss-novella-unelmia-tietokoneluokassa",
+      "lesson_id": "novella-unelmia-tietokoneluokassa",
+      "glosses": [
+        {
+          "term_fi": "käynnistää",
+          "gloss_uk": "увімкнути, запустити",
+          "base_uk": "käynnistää — увімкнути, запустити"
+        },
+        {
+          "term_fi": "käyttäjätunnus",
+          "gloss_uk": "ім'я користувача, логін",
+          "base_uk": "käyttäjätunnus — логін"
+        },
+        {
+          "term_fi": "salasana",
+          "gloss_uk": "пароль",
+          "base_uk": "salasana — пароль"
+        },
+        {
+          "term_fi": "varmistusta",
+          "gloss_uk": "підтвердження",
+          "base_uk": "varmistus — підтвердження"
+        },
+        {
+          "term_fi": "erikoismerkkejä",
+          "gloss_uk": "спеціальні символи",
+          "base_uk": "erikoismerkki — спеціальний символ"
+        },
+        {
+          "term_fi": "puolustajat",
+          "gloss_uk": "захисників (у грі)",
+          "base_uk": "puolustaja — захисник"
+        },
+        {
+          "term_fi": "valmentajansa",
+          "gloss_uk": "тренером (учитель — ніби тренер)",
+          "base_uk": "valmentaja — тренер"
+        },
+        {
+          "term_fi": "näppäimistöllä",
+          "gloss_uk": "на клавіатурі",
+          "base_uk": "näppäimistö — клавіатура"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:e05e507ddb614ba43898f2314dfb4290ddf7eb9fc7d70e023376541bafa30b37"
+      }
+    },
+    {
+      "id": "gloss-novella-mina-ymmarsin-kaiken",
+      "lesson_id": "novella-mina-ymmarsin-kaiken",
+      "glosses": [
+        {
+          "term_fi": "ahdistaa",
+          "gloss_uk": "гнітить тривога",
+          "base_uk": "ahdistaa — гнітити, викликати тривогу"
+        },
+        {
+          "term_fi": "perua",
+          "gloss_uk": "скасувати",
+          "base_uk": "perua — скасувати"
+        },
+        {
+          "term_fi": "väittää",
+          "gloss_uk": "стверджувати (неправду)",
+          "base_uk": "väittää — стверджувати"
+        },
+        {
+          "term_fi": "valehtelua",
+          "gloss_uk": "брехня",
+          "base_uk": "valehdella — брехати"
+        },
+        {
+          "term_fi": "arvosanaa",
+          "gloss_uk": "оцінку",
+          "base_uk": "arvosana — оцінка"
+        },
+        {
+          "term_fi": "Hartiat",
+          "gloss_uk": "плечі",
+          "base_uk": "hartiat — плечі"
+        },
+        {
+          "term_fi": "ilmeestäsi",
+          "gloss_uk": "з виразу твого обличчя",
+          "base_uk": "ilme — вираз обличчя"
+        },
+        {
+          "term_fi": "lempeä",
+          "gloss_uk": "лагідний",
+          "base_uk": "lempeä — лагідний"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:9dbe7baebf8ed16006e8c25ac4d395eafaefaed0b3bd1d01811ba64c9127d773"
+      }
+    },
+    {
+      "id": "gloss-novella-arviointi-yllattaa",
+      "lesson_id": "novella-arviointi-yllattaa",
+      "glosses": [
+        {
+          "term_fi": "palkkaa",
+          "gloss_uk": "зарплату",
+          "base_uk": "palkka — зарплата"
+        },
+        {
+          "term_fi": "ohjaajan",
+          "gloss_uk": "наставника (наставницю)",
+          "base_uk": "ohjaaja — наставник на практиці"
+        },
+        {
+          "term_fi": "kehitys",
+          "gloss_uk": "розвиток (тут: сталий розвиток)",
+          "base_uk": "kestävä kehitys — сталий розвиток"
+        },
+        {
+          "term_fi": "vasu",
+          "gloss_uk": "план виховання дитини (скорочення)",
+          "base_uk": "vasu = varhaiskasvatussuunnitelma — план дошкільного виховання"
+        },
+        {
+          "term_fi": "ilmoitusvelvollisuus",
+          "gloss_uk": "обов'язок повідомити службу",
+          "base_uk": "ilmoitusvelvollisuus — обов'язок повідомити (напр., службу захисту дітей)"
+        },
+        {
+          "term_fi": "näyttö",
+          "gloss_uk": "практичний іспит на робочому місці",
+          "base_uk": "näyttö — показ умінь на робочому місці"
+        },
+        {
+          "term_fi": "perustelut",
+          "gloss_uk": "обґрунтування",
+          "base_uk": "perustelu — обґрунтування, аргумент"
+        },
+        {
+          "term_fi": "arviointi",
+          "gloss_uk": "оцінювання",
+          "base_uk": "arviointi — оцінювання"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:c6e2af140c12d647c6710b0004ee8d2f3324fc1809902780133026146b037f17"
+      }
+    },
+    {
+      "id": "gloss-novella-aina-kannattaa-yrittaa",
+      "lesson_id": "novella-aina-kannattaa-yrittaa",
+      "glosses": [
+        {
+          "term_fi": "yrittämisestä",
+          "gloss_uk": "про підприємництво",
+          "base_uk": "yrittäminen — підприємництво (від yrittää, пробувати)"
+        },
+        {
+          "term_fi": "synkkiä",
+          "gloss_uk": "похмурі",
+          "base_uk": "synkkä — похмурий"
+        },
+        {
+          "term_fi": "haastatteluun",
+          "gloss_uk": "на співбесіду",
+          "base_uk": "haastattelu — співбесіда, інтерв'ю"
+        },
+        {
+          "term_fi": "purkujätteet",
+          "gloss_uk": "сміття після демонтажу",
+          "base_uk": "purkujäte — сміття після демонтажу"
+        },
+        {
+          "term_fi": "Toiminimi",
+          "gloss_uk": "одноосібна фірма (на зразок ФОП)",
+          "base_uk": "toiminimi — фірма однієї людини"
+        },
+        {
+          "term_fi": "Osakeyhtiö",
+          "gloss_uk": "компанія Oy (на зразок ТОВ)",
+          "base_uk": "osakeyhtiö (oy) — акціонерне товариство, за змістом близьке до ТОВ"
+        },
+        {
+          "term_fi": "starttirahaa",
+          "gloss_uk": "стартову допомогу",
+          "base_uk": "starttiraha — допомога на початок підприємництва"
+        },
+        {
+          "term_fi": "urakan",
+          "gloss_uk": "роботи за договором, підряду",
+          "base_uk": "urakka — підряд, робота за сталу ціну"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:93dda34f8a93367aa9964fa6158e8aad0ec16e115478ab05952e6580acf93bbf"
+      }
+    },
+    {
+      "id": "gloss-novella-hyrisen-kuin-moottori",
+      "lesson_id": "novella-hyrisen-kuin-moottori",
+      "glosses": [
+        {
+          "term_fi": "niille",
+          "gloss_uk": "їм (розм.)",
+          "base_uk": "ne — вони (у розмові замість he)"
+        },
+        {
+          "term_fi": "kummallista",
+          "gloss_uk": "дивне",
+          "base_uk": "kummallinen — дивний"
+        },
+        {
+          "term_fi": "Jähmetyin",
+          "gloss_uk": "завмер, заціпенів",
+          "base_uk": "jähmettyä — завмерти, заціпеніти"
+        },
+        {
+          "term_fi": "hyrisi",
+          "gloss_uk": "гуло (серце — як мотор)",
+          "base_uk": "hyristä — тихо гудіти, муркотіти"
+        },
+        {
+          "term_fi": "kyydin",
+          "gloss_uk": "підвезення (запропонувати підвезти)",
+          "base_uk": "kyyti — поїздка, коли тебе підвозять"
+        },
+        {
+          "term_fi": "vitriinistä",
+          "gloss_uk": "з вітрини",
+          "base_uk": "vitriini — вітрина"
+        },
+        {
+          "term_fi": "säkin",
+          "gloss_uk": "і ти (розм.)",
+          "base_uk": "sinäkin — і ти, ти теж"
+        },
+        {
+          "term_fi": "serkku",
+          "gloss_uk": "двоюрідний брат або сестра",
+          "base_uk": "serkku — двоюрідний брат чи сестра"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-novellas",
+        "content_hash": "sha256:c883ee6fdd8d479363c0cd59c84740b6cb69ce3b889a0a093cf6b11565da000b"
+      }
     }
   ]
 }

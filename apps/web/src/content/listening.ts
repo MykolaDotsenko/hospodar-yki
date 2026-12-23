@@ -6,6 +6,8 @@ import courseData from "../../../../learning/exercises/b1/audio-long/course-less
 import stories from "../../../../learning/exercises/b1/audio-long/human-stories.json";
 import videoData from "../../../../learning/exercises/video/video-lessons-v1.json";
 import videoManifest from "../../../../assets/video/open/available.json";
+import novellaData from "../../../../learning/exercises/b1/audio-long/human-novellas-v1.json";
+import novellaManifest from "../../../../assets/audio/human/selkonovellit/manifest.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
 import inferenceBank from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
@@ -14,7 +16,8 @@ import { builtFrom, knownUnits, learnerPool, showsDraft } from "./release.ts";
 
 type Story = { id: string; title_fi: string; audio_path: string; transcript_path: string; duration_seconds: number; narrator: string;
   rights: string; audio_source: string; teacher_review: string; questions: { prompt_fi: string; options_fi: string[]; correct_index: number }[]; review_card?: unknown };
-export interface LessonCredit { credit: string; licence: string; source: string | null }
+/** `line_uk`: the whole credit line where «who reads» alone would not name everyone (a story has a writer and a reader). */
+export interface LessonCredit { credit: string; licence: string; source: string | null; line_uk?: string }
 
 /** Human-voiced public-domain story → listening lesson. Options are shuffled per question: the source has every key first. */
 const human: (ListeningLesson & { credit: LessonCredit })[] = learnerPool((stories as unknown as { items: Story[] }).items).flatMap(s => {
@@ -103,35 +106,63 @@ export const videoLessons: VideoListening[] = learnerPool((videoData as unknown 
   return true;
 });
 export const videoLessonOf = (l: ListeningLesson): VideoListening | null => isVideoLesson(l) ? l as VideoListening : null;
+
+/**
+ * Short stories in easy Finnish read aloud by a person (assets/audio/human/selkonovellit, CC BY-SA 4.0; CURATED-09,
+ * comprehensible-input): the same mission as with any recording. The captions follow the voice, not the printed page.
+ * Writers, reader, licence and source come from the recordings' own manifest.
+ */
+export type NovellaListening = ListeningLesson & { recording_id: string; level_target: string; speak_fi: string; speak_uk: string };
+const novellaSources = novellaManifest.items as { id: string; path: string; captions_path: string; text_author: string; reader: string | null }[];
+const novellaCredit = new Map<string, LessonCredit>();
+export const novellaLessons: NovellaListening[] = learnerPool((novellaData as unknown as { lessons: NovellaListening[] }).lessons).filter(l => {
+  const source = novellaSources.find(x => x.id === l.recording_id);
+  const gate = source ? admitMedia({ id: source.id, path: source.path, author: source.text_author, license: novellaManifest.license, source_page: novellaManifest.source_page }) : null;
+  if (!gate?.ok || source!.path !== l.path || source!.captions_path !== l.subtitles_path || !validateListeningLesson(l)) return false;
+  novellaCredit.set(l.id, { credit: gate.credit, licence: gate.licence, source: gate.source,
+    line_uk: `Текст: ${source!.text_author}. ${source!.reader ? `Читає ${source!.reader}` : "Хто читає, видавець не вказав"}. Збірка «Opiskelijan hetkiä», проєкт VIERKO 2` });
+  return true;
+});
+const novellaIds = new Set(novellaLessons.map(l => l.id));
+export const isNovella = (l: { id: string }): boolean => novellaIds.has(l.id);
+
+/** A lesson with a real voice that ends in the learner's own turn aloud; what the screen says about its voice and its text. */
+export interface LiveVoice { voice_uk: string; captions_note_uk: string; speak_fi: string; speak_uk: string }
+export const liveVoiceOf = (l: ListeningLesson): LiveVoice | null => videoLessonOf(l) ?? (isNovella(l) ? {
+  voice_uk: "живий голос, повільне читання",
+  captions_note_uk: "Текст новели — авторський. Де голос каже інакше, ніж надруковано, тут записано сказане. Час рядків виміряно автоматично, на слух його ніхто не звіряв.",
+  speak_fi: (l as NovellaListening).speak_fi, speak_uk: (l as NovellaListening).speak_uk } : null);
 /** Who speaks or reads in a lesson's human recording, with the licence; null for the synthetic voice. */
-export const creditFor = (l: ListeningLesson): LessonCredit | null => videoCredit.get(l.id) ?? (l as { credit?: LessonCredit }).credit ?? null;
+export const creditFor = (l: ListeningLesson): LessonCredit | null => videoCredit.get(l.id) ?? novellaCredit.get(l.id) ?? (l as { credit?: LessonCredit }).credit ?? null;
 
 /** Every lesson, incl. those an EXAM blueprint uses (for banks that exclude exam ids themselves). */
 export const allListeningLessons: (ListeningLesson & { credit?: LessonCredit })[] =
-  [...learnerPool((data as unknown as { lessons: ListeningLesson[] }).lessons), ...courseLessons, ...human, ...trainingLessons, ...videoLessons];
+  [...learnerPool((data as unknown as { lessons: ListeningLesson[] }).lessons), ...courseLessons, ...human, ...trainingLessons, ...videoLessons, ...novellaLessons];
 /** The LEARN listening pool: never a lesson an EXAM blueprint uses (EXAM-11 held-out isolation). */
 export const listeningLessons = allListeningLessons.filter(l => !examIds.has(l.id));
-const audio = import.meta.glob(["../../../../assets/audio/long/b1/*.ogg", "../../../../assets/audio/human/short-stories/*.mp3", "../../../../assets/audio/tts/harri/*.ogg", "../../../../assets/video/open/*.webm"],
+const audio = import.meta.glob(["../../../../assets/audio/long/b1/*.ogg", "../../../../assets/audio/human/short-stories/*.mp3", "../../../../assets/audio/human/selkonovellit/*.mp3", "../../../../assets/audio/tts/harri/*.ogg", "../../../../assets/video/open/*.webm"],
   { query: "?url", import: "default", eager: true }) as Record<string, string>;
-const vtt = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?url", import: "default", eager: true }) as Record<string, string>;
+const vtt = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const txt = import.meta.glob(["../../../../assets/audio/long/b1/*.txt", "../../../../assets/audio/human/short-stories/*.txt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const find = (m: Record<string, string>, repoPath?: string) => repoPath ? Object.entries(m).find(([k]) => k.endsWith("/" + repoPath))?.[1] ?? null : null;
 const posters = import.meta.glob("../../../../assets/video/open/*.jpg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 /** `audio` is the lesson's recording — for a video lesson the video itself, with a still picture to show before it starts. */
 export const mediaFor = (l: ListeningLesson) => ({ audio: find(audio, l.path), subtitles: find(vtt, l.subtitles_path),
   poster: find(posters, videoLessonOf(l)?.poster_path),
-  transcript: (l as Partial<TrainingListening>).transcript_text ?? (isVideoLesson(l) ? captionText(l) : find(txt, l.transcript_path)) });
+  transcript: (l as Partial<TrainingListening>).transcript_text ?? (l.transcript_path ? find(txt, l.transcript_path) : captionText(l)) });
 /** Other-tempo recordings of a lesson, for replaying after the answers (never during the task). */
 export const alternatesFor = (l: ListeningLesson) => ((l as Partial<TrainingListening>).alternates ?? [])
   .map(a => ({ ...a, url: find(audio, a.path) })).filter((a): a is AltRecording & { url: string } => a.url !== null);
 
 /** Subtitle cues of a lesson (its own transcript chunks with timing) — the segments for dictogloss. */
-const vttRaw = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const vttRaw = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 export const cuesFor = (l: ListeningLesson): VttCue[] => {
   const raw = find(vttRaw, l.subtitles_path);
   return raw ? parseVttCues(raw) : [];
 };
-/** A video's text is its captions, the lines of one paragraph joined; the paragraphs are where the video may stop. */
+/** Captions written line by line (`paragraph.line`), as on a video or in a story read aloud: too short for a dictogloss passage. */
+export const lineCaptions = (l: ListeningLesson): VttCue[] => { const cues = cuesFor(l); return cues.length && cues.every(c => c.id !== undefined) ? cues : []; };
+/** The text of a video or a story is its captions, the lines of one paragraph joined; a paragraph is where it may stop. */
 function captionText(l: ListeningLesson): string | null {
   const paragraphs = cueParagraphs(cuesFor(l));
   return paragraphs.length ? paragraphs.map(p => p.text).join("\n\n") : null;

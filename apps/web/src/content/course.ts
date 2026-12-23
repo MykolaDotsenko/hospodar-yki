@@ -8,7 +8,7 @@ import { courseMoves, courseStepSkill, REVIEW_COST, type CourseCandidate, type C
   type PlaceId, type PlanItem, type YkiSkill, courseTaskDone } from "@hospodar/domain";
 import plan from "../../../../learning/plans/course-v1.json";
 import { learnerPool } from "./release.ts";
-import { sessionTasks, TASK_MINUTES } from "./session.ts";
+import { sessionTasks } from "./session.ts";
 import { practiceCards } from "./practice.ts";
 import { inputSets } from "./structuredInput.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
@@ -28,7 +28,7 @@ export interface CourseTaskInfo extends CourseTask { view: CourseView; title: st
 const CARD_MINUTES = 10, SET_MINUTES = 8, PHOTO_MINUTES = 8;
 function resolve(id: string): CourseTaskInfo | null {
   const t = sessionTasks.find(x => x.id === id);
-  if (t) return { id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix, view: t.view, title: t.title_fi, lang: "fi", minutes: TASK_MINUTES[t.skill], skill: t.skill };
+  if (t) return { id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix, view: t.view, title: t.title_fi, lang: "fi", minutes: t.minutes, skill: t.skill };
   const card = practiceCards.find(c => c.id === id);
   if (card) {
     const phrase = card.kind === "chunk", line = card.prompt[0];

@@ -40,6 +40,7 @@ import readingGlosses from "../../../../learning/exercises/b1/contextual/reading
 import clinic from "../../../../learning/exercises/b1/high-yield/writing-repair-clinic.json";
 import listening from "../../../../learning/exercises/b1/audio-long/lessons.json";
 import videoLessons from "../../../../learning/exercises/video/video-lessons-v1.json";
+import novellas from "../../../../learning/exercises/b1/audio-long/human-novellas-v1.json";
 import courseLessons from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
 import ownTextCues from "../../../../learning/exercises/b1/high-yield/own-text-cues-v1.json";
 import coursePlan from "../../../../learning/plans/course-v1.json";
@@ -210,6 +211,10 @@ export const reviewBanks: ReviewBank[] = [
     where_uk: "Аудіювання → «Живі люди на відео» і картка відео в медіатеці: питання з ключами, цитата з субтитрів, завдання «Тепер ти» (субтитри відео — у файлах поруч із відео)",
     walk: { screen: "listening", perItem: true },
     ...rows(videoLessons, "lessons", "learning/exercises/video/video-lessons-v1.json") },
+  { id: "human-novellas", title_uk: "Аудіювання: новели живим голосом", skills: ["listening", "speaking"], audio: true, source: ORIGINAL,
+    where_uk: "Аудіювання → «Новели живим голосом» і «Курс за темами»: питання з ключами, цитата з тексту, завдання «Тепер ти» (сам текст і голос — чужі, CC BY-SA 4.0)",
+    walk: { screen: "listening", perItem: true },
+    ...rows(novellas, "lessons", `${B1}/audio-long/human-novellas-v1.json`) },
   { id: "course", title_uk: "Курс за темами: цілі блоків і склад кроків", skills: ["reading", "listening", "speaking", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Курс за темами: ціль блоку, шість кроків і ситуація через тиждень (самі завдання — у своїх банках)", walk: null,
     ...rows(coursePlan, "items", "learning/plans/course-v1.json") },

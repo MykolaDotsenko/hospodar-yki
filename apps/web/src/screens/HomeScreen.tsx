@@ -49,7 +49,7 @@ type RecallsDue = { external: number; pictures: number; first: "external" | "pic
 /** What the learner reads for each recommended step: the action, why now, and the button. Never a level or a score. */
 /** `checkDays`: the delayed checks open today by day (dueCheckDays), so «why now» names the day and what is checked. */
 function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }, checkDays: readonly DueCheckDay[] = [],
-  moves: { back?: CourseMove; step?: CourseMove; form?: FormCheck } = {}): { title: string; titleFi?: string; why: string; cta: string; go: HomeTarget; move?: CourseMove; form?: FormCheck } {
+  moves: { back?: CourseMove; step?: CourseMove; form?: FormCheck } = {}, state: LearnerState | null = null): { title: string; titleFi?: string; why: string; cta: string; go: HomeTarget; move?: CourseMove; form?: FormCheck } {
   switch (a.kind) {
     case "delayed_check": return { title: "Сьогодні є відкладена перевірка: нове завдання без підказки.", go: "retention", cta: "Пройти",
       why: `Чому зараз: ${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"}. Так видно, що справді залишилося в пам'яті.` };
@@ -73,9 +73,10 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
     case "course_return": return { title: `Курс · ${unitName(moves.back!.unit)}: нова ситуація.`, go: "course", cta: "Відкрити нову ситуацію", move: moves.back,
       why: `Чому зараз: минув тиждень після блоку. Та сама тема, але без його текстів, — так видно, що залишилося в пам'яті.${a.count > 1 ? ` Таких тем зараз ${a.count}.` : ""}` };
     case "course_step": {
-      const m = moves.step as Extract<CourseMove, { kind: "step" }>, step = m.unit.steps[m.step]!, t = courseTask(step.tasks[0]!.id);
-      return { title: `Курс · ${unitName(m.unit)}. ${COURSE_STEP_UK[step.kind]}${step.tasks.length > 1 ? `: ${countUk(step.tasks.length, ["картка", "картки", "карток"])}` : t.lang === "uk" ? `: ${t.title}` : ":"}`,
-        ...(step.tasks.length === 1 && t.lang === "fi" ? { titleFi: t.title } : {}), go: "course", cta: "Продовжити курс", move: m,
+      const m = moves.step as Extract<CourseMove, { kind: "step" }>, step = m.unit.steps[m.step]!, many = step.kind === "phrases";
+      const t = courseTask(((state && moveTasks(m, state)[0]) ?? step.tasks[0]!).id);       // the task the button opens
+      return { title: `Курс · ${unitName(m.unit)}. ${COURSE_STEP_UK[step.kind]}${many ? `: ${countUk(step.tasks.length, ["картка", "картки", "карток"])}` : t.lang === "uk" ? `: ${t.title}` : ":"}`,
+        ...(!many && t.lang === "fi" ? { titleFi: t.title } : {}), go: "course", cta: "Продовжити курс", move: m,
         why: `Чому це: наступний крок твого курсу, ${m.step + 1} з ${m.unit.steps.length} у цьому блоці. Змінити фокус можна в «Моя мета».` };
     }
     case "diagnostic": return { title: `Почни з короткого знайомства: по одному завданню на ${listUk(DIAGNOSTIC_SKILLS_UK)}.`, go: "diagnostic", cta: "Почати діагностику",
@@ -132,7 +133,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const formChecks = state ? formChecksDue(state) : [];
   const plan = state ? todayPlan({ delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, practice, focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null,
     hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
-  const [first, ...rest] = plan.map(a => describe(a, recalls, checkDays, { back, step, form: formChecks[0] }));
+  const [first, ...rest] = plan.map(a => describe(a, recalls, checkDays, { back, step, form: formChecks[0] }, state));
   const act = (d: NonNullable<typeof first>) => d.move ? openMove(d.move) : d.form ? start(d.form.view, d.form.id) : go(d.go);
   const tileState = (skill: Skill) => {
     const q = skillQueue.find(x => x.skill === skill);
