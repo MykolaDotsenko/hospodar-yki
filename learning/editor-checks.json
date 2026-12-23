@@ -5321,6 +5321,107 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-rektio",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-rektio.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto звідси недоступні; твердження про норму — судження редактора-ШІ, звірене з корпусами UD.",
+      "files": [
+        "learning/exercises/b1/grammar/verb-government-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-osallistua"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-auttaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-loytaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-tuntua"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-oppia"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-tyytyvainen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-sairastua"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-sekoitus-arki"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-sekoitus-yhteiskunta"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-work"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

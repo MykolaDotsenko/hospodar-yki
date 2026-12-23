@@ -25,7 +25,7 @@ export const r08Drafts = createDraftStore<R08Draft>(R08_DRAFTS_KEY);
 export const discoveryDrafts = createDraftStore<DiscoveryDraft>(DISCOVERY_DRAFTS_KEY);
 /** Unfinished «Що вирішує закінчення» runs: replayed on restore (domain restoreInputDraft); counted with grammar. */
 export const inputDrafts = createDraftStore<InputDraft>(INPUT_DRAFTS_KEY);
-/** Unfinished «Основа слова» runs: replayed on restore (domain restoreStemDraft); counted with grammar. */
+/** Unfinished «Основа слова» and «Дієслово вирішує відмінок» runs: replayed on restore (domain restoreStemDraft); counted with grammar. */
 export const stemDrafts = createDraftStore<StemDraft>(STEM_DRAFTS_KEY);
 /** Unfinished «Довгі й короткі звуки» runs: replayed on restore (domain restoreSoundDraft); counted with grammar. No voice is kept. */
 export const soundDrafts = createDraftStore<SoundDraft>(SOUND_DRAFTS_KEY);

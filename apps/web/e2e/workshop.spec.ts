@@ -137,6 +137,19 @@ test("at a weak spot of verb forms the set about the stem of that very verb type
   await expect(stem).not.toContainText(title);                                                  // the next set of the missed forms, not the same one
 });
 
+test("at a weak spot of verb government the set about the case after verbs stands beside the practice, named for what it is (M3-02, M3-06)", async ({ page }) => {
+  await page.clock.install({ time: T0 });
+  await openWorkshop(page);
+  for (let n = 0; n < 2; n++) { await page.getByTestId("workshop-rektio").click(); await wrongMission(page); }
+  await expect(page.locator(".workshop-family[data-family=rektio]")).toHaveAttribute("data-bottleneck", "yes");
+  const set = page.getByTestId("workshop-stem-rektio");
+  await expect(set).toContainText("Дієслово й відмінок:");
+  await expect(set).toContainText("Якого відмінка вимагає дієслово: шість дієслів у реченнях");
+  await set.click();
+  await expect(page.getByRole("heading", { name: "Слово 1 з 6" })).toBeFocused();
+  await expect(page.getByText(/Кожне дієслово ставить своє запитання/)).toBeVisible();
+});
+
 test("workshop never appears in the exam, and a normal mission keeps its own LEARN label", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();

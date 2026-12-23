@@ -15,7 +15,7 @@ import { DiscoveryRun } from "./DiscoveryScreen.tsx";
 import { StemRun } from "./StemRun.tsx";
 import { StructuredInputRun } from "./StructuredInputRun.tsx";
 import { inputAll } from "../content/structuredInput.ts";
-import { stemAll } from "../content/stemForms.ts";
+import { governmentAll, stemAll } from "../content/stemForms.ts";
 import { soundAll } from "../content/soundLength.ts";
 import { voiceAll } from "../content/voiceSentences.ts";
 import { SoundRun } from "./SoundRun.tsx";
@@ -460,7 +460,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     return <><p className="muted">{set.id}</p><StructuredInputRun key={set.id} set={set} mode="discover" byEar={false} preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "stem") {
-    const set = stemAll.find(x => x.id === unit?.id);
+    const set = [...stemAll, ...governmentAll].find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><StemRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }

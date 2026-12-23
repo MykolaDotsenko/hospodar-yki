@@ -53,7 +53,8 @@
           "kind": "form",
           "ids": [
             "si-ystavani",
-            "st-nainen"
+            "st-nainen",
+            "rk-pitaa"
           ]
         },
         {
@@ -72,8 +73,8 @@
       "return_id": "b1-clinic-013",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:a8de14d3495e5b20be0bde84cb8faa784df30631554a8c5e11de6042e77df978"
+        "round": "2026-12-23-rektio",
+        "content_hash": "sha256:0bdf0e949491b652171c28d2f790a063ee1c1d4a5e2c74b0aefecd48bb7333b8"
       }
     },
     {
@@ -490,7 +491,8 @@
           "kind": "form",
           "ids": [
             "cd-kanssa-gen",
-            "st-ajatella"
+            "st-ajatella",
+            "rk-auttaa"
           ]
         },
         {
@@ -509,8 +511,8 @@
       "return_id": "a2-picture-kela",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:11a584e17f9e86b39aff9609c43244b2676bd1bfe4c01c78754d806d1a13ffd6"
+        "round": "2026-12-23-rektio",
+        "content_hash": "sha256:70358685dfd69006390fd5d94eec7a91c4f7f45c8e37e60839ce06f7a82fb3f6"
       }
     },
     {
@@ -545,7 +547,8 @@
           "kind": "form",
           "ids": [
             "cd-rektio-ela",
-            "cd-perfect"
+            "cd-perfect",
+            "rk-tyytyvainen"
           ]
         },
         {
@@ -564,8 +567,8 @@
       "return_id": "b1-react-007",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:b61a1b9add5d4c7e1383040c2e0091c997fd7f3ee6eb9fcdae9b9f6ebc623a5d"
+        "round": "2026-12-23-rektio",
+        "content_hash": "sha256:5033ea07e674c08037f8c9a7d790683d6865330d1340760f20e446b098ef8e02"
       }
     },
     {
@@ -600,7 +603,8 @@
           "kind": "form",
           "ids": [
             "si-kuka-keta",
-            "cd-necessive"
+            "cd-necessive",
+            "rk-tuntua"
           ]
         },
         {
@@ -619,8 +623,8 @@
       "return_id": "b1-picture-laundry-reservation",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:ff126ac284d68e48a4fd56c8c7924073ecda38c6daf7b653381b58c2e96dc0f2"
+        "round": "2026-12-23-rektio",
+        "content_hash": "sha256:3977753b9405c1d1ccef461882a78c92cddd70d36336b0eb292d168763aa4041"
       }
     },
     {
@@ -655,7 +659,8 @@
           "kind": "form",
           "ids": [
             "col-kayda",
-            "cd-passive"
+            "cd-passive",
+            "rk-loytaa"
           ]
         },
         {
@@ -674,8 +679,8 @@
       "return_id": "b1-picture-local-services",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:1a0e05e38361d1ce71cf80405d2aa8952a931fa4d192830b529b60ab313d2b9a"
+        "round": "2026-12-23-rektio",
+        "content_hash": "sha256:7d2ee40fca69bde7692c946f055e5c26ae30f0cb0f65bd6fbba6474e8d071903"
       }
     },
     {
@@ -710,7 +715,8 @@
           "kind": "form",
           "ids": [
             "si-objekti",
-            "cd-ennen-jalkeen"
+            "cd-ennen-jalkeen",
+            "rk-oppia"
           ]
         },
         {
@@ -729,8 +735,8 @@
       "return_id": "b1-picture-sauna-sign",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:17b382748c05304a60a938d0ff5032a02a46ccf7769c41e33799608c5f26399f"
+        "round": "2026-12-23-rektio",
+        "content_hash": "sha256:016ddcbb36e1b7016a091d95d51df1a058d7e2a4537227cd444a07bbc6c53944"
       }
     },
     {
@@ -820,7 +826,8 @@
           "kind": "form",
           "ids": [
             "col-saada",
-            "cd-essive"
+            "cd-essive",
+            "rk-sairastua"
           ]
         },
         {
@@ -839,8 +846,8 @@
       "return_id": "b1-picture-emergency",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:d7fe910635d57be7b3ee17e366cf846b2bf7dfdafd3a10819e41b1f68a5e2ebd"
+        "round": "2026-12-23-rektio",
+        "content_hash": "sha256:3a3302cbabeef67215a8c360e9c5fa8cb043978da1dd57042aff97192bf2e360"
       }
     },
     {
@@ -985,7 +992,8 @@
           "kind": "form",
           "ids": [
             "si-maksamatta",
-            "cd-indirect-ko"
+            "cd-indirect-ko",
+            "rk-osallistua"
           ]
         },
         {
@@ -1004,8 +1012,8 @@
       "return_id": "b1-picture-police",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-novellas",
-        "content_hash": "sha256:d361caa46eff3773847c44fe396502210ed9a438957430951eeae3688c5c46e2"
+        "round": "2026-12-23-rektio",
+        "content_hash": "sha256:258db2f061e3b95e7ac31a6207bf9abe89389db6c74a95bf1e4364e4f37eb932"
       }
     },
     {
@@ -1368,7 +1376,8 @@
           "kind": "form",
           "ids": [
             "col-tehda",
-            "st-kysymys"
+            "st-kysymys",
+            "rk-tyo"
           ]
         },
         {
@@ -1387,8 +1396,8 @@
       "return_id": "b1-react-009",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:5db6844cbd4bb5ce2f44a3b2f8687ce4e39510bcd74cac001d94d1763ae93ac0"
+        "round": "2026-12-23-rektio",
+        "content_hash": "sha256:b237aed831b7e076d681f6f895481e4f1daee9d82ea13cf20a458ed96d0d801c"
       }
     },
     {

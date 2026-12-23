@@ -5,7 +5,7 @@ import { courseUnits } from "./course.ts";
 import { exercises } from "./cloze.ts";
 import { formChecksDue, formView } from "./formChecks.ts";
 import { showsDraft } from "./release.ts";
-import { familyStems, STEM_GROUPS, stemAll, stemSets, TAG_STEMS } from "./stemForms.ts";
+import { familyStems, governmentAll, governmentSets, STEM_GROUPS, stemAll, stemSets, TAG_STEMS, wordSets } from "./stemForms.ts";
 
 const card = (due: string, reviews = 1) => ({ stage: 1, due, reviews, failures: 0, lastCorrect: true, lastReviewed: null }) as unknown as LearnerState["cards"][string];
 
@@ -45,11 +45,40 @@ describe("«Основа слова»: the bank as learners meet it (finnish-mor
   });
   it("«Майстерня» offers the set behind the form missed most often, and nothing for a mistake that is not about the stem (M3-02)", () => {
     const tags = new Set(exercises.map(e => e.grammar_tag));
-    for (const [tag, ids] of Object.entries(TAG_STEMS)) { expect(tags.has(tag), tag).toBe(true); for (const id of ids) expect(stemAll.some(s => s.id === id), id).toBe(true); }
+    for (const [tag, ids] of Object.entries(TAG_STEMS)) { expect(tags.has(tag), tag).toBe(true); for (const id of ids) expect(wordSets.some(s => s.id === id), id).toBe(true); }
     const none = blankState(), today = "2026-12-23";
     expect(familyStems({ wrongByTag: { negation: 3, verb_type_4: 1, kpt: 2 } }, none, today)).toMatchObject({ set: { id: "st-lukea" }, due: false });
     expect(familyStems({ wrongByTag: { kpt: 2 } }, { cards: { "st-lukea": card("2026-12-30"), "st-kauppa": card("2026-12-23") } }, today)).toMatchObject({ set: { id: "st-kauppa" }, due: true });
     expect(familyStems({ wrongByTag: { inessiivi: 2, elatiivi: 1 } }, none, today)).toBeNull();
     expect(familyStems({ wrongByTag: { verb_type_4: 2 } }, { cards: { "st-tavata": card("2026-12-30") } }, today)).toBeNull();
+    // a case a verb asks for: its own sets, never one about the stem
+    expect(familyStems({ wrongByTag: { rektio_partitiivi: 2 } }, { cards: { "rk-pitaa": card("2026-12-30") } }, today)).toMatchObject({ set: { id: "rk-auttaa" }, due: false });
+    for (const [tag, ids] of Object.entries(TAG_STEMS)) for (const id of ids) expect(id.startsWith("rk-"), `${tag} ${id}`).toBe(tag.startsWith("rektio_"));
+  });
+});
+
+describe("«Дієслово вирішує відмінок»: the bank as learners meet it (chunk-learning, contrast-uk-fi, M3-06)", () => {
+  it("every set reaches learners proofread, has its seven-day check on the common list, and every set of one topic stands in the course", () => {
+    expect(governmentSets.length).toBe(governmentAll.length);
+    const used = new Set(courseUnits.flatMap(u => u.steps.flatMap(s => s.tasks.map(t => t.id))));
+    for (const s of governmentSets) {
+      expect(showsDraft(s.id), s.id).toBe(false);
+      expect(formView(s.id)).toBe("meaning");
+      if (!s.mixed) expect(used.has(s.id), s.id).toBe(true);
+    }
+    expect(formChecksDue({ ...blankState(), cards: { "rk-auttaa": card("2026-12-20") } }, "2026-12-23").map(f => f.id)).toEqual(["rk-auttaa"]);
+  });
+  it("the title never answers its own verbs: no form of the second verb, no question standing for one verb only", () => {
+    for (const s of governmentAll) {
+      expect(s.title_uk, s.id).not.toMatch(/→|tehdä|tekem/);
+      const asked = new Set([...s.words, ...s.examples].map(w => w.governs_fi)), inTitle = s.title_uk.match(/[a-zåäö]+\?/giu) ?? [];
+      for (const q of inTitle) expect(asked.has(q), `${s.id} ${q}`).toBe(true);                  // a question of the title is really open in the set
+      expect(inTitle.length === 0 || inTitle.length === 2, s.id).toBe(true);                       // two to choose from, or none
+    }
+  });
+  it("what is said about a verb is a rule of written Finnish: a colloquial form is called spoken, never wrong (M3-06)", () => {
+    const text = governmentAll.map(s => [s.rule_uk, ...[...s.words, ...s.delayed_check.words].map(w => w.why_uk)].join(" ")).join(" ");
+    expect(text).toMatch(/pystyn tehdä/);
+    expect(text).not.toMatch(/неправильн|помилк|не можна/i);
   });
 });
