@@ -9794,6 +9794,80 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-kuuntelu",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-kuuntelu.md",
+      "not_checked_uk": "Перевірено 12 наборів для слухання й перший крок частини «Аудіювання». Редактор працював із текстами записів і самих записів не слухав.",
+      "files": [
+        "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-kauppa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-opinnot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-kotona"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-teatteri"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-apu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-paiva"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-netti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-kieli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-tyokieli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-talo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-lupa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-tyopaiva"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

@@ -1,0 +1,1399 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-23",
+  "purpose": "LEARN «Послухати двічі»: the questions first, then a real recording heard twice (research/yki №26). Passages of recordings the app already has; the questions are written for the app. Practice, not an official YKI task.",
+  "sets": [
+    {
+      "id": "tl-kauppa",
+      "kind": "story",
+      "level": "A2.2",
+      "place": "work",
+      "title_uk": "Перші тижні на роботі",
+      "listen": {
+        "id": "tl-kauppa-1",
+        "lesson": "novella-minusta-tulee-myyja",
+        "span": [
+          77.58,
+          190.93
+        ],
+        "scene_uk": "Zehra проходить практику в продуктовому магазині й отримує завдання від Saara.",
+        "items": [
+          {
+            "kind": "claim",
+            "fi": "Kertoja kuulee Saaran pyynnön selvästi.",
+            "holds": false,
+            "evidence_fi": "En ole varma, kuulinko Saaran puheen oikein",
+            "why_uk": "Відповідь «Totta kai!» звучить одразу, але певності, що прохання почуте правильно, немає."
+          },
+          {
+            "kind": "open",
+            "fi": "Mitkä kaksi kirjainta menevät kertojalta helposti sekaisin?",
+            "answer_fi": "A ja ä.",
+            "need_uk": "дві літери: a та ä",
+            "evidence_fi": "Samoin a ja ä menevät helposti sekaisin"
+          },
+          {
+            "kind": "claim",
+            "fi": "Kertoja käy varastossa.",
+            "holds": true,
+            "evidence_fi": "Haen varastosta sinne lisää liimaa",
+            "why_uk": "Сказано іншими словами: принести щось зі складу – значить сходити на склад."
+          },
+          {
+            "kind": "claim",
+            "fi": "Saaran mielestä monet suomen sanat kuulostavat samanlaisilta.",
+            "holds": true,
+            "evidence_fi": "Suomessa on paljon sanoja, jotka kuulostavat samalta",
+            "why_uk": "Saara каже те саме: у фінській багато схожих на слух слів."
+          },
+          {
+            "kind": "claim",
+            "fi": "Saara on kertojalle vihainen.",
+            "holds": false,
+            "evidence_fi": "Saara ei suuttunut minulle",
+            "why_uk": "Слово «suuttunut» звучить, але із запереченням: Saara не сердиться."
+          },
+          {
+            "kind": "open",
+            "fi": "Mitä Saara lupaa näyttää kertojalle?",
+            "answer_fi": "Missä piimät ovat.",
+            "need_uk": "де стоїть «piimä» (кисле молоко)",
+            "evidence_fi": "Mennään yhdessä katsomaan, missä piimät ovat. Minä näytän"
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-kauppa-2",
+          "lesson": "novella-cola-maistuu-ihmeelta",
+          "span": [
+            177.9,
+            273.88
+          ],
+          "scene_uk": "Confidence вчиться на будівельника й шукає практику. У спільній сауні будинку починається розмова з Keijo, що живе по сусідству.",
+          "items": [
+            {
+              "kind": "claim",
+              "fi": "Keijolla on tuttuja rakennusalalla.",
+              "holds": true,
+              "evidence_fi": "Keijo tunsi rakennusalan ihmisiä",
+              "why_uk": "Keijo знає людей із будівництва, тому й може допомогти."
+            },
+            {
+              "kind": "claim",
+              "fi": "Confidence joutuu odottamaan harjoittelupaikkaa kauan.",
+              "holds": false,
+              "evidence_fi": "Sitten kaikki muuttui nopeasti",
+              "why_uk": "Навпаки: після розмови все змінилося швидко."
+            },
+            {
+              "kind": "open",
+              "fi": "Mihin kohtaan taloa uudet asunnot rakennetaan?",
+              "answer_fi": "Ullakolle, ylimpään kerrokseen.",
+              "need_uk": "на горище або на найвищий поверх",
+              "evidence_fi": "Rakennusfirma rakensi uusia asuntoja vanhan talon ullakolle"
+            },
+            {
+              "kind": "claim",
+              "fi": "Työmaalta on näköala merelle.",
+              "holds": true,
+              "evidence_fi": "Sieltä näki merelle ja meren saariin",
+              "why_uk": "Звідти було видно море й острови: це і є краєвид."
+            },
+            {
+              "kind": "claim",
+              "fi": "Confidence pääsee mukaan työporukkaan.",
+              "holds": true,
+              "evidence_fi": "Hänestä tuli osa porukkaa",
+              "why_uk": "«Osa porukkaa» – частина гурту, своя людина в колективі."
+            },
+            {
+              "kind": "open",
+              "fi": "Mikä vuodenaika harjoittelun aikana alkaa?",
+              "answer_fi": "Kesä.",
+              "need_uk": "літо",
+              "evidence_fi": "Työharjoittelun aikana tuli kesä"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:47e760f2b5507a667c45abe57b793701e6110fc8b96fb07209ff508314f1db57"
+      }
+    },
+    {
+      "id": "tl-opinnot",
+      "kind": "story",
+      "level": "A2.2",
+      "place": "identity",
+      "title_uk": "Нова професія",
+      "listen": {
+        "id": "tl-opinnot-1",
+        "lesson": "novella-mina-pidan-kokkaamisesta",
+        "span": [
+          247.9,
+          335.68
+        ],
+        "scene_uk": "Доросла людина вчить фінську й шукає професію. Зараз грудень, і вона пробує щось нове.",
+        "items": [
+          {
+            "kind": "claim",
+            "fi": "Kertoja löytää kokkikoulun ilman opettajan apua.",
+            "holds": false,
+            "evidence_fi": "Opettaja ohjasi minut kokkikouluun",
+            "why_uk": "Туди скерував учитель, коли почув, що людина любить готувати."
+          },
+          {
+            "kind": "open",
+            "fi": "Missä kertoja on joskus halunnut työskennellä?",
+            "answer_fi": "Ravintolassa.",
+            "need_uk": "у ресторані",
+            "evidence_fi": "olen joskus halunnut tehdä työtä ravintolassa"
+          },
+          {
+            "kind": "claim",
+            "fi": "Kokkikoululla on myös toinen, virallinen nimi.",
+            "holds": true,
+            "evidence_fi": "kokkikoulun oikea nimi on ravintola- ja catering-ala",
+            "why_uk": "Учитель пояснив, як ця галузь називається насправді."
+          },
+          {
+            "kind": "claim",
+            "fi": "Kertoja ymmärtää vain osan kokkikoulun opettajan puheesta.",
+            "holds": true,
+            "evidence_fi": "En ymmärrä kaikkea, mitä kokkikoulun opettaja sanoo",
+            "why_uk": "«Розумію не все» означає, що частина лишається незрозумілою."
+          },
+          {
+            "kind": "open",
+            "fi": "Miten uudet ihmiset puhuvat?",
+            "answer_fi": "Nopeasti ja paljon.",
+            "need_uk": "швидко (і багато)",
+            "evidence_fi": "jotka puhuvat nopeasti ja paljon"
+          },
+          {
+            "kind": "claim",
+            "fi": "Opiskelijoilla on hauskaa, kun he leipovat.",
+            "holds": true,
+            "evidence_fi": "Minä ja muut opiskelijat nauramme",
+            "why_uk": "Вони прикрашають печиво й сміються."
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-opinnot-2",
+          "lesson": "novella-serhiin-unelma",
+          "span": [
+            125.11,
+            226.5
+          ],
+          "scene_uk": "Serhii зварює метал у навчальному цеху. Поруч стоїть учитель.",
+          "items": [
+            {
+              "kind": "claim",
+              "fi": "Työsalissa Serhiillä on hyvä olo.",
+              "holds": true,
+              "evidence_fi": "Olo on kuin kotona",
+              "why_uk": "«Як удома» – отже, там добре."
+            },
+            {
+              "kind": "open",
+              "fi": "Mitä Serhii laittaa päälleen ennen työtä?",
+              "answer_fi": "Hitsausmaskin ja hanskat.",
+              "need_uk": "зварювальну маску й рукавиці (досить одного)",
+              "evidence_fi": "laitan päälle hitsausmaskin ja hanskat"
+            },
+            {
+              "kind": "claim",
+              "fi": "Opettajan mielestä Serhii hitsaa vielä huonosti.",
+              "holds": false,
+              "evidence_fi": "Sinä osaat hitsata hyvin",
+              "why_uk": "Учитель хвалить: Serhii добре зварює метал."
+            },
+            {
+              "kind": "claim",
+              "fi": "Työ on Serhiille tuttua, mutta sanat ovat uusia.",
+              "holds": true,
+              "evidence_fi": "Tekniikka on sama, mutta kieli on uusi",
+              "why_uk": "Те саме іншими словами: техніка та сама, мова нова."
+            },
+            {
+              "kind": "open",
+              "fi": "Kuinka kielitaito opettajan mukaan kasvaa?",
+              "answer_fi": "Vähän joka päivä.",
+              "need_uk": "потроху щодня",
+              "evidence_fi": "Kielitaito kasvaa vähän joka päivä"
+            },
+            {
+              "kind": "claim",
+              "fi": "Kotimatkalla Serhii on pettynyt päivään.",
+              "holds": false,
+              "evidence_fi": "Olen väsynyt mutta tyytyväinen, kun kävelen kotiin",
+              "why_uk": "Утома є, але є й задоволення: «väsynyt mutta tyytyväinen»."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:47d98b4dde13696744dc061262fe8bcee43195459ecfa45b660404787bf0d517"
+      }
+    },
+    {
+      "id": "tl-kotona",
+      "kind": "story",
+      "level": "B1",
+      "place": "housing",
+      "title_uk": "Удома і в сусідів",
+      "listen": {
+        "id": "tl-kotona-1",
+        "lesson": "novella-leo-ja-mats",
+        "span": [
+          117.52,
+          212.81
+        ],
+        "scene_uk": "Ранок у квартирі, де живуть Leo і Mats.",
+        "items": [
+          {
+            "kind": "claim",
+            "fi": "Leolla on aamulla hyvin aikaa.",
+            "holds": false,
+            "evidence_fi": "Aamiaisen jälkeen Leolla oli kiire kouluun",
+            "why_uk": "«Oli kiire» – треба було поспішати, тобто часу бракувало."
+          },
+          {
+            "kind": "open",
+            "fi": "Mihin ammattiin Leo opiskelee?",
+            "answer_fi": "Merkonomiksi.",
+            "need_uk": "«merkonomi» – фахівець із торгівлі",
+            "evidence_fi": "Leo opiskeli amiksessa merkonomiksi"
+          },
+          {
+            "kind": "claim",
+            "fi": "Mats ei ole töissä.",
+            "holds": true,
+            "evidence_fi": "Mats ei käynyt koulussa eikä töissä",
+            "why_uk": "Mats не ходить ні до школи, ні на роботу."
+          },
+          {
+            "kind": "claim",
+            "fi": "Leo yrittää tehdä kahta asiaa yhtä aikaa.",
+            "holds": true,
+            "evidence_fi": "Leo etsi avaimia ja yritti samalla laittaa kenkiä jalkaan",
+            "why_uk": "Leo шукає ключі й водночас узувається."
+          },
+          {
+            "kind": "claim",
+            "fi": "Mats sanoo Leolle heipat.",
+            "holds": false,
+            "evidence_fi": "Mats ei vastannut",
+            "why_uk": "Попрощався тільки Leo, а Mats не відповів."
+          },
+          {
+            "kind": "open",
+            "fi": "Millainen kämppäkaveri Mats on Leon mielestä? Kerro yksi asia.",
+            "answer_fi": "Siisti, rauhallinen ja hiljainen.",
+            "need_uk": "одна риса: охайний, спокійний, тихий або хороший; «не допомагає» чи «не відповідає» – теж правильно",
+            "evidence_fi": "Mats oli siisti ja rauhallinen"
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-kotona-2",
+          "lesson": "novella-aina-kannattaa-yrittaa",
+          "span": [
+            279.81,
+            360.46
+          ],
+          "scene_uk": "Anders робить ремонти. Власна фірма щойно відкрилася.",
+          "items": [
+            {
+              "kind": "open",
+              "fi": "Miten Anders mainostaa yritystään? Kerro kaksi tapaa.",
+              "answer_fi": "Hän kertoo naapureille, mainostaa netissä ja vie ilmoituksia kauppoihin.",
+              "need_uk": "два зі способів: сусіди, інтернет, оголошення в магазинах",
+              "evidence_fi": "Anders kertoo yrityksestä naapureille, mainostaa netissä ja vie ilmoituksia kauppojen ilmoitustauluille"
+            },
+            {
+              "kind": "claim",
+              "fi": "Ensimmäinen asiakas asuu lähellä Andersia.",
+              "holds": true,
+              "evidence_fi": "Naapurin 68-vuotias Marketta avaa oven",
+              "why_uk": "Marketta живе по сусідству."
+            },
+            {
+              "kind": "claim",
+              "fi": "Keittiöön tulee uudet kaapit.",
+              "holds": false,
+              "evidence_fi": "maalaa keittiön kaapit ja seinät",
+              "why_uk": "Шафки лишаються ті самі: їх пофарбують. Нові будуть підлога й плитка."
+            },
+            {
+              "kind": "claim",
+              "fi": "Sopimuksesta näkee, kuinka pitkä remontti on.",
+              "holds": true,
+              "evidence_fi": "kuinka kauan remontti kestää",
+              "why_uk": "У договорі записано, скільки триватиме ремонт."
+            },
+            {
+              "kind": "open",
+              "fi": "Mitä Anders ja Marketta tekevät sopimuksen jälkeen?",
+              "answer_fi": "He juovat kahvia ja juttelevat.",
+              "need_uk": "п'ють каву або розмовляють",
+              "evidence_fi": "Sen jälkeen Marketta keittää Andersille kahvia. He istuvat yhdessä ja juttelevat elämästä"
+            },
+            {
+              "kind": "claim",
+              "fi": "Andersin mielestä hänen työnsä on pelkkää remonttia.",
+              "holds": false,
+              "evidence_fi": "työ ei ole vain remonttia",
+              "why_uk": "Навпаки: Anders розуміє, що це ще й люди, історії та довіра."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:f8e45b1cf2714b303d2be423853810aac14c20f8244ffb36c2f88dda4bab7cd9"
+      }
+    },
+    {
+      "id": "tl-teatteri",
+      "kind": "story",
+      "level": "B1",
+      "place": "culture",
+      "title_uk": "Люди довкола",
+      "listen": {
+        "id": "tl-teatteri-1",
+        "lesson": "novella-uusi-koti",
+        "span": [
+          197.24,
+          291.89
+        ],
+        "scene_uk": "Перший день практики в театрі. Azizollah чекає на керівника надворі.",
+        "items": [
+          {
+            "kind": "claim",
+            "fi": "Azizollah tulee teatterille vasta kahden jälkeen.",
+            "holds": false,
+            "evidence_fi": "Seuraavana päivänä olen teatterin edessä jo puoli kahdelta",
+            "why_uk": "«Puoli kahdelta» – о пів на другу, тобто ще до другої."
+          },
+          {
+            "kind": "open",
+            "fi": "Kuinka kauan Azizollah odottaa?",
+            "answer_fi": "Melkein tunnin.",
+            "need_uk": "майже годину",
+            "evidence_fi": "Odotan melkein tunnin"
+          },
+          {
+            "kind": "claim",
+            "fi": "Mies tulee töihin pyörällä.",
+            "holds": true,
+            "evidence_fi": "Hän ajaa pyörällä teatterin pihaan",
+            "why_uk": "Він заїжджає у двір велосипедом."
+          },
+          {
+            "kind": "claim",
+            "fi": "Mies on myöhässä, koska hänen kissansa on sairas.",
+            "holds": false,
+            "evidence_fi": "Mun kissa karkasi ulko-ovesta pihalle",
+            "why_uk": "Кіт справді винен, але він утік, а не захворів."
+          },
+          {
+            "kind": "claim",
+            "fi": "Petristä käytetään yleensä toista nimeä.",
+            "holds": true,
+            "evidence_fi": "kaikki sanovat mua Peteksi",
+            "why_uk": "Його звати Petri, але всі кажуть Pete."
+          },
+          {
+            "kind": "open",
+            "fi": "Mitä isossa huoneessa on?",
+            "answer_fi": "Vaatteita ja kenkiä.",
+            "need_uk": "одяг (або взуття)",
+            "evidence_fi": "Se on täynnä erilaisia vaatteita"
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-teatteri-2",
+          "lesson": "novella-lampimampi",
+          "span": [
+            21.78,
+            88.1
+          ],
+          "scene_uk": "Останній урок перед літніми канікулами. Учитель питає про плани.",
+          "items": [
+            {
+              "kind": "claim",
+              "fi": "Mohammad lähtee kesällä ulkomaille.",
+              "holds": true,
+              "evidence_fi": "Matkustan Tukholmaan",
+              "why_uk": "Стокгольм – це Швеція, тобто за кордоном."
+            },
+            {
+              "kind": "claim",
+              "fi": "Maryam pitää kesällä taukoa suomen opiskelusta.",
+              "holds": false,
+              "evidence_fi": "Opiskelen suomea",
+              "why_uk": "Навпаки: у планах Maryam на літо – вчити фінську."
+            },
+            {
+              "kind": "open",
+              "fi": "Milloin Alina on viimeksi nähnyt siskonsa?",
+              "answer_fi": "Kaksi vuotta sitten.",
+              "need_uk": "два роки тому",
+              "evidence_fi": "Näin siskon viimeksi kaksi vuotta sitten"
+            },
+            {
+              "kind": "claim",
+              "fi": "Luokassa on hyvä henki.",
+              "holds": true,
+              "evidence_fi": "Ryhmä on tiivis ja läheinen porukka",
+              "why_uk": "Група згуртована й дружна – це і є гарна атмосфера."
+            },
+            {
+              "kind": "open",
+              "fi": "Mitä Mohammadin pitää lähettää?",
+              "answer_fi": "Kuvia.",
+              "need_uk": "фотографії",
+              "evidence_fi": "lähetä kuvia"
+            },
+            {
+              "kind": "claim",
+              "fi": "Joku vitsailee Alin työvuorosta.",
+              "holds": true,
+              "evidence_fi": "Ali, muista laittaa herätyskello soimaan, kun olet iltavuorossa",
+              "why_uk": "Жарт про будильник, хоча зміна вечірня."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:afbcf038cf0ae0f340901456ad8784bc6b370edc1a059b3b61e5b4a9efb4b6bb"
+      }
+    },
+    {
+      "id": "tl-apu",
+      "kind": "story",
+      "level": "B1",
+      "place": "health",
+      "title_uk": "Дзвінок, від якого багато залежить",
+      "listen": {
+        "id": "tl-apu-1",
+        "lesson": "novella-mahmud-ja-tyokaverin-sormi",
+        "span": [
+          88.23,
+          188.94
+        ],
+        "scene_uk": "На будівництві поранився робітник. Mahmud дзвонить на 112, питання ставить черговий.",
+        "items": [
+          {
+            "kind": "open",
+            "fi": "Minkä värinen talo on?",
+            "answer_fi": "Punainen.",
+            "need_uk": "червоний",
+            "evidence_fi": "Rakentajakuja 3, punainen talo, sen takapihalla"
+          },
+          {
+            "kind": "claim",
+            "fi": "Haavasta tulee yhä paljon verta.",
+            "holds": false,
+            "evidence_fi": "Tuli. Nyt ei enää.",
+            "why_uk": "Кров ішла раніше, а тепер уже ні. Тут вирішує час дієслова: «tuli», а не «tulee»."
+          },
+          {
+            "kind": "open",
+            "fi": "Mitä Mahmud käytti haavan sitomiseen?",
+            "answer_fi": "T-paitaa.",
+            "need_uk": "футболку",
+            "evidence_fi": "Minä sidoin sormeen t-paidan"
+          },
+          {
+            "kind": "claim",
+            "fi": "Työkaveri on ollut hetken tajuton.",
+            "holds": true,
+            "evidence_fi": "Hän pyörtyi, mutta nyt hän katsoo minua",
+            "why_uk": "«Pyörtyi» – людина знепритомніла, але тепер вона при тямі й сидить поруч."
+          },
+          {
+            "kind": "claim",
+            "fi": "Ambulanssi on perillä alle kymmenessä minuutissa.",
+            "holds": true,
+            "evidence_fi": "Se on siellä vajaan 10 minuutin kuluttua",
+            "why_uk": "«Vajaan 10 minuutin» – трохи менше ніж десять хвилин."
+          },
+          {
+            "kind": "claim",
+            "fi": "Työkaveri vastaa pitkästi.",
+            "holds": false,
+            "evidence_fi": "Työkaveri vastaa vain lyhyesti, koska hänellä on huono olo",
+            "why_uk": "Відповіді короткі, бо пораненій людині погано."
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-apu-2",
+          "lesson": "novella-hoitaja-puhelimessa",
+          "span": [
+            173.54,
+            282.18
+          ],
+          "scene_uk": "Практика в будинку для літніх людей, перша розмова телефоном: дзвонить син пана Veikko.",
+          "items": [
+            {
+              "kind": "claim",
+              "fi": "Veikko on lukenut mielellään.",
+              "holds": true,
+              "evidence_fi": "Isä on tykännyt kirjoista ja lukemisesta",
+              "why_uk": "Син каже, що батько любив книжки й читання."
+            },
+            {
+              "kind": "claim",
+              "fi": "Kertoja pysyy puhelussa rauhallisena.",
+              "holds": false,
+              "evidence_fi": "Hermostuin ja minulle tuli hiki",
+              "why_uk": "Навпаки: від хвилювання аж кинуло в піт."
+            },
+            {
+              "kind": "claim",
+              "fi": "Veikon poika kuulee, mitä kertoja kysyy työkaverilta.",
+              "holds": false,
+              "evidence_fi": "Peitin puhelimen kädellä niin, että Veikon poika ei kuullut minua",
+              "why_uk": "Слухавку затулено рукою саме для того, щоб син не чув."
+            },
+            {
+              "kind": "open",
+              "fi": "Mitä työkaverin paperissa on?",
+              "answer_fi": "Ajat, jolloin ohjaaja käy.",
+              "need_uk": "дні або години, коли приходить «kulttuuriohjaaja» (організатор дозвілля)",
+              "evidence_fi": "Siinä oli ajat, jolloin palvelutalossa kävi ohjaaja"
+            },
+            {
+              "kind": "open",
+              "fi": "Mitä ohjaaja tekee palvelutalossa?",
+              "answer_fi": "Hän lukee kirjoja ja järjestää ohjelmaa.",
+              "need_uk": "читає книжки або влаштовує програму",
+              "evidence_fi": "Hän luki kirjoja ja järjesti muuta ohjelmaa"
+            },
+            {
+              "kind": "claim",
+              "fi": "Veikon poika saa vastauksen kysymykseensä.",
+              "holds": true,
+              "evidence_fi": "Minä kerroin Veikon pojalle kulttuuriohjaajasta ja lukutuokioiden ajat",
+              "why_uk": "Синові розповіли, хто приходить і коли читають."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:0184930b2b54a376a5b19df09e425d40935fbbcb1e33feb85625bce0c3d25bed"
+      }
+    },
+    {
+      "id": "tl-paiva",
+      "kind": "story",
+      "level": "A2.2",
+      "place": "travel",
+      "title_uk": "Невдалий день",
+      "listen": {
+        "id": "tl-paiva-1",
+        "lesson": "novella-paivan-yllatys",
+        "span": [
+          16.7,
+          104.54
+        ],
+        "scene_uk": "Ранок. Mark щойно прокидається вдома.",
+        "items": [
+          {
+            "kind": "claim",
+            "fi": "Mark nousee sängystä ennen kahdeksaa.",
+            "holds": false,
+            "evidence_fi": "Viisitoista minuuttia yli kahdeksan",
+            "why_uk": "Уже чверть на дев'яту: «yli» – після восьмої."
+          },
+          {
+            "kind": "claim",
+            "fi": "Mark lähtee kotoa kiireesti.",
+            "holds": true,
+            "evidence_fi": "Mark pukee vaatteet päälleen nopeasti ja juoksee ulos ovesta",
+            "why_uk": "Mark швидко вдягається й вибігає з дому."
+          },
+          {
+            "kind": "open",
+            "fi": "Mitä ulkona sataa?",
+            "answer_fi": "Räntää.",
+            "need_uk": "мокрий сніг",
+            "evidence_fi": "Ulkona sataa räntää"
+          },
+          {
+            "kind": "claim",
+            "fi": "Mark ehtii juuri ja juuri bussiin.",
+            "holds": false,
+            "evidence_fi": "ei ehdi bussipysäkille ajoissa",
+            "why_uk": "Mark біжить щосили, але не встигає."
+          },
+          {
+            "kind": "open",
+            "fi": "Kuinka pitkä matka kouluun on?",
+            "answer_fi": "Kolme kilometriä.",
+            "need_uk": "три кілометри",
+            "evidence_fi": "Koulumatka on kolme kilometriä"
+          },
+          {
+            "kind": "claim",
+            "fi": "Koulussa on hiljaisempaa kuin tavallisesti.",
+            "holds": true,
+            "evidence_fi": "Koulu on oudon hiljainen",
+            "why_uk": "У школі на диво тихо: зазвичай там так не буває."
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-paiva-2",
+          "lesson": "novella-sola-ravintolassa",
+          "span": [
+            3.98,
+            86.82
+          ],
+          "scene_uk": "Sola сидить у ресторані з меню. Дуже хочеться їсти.",
+          "items": [
+            {
+              "kind": "open",
+              "fi": "Kuinka paljon rahaa Solalla on?",
+              "answer_fi": "20 euroa.",
+              "need_uk": "20 євро",
+              "evidence_fi": "Solalla oli vain 20 euroa"
+            },
+            {
+              "kind": "claim",
+              "fi": "Sola on etsinyt ravintolaa kauan.",
+              "holds": false,
+              "evidence_fi": "tullut lähimpään ravintolaan",
+              "why_uk": "Довгих пошуків не було: це просто найближчий ресторан."
+            },
+            {
+              "kind": "claim",
+              "fi": "Tarjoilija on käynyt pöydän luona jo aikaisemmin.",
+              "holds": true,
+              "evidence_fi": "Tarjoilija kävi jo kolmannen kerran",
+              "why_uk": "Це вже третій раз, отже, були й перші два."
+            },
+            {
+              "kind": "claim",
+              "fi": "Tarjoilija puhuu Solalle suomea.",
+              "holds": false,
+              "evidence_fi": "kysyi englanniksi, mitä Sola halusi syödä",
+              "why_uk": "Питання звучить англійською, а фінською відповідає Sola."
+            },
+            {
+              "kind": "open",
+              "fi": "Millaisia kuvia Sola katselee puhelimesta?",
+              "answer_fi": "Kuvia ruuasta.",
+              "need_uk": "фото їжі",
+              "evidence_fi": "Some oli täynnä kuvia hienoista aterioista"
+            },
+            {
+              "kind": "claim",
+              "fi": "Lautasella on lihaa.",
+              "holds": true,
+              "evidence_fi": "tirisi verinen pihvi",
+              "why_uk": "«Pihvi» – це стейк."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:1fce03e8ce02e881e7d7b32767b86bcbc261fbecd68990d0dd49bf7a65dfecc4"
+      }
+    },
+    {
+      "id": "tl-netti",
+      "kind": "talk",
+      "level": "B1",
+      "place": "services",
+      "title_uk": "Справи в інтернеті",
+      "listen": {
+        "id": "tl-netti-1",
+        "lesson": "talk-mita-jo-osaan",
+        "scene_uk": "Pete недавно навчився користуватися інтернетом. Його питають, що він уже вміє.",
+        "items": [
+          {
+            "kind": "claim",
+            "fi": "Sähköpostin lähettäminen onnistuu Peteltä.",
+            "holds": true,
+            "evidence_fi": "et osaa lähettää sähköpostit",
+            "why_uk": "Це перше, що він називає серед своїх умінь. Слово «et» тут – розмовне «että», а не заперечення."
+          },
+          {
+            "kind": "claim",
+            "fi": "Pete ei vielä osaa täyttää anomuksia netissä.",
+            "holds": false,
+            "evidence_fi": "osaa täyttää anomukset netissä",
+            "why_uk": "Навпаки: заповнювати заяви в інтернеті він уже вміє."
+          },
+          {
+            "kind": "open",
+            "fi": "Mitä omia asioitaan Pete katsoo netistä?",
+            "answer_fi": "Etuuksia.",
+            "need_uk": "свої виплати, допомоги («etuudet»)",
+            "evidence_fi": "käydä kattoo vaikka omat etuudet sielt netistä"
+          },
+          {
+            "kind": "open",
+            "fi": "Mitä Pete maksaa netissä?",
+            "answer_fi": "Laskut.",
+            "need_uk": "рахунки",
+            "evidence_fi": "maksaa sit tietenkin laskut netissä"
+          },
+          {
+            "kind": "claim",
+            "fi": "Sosiaaliseen mediaan Pete tarvitsee tietokoneen.",
+            "holds": false,
+            "evidence_fi": "sosiaalises mediassa puhelimen kanssa",
+            "why_uk": "Для соцмереж йому досить телефона."
+          },
+          {
+            "kind": "claim",
+            "fi": "Kirjoittaminen on Peten mielestä helppoa.",
+            "holds": false,
+            "evidence_fi": "paljo semmosta taitoo siihen esimerkiks johonki kirjottamiseen tarvii",
+            "why_uk": "Він каже, що, наприклад, для письма потрібно багато вміння."
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-netti-2",
+          "lesson": "talk-arki-muuttuu",
+          "scene_uk": "Той самий Pete розповідає, як нові вміння змінили його будні.",
+          "items": [
+            {
+              "kind": "claim",
+              "fi": "Pete käy yhä usein virastoissa.",
+              "holds": false,
+              "evidence_fi": "ei tarvii soitella tai ravaa tuolla toimistoissa",
+              "why_uk": "Більше не треба дзвонити й бігати установами."
+            },
+            {
+              "kind": "claim",
+              "fi": "Digitaidoista on hyötyä myös työssä.",
+              "holds": true,
+              "evidence_fi": "ihan työn kannaltakin niin sitä tarvii",
+              "why_uk": "Для роботи ці вміння теж потрібні."
+            },
+            {
+              "kind": "open",
+              "fi": "Mitä työssä pitää lähettää?",
+              "answer_fi": "Sähköposteja.",
+              "need_uk": "електронні листи",
+              "evidence_fi": "Tarvii lähetellä sähköpostei"
+            },
+            {
+              "kind": "claim",
+              "fi": "Peten mielestä ilman digitaitoja pärjää hyvin.",
+              "holds": false,
+              "evidence_fi": "ei pärjää ilman sitä",
+              "why_uk": "Він каже протилежне: без цього не впораєшся."
+            },
+            {
+              "kind": "open",
+              "fi": "Missä Pete opettelee uusia asioita?",
+              "answer_fi": "Koulussa.",
+              "need_uk": "у школі, на навчанні",
+              "evidence_fi": "esimerkiks nyt tossa koulussakin. Vaikeita asioita joutuu opettelee"
+            },
+            {
+              "kind": "claim",
+              "fi": "Pete kokeilee vaikeita asioita mielellään.",
+              "holds": true,
+              "evidence_fi": "mielenkiinnolla lähtee kokeilee niitä",
+              "why_uk": "Складне він пробує з цікавістю."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:007079ded9592726127c2c3f7918bdec97135572ffea064e97bcde791de6e343"
+      }
+    },
+    {
+      "id": "tl-kieli",
+      "kind": "talk",
+      "level": "B1+",
+      "place": "identity",
+      "title_uk": "Як приходить мова",
+      "listen": {
+        "id": "tl-kieli-1",
+        "lesson": "talk-viisi-kielta",
+        "scene_uk": "Викладачка згадує людей, які розмовляють багатьма мовами, і своїх студентів.",
+        "items": [
+          {
+            "kind": "claim",
+            "fi": "Puhuja on työskennellyt maahanmuuttajien kanssa.",
+            "holds": true,
+            "evidence_fi": "Mulla on tausta kotoutumiskoulutuksessa",
+            "why_uk": "«Kotoutumiskoulutus» – це інтеграційні курси для тих, хто переїхав."
+          },
+          {
+            "kind": "open",
+            "fi": "Kuinka montaa kieltä nämä ihmiset puhuivat?",
+            "answer_fi": "Viittä tai kuutta.",
+            "need_uk": "п'ять або шість",
+            "evidence_fi": "mä puhun viittä kieltä tai kuutta kieltä"
+          },
+          {
+            "kind": "claim",
+            "fi": "Nämä ihmiset olivat oppineet kielet kursseilla.",
+            "holds": false,
+            "evidence_fi": "ei ollu koskaan mitenkään formaalisti opiskellu niitä",
+            "why_uk": "Офіційно вони цих мов не вчили: опанували їх, бо ними користувалися."
+          },
+          {
+            "kind": "claim",
+            "fi": "Oppikirjoista ei ole puhujan mielestä apua.",
+            "holds": false,
+            "evidence_fi": "Oppikirjojen avulla ja luokassa pystyy antaan tietynlaisia apuvälineitä siihen",
+            "why_uk": "Підручники дають допоміжні засоби, але самих підручників замало."
+          },
+          {
+            "kind": "claim",
+            "fi": "Opiskelijan puheesta kuulee, käyttääkö hän suomea koulun ulkopuolella.",
+            "holds": true,
+            "evidence_fi": "kyl se sitte heti rupee kuulumaan niistä opiskelijoista",
+            "why_uk": "Це чути одразу, каже викладачка."
+          },
+          {
+            "kind": "open",
+            "fi": "Kenen kanssa opiskelija voi puhujan mukaan käyttää suomea? Kerro yksi esimerkki.",
+            "answer_fi": "Puolison tai kavereiden kanssa.",
+            "need_uk": "чоловік чи дружина, друзі або люди на роботі",
+            "evidence_fi": "suomalainen puoliso, jonka kanssa he voi puhua, tai jos heillä on suomalaisia kavereita"
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-kieli-2",
+          "lesson": "talk-puheen-perusteella",
+          "scene_uk": "Розмова про те, чи видно рівень мови з того, як людина говорить.",
+          "items": [
+            {
+              "kind": "open",
+              "fi": "Mikä on puhujan mukaan vain yksi osa kielitaitoa?",
+              "answer_fi": "Puhuminen.",
+              "need_uk": "мовлення (уміння говорити)",
+              "evidence_fi": "puhuminen on vaan yks osa-alue siitä"
+            },
+            {
+              "kind": "claim",
+              "fi": "Puhuja käyttää esimerkkinä ruotsin kieltä.",
+              "holds": false,
+              "evidence_fi": "jos puhuu vaikka englantia",
+              "why_uk": "Приклад у записі – англійська, а не шведська."
+            },
+            {
+              "kind": "claim",
+              "fi": "Puhujalla on päiviä, jolloin vieras kieli ei oikein suju.",
+              "holds": true,
+              "evidence_fi": "jonain päivinä se sujuu ja sit toisina päivinä ei lähe yhtään",
+              "why_uk": "Одного дня йде добре, іншого – зовсім ні."
+            },
+            {
+              "kind": "claim",
+              "fi": "Keskustelu kertoo ihmisen kielitaidosta ainakin jotain.",
+              "holds": true,
+              "evidence_fi": "Toki siitä nyt jotain voi päätellä",
+              "why_uk": "Дещо з розмови зрозуміти можна."
+            },
+            {
+              "kind": "open",
+              "fi": "Mitkä taidot eivät näy keskustelussa?",
+              "answer_fi": "Kirjalliset taidot.",
+              "need_uk": "письмові вміння (як людина пише)",
+              "evidence_fi": "kirjalliset taidot ei siinä tuu ollenkaan"
+            },
+            {
+              "kind": "claim",
+              "fi": "Keskustelun aiheella ei ole puhujan mielestä väliä.",
+              "holds": false,
+              "evidence_fi": "riippuu myös aihepiiristä",
+              "why_uk": "Тема важить: про знайоме можна говорити дуже вільно."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:c5979cc6724c88a3489eb7db317fafda3decbf0cad8571b224057d02cb5bdd70"
+      }
+    },
+    {
+      "id": "tl-tyokieli",
+      "kind": "talk",
+      "level": "B1+",
+      "place": "work",
+      "title_uk": "Мова на роботі",
+      "listen": {
+        "id": "tl-tyokieli-1",
+        "lesson": "talk-haastattelu",
+        "scene_uk": "Чи можна на співбесіді зрозуміти, наскільки людина знає мову?",
+        "items": [
+          {
+            "kind": "claim",
+            "fi": "Työhaastattelu riittää kielitaidon arviointiin.",
+            "holds": false,
+            "evidence_fi": "Ei tietenkään voi tolla tavalla pelkästään keskustelun tai haastattelun pohjalta tehdä sitä päätelmää",
+            "why_uk": "Із самої лише розмови чи співбесіди рівень мови не визначити."
+          },
+          {
+            "kind": "claim",
+            "fi": "Työelämässä halutaan nyt erilaisia tapoja arvioida kielitaitoa.",
+            "holds": true,
+            "evidence_fi": "työelämä haluais tällä hetkellä erilaisia arviointityökaluja",
+            "why_uk": "Роботодавці хотіли б мати різні засоби, щоб оцінювати мову."
+          },
+          {
+            "kind": "open",
+            "fi": "Mikä voi olla hakijalle vierasta?",
+            "answer_fi": "Haastattelutilanne.",
+            "need_uk": "сама ситуація співбесіди",
+            "evidence_fi": "se haastattelutilanne on vieras"
+          },
+          {
+            "kind": "claim",
+            "fi": "Hakijan suomi voi olla työssä parempaa kuin haastattelussa.",
+            "holds": true,
+            "evidence_fi": "kielitaito näyttäytyy heikompana kun mitä sitten hän ammattilaisena työssä pystyis suoriutumaan suomen kielellä",
+            "why_uk": "На співбесіді мова може здатися слабшою, ніж вона буде в роботі."
+          },
+          {
+            "kind": "open",
+            "fi": "Miksi joku puhuu haastattelussa hyvin?",
+            "answer_fi": "Hän on valmistautunut siihen hyvin.",
+            "need_uk": "добра підготовка до співбесіди",
+            "evidence_fi": "hän on prepannu siihen työhaastatteluun niin hyvin"
+          },
+          {
+            "kind": "claim",
+            "fi": "Hyvä suomi haastattelussa tarkoittaa hyvää suomea myös työssä.",
+            "holds": false,
+            "evidence_fi": "siellä työssä se kielitaito näyttäytyy ihan erilaisena",
+            "why_uk": "На роботі мова може виявитися зовсім іншою."
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-tyokieli-2",
+          "lesson": "talk-kielisopimus",
+          "scene_uk": "Викладачка розповідає про «kielisopimus» – мовну угоду.",
+          "items": [
+            {
+              "kind": "open",
+              "fi": "Missä muodossa kielisopimus on?",
+              "answer_fi": "Paperilla.",
+              "need_uk": "на папері, письмово",
+              "evidence_fi": "Se kielisopimus on siis paperi"
+            },
+            {
+              "kind": "claim",
+              "fi": "Kielellisistä tavoitteista puhutaan vasta työharjoittelun lopussa.",
+              "holds": false,
+              "evidence_fi": "joka tehdään, ennen kuin vaikka työharjottelu alkaa. Siihen sitten käydään läpi semmosia kielellisiä tavoitteita",
+              "why_uk": "Навпаки: мовні цілі обговорюють в угоді, а її складають ще до практики."
+            },
+            {
+              "kind": "claim",
+              "fi": "Sopimuksessa käsitellään myös sitä, saako puhetta korjata.",
+              "holds": true,
+              "evidence_fi": "Ja saako sua korjata?",
+              "why_uk": "Серед питань угоди: чи можна тебе виправляти і як."
+            },
+            {
+              "kind": "claim",
+              "fi": "Puhuja kehuu englannin taitoaan.",
+              "holds": false,
+              "evidence_fi": "mä en ite puhu hirveen hyvää englantia",
+              "why_uk": "Навпаки: звучить «я не дуже добре говорю англійською» – приклад того, що варто сказати одне одному заздалегідь."
+            },
+            {
+              "kind": "open",
+              "fi": "Millaisia ongelmatilanteet ovat? Kerro yksi asia.",
+              "answer_fi": "Pelottavia ja kiusallisia.",
+              "need_uk": "страшні або ніякові; «складні» («hankalia») – теж правильно",
+              "evidence_fi": "jotka on pelottavia. Ja ne on kiusallisia"
+            },
+            {
+              "kind": "claim",
+              "fi": "Ongelmista kannattaa puhua heti.",
+              "holds": true,
+              "evidence_fi": "sitä kiusallisemmaks ne muuttuu, jos niitä ei käsitellä heti",
+              "why_uk": "Що довше мовчати, то незручніше стає."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:cd96de56281e41da366f0ab8955f7665e994bbf6211713569083e1a4e648f982"
+      }
+    },
+    {
+      "id": "tl-talo",
+      "kind": "talk",
+      "level": "B1",
+      "place": "society",
+      "title_uk": "Дім, де раді людям",
+      "listen": {
+        "id": "tl-talo-1",
+        "lesson": "talk-ovesta-sisaan",
+        "scene_uk": "Mattila – дім зустрічей для чоловіків. Двоє розповідають, що бачить той, хто приходить уперше.",
+        "items": [
+          {
+            "kind": "open",
+            "fi": "Millaisen tilan mies toivottavasti näkee?",
+            "answer_fi": "Viihtyisän.",
+            "need_uk": "затишне (приємне) приміщення",
+            "evidence_fi": "Toivottavasti mies näkee viihtyisän tilan"
+          },
+          {
+            "kind": "claim",
+            "fi": "Kävijöitä on monesta maasta.",
+            "holds": true,
+            "evidence_fi": "jotka on tullu eri puolilta maailmaa",
+            "why_uk": "Вони приїхали з різних кінців світу."
+          },
+          {
+            "kind": "claim",
+            "fi": "Kävijät ovat keskenään samanikäisiä.",
+            "holds": false,
+            "evidence_fi": "eri-ikäisiä",
+            "why_uk": "Навпаки: люди там різного віку."
+          },
+          {
+            "kind": "claim",
+            "fi": "Miehet tekevät asioita yhdessä.",
+            "holds": true,
+            "evidence_fi": "rakentelevat yhteistä arkee ja toimintaa",
+            "why_uk": "Вони разом творять спільні будні й заняття."
+          },
+          {
+            "kind": "open",
+            "fi": "Mitä tulija voi saada Mattilasta? Kerro kaksi asiaa.",
+            "answer_fi": "Ystäviä ja tekemistä.",
+            "need_uk": "друзів, змістовне заняття, щось нове для свого життя, спільноту (досить двох)",
+            "evidence_fi": "Täältä saat ystäviä, täältä saat mielekästä tekemistä"
+          },
+          {
+            "kind": "claim",
+            "fi": "Tulija jää Mattilassa ulkopuoliseksi.",
+            "holds": false,
+            "evidence_fi": "Tulet osalliseksi jostakin yhteisöstä",
+            "why_uk": "Навпаки: стаєш частиною спільноти."
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-talo-2",
+          "lesson": "talk-avoimet-ovet",
+          "scene_uk": "Ще один запис із дому зустрічей Mattila: що там відбувається вдень.",
+          "items": [
+            {
+              "kind": "open",
+              "fi": "Kuinka moneen osaan toiminta jakautuu?",
+              "answer_fi": "Kahteen.",
+              "need_uk": "на дві",
+              "evidence_fi": "jakaantuu karkeasti kahteen isompaan osaseen"
+            },
+            {
+              "kind": "claim",
+              "fi": "Sisään pääsee vain, jos on varannut ajan.",
+              "holds": false,
+              "evidence_fi": "avoimet ovet, voi tulla sisään matalalla kynnyksellä",
+              "why_uk": "«Matala kynnys» – низький поріг: заходь просто так, без запису."
+            },
+            {
+              "kind": "claim",
+              "fi": "Kahvista pitää maksaa.",
+              "holds": false,
+              "evidence_fi": "Maksutta kahvia, teetä",
+              "why_uk": "«Maksutta» – безкоштовно."
+            },
+            {
+              "kind": "claim",
+              "fi": "Joskus tarjolla on pullaa.",
+              "holds": true,
+              "evidence_fi": "joskus vähän pullasiivua",
+              "why_uk": "«Pullasiivu» – шматочок здобної булки."
+            },
+            {
+              "kind": "open",
+              "fi": "Mitä Mattilassa voi pelata? Kerro yksi peli.",
+              "answer_fi": "Biljardia, pingistä tai konsolipelejä.",
+              "need_uk": "більярд, пінг-понг або ігри на приставці",
+              "evidence_fi": "pelata pleikkaa, biljardia, pingistä"
+            },
+            {
+              "kind": "claim",
+              "fi": "Kävijälle kerrotaan samalla, mitä muuta Mattilassa voi tehdä.",
+              "holds": true,
+              "evidence_fi": "saat myös tietoa Mattilan muusta toiminnasta",
+              "why_uk": "Дізнаєшся й про решту того, що там роблять."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:223cb423a3448d312a4961850bee4bca0a17626672a02647fe36bbc388ee0920"
+      }
+    },
+    {
+      "id": "tl-lupa",
+      "kind": "talk",
+      "level": "B1+",
+      "place": "society",
+      "title_uk": "Дозвіл і допомога",
+      "listen": {
+        "id": "tl-lupa-1",
+        "lesson": "talk-nettiin-luvalla",
+        "scene_uk": "Pete розповідає, як у в'язниці можна потрапити в інтернет, щоб залагодити справу.",
+        "items": [
+          {
+            "kind": "claim",
+            "fi": "Kelan asioita voi hoitaa netissä, jos saa luvan.",
+            "holds": true,
+            "evidence_fi": "on se sit Kela tai työkkäri tai tommonen, ni voi saada luvan",
+            "why_uk": "Дозвіл дають саме на такі справи: Kela, служба зайнятості."
+          },
+          {
+            "kind": "claim",
+            "fi": "Kun on kerran saanut luvan, sitä ei tarvitse pyytää uudestaan.",
+            "holds": false,
+            "evidence_fi": "tarvii aina anoo se lupa",
+            "why_uk": "«Tarvii aina anoo» – дозвіл треба просити щоразу."
+          },
+          {
+            "kind": "open",
+            "fi": "Kuka päättää luvasta?",
+            "answer_fi": "Johtaja.",
+            "need_uk": "начальник, керівник",
+            "evidence_fi": "se menee sinne jollekin johtajalle, ketä päättää"
+          },
+          {
+            "kind": "open",
+            "fi": "Kuinka kauan lupaa voi joutua odottamaan?",
+            "answer_fi": "Viikon tai kaksi.",
+            "need_uk": "тиждень або два",
+            "evidence_fi": "Siin saattaa mennä viikko tai kakski"
+          },
+          {
+            "kind": "claim",
+            "fi": "Luvan saaminen on Peten mielestä hankalaa.",
+            "holds": true,
+            "evidence_fi": "Se on tosi vaikee tai semmonen pitkä prosessi",
+            "why_uk": "Він називає це складним і довгим."
+          },
+          {
+            "kind": "claim",
+            "fi": "Odottaminen lisää Peten intoa.",
+            "holds": false,
+            "evidence_fi": "laantuu se mielenkiintoki",
+            "why_uk": "Цікавість, навпаки, згасає."
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-lupa-2",
+          "lesson": "talk-kadesta-pitaen",
+          "scene_uk": "Pete відповідає, хто й як йому допомагав.",
+          "items": [
+            {
+              "kind": "open",
+              "fi": "Kuka näytti Petelle, miten Kelan asioita hoidetaan?",
+              "answer_fi": "Ohjaaja.",
+              "need_uk": "наставник, працівник закладу («ohjaaja»)",
+              "evidence_fi": "siellä ohjaaja on näyttäny"
+            },
+            {
+              "kind": "claim",
+              "fi": "Petelle riitti, että asia näytettiin kerran.",
+              "holds": false,
+              "evidence_fi": "vaikka neljä kertaa näyttäny",
+              "why_uk": "Одного разу було замало: те саме могли показати й чотири рази."
+            },
+            {
+              "kind": "claim",
+              "fi": "Vähitellen Pete on uskaltanut kokeilla itse.",
+              "holds": true,
+              "evidence_fi": "alkanu itte uskaltaa yrittää",
+              "why_uk": "Згодом він почав наважуватися сам."
+            },
+            {
+              "kind": "claim",
+              "fi": "Verkkopankin käyttöä Petelle ei ole opetettu.",
+              "holds": false,
+              "evidence_fi": "Sitä on näytetty kädest pitäen",
+              "why_uk": "Навпаки: показували крок за кроком. «Kädestä pitäen» – буквально «тримаючи за руку»."
+            },
+            {
+              "kind": "open",
+              "fi": "Missä järjestettiin kursseja?",
+              "answer_fi": "Vankilassa.",
+              "need_uk": "у в'язниці",
+              "evidence_fi": "Vankilassa oli semmosii kurssei"
+            },
+            {
+              "kind": "claim",
+              "fi": "Kurssilla opeteltiin etsimään tietoa netistä.",
+              "holds": true,
+              "evidence_fi": "miten vaikka Googles haetaan jotain tietoja",
+              "why_uk": "Там показували, як шукати щось у Google."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:5fcb4c4067af1a923cabbd26c5688c79e4cd9428634c7536d4c3d358fec07f15"
+      }
+    },
+    {
+      "id": "tl-tyopaiva",
+      "kind": "talk",
+      "level": "B1+",
+      "place": "work",
+      "title_uk": "Робочий день",
+      "listen": {
+        "id": "tl-tyopaiva-1",
+        "lesson": "talk-maanantai-toissa",
+        "scene_uk": "Дім зустрічей для чоловіків. Працівник розповідає про свій понеділок.",
+        "items": [
+          {
+            "kind": "open",
+            "fi": "Mihin aikaan työntekijä tulee töihin maanantaina?",
+            "answer_fi": "Kello yhdeksän.",
+            "need_uk": "о дев'ятій",
+            "evidence_fi": "maanantaina kun tuun kello yheksän tänne"
+          },
+          {
+            "kind": "claim",
+            "fi": "Hän katsoo ensin, puuttuuko jotakin.",
+            "holds": true,
+            "evidence_fi": "tsekkaan, että onko täällä kaikki tarvikkeet",
+            "why_uk": "Перевірити, чи все є, – це й означає подивитися, чого бракує."
+          },
+          {
+            "kind": "open",
+            "fi": "Mitä tarvikkeita työntekijä mainitsee? Kerro yksi esimerkki.",
+            "answer_fi": "Kahvia, keksejä, maitoa ja paperia.",
+            "need_uk": "кава, печиво, молоко або папір",
+            "evidence_fi": "kahvitarvikkeet, keksit, maidot, paperit"
+          },
+          {
+            "kind": "claim",
+            "fi": "Kauppaan hän menee vain autolla.",
+            "holds": false,
+            "evidence_fi": "otan auton alle tai sitten lähen kävellen kauppaan",
+            "why_uk": "Або машиною, або пішки."
+          },
+          {
+            "kind": "claim",
+            "fi": "Kaupan jälkeen hän lukee viestinsä.",
+            "holds": true,
+            "evidence_fi": "Sitte availen sähköpostit",
+            "why_uk": "Далі він відкриває пошту."
+          },
+          {
+            "kind": "claim",
+            "fi": "Tapaaminen on vielä samana päivänä.",
+            "holds": false,
+            "evidence_fi": "seuraavana päivänä on vaikka joku miesverkoston tapaaminen",
+            "why_uk": "Зустріч наступного дня."
+          }
+        ]
+      },
+      "delayed_check": {
+        "listen": {
+          "id": "tl-tyopaiva-2",
+          "lesson": "talk-iltapaiva-talolla",
+          "scene_uk": "Той самий дім зустрічей: чим там займаються впродовж дня.",
+          "items": [
+            {
+              "kind": "claim",
+              "fi": "Ovet avataan heti aamulla.",
+              "holds": false,
+              "evidence_fi": "avataan kello kolmetoista tai kello kaksitoista ovet",
+              "why_uk": "Двері відчиняють о дванадцятій або о тринадцятій."
+            },
+            {
+              "kind": "open",
+              "fi": "Mitä työntekijät keittävät miehille?",
+              "answer_fi": "Kahvia.",
+              "need_uk": "каву",
+              "evidence_fi": "keitellään kahvit"
+            },
+            {
+              "kind": "claim",
+              "fi": "Miehet juttelevat vain toistensa kanssa.",
+              "holds": false,
+              "evidence_fi": "käydään heidän kanssaan keskustelua",
+              "why_uk": "З ними розмовляють і працівники."
+            },
+            {
+              "kind": "claim",
+              "fi": "Sama harrasteryhmä kokoontuu joka päivä.",
+              "holds": false,
+              "evidence_fi": "erilaisia harrasteryhmiä tiettyinä päivinä",
+              "why_uk": "Кожен гурток збирається лише в певні дні."
+            },
+            {
+              "kind": "open",
+              "fi": "Mitä liikuntaa miehet voivat harrastaa? Kerro yksi laji.",
+              "answer_fi": "Padelia tai sählyä.",
+              "need_uk": "падел або «sähly» (різновид флорболу)",
+              "evidence_fi": "Meillä on padelia ja sählyä"
+            },
+            {
+              "kind": "claim",
+              "fi": "Liikuntaa ja kulttuuria yritetään järjestää eri päivinä.",
+              "holds": true,
+              "evidence_fi": "yritetään jakaa yleensä eri päiville, että ois vähän liikuntaa tietyllä päivillä ja tietyllä päivillä kulttuuria",
+              "why_uk": "Спорт і культуру намагаються ставити на різні дні."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kuuntelu",
+        "content_hash": "sha256:b62919f549f2e8ca15b0201dcc78d9974f304e100edbc477986a37b65e6f4289"
+      }
+    }
+  ]
+}

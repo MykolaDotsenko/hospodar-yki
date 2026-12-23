@@ -36,11 +36,11 @@ const HELP: Record<ExamSkill, Partial<Record<WeakFocus, { tip: string; kinds: re
     content: { tip: "Прочитай питання, знайди абзац, де про це йдеться, і лише його прочитай уважно.", kinds: ["library", "longread"] },
   },
   listening: {
-    statement: { tip: "Першого разу слухай, про що йдеться. Другого — перевір саме ці твердження.", kinds: ["lessons", "briefs"] },
+    statement: { tip: "Першого разу слухай, про що йдеться. Другого — перевір саме ці твердження.", kinds: ["twice", "lessons"] },
     reason: { tip: "Чекай на слова «koska», «siksi», «sen takia»: причину кажуть поруч із ними.", kinds: ["lessons", "voices"] },
     detail: { tip: "Перед записом подивися, що треба почути: час, місце чи число. Запиши його одразу.", kinds: ["briefs", "lessons"] },
     opinion: { tip: "Слухай, як людина оцінює подію, а не лише що сталося.", kinds: ["lessons", "voices"] },
-    content: { tip: "Перед записом прочитай питання: тоді знатимеш, на що чекати.", kinds: ["lessons", "briefs"] },
+    content: { tip: "Перед записом прочитай питання: тоді знатимеш, на що чекати.", kinds: ["twice", "lessons"] },
   },
   writing: {
     points: { tip: "Перед письмом випиши всі прохання із завдання. Після письма знайди кожне у своєму тексті.", kinds: ["tasktext", "clinic"] },
@@ -55,7 +55,7 @@ const HELP: Record<ExamSkill, Partial<Record<WeakFocus, { tip: string; kinds: re
     clear: { tip: "Кажи короткими реченнями й кожне доводь до кінця. Пауза між реченнями — це нормально.", kinds: ["told", "calls"] },
   },
 };
-const EMPTY_KINDS: Record<ExamSkill, readonly string[]> = { reading: ["longread", "evidence"], listening: ["briefs", "lessons"], writing: ["tasktext", "clinic"], speaking: ["taskspeak", "series"] };
+const EMPTY_KINDS: Record<ExamSkill, readonly string[]> = { reading: ["longread", "evidence"], listening: ["twice", "briefs"], writing: ["tasktext", "clinic"], speaking: ["taskspeak", "series"] };
 export const moveKinds = (m: NextMove): readonly string[] => m.kind === "empty" ? EMPTY_KINDS[m.skill] : HELP[m.skill][m.focus]!.kinds;
 export const focusUk = (w: Pick<WeakSpot, "skill" | "focus">): string => FOCUS_UK[w.skill][w.focus]!;
 

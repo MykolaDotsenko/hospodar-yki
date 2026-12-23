@@ -18,6 +18,7 @@ import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
 import { writingTasks } from "./examTasks.ts";
 import { speakingTasks } from "./speakingTasks.ts";
+import { twiceSets } from "./listenTwice.ts";
 import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
 import { taskById, type CourseView } from "./course.ts";
 
@@ -44,6 +45,7 @@ const TASKS: Record<string, () => CourseTask[]> = {
   evidence: () => session("reading"),
   parts: () => cardsOf(partsSets),
   library: () => libraryTexts.map(t => ({ id: t.id, store: "diagnostics", evidence: `${t.id}-transfer` })),
+  twice: () => cardsOf(twiceSets),
   briefs: () => cardsOf(briefSets),
   lessons: () => session("listening"),
   voices: () => cardsOf(voiceSets),

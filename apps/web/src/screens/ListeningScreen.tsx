@@ -3,6 +3,7 @@ import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError, knownTaskIds } from "@hospodar/domain";
 import { alternatesFor, anchorsFor, creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, novellaLessons, sceneOf, talkAbout, talkLessons, videoLessonOf, videoLessons, type LiveVoice, type SpokenForm } from "../content/listening.ts";
 import { briefSets, briefsNext } from "../content/briefs.ts";
+import { heardTwice, twiceNext, twiceSets } from "../content/listenTwice.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { listeningPayload, validListeningDraft } from "../storage/listeningDraft.ts";
@@ -38,12 +39,13 @@ const mediaContext = (s: ListeningSession): MediaContext => s.phase === "listen"
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ListeningDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back, onBriefs }: {
+export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back, onBriefs, onTwice }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
   /** Opened from a place: start this lesson (an unfinished draft still wins and is resumed first). */
   initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
+  /** «Послухати двічі»: one set, or (null) their list. */ onTwice?: (id: string | null) => void;
   /** «Коротко на слух»: one set of short recordings, or (null) their list. */ onBriefs?: (id: string | null) => void;
 }) {
   const [selected, setSelected] = useState<ListeningLesson | null>(() => listeningLessons.find(l => l.id === initialId) ?? null);
@@ -111,7 +113,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
       audioUrl={mediaFor(dicto.lesson).audio!} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
   }
-  const done = knownTaskIds(snapshot.state), brief = briefsNext(snapshot.state);
+  const done = knownTaskIds(snapshot.state), brief = briefsNext(snapshot.state), twice = twiceNext(snapshot.state);
   // Captions written line by line are too short for a dictogloss passage.
   const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0 && lineCaptions(l).length === 0 && mediaFor(l).audio !== null);
   const recordings = listeningLessons.filter(l => !liveVoiceOf(l));
@@ -120,6 +122,22 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     <section className="panel" data-accent="listening" aria-labelledby="lst-title">
       <Eyebrow accent="listening">Навчання · аудіювання</Eyebrow>
       <h1 id="lst-title">Обери запис</h1>
+      {onTwice && twiceSets.length > 0 && (
+        <>
+          <h2>Послухати двічі</h2>
+          <p className="muted">Як на іспиті: питання, запис, відповіді, той самий запис удруге. Живі голоси: розповіді й розмови.</p>
+          <ul className="choices" aria-label="Послухати двічі">
+            {twice && <li><button type="button" className="choice" data-opens={`twice:${twice.set.id}`} onClick={() => onTwice(twice.set.id)}>
+              <span>{twice.set.title_uk}</span>
+              <small>{twice.set.level} · {twice.due ? "сьогодні: новий запис" : "чотири твердження й два короткі питання"}</small>
+            </button></li>}
+            <li><button type="button" className="choice" data-opens="twice:all" onClick={() => onTwice(null)}>
+              <span>Усі записи</span>
+              <small>{countUk(2 * twiceSets.length, ["запис", "записи", "записів"])}: шість розповідей і шість розмов, до кожної ще одна через тиждень</small>
+            </button></li>
+          </ul>
+        </>
+      )}
       {onBriefs && (
         <>
           <h2>Коротко на слух</h2>
@@ -241,6 +259,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
   // LE-01: questions answered in an earlier listen had their keys shown then — this run repeats them as practice.
+  const [metTwice] = useState(() => heardTwice(snapshot.state, lesson.id));
   const [answeredBefore] = useState(() => new Set(lesson.questions.filter(q => hasDiagnosticEvidence(snapshot.state, q.id)).map(q => q.id)));
   const [s, setS] = useState<ListeningSession>(() => initialDraft?.session ?? startListening(lesson));
   const latest = useRef(s); latest.current = s;
@@ -445,7 +464,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       await queue.current;
       await checkpoint(latest.current, "");
       let state = snap.current.state;
-      for (const ev of keepFirstAttempts(state, listeningEvidence(done, lesson))) state = addDiagnostic(state, ev);
+      for (const ev of keepFirstAttempts(state, listeningEvidence(done, lesson), heardTwice(state, lesson.id))) state = addDiagnostic(state, ev);
       state = scheduleMarkedWords(state, markedWordIds(lesson.id, done.review, wordCards));   // in the same atomic write
       const saved = await repository.finishListeningDraft(state, snap.current.revision, draftRevision.current, lesson.id);
       snap.current = saved; onSaved(saved);
@@ -640,6 +659,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
           </div>
         </div>
       )}
+      {s.phase === "questions" && answeredBefore.size === 0 && metTwice && <p className="muted" data-testid="ls-met">Цей запис уже був у «Послухати двічі», разом із текстом. Тож відповіді збережуться як повторення, без балу.</p>}
       {s.phase === "questions" && answeredBefore.size > 0 && <p className="muted" data-testid="ls-repeat">Ти вже слухав(ла) цей запис: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
       {s.phase === "questions" && v.question && (
         <form onSubmit={e => {
@@ -701,7 +721,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       )}
       {s.phase === "done" && (
         <div className="feedback" role="status">
-          <p><Icon name="ok" /> Збережено на цьому пристрої. {answeredBefore.size > 0 ? "Це повторення: відповіді збережено без балу, перші лишаються такими, як були."
+          <p><Icon name="ok" /> Збережено на цьому пристрої. {answeredBefore.size > 0 ? "Це повторення: відповіді збережено без балу, перші лишаються такими, як були." : metTwice ? "Цей запис був знайомий, тож відповіді збережено без балу."
             : v.independent ? "Самостійні відповіді записано окремо для аудіювання." : "Відповіді з підтримкою збережено без оцінки."}</p>
           <WordsScheduled count={markedWordIds(lesson.id, s.review, wordCards).length} />
           <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку записів"}</button></div>

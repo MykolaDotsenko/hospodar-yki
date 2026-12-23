@@ -48,6 +48,7 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "ui/EchoPlayer.tsx", tag: "audio", context: "library", e2e: `${E2E} echo player`, why: "no controls; one phrase of a library recording, started only by the learner's button" },
   { file: "ui/VoiceButtons.tsx", tag: "audio", context: "learn-after", e2e: `${E2E} long and short sounds`, why: "no controls; a phrase or one word of it by each speaker, after the answer, started only by the learner's button" },
   { file: "ui/PassageButton.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} short recordings`, why: "no controls; one sentence of a recording already answered once, at the usual speed, started only by the learner's button" },
+  { file: "ui/ListenOnce.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} listening twice`, why: "no player controls; one listening from beginning to end at the usual speed, started, paused and continued only by the learner's button" },
   { file: "screens/CallRun.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} phone call`, why: "no controls; the partner of a phone call: one line after another at the usual speed, each after the learner's own «Готово» or at the end of the practice window the learner has chosen" },
   { file: "screens/CallRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers of a phone call, heard again once it is over, on request, only in the tab" },
   { file: "screens/TaskSpeakRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer to a speaking task, heard to see whether everything asked for is in it, on request, only in the tab" },
@@ -100,6 +101,7 @@ const PLAY_CALLS: Record<string, RegExp> = {
   "ui/EchoPlayer.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/VoiceButtons.tsx": /function play\(id[\s\S]*?a\.play\(\)/,
   "screens/CallRun.tsx": /function play\(i: number\)[\s\S]*?a\.play\(\)/,
+  "ui/ListenOnce.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/PassageButton.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,
   // evidence-guided-listening: «Послухати, де це сказано» in the review after the answers

@@ -66,6 +66,10 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
       const b = briefOf(q);
       return b.state === "new" ? "пишеш і показуєш у тексті все, що просили · ще не пройдено" : b.state === "due" ? "перше завдання зроблено · сьогодні — друге" : b.state === "waiting" ? `перше завдання зроблено · друге — ${whenUk(b.opens, today)}` : "пройдено";
     }
+    if (q.view === "twice") {
+      const b = briefOf(q);
+      return b.state === "new" ? "запис звучить двічі, далі пояснення · ще не пройдено" : b.state === "due" ? "перший запис пройдено · сьогодні — новий" : b.state === "waiting" ? `перший запис пройдено · новий — ${whenUk(b.opens, localDate())}` : "пройдено обидва записи";
+    }
     if (q.view === "taskspeak") {
       const b = briefOf(q);
       return b.state === "new" ? "кажеш усе, що просять, і перевіряєш себе · ще не пройдено" : b.state === "due" ? "перше завдання зроблено · сьогодні — друге" : b.state === "waiting" ? `перше завдання зроблено · друге — ${whenUk(b.opens, today)}` : "пройдено";
@@ -105,7 +109,7 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
   // The place by exam parts: one next quest per part, the rest one step away (placeParts).
   const parts = placeParts(place.quests, q => {
     if (q.view === "scenes") { const s = scenesOf(q); return { started: s.some(x => x.state !== "new"), finished: s.every(x => x.state !== "new"), due: s.some(x => x.state === "due") }; }
-    if (q.view === "briefs" || q.view === "told" || q.view === "calls" || q.view === "tasktext" || q.view === "taskspeak") { const b = briefOf(q).state; return { started: b !== "new", finished: b !== "new", due: b === "due" }; }
+    if (q.view === "briefs" || q.view === "told" || q.view === "calls" || q.view === "tasktext" || q.view === "taskspeak" || q.view === "twice") { const b = briefOf(q).state; return { started: b !== "new", finished: b !== "new", due: b === "due" }; }
     const due = recallOf(q)?.state === "due" || (q.view === "pictures" && q.itemId === newPhoto);
     if (q.view !== "practice") { const t = tried(q.taskPrefix ?? q.itemId); return { started: t, finished: t, due }; }
     const ids = practiceIdsOf(id, q.practiceKind!);

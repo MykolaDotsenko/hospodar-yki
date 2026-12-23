@@ -548,3 +548,28 @@ test("strategic audio notes in the delayed listening check: own notes while list
   const stored = await page.evaluate(() => JSON.stringify(Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)]))));
   expect(stored).not.toContain("tiistaina");                                            // never stored
 });
+
+test("media rules · listening twice: silent until started, without controls and always at 1×; one listening counts only at its end, and there is no text, key or replay between the two", async ({ page }) => {
+  await page.goto("./");
+  await openTile(page, "nav-listening");
+  await page.locator("[data-opens^='twice:tl-']").first().click();
+  const sound = page.locator("audio"), box = page.getByTestId("listen-once");
+  await expect(sound).toHaveCount(1);
+  await expect(sound).toHaveAttribute("data-media-context", "learn-task");
+  expect(await sound.evaluate(e => { const m = e as HTMLAudioElement; return [m.paused, m.autoplay, m.controls, m.preload]; })).toEqual([true, false, false, "none"]);
+  const next = page.getByRole("button", { name: "Далі: слухати вдруге" });
+  await expect(next).toBeDisabled();
+  await box.getByRole("button", { name: /^Почати запис/ }).click();
+  await expect.poll(() => sound.evaluate(e => (e as HTMLAudioElement).paused)).toBe(false);
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);                                                    // as in the exam: only the usual speed
+  await expect(next).toBeDisabled();
+  await sound.evaluate(e => { (e as HTMLAudioElement).pause(); e.dispatchEvent(new Event("ended")); });
+  await expect(box).toHaveAttribute("data-state", "heard");
+  await expect(box.getByRole("button")).toHaveCount(0);
+  await next.click();
+  await expect(page.getByTestId("passage")).toHaveCount(0);
+  await expect(page.getByText("У записі:")).toHaveCount(0);
+  await expect(box.getByRole("button", { name: /^Слухати вдруге/ })).toBeVisible();
+  expect(await quiet(page)).toBe(true);
+});
