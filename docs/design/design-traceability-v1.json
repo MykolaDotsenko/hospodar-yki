@@ -9144,20 +9144,32 @@
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
         }
       ],
-      "gap": "Prediction and gist-first exist; no 'choose the evidence line' step in listening."
+      "gap": "Prediction and gist-first exist; no 'choose the evidence line' step in listening. Since 23.12.2026 the reading of long texts has that step (the learner picks the deciding sentence after a miss); listening still has none."
     },
     {
       "id": "IV-05",
       "source": "research/ux/18-interactive-visual-learning-evidence-2026-10.md",
       "summary": "Interactive message/notice: realistic letter/notice + 'what do you do?'",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/reading.spec.ts",
           "contains": "IV-REQ-05 reading: answer first; keys + exact evidence span with label only after; EXAM texts excluded; saved honestly"
+        },
+        {
+          "file": "apps/web/e2e/long-reading.spec.ts",
+          "contains": "a long text on a phone: all six questions with the whole text and no meanings; each miss is looked up again in its part of the text; the key, the marked text and the words come after; the own text is written without it"
+        },
+        {
+          "file": "packages/domain/test/long-reading.test.ts",
+          "contains": "each miss is repaired in its own part of the text: the deciding sentence and another option, then the key; the first answer stays"
+        },
+        {
+          "file": "apps/web/src/content/longTexts.test.ts",
+          "contains": "every life place has a long text among its reading tasks; none is a step of «Ціла справа»; every text is proofread"
         }
       ],
-      "gap": "Event/notice texts with comprehension + transfer exist; no realistic letter/notice screenshot layout."
+      "gap": "Since 23.12.2026 twelve texts keep the look of their genre (headings, list, timetable, e-mail header) as page structure in the app's own type, not as a copied screenshot; the learner picks the deciding sentence for each miss, and the evidence is marked only after the answers. The older notice texts stay plain paragraphs."
     },
     {
       "id": "IV-06",
@@ -11717,9 +11729,17 @@
         {
           "file": "apps/web/e2e/reading.spec.ts",
           "contains": "IV-REQ-05 reading: answer first; keys + exact evidence span with label only after; EXAM texts excluded; saved honestly"
+        },
+        {
+          "file": "apps/web/e2e/long-reading.spec.ts",
+          "contains": "a long text on a phone: all six questions with the whole text and no meanings; each miss is looked up again in its part of the text; the key, the marked text and the words come after; the own text is written without it"
+        },
+        {
+          "file": "packages/domain/test/long-reading.test.ts",
+          "contains": "twelve texts of nine life themes, longer than any other LEARN text, each with six questions whose key stands in one line of the text"
         }
       ],
-      "gap": "Reading missions (notice/event texts → own message) exist; free writing ungraded; texts are short scaffolding, not full B1 exam length."
+      "gap": "Reading missions (notice/event texts → own message) exist; since 23.12.2026 also twelve whole texts of 225–257 words with six questions and an own text without the source. Free writing stays ungraded. Whether this is the length of the exam texts is not known: the 2027 reading test is not verified."
     },
     {
       "id": "UC-04",
@@ -15062,9 +15082,17 @@
         {
           "file": "apps/web/src/content/lexicon.test.ts",
           "contains": "the words tasks are worded with are a set of their own (EXAM-05): translated, found by their form, in no theme, and quoting no simulator task"
+        },
+        {
+          "file": "apps/web/e2e/long-reading.spec.ts",
+          "contains": "a long text on a phone: all six questions with the whole text and no meanings; each miss is looked up again in its part of the text; the key, the marked text and the words come after; the own text is written without it"
+        },
+        {
+          "file": "packages/domain/test/long-reading.test.ts",
+          "contains": "no button is a safe guess: the shown place of the key and the length of the options give nothing away"
         }
       ],
-      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions."
+      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule."
     },
     {
       "id": "human-anchor-calibration",
@@ -15237,6 +15265,10 @@
         {
           "file": "packages/domain/test/own-text.test.ts",
           "contains": "own text cues: the question fits the mistake — a word before kanssa, a time word, an occupation, a person called and a verb with its own case never get «where to?» or «what?»"
+        },
+        {
+          "file": "packages/domain/test/long-reading.test.ts",
+          "contains": "each miss is repaired in its own part of the text: the deciding sentence and another option, then the key; the first answer stays"
         }
       ]
     },
@@ -15287,9 +15319,13 @@
         {
           "file": "apps/web/e2e/video-scenes.spec.ts",
           "contains": "a filmed scene: YouTube opens at its second and nothing of it loads here; the script and the key come only after three answers; choices survive the way to YouTube; a missed line gets a cue, not the key; the own reply is not graded"
+        },
+        {
+          "file": "packages/domain/test/long-reading.test.ts",
+          "contains": "twelve texts of nine life themes, longer than any other LEARN text, each with six questions whose key stands in one line of the text"
         }
       ],
-      "gap": "Graded reading library A2.2→B2.1 (43 texts), each with a read-aloud recording (58 min; ONE synthetic voice, not checked by ear — not multi-talker audio), and a small pool of listening lessons; since 23.12.2026 also 20 easy-Finnish short stories read by a person (A2.2 6, B1 13, B1+ 1; 96 min; one slow reading voice, captions aligned automatically and not checked by ear); levels not calibrated on learners. Since 23.12.2026 also 16 acted restaurant scenes between several people (26 min, video by link, the publisher's printed script after the answers); the script was not compared with the sound here."
+      "gap": "Graded reading library A2.2→B2.1 (43 texts), each with a read-aloud recording (58 min; ONE synthetic voice, not checked by ear — not multi-talker audio), and a small pool of listening lessons; since 23.12.2026 also 20 easy-Finnish short stories read by a person (A2.2 6, B1 13, B1+ 1; 96 min; one slow reading voice, captions aligned automatically and not checked by ear); levels not calibrated on learners. Since 23.12.2026 also 16 acted restaurant scenes between several people (26 min, video by link, the publisher's printed script after the answers); the script was not compared with the sound here. Since 23.12.2026 also twelve whole texts of 225–257 words in the form of their genre (B1 6, B1+ 6), with 96 explained words after the answers; levels are an editorial estimate."
     },
     {
       "id": "feedback-uptake-not-rewriting",

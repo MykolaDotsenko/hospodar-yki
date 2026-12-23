@@ -1,3 +1,4 @@
+import { LONG_TEXT_MINUTES } from "./longTexts.ts";
 import { describe, expect, it } from "vitest";
 import { addDiagnostic, blankState, blockProgress, clinicEvidence, clinicReducer, planSession, startClinic, YKI_SKILLS, SESSION_MINUTES } from "@hospodar/domain";
 import { clinicItems } from "./writingClinic.ts";
@@ -25,7 +26,8 @@ describe("«План заняття» candidates (docs/29 stage 3; R6-10; EXAM-1
     expect(sessionTasks.length).toBeGreaterThan(20);
     for (const t of sessionTasks) {
       expect(EXAM_ITEM_IDS.has(t.id), t.id).toBe(false);
-      if (t.skill !== "listening") expect(t.minutes, t.id).toBe(TASK_MINUTES[t.skill]);
+      if (t.view === "longread") expect(t.minutes, t.id).toBe(LONG_TEXT_MINUTES);
+      else if (t.skill !== "listening") expect(t.minutes, t.id).toBe(TASK_MINUTES[t.skill]);
       else expect(t.minutes, t.id).toBe(listeningMinutes(listeningLessons.find(l => l.id === t.id)!.duration_seconds));
     }
     expect([listeningMinutes(75), listeningMinutes(150), listeningMinutes(400)]).toEqual([8, 9, 15]);

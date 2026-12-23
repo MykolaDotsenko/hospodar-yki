@@ -65,6 +65,7 @@ export * from "./stemForms.ts";
 export * from "./soundLength.ts";
 export * from "./voiceSentences.ts";
 export * from "./videoScenes.ts";
+export * from "./longReading.ts";
 export * from "./readingLibrary.ts";
 export * from "./photoSituation.ts";
 export * from "./course.ts";

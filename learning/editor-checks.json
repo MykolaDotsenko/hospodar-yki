@@ -5961,6 +5961,74 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-pitkattekstit",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-pitkattekstit.md",
+      "not_checked_uk": "Сайти Kielitoimisto й державні сторінки звідси недоступні; рівень текстів — судження редактора-ШІ, на учнях не виміряно.",
+      "files": [
+        "learning/exercises/b1/long-texts/long-texts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-housing-ikkunat"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-services-lamppu"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-health-terveysasema"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-travel-yojuna"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-work-ohjaaja"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-society-kirjasto"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-environment-ruokajate"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-culture-puhelimet"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-identity-nimi"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-work-varasto"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-society-kansalaisopisto"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-health-palautuminen"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

@@ -410,6 +410,27 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
   .split.task-follows > .split-task { position: sticky; top: var(--space-base); }
   .split.task-follows > .split-source > :first-child, .split.task-follows > .split-task > .feedback:first-child { margin-top: 0; }
 }
+/* «Довгі тексти»: a text keeps the look of its genre — headings, a list, a timetable, the header lines of an e-mail. */
+.long-text { max-width: 36em; font-size: clamp(1.05rem, 2.2vw, 1.12rem); line-height: 1.65; }
+.long-text h2 { margin: 0 0 var(--space-xs); }
+.long-text h3 { margin: var(--space-md) 0 var(--space-xs); font-size: 1.12rem; }
+.long-text p, .long-text ul { margin: 0 0 var(--space-sm); }
+.long-text-from { color: var(--muted); font-size: 1rem; }
+.long-text .long-text-asked { margin-top: var(--space-md); font-weight: 700; }
+.long-text dl { margin: 0 0 var(--space-base); padding: var(--space-xs) 0; border-block: 1px solid var(--stroke); }
+.long-text dl > div { display: flex; flex-wrap: wrap; gap: 0 var(--space-sm); }
+.long-text dt { color: var(--muted); }
+.long-text dd { margin: 0; }
+.long-text table { border-collapse: collapse; width: 100%; margin: var(--space-sm) 0 var(--space-base); }
+.long-text :is(th, td) { text-align: left; vertical-align: top; padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: 1px solid var(--stroke); overflow-wrap: normal; hyphens: manual; -webkit-hyphens: manual; }
+.long-text thead th { font-size: .95rem; color: var(--muted); }
+.long-text .learning-cue { font-size: inherit; font-weight: inherit; }
+.long-text .cue-label { font-size: .9rem; }
+.long-open { font-size: 1.1rem; }
+.split-task > form > h2:first-child { margin-top: 0; }
+/* The two halves of the task on a phone: one pinned button leads from the text to its questions and back. */
+.pane-jump { position: sticky; bottom: 0; z-index: 2; padding: var(--space-sm) 0; background: var(--white); border-top: 1px solid var(--stroke); }
+@media (min-width: 1100px) { .pane-jump { display: none; } }
 /* Word gloss on demand (IV2-01): an inline word, dotted, no button chrome; one meaning shown at a time below the text. */
 .gloss-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .gloss-term[aria-expanded="true"] { background: var(--surface-subtle); text-decoration-style: solid; }

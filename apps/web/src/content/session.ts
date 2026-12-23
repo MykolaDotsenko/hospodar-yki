@@ -11,6 +11,7 @@ import { skillRetentionBank } from "./skillRetention.ts";
 import { FAMILIES, workshopItems } from "./workshop.ts";
 import { formChecksDue } from "./formChecks.ts";
 import { readingItems } from "./reading.ts";
+import { LONG_TEXT_MINUTES, longTexts } from "./longTexts.ts";
 import { listeningLessons } from "./listening.ts";
 import { clinicItems } from "./writingClinic.ts";
 import { dialogues } from "./dialogues.ts";
@@ -22,7 +23,7 @@ import { showsDraft } from "./release.ts";
 /** Editorial estimates in minutes, shown as «≈» (not measured): a reading text or a recording with its questions, a
  *  dialogue with role-play, a writing-clinic message with its rewrite and new situation. */
 export const TASK_MINUTES: Readonly<Record<YkiSkill, number>> = Object.freeze({ reading: 8, listening: 8, speaking: 10, writing: 15 });
-export type SessionView = "reading" | "listening" | "writing" | "dialogue";
+export type SessionView = "reading" | "longread" | "listening" | "writing" | "dialogue";
 export interface SessionTaskInfo extends SessionTask { title_fi: string; view: SessionView }
 
 /**
@@ -46,6 +47,7 @@ const info = (item: unknown, id: string, skill: YkiSkill, view: SessionView, tit
 });
 export const sessionTasks: SessionTaskInfo[] = [
   ...readingItems.map(i => info(i, i.id, "reading", "reading", i.title_fi, i.id)),
+  ...longTexts.map(t => info(t, t.id, "reading", "longread", t.title_fi, t.id, LONG_TEXT_MINUTES)),
   ...listeningLessons.map(l => info(l, l.id, "listening", "listening", l.title_fi, listeningPrefix(l), listeningMinutes(l.duration_seconds))),
   ...clinicItems.map(c => info(c, c.id, "writing", "writing", c.title_fi, c.id)),
   ...dialogues.map(d => info(d, d.id, "speaking", "dialogue", d.title_fi, d.id)),

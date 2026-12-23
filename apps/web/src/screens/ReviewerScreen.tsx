@@ -22,6 +22,7 @@ import { videoScenesAll } from "../content/videoScenes.ts";
 import { SoundRun } from "./SoundRun.tsx";
 import { VoiceRun } from "./VoiceRun.tsx";
 import { SceneRun } from "./SceneRun.tsx";
+import { LongReadingScreen } from "./LongReadingScreen.tsx";
 import { discoveryAll } from "../content/corpusDiscovery.ts";
 import { MissionScreen } from "./MissionScreen.tsx";
 import { PracticeScreen } from "./PracticeScreen.tsx";
@@ -498,6 +499,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
       {bank.walk?.screen === "practice" && <PracticeScreen {...common} initialCardId={id} />}
       {bank.walk?.screen === "dialogue" && <DialogueScreen {...common} initialId={id} />}
       {bank.walk?.screen === "reading" && <ReadingScreen {...common} initialId={id} />}
+      {bank.walk?.screen === "longread" && <LongReadingScreen {...common} initialId={id} preview />}
       {bank.walk?.screen === "writing" && <WritingClinicScreen {...common} initialId={id} />}
       {bank.walk?.screen === "listening" && <ListeningScreen {...common} initialId={id} />}
       {bank.walk?.screen === "pictures" && <PictureMissionScreen {...common} />}

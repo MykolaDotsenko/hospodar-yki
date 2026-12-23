@@ -1,5 +1,5 @@
 /** Unfinished practice cards kept on this device (COG-11; first answer frozen). See draftStore.ts for the rules. */
-import type { DiscoveryDraft, ExternalDraft, InputDraft, MasterclassDraft, PracticeDraft, R08Draft, SceneDraft, SeriesDraft, SituationDraft, SoundDraft, StemDraft, VoiceDraft } from "@hospodar/domain";
+import type { DiscoveryDraft, ExternalDraft, InputDraft, LongDraft, MasterclassDraft, PracticeDraft, R08Draft, SceneDraft, SeriesDraft, SituationDraft, SoundDraft, StemDraft, VoiceDraft } from "@hospodar/domain";
 import { createDraftStore } from "./draftStore.ts";
 
 export const PRACTICE_DRAFTS_KEY = "hospodar-yki:web:practice-drafts:v1";
@@ -16,6 +16,7 @@ export const SERIES_DRAFTS_KEY = "hospodar-yki:web:reaction-series-drafts:v1";
 export const SOUND_DRAFTS_KEY = "hospodar-yki:web:sound-length-drafts:v1";
 export const VOICE_DRAFTS_KEY = "hospodar-yki:web:voice-sentence-drafts:v1";
 export const SCENE_DRAFTS_KEY = "hospodar-yki:web:video-scene-drafts:v1";
+export const LONG_DRAFTS_KEY = "hospodar-yki:web:long-reading-drafts:v1";
 export const PRACTICE_DRAFT_LIMIT = 20;
 const practice = createDraftStore<PracticeDraft>(PRACTICE_DRAFTS_KEY, PRACTICE_DRAFT_LIMIT);
 export const masterclassDrafts = createDraftStore<MasterclassDraft>(MASTERCLASS_DRAFTS_KEY);
@@ -34,6 +35,8 @@ export const soundDrafts = createDraftStore<SoundDraft>(SOUND_DRAFTS_KEY);
 export const voiceDrafts = createDraftStore<VoiceDraft>(VOICE_DRAFTS_KEY);
 /** Unfinished «Живі сцени» runs (domain restoreSceneDraft): the learner leaves for YouTube in the middle, so the choices made so far are kept too. No voice is kept. */
 export const sceneDrafts = createDraftStore<SceneDraft>(SCENE_DRAFTS_KEY);
+/** Unfinished «Довгі тексти» readings (domain restoreLongDraft): own steps, the answers not submitted yet and the text being written; counted with practice. */
+export const longDrafts = createDraftStore<LongDraft>(LONG_DRAFTS_KEY);
 /** Unfinished «Фото → ситуація YKI» runs: replayed on restore (domain restoreSituationDraft); counted with photo missions. */
 export const situationDrafts = createDraftStore<SituationDraft>(SITUATION_DRAFTS_KEY);
 /** The one unfinished «П'ять ситуацій поспіль» (domain restoreSeriesDraft): own steps and typed text, never a voice; counted with practice. */
@@ -64,9 +67,9 @@ export const readPracticeDrafts = practice.read;
 export const writePracticeDraft = (d: PracticeDraft) => practice.write(d.cardId, d);
 export const clearPracticeDraft = practice.clear;
 /** Any unfinished LEARN lesson of these kinds on this device (a later recall counts with its mission's kind). */
-export const hasPracticeDrafts = () => practice.has() || masterclassDrafts.has() || externalDrafts.has() || recallDrafts.has() || pictureRecallDrafts.has() || r08Drafts.has() || discoveryDrafts.has() || inputDrafts.has() || stemDrafts.has() || soundDrafts.has() || voiceDrafts.has() || sceneDrafts.has() || situationDrafts.has() || seriesDrafts.has();
+export const hasPracticeDrafts = () => practice.has() || masterclassDrafts.has() || externalDrafts.has() || recallDrafts.has() || pictureRecallDrafts.has() || r08Drafts.has() || discoveryDrafts.has() || inputDrafts.has() || stemDrafts.has() || soundDrafts.has() || voiceDrafts.has() || sceneDrafts.has() || longDrafts.has() || situationDrafts.has() || seriesDrafts.has();
 /** Erases them all; throws when anything is still there afterwards. */
-export function clearPracticeDrafts(): void { practice.clearAll(); masterclassDrafts.clearAll(); externalDrafts.clearAll(); recallDrafts.clearAll(); pictureRecallDrafts.clearAll(); r08Drafts.clearAll(); discoveryDrafts.clearAll(); inputDrafts.clearAll(); stemDrafts.clearAll(); soundDrafts.clearAll(); voiceDrafts.clearAll(); sceneDrafts.clearAll(); situationDrafts.clearAll(); seriesDrafts.clearAll(); }
+export function clearPracticeDrafts(): void { practice.clearAll(); masterclassDrafts.clearAll(); externalDrafts.clearAll(); recallDrafts.clearAll(); pictureRecallDrafts.clearAll(); r08Drafts.clearAll(); discoveryDrafts.clearAll(); inputDrafts.clearAll(); stemDrafts.clearAll(); soundDrafts.clearAll(); voiceDrafts.clearAll(); sceneDrafts.clearAll(); longDrafts.clearAll(); situationDrafts.clearAll(); seriesDrafts.clearAll(); }
 /** Count per kind, for «Мої дані». */
-export const lessonDraftCounts = () => ({ practice: Object.keys(practice.read()).length + Object.keys(seriesDrafts.read()).length, masterclass: Object.keys(masterclassDrafts.read()).length, external: Object.keys(externalDrafts.read()).length + Object.keys(recallDrafts.read()).length,
+export const lessonDraftCounts = () => ({ practice: Object.keys(practice.read()).length + Object.keys(seriesDrafts.read()).length + Object.keys(longDrafts.read()).length, masterclass: Object.keys(masterclassDrafts.read()).length, external: Object.keys(externalDrafts.read()).length + Object.keys(recallDrafts.read()).length,
   pictureRecall: Object.keys(pictureRecallDrafts.read()).length + Object.keys(situationDrafts.read()).length, r08: Object.keys(r08Drafts.read()).length + Object.keys(discoveryDrafts.read()).length + Object.keys(inputDrafts.read()).length + Object.keys(stemDrafts.read()).length + Object.keys(soundDrafts.read()).length + Object.keys(voiceDrafts.read()).length + Object.keys(sceneDrafts.read()).length });

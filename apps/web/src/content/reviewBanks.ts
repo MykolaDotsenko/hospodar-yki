@@ -15,6 +15,7 @@ import government from "../../../../learning/exercises/b1/grammar/verb-governmen
 import stemForms from "../../../../learning/exercises/b1/grammar/stem-forms-v1.json";
 import soundLength from "../../../../learning/exercises/b1/listening/sound-length-v1.json";
 import voiceSentences from "../../../../learning/exercises/b1/listening/voice-sentences-v1.json";
+import longTexts from "../../../../learning/exercises/b1/long-texts/long-texts-v1.json";
 import videoScenes from "../../../../learning/exercises/b1/listening/video-scenes-v1.json";
 import discovery from "../../../../learning/exercises/b1/grammar/corpus-discovery-v1.json";
 import collocations from "../../../../learning/exercises/b1/grammar/corpus-collocations-v1.json";
@@ -65,7 +66,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "r08" | "input" | "stem" | "discovery" | "sounds" | "voices" | "scenes" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "r08" | "input" | "stem" | "discovery" | "sounds" | "voices" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -211,6 +212,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "reading-library", title_uk: "Бібліотека для читання (A2.2–B2.1)", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Бібліотека для читання: текст разом з його перекладами слів", walk: { screen: "reading", perItem: true },
     ...rows(readingLibrary, "items", `${B1}/reading-library/graded-reading-v1.json`) },
+  { id: "long-texts", title_uk: "Довгі тексти різних жанрів (B1–B1+): шість питань, пастки й докази", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Головна → «Довгі тексти»; також у своїй темі в «Моєму господарстві»", walk: { screen: "longread", perItem: true },
+    ...rows(longTexts, "items", `${B1}/long-texts/long-texts-v1.json`) },
   { id: "reading-glosses", title_uk: "Переклад слова на дотик у текстах для читання", skills: ["reading", "vocabulary"], audio: false, source: ORIGINAL,
     where_uk: "Читання: позначені слова тексту; одне значення за раз, відповідь після нього — з підтримкою, без балу", walk: { screen: "reading", perItem: false },
     ...rows(readingGlosses, "items", `${B1}/contextual/reading-glosses-v1.json`) },

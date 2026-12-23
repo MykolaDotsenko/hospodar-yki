@@ -11,6 +11,7 @@ import { wordSets } from "../content/stemForms.ts";
 import { soundSets } from "../content/soundLength.ts";
 import { voiceSets } from "../content/voiceSentences.ts";
 import { videoScenes } from "../content/videoScenes.ts";
+import { longTexts } from "../content/longTexts.ts";
 import { discoverySets } from "../content/corpusDiscovery.ts";
 import { libraryTexts } from "../content/reading.ts";
 import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
@@ -34,7 +35,7 @@ import { DIAGNOSTIC_SKILLS_UK, diagnosticFinished } from "../content/diagnostic.
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "words" | "course" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "scenes" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "words" | "course" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const SKILL_WHAT: Record<Skill, string> = {
@@ -155,6 +156,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const more: { id: string; icon: IconName; label: string; note: string; to: HomeTarget }[] = [
     ...(libraryTexts.length > 0 ? [{ id: "library", icon: "reading" as IconName, label: `Бібліотека для читання${libraryReturn ? " · новий текст того ж типу, що тиждень тому" : ""}`,
       note: `${countUk(libraryTexts.length, ["текст", "тексти", "текстів"])} ${LIBRARY_LEVELS[0]}–${LIBRARY_LEVELS[LIBRARY_LEVELS.length - 1]}: обери один із трьох і читай заради змісту`, to: "library" as HomeTarget }] : []),
+    ...(longTexts.length > 0 ? [{ id: "longread", icon: "reading" as IconName, label: "Довгі тексти",
+      note: `${countUk(longTexts.length, ["текст", "тексти", "текстів"])}, як у житті: оголошення, лист, новина, думка — шість питань і розбір кожної помилки`, to: "longread" as HomeTarget }] : []),
     { id: "workshop", icon: "grammar", label: `Майстерня слабких місць${retestToday ? " · перевірка сьогодні" : weakSpots ? ` · слабких місць: ${weakSpots}` : ""}`,
       note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
     ...(learnerR08Tasks.length + inputSets.length + wordSets.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Форма і значення${r08Due + inputDue > 0 ? ` · на сьогодні: ${r08Due + inputDue}` : ""}`,

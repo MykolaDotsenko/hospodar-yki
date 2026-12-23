@@ -9,6 +9,7 @@
  */
 import { buildPlaceIndex, buildScenario, isVideoLesson, placeOfTheme, PLACE_IDS, type ScenarioStep, type PlaceId, type PlaceItem, type PlacePart, type PracticeKind, type YkiSkill } from "@hospodar/domain";
 import { readingItems } from "./reading.ts";
+import { longTexts } from "./longTexts.ts";
 import { dialogues } from "./dialogues.ts";
 import { clinicItems } from "./writingClinic.ts";
 import { PRACTICE_KINDS, practiceCards } from "./practice.ts";
@@ -43,7 +44,7 @@ const LIFE: Record<PlaceId, { goal_uk: string; deed_uk: string }> = {
   society: { goal_uk: "Впоратися з офіційними справами: Kela, курси, онлайн-послуги міста.", deed_uk: "Відкрий сайт свого міста фінською й знайди одну сторінку, яка тобі справді потрібна." },
 };
 
-export type QuestView = "reading" | "listening" | "dialogue" | "writing" | "practice" | "external" | "pictures" | "scenes";
+export type QuestView = "reading" | "listening" | "dialogue" | "writing" | "practice" | "external" | "pictures" | "scenes" | "longread";
 export interface Quest { view: QuestView; itemId: string; kindUk: string; title: string; titleLang: "fi" | "uk"; practiceKind?: PracticeKind; count?: number;
   /** The scenes of one filmed conversation, in order: one row opens the next of them. */ sceneIds?: string[];
   /** Where the place lists it: one of the four exam parts, the phrase cards of no single part, or photo/voice/source missions. */ part: PlacePart;
@@ -61,6 +62,12 @@ for (const r of readingItems) {
   const p = readingPlace(r.id); if (!p) continue;
   indexItems.push({ itemId: r.id, place: p, skill: "reading" });
   questsBy.get(p)!.push({ view: "reading", part: "reading", skill: "reading", itemId: r.id, kindUk: "Читання", title: r.title_fi, titleLang: "fi" });
+}
+/** «Довгі тексти»: reading like the rest, but never the reading step of «Ціла справа» — that run stays about twenty minutes. */
+for (const t of longTexts) {
+  const p = placeOfTheme(t.theme)!;
+  indexItems.push({ itemId: t.id, place: p, skill: "reading" });
+  questsBy.get(p)!.push({ view: "longread", part: "reading", skill: "reading", itemId: t.id, kindUk: "Довгий текст", title: t.title_fi, titleLang: "fi" });
 }
 for (const d of dialogues) {
   const p = placeOfTheme(themeOf(d)); if (!p) continue;
@@ -137,7 +144,7 @@ for (const v of sceneVideos) {
 
 export const placeIndex = buildPlaceIndex(indexItems);
 export const practiceIdsOf = (place: PlaceId, kind: PracticeKind) => practiceBy.get(`${place}:${kind}`)?.ids ?? [];
-const scenarioOf = (id: PlaceId) => buildScenario(questsBy.get(id)!.filter(q => q.skill && q.view !== "practice")
+const scenarioOf = (id: PlaceId) => buildScenario(questsBy.get(id)!.filter(q => q.skill && q.view !== "practice" && q.view !== "longread")
   .map(q => ({ skill: q.skill!, itemId: q.itemId, taskPrefix: q.taskPrefix ?? q.itemId })));
 export const places: Place[] = PLACE_IDS.map(id => ({ id, ...titleOf(id), ...LIFE[id], quests: questsBy.get(id)!, scenario: scenarioOf(id) }));
 /** The screen that opens a scenario step's item. */
