@@ -81,6 +81,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/VoiceRun.tsx", contexts: ["learn-task"], e2e: `${E2E} one sentence in two voices` },
   // a voicemail, notice, news item or advertisement: at the usual speed until its answers; whole and at any speed beside its text
   { file: "screens/BriefRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} short recordings`, count: 2 },
+  // a told story: at the usual speed until its order is answered; whole and at any speed beside its text
+  { file: "screens/ToldRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} told stories`, count: 2 },
   // the partner's line of a dialogue, heard before it is read (and the partner's «I did not understand»): replies are
   // never scored, so nothing here is help that would have to be recorded
   { file: "screens/DialogueScreen.tsx", contexts: ["library"], e2e: `${E2E} dialogue by ear`, count: 2 },

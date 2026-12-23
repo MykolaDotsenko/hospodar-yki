@@ -26,6 +26,7 @@ const SCREENS: Screen[] = [
   { name: "writing item", open: nav("writing", async p => { await p.locator(".choice:not([data-opens^='link:'])").first().click(); }) },
   { name: "linking two thoughts (from writing)", open: nav("writing", async p => { await p.locator("[data-opens^='link:']").click(); }) },
   { name: "dialogue item", open: nav("speaking", async p => { await p.getByRole("button", { name: /Uusi naapuri/ }).first().click(); }) },
+  { name: "told story", open: nav("speaking", async p => { await p.locator("[data-opens^='told:ta-']").first().click(); }) },
   { name: "five situations: start", open: nav("speaking", async p => { await p.getByTestId("dialogue-to-series").click(); }) },
   { name: "five situations: look back", open: nav("practice", async p => {
     await p.getByTestId("to-series").click();
@@ -282,7 +283,7 @@ test("AC-43 / COG-05: after feedback the single form cue never borrows a skill c
 test("A10-12 page titled (WCAG 2.4.2): every screen names itself in the tab title, never the bare app name; a place adds its own name; one h1 and no skipped heading level", async ({ page }) => {
   test.setTimeout(120_000);
   const expected: Record<string, string> = {
-    "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання", "short recordings": "Коротко на слух",
+    "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання", "short recordings": "Коротко на слух", "told story": "Розкажи, як було",
     "writing item": "Письмо", "dialogue item": "Говоріння", "practice card": "Практика без підказки", "picture mission": "Фото-місії",
     "media library": "Медіатека", "place (Моє господарство)": "Житло та побут · Моє господарство", "workshop (слабкі місця)": "Майстерня слабких місць",
     "diagnostic": "Стартова діагностика", "progress": "Мій прогрес", "my data": "Мої дані", "offline": "Офлайн-доступ",

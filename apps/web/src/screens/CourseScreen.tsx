@@ -106,7 +106,7 @@ function Overview({ state, today, led, position, follow, onUnit, onHome, error }
       {error && <p className="feedback error" role="alert">{error}</p>}
 
       <h2>Усі блоки</h2>
-      <p className="muted">Нічого не замкнено: відкрий будь-який блок. На блок іде від години до півтори; кроки можна розкласти на кілька днів.</p>
+      <p className="muted">Нічого не замкнено: відкрий будь-який блок. На блок іде від години до двох; кроки можна розкласти на кілька днів.</p>
       {courseStages.map(s => {
         const mine = progress.filter(p => p.unit.stage === s.id), finished = mine.filter(p => p.next === null).length;
         return (

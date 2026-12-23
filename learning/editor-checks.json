@@ -9023,6 +9023,100 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-kertomukset",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-kertomukset.md",
+      "not_checked_uk": "Перевірено 9 історій, порядок подій, 63 речення на вибір часу з ключами й поясненнями, переклади, завдання на власну розповідь і фрази для неї, а також дев'ять тем курсу рівня B1, куди додано ці історії. Форми дієслів звірено читанням, без морфологічної програми. Записи синтетичні: на слух їх ніхто не перевіряв, лише машинне розпізнавання.",
+      "files": [
+        "learning/exercises/b1/speaking/told-stories-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/speaking/told-stories-v1.json",
+          "id": "ta-identity"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/told-stories-v1.json",
+          "id": "ta-housing"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/told-stories-v1.json",
+          "id": "ta-services"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/told-stories-v1.json",
+          "id": "ta-culture"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/told-stories-v1.json",
+          "id": "ta-travel"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/told-stories-v1.json",
+          "id": "ta-health"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/told-stories-v1.json",
+          "id": "ta-work"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/told-stories-v1.json",
+          "id": "ta-environment"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/told-stories-v1.json",
+          "id": "ta-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-society"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

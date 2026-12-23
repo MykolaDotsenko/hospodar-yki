@@ -438,6 +438,36 @@ test("media rules · short recordings: quiet until started, the answers cannot b
   await expect.poll(() => rate(page)).toBe(0.5);                                                  // after the answer the speed is the learner's own
 });
 
+test("media rules · told stories: quiet until started, the order cannot be handed in before the story sounds; a slower speed goes back to 1× before the answer; one place again sounds only from the learner's button and stops by itself; with the text any speed is free", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-speaking").click();
+  await page.locator("[data-opens^='told:ta-']").first().click();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  const check = page.getByRole("button", { name: "Перевірити", exact: true });
+  await expect(check).toBeDisabled();
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.locator("main")).toContainText("До відповіді історія звучить у звичайному темпі");
+  await expect(check).toBeDisabled();
+  await started(page);
+  // The events as they are shown on the page: never the right order (told-stories.test.ts).
+  for (let i = 0; i < 5; i++) await page.locator("[data-event]").nth(i).click();
+  await check.click();
+  const places = page.locator("audio");
+  expect(await places.evaluateAll(els => els.length > 0 && els.every(e => { const m = e as HTMLAudioElement; return m.paused && !m.autoplay && !m.controls && m.preload === "none"; }))).toBe(true);
+  await page.getByTestId("passage").first().click();
+  await expect(page.getByRole("button", { name: /^Зупинити: / })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Зупинити: / })).toHaveCount(0, { timeout: 15_000 });    // at the end of its sentence
+  await page.getByRole("button", { name: "Показати порядок" }).click();
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  expect(await quiet(page)).toBe(true);
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(0.5);                                                  // after the answer the speed is the learner's own
+});
+
 test("media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-media").click();
