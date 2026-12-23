@@ -7107,6 +7107,121 @@
         "round": "2026-12-23-dialogues",
         "content_hash": "sha256:2436a8166aae6a66a667c95ea3184ecf4f0f296f1b6629910d403aef30931d08"
       }
+    },
+    {
+      "id": "yt-r14-UdqWPqWBONc",
+      "provider": "youtube",
+      "youtube_video_id": "UdqWPqWBONc",
+      "watch_url": "https://www.youtube.com/watch?v=UdqWPqWBONc",
+      "creator": "Omnia YTOt",
+      "title": "Työhaastattelu (tekstitetty)",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "interview"
+      ],
+      "product_fit_score_100": 82,
+      "why_useful": "The publisher's Moodle course (aoe.fi 2525, CC BY-SA 4.0) puts its own questions at fixed times of this video: arriving, first impression, clothes, preparing, duties, a question you did not understand, pay, your own questions, starting date. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [
+        {
+          "start_seconds": 0,
+          "end_seconds": 153,
+          "title": "Valmistautuminen ja ensivaikutelma",
+          "title_fi": "Valmistautuminen ja ensivaikutelma",
+          "kind": "publisher_question_points"
+        },
+        {
+          "start_seconds": 153,
+          "end_seconds": 234,
+          "title": "Työtehtävät",
+          "title_fi": "Työtehtävät",
+          "kind": "publisher_question_points"
+        },
+        {
+          "start_seconds": 234,
+          "end_seconds": 490,
+          "title": "Haastattelun loppuosa",
+          "title_fi": "Haastattelun loppuosa",
+          "kind": "publisher_question_points"
+        }
+      ],
+      "original_question_seeds": [
+        {
+          "id": "yt-r14-UdqWPqWBONc-draft-1",
+          "prompt_fi": "Katso osa «Haastattelun loppuosa». Kirjoita kolme asiaa, joista siinä puhutaan. Mainitse vain kuulemasi tiedot.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists its course as CC BY-SA 4.0 on aoe.fi/#/materiaali/2525; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kohtaukset",
+        "content_hash": "sha256:e685a0dbec758dc0694da063d5cbf5b6c9b01382677746d161a01e41a5ace20c"
+      }
+    },
+    {
+      "id": "yt-r14-h4xoroIBMqg",
+      "provider": "youtube",
+      "youtube_video_id": "h4xoroIBMqg",
+      "watch_url": "https://www.youtube.com/watch?v=h4xoroIBMqg",
+      "creator": "Omnia YTOt",
+      "title": "Miksi on tärkeää opiskella suomea? (tekstitetty)",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "identity",
+        "study",
+        "language"
+      ],
+      "product_fit_score_100": 82,
+      "why_useful": "Used in the publisher's Moodle course for adult learners of Finnish (aoe.fi 2525, CC BY-SA 4.0). Fits the YKI theme of oneself and one's background. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r14-h4xoroIBMqg-draft-1",
+          "prompt_fi": "Katso video kerran. Miksi suomea videon mukaan kannattaa opiskella? Kirjoita yksi tai kaksi syytä. Mainitse vain kuulemasi syyt.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists its course as CC BY-SA 4.0 on aoe.fi/#/materiaali/2525; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kohtaukset",
+        "content_hash": "sha256:5144a36ac243ecbdec5ba7ce674446469f804f9851c7847ed7b6ce6327d281ce"
+      }
     }
   ],
   "last_curated_update": "2026-12-20",
@@ -7127,5 +7242,6 @@
   },
   "round11_update": "20.12.2026 media round 3 (round 11 of this catalog): eleven link-only videos found by web search for the places with fewest missions (environment, housing, culture, health, society): sorting waste (an easy-Finnish channel, the Helsinki-region waste authority, a museum), housing (a learner podcast, a first-home advice video, a tenant video), midsummer, Friends' Day and Christmas, a plain-language doctor visit and Kela's plain-language rehabilitation video. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. Four further candidates answered 401/403/404 on oEmbed and were left out.",
   "round12_update": "20.12.2026 media round 4 (round 12 of this catalog): six link-only videos found by web search for housing, family, society and environment (Takuusäätiö rental housing in Finnish, Espoo child-health-clinic visit, Kuopio daycare meals, two Ministry of Justice plain-language voting videos, an educational everyman's-rights video). Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. The Mari Nikonen interview's channel name was corrected to the one oEmbed returns.",
-  "round13_update": "20.12.2026 (round 13, PR #215): four new link-only practical videos, title/channel checked by oEmbed; one creator-described chapter segment; playback, voice source and captions not verified."
+  "round13_update": "20.12.2026 (round 13, PR #215): four new link-only practical videos, title/channel checked by oEmbed; one creator-described chapter segment; playback, voice source and captions not verified.",
+  "round14_update": "23.12.2026 (round 14): two link-only videos of the Omnia course (aoe.fi 2525); title/channel checked by oEmbed; parts of one video follow the publisher's own question points. The six videos of the restaurant scenes are linked from learning/exercises/b1/listening/video-scenes-v1.json."
 }

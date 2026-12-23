@@ -658,6 +658,12 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .discovery-examples li, .photo-words li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--stroke); }
 .discovery-examples li p, .photo-words li p { margin: 0; }
 .discovery-examples li p[lang="fi"], .photo-words li p[lang="fi"] { max-width: 70ch; }
+/* «Живі сцени»: the script of a filmed conversation — who, then what they say; one ruled row a turn */
+.scene-script { margin: var(--space-sm) 0; max-width: 36em; }
+.scene-script > div { padding-block: var(--space-xs); border-bottom: 1px solid var(--stroke); }
+.scene-script dt { font-size: .9rem; color: var(--muted); }
+.scene-script dd { margin: 0; font-size: 1.05rem; }
+@media (min-width: 560px) { .scene-script > div { display: grid; grid-template-columns: 7rem 1fr; column-gap: var(--space-sm); align-items: baseline; } }
 .input-answered p { margin-block: var(--space-xs); }   /* a sentence, its meaning and its reason are one unit */
 .voice-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); padding-block: var(--space-xs); }   /* one speaker of a phrase (VoiceButtons) */
 .voice-row > span { min-width: 4.5rem; }

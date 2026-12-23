@@ -18,8 +18,10 @@ import { inputAll } from "../content/structuredInput.ts";
 import { wordSetsAll } from "../content/stemForms.ts";
 import { soundAll } from "../content/soundLength.ts";
 import { voiceAll } from "../content/voiceSentences.ts";
+import { videoScenesAll } from "../content/videoScenes.ts";
 import { SoundRun } from "./SoundRun.tsx";
 import { VoiceRun } from "./VoiceRun.tsx";
+import { SceneRun } from "./SceneRun.tsx";
 import { discoveryAll } from "../content/corpusDiscovery.ts";
 import { MissionScreen } from "./MissionScreen.tsx";
 import { PracticeScreen } from "./PracticeScreen.tsx";
@@ -439,7 +441,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -473,6 +475,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = voiceAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><VoiceRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "scenes") {
+    const scene = videoScenesAll.find(x => x.id === unit?.id);
+    if (!scene) return <p className="feedback error" role="alert">Сцену не знайдено.</p>;
+    return <><p className="muted">{scene.id}</p><SceneRun key={scene.id} scene={scene} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "discovery") {
     const set = discoveryAll.find(x => x.id === unit?.id);

@@ -10,6 +10,7 @@ import { inputSets } from "../content/structuredInput.ts";
 import { wordSets } from "../content/stemForms.ts";
 import { soundSets } from "../content/soundLength.ts";
 import { voiceSets } from "../content/voiceSentences.ts";
+import { videoScenes } from "../content/videoScenes.ts";
 import { discoverySets } from "../content/corpusDiscovery.ts";
 import { libraryTexts } from "../content/reading.ts";
 import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
@@ -33,7 +34,7 @@ import { DIAGNOSTIC_SKILLS_UK, diagnosticFinished } from "../content/diagnostic.
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "words" | "course" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "words" | "course" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "scenes" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const SKILL_WHAT: Record<Skill, string> = {
@@ -64,6 +65,8 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
       why: `Чому зараз: минув тиждень після цих звуків. Нові голоси показують, чи чуєш саме звук, а не знайомий запис.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "voices") return { title: `Послухай нові речення двома голосами: «${moves.form!.title_uk}».`, go: "voices", cta: "Послухати нові речення", form: moves.form,
         why: `Чому зараз: минув тиждень після цього набору. Нові речення показують, чи розумієш на слух, а не пам'ятаєш текст.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "scenes") return { title: `Скажи з пам'яті репліки зі сцени «${moves.form!.title_uk}».`, go: "scenes", cta: "Згадати репліки", form: moves.form,
+        why: `Чому зараз: минув тиждень після цієї сцени. Без відео й тексту видно, що з розмови вже твоє.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       return { title: `Перевір на нових реченнях, без правила: «${moves.form!.title_uk}».`, go: moves.form!.view, cta: "Перевірити форму", form: moves.form,
       why: `Чому зараз: минув тиждень, відколи ти розбирав(ла) цю форму.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
     case "own_recall": return { go: recalls.first, cta: "Відповісти з пам'яті",
@@ -147,7 +150,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const workshop = state ? workshopStatus(state, FAMILIES, workshopItems, localDate()) : [];
   const weakSpots = workshop.filter(w => w.isBottleneck).length, retestToday = workshop.some(w => w.retestDue);
   const r08Due = state ? dueCards(state).filter(c => learnerR08Tasks.some(t => t.id === c.id)).length : 0;
-  const inputDue = formChecks.filter(f => f.view === "meaning").length, discoveryDue = formChecks.filter(f => f.view === "discovery").length, soundDue = formChecks.filter(f => f.view === "sounds").length, voiceDue = formChecks.filter(f => f.view === "voices").length;
+  const inputDue = formChecks.filter(f => f.view === "meaning").length, discoveryDue = formChecks.filter(f => f.view === "discovery").length, soundDue = formChecks.filter(f => f.view === "sounds").length, voiceDue = formChecks.filter(f => f.view === "voices").length, sceneDue = formChecks.filter(f => f.view === "scenes").length;
   const libraryReturn = state ? sameKindDue(libraryTexts, state).length > 0 : false;
   const more: { id: string; icon: IconName; label: string; note: string; to: HomeTarget }[] = [
     ...(libraryTexts.length > 0 ? [{ id: "library", icon: "reading" as IconName, label: `Бібліотека для читання${libraryReturn ? " · новий текст того ж типу, що тиждень тому" : ""}`,
@@ -162,6 +165,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
       note: "Живі голоси: auton чи autoon? Одна довга літера змінює слово", to: "sounds" as HomeTarget }] : []),
     ...(voiceSets.length > 0 ? [{ id: "voices", icon: "listening" as IconName, label: `Речення двома голосами${voiceDue > 0 ? ` · перевірка сьогодні: ${voiceDue}` : ""}`,
       note: "Те саме речення читають двоє людей: спершу зміст, потім пропущені слова", to: "voices" as HomeTarget }] : []),
+    ...(videoScenes.length > 0 ? [{ id: "scenes", icon: "dialogue" as IconName, label: `Живі сцени${sceneDue > 0 ? ` · з пам'яті сьогодні: ${sceneDue}` : ""}`,
+      note: `${countUk(videoScenes.length, ["сцена", "сцени", "сцен"])} у ресторані на YouTube: зрозумій розмову, а тоді скажи те саме сам(а)`, to: "scenes" as HomeTarget }] : []),
     { id: "practice", icon: "practice", label: `Практика без підказки${practiceDueNow.length > 0 ? ` · повторити ${practiceDueNow.length}` : ""}`, note: "П'ять ситуацій поспіль, фрази, власна думка", to: "practice" },
     { id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" },
     { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${externalDue.length > 0 ? ` · з пам'яті сьогодні: ${externalDue.length}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },

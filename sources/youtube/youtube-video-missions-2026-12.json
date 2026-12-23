@@ -1948,6 +1948,71 @@
         "round": "2026-12-23-dialogues",
         "content_hash": "sha256:e1f240eab852662ae4bdc2e3cd978971d33588e8f438afc5f0222e633e6b7364"
       }
+    },
+    {
+      "id": "ytm-haastattelun-loppuosa",
+      "youtube_catalog_id": "yt-r14-UdqWPqWBONc",
+      "title_fi": "Työhaastattelu (tekstitetty)",
+      "title_uk": "Співбесіда: заключна частина",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Omnia YTOt",
+      "source_page": "https://www.youtube.com/watch?v=UdqWPqWBONc",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Судячи з назви, у цій версії є субтитри: першого разу спробуй на них не дивитися. Межі частини взято з курсу видавця, час приблизний.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the publisher's own question points in its Moodle course (aoe.fi 2525, CC BY-SA 4.0) and the oEmbed title; the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso osa «Haastattelun loppuosa». Kirjoita kolme asiaa, joista siinä puhutaan. Mainitse vain kuulemasi tiedot.",
+        "reflection_uk": "Подивися цю частину ще раз, тепер із субтитрами. У курсі видавця до неї є чотири теми: що робити, коли запитання незрозуміле, зарплата, запитання до роботодавця і початок роботи. Які з них ти почув(ла)? Випиши одну фразу, яку можна сказати на власній співбесіді.",
+        "transfer_prompt_fi": "Olet työhaastattelussa etkä ymmärrä yhtä kysymystä. Pyydä haastattelijaa selittämään se toisin sanoin. Kysy sitten työvuoroista ja kerro, milloin voit aloittaa työt.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: valitse työ, jota voisit hakea. Kysy ilman videota haastattelijalta kolme asiaa työstä ja kerro, millaista palkkaa toivot."
+      },
+      "segment": {
+        "start_seconds": 234,
+        "end_seconds": 490,
+        "label_fi": "Haastattelun loppuosa"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kohtaukset",
+        "content_hash": "sha256:d36107d520f77c56d99a1311479a435f6f254d563b9ff9e753a87dcbe03e7354"
+      }
+    },
+    {
+      "id": "ytm-miksi-opiskella-suomea",
+      "youtube_catalog_id": "yt-r14-h4xoroIBMqg",
+      "title_fi": "Miksi on tärkeää opiskella suomea? (tekstitetty)",
+      "title_uk": "Навіщо вчити фінську?",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Omnia YTOt",
+      "source_page": "https://www.youtube.com/watch?v=h4xoroIBMqg",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує. Судячи з назви, у цій версії є субтитри: першого разу спробуй на них не дивитися.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the video's place in the publisher's Moodle course (aoe.fi 2525); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Miksi suomea videon mukaan kannattaa opiskella? Kirjoita yksi tai kaksi syytä. Mainitse vain kuulemasi syyt.",
+        "reflection_uk": "Подивися ще раз, тепер із субтитрами, і перевір, що ти записав(ла). Випиши одне речення, яке пояснює причину (допоможуть слова «koska», «jotta», «siksi»). Потім заміни в ньому причину на свою.",
+        "transfer_prompt_fi": "Uusi tuttava kysyy sinulta: ”Miksi opiskelet suomea?” Vastaa noin minuutin ajan. Kerro kaksi syytä ja anna yksi esimerkki omasta elämästäsi.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota kaksi syytä opiskella suomea ja yksi tilanne, jossa suomen kielestä on ollut sinulle hyötyä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kohtaukset",
+        "content_hash": "sha256:4b0dbe3631ca5e6d4e050de25a8a9b0b700165ac9d67a63a8eee38fcd3644234"
+      }
     }
   ]
 }

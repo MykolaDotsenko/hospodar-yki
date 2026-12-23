@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { clearDeedNote, deedDoneOn, deedNote, everTried, externalRecall, pictureRecall, hospodarAtPlace, localDate, markDeed, placeParts, placeProgress, PLACE_PART_SHOWN_WHOLE, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type PlacePart, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
+import { clearDeedNote, deedDoneOn, deedNote, discoveryStatus, everTried, externalRecall, pictureRecall, hospodarAtPlace, localDate, markDeed, placeParts, placeProgress, PLACE_PART_SHOWN_WHOLE, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type PlacePart, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
 import { onDeedsChanged, readDeeds, updateDeeds } from "../storage/deeds.ts";
 import { readScenarioChecks, updateScenarioChecks } from "../storage/scenarioChecks.ts";
 import { scenarioScriptFor } from "../content/scenarioScripts.ts";
@@ -53,7 +53,13 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
   };
   const away = (q: Quest) => q.view !== "pictures" ? "без зразка"
     : pictureMissions.find(x => x.lesson.lesson_id === q.itemId)?.audio ? "без фото, запису й зразка" : "без фото й зразка";
+  /** The scenes of a filmed conversation: their record is a mission card (discoveryStatus), not a diagnostic answer. */
+  const scenesOf = (q: Quest) => (q.sceneIds ?? []).map(sid => ({ id: sid, state: discoveryStatus({ id: sid }, state, today).state }));
   const status = (q: Quest) => {
+    if (q.view === "scenes") {
+      const s = scenesOf(q), due = s.filter(x => x.state === "due").length;
+      return `${countUk(s.length, ["сцена", "сцени", "сцен"])} на YouTube · пройдено ${s.filter(x => x.state !== "new").length}${due ? ` · сьогодні — з пам'яті: ${due}` : ""}`;
+    }
     const r = recallOf(q);
     if (r?.state === "due") return `ти вже пробував(ла) · сьогодні — з пам'яті, ${away(q)}`;
     if (r?.state === "upcoming") return `ти вже пробував(ла) · з пам'яті — ${whenUk(r.opens, today)}`;
@@ -62,6 +68,7 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
     return `${countUk(ids.length, ["картка", "картки", "карток"])} · пройдено ${ids.filter(tried).length}`;
   };
   const go = (q: Quest) => {
+    if (q.view === "scenes") { const s = scenesOf(q); return open("scenes", (s.find(x => x.state === "due") ?? s.find(x => x.state === "new") ?? s[0]!).id); }
     if (recallOf(q)?.state === "due") return open(q.view === "pictures" ? "pictures" : "external", `${q.itemId}-later`);
     if (q.view !== "practice") return open(q.view, q.itemId);
     const ids = practiceIdsOf(id, q.practiceKind!);
@@ -70,6 +77,7 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
 
   // The place by exam parts: one next quest per part, the rest one step away (placeParts).
   const parts = placeParts(place.quests, q => {
+    if (q.view === "scenes") { const s = scenesOf(q); return { started: s.some(x => x.state !== "new"), finished: s.every(x => x.state !== "new"), due: s.some(x => x.state === "due") }; }
     const due = recallOf(q)?.state === "due";
     if (q.view !== "practice") { const t = tried(q.taskPrefix ?? q.itemId); return { started: t, finished: t, due }; }
     const ids = practiceIdsOf(id, q.practiceKind!);

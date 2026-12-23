@@ -5663,6 +5663,108 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-kohtaukset",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-kohtaukset.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto звідси недоступні; відео ніхто не дивився, тексту розмов зі звуком не звіряли.",
+      "files": [
+        "learning/exercises/b1/listening/video-scenes-v1.json",
+        "sources/youtube/youtube-video-missions-2026-12.json",
+        "sources/youtube/youtube-catalog.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-5"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-6"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-5"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-6"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-haastattelun-loppuosa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-miksi-opiskella-suomea"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r14-UdqWPqWBONc"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r14-h4xoroIBMqg"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

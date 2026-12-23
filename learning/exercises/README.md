@@ -21,5 +21,6 @@ These are real authoring files consumed by the Web MVP and validators, not catal
 | Video-based comprehension prompts | [video exercises](video/exercises.json) |
 | Listening lessons on videos of real speakers | [video lessons](video/video-lessons-v1.json) |
 | Short stories in easy Finnish read by a person | [human novellas](b1/audio-long/human-novellas-v1.json) |
+| Filmed restaurant scenes (video by link, printed script) | [video scenes](b1/listening/video-scenes-v1.json) |
 
 The binary media files are physically under [assets](../../assets/README.md), not inside these lesson folders. IDs and versions are independent of file paths. Exams reveal no answers before finish; production speaking/writing remain ungraded without appropriate calibrated review. [Contribution policy](../CONTRIBUTING.md) · [contracts](../../docs/CONTRACTS.md).

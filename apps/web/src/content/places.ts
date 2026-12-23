@@ -17,6 +17,7 @@ import { externalMissions } from "./externalMissions.ts";
 import { EXTERNAL_MISSION_PLACE } from "./externalMissionPlaces.ts";
 import { missionTitle, pictureMissions } from "./pictureMissions.ts";
 import { PICTURE_MISSION_PLACE } from "./pictureMissionPlaces.ts";
+import { sceneVideos, videoScenes } from "./videoScenes.ts";
 
 const themeFiles = import.meta.glob("../../../../learning/exercises/b1/themes/*.json", { eager: true, import: "default" }) as Record<string, { id: string; title_fi: string; title_uk: string }>;
 const THEME_FILE: Record<PlaceId, string> = {
@@ -42,8 +43,9 @@ const LIFE: Record<PlaceId, { goal_uk: string; deed_uk: string }> = {
   society: { goal_uk: "Впоратися з офіційними справами: Kela, курси, онлайн-послуги міста.", deed_uk: "Відкрий сайт свого міста фінською й знайди одну сторінку, яка тобі справді потрібна." },
 };
 
-export type QuestView = "reading" | "listening" | "dialogue" | "writing" | "practice" | "external" | "pictures";
+export type QuestView = "reading" | "listening" | "dialogue" | "writing" | "practice" | "external" | "pictures" | "scenes";
 export interface Quest { view: QuestView; itemId: string; kindUk: string; title: string; titleLang: "fi" | "uk"; practiceKind?: PracticeKind; count?: number;
+  /** The scenes of one filmed conversation, in order: one row opens the next of them. */ sceneIds?: string[];
   /** Where the place lists it: one of the four exam parts, the phrase cards of no single part, or photo/voice/source missions. */ part: PlacePart;
   /** Evidence task ids start with this when it differs from itemId (listening questions). */ taskPrefix?: string;
   /** The YKI skill of a single-item quest (practice groups have none here). */ skill?: YkiSkill }
@@ -119,6 +121,18 @@ for (const m of pictureMissions) {
   indexItems.push({ itemId: m.lesson.lesson_id, place: p });
   questsBy.get(p)!.push({ view: "pictures", part: "world", itemId: m.lesson.lesson_id, kindUk: `${m.audio ? "Голос і фото" : "Фото-місія"} ${m.lesson.level}`,
     title: missionTitle(m), titleLang: "uk" });
+}
+
+/**
+ * «Живі сцени»: a filmed conversation as one row of its place; the row opens the next scene. The learner's own answers
+ * and lines are recorded here, so a finished scene opens the door like any other own attempt. They carry no YKI skill:
+ * the app cannot see whether the video was watched, so the YKI map (themes × skills) is unchanged.
+ */
+for (const v of sceneVideos) {
+  const own = videoScenes.filter(s => s.video === v.id), p = own[0] ? placeOfTheme(own[0].topic) : null;
+  if (!p) continue;
+  for (const x of own) indexItems.push({ itemId: x.id, place: p, mission: true });
+  questsBy.get(p)!.push({ view: "scenes", part: "world", itemId: own[0]!.id, sceneIds: own.map(s => s.id), kindUk: "Живі сцени", title: v.title_uk, titleLang: "uk" });
 }
 
 export const placeIndex = buildPlaceIndex(indexItems);
