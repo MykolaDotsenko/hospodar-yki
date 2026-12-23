@@ -15,7 +15,9 @@ import { DiscoveryRun } from "./DiscoveryScreen.tsx";
 import { StructuredInputRun } from "./StructuredInputRun.tsx";
 import { inputAll } from "../content/structuredInput.ts";
 import { soundAll } from "../content/soundLength.ts";
+import { voiceAll } from "../content/voiceSentences.ts";
 import { SoundRun } from "./SoundRun.tsx";
+import { VoiceRun } from "./VoiceRun.tsx";
 import { discoveryAll } from "../content/corpusDiscovery.ts";
 import { MissionScreen } from "./MissionScreen.tsx";
 import { PracticeScreen } from "./PracticeScreen.tsx";
@@ -435,7 +437,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "discovery", "input", "sounds"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "discovery", "input", "sounds", "voices"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -459,6 +461,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = soundAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><SoundRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "voices") {
+    const set = voiceAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><VoiceRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "discovery") {
     const set = discoveryAll.find(x => x.id === unit?.id);

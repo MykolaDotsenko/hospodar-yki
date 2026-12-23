@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Cut short phrases read by native speakers out of Google FLEURS (Finnish) for LEARN «Довгі й короткі звуки».
+"""Cut phrases and whole sentences read by native speakers out of Google FLEURS (Finnish) for LEARN «Довгі й короткі
+звуки» (phrases) and «Речення двома голосами» (sentences).
 
 FLEURS: CC BY 4.0, Conneau et al. (2022), https://arxiv.org/abs/2205.12446; the sentences come from FLORES-200 (CC BY-SA 4.0).
 The dataset is READ speech, not conversation, and names no speakers. Never EXAM material.
 
 assets/audio/human/fleurs-fi/manifest.json is the cut list: for every phrase of learning/exercises/b1/listening/
 sound-length-v1.json, up to three recordings with the source file, where the phrase starts and ends, where its asked word
-sounds, and a voice label. Boundaries sit at the speaker's own pauses; word times come from automatic speech recognition and
+sounds, and a voice label; for every sentence of voice-sentences-v1.json, two recordings of the whole sentence by two
+different voices (the silent ends cut, no asked word). Boundaries sit at the speaker's own pauses; word times come from automatic speech recognition and
 the voice labels from an automatic comparison of voices. Nobody has listened to the clips.
 
     python3 scripts/import_fleurs_human_audio.py --check           # files, hashes, levels, phrases, credits (CI; no audio tools needed)
@@ -25,6 +27,7 @@ import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SETS = "learning/exercises/b1/listening/sound-length-v1.json"
+SENTENCES = "learning/exercises/b1/listening/voice-sentences-v1.json"
 OUT = "assets/audio/human/fleurs-fi"
 MANIFEST = f"{OUT}/manifest.json"
 LIBRARY = "assets/audio/library.json"
@@ -38,13 +41,17 @@ def load(path: str):
 
 
 def phrases() -> dict[str, dict]:
-    """Every phrase of the sets under its key: `<set>:<n>`, `<set>:w` (written), `<set>:d7:<n>`, `<set>:d7:w`."""
+    """Every phrase and sentence under its key: `<set>:<n>`, `<set>:w` (a phrase to write), `<set>:d7:<n>`, `<set>:d7:w`."""
     out = {}
-    for s in load(SETS)["sets"]:
+    for s in [*load(SETS)["sets"], *load(SENTENCES)["sets"]]:
         for mark, part in (("", s), ("d7", s["delayed_check"])):
-            for n, item in [*enumerate(part["items"]), ("w", part["dictation"])]:
+            for n, item in [*enumerate(part["items"]), *([("w", part["dictation"])] if "dictation" in part else [])]:
                 out[":".join(x for x in (s["id"], mark, str(n)) if x)] = item
     return out
+
+
+def is_sentence(key: str) -> bool:
+    return key.startswith("vx-")
 
 
 def clip_name(key: str, n: int) -> str:
@@ -96,9 +103,10 @@ def import_all(source: pathlib.Path) -> None:
 
 def write_library(manifest: dict) -> None:
     lib = load(LIBRARY)
-    rows = [{"id": pathlib.PurePosixPath(c["path"]).stem, "kind": KIND, "path": c["path"], "level": "A2.2-B1", "topic": "long_and_short_sounds",
+    rows = [{"id": pathlib.PurePosixPath(c["path"]).stem, "kind": KIND, "path": c["path"], "level": "B1" if is_sentence(r["key"]) else "A2.2-B1",
+             "topic": "sentence_in_two_voices" if is_sentence(r["key"]) else "long_and_short_sounds",
              "synthetic": False, "actual_human": True, "license": "CC-BY-4.0", "author": "Google FLEURS (Conneau et al., 2022); anonymous native reader",
-             "source_page": "https://huggingface.co/datasets/google/fleurs", "duration_seconds": c["seconds"], "transcript_ref": SETS,
+             "source_page": "https://huggingface.co/datasets/google/fleurs", "duration_seconds": c["seconds"], "transcript_ref": SENTENCES if is_sentence(r["key"]) else SETS,
              "qa": "transcript_matches_automatic_recognition_not_listened"} for r in manifest["items"] for c in r["clips"]]
     entries = [e for e in lib["entries"] if e["kind"] != KIND]
     lib["entries"] = entries + rows
@@ -125,7 +133,7 @@ def problems() -> list[str]:
             continue
         if r["text_fi"] != item["text_fi"]:
             bad.append(f"{key}: the phrase changed, its recording did not")
-        if not 1 <= len(r["clips"]) <= 3:
+        if len(r["clips"]) != 2 if is_sentence(key) else not 1 <= len(r["clips"]) <= 3:
             bad.append(f"{key}: {len(r['clips'])} recordings")
         if len({c["voice"] for c in r["clips"]}) != len(r["clips"]):
             bad.append(f"{key}: one voice twice")
@@ -138,7 +146,10 @@ def problems() -> list[str]:
             data = path.read_bytes()
             if not data.startswith(b"OggS") or len(data) != c["bytes"] or hashlib.sha256(data).hexdigest() != c["sha256"]:
                 bad.append(f"{key}: {c['path']} is not the recorded file")
-            if not 0 <= c["word"][0] < c["word"][1] <= c["seconds"] + .01 or not .8 <= c["seconds"] <= 9:
+            if is_sentence(key):
+                if "word" in c or not 3 <= c["seconds"] <= 14:
+                    bad.append(f"{key}: a sentence of {c['seconds']} s, or a sentence with an asked word")
+            elif not 0 <= c["word"][0] < c["word"][1] <= c["seconds"] + .01 or not .8 <= c["seconds"] <= 9:
                 bad.append(f"{key}: word or phrase length is impossible")
             if not (c["peak_db"] < 0 and LEVEL_DB - 9 <= c["mean_db"] <= LEVEL_DB + 1):
                 bad.append(f"{key}: clipped, or far quieter than the other voices ({c['mean_db']} / {c['peak_db']} dBFS)")
@@ -153,6 +164,12 @@ def problems() -> list[str]:
         if len(asked("", 8)) < 4:
             bad.append(f"{s['id']}: fewer than four voices before the answers")
         if asked("d7:", 4) & trained:
+            bad.append(f"{s['id']}: the check repeats a voice of the first run")
+    for s in load(SENTENCES)["sets"]:
+        voices = lambda mark, count: {c["voice"] for n in range(count) for c in rows.get(f"{s['id']}:{mark}{n}", {"clips": []})["clips"]}  # noqa: E731
+        if len(voices("", 4)) < 5:
+            bad.append(f"{s['id']}: fewer than five voices in four sentences")
+        if voices("d7:", 2) & voices("", 4):
             bad.append(f"{s['id']}: the check repeats a voice of the first run")
     return bad
 
@@ -170,7 +187,7 @@ def main() -> int:
         return 1
     m = load(MANIFEST)
     clips = [c for r in m["items"] for c in r["clips"]]
-    print(json.dumps({"status": "PASS", "phrases": len(m["items"]), "clips": len(clips), "voices": len({c["voice"] for c in clips}),
+    print(json.dumps({"status": "PASS", "phrases": sum(not is_sentence(r["key"]) for r in m["items"]), "sentences": sum(is_sentence(r["key"]) for r in m["items"]), "clips": len(clips), "voices": len({c["voice"] for c in clips}),
                       "megabytes": round(sum(c["bytes"] for c in clips) / 1e6, 2)}, ensure_ascii=False))
     return 0
 

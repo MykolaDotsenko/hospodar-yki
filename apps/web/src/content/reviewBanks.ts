@@ -10,6 +10,7 @@ import cloze from "../../../../learning/exercises/b1/grammar/contextual-cloze.js
 import r08 from "../../../../learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json";
 import structuredInput from "../../../../learning/exercises/b1/grammar/structured-input-v1.json";
 import soundLength from "../../../../learning/exercises/b1/listening/sound-length-v1.json";
+import voiceSentences from "../../../../learning/exercises/b1/listening/voice-sentences-v1.json";
 import discovery from "../../../../learning/exercises/b1/grammar/corpus-discovery-v1.json";
 import collocations from "../../../../learning/exercises/b1/grammar/corpus-collocations-v1.json";
 import spoken from "../../../../learning/exercises/b1/grammar/corpus-spoken-v1.json";
@@ -57,7 +58,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "r08" | "input" | "discovery" | "sounds" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "r08" | "input" | "discovery" | "sounds" | "voices" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -141,6 +142,10 @@ export const reviewBanks: ReviewBank[] = [
     source: { kind: "licensed", license: "CC BY 4.0" },
     where_uk: "Головна → «Довгі й короткі звуки»: перший прохід (тут); перевірка через 7 днів іде на нових фразах і голосах набору", walk: { screen: "sounds", perItem: true },
     ...rows(soundLength, "sets", `${B1}/listening/sound-length-v1.json`) },
+  { id: "voice-sentences", title_uk: "Речення двома голосами: речення FLORES-200, читають носії з Google FLEURS (CC BY 4.0)", skills: ["listening", "speaking", "writing"], audio: true,
+    source: { kind: "licensed", license: "CC BY 4.0" },
+    where_uk: "Головна → «Речення двома голосами»: перший прохід (тут); перевірка через 7 днів іде на нових реченнях набору", walk: { screen: "voices", perItem: true },
+    ...rows(voiceSentences, "sets", `${B1}/listening/voice-sentences-v1.json`) },
   { id: "discovery", title_uk: "Відкрий правило сам(а): речення з корпусу UD Finnish-FTB (CC BY 4.0)", skills: ["grammar"], audio: false,
     source: { kind: "licensed", license: "CC BY 4.0" },
     where_uk: "Граматика → «Відкрий правило сам(а)»: перший прохід (тут); перевірка через 7 днів іде на другому реченні набору", walk: { screen: "discovery", perItem: true },

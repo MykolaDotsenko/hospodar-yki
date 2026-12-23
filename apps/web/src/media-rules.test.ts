@@ -71,6 +71,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/StructuredInputRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} form to meaning by ear` },
   // a phrase whose asked word is decided by ear: always at the usual speed until the answer (a slower one stretches the very sound asked about)
   { file: "screens/SoundRun.tsx", contexts: ["learn-task"], e2e: `${E2E} long and short sounds` },
+  // a whole sentence in two voices: the meaning, then its missing words, by ear at the usual speed; slower after the key (VoiceButtons)
+  { file: "screens/VoiceRun.tsx", contexts: ["learn-task"], e2e: `${E2E} one sentence in two voices` },
   // the partner's line of a dialogue, heard before it is read (and the partner's «I did not understand»): replies are
   // never scored, so nothing here is help that would have to be recorded
   { file: "screens/DialogueScreen.tsx", contexts: ["library"], e2e: `${E2E} dialogue by ear`, count: 2 },

@@ -24,6 +24,7 @@ on:
       - scripts/render_input_audio.py
       - assets/audio/human/fleurs-fi/**
       - learning/exercises/b1/listening/sound-length-v1.json
+      - learning/exercises/b1/listening/voice-sentences-v1.json
       - scripts/import_fleurs_human_audio.py
       - scripts/tts_lines.py
       - assets/audio/tts/harri/**
@@ -53,6 +54,7 @@ on:
       - scripts/render_input_audio.py
       - assets/audio/human/fleurs-fi/**
       - learning/exercises/b1/listening/sound-length-v1.json
+      - learning/exercises/b1/listening/voice-sentences-v1.json
       - scripts/import_fleurs_human_audio.py
       - scripts/tts_lines.py
       - assets/audio/tts/harri/**
@@ -79,7 +81,7 @@ jobs:
       - run: python3 scripts/render_dialogue_audio.py --check
       # The sentences of the form → meaning sets: each file matches its manifest row and the printed sentence.
       - run: python3 scripts/render_input_audio.py --check
-      # Phrases read by native speakers (Google FLEURS, CC BY 4.0): files, hashes, phrases, credits, new voices in the check.
+      # Phrases and sentences read by native speakers (Google FLEURS, CC BY 4.0): files, hashes, phrases, credits, new voices in the check.
       - run: python3 scripts/import_fleurs_human_audio.py --check
       # Measured sentence starts of the synthetic theme recordings: still bound to today's transcripts and recordings (hashes), well formed.
       - run: python3 scripts/measure_tts_sentence_starts.py --check

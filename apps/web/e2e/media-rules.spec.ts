@@ -328,6 +328,33 @@ test("media rules · long and short sounds: quiet until started, the answers sta
     .toEqual([[true, false, false, "none", null]]);
 });
 
+test("media rules · one sentence in two voices: quiet until started, the answers stay closed until the voice sounds; a slower speed goes back to 1× before the answer; after it both voices sound only from the learner's button, slower when the learner asks", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-voices").click();
+  await page.locator('[data-opens^="voices:"]').first().click();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  const answers = page.locator("fieldset.choices-set").getByRole("button");
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.locator("main")).toContainText("До відповіді запис звучить у звичайному темпі");
+  await expect(answers.first()).toBeDisabled();
+  await started(page);
+  await answers.first().click();
+  expect(await quiet(page)).toBe(true);                                                          // the second voice waits for its own button
+  await started(page);
+  await page.getByLabel(/^Пропущені слова/).fill("en tiedä");
+  await page.getByRole("button", { name: "Порівняти із записом" }).click();
+  const voices = page.getByTestId("voices");
+  expect(await voices.locator("audio").evaluateAll(els => els.map(e => { const m = e as HTMLAudioElement; return [m.paused, m.autoplay, m.controls, m.preload, m.getAttribute("src")]; })))
+    .toEqual([[true, false, false, "none", null]]);
+  await voices.getByLabel("Повільніше (0,75×)").check();                                          // promised before the answer, there after it
+  await voices.getByRole("button", { name: "Усе речення: голос 2" }).click();
+  await expect.poll(() => voices.locator("audio").evaluate(e => [(e as HTMLAudioElement).playbackRate, (e as HTMLAudioElement).preservesPitch])).toEqual([.75, true]);
+});
+
 test("media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-media").click();

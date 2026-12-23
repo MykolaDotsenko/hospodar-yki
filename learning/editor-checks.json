@@ -4474,6 +4474,50 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-voices",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-voices.md",
+      "not_checked_uk": "Записів редактор не слухав. Словник і поради Kielitoimisto та граматика VISK з цього середовища недоступні: зауваження про tarvitsee, syy johonkin і mihin/joihin спираються на знання редактора.",
+      "files": [
+        "learning/exercises/b1/listening/voice-sentences-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-matkalla"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-turvallisuus"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-luonto"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-kulttuuri"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-viranomaiset"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

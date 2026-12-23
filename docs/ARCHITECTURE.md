@@ -1088,3 +1088,12 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Player:** `TaskAudio` renders `<video>` under the same media rules (no autoplay, nothing loaded before the start, no browser speed menu). Caption files are never inlined, because the app's CSP refuses `data:` tracks.
 - **Offline:** a separate pack «video»; captions belong to the app shell.
 - **Limits:** nobody checked the captions or their times by listening, and the screen says so; three videos, one speaker each; no delayed check on a video; no effect on listening is measured.
+
+**23.12.2026 – one sentence in two voices (high-variability-phonetics, shadowing; R05, R5-05, R5-06, GL-04; QL-02):** «Речення двома голосами» (`packages/domain/src/voiceSentences.ts`, `apps/web/src/screens/VoiceRun.tsx`, bank `learning/exercises/b1/listening/voice-sentences-v1.json`, editor round `2026-12-23-voices`). Six sets of 4 + 2 whole sentences from Google FLEURS (CC BY 4.0; texts FLORES-200, CC BY-SA 4.0), each read by two different people: 72 recordings, 24 voices, 3.1 MB beside the phrases of «Довгі й короткі звуки».
+
+- **One sentence, two jobs:** the first voice carries the meaning (one of three options, no text on the screen); the second voice carries the words (2–4 missing words written into the rest of the sentence). Both answers are frozen before the key with the text, the translation, an explanation and both voices.
+- **Speaking:** two sentences of the set are then said along with a voice and alone. Nothing is scored or stored.
+- **Seven-day check:** two new sentences, no key between them. Its four recordings use no voice of the set's first run; the import script's `--check` fails otherwise.
+- **Result:** meaning and words are counted apart in the record tag; no level, no points.
+- **Player:** `VoiceButtons` now has the slower speed (0.75×) that the task promises for the time after the answer.
+- **Limits:** read speech, not conversation; voices are told apart by an automatic comparison and texts matched by two recognisers, nobody has listened to the recordings; no effect on listening is measured.

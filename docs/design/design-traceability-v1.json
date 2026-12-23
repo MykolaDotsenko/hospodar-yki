@@ -1219,9 +1219,13 @@
         {
           "file": "apps/web/e2e/sound-length.spec.ts",
           "contains": "long and short sounds: the phrase stays unwritten until the ear has decided; the key brings both words, the meaning and other voices; an unfinished run resumes; hearing and spelling are reported apart"
+        },
+        {
+          "file": "apps/web/e2e/voice-sentences.spec.ts",
+          "contains": "one sentence in two voices: no text before the meaning is decided, the second voice only for the missing words; the key brings the text, the translation and both voices; an unfinished run resumes; meaning and words are reported apart"
         }
       ],
-      "gap": "Real human voices now in apps/web (24 readers in «Довгі й короткі звуки»; LibriVox: one text read by 2 narrators + a 3rd work; Commons dialogue/monologues/phrases; 6 SKN dialect samples; a human-read story as a listening mission). Still missing: conversational multi-talker B1 recordings with checked transcripts and questions (R05 rights + S2); LibriVox is literary read speech."
+      "gap": "Real human voices now in apps/web (24 readers in «Довгі й короткі звуки»; 36 sentences read by two people each in «Речення двома голосами»; LibriVox: one text read by 2 narrators + a 3rd work; Commons dialogue/monologues/phrases; 6 SKN dialect samples; a human-read story as a listening mission). Still missing: conversational multi-talker B1 recordings with checked transcripts and questions (R05 rights + S2); LibriVox is literary read speech."
     },
     {
       "id": "SENS-05",
@@ -2686,9 +2690,17 @@
         {
           "file": "packages/domain/test/sound-length.test.ts",
           "contains": "perception, spelling and speech stay apart: short and long are counted for themselves, speaking leaves no result"
+        },
+        {
+          "file": "apps/web/e2e/voice-sentences.spec.ts",
+          "contains": "one sentence in two voices: no text before the meaning is decided, the second voice only for the missing words; the key brings the text, the translation and both voices; an unfinished run resumes; meaning and words are reported apart"
+        },
+        {
+          "file": "packages/domain/test/voice-sentences.test.ts",
+          "contains": "meaning and words are counted apart, speaking leaves no result, and a preview is never learner evidence"
         }
       ],
-      "gap": "Same text in several human voices, and «Довгі й короткі звуки»: 6 sets of natural phrases in which only the length of a sound differs, hearing kept apart from saying. Missing: consented recordings made for this purpose (tuli/tuuli/tulli) and any feedback on the learner's pronunciation."
+      "gap": "Same text in several human voices, and «Довгі й короткі звуки»: 6 sets of natural phrases in which only the length of a sound differs, hearing kept apart from saying. «Речення двома голосами»: one sentence in two voices, first its meaning, then its words. Missing: consented recordings made for this purpose (tuli/tuuli/tulli) and any feedback on the learner's pronunciation."
     },
     {
       "id": "GL-05",
@@ -2862,9 +2874,17 @@
         {
           "file": "apps/web/e2e/sound-length.spec.ts",
           "contains": "long and short sounds: after seven days new phrases in new voices come without a key in between; Home names the check, and the list tells both runs"
+        },
+        {
+          "file": "apps/web/e2e/voice-sentences.spec.ts",
+          "contains": "one sentence in two voices: no text before the meaning is decided, the second voice only for the missing words; the key brings the text, the translation and both voices; an unfinished run resumes; meaning and words are reported apart"
+        },
+        {
+          "file": "apps/web/e2e/voice-sentences.spec.ts",
+          "contains": "one sentence in two voices: after seven days two new sentences come without a key in between; Home names the check, and the list tells its result"
         }
       ],
-      "gap": "Transcript only after answering; real human voices; long and short sounds in 24 voices with new voices in the seven-day check. Licensed two-speaker puhekieli dialogues with questions are not built."
+      "gap": "Transcript only after answering; real human voices; long and short sounds in 24 voices with new voices in the seven-day check; whole sentences in two voices. Licensed two-speaker puhekieli dialogues with questions are not built."
     },
     {
       "id": "R06",
@@ -3560,9 +3580,13 @@
         {
           "file": "apps/web/e2e/sound-length.spec.ts",
           "contains": "long and short sounds: after seven days new phrases in new voices come without a key in between; Home names the check, and the list tells both runs"
+        },
+        {
+          "file": "apps/web/e2e/voice-sentences.spec.ts",
+          "contains": "one sentence in two voices: after seven days two new sentences come without a key in between; Home names the check, and the list tells its result"
         }
       ],
-      "gap": "The seven-day check of long and short sounds uses only phrases and voices absent from the set's first run. Other listening tasks have no held-out voice; voices were told apart automatically."
+      "gap": "The seven-day check of long and short sounds and that of «Речення двома голосами» use only sentences and voices absent from the set's first run (scripts/import_fleurs_human_audio.py --check). Other listening tasks have no held-out voice; voices were told apart automatically."
     },
     {
       "id": "R5-06",
@@ -3585,9 +3609,13 @@
         {
           "file": "apps/web/e2e/sound-length.spec.ts",
           "contains": "long and short sounds: the phrase stays unwritten until the ear has decided; the key brings both words, the meaning and other voices; an unfinished run resumes; hearing and spelling are reported apart"
+        },
+        {
+          "file": "packages/domain/test/voice-sentences.test.ts",
+          "contains": "meaning and words are counted apart, speaking leaves no result, and a preview is never learner evidence"
         }
       ],
-      "gap": "Hearing, writing by ear and saying aloud are three separate steps with separate results; speech is never scored. Intelligibility to a listener is not judged."
+      "gap": "Hearing (sounds, and the meaning of a sentence), writing by ear and saying aloud are three separate steps with separate results; speech is never scored. Intelligibility to a listener is not judged."
     },
     {
       "id": "R5-07",
@@ -15669,9 +15697,21 @@
         {
           "file": "packages/domain/test/sound-length.test.ts",
           "contains": "neither word is right most of the time: always pressing one button never passes for hearing"
+        },
+        {
+          "file": "apps/web/e2e/voice-sentences.spec.ts",
+          "contains": "one sentence in two voices: no text before the meaning is decided, the second voice only for the missing words; the key brings the text, the translation and both voices; an unfinished run resumes; meaning and words are reported apart"
+        },
+        {
+          "file": "apps/web/e2e/voice-sentences.spec.ts",
+          "contains": "one sentence in two voices: after seven days two new sentences come without a key in between; Home names the check, and the list tells its result"
+        },
+        {
+          "file": "packages/domain/test/voice-sentences.test.ts",
+          "contains": "meaning and words are counted apart, speaking leaves no result, and a preview is never learner evidence"
         }
       ],
-      "gap": "24 voices over 84 phrases with a key at once and new voices in the seven-day check. Missing: many voices per contrast in one block and transfer to production. Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps.",
+      "gap": "24 voices over 84 phrases with a key at once and new voices in the seven-day check. «Речення двома голосами»: 36 whole sentences, each in two voices – meaning by ear in one voice, the missing words in the other – with new sentences and voices after seven days. Missing: many voices per contrast in one block and transfer to production. Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps.",
       "blocked_by": "LICENSED_HUMAN_AUDIO"
     },
     {
@@ -16432,9 +16472,17 @@
         {
           "file": "apps/web/e2e/release.spec.ts",
           "contains": "release build: speaking keeps the echo player of licensed live voices — «Вимова» opens it in the media library, no draft label"
+        },
+        {
+          "file": "apps/web/e2e/voice-sentences.spec.ts",
+          "contains": "one sentence in two voices: no text before the meaning is decided, the second voice only for the missing words; the key brings the text, the translation and both voices; an unfinished run resumes; meaning and words are reported apart"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · one sentence in two voices: quiet until started, the answers stay closed until the voice sounds; a slower speed goes back to 1× before the answer; after it both voices sound only from the learner's button, slower when the learner asks"
         }
       ],
-      "gap": "Since 19.12.2026 an echo player in the media library («Повторювати за голосом — фраза за фразою») on two licensed human open recordings (numbers 1–24, 24 phrases; a metro-station dialogue, 10 phrases): one phrase at a time from the learner's own button, as often as wanted, no time pressure; a long phrase is marked to be spoken along with the voice; an optional own take only after consent, only in the tab, gone with the phrase — nothing stored or scored. The speaking area points to it: «Діалоги» (text only) has a «Вимова» row that opens the library at the first echo player, phrases unfolded and focused, with a way back to the dialogues; in a release build, where speaking has no published task yet, «Ще не перевірено» offers it under «Поки що можна» (listening likewise points to the library's live voices). Phrase boundaries are found automatically at pauses ≥ 0.35 s (scripts/build_echo_cues.py, tied to the file's sha256) and the player says they are unchecked; the two read-aloud monologues are left out (10 s without a pause; a shorter gap may be a double consonant). Gaps: no S2-checked boundaries or transcripts, one voice per recording, no multi-talker licensed set (R05), no own-take comparison beyond the learner's ear, and no expert intelligibility measure on new phrases (the method's measurement; needs raters)."
+      "gap": "Since 19.12.2026 an echo player in the media library («Повторювати за голосом — фраза за фразою») on two licensed human open recordings (numbers 1–24, 24 phrases; a metro-station dialogue, 10 phrases): one phrase at a time from the learner's own button, as often as wanted, no time pressure; a long phrase is marked to be spoken along with the voice; an optional own take only after consent, only in the tab, gone with the phrase — nothing stored or scored. The speaking area points to it: «Діалоги» (text only) has a «Вимова» row that opens the library at the first echo player, phrases unfolded and focused, with a way back to the dialogues; in a release build, where speaking has no published task yet, «Ще не перевірено» offers it under «Поки що можна» (listening likewise points to the library's live voices). Phrase boundaries are found automatically at pauses ≥ 0.35 s (scripts/build_echo_cues.py, tied to the file's sha256) and the player says they are unchecked; the two read-aloud monologues are left out (10 s without a pause; a shorter gap may be a double consonant). Since 23.12.2026 two sentences of every «Речення двома голосами» set are said aloud together with either of two live readers and then alone, optionally recorded in the tab only, never scored. Gaps: no S2-checked boundaries or transcripts, one voice per recording, no multi-talker licensed set (R05), no own-take comparison beyond the learner's ear, and no expert intelligibility measure on new phrases (the method's measurement; needs raters)."
     },
     {
       "id": "gamification",
