@@ -721,6 +721,10 @@ mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(-
 .word-study .prompt > .muted { font-size: 1rem; }
 .word-gap { white-space: nowrap; }
 .word-sentence { font-size: 1.2rem; line-height: 1.55; }
+.word-forms { margin: var(--space-sm) 0; line-height: 1.5; }
+.word-forms span[lang="fi"] { font-weight: 600; }
+.word-forms .nowrap { white-space: nowrap; }   /* «on häirinnyt» stays one form */
+.part-rest > .actions { margin: 0 0 var(--space-sm); }
 .word-photo { margin: var(--space-base) 0; max-width: 420px; }
 .word-photo img { max-height: 320px; object-fit: cover; }
 .word-answer { margin-top: var(--space-base); }

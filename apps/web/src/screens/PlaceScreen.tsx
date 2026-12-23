@@ -26,8 +26,10 @@ const OPENED = new Map<PlaceId, ReadonlySet<PlacePart>>();
  * One place of «Моє господарство»: what being "господар" here means in real life, the real missions
  * of this place, the honest keys and the open door. Never locked; nothing decays (R08-MOT, GAM-01).
  */
-export function PlaceScreen({ id, state, open, onHome, guide = false }: {
+export function PlaceScreen({ id, state, open, onHome, words = null, guide = false }: {
   id: PlaceId; state: LearnerState; open: (view: QuestView, itemId: string, scenarioNote?: string) => void; onHome: () => void; guide?: boolean;
+  /** The ready word set of this place in «Мій словник»: how many words it has, how many the learner already took. */
+  words?: { total: number; mine: number; open: () => void } | null;
 }) {
   const place = places.find(p => p.id === id)!;
   // Private real-life marks and reflections: one copy for the whole screen, so a saved reflection shows at the top at once.
@@ -188,6 +190,11 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
                 {pt.reason === null && " Нового тут не лишилося — повторити можна будь-що."}</p>
               <ul className="choices" aria-label={`${title}: ${whole ? "справи" : pt.reason === null ? "перша справа" : "наступна справа"}`}>
                 {(whole ? pt.quests : [first]).map(row)}
+                {pt.part === "phrases" && words && words.total > 0 && (
+                  <li><button type="button" className="choice" data-testid="place-words" onClick={words.open}>
+                    <span>Мій словник · Слова теми</span>
+                    <small>{countUk(words.total, ["слово чи фраза", "слова й фрази", "слів і фраз"])} із реченнями{words.mine > 0 ? ` · у словнику: ${words.mine}` : " · обери, які вчити"}</small></button></li>
+                )}
               </ul>
               {!whole && (
                 <details className="part-rest" open={openParts.has(pt.part)} onToggle={e => rememberPart(pt.part, e.currentTarget.open)}>

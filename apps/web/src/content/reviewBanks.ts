@@ -27,6 +27,7 @@ import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argum
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
 import instructionWords from "../../../../knowledge/dictionaries/b1/instruction-words-v1.json";
 import objectWords from "../../../../knowledge/dictionaries/b1/object-words-v1.json";
+import themeWords from "../../../../knowledge/dictionaries/b1/theme-words-v1.json";
 import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
 import forms from "../../../../learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json";
 import tenses from "../../../../learning/exercises/grammar/tenses/lessons.json";
@@ -302,6 +303,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "object-words", title_uk: "Предмети з фото (набори «Мого словника»)", skills: ["vocabulary"], audio: false, source: ORIGINAL,
     where_uk: "«Мій словник»: готові набори за темами, пошук слова, картки, «Написати слово», «Що на фото?»", walk: null,
     ...rows(objectWords, "items", "knowledge/dictionaries/b1/object-words-v1.json") },
+  { id: "theme-words", title_uk: "Слова тем і слова, що зв'язують думки (набори «Мого словника»)", skills: ["vocabulary", "reading", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "«Мій словник»: готові набори за темами й «Слова, що зв'язують думки», пошук слова, картки, «Написати слово»; рядок «Слова теми» в кожному місці", walk: null,
+    ...rows(themeWords, "items", "knowledge/dictionaries/b1/theme-words-v1.json") },
   { id: "instruction-words", title_uk: "Слова завдань та інструкцій (набір «Мого словника»)", skills: ["vocabulary", "reading"], audio: false, source: ORIGINAL,
     where_uk: "«Мій словник»: готовий набір «Слова завдань та інструкцій», пошук слова, картки, «Написати слово»; посилання на набір — у результатах репетиції", walk: null,
     ...rows(instructionWords, "items", "knowledge/dictionaries/b1/instruction-words-v1.json") },

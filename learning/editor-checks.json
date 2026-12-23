@@ -6288,6 +6288,1459 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-words",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-words.md",
+      "not_checked_uk": "Перевірено 358 слів: форми, речення, переклади. Форми, яких немає в корпусах UD, перевірено лише знаннями редактора; факти про Фінляндію не звірено з джерелами.",
+      "files": [
+        "knowledge/dictionaries/b1/theme-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-syntya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kasvaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-viihtya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jutella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kaivata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-toivoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-unohtaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-muistuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-esitella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-arvostaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-riidella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sopeutua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-erota"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-luvata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lapsuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-aidinkieli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sukulainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sisarus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-puoliso"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tuttava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-luonne"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tapa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-unelma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tulevaisuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kotimaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-harrastus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tavoite"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ujo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sosiaalinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ahkera"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-rohkea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ylpea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yksinainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-samanlainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-naimisissa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-nykyaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-remontoida"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-siivota"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-korjata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vuotaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lammittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sisustaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sijaita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hairita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-irtisanoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vuokrata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-asentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-pakata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vuokralainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vuokranantaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-isannoitsija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-taloyhtio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-takuuvuokra"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kerros"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-keittio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kylpyhuone"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kellari"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-huoltoyhtio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sahko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-melu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-asukas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-muutto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sijainti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kunto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tilava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hiljainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-valoisa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kalustettu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-siisti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-keskeinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-rikki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lahistolla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tilata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hyvittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-korvata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-veloittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-toimittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-peruuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jonottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-saastaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suositella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sovittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-valita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tarjota"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-alennus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tarjous"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-takuu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-asiakaspalvelija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-valikoima"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lasku"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-erapaiva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vakuutus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ajanvaraus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-laatu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-maksutapa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kateinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kampaaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-noutopiste"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-palaute"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-edullinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-viallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ilmainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-loppuunmyyty"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sahkoinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-asiantunteva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-voimassa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-saatavilla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-esiintya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jarjestaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-voittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-havita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-laulaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tanssia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-maalata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-juhlia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-harjoitella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-rentoutua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ihailla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kehua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-esitys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kirjailija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-nayttelija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yleiso"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-perinne"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-juhlapyha"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-elokuva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kilpailu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-joukkue"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-soitin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-taide"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-konsertti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ohjelma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-osallistumismaksu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jasen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tunnelma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vapaa-aika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suosittu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tylsa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jannittava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-perinteinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-maksullinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hauska"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-mieluummin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-matkustaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kaantya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ylittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-pysahtya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-nousta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-viivastya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-peruuntua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-pysakoida"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-noudattaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-majoittua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ehtia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suunnitella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-aikataulu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-matkustaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-maaranpaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-risteys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kyyti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-reitti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-onnettomuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tietyo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-nopeusrajoitus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-majoitus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ruuhka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vaihto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-liikenne"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-nahtavyys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-matkatavarat"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suora"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-turvallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-myohainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lahin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-perilla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-etukateen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-taynna"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-myohassa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sairastua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-parantua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-levata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-loukata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hengittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-liikkua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-mitata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hoitaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sarkea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-valttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-toipua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vasya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lopettaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-potilas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sairaanhoitaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-resepti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kipu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-flunssa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-verenpaine"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hoito"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-leikkaus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ruokavalio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-unettomuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tutkimus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-rokotus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sivuvaikutus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-paino"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-paivystys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-terve"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vasynyt"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kipea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-raskaana"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kiireellinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vakava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-terveellinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kunnolla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyoskennella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-palkata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-irtisanoutua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-neuvotella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-johtaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ansaita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kehittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-perehtya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-allekirjoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hyvaksya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kouluttautua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vastata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyonantaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyontekija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-esihenkilo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-palkka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyopaikkailmoitus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hakemus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-haastattelu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ammatti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ala"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-palaveri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyovuoro"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-osaaminen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-harjoittelu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyokaveri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyottomyys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-elake"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yrittaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyoton"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-osa-aikainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kokenut"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-joustava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kiireinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vastuullinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-toissa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suojella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-saastuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kuluttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-heittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-istuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kerata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kasvattaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sataa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tuulla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sulaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jaatya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lisaantya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hyodyntaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ilmasto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-luonto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-energia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kierratys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jate"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-elain"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kasvi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jarvi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-saari"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-myrsky"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-pakkanen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lampotila"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-paasto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sade"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kasvisruoka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-uusiutuva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-puhdas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-haitallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kestava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sateinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-liukas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kaytetty"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ulkona"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-aanestaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-paattaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vaatia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kieltaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sallia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-myontaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tukea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vastustaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kannattaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-rakentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tiedottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ilmoittautua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kansalainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kunta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vaalit"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-laki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-oikeus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-velvollisuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vero"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tuki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kokous"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yhdistys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vapaaehtoistyo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tasa-arvo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-maahanmuuttaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-viranomainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lomake"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yhteiskunta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tiedote"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-julkinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-pakollinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vapaaehtoinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yhteinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-oikeudenmukainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-luotettava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yhdessa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-siksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-joten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-silla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sen-vuoksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-siis"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jotta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kuitenkin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-silti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-toisin-kuin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ellei"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-muuten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lisaksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-seka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-eika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-myoskaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kuten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-eli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-etenkin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ensin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sen-jalkeen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ennen-kuin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-heti-kun"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kunnes"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-samalla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lopulta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-valitettavasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-onneksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-todennakoisesti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ehka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-varmasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suoraan-sanottuna"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-omasta-mielestani"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ylipaataan"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

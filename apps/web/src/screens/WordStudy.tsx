@@ -1,6 +1,7 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { firstAnswer, gapSentence, localDate, markAt, OWN_CUE_MAX_CHARS, OWN_WORD_MAX, pairWords, sessionWords, shuffled, spellingDiff, startWordSession, taskTarget, withOwnCue, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
   type LearnerState, type StudyWord, type WordEvent, type WordMode, type WordSession } from "@hospodar/domain";
+import { wordGrammar } from "../content/lexicon.ts";
 import { isThingPhoto } from "../content/media.ts";
 import { reviewedMarked } from "../content/myWords.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -29,6 +30,12 @@ export const nameable = (w: StudyWord, own: ReadonlyMap<string, StoredWord>): bo
 export function InSentence({ w }: { w: Pick<StudyWord, "sentence_fi" | "mark"> }): ReactNode {
   const m = markAt(w.sentence_fi, w.mark);
   return m ? <>{w.sentence_fi.slice(0, m.start)}<strong className="word-asked">{w.sentence_fi.slice(m.start, m.end)}</strong>{w.sentence_fi.slice(m.end)}</> : w.sentence_fi;
+}
+
+/** The forms a word is learned with and the question its verb asks (from the app's own words). Shown only beside the answer: they give the stem away. */
+export function WordForms({ fi }: { fi: string }) {
+  const g = wordGrammar(fi);
+  return g && <p className="word-forms" data-testid="word-forms">{g.forms && <>Форми: <span lang="fi">{g.forms.split(" · ").map((f, i) => <Fragment key={f}>{i > 0 && " · "}<span className="nowrap">{f}</span></Fragment>)}</span></>}{g.forms && g.asks && <br />}{g.asks && <>Питання: <span lang="fi">{g.asks}</span></>}</p>;
 }
 
 /**
@@ -132,6 +139,7 @@ function Answer({ word, store, own, full = false }: { word: StudyWord; store: Wo
       {full ? <>{word.sentence_fi && <p className="word-sentence" lang="fi"><InSentence w={word} /></p>}
         <p>{word.fi !== writeTarget(word) && <>Словникова форма: <span lang="fi">{word.fi}</span> — </>}{word.uk}</p></> : <p className="word-big" data-testid="word-meaning">{word.uk}</p>}
       {word.sentence_uk && <p className="muted">{word.sentence_uk}</p>}
+      <WordForms fi={word.fi} />
       {word.cue && <p>Твоя асоціація: {word.cue}</p>}
       <WordPicture word={word} store={store} own={own} />
     </div>

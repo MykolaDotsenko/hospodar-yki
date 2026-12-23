@@ -192,10 +192,12 @@ test("«Мій словник»: a ready theme set adds chosen words with photos
   await openWords(page);
   await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
   await page.getByRole("button", { name: /^Житло та побут/ }).click();
-  const boxes = page.locator(".word-set input");
+  const boxes = page.getByRole("list", { name: "Предмети з фото" }).getByRole("checkbox");
   const things = page.getByRole("list", { name: "Предмети з фото" }), more = page.locator("details", { hasText: "Фрази й слова" }).last();
+  await page.locator("summary", { hasText: "Предмети з фото" }).click();
+  expect(await things.getByRole("listitem").count()).toBeGreaterThanOrEqual(5);
   await expect(things.getByRole("listitem").locator("img")).toHaveCount(await things.getByRole("listitem").count());      // every thing has its photo
-  await expect(more).not.toHaveAttribute("open", "");                                              // a long set opens in two parts
+  await expect(more).not.toHaveAttribute("open", "");                                              // a long set opens part by part
   await more.locator("summary").click();
   await expect(more.getByRole("checkbox").first()).toBeVisible();
   await more.locator("summary").click();
@@ -254,6 +256,7 @@ test("«Що на фото?»: only the photo of the thing asks for its name; th
   await openWords(page);
   await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
   await page.getByRole("button", { name: /^Житло та побут/ }).click();
+  await page.locator("summary", { hasText: "Предмети з фото" }).click();
   await page.getByRole("checkbox", { name: /^avain — / }).check();
   await page.getByRole("checkbox", { name: /^hissi — / }).check();
   await page.locator("summary", { hasText: "Фрази й слова" }).click();
@@ -266,6 +269,7 @@ test("«Що на фото?»: only the photo of the thing asks for its name; th
   await expect(start).toHaveCount(0);                                                              // two things are not a session yet
   await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
   await page.getByRole("button", { name: /^Житло та побут/ }).click();
+  await page.locator("summary", { hasText: "Предмети з фото" }).click();
   await page.getByRole("checkbox", { name: /^lukko — / }).check();
   await page.getByRole("button", { name: "Додати: 1" }).click();
   await page.getByRole("button", { name: "Інші теми" }).click();
@@ -341,4 +345,48 @@ test("«Мій словник» and WEB-07: own words are in the copy of my data
   await openWords(page);
   await expect(page.getByTestId("word-row")).toContainText("naapuri");
   await expect(page.getByTestId("word-count")).toContainText("На сьогодні все. Наступне повторення — завтра");
+});
+
+test("«Слова теми» (R8-16): a theme's own verbs, nouns and adjectives, eight at a tap; the forms and the question of the verb come only after the own answer; the place of the theme opens its set; linking words are a set of their own", async ({ page }) => {
+  await page.clock.install({ time: DAY1 });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("./");
+  await page.getByTestId("place-housing").click();
+  const row = page.getByTestId("place-words");
+  await expect(row).toContainText("обери, які вчити");
+  await row.click();                                                                               // from the theme's place straight to its words
+  await expect(page.getByRole("heading", { level: 1, name: "Житло та побут" })).toBeFocused();
+  for (const part of ["Дієслова", "Іменники", "Прикметники й прислівники", "Предмети з фото", "Фрази й слова з фото"]) await expect(page.locator("summary", { hasText: part })).toHaveCount(1);
+  await page.getByRole("button", { name: "Позначити наступні 8" }).click();
+  await expect(page.getByRole("list", { name: "Дієслова" }).getByRole("checkbox", { checked: true })).toHaveCount(8);
+  await expect(page.getByTestId("word-forms")).toHaveCount(0);
+  expect(await wide(page)).toBeLessThanOrEqual(0);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Додати: 8" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Додано: 8 слів." })).toBeVisible();
+  await page.getByRole("button", { name: "Вчити", exact: true }).click();
+
+  const run = page.getByTestId("word-study");                                                      // the first card: «korjata» gives its stem away only after the answer
+  await expect(run.getByRole("heading", { level: 1 })).toHaveText("Згадай значення");
+  await expect(page.getByTestId("word-forms")).toHaveCount(0);
+  await run.getByRole("button", { name: "Показати значення" }).click();
+  await expect(page.getByTestId("word-forms")).toContainText(/Форми: .+ · .+ · on /);
+  await expect(page.getByTestId("word-forms")).toContainText("Питання: ");
+  expect(await wide(page)).toBeLessThanOrEqual(0);
+  await run.getByRole("button", { name: "Завершити зараз" }).click();
+
+  await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
+  await expect(page.getByRole("button", { name: /^Житло та побут/ })).toContainText("у словнику: 8");
+  await page.getByRole("button", { name: /^Слова, що зв'язують думки/ }).click();
+  await page.locator("summary", { hasText: "Протиставлення й умова" }).click();
+  await page.getByRole("checkbox", { name: /^kuitenkin — / }).check();
+  await page.getByRole("button", { name: "Додати: 1" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Додано: 1 слово." })).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));                       // the bar in its own place, over no row
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Інші теми" }).click();
+  await page.getByRole("button", { name: "До словника" }).click();
+  await page.getByRole("button", { name: /^kuitenkin/ }).click();
+  await expect(page.getByTestId("word-forms")).toHaveCount(0);                                     // a linking word has no forms to learn
 });

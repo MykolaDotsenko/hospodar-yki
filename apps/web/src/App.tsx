@@ -7,7 +7,7 @@ import type { LearnerRepository } from "./storage/learnerRepository.ts";
 import type { ExamHistoryRecord, ExamRepository } from "./storage/examRepository.ts";
 import type { VoiceStore } from "./storage/voiceStore.ts";
 import type { WordStore } from "./storage/wordStore.ts";
-import { studyWords } from "./content/myWords.ts";
+import { studyWords, themeWordCount } from "./content/myWords.ts";
 import { useWords } from "./ui/useWords.ts";
 import { WordCatcher } from "./ui/WordCatcher.tsx";
 import { WordSaverContext } from "./ui/wordSaver.ts";
@@ -295,6 +295,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         {view === "home" && ((snapshot || loadError) && examCycle !== undefined && (words.loaded || words.failed) ? <HomeScreen state={snapshot?.state ?? null} guide={showGuide} go={v => goTo(v)} openPlace={id => { setPlace(id); goTo("place"); }}
           session={session} onSession={setSession} start={(v, id, course) => goTo(v, id, false, null, course ?? null)} goals={goals} onGoals={setGoals} examCycle={examCycle} words={allWords} /> : loadingScreen)}
         {view === "place" && place && snapshot && <PlaceScreen id={place} state={snapshot.state} guide={showGuide} onHome={() => goTo("home")}
+          words={EMPTY_IN_RELEASE.words || !words.loaded ? null : { ...themeWordCount(place, allWords), open: () => goTo("words", `set:${place}`) }}
           open={(v, id, note) => goTo(v, id, false,
             note ? { place: places.find(p => p.id === place)?.title_uk ?? "", text: note } : null)} />}
         {view === "course" && !EMPTY_IN_RELEASE.course && snapshot && <CourseScreen unitId={startId} state={snapshot.state} goals={goals} onGoals={setGoals} onHome={() => goTo("home")}

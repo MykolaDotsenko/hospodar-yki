@@ -55,6 +55,7 @@ ROWS: dict[str, object] = {
     "knowledge/dictionaries/b1/contextual-chunks-v1.json": "items",
     "knowledge/dictionaries/b1/rektio-v1.json": "items",
     "knowledge/dictionaries/b1/object-words-v1.json": "items",
+    "knowledge/dictionaries/b1/theme-words-v1.json": "items",
     "knowledge/dictionaries/b1/instruction-words-v1.json": "items",
     f"{B1}/contextual/dialogues-v1.json": "items",
     f"{B1}/contextual/negotiation-moves-v1.json": None,
