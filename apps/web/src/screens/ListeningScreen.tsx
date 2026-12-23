@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "re
 import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, scheduleMarkedWords, startListening,
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError, knownTaskIds } from "@hospodar/domain";
 import { alternatesFor, anchorsFor, creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, novellaLessons, videoLessonOf, videoLessons, type LiveVoice } from "../content/listening.ts";
+import { briefSets, briefsNext } from "../content/briefs.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { listeningPayload, validListeningDraft } from "../storage/listeningDraft.ts";
@@ -37,12 +38,13 @@ const mediaContext = (s: ListeningSession): MediaContext => s.phase === "listen"
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ListeningDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back }: {
+export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back, onBriefs }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
   /** Opened from a place: start this lesson (an unfinished draft still wins and is resumed first). */
   initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
+  /** «Коротко на слух»: one set of short recordings, or (null) their list. */ onBriefs?: (id: string | null) => void;
 }) {
   const [selected, setSelected] = useState<ListeningLesson | null>(() => listeningLessons.find(l => l.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -109,7 +111,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
       audioUrl={mediaFor(dicto.lesson).audio!} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
   }
-  const done = knownTaskIds(snapshot.state);
+  const done = knownTaskIds(snapshot.state), brief = briefsNext(snapshot.state);
   // Captions written line by line are too short for a dictogloss passage.
   const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0 && lineCaptions(l).length === 0 && mediaFor(l).audio !== null);
   const recordings = listeningLessons.filter(l => !liveVoiceOf(l));
@@ -118,6 +120,22 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     <section className="panel" data-accent="listening" aria-labelledby="lst-title">
       <Eyebrow accent="listening">Навчання · аудіювання</Eyebrow>
       <h1 id="lst-title">Обери запис</h1>
+      {onBriefs && (
+        <>
+          <h2>Коротко на слух</h2>
+          <p className="muted">Голосові повідомлення, оголошення, новини й реклама, до пів хвилини: про що йдеться і точні дані — час, ціна, номер.</p>
+          <ul className="choices" aria-label="Коротко на слух">
+            {brief && <li><button type="button" className="choice" data-opens={`briefs:${brief.set.id}`} onClick={() => onBriefs(brief.set.id)}>
+              <span>{brief.set.title_uk}</span>
+              <small>{brief.set.level} · {brief.due ? "перевірка сьогодні: нові записи" : "3 короткі записи, далі твоя відповідь"}</small>
+            </button></li>}
+            <li><button type="button" className="choice" data-opens="briefs:all" onClick={() => onBriefs(null)}>
+              <span>Усі короткі записи</span>
+              <small>{countUk(briefSets.length, ["набір", "набори", "наборів"])}, по одному на кожну тему</small>
+            </button></li>
+          </ul>
+        </>
+      )}
       {videoLessons.length > 0 && (
         <>
           <h2>Живі люди на відео</h2>

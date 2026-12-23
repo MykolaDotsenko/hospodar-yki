@@ -1,0 +1,1420 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Voicemails, notices, news items and advertisements of 8-45 seconds for LEARN «Коротко на слух». Not an exam recording.",
+  "texts": "learning/exercises/b1/listening/short-recordings-v1.json",
+  "synthetic": true,
+  "speakers": 1,
+  "checked_by_ear": false,
+  "voice": {
+    "name": "Piper fi-harri-low",
+    "model_sha256": "208847719a1906e2af69dfabc3be4f192536beb1394e253e294690a8ea239853",
+    "sample_rate_hz": 16000,
+    "source": "https://github.com/rhasspy/piper/releases/tag/v0.0.2",
+    "dataset_licence": "CC0-1.0"
+  },
+  "limits": "One synthetic voice reads every caller, station and radio item: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
+  "sentences": "[start, end] of each sentence in seconds, in the order of the text",
+  "total_seconds": 899.68,
+  "total_bytes": 4484489,
+  "items": [
+    {
+      "id": "br-housing-1",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-housing-1.ogg",
+      "duration_seconds": 22.39,
+      "bytes": 109785,
+      "sha256": "bcb1b7caabc36f7d1041c892692167af10ed03436a4c28d84bf90e37439c37a7",
+      "text_sha256": "0b401beeda3703831c00b4cde5a796c1c400389a9613a5ff9987a1dabaecaeed",
+      "sentences": [
+        [
+          0.0,
+          3.7
+        ],
+        [
+          4.15,
+          7.11
+        ],
+        [
+          7.56,
+          11.2
+        ],
+        [
+          11.65,
+          15.08
+        ],
+        [
+          15.53,
+          19.11
+        ],
+        [
+          19.56,
+          22.39
+        ]
+      ]
+    },
+    {
+      "id": "br-housing-2",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-housing-2.ogg",
+      "duration_seconds": 23.61,
+      "bytes": 118886,
+      "sha256": "cf65743dfbb653d7442d8bce08342ea5732d21ce30e9b440d7b8a10d830b302d",
+      "text_sha256": "38225596661cf980ef4dfc67db36a8d69e8ab04d96caf8a5257ccbdce3832fec",
+      "sentences": [
+        [
+          0.0,
+          1.58
+        ],
+        [
+          2.03,
+          5.04
+        ],
+        [
+          5.49,
+          10.58
+        ],
+        [
+          11.03,
+          17.46
+        ],
+        [
+          17.91,
+          20.54
+        ],
+        [
+          20.99,
+          23.61
+        ]
+      ]
+    },
+    {
+      "id": "br-housing-3",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-housing-3.ogg",
+      "duration_seconds": 23.53,
+      "bytes": 116703,
+      "sha256": "1f1700523842a3ab973b4e301d727283a729017fa0319237b9827a0e3eae2d3d",
+      "text_sha256": "f24a46146cacd07e85ebf462464e516cf2f11844e26f0d8ffe43c641b4f3f75b",
+      "sentences": [
+        [
+          0.0,
+          3.34
+        ],
+        [
+          3.79,
+          8.59
+        ],
+        [
+          9.04,
+          12.98
+        ],
+        [
+          13.43,
+          16.61
+        ],
+        [
+          17.06,
+          23.53
+        ]
+      ]
+    },
+    {
+      "id": "br-housing-4",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-housing-4.ogg",
+      "duration_seconds": 20.06,
+      "bytes": 101228,
+      "sha256": "1bf68332e95b41bf046ffc39f340c33311cd29307e3be5a9d52716ce0b01006a",
+      "text_sha256": "e4e8cb02d90bb10314ade03bbd58bfee6aa5c908b52dd8125f4c2d1256d5ab01",
+      "sentences": [
+        [
+          0.0,
+          4.1
+        ],
+        [
+          4.55,
+          8.88
+        ],
+        [
+          9.33,
+          14.29
+        ],
+        [
+          14.74,
+          16.45
+        ],
+        [
+          16.9,
+          20.06
+        ]
+      ]
+    },
+    {
+      "id": "br-housing-5",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-housing-5.ogg",
+      "duration_seconds": 18.17,
+      "bytes": 90436,
+      "sha256": "3eb74d3806d74fdf49cb8345cdb04d7490100a35d4f487d64a8a192d46a918f7",
+      "text_sha256": "b1329b7f4fc75a8cc632cf261ac23101dd0c549b98ab8003ede33e23c6d9e0b7",
+      "sentences": [
+        [
+          0.0,
+          3.34
+        ],
+        [
+          3.79,
+          6.59
+        ],
+        [
+          7.04,
+          12.32
+        ],
+        [
+          12.77,
+          14.93
+        ],
+        [
+          15.38,
+          18.17
+        ]
+      ]
+    },
+    {
+      "id": "br-services-1",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-services-1.ogg",
+      "duration_seconds": 19.9,
+      "bytes": 99708,
+      "sha256": "213a716ee2ed74f1b67072e272d09eb45c6685bfd7ff965af4c1bd2ef4949b7e",
+      "text_sha256": "e361f1aa28008651ba25076908f6de62044832b88e1ba6eab26cb262c5f0c885",
+      "sentences": [
+        [
+          0.0,
+          4.91
+        ],
+        [
+          5.36,
+          8.21
+        ],
+        [
+          8.66,
+          12.23
+        ],
+        [
+          12.68,
+          15.91
+        ],
+        [
+          16.36,
+          19.9
+        ]
+      ]
+    },
+    {
+      "id": "br-services-2",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-services-2.ogg",
+      "duration_seconds": 19.78,
+      "bytes": 98810,
+      "sha256": "2da8ad8057f8bac3a956c227a8583fd8cdd35c2ae1e86d57fa0750f6049d655a",
+      "text_sha256": "2a0a915213fb61617961fd77f2e4083cb2d3ce8d874f9a70a03087c0d1a354df",
+      "sentences": [
+        [
+          0.0,
+          2.46
+        ],
+        [
+          2.91,
+          6.8
+        ],
+        [
+          7.25,
+          12.23
+        ],
+        [
+          12.68,
+          15.35
+        ],
+        [
+          15.8,
+          19.78
+        ]
+      ]
+    },
+    {
+      "id": "br-services-3",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-services-3.ogg",
+      "duration_seconds": 19.66,
+      "bytes": 97522,
+      "sha256": "2b34a8afeb6e3530a401d4698c048e131fc81156587cd4b9d9bc84342c0dbbf2",
+      "text_sha256": "bb9c69cc7158a445232e690cf6e686a11c0506d27a5080925abe4fda1a88869d",
+      "sentences": [
+        [
+          0.0,
+          2.61
+        ],
+        [
+          3.06,
+          5.79
+        ],
+        [
+          6.24,
+          9.51
+        ],
+        [
+          9.96,
+          14.42
+        ],
+        [
+          14.87,
+          19.66
+        ]
+      ]
+    },
+    {
+      "id": "br-services-4",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-services-4.ogg",
+      "duration_seconds": 18.94,
+      "bytes": 92837,
+      "sha256": "b1481312d9ca9853369f1622f01ffcaddd0c15231fb22d410c809a682f7804a9",
+      "text_sha256": "2a481dea06eb5a863937bf0fa491870b953b89fca78edbb8348d6ab99c10e2e2",
+      "sentences": [
+        [
+          0.0,
+          2.03
+        ],
+        [
+          2.48,
+          6.32
+        ],
+        [
+          6.77,
+          11.57
+        ],
+        [
+          12.02,
+          14.36
+        ],
+        [
+          14.81,
+          18.94
+        ]
+      ]
+    },
+    {
+      "id": "br-services-5",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-services-5.ogg",
+      "duration_seconds": 17.46,
+      "bytes": 87395,
+      "sha256": "0622ae2b52354cd6bee6c6644fd390e103c8809d4656cf643fd36061e4c2d055",
+      "text_sha256": "dcc616055198a9e018284b958753ca07ead9cab80539d642960f533175675133",
+      "sentences": [
+        [
+          0.0,
+          2.3
+        ],
+        [
+          2.75,
+          6.4
+        ],
+        [
+          6.85,
+          10.2
+        ],
+        [
+          10.65,
+          13.61
+        ],
+        [
+          14.06,
+          17.46
+        ]
+      ]
+    },
+    {
+      "id": "br-travel-1",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-travel-1.ogg",
+      "duration_seconds": 17.99,
+      "bytes": 89743,
+      "sha256": "cc851655d448ec2c825381817167ead612a96be3f0107de03665a94f432b16c6",
+      "text_sha256": "07a65d647458726e8b62a3075f21043bd6260030258a100e7e429016d2a8ef5a",
+      "sentences": [
+        [
+          0.0,
+          5.89
+        ],
+        [
+          6.34,
+          9.81
+        ],
+        [
+          10.26,
+          12.15
+        ],
+        [
+          12.6,
+          15.59
+        ],
+        [
+          16.04,
+          17.99
+        ]
+      ]
+    },
+    {
+      "id": "br-travel-2",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-travel-2.ogg",
+      "duration_seconds": 17.43,
+      "bytes": 85649,
+      "sha256": "17c42b5c6194bcf923059262b92476175c28786fe7e005070883040722402ed8",
+      "text_sha256": "f9aa985293daeb8c6539ddda0e85fa6880b1a280d29fbc81ea34c4d5de63936a",
+      "sentences": [
+        [
+          0.0,
+          2.16
+        ],
+        [
+          2.61,
+          7.54
+        ],
+        [
+          7.99,
+          11.28
+        ],
+        [
+          11.73,
+          14.37
+        ],
+        [
+          14.82,
+          17.43
+        ]
+      ]
+    },
+    {
+      "id": "br-travel-3",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-travel-3.ogg",
+      "duration_seconds": 18.63,
+      "bytes": 90925,
+      "sha256": "8077953b53d0ab684e03aff030627276c7cb1e2a75e6b291c6394bb99b42abcd",
+      "text_sha256": "55e3f1236d1a2e0e6901f45b5b40a53ee4f792b74715cb7b4e83989e054b9c24",
+      "sentences": [
+        [
+          0.0,
+          3.15
+        ],
+        [
+          3.6,
+          6.56
+        ],
+        [
+          7.01,
+          10.34
+        ],
+        [
+          10.79,
+          14.84
+        ],
+        [
+          15.29,
+          18.63
+        ]
+      ]
+    },
+    {
+      "id": "br-travel-4",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-travel-4.ogg",
+      "duration_seconds": 18.14,
+      "bytes": 89916,
+      "sha256": "117cf9b9af40c4a50d435bbe2613e77bb8c069f7d4ea3abd249264669304c611",
+      "text_sha256": "1bc5a5bf50f39c7f5df3fb2422807041a16faeb5687d21894b71725fd522001f",
+      "sentences": [
+        [
+          0.0,
+          3.41
+        ],
+        [
+          3.86,
+          7.15
+        ],
+        [
+          7.6,
+          11.25
+        ],
+        [
+          11.7,
+          14.49
+        ],
+        [
+          14.94,
+          18.14
+        ]
+      ]
+    },
+    {
+      "id": "br-travel-5",
+      "level": "A2.2",
+      "path": "assets/audio/short-recordings/br-travel-5.ogg",
+      "duration_seconds": 17.85,
+      "bytes": 88836,
+      "sha256": "08e93997d58714f1f5b81abc554ce846a358a6d70b993243f6ebbc9af12d6a06",
+      "text_sha256": "8a8875e533bc44d0911a269358bebbf50cdb52e31b380c87897fd7640db1db27",
+      "sentences": [
+        [
+          0.0,
+          1.22
+        ],
+        [
+          1.67,
+          6.9
+        ],
+        [
+          7.35,
+          10.58
+        ],
+        [
+          11.03,
+          13.48
+        ],
+        [
+          13.93,
+          17.85
+        ]
+      ]
+    },
+    {
+      "id": "br-health-1",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-health-1.ogg",
+      "duration_seconds": 24.18,
+      "bytes": 121633,
+      "sha256": "f6b3a7d5e6d41d52f78be2b1b5f5f2a4486e69586fc31ecc63f78d19eaeb2d96",
+      "text_sha256": "7ce72f339f944915f27f590b6f04e1f0eafb9eabb90b44631d620b21eddc0995",
+      "sentences": [
+        [
+          0.0,
+          2.66
+        ],
+        [
+          3.11,
+          6.53
+        ],
+        [
+          6.98,
+          11.67
+        ],
+        [
+          12.12,
+          21.01
+        ],
+        [
+          21.46,
+          24.18
+        ]
+      ]
+    },
+    {
+      "id": "br-health-2",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-health-2.ogg",
+      "duration_seconds": 24.78,
+      "bytes": 126222,
+      "sha256": "03bd29c7f8a191c818d71eb4cdc9ac81ef86b870dc4eb6d9750775e167136196",
+      "text_sha256": "d8675b4714ead390b1cdd1e9ad48eef23fb8b7eddfe4bade9842d015acdf28a2",
+      "sentences": [
+        [
+          0.0,
+          4.05
+        ],
+        [
+          4.5,
+          8.32
+        ],
+        [
+          8.77,
+          15.56
+        ],
+        [
+          16.01,
+          21.01
+        ],
+        [
+          21.46,
+          24.78
+        ]
+      ]
+    },
+    {
+      "id": "br-health-3",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-health-3.ogg",
+      "duration_seconds": 22.02,
+      "bytes": 109500,
+      "sha256": "26775a7e4e87d82c1b050a86f458c0a3864e4010168c6809d56e2fb1bc632857",
+      "text_sha256": "84511d8af40b062bd223f738944b8aec0f9d311681b0bc1afa23232ba4ae28c7",
+      "sentences": [
+        [
+          0.0,
+          3.57
+        ],
+        [
+          4.02,
+          8.5
+        ],
+        [
+          8.95,
+          12.84
+        ],
+        [
+          13.29,
+          17.78
+        ],
+        [
+          18.23,
+          22.02
+        ]
+      ]
+    },
+    {
+      "id": "br-health-4",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-health-4.ogg",
+      "duration_seconds": 19.59,
+      "bytes": 97028,
+      "sha256": "a68aacd972345158e3f62e951baf61b97365c79611d560a0b9aa64455dc4e56f",
+      "text_sha256": "d6c0746eab8b6edc6ed583fe652dd1e4ce74d90b91becb89a0a34e82a1647d7e",
+      "sentences": [
+        [
+          0.0,
+          2.34
+        ],
+        [
+          2.79,
+          5.62
+        ],
+        [
+          6.07,
+          9.84
+        ],
+        [
+          10.29,
+          14.41
+        ],
+        [
+          14.86,
+          19.59
+        ]
+      ]
+    },
+    {
+      "id": "br-health-5",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-health-5.ogg",
+      "duration_seconds": 21.67,
+      "bytes": 109373,
+      "sha256": "19e7925e3fcd5341ce67e7b3135f1258005d3d066ccd9da951771a0a6c239140",
+      "text_sha256": "b8b017012c377b211ef6332f3dcfec331293f366f2ec66d0618108bf5414c2ec",
+      "sentences": [
+        [
+          0.0,
+          3.33
+        ],
+        [
+          3.78,
+          7.62
+        ],
+        [
+          8.07,
+          11.88
+        ],
+        [
+          12.33,
+          16.36
+        ],
+        [
+          16.81,
+          21.67
+        ]
+      ]
+    },
+    {
+      "id": "br-work-1",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-work-1.ogg",
+      "duration_seconds": 21.85,
+      "bytes": 108369,
+      "sha256": "2011a8afdf6ab685aada8015f2e1d5c5f9e7a8d9d1b13c09cfbd675f3a08ccc5",
+      "text_sha256": "7d32bd7616ee43c3a8061cb8b5b6f3978cb624447f64b95cc90283e87a8dc41a",
+      "sentences": [
+        [
+          0.0,
+          2.88
+        ],
+        [
+          3.33,
+          6.98
+        ],
+        [
+          7.43,
+          12.29
+        ],
+        [
+          12.74,
+          17.88
+        ],
+        [
+          18.33,
+          21.85
+        ]
+      ]
+    },
+    {
+      "id": "br-work-2",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-work-2.ogg",
+      "duration_seconds": 19.66,
+      "bytes": 97337,
+      "sha256": "b6bfcdd3d0ec4784dae240a7764f61b4ca9b3cbf845088528f3eddec97ab8d43",
+      "text_sha256": "67b1fbf0b160ff7ebd4564e52bc0461d55e6eed0c60e584a80640c45e2848c92",
+      "sentences": [
+        [
+          0.0,
+          4.34
+        ],
+        [
+          4.79,
+          7.31
+        ],
+        [
+          7.76,
+          12.84
+        ],
+        [
+          13.29,
+          16.23
+        ],
+        [
+          16.68,
+          19.66
+        ]
+      ]
+    },
+    {
+      "id": "br-work-3",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-work-3.ogg",
+      "duration_seconds": 17.02,
+      "bytes": 81412,
+      "sha256": "4d68f4f6a0a1bb0589b62d48cf75e701d7fbc6d2fe21b0a4c5e5ab5ef1215906",
+      "text_sha256": "02fb6846d100c6ac792e9faa2c13015ae21d97f7a7f6d9d841be85a514b6e461",
+      "sentences": [
+        [
+          0.0,
+          1.82
+        ],
+        [
+          2.27,
+          6.51
+        ],
+        [
+          6.96,
+          9.25
+        ],
+        [
+          9.7,
+          13.72
+        ],
+        [
+          14.17,
+          17.02
+        ]
+      ]
+    },
+    {
+      "id": "br-work-4",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-work-4.ogg",
+      "duration_seconds": 18.2,
+      "bytes": 90061,
+      "sha256": "e27d436613e5ec740dfd1fae28e4b36023699590f486c295a6b438398853cd9b",
+      "text_sha256": "ef95c79c65cf6402c740ab5fc42b6248dc5132849b77d56a27a6f5627a94277e",
+      "sentences": [
+        [
+          0.0,
+          4.16
+        ],
+        [
+          4.61,
+          9.07
+        ],
+        [
+          9.52,
+          12.18
+        ],
+        [
+          12.63,
+          15.77
+        ],
+        [
+          16.22,
+          18.2
+        ]
+      ]
+    },
+    {
+      "id": "br-work-5",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-work-5.ogg",
+      "duration_seconds": 18.68,
+      "bytes": 92363,
+      "sha256": "65e1735fa9a56ff6edf81069c120b7553990f15d3b152606a06abed9cab3a06d",
+      "text_sha256": "d328465c1ccb14e7219d8d75f5a4f24bd8a6e7fd9ecd995e37f0abce46d84249",
+      "sentences": [
+        [
+          0.0,
+          3.33
+        ],
+        [
+          3.78,
+          7.54
+        ],
+        [
+          7.99,
+          12.82
+        ],
+        [
+          13.27,
+          16.1
+        ],
+        [
+          16.55,
+          18.68
+        ]
+      ]
+    },
+    {
+      "id": "br-identity-1",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-identity-1.ogg",
+      "duration_seconds": 20.15,
+      "bytes": 99612,
+      "sha256": "f5c6449a746fd917750a50153839b7a00306038158a0ebc705e5da663e34023a",
+      "text_sha256": "65ab9c1bc534944f06414a31d80d2eb5e49771442ab3edca52a6d0aea4bded66",
+      "sentences": [
+        [
+          0.0,
+          2.34
+        ],
+        [
+          2.79,
+          7.11
+        ],
+        [
+          7.56,
+          11.6
+        ],
+        [
+          12.05,
+          15.01
+        ],
+        [
+          15.46,
+          20.15
+        ]
+      ]
+    },
+    {
+      "id": "br-identity-2",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-identity-2.ogg",
+      "duration_seconds": 20.63,
+      "bytes": 103332,
+      "sha256": "6fa1009b2422fb3aa470faeaf3307746ca82dd0b1d4e5bd16c862f5b767ceaa0",
+      "text_sha256": "dd9c269f67cd2d7291556011518987d14681e0d938416088c7a4d172ad1f0cee",
+      "sentences": [
+        [
+          0.0,
+          4.45
+        ],
+        [
+          4.9,
+          8.26
+        ],
+        [
+          8.71,
+          14.29
+        ],
+        [
+          14.74,
+          18.04
+        ],
+        [
+          18.49,
+          20.63
+        ]
+      ]
+    },
+    {
+      "id": "br-identity-3",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-identity-3.ogg",
+      "duration_seconds": 17.38,
+      "bytes": 85506,
+      "sha256": "4e72e0974ad5b282163613ab808a32dfb5391b24802e801234f6159821f92dbd",
+      "text_sha256": "e233b3609f442d77d9ea82a36b7542fa23bdeea09eb365bf726bec3451fe260b",
+      "sentences": [
+        [
+          0.0,
+          3.04
+        ],
+        [
+          3.49,
+          7.71
+        ],
+        [
+          8.16,
+          11.12
+        ],
+        [
+          11.57,
+          13.67
+        ],
+        [
+          14.12,
+          17.38
+        ]
+      ]
+    },
+    {
+      "id": "br-identity-4",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-identity-4.ogg",
+      "duration_seconds": 17.74,
+      "bytes": 89854,
+      "sha256": "20bd63b194806aaaea501278c59e35a9778b1017a837e82295038289a76fca7e",
+      "text_sha256": "dec6aaa6e22f1288822c26ba7e7b6761e61ef4b1ac8ccf2e174eb4abd581bbc5",
+      "sentences": [
+        [
+          0.0,
+          2.3
+        ],
+        [
+          2.75,
+          5.63
+        ],
+        [
+          6.08,
+          12.02
+        ],
+        [
+          12.47,
+          15.38
+        ],
+        [
+          15.83,
+          17.74
+        ]
+      ]
+    },
+    {
+      "id": "br-identity-5",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-identity-5.ogg",
+      "duration_seconds": 21.54,
+      "bytes": 107367,
+      "sha256": "95898ea86e3b85a80d47d3ec0fc0af88a70760259c9aac5ad68f7e3dd361d34d",
+      "text_sha256": "2c4fabfab52370002a43496f341332c5fb5cb5b28f2011f10b0b6988d78067d5",
+      "sentences": [
+        [
+          0.0,
+          4.26
+        ],
+        [
+          4.71,
+          7.97
+        ],
+        [
+          8.42,
+          10.76
+        ],
+        [
+          11.21,
+          14.68
+        ],
+        [
+          15.13,
+          21.54
+        ]
+      ]
+    },
+    {
+      "id": "br-culture-1",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-culture-1.ogg",
+      "duration_seconds": 21.5,
+      "bytes": 110458,
+      "sha256": "6c07c69625fa6ebe2fc2989bf83775ac0aa3fbc9bf00c06bffcdbf11b3f2a66b",
+      "text_sha256": "ae71908952858dd9f3e2012c4dafb47fe0f8233caf94ea1a69a30d742ee8d55b",
+      "sentences": [
+        [
+          0.0,
+          3.17
+        ],
+        [
+          3.62,
+          7.55
+        ],
+        [
+          8.0,
+          10.68
+        ],
+        [
+          11.13,
+          17.41
+        ],
+        [
+          17.86,
+          21.5
+        ]
+      ]
+    },
+    {
+      "id": "br-culture-2",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-culture-2.ogg",
+      "duration_seconds": 17.43,
+      "bytes": 89258,
+      "sha256": "d2a8b5bf55cddfebedeba51383cb29014d889a33efb8d02ca5d0d56cdbcbdef2",
+      "text_sha256": "e69d9b9eb3a1a8415b927b14267b2927dd023d32189d023edfda2930261bc0d7",
+      "sentences": [
+        [
+          0.0,
+          3.9
+        ],
+        [
+          4.35,
+          7.03
+        ],
+        [
+          7.48,
+          11.48
+        ],
+        [
+          11.93,
+          17.43
+        ]
+      ]
+    },
+    {
+      "id": "br-culture-3",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-culture-3.ogg",
+      "duration_seconds": 19.99,
+      "bytes": 99311,
+      "sha256": "2c22270a7188d81e2b8fba7787caa9b0097bc5e39cc5e4cbef3ca088712516fb",
+      "text_sha256": "f2d7476ec1fdc5cefda64bf99c724d71915b1f095ce0802e09afbc57831a9116",
+      "sentences": [
+        [
+          0.0,
+          3.55
+        ],
+        [
+          4.0,
+          7.2
+        ],
+        [
+          7.65,
+          12.1
+        ],
+        [
+          12.55,
+          15.73
+        ],
+        [
+          16.18,
+          19.99
+        ]
+      ]
+    },
+    {
+      "id": "br-culture-4",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-culture-4.ogg",
+      "duration_seconds": 19.62,
+      "bytes": 96878,
+      "sha256": "13b343a0cdaa6c3375cd15c3edb28a4dbdebc6dcdef0134ca4a2c042187e36b8",
+      "text_sha256": "6e3edca48bf4e961f0e4258ce339d329dceff9ad9b660058384929b1e7a994f6",
+      "sentences": [
+        [
+          0.0,
+          4.83
+        ],
+        [
+          5.28,
+          8.18
+        ],
+        [
+          8.63,
+          12.16
+        ],
+        [
+          12.61,
+          16.04
+        ],
+        [
+          16.49,
+          19.62
+        ]
+      ]
+    },
+    {
+      "id": "br-culture-5",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-culture-5.ogg",
+      "duration_seconds": 16.07,
+      "bytes": 78851,
+      "sha256": "e80de59cba30f7b557f7209a307746e7b0c6e0947922b0b83646c89a7299a472",
+      "text_sha256": "b78c7400a83d9be0f90154925bac090432eb91c9b1a6de3d2a06add8256185c2",
+      "sentences": [
+        [
+          0.0,
+          2.13
+        ],
+        [
+          2.58,
+          7.44
+        ],
+        [
+          7.89,
+          10.58
+        ],
+        [
+          11.03,
+          14.01
+        ],
+        [
+          14.46,
+          16.07
+        ]
+      ]
+    },
+    {
+      "id": "br-environment-1",
+      "level": "B1+",
+      "path": "assets/audio/short-recordings/br-environment-1.ogg",
+      "duration_seconds": 18.36,
+      "bytes": 91668,
+      "sha256": "460402462731a3e98e9b4e9d4542ae050c50f23da9050ab5c03db9b234aa21ac",
+      "text_sha256": "b7017ef84f3f40db6d39b7bae907947cd259c29cbc5c440ea13a32c13e6448e0",
+      "sentences": [
+        [
+          0.0,
+          1.46
+        ],
+        [
+          1.91,
+          6.27
+        ],
+        [
+          6.72,
+          10.61
+        ],
+        [
+          11.06,
+          13.78
+        ],
+        [
+          14.23,
+          18.36
+        ]
+      ]
+    },
+    {
+      "id": "br-environment-2",
+      "level": "B1+",
+      "path": "assets/audio/short-recordings/br-environment-2.ogg",
+      "duration_seconds": 23.85,
+      "bytes": 119029,
+      "sha256": "56345f7560bc960fc1dbae95d06d4973a7b7555144f79ac6a976b5017c9f3684",
+      "text_sha256": "a6999bf656b567352a0879267a6c4a208f7afdff19812fe1c8920958f31dcd83",
+      "sentences": [
+        [
+          0.0,
+          2.61
+        ],
+        [
+          3.06,
+          6.71
+        ],
+        [
+          7.16,
+          14.0
+        ],
+        [
+          14.45,
+          20.04
+        ],
+        [
+          20.49,
+          23.85
+        ]
+      ]
+    },
+    {
+      "id": "br-environment-3",
+      "level": "B1+",
+      "path": "assets/audio/short-recordings/br-environment-3.ogg",
+      "duration_seconds": 21.69,
+      "bytes": 107546,
+      "sha256": "e660aae2047ab1d1805e1da2c423e2fa75e827c9710c0265d96a034e5a360b3d",
+      "text_sha256": "2dcc5dca605b474de9eab49689b41edabcb5ae034ad8f9abb78a6f898a89ee11",
+      "sentences": [
+        [
+          0.0,
+          3.14
+        ],
+        [
+          3.59,
+          7.43
+        ],
+        [
+          7.88,
+          11.76
+        ],
+        [
+          12.21,
+          16.68
+        ],
+        [
+          17.13,
+          21.69
+        ]
+      ]
+    },
+    {
+      "id": "br-environment-4",
+      "level": "B1+",
+      "path": "assets/audio/short-recordings/br-environment-4.ogg",
+      "duration_seconds": 19.27,
+      "bytes": 97088,
+      "sha256": "b4219150b0bdf0507494149323421d4ba63cb3be8d01e7279a5571e3e090c1f5",
+      "text_sha256": "f60870ee87fb7a8334bf41b0af1cd7b918e4f757fcd16f933f9fc254063380c1",
+      "sentences": [
+        [
+          0.0,
+          3.62
+        ],
+        [
+          4.07,
+          6.83
+        ],
+        [
+          7.28,
+          11.81
+        ],
+        [
+          12.26,
+          15.45
+        ],
+        [
+          15.9,
+          19.27
+        ]
+      ]
+    },
+    {
+      "id": "br-environment-5",
+      "level": "B1+",
+      "path": "assets/audio/short-recordings/br-environment-5.ogg",
+      "duration_seconds": 21.56,
+      "bytes": 108529,
+      "sha256": "7af7805530fc3d58c802a92b73578bc63e50b5353ccab8bce1970c21f705faf9",
+      "text_sha256": "42414c73725bfbf26c700cfbdca81f8ddf40b83615281f12dd3ef13c43cbe5d3",
+      "sentences": [
+        [
+          0.0,
+          3.71
+        ],
+        [
+          4.16,
+          6.72
+        ],
+        [
+          7.17,
+          11.7
+        ],
+        [
+          12.15,
+          15.99
+        ],
+        [
+          16.44,
+          21.56
+        ]
+      ]
+    },
+    {
+      "id": "br-society-1",
+      "level": "B1+",
+      "path": "assets/audio/short-recordings/br-society-1.ogg",
+      "duration_seconds": 21.85,
+      "bytes": 108349,
+      "sha256": "e7b686456ad80ef43823304badc0a0dbfbd3bb41b8bb55c6309e92d0f2eb9b4c",
+      "text_sha256": "b746ca25ec5d7a1426d07b0f0cce7d4bd618926ffed4a53f5500ca711467f142",
+      "sentences": [
+        [
+          0.0,
+          4.83
+        ],
+        [
+          5.28,
+          8.77
+        ],
+        [
+          9.22,
+          14.77
+        ],
+        [
+          15.22,
+          18.34
+        ],
+        [
+          18.79,
+          21.85
+        ]
+      ]
+    },
+    {
+      "id": "br-society-2",
+      "level": "B1+",
+      "path": "assets/audio/short-recordings/br-society-2.ogg",
+      "duration_seconds": 20.92,
+      "bytes": 105688,
+      "sha256": "462f0d38c8c1f3ab0ac0fea243389e3c99c5ccf776809ab4f4f0bfc02d23f973",
+      "text_sha256": "169472725552fb11d2225ebd5c335725d8f0d48377026002f508841d6d265b2b",
+      "sentences": [
+        [
+          0.0,
+          4.75
+        ],
+        [
+          5.2,
+          9.57
+        ],
+        [
+          10.02,
+          13.32
+        ],
+        [
+          13.77,
+          17.25
+        ],
+        [
+          17.7,
+          20.92
+        ]
+      ]
+    },
+    {
+      "id": "br-society-3",
+      "level": "B1+",
+      "path": "assets/audio/short-recordings/br-society-3.ogg",
+      "duration_seconds": 20.06,
+      "bytes": 100181,
+      "sha256": "3c5faefa2271916329b7a2f019a0f203443bdc590bf3d8a162d8d7529c1db233",
+      "text_sha256": "0ff10821e16cfdfc5c673f580d6e7af3e6412ea4a6285ddb5ae30c8c6d8301fa",
+      "sentences": [
+        [
+          0.0,
+          2.91
+        ],
+        [
+          3.36,
+          8.19
+        ],
+        [
+          8.64,
+          11.6
+        ],
+        [
+          12.05,
+          16.1
+        ],
+        [
+          16.55,
+          20.06
+        ]
+      ]
+    },
+    {
+      "id": "br-society-4",
+      "level": "B1+",
+      "path": "assets/audio/short-recordings/br-society-4.ogg",
+      "duration_seconds": 20.14,
+      "bytes": 101266,
+      "sha256": "0140942597b4ffe164832067d4b43c92fa29899a0ccb83a90897f28f050f6ea1",
+      "text_sha256": "8263db9e06e952e7827c2a113e7e65da6673f4e517cb077a22e5bfed1c960806",
+      "sentences": [
+        [
+          0.0,
+          1.49
+        ],
+        [
+          1.94,
+          6.1
+        ],
+        [
+          6.55,
+          12.0
+        ],
+        [
+          12.45,
+          14.98
+        ],
+        [
+          15.43,
+          20.14
+        ]
+      ]
+    },
+    {
+      "id": "br-society-5",
+      "level": "B1+",
+      "path": "assets/audio/short-recordings/br-society-5.ogg",
+      "duration_seconds": 18.74,
+      "bytes": 93041,
+      "sha256": "5407a166f266192af30b30058da59e80e5c98ea4cf7fc4d7026b9eddc7837ee2",
+      "text_sha256": "3e0aa2aa0ada10a2f843d93b390848bc4ab4d0727c9dd361acb06662000d18f5",
+      "sentences": [
+        [
+          0.0,
+          2.69
+        ],
+        [
+          3.14,
+          7.59
+        ],
+        [
+          8.04,
+          10.58
+        ],
+        [
+          11.03,
+          14.97
+        ],
+        [
+          15.42,
+          18.74
+        ]
+      ]
+    }
+  ]
+}

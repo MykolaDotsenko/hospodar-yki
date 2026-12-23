@@ -37,7 +37,7 @@ import { DIAGNOSTIC_SKILLS_UK, diagnosticFinished } from "../content/diagnostic.
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "words" | "course" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "words" | "course" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const SKILL_WHAT: Record<Skill, string> = {
@@ -70,6 +70,8 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
       why: `Чому зараз: минув тиждень після цих звуків. Нові голоси показують, чи чуєш саме звук, а не знайомий запис.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "voices") return { title: `Послухай нові речення двома голосами: «${moves.form!.title_uk}».`, go: "voices", cta: "Послухати нові речення", form: moves.form,
         why: `Чому зараз: минув тиждень після цього набору. Нові речення показують, чи розумієш на слух, а не пам'ятаєш текст.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "briefs") return { title: `Послухай нові короткі записи: «${moves.form!.title_uk}».`, go: "briefs", cta: "Послухати нові записи", form: moves.form,
+        why: `Чому зараз: минув тиждень після цього набору. Нові записи показують, чи чуєш зміст і точні дані без тексту.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "scenes") return { title: `Скажи з пам'яті репліки зі сцени «${moves.form!.title_uk}».`, go: "scenes", cta: "Згадати репліки", form: moves.form,
         why: `Чому зараз: минув тиждень після цієї сцени. Без відео й тексту видно, що з розмови вже твоє.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       return { title: `Перевір на нових реченнях, без правила: «${moves.form!.title_uk}».`, go: moves.form!.view, cta: "Перевірити форму", form: moves.form,

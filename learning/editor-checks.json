@@ -8953,6 +8953,76 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-lyhyesti",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-lyhyesti.md",
+      "not_checked_uk": "Перевірено 45 коротких текстів, їхні питання, прийнятні форми відповіді й переклади, а також три теми курсу, куди додано ці набори. Записи синтетичні: на слух їх ніхто не перевіряв, лише машинне розпізнавання. Ціни й платня – правдоподібні, але не звірені з джерелом.",
+      "files": [
+        "learning/exercises/b1/listening/short-recordings-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-housing"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-services"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-travel"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-health"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-work"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-identity"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-culture"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-environment"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-travel"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

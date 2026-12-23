@@ -1,0 +1,1877 @@
+{
+  "schema_version": "1.0.0",
+  "id": "short-recordings-2026-12",
+  "mode": "LEARN",
+  "created_at": "2026-12-23",
+  "title": "Hospodar YKI — «Коротко на слух»: voicemails, notices, news items, advertisements",
+  "purpose": "LEARN: a recording of 15-35 seconds is heard for what it is about and for exact things the learner writes down (a time, a price, a number, a day); a missed one is heard again at its own place before the text and the key; a set ends in an own reply. Seven days later two new recordings. The text is what is said, so numbers are words. One synthetic voice reads everything (assets/audio/short-recordings). No level claim, no EXAM item.",
+  "method_ids": [
+    "yki-constructive-alignment",
+    "evidence-guided-listening",
+    "prompted-self-repair",
+    "spaced-retrieval"
+  ],
+  "origin": "original_hospodar_editorial_text",
+  "is_official_exam_content": false,
+  "rights": "project_original",
+  "sets": [
+    {
+      "id": "br-housing",
+      "level": "A2.2",
+      "place": "housing",
+      "title_uk": "Вода, оренда, кран",
+      "briefs": [
+        {
+          "id": "br-housing-1",
+          "genre": "notice",
+          "situation_uk": "Автоматичний дзвінок від водоканалу. Дізнайся, коли не буде води і що зробити заздалегідь.",
+          "text_fi": "Hyvä asiakas, tämä on vesilaitoksen tiedote. Kotikadulla korjataan putkea keskiviikkona. Vesi on poikki kello yhdeksästä neljääntoista. Ottakaa vettä astioihin jo edellisenä iltana. Kun vesi palaa, se voi olla hetken ruskeaa. Antakaa sen juosta noin kymmenen minuuttia.",
+          "translation_uk": "Шановний клієнте, це повідомлення водоканалу. У середу на вулиці Kotikatu ремонтують трубу. Води не буде з дев'ятої до чотирнадцятої. Наберіть води в посуд ще напередодні ввечері. Коли вода з'явиться, вона якийсь час може бути коричнева. Дайте їй стекти хвилин десять.",
+          "gist": {
+            "prompt_fi": "Mitä asukkaan kannattaa tehdä tiistai-iltana?",
+            "options_fi": [
+              "Ottaa vettä talteen",
+              "Antaa veden juosta",
+              "Sulkea kaikki hanat"
+            ],
+            "correct_index": 0,
+            "evidence_fi": "Ottakaa vettä astioihin jo edellisenä iltana",
+            "why_uk": "Ремонт у середу, а води радять набрати напередодні ввечері, тобто у вівторок. Дати воді стекти треба вже потім, коли вона з'явиться."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan vettä ei tule?",
+              "kind": "hours",
+              "answer_fi": "9–14",
+              "accepted_fi": [
+                "9–2"
+              ],
+              "evidence_fi": "kello yhdeksästä neljääntoista"
+            },
+            {
+              "prompt_fi": "Kuinka monta minuuttia veden pitää lopuksi juosta?",
+              "kind": "number",
+              "answer_fi": "10",
+              "accepted_fi": [],
+              "evidence_fi": "noin kymmenen minuuttia"
+            }
+          ]
+        },
+        {
+          "id": "br-housing-2",
+          "genre": "ad",
+          "situation_uk": "Ти шукаєш квартиру й чуєш рекламу. Запиши ціну й час перегляду.",
+          "text_fi": "Etsitkö uutta kotia? Nyt on vapaana valoisa kaksio Rantatiellä. Asunnossa on viisikymmentäkaksi neliötä ja lasitettu parveke. Vuokra on seitsemänsataakahdeksankymmentä euroa kuukaudessa, ja vesi kuuluu hintaan. Esittely on sunnuntaina puoli kaksi. Autopaikasta maksetaan erikseen.",
+          "translation_uk": "Шукаєш нову домівку? Вільна світла двокімнатна квартира на Rantatie. У квартирі 52 квадратні метри й засклений балкон. Оренда – 780 євро на місяць, вода входить у ціну. Перегляд – у неділю о пів на другу. За місце для авто платять окремо.",
+          "gist": {
+            "prompt_fi": "Mitä vuokra sisältää?",
+            "options_fi": [
+              "Autopaikan",
+              "Veden",
+              "Internetin"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "vesi kuuluu hintaan",
+            "why_uk": "Вода входить у ціну, а за місце для авто платять окремо."
+          },
+          "details": [
+            {
+              "prompt_fi": "Paljonko vuokra on kuukaudessa?",
+              "kind": "price",
+              "answer_fi": "780",
+              "accepted_fi": [],
+              "evidence_fi": "seitsemänsataakahdeksankymmentä euroa"
+            },
+            {
+              "prompt_fi": "Mihin aikaan esittely alkaa?",
+              "kind": "time",
+              "answer_fi": "13.30",
+              "accepted_fi": [
+                "1.30"
+              ],
+              "evidence_fi": "puoli kaksi"
+            },
+            {
+              "prompt_fi": "Kuinka monta neliötä asunnossa on?",
+              "kind": "number",
+              "answer_fi": "52",
+              "accepted_fi": [],
+              "evidence_fi": "viisikymmentäkaksi neliötä"
+            }
+          ]
+        },
+        {
+          "id": "br-housing-3",
+          "genre": "voicemail",
+          "situation_uk": "Майстер залишив тобі голосове повідомлення про кран на кухні. Дізнайся, коли він прийде і як йому подзвонити.",
+          "text_fi": "Hei, täällä Petri Laine kiinteistöhuollosta. Tulin tänään korjaamaan keittiön hanaa, mutta kukaan ei ollut kotona. Tulen uudelleen torstaina varttia yli kahdeksan aamulla. Jos aika ei sovi, soittakaa minulle huomenna. Numeroni on nolla neljäkymmentä, viisi viisi viisi, nolla yksi, kaksikymmentäkolme.",
+          "translation_uk": "Вітаю, це Петрі Лайне з обслуговування будинку. Я приходив сьогодні лагодити кран на кухні, але вдома нікого не було. Прийду ще раз у четвер о чверть на дев'яту ранку. Якщо час не підходить, подзвоніть мені завтра. Мій номер 040 555 01 23.",
+          "gist": {
+            "prompt_fi": "Miksi hana ei ole vielä kunnossa?",
+            "options_fi": [
+              "Petrillä ei ollut uutta hanaa",
+              "Petri ei löytänyt osoitetta",
+              "Asunnossa ei ollut ketään"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "kukaan ei ollut kotona",
+            "why_uk": "Kukaan ei ollut kotona – вдома нікого не було, тож Петрі прийде ще раз."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan Petri tulee torstaina?",
+              "kind": "time",
+              "answer_fi": "8.15",
+              "accepted_fi": [],
+              "evidence_fi": "varttia yli kahdeksan"
+            },
+            {
+              "prompt_fi": "Mikä on Petrin puhelinnumero?",
+              "kind": "phone",
+              "answer_fi": "040 555 01 23",
+              "accepted_fi": [],
+              "evidence_fi": "nolla neljäkymmentä, viisi viisi viisi, nolla yksi, kaksikymmentäkolme"
+            }
+          ]
+        }
+      ],
+      "reply_uk": "Четвер зранку тобі не підходить. Залиш Петрі повідомлення: хто ти, чому дзвониш і коли тобі зручно.",
+      "reply_fi": "Soita Petrille ja ehdota toista aikaa.",
+      "delayed_check": {
+        "briefs": [
+          {
+            "id": "br-housing-4",
+            "genre": "notice",
+            "situation_uk": "Автоматичний дзвінок від служби, що обслуговує твій будинок. Дізнайся, що не працюватиме і який новий код.",
+            "text_fi": "Hyvät asukkaat, talon hissi huolletaan ensi viikolla. Hissi ei ole käytössä tiistaina kello kahdeksasta kahteentoista. Jos tarvitsette apua portaissa, ilmoittakaa siitä huoltoon maanantaina. Myös ovikoodi vaihtuu. Uusi koodi on neljä seitsemän nolla kaksi.",
+            "translation_uk": "Шановні мешканці, наступного тижня в будинку обслуговують ліфт. У вівторок ліфт не працює з восьмої до дванадцятої. Якщо вам потрібна допомога на сходах, повідомте про це службу обслуговування будинку в понеділок. Змінюється і код дверей. Новий код – 4702.",
+            "gist": {
+              "prompt_fi": "Miksi joku voi tarvita apua tiistaina?",
+              "options_fi": [
+                "Hissi ei toimi",
+                "Ovi ei aukea",
+                "Portaita korjataan"
+              ],
+              "correct_index": 0,
+              "evidence_fi": "Hissi ei ole käytössä tiistaina",
+              "why_uk": "Ліфт не працює, тому доведеться йти сходами."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mihin aikaan huolto tehdään tiistaina?",
+                "kind": "hours",
+                "answer_fi": "8–12",
+                "accepted_fi": [],
+                "evidence_fi": "kello kahdeksasta kahteentoista"
+              },
+              {
+                "prompt_fi": "Mikä on uusi ovikoodi?",
+                "kind": "phone",
+                "answer_fi": "4702",
+                "accepted_fi": [],
+                "evidence_fi": "neljä seitsemän nolla kaksi"
+              }
+            ]
+          },
+          {
+            "id": "br-housing-5",
+            "genre": "voicemail",
+            "situation_uk": "Сусідка залишила повідомлення про твою посилку. Дізнайся, коли й куди по неї зайти.",
+            "text_fi": "Moi, täällä Salla kolmannesta kerroksesta. Sinun pakettisi tuotiin vahingossa meille. Olen kotona tänään kuudesta eteenpäin, joten voit hakea sen illalla. Huomenna aamulla lähden matkalle. Asuntoni numero on kolmekymmentäneljä.",
+            "translation_uk": "Привіт, це Салла з третього поверху. Твою посилку помилково принесли нам. Я сьогодні вдома від шостої, тож можеш забрати її ввечері. Завтра вранці я їду в подорож. Номер моєї квартири – 34.",
+            "gist": {
+              "prompt_fi": "Miksi paketti kannattaa hakea jo tänään?",
+              "options_fi": [
+                "Paketti palautetaan postiin",
+                "Salla on lähdössä matkalle",
+                "Salla muuttaa toiseen taloon"
+              ],
+              "correct_index": 1,
+              "evidence_fi": "Huomenna aamulla lähden matkalle",
+              "why_uk": "Завтра вранці Салли вже не буде вдома."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mistä kellonajasta alkaen Salla on kotona tänään?",
+                "kind": "time",
+                "answer_fi": "18.00",
+                "accepted_fi": [
+                  "6.00"
+                ],
+                "evidence_fi": "kuudesta eteenpäin"
+              },
+              {
+                "prompt_fi": "Mikä on Sallan asunnon numero?",
+                "kind": "number",
+                "answer_fi": "34",
+                "accepted_fi": [],
+                "evidence_fi": "kolmekymmentäneljä"
+              }
+            ]
+          }
+        ],
+        "reply_uk": "Передзвони Саллі: подякуй і скажи, о котрій зайдеш.",
+        "reply_fi": "Soita Sallalle, kiitä ja kerro, milloin tulet."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:cf219de6173f42ac7a915588198f8ec2583d7eb514af37497cc07899a8e9dc33"
+      }
+    },
+    {
+      "id": "br-services",
+      "level": "A2.2",
+      "place": "services",
+      "title_uk": "Магазин, шини, книжка",
+      "briefs": [
+        {
+          "id": "br-services-1",
+          "genre": "notice",
+          "situation_uk": "Ти в універмазі й чуєш оголошення. Дізнайся, що сьогодні інакше і де заплатити.",
+          "text_fi": "Hyvät asiakkaat, tavaratalomme suljetaan tänään tavallista aikaisemmin. Ovet menevät kiinni kello kuusitoista. Kassat palvelevat teitä ensimmäisessä kerroksessa. Huomenna avaamme taas normaalisti kello yhdeksän. Kahvila on tällä viikolla suljettu remontin vuoksi.",
+          "translation_uk": "Шановні покупці, сьогодні наш універмаг зачиняється раніше, ніж звичайно. Двері зачиняють о шістнадцятій. Каси працюють на першому поверсі. Завтра відчиняємося як завжди о дев'ятій. Кафе цього тижня зачинене через ремонт.",
+          "gist": {
+            "prompt_fi": "Mikä on tänään toisin kuin tavallisesti?",
+            "options_fi": [
+              "Tavarat ovat alennuksessa",
+              "Kauppa menee kiinni aikaisemmin",
+              "Kahvila on auki pidempään"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "suljetaan tänään tavallista aikaisemmin",
+            "why_uk": "Сьогодні зачиняються раніше. Про знижки не сказано, а кафе зачинене."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan ovet suljetaan tänään?",
+              "kind": "time",
+              "answer_fi": "16.00",
+              "accepted_fi": [
+                "4.00"
+              ],
+              "evidence_fi": "kello kuusitoista"
+            },
+            {
+              "prompt_fi": "Missä kerroksessa voi maksaa?",
+              "kind": "word",
+              "answer_fi": "ensimmäisessä",
+              "accepted_fi": [
+                "ensimmäisessä kerroksessa",
+                "ensimmäinen",
+                "1",
+                "1. kerroksessa",
+                "1. kerros",
+                "ensimmäinen kerros",
+                "1 kerros",
+                "1 kerroksessa",
+                "1. krs",
+                "1 krs",
+                "yksi"
+              ],
+              "evidence_fi": "ensimmäisessä kerroksessa"
+            }
+          ]
+        },
+        {
+          "id": "br-services-2",
+          "genre": "ad",
+          "situation_uk": "Тобі треба поміняти шини. Запиши ціну й години роботи.",
+          "text_fi": "Nyt on aika vaihtaa talvirenkaat! Rengasliike Mäkinen vaihtaa renkaat ilman ajanvarausta. Hinta on kolmekymmentäyhdeksän euroa, ja työ kestää vain puoli tuntia. Tarjous on voimassa lokakuun loppuun. Tervetuloa arkisin kello kahdeksasta seitsemääntoista.",
+          "translation_uk": "Час міняти шини на зимові! Шинний сервіс Mäkinen міняє шини без запису. Ціна – 39 євро, а робота триває лише пів години. Пропозиція діє до кінця жовтня. Запрошуємо в будні з восьмої до сімнадцятої.",
+          "gist": {
+            "prompt_fi": "Mitä mainoksessa luvataan?",
+            "options_fi": [
+              "Auto haetaan kotoa",
+              "Renkaat pestään samalla",
+              "Aikaa ei tarvitse varata"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "ilman ajanvarausta",
+            "why_uk": "Ilman ajanvarausta – «без запису». Про решту в рекламі не сказано."
+          },
+          "details": [
+            {
+              "prompt_fi": "Paljonko renkaiden vaihto maksaa?",
+              "kind": "price",
+              "answer_fi": "39",
+              "accepted_fi": [],
+              "evidence_fi": "kolmekymmentäyhdeksän euroa"
+            },
+            {
+              "prompt_fi": "Mihin aikaan liike on auki arkisin?",
+              "kind": "hours",
+              "answer_fi": "8–17",
+              "accepted_fi": [
+                "8–5"
+              ],
+              "evidence_fi": "kello kahdeksasta seitsemääntoista"
+            },
+            {
+              "prompt_fi": "Minkä kuukauden loppuun asti tarjous on voimassa?",
+              "kind": "word",
+              "answer_fi": "lokakuun",
+              "accepted_fi": [
+                "lokakuu",
+                "lokakuun loppuun",
+                "lokakuussa",
+                "lokakuun loppuun asti"
+              ],
+              "evidence_fi": "lokakuun loppuun"
+            }
+          ]
+        },
+        {
+          "id": "br-services-3",
+          "genre": "voicemail",
+          "situation_uk": "Книгарня залишила тобі повідомлення. Дізнайся, скільки платити і який номер назвати.",
+          "text_fi": "Hei, täällä Anna kirjakaupasta. Tilaamanne sanakirja on nyt saapunut. Muistattehan noutaa sen tämän viikon loppuun mennessä. Kirja maksaa kaksikymmentäneljä euroa yhdeksänkymmentä senttiä. Kertokaa kassalla tilausnumero, joka on kuusi kolme kahdeksan yksi.",
+          "translation_uk": "Вітаю, це Анна з книгарні. Словник, який ви замовили, вже надійшов. Не забудьте забрати його до кінця цього тижня. Книжка коштує 24 євро 90 центів. На касі назвіть номер замовлення: 6381.",
+          "gist": {
+            "prompt_fi": "Miksi Anna soittaa?",
+            "options_fi": [
+              "Kirja on loppunut",
+              "Tilattu kirja on tullut",
+              "Lasku on maksamatta"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "Tilaamanne sanakirja on nyt saapunut",
+            "why_uk": "Замовлений словник надійшов, його можна забрати."
+          },
+          "details": [
+            {
+              "prompt_fi": "Paljonko sanakirja maksaa?",
+              "kind": "price",
+              "answer_fi": "24,90",
+              "accepted_fi": [],
+              "evidence_fi": "kaksikymmentäneljä euroa yhdeksänkymmentä senttiä"
+            },
+            {
+              "prompt_fi": "Mikä on tilausnumero?",
+              "kind": "phone",
+              "answer_fi": "6381",
+              "accepted_fi": [],
+              "evidence_fi": "kuusi kolme kahdeksan yksi"
+            }
+          ]
+        }
+      ],
+      "reply_uk": "Цього тижня ти не встигаєш. Залиш Анні повідомлення: попроси притримати книжку для тебе й скажи, коли прийдеш.",
+      "reply_fi": "Soita Annalle ja pyydä lisää aikaa.",
+      "delayed_check": {
+        "briefs": [
+          {
+            "id": "br-services-4",
+            "genre": "ad",
+            "situation_uk": "По радіо реклама перукарні. Запиши номер будинку й ціну.",
+            "text_fi": "Kampaamo Helmi on muuttanut! Uusi osoite on Satamakatu kaksikymmentäyksi. Avajaisviikolla hiustenleikkuu maksaa vain kaksikymmentäkuusi euroa. Varaa aika netistä tai soittamalla. Ensimmäiset asiakkaat saavat hoitoaineen lahjaksi.",
+            "translation_uk": "Перукарня Helmi переїхала! Нова адреса – Satamakatu, 21. Протягом тижня відкриття стрижка коштує лише 26 євро. Запишися онлайн або телефоном. Перші клієнти отримають кондиціонер для волосся в подарунок.",
+            "gist": {
+              "prompt_fi": "Mitä kampaamolle on tapahtunut?",
+              "options_fi": [
+                "Se on vaihtanut omistajaa",
+                "Se on saanut uuden nimen",
+                "Se on vaihtanut paikkaa"
+              ],
+              "correct_index": 2,
+              "evidence_fi": "Kampaamo Helmi on muuttanut",
+              "why_uk": "Перукарня переїхала на нову адресу."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mikä on talon numero Satamakadulla?",
+                "kind": "number",
+                "answer_fi": "21",
+                "accepted_fi": [],
+                "evidence_fi": "Satamakatu kaksikymmentäyksi"
+              },
+              {
+                "prompt_fi": "Paljonko hiustenleikkuu maksaa avajaisviikolla?",
+                "kind": "price",
+                "answer_fi": "26",
+                "accepted_fi": [],
+                "evidence_fi": "kaksikymmentäkuusi euroa"
+              }
+            ]
+          },
+          {
+            "id": "br-services-5",
+            "genre": "voicemail",
+            "situation_uk": "Телефонували з хімчистки щодо твого пальта. Дізнайся, що сталося і коли його забрати.",
+            "text_fi": "Päivää, soitan pesulasta. Takkinne on valmis, mutta yksi tahra ei lähtenyt. Siksi annamme teille alennusta kahdeksan euroa. Olemme avoinna lauantaina kymmenestä kahteen. Kertokaa meille noutonumero seitsemänkymmentäneljä.",
+            "translation_uk": "Добрий день, телефоную з хімчистки. Ваше пальто готове, але одна пляма не вивелася. Тому ми даємо вам знижку 8 євро. У суботу ми працюємо з десятої до другої. Назвіть нам номер для видачі: 74.",
+            "gist": {
+              "prompt_fi": "Miksi asiakas saa alennusta?",
+              "options_fi": [
+                "Takki ei tullut aivan puhtaaksi",
+                "Takki valmistui myöhässä",
+                "Takista irtosi nappi"
+              ],
+              "correct_index": 0,
+              "evidence_fi": "yksi tahra ei lähtenyt",
+              "why_uk": "Одна пляма залишилася, тому (siksi) дають знижку."
+            },
+            "details": [
+              {
+                "prompt_fi": "Kuinka monta euroa alennusta asiakas saa?",
+                "kind": "price",
+                "answer_fi": "8",
+                "accepted_fi": [],
+                "evidence_fi": "alennusta kahdeksan euroa"
+              },
+              {
+                "prompt_fi": "Mihin aikaan pesula on auki lauantaina?",
+                "kind": "hours",
+                "answer_fi": "10–14",
+                "accepted_fi": [
+                  "10–2"
+                ],
+                "evidence_fi": "kymmenestä kahteen"
+              },
+              {
+                "prompt_fi": "Mikä on noutonumero?",
+                "kind": "number",
+                "answer_fi": "74",
+                "accepted_fi": [],
+                "evidence_fi": "noutonumero seitsemänkymmentäneljä"
+              }
+            ]
+          }
+        ],
+        "reply_uk": "Подзвони в хімчистку: скажи, коли забереш пальто, і спитай, чи можна ще щось зробити з плямою.",
+        "reply_fi": "Soita pesulaan ja kysy tahrasta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:531894b3c20d210e42c03d3ecdd61e49a2fcc97dd5cf1caba55357f84f45a38f"
+      }
+    },
+    {
+      "id": "br-travel",
+      "level": "A2.2",
+      "place": "travel",
+      "title_uk": "Вокзал, пором, готель",
+      "briefs": [
+        {
+          "id": "br-travel-1",
+          "genre": "notice",
+          "situation_uk": "Ти на вокзалі, твій потяг – до Турку. Дізнайся, звідки й коли він відходить.",
+          "text_fi": "Hyvät matkustajat, juna Turkuun lähtee tänään poikkeuksellisesti raiteelta yksitoista. Juna on noin kaksikymmentäviisi minuuttia myöhässä. Syynä on tekninen vika. Ravintolavaunu ei ole käytössä. Pahoittelemme häiriötä.",
+          "translation_uk": "Шановні пасажири, потяг до Турку сьогодні, як виняток, відправляється з одинадцятої колії. Потяг запізнюється приблизно на 25 хвилин. Причина – технічна несправність. Вагон-ресторан не працює. Перепрошуємо за незручності.",
+          "gist": {
+            "prompt_fi": "Mitä matkustajan kannattaa tehdä ennen lähtöä?",
+            "options_fi": [
+              "Varata uusi paikka",
+              "Ostaa ruokaa asemalta",
+              "Vaihtaa lippu bussiin"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "Ravintolavaunu ei ole käytössä",
+            "why_uk": "Вагон-ресторан не працює, тож їжу краще купити на вокзалі."
+          },
+          "details": [
+            {
+              "prompt_fi": "Miltä raiteelta juna lähtee?",
+              "kind": "number",
+              "answer_fi": "11",
+              "accepted_fi": [],
+              "evidence_fi": "raiteelta yksitoista"
+            },
+            {
+              "prompt_fi": "Kuinka monta minuuttia juna on myöhässä?",
+              "kind": "number",
+              "answer_fi": "25",
+              "accepted_fi": [],
+              "evidence_fi": "noin kaksikymmentäviisi minuuttia"
+            }
+          ]
+        },
+        {
+          "id": "br-travel-2",
+          "genre": "ad",
+          "situation_uk": "Ти хочеш до Таллінна й чуєш рекламу. Запиши ціну, час і останній день для бронювання.",
+          "text_fi": "Lähde kevätmatkalle Tallinnaan! Edestakainen laivamatka kahdelle maksaa nyt vain neljäkymmentäyhdeksän euroa. Laiva lähtee joka aamu kymmentä vaille kahdeksan. Auton voi ottaa mukaan lisämaksusta. Varaa matka viimeistään perjantaina.",
+          "translation_uk": "Вирушай у весняну подорож до Таллінна! Квиток на пором туди й назад для двох коштує зараз лише 49 євро. Пором відходить щоранку за десять восьма. Авто можна взяти за додаткову плату. Забронюй подорож не пізніше п'ятниці.",
+          "gist": {
+            "prompt_fi": "Kuinka monta ihmistä matkustaa tällä hinnalla?",
+            "options_fi": [
+              "Yksi",
+              "Koko perhe",
+              "Kaksi"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "laivamatka kahdelle",
+            "why_uk": "Kahdelle – «для двох»: ціна за двох разом."
+          },
+          "details": [
+            {
+              "prompt_fi": "Paljonko matka maksaa?",
+              "kind": "price",
+              "answer_fi": "49",
+              "accepted_fi": [],
+              "evidence_fi": "neljäkymmentäyhdeksän euroa"
+            },
+            {
+              "prompt_fi": "Mihin aikaan laiva lähtee?",
+              "kind": "time",
+              "answer_fi": "7.50",
+              "accepted_fi": [],
+              "evidence_fi": "kymmentä vaille kahdeksan"
+            },
+            {
+              "prompt_fi": "Minä päivänä matka pitää viimeistään varata?",
+              "kind": "word",
+              "answer_fi": "perjantaina",
+              "accepted_fi": [
+                "perjantai",
+                "pe",
+                "viimeistään perjantaina",
+                "perjantaihin mennessä",
+                "perjantaihin"
+              ],
+              "evidence_fi": "viimeistään perjantaina"
+            }
+          ]
+        },
+        {
+          "id": "br-travel-3",
+          "genre": "voicemail",
+          "situation_uk": "Готель залишив тобі повідомлення. Дізнайся, до котрої працює рецепція і як потрапити всередину пізніше.",
+          "text_fi": "Hyvää iltaa, soitan hotelli Rannasta. Varasitte meiltä huoneen kahdeksi yöksi. Vastaanotto sulkeutuu tänään jo puoli kymmenen. Jos tulette myöhemmin, avain on lokerossa oven vieressä. Lokeron koodi on yhdeksän yksi viisi kolme.",
+          "translation_uk": "Добрий вечір, телефоную з готелю Ranta. Ви забронювали в нас номер на дві ночі. Сьогодні рецепція зачиняється вже о пів на десяту. Якщо приїдете пізніше, ключ у скриньці біля дверей. Код скриньки – 9153.",
+          "gist": {
+            "prompt_fi": "Mistä myöhään tuleva vieras saa avaimen?",
+            "options_fi": [
+              "Lokerosta oven vierestä",
+              "Vastaanoton työntekijältä",
+              "Hotellin ravintolasta"
+            ],
+            "correct_index": 0,
+            "evidence_fi": "avain on lokerossa oven vieressä",
+            "why_uk": "Рецепція вже зачинена, а ключ лежить у скриньці біля дверей."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan vastaanotto sulkeutuu?",
+              "kind": "time",
+              "answer_fi": "21.30",
+              "accepted_fi": [
+                "9.30"
+              ],
+              "evidence_fi": "puoli kymmenen"
+            },
+            {
+              "prompt_fi": "Mikä koodi viestissä annetaan?",
+              "kind": "phone",
+              "answer_fi": "9153",
+              "accepted_fi": [],
+              "evidence_fi": "yhdeksän yksi viisi kolme"
+            }
+          ]
+        }
+      ],
+      "reply_uk": "Твій потяг запізнюється. Залиш готелю повідомлення: хто ти, коли приїдеш і про що просиш.",
+      "reply_fi": "Soita hotelliin ja kerro, että tulet myöhässä.",
+      "delayed_check": {
+        "briefs": [
+          {
+            "id": "br-travel-4",
+            "genre": "notice",
+            "situation_uk": "Ти на зупинці й чуєш оголошення. Дізнайся, якого маршруту воно стосується і де тепер зупинка.",
+            "text_fi": "Huomio, linjan viisikymmentäneljä matkustajat. Kauppakadun pysäkki ei ole käytössä katutyön takia. Väliaikainen pysäkki on kirjaston edessä. Muutos koskee myös viikonloppua. Bussit kulkevat taas normaalisti maanantaina.",
+            "translation_uk": "Увага, пасажири 54-го маршруту. Зупинка на Kauppakatu не працює через ремонт вулиці. Тимчасова зупинка – перед бібліотекою. Зміна діє і на вихідних. У понеділок автобуси знову ходитимуть як зазвичай.",
+            "gist": {
+              "prompt_fi": "Mistä bussiin pääsee nyt?",
+              "options_fi": [
+                "Kauppakadulta",
+                "Kirjaston edestä",
+                "Rautatieasemalta"
+              ],
+              "correct_index": 1,
+              "evidence_fi": "Väliaikainen pysäkki on kirjaston edessä",
+              "why_uk": "Тимчасова (väliaikainen) зупинка – перед бібліотекою."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mikä on bussilinjan numero?",
+                "kind": "number",
+                "answer_fi": "54",
+                "accepted_fi": [],
+                "evidence_fi": "linjan viisikymmentäneljä"
+              },
+              {
+                "prompt_fi": "Minä päivänä bussit kulkevat taas normaalisti?",
+                "kind": "word",
+                "answer_fi": "maanantaina",
+                "accepted_fi": [
+                  "maanantai",
+                  "ma",
+                  "maanantaista"
+                ],
+                "evidence_fi": "normaalisti maanantaina"
+              }
+            ]
+          },
+          {
+            "id": "br-travel-5",
+            "genre": "voicemail",
+            "situation_uk": "Друг прилітає до твого міста й залишив повідомлення. Дізнайся, що змінилося.",
+            "text_fi": "Hei, täällä Timo. Olen vielä lentokentällä, koska koneeni lähtee vasta kaksikymmentä yli seitsemän. Älä siis tule minua vastaan, minä otan taksin. Nähdään hotellissa myöhemmin illalla. Sain jo huoneeni numeron, se on kolmesataakaksitoista.",
+            "translation_uk": "Привіт, це Тімо. Я ще в аеропорту, бо мій літак вилітає аж о сьомій двадцять. Тож не зустрічай мене, я візьму таксі. Побачимося в готелі пізніше ввечері. Номер кімнати мені вже дали – 312.",
+            "gist": {
+              "prompt_fi": "Mitä Timo pyytää?",
+              "options_fi": [
+                "Että hänelle tilataan taksi",
+                "Että hänelle varataan huone",
+                "Ettei häntä tulla hakemaan"
+              ],
+              "correct_index": 2,
+              "evidence_fi": "Älä siis tule minua vastaan",
+              "why_uk": "Älä tule vastaan – «не зустрічай». Таксі він візьме сам."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mihin aikaan Timon kone lähtee?",
+                "kind": "time",
+                "answer_fi": "19.20",
+                "accepted_fi": [
+                  "7.20"
+                ],
+                "evidence_fi": "kaksikymmentä yli seitsemän"
+              },
+              {
+                "prompt_fi": "Mikä on Timon huoneen numero?",
+                "kind": "number",
+                "answer_fi": "312",
+                "accepted_fi": [],
+                "evidence_fi": "kolmesataakaksitoista"
+              }
+            ]
+          }
+        ],
+        "reply_uk": "Залиш Тімо повідомлення: скажи, що все зрозуміло, і домовся, о котрій і де саме в готелі ви зустрінетеся.",
+        "reply_fi": "Soita Timolle ja sovi tapaamisesta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:9e12d4dd3ae38367919b40d24119790498dc31a1e1bd2dcb0554b6868f6469a0"
+      }
+    },
+    {
+      "id": "br-health",
+      "level": "B1",
+      "place": "health",
+      "title_uk": "Поліклініка, щеплення, прийом",
+      "briefs": [
+        {
+          "id": "br-health-1",
+          "genre": "notice",
+          "situation_uk": "Ти дзвониш до поліклініки й чуєш запис. Дізнайся, коли вони працюють і куди дзвонити у вихідні.",
+          "text_fi": "Olet soittanut Lehdon terveysasemalle. Palvelemme arkisin kello kahdeksasta kuuteentoista. Jätä numerosi, niin hoitaja soittaa sinulle takaisin saman päivän aikana. Iltaisin ja viikonloppuisin saat neuvoja päivystysavusta, jonka numero on yksi yksi kuusi, yksi yksi seitsemän. Hätätilanteessa soita aina hätänumeroon.",
+          "translation_uk": "Ви зателефонували до поліклініки Lehto. Ми працюємо в будні з восьмої до шістнадцятої. Залиште свій номер, і медсестра передзвонить вам того ж дня. Вечорами й у вихідні пораду можна отримати в телефонній службі невідкладної допомоги, її номер 116117. В екстреній ситуації завжди телефонуйте на номер екстреної допомоги.",
+          "gist": {
+            "prompt_fi": "Mitä tapahtuu, jos jätät numerosi?",
+            "options_fi": [
+              "Hoitaja soittaa sinulle",
+              "Saat ajan tekstiviestillä",
+              "Puhelu siirtyy päivystykseen"
+            ],
+            "correct_index": 0,
+            "evidence_fi": "hoitaja soittaa sinulle takaisin",
+            "why_uk": "Soittaa takaisin – «передзвонить»."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan terveysasema palvelee arkisin?",
+              "kind": "hours",
+              "answer_fi": "8–16",
+              "accepted_fi": [
+                "8–4"
+              ],
+              "evidence_fi": "kello kahdeksasta kuuteentoista"
+            },
+            {
+              "prompt_fi": "Mihin numeroon voit soittaa viikonloppuna?",
+              "kind": "phone",
+              "answer_fi": "116117",
+              "accepted_fi": [],
+              "evidence_fi": "yksi yksi kuusi, yksi yksi seitsemän"
+            }
+          ]
+        },
+        {
+          "id": "br-health-2",
+          "genre": "news",
+          "situation_uk": "По радіо новина про щеплення від грипу. Дізнайся, коли воно починається і скільки коштує.",
+          "text_fi": "Influenssarokotukset alkavat tänä vuonna marraskuun kolmantena. Rokotuksia annetaan kaikilla alueen terveysasemilla. Rokote on maksuton muun muassa raskaana oleville ja kuusikymmentäviisi vuotta täyttäneille. Muut voivat ostaa rokotteen itse, ja se maksaa noin kolmekymmentä euroa. Lääkärit muistuttavat myös käsien pesemisestä.",
+          "translation_uk": "Щеплення від грипу цього року починаються третього листопада. Щеплять у всіх поліклініках регіону. Вакцина безкоштовна, зокрема, для вагітних і людей від 65 років. Інші можуть купити вакцину самі, вона коштує близько 30 євро. Лікарі нагадують також про миття рук.",
+          "gist": {
+            "prompt_fi": "Kenelle rokote on uutisen mukaan ilmainen?",
+            "options_fi": [
+              "Opiskelijoille",
+              "Raskaana oleville",
+              "Koulujen opettajille"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "maksuton muun muassa raskaana oleville",
+            "why_uk": "Maksuton і ilmainen – те саме: «безкоштовний»."
+          },
+          "details": [
+            {
+              "prompt_fi": "Minä päivänä rokotukset alkavat?",
+              "kind": "date",
+              "answer_fi": "3.11.",
+              "accepted_fi": [],
+              "evidence_fi": "marraskuun kolmantena"
+            },
+            {
+              "prompt_fi": "Paljonko rokote maksaa muille?",
+              "kind": "price",
+              "answer_fi": "30",
+              "accepted_fi": [],
+              "evidence_fi": "noin kolmekymmentä euroa"
+            }
+          ]
+        },
+        {
+          "id": "br-health-3",
+          "genre": "voicemail",
+          "situation_uk": "Медсестра залишила тобі повідомлення після аналізу крові. Дізнайся результат і час прийому.",
+          "text_fi": "Hei, täällä hoitaja Kaisa Virta terveysasemalta. Verikokeenne tulokset ovat kunnossa, joten ei ole syytä huoleen. Lääkäri haluaa kuitenkin tavata teidät vielä kerran. Varasin teille ajan, ja se on maanantaina kahdestoista huhtikuuta. Vastaanotto alkaa kello yksitoista viisitoista.",
+          "translation_uk": "Вітаю, це медсестра Кайса Вірта з поліклініки. Результати вашого аналізу крові в нормі, тож хвилюватися немає підстав. Однак лікар хоче побачити вас ще раз. Я записала вас на понеділок, 12 квітня. Прийом починається об 11.15.",
+          "gist": {
+            "prompt_fi": "Mitä hoitaja kertoo tuloksista?",
+            "options_fi": [
+              "Ne eivät ole vielä valmiit",
+              "Verikoe täytyy ottaa uudelleen",
+              "Ne ovat normaalit"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "Verikokeenne tulokset ovat kunnossa",
+            "why_uk": "Ovat kunnossa – «у нормі»; лікар просто хоче зустрітися ще раз."
+          },
+          "details": [
+            {
+              "prompt_fi": "Minä päivänä lääkärin vastaanotto on?",
+              "kind": "date",
+              "answer_fi": "12.4.",
+              "accepted_fi": [],
+              "evidence_fi": "kahdestoista huhtikuuta"
+            },
+            {
+              "prompt_fi": "Mihin aikaan vastaanotto alkaa?",
+              "kind": "time",
+              "answer_fi": "11.15",
+              "accepted_fi": [],
+              "evidence_fi": "kello yksitoista viisitoista"
+            }
+          ]
+        }
+      ],
+      "reply_uk": "Цей час тобі не підходить. Залиш медсестрі повідомлення: хто ти, чому не зможеш і який час підійде.",
+      "reply_fi": "Soita Kaisalle ja vaihda aika.",
+      "delayed_check": {
+        "briefs": [
+          {
+            "id": "br-health-4",
+            "genre": "ad",
+            "situation_uk": "У тебе болить спина, і ти чуєш рекламу. Запиши час і ціну.",
+            "text_fi": "Onko selkäsi kipeä istumatyöstä? Tule liikuntakeskus Voiman selkäryhmään. Ryhmä kokoontuu tiistai-iltaisin varttia vaille kuusi. Kymmenen kerran kortti maksaa kahdeksankymmentäviisi euroa. Ensimmäinen kerta on ilmainen, eikä siihen tarvitse ilmoittautua.",
+            "translation_uk": "Болить спина від сидячої роботи? Приходь до групи здорової спини у спортивному центрі Voima. Група збирається щовівторка ввечері за чверть шоста. Абонемент на десять занять коштує 85 євро. Перше заняття безкоштовне, і записуватися на нього не треба.",
+            "gist": {
+              "prompt_fi": "Miten ryhmään voi tutustua?",
+              "options_fi": [
+                "Tulemalla kerran ilmaiseksi",
+                "Katsomalla videon netistä",
+                "Soittamalla ohjaajalle"
+              ],
+              "correct_index": 0,
+              "evidence_fi": "Ensimmäinen kerta on ilmainen",
+              "why_uk": "Перше заняття безкоштовне, і записуватися не треба."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mihin aikaan ryhmä kokoontuu?",
+                "kind": "time",
+                "answer_fi": "17.45",
+                "accepted_fi": [
+                  "5.45"
+                ],
+                "evidence_fi": "varttia vaille kuusi"
+              },
+              {
+                "prompt_fi": "Paljonko kymmenen kerran kortti maksaa?",
+                "kind": "price",
+                "answer_fi": "85",
+                "accepted_fi": [],
+                "evidence_fi": "kahdeksankymmentäviisi euroa"
+              }
+            ]
+          },
+          {
+            "id": "br-health-5",
+            "genre": "voicemail",
+            "situation_uk": "Телефонували з аптеки про твої ліки. Дізнайся, які є варіанти.",
+            "text_fi": "Hyvää päivää, soitan Torin apteekista. Lääkettänne ei valitettavasti ole nyt varastossa. Saamme sitä lisää ylihuomenna kello kolmentoista jälkeen. Voimme myös antaa teille heti toisen, halvemman valmisteen. Kun soitatte meille, kertokaa tilausnumero viisi nolla kahdeksan neljä.",
+            "translation_uk": "Добрий день, телефоную з аптеки Tori. На жаль, ваших ліків зараз немає в наявності. Ми отримаємо їх післязавтра після тринадцятої. Ми можемо також одразу дати вам інший, дешевший препарат. Коли телефонуватимете нам, назвіть номер замовлення: 5084.",
+            "gist": {
+              "prompt_fi": "Mitä apteekista saa heti?",
+              "options_fi": [
+                "Uuden reseptin",
+                "Halvemman lääkkeen",
+                "Osan tilauksesta"
+              ],
+              "correct_index": 1,
+              "evidence_fi": "antaa teille heti toisen, halvemman valmisteen",
+              "why_uk": "Heti – «одразу»: інший, дешевший препарат."
+            },
+            "details": [
+              {
+                "prompt_fi": "Minkä kellonajan jälkeen lääkettä tulee lisää?",
+                "kind": "time",
+                "answer_fi": "13.00",
+                "accepted_fi": [
+                  "1.00"
+                ],
+                "evidence_fi": "kello kolmentoista jälkeen"
+              },
+              {
+                "prompt_fi": "Mikä on tilausnumero?",
+                "kind": "phone",
+                "answer_fi": "5084",
+                "accepted_fi": [],
+                "evidence_fi": "viisi nolla kahdeksan neljä"
+              }
+            ]
+          }
+        ],
+        "reply_uk": "Подзвони в аптеку: скажи, що ти обираєш, і коли зайдеш.",
+        "reply_fi": "Soita apteekkiin ja kerro, mitä valitset."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:0fec29ba3fc9c1027a80d996fa4970ee2d8c8c48142beb3e21feda72e4cd619c"
+      }
+    },
+    {
+      "id": "br-work",
+      "level": "B1",
+      "place": "work",
+      "title_uk": "Вакансія, тривога, зміна",
+      "briefs": [
+        {
+          "id": "br-work-1",
+          "genre": "ad",
+          "situation_uk": "Ти шукаєш роботу й чуєш оголошення ресторану. Запиши платню і останній день для заяви.",
+          "text_fi": "Ravintola Kulma etsii uutta kokkia. Työ alkaa maaliskuun alussa ja jatkuu kesän loppuun. Palkka on neljätoista euroa viisikymmentä senttiä tunnilta. Hakijalla täytyy olla hygieniapassi, mutta työkokemus ei ole välttämätön. Lähetä hakemus viimeistään viidestoista helmikuuta.",
+          "translation_uk": "Ресторан Kulma шукає нового кухаря. Робота починається на початку березня і триває до кінця літа. Платня – 14 євро 50 центів за годину. Претендент повинен мати посвідчення з гігієни (hygieniapassi), а досвід роботи не обов'язковий. Надішли заяву не пізніше 15 лютого.",
+          "gist": {
+            "prompt_fi": "Mitä hakijalla pitää olla?",
+            "options_fi": [
+              "Kokemusta keittiöstä",
+              "Oma auto",
+              "Hygieniapassi"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "Hakijalla täytyy olla hygieniapassi",
+            "why_uk": "Hygieniapassi обов'язковий (täytyy olla), а досвід – ні (ei ole välttämätön)."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mikä on tuntipalkka?",
+              "kind": "price",
+              "answer_fi": "14,50",
+              "accepted_fi": [],
+              "evidence_fi": "neljätoista euroa viisikymmentä senttiä"
+            },
+            {
+              "prompt_fi": "Mihin päivään mennessä hakemus pitää lähettää?",
+              "kind": "date",
+              "answer_fi": "15.2.",
+              "accepted_fi": [],
+              "evidence_fi": "viidestoista helmikuuta"
+            }
+          ]
+        },
+        {
+          "id": "br-work-2",
+          "genre": "notice",
+          "situation_uk": "На роботі звучить оголошення про навчальну тривогу. Дізнайся, коли вона і де збиратися.",
+          "text_fi": "Hyvä henkilökunta, talossa pidetään tänään paloharjoitus. Hälytys soi kello kymmenen viisitoista. Poistukaa silloin rakennuksesta portaita pitkin, älkääkä käyttäkö hissiä. Kokoonnumme pysäköintialueelle talon taakse. Harjoitus kestää noin kaksikymmentä minuuttia.",
+          "translation_uk": "Шановні працівники, сьогодні в будинку навчальна пожежна тривога. Сигнал пролунає о 10.15. Тоді виходьте з будівлі сходами й не користуйтеся ліфтом. Збираємося на стоянці за будинком. Навчання триває близько 20 хвилин.",
+          "gist": {
+            "prompt_fi": "Minne henkilökunta kokoontuu?",
+            "options_fi": [
+              "Talon parkkipaikalle",
+              "Alakerran aulaan",
+              "Kadun toiselle puolelle"
+            ],
+            "correct_index": 0,
+            "evidence_fi": "Kokoonnumme pysäköintialueelle talon taakse",
+            "why_uk": "Pysäköintialue – те саме, що parkkipaikka: стоянка за будинком."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan hälytys soi?",
+              "kind": "time",
+              "answer_fi": "10.15",
+              "accepted_fi": [],
+              "evidence_fi": "kello kymmenen viisitoista"
+            },
+            {
+              "prompt_fi": "Kuinka monta minuuttia harjoitus kestää?",
+              "kind": "number",
+              "answer_fi": "20",
+              "accepted_fi": [],
+              "evidence_fi": "noin kaksikymmentä minuuttia"
+            }
+          ]
+        },
+        {
+          "id": "br-work-3",
+          "genre": "voicemail",
+          "situation_uk": "Начальник залишив тобі повідомлення. Дізнайся, чого він хоче і до котрої треба відповісти.",
+          "text_fi": "Moi, täällä Jari töistä. Minna on sairastunut, ja tarvitsemme jonkun iltavuoroon jo tänään. Vuoro alkaa puoli kolme. Jos pääset tulemaan, saat perjantain vapaaksi. Vastaa minulle viimeistään kahdeltatoista.",
+          "translation_uk": "Привіт, це Ярі з роботи. Мінна захворіла, і нам потрібен хтось на вечірню зміну вже сьогодні. Зміна починається о пів на третю. Якщо зможеш прийти, матимеш вільну п'ятницю. Дай мені відповідь не пізніше дванадцятої.",
+          "gist": {
+            "prompt_fi": "Mitä Jari haluaa?",
+            "options_fi": [
+              "Että soitat Minnalle",
+              "Että tulet töihin tänään",
+              "Että teet perjantain vuoron"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "tarvitsemme jonkun iltavuoroon jo tänään",
+            "why_uk": "Потрібна людина на вечірню зміну сьогодні, а п'ятниця буде вільна."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan vuoro alkaa?",
+              "kind": "time",
+              "answer_fi": "14.30",
+              "accepted_fi": [
+                "2.30"
+              ],
+              "evidence_fi": "puoli kolme"
+            },
+            {
+              "prompt_fi": "Mihin kellonaikaan mennessä pitää vastata?",
+              "kind": "time",
+              "answer_fi": "12.00",
+              "accepted_fi": [],
+              "evidence_fi": "viimeistään kahdeltatoista"
+            }
+          ]
+        }
+      ],
+      "reply_uk": "Передзвони Ярі: скажи, чи зможеш прийти. Якщо ні – поясни чому й запропонуй щось інше.",
+      "reply_fi": "Soita Jarille ja vastaa hänen pyyntöönsä.",
+      "delayed_check": {
+        "briefs": [
+          {
+            "id": "br-work-4",
+            "genre": "news",
+            "situation_uk": "По радіо новина про літню роботу для молоді. Дізнайся, скільки місць і з якого віку беруть.",
+            "text_fi": "Kaupunki palkkaa ensi kesäksi kolmesataaneljäkymmentä nuorta. Töitä on tarjolla puistoissa, päiväkodeissa ja kirjastoissa. Hakuaika alkaa tammikuun lopussa. Hakijan pitää olla täyttänyt kuusitoista vuotta. Työ kestää kolme viikkoa.",
+            "translation_uk": "Місто наймає на наступне літо 340 молодих людей. Робота є в парках, дитячих садках і бібліотеках. Подання заяв починається наприкінці січня. Претенденту має виповнитися 16 років. Робота триває три тижні.",
+            "gist": {
+              "prompt_fi": "Missä nuori voi työskennellä kesällä?",
+              "options_fi": [
+                "Potilaiden kanssa sairaalassa",
+                "Asiakkaiden kanssa ravintolassa",
+                "Lasten kanssa päiväkodissa"
+              ],
+              "correct_index": 2,
+              "evidence_fi": "puistoissa, päiväkodeissa ja kirjastoissa",
+              "why_uk": "Названо парки, дитячі садки й бібліотеки."
+            },
+            "details": [
+              {
+                "prompt_fi": "Kuinka monta nuorta kaupunki palkkaa?",
+                "kind": "number",
+                "answer_fi": "340",
+                "accepted_fi": [],
+                "evidence_fi": "kolmesataaneljäkymmentä nuorta"
+              },
+              {
+                "prompt_fi": "Kuinka vanha hakijan pitää vähintään olla?",
+                "kind": "number",
+                "answer_fi": "16",
+                "accepted_fi": [],
+                "evidence_fi": "kuusitoista vuotta"
+              }
+            ]
+          },
+          {
+            "id": "br-work-5",
+            "genre": "voicemail",
+            "situation_uk": "Тобі телефонували щодо твоєї заяви на роботу. Дізнайся, яка відповідь, і запиши час та адресу.",
+            "text_fi": "Hyvää huomenta, täällä Leena Salo päiväkodista. Kiitos hakemuksestanne, haluaisimme tavata teidät. Sopisiko teille haastattelu keskiviikkona varttia yli yhdeksän? Osoite on Koulutie kahdeksantoista. Ottakaa mukaan työtodistukset.",
+            "translation_uk": "Доброго ранку, це Леена Сало з дитячого садка. Дякуємо за вашу заяву, ми хотіли б із вами зустрітися. Чи підійшла б вам співбесіда в середу о чверть на десяту? Адреса – Koulutie, 18. Візьміть із собою довідки з місць роботи.",
+            "gist": {
+              "prompt_fi": "Miksi Leena soittaa?",
+              "options_fi": [
+                "Hän kutsuu haastatteluun",
+                "Hän tarjoaa työpaikkaa heti",
+                "Hän pyytää uutta hakemusta"
+              ],
+              "correct_index": 0,
+              "evidence_fi": "Sopisiko teille haastattelu keskiviikkona",
+              "why_uk": "Заяву отримали; тепер запрошують на співбесіду."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mitä aikaa Leena ehdottaa keskiviikolle?",
+                "kind": "time",
+                "answer_fi": "9.15",
+                "accepted_fi": [],
+                "evidence_fi": "varttia yli yhdeksän"
+              },
+              {
+                "prompt_fi": "Mikä on talon numero Koulutiellä?",
+                "kind": "number",
+                "answer_fi": "18",
+                "accepted_fi": [],
+                "evidence_fi": "Koulutie kahdeksantoista"
+              }
+            ]
+          }
+        ],
+        "reply_uk": "Передзвони Леені: подякуй, підтверди час і постав одне запитання про роботу.",
+        "reply_fi": "Soita Leenalle ja vahvista aika."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:e0411ca7c674d0f04766868227181dc98b724c3c0c49469541448ce0811d5b56"
+      }
+    },
+    {
+      "id": "br-identity",
+      "level": "B1",
+      "place": "identity",
+      "title_uk": "Курс, місто, свято",
+      "briefs": [
+        {
+          "id": "br-identity-1",
+          "genre": "ad",
+          "situation_uk": "Ти хочеш більше говорити фінською й чуєш рекламу курсу. Запиши день, час і ціну.",
+          "text_fi": "Haluatko puhua suomea rohkeammin? Aikuisopiston keskustelukurssi alkaa syyskuun kuudentena. Kokoonnumme maanantaisin kello seitsemäntoista kolmekymmentä. Kurssi maksaa kuusikymmentäviisi euroa. Kielitestiä ei tarvita, mutta ilmoittautua pitää netissä.",
+          "translation_uk": "Хочеш говорити фінською сміливіше? Розмовний курс закладу освіти для дорослих починається 6 вересня. Збираємося щопонеділка о 17.30. Курс коштує 65 євро. Мовний тест не потрібен, але записатися треба онлайн.",
+          "gist": {
+            "prompt_fi": "Mitä ennen kurssia pitää tehdä?",
+            "options_fi": [
+              "Käydä kielitestissä",
+              "Ilmoittautua netissä",
+              "Tavata opettaja"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "ilmoittautua pitää netissä",
+            "why_uk": "Тест не потрібен, а запис онлайн – обов'язковий."
+          },
+          "details": [
+            {
+              "prompt_fi": "Minä päivänä kurssi alkaa?",
+              "kind": "date",
+              "answer_fi": "6.9.",
+              "accepted_fi": [],
+              "evidence_fi": "syyskuun kuudentena"
+            },
+            {
+              "prompt_fi": "Mihin aikaan kurssi kokoontuu?",
+              "kind": "time",
+              "answer_fi": "17.30",
+              "accepted_fi": [
+                "5.30"
+              ],
+              "evidence_fi": "kello seitsemäntoista kolmekymmentä"
+            },
+            {
+              "prompt_fi": "Paljonko kurssi maksaa?",
+              "kind": "price",
+              "answer_fi": "65",
+              "accepted_fi": [],
+              "evidence_fi": "kuusikymmentäviisi euroa"
+            }
+          ]
+        },
+        {
+          "id": "br-identity-2",
+          "genre": "news",
+          "situation_uk": "Місцева новина про нових мешканців. Дізнайся, скільки їх і де відкривають консультацію.",
+          "text_fi": "Kaupunkiin muutti viime vuonna kaksituhattaneljäsataa uutta asukasta. Moni heistä puhuu äidinkielenään muuta kuin suomea. Siksi kaupunki avaa neuvontapisteen, jossa palvellaan yhdeksällä kielellä. Neuvontapiste on kirjaston toisessa kerroksessa. Palvelu on kaikille maksuton.",
+          "translation_uk": "Торік до міста переїхали 2400 нових мешканців. Для багатьох із них рідна мова – не фінська. Тому місто відкриває консультаційний пункт, де обслуговують дев'ятьма мовами. Пункт розташований на другому поверсі бібліотеки. Послуга безкоштовна для всіх.",
+          "gist": {
+            "prompt_fi": "Miksi neuvontapiste avataan?",
+            "options_fi": [
+              "Kirjasto muuttaa uuteen taloon",
+              "Vanha neuvontapiste suljettiin",
+              "Monen äidinkieli ei ole suomi"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "Moni heistä puhuu äidinkielenään muuta kuin suomea",
+            "why_uk": "Siksi («тому») відсилає до попереднього речення: для багатьох нових мешканців рідна мова – не фінська."
+          },
+          "details": [
+            {
+              "prompt_fi": "Kuinka monta uutta asukasta kaupunkiin muutti?",
+              "kind": "number",
+              "answer_fi": "2400",
+              "accepted_fi": [],
+              "evidence_fi": "kaksituhattaneljäsataa uutta asukasta"
+            },
+            {
+              "prompt_fi": "Missä kerroksessa neuvontapiste on?",
+              "kind": "word",
+              "answer_fi": "toisessa",
+              "accepted_fi": [
+                "toisessa kerroksessa",
+                "toinen",
+                "2",
+                "2. kerroksessa",
+                "2. kerros",
+                "toinen kerros",
+                "2 kerros",
+                "2 kerroksessa",
+                "2. krs",
+                "2 krs",
+                "kaksi"
+              ],
+              "evidence_fi": "toisessa kerroksessa"
+            }
+          ]
+        },
+        {
+          "id": "br-identity-3",
+          "genre": "voicemail",
+          "situation_uk": "Одногрупниця з мовного курсу залишила повідомлення про свято. Дізнайся, коли воно, про що тебе просять і який код.",
+          "text_fi": "Moi, täällä Elina kielikurssilta. Järjestämme opettajalle läksiäiset lauantaina minun luonani. Aloitamme illalla varttia vaille seitsemän. Voisitko sinä tuoda jotain makeaa? Ovikoodi on kaksi kahdeksan seitsemän viisi.",
+          "translation_uk": "Привіт, це Еліна з мовного курсу. У суботу в мене вдома ми влаштовуємо прощальну вечірку для вчителя. Починаємо ввечері за чверть сьома. Може, принесеш щось солодке? Код дверей – 2875.",
+          "gist": {
+            "prompt_fi": "Mitä Elina pyytää sinua tekemään?",
+            "options_fi": [
+              "Tuomaan herkkuja",
+              "Ostamaan lahjan",
+              "Hakemaan opettajan"
+            ],
+            "correct_index": 0,
+            "evidence_fi": "tuoda jotain makeaa",
+            "why_uk": "Jotain makeaa – «щось солодке», тобто частування."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan juhla alkaa?",
+              "kind": "time",
+              "answer_fi": "18.45",
+              "accepted_fi": [
+                "6.45"
+              ],
+              "evidence_fi": "varttia vaille seitsemän"
+            },
+            {
+              "prompt_fi": "Mikä on ovikoodi?",
+              "kind": "phone",
+              "answer_fi": "2875",
+              "accepted_fi": [],
+              "evidence_fi": "kaksi kahdeksan seitsemän viisi"
+            }
+          ]
+        }
+      ],
+      "reply_uk": "Передзвони Еліні: скажи, чи прийдеш, що принесеш, і спитай адресу.",
+      "reply_fi": "Soita Elinalle ja vastaa kutsuun.",
+      "delayed_check": {
+        "briefs": [
+          {
+            "id": "br-identity-4",
+            "genre": "notice",
+            "situation_uk": "Ти в консультаційному пункті й чуєш оголошення. Дізнайся, чия зараз черга і коли відкриється віконце Kela.",
+            "text_fi": "Tervetuloa kaupungin neuvontaan. Nyt on vuorossa numero seitsemäntoista. Autamme asioissa, jotka koskevat oleskelulupaa, verokorttia ja asumista. Kelan palvelupiste avataan kello kaksitoista. Pidä henkilötodistus valmiina.",
+            "translation_uk": "Ласкаво просимо до міської консультації. Зараз черга номера 17. Ми допомагаємо у справах, що стосуються дозволу на проживання, податкової картки й житла. Віконце Kela відкриється о дванадцятій. Тримай посвідчення особи напоготові.",
+            "gist": {
+              "prompt_fi": "Mitä sinun pitää ottaa esiin?",
+              "options_fi": [
+                "Verokortti",
+                "Henkilötodistus",
+                "Vuokrasopimus"
+              ],
+              "correct_index": 1,
+              "evidence_fi": "Pidä henkilötodistus valmiina",
+              "why_uk": "Напоготові треба тримати посвідчення особи; податкова картка – лише тема консультації."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mikä numero on nyt vuorossa?",
+                "kind": "number",
+                "answer_fi": "17",
+                "accepted_fi": [],
+                "evidence_fi": "vuorossa numero seitsemäntoista"
+              },
+              {
+                "prompt_fi": "Mihin aikaan Kelan palvelupiste avataan?",
+                "kind": "time",
+                "answer_fi": "12.00",
+                "accepted_fi": [],
+                "evidence_fi": "kello kaksitoista"
+              }
+            ]
+          },
+          {
+            "id": "br-identity-5",
+            "genre": "voicemail",
+            "situation_uk": "Давній знайомий залишив повідомлення. Дізнайся, чого він хоче і коли йому дзвонити.",
+            "text_fi": "Hei, täällä Mikko, vanha naapurisi Kuopiosta. Muutin viime kuussa samaan kaupunkiin kuin sinä. Olisi hauska nähdä pitkästä aikaa. Soita minulle illalla kello yhdeksäntoista jälkeen. Uusi numeroni on nolla viisikymmentä, viisi viisi viisi, nolla yksi, neljäkymmentäkuusi.",
+            "translation_uk": "Привіт, це Мікко, твій колишній сусід із Куопіо. Минулого місяця я переїхав до того самого міста, де живеш ти. Було б приємно побачитися після довгої перерви. Подзвони мені ввечері після дев'ятнадцятої. Мій новий номер – 050 555 01 46.",
+            "gist": {
+              "prompt_fi": "Mitä Mikko haluaa?",
+              "options_fi": [
+                "Muuttaa takaisin Kuopioon",
+                "Pyytää apua muuttoon",
+                "Tavata sinut"
+              ],
+              "correct_index": 2,
+              "evidence_fi": "Olisi hauska nähdä pitkästä aikaa",
+              "why_uk": "Nähdä pitkästä aikaa – «побачитися після довгої перерви»."
+            },
+            "details": [
+              {
+                "prompt_fi": "Minkä kellonajan jälkeen Mikolle voi soittaa?",
+                "kind": "time",
+                "answer_fi": "19.00",
+                "accepted_fi": [
+                  "7.00"
+                ],
+                "evidence_fi": "kello yhdeksäntoista jälkeen"
+              },
+              {
+                "prompt_fi": "Mikä on Mikon uusi numero?",
+                "kind": "phone",
+                "answer_fi": "050 555 01 46",
+                "accepted_fi": [],
+                "evidence_fi": "nolla viisikymmentä, viisi viisi viisi, nolla yksi, neljäkymmentäkuusi"
+              }
+            ]
+          }
+        ],
+        "reply_uk": "Передзвони Мікко: скажи, що тобі приємно його чути, розкажи одну новину про себе й запропонуй, де зустрітися.",
+        "reply_fi": "Soita Mikolle ja ehdota tapaamista."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:41f09061e81bf8d5c842dbf3435489b40a197e55d7b09ba1f66fda2c69c8f8ee"
+      }
+    },
+    {
+      "id": "br-culture",
+      "level": "B1",
+      "place": "culture",
+      "title_uk": "Концерт, музей, театр",
+      "briefs": [
+        {
+          "id": "br-culture-1",
+          "genre": "ad",
+          "situation_uk": "Ти хочеш на концерт у парку. Запиши, коли відчиняють і скільки коштує квиток, якщо купити заздалегідь.",
+          "text_fi": "Kesän odotetuin puistokonsertti tulee taas! Rantapuistossa esiintyy lauantaina neljä bändiä. Portit avataan kello neljätoista. Ennakkolippu maksaa kaksikymmentäkahdeksan euroa ja lippu portilta kolmekymmentäviisi. Alle kaksitoistavuotiaat pääsevät sisään ilmaiseksi.",
+          "translation_uk": "Найочікуваніший літній концерт у парку повертається! У суботу в парку Rantapuisto виступають чотири гурти. Вхід відкривають о чотирнадцятій. Квиток заздалегідь коштує 28 євро, на вході – 35. Діти до дванадцяти років проходять безкоштовно.",
+          "gist": {
+            "prompt_fi": "Kuka pääsee konserttiin maksamatta?",
+            "options_fi": [
+              "Kymmenenvuotias lapsi",
+              "Viisitoistavuotias nuori",
+              "Seitsemänkymmentävuotias mies"
+            ],
+            "correct_index": 0,
+            "evidence_fi": "Alle kaksitoistavuotiaat pääsevät sisään ilmaiseksi",
+            "why_uk": "Alle kaksitoistavuotiaat – «молодші за дванадцять», тож десятирічна дитина проходить безкоштовно."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan portit avataan?",
+              "kind": "time",
+              "answer_fi": "14.00",
+              "accepted_fi": [
+                "2.00"
+              ],
+              "evidence_fi": "kello neljätoista"
+            },
+            {
+              "prompt_fi": "Paljonko ennakkolippu maksaa?",
+              "kind": "price",
+              "answer_fi": "28",
+              "accepted_fi": [],
+              "evidence_fi": "kaksikymmentäkahdeksan euroa"
+            }
+          ]
+        },
+        {
+          "id": "br-culture-2",
+          "genre": "notice",
+          "situation_uk": "Ти в музеї й чуєш оголошення. Дізнайся, скільки ще працює крамниця і коли нова виставка.",
+          "text_fi": "Hyvät vieraat, museo suljetaan puolen tunnin kuluttua. Muistattehan hakea takkinne naulakosta. Museokauppa palvelee teitä vielä kello kahdeksaantoista asti. Uusi valokuvanäyttely avataan ensi tiistaina, ja pääsette sinne samalla lipulla.",
+          "translation_uk": "Шановні гості, музей зачиняється за пів години. Не забудьте забрати одяг із гардероба. Крамниця музею працює до вісімнадцятої. Нова фотовиставка відкривається наступного вівторка, і ви можете прийти на неї за тим самим квитком.",
+          "gist": {
+            "prompt_fi": "Mihin tätä lippua voi vielä käyttää?",
+            "options_fi": [
+              "Ostoksiin museokaupassa",
+              "Uuteen näyttelyyn",
+              "Toiseen museoon"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "pääsette sinne samalla lipulla",
+            "why_uk": "Sinne («туди») – на нову фотовиставку, про яку йдеться на початку речення."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin asti museokauppa on auki?",
+              "kind": "time",
+              "answer_fi": "18.00",
+              "accepted_fi": [
+                "6.00"
+              ],
+              "evidence_fi": "kello kahdeksaantoista asti"
+            },
+            {
+              "prompt_fi": "Minä päivänä uusi näyttely avataan?",
+              "kind": "word",
+              "answer_fi": "tiistaina",
+              "accepted_fi": [
+                "ensi tiistaina",
+                "tiistai",
+                "ti"
+              ],
+              "evidence_fi": "ensi tiistaina"
+            }
+          ]
+        },
+        {
+          "id": "br-culture-3",
+          "genre": "voicemail",
+          "situation_uk": "Телефонували з театру щодо твоїх квитків. Дізнайся, що сталося і коли наступна вистава.",
+          "text_fi": "Hei, soitan kaupunginteatterin lipunmyynnistä. Perjantain esitys on valitettavasti peruttu. Voitte vaihtaa liput toiseen päivään tai saada rahat takaisin. Seuraava esitys on sunnuntaina puoli kuusi. Ilmoittakaa päätöksenne viimeistään kuudes toukokuuta.",
+          "translation_uk": "Вітаю, телефоную з каси міського театру. П'ятничну виставу, на жаль, скасовано. Ви можете обміняти квитки на інший день або повернути гроші. Наступна вистава – у неділю о пів на шосту. Повідомте про своє рішення не пізніше 6 травня.",
+          "gist": {
+            "prompt_fi": "Mitä asiakkaan pitää päättää?",
+            "options_fi": [
+              "Ostaako hän lisää lippuja",
+              "Tuleeko hän perjantaina",
+              "Vaihtaako hän liput vai ei"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "Voitte vaihtaa liput toiseen päivään tai saada rahat takaisin",
+            "why_uk": "Є два варіанти: інший день або гроші назад. П'ятничної вистави не буде."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan sunnuntain esitys alkaa?",
+              "kind": "time",
+              "answer_fi": "17.30",
+              "accepted_fi": [
+                "5.30"
+              ],
+              "evidence_fi": "puoli kuusi"
+            },
+            {
+              "prompt_fi": "Mihin päivään mennessä pitää ilmoittaa?",
+              "kind": "date",
+              "answer_fi": "6.5.",
+              "accepted_fi": [],
+              "evidence_fi": "kuudes toukokuuta"
+            }
+          ]
+        }
+      ],
+      "reply_uk": "Залиш касі повідомлення: хто ти, скільки в тебе квитків і що ти обираєш.",
+      "reply_fi": "Soita teatteriin ja kerro päätöksesi.",
+      "delayed_check": {
+        "briefs": [
+          {
+            "id": "br-culture-4",
+            "genre": "news",
+            "situation_uk": "Новина про міські бібліотеки. Дізнайся, скільки книжок узяли і до котрої працюватимуть навесні.",
+            "text_fi": "Kaupungin kirjastoista lainattiin viime vuonna yli neljäsataatuhatta kirjaa. Eniten lainattiin lasten kuvakirjoja. Myös äänikirjojen suosio kasvoi selvästi. Keväällä kirjastojen aukioloaikaa pidennetään. Silloin ne palvelevat kello kahteenkymmeneen asti.",
+            "translation_uk": "Торік у міських бібліотеках узяли понад 400 000 книжок. Найбільше брали дитячі книжки з малюнками. Помітно зросла й популярність аудіокнижок. Навесні години роботи бібліотек подовжать. Тоді вони працюватимуть до двадцятої.",
+            "gist": {
+              "prompt_fi": "Mitä lainattiin eniten?",
+              "options_fi": [
+                "Lasten kirjoja",
+                "Äänikirjoja",
+                "Romaaneja"
+              ],
+              "correct_index": 0,
+              "evidence_fi": "Eniten lainattiin lasten kuvakirjoja",
+              "why_uk": "Популярність аудіокнижок зросла, але найбільше брали дитячі книжки."
+            },
+            "details": [
+              {
+                "prompt_fi": "Kuinka monta kirjaa lainattiin?",
+                "kind": "number",
+                "answer_fi": "400 000",
+                "accepted_fi": [],
+                "evidence_fi": "yli neljäsataatuhatta kirjaa"
+              },
+              {
+                "prompt_fi": "Mihin asti kirjastot ovat keväällä auki?",
+                "kind": "time",
+                "answer_fi": "20.00",
+                "accepted_fi": [
+                  "8.00"
+                ],
+                "evidence_fi": "kello kahteenkymmeneen asti"
+              }
+            ]
+          },
+          {
+            "id": "br-culture-5",
+            "genre": "voicemail",
+            "situation_uk": "Рійкка з твого хору залишила повідомлення. Дізнайся, що змінилося цього тижня.",
+            "text_fi": "Moi, täällä Riikka kuorosta. Harjoitukset ovatkin tällä viikolla koululla, koska kirkossa on remontti. Aloitamme illalla kymmentä yli kuusi. Meitä on tulossa kaksikymmentäkaksi laulajaa. Ota nuotit mukaan.",
+            "translation_uk": "Привіт, це Рійкка з хору. Цього тижня репетиція, виявляється, в школі, бо в церкві ремонт. Починаємо ввечері о шостій десять. Прийде двадцять двоє співаків. Візьми з собою ноти.",
+            "gist": {
+              "prompt_fi": "Mikä harjoituksissa on tällä viikolla toisin?",
+              "options_fi": [
+                "Ohjelma",
+                "Paikka",
+                "Viikonpäivä"
+              ],
+              "correct_index": 1,
+              "evidence_fi": "Harjoitukset ovatkin tällä viikolla koululla",
+              "why_uk": "Частка -kin в ovatkin показує несподівану зміну: цього разу в школі."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mihin aikaan harjoitukset alkavat?",
+                "kind": "time",
+                "answer_fi": "18.10",
+                "accepted_fi": [
+                  "6.10"
+                ],
+                "evidence_fi": "kymmentä yli kuusi"
+              },
+              {
+                "prompt_fi": "Kuinka monta laulajaa on tulossa?",
+                "kind": "number",
+                "answer_fi": "22",
+                "accepted_fi": [],
+                "evidence_fi": "kaksikymmentäkaksi laulajaa"
+              }
+            ]
+          }
+        ],
+        "reply_uk": "Ти не зможеш прийти. Залиш Рійкці повідомлення: перепроси, поясни чому й спитай про наступну репетицію.",
+        "reply_fi": "Soita Riikalle ja kerro, ettet pääse."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:d67ea2622ce3e7000d2df43d109c4a72192fd9c9bc366b0870118a4303eadf01"
+      }
+    },
+    {
+      "id": "br-environment",
+      "level": "B1+",
+      "place": "environment",
+      "title_uk": "Погода, сміття, толока",
+      "briefs": [
+        {
+          "id": "br-environment-1",
+          "genre": "news",
+          "situation_uk": "Прогноз погоди. Дізнайся, наскільки холодно буде вночі і коли потеплішає.",
+          "text_fi": "Ja sitten säästä. Lumisade lakkaa iltapäivällä, mutta illalla pakkanen kiristyy. Yöllä pakkasta voi olla jopa kaksikymmentäkolme astetta. Huomenna on aurinkoista ja lähes tyyntä. Viikonloppuna sää lauhtuu, ja tiet voivat olla liukkaita.",
+          "translation_uk": "А тепер про погоду. Снігопад припиниться по обіді, але ввечері мороз посилиться. Уночі може бути навіть 23 градуси морозу. Завтра сонячно й майже безвітряно. На вихідних потеплішає, і дороги можуть бути слизькими.",
+          "gist": {
+            "prompt_fi": "Millainen sää on huomenna?",
+            "options_fi": [
+              "Lauha ja sateinen",
+              "Tuulinen ja luminen",
+              "Kirkas ja lähes tuuleton"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "Huomenna on aurinkoista ja lähes tyyntä",
+            "why_uk": "Aurinkoista – «сонячно», lähes tyyntä – «майже без вітру»; сніг припиниться вже сьогодні."
+          },
+          "details": [
+            {
+              "prompt_fi": "Kuinka monta astetta pakkasta yöllä voi olla?",
+              "kind": "number",
+              "answer_fi": "23",
+              "accepted_fi": [
+                "-23"
+              ],
+              "evidence_fi": "kaksikymmentäkolme astetta"
+            },
+            {
+              "prompt_fi": "Milloin sää lauhtuu?",
+              "kind": "word",
+              "answer_fi": "viikonloppuna",
+              "accepted_fi": [
+                "viikonloppu"
+              ],
+              "evidence_fi": "Viikonloppuna sää lauhtuu"
+            }
+          ]
+        },
+        {
+          "id": "br-environment-2",
+          "genre": "notice",
+          "situation_uk": "Автоматичний дзвінок від служби вивезення сміття. Дізнайся, що забирають і коли машина буде у твоєму дворі.",
+          "text_fi": "Hei, tämä on jätehuollon tiedote. Keräysauto kiertää asuinalueilla ensi viikolla. Voitte tuoda autoon vanhat kodinkoneet, maalit ja akut, mutta huonekaluja emme ota vastaan. Koivupihalla auto on torstaina kello kuusitoista neljäkymmentä. Pysähdys kestää vain kaksikymmentäviisi minuuttia.",
+          "translation_uk": "Вітаємо, це повідомлення служби вивезення сміття. Наступного тижня збиральна машина об'їжджає житлові райони. Ви можете здати стару побутову техніку, фарби й акумулятори, але меблів ми не приймаємо. На Koivupiha машина буде в четвер о 16.40. Стоянка триває лише 25 хвилин.",
+          "gist": {
+            "prompt_fi": "Mitä autoon ei voi tuoda?",
+            "options_fi": [
+              "Vanhaa sohvaa",
+              "Rikkinäistä pesukonetta",
+              "Maalipurkkia"
+            ],
+            "correct_index": 0,
+            "evidence_fi": "huonekaluja emme ota vastaan",
+            "why_uk": "Диван – це меблі (huonekalut), а їх не приймають."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan auto tulee Koivupihalle?",
+              "kind": "time",
+              "answer_fi": "16.40",
+              "accepted_fi": [
+                "4.40"
+              ],
+              "evidence_fi": "kello kuusitoista neljäkymmentä"
+            },
+            {
+              "prompt_fi": "Kuinka monta minuuttia auto on paikalla?",
+              "kind": "number",
+              "answer_fi": "25",
+              "accepted_fi": [],
+              "evidence_fi": "vain kaksikymmentäviisi minuuttia"
+            }
+          ]
+        },
+        {
+          "id": "br-environment-3",
+          "genre": "voicemail",
+          "situation_uk": "Телефонувала Оуті з екологічного товариства. Дізнайся, коли толока і що взяти з собою.",
+          "text_fi": "Hei, täällä Outi luontoyhdistyksestä. Kiitos, että ilmoittauduit rannan siivoustalkoisiin. Kokoonnumme lauantaiaamuna uimarannalla viittä vaille kymmenen. Hanskat ja säkit saat meiltä, mutta ota omat eväät mukaan. Jos sataa rankasti, uusi päivä on kahdeskymmenes huhtikuuta.",
+          "translation_uk": "Привіт, це Оуті з товариства охорони природи. Дякую, що приєднуєшся до толоки з прибирання берега. Збираємося в суботу вранці на пляжі за п'ять десята. Рукавиці й мішки дамо ми, але візьми з собою перекус. Якщо буде сильний дощ, новий день – 20 квітня.",
+          "gist": {
+            "prompt_fi": "Mitä sinun pitää ottaa itse mukaan?",
+            "options_fi": [
+              "Käsineet",
+              "Ruokaa",
+              "Roskasäkkejä"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "ota omat eväät mukaan",
+            "why_uk": "Eväät – їжа, яку беруть із собою; рукавиці й мішки дадуть."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan talkoot alkavat lauantaina?",
+              "kind": "time",
+              "answer_fi": "9.55",
+              "accepted_fi": [],
+              "evidence_fi": "viittä vaille kymmenen"
+            },
+            {
+              "prompt_fi": "Mikä on uusi päivä, jos sataa?",
+              "kind": "date",
+              "answer_fi": "20.4.",
+              "accepted_fi": [],
+              "evidence_fi": "kahdeskymmenes huhtikuuta"
+            }
+          ]
+        }
+      ],
+      "reply_uk": "Передзвони Оуті: підтверди, що прийдеш, і спитай, чи можна взяти з собою друга.",
+      "reply_fi": "Soita Outille ja vahvista, että tulet.",
+      "delayed_check": {
+        "briefs": [
+          {
+            "id": "br-environment-4",
+            "genre": "news",
+            "situation_uk": "Новина про пожежі в лісах. Дізнайся, звідки взялася найбільша і коли чекати дощу.",
+            "text_fi": "Metsäpalovaara on nyt suuri koko Etelä-Suomessa. Avotulen teko on kielletty toistaiseksi. Pelastuslaitos sammutti viikonlopun aikana seitsemäntoista maastopaloa. Suurimman palon aiheutti roskien polttaminen. Sadetta on luvassa vasta ensi keskiviikkona.",
+            "translation_uk": "Небезпека лісових пожеж зараз велика в усій Південній Фінляндії. Розводити відкритий вогонь поки що заборонено. За вихідні рятувальники загасили 17 пожеж на природі. Найбільшу спричинило спалювання сміття. Дощ очікується аж наступної середи.",
+            "gist": {
+              "prompt_fi": "Miksi suurin palo syttyi?",
+              "options_fi": [
+                "Joku poltti roskia",
+                "Salama osui puuhun",
+                "Nuotio jäi palamaan"
+              ],
+              "correct_index": 0,
+              "evidence_fi": "Suurimman palon aiheutti roskien polttaminen",
+              "why_uk": "Roskien polttaminen – «спалювання сміття». Про блискавку чи багаття не сказано."
+            },
+            "details": [
+              {
+                "prompt_fi": "Kuinka monta maastopaloa sammutettiin?",
+                "kind": "number",
+                "answer_fi": "17",
+                "accepted_fi": [],
+                "evidence_fi": "seitsemäntoista maastopaloa"
+              },
+              {
+                "prompt_fi": "Minä päivänä voi sataa?",
+                "kind": "word",
+                "answer_fi": "keskiviikkona",
+                "accepted_fi": [
+                  "ensi keskiviikkona",
+                  "keskiviikko",
+                  "ke",
+                  "ensi keskiviikko"
+                ],
+                "evidence_fi": "ensi keskiviikkona"
+              }
+            ]
+          },
+          {
+            "id": "br-environment-5",
+            "genre": "voicemail",
+            "situation_uk": "Консультант з енергії переглянув твої рахунки. Дізнайся, скільки можна зекономити і коли він прийде.",
+            "text_fi": "Päivää, täällä energianeuvoja Antti Koski. Katsoin lähettämänne sähkölaskut läpi. Voisitte säästää lämmityksessä noin neljäsataa euroa vuodessa. Laskekaa aluksi huoneiden lämpötilaa yhdellä asteella. Voin tulla käymään tiistaina kello kolmetoista viisitoista, jos se sopii teille.",
+            "translation_uk": "Добрий день, це консультант з енергії Антті Коскі. Я переглянув рахунки за електрику, які ви надіслали. На опаленні ви могли б заощадити близько 400 євро на рік. Для початку знизьте температуру в кімнатах на один градус. Я можу зайти у вівторок о 13.15, якщо вам це підходить.",
+            "gist": {
+              "prompt_fi": "Mitä Antti neuvoo tekemään ensin?",
+              "options_fi": [
+                "Pitämään kodin hieman viileämpänä",
+                "Vaihtamaan sähköyhtiötä",
+                "Ostamaan uudet lämmittimet"
+              ],
+              "correct_index": 0,
+              "evidence_fi": "Laskekaa aluksi huoneiden lämpötilaa",
+              "why_uk": "Laskea lämpötilaa – «знизити температуру», тож удома стане трохи прохолодніше."
+            },
+            "details": [
+              {
+                "prompt_fi": "Kuinka monta euroa vuodessa voi säästää?",
+                "kind": "price",
+                "answer_fi": "400",
+                "accepted_fi": [],
+                "evidence_fi": "noin neljäsataa euroa"
+              },
+              {
+                "prompt_fi": "Mihin aikaan Antti voi tulla tiistaina?",
+                "kind": "time",
+                "answer_fi": "13.15",
+                "accepted_fi": [
+                  "1.15"
+                ],
+                "evidence_fi": "kello kolmetoista viisitoista"
+              }
+            ]
+          }
+        ],
+        "reply_uk": "Передзвони Антті: скажи, чи підходить час, і постав одне запитання про опалення.",
+        "reply_fi": "Soita Antille ja vastaa hänen ehdotukseensa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:b8a626cab0cda623411b9233c2bcc367e0d8e2bd5460ab16e130a1a36fd1f4a6"
+      }
+    },
+    {
+      "id": "br-society",
+      "level": "B1+",
+      "place": "society",
+      "title_uk": "Рада, вибори, Kela",
+      "briefs": [
+        {
+          "id": "br-society-1",
+          "genre": "news",
+          "situation_uk": "Новина про рішення міської ради. Дізнайся, скільки коштуватиме басейн і як голосували.",
+          "text_fi": "Kaupunginvaltuusto päätti eilen rakentaa uuden uimahallin. Halli maksaa kaksikymmentäseitsemän miljoonaa euroa. Sen pitäisi valmistua kahden vuoden kuluttua, ja vanha halli pidetään auki siihen asti. Päätöstä kannatti kolmekymmentäyksi valtuutettua. Vastustajien mielestä hanke on liian kallis.",
+          "translation_uk": "Міська рада вчора вирішила збудувати новий басейн. Він коштує 27 мільйонів євро. Його мають закінчити через два роки, а старий басейн до того часу працюватиме. Рішення підтримав 31 депутат. На думку противників, проєкт надто дорогий.",
+          "gist": {
+            "prompt_fi": "Mitä vanhalle uimahallille tapahtuu rakentamisen aikana?",
+            "options_fi": [
+              "Se puretaan heti",
+              "Siellä voi yhä uida",
+              "Se korjataan ensin"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "vanha halli pidetään auki siihen asti",
+            "why_uk": "Siihen asti – «до того часу»: старий басейн працює, доки не збудують новий."
+          },
+          "details": [
+            {
+              "prompt_fi": "Kuinka monta miljoonaa euroa uusi halli maksaa?",
+              "kind": "number",
+              "answer_fi": "27",
+              "accepted_fi": [],
+              "evidence_fi": "kaksikymmentäseitsemän miljoonaa"
+            },
+            {
+              "prompt_fi": "Kuinka moni valtuutettu kannatti päätöstä?",
+              "kind": "number",
+              "answer_fi": "31",
+              "accepted_fi": [],
+              "evidence_fi": "kolmekymmentäyksi valtuutettua"
+            }
+          ]
+        },
+        {
+          "id": "br-society-2",
+          "genre": "notice",
+          "situation_uk": "Ти на виборах. Дізнайся, до котрої голосують і який номер дільниці у спортзалі.",
+          "text_fi": "Hyvät äänestäjät, äänestyspaikan ovet suljetaan kello kaksikymmentä. Kaikki, jotka ovat silloin jonossa, saavat vielä äänestää. Ottakaa henkilökortti tai passi valmiiksi esiin. Äänestysalue kaksitoista löytyy voimistelusalista. Tarvittaessa vaalivirkailijat auttavat teitä.",
+          "translation_uk": "Шановні виборці, двері приміщення для голосування зачиняють о двадцятій. Усі, хто на той час стоїть у черзі, ще зможуть проголосувати. Приготуйте посвідчення особи або паспорт. Виборча дільниця 12 – у спортивній залі. За потреби вам допоможуть працівники дільниці.",
+          "gist": {
+            "prompt_fi": "Kuka saa äänestää ovien sulkemisen jälkeen?",
+            "options_fi": [
+              "Se, joka on unohtanut passin",
+              "Se, joka tulee myöhässä",
+              "Se, joka on jo jonossa"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "Kaikki, jotka ovat silloin jonossa, saavat vielä äänestää",
+            "why_uk": "Silloin – «на той час»: хто вже в черзі, той ще голосує."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan ovet suljetaan?",
+              "kind": "time",
+              "answer_fi": "20.00",
+              "accepted_fi": [
+                "8.00"
+              ],
+              "evidence_fi": "kello kaksikymmentä"
+            },
+            {
+              "prompt_fi": "Mikä äänestysalue on voimistelusalissa?",
+              "kind": "number",
+              "answer_fi": "12",
+              "accepted_fi": [],
+              "evidence_fi": "Äänestysalue kaksitoista"
+            }
+          ]
+        },
+        {
+          "id": "br-society-3",
+          "genre": "voicemail",
+          "situation_uk": "Телефонували з Kela щодо твоєї заяви. Дізнайся, у чому річ і до якого дня треба це залагодити.",
+          "text_fi": "Hyvää päivää, täällä Maarit Kelasta. Olette hakenut asumistukea, mutta hakemuksesta puuttuu vuokrasopimus. Voitte lähettää sen verkossa tai postitse. Tarvitsemme sopimuksen viimeistään kolmaskymmenes tammikuuta. Tavoitatte minut arkisin yhdeksästä kolmeentoista.",
+          "translation_uk": "Добрий день, це Маарит із Kela. Ви подали заяву на допомогу на житло, але в ній бракує договору оренди. Ви можете надіслати його онлайн або поштою. Договір потрібен нам не пізніше 30 січня. Мені можна подзвонити в будні з дев'ятої до тринадцятої.",
+          "gist": {
+            "prompt_fi": "Miksi Maarit soittaa?",
+            "options_fi": [
+              "Hakemuksesta puuttuu liite",
+              "Tukea ei myönnetä",
+              "Vuokra on maksamatta"
+            ],
+            "correct_index": 0,
+            "evidence_fi": "hakemuksesta puuttuu vuokrasopimus",
+            "why_uk": "Договору оренди бракує, тож заяву ще не розглянуто; про відмову не йдеться."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin päivään mennessä asia pitää hoitaa?",
+              "kind": "date",
+              "answer_fi": "30.1.",
+              "accepted_fi": [],
+              "evidence_fi": "kolmaskymmenes tammikuuta"
+            },
+            {
+              "prompt_fi": "Mihin aikaan Maaritille voi soittaa arkisin?",
+              "kind": "hours",
+              "answer_fi": "9–13",
+              "accepted_fi": [
+                "9–1"
+              ],
+              "evidence_fi": "yhdeksästä kolmeentoista"
+            }
+          ]
+        }
+      ],
+      "reply_uk": "Передзвони Маарит: скажи, коли й як надішлеш договір, і спитай, коли буде рішення.",
+      "reply_fi": "Soita Maaritille ja kerro, milloin lähetät sopimuksen.",
+      "delayed_check": {
+        "briefs": [
+          {
+            "id": "br-society-4",
+            "genre": "notice",
+            "situation_uk": "Поліція повідомляє про рух у центрі. Дізнайся, яку вулицю перекриють і на який час.",
+            "text_fi": "Poliisi tiedottaa. Keskustassa järjestetään lauantaina suuri mielenosoitus. Rautatienkatu on silloin suljettu liikenteeltä kello yhdestätoista viiteentoista. Bussit kiertävät Linnankadun kautta. Poliisi arvioi, että paikalle tulee noin kaksituhatta ihmistä.",
+            "translation_uk": "Повідомляє поліція. У суботу в центрі відбудеться велика демонстрація. Вулицю Rautatienkatu тоді перекриють для руху з одинадцятої до п'ятнадцятої. Автобуси їдуть в об'їзд через Linnankatu. За оцінкою поліції, прийде близько двох тисяч людей.",
+            "gist": {
+              "prompt_fi": "Mitä katua autoilijan kannattaa välttää lauantaina?",
+              "options_fi": [
+                "Linnankatua",
+                "Rautatienkatua",
+                "Puistokatua"
+              ],
+              "correct_index": 1,
+              "evidence_fi": "Rautatienkatu on silloin suljettu liikenteeltä",
+              "why_uk": "Rautatienkatu перекривають, а через Linnankatu їдуть в об'їзд автобуси."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mihin aikaan katu on suljettu?",
+                "kind": "hours",
+                "answer_fi": "11–15",
+                "accepted_fi": [
+                  "11–3"
+                ],
+                "evidence_fi": "kello yhdestätoista viiteentoista"
+              },
+              {
+                "prompt_fi": "Kuinka monta ihmistä paikalle odotetaan?",
+                "kind": "number",
+                "answer_fi": "2000",
+                "accepted_fi": [],
+                "evidence_fi": "noin kaksituhatta ihmistä"
+              }
+            ]
+          },
+          {
+            "id": "br-society-5",
+            "genre": "voicemail",
+            "situation_uk": "Учитель твоєї дитини залишив повідомлення. Дізнайся, коли збори, де і про що.",
+            "text_fi": "Hei, täällä luokanopettaja Pekka Niemi. Vanhempainilta pidetään ensi viikon tiistaina kello kahdeksantoista. Keskustelemme kännykän käytöstä koulussa. Toivoisin, että voisitte kertoa siitä oman mielipiteenne. Luokkahuoneen numero on kaksisataaneljä.",
+            "translation_uk": "Вітаю, це класний керівник Пекка Ніемі. Батьківські збори відбудуться у вівторок наступного тижня о вісімнадцятій. Ми поговоримо про користування телефоном у школі. Мені хотілося б, щоб ви висловили про це свою думку. Номер класу – 204.",
+            "gist": {
+              "prompt_fi": "Mitä opettaja toivoo vanhemmilta?",
+              "options_fi": [
+                "Rahaa luokkaretkeen",
+                "Apua läksyjen kanssa",
+                "Mielipidettä puhelimista"
+              ],
+              "correct_index": 2,
+              "evidence_fi": "voisitte kertoa siitä oman mielipiteenne",
+              "why_uk": "Siitä – про користування телефоном, про яке він сказав перед цим."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mihin aikaan vanhempainilta alkaa?",
+                "kind": "time",
+                "answer_fi": "18.00",
+                "accepted_fi": [
+                  "6.00"
+                ],
+                "evidence_fi": "kello kahdeksantoista"
+              },
+              {
+                "prompt_fi": "Mikä on luokkahuoneen numero?",
+                "kind": "number",
+                "answer_fi": "204",
+                "accepted_fi": [],
+                "evidence_fi": "kaksisataaneljä"
+              }
+            ]
+          }
+        ],
+        "reply_uk": "Передзвони вчителю: скажи, чи прийдеш, і коротко вислови свою думку про телефони в школі.",
+        "reply_fi": "Soita Pekalle ja kerro mielipiteesi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:68b65700bf8fc4011e2e0bf6f187ec61879567cb83943cae29698cdf12f00308"
+      }
+    }
+  ]
+}

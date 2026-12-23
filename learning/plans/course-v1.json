@@ -92,7 +92,8 @@
         {
           "kind": "listening",
           "ids": [
-            "02-koti-ja-asuminen-dialogue"
+            "02-koti-ja-asuminen-dialogue",
+            "br-housing"
           ]
         },
         {
@@ -129,8 +130,8 @@
       "return_id": "a2-picture-waste-yard",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-sanan",
-        "content_hash": "sha256:6edbe1d64a28e85f12e85a10ba3941e858d84d6f5611908c19c18118a3847db4"
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:8b016fe582f20061692c7558236d0c189da7d14873a31cf2a7a920a1187968e0"
       }
     },
     {
@@ -149,7 +150,8 @@
           "kind": "listening",
           "ids": [
             "03-kaupat-ja-palvelut-dialogue",
-            "novella-sola-ravintolassa"
+            "novella-sola-ravintolassa",
+            "br-services"
           ]
         },
         {
@@ -185,8 +187,8 @@
       "return_id": "a2-picture-parcel-locker",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-objekti",
-        "content_hash": "sha256:bd92c2829b870e3e3748ee6128cf0e02bce18cf8a296bd48920440f7a7a0c610"
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:76dead5b7bb819f26c0d2a6b6b70f902d2101719a5199d64d95e4a2035db39d1"
       }
     },
     {
@@ -261,7 +263,8 @@
           "kind": "listening",
           "ids": [
             "05-matkustaminen-dialogue",
-            "novella-paivan-yllatys"
+            "novella-paivan-yllatys",
+            "br-travel"
           ]
         },
         {
@@ -297,8 +300,8 @@
       "return_id": "a2-picture-tram-winter",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-paikka",
-        "content_hash": "sha256:6c13f7894f6027de1fedc2516ae22521cc7408e2cd34b11f1cc7abd901dbd694"
+        "round": "2026-12-23-lyhyesti",
+        "content_hash": "sha256:f783a427b799293ccb99e0c933f3937b84085710325bd8bf42c97ead0acb5c47"
       }
     },
     {

@@ -712,6 +712,12 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .word-parts { list-style: none; margin: var(--space-sm) 0; padding: 0; max-width: 40ch; border-top: 1px solid var(--stroke); }
 .word-parts li { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); padding-block: var(--space-xs); border-bottom: 1px solid var(--stroke); }
 .word-parts li > :first-child { font-weight: 700; min-width: 9ch; }
+/* «Коротко на слух»: short fields for a time or a price; each missed question is a ruled block with its own place in the recording */
+.brief-field { max-width: 16rem; }
+.brief-how { margin-top: var(--space-xs); }
+.brief-again { padding-block: var(--space-sm) var(--space-md); border-top: 1px solid var(--stroke); }
+.brief-again .btn { margin-bottom: var(--space-md); }
+.brief-q { font-size: 1.1rem; }
 .discovery-rule { white-space: pre-line; }   /* a longer rule is stored in short paragraphs */
 .fi-affix { white-space: nowrap; }   /* an ending such as «-a/-ä» never breaks at its hyphen */
 mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(--cue-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; }
