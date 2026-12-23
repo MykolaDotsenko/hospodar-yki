@@ -551,6 +551,7 @@ test("a missed answer sends the ear back to its place first (IV-04, prompted-sel
   expect(await serious(page)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await step.getByRole("button", { name: /^Далі/ }).click();
+  await expect(outcome).toHaveCount(0);                                                             // the next missed place, or the keys
   await throughSecondListen(page);
   const row = page.locator(".skill-lines li").nth(asked - 1);
   await expect(row).toContainText("Ще не так · твоя відповідь:");                                    // the first answer stays what it was

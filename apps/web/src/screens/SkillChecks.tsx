@@ -11,9 +11,12 @@ import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue 
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { daysUk } from "../ui/formatUk.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const SKILL_UK: Record<Skill, string> = { reading: "Читання", listening: "Аудіювання", writing: "Письмо", speaking: "Говоріння" };
+/** Longer than any of the three tasks needs; a take left running is cut off here. */
+const OWN_TAKE_MAX_MS = 120_000;
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 /** GL-03: one delayed 7/14/30 check per skill, on a NEW withheld item; saved before anything is revealed. */
@@ -66,6 +69,11 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
   const [rate, setRate] = useState(NORMAL_RATE);
   const [value, setValue] = useState("");
   const [notes, setNotes] = useState<AudioNotesValue>(EMPTY_AUDIO_NOTES);   // strategic-audio-notes: session only
+  // A speaking check is spoken (GL-03, LEARN-10): the own take stays in this tab, or the learner says it without recording.
+  const [consent, setConsent] = useState(false);
+  const [take, setTake] = useTakeUrl();
+  const [aloud, setAloud] = useState(false);
+  const speaking = skill === "speaking" && check.kind === "production";
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -115,15 +123,15 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
   }
   function submitText(e: FormEvent) {
     e.preventDefault();
-    try { const next = skillCheckReducer(latest.current, check, { type: "SUBMIT_TEXT", text: value }); latest.current = next; setS(next); void save(next); }
-    catch { setError("Спершу напиши відповідь."); }
+    try { const next = skillCheckReducer(latest.current, check, { type: "SUBMIT_TEXT", text: value, voice: speaking && (aloud || take !== null) }); latest.current = next; setS(next); void save(next); }
+    catch { setError(speaking ? "Спершу скажи відповідь уголос і познач це, запиши себе або напиши її." : "Спершу напиши відповідь."); }
   }
 
   const reveal = saved ? skillCheckReveal(s, check) : null;
   return (
     <section className="feedback" aria-labelledby="skc-title">
       <h2 id="skc-title">{SKILL_UK[skill]} · перевірка дня {day}</h2>
-      <TrustNote of={check}>Не іспит YKI.</TrustNote>
+      <TrustNote of={check.item}>Не іспит YKI.</TrustNote>
       {check.kind === "objective" && <p lang="fi"><strong>{check.item.title_fi}</strong></p>}
       {v.showReadingText && check.kind === "objective" && <div className="prompt reading-text" lang="fi">{check.item.text_fi}</div>}
       {skill === "listening" && media && !saved && (
@@ -178,7 +186,13 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
       {!saved && check.kind === "production" && (
         <form onSubmit={submitText} noValidate>
           <p className="prompt" lang="fi">{check.item.prompt_fi}</p>
-          <label className="field" htmlFor="skc-text">{skill === "speaking" ? "Скажи вголос і запиши свої репліки фінською (без оцінки)" : "Твій текст фінською (без оцінки)"}</label>
+          {speaking && <>
+            <p>Говори, а не пиши: у говорінні перевіряється саме голос. Одна спроба, без підказок і без оцінки.</p>
+            {!v.ready && <OwnTakeRecorder consent={consent} onConsent={setConsent} url={take} onUrl={setTake} maxMs={OWN_TAKE_MAX_MS} audioLabel="Твій запис відповіді"
+              hint="Пункти завдання побачиш після збереження: тоді й послухаєш себе ще раз." deniedHint="Скажи відповідь уголос без запису." />}
+            <label className="radio"><input type="checkbox" checked={aloud} disabled={saving || v.ready} onChange={e => setAloud(e.target.checked)} /> <span>Відповідь сказано вголос, без запису</span></label>
+          </>}
+          <label className="field" htmlFor="skc-text">{speaking ? "Що сказано, фінською (якщо хочеш записати)" : "Твій текст фінською (без оцінки)"}</label>
           <textarea id="skc-text" className="answer" lang="fi" rows={4} maxLength={SKILL_CHECK_MAX_CHARS} disabled={saving || v.ready} value={value} onChange={e => setValue(e.target.value)} />
           <FinnishLetters target="skc-text" disabled={saving || v.ready} />
           {error && <p className="feedback error" role="alert">{error}</p>}
@@ -209,7 +223,12 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
             </>
           ) : (
             <>
-              <p>Самоперевірка — чи є у твоїй відповіді ці пункти? Це не оцінка; оцінити може лише викладач.</p>
+              {take && <>
+                <p>Послухай себе й порівняй із пунктами нижче.</p>
+                <audio controls preload="none" src={take} aria-label="Твій запис відповіді" />
+                <p className="muted">Запис зникне, щойно закриєш перевірку.</p>
+              </>}
+              <p>Самоперевірка — чи є у твоїй відповіді ці пункти? Це не оцінка.</p>
               <ul>{reveal.points_fi.map(p => <li key={p} lang="fi">{p}</li>)}</ul>
             </>
           )}

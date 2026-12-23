@@ -2685,9 +2685,17 @@
         {
           "file": "packages/domain/test/skill-retention.test.ts",
           "contains": "a lesson met in a delayed listening check is a repeat in LEARN: its keys were shown, so a later answer is never a new first attempt (LE-01)"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 speaking: the delayed check is answered aloud — an own take after consent, heard again beside the task points once saved; said without recording or typed also counts; no sound is stored"
+        },
+        {
+          "file": "packages/domain/test/skill-retention.test.ts",
+          "contains": "a speaking check is answered aloud: the voice alone is an answer, the record says so without the sound; writing still needs a text"
         }
       ],
-      "gap": "All four skills now have day 7/14/30 checks on new items (reading: 3 withheld texts; writing/speaking: 3 withheld theme prompts each; listening: the first lesson this learner has not met, EXAM lessons excluded), missed/late recorded. Gaps: speaking is a typed plan, not a recorded voice; the listening pool is small (5 lessons, synthetic single voice + 1 human story) and runs out; the items are proofread by the AI language editor only; no baseline-vs-delayed comparison per skill. The earliest known ordinary LEARN day per skill survives diagnostic eviction and Web restore (no scores or text retained); delayed answers never create an anchor."
+      "gap": "All four skills now have day 7/14/30 checks on new items (reading: 3 withheld texts; writing/speaking: 3 withheld theme prompts each; listening: the first lesson this learner has not met, EXAM lessons excluded), missed/late recorded. Gaps: the spoken answer is heard by nobody but the learner (since 23.12.2026 the speaking check is answered aloud: an own take in this tab, or said without recording; the sound is never kept, so day 7 cannot be compared with day 30 by ear); the listening pool has 28 recordings, 27 of them one synthetic voice, and a learner who has met them all gets no check; the items are proofread by the AI language editor only; no baseline-vs-delayed comparison per skill. The earliest known ordinary LEARN day per skill survives diagnostic eviction and Web restore (no scores or text retained); delayed answers never create an anchor."
     },
     {
       "id": "GL-04",
@@ -7129,9 +7137,13 @@
         {
           "file": "apps/web/e2e/reaction-series.spec.ts",
           "contains": "the own 30 seconds: they start with the learner's own tap, end with a calm line and never move the page on; a refused microphone leaves the series usable; the dialogue list opens it too"
+        },
+        {
+          "file": "apps/web/e2e/skill-retention.spec.ts",
+          "contains": "GL-03 speaking: the delayed check is answered aloud — an own take after consent, heard again beside the task points once saved; said without recording or typed also counts; no sound is stored"
         }
       ],
-      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Since 22.12.2026 the same optional recording runs through a series of five situations: one take per answer, heard again before the model. Still missing: turn-taking with audio replies from the partner, any feedback on the recording (no ASR, no human listener — R04: no raw-audio access, no assessment), and real-device microphone tests."
+      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Since 22.12.2026 the same optional recording runs through a series of five situations: one take per answer, heard again before the model. Since 23.12.2026 the delayed speaking checks (day 7, 14, 30) are answered aloud too, with the own take heard again beside the task points. Still missing: turn-taking with audio replies from the partner, any feedback on the recording (no ASR, no human listener — R04: no raw-audio access, no assessment), and real-device microphone tests."
     },
     {
       "id": "LEARN-11",

@@ -136,10 +136,12 @@ export interface SkillCheckSession {
   /** Which help was used before answering; `supported` is true as soon as any was (then nothing is scored). */
   support: ListeningSupport[]; supported: boolean;
   index: number; answers: Record<string, string>; text: string; phase: "answer" | "ready";
+  /** Speaking only: the answer was said aloud (with or without an own take). The sound itself is never kept. */
+  voice?: true;
 }
 export type SkillCheckEvent =
   | { type: "AUDIO_STARTED" } | { type: "SHOW_TEXT" } | { type: "SLOWER" }
-  | { type: "ANSWER"; questionId: string; value: string } | { type: "SUBMIT_TEXT"; text: string };
+  | { type: "ANSWER"; questionId: string; value: string } | { type: "SUBMIT_TEXT"; text: string; voice?: boolean };
 export class SkillCheckError extends Error {
   constructor(public readonly code: "NOT_ALLOWED" | "EMPTY" | "INVALID" | "AUDIO_NOT_STARTED", m: string) { super(m); this.name = "SkillCheckError"; }
 }
@@ -177,9 +179,9 @@ export function skillCheckReducer(s: SkillCheckSession, check: SkillCheckItem, e
     }
     case "SUBMIT_TEXT": {
       if (check.kind !== "production") return no();
-      const t = String(e.text ?? "").trim();
-      if (!t) throw new SkillCheckError("EMPTY", "Write something first");
-      return { ...s, text: t.slice(0, SKILL_CHECK_MAX_CHARS), phase: "ready" };
+      const t = String(e.text ?? "").trim(), voice = s.skill === "speaking" && e.voice === true;
+      if (!t && !voice) throw new SkillCheckError("EMPTY", "Say or write something first");
+      return { ...s, text: t.slice(0, SKILL_CHECK_MAX_CHARS), phase: "ready", ...(voice ? { voice: true as const } : {}) };
     }
   }
 }
@@ -226,7 +228,7 @@ export function recordSkillCheck(state: LearnerState, bank: SkillRetentionBank, 
     }
     const scored = qs.filter(q => q.type !== "open" && !s.supported);
     summary = `[${check.item.id}] ${s.supported ? "supported, ungraded" : `${scored.filter(q => isCorrect(q, s.answers[q.id])).length}/${scored.length} first answers correct`}`;
-  } else summary = `[${check.item.id}] ${s.text}`;
+  } else summary = `[${check.item.id}] ${s.voice ? "said aloud, sound not kept. " : ""}${s.text}`.trim();
   const age = status.ageDays;
   const entry: RetentionEntry = { taskId: skillRetentionTaskId(s.skill), day: s.day, status: "ungraded", independent: true,
     actualAgeDays: age, lateByDays: age - s.day, promptVersion: bank.version, response: summary.slice(0, 1600), submittedAt: now.toISOString() };

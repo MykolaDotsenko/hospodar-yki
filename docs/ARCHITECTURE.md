@@ -1099,6 +1099,13 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Guard:** `scripts/validate_human_novellas.py` (the publisher's exact files, writers, licence, caption order and speed, quotes and explained words really said).
 - **Limits:** nobody has listened to the recordings or captions, and the screen says so; one slow reading voice, not conversation; the publisher names the reader of five stories only; levels are an editorial estimate; no effect on listening is measured.
 
+**23.12.2026 – the delayed speaking check is spoken (GL-03, LEARN-10; UIO-04, QL-03):** the day 7, 14 and 30 checks of speaking used to accept typed text only, so they measured writing.
+- **What changed:** the learner answers aloud, with an own recording after the consent tick (`OwnTakeRecorder`) or without the microphone («Відповідь сказано вголос, без запису»). Writing it down is optional. Silence is not an answer.
+- **After the save** the task points open and the own take stands beside them. It is gone when the check is closed.
+- **Record:** `SUBMIT_TEXT` carries `voice`; the stored line says «said aloud, sound not kept.» and the typed words, if any. Ungraded, as before. Older entries stay valid.
+- **Fixed on the way:** all delayed checks stood under «Чернетка: ще не вичитано мовним редактором» although every unit in them is proofread; the screen handed the note a wrapper instead of the unit. `apps/web/e2e/fixtures.ts` now fails any browser test in which a task is shown as a draft.
+- **Limits:** nobody but the learner hears the answer, and takes of different days cannot be compared, because no sound is kept.
+
 **23.12.2026 – a second listen to the missed place (prompted-self-repair, evidence-guided-listening; IV-04, UIO-02, QL-02):** between the last first answer and the keys of a LEARN listening mission stands a new phase, `second` (`packages/domain/src/listening.ts`, `apps/web/src/screens/ListeningScreen.tsx`).
 - **What happens:** all first answers are frozen; for each miss the learner hears only the stretch of the recording where the answer is said, still without the text, and chooses again among the options left. Then the key, its reason and the quote, with the same stretch to hear once more. «Показати ключ» is always there: nobody is held.
 - **Where:** 191 questions of 47 of the 48 LEARN recordings (theme recordings, long lessons, videos, stories). Not where the place is unknown (the printed fairy tale), not for true/false (one option would be left), not in the diagnostic, the delayed checks or the exam.

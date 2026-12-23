@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
-import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening } from "./helpers";
+import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening, throughSecondListen } from "./helpers";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00");
 const DAY7 = new Date("2026-11-10T09:00:00+02:00");
@@ -93,6 +93,73 @@ test("GL-03 writing: withheld prompt, own text saved ungraded; task points appea
   await expect(page.locator(".skill-lines li", { hasText: "Письмо" })).toContainText("Виконано: день 7");
 });
 
+test("GL-03 speaking: the delayed check is answered aloud — an own take after consent, heard again beside the task points once saved; said without recording or typed also counts; no sound is stored", async ({ page }) => {
+  await page.addInitScript(() => {
+    class FakeRecorder {
+      state = "inactive"; mimeType = "audio/webm"; ondataavailable: ((e: { data: Blob }) => void) | null = null; onstop: (() => void) | null = null;
+      start() { this.state = "recording"; }
+      stop() { this.state = "inactive"; this.ondataavailable?.({ data: new Blob([new Uint8Array(900).fill(5)], { type: "audio/webm" }) }); setTimeout(() => this.onstop?.(), 0); }
+    }
+    Object.defineProperty(window, "MediaRecorder", { value: FakeRecorder, configurable: true });
+    Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: async () => ({ getTracks: () => [{ stop() {} }] }) } });
+  });
+  await page.clock.install({ time: T0 });
+  await page.goto("./");
+  await page.getByTestId("nav-practice").click();                                          // the first speaking evidence starts the count
+  await page.getByRole("button", { name: /Реакція в ситуації/ }).click();
+  await page.getByRole("button", { name: /^Картка 1 / }).click();
+  await page.getByLabel("Скажи вголос і запиши свої репліки фінською (без оцінки)").fill("Anteeksi, voisitteko auttaa?");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Частково" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Hei, voisitko auttaa minua hetken?");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено/)).toBeVisible();
+
+  const row = page.locator(".skill-lines li", { hasText: "Говоріння" });
+  await page.clock.setFixedTime(DAY7);
+  await openChecks(page);
+  await row.getByRole("button", { name: "Пройти перевірку дня 7" }).click();
+  await expect(page.getByText(/kylpyhuoneen hana vuotaa/)).toBeVisible();
+  await page.getByRole("button", { name: "Зберегти відповідь" }).click();                  // silence is not an answer
+  await expect(page.getByRole("alert")).toContainText("Спершу скажи відповідь уголос");
+  await page.getByLabel(/дозволяю записати мій голос лише в цій вкладці/).check();
+  await page.getByRole("button", { name: "Записати себе" }).click();
+  await page.getByRole("button", { name: "Зупинити запис" }).click();
+  await expect(page.getByLabel("Твій запис відповіді")).toBeVisible();
+  await expect(page.getByText(/Самоперевірка/)).toHaveCount(0);                            // the points wait for the save
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Зберегти відповідь" }).click();
+  await expect(page.getByText("Перевірку збережено на цьому пристрої.")).toBeVisible();
+  await expect(page.getByText(/Самоперевірка — чи є у твоїй відповіді ці пункти/)).toBeVisible();
+  await expect(page.getByLabel("Твій запис відповіді")).toHaveAttribute("src", /^blob:/);  // the same take, beside the points
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Готово" }).click();
+  await expect(row).toContainText("Виконано: день 7");
+  const stored = await page.evaluate(async () => {
+    const dump: string[] = [];
+    for (const info of await indexedDB.databases()) {
+      const db = await new Promise<IDBDatabase>((ok, no) => { const r = indexedDB.open(info.name!); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+      for (const name of Array.from(db.objectStoreNames)) {
+        const all = await new Promise<unknown[]>((ok, no) => { const r = db.transaction(name).objectStore(name).getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+        for (const x of all) dump.push(JSON.stringify(x, (_k, v) => v instanceof Blob ? "[BLOB]" : v));
+      }
+      db.close();
+    }
+    return dump.join("\n");
+  });
+  expect(stored).toContain("said aloud, sound not kept.");
+  expect(stored).not.toMatch(/blob:|\[BLOB|audio\/webm/);
+
+  await page.clock.setFixedTime(new Date("2026-11-17T09:00:00+02:00"));                    // day 14: said without the microphone
+  await openChecks(page);
+  await row.getByRole("button", { name: "Пройти перевірку дня 14" }).click();
+  await page.getByLabel("Відповідь сказано вголос, без запису").check();
+  await page.getByRole("button", { name: "Зберегти відповідь" }).click();
+  await expect(page.getByText("Перевірку збережено на цьому пристрої.")).toBeVisible();
+  await expect(page.locator("audio")).toHaveCount(0);
+});
+
 test("GL-03 listening: audio first, a lesson never met before; text support saves ungraded", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await page.goto("./");
@@ -106,6 +173,7 @@ test("GL-03 listening: audio first, a lesson never met before; text support save
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
+  await throughSecondListen(page);
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
@@ -140,6 +208,7 @@ test("LE-01 after a delayed listening check showed its keys, the same recording 
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
+  await throughSecondListen(page);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
 
@@ -182,6 +251,7 @@ test("LE-01 after a delayed listening check showed its keys, the same recording 
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
+  await throughSecondListen(page);
   await expect(page.locator("ol.skill-lines > li strong", { hasText: /^Правильно$/ })).toHaveCount(0);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Це повторення: відповіді збережено без балу/)).toBeVisible();
