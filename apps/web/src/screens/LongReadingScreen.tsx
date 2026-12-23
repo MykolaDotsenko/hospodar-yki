@@ -4,6 +4,7 @@ import { advanceLongReading, completeLongReading, knownTaskIds, longAnswerText, 
   type LearnerState, type LongAnswer, type LongEvent, type LongQuestion, type LongSession, type LongText, type LongTrap, type ReadingJudgement } from "@hospodar/domain";
 import { LONG_TEXT_MINUTES, longTexts } from "../content/longTexts.ts";
 import { places } from "../content/places.ts";
+import { partsNext } from "../content/wordParts.ts";
 import { draftCount } from "../content/release.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -65,9 +66,10 @@ function LongTextView({ text, marks, glosses, titleRef }: {
 }
 
 /** «Довгі тексти»: the list by level, or one text open. */
-export function LongReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, preview = false }: {
+export function LongReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, onWordParts, preview = false }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   back?: { label: string; go: () => void } | undefined;
+  /** Opens the next set of «З чого складене слово»: how to understand a long word one has not met. */ onWordParts?: (setId: string) => void;
   /** A reviewer's walk in a sandbox: no draft is kept on this device. */ preview?: boolean;
 }) {
   const [open, setOpen] = useState<LongText | null>(() => longTexts.find(t => t.id === initialId) ?? null);
@@ -78,7 +80,7 @@ export function LongReadingScreen({ repository, snapshot, onSaved, onHome, initi
     return <LongReadingRun key={open.id} text={open} repository={repository} snapshot={snapshot} onSaved={onSaved} preview={preview}
       onExit={back?.go ?? (() => setOpen(null))} exitLabel={back?.label} onNext={next && !back ? () => setOpen(next) : null} />;
   }
-  const drafts = longDrafts.read(), profile = longTrapProfile(snapshot.state.diagnostics, longTexts);
+  const drafts = longDrafts.read(), profile = longTrapProfile(snapshot.state.diagnostics, longTexts), word = onWordParts ? partsNext(snapshot.state) : null;
   return (
     <section className="panel" data-accent="reading" aria-labelledby="long-list-title">
       <Eyebrow accent="reading">Навчання · читання</Eyebrow>
@@ -90,6 +92,10 @@ export function LongReadingScreen({ repository, snapshot, onSaved, onHome, initi
         <p>Що найчастіше збиває тебе в цих текстах: <strong>{TRAP[profile.trap].name}</strong> — {countUk(profile.count, TIMES)} із {profile.of}.</p>
         <p><UkWithFi text={TRAP[profile.trap].advice} /></p>
       </div>}
+      {word && <ul className="choices" aria-label="Перед текстом"><li><button type="button" className="choice" data-opens={`parts:${word.set.id}`} onClick={() => onWordParts!(word.set.id)}>
+        <span>Як зрозуміти довге незнайоме слово</span>
+        <small>{word.due ? "перевірка сьогодні: нові слова" : "з чого воно складене · п'ять слів у реченнях, потім утворюєш свої"}</small>
+      </button></li></ul>}
       <LevelLists label="Довгі тексти" noun={TEXTS} testId="long-level" items={longTexts.map(t => {
         const unfinished = restoreLongDraft(drafts[t.id], t, snapshot.state) !== null;
         return { level: t.level, done: done(t), unfinished, row: (

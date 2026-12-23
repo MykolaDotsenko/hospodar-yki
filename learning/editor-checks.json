@@ -8773,6 +8773,256 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-ajatukset",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-ajatukset.md",
+      "not_checked_uk": "Перевірено 80 пар думок і вісім тем курсу, куди додано ці набори. Твердження про норму, зокрема про коми, – знання редактора, довідники не були доступні.",
+      "files": [
+        "learning/exercises/b1/grammar/link-ideas-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-syy"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-vaikka"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-aika"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-jos"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-jotta"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-onko"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-joka"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-jossa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-sekoitus-viesti"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-sekoitus-mielipide"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-society"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-sanan",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-sanan-osat.md",
+      "not_checked_uk": "Перевірено 80 слів у реченнях, 50 слів для утворення і шість тем курсу, куди додано ці набори. Те, що рідкісніші слова звичайні й пишуться разом, – знання редактора, словник не був доступний.",
+      "files": [
+        "learning/exercises/b1/grammar/word-parts-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-viimeinen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-genetiivi"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-nen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-tekija"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-minen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-ominaisuus"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-ilman"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-paikka"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-pitka"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-arvaus"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-work"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-lyhyesti",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-lyhyesti.md",
+      "not_checked_uk": "Перевірено 45 коротких текстів, їхні питання, прийнятні форми відповіді й переклади, а також три теми курсу, куди додано ці набори. Записи синтетичні: на слух їх ніхто не перевіряв, лише машинне розпізнавання. Ціни й платня – правдоподібні, але не звірені з джерелом.",
+      "files": [
+        "learning/exercises/b1/listening/short-recordings-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-housing"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-services"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-travel"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-health"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-work"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-identity"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-culture"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-environment"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-travel"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

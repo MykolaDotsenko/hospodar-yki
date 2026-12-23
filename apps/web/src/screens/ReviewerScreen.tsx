@@ -13,14 +13,20 @@ import type { LearnerSnapshot } from "../storage/learnerRepository.ts";
 import { R08MissionScreen } from "./R08MissionScreen.tsx";
 import { DiscoveryRun } from "./DiscoveryScreen.tsx";
 import { StemRun } from "./StemRun.tsx";
+import { LinkRun } from "./LinkRun.tsx";
+import { WordPartsRun } from "./WordPartsRun.tsx";
 import { StructuredInputRun } from "./StructuredInputRun.tsx";
 import { inputAll } from "../content/structuredInput.ts";
+import { linkAll } from "../content/linkIdeas.ts";
+import { partsAll } from "../content/wordParts.ts";
 import { wordSetsAll } from "../content/stemForms.ts";
 import { soundAll } from "../content/soundLength.ts";
 import { voiceAll } from "../content/voiceSentences.ts";
 import { videoScenesAll } from "../content/videoScenes.ts";
 import { SoundRun } from "./SoundRun.tsx";
 import { VoiceRun } from "./VoiceRun.tsx";
+import { BriefRun } from "./BriefRun.tsx";
+import { briefAll } from "../content/briefs.ts";
 import { SceneRun } from "./SceneRun.tsx";
 import { LongReadingScreen } from "./LongReadingScreen.tsx";
 import { discoveryAll } from "../content/corpusDiscovery.ts";
@@ -443,7 +449,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "scenes"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -468,6 +474,16 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><StemRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
+  if (bank.walk?.screen === "parts") {
+    const set = partsAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><WordPartsRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "link") {
+    const set = linkAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><LinkRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
   if (bank.walk?.screen === "sounds") {
     const set = soundAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
@@ -477,6 +493,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = voiceAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><VoiceRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "briefs") {
+    const set = briefAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><BriefRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "scenes") {
     const scene = videoScenesAll.find(x => x.id === unit?.id);

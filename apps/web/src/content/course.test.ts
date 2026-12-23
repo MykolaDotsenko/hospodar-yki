@@ -5,6 +5,7 @@ import { discoverySets } from "./corpusDiscovery.ts";
 import { examBlueprints } from "./exam.ts";
 import { showsDraft } from "./release.ts";
 import { voiceSets } from "./voiceSentences.ts";
+import { linkSets } from "./linkIdeas.ts";
 import { wordSets } from "./stemForms.ts";
 import plan from "../../../../learning/plans/course-v1.json";
 
@@ -38,7 +39,7 @@ describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/cou
   });
 
   it("a step opens on the screen of its kind, and what a plan block waits for is the evidence the step itself counts", () => {
-    const view = { reading: ["reading"], listening: ["listening", "voices"], phrases: ["practice"], form: ["meaning", "discovery"], speaking: ["dialogue", "practice"], writing: ["writing"] } as const;
+    const view = { reading: ["reading"], listening: ["listening", "voices", "briefs"], phrases: ["practice"], form: ["meaning", "discovery"], speaking: ["dialogue", "practice"], writing: ["writing"] } as const;
     for (const u of courseUnits) {
       for (const s of u.steps) for (const t of s.tasks) expect(view[s.kind] as readonly string[], `${u.id} ${s.kind} ${t.id}`).toContain(courseTask(t.id).view);
       expect(["pictures", "practice", "reading", "listening", "writing", "dialogue"], u.back!.id).toContain(courseTask(u.back!.id).view);
@@ -50,9 +51,9 @@ describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/cou
     expect(block.items[0]).toMatchObject({ kind: "course", store: "diagnostics", done: courseTask(block.items[0]!.id).evidence });
   });
 
-  it("every grammar discovery set, every stem set of one type and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time", () => {
+  it("every grammar discovery set, every stem set of one type, every «Зв'язати думки» set of one kind and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time", () => {
     const used = new Set(courseUnits.flatMap(u => u.steps.flatMap(s => s.tasks.map(t => t.id))));
-    for (const s of [...discoverySets.filter(s => s.kind !== "register"), ...wordSets.filter(s => !s.mixed), ...voiceSets]) expect(used.has(s.id), s.id).toBe(true);
+    for (const s of [...discoverySets.filter(s => s.kind !== "register"), ...wordSets.filter(s => !s.mixed), ...linkSets.filter(s => !s.mixed), ...voiceSets]) expect(used.has(s.id), s.id).toBe(true);
     const work = courseUnits.find(u => u.id === "course-b1-work")!, at = work.steps.findIndex(s => s.kind === "form"), step = { kind: "step" as const, unit: work, step: at };
     const [first, ...rest] = work.steps[at]!.tasks.map(t => t.id) as [string, ...string[]], state = blankState();
     expect(rest.length).toBeGreaterThan(0);

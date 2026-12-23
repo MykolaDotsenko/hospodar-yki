@@ -7,6 +7,8 @@ import { placeIndex, places } from "../content/places.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { learnerR08Tasks } from "../content/r08.ts";
 import { inputSets } from "../content/structuredInput.ts";
+import { linkSets } from "../content/linkIdeas.ts";
+import { partsSets } from "../content/wordParts.ts";
 import { wordSets } from "../content/stemForms.ts";
 import { soundSets } from "../content/soundLength.ts";
 import { voiceSets } from "../content/voiceSentences.ts";
@@ -35,7 +37,7 @@ import { DIAGNOSTIC_SKILLS_UK, diagnosticFinished } from "../content/diagnostic.
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "words" | "course" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "words" | "course" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const SKILL_WHAT: Record<Skill, string> = {
@@ -68,6 +70,8 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
       why: `Чому зараз: минув тиждень після цих звуків. Нові голоси показують, чи чуєш саме звук, а не знайомий запис.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "voices") return { title: `Послухай нові речення двома голосами: «${moves.form!.title_uk}».`, go: "voices", cta: "Послухати нові речення", form: moves.form,
         why: `Чому зараз: минув тиждень після цього набору. Нові речення показують, чи розумієш на слух, а не пам'ятаєш текст.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "briefs") return { title: `Послухай нові короткі записи: «${moves.form!.title_uk}».`, go: "briefs", cta: "Послухати нові записи", form: moves.form,
+        why: `Чому зараз: минув тиждень після цього набору. Нові записи показують, чи чуєш зміст і точні дані без тексту.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "scenes") return { title: `Скажи з пам'яті репліки зі сцени «${moves.form!.title_uk}».`, go: "scenes", cta: "Згадати репліки", form: moves.form,
         why: `Чому зараз: минув тиждень після цієї сцени. Без відео й тексту видно, що з розмови вже твоє.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       return { title: `Перевір на нових реченнях, без правила: «${moves.form!.title_uk}».`, go: moves.form!.view, cta: "Перевірити форму", form: moves.form,
@@ -167,8 +171,8 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
       note: `${countUk(longTexts.length, ["текст", "тексти", "текстів"])}, як у житті: оголошення, лист, новина, думка — шість питань і розбір кожної помилки`, to: "longread" as HomeTarget }] : []),
     { id: "workshop", icon: "grammar", label: `Майстерня слабких місць${retestToday ? " · перевірка сьогодні" : weakSpots ? ` · слабких місць: ${weakSpots}` : ""}`,
       note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
-    ...(learnerR08Tasks.length + inputSets.length + wordSets.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Форма і значення${r08Due + inputDue > 0 ? ` · на сьогодні: ${r08Due + inputDue}` : ""}`,
-      note: "Що змінює закінчення, як змінюється саме слово, який відмінок вибирає дієслово і що вирішує зміст речення", to: "meaning" as HomeTarget }] : []),
+    ...(learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length + partsSets.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Форма і значення${r08Due + inputDue > 0 ? ` · на сьогодні: ${r08Due + inputDue}` : ""}`,
+      note: "Що змінює закінчення, як змінюється саме слово, який відмінок вибирає дієслово, з чого складене довге слово і як зв'язати дві думки", to: "meaning" as HomeTarget }] : []),
     ...(discoverySets.length > 0 ? [{ id: "discovery", icon: "grammar" as IconName, label: `Відкрий правило сам(а)${discoveryDue > 0 ? ` · перевірка сьогодні: ${discoveryDue}` : ""}`,
       note: "Справжні фінські речення: форми слів, сталі звороти, розмовна мова — спершу твоя здогадка, потім правило", to: "discovery" as HomeTarget }] : []),
     ...(soundSets.length > 0 ? [{ id: "sounds", icon: "listening" as IconName, label: `Довгі й короткі звуки${soundDue > 0 ? ` · перевірка сьогодні: ${soundDue}` : ""}`,

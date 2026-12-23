@@ -105,7 +105,7 @@ export function GlossBox({ g, draft, mark, children }: {
 }
 
 /** «Додати у словник» («Мій словник») beside an opened meaning: the word in its dictionary form, the meaning and the sentence it was met in. */
-function KeepWord({ gloss, sentence }: { gloss: ReadingGloss; sentence: string | null }) {
+export function KeepWord({ gloss, sentence }: { gloss: ReadingGloss; sentence: string | null }) {
   const saver = useContext(WordSaverContext);
   const [state, setState] = useState<"idle" | "saving" | "saved" | { error: string }>("idle");
   const note = useRef<HTMLParagraphElement>(null);

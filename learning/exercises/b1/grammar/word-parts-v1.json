@@ -1,0 +1,2851 @@
+{
+  "schema_version": "1.0.0",
+  "id": "word-parts-2026-12",
+  "mode": "LEARN",
+  "created_at": "2026-12-23",
+  "title": "Hospodar YKI — «З чого складене слово»: compounds and derived words",
+  "purpose": "LEARN: a long word is met in a sentence and understood from its parts and from the sentence; then words are built from given parts, and an own text is written. Seven days later new words, all keys after the last answer. No level claim, no EXAM item.",
+  "method_ids": [
+    "chunk-learning",
+    "productive-paraphrasing",
+    "comprehensible-input",
+    "prompted-self-repair",
+    "spaced-retrieval"
+  ],
+  "origin": "original_hospodar_editorial_text",
+  "is_official_exam_content": false,
+  "is_official_yki": false,
+  "instructions_uk": "Довге слово стоїть у реченні. Учень спершу сам вирішує, що воно там означає; після помилки бачить його частини й обирає ще раз, далі ключ. Потім утворює слова з даних частин і пише власний текст, який застосунок не оцінює. Через 7 днів – нові слова: ключі, частини й правило лише після останньої відповіді.",
+  "sets": [
+    {
+      "id": "wp-viimeinen",
+      "level": "A2.2",
+      "title_uk": "Яке слово головне?",
+      "focus_uk": "Останнє слово каже, що це; перше – яке саме",
+      "cue_uk": "Що каже останнє слово?",
+      "build_cue_uk": "Спочатку «яке саме», потім головне слово. Пиши разом.",
+      "rule_uk": "Останнє слово каже, що це, а перше – яке саме: hammas + harja – це щітка, і вона для зубів.\n\nВідмінюється зазвичай теж лише останнє: hammasharja – hammasharjalla.\n\nУкраїнською це часто кілька слів: vuokrasopimus – договір оренди.",
+      "words": [
+        {
+          "text_fi": "Puhuimme eilen vuokrasopimuksesta.",
+          "word_fi": "vuokrasopimuksesta",
+          "base_fi": "vuokrasopimus",
+          "parts": [
+            {
+              "fi": "vuokra",
+              "uk": "оренда"
+            },
+            {
+              "fi": "sopimus",
+              "uk": "договір"
+            }
+          ],
+          "options_uk": [
+            "орендна плата",
+            "договір оренди",
+            "орендована квартира"
+          ],
+          "correct_index": 1,
+          "why_uk": "sopimus – договір. vuokra каже, про що він: про оренду."
+        },
+        {
+          "text_fi": "Avain pyöräkellariin on naulassa.",
+          "word_fi": "pyöräkellariin",
+          "base_fi": "pyöräkellari",
+          "parts": [
+            {
+              "fi": "pyörä",
+              "uk": "велосипед"
+            },
+            {
+              "fi": "kellari",
+              "uk": "підвал"
+            }
+          ],
+          "options_uk": [
+            "підвал для велосипедів",
+            "велосипед із підвалу",
+            "замок для велосипеда"
+          ],
+          "correct_index": 0,
+          "why_uk": "kellari – підвал. pyörä каже, для чого він."
+        },
+        {
+          "text_fi": "Kahvikuppi putosi ja meni rikki.",
+          "word_fi": "Kahvikuppi",
+          "base_fi": "kahvikuppi",
+          "parts": [
+            {
+              "fi": "kahvi",
+              "uk": "кава"
+            },
+            {
+              "fi": "kuppi",
+              "uk": "чашка"
+            }
+          ],
+          "options_uk": [
+            "кава в чашці",
+            "кавоварка",
+            "чашка для кави"
+          ],
+          "correct_index": 2,
+          "why_uk": "kuppi – чашка. Каву в чашці називають інакше: kuppi kahvia."
+        },
+        {
+          "text_fi": "Pese lasipurkki, ennen kuin viet sen kierrätykseen.",
+          "word_fi": "lasipurkki",
+          "base_fi": "lasipurkki",
+          "parts": [
+            {
+              "fi": "lasi",
+              "uk": "скло"
+            },
+            {
+              "fi": "purkki",
+              "uk": "банка"
+            }
+          ],
+          "options_uk": [
+            "скло від банки",
+            "склянка для води",
+            "банка зі скла"
+          ],
+          "correct_index": 2,
+          "why_uk": "purkki – банка. lasi каже, з чого вона."
+        },
+        {
+          "text_fi": "Työmatka kestää aamulla puoli tuntia.",
+          "word_fi": "Työmatka",
+          "base_fi": "työmatka",
+          "parts": [
+            {
+              "fi": "työ",
+              "uk": "робота"
+            },
+            {
+              "fi": "matka",
+              "uk": "дорога, поїздка"
+            }
+          ],
+          "options_uk": [
+            "дорога на роботу",
+            "робота в дорозі",
+            "ранкова робота"
+          ],
+          "correct_index": 0,
+          "why_uk": "matka – дорога. työ каже, куди. Так само називають і відрядження."
+        }
+      ],
+      "build": [
+        {
+          "say_uk": "зимове пальто",
+          "from": [
+            {
+              "fi": "talvi",
+              "uk": "зима"
+            },
+            {
+              "fi": "takki",
+              "uk": "пальто, куртка"
+            }
+          ],
+          "prompt_fi": "Tämä ___ on lämmin.",
+          "answer_fi": "talvitakki",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Це зимове пальто тепле.",
+          "why_uk": "Головне слово takki стоїть останнім."
+        },
+        {
+          "say_uk": "розклад автобусів",
+          "from": [
+            {
+              "fi": "bussi",
+              "uk": "автобус"
+            },
+            {
+              "fi": "aikataulu",
+              "uk": "розклад"
+            }
+          ],
+          "prompt_fi": "Onko tämä ___ uusi?",
+          "answer_fi": "bussiaikataulu",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Цей розклад автобусів новий?",
+          "why_uk": "Головне слово aikataulu стоїть останнім."
+        },
+        {
+          "say_uk": "книжкова полиця",
+          "from": [
+            {
+              "fi": "kirja",
+              "uk": "книжка"
+            },
+            {
+              "fi": "hylly",
+              "uk": "полиця"
+            }
+          ],
+          "prompt_fi": "Meidän ___ on täynnä.",
+          "answer_fi": "kirjahylly",
+          "accepted_alternatives_fi": [
+            "kirjahyllymme"
+          ],
+          "translation_uk": "Наша книжкова полиця повна.",
+          "why_uk": "Головне слово hylly стоїть останнім."
+        }
+      ],
+      "own_prompt_uk": "Напиши фінською два-три речення про свою кімнату або робоче місце. Вживи хоча б два складені слова.",
+      "delayed_check": {
+        "words": [
+          {
+            "text_fi": "Osta apteekista silmätipat.",
+            "word_fi": "silmätipat",
+            "base_fi": "silmätipat",
+            "parts": [
+              {
+                "fi": "silmä",
+                "uk": "око"
+              },
+              {
+                "fi": "tipat",
+                "uk": "краплі"
+              }
+            ],
+            "options_uk": [
+              "таблетки для очей",
+              "краплі для очей",
+              "окуляри від сонця"
+            ],
+            "correct_index": 1,
+            "why_uk": "tipat – краплі. silmä каже, для чого вони."
+          },
+          {
+            "text_fi": "Puutarhakauppa avataan huhtikuussa.",
+            "word_fi": "Puutarhakauppa",
+            "base_fi": "puutarhakauppa",
+            "parts": [
+              {
+                "fi": "puutarha",
+                "uk": "сад"
+              },
+              {
+                "fi": "kauppa",
+                "uk": "магазин"
+              }
+            ],
+            "options_uk": [
+              "магазин товарів для саду",
+              "сад біля магазину",
+              "продаж старого саду"
+            ],
+            "correct_index": 0,
+            "why_uk": "kauppa – магазин. puutarha каже, що там продають усе для саду."
+          },
+          {
+            "text_fi": "Kesätyö alkaa juhannuksen jälkeen.",
+            "word_fi": "Kesätyö",
+            "base_fi": "kesätyö",
+            "parts": [
+              {
+                "fi": "kesä",
+                "uk": "літо"
+              },
+              {
+                "fi": "työ",
+                "uk": "робота"
+              }
+            ],
+            "options_uk": [
+              "літо без роботи",
+              "літня відпустка",
+              "робота на літо"
+            ],
+            "correct_index": 2,
+            "why_uk": "työ – робота. kesä каже, коли."
+          }
+        ],
+        "build": [
+          {
+            "say_uk": "шкільний автобус",
+            "from": [
+              {
+                "fi": "koulu",
+                "uk": "школа"
+              },
+              {
+                "fi": "bussi",
+                "uk": "автобус"
+              }
+            ],
+            "prompt_fi": "Tämä ___ lähtee kello kahdeksan.",
+            "answer_fi": "koulubussi",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Цей шкільний автобус вирушає о восьмій.",
+            "why_uk": "Головне слово bussi стоїть останнім."
+          },
+          {
+            "say_uk": "номер телефону",
+            "from": [
+              {
+                "fi": "puhelin",
+                "uk": "телефон"
+              },
+              {
+                "fi": "numero",
+                "uk": "номер"
+              }
+            ],
+            "prompt_fi": "Mikä tämän yrityksen ___ on?",
+            "answer_fi": "puhelinnumero",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Який номер телефону в цієї фірми?",
+            "why_uk": "Головне слово numero стоїть останнім. На стику два n: puhelin + numero."
+          }
+        ],
+        "own_prompt_uk": "Напиши фінською, що лежить у твоїй сумці або шафі. Вживи хоча б два складені слова."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:b09cc6104e8eb7bc63304f8c6c071e90ee42c9ffebd6efc78ac58388409c91a2"
+      }
+    },
+    {
+      "id": "wp-genetiivi",
+      "level": "B1",
+      "title_uk": "Звідки тут -n-?",
+      "focus_uk": "Перше слово буває у формі «чого?»: työnhaku, ajanvaraus",
+      "cue_uk": "Що означає остання частина? Потім спитай: кого, чого або чий?",
+      "build_cue_uk": "Постав перше слово у форму «чого?» (на -n) і пиши разом.",
+      "rule_uk": "Якщо друга частина походить від дієслова, перша часто стоїть у формі «кого? чого?»: myydä lippuja – lipunmyynti, varata aika – ajanvaraus, pestä ikkunat – ikkunanpesu.\n\nБуває ця форма й без дієслова: äidinkieli – рідна мова.\n\nА іноді її немає: palvella asiakasta – asiakaspalvelu. Тому нове слово варто запам'ятати цілим.",
+      "words": [
+        {
+          "text_fi": "Työnhakijoita oli yli sata.",
+          "word_fi": "Työnhakijoita",
+          "base_fi": "työnhakija",
+          "parts": [
+            {
+              "fi": "työn",
+              "uk": "роботи (чого?)"
+            },
+            {
+              "fi": "hakija",
+              "uk": "той, хто шукає (hakea)"
+            }
+          ],
+          "options_uk": [
+            "роботи, які треба зробити",
+            "люди, які шукають роботу",
+            "працівники, яких звільнили"
+          ],
+          "correct_index": 1,
+          "why_uk": "hakija – той, хто шукає. Чого? Роботи: työn."
+        },
+        {
+          "text_fi": "Ajanvaraus onnistuu netissä.",
+          "word_fi": "Ajanvaraus",
+          "base_fi": "ajanvaraus",
+          "parts": [
+            {
+              "fi": "ajan",
+              "uk": "часу (чого?)"
+            },
+            {
+              "fi": "varaus",
+              "uk": "бронювання (varata)"
+            }
+          ],
+          "options_uk": [
+            "запис на певний час",
+            "запас вільного часу",
+            "розклад на тиждень"
+          ],
+          "correct_index": 0,
+          "why_uk": "varata aika – записатися на певний час. ajan – від aika."
+        },
+        {
+          "text_fi": "Olin kipeä ja tarvitsin lääkärintodistuksen.",
+          "word_fi": "lääkärintodistuksen",
+          "base_fi": "lääkärintodistus",
+          "parts": [
+            {
+              "fi": "lääkärin",
+              "uk": "лікаря (від кого?)"
+            },
+            {
+              "fi": "todistus",
+              "uk": "довідка, свідоцтво"
+            }
+          ],
+          "options_uk": [
+            "диплом лікаря",
+            "довідка від лікаря",
+            "рецепт на ліки"
+          ],
+          "correct_index": 1,
+          "why_uk": "todistus – довідка. lääkärin – від кого вона."
+        },
+        {
+          "text_fi": "Lastenhoito vie paljon aikaa.",
+          "word_fi": "Lastenhoito",
+          "base_fi": "lastenhoito",
+          "parts": [
+            {
+              "fi": "lasten",
+              "uk": "дітей (кого?)"
+            },
+            {
+              "fi": "hoito",
+              "uk": "догляд (hoitaa)"
+            }
+          ],
+          "options_uk": [
+            "дитяча лікарня",
+            "дитячі ігри",
+            "догляд за дітьми"
+          ],
+          "correct_index": 2,
+          "why_uk": "hoitaa lapsia – доглядати дітей. lasten – від lapset."
+        },
+        {
+          "text_fi": "Työnantaja maksaa kurssin.",
+          "word_fi": "Työnantaja",
+          "base_fi": "työnantaja",
+          "parts": [
+            {
+              "fi": "työn",
+              "uk": "роботи (чого?)"
+            },
+            {
+              "fi": "antaja",
+              "uk": "той, хто дає (antaa)"
+            }
+          ],
+          "options_uk": [
+            "працівник",
+            "роботодавець",
+            "викладач курсу"
+          ],
+          "correct_index": 1,
+          "why_uk": "antaja – той, хто дає. Що? Роботу: työn."
+        }
+      ],
+      "build": [
+        {
+          "say_uk": "пошук роботи",
+          "from": [
+            {
+              "fi": "työ",
+              "uk": "робота"
+            },
+            {
+              "fi": "haku",
+              "uk": "пошук"
+            }
+          ],
+          "prompt_fi": "Minusta ___ on raskasta.",
+          "answer_fi": "työnhaku",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Як на мене, пошук роботи виснажує.",
+          "why_uk": "hakea työtä – työnhaku: перша частина у формі «чого?»."
+        },
+        {
+          "say_uk": "обмін грошей",
+          "from": [
+            {
+              "fi": "raha",
+              "uk": "гроші"
+            },
+            {
+              "fi": "vaihto",
+              "uk": "обмін"
+            }
+          ],
+          "prompt_fi": "Täällä ___ on kallista.",
+          "answer_fi": "rahanvaihto",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Тут обмін грошей дорогий.",
+          "why_uk": "vaihtaa rahaa – rahanvaihto: перша частина у формі «чого?»."
+        },
+        {
+          "say_uk": "водій автобуса",
+          "from": [
+            {
+              "fi": "bussi",
+              "uk": "автобус"
+            },
+            {
+              "fi": "kuljettaja",
+              "uk": "водій"
+            }
+          ],
+          "prompt_fi": "Eilinen ___ oli ystävällinen.",
+          "answer_fi": "bussinkuljettaja",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Вчорашній водій автобуса був привітний.",
+          "why_uk": "kuljettaa bussia – bussinkuljettaja: перша частина у формі «чого?»."
+        }
+      ],
+      "own_prompt_uk": "Напиши фінською два-три речення про пошук роботи або запис до лікаря. Вживи слово на зразок työnhaku.",
+      "delayed_check": {
+        "words": [
+          {
+            "text_fi": "Etsimme hyvää kielenkääntäjää.",
+            "word_fi": "kielenkääntäjää",
+            "base_fi": "kielenkääntäjä",
+            "parts": [
+              {
+                "fi": "kielen",
+                "uk": "мови (чого?)"
+              },
+              {
+                "fi": "kääntäjä",
+                "uk": "той, хто перекладає (kääntää)"
+              }
+            ],
+            "options_uk": [
+              "перекладач",
+              "учитель мови",
+              "словник"
+            ],
+            "correct_index": 0,
+            "why_uk": "kääntäjä – той, хто перекладає тексти. Усно перекладає tulkki."
+          },
+          {
+            "text_fi": "Ruoanlaitto vie tunnin.",
+            "word_fi": "Ruoanlaitto",
+            "base_fi": "ruoanlaitto",
+            "parts": [
+              {
+                "fi": "ruoan",
+                "uk": "їжі (чого?)"
+              },
+              {
+                "fi": "laitto",
+                "uk": "приготування (laittaa)"
+              }
+            ],
+            "options_uk": [
+              "доставка їжі",
+              "обідня перерва",
+              "приготування їжі"
+            ],
+            "correct_index": 2,
+            "why_uk": "laittaa ruokaa – готувати їжу. ruoan – від ruoka."
+          },
+          {
+            "text_fi": "Meillä kodinhoito kuuluu kaikille.",
+            "word_fi": "kodinhoito",
+            "base_fi": "kodinhoito",
+            "parts": [
+              {
+                "fi": "kodin",
+                "uk": "дому (чого?)"
+              },
+              {
+                "fi": "hoito",
+                "uk": "догляд (hoitaa)"
+              }
+            ],
+            "options_uk": [
+              "лікування вдома",
+              "ремонт будинку",
+              "домашні справи"
+            ],
+            "correct_index": 2,
+            "why_uk": "hoitaa kotia – дбати про дім. Догляд за хворим удома – інше слово: kotihoito."
+          }
+        ],
+        "build": [
+          {
+            "say_uk": "обмін квартири",
+            "from": [
+              {
+                "fi": "asunto",
+                "uk": "квартира"
+              },
+              {
+                "fi": "vaihto",
+                "uk": "обмін"
+              }
+            ],
+            "prompt_fi": "Meille ___ on iso asia.",
+            "answer_fi": "asunnonvaihto",
+            "accepted_alternatives_fi": [
+              "asunnon vaihto"
+            ],
+            "translation_uk": "Для нас обмін квартири – велика справа.",
+            "why_uk": "vaihtaa asuntoa – asunnonvaihto: asunto – asunnon."
+          },
+          {
+            "say_uk": "вивчення мови",
+            "from": [
+              {
+                "fi": "kieli",
+                "uk": "мова"
+              },
+              {
+                "fi": "opiskelu",
+                "uk": "вивчення"
+              }
+            ],
+            "prompt_fi": "Minusta ___ on hauskaa.",
+            "answer_fi": "kielenopiskelu",
+            "accepted_alternatives_fi": [
+              "kieltenopiskelu",
+              "kielen opiskelu",
+              "kielten opiskelu"
+            ],
+            "translation_uk": "Як на мене, вивчати мову весело.",
+            "why_uk": "opiskella kieltä – kielenopiskelu: kieli – kielen."
+          }
+        ],
+        "own_prompt_uk": "Напиши фінською, хто в тебе вдома готує їжу й хто дбає про дім. Вживи слово на зразок ruoanlaitto."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:1219333bbea7a3c753f8419cf3de2205e78447e1b1e732a1ceef2db6c2a8aca9"
+      }
+    },
+    {
+      "id": "wp-nen",
+      "level": "B1",
+      "title_uk": "Ihminen, але ihmis-",
+      "focus_uk": "-nen на стику стає -s-",
+      "cue_uk": "Перша частина на -s: спробуй підставити -nen.",
+      "build_cue_uk": "Заміни -nen на -s- і пиши разом.",
+      "rule_uk": "Перша частина на -nen зазвичай міняє -nen на -s-: yhteinen – yhteistyö, hevonen – hevostalli.\n\nТак легше впізнати довге слово: побачивши -s- на стику, спробуй -nen. Але не кожне -s- таке: asiakaspalvelu – від asiakas.\n\nВідмінюється зазвичай лише остання частина: hevostallit.",
+      "words": [
+        {
+          "text_fi": "Yhteistyö sujui hyvin.",
+          "word_fi": "Yhteistyö",
+          "base_fi": "yhteistyö",
+          "parts": [
+            {
+              "fi": "yhteinen",
+              "uk": "спільний"
+            },
+            {
+              "fi": "työ",
+              "uk": "робота"
+            }
+          ],
+          "options_uk": [
+            "співпраця",
+            "спільна поїздка",
+            "громадський транспорт"
+          ],
+          "correct_index": 0,
+          "why_uk": "yhteinen + työ – спільна робота, тобто співпраця."
+        },
+        {
+          "text_fi": "Tyttäremme varhaiskasvatus alkaa elokuussa.",
+          "word_fi": "varhaiskasvatus",
+          "base_fi": "varhaiskasvatus",
+          "parts": [
+            {
+              "fi": "varhainen",
+              "uk": "ранній"
+            },
+            {
+              "fi": "kasvatus",
+              "uk": "виховання"
+            }
+          ],
+          "options_uk": [
+            "ранній підйом",
+            "дошкільне виховання",
+            "навчання в університеті"
+          ],
+          "correct_index": 1,
+          "why_uk": "kasvatus – виховання. varhainen – ранній: виховання до школи, зазвичай у дитсадку."
+        },
+        {
+          "text_fi": "Eläkeläisalennus on kymmenen prosenttia.",
+          "word_fi": "Eläkeläisalennus",
+          "base_fi": "eläkeläisalennus",
+          "parts": [
+            {
+              "fi": "eläkeläinen",
+              "uk": "пенсіонер"
+            },
+            {
+              "fi": "alennus",
+              "uk": "знижка"
+            }
+          ],
+          "options_uk": [
+            "знижка для пенсіонерів",
+            "зменшення пенсії",
+            "пенсійний внесок"
+          ],
+          "correct_index": 0,
+          "why_uk": "alennus – знижка. eläkeläinen каже, для кого."
+        },
+        {
+          "text_fi": "Tämä on yksityisalue.",
+          "word_fi": "yksityisalue",
+          "base_fi": "yksityisalue",
+          "parts": [
+            {
+              "fi": "yksityinen",
+              "uk": "приватний"
+            },
+            {
+              "fi": "alue",
+              "uk": "територія"
+            }
+          ],
+          "options_uk": [
+            "порожня ділянка",
+            "місце для однієї машини",
+            "приватна територія"
+          ],
+          "correct_index": 2,
+          "why_uk": "alue – територія. yksityinen – приватна."
+        },
+        {
+          "text_fi": "Kansalaisopisto järjestää iltakursseja.",
+          "word_fi": "Kansalaisopisto",
+          "base_fi": "kansalaisopisto",
+          "parts": [
+            {
+              "fi": "kansalainen",
+              "uk": "громадянин"
+            },
+            {
+              "fi": "opisto",
+              "uk": "навчальний заклад"
+            }
+          ],
+          "options_uk": [
+            "установа, що надає громадянство",
+            "навчальний заклад для всіх",
+            "народний театр"
+          ],
+          "correct_index": 1,
+          "why_uk": "opisto – навчальний заклад. kansalainen – для будь-якого мешканця, не лише для громадян."
+        }
+      ],
+      "build": [
+        {
+          "say_uk": "стосунки між людьми",
+          "from": [
+            {
+              "fi": "ihminen",
+              "uk": "людина"
+            },
+            {
+              "fi": "suhde",
+              "uk": "стосунки"
+            }
+          ],
+          "prompt_fi": "Hyvä ___ vaatii aikaa.",
+          "answer_fi": "ihmissuhde",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Добрі стосунки потребують часу.",
+          "why_uk": "ihminen – ihmis-: ihmissuhde."
+        },
+        {
+          "say_uk": "жінка, яка має свій бізнес",
+          "from": [
+            {
+              "fi": "nainen",
+              "uk": "жінка"
+            },
+            {
+              "fi": "yrittäjä",
+              "uk": "підприємець"
+            }
+          ],
+          "prompt_fi": "Palkinnon sai nuori ___.",
+          "answer_fi": "naisyrittäjä",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Премію отримала молода підприємиця.",
+          "why_uk": "nainen – nais-: naisyrittäjä."
+        },
+        {
+          "say_uk": "спільна сауна",
+          "from": [
+            {
+              "fi": "yhteinen",
+              "uk": "спільний"
+            },
+            {
+              "fi": "sauna",
+              "uk": "сауна"
+            }
+          ],
+          "prompt_fi": "Perjantaina talossa on ___.",
+          "answer_fi": "yhteissauna",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "У п'ятницю в будинку спільна сауна.",
+          "why_uk": "yhteinen – yhteis-: yhteissauna. Двома словами, yhteinen sauna, теж правильно."
+        }
+      ],
+      "own_prompt_uk": "Напиши фінською два-три речення про спільні справи з сусідами або колегами. Вживи слово на yhteis-.",
+      "delayed_check": {
+        "words": [
+          {
+            "text_fi": "Yleislääkäri tutki minut ensin.",
+            "word_fi": "Yleislääkäri",
+            "base_fi": "yleislääkäri",
+            "parts": [
+              {
+                "fi": "yleinen",
+                "uk": "загальний"
+              },
+              {
+                "fi": "lääkäri",
+                "uk": "лікар"
+              }
+            ],
+            "options_uk": [
+              "лікар загальної практики",
+              "головний лікар",
+              "лікар, який оперує"
+            ],
+            "correct_index": 0,
+            "why_uk": "lääkäri – лікар. yleinen – загальний."
+          },
+          {
+            "text_fi": "Ihmisoikeudet kuuluvat kaikille.",
+            "word_fi": "Ihmisoikeudet",
+            "base_fi": "ihmisoikeus",
+            "parts": [
+              {
+                "fi": "ihminen",
+                "uk": "людина"
+              },
+              {
+                "fi": "oikeudet",
+                "uk": "права"
+              }
+            ],
+            "options_uk": [
+              "обов'язки людини",
+              "права людини",
+              "порядні люди"
+            ],
+            "correct_index": 1,
+            "why_uk": "oikeudet – права. ihminen – чиї вони."
+          },
+          {
+            "text_fi": "Naiskuoro esiintyy lauantaina.",
+            "word_fi": "Naiskuoro",
+            "base_fi": "naiskuoro",
+            "parts": [
+              {
+                "fi": "nainen",
+                "uk": "жінка"
+              },
+              {
+                "fi": "kuoro",
+                "uk": "хор"
+              }
+            ],
+            "options_uk": [
+              "жінка, яка веде хор",
+              "концерт для жінок",
+              "хор, де співають жінки"
+            ],
+            "correct_index": 2,
+            "why_uk": "kuoro – хор. nainen каже, хто в ньому співає."
+          }
+        ],
+        "build": [
+          {
+            "say_uk": "спільна кухня",
+            "from": [
+              {
+                "fi": "yhteinen",
+                "uk": "спільний"
+              },
+              {
+                "fi": "keittiö",
+                "uk": "кухня"
+              }
+            ],
+            "prompt_fi": "Asuntolassa on ___.",
+            "answer_fi": "yhteiskeittiö",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "У гуртожитку є спільна кухня.",
+            "why_uk": "yhteinen – yhteis-: yhteiskeittiö. Двома словами, yhteinen keittiö, теж правильно."
+          },
+          {
+            "say_uk": "людське життя",
+            "from": [
+              {
+                "fi": "ihminen",
+                "uk": "людина"
+              },
+              {
+                "fi": "elämä",
+                "uk": "життя"
+              }
+            ],
+            "prompt_fi": "Pitkä ___ on täynnä muutoksia.",
+            "answer_fi": "ihmiselämä",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Довге людське життя сповнене змін.",
+            "why_uk": "ihminen – ihmis-: ihmiselämä."
+          }
+        ],
+        "own_prompt_uk": "Напиши фінською два-три речення про те, які стосунки з людьми для тебе важливі. Вживи слово ihmissuhde або ihmissuhteet."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:d70cda9f595c58f0ac7698e4b269eeddf70a6e5db59bbcd20e187d6b9b90779c"
+      }
+    },
+    {
+      "id": "wp-tekija",
+      "level": "A2.2",
+      "title_uk": "Хто, дія чи папір?",
+      "focus_uk": "-ja / -jä – хто; -us, -mus, -nti – дія або її результат",
+      "cue_uk": "Знайди дієслово всередині, потім глянь на кінець слова.",
+      "build_cue_uk": "Хто це робить? Додай -ja або -jä. Кінцеве e основи стає i.",
+      "rule_uk": "Від одного дієслова буває кілька іменників.\n\nХто це робить – -ja / -jä: opettaa – opettaja, yrittää – yrittäjä. Кінцеве e основи перед -ja / -jä стає i: hakea – hakija.\n\nДію або її результат позначають різні суфікси: hakemus, vastaus, tupakointi. Який саме, треба запам'ятати, але дієслово всередині зазвичай видно.",
+      "words": [
+        {
+          "text_fi": "Hakijoita oli viisikymmentä.",
+          "word_fi": "Hakijoita",
+          "base_fi": "hakija",
+          "parts": [
+            {
+              "fi": "hakea",
+              "uk": "шукати; подавати заяву"
+            },
+            {
+              "fi": "-ja",
+              "uk": "хто це робить"
+            }
+          ],
+          "options_uk": [
+            "заяви, які вже подано",
+            "люди, які подали заяви",
+            "місця, які ще вільні"
+          ],
+          "correct_index": 1,
+          "why_uk": "-ja – хто: hakija – той, хто подає заяву."
+        },
+        {
+          "text_fi": "Hakemus tuli liian myöhään.",
+          "word_fi": "Hakemus",
+          "base_fi": "hakemus",
+          "parts": [
+            {
+              "fi": "hakea",
+              "uk": "шукати; подавати заяву"
+            },
+            {
+              "fi": "-mus",
+              "uk": "результат або папір"
+            }
+          ],
+          "options_uk": [
+            "заява",
+            "заявник",
+            "відповідь на заяву"
+          ],
+          "correct_index": 0,
+          "why_uk": "-mus – папір: hakemus – заява. Заявник – hakija."
+        },
+        {
+          "text_fi": "Myynti alkaa perjantaina.",
+          "word_fi": "Myynti",
+          "base_fi": "myynti",
+          "parts": [
+            {
+              "fi": "myydä",
+              "uk": "продавати"
+            },
+            {
+              "fi": "-nti",
+              "uk": "дія"
+            }
+          ],
+          "options_uk": [
+            "продавець",
+            "закупівля",
+            "продаж"
+          ],
+          "correct_index": 2,
+          "why_uk": "-nti – дія: myynti – продаж. Продавець – myyjä."
+        },
+        {
+          "text_fi": "Kävijöitä oli vähemmän kuin viime vuonna.",
+          "word_fi": "Kävijöitä",
+          "base_fi": "kävijä",
+          "parts": [
+            {
+              "fi": "käydä",
+              "uk": "бувати десь"
+            },
+            {
+              "fi": "-jä",
+              "uk": "хто це робить"
+            }
+          ],
+          "options_uk": [
+            "відвідини",
+            "вхідні квитки",
+            "відвідувачі"
+          ],
+          "correct_index": 2,
+          "why_uk": "-jä – хто: kävijä – той, хто приходить."
+        },
+        {
+          "text_fi": "Varaus on sinun nimelläsi.",
+          "word_fi": "Varaus",
+          "base_fi": "varaus",
+          "parts": [
+            {
+              "fi": "varata",
+              "uk": "бронювати"
+            },
+            {
+              "fi": "-us",
+              "uk": "дія або результат"
+            }
+          ],
+          "options_uk": [
+            "бронювання",
+            "людина, яка бронює",
+            "вільний столик"
+          ],
+          "correct_index": 0,
+          "why_uk": "-us – результат: varaus – бронювання."
+        }
+      ],
+      "build": [
+        {
+          "say_uk": "читач",
+          "from": [
+            {
+              "fi": "lukea",
+              "uk": "читати"
+            }
+          ],
+          "prompt_fi": "Jokainen ___ saa lahjan.",
+          "answer_fi": "lukija",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Кожен читач отримає подарунок.",
+          "why_uk": "lukea – lukija: e перед -ja стає i."
+        },
+        {
+          "say_uk": "організатор",
+          "from": [
+            {
+              "fi": "järjestää",
+              "uk": "організовувати"
+            }
+          ],
+          "prompt_fi": "Kuka on juhlan ___?",
+          "answer_fi": "järjestäjä",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Хто організатор свята?",
+          "why_uk": "järjestää – järjestäjä: хто це робить."
+        },
+        {
+          "say_uk": "користувач",
+          "from": [
+            {
+              "fi": "käyttää",
+              "uk": "користуватися"
+            }
+          ],
+          "prompt_fi": "Jokainen ___ tarvitsee salasanan.",
+          "answer_fi": "käyttäjä",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Кожному користувачеві потрібен пароль.",
+          "why_uk": "käyttää – käyttäjä: хто це робить."
+        }
+      ],
+      "own_prompt_uk": "Напиши фінською два-три речення про захід або курс: хто організатор, хто учасники. Вживи два слова на -ja / -jä.",
+      "delayed_check": {
+        "words": [
+          {
+            "text_fi": "Osallistujat saavat todistuksen.",
+            "word_fi": "Osallistujat",
+            "base_fi": "osallistuja",
+            "parts": [
+              {
+                "fi": "osallistua",
+                "uk": "брати участь"
+              },
+              {
+                "fi": "-ja",
+                "uk": "хто це робить"
+              }
+            ],
+            "options_uk": [
+              "участь",
+              "учасники",
+              "внески"
+            ],
+            "correct_index": 1,
+            "why_uk": "-ja – хто: osallistuja – той, хто бере участь."
+          },
+          {
+            "text_fi": "Kuljetus on ilmainen.",
+            "word_fi": "Kuljetus",
+            "base_fi": "kuljetus",
+            "parts": [
+              {
+                "fi": "kuljettaa",
+                "uk": "перевозити"
+              },
+              {
+                "fi": "-us",
+                "uk": "дія або результат"
+              }
+            ],
+            "options_uk": [
+              "перевезення",
+              "водій",
+              "вантажівка"
+            ],
+            "correct_index": 0,
+            "why_uk": "-us – дія: kuljetus – перевезення. Водій – kuljettaja."
+          },
+          {
+            "text_fi": "Tilaaja maksaa toimituksen.",
+            "word_fi": "Tilaaja",
+            "base_fi": "tilaaja",
+            "parts": [
+              {
+                "fi": "tilata",
+                "uk": "замовляти"
+              },
+              {
+                "fi": "-ja",
+                "uk": "хто це робить"
+              }
+            ],
+            "options_uk": [
+              "замовлення",
+              "постачальник",
+              "замовник"
+            ],
+            "correct_index": 2,
+            "why_uk": "-ja – хто: tilaaja – той, хто замовляє. Замовлення – tilaus."
+          }
+        ],
+        "build": [
+          {
+            "say_uk": "помічник",
+            "from": [
+              {
+                "fi": "auttaa",
+                "uk": "допомагати"
+              }
+            ],
+            "prompt_fi": "Jokainen ___ on tervetullut.",
+            "answer_fi": "auttaja",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Раді кожному помічникові.",
+            "why_uk": "auttaa – auttaja: хто це робить."
+          },
+          {
+            "say_uk": "відправник",
+            "from": [
+              {
+                "fi": "lähettää",
+                "uk": "надсилати"
+              }
+            ],
+            "prompt_fi": "Kuka on kirjeen ___?",
+            "answer_fi": "lähettäjä",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Хто відправник листа?",
+            "why_uk": "lähettää – lähettäjä: хто це робить."
+          }
+        ],
+        "own_prompt_uk": "Напиши фінською два-три речення про посилку: хто відправник, хто отримає, як її везуть."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:e7a2d385eb531611f612463b0269e97fda9380526648c407f86f116c7a029a64"
+      }
+    },
+    {
+      "id": "wp-minen",
+      "level": "B1",
+      "title_uk": "Дієслово стає темою: -minen",
+      "focus_uk": "-minen – назва дії",
+      "cue_uk": "Хто тут діє, а на кого чи на що спрямовано дію?",
+      "build_cue_uk": "Візьми основу з форми «вони» й додай -minen.",
+      "rule_uk": "Дієслово може стати назвою дії: puhua – puhuminen, odottaa – odottaminen. Основа зазвичай така, як у формі «вони»: he menevät – meneminen.\n\nСлово перед ним у формі «кого? чого?» – це зазвичай або той, хто діє, або те, на що спрямовано дію: lasten nauraminen – діти сміються; bussin odottaminen – чекати на автобус. Вирішує зміст.\n\nУ власному тексті так зручно назвати тему: Liikkuminen on tärkeää.",
+      "words": [
+        {
+          "text_fi": "Bussin odottaminen sateessa ei ole hauskaa.",
+          "word_fi": "Bussin odottaminen",
+          "base_fi": "bussin odottaminen",
+          "parts": [
+            {
+              "fi": "bussin",
+              "uk": "автобуса (чого?)"
+            },
+            {
+              "fi": "odottaa",
+              "uk": "чекати"
+            }
+          ],
+          "options_uk": [
+            "їхати автобусом",
+            "чекати на автобус",
+            "запізнитися на автобус"
+          ],
+          "correct_index": 1,
+          "why_uk": "odottaa bussia – чекати на автобус. Автобус тут не діє."
+        },
+        {
+          "text_fi": "Lasten nauraminen kuului pihalle asti.",
+          "word_fi": "Lasten nauraminen",
+          "base_fi": "lasten nauraminen",
+          "parts": [
+            {
+              "fi": "lasten",
+              "uk": "дітей (кого?)"
+            },
+            {
+              "fi": "nauraa",
+              "uk": "сміятися"
+            }
+          ],
+          "options_uk": [
+            "сміялися діти",
+            "сміялися з дітей",
+            "дітей смішили"
+          ],
+          "correct_index": 0,
+          "why_uk": "Lapset nauroivat: діти тут діють. Частіше кажуть lasten nauru."
+        },
+        {
+          "text_fi": "Vieraiden kutsuminen oli äidin idea.",
+          "word_fi": "Vieraiden kutsuminen",
+          "base_fi": "vieraiden kutsuminen",
+          "parts": [
+            {
+              "fi": "vieraiden",
+              "uk": "гостей (кого?)"
+            },
+            {
+              "fi": "kutsua",
+              "uk": "запрошувати"
+            }
+          ],
+          "options_uk": [
+            "піти в гості",
+            "запросити гостей",
+            "провести гостей"
+          ],
+          "correct_index": 1,
+          "why_uk": "kutsua vieraita – запросити гостей. Гості тут не діють."
+        },
+        {
+          "text_fi": "Pysäköiminen on tässä kielletty.",
+          "word_fi": "Pysäköiminen",
+          "base_fi": "pysäköiminen",
+          "parts": [
+            {
+              "fi": "pysäköidä",
+              "uk": "паркуватися"
+            },
+            {
+              "fi": "-minen",
+              "uk": "назва дії"
+            }
+          ],
+          "options_uk": [
+            "мити машину",
+            "їхати машиною",
+            "ставити машину"
+          ],
+          "correct_index": 2,
+          "why_uk": "pysäköidä – паркуватися. Часто кажуть і pysäköinti."
+        },
+        {
+          "text_fi": "Autoin eilen äitiä. Äidin auttaminen tuntui hyvältä.",
+          "word_fi": "Äidin auttaminen",
+          "base_fi": "äidin auttaminen",
+          "parts": [
+            {
+              "fi": "äidin",
+              "uk": "мами (кого?)"
+            },
+            {
+              "fi": "auttaa",
+              "uk": "допомагати"
+            }
+          ],
+          "options_uk": [
+            "отримати допомогу мами",
+            "допомагати мамі",
+            "просити маму допомогти"
+          ],
+          "correct_index": 1,
+          "why_uk": "Перше речення каже, хто діяв: autoin äitiä."
+        }
+      ],
+      "build": [
+        {
+          "say_uk": "написання (листа)",
+          "from": [
+            {
+              "fi": "kirjoittaa",
+              "uk": "писати"
+            }
+          ],
+          "prompt_fi": "Sähköpostin ___ kestää viisi minuuttia.",
+          "answer_fi": "kirjoittaminen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Щоб написати електронний лист, треба п'ять хвилин.",
+          "why_uk": "kirjoittaa – kirjoittaminen."
+        },
+        {
+          "say_uk": "приготування (дослівно «роблення»)",
+          "from": [
+            {
+              "fi": "tehdä",
+              "uk": "робити"
+            }
+          ],
+          "prompt_fi": "Ruoan ___ on mukavaa.",
+          "answer_fi": "tekeminen",
+          "accepted_alternatives_fi": [
+            "teko"
+          ],
+          "translation_uk": "Готувати їжу приємно.",
+          "why_uk": "tehdä – tekeminen: основа teke-, як у tekevät."
+        },
+        {
+          "say_uk": "вставання",
+          "from": [
+            {
+              "fi": "nousta",
+              "uk": "вставати"
+            }
+          ],
+          "prompt_fi": "Aikaisin ___ on vaikeaa.",
+          "answer_fi": "nouseminen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Рано вставати важко.",
+          "why_uk": "nousta – nouseminen: основа nouse-, як у nousevat."
+        }
+      ],
+      "own_prompt_uk": "Напиши фінською два-три речення: що тобі легко, а що важко у вивченні мови. Почни зі слів на -minen: Puhuminen on…",
+      "delayed_check": {
+        "words": [
+          {
+            "text_fi": "Auton ostaminen vei koko päivän.",
+            "word_fi": "Auton ostaminen",
+            "base_fi": "auton ostaminen",
+            "parts": [
+              {
+                "fi": "auton",
+                "uk": "машини (чого?)"
+              },
+              {
+                "fi": "ostaa",
+                "uk": "купувати"
+              }
+            ],
+            "options_uk": [
+              "купити машину",
+              "помити машину",
+              "продати машину"
+            ],
+            "correct_index": 0,
+            "why_uk": "ostaa auto – купити машину."
+          },
+          {
+            "text_fi": "Lapsen itkeminen kuului seinän läpi.",
+            "word_fi": "Lapsen itkeminen",
+            "base_fi": "lapsen itkeminen",
+            "parts": [
+              {
+                "fi": "lapsen",
+                "uk": "дитини (кого?)"
+              },
+              {
+                "fi": "itkeä",
+                "uk": "плакати"
+              }
+            ],
+            "options_uk": [
+              "дитину втішали",
+              "дитину сварили",
+              "плакала дитина"
+            ],
+            "correct_index": 2,
+            "why_uk": "Lapsi itki: дитина тут діє. Частіше кажуть lapsen itku."
+          },
+          {
+            "text_fi": "Roskien vieminen on minun tehtäväni.",
+            "word_fi": "Roskien vieminen",
+            "base_fi": "roskien vieminen",
+            "parts": [
+              {
+                "fi": "roskien",
+                "uk": "сміття (чого?)"
+              },
+              {
+                "fi": "viedä",
+                "uk": "виносити"
+              }
+            ],
+            "options_uk": [
+              "сортувати сміття",
+              "купувати пакети",
+              "виносити сміття"
+            ],
+            "correct_index": 2,
+            "why_uk": "viedä roskat – винести сміття."
+          }
+        ],
+        "build": [
+          {
+            "say_uk": "зустріч (дослівно «бачення»)",
+            "from": [
+              {
+                "fi": "nähdä",
+                "uk": "бачити"
+              }
+            ],
+            "prompt_fi": "Ystävien ___ piristää aina.",
+            "answer_fi": "näkeminen",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Зустріч із друзями завжди бадьорить.",
+            "why_uk": "nähdä – näkeminen: основа näke-, як у näkevät."
+          },
+          {
+            "say_uk": "читання",
+            "from": [
+              {
+                "fi": "lukea",
+                "uk": "читати"
+              }
+            ],
+            "prompt_fi": "Iltaisin ___ rauhoittaa minua.",
+            "answer_fi": "lukeminen",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Увечері мене заспокоює читання.",
+            "why_uk": "lukea – lukeminen."
+          }
+        ],
+        "own_prompt_uk": "Напиши фінською два-три речення про свій вечір: що тебе заспокоює, а що втомлює. Вживи два слова на -minen."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:2dff08f5c73d4619b9e586cb478d05e194d849743931ae33abcda1f5fe6dfe96"
+      }
+    },
+    {
+      "id": "wp-ominaisuus",
+      "level": "B1+",
+      "title_uk": "Nuori, nuoruus, nuoriso",
+      "focus_uk": "-uus / -yys, -us / -ys – назва якості або стану",
+      "cue_uk": "Яке слово всередині? Суфікс тут вказує не на людину, а на якість або стан.",
+      "build_cue_uk": "-nen стає -suus / -syys. В інших словах -us / -ys часто стає на місце останньої голосної: korkea – korkeus.",
+      "rule_uk": "Від прикметника утворюють назву якості або стану: korkea – korkeus, terve – terveys, vanha – vanhuus. Буває й від іменника: lapsi – lapsuus.\n\nСлова на -nen міняють -nen на -suus / -syys: todellinen – todellisuus, itsenäinen – itsenäisyys.\n\nНе плутай із назвою людей: nuoruus – молодість, nuoriso – молодь.",
+      "words": [
+        {
+          "text_fi": "Turvallisuus on meille tärkeintä.",
+          "word_fi": "Turvallisuus",
+          "base_fi": "turvallisuus",
+          "parts": [
+            {
+              "fi": "turvallinen",
+              "uk": "безпечний"
+            },
+            {
+              "fi": "-suus",
+              "uk": "якість"
+            }
+          ],
+          "options_uk": [
+            "безпека",
+            "охоронець",
+            "страховка"
+          ],
+          "correct_index": 0,
+          "why_uk": "turvallinen – безпечний; turvallisuus – безпека."
+        },
+        {
+          "text_fi": "Nuoruus meni nopeasti.",
+          "word_fi": "Nuoruus",
+          "base_fi": "nuoruus",
+          "parts": [
+            {
+              "fi": "nuori",
+              "uk": "молодий"
+            },
+            {
+              "fi": "-uus",
+              "uk": "якість або стан"
+            }
+          ],
+          "options_uk": [
+            "молодь",
+            "молодість",
+            "новина"
+          ],
+          "correct_index": 1,
+          "why_uk": "nuoruus – молодість, час життя. Молодь – nuoriso."
+        },
+        {
+          "text_fi": "Yksinäisyys vaivaa monia talvella.",
+          "word_fi": "Yksinäisyys",
+          "base_fi": "yksinäisyys",
+          "parts": [
+            {
+              "fi": "yksinäinen",
+              "uk": "самотній"
+            },
+            {
+              "fi": "-syys",
+              "uk": "стан"
+            }
+          ],
+          "options_uk": [
+            "самотність",
+            "застуда",
+            "темрява"
+          ],
+          "correct_index": 0,
+          "why_uk": "yksinäinen – самотній; yksinäisyys – самотність."
+        },
+        {
+          "text_fi": "Heidän ystävyytensä on kestänyt kaksikymmentä vuotta.",
+          "word_fi": "ystävyytensä",
+          "base_fi": "ystävyys",
+          "parts": [
+            {
+              "fi": "ystävä",
+              "uk": "друг"
+            },
+            {
+              "fi": "-yys",
+              "uk": "стан"
+            }
+          ],
+          "options_uk": [
+            "друг",
+            "шлюб",
+            "дружба"
+          ],
+          "correct_index": 2,
+          "why_uk": "ystävyys – дружба. Друг – ystävä."
+        },
+        {
+          "text_fi": "Työttömyys väheni viime vuonna.",
+          "word_fi": "Työttömyys",
+          "base_fi": "työttömyys",
+          "parts": [
+            {
+              "fi": "työtön",
+              "uk": "безробітний"
+            },
+            {
+              "fi": "-yys",
+              "uk": "стан"
+            }
+          ],
+          "options_uk": [
+            "безробітний",
+            "безробіття",
+            "зарплата"
+          ],
+          "correct_index": 1,
+          "why_uk": "työtön – безробітний; työttömyys – безробіття."
+        }
+      ],
+      "build": [
+        {
+          "say_uk": "можливість",
+          "from": [
+            {
+              "fi": "mahdollinen",
+              "uk": "можливий"
+            }
+          ],
+          "prompt_fi": "Tämä on hyvä ___.",
+          "answer_fi": "mahdollisuus",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Це добра можливість.",
+          "why_uk": "mahdollinen – mahdollisuus: -nen стає -suus."
+        },
+        {
+          "say_uk": "свобода",
+          "from": [
+            {
+              "fi": "vapaa",
+              "uk": "вільний"
+            }
+          ],
+          "prompt_fi": "Minulle ___ on tärkeää.",
+          "answer_fi": "vapaus",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Для мене важлива свобода.",
+          "why_uk": "vapaa – vapaus."
+        },
+        {
+          "say_uk": "тиша",
+          "from": [
+            {
+              "fi": "hiljainen",
+              "uk": "тихий"
+            }
+          ],
+          "prompt_fi": "Metsässä minua rauhoittaa ___.",
+          "answer_fi": "hiljaisuus",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "У лісі мене заспокоює тиша.",
+          "why_uk": "hiljainen – hiljaisuus: -nen стає -suus."
+        }
+      ],
+      "own_prompt_uk": "Напиши фінською два-три речення: що для тебе найважливіше в житті й чому. Вживи два слова на -us / -ys.",
+      "delayed_check": {
+        "words": [
+          {
+            "text_fi": "Puhtaus on keittiössä tärkeää.",
+            "word_fi": "Puhtaus",
+            "base_fi": "puhtaus",
+            "parts": [
+              {
+                "fi": "puhdas",
+                "uk": "чистий"
+              },
+              {
+                "fi": "-us",
+                "uk": "якість"
+              }
+            ],
+            "options_uk": [
+              "чистота",
+              "прибиральник",
+              "мило"
+            ],
+            "correct_index": 0,
+            "why_uk": "puhdas – чистий (puhtaan); puhtaus – чистота."
+          },
+          {
+            "text_fi": "Köyhyys ei aina näy ulospäin.",
+            "word_fi": "Köyhyys",
+            "base_fi": "köyhyys",
+            "parts": [
+              {
+                "fi": "köyhä",
+                "uk": "бідний"
+              },
+              {
+                "fi": "-yys",
+                "uk": "стан"
+              }
+            ],
+            "options_uk": [
+              "бідняк",
+              "бідність",
+              "злість"
+            ],
+            "correct_index": 1,
+            "why_uk": "köyhä – бідний; köyhyys – бідність."
+          },
+          {
+            "text_fi": "Kohteliaisuus ei maksa mitään.",
+            "word_fi": "Kohteliaisuus",
+            "base_fi": "kohteliaisuus",
+            "parts": [
+              {
+                "fi": "kohtelias",
+                "uk": "ввічливий"
+              },
+              {
+                "fi": "-isuus",
+                "uk": "якість"
+              }
+            ],
+            "options_uk": [
+              "запрошення",
+              "знижка",
+              "ввічливість"
+            ],
+            "correct_index": 2,
+            "why_uk": "kohtelias – ввічливий; kohteliaisuus – ввічливість."
+          }
+        ],
+        "build": [
+          {
+            "say_uk": "щастя",
+            "from": [
+              {
+                "fi": "onnellinen",
+                "uk": "щасливий"
+              }
+            ],
+            "prompt_fi": "Mitä ___ sinulle merkitsee?",
+            "answer_fi": "onnellisuus",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Що для тебе означає щастя?",
+            "why_uk": "onnellinen – onnellisuus: -nen стає -suus."
+          },
+          {
+            "say_uk": "хвороба",
+            "from": [
+              {
+                "fi": "sairas",
+                "uk": "хворий"
+              }
+            ],
+            "prompt_fi": "Tämä ___ ei tartu.",
+            "answer_fi": "sairaus",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Ця хвороба не передається.",
+            "why_uk": "sairas – sairaus."
+          }
+        ],
+        "own_prompt_uk": "Напиши фінською два-три речення: чим добре життя в місті, а чим у селі. Вживи два слова на -us / -ys, наприклад hiljaisuus."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:22f50d143e944e762fba9f400730a26c6ade9e0c8cb807e060c885fceb634b42"
+      }
+    },
+    {
+      "id": "wp-ilman",
+      "level": "B1",
+      "title_uk": "Без чого?",
+      "focus_uk": "-ton / -tön – без чогось; -maton / -mätön – чого не зроблено",
+      "cue_uk": "-ton чи -maton? Що стоїть перед ним – предмет чи дія?",
+      "build_cue_uk": "Від іменника – -ton / -tön, від дієслова – -maton / -mätön. Перевір основу.",
+      "rule_uk": "Іменник + -ton / -tön – без чогось: maksu – maksuton. Суфікс додають до основи: nimi (nimen) – nimetön.\n\nДієслово + -maton / -mätön – чого не зроблено або не роблять: syödä – syömätön, kirjoittaa – kirjoittamaton.\n\nУ відмінках зазвичай буде tt: sokeriton – sokerittoman. Лише в партитиві однини одне t: sokeritonta.",
+      "words": [
+        {
+          "text_fi": "Tilaisuus on kaikille maksuton.",
+          "word_fi": "maksuton",
+          "base_fi": "maksuton",
+          "parts": [
+            {
+              "fi": "maksu",
+              "uk": "плата"
+            },
+            {
+              "fi": "-ton",
+              "uk": "без"
+            }
+          ],
+          "options_uk": [
+            "дорогий",
+            "безплатний",
+            "обов'язковий"
+          ],
+          "correct_index": 1,
+          "why_uk": "maksu + -ton – без плати."
+        },
+        {
+          "text_fi": "Valitsen aina sokerittoman juoman.",
+          "word_fi": "sokerittoman",
+          "base_fi": "sokeriton",
+          "parts": [
+            {
+              "fi": "sokeri",
+              "uk": "цукор"
+            },
+            {
+              "fi": "-ton",
+              "uk": "без"
+            }
+          ],
+          "options_uk": [
+            "без цукру",
+            "із цукром",
+            "без газу"
+          ],
+          "correct_index": 0,
+          "why_uk": "sokeri + -ton – без цукру."
+        },
+        {
+          "text_fi": "Sinulla on kolme lukematonta viestiä.",
+          "word_fi": "lukematonta",
+          "base_fi": "lukematon",
+          "parts": [
+            {
+              "fi": "lukea",
+              "uk": "читати"
+            },
+            {
+              "fi": "-maton",
+              "uk": "не"
+            }
+          ],
+          "options_uk": [
+            "ще не надісланий",
+            "уже стертий",
+            "ще не прочитаний"
+          ],
+          "correct_index": 2,
+          "why_uk": "lukea + -maton – якого не прочитано. У множині lukemattomat часто означає «незліченні»."
+        },
+        {
+          "text_fi": "Minulle soitti tuntematon numero.",
+          "word_fi": "tuntematon",
+          "base_fi": "tuntematon",
+          "parts": [
+            {
+              "fi": "tuntea",
+              "uk": "знати"
+            },
+            {
+              "fi": "-maton",
+              "uk": "не"
+            }
+          ],
+          "options_uk": [
+            "зайнятий",
+            "робочий",
+            "незнайомий"
+          ],
+          "correct_index": 2,
+          "why_uk": "tuntea + -maton – якого не знаєш."
+        },
+        {
+          "text_fi": "Teksti oli lähes virheetön.",
+          "word_fi": "virheetön",
+          "base_fi": "virheetön",
+          "parts": [
+            {
+              "fi": "virhe",
+              "uk": "помилка"
+            },
+            {
+              "fi": "-tön",
+              "uk": "без"
+            }
+          ],
+          "options_uk": [
+            "без помилок",
+            "без назви",
+            "без кінця"
+          ],
+          "correct_index": 0,
+          "why_uk": "virhe + -tön – без помилок. Основа virhee-, як у virheen."
+        }
+      ],
+      "build": [
+        {
+          "say_uk": "безробітний",
+          "from": [
+            {
+              "fi": "työ",
+              "uk": "робота"
+            }
+          ],
+          "prompt_fi": "Naapurini on ___.",
+          "answer_fi": "työtön",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Мій сусід безробітний.",
+          "why_uk": "työ + -tön."
+        },
+        {
+          "say_uk": "безалкогольний",
+          "from": [
+            {
+              "fi": "alkoholi",
+              "uk": "алкоголь"
+            }
+          ],
+          "prompt_fi": "Onko tämä juoma ___?",
+          "answer_fi": "alkoholiton",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Цей напій безалкогольний?",
+          "why_uk": "alkoholi + -ton."
+        },
+        {
+          "say_uk": "невикористаний",
+          "from": [
+            {
+              "fi": "käyttää",
+              "uk": "користуватися"
+            }
+          ],
+          "prompt_fi": "Lippu on vielä ___.",
+          "answer_fi": "käyttämätön",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Квиток іще не використаний.",
+          "why_uk": "käyttää + -mätön: чого не зроблено."
+        }
+      ],
+      "own_prompt_uk": "Напиши фінською два-три речення про їжу, яку ти купуєш: без чого вона має бути? Вживи два слова на -ton / -tön.",
+      "delayed_check": {
+        "words": [
+          {
+            "text_fi": "Ostin rasvatonta maitoa.",
+            "word_fi": "rasvatonta",
+            "base_fi": "rasvaton",
+            "parts": [
+              {
+                "fi": "rasva",
+                "uk": "жир"
+              },
+              {
+                "fi": "-ton",
+                "uk": "без"
+              }
+            ],
+            "options_uk": [
+              "свіжий",
+              "знежирений",
+              "солодкий"
+            ],
+            "correct_index": 1,
+            "why_uk": "rasva + -ton – без жиру."
+          },
+          {
+            "text_fi": "Saari on asumaton.",
+            "word_fi": "asumaton",
+            "base_fi": "asumaton",
+            "parts": [
+              {
+                "fi": "asua",
+                "uk": "жити"
+              },
+              {
+                "fi": "-maton",
+                "uk": "не"
+              }
+            ],
+            "options_uk": [
+              "де ніхто не живе",
+              "де немає дерев",
+              "де є один дім"
+            ],
+            "correct_index": 0,
+            "why_uk": "asua + -maton – де не живуть."
+          },
+          {
+            "text_fi": "Pöydällä on avaamaton kirje.",
+            "word_fi": "avaamaton",
+            "base_fi": "avaamaton",
+            "parts": [
+              {
+                "fi": "avata",
+                "uk": "відкривати"
+              },
+              {
+                "fi": "-maton",
+                "uk": "не"
+              }
+            ],
+            "options_uk": [
+              "ще не підписаний",
+              "ще не дописаний",
+              "ще не відкритий"
+            ],
+            "correct_index": 2,
+            "why_uk": "avata + -maton – якого не відкрито. Основа avaa-."
+          }
+        ],
+        "build": [
+          {
+            "say_uk": "бездітний",
+            "from": [
+              {
+                "fi": "lapsi",
+                "uk": "дитина"
+              }
+            ],
+            "prompt_fi": "Pariskunta on ___.",
+            "answer_fi": "lapseton",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Подружжя бездітне.",
+            "why_uk": "lapsi – основа lapse-: lapseton."
+          },
+          {
+            "say_uk": "без лактози",
+            "from": [
+              {
+                "fi": "laktoosi",
+                "uk": "лактоза"
+              }
+            ],
+            "prompt_fi": "Onko tämä juusto ___?",
+            "answer_fi": "laktoositon",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Цей сир без лактози?",
+            "why_uk": "laktoosi + -ton."
+          }
+        ],
+        "own_prompt_uk": "Напиши фінською два-три речення про справу, яку ти ще не закінчив (закінчила). Вживи слово на -maton / -mätön."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:82df18ebdcb6bb1222c9016d249927fa87d492b087e44954762b75f1eceb165d"
+      }
+    },
+    {
+      "id": "wp-paikka",
+      "level": "B1",
+      "title_uk": "Місце чи всі разом?",
+      "focus_uk": "-la / -lä, -mo / -mö – місце; -sto / -stö – багато разом",
+      "cue_uk": "Глянь на кінець: це місце, людина чи група?",
+      "build_cue_uk": "Місце – -la / -lä або -mo / -mö. Багато разом – -sto / -stö.",
+      "rule_uk": "-la / -lä, -mo / -mö – місце: pestä – pesula, kahvi – kahvila, korjata – korjaamo.\n\n-sto / -stö – багато одного разом: puu – puusto, laiva – laivasto. Буває й місце: kirja – kirjasto.\n\nЛюдину називає -ja / -jä: korjaaja – майстер, korjaamo – майстерня.",
+      "words": [
+        {
+          "text_fi": "Vein matot pesulaan.",
+          "word_fi": "pesulaan",
+          "base_fi": "pesula",
+          "parts": [
+            {
+              "fi": "pestä",
+              "uk": "прати, мити"
+            },
+            {
+              "fi": "-la",
+              "uk": "місце"
+            }
+          ],
+          "options_uk": [
+            "пральна машина",
+            "пральня",
+            "душова"
+          ],
+          "correct_index": 1,
+          "why_uk": "pestä + -la – місце, де перуть."
+        },
+        {
+          "text_fi": "Auto on korjaamossa perjantaihin asti.",
+          "word_fi": "korjaamossa",
+          "base_fi": "korjaamo",
+          "parts": [
+            {
+              "fi": "korjata",
+              "uk": "ремонтувати"
+            },
+            {
+              "fi": "-mo",
+              "uk": "місце"
+            }
+          ],
+          "options_uk": [
+            "автомайстерня",
+            "автомайстер",
+            "автостоянка"
+          ],
+          "correct_index": 0,
+          "why_uk": "korjata + -mo – місце, де ремонтують. Майстер – korjaaja."
+        },
+        {
+          "text_fi": "Henkilöstö sai uudet työvaatteet.",
+          "word_fi": "Henkilöstö",
+          "base_fi": "henkilöstö",
+          "parts": [
+            {
+              "fi": "henkilö",
+              "uk": "особа"
+            },
+            {
+              "fi": "-stö",
+              "uk": "багато разом"
+            }
+          ],
+          "options_uk": [
+            "одна людина",
+            "усі працівники",
+            "усі покупці"
+          ],
+          "correct_index": 1,
+          "why_uk": "henkilö + -stö – усі люди, які працюють разом."
+        },
+        {
+          "text_fi": "Saaristossa on kaunista kesällä.",
+          "word_fi": "Saaristossa",
+          "base_fi": "saaristo",
+          "parts": [
+            {
+              "fi": "saari",
+              "uk": "острів"
+            },
+            {
+              "fi": "-sto",
+              "uk": "багато разом"
+            }
+          ],
+          "options_uk": [
+            "берег озера",
+            "маленький острів",
+            "багато островів"
+          ],
+          "correct_index": 2,
+          "why_uk": "saari + -sto – острови разом, архіпелаг."
+        },
+        {
+          "text_fi": "Käymme vauvan kanssa neuvolassa kerran kuussa.",
+          "word_fi": "neuvolassa",
+          "base_fi": "neuvola",
+          "parts": [
+            {
+              "fi": "neuvoa",
+              "uk": "радити"
+            },
+            {
+              "fi": "-la",
+              "uk": "місце"
+            }
+          ],
+          "options_uk": [
+            "курси для батьків",
+            "консультація для малюків",
+            "дитячий садок"
+          ],
+          "correct_index": 1,
+          "why_uk": "neuvoa + -la – місце, де радять: там стежать за здоров'ям малюків і вагітних та консультують батьків."
+        }
+      ],
+      "build": [
+        {
+          "say_uk": "пекарня",
+          "from": [
+            {
+              "fi": "leipoa",
+              "uk": "пекти"
+            }
+          ],
+          "prompt_fi": "Kulman takana on uusi ___.",
+          "answer_fi": "leipomo",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "За рогом нова пекарня.",
+          "why_uk": "leipoa + -mo – місце, де печуть."
+        },
+        {
+          "say_uk": "гуртожиток",
+          "from": [
+            {
+              "fi": "asunto",
+              "uk": "житло"
+            }
+          ],
+          "prompt_fi": "Opiskelijoiden ___ on lähellä koulua.",
+          "answer_fi": "asuntola",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Студентський гуртожиток розташований недалеко від навчального закладу.",
+          "why_uk": "asunto + -la – місце, де живуть."
+        },
+        {
+          "say_uk": "словничок (багато слів разом)",
+          "from": [
+            {
+              "fi": "sana",
+              "uk": "слово"
+            }
+          ],
+          "prompt_fi": "Kirjan lopussa on ___.",
+          "answer_fi": "sanasto",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Наприкінці книжки є словничок.",
+          "why_uk": "sana + -sto – багато слів разом."
+        }
+      ],
+      "own_prompt_uk": "Напиши фінською два-три речення про свій район: які там є місця? Вживи два слова на -la / -lä або -mo / -mö.",
+      "delayed_check": {
+        "words": [
+          {
+            "text_fi": "Olimme viikonlopun kylpylässä.",
+            "word_fi": "kylpylässä",
+            "base_fi": "kylpylä",
+            "parts": [
+              {
+                "fi": "kylpeä",
+                "uk": "купатися"
+              },
+              {
+                "fi": "-lä",
+                "uk": "місце"
+              }
+            ],
+            "options_uk": [
+              "спа-комплекс",
+              "ванна кімната",
+              "пляж біля озера"
+            ],
+            "correct_index": 0,
+            "why_uk": "kylpeä + -lä – місце, де купаються й відпочивають."
+          },
+          {
+            "text_fi": "Lehdistö kirjoitti asiasta paljon.",
+            "word_fi": "Lehdistö",
+            "base_fi": "lehdistö",
+            "parts": [
+              {
+                "fi": "lehti",
+                "uk": "газета"
+              },
+              {
+                "fi": "-stö",
+                "uk": "багато разом"
+              }
+            ],
+            "options_uk": [
+              "листоноша",
+              "редактор",
+              "преса"
+            ],
+            "correct_index": 2,
+            "why_uk": "lehti + -stö – усі газети разом, преса."
+          },
+          {
+            "text_fi": "Varasin ajan hammashoitolaan.",
+            "word_fi": "hammashoitolaan",
+            "base_fi": "hammashoitola",
+            "parts": [
+              {
+                "fi": "hammashoito",
+                "uk": "лікування зубів"
+              },
+              {
+                "fi": "-la",
+                "uk": "місце"
+              }
+            ],
+            "options_uk": [
+              "зубний лікар",
+              "чистка зубів",
+              "стоматологічна клініка"
+            ],
+            "correct_index": 2,
+            "why_uk": "hoito + -la – місце, де лікують. Лікар – hammaslääkäri."
+          }
+        ],
+        "build": [
+          {
+            "say_uk": "їдальня",
+            "from": [
+              {
+                "fi": "ruoka",
+                "uk": "їжа"
+              }
+            ],
+            "prompt_fi": "Koulun ___ on ensimmäisessä kerroksessa.",
+            "answer_fi": "ruokala",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Шкільна їдальня на першому поверсі.",
+            "why_uk": "ruoka + -la – місце, де їдять."
+          },
+          {
+            "say_uk": "каталог (багато картинок разом)",
+            "from": [
+              {
+                "fi": "kuva",
+                "uk": "картинка"
+              }
+            ],
+            "prompt_fi": "Uusi ___ tuli postissa.",
+            "answer_fi": "kuvasto",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Поштою прийшов новий каталог.",
+            "why_uk": "kuva + -sto – багато картинок разом."
+          }
+        ],
+        "own_prompt_uk": "Напиши фінською, де можна поїсти, полікувати зуби й полагодити машину у твоєму місті."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:287d5a093d18b2411286c992b3d36064f778a532f07d3cad10e50e82efe1a587"
+      }
+    },
+    {
+      "id": "wp-pitka",
+      "level": "B1+",
+      "title_uk": "Три слова в одному",
+      "focus_uk": "Довге слово читай із кінця",
+      "cue_uk": "Яке знайоме слово стоїть у самому кінці?",
+      "build_cue_uk": "Головне слово стоїть останнім. Чи однакові голосні на стику?",
+      "rule_uk": "Довге слово читай із кінця: asumistukihakemus – це hakemus, заява. На що? На початку сказано: asumistuki, допомога на житло.\n\nШукай знайоме слово в кінці, потім знайоме на початку.\n\nЯкщо на стику дві однакові голосні, пишуть дефіс: linja-auto, vapaa-aika.",
+      "words": [
+        {
+          "text_fi": "Asumistukihakemus pitää lähettää tässä kuussa.",
+          "word_fi": "Asumistukihakemus",
+          "base_fi": "asumistukihakemus",
+          "parts": [
+            {
+              "fi": "asumistuki",
+              "uk": "допомога на житло"
+            },
+            {
+              "fi": "hakemus",
+              "uk": "заява"
+            }
+          ],
+          "options_uk": [
+            "заява на допомогу з оплатою житла",
+            "допомога тим, хто шукає житло",
+            "договір про оренду житла"
+          ],
+          "correct_index": 0,
+          "why_uk": "hakemus – заява. asumistuki – на що вона."
+        },
+        {
+          "text_fi": "Terveyskeskusmaksu nousi vuoden alussa.",
+          "word_fi": "Terveyskeskusmaksu",
+          "base_fi": "terveyskeskusmaksu",
+          "parts": [
+            {
+              "fi": "terveyskeskus",
+              "uk": "поліклініка"
+            },
+            {
+              "fi": "maksu",
+              "uk": "плата"
+            }
+          ],
+          "options_uk": [
+            "зарплата лікаря поліклініки",
+            "плата за прийом у поліклініці",
+            "кількість хворих у поліклініці"
+          ],
+          "correct_index": 1,
+          "why_uk": "maksu – плата. terveyskeskus – за що."
+        },
+        {
+          "text_fi": "Kotivakuutussopimus päättyy kesäkuussa.",
+          "word_fi": "Kotivakuutussopimus",
+          "base_fi": "kotivakuutussopimus",
+          "parts": [
+            {
+              "fi": "kotivakuutus",
+              "uk": "страхування житла"
+            },
+            {
+              "fi": "sopimus",
+              "uk": "договір"
+            }
+          ],
+          "options_uk": [
+            "договір страхування житла",
+            "договір купівлі житла",
+            "страхування в подорожі"
+          ],
+          "correct_index": 0,
+          "why_uk": "sopimus – договір. kotivakuutus – про що він."
+        },
+        {
+          "text_fi": "Pullonpalautusautomaatti on rikki.",
+          "word_fi": "Pullonpalautusautomaatti",
+          "base_fi": "pullonpalautusautomaatti",
+          "parts": [
+            {
+              "fi": "pullonpalautus",
+              "uk": "здавання пляшок"
+            },
+            {
+              "fi": "automaatti",
+              "uk": "автомат"
+            }
+          ],
+          "options_uk": [
+            "автомат, що продає напої",
+            "пляшка, яку треба здати",
+            "автомат, що приймає пляшки"
+          ],
+          "correct_index": 2,
+          "why_uk": "automaatti – автомат. pullonpalautus – для чого."
+        },
+        {
+          "text_fi": "Työterveyshoitaja soittaa sinulle huomenna.",
+          "word_fi": "Työterveyshoitaja",
+          "base_fi": "työterveyshoitaja",
+          "parts": [
+            {
+              "fi": "työterveys",
+              "uk": "здоров'я на роботі"
+            },
+            {
+              "fi": "hoitaja",
+              "uk": "медсестра або медбрат"
+            }
+          ],
+          "options_uk": [
+            "керівник лікарні",
+            "медсестра для працівників",
+            "працівниця на лікарняному"
+          ],
+          "correct_index": 1,
+          "why_uk": "hoitaja – медсестра або медбрат. työterveys – чим опікується."
+        }
+      ],
+      "build": [
+        {
+          "say_uk": "заява на водійські права",
+          "from": [
+            {
+              "fi": "ajokortti",
+              "uk": "водійські права"
+            },
+            {
+              "fi": "hakemus",
+              "uk": "заява"
+            }
+          ],
+          "prompt_fi": "Onko ___ jo lähetetty?",
+          "answer_fi": "ajokorttihakemus",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Заяву на права вже надіслано?",
+          "why_uk": "hakemus стоїть останнім: це заява."
+        },
+        {
+          "say_uk": "житло для відпочинку, дача",
+          "from": [
+            {
+              "fi": "loma",
+              "uk": "відпустка"
+            },
+            {
+              "fi": "asunto",
+              "uk": "житло"
+            }
+          ],
+          "prompt_fi": "Heillä on ___ järven rannalla.",
+          "answer_fi": "loma-asunto",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "У них є дача на березі озера.",
+          "why_uk": "На стику a + a, тому дефіс: loma-asunto."
+        },
+        {
+          "say_uk": "плата за стоянку",
+          "from": [
+            {
+              "fi": "pysäköinti",
+              "uk": "паркування"
+            },
+            {
+              "fi": "maksu",
+              "uk": "плата"
+            }
+          ],
+          "prompt_fi": "Keskustassa ___ on korkea.",
+          "answer_fi": "pysäköintimaksu",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "У центрі плата за стоянку висока.",
+          "why_uk": "maksu стоїть останнім: це плата."
+        }
+      ],
+      "own_prompt_uk": "Напиши фінською два-три речення про папери, які тобі треба заповнити або оплатити. Вживи одне довге слово.",
+      "delayed_check": {
+        "words": [
+          {
+            "text_fi": "Joukkoliikennelippu kannattaa ostaa ennakkoon.",
+            "word_fi": "Joukkoliikennelippu",
+            "base_fi": "joukkoliikennelippu",
+            "parts": [
+              {
+                "fi": "joukkoliikenne",
+                "uk": "громадський транспорт"
+              },
+              {
+                "fi": "lippu",
+                "uk": "квиток"
+              }
+            ],
+            "options_uk": [
+              "квиток на громадський транспорт",
+              "розклад громадського транспорту",
+              "квиток на масовий захід"
+            ],
+            "correct_index": 0,
+            "why_uk": "lippu – квиток. joukkoliikenne – на що."
+          },
+          {
+            "text_fi": "Henkilökorttihakemuksen voi tehdä netissä.",
+            "word_fi": "Henkilökorttihakemuksen",
+            "base_fi": "henkilökorttihakemus",
+            "parts": [
+              {
+                "fi": "henkilökortti",
+                "uk": "посвідчення особи"
+              },
+              {
+                "fi": "hakemus",
+                "uk": "заява"
+              }
+            ],
+            "options_uk": [
+              "фото на посвідчення особи",
+              "заява на посвідчення особи",
+              "перевірка документів"
+            ],
+            "correct_index": 1,
+            "why_uk": "hakemus – заява. henkilökortti – на що."
+          },
+          {
+            "text_fi": "Jätehuoltomaksu kuuluu vuokraan.",
+            "word_fi": "Jätehuoltomaksu",
+            "base_fi": "jätehuoltomaksu",
+            "parts": [
+              {
+                "fi": "jätehuolto",
+                "uk": "вивезення сміття"
+              },
+              {
+                "fi": "maksu",
+                "uk": "плата"
+              }
+            ],
+            "options_uk": [
+              "штраф за сміття на вулиці",
+              "продаж старих речей",
+              "плата за вивезення сміття"
+            ],
+            "correct_index": 2,
+            "why_uk": "maksu – плата. jätehuolto – за що."
+          }
+        ],
+        "build": [
+          {
+            "say_uk": "вечірній час",
+            "from": [
+              {
+                "fi": "ilta",
+                "uk": "вечір"
+              },
+              {
+                "fi": "aika",
+                "uk": "час"
+              }
+            ],
+            "prompt_fi": "Minulle sopii parhaiten ___.",
+            "answer_fi": "ilta-aika",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Мені найкраще підходить вечірній час.",
+            "why_uk": "На стику a + a, тому дефіс: ilta-aika."
+          },
+          {
+            "say_uk": "години прийому",
+            "from": [
+              {
+                "fi": "vastaanotto",
+                "uk": "прийом"
+              },
+              {
+                "fi": "aika",
+                "uk": "час"
+              }
+            ],
+            "prompt_fi": "Lääkärin ___ on yhdeksästä kolmeen.",
+            "answer_fi": "vastaanottoaika",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Години прийому лікаря – з дев'ятої до третьої.",
+            "why_uk": "На стику o + a, різні голосні, тож без дефіса."
+          }
+        ],
+        "own_prompt_uk": "Напиши фінською коротке повідомлення в установу: яку заяву ти хочеш подати й коли в них години прийому."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:d6baef9a1e7b95193da485bdca6310da7d11c6b46477c7b6168fd19a3a2dedda"
+      }
+    },
+    {
+      "id": "wp-arvaus",
+      "level": "B1+",
+      "title_uk": "Коли частини обманюють",
+      "focus_uk": "Здогад за частинами звіряй із реченням",
+      "cue_uk": "Постав свій здогад у речення. Чи є в ньому сенс?",
+      "build_cue_uk": "Склади частини в тому самому порядку й пиши разом.",
+      "rule_uk": "Частини підказують, але не завжди кажуть правду: käsiala (käsi + ala) – це почерк, а не долоня.\n\nЗробивши здогад, постав його в речення. Якщо виходить дивно, глянь у словник і запам'ятай слово цілим.\n\nБувають і слова, які легко сплутати: vastaus – відповідь, а vastuu – відповідальність.",
+      "words": [
+        {
+          "text_fi": "Lääkärin käsialaa on vaikea lukea.",
+          "word_fi": "käsialaa",
+          "base_fi": "käsiala",
+          "parts": [
+            {
+              "fi": "käsi",
+              "uk": "рука"
+            },
+            {
+              "fi": "ala",
+              "uk": "ділянка, галузь"
+            }
+          ],
+          "options_uk": [
+            "долоня",
+            "почерк",
+            "рецепт"
+          ],
+          "correct_index": 1,
+          "why_uk": "Читають те, що написано рукою: käsiala – почерк."
+        },
+        {
+          "text_fi": "Parvekkeelta on upea näköala.",
+          "word_fi": "näköala",
+          "base_fi": "näköala",
+          "parts": [
+            {
+              "fi": "näkö",
+              "uk": "зір"
+            },
+            {
+              "fi": "ala",
+              "uk": "ділянка, галузь"
+            }
+          ],
+          "options_uk": [
+            "краєвид",
+            "добрий зір",
+            "сад унизу"
+          ],
+          "correct_index": 0,
+          "why_uk": "З балкона видно далеко: näköala – краєвид."
+        },
+        {
+          "text_fi": "Uudet huonekalut tulevat huomenna.",
+          "word_fi": "huonekalut",
+          "base_fi": "huonekalut",
+          "parts": [
+            {
+              "fi": "huone",
+              "uk": "кімната"
+            },
+            {
+              "fi": "kalut",
+              "uk": "знаряддя, речі"
+            }
+          ],
+          "options_uk": [
+            "інструменти",
+            "мешканці",
+            "меблі"
+          ],
+          "correct_index": 2,
+          "why_uk": "Речі, які стоять у кімнаті: huonekalut – меблі."
+        },
+        {
+          "text_fi": "Hänellä on laaja sanavarasto.",
+          "word_fi": "sanavarasto",
+          "base_fi": "sanavarasto",
+          "parts": [
+            {
+              "fi": "sana",
+              "uk": "слово"
+            },
+            {
+              "fi": "varasto",
+              "uk": "склад"
+            }
+          ],
+          "options_uk": [
+            "склад товарів",
+            "гучний голос",
+            "запас слів"
+          ],
+          "correct_index": 2,
+          "why_uk": "Слова, які людина знає: sanavarasto – словниковий запас."
+        },
+        {
+          "text_fi": "Vanhemmat odottavat lapsiaan pihalla.",
+          "word_fi": "Vanhemmat",
+          "base_fi": "vanhemmat",
+          "parts": [
+            {
+              "fi": "vanha",
+              "uk": "старий"
+            },
+            {
+              "fi": "-mpi",
+              "uk": "більш"
+            }
+          ],
+          "options_uk": [
+            "батьки",
+            "старші діти",
+            "пенсіонери"
+          ],
+          "correct_index": 0,
+          "why_uk": "Вони чекають на своїх дітей (lapsiaan): vanhemmat – батьки. В іншому реченні це «старші»."
+        }
+      ],
+      "build": [
+        {
+          "say_uk": "тротуар",
+          "from": [
+            {
+              "fi": "jalka",
+              "uk": "нога"
+            },
+            {
+              "fi": "käytävä",
+              "uk": "прохід"
+            }
+          ],
+          "prompt_fi": "Talon edessä on leveä ___.",
+          "answer_fi": "jalkakäytävä",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Перед будинком широкий тротуар.",
+          "why_uk": "jalka + käytävä: прохід для тих, хто йде пішки."
+        },
+        {
+          "say_uk": "меблі",
+          "from": [
+            {
+              "fi": "huone",
+              "uk": "кімната"
+            },
+            {
+              "fi": "kalut",
+              "uk": "речі"
+            }
+          ],
+          "prompt_fi": "Kaikki ___ ovat koivua.",
+          "answer_fi": "huonekalut",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Усі меблі з берези.",
+          "why_uk": "huone + kalut."
+        },
+        {
+          "say_uk": "краєвид",
+          "from": [
+            {
+              "fi": "näkö",
+              "uk": "зір"
+            },
+            {
+              "fi": "ala",
+              "uk": "ділянка"
+            }
+          ],
+          "prompt_fi": "Tornista avautuu hieno ___.",
+          "answer_fi": "näköala",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "З вежі відкривається чудовий краєвид.",
+          "why_uk": "näkö + ala."
+        }
+      ],
+      "own_prompt_uk": "Опиши фінською двома-трьома реченнями квартиру: які там меблі й що видно з вікна.",
+      "delayed_check": {
+        "words": [
+          {
+            "text_fi": "Lääkärin vastaanotto alkaa yhdeksältä.",
+            "word_fi": "vastaanotto",
+            "base_fi": "vastaanotto",
+            "parts": [
+              {
+                "fi": "vastaan",
+                "uk": "назустріч, проти"
+              },
+              {
+                "fi": "otto",
+                "uk": "взяття (ottaa)"
+              }
+            ],
+            "options_uk": [
+              "опір",
+              "прийом",
+              "відповідь"
+            ],
+            "correct_index": 1,
+            "why_uk": "Лікар приймає хворих: vastaanotto – прийом."
+          },
+          {
+            "text_fi": "Ilmasto lämpenee.",
+            "word_fi": "Ilmasto",
+            "base_fi": "ilmasto",
+            "parts": [
+              {
+                "fi": "ilma",
+                "uk": "повітря"
+              },
+              {
+                "fi": "-sto",
+                "uk": "багато разом"
+              }
+            ],
+            "options_uk": [
+              "клімат",
+              "прогноз погоди",
+              "повітряна куля"
+            ],
+            "correct_index": 0,
+            "why_uk": "Погода за багато років разом: ilmasto – клімат."
+          },
+          {
+            "text_fi": "Keskustelu jatkui myöhään yöhön.",
+            "word_fi": "Keskustelu",
+            "base_fi": "keskustelu",
+            "parts": [
+              {
+                "fi": "keskustella",
+                "uk": "розмовляти"
+              },
+              {
+                "fi": "-u",
+                "uk": "дія"
+              }
+            ],
+            "options_uk": [
+              "центр міста",
+              "нічний автобус",
+              "розмова"
+            ],
+            "correct_index": 2,
+            "why_uk": "keskustella – розмовляти. Центр – keskusta."
+          }
+        ],
+        "build": [
+          {
+            "say_uk": "запас слів",
+            "from": [
+              {
+                "fi": "sana",
+                "uk": "слово"
+              },
+              {
+                "fi": "varasto",
+                "uk": "склад"
+              }
+            ],
+            "prompt_fi": "Lukiessa ___ kasvaa.",
+            "answer_fi": "sanavarasto",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "Коли читаєш, запас слів росте.",
+            "why_uk": "sana + varasto."
+          },
+          {
+            "say_uk": "краєвид",
+            "from": [
+              {
+                "fi": "näkö",
+                "uk": "зір"
+              },
+              {
+                "fi": "ala",
+                "uk": "ділянка"
+              }
+            ],
+            "prompt_fi": "Hotellihuoneesta on hieno ___.",
+            "answer_fi": "näköala",
+            "accepted_alternatives_fi": [],
+            "translation_uk": "З номера в готелі чудовий краєвид.",
+            "why_uk": "näkö + ala."
+          }
+        ],
+        "own_prompt_uk": "Напиши фінською два-три речення: про що була твоя остання довга розмова? Вживи слово keskustelu."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:2fbe3a3f3db3ab6360b90e3b28704fd19227402b348226345e4293dcee2864b1"
+      }
+    }
+  ]
+}

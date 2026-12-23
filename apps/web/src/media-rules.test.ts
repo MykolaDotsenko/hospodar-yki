@@ -47,6 +47,7 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "screens/MediaScreen.tsx", tag: "audio", context: "library", e2e: `${E2E} media library`, why: "listening outside a task" },
   { file: "ui/EchoPlayer.tsx", tag: "audio", context: "library", e2e: `${E2E} echo player`, why: "no controls; one phrase of a library recording, started only by the learner's button" },
   { file: "ui/VoiceButtons.tsx", tag: "audio", context: "learn-after", e2e: `${E2E} long and short sounds`, why: "no controls; a phrase or one word of it by each speaker, after the answer, started only by the learner's button" },
+  { file: "ui/PassageButton.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} short recordings`, why: "no controls; one sentence of a recording already answered once, at the usual speed, started only by the learner's button" },
   { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
   { file: "screens/PracticeScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own spoken practice answer again beside the model, on request, only in the tab" },
   { file: "screens/SeriesRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer to a situation, heard again when looking back, on request, only in the tab" },
@@ -78,6 +79,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/WordStudy.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} dictionary word by ear` },
   // a whole sentence in two voices: the meaning, then its missing words, by ear at the usual speed; slower after the key (VoiceButtons)
   { file: "screens/VoiceRun.tsx", contexts: ["learn-task"], e2e: `${E2E} one sentence in two voices` },
+  // a voicemail, notice, news item or advertisement: at the usual speed until its answers; whole and at any speed beside its text
+  { file: "screens/BriefRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} short recordings`, count: 2 },
   // the partner's line of a dialogue, heard before it is read (and the partner's «I did not understand»): replies are
   // never scored, so nothing here is help that would have to be recorded
   { file: "screens/DialogueScreen.tsx", contexts: ["library"], e2e: `${E2E} dialogue by ear`, count: 2 },
@@ -87,6 +90,7 @@ const PLAY_CALLS: Record<string, RegExp> = {
   "screens/DictoglossRun.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/EchoPlayer.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/VoiceButtons.tsx": /function play\(id[\s\S]*?a\.play\(\)/,
+  "ui/PassageButton.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,
   // evidence-guided-listening: «Послухати, де це сказано» in the review after the answers
   "screens/ListeningScreen.tsx": /const playFrom = \(sec: number\) => \{[\s\S]*?a\.play\(\)/,
@@ -110,7 +114,8 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
       // The context may be computed (ListeningScreen's mediaContext), so its values are looked for in the file's code.
       expect(t, `${p.file}: the player names its context`).toMatch(/context=\{?/);
       for (const c of p.contexts) expect(code(read(p.file)), `${p.file} must use context "${c}"`).toContain(`"${c}"`);
-      if (p.contexts.includes("learn-task")) expect(t, `${p.file}: a slower speed in a task is help`).toMatch(/onSlower=\{/);
+      // A player that is written as «after the answer» is never a task, so any speed there is the learner's own choice.
+      if (p.contexts.includes("learn-task") && !t.includes('context="learn-after"')) expect(t, `${p.file}: a slower speed in a task is help`).toMatch(/onSlower=\{/);
     }
     for (const r of [...RAW, ...TASK_PLAYERS]) {
       if ("context" in r) expect(MEDIA_CONTEXTS).toContain(r.context);

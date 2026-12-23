@@ -1,24 +1,27 @@
 /**
- * The seven-day checks of the form sets («Що вирішує закінчення», «Основа слова», «Дієслово вирішує відмінок», «Весь предмет чи частина», «Відкрий правило сам(а)») and of the two sets with live voices («Довгі й короткі звуки», «Речення двома голосами») that are open today, oldest
+ * The seven-day checks of the form sets («Що вирішує закінчення», «Основа слова», «Дієслово вирішує відмінок», «Весь предмет чи частина», «Відкрий правило сам(а)») of the two sets with live voices («Довгі й короткі звуки», «Речення двома голосами») and of «Коротко на слух» that are open today, oldest
  * first: new sentences on a form the learner worked out a week ago, asked before the examples and the rule. One list for
  * Home, «План заняття» and the course, so a check named in one place is never missing in another (MEM-01, LEARN-02).
  */
 import { discoveryStatus, localDate, type LearnerState } from "@hospodar/domain";
 import { inputSets } from "./structuredInput.ts";
+import { linkSets } from "./linkIdeas.ts";
+import { partsSets } from "./wordParts.ts";
+import { briefSets } from "./briefs.ts";
 import { wordSets } from "./stemForms.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
 import { soundSets } from "./soundLength.ts";
 import { voiceSets } from "./voiceSentences.ts";
 import { videoScenes } from "./videoScenes.ts";
 
-export interface FormCheck { id: string; title_uk: string; view: "meaning" | "discovery" | "sounds" | "voices" | "scenes"; opens: string }
+export interface FormCheck { id: string; title_uk: string; view: "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "scenes"; opens: string }
 /** The screen a form set opens on. */
 export const formView = (id: string): FormCheck["view"] =>
-  [...inputSets, ...wordSets].some(s => s.id === id) ? "meaning" : soundSets.some(s => s.id === id) ? "sounds" : voiceSets.some(s => s.id === id) ? "voices" : videoScenes.some(s => s.id === id) ? "scenes" : "discovery";
+  [...inputSets, ...wordSets, ...linkSets, ...partsSets].some(s => s.id === id) ? "meaning" : soundSets.some(s => s.id === id) ? "sounds" : voiceSets.some(s => s.id === id) ? "voices" : briefSets.some(s => s.id === id) ? "briefs" : videoScenes.some(s => s.id === id) ? "scenes" : "discovery";
 export function formChecksDue(state: Pick<LearnerState, "cards">, today: string = localDate()): FormCheck[] {
   const due = (sets: readonly { id: string; title_uk: string }[], view: FormCheck["view"]) => sets.flatMap(s => {
     const st = discoveryStatus(s, state, today);
     return st.state === "due" ? [{ id: s.id, title_uk: s.title_uk, view, opens: st.opens }] : [];
   });
-  return [...due(inputSets, "meaning"), ...due(wordSets, "meaning"), ...due(discoverySets, "discovery"), ...due(soundSets, "sounds"), ...due(voiceSets, "voices"), ...due(videoScenes, "scenes")].sort((a, b) => a.opens.localeCompare(b.opens));
+  return [...due(inputSets, "meaning"), ...due(wordSets, "meaning"), ...due(linkSets, "meaning"), ...due(partsSets, "meaning"), ...due(discoverySets, "discovery"), ...due(soundSets, "sounds"), ...due(voiceSets, "voices"), ...due(briefSets, "briefs"), ...due(videoScenes, "scenes")].sort((a, b) => a.opens.localeCompare(b.opens));
 }

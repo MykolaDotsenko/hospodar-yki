@@ -59,7 +59,13 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
     : pictureMissions.find(x => x.lesson.lesson_id === q.itemId)?.audio ? "без фото, запису й зразка" : "без фото й зразка";
   /** The scenes of a filmed conversation: their record is a mission card (discoveryStatus), not a diagnostic answer. */
   const scenesOf = (q: Quest) => (q.sceneIds ?? []).map(sid => ({ id: sid, state: discoveryStatus({ id: sid }, state, today).state }));
+  /** A set of short recordings keeps the same kind of record. */
+  const briefOf = (q: Quest) => discoveryStatus({ id: q.itemId }, state, today);
   const status = (q: Quest) => {
+    if (q.view === "briefs") {
+      const b = briefOf(q);
+      return b.state === "new" ? "3 записи до пів хвилини · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — нові записи" : b.state === "waiting" ? `ти вже пробував(ла) · нові записи — ${whenUk(b.opens, today)}` : "пройдено";
+    }
     if (q.view === "scenes") {
       const s = scenesOf(q), due = s.filter(x => x.state === "due").length;
       return `${countUk(s.length, ["сцена", "сцени", "сцен"])} на YouTube · пройдено ${s.filter(x => x.state !== "new").length}${due ? ` · сьогодні — з пам'яті: ${due}` : ""}`;
@@ -83,6 +89,7 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
   // The place by exam parts: one next quest per part, the rest one step away (placeParts).
   const parts = placeParts(place.quests, q => {
     if (q.view === "scenes") { const s = scenesOf(q); return { started: s.some(x => x.state !== "new"), finished: s.every(x => x.state !== "new"), due: s.some(x => x.state === "due") }; }
+    if (q.view === "briefs") { const b = briefOf(q).state; return { started: b !== "new", finished: b !== "new", due: b === "due" }; }
     const due = recallOf(q)?.state === "due" || (q.view === "pictures" && q.itemId === newPhoto);
     if (q.view !== "practice") { const t = tried(q.taskPrefix ?? q.itemId); return { started: t, finished: t, due }; }
     const ids = practiceIdsOf(id, q.practiceKind!);
