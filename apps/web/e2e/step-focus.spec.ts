@@ -6,7 +6,7 @@
  * - a new step places its focus while it is drawn, so it never takes it from a field the learner already touched;
  * - the rule never puts the focus on a control: a second Enter or Space must not start anything.
  */
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 
 const PHONE = { width: 390, height: 844 };
 const scrollTop = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
@@ -39,7 +39,7 @@ test("EXAM rehearsal keeps the focus with the learner's work: a thinking pause d
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeFocused();   // the exam loads first: its heading still gets the focus
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   await expect(page.locator("main h1")).toBeFocused();
 

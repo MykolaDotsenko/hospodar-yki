@@ -1,5 +1,5 @@
 import { openPictures, openVideoLesson } from "./helpers.ts";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS } from "./helpers";
 
 /**
@@ -194,7 +194,7 @@ test("media rules · EXAM listening: quiet until started, no browser speed menu,
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.locator(".exam-audio audio")).toHaveCount(1);
   expect(await quiet(page)).toBe(true);
   expect(await noBrowserSpeedMenu(page)).toBe(true);

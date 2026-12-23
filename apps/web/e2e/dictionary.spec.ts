@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 
 /**
  * «Мій словник» (methods spaced-retrieval, multimedia-dual-code, chunk-learning, keyword-mnemonic-retrieval,
@@ -138,7 +138,7 @@ test("«Мій словник»: a Finnish word selected in a reading text is sa
 
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await expect(page.getByTestId("word-catcher")).toHaveCount(0);                                   // the exam has no dictionary
 });

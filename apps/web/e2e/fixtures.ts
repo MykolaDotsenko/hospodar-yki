@@ -6,7 +6,7 @@
  * The other way round too: Finnish quoted in Ukrainian prose — «monta päivää», «(ilmoitustaulu)» — must sit in a
  * `lang="fi"` element (see `ui/UkWithFi.tsx`), or a screen reader reads it with Ukrainian pronunciation.
  */
-import { test as base, expect } from "@playwright/test";
+import { test as base, expect, type Page } from "@playwright/test";
 export * from "@playwright/test";
 
 export const test = base.extend<{ languageOfParts: void }>({
@@ -46,4 +46,10 @@ export const test = base.extend<{ languageOfParts: void }>({
     expect([...found], "Language of parts (WCAG 3.1.2): Ukrainian marked lang=\"fi\", or Finnish quoted in Ukrainian left unmarked").toEqual([]);
   }, { auto: true }],
 });
+/** From the exam set-up to the first task: the Finnish instructions, then «Aloita» (EXAM-05). */
+export async function startRehearsal(page: Page) {
+  await page.getByRole("button", { name: /Ohjeet/ }).click();
+  await expect(page.getByRole("heading", { name: "Ohjeet", level: 1 })).toBeVisible();
+  await page.getByRole("button", { name: "Aloita", exact: true }).click();
+}
 export { expect };

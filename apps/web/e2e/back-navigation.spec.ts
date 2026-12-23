@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 
 /**
  * R10 mobile / UIO-08: the phone's Back gesture moves between the app's own screens. The app used to write nothing into
@@ -83,7 +83,7 @@ test("inside an exam attempt Back does not leave: the task stays, a marked Ukrai
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await expect(page.getByTestId("exam-back-notice")).toHaveCount(0);
 

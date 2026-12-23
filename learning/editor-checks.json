@@ -5495,6 +5495,174 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-ohjeet",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-ohjeet.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto звідси недоступні; твердження про норму — судження редактора-ШІ.",
+      "files": [
+        "knowledge/dictionaries/b1/instruction-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-perustella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kuvailla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vertailla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-ehdottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-pyytaa-anteeksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kiittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kutsua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kieltaytya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-valittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-reagoida"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-taydentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-yhdistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-tarkistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-nauhoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-jattaa-tyhjaksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-tehtavananto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-ohje"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vaihtoehto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vaittama"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kohta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-tilanne"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-aihe"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-mielipide"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vastaanottaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kohtelias"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-keskustelukumppani"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-puheenvuoro"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-osakoe"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-aanite"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-merkkiaani"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-tauko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-valmistautumisaika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-aikaa-on-jaljella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vahintaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-enintaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-seuraava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-edellinen"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

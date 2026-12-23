@@ -11,6 +11,7 @@
 import { glossEntry, glossSentence, PLACE_IDS, wordKey, type ChunkItem, type OwnWordInput, type PlaceId, type ReadingGloss, type RektioItem } from "@hospodar/domain";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
 import objectWords from "../../../../knowledge/dictionaries/b1/object-words-v1.json";
+import instructionBank from "../../../../knowledge/dictionaries/b1/instruction-words-v1.json";
 import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
 import { glossesFor, listeningLessons, mediaFor } from "./listening.ts";
 import { wordPhotos } from "./media.ts";
@@ -70,6 +71,20 @@ const objects = learnerPool((objectWords as unknown as { items: ObjectWord[] }).
   ref: i.id, fi: i.word_fi, uk: i.meaning_uk, sentence_fi: i.sentence_fi, sentence_uk: i.sentence_uk, mark: i.mark_fi, photoId: i.image_id,
   from: THINGS, place: placeOf(i.theme), form: i.mark_fi }));
 
+/**
+ * The words tasks are worded with (EXAM-05): what to do, what a task consists of, how long and how many times. A ready set
+ * of its own, beside the nine themes: a task is lost when «perustele» or «enintään» is not understood. Learning material
+ * only: no simulator task is quoted here.
+ */
+interface InstructionWord { id: string; group: InstructionGroup; word_fi: string; meaning_uk: string; sentence_fi: string; mark_fi: string; sentence_uk: string }
+export type InstructionGroup = "answer" | "task" | "conditions";
+const instructionItems = learnerPool((instructionBank as unknown as { items: InstructionWord[] }).items);
+const instructionEntry = (i: InstructionWord): LexiconEntry => ({
+  ref: i.id, fi: i.word_fi, uk: i.meaning_uk, sentence_fi: i.sentence_fi, sentence_uk: i.sentence_uk, mark: i.mark_fi, photoId: null,
+  from: "Слова завдань", place: null, form: i.mark_fi });
+export const instructionWords = (group: InstructionGroup): LexiconEntry[] => instructionItems.filter(i => i.group === group).map(instructionEntry);
+const instructions = instructionItems.map(instructionEntry);
+
 const photoPlace = new Map(pictureMissions.map(m => [m.picture.id, PICTURE_MISSION_PLACE[m.lesson.lesson_id] ?? null]));
 const photos = photoWordItems.flatMap(p => p.words.map((w): LexiconEntry => {
   const e = glossEntry(w.term_fi, w.gloss_uk, w.base_uk);
@@ -87,14 +102,14 @@ const texts = [
   ...listeningLessons.flatMap(l => { const set = glossesFor(l), text = mediaFor(l).transcript; return set && text ? glossed(text, l.id, "Аудіювання", set.glosses) : []; }),
 ];
 
-/** One entry per word: a thing first (its photo shows only it), then words of photo missions, phrases, verbs and glosses. */
+/** One entry per word: a thing first (its photo shows only it), then words of photo missions, phrases, verbs, words of tasks and glosses. */
 export const lexicon: readonly LexiconEntry[] = (() => {
   const seen = new Set<string>();
-  return [...objects, ...photos, ...phrases, ...verbs, ...texts].filter(e => { const k = wordKey(e.fi); return !seen.has(k) && !!seen.add(k); });
+  return [...objects, ...photos, ...phrases, ...verbs, ...instructions, ...texts].filter(e => { const k = wordKey(e.fi); return !seen.has(k) && !!seen.add(k); });
 })();
 /** Every form the banks show, with its entry: the exact form first, then the dictionary form. */
 const byForm = new Map<string, LexiconEntry>();
-for (const e of [...objects, ...photos, ...phrases, ...verbs, ...texts]) for (const k of [wordKey(e.form), wordKey(e.fi)]) if (!byForm.has(k)) byForm.set(k, e);
+for (const e of [...objects, ...photos, ...phrases, ...verbs, ...instructions, ...texts]) for (const k of [wordKey(e.form), wordKey(e.fi)]) if (!byForm.has(k)) byForm.set(k, e);
 
 /** The entry of exactly this word or form, or null. */
 export const lookUp = (fi: string): LexiconEntry | null => byForm.get(wordKey(fi)) ?? null;

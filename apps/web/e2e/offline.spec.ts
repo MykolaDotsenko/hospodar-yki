@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { chromium, expect, test, type Page } from "./fixtures";
+import { chromium, expect, test, startRehearsal, type Page } from "./fixtures";
 
 /** Service-worker E2E runs on Chromium only (Playwright's SW interception/offline emulation); unit tests cover the SW logic. */
 test.skip(({ browserName }) => browserName !== "chromium", "service-worker E2E is Chromium-only");
@@ -60,7 +60,7 @@ test("WEB-06: a new version waits; it is never offered during the exam, only out
   await page.goto("./");
   await controlled(page);
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   // Simulate a new deployment: a different script URL always installs a new worker into the same registration.
   await page.evaluate(() => navigator.serviceWorker.register("./sw.js?deploy=e2e", { scope: "./" }));
@@ -105,7 +105,7 @@ test("WEB-05: the first screen does not load the exam, media or reviewer code; t
   await context.setOffline(true);
   await page.reload();
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();                 // its chunk comes from the offline shell
-  await expect(page.getByRole("button", { name: /Aloita/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Ohjeet/ })).toBeVisible();
   await context.setOffline(false);
 });
 
@@ -128,7 +128,7 @@ test("R11-11: after the whole browser is closed and opened again with no network
   await expect(page.getByText(/Картку збережено/)).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();                    // an open rehearsal in the exam's own store
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await page.getByLabel("Kellarissa").check();
   await expect(page.getByText("Tallennettu.", { exact: true })).toBeVisible();
   await first.close();                                                                  // the browser process ends

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /** Reports the failing element too, so a browser-specific violation is diagnosable from the CI log alone. */
@@ -29,7 +29,7 @@ async function oneMission(page: Page) {
 async function speakingSubtest(page: Page) {
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   // Wait for the task screen: until it renders, the set-up screen (with its own text fields) is still the page.
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await page.getByRole("textbox").fill("Sopisiko perjantai?");

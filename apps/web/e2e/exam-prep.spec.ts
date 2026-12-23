@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 
 /** The preparation cycle around the rehearsal (TZ-EXAM-14 exposure part, TZ-EXAM-19, EXAM-09/10/11, EXV-03, AC-20). */
 const T0 = new Date("2026-11-03T09:00:00+02:00");
@@ -15,7 +15,7 @@ async function openExam(page: Page) {
   await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeVisible();
 }
 async function finishEmpty(page: Page) {
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   for (let n = 1; n < 9; n++) { await expect(page.getByText(`Tehtävä ${n} / 9`)).toBeVisible(); await page.getByRole("button", { name: "Seuraava" }).click(); }
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
@@ -43,7 +43,7 @@ test("after a rehearsal: LEARN review per skill, the next rehearsal defaults to 
   await expect(setLabel(page, /Міні-репетиція A/)).toContainText("уже бачив(ла): Читання, Аудіювання, Письмо, Говоріння");
   await expect(page.getByTestId("exam-retest")).toContainText("з 17.11.2026");
   await expect(page.getByTestId("exam-spends-retest")).toHaveCount(0);                                    // four more unseen sets remain: nothing to warn about
-  await expect(page.getByRole("button", { name: /Aloita/ })).toBeEnabled();
+  await expect(page.getByRole("button", { name: /Ohjeet/ })).toBeEnabled();
   await setLabel(page, /Міні-репетиція A/).locator("input").check();
   await expect(page.getByText(/ти вже бачив\(ла\)\. Результат покаже повторення знайомого/)).toBeVisible();
   await expect(page.getByTestId("exam-spends-retest")).toHaveCount(0);                                    // a repeat spends nothing
@@ -66,7 +66,7 @@ test("the last unseen set (speaking-only subtest, five of six sets done): before
   await openExam(page);
   const speakingOnly = async () => { for (const s of ["Читання", "Аудіювання", "Письмо"]) { const box = page.getByLabel(new RegExp(`${s} ·`)); if (await box.isChecked()) await box.uncheck(); } };
   const finish = async () => {
-    await page.getByRole("button", { name: /Aloita/ }).click();
+    await startRehearsal(page);
     const end = page.getByRole("button", { name: "Lopeta koe" });
     await expect(page.getByText(/Tehtävä 1 \/ \d+/)).toBeVisible();
     for (let n = 0; n < 12 && !(await end.isVisible()); n++) { const now = await page.getByText(/Tehtävä \d+ \/ \d+/).innerText(); await page.getByRole("button", { name: "Seuraava" }).click(); await expect(page.getByText(now)).toHaveCount(0); }
@@ -85,7 +85,7 @@ test("the last unseen set (speaking-only subtest, five of six sets done): before
   await expect(setLabel(page, /Міні-репетиція E/)).toContainText("уже бачив(ла): Говоріння");
   await expect(page.getByTestId("exam-spends-retest")).toContainText("останній незнайомий набір");
   await expect(page.getByTestId("exam-spends-retest")).toContainText("з 17.11.2026 нових завдань не залишиться");
-  await expect(page.getByRole("button", { name: /Aloita/ })).toBeEnabled();                              // told, never blocked
+  await expect(page.getByRole("button", { name: /Ohjeet/ })).toBeEnabled();                              // told, never blocked
   expect(await serious(page)).toEqual([]);
   await finish();
   await speakingOnly();
@@ -106,7 +106,7 @@ test("Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): n
   await expect(page.getByTestId("exam-cycle")).toHaveText("Твоя мета — YKI: на екрані репетиції спершу подивись, як виглядає іспит, а потім спробуй одну навичку.");
 
   await entry.click();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   await page.goto("./");                                                                 // left mid-rehearsal
   await expect(page.getByTestId("exam-cycle")).toHaveText("Репетицію не завершено — відповіді збережено на цьому пристрої.");
@@ -156,7 +156,7 @@ test("«Мій прогрес» → «Пробні іспити» names what com
 
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await page.clock.pauseAt(T0.getTime() + 60_000);                                       // timers stand still: no typing pause can end
   await page.getByLabel("Kellarissa").check();
   await expect(page.getByText("Tallennettu.", { exact: true })).toBeVisible();           // a choice is saved at once (EXAM-10)
@@ -193,7 +193,7 @@ test("«Мій прогрес» → «Пробні іспити» names what com
 
 test("results lead into LEARN on other material; an interrupted rehearsal continues with a Finnish notice (EXAM-10)", async ({ page }) => {
   await openExam(page);
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await page.getByLabel("Kellarissa").check();
   await page.getByRole("button", { name: "Seuraava" }).click();
   await expect(page.getByText("Tehtävä 2 / 9")).toBeVisible();

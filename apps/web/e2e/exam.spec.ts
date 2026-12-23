@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 import { openConditions } from "./helpers.ts";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -17,8 +17,8 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeVisible();
   await expect(page.getByText(/Не офіційний YKI/).first()).toBeVisible();
   await expect(page.locator(".pill", { hasText: "02 · Симуляція YKI" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Aloita/ }).locator('[lang="fi"]')).toHaveText("Aloita");   // WCAG 3.1.2: «Aloita · Почати»
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await expect(page.getByRole("button", { name: /Ohjeet/ }).locator('[lang="fi"]')).toHaveText("Ohjeet");   // WCAG 3.1.2: «Ohjeet · Далі»
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   await expect(page.getByText("Harjoituskoe · epävirallinen")).toBeVisible();
   await noLearningAids(page);
@@ -78,7 +78,7 @@ test("an answered open reading question shows its authored example after the fin
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Аудіювання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   for (let i = 1; i < 3; i++) {
     await expect(page.getByText(`Tehtävä ${i} / 3`)).toBeVisible();
     await page.getByRole("button", { name: "Seuraava" }).click();
@@ -102,7 +102,7 @@ test("an answered open reading question shows its authored example after the fin
 test("after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   await page.locator('input[type="radio"]').first().check();
   for (let i = 1; i < 8; i++) {
@@ -138,7 +138,7 @@ test("EXAM practice timer is labelled unofficial and visible; LEARN progress is 
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   await openConditions(page);
   await page.getByRole("radio", { name: "15 хв" }).check();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.locator(".pill", { hasText: /Harjoitusaika 1[45]:/ })).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
@@ -152,7 +152,7 @@ test("EXAM-03 subtest (speaking only) + draft autosave survives reload without n
   await expect(page.getByText("Ще немає завершених репетицій.")).toBeVisible();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await expect(page.getByText(/не «офіційний частковий YKI»/)).toBeVisible();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 1")).toBeVisible();
   await expect(page.locator(".pill", { hasText: "Osakoeharjoitus: Puhuminen · epävirallinen" })).toBeVisible();
   await page.getByRole("textbox").fill("Valitettavasti en pääse torstaina. Sopisiko perjantai kello kymmenen?");
@@ -186,7 +186,7 @@ test("EXAM-10: writing typed just before the page is hidden (another app, the ph
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   // Time stops right after the typing: the editor's 1.2 s autosave pause can never end on its own, so only hiding the
   // page can save the text (a fixed short wait before closing was a race on a busy machine).
@@ -211,7 +211,7 @@ test("at least one skill must be chosen before starting", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await expect(page.getByRole("button", { name: /Aloita/ })).toBeDisabled();
+  await expect(page.getByRole("button", { name: /Ohjeet/ })).toBeDisabled();
   await expect(page.getByRole("alert")).toContainText("Обери хоча б одну навичку");
 });
 
@@ -220,7 +220,7 @@ test("E07: unfinished IME composition cannot finish writing; exact Finnish Unico
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 1")).toBeVisible();
   const editor = page.getByRole("textbox");
   const exact = "Hyvää päivää! Kävin Töölössä. ysta\u0308vä ja äiti.";
@@ -278,7 +278,7 @@ test("TZ-EXAM-03/04: three exam profiles with honest availability, six separate 
   await expect(panel).toContainText("0 з 19");
   expect(await panel.innerText()).not.toMatch(/\d\s*%/);                                   // never one "accuracy" percentage
   expect(await serious(page)).toEqual([]);
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   await expect(page.getByTestId("exam-profile")).toHaveText("Profiili: Harjoitus");
   await page.getByRole("button", { name: "Seuraava" }).click();
@@ -294,7 +294,7 @@ test("rater package (TZ-EXAM-16): after a finished rehearsal the learner downloa
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 1")).toBeVisible();                              // the item is open (its checkpoint is saved)
   const answer = page.getByRole("textbox");
   await expect(answer).toBeEnabled();
@@ -321,7 +321,7 @@ test("rater package is offered only when there is writing or speaking to rate", 
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();                         // speaking, left unanswered
+  await startRehearsal(page);                         // speaking, left unanswered
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();

@@ -645,6 +645,9 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .exam-conditions > summary [data-testid="exam-conditions-now"] { font-weight: 400; }
 .exam-rules ul { margin: var(--space-xs) 0 0; padding-left: var(--space-md); }
 .exam-rules li { margin-bottom: var(--space-xs); color: var(--ink); }
+/* «Ohjeet» before the start (EXAM-05): plain lines to read, one rule each, at a reading measure. */
+.exam-ohje { margin: var(--space-sm) 0 var(--space-md); padding-left: 1.2em; max-width: 70ch; }
+.exam-ohje li { margin-bottom: var(--space-sm); }
 
 /* An illustration that shows the answer, after the first attempt only (CURATED-04/09). Square, no decoration. */
 .practice-figure { margin: var(--space-sm) 0; }

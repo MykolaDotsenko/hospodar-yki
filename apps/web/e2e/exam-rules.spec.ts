@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 import { openConditions } from "./helpers.ts";
 
 /** docs/29 stage 4: the exam runs by rules from its pinned profile, each with its status on screen; focused mode. */
@@ -10,7 +10,7 @@ async function start(page: Page, only?: string, choose?: (page: Page) => Promise
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   if (only) for (const s of ["Читання", "Аудіювання", "Письмо", "Говоріння"].filter(x => x !== only)) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   if (choose) { await openConditions(page); await choose(page); }
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
 }
 
@@ -134,7 +134,7 @@ test("practice choices: no going back, and a review screen of every task before 
   for (const s of ["Аудіювання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await openConditions(page);
   await page.getByLabel("Перед завершенням — екран огляду всіх відповідей").check();       // going back stays on
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   for (let i = 1; i < total; i++) await page.getByRole("button", { name: "Seuraava" }).click();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await page.getByTestId("exam-review").getByRole("button", { name: "Siirry tehtävään 1" }).click();
@@ -154,7 +154,7 @@ test("exam look (CURATED-09): the set-up screen links OPH pages, organizer examp
   await expect(look.locator('a[href*="qb-NFR74m8Q"], a[href*="hiucp_IWbaM"]')).toHaveCount(0);   // A1–A2 story videos are not exam simulations
   await expect(page.locator("iframe, embed, object, video")).toHaveCount(0);
   for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.locator(".exam-audio audio")).toHaveCount(1);
   await expect(page.getByTestId("exam-look")).toHaveCount(0);                                        // never inside the attempt
 });
@@ -194,7 +194,7 @@ test("exam coverage (TZ-EXAM-06/15): the chosen set says which of the 13 task ty
   await expect(cov).toContainText("Теми й комунікативні функції у формі ще не позначені");
   expect(await cov.innerText()).not.toMatch(/рівень\s*[34]|готовність до YKI/i);                // no level or readiness claim
   for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.locator(".exam-audio audio")).toHaveCount(1);
   await expect(page.getByTestId("exam-coverage")).toHaveCount(0);                      // set-up screen only
 });
@@ -206,7 +206,7 @@ test("section lock (TZ-EXAM-08): with the practice choice on, moving on to the n
   await openConditions(page);
   await page.getByLabel(/Завершену частину закрито/).check();
   await page.getByLabel("Перед завершенням — екран огляду всіх відповідей").check();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   const total = Number((await page.getByText(/Tehtävä 1 \/ \d+/).textContent())!.match(/\/ (\d+)/)![1]);
   const reading = total - 1;                                                                      // reading items, then one writing task
@@ -245,7 +245,7 @@ test("part timers (TZ-EXAM-07): a part's own practice time is shown; when it run
   for (const s of ["Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await openConditions(page);
   await page.getByTestId("part-minutes").getByLabel(/Читання/).selectOption("10");
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   const total = Number((await page.getByText(/Tehtävä 1 \/ \d+/).textContent())!.match(/\/ (\d+)/)![1]);
   await page.clock.pauseAt(new Date("2026-11-19T09:00:05+02:00"));                               // only runFor moves exam time
@@ -289,7 +289,7 @@ test("keyboard check (digital-task-literacy): on the set-up screen one sample se
   expect(await page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])))).toBe(before);
   for (const s of ["Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await expect(box).toHaveCount(0);                                                               // no typed answer → no keyboard check
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await expect(page.getByTestId("keyboard-check")).toHaveCount(0);                               // never inside the attempt
 });
@@ -315,7 +315,7 @@ test("audio guide for YKI listening (CURATED-09): on the set-up screen, link-onl
   await page.getByLabel(/Аудіювання ·/).uncheck();
   await expect(guide).toHaveCount(0);                                                               // only when listening is chosen
   await page.getByLabel(/Аудіювання ·/).check();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await expect(page.getByTestId("yki-audio-guide")).toHaveCount(0);                                // never inside the attempt
 });
@@ -324,7 +324,7 @@ test("step route on a phone: a step number never splits over two lines when the 
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 800 });
@@ -342,7 +342,7 @@ test("exam reading passage keeps a readable measure at desktop width (about 65�
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   const passage = page.locator(".exam-passage").first();
   await expect(passage).toBeVisible();
   const perLine = await passage.evaluate(e => {
@@ -354,7 +354,7 @@ test("exam reading passage keeps a readable measure at desktop width (about 65�
   expect(perLine).toBeLessThanOrEqual(75);
 });
 
-test("set-up on a phone: the usual practice conditions are one summary line (open to change), so «Aloita» is within three screens; the fidelity strip stays visible", async ({ page }) => {
+test("set-up on a phone: the usual practice conditions are one summary line (open to change), so the way on is within three screens; the fidelity strip stays visible", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
@@ -362,7 +362,7 @@ test("set-up on a phone: the usual practice conditions are one summary line (ope
   await expect(now).toHaveText("Тренувальний · без таймера · запис без обмеження · можна повертатися");
   await expect(page.getByTestId("practice-choices")).toBeHidden();                          // collapsed until the learner opens it
   await expect(page.locator(".exam-fidelity [data-dimension]")).toHaveCount(6);               // honesty about fidelity stays in view
-  const top = await page.getByRole("button", { name: /Aloita/ }).evaluate(e => e.getBoundingClientRect().top + scrollY);
+  const top = await page.getByRole("button", { name: /Ohjeet/ }).evaluate(e => e.getBoundingClientRect().top + scrollY);
   expect(top).toBeLessThanOrEqual(3 * 844);
   await openConditions(page);
   await page.getByRole("radio", { name: "15 хв" }).check();

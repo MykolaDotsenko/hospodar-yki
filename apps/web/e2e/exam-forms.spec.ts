@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -42,7 +42,7 @@ test("exam bank form (listening true/false and open): a synthetic recording with
   await openSetup(page);
   await page.getByLabel(/Міні-репетиція C/).check();
   for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 5")).toBeVisible();
   await expect(page.locator(".pill", { hasText: "Osakoeharjoitus: Puheen ymmärtäminen · epävirallinen" })).toBeVisible();
   await expect(page.locator(".exam-audio audio, .exam-audio button").first()).toBeVisible();
@@ -80,7 +80,7 @@ test("exam bank form (speaking dialogue): every turn is its own task with the si
   await openSetup(page);
   await page.getByLabel(/Велика репетиція/).check();
   for (const s of ["Читання", "Аудіювання"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 12")).toBeVisible();                       // 3 writing + 1 + 4 + 3 + 1 speaking
   await expect(page.locator(".exam-prompt")).toContainText("Kirjoita naapurillesi viesti");
   await page.getByRole("textbox").fill("Hei Liisa! Olen matkalla kaksi viikkoa. Voisitko kastella kukkani?");

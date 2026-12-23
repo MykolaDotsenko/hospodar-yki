@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -39,7 +39,7 @@ test("DESIGN-12 exam skin: neutral page, navy subtest route, compact six-cell fi
   await expect(page.getByText("На чому ґрунтується кожен статус")).toBeVisible();
   expect(await serious(page)).toEqual([]);
 
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   const route = page.locator(".threshold-route[data-accent=exam]");
   await expect(route.locator("li")).toHaveCount(4);

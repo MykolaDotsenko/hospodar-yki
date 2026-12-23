@@ -6430,9 +6430,17 @@
         {
           "file": "apps/web/e2e/exam-conditions.spec.ts",
           "contains": "TZ-EXAM-12: exam answer fields switch off spellcheck, autocorrect, autocomplete, translation and writing assistants"
+        },
+        {
+          "file": "apps/web/e2e/exam-instructions.spec.ts",
+          "contains": "EXAM-05: the instructions are Finnish only and follow the chosen rules; the clock starts with «Aloita», not while reading; Back and «Takaisin» keep the choices"
+        },
+        {
+          "file": "apps/web/e2e/exam-instructions.spec.ts",
+          "contains": "EXAM-PILLAR-04: inside the attempt the instructions stay Finnish and closed; their Ukrainian meaning and the word set come only with the results"
         }
       ],
-      "gap": "No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields; pre-start explanation is Ukrainian, not a Finnish instruction screen."
+      "gap": "Finnish instructions before the start and again, closed, inside a part (23.12.2026); their Ukrainian meaning only in the results. No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields. Still open: moving back, time and number of plays come from a versioned profile, but no value in it has OPH evidence yet, so all of them are practice rules."
     },
     {
       "id": "EXAM-PILLAR-05",
@@ -6597,7 +6605,7 @@
       "id": "EXAM-05",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Exam discipline: Finnish instructions, hidden keys, no pedagogical intervention",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/exam.spec.ts",
@@ -6610,9 +6618,21 @@
         {
           "file": "apps/web/e2e/exam-conditions.spec.ts",
           "contains": "EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, each part in its own language (WCAG 3.1.2), and never browser-translated"
+        },
+        {
+          "file": "apps/web/e2e/exam-instructions.spec.ts",
+          "contains": "EXAM-05: the instructions are Finnish only and follow the chosen rules; the clock starts with «Aloita», not while reading; Back and «Takaisin» keep the choices"
+        },
+        {
+          "file": "packages/domain/test/exam-instructions.test.ts",
+          "contains": "exam instructions: every sentence is Finnish with its Ukrainian meaning, the first says the exam is unofficial, and no task or answer is given away"
+        },
+        {
+          "file": "packages/domain/test/exam-instructions.test.ts",
+          "contains": "exam instructions: time, moving back, listening and the end follow the rules the attempt really runs by"
         }
       ],
-      "gap": "Item labels, buttons, route and recording controls are Finnish inside the attempt (guarded); the pre-start explanation is Ukrainian and no Finnish instruction screen exists yet."
+      "gap": "23.12.2026: before the first task the learner reads «Ohjeet» in Finnish only, made from the rules this attempt runs by; the clock starts with «Aloita». They are this simulator's own instructions: the wording and length of the official 2027 instructions are not verified and not claimed. System notices (consent, a failed save, the rules list) stay Ukrainian and marked."
     },
     {
       "id": "EXAM-06",
@@ -15010,9 +15030,13 @@
         {
           "file": "apps/web/e2e/reaction-series.spec.ts",
           "contains": "the own 30 seconds: they start with the learner's own tap, end with a calm line and never move the page on; a refused microphone leaves the series usable; the dialogue list opens it too"
+        },
+        {
+          "file": "apps/web/src/content/lexicon.test.ts",
+          "contains": "the words tasks are worded with are a set of their own (EXAM-05): translated, found by their form, in no theme, and quoting no simulator task"
         }
       ],
-      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified."
+      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions."
     },
     {
       "id": "human-anchor-calibration",
@@ -16228,7 +16252,7 @@
         },
         {
           "file": "apps/web/e2e/exam-rules.spec.ts",
-          "contains": "set-up on a phone: the usual practice conditions are one summary line (open to change), so «Aloita» is within three screens; the fidelity strip stays visible"
+          "contains": "set-up on a phone: the usual practice conditions are one summary line (open to change), so the way on is within three screens; the fidelity strip stays visible"
         }
       ],
       "gap": "Neutral computer-based rehearsal with labelled unofficial timer, per-part practice timers, practice navigation rules (back, review screen, section lock), focused mode, a headphone/microphone check and now a keyboard check on the set-up screen: one sample sentence tells whether ä/ö can be typed and whether the Ukrainian layout is on (Cyrillic look-alike letters), with how-to tips per system; advisory, never blocks, stores nothing, never inside the attempt. OPH 2027 UI (editor, special-letter buttons, layout) not verified (R02, human queue TZ-EXAM-01); no measure of whether this rehearsal reduces digital-format problems on the real exam."

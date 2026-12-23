@@ -23,6 +23,7 @@ import reactions from "../../../../learning/exercises/b1/high-yield/speaking-rea
 import speechActs from "../../../../learning/exercises/b1/high-yield/speech-acts-v1.json";
 import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argumentation-v1.json";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
+import instructionWords from "../../../../knowledge/dictionaries/b1/instruction-words-v1.json";
 import objectWords from "../../../../knowledge/dictionaries/b1/object-words-v1.json";
 import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
 import forms from "../../../../learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json";
@@ -292,6 +293,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "object-words", title_uk: "Предмети з фото (набори «Мого словника»)", skills: ["vocabulary"], audio: false, source: ORIGINAL,
     where_uk: "«Мій словник»: готові набори за темами, пошук слова, картки, «Написати слово», «Що на фото?»", walk: null,
     ...rows(objectWords, "items", "knowledge/dictionaries/b1/object-words-v1.json") },
+  { id: "instruction-words", title_uk: "Слова завдань та інструкцій (набір «Мого словника»)", skills: ["vocabulary", "reading"], audio: false, source: ORIGINAL,
+    where_uk: "«Мій словник»: готовий набір «Слова завдань та інструкцій», пошук слова, картки, «Написати слово»; посилання на набір — у результатах репетиції", walk: null,
+    ...rows(instructionWords, "items", "knowledge/dictionaries/b1/instruction-words-v1.json") },
   { id: "photo-situations", title_uk: "Фото → ситуація YKI (факт із фото, повідомлення, зміна ситуації)", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Місії з фото: розділ «Фото → ситуація YKI» (лише для допущених фото)", walk: { screen: "pictures", perItem: false },
     ...rows(photoSituations, "items", "learning/exercises/a1/image-led/photo-situations-v1.json") },

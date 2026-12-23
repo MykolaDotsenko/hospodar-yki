@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 
 /**
  * Exam conditions (EXAM-PILLAR-04, EXAM-05, TZ-EXAM-09/12, EXV-14): inside an attempt the interface is Finnish and
@@ -32,7 +32,7 @@ const misspoken = (page: Page) => page.locator("section[data-exam-attempt]").eva
 test("EXV-14 / TZ-EXAM-09: every task screen of a full rehearsal is Finnish-only outside marked system notices, each part in its own language (WCAG 3.1.2), and never browser-translated", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   for (let n = 1; n <= 9; n++) {
     await expect(page.getByText(`Tehtävä ${n} / 9`)).toBeVisible();
@@ -48,7 +48,7 @@ test("TZ-EXAM-12: exam answer fields switch off spellcheck, autocorrect, autocom
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   const field = page.locator("section[data-exam-attempt] textarea");
   await expect(field).toHaveAttribute("spellcheck", "false");
   await expect(field).toHaveAttribute("autocorrect", "off");

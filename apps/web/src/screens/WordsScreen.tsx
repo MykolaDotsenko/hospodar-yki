@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { localDate, PLACE_IDS, wordKey, wordReady, wordsDue, WORD_SESSION_SIZE, type PlaceId, type StudyWord } from "@hospodar/domain";
-import { entryInput, lookUp, themeWords, THINGS } from "../content/lexicon.ts";
+import { entryInput, instructionWords, lookUp, themeWords, THINGS, type InstructionGroup, type LexiconEntry } from "../content/lexicon.ts";
 import { withoutMarked } from "../content/myWords.ts";
 import { places } from "../content/places.ts";
 import { SayWord, useFinnishVoice } from "../ui/DeviceVoice.tsx";
@@ -30,6 +30,8 @@ export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps &
   if (editing) return <WordForm key={id} store={p.store} words={p.words} word={editing} onSaved={p.onWords} onOpen={go} onDone={() => go(id)} />;
   if (page === "paste") return <WordListPaste store={p.store} words={p.words} onSaved={p.onWords} onDone={list} />;
   if (page === "sets") return <Sets words={p.words} open={x => go(at("set", x))} onList={list} />;
+  if (page === INSTRUCTION_SET) return <WordSet key={id} title="Слова завдань та інструкцій" lead="Цими словами формулюють завдання. Коли вони знайомі, увага лишається на самій відповіді. Познач ті, яких іще не знаєш."
+    groups={INSTRUCTION_GROUPS.map(g => ({ title: g.title, entries: instructionWords(g.id) }))} {...p} onSets={() => go("sets")} onLearn={() => go("learn")} />;
   if (part === "set" && PLACE_IDS.some(x => x === id)) return <ThemeSet key={id} place={id as PlaceId} {...p} onSets={() => go("sets")} onLearn={() => go("learn")} />;
   if (page === "learn" || page === "cards" || page === "write" || page === "photo") return <WordStudy key={`${page}${run}`} mode={page} {...p} onList={list} onAgain={() => { setRun(n => n + 1); window.scrollTo(0, 0); }} />;
   if (page === "pairs") return <WordPairs words={p.words.filter(wordReady)} onList={list} onLearn={() => go("cards")} />;
@@ -163,26 +165,37 @@ function WordPage({ word, own, store, onWords, repository, snapshot, onSaved, on
 
 const inDictionary = (words: readonly StudyWord[]) => { const have = new Set(words.map(w => wordKey(w.fi))); return (fi: string) => have.has(wordKey(fi)); };
 
-function Sets({ words, open, onList }: { words: readonly StudyWord[]; open: (id: PlaceId) => void; onList: () => void }) {
-  const have = inDictionary(words);
+const INSTRUCTION_SET = "set:instructions";
+const INSTRUCTION_GROUPS: { id: InstructionGroup; title: string }[] = [{ id: "answer", title: "Що треба зробити" }, { id: "task", title: "З чого складається завдання" }, { id: "conditions", title: "Час, запис і порядок" }];
+
+function Sets({ words, open, onList }: { words: readonly StudyWord[]; open: (id: PlaceId | "instructions") => void; onList: () => void }) {
+  const have = inDictionary(words), taskWords = INSTRUCTION_GROUPS.flatMap(g => instructionWords(g.id)), taskMine = taskWords.filter(e => have(e.fi)).length;
   return (
     <section className="panel" aria-labelledby="wset-title">
       <Eyebrow accent="reading">Мій словник</Eyebrow>
       <h1 id="wset-title" tabIndex={-1}>Готові набори за темами</h1>
-      <p>Дев'ять тем іспиту. У кожній темі є предмети з фото та фрази. Усі вже мають речення.</p>
+      <p>Дев'ять тем іспиту: у кожній є предмети з фото та фрази. Окремо — слова, якими формулюють завдання. Усі вже мають речення.</p>
       <ul className="choices">
         {places.map(pl => { const set = themeWords(pl.id), mine = set.filter(e => have(e.fi)).length;
           return set.length > 0 && <li key={pl.id}><button type="button" className="choice" onClick={() => open(pl.id)}><span>{pl.title_uk}</span>
             <small>{countUk(set.length, ["слово чи фраза", "слова й фрази", "слів і фраз"])}{mine > 0 && ` · у словнику: ${mine}`}</small></button></li>; })}
+        {taskWords.length > 0 && <li><button type="button" className="choice" onClick={() => open("instructions")}><span>Слова завдань та інструкцій</span>
+          <small>{countUk(taskWords.length, ["слово", "слова", "слів"])}{taskMine > 0 && ` · у словнику: ${taskMine}`}</small></button></li>}
       </ul>
       <div className="actions"><button type="button" className="btn secondary" onClick={onList}>До словника</button></div>
     </section>
   );
 }
 
-function ThemeSet({ place, words, store, onWords, onSets, onLearn }: StudyProps & { place: PlaceId; onSets: () => void; onLearn: () => void }) {
-  const have = useMemo(() => inDictionary(words), [words]), set = themeWords(place);
-  const groups = [{ title: THINGS, entries: set.filter(e => e.from === THINGS) }, { title: "Фрази й слова", entries: set.filter(e => e.from !== THINGS) }].filter(g => g.entries.length > 0);
+function ThemeSet({ place, ...p }: StudyProps & { place: PlaceId; onSets: () => void; onLearn: () => void }) {
+  const set = themeWords(place);
+  return <WordSet title={places.find(x => x.id === place)!.title_uk} lead="Познач 5–8 слів, які тобі справді потрібні. Невеликий набір легше вивчити до кінця." {...p}
+    groups={[{ title: THINGS, entries: set.filter(e => e.from === THINGS) }, { title: "Фрази й слова", entries: set.filter(e => e.from !== THINGS) }]} />;
+}
+
+/** A ready set: the learner marks the words to learn; those already in the dictionary stay marked. */
+function WordSet({ title, lead, groups: all, words, store, onWords, onSets, onLearn }: StudyProps & { title: string; lead: string; groups: { title: string; entries: LexiconEntry[] }[]; onSets: () => void; onLearn: () => void }) {
+  const have = useMemo(() => inDictionary(words), [words]), groups = all.filter(g => g.entries.length > 0), set = groups.flatMap(g => g.entries);
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [state, setState] = useState<{ kind: "idle" | "saving" } | { kind: "saved"; n: number } | { kind: "error"; text: string }>({ kind: "idle" });
   const toggle = (ref: string) => { setPicked(p => p.includes(ref) ? p.filter(x => x !== ref) : [...p, ref]); setState({ kind: "idle" }); };
@@ -194,8 +207,8 @@ function ThemeSet({ place, words, store, onWords, onSets, onLearn }: StudyProps 
   return (
     <section className="panel" aria-labelledby="wset-title">
       <Eyebrow accent="reading">Готовий набір</Eyebrow>
-      <h1 id="wset-title" tabIndex={-1}>{places.find(x => x.id === place)!.title_uk}</h1>
-      <p>Познач 5–8 слів, які тобі справді потрібні. Невеликий набір легше вивчити до кінця.</p>
+      <h1 id="wset-title" tabIndex={-1}>{title}</h1>
+      <p>{lead}</p>
       {groups.map((g, i) => <details key={g.title} className="part-rest" open={i === 0}>
       <summary><span>{g.title} · {g.entries.length}</span></summary>
       <ul className="word-set" aria-label={g.title}>

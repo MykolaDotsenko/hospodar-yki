@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { markAt, newOwnWord, PLACE_IDS, validOwnWord, wordKey, writeTarget } from "@hospodar/domain";
+import { examBlueprints, itemsFor } from "./exam.ts";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
-import { entryInput, lexicon, lookUp, MARKS, suggest, themeWords, THINGS } from "./lexicon.ts";
+import { entryInput, instructionWords, lexicon, lookUp, MARKS, suggest, themeWords, THINGS } from "./lexicon.ts";
 import { isThingPhoto, photoOf, pictures, wordPhotos } from "./media.ts";
 
 const NOW = new Date("2026-12-23T10:00:00");
@@ -56,5 +57,19 @@ describe("the app's own words for «Мій словник»", () => {
     for (const p of PLACE_IDS) expect(things.filter(e => e.place === p).length, p).toBeGreaterThanOrEqual(5);
     expect(pictures.some(p => isThingPhoto(p.id))).toBe(false);
     expect(lookUp("avaimen")).toMatchObject({ fi: "avain", mark: "avaimen", photoId: "ow-avain" });
+  });
+
+  it("the words tasks are worded with are a set of their own (EXAM-05): translated, found by their form, in no theme, and quoting no simulator task", () => {
+    const groups = (["answer", "task", "conditions"] as const).map(instructionWords), set = groups.flat();
+    for (const g of groups) expect(g.length).toBeGreaterThanOrEqual(8);
+    expect(set.map(e => e.fi)).toEqual(expect.arrayContaining(["perustella", "vaihtoehto", "väittämä", "tehtävänanto", "enintään", "vähintään"]));
+    const tasks = [...examBlueprints.flatMap(b => itemsFor(b.id)).flatMap(i => [i.prompt, i.passage ?? ""])].join(" ");
+    for (const e of set) {
+      expect(lexicon.some(x => x.ref === e.ref), e.fi).toBe(true);           // not lost to an entry of the same word
+      expect(e.place, e.fi).toBeNull();
+      expect(e.sentence_uk, e.fi).toMatch(/\p{Script=Cyrillic}/u);
+      expect(tasks, e.fi).not.toContain(e.sentence_fi);
+    }
+    expect(lookUp("perustele")).toMatchObject({ fi: "perustella", from: "Слова завдань" });
   });
 });

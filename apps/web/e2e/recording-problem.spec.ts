@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 import { openConditions } from "./helpers.ts";
 
 /**
@@ -107,7 +107,7 @@ test("a format this browser cannot play: the LEARN player names it; in the EXAM 
   for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await openConditions(page);
   await page.getByLabel("1 раз").check();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   const play = page.getByRole("button", { name: /Kuuntele äänite \(jäljellä 1\)/ });
   await expect(play).toBeDisabled();
@@ -158,7 +158,7 @@ test.describe("failed load", () => {
     for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
     await openConditions(page);
     await page.getByLabel("2 рази").check();
-    await page.getByRole("button", { name: /Aloita/ }).click();
+    await startRehearsal(page);
     await expect(page.getByText(/^Tehtävä 1 \//)).toBeVisible();
     await page.getByRole("button", { name: /Kuuntele äänite \(jäljellä 2\)/ }).click();
     const notice = page.getByTestId("recording-problem");
@@ -186,7 +186,7 @@ test.describe("failed load", () => {
     await page.goto("./");
     await page.getByRole("button", { name: /Симуляція YKI/ }).click();
     for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-    await page.getByRole("button", { name: /Aloita/ }).click();
+    await startRehearsal(page);
     await expect(page.getByText(/^Tehtävä 1 \//)).toBeVisible();
     await page.locator("audio").evaluate(a => (a as HTMLAudioElement).play().catch(() => undefined));   // default rules: the player's own controls
     const notice = page.getByTestId("recording-problem");
@@ -212,7 +212,7 @@ test.describe("failed load", () => {
     await page.goto("./");
     await page.getByRole("button", { name: /Симуляція YKI/ }).click();
     for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-    await page.getByRole("button", { name: /Aloita/ }).click();
+    await startRehearsal(page);
     await expect(page.getByText(/^Tehtävä 1 \//)).toBeVisible();
     await page.locator("audio").evaluate(a => (a as HTMLAudioElement).play().catch(() => undefined));
     await expect(page.getByTestId("recording-problem")).toHaveAttribute("data-problem", "failed");
