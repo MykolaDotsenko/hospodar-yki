@@ -718,6 +718,15 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .brief-again { padding-block: var(--space-sm) var(--space-md); border-top: 1px solid var(--stroke); }
 .brief-again .btn { margin-bottom: var(--space-md); }
 .brief-q { font-size: 1.1rem; }
+/* «Розкажи, як було»: a number instead of the chevron, because these rows are placed, not opened */
+.told-order .choice { padding-right: var(--space-sm); }
+.told-order .choice::after { display: none; }
+.told-order .choice[aria-pressed="true"] { background: var(--learn-tint); }
+.told-order .choice-plain { display: flex; }
+.told-number { flex: none; width: 1.6rem; font-weight: 700; color: var(--navy); }
+.told-order .choice small { padding-left: 1.6rem; }
+.told-timeline li { padding-block: var(--space-xs); }
+.told-gap { display: block; margin-block: var(--space-xs); }
 .discovery-rule { white-space: pre-line; }   /* a longer rule is stored in short paragraphs */
 .fi-affix { white-space: nowrap; }   /* an ending such as «-a/-ä» never breaks at its hyphen */
 mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(--cue-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; }

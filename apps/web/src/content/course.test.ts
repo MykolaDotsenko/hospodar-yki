@@ -30,16 +30,16 @@ describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/cou
       expect(u.back, u.id).not.toBeNull();
       expect(u.steps.flatMap(s => s.tasks.map(t => t.id)), u.id).not.toContain(u.back!.id);
     }
-    for (const u of courseUnits) {                                                    // the list promises «від години до півтори»
+    for (const u of courseUnits) {                                                    // the list promises «від години до двох»
       const minutes = u.steps.reduce((n, s) => n + courseStepMinutes(s), 0);
       expect(minutes, u.id).toBeGreaterThanOrEqual(55);
-      expect(minutes, u.id).toBeLessThanOrEqual(90);
+      expect(minutes, u.id).toBeLessThanOrEqual(110);
     }
     for (const u of plan.items) expect(showsDraft(u.id), u.id).toBe(false);          // every goal is proofread
   });
 
   it("a step opens on the screen of its kind, and what a plan block waits for is the evidence the step itself counts", () => {
-    const view = { reading: ["reading"], listening: ["listening", "voices", "briefs"], phrases: ["practice"], form: ["meaning", "discovery"], speaking: ["dialogue", "practice"], writing: ["writing"] } as const;
+    const view = { reading: ["reading"], listening: ["listening", "voices", "briefs"], phrases: ["practice"], form: ["meaning", "discovery"], speaking: ["dialogue", "practice", "told"], writing: ["writing"] } as const;
     for (const u of courseUnits) {
       for (const s of u.steps) for (const t of s.tasks) expect(view[s.kind] as readonly string[], `${u.id} ${s.kind} ${t.id}`).toContain(courseTask(t.id).view);
       expect(["pictures", "practice", "reading", "listening", "writing", "dialogue"], u.back!.id).toContain(courseTask(u.back!.id).view);

@@ -19,6 +19,7 @@ import stemForms from "../../../../learning/exercises/b1/grammar/stem-forms-v1.j
 import soundLength from "../../../../learning/exercises/b1/listening/sound-length-v1.json";
 import voiceSentences from "../../../../learning/exercises/b1/listening/voice-sentences-v1.json";
 import shortRecordings from "../../../../learning/exercises/b1/listening/short-recordings-v1.json";
+import toldStories from "../../../../learning/exercises/b1/speaking/told-stories-v1.json";
 import longTexts from "../../../../learning/exercises/b1/long-texts/long-texts-v1.json";
 import videoScenes from "../../../../learning/exercises/b1/listening/video-scenes-v1.json";
 import discovery from "../../../../learning/exercises/b1/grammar/corpus-discovery-v1.json";
@@ -71,7 +72,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -183,6 +184,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "short-recordings", title_uk: "Коротко на слух: повідомлення, оголошення, новини, реклама", skills: ["listening", "speaking"], audio: true, source: ORIGINAL,
     where_uk: "Аудіювання → «Коротко на слух»; також у своїй темі в «Моєму господарстві»: перший прохід (тут); перевірка через 7 днів іде на двох нових записах набору", walk: { screen: "briefs", perItem: true },
     ...rows(shortRecordings, "sets", `${B1}/listening/short-recordings-v1.json`) },
+  { id: "told-stories", title_uk: "Розкажи, як було: історії про подію й минулі часи", skills: ["speaking", "listening"], audio: true, source: ORIGINAL,
+    where_uk: "Говоріння → «Розкажи, як було»; також у своїй темі в «Моєму господарстві»: перший прохід (тут); через 7 днів — нова власна історія й три нові речення набору", walk: { screen: "told", perItem: true },
+    ...rows(toldStories, "sets", `${B1}/speaking/told-stories-v1.json`) },
   { id: "video-scenes", title_uk: "Живі сцени: діалоги в ресторані з відео Omnia (CC BY-SA 4.0)", skills: ["listening", "speaking", "writing"], audio: false,
     source: { kind: "licensed", license: "CC BY-SA 4.0" },
     where_uk: "Головна → «Живі сцени»: перший прохід (тут); через 7 днів ті самі репліки з пам'яті", walk: { screen: "scenes", perItem: true },

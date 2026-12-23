@@ -1,0 +1,1604 @@
+{
+  "schema_version": "1.0.0",
+  "id": "told-stories-2026-12",
+  "created_at": "2026-12-23",
+  "language": "fi",
+  "explanations": "uk",
+  "status": "project_original",
+  "is_official_exam_content": false,
+  "purpose": "LEARN speaking: telling what happened (kertominen). A told story by ear and the order of its events, the past tense its meaning asks for, then the learner's own story twice, and after seven days a new one. Never an exam item.",
+  "methods": [
+    "yki-constructive-alignment",
+    "explicit-context-grammar",
+    "task-repetition-transfer",
+    "pre-task-planning",
+    "contrast-uk-fi",
+    "spaced-retrieval"
+  ],
+  "frames": [
+    {
+      "fi": "Tämä tapahtui viime talvena.",
+      "uk": "Це сталося минулої зими."
+    },
+    {
+      "fi": "Olin juuri lähdössä töihin, kun puhelin soi.",
+      "uk": "Я саме збирався (збиралася) на роботу, коли задзвонив телефон."
+    },
+    {
+      "fi": "Vasta silloin huomasin, että ovi oli auki.",
+      "uk": "Аж тоді я помітив (помітила), що двері відчинені."
+    },
+    {
+      "fi": "Sitä ennen olin jo soittanut huoltoon.",
+      "uk": "До того я вже подзвонив (подзвонила) до служби обслуговування будинку."
+    },
+    {
+      "fi": "Sillä välin muut odottivat pihalla.",
+      "uk": "Тим часом інші чекали надворі."
+    },
+    {
+      "fi": "Kävi ilmi, että olin katsonut päivän väärin.",
+      "uk": "Виявилося, що я переплутав (переплутала) дату."
+    },
+    {
+      "fi": "Lopulta kaikki järjestyi.",
+      "uk": "Зрештою все владналося."
+    },
+    {
+      "fi": "Muistan sen vieläkin.",
+      "uk": "Я пам'ятаю це й досі."
+    }
+  ],
+  "sets": [
+    {
+      "id": "ta-identity",
+      "level": "B1",
+      "place": "identity",
+      "title_uk": "Велосипед у сорок років",
+      "story": {
+        "id": "ta-identity-story",
+        "teller_fi": "Oleh",
+        "situation_uk": "Олег розповідає новим колегам, як навчився того, що інші вміють змалку.",
+        "text_fi": "Eräänä kesäkuun aamuna ajoin ensimmäistä kertaa polkupyörällä töihin. Olin silloin neljäkymmentävuotias. Lapsena en ollut oppinut ajamaan, koska meillä ei ollut pyörää. Keväällä työkaverini oli antanut minulle vanhan pyöränsä. Harjoittelin iltaisin salaa ja kaaduin joka kerta. Lopulta naapurin poika tuli ulos ja neuvoi, että pitää katsoa eteenpäin eikä maahan. Se auttoi heti. Kun sitten tulin sinä aamuna työpaikan pihalle, kaikki taputtivat. Siitä on nyt kolme vuotta, ja ajan pyörällä joka päivä.",
+        "translation_uk": "Одного червневого ранку я вперше поїхав на роботу велосипедом. Мені тоді було сорок. У дитинстві я їздити не навчився, бо велосипеда в нас не було. Навесні колега віддав мені свій старий. Вечорами я потай тренувався й щоразу падав. Нарешті сусідський хлопець вийшов надвір і порадив: дивитися треба вперед, а не під ноги. Це відразу допомогло. Коли того ранку я в'їхав на подвір'я перед роботою, усі аплодували. Відтоді минуло три роки, і я їжджу велосипедом щодня.",
+        "events": [
+          {
+            "fi": "Työkaveri antaa Olehille pyörän.",
+            "evidence_fi": "työkaverini oli antanut minulle vanhan pyöränsä"
+          },
+          {
+            "fi": "Oleh harjoittelee salaa ja kaatuu.",
+            "evidence_fi": "Harjoittelin iltaisin salaa ja kaaduin joka kerta"
+          },
+          {
+            "fi": "Naapurin poika neuvoo Olehia.",
+            "evidence_fi": "naapurin poika tuli ulos ja neuvoi"
+          },
+          {
+            "fi": "Oleh ajaa ensimmäisen kerran pyörällä töihin.",
+            "evidence_fi": "ajoin ensimmäistä kertaa polkupyörällä töihin"
+          },
+          {
+            "fi": "Työkaverit taputtavat.",
+            "evidence_fi": "kaikki taputtivat"
+          }
+        ],
+        "shown": [
+          2,
+          4,
+          0,
+          3,
+          1
+        ],
+        "links_fi": [
+          "Eräänä kesäkuun aamuna",
+          "silloin",
+          "oli antanut",
+          "Lopulta",
+          "Kun sitten"
+        ]
+      },
+      "tenses": [
+        {
+          "id": "ta-identity-t1",
+          "sense": "still",
+          "context_uk": "Олег узявся до фінської п'ять років тому, і восени на нього чекає новий курс.",
+          "before_fi": "Oleh ",
+          "after_fi": " suomea viisi vuotta, ja syksyllä alkaa taas uusi kurssi.",
+          "verb_fi": "opiskella",
+          "forms_fi": {
+            "imperfekti": "opiskeli",
+            "perfekti": "on opiskellut",
+            "pluskvamperfekti": "oli opiskellut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Навчання триває вже п'ять років: on opiskellut."
+        },
+        {
+          "id": "ta-identity-t2",
+          "sense": "before",
+          "context_uk": "Того літа Олег уперше в житті побачив море.",
+          "before_fi": "Ennen sitä kesää Oleh ",
+          "after_fi": " merta kertaakaan.",
+          "verb_fi": "ei, nähdä",
+          "forms_fi": {
+            "imperfekti": "ei nähnyt",
+            "perfekti": "ei ole nähnyt",
+            "pluskvamperfekti": "ei ollut nähnyt"
+          },
+          "accepted_fi": [],
+          "why_uk": "Розповідь про те літо, а «не бачив» – ще до нього: ei ollut nähnyt."
+        },
+        {
+          "id": "ta-identity-t3",
+          "sense": "closed",
+          "context_uk": "У школі Олег спершу вчив іспанську, потім перейшов на англійську.",
+          "before_fi": "Koulussa Oleh ",
+          "after_fi": " ensin espanjaa mutta vaihtoi sen sitten englantiin.",
+          "verb_fi": "opiskella",
+          "forms_fi": {
+            "imperfekti": "opiskeli",
+            "perfekti": "on opiskellut",
+            "pluskvamperfekti": "oli opiskellut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Спершу одне, потім друге, усе скінчилося: opiskeli … mutta vaihtoi."
+        },
+        {
+          "id": "ta-identity-t4",
+          "sense": "so_far",
+          "context_uk": "Олег уже жив у п'яти країнах і не каже, що це кінець.",
+          "before_fi": "Oleh ",
+          "after_fi": " tähän mennessä viidessä eri maassa.",
+          "verb_fi": "asua",
+          "forms_fi": {
+            "imperfekti": "asui",
+            "perfekti": "on asunut",
+            "pluskvamperfekti": "oli asunut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Tähän mennessä – «донині», тому perfekti: on asunut."
+        }
+      ],
+      "own_fi": "Kerro, miten opit tekemään jotain uutta, esimerkiksi uimaan, ajamaan autoa tai leipomaan. Milloin aloitit? Kuka auttoi sinua? Mikä oli vaikeinta?",
+      "own_uk": "Розкажи, як ти чогось навчився (навчилася): коли ти почав (почала), хто допоміг і що було найважче.",
+      "again_uk": "Розкажи те саме дитині, яка боїться починати: простими словами й з порадою наприкінці.",
+      "delayed_check": {
+        "tenses": [
+          {
+            "id": "ta-identity-d1",
+            "sense": "before",
+            "context_uk": "Числа Олег вивчив удома, ще до курсу.",
+            "before_fi": "Kun Olehin ensimmäinen kurssi alkoi, hän ",
+            "after_fi": " numerot jo kotona.",
+            "verb_fi": "opetella",
+            "forms_fi": {
+              "imperfekti": "opetteli",
+              "perfekti": "on opetellut",
+              "pluskvamperfekti": "oli opetellut"
+            },
+            "accepted_fi": [],
+            "why_uk": "До початку курсу числа вже було вивчено: oli opetellut."
+          },
+          {
+            "id": "ta-identity-d2",
+            "sense": "still",
+            "context_uk": "Олег і Марі одружені, і невдовзі в них десята річниця.",
+            "before_fi": "Oleh ja Mari ",
+            "after_fi": " naimisissa pian kymmenen vuotta.",
+            "verb_fi": "olla",
+            "forms_fi": {
+              "imperfekti": "olivat",
+              "perfekti": "ovat olleet",
+              "pluskvamperfekti": "olivat olleet"
+            },
+            "accepted_fi": [],
+            "why_uk": "Шлюб триває вже майже десять років: ovat olleet."
+          },
+          {
+            "id": "ta-identity-d3",
+            "sense": "then",
+            "context_uk": "Олег і Марі познайомилися навесні 2016 року, а наступного року одружилися.",
+            "before_fi": "Oleh ja Mari tapasivat keväällä 2016 ja ",
+            "after_fi": " naimisiin seuraavana vuonna.",
+            "verb_fi": "mennä",
+            "forms_fi": {
+              "imperfekti": "menivät",
+              "perfekti": "ovat menneet",
+              "pluskvamperfekti": "olivat menneet"
+            },
+            "accepted_fi": [],
+            "why_uk": "Дві події одна за одною в минулому: tapasivat ja menivät."
+          }
+        ],
+        "own_fi": "Kerro iloisesta päivästä, jonka muistat vielä hyvin. Missä olit ja kenen kanssa? Mitä tapahtui? Miksi muistat juuri sen päivän?",
+        "own_uk": "Розкажи про радісний день, який ти добре пам'ятаєш: де й з ким це було, що сталося й чому запам'ятався саме він."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kertomukset",
+        "content_hash": "sha256:7c848e7ddff8a6a171b8ddcd82b0647b6d7409972753d81fa18c3a23ab05909d"
+      }
+    },
+    {
+      "id": "ta-housing",
+      "level": "B1",
+      "place": "housing",
+      "title_uk": "Двері зачинилися",
+      "story": {
+        "id": "ta-housing-story",
+        "teller_fi": "Samir",
+        "situation_uk": "Самір розповідає новій сусідці, чому його запасний ключ лежить у Пекки.",
+        "text_fi": "Tämä tapahtui viime talvena, eräänä sunnuntaiaamuna. Lähdin viemään roskia, ja ovi meni perässäni kiinni. Vasta silloin huomasin, että avaimet olivat jääneet keittiön pöydälle. Puhelinkin oli sisällä, ja jalassani oli vain sandaalit. Soitin naapurin ovikelloa, mutta kukaan ei avannut. Onneksi alakerran Pekka oli kotona, ja sain lainata hänen puhelintaan. Soitin huoltoon, ja huoltomies lupasi tulla tunnin kuluttua. Sillä välin join Pekan luona kahvia. Kun pääsin viimein kotiin, päätin tehdä asialle jotain. Seuraavana päivänä vein Pekalle vara-avaimen.",
+        "translation_uk": "Це сталося минулої зими, якось у неділю вранці. Я пішов винести сміття, і двері за мною зачинилися. Аж тоді я помітив, що ключі лишилися на кухонному столі. Телефон теж був усередині, а на ногах – самі сандалі. Я подзвонив у двері до сусіда, але ніхто не відчинив. На щастя, Пекка з нижнього поверху був удома й позичив мені телефон. Я подзвонив до служби обслуговування будинку, і майстер пообіцяв приїхати за годину. Тим часом я пив у Пекки каву. Коли я нарешті потрапив додому, то вирішив щось із цим зробити. Наступного дня я відніс Пекці запасний ключ.",
+        "events": [
+          {
+            "fi": "Avaimet jäävät keittiön pöydälle.",
+            "evidence_fi": "avaimet olivat jääneet keittiön pöydälle"
+          },
+          {
+            "fi": "Ovi menee kiinni.",
+            "evidence_fi": "ovi meni perässäni kiinni"
+          },
+          {
+            "fi": "Samir soittaa naapurin ovikelloa.",
+            "evidence_fi": "Soitin naapurin ovikelloa"
+          },
+          {
+            "fi": "Samir soittaa huoltoon.",
+            "evidence_fi": "Soitin huoltoon"
+          },
+          {
+            "fi": "Pekka saa vara-avaimen.",
+            "evidence_fi": "vein Pekalle vara-avaimen"
+          }
+        ],
+        "shown": [
+          3,
+          1,
+          4,
+          0,
+          2
+        ],
+        "links_fi": [
+          "eräänä sunnuntaiaamuna",
+          "Vasta silloin",
+          "olivat jääneet",
+          "Sillä välin",
+          "Kun pääsin viimein kotiin",
+          "Seuraavana päivänä"
+        ]
+      },
+      "tenses": [
+        {
+          "id": "ta-housing-t1",
+          "sense": "still",
+          "context_uk": "Самір оселився тут чотири роки тому й нікуди не збирається.",
+          "before_fi": "Samir ",
+          "after_fi": " tässä talossa neljä vuotta ja viihtyy hyvin.",
+          "verb_fi": "asua",
+          "forms_fi": {
+            "imperfekti": "asui",
+            "perfekti": "on asunut",
+            "pluskvamperfekti": "oli asunut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Він живе тут уже чотири роки: on asunut."
+        },
+        {
+          "id": "ta-housing-t2",
+          "sense": "before",
+          "context_uk": "Самір спустився подякувати майстрові, але того вже не було.",
+          "before_fi": "Kun Samir tuli alas, huoltomies ",
+          "after_fi": ".",
+          "verb_fi": "lähteä",
+          "forms_fi": {
+            "imperfekti": "lähti",
+            "perfekti": "on lähtenyt",
+            "pluskvamperfekti": "oli lähtenyt"
+          },
+          "accepted_fi": [],
+          "why_uk": "Майстер поїхав ще до того, як Самір спустився: oli lähtenyt."
+        },
+        {
+          "id": "ta-housing-t3",
+          "sense": "closed",
+          "context_uk": "До цього будинку Самір два роки прожив у Турку.",
+          "before_fi": "Samir ",
+          "after_fi": " ensin kaksi vuotta Turussa ja muutti sitten tänne.",
+          "verb_fi": "asua",
+          "forms_fi": {
+            "imperfekti": "asui",
+            "perfekti": "on asunut",
+            "pluskvamperfekti": "oli asunut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Турку лишилося в минулому: asui … ja muutti sitten."
+        },
+        {
+          "id": "ta-housing-t4",
+          "sense": "so_far",
+          "context_uk": "Минув майже рік, і досі з ключами більше нічого не траплялося.",
+          "before_fi": "Viime talven jälkeen Samir ",
+          "after_fi": " avaimia sisälle kertaakaan.",
+          "verb_fi": "ei, unohtaa",
+          "forms_fi": {
+            "imperfekti": "ei unohtanut",
+            "perfekti": "ei ole unohtanut",
+            "pluskvamperfekti": "ei ollut unohtanut"
+          },
+          "accepted_fi": [
+            "ei ole enää unohtanut"
+          ],
+          "why_uk": "Від минулої зими й донині – жодного разу: ei ole unohtanut."
+        }
+      ],
+      "own_fi": "Kerro tilanteesta, jossa kotona meni jotain rikki tai jotain katosi. Milloin se tapahtui? Mitä teit ensin? Miten asia lopulta ratkesi?",
+      "own_uk": "Розкажи про випадок, коли вдома щось зламалося або зникло: коли це було, що ти зробив (зробила) спершу й чим усе скінчилося.",
+      "again_uk": "Розкажи те саме подрузі, яка поспішає: лише найважливіше, за пів хвилини.",
+      "delayed_check": {
+        "tenses": [
+          {
+            "id": "ta-housing-d1",
+            "sense": "before",
+            "context_uk": "Машина приїхала зарано: спаковано було лише половину речей.",
+            "before_fi": "Kun muuttoauto tuli, Samir ",
+            "after_fi": " vasta puolet tavaroista.",
+            "verb_fi": "pakata",
+            "forms_fi": {
+              "imperfekti": "pakkasi",
+              "perfekti": "on pakannut",
+              "pluskvamperfekti": "oli pakannut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Половину спаковано ще до приїзду машини: oli pakannut."
+          },
+          {
+            "id": "ta-housing-d2",
+            "sense": "then",
+            "context_uk": "Диван куплено минулої суботи в меблевій крамниці.",
+            "before_fi": "Samir kävi viime lauantaina huonekalukaupassa ja ",
+            "after_fi": " uuden sohvan.",
+            "verb_fi": "ostaa",
+            "forms_fi": {
+              "imperfekti": "osti",
+              "perfekti": "on ostanut",
+              "pluskvamperfekti": "oli ostanut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Розповідаємо, що було тієї суботи: kävi … ja osti."
+          },
+          {
+            "id": "ta-housing-d3",
+            "sense": "still",
+            "context_uk": "Сусіди познайомилися десять років тому й досі спілкуються.",
+            "before_fi": "Naapurit ",
+            "after_fi": " toisensa jo kymmenen vuotta.",
+            "verb_fi": "tuntea",
+            "forms_fi": {
+              "imperfekti": "tunsivat",
+              "perfekti": "ovat tunteneet",
+              "pluskvamperfekti": "olivat tunteneet"
+            },
+            "accepted_fi": [],
+            "why_uk": "Вони знають одне одного вже десять років: ovat tunteneet."
+          }
+        ],
+        "own_fi": "Kerro jostakin kotisi tavarasta, jolla on tarina. Mistä sait tai ostit sen? Mitä oli tapahtunut sitä ennen? Miksi olet pitänyt sen?",
+        "own_uk": "Розкажи про річ у себе вдома, яка має історію: звідки вона, що було до того й чому ти її бережеш."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kertomukset",
+        "content_hash": "sha256:439c12ba651b21d0c5e870f7d24989d5f7df17f708775998d961e3f02de519c9"
+      }
+    },
+    {
+      "id": "ta-services",
+      "level": "B1",
+      "place": "services",
+      "title_uk": "Чужа посилка",
+      "story": {
+        "id": "ta-services-story",
+        "teller_fi": "Timo",
+        "situation_uk": "Тімо розповідає другові, чому в його посилці не було взуття.",
+        "text_fi": "Syksyllä tilasin netistä uudet talvikengät, koska vanhat olivat menneet rikki. Parin päivän päästä hain paketin noutopisteestä ja avasin sen kotona. Laatikossa ei ollut kenkiä vaan punainen lasten haalari. Ensin luulin, että olin itse tilannut väärän tuotteen. Sitten katsoin osoitetta, ja siinä oli naapurini nimi. Noutopisteessä oli annettu minulle väärä paketti. Soitin naapurin ovikelloa. Hän avasi oven ja nauroi, sillä hän oli juuri löytänyt omasta paketistaan isot miesten kengät. Vaihdoimme paketit rappukäytävässä. Kengät sopivat minulle täydellisesti.",
+        "translation_uk": "Восени я замовив в інтернеті нове зимове взуття, бо старе порвалося. За кілька днів я забрав посилку в пункті видачі й відкрив її вдома. У коробці було не взуття, а червоний дитячий комбінезон. Спершу я подумав, що сам замовив не той товар. Потім глянув на адресу, а там прізвище мого сусіда. У пункті видачі мені дали не ту посилку. Я подзвонив сусідові у двері. Він відчинив і засміявся, бо щойно знайшов у своїй посилці великі чоловічі черевики. Ми обмінялися посилками просто в під'їзді. Взуття підійшло мені ідеально.",
+        "events": [
+          {
+            "fi": "Timon vanhat kengät menevät rikki.",
+            "evidence_fi": "vanhat olivat menneet rikki"
+          },
+          {
+            "fi": "Timo tilaa kengät netistä.",
+            "evidence_fi": "tilasin netistä uudet talvikengät"
+          },
+          {
+            "fi": "Timo saa väärän paketin.",
+            "evidence_fi": "Noutopisteessä oli annettu minulle väärä paketti"
+          },
+          {
+            "fi": "Timo löytää laatikosta lasten haalarin.",
+            "evidence_fi": "Laatikossa ei ollut kenkiä vaan punainen lasten haalari"
+          },
+          {
+            "fi": "Naapurit vaihtavat paketit.",
+            "evidence_fi": "Vaihdoimme paketit rappukäytävässä"
+          }
+        ],
+        "shown": [
+          3,
+          0,
+          4,
+          2,
+          1
+        ],
+        "links_fi": [
+          "Syksyllä",
+          "olivat menneet rikki",
+          "Parin päivän päästä",
+          "Ensin",
+          "Sitten",
+          "oli annettu",
+          "oli juuri löytänyt"
+        ]
+      },
+      "tenses": [
+        {
+          "id": "ta-services-t1",
+          "sense": "then",
+          "context_uk": "Лист із подякою пішов минулого тижня.",
+          "before_fi": "Viime viikolla Timo ",
+          "after_fi": " kaupalle kiitosviestin.",
+          "verb_fi": "lähettää",
+          "forms_fi": {
+            "imperfekti": "lähetti",
+            "perfekti": "on lähettänyt",
+            "pluskvamperfekti": "oli lähettänyt"
+          },
+          "accepted_fi": [],
+          "why_uk": "Розповідаємо, що було минулого тижня: lähetti."
+        },
+        {
+          "id": "ta-services-t2",
+          "sense": "not_yet",
+          "context_uk": "Тімо чекає ще на одну посилку.",
+          "before_fi": "Timon toinen paketti ",
+          "after_fi": " vielä, ja Timo odottaa yhä.",
+          "verb_fi": "ei, tulla",
+          "forms_fi": {
+            "imperfekti": "ei tullut",
+            "perfekti": "ei ole tullut",
+            "pluskvamperfekti": "ei ollut tullut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Посилки досі немає, але на неї чекають: ei ole tullut."
+        },
+        {
+          "id": "ta-services-t3",
+          "sense": "before",
+          "context_uk": "Тімо приїхав запізно: пункт видачі вже було зачинено.",
+          "before_fi": "Kun Timo pääsi noutopisteelle, ovet ",
+          "after_fi": ".",
+          "verb_fi": "mennä kiinni",
+          "forms_fi": {
+            "imperfekti": "menivät kiinni",
+            "perfekti": "ovat menneet kiinni",
+            "pluskvamperfekti": "olivat menneet kiinni"
+          },
+          "accepted_fi": [],
+          "why_uk": "Двері зачинилися ще до його приїзду: olivat menneet kiinni."
+        },
+        {
+          "id": "ta-services-t4",
+          "sense": "so_far",
+          "context_uk": "Тімо замовляє в цій крамниці роками й робитиме це далі.",
+          "before_fi": "Timo ",
+          "after_fi": " samasta kaupasta jo monta kertaa ja aikoo tilata taas.",
+          "verb_fi": "tilata",
+          "forms_fi": {
+            "imperfekti": "tilasi",
+            "perfekti": "on tilannut",
+            "pluskvamperfekti": "oli tilannut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Рахуємо донині, і буде ще: on tilannut."
+        }
+      ],
+      "own_fi": "Kerro ostoksesta, joka ei ollutkaan sellainen kuin odotit. Mitä ostit ja mistä? Mitä huomasit kotona? Mitä teit sitten?",
+      "own_uk": "Розкажи про покупку, яка виявилася не такою, як ти чекав (чекала): що й де було куплено, що ти помітив (помітила) вдома й що було далі.",
+      "again_uk": "Розкажи те саме працівникові крамниці: коли це було, що сталося і чого ти хочеш.",
+      "delayed_check": {
+        "tenses": [
+          {
+            "id": "ta-services-d1",
+            "sense": "still",
+            "context_uk": "Крамниця відкрилася 2010 року й нікуди не переїжджала.",
+            "before_fi": "Kauppa ",
+            "after_fi": " samassa paikassa vuodesta 2010 eikä muuta minnekään.",
+            "verb_fi": "olla",
+            "forms_fi": {
+              "imperfekti": "oli",
+              "perfekti": "on ollut",
+              "pluskvamperfekti": "oli ollut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Від 2010 року й донині: on ollut."
+          },
+          {
+            "id": "ta-services-d2",
+            "sense": "then",
+            "context_uk": "Гроші повернули вчора.",
+            "before_fi": "Eilen myyjä ",
+            "after_fi": " Timolle rahat takaisin.",
+            "verb_fi": "maksaa",
+            "forms_fi": {
+              "imperfekti": "maksoi",
+              "perfekti": "on maksanut",
+              "pluskvamperfekti": "oli maksanut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Розповідаємо, що було вчора: maksoi."
+          },
+          {
+            "id": "ta-services-d3",
+            "sense": "before",
+            "context_uk": "Ще до відкриття черга вже сягала вулиці.",
+            "before_fi": "Kun kauppa avattiin, jono ",
+            "after_fi": " jo kadulle asti.",
+            "verb_fi": "kasvaa",
+            "forms_fi": {
+              "imperfekti": "kasvoi",
+              "perfekti": "on kasvanut",
+              "pluskvamperfekti": "oli kasvanut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Черга виросла раніше, ніж відчинили двері: oli kasvanut."
+          }
+        ],
+        "own_fi": "Kerro tilanteesta, jossa sait erityisen hyvää palvelua. Missä olit? Mitä oli tapahtunut? Mitä asiakaspalvelija teki?",
+        "own_uk": "Розкажи про випадок, коли тебе обслужили особливо добре: де це було, що сталося перед тим і що зробив працівник."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kertomukset",
+        "content_hash": "sha256:a1bc92b92db4b27b259a8cc036a9ffa44d37ed3126eb476072df0c949f55dbb3"
+      }
+    },
+    {
+      "id": "ta-culture",
+      "level": "B1",
+      "place": "culture",
+      "title_uk": "Квитки в книжці",
+      "story": {
+        "id": "ta-culture-story",
+        "teller_fi": "Ville",
+        "situation_uk": "Вілле розповідає, як ледь не запізнився з мамою на концерт.",
+        "text_fi": "Viime syksynä vein äitini konserttiin. Olin ostanut liput jo kesällä ja pannut ne kirjan väliin. Kun olimme lähdössä kotoa, en löytänyt niitä mistään. Sitten muistin, että olin palauttanut kirjan kirjastoon! Juoksin sinne, ja ovi oli onneksi vielä auki. Virkailija hymyili, kun kerroin asiani. Hän oli löytänyt liput kirjasta jo viikkoa aikaisemmin ja pannut ne talteen. Tulimme saliin juuri, kun valot sammuivat. Äiti nauraa tälle jutulle vieläkin.",
+        "translation_uk": "Минулої осені я повів маму на концерт. Квитки я купив ще влітку й поклав у книжку. Коли ми вже виходили з дому, я ніде не міг їх знайти. Потім згадав, що повернув книжку до бібліотеки! Я побіг туди, і, на щастя, двері ще були відчинені. Бібліотекарка усміхнулася, коли я пояснив, у чому річ. Вона знайшла квитки в книжці ще за тиждень до того й відклала їх. Ми зайшли до зали саме тоді, коли гасло світло. Мама сміється з цієї історії й досі.",
+        "events": [
+          {
+            "fi": "Ville ostaa liput.",
+            "evidence_fi": "Olin ostanut liput jo kesällä"
+          },
+          {
+            "fi": "Ville palauttaa kirjan kirjastoon.",
+            "evidence_fi": "olin palauttanut kirjan kirjastoon"
+          },
+          {
+            "fi": "Virkailija löytää liput.",
+            "evidence_fi": "Hän oli löytänyt liput kirjasta jo viikkoa aikaisemmin"
+          },
+          {
+            "fi": "Ville etsii lippuja kotona.",
+            "evidence_fi": "en löytänyt niitä mistään"
+          },
+          {
+            "fi": "Ville ja äiti tulevat konserttiin.",
+            "evidence_fi": "Tulimme saliin"
+          }
+        ],
+        "shown": [
+          2,
+          3,
+          0,
+          4,
+          1
+        ],
+        "links_fi": [
+          "Viime syksynä",
+          "Olin ostanut",
+          "Kun olimme lähdössä kotoa",
+          "Sitten muistin",
+          "olin palauttanut",
+          "jo viikkoa aikaisemmin",
+          "juuri, kun"
+        ]
+      },
+      "tenses": [
+        {
+          "id": "ta-culture-t1",
+          "sense": "before",
+          "context_uk": "Іншого разу Вілле зайшов до зали, а музика вже грала.",
+          "before_fi": "Kun Ville pääsi saliin, konsertti ",
+          "after_fi": ".",
+          "verb_fi": "alkaa",
+          "forms_fi": {
+            "imperfekti": "alkoi",
+            "perfekti": "on alkanut",
+            "pluskvamperfekti": "oli alkanut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Концерт почався ще до його приходу: oli alkanut."
+        },
+        {
+          "id": "ta-culture-t2",
+          "sense": "still",
+          "context_uk": "Вілле співає в хорі з дитинства, репетиції щосереди.",
+          "before_fi": "Ville ",
+          "after_fi": " samassa kuorossa lapsesta asti.",
+          "verb_fi": "laulaa",
+          "forms_fi": {
+            "imperfekti": "lauloi",
+            "perfekti": "on laulanut",
+            "pluskvamperfekti": "oli laulanut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Lapsesta asti – від дитинства й донині: on laulanut."
+        },
+        {
+          "id": "ta-culture-t3",
+          "sense": "closed",
+          "context_uk": "Колись Вілле вчився грати на скрипці, але кинув.",
+          "before_fi": "Lapsena Ville ",
+          "after_fi": " viulua, mutta kymmenvuotiaana hän lopetti.",
+          "verb_fi": "soittaa",
+          "forms_fi": {
+            "imperfekti": "soitti",
+            "perfekti": "on soittanut",
+            "pluskvamperfekti": "oli soittanut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Скрипка лишилася в дитинстві: soitti."
+        },
+        {
+          "id": "ta-culture-t4",
+          "sense": "so_far",
+          "context_uk": "Запитай знайомого, чи був він уже колись в опері.",
+          "before_fi": "",
+          "after_fi": " oopperassa aikaisemmin, vai onko tämä ensimmäinen kerta?",
+          "verb_fi": "sinä, käydä",
+          "forms_fi": {
+            "imperfekti": "kävitkö",
+            "perfekti": "oletko käynyt",
+            "pluskvamperfekti": "olitko käynyt"
+          },
+          "accepted_fi": [
+            "oletko sinä käynyt",
+            "oletko koskaan käynyt",
+            "oletko sinä koskaan käynyt",
+            "oletko käynyt koskaan"
+          ],
+          "why_uk": "Питаємо про все життя донині: oletko käynyt."
+        }
+      ],
+      "own_fi": "Kerro juhlasta tai tapahtumasta, joka on jäänyt mieleesi. Mitä olitte valmistelleet etukäteen? Mikä yllätti sinut? Miten ilta päättyi?",
+      "own_uk": "Розкажи про свято чи подію, яка тобі запам'яталася: що ви підготували заздалегідь, що здивувало й чим закінчився вечір.",
+      "again_uk": "Тепер почни з кінця: спершу скажи, чим закінчився вечір, а потім – що було до того (olin + ostanut).",
+      "delayed_check": {
+        "tenses": [
+          {
+            "id": "ta-culture-d1",
+            "sense": "still",
+            "context_uk": "Фільм показують уже два місяці, і квитки ще є.",
+            "before_fi": "Elokuva ",
+            "after_fi": " ohjelmistossa kaksi kuukautta, ja lippuja saa yhä.",
+            "verb_fi": "olla",
+            "forms_fi": {
+              "imperfekti": "oli",
+              "perfekti": "on ollut",
+              "pluskvamperfekti": "oli ollut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Фільм показують уже два місяці: on ollut."
+          },
+          {
+            "id": "ta-culture-d2",
+            "sense": "before",
+            "context_uk": "Гості прийшли, а стіл уже був накритий.",
+            "before_fi": "Kun vieraat tulivat, Ville ",
+            "after_fi": " pöydän.",
+            "verb_fi": "kattaa",
+            "forms_fi": {
+              "imperfekti": "kattoi",
+              "perfekti": "on kattanut",
+              "pluskvamperfekti": "oli kattanut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Стіл накрито до приходу гостей: oli kattanut."
+          },
+          {
+            "id": "ta-culture-d3",
+            "sense": "then",
+            "context_uk": "Ви були в музеї минулої неділі – саме в останній день виставки.",
+            "before_fi": "Kävimme museossa viime sunnuntaina, ja samana päivänä näyttely ",
+            "after_fi": ".",
+            "verb_fi": "päättyä",
+            "forms_fi": {
+              "imperfekti": "päättyi",
+              "perfekti": "on päättynyt",
+              "pluskvamperfekti": "oli päättynyt"
+            },
+            "accepted_fi": [],
+            "why_uk": "Розповідаємо, що було тієї неділі: kävimme … ja päättyi."
+          }
+        ],
+        "own_fi": "Kerro lahjasta, joka oli yllätys. Kuka antoi sen ja kenelle? Miten lahja oli valittu? Miltä se tuntui?",
+        "own_uk": "Розкажи про подарунок-несподіванку: хто кому його подарував, як його вибрали й що ви тоді відчули."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kertomukset",
+        "content_hash": "sha256:9da73f963dda826c85ff5e9d34fc8077a349857d44e167ce493e8a3f8d99eb2a"
+      }
+    },
+    {
+      "id": "ta-travel",
+      "level": "B1",
+      "place": "travel",
+      "title_uk": "Дві однакові валізи",
+      "story": {
+        "id": "ta-travel-story",
+        "teller_fi": "Andri",
+        "situation_uk": "Андрій розповідає, чому на його валізі жовта стрічка.",
+        "text_fi": "Viime kesänä lensin Oulusta Helsinkiin serkkuni häihin. Olin pakannut puvun ja lahjan mustaan matkalaukkuun. Kentällä otin hihnalta mustan laukun ja lähdin junalla keskustaan. Hotellissa avasin laukun, ja siellä oli vain kirjoja ja naisten vaatteita. Olin ottanut väärän laukun! Laukussa oli onneksi lappu, jossa oli puhelinnumero. Soitin numeroon, ja laukun omistaja vastasi heti. Hän seisoi yhä kentällä ja etsi laukkuaan. Tapasimme asemalla tunnin päästä ja vaihdoimme laukut. Ehdin häihin viime hetkellä. Nyt laukussani on keltainen nauha.",
+        "translation_uk": "Минулого літа я летів з Оулу до Гельсінкі на весілля двоюрідного брата. Костюм і подарунок я спакував у чорну валізу. В аеропорту я взяв з багажної стрічки чорну валізу й поїхав потягом у центр. У готелі відкрив її, а там самі книжки й жіночий одяг. Я взяв чужу валізу! На щастя, усередині була картка з номером телефону. Я подзвонив, і власниця відразу відповіла. Вона все ще стояла в аеропорту й шукала свою валізу. За годину ми зустрілися на вокзалі й обмінялися. На весілля я встиг в останню мить. Тепер на моїй валізі жовта стрічка.",
+        "events": [
+          {
+            "fi": "Andri pakkaa puvun ja lahjan.",
+            "evidence_fi": "Olin pakannut puvun ja lahjan"
+          },
+          {
+            "fi": "Andri lentää Helsinkiin.",
+            "evidence_fi": "lensin Oulusta Helsinkiin"
+          },
+          {
+            "fi": "Andri ottaa hihnalta väärän laukun.",
+            "evidence_fi": "otin hihnalta mustan laukun"
+          },
+          {
+            "fi": "Andri avaa laukun hotellissa.",
+            "evidence_fi": "Hotellissa avasin laukun"
+          },
+          {
+            "fi": "Andri ehtii häihin.",
+            "evidence_fi": "Ehdin häihin viime hetkellä"
+          }
+        ],
+        "shown": [
+          1,
+          3,
+          0,
+          4,
+          2
+        ],
+        "links_fi": [
+          "Viime kesänä",
+          "Olin pakannut",
+          "Olin ottanut",
+          "yhä",
+          "tunnin päästä",
+          "viime hetkellä"
+        ]
+      },
+      "tenses": [
+        {
+          "id": "ta-travel-t1",
+          "sense": "before",
+          "context_uk": "Автобус приїхав аж після двох годин чекання.",
+          "before_fi": "Kun bussi viimein tuli, Andri ",
+          "after_fi": " sitä jo kaksi tuntia.",
+          "verb_fi": "odottaa",
+          "forms_fi": {
+            "imperfekti": "odotti",
+            "perfekti": "on odottanut",
+            "pluskvamperfekti": "oli odottanut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Дві години чекання минули до приїзду автобуса: oli odottanut."
+        },
+        {
+          "id": "ta-travel-t2",
+          "sense": "so_far",
+          "context_uk": "Андрій був у Лапландії тричі й наступної зими поїде знову.",
+          "before_fi": "Andri ",
+          "after_fi": " Lapissa tähän mennessä kolme kertaa.",
+          "verb_fi": "käydä",
+          "forms_fi": {
+            "imperfekti": "kävi",
+            "perfekti": "on käynyt",
+            "pluskvamperfekti": "oli käynyt"
+          },
+          "accepted_fi": [],
+          "why_uk": "Рахуємо донині: on käynyt."
+        },
+        {
+          "id": "ta-travel-t3",
+          "sense": "then",
+          "context_uk": "2023 року Андрій їздив до Лапландії двічі, а наступного – жодного разу.",
+          "before_fi": "Vuonna 2023 Andri ",
+          "after_fi": " Lapissa kaksi kertaa, mutta seuraavana vuonna hän ei ehtinyt sinne kertaakaan.",
+          "verb_fi": "käydä",
+          "forms_fi": {
+            "imperfekti": "kävi",
+            "perfekti": "on käynyt",
+            "pluskvamperfekti": "oli käynyt"
+          },
+          "accepted_fi": [],
+          "why_uk": "Розповідаємо, що було того року: kävi … mutta ei ehtinyt."
+        },
+        {
+          "id": "ta-travel-t4",
+          "sense": "so_far",
+          "context_uk": "Мама Андрія ще ніколи не літала, але хоче спробувати.",
+          "before_fi": "Andrin äiti ",
+          "after_fi": " kertaakaan elämässään mutta haluaisi kokeilla.",
+          "verb_fi": "ei, lentää",
+          "forms_fi": {
+            "imperfekti": "ei lentänyt",
+            "perfekti": "ei ole lentänyt",
+            "pluskvamperfekti": "ei ollut lentänyt"
+          },
+          "accepted_fi": [
+            "ei ole vielä lentänyt"
+          ],
+          "why_uk": "За все життя донині – жодного разу: ei ole lentänyt."
+        }
+      ],
+      "own_fi": "Kerro tilanteesta, jossa unohdit tai kadotit jotain matkalla. Minne olit menossa? Milloin huomasit asian? Saitko tavaran takaisin?",
+      "own_uk": "Розкажи, як ти щось забув (забула) чи загубив (загубила) в дорозі: куди ти їхав (їхала), коли це помітив (помітила) й чи повернулася річ.",
+      "again_uk": "Тепер почни з кінця: спершу скажи, чи знайшлася річ, а потім – що було до того (olin + unohtanut).",
+      "delayed_check": {
+        "tenses": [
+          {
+            "id": "ta-travel-d1",
+            "sense": "then",
+            "context_uk": "Це було минулої ночі, потім поїзд рушив.",
+            "before_fi": "Viime yönä juna ",
+            "after_fi": " kaksi tuntia sillalla.",
+            "verb_fi": "seistä",
+            "forms_fi": {
+              "imperfekti": "seisoi",
+              "perfekti": "on seissyt",
+              "pluskvamperfekti": "oli seissyt"
+            },
+            "accepted_fi": [],
+            "why_uk": "Розповідаємо, що було тієї ночі: seisoi."
+          },
+          {
+            "id": "ta-travel-d2",
+            "sense": "still",
+            "context_uk": "Ви й зараз у цьому поїзді, і він не рухається.",
+            "before_fi": "Juna ",
+            "after_fi": " sillalla jo tunnin, emmekä tiedä, milloin matka jatkuu.",
+            "verb_fi": "seistä",
+            "forms_fi": {
+              "imperfekti": "seisoi",
+              "perfekti": "on seissyt",
+              "pluskvamperfekti": "oli seissyt"
+            },
+            "accepted_fi": [
+              "on seisonut"
+            ],
+            "why_uk": "Поїзд стоїть уже годину: on seissyt."
+          },
+          {
+            "id": "ta-travel-d3",
+            "sense": "before",
+            "context_uk": "Пасажири вийшли, а надворі вже не дощило.",
+            "before_fi": "Kun matkustajat pääsivät ulos, sade ",
+            "after_fi": ".",
+            "verb_fi": "loppua",
+            "forms_fi": {
+              "imperfekti": "loppui",
+              "perfekti": "on loppunut",
+              "pluskvamperfekti": "oli loppunut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Дощ ущух ще до того: oli loppunut."
+          }
+        ],
+        "own_fi": "Kerro kerrasta, jolloin eksyit tai etsit jotakin paikkaa pitkään. Minne olit menossa? Miksi et löytänyt perille? Kuka tai mikä auttoi?",
+        "own_uk": "Розкажи, як ти заблукав (заблукала) або довго шукав (шукала) якесь місце: куди ти йшов (йшла), чому не міг (не могла) знайти й що допомогло."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kertomukset",
+        "content_hash": "sha256:68aaf750c3a072f09e754cb5be3058d65af41273e0c33a2f479c5ecc5967a949"
+      }
+    },
+    {
+      "id": "ta-health",
+      "level": "B1",
+      "place": "health",
+      "title_uk": "Слизький ранок",
+      "story": {
+        "id": "ta-health-story",
+        "teller_fi": "Jussi",
+        "situation_uk": "Юссі пояснює на роботі, чому його не було два тижні.",
+        "text_fi": "Eräänä tammikuun aamuna liukastuin kotipihalla. Yöllä oli satanut vettä, ja aamulla piha oli kuin luistinrata. Nousin ylös ja lähdin töihin, koska jalka ei ollut kovin kipeä. Lounaan jälkeen nilkka oli kuitenkin turvonnut niin paljon, etten saanut kenkää jalkaan. Työkaveri vei minut päivystykseen, ja odotin siellä melkein neljä tuntia. Lääkäri tutki nilkan ja sanoi, että luu ei ollut murtunut. Sain kaksi viikkoa sairauslomaa. Samana iltana tilasin kenkiini liukuesteet. Vaimoni oli pyytänyt sitä jo marraskuussa.",
+        "translation_uk": "Одного січневого ранку я послизнувся на подвір'ї біля дому. Уночі йшов дощ, і вранці двір був наче ковзанка. Я підвівся й пішов на роботу, бо нога боліла не дуже. Але після обіду щиколотка так набрякла, що взуття на ногу не налазило. Колега відвіз мене до невідкладної допомоги, і я прочекав там майже чотири години. Лікар оглянув щиколотку й сказав, що кістка не зламана. Мені дали два тижні лікарняного. Того ж вечора я замовив протиковзкі накладки на взуття. Дружина просила про це ще в листопаді.",
+        "events": [
+          {
+            "fi": "Vaimo pyytää Jussia hankkimaan liukuesteet.",
+            "evidence_fi": "Vaimoni oli pyytänyt sitä jo marraskuussa"
+          },
+          {
+            "fi": "Yöllä sataa vettä.",
+            "evidence_fi": "Yöllä oli satanut vettä"
+          },
+          {
+            "fi": "Jussi liukastuu pihalla.",
+            "evidence_fi": "liukastuin kotipihalla"
+          },
+          {
+            "fi": "Jussi menee töihin.",
+            "evidence_fi": "lähdin töihin"
+          },
+          {
+            "fi": "Lääkäri tutkii nilkan.",
+            "evidence_fi": "Lääkäri tutki nilkan"
+          }
+        ],
+        "shown": [
+          4,
+          2,
+          1,
+          3,
+          0
+        ],
+        "links_fi": [
+          "Eräänä tammikuun aamuna",
+          "Yöllä oli satanut",
+          "Lounaan jälkeen",
+          "Samana iltana",
+          "oli pyytänyt sitä jo marraskuussa"
+        ]
+      },
+      "tenses": [
+        {
+          "id": "ta-health-t1",
+          "sense": "still",
+          "context_uk": "Юссі вдома вже тиждень, і попереду ще один.",
+          "before_fi": "Jussi ",
+          "after_fi": " nyt viikon kotona, ja toinen viikko on vielä edessä.",
+          "verb_fi": "olla",
+          "forms_fi": {
+            "imperfekti": "oli",
+            "perfekti": "on ollut",
+            "pluskvamperfekti": "oli ollut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Він удома вже тиждень: on ollut."
+        },
+        {
+          "id": "ta-health-t2",
+          "sense": "before",
+          "context_uk": "Лікар зайшов, а Юссі вже спав у кріслі.",
+          "before_fi": "Kun lääkäri tuli, Jussi ",
+          "after_fi": " tuoliin.",
+          "verb_fi": "nukahtaa",
+          "forms_fi": {
+            "imperfekti": "nukahti",
+            "perfekti": "on nukahtanut",
+            "pluskvamperfekti": "oli nukahtanut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Він заснув ще до приходу лікаря: oli nukahtanut."
+        },
+        {
+          "id": "ta-health-t3",
+          "sense": "then",
+          "context_uk": "Торік у Юссі був довгий лікарняний.",
+          "before_fi": "Viime vuonna Jussi ",
+          "after_fi": " kolme viikkoa sairauslomalla.",
+          "verb_fi": "olla",
+          "forms_fi": {
+            "imperfekti": "oli",
+            "perfekti": "on ollut",
+            "pluskvamperfekti": "oli ollut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Розповідаємо, що було торік: oli."
+        },
+        {
+          "id": "ta-health-t4",
+          "sense": "before",
+          "context_uk": "До понеділка нога загоїлася.",
+          "before_fi": "Jussi palasi töihin maanantaina. Silloin jalka ",
+          "after_fi": " jo kokonaan.",
+          "verb_fi": "parantua",
+          "forms_fi": {
+            "imperfekti": "parantui",
+            "perfekti": "on parantunut",
+            "pluskvamperfekti": "oli parantunut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Нога загоїлася раніше, ніж він повернувся: oli parantunut."
+        }
+      ],
+      "own_fi": "Kerro tilanteesta, jossa sinä tai joku muu loukkasi itsensä tai sairastui yllättäen. Mitä oli tapahtunut? Kuka auttoi? Miten kaikki päättyi?",
+      "own_uk": "Розкажи, як ти чи хтось інший раптом забився або захворів: що сталося, хто допоміг і чим усе скінчилося.",
+      "again_uk": "Розкажи те саме медсестрі телефоном: спершу – що й коли сталося, потім – що вже зроблено.",
+      "delayed_check": {
+        "tenses": [
+          {
+            "id": "ta-health-d1",
+            "sense": "so_far",
+            "context_uk": "Зима ще триває, і поки що Юссі не падав.",
+            "before_fi": "Tänä talvena Jussi ",
+            "after_fi": " vielä kertaakaan.",
+            "verb_fi": "ei, kaatua",
+            "forms_fi": {
+              "imperfekti": "ei kaatunut",
+              "perfekti": "ei ole kaatunut",
+              "pluskvamperfekti": "ei ollut kaatunut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Зима не скінчилася, рахуємо донині: ei ole kaatunut."
+          },
+          {
+            "id": "ta-health-d2",
+            "sense": "then",
+            "context_uk": "Юссі вчора був у стоматолога, і той поставив йому пломбу.",
+            "before_fi": "Jussi kävi eilen hammaslääkärissä, ja lääkäri ",
+            "after_fi": " yhden hampaan.",
+            "verb_fi": "paikata",
+            "forms_fi": {
+              "imperfekti": "paikkasi",
+              "perfekti": "on paikannut",
+              "pluskvamperfekti": "oli paikannut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Розповідаємо, що було вчора: kävi … ja paikkasi."
+          },
+          {
+            "id": "ta-health-d3",
+            "sense": "before",
+            "context_uk": "Чоловік устав ще до приїзду швидкої.",
+            "before_fi": "Kun ambulanssi tuli, mies ",
+            "after_fi": " jo ylös.",
+            "verb_fi": "nousta",
+            "forms_fi": {
+              "imperfekti": "nousi",
+              "perfekti": "on noussut",
+              "pluskvamperfekti": "oli noussut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Він устав раніше, ніж приїхала швидка: oli noussut."
+          }
+        ],
+        "own_fi": "Kerro uudesta harrastuksesta tai tavasta, esimerkiksi liikunnasta. Miksi aloitit? Mikä oli alussa vaikeaa? Oletko jatkanut?",
+        "own_uk": "Розкажи про нове захоплення або звичку, наприклад спорт: чому ти почав (почала), що було важко спочатку й чи триває це досі."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kertomukset",
+        "content_hash": "sha256:28bcece56d48ea8f3d23b408f11a924d793142a2f6dcad316d4ef8afb7a3d5fd"
+      }
+    },
+    {
+      "id": "ta-work",
+      "level": "B1",
+      "place": "work",
+      "title_uk": "Стара адреса",
+      "story": {
+        "id": "ta-work-story",
+        "teller_fi": "Farid",
+        "situation_uk": "Фарід розповідає, як ішов на співбесіду.",
+        "text_fi": "Keväällä minulla oli työhaastattelu, jota olin odottanut kauan. Olin tarkistanut osoitteen netistä edellisenä iltana ja lähdin kotoa ajoissa. Kun tulin perille, ovi oli lukossa eikä talossa ollut ketään. Odotin kymmenen minuuttia ja soitin sitten yritykseen. Haastattelija ihmetteli, missä olin. Kävi ilmi, että yritys oli muuttanut helmikuussa uuteen taloon. Nettisivuilla oli vielä vanha osoite. Otin taksin ja pääsin paikalle puoli tuntia myöhässä. Halusin pyytää anteeksi, mutta haastattelija pyysi anteeksi minulta. Viikon päästä hän soitti ja tarjosi minulle paikkaa.",
+        "translation_uk": "Навесні в мене була співбесіда, на яку я довго чекав. Напередодні ввечері я перевірив адресу в інтернеті й вийшов з дому вчасно. Коли я прийшов на місце, двері були замкнені, а в будинку – нікого. Я почекав десять хвилин, а потім подзвонив у компанію. Там дивувалися, де я. Виявилося, що в лютому компанія переїхала до іншого будинку. На сайті ще була стара адреса. Я взяв таксі й дістався на місце із запізненням на пів години. Я хотів вибачитися, але вибачилися переді мною. За тиждень мені подзвонили й запропонували роботу.",
+        "events": [
+          {
+            "fi": "Yritys muuttaa uuteen taloon.",
+            "evidence_fi": "yritys oli muuttanut helmikuussa uuteen taloon"
+          },
+          {
+            "fi": "Farid tarkistaa osoitteen netistä.",
+            "evidence_fi": "Olin tarkistanut osoitteen netistä edellisenä iltana"
+          },
+          {
+            "fi": "Farid odottaa lukitun oven edessä.",
+            "evidence_fi": "Odotin kymmenen minuuttia"
+          },
+          {
+            "fi": "Farid ottaa taksin.",
+            "evidence_fi": "Otin taksin"
+          },
+          {
+            "fi": "Haastattelija tarjoaa Faridille työpaikkaa.",
+            "evidence_fi": "tarjosi minulle paikkaa"
+          }
+        ],
+        "shown": [
+          2,
+          4,
+          1,
+          3,
+          0
+        ],
+        "links_fi": [
+          "olin odottanut",
+          "edellisenä iltana",
+          "Kun tulin perille",
+          "Kävi ilmi",
+          "oli muuttanut",
+          "Viikon päästä"
+        ]
+      },
+      "tenses": [
+        {
+          "id": "ta-work-t1",
+          "sense": "still",
+          "context_uk": "Фарід прийшов у компанію пів року тому й працює там далі.",
+          "before_fi": "Farid ",
+          "after_fi": " yrityksessä nyt puoli vuotta.",
+          "verb_fi": "työskennellä",
+          "forms_fi": {
+            "imperfekti": "työskenteli",
+            "perfekti": "on työskennellyt",
+            "pluskvamperfekti": "oli työskennellyt"
+          },
+          "accepted_fi": [],
+          "why_uk": "Він працює там уже пів року: on työskennellyt."
+        },
+        {
+          "id": "ta-work-t2",
+          "sense": "before",
+          "context_uk": "Рішення ухвалили без Фаріда, ще до його приходу.",
+          "before_fi": "Kun Farid tuli kokoukseen, muut ",
+          "after_fi": " asiasta.",
+          "verb_fi": "sopia",
+          "forms_fi": {
+            "imperfekti": "sopivat",
+            "perfekti": "ovat sopineet",
+            "pluskvamperfekti": "olivat sopineet"
+          },
+          "accepted_fi": [],
+          "why_uk": "Домовилися раніше, ніж він прийшов: olivat sopineet."
+        },
+        {
+          "id": "ta-work-t3",
+          "sense": "not_yet",
+          "context_uk": "Фарід чекає на відповідь керівника.",
+          "before_fi": "Farid ",
+          "after_fi": " esimieheltä vielä vastausta, ja hän odottaa yhä.",
+          "verb_fi": "ei, saada",
+          "forms_fi": {
+            "imperfekti": "ei saanut",
+            "perfekti": "ei ole saanut",
+            "pluskvamperfekti": "ei ollut saanut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Відповіді досі немає, він чекає: ei ole saanut."
+        },
+        {
+          "id": "ta-work-t4",
+          "sense": "closed",
+          "context_uk": "Раніше Фарід був кухарем, потім змінив фах.",
+          "before_fi": "Farid ",
+          "after_fi": " ensin neljä vuotta ravintolassa ja vaihtoi sitten alaa.",
+          "verb_fi": "työskennellä",
+          "forms_fi": {
+            "imperfekti": "työskenteli",
+            "perfekti": "on työskennellyt",
+            "pluskvamperfekti": "oli työskennellyt"
+          },
+          "accepted_fi": [],
+          "why_uk": "Ресторан лишився в минулому: työskenteli … ja vaihtoi."
+        }
+      ],
+      "own_fi": "Kerro kerrasta, jolloin myöhästyit jostakin. Mistä myöhästyit ja miksi? Mitä teit, kun huomasit asian? Miten muut reagoivat?",
+      "own_uk": "Розкажи, як ти кудись запізнився (запізнилася): куди й чому, що ти зробив (зробила), коли це помітив (помітила), і як відреагували інші.",
+      "again_uk": "Скажи або напиши те саме керівникові: коротко, що сталося і що ти вже зробив (зробила).",
+      "delayed_check": {
+        "tenses": [
+          {
+            "id": "ta-work-d1",
+            "sense": "then",
+            "context_uk": "Минулий місяць закінчився, змін було вісім.",
+            "before_fi": "Viime kuussa Farid ",
+            "after_fi": " kahdeksan iltavuoroa.",
+            "verb_fi": "tehdä",
+            "forms_fi": {
+              "imperfekti": "teki",
+              "perfekti": "on tehnyt",
+              "pluskvamperfekti": "oli tehnyt"
+            },
+            "accepted_fi": [],
+            "why_uk": "Розповідаємо, що було минулого місяця: teki."
+          },
+          {
+            "id": "ta-work-d2",
+            "sense": "so_far",
+            "context_uk": "Тиждень триває, у п'ятницю буде ще одна зміна.",
+            "before_fi": "Tällä viikolla Farid ",
+            "after_fi": " kolme iltavuoroa, ja perjantaina on vielä yksi.",
+            "verb_fi": "tehdä",
+            "forms_fi": {
+              "imperfekti": "teki",
+              "perfekti": "on tehnyt",
+              "pluskvamperfekti": "oli tehnyt"
+            },
+            "accepted_fi": [],
+            "why_uk": "Тиждень ще не скінчився, рахуємо донині: on tehnyt."
+          },
+          {
+            "id": "ta-work-d3",
+            "sense": "before",
+            "context_uk": "О третій Фаріда на роботі вже не було.",
+            "before_fi": "Esimies soitti kolmelta. Silloin Farid ",
+            "after_fi": " jo kotiin.",
+            "verb_fi": "lähteä",
+            "forms_fi": {
+              "imperfekti": "lähti",
+              "perfekti": "on lähtenyt",
+              "pluskvamperfekti": "oli lähtenyt"
+            },
+            "accepted_fi": [],
+            "why_uk": "Він пішов ще до дзвінка: oli lähtenyt."
+          }
+        ],
+        "own_fi": "Kerro virheestä, jonka teit töissä tai opinnoissa. Miten huomasit sen? Kuka auttoi? Mitä opit?",
+        "own_uk": "Розкажи про свою помилку на роботі чи в навчанні: як вона виявилася, хто допоміг і чого ти навчився (навчилася)."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kertomukset",
+        "content_hash": "sha256:7a69b853c766c76503443a4a34baac89565cc2a00015df8d98f46ffe8aec853d"
+      }
+    },
+    {
+      "id": "ta-environment",
+      "level": "B1",
+      "place": "environment",
+      "title_uk": "Ніч без світла",
+      "story": {
+        "id": "ta-environment-story",
+        "teller_fi": "Heikki",
+        "situation_uk": "Гейккі розповідає, як його родина пережила осінню бурю.",
+        "text_fi": "Marraskuussa meillä oli kova myrsky. Heräsin yöllä, koska minulla oli kylmä. Sähköt olivat katkenneet, ja patteritkin olivat kylmät. Etsin taskulampun, mutta se ei toiminut. Lapset olivat leikkineet sillä koko edellisen päivän. Sytytimme kynttilöitä ja siirsimme patjat takan eteen. Aamulla näimme, että iso kuusi oli kaatunut tien yli. Naapurit tulivat sahojen kanssa, ja raivasimme tien yhdessä. Sähköt palasivat vasta illalla. Lasten mielestä se oli syksyn paras päivä.",
+        "translation_uk": "У листопаді в нас була сильна буря. Уночі я прокинувся, бо змерз. Світло зникло, і навіть батареї були холодні. Я знайшов ліхтарик, але він не працював. Діти бавилися ним увесь попередній день. Ми запалили свічки й перетягли матраци до каміна. Уранці ми побачили, що впоперек дороги впала велика ялина. Прийшли сусіди з пилками, і ми разом розчистили дорогу. Світло з'явилося аж увечері. Діти кажуть, що то був найкращий день осені.",
+        "events": [
+          {
+            "fi": "Lapset leikkivät taskulampulla.",
+            "evidence_fi": "Lapset olivat leikkineet sillä koko edellisen päivän"
+          },
+          {
+            "fi": "Sähköt katkeavat.",
+            "evidence_fi": "Sähköt olivat katkenneet"
+          },
+          {
+            "fi": "Heikki herää.",
+            "evidence_fi": "Heräsin yöllä"
+          },
+          {
+            "fi": "Perhe sytyttää kynttilöitä.",
+            "evidence_fi": "Sytytimme kynttilöitä"
+          },
+          {
+            "fi": "Naapurit auttavat raivaamaan tien.",
+            "evidence_fi": "Naapurit tulivat sahojen kanssa, ja raivasimme tien yhdessä"
+          }
+        ],
+        "shown": [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        "links_fi": [
+          "Marraskuussa",
+          "olivat katkenneet",
+          "koko edellisen päivän",
+          "Aamulla",
+          "oli kaatunut",
+          "vasta illalla"
+        ]
+      },
+      "tenses": [
+        {
+          "id": "ta-environment-t1",
+          "sense": "before",
+          "context_uk": "Гейккі відчинив двері, а надворі все вже було біле.",
+          "before_fi": "Kun Heikki avasi oven, piha ",
+          "after_fi": " valkoiseksi.",
+          "verb_fi": "muuttua",
+          "forms_fi": {
+            "imperfekti": "muuttui",
+            "perfekti": "on muuttunut",
+            "pluskvamperfekti": "oli muuttunut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Сніг випав ще вночі: oli muuttunut."
+        },
+        {
+          "id": "ta-environment-t2",
+          "sense": "so_far",
+          "context_uk": "Рік ще не скінчився, і світло поки що не зникало.",
+          "before_fi": "Tänä vuonna Heikin talossa ",
+          "after_fi": " vielä yhtään sähkökatkoa.",
+          "verb_fi": "ei, olla",
+          "forms_fi": {
+            "imperfekti": "ei ollut",
+            "perfekti": "ei ole ollut",
+            "pluskvamperfekti": "ei ollut ollut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Рік триває, рахуємо донині: ei ole ollut."
+        },
+        {
+          "id": "ta-environment-t3",
+          "sense": "then",
+          "context_uk": "Торік світло в Гейккі зникало двічі.",
+          "before_fi": "Viime vuonna sähköt ",
+          "after_fi": " kaksi kertaa.",
+          "verb_fi": "katketa",
+          "forms_fi": {
+            "imperfekti": "katkesivat",
+            "perfekti": "ovat katkenneet",
+            "pluskvamperfekti": "olivat katkenneet"
+          },
+          "accepted_fi": [],
+          "why_uk": "Розповідаємо, що було торік: katkesivat."
+        },
+        {
+          "id": "ta-environment-t4",
+          "sense": "still",
+          "context_uk": "Ялина на подвір'ї стара, і діти лазять на неї й тепер.",
+          "before_fi": "Vanha kuusi ",
+          "after_fi": " pihalla yli sata vuotta, ja lapset kiipeävät siihen yhä.",
+          "verb_fi": "kasvaa",
+          "forms_fi": {
+            "imperfekti": "kasvoi",
+            "perfekti": "on kasvanut",
+            "pluskvamperfekti": "oli kasvanut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Ялина росте тут уже понад сто років: on kasvanut."
+        }
+      ],
+      "own_fi": "Kerro kerrasta, jolloin sää yllätti sinut. Missä olit? Millainen sää oli ollut aikaisemmin? Mitä teit?",
+      "own_uk": "Розкажи, як тебе заскочила погода: де це було, якою вона була перед тим і що ти зробив (зробила).",
+      "again_uk": "Розкажи те саме знайомому, який збирається в ті місця: що сталося і як підготуватися до такої погоди.",
+      "delayed_check": {
+        "tenses": [
+          {
+            "id": "ta-environment-d1",
+            "sense": "still",
+            "context_uk": "Лід на озері стоїть і зараз.",
+            "before_fi": "Järvi ",
+            "after_fi": " jäässä joulukuusta asti.",
+            "verb_fi": "olla",
+            "forms_fi": {
+              "imperfekti": "oli",
+              "perfekti": "on ollut",
+              "pluskvamperfekti": "oli ollut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Від грудня й донині: on ollut."
+          },
+          {
+            "id": "ta-environment-d2",
+            "sense": "before",
+            "context_uk": "Гейккі дістався до дачі вже після бурі: половини даху не було.",
+            "before_fi": "Kun Heikki pääsi mökille, myrsky ",
+            "after_fi": " puolet katosta.",
+            "verb_fi": "viedä",
+            "forms_fi": {
+              "imperfekti": "vei",
+              "perfekti": "on vienyt",
+              "pluskvamperfekti": "oli vienyt"
+            },
+            "accepted_fi": [],
+            "why_uk": "Буря знесла пів даху ще до його приїзду: oli vienyt."
+          },
+          {
+            "id": "ta-environment-d3",
+            "sense": "then",
+            "context_uk": "Дерева посаджено минулої весни.",
+            "before_fi": "Viime keväänä Heikki ",
+            "after_fi": " pihalle kaksi omenapuuta.",
+            "verb_fi": "istuttaa",
+            "forms_fi": {
+              "imperfekti": "istutti",
+              "perfekti": "on istuttanut",
+              "pluskvamperfekti": "oli istuttanut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Розповідаємо, що було минулої весни: istutti."
+          }
+        ],
+        "own_fi": "Kerro, miten kohtasit eläimen luonnossa tai kaupungissa. Missä olit? Mitä olit tekemässä? Mitä eläin teki ja mitä sinä teit?",
+        "own_uk": "Розкажи, як ти зустрів (зустріла) тварину в природі або в місті: де це було, що ти саме робив (робила), що зробила тварина й що – ти."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kertomukset",
+        "content_hash": "sha256:f707b0223f4caf1cc5c592a24e5044ed0a0a06f7ce842f7329764dc4c5d05b8d"
+      }
+    },
+    {
+      "id": "ta-society",
+      "level": "B1",
+      "place": "society",
+      "title_uk": "Гаманець в автобусі",
+      "story": {
+        "id": "ta-society-story",
+        "teller_fi": "Omar",
+        "situation_uk": "Омар розповідає на курсі, як шукав власницю гаманця.",
+        "text_fi": "Löysin eräänä aamuna bussista paksun lompakon. Siinä oli paljon rahaa mutta ei puhelinnumeroa. Kortissa oli kuitenkin nimi Aino Laine. Muistin, että olin nähnyt saman nimen viikkoa aikaisemmin kirjaston ilmoitustaululla. Menin katsomaan, ja ilmoitus oli siellä vielä. Aino Laine etsi kadonnutta kissaansa. Soitin ilmoituksen numeroon, ja vanha rouva vastasi. Hän ei ollut vielä edes huomannut, että lompakko oli poissa. Vein lompakon hänelle samana iltana. Kissakin oli tullut kotiin, jo edellisenä yönä.",
+        "translation_uk": "Одного ранку я знайшов в автобусі товстий гаманець. Грошей у ньому було багато, а номера телефону – ніякого. Але на картці було ім'я: Айно Лайне. Я згадав, що тижнем раніше бачив те саме ім'я на дошці оголошень у бібліотеці. Я пішов подивитися, і оголошення ще висіло. Айно Лайне шукала свого зниклого кота. Я набрав номер з оголошення, і відповіла літня пані. Вона ще навіть не помітила, що гаманця немає. Того ж вечора я відніс їй гаманець. Кіт теж уже був удома – повернувся ще попередньої ночі.",
+        "events": [
+          {
+            "fi": "Omar näkee Ainon ilmoituksen kirjastossa.",
+            "evidence_fi": "olin nähnyt saman nimen viikkoa aikaisemmin"
+          },
+          {
+            "fi": "Kissa tulee kotiin.",
+            "evidence_fi": "Kissakin oli tullut kotiin"
+          },
+          {
+            "fi": "Omar löytää lompakon.",
+            "evidence_fi": "Löysin eräänä aamuna bussista paksun lompakon"
+          },
+          {
+            "fi": "Omar soittaa Ainolle.",
+            "evidence_fi": "Soitin ilmoituksen numeroon"
+          },
+          {
+            "fi": "Omar vie lompakon Ainolle.",
+            "evidence_fi": "Vein lompakon hänelle samana iltana"
+          }
+        ],
+        "shown": [
+          4,
+          2,
+          0,
+          3,
+          1
+        ],
+        "links_fi": [
+          "eräänä aamuna",
+          "olin nähnyt",
+          "viikkoa aikaisemmin",
+          "ei ollut vielä edes huomannut",
+          "samana iltana",
+          "jo edellisenä yönä"
+        ]
+      },
+      "tenses": [
+        {
+          "id": "ta-society-t1",
+          "sense": "still",
+          "context_uk": "Омар волонтерить у кав'ярні чотири роки й не збирається йти.",
+          "before_fi": "Omar ",
+          "after_fi": " vapaaehtoisena samassa kahvilassa neljä vuotta ja haluaa jatkaa.",
+          "verb_fi": "toimia",
+          "forms_fi": {
+            "imperfekti": "toimi",
+            "perfekti": "on toiminut",
+            "pluskvamperfekti": "oli toiminut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Він допомагає там уже чотири роки: on toiminut."
+        },
+        {
+          "id": "ta-society-t2",
+          "sense": "then",
+          "context_uk": "Минулі вибори вже відбулися.",
+          "before_fi": "Viime vaaleissa Omar ",
+          "after_fi": " ensimmäistä kertaa.",
+          "verb_fi": "äänestää",
+          "forms_fi": {
+            "imperfekti": "äänesti",
+            "perfekti": "on äänestänyt",
+            "pluskvamperfekti": "oli äänestänyt"
+          },
+          "accepted_fi": [],
+          "why_uk": "Розповідаємо, що було на тих виборах: äänesti."
+        },
+        {
+          "id": "ta-society-t3",
+          "sense": "before",
+          "context_uk": "Папери Омар прочитав удома, ще до зборів.",
+          "before_fi": "Kun kokous alkoi, Omar ",
+          "after_fi": " kaikki paperit.",
+          "verb_fi": "lukea",
+          "forms_fi": {
+            "imperfekti": "luki",
+            "perfekti": "on lukenut",
+            "pluskvamperfekti": "oli lukenut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Прочитано до початку зборів: oli lukenut."
+        },
+        {
+          "id": "ta-society-t4",
+          "sense": "so_far",
+          "context_uk": "Товариство допомагає людям і сьогодні.",
+          "before_fi": "Yhdistys ",
+          "after_fi": " jo tuhansia ihmisiä ja auttaa yhä.",
+          "verb_fi": "auttaa",
+          "forms_fi": {
+            "imperfekti": "auttoi",
+            "perfekti": "on auttanut",
+            "pluskvamperfekti": "oli auttanut"
+          },
+          "accepted_fi": [],
+          "why_uk": "Рахуємо донині, і допомога триває: on auttanut."
+        }
+      ],
+      "own_fi": "Kerro tilanteesta, jossa autoit jotakuta tuntematonta. Mitä oli tapahtunut? Mitä teit? Miten ihminen reagoi?",
+      "own_uk": "Розкажи, як ти допоміг (допомогла) незнайомій людині: що сталося, що ти зробив (зробила) і як людина відреагувала.",
+      "again_uk": "Тепер почни з кінця: спершу скажи, чим усе скінчилося, а потім – що сталося перед тим (oli + kadonnut).",
+      "delayed_check": {
+        "tenses": [
+          {
+            "id": "ta-society-d1",
+            "sense": "before",
+            "context_uk": "Настав останній день подання, а в анкеті було заповнено тільки першу сторінку.",
+            "before_fi": "Kun hakuajan viimeinen päivä tuli, Omar ",
+            "after_fi": " vasta lomakkeen ensimmäisen sivun.",
+            "verb_fi": "täyttää",
+            "forms_fi": {
+              "imperfekti": "täytti",
+              "perfekti": "on täyttänyt",
+              "pluskvamperfekti": "oli täyttänyt"
+            },
+            "accepted_fi": [],
+            "why_uk": "Першу сторінку заповнено раніше: oli täyttänyt."
+          },
+          {
+            "id": "ta-society-d2",
+            "sense": "then",
+            "context_uk": "Торік бібліотеку неподалік закрили, а нову відкрили в центрі.",
+            "before_fi": "Viime vuonna kaupunki ",
+            "after_fi": " lähikirjaston ja avasi uuden keskustaan.",
+            "verb_fi": "sulkea",
+            "forms_fi": {
+              "imperfekti": "sulki",
+              "perfekti": "on sulkenut",
+              "pluskvamperfekti": "oli sulkenut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Дві події минулого року: sulki … ja avasi."
+          },
+          {
+            "id": "ta-society-d3",
+            "sense": "still",
+            "context_uk": "Омар оселився в цьому місті 2019 року й живе тут досі.",
+            "before_fi": "Omar ",
+            "after_fi": " tässä kaupungissa vuodesta 2019.",
+            "verb_fi": "asua",
+            "forms_fi": {
+              "imperfekti": "asui",
+              "perfekti": "on asunut",
+              "pluskvamperfekti": "oli asunut"
+            },
+            "accepted_fi": [],
+            "why_uk": "Від 2019 року й донині: on asunut."
+          }
+        ],
+        "own_fi": "Kerro kerrasta, jolloin hoidit jonkin asian itse suomeksi ensimmäistä kertaa, esimerkiksi virastossa tai pankissa. Mitä asia koski? Miten olit valmistautunut? Miten siinä kävi?",
+        "own_uk": "Розкажи, як ти вперше сам (сама) залагодив (залагодила) якусь справу фінською: яку саме, як ти готувався (готувалася) і що вийшло."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kertomukset",
+        "content_hash": "sha256:68f9942035fadf281bf37be531876f4e8e297c2c685fdc185cc82dede630a3bf"
+      }
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Stories of 25-60 seconds that people tell about something that happened, for LEARN «Розкажи, як було». Not an exam recording.",
+  "texts": "learning/exercises/b1/speaking/told-stories-v1.json",
+  "synthetic": true,
+  "speakers": 1,
+  "checked_by_ear": false,
+  "voice": {
+    "name": "Piper fi-harri-low",
+    "model_sha256": "208847719a1906e2af69dfabc3be4f192536beb1394e253e294690a8ea239853",
+    "sample_rate_hz": 16000,
+    "source": "https://github.com/rhasspy/piper/releases/tag/v0.0.2",
+    "dataset_licence": "CC0-1.0"
+  },
+  "limits": "One synthetic voice reads every teller, women and men alike: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
+  "sentences": "[start, end] of each sentence in seconds, in the order of the text",
+  "total_seconds": 363.11,
+  "total_bytes": 1745896,
+  "items": [
+    {
+      "id": "ta-identity-story",
+      "level": "B1",
+      "path": "assets/audio/told-stories/ta-identity-story.ogg",
+      "duration_seconds": 38.43,
+      "bytes": 184921,
+      "sha256": "16ae36b0237fe814ad99b45e49734262ac7046c7cb8aa8fbcaa981eed2eb2c2a",
+      "text_sha256": "67be9332561e8b3da8d2add383c981a05f578d019ea598e5800d42366837ba9e",
+      "sentences": [
+        [
+          0.0,
+          4.82
+        ],
+        [
+          5.27,
+          7.68
+        ],
+        [
+          8.13,
+          12.48
+        ],
+        [
+          12.93,
+          17.27
+        ],
+        [
+          17.72,
+          21.32
+        ],
+        [
+          21.77,
+          28.11
+        ],
+        [
+          28.56,
+          29.77
+        ],
+        [
+          30.22,
+          34.32
+        ],
+        [
+          34.77,
+          38.43
+        ]
+      ]
+    },
+    {
+      "id": "ta-housing-story",
+      "level": "B1",
+      "path": "assets/audio/told-stories/ta-housing-story.ogg",
+      "duration_seconds": 42.85,
+      "bytes": 204431,
+      "sha256": "9554b526ac4b31445fc2017a8a49c7f455f6c685fbdd57a53f4e356449f0ed5c",
+      "text_sha256": "9a885dcdada4b2984b0731dbfbb475ac2b9df58831e5333d475524658353086f",
+      "sentences": [
+        [
+          0.0,
+          3.66
+        ],
+        [
+          4.11,
+          7.89
+        ],
+        [
+          8.34,
+          12.8
+        ],
+        [
+          13.25,
+          17.21
+        ],
+        [
+          17.66,
+          21.66
+        ],
+        [
+          22.11,
+          26.97
+        ],
+        [
+          27.42,
+          31.82
+        ],
+        [
+          32.27,
+          34.73
+        ],
+        [
+          35.18,
+          39.44
+        ],
+        [
+          39.89,
+          42.85
+        ]
+      ]
+    },
+    {
+      "id": "ta-services-story",
+      "level": "B1",
+      "path": "assets/audio/told-stories/ta-services-story.ogg",
+      "duration_seconds": 42.31,
+      "bytes": 206043,
+      "sha256": "4f86a3cad1e7eac44ce63abac64e89ed9f1f1664fdf6c80c74cbef7f78a54b1c",
+      "text_sha256": "d94bee04e5706027132a14ee4c28fce9ee6fe169042f407f12ef6b9688021579",
+      "sentences": [
+        [
+          0.0,
+          5.17
+        ],
+        [
+          5.62,
+          10.48
+        ],
+        [
+          10.93,
+          14.66
+        ],
+        [
+          15.11,
+          18.61
+        ],
+        [
+          19.06,
+          23.45
+        ],
+        [
+          23.9,
+          27.15
+        ],
+        [
+          27.6,
+          29.55
+        ],
+        [
+          30.0,
+          36.0
+        ],
+        [
+          36.45,
+          39.31
+        ],
+        [
+          39.76,
+          42.31
+        ]
+      ]
+    },
+    {
+      "id": "ta-culture-story",
+      "level": "B1",
+      "path": "assets/audio/told-stories/ta-culture-story.ogg",
+      "duration_seconds": 35.52,
+      "bytes": 170241,
+      "sha256": "d5fab7858afa4d6ee69250ba17e15100092e1c529fb616e9b2b0be9aa3e1c503",
+      "text_sha256": "95c6ae087990c800d34b4709de2a5d74df1ef733dda1c2cbd5ef2e8bd94f5952",
+      "sentences": [
+        [
+          0.0,
+          2.98
+        ],
+        [
+          3.43,
+          7.7
+        ],
+        [
+          8.15,
+          11.6
+        ],
+        [
+          12.05,
+          15.27
+        ],
+        [
+          15.72,
+          19.86
+        ],
+        [
+          20.31,
+          23.67
+        ],
+        [
+          24.12,
+          28.94
+        ],
+        [
+          29.39,
+          32.37
+        ],
+        [
+          32.82,
+          35.52
+        ]
+      ]
+    },
+    {
+      "id": "ta-travel-story",
+      "level": "B1",
+      "path": "assets/audio/told-stories/ta-travel-story.ogg",
+      "duration_seconds": 42.64,
+      "bytes": 202946,
+      "sha256": "290a160c01a734cb877d1466e88b25daec67649dfd54262aeecccb3aece7b413",
+      "text_sha256": "ad95d47f626625b4d0e40158beb37dfe9a892fac739170500857ab3a5202ba3a",
+      "sentences": [
+        [
+          0.0,
+          4.22
+        ],
+        [
+          4.67,
+          8.18
+        ],
+        [
+          8.63,
+          13.04
+        ],
+        [
+          13.49,
+          18.33
+        ],
+        [
+          18.78,
+          20.81
+        ],
+        [
+          21.26,
+          24.94
+        ],
+        [
+          25.39,
+          29.12
+        ],
+        [
+          29.57,
+          32.57
+        ],
+        [
+          33.02,
+          36.74
+        ],
+        [
+          37.19,
+          39.57
+        ],
+        [
+          40.02,
+          42.64
+        ]
+      ]
+    },
+    {
+      "id": "ta-health-story",
+      "level": "B1",
+      "path": "assets/audio/told-stories/ta-health-story.ogg",
+      "duration_seconds": 40.5,
+      "bytes": 194990,
+      "sha256": "f9250c3efbd0559ca82770b67d6f962bd2c52bfe9ba31e04c1b02e61e213d443",
+      "text_sha256": "8e5354dee70a8471e6f25e6bd6b9fb226e64b4d0737650f28ecd5a49faba1449",
+      "sentences": [
+        [
+          0.0,
+          3.55
+        ],
+        [
+          4.0,
+          8.42
+        ],
+        [
+          8.87,
+          13.2
+        ],
+        [
+          13.65,
+          19.57
+        ],
+        [
+          20.02,
+          25.19
+        ],
+        [
+          25.64,
+          30.12
+        ],
+        [
+          30.57,
+          32.8
+        ],
+        [
+          33.25,
+          36.69
+        ],
+        [
+          37.14,
+          40.5
+        ]
+      ]
+    },
+    {
+      "id": "ta-work-story",
+      "level": "B1",
+      "path": "assets/audio/told-stories/ta-work-story.ogg",
+      "duration_seconds": 45.55,
+      "bytes": 219137,
+      "sha256": "6f35ef0c569cbec26e8f434b227f75a009e6d03062b097feac83a9f4867d6f31",
+      "text_sha256": "31fade4557e2e56dc38d493932ba8b89cb3a23c959b7755014d06516026237f1",
+      "sentences": [
+        [
+          0.0,
+          4.3
+        ],
+        [
+          4.75,
+          10.5
+        ],
+        [
+          10.95,
+          15.33
+        ],
+        [
+          15.78,
+          20.02
+        ],
+        [
+          20.47,
+          23.4
+        ],
+        [
+          23.85,
+          28.7
+        ],
+        [
+          29.15,
+          31.69
+        ],
+        [
+          32.14,
+          36.17
+        ],
+        [
+          36.62,
+          41.39
+        ],
+        [
+          41.84,
+          45.55
+        ]
+      ]
+    },
+    {
+      "id": "ta-environment-story",
+      "level": "B1",
+      "path": "assets/audio/told-stories/ta-environment-story.ogg",
+      "duration_seconds": 36.83,
+      "bytes": 178509,
+      "sha256": "ac16dfda13a871f23eee137d8d8c9c73a21985ad8a310e2d49ad71b797556655",
+      "text_sha256": "4aa819e12e7d387847b68e56632cb606445038588ff790af5bf8d7515ff30db1",
+      "sentences": [
+        [
+          0.0,
+          2.45
+        ],
+        [
+          2.9,
+          5.44
+        ],
+        [
+          5.89,
+          9.92
+        ],
+        [
+          10.37,
+          13.53
+        ],
+        [
+          13.98,
+          17.24
+        ],
+        [
+          17.69,
+          21.82
+        ],
+        [
+          22.27,
+          25.98
+        ],
+        [
+          26.43,
+          30.73
+        ],
+        [
+          31.18,
+          33.62
+        ],
+        [
+          34.07,
+          36.83
+        ]
+      ]
+    },
+    {
+      "id": "ta-society-story",
+      "level": "B1",
+      "path": "assets/audio/told-stories/ta-society-story.ogg",
+      "duration_seconds": 38.48,
+      "bytes": 184678,
+      "sha256": "f76bb6d367477f7c6b598443071de90b2fc1dd1758e23e0d212eee6b55f44570",
+      "text_sha256": "0f7bd05b011225cc6c278f70297e8d587d5ee5fa80ff702ae80141e2f68873cd",
+      "sentences": [
+        [
+          0.0,
+          3.65
+        ],
+        [
+          4.1,
+          7.51
+        ],
+        [
+          7.96,
+          10.64
+        ],
+        [
+          11.09,
+          17.21
+        ],
+        [
+          17.66,
+          20.81
+        ],
+        [
+          21.26,
+          23.74
+        ],
+        [
+          24.19,
+          27.93
+        ],
+        [
+          28.38,
+          31.98
+        ],
+        [
+          32.43,
+          34.77
+        ],
+        [
+          35.22,
+          38.48
+        ]
+      ]
+    }
+  ]
+}
