@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "created_at": "2026-12-21",
+  "created_at": "2026-12-23",
   "format": "exam_only_bank_and_practice_forms",
   "rights": "original project texts written for these practice forms; no external or official exam text or audio",
   "not_official_yki": true,
@@ -200,7 +200,7 @@
           "prompt_fi": "Mitä ravintola tekee, jos hakijalla ei ole hygieniapassia?",
           "options_fi": [
             "Se ei ota häntä töihin.",
-            "Se antaa hänen työskennellä ilman passia.",
+            "Se antaa hänen työskennellä ensimmäiset viikot ilman passia.",
             "Se maksaa testin, jonka voi suorittaa toukokuussa."
           ],
           "correct_index": 2
@@ -214,8 +214,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-exam",
-        "content_hash": "sha256:fc68cc13a5d71debc22eb11d49868303831d9cc4239567bf20e38cde875df0b4"
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:a717cb38a029ff01cf4e435233498c2a004bfa4c235d74e3903d59b3e43b3ba2"
       }
     },
     {
@@ -229,8 +229,8 @@
           "prompt_fi": "Mitä asukkaan pitää tehdä ennen korjausta?",
           "options_fi": [
             "Viedä kaikki tavarat pois parvekkeelta",
-            "Maalata parvekkeen kaide",
-            "Muuttaa pois kolmeksi viikoksi"
+            "Maalata parvekkeen kaide ja pestä ikkunat",
+            "Muuttaa muualle kolmeksi viikoksi"
           ],
           "correct_index": 0
         },
@@ -255,8 +255,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-exam",
-        "content_hash": "sha256:ad5f4ac2f94438c44d775c3e74fdcfccefc7860bea114b4d58311e49d35cee90"
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:99c5649fe19caa94e1e0bcbf741eb52efe9af607757fcb92aee5a878d744cc3b"
       }
     },
     {
@@ -288,7 +288,7 @@
           "options_fi": [
             "Koska vanhemmat eivät hyväksy sitä",
             "Koska yksinäinen lapsi tarvitsee välitunnilla muuta tekemistä",
-            "Koska opettajat eivät ehdi valvoa välitunteja"
+            "Koska opettajat eivät ehdi valvoa kaikkia lapsia välitunnilla"
           ],
           "correct_index": 1
         },
@@ -301,8 +301,274 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-exam",
-        "content_hash": "sha256:4c62e5ae0f77625015a72ac1a5c1947fdc143c8d88f075880596ed82b7062d70"
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:5b98cfe248955a5e0ff8b4e54168a1dec3679988a886ac36eadad8bce1e3c895"
+      }
+    },
+    {
+      "id": "ex3-r-kaupunkipyorat",
+      "title_fi": "Kaupunkipyörät palaavat kaduille",
+      "text_fi": "Kaupunkipyörät palaavat kaduille tiistaina 13.4. Pyöriä on tänä vuonna 400 ja asemia 45. Uusia asemia on rakennettu yliopiston ja sairaalan lähelle.\n\nPyörän lainaamiseen tarvitset puhelinsovelluksen. Rekisteröidy sovelluksessa ja valitse, maksatko koko kaudesta vai yhdestä päivästä. Kausimaksu on 30 euroa ja päivämaksu 5 euroa. Hintaan kuuluu rajaton määrä matkoja, mutta yksi matka saa kestää enintään 30 minuuttia. Jos matka kestää pidempään, jokaisesta alkavasta puolesta tunnista maksetaan yksi euro.\n\nPyörän voi palauttaa mille tahansa asemalle. Jos asema on täynnä, sovellus näyttää lähimmän aseman, jolla on tilaa, ja saat kymmenen minuuttia lisäaikaa ilman maksua. Varmista aina, että pyörä lukittuu. Muuten matka jatkuu, ja maksat siitä.\n\nPyöriä saavat käyttää kaikki 15 vuotta täyttäneet. Suosittelemme kypärää, mutta sitä ei saa lainaksi asemilta. Jos pyörässä on vika, käännä satula taaksepäin ja ilmoita viasta sovelluksessa. Näin seuraava käyttäjä tietää, ettei pyörää kannata ottaa.\n\nKausi päättyy lokakuun lopussa.",
+      "questions": [
+        {
+          "id": "ex3-r-kaupunkipyorat-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mitä päivämaksulla saa?",
+          "options_fi": [
+            "Yhden matkan, joka kestää enintään 30 minuuttia",
+            "Niin monta enintään 30 minuutin matkaa kuin haluaa",
+            "Pyörän käyttöönsä koko päiväksi ilman aikarajaa"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "ex3-r-kaupunkipyorat-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mitä tapahtuu, jos pyörä ei lukitu, kun sen palauttaa?",
+          "options_fi": [
+            "Matka jatkuu, ja käyttäjä maksaa siitä.",
+            "Käyttäjä saa kymmenen minuuttia lisäaikaa.",
+            "Sovellus ohjaa käyttäjän toiselle asemalle."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "ex3-r-kaupunkipyorat-q3",
+          "type": "true_false",
+          "statement_fi": "Kypärän voi lainata asemalta.",
+          "answer": false
+        },
+        {
+          "id": "ex3-r-kaupunkipyorat-q4",
+          "type": "open",
+          "prompt_fi": "Miksi rikkinäisen pyörän satula pitää kääntää taaksepäin?",
+          "model_answer_fi": "Jotta seuraava käyttäjä tietää, että pyörässä on vika."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:e70c1db30e91a75927f92010ad9b2823576936ba89a34bb5a981ba7ca547dfb3"
+      }
+    },
+    {
+      "id": "ex3-r-toimisto-muuttaa",
+      "title_fi": "Toimisto muuttaa: ohjeet henkilökunnalle",
+      "text_fi": "Hei kaikki!\n\nToimistomme muuttaa uusiin tiloihin Satamakadulle viikolla 35. Muuttopäivä on torstai 2.9., ja uudessa toimistossa aloitamme maanantaina 6.9. Perjantaina 3.9. kaikki tekevät töitä kotona, koska uusiin tiloihin asennetaan silloin verkkoa ja puhelimia.\n\nPakkaa omat tavarasi keskiviikkoiltaan mennessä. Jokainen saa kaksi muuttolaatikkoa. Kirjoita laatikon kylkeen nimesi ja uuden työpisteesi numero, jonka löydät liitteenä olevasta pohjapiirroksesta. Tietokonetta ei pakata laatikkoon, vaan otat sen mukaasi kotiin. Näytöt, tuolit ja pöydät siirtää muuttofirma.\n\nUudet tilat ovat pienemmät kuin nykyiset. Siksi osa vanhoista huonekaluista jää yli, ja henkilökunta saa ostaa niitä halvalla. Lista on kahvihuoneen ovessa, ja tavaran saa se, joka varaa sen ensin. Paperit, joissa on asiakkaiden tietoja, laitetaan lukittuun keräysastiaan, ei tavalliseen paperinkeräykseen.\n\nSatamakadulla ei ole omaa pysäköintialuetta, mutta raitiovaunupysäkki on aivan oven edessä. Pyörille on lukittava varasto. Uudet avainkortit jaetaan muuttopäivänä, ja vanha kortti palautetaan samalla.\n\nKysymyksiin vastaa Riikka toimistopalveluista.",
+      "questions": [
+        {
+          "id": "ex3-r-toimisto-muuttaa-q1",
+          "type": "single_choice",
+          "prompt_fi": "Missä henkilökunta tekee töitä perjantaina 3.9.?",
+          "options_fi": [
+            "Vanhassa toimistossa",
+            "Uudessa toimistossa",
+            "Kotona"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "ex3-r-toimisto-muuttaa-q2",
+          "type": "true_false",
+          "statement_fi": "Työntekijän pitää pakata tietokoneensa muuttolaatikkoon.",
+          "answer": false
+        },
+        {
+          "id": "ex3-r-toimisto-muuttaa-q3",
+          "type": "true_false",
+          "statement_fi": "Työntekijät voivat ostaa vanhan toimiston huonekaluja.",
+          "answer": true
+        },
+        {
+          "id": "ex3-r-toimisto-muuttaa-q4",
+          "type": "open",
+          "prompt_fi": "Mihin pitää laittaa paperit, joissa on asiakkaiden tietoja?",
+          "model_answer_fi": "Lukittuun keräysastiaan."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:a13f4016c75d944b6a490c1518d843f86019ae5f8ede93113105808e0c024164"
+      }
+    },
+    {
+      "id": "ex3-r-harrastusmaksut",
+      "title_fi": "Lukijalta: Harrastus ei saa olla kiinni rahasta",
+      "text_fi": "Poikani aloitti viime syksynä jalkapallon. Kausimaksu oli 480 euroa, ja lisäksi maksoimme kengät, peliasun ja matkat turnauksiin. Meidän perheellemme se oli mahdollista, mutta moni pojan luokkakavereista jäi pois joukkueesta.\n\nKaupunki tarjoaa kyllä maksuttomia kerhoja koulupäivän jälkeen. Se on hyvä alku. Kerhot kuitenkin loppuvat, kun lapsi siirtyy yläkouluun, vaikka juuri silloin nuori tarvitsee kavereita ja tekemistä eniten.\n\nJotkut sanovat, että harrastukset ovat perheen oma asia eikä kaupungin pidä maksaa niitä. Ymmärrän ajatuksen, sillä kaupungilla on vähän rahaa. Mutta jos nuori istuu illat yksin kotona, ongelmat voivat tulla myöhemmin paljon kalliimmiksi.\n\nEn ehdota, että kaikki olisi ilmaista kaikille. Minusta seurat voisivat periä maksun perheen tulojen mukaan, ja kaupunki maksaisi loput. Lisäksi seurojen pitäisi lainata varusteita. Lapset kasvavat nopeasti, ja hyvätkin kengät jäävät pian pieniksi.\n\nHarrastus antaa lapselle ystäviä ja itseluottamusta. Siksi kenenkään ei pitäisi jäädä ulkopuolelle rahan takia.\n\nAntti, kahden lapsen isä",
+      "questions": [
+        {
+          "id": "ex3-r-harrastusmaksut-q1",
+          "type": "true_false",
+          "statement_fi": "Kaupungin maksuttomat kerhot loppuvat, kun lapsi siirtyy yläkouluun.",
+          "answer": true
+        },
+        {
+          "id": "ex3-r-harrastusmaksut-q2",
+          "type": "open",
+          "prompt_fi": "Miksi kaupungin kannattaa kirjoittajan mielestä tukea harrastuksia, vaikka rahaa on vähän?",
+          "model_answer_fi": "Koska yksin kotona olevan nuoren ongelmat voivat tulla myöhemmin paljon kalliimmiksi."
+        },
+        {
+          "id": "ex3-r-harrastusmaksut-q3",
+          "type": "single_choice",
+          "prompt_fi": "Mitä kirjoittaja ehdottaa?",
+          "options_fi": [
+            "Kaikkien harrastusten pitäisi olla ilmaisia.",
+            "Harrastusmaksun pitäisi riippua perheen tuloista.",
+            "Kaupungin pitäisi lopettaa koulujen maksuttomat kerhot."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "ex3-r-harrastusmaksut-q4",
+          "type": "single_choice",
+          "prompt_fi": "Miksi seurojen pitäisi kirjoittajan mielestä lainata varusteita?",
+          "options_fi": [
+            "Koska lapset vaihtavat usein harrastusta",
+            "Koska kaupoissa myydään huonoja varusteita",
+            "Koska varusteet jäävät lapsille nopeasti pieniksi"
+          ],
+          "correct_index": 2
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:bd515094a3d66dd8df3571073db3ff1d1327b86bb4b6f7cf065fd1fdc629cbd3"
+      }
+    },
+    {
+      "id": "ex4-r-ensiapukurssi",
+      "title_fi": "Opi auttamaan: ensiavun peruskurssi",
+      "text_fi": "Osaisitko auttaa, jos joku menettää kadulla tajuntansa? Ensiavun peruskurssilla opit, mitä pitää tehdä, ennen kuin ambulanssi tulee. Kurssi on tarkoitettu aikuisille, eikä aiempia taitoja tarvita.\n\nKurssi pidetään kahtena iltana, keskiviikkona 10.3. ja torstaina 11.3. kello 17–20.30. Suurin osa ajasta on käytännön harjoittelua pienissä ryhmissä, joten pukeudu mukaviin vaatteisiin. Opetus on suomeksi, mutta kirjallisen materiaalin saa myös englanniksi ja ukrainaksi.\n\nKurssi maksaa 65 euroa. Hintaan kuuluvat materiaali ja todistus, joka on voimassa kolme vuotta. Todistuksen saa vain, jos osallistuu kurssille molempina iltoina. Moni työnantaja korvaa kurssimaksun, joten asiaa kannattaa kysyä omalta esihenkilöltä.\n\nIlmoittaudu verkkosivuillamme viimeistään viikkoa ennen kurssia. Kurssille otetaan enintään 14 osallistujaa. Jos kurssi on täynnä, pääset jonoon, ja lähetämme sinulle tekstiviestin, kun paikka vapautuu. Jos et pääsekään kurssille, peru paikkasi viimeistään kolme päivää ennen kurssia. Muuten joudut maksamaan kurssin, vaikka et tulisi paikalle.\n\nKurssipaikka on paloaseman koulutustila, Asemakatu 3. Sisäänkäynti on pihan puolella.",
+      "questions": [
+        {
+          "id": "ex4-r-ensiapukurssi-q1",
+          "type": "true_false",
+          "statement_fi": "Todistuksen saa vain, jos on paikalla molempina iltoina.",
+          "answer": true
+        },
+        {
+          "id": "ex4-r-ensiapukurssi-q2",
+          "type": "single_choice",
+          "prompt_fi": "Milloin kurssille pitää viimeistään ilmoittautua?",
+          "options_fi": [
+            "Kolme päivää ennen kurssia",
+            "Viikkoa ennen kurssia",
+            "Ensimmäisenä kurssi-iltana"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "ex4-r-ensiapukurssi-q3",
+          "type": "single_choice",
+          "prompt_fi": "Mitä tapahtuu, jos kurssi on täynnä?",
+          "options_fi": [
+            "Ilmoittautuja siirretään seuraavalle kurssille.",
+            "Ilmoittautuja saa rahansa takaisin.",
+            "Ilmoittautuja saa viestin, kun paikka vapautuu."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "ex4-r-ensiapukurssi-q4",
+          "type": "open",
+          "prompt_fi": "Missä tapauksessa kurssi pitää maksaa, vaikka ei osallistuisi siihen?",
+          "model_answer_fi": "Jos ei peru paikkaansa viimeistään kolme päivää ennen kurssia."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:13eee898cb60184e0e3fac4c884ca55fbf500a50aca8f8cd1f2bf0b79f220801"
+      }
+    },
+    {
+      "id": "ex4-r-leipomo",
+      "title_fi": "Harrastuksesta tuli oma leipomo",
+      "text_fi": "Kun Irena Kowalska muutti Kajaaniin kuusi vuotta sitten, hän alkoi leipoa iltaisin leipää, koska hänellä oli ikävä kotimaansa makuja. Nyt hänellä on oma leipomo torin laidalla, ja lauantaisin jono ulottuu kadulle asti.\n\nAlku ei ollut helppo. Irena oli ollut kotimaassaan kirjanpitäjä, mutta Suomessa hän ei saanut alan töitä ilman sujuvaa suomea. Hän kävi suomen kurssilla ja siivosi samalla toimistoja. Leipää hän vei aluksi vain naapureille.\n\n– Yksi naapuri pyysi minua leipomaan tyttärensä häihin. Häiden jälkeen puhelin alkoi soida, hän kertoo nauraen.\n\nKunnan yritysneuvoja auttoi häntä tekemään suunnitelman ja hakemaan lainaa. Numerot eivät pelottaneet Irenaa, sillä kirjanpito oli hänelle tuttua. Vaikeinta oli löytää sopiva tila. Lopulta se löytyi vanhasta talosta, johon piti ensin rakentaa uusi ilmanvaihto.\n\nLeipomossa on nyt kolme työntekijää. Irena herää aamulla kello kolme, mutta sunnuntai on aina vapaa. Suomea hän on oppinut asiakkaiden kanssa enemmän kuin kurssilla.\n\n– Kurssilla opin kieliopin, tiskin takana rohkeuden, hän sanoo.\n\nEnsi vuonna Irena aikoo järjestää leivontailtoja, joissa voi oppia tekemään eri maiden leipää.",
+      "questions": [
+        {
+          "id": "ex4-r-leipomo-q1",
+          "type": "true_false",
+          "statement_fi": "Irena oli leipuri jo kotimaassaan.",
+          "answer": false
+        },
+        {
+          "id": "ex4-r-leipomo-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mistä Irenan yritys sai alkunsa?",
+          "options_fi": [
+            "Hän leipoi naapurin tyttären häihin.",
+            "Hän osti torin laidalta vanhan leipomon.",
+            "Hän sai kurssin jälkeen työpaikan leipomosta."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "ex4-r-leipomo-q3",
+          "type": "true_false",
+          "statement_fi": "Irenan aiemmasta ammatista oli hyötyä, kun hän perusti yrityksen.",
+          "answer": true
+        },
+        {
+          "id": "ex4-r-leipomo-q4",
+          "type": "open",
+          "prompt_fi": "Mikä oli yrityksen perustamisessa vaikeinta?",
+          "model_answer_fi": "Sopivan tilan löytäminen."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:8634bbe045774d98c71b6131b1a2ea7f0ef39ba8e549822a80c223644aec9cd4"
+      }
+    },
+    {
+      "id": "ex4-r-katupuut",
+      "title_fi": "Lukijalta: Puu ei ole pelkkä koriste",
+      "text_fi": "Kotikadultani kaadettiin viime keväänä kaksitoista vanhaa koivua, koska katua levennettiin. Tilalle istutettiin uusia puita. Ne ovat nyt minun pituisiani ja antavat kunnolla varjoa ehkä kolmenkymmenen vuoden päästä.\n\nYmmärrän, että kaupunki kasvaa ja liikenne tarvitsee tilaa. Silti puista puhutaan usein niin kuin ne olisivat pelkkä koriste. Viime kesän helteellä mittasin lämpötilan kahdella kadulla samana iltapäivänä. Vanhojen puiden alla oli 24 astetta, leveällä uudella kadulla 31. Naapurini, joka on yli 80-vuotias, ei lähde helteellä enää lainkaan ulos, koska matkalla kauppaan ei ole varjoa.\n\nJoku sanoo, että vanha puu voi kaatua myrskyssä auton päälle. Se on totta, ja huonokuntoinen puu pitää tietysti kaataa. Terve puu on kuitenkin eri asia.\n\nToivon kaupungilta kahta asiaa. Ensin pitäisi aina selvittää, voiko kadun suunnitella niin, että puut säilyvät. Jos puu on pakko kaataa, siitä pitäisi kertoa asukkaille hyvissä ajoin eikä vasta samana aamuna, kun sahat jo soivat.\n\nPuu ei äänestä eikä kirjoita lehteen. Siksi minä kirjoitan.\n\nHelena, Koivukatu",
+      "questions": [
+        {
+          "id": "ex4-r-katupuut-q1",
+          "type": "single_choice",
+          "prompt_fi": "Miksi vanhat koivut kaadettiin?",
+          "options_fi": [
+            "Koska ne olivat huonokuntoisia",
+            "Koska katua haluttiin leventää",
+            "Koska asukkaat pyysivät sitä"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "ex4-r-katupuut-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mitä kirjoittaja haluaa osoittaa lämpötilan mittaamisella?",
+          "options_fi": [
+            "Vanhat puut viilentävät katua helteellä.",
+            "Kesät ovat nykyään paljon kuumempia kuin ennen.",
+            "Uudet puut kasvavat liian hitaasti."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "ex4-r-katupuut-q3",
+          "type": "open",
+          "prompt_fi": "Miksi kirjoittajan naapuri ei lähde helteellä ulos?",
+          "model_answer_fi": "Koska matkalla kauppaan ei ole varjoa."
+        },
+        {
+          "id": "ex4-r-katupuut-q4",
+          "type": "true_false",
+          "statement_fi": "Kirjoittajan mielestä huonokuntoisen puun saa kaataa.",
+          "answer": true
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:03712d570e124dc6a1d7d483559919c38c071fe01bb53f4c19ebbc6ea43220a3"
       }
     }
   ],
@@ -329,7 +595,7 @@
           "type": "single_choice",
           "prompt_fi": "Mitä pihalle tulee huhtikuussa?",
           "options_fi": [
-            "Kaksi uutta sekajäteastiaa",
+            "Kaksi uutta sekajäteastiaa vanhojen lisäksi",
             "Astiat lasille ja metallille",
             "Astiat muovipakkauksille ja biojätteelle"
           ],
@@ -342,7 +608,7 @@
           "options_fi": [
             "Huoltoyhtiön toimistosta",
             "Ruokakaupasta",
-            "Ilmoitustaululta"
+            "Laatikosta, joka on ilmoitustaulun vieressä"
           ],
           "correct_index": 0
         },
@@ -371,8 +637,8 @@
       "script_sha256": "09eb84d0ca9b03a6fdc3ea850f55741e8ecf3864c155d24449eee84ddbf80dab",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-exam",
-        "content_hash": "sha256:871a52c7ae2ee13fa30855c674c9bd1b3cdfb3aa1bfdd797db7aba05857514dc"
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:2f5c6025e1bf0ae44496c918c2d3776c43a93150409acfea47c96b5ccac14d3e"
       }
     },
     {
@@ -420,7 +686,7 @@
           "prompt_fi": "Mitä matkustajat saavat maksutta?",
           "options_fi": [
             "Kahvin tai teen",
-            "Lounaan",
+            "Lounaan ravintolavaunussa",
             "Uuden lipun"
           ],
           "correct_index": 0
@@ -438,8 +704,8 @@
       "script_sha256": "ed04ee55917ce070e1a8de6c9b1336ba937b723fbaa88caaf7c10ae1e6a3b061",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-exam",
-        "content_hash": "sha256:f96bb9e98984b53a146a32cd90b152cd75bb94a753d5c8af7051c653efdda5dd"
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:dab73060d26592c88c51233a718dc115b2215efdd6d640dbd82f79d540b7b593"
       }
     },
     {
@@ -464,7 +730,7 @@
           "prompt_fi": "Miksi Petri soittaa asiakkaalle?",
           "options_fi": [
             "Koska pyörää ei voi korjata",
-            "Koska asiakas ei ole maksanut huoltoa",
+            "Koska asiakas on unohtanut hakea valmiin pyörän korjaamosta",
             "Koska hän tarvitsee asiakkaan luvan renkaan vaihtoon"
           ],
           "correct_index": 2
@@ -505,8 +771,8 @@
       "script_sha256": "6a7e7dc1597a9277c0b605f71748f15bd76d7fbc5fdf1024284edbf4f97f4a98",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-exam",
-        "content_hash": "sha256:27cfed0db4f494164ccd1e9204f3c5838362700321268a70f176c4cd6c650f89"
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:e2f3b3d5b0769afc11e305dafb97566263ad0584ab0e098d2863c40d03989b60"
       }
     },
     {
@@ -554,7 +820,7 @@
           "type": "single_choice",
           "prompt_fi": "Mitä pitää tehdä, jos sairaus kestää yli kolme päivää?",
           "options_fi": [
-            "Hankkia todistus, esimerkiksi etävastaanotolta",
+            "Hankkia todistus",
             "Tulla töihin ja kertoa asiasta esihenkilölle",
             "Odottaa kotona, että esihenkilö soittaa"
           ],
@@ -567,8 +833,8 @@
       "script_sha256": "74d011fc53a83d7541b5e3d0d66e759ee7a460908407d4be9dfb0df27391febf",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-exam",
-        "content_hash": "sha256:84a814c12b04523a537ba33ecc7d116d3ba8d6e29d200eeac714ee88b479da7a"
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:cbe2b721b531000adfa6e6b1a223be161ea06fb165e0d731d8e9db00edd40337"
       }
     },
     {
@@ -679,7 +945,7 @@
           "options_fi": [
             "Ruokatapahtuma järjestetään urheiluhallissa.",
             "Ruokatapahtuma perutaan.",
-            "Ruokatapahtuma siirtyy sunnuntaille."
+            "Ruokatapahtuma pidetään torilla vasta sunnuntaina."
           ],
           "correct_index": 0
         },
@@ -696,8 +962,388 @@
       "script_sha256": "ef71f3c1a2843ad915b45283b4377d2aabdd205d9d8c6172936a5330dbe4371e",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-21-exam",
-        "content_hash": "sha256:fed50918168c6dc92e2e5f86391b345c0019257246b87c7b076039df3d7a1328"
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:7dfd1a871c2a0eb668c8299c20928921057ec45e8ab74fed7561cb24b3c060b6"
+      }
+    },
+    {
+      "id": "ex3-l-nayttoaika",
+      "title_fi": "Viesti vuokranvälittäjältä",
+      "path": "assets/audio/exam/b1/ex3-l-nayttoaika.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice",
+      "segments_fi": [
+        "Hei, tässä on Lauri Nieminen Kotikulman vuokranvälityksestä. Asiani koskee asuntoa, josta lähetit meille hakemuksen. Et vastannut, joten jätän viestin.",
+        "Asunto on edelleen vapaa, ja voit tulla katsomaan sitä torstaina kello viisi. Osoite on Mäntytie kaksitoista, toinen kerros. Näytössä on samaan aikaan muitakin hakijoita, joten tule ajoissa.",
+        "Ilmoituksessa oli virhe. Siinä luki, että vesi kuuluu vuokraan, mutta se ei pidä paikkaansa. Vuokra on kuusisataaneljäkymmentä euroa kuussa, ja lisäksi vedestä maksetaan kaksikymmentä euroa henkilöä kohti.",
+        "Ota näyttöön mukaan henkilöllisyystodistus ja palkkatodistus. Jos olet opiskelija, opiskelutodistus riittää. Papereita ei tarvitse jättää meille, vaan otamme niistä kuvan.",
+        "Asuntoon voi muuttaa ensi kuun alussa. Lemmikit ovat sallittuja, mutta tupakkaa ei saa polttaa sisällä eikä parvekkeella.",
+        "Vastaamme kaikille hakijoille viimeistään ensi viikon keskiviikkona. Takuuvuokra on kahden kuukauden vuokra, ja se maksetaan, ennen kuin saat avaimet.",
+        "Jos torstai ei sovi sinulle, soita minulle huomenna ennen neljää. Kiitos, ja kuulemiin!"
+      ],
+      "questions": [
+        {
+          "id": "ex3-l-nayttoaika-q1",
+          "type": "true_false",
+          "statement_fi": "Torstaina asuntoa katsoo vain yksi hakija kerrallaan.",
+          "answer": false
+        },
+        {
+          "id": "ex3-l-nayttoaika-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mikä tieto ilmoituksessa oli väärin?",
+          "options_fi": [
+            "Asunnon osoite",
+            "Tieto vesimaksusta",
+            "Muuttopäivä"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "ex3-l-nayttoaika-q3",
+          "type": "true_false",
+          "statement_fi": "Asuntoon saa ottaa lemmikin.",
+          "answer": true
+        },
+        {
+          "id": "ex3-l-nayttoaika-q4",
+          "type": "single_choice",
+          "prompt_fi": "Milloin hakija saa tietää päätöksestä?",
+          "options_fi": [
+            "Heti näytössä",
+            "Huomenna ennen kello neljää",
+            "Viimeistään ensi viikolla"
+          ],
+          "correct_index": 2
+        }
+      ],
+      "duration_seconds": 80.96,
+      "bytes": 405099,
+      "sha256": "c64c8eabdd035298a2d2f9944b47423ad3a70828ddaabd171c8c4bee76318358",
+      "script_sha256": "d2c56ce5576c158753c5eeefe2acf986c13d1fc8178d28ccd48d32111aab9c5f",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:5149e6d867a444b17d21cf1175ba331a2b297ce206d1c6c1bab8a4a90a448fbe"
+      }
+    },
+    {
+      "id": "ex3-l-teatterikierros",
+      "title_fi": "Kierros teatterissa",
+      "path": "assets/audio/exam/b1/ex3-l-teatterikierros.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice",
+      "segments_fi": [
+        "Hyvää iltaa ja tervetuloa kaupunginteatteriin. Nimeni on Oskari, ja näytän teille tänään, mitä teatterissa tapahtuu ennen esitystä.",
+        "Kierros kestää noin tunnin. Aloitamme puvustamosta, jatkamme lavasteiden luo ja päädymme lopuksi suurelle näyttämölle. Portaita on paljon, mutta hissillä pääsee joka kerrokseen. Sanokaa vain, jos haluatte käyttää sitä.",
+        "Puvustamossa on yli kymmenentuhatta vaatetta, ja suurin osa niistä on tehty täällä. Vanhoja pukuja ei heitetä pois. Ne korjataan, ja niitä käytetään uusissa esityksissä. Vaatteisiin ei saa koskea, mutta kuvia saa ottaa.",
+        "Näyttämöllä kuvaaminen on kuitenkin kielletty. Siellä harjoitellaan uutta näytelmää, jonka ensi-ilta on vasta kuukauden päästä, eikä lavasteista haluta vielä kuvia nettiin.",
+        "Kierroksen lopussa voitte esittää kysymyksiä näyttelijä Mikko Rannalle. Hän on työskennellyt täällä kaksikymmentä vuotta, ja hänellä on monta hauskaa tarinaa.",
+        "Saatte tänään myös alennusta. Kun näytätte kierroksen lipun kassalla, seuraavan esityksen lippu maksaa viisi euroa vähemmän. Alennus on voimassa vain tänä iltana.",
+        "Jättäkää takit ja isot laukut tähän naulakkoon. Naulakko on maksuton, ja vartija on paikalla koko ajan. Lähdetään!"
+      ],
+      "questions": [
+        {
+          "id": "ex3-l-teatterikierros-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mitä teatterin vanhoille puvuille tehdään?",
+          "options_fi": [
+            "Ne myydään yleisölle kierroksen jälkeen.",
+            "Ne heitetään pois.",
+            "Ne korjataan ja käytetään uudelleen."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "ex3-l-teatterikierros-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mitä puvustamossa saa tehdä?",
+          "options_fi": [
+            "Ottaa kuvia",
+            "Kokeilla vaatteita",
+            "Ostaa vanhoja pukuja"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "ex3-l-teatterikierros-q3",
+          "type": "open",
+          "prompt_fi": "Miksi näyttämöllä ei saa kuvata?",
+          "model_answer_fi": "Koska uuden näytelmän lavasteista ei haluta vielä kuvia nettiin."
+        },
+        {
+          "id": "ex3-l-teatterikierros-q4",
+          "type": "true_false",
+          "statement_fi": "Alennuksen saa vain, jos ostaa lipun tänä iltana.",
+          "answer": true
+        }
+      ],
+      "duration_seconds": 87.2,
+      "bytes": 437679,
+      "sha256": "4c185286a54256fd31930f18f866d703927a13d5a22e62b31bcd5115d0926cc3",
+      "script_sha256": "1966f9b7b168647a5713b64139e602a73d070bda84b06eb04c5b91b57e9999e4",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:95214e44be5cd8e12142b93bba6831a2f09a14394c933dd9b76f6b72c8f030d9"
+      }
+    },
+    {
+      "id": "ex3-l-kansallispuisto",
+      "title_fi": "Kansallispuiston oppaan viikonloppuohjeet",
+      "path": "assets/audio/exam/b1/ex3-l-kansallispuisto.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice",
+      "segments_fi": [
+        "Hei, täällä puhuu opas Eero Saari Haukkajärven kansallispuistosta. Kerron, mitä viikonlopun retkeilijän kannattaa tietää.",
+        "Lauantaina on aurinkoista ja lämmintä. Sunnuntaina voi tulla ukkosta, joten pitkät retket kannattaa tehdä lauantaina.",
+        "Puistossa on nyt voimassa metsäpalovaroitus. Tulta ei saa tehdä missään, ei edes virallisilla nuotiopaikoilla. Retkikeitintä saa käyttää, kun se seisoo tukevasti kivellä tai hiekalla.",
+        "Järven ympäri kulkeva polku on osittain suljettu, koska siltaa korjataan. Kiertäkää pohjoisen kautta. Matka on silloin kaksi kilometriä pidempi, mutta näkymät ovat hienot.",
+        "Juomavettä saa vain opastuskeskuksesta, sillä retkeilyalueen kaivo on kuivunut. Täyttäkää siis pullot ennen lähtöä.",
+        "Puistossa ei ole roska-astioita. Kaikki, minkä tuotte mukananne, pitää myös viedä pois. Koirat ovat tervetulleita, mutta ne pidetään aina kytkettyinä.",
+        "Parkkipaikka on viikonloppuisin täynnä jo ennen kymmentä. Helpoimmin pääsette tänne bussilla numero seitsemänkymmentä, joka lähtee tunnin välein rautatieasemalta.",
+        "Opastuskeskus on auki kello yhdeksästä kuuteen. Sieltä saa myös kartan ilmaiseksi. Nähdään puistossa!"
+      ],
+      "questions": [
+        {
+          "id": "ex3-l-kansallispuisto-q1",
+          "type": "single_choice",
+          "prompt_fi": "Miksi pitkä retki kannattaa tehdä lauantaina?",
+          "options_fi": [
+            "Koska sunnuntaina voi olla ukkosta",
+            "Koska polku suljetaan sunnuntaina",
+            "Koska bussit eivät kulje sunnuntaina"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "ex3-l-kansallispuisto-q2",
+          "type": "true_false",
+          "statement_fi": "Nuotion saa tehdä virallisella nuotiopaikalla.",
+          "answer": false
+        },
+        {
+          "id": "ex3-l-kansallispuisto-q3",
+          "type": "open",
+          "prompt_fi": "Mistä retkeilijä saa juomavettä?",
+          "model_answer_fi": "Opastuskeskuksesta."
+        },
+        {
+          "id": "ex3-l-kansallispuisto-q4",
+          "type": "single_choice",
+          "prompt_fi": "Miten puistoon pääsee viikonloppuna helpoimmin?",
+          "options_fi": [
+            "Omalla autolla",
+            "Bussilla",
+            "Junalla"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "ex3-l-kansallispuisto-q5",
+          "type": "true_false",
+          "statement_fi": "Retkeilijä saa kartan maksutta.",
+          "answer": true
+        }
+      ],
+      "duration_seconds": 83.59,
+      "bytes": 422718,
+      "sha256": "08c3820ba81f2e4537a044d24d58eb74ac9d4938baab58b73d8d54d96b9f14fc",
+      "script_sha256": "b7cfbbb122c769f4523e7219f701354a0fbd611002753f9e6267f1774b015d6a",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:9e18e5c48ab169751e7db822a2bb9d763ee1cce3bc12507d0e0f8da9f8c2b462"
+      }
+    },
+    {
+      "id": "ex4-l-muuttofirma",
+      "title_fi": "Viesti muuttofirmasta",
+      "path": "assets/audio/exam/b1/ex4-l-muuttofirma.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice",
+      "segments_fi": [
+        "Hei, tässä on Petri Vainio Muuttopalvelu Ripeästä. Soitan perjantain muutosta, koska aikataulu muuttuu vähän.",
+        "Olimme sopineet, että tulemme kello yhdeksän. Päivän ensimmäinen muutto kestää kuitenkin pidempään kuin luulimme, joten tulemme vasta puoli yksitoista. Olen pahoillani. Saat laskusta kymmenen prosenttia alennusta.",
+        "Pakkaa pienet tavarat laatikoihin, ennen kuin tulemme. Kirjat kannattaa laittaa pieniin laatikoihin, sillä yksi laatikko saa painaa enintään kaksikymmentä kiloa.",
+        "Huonekaluja sinun ei tarvitse purkaa. Meillä on työkalut mukana. Puramme huonekalut ja kokoamme ne uudessa asunnossa.",
+        "Jääkaappi pitää tyhjentää ja sammuttaa jo torstai-iltana, jotta autoon ei valu vettä. Lamput ja taulut kannattaa kuljettaa omassa autossa, jos se on mahdollista.",
+        "Vakuutuksemme korvaa vahingot, jotka tapahtuvat kuljetuksen aikana. Se ei kuitenkaan korvaa rahaa eikä koruja, joten pidä ne itselläsi.",
+        "Haluaisin vielä tietää, onko uudessa talossa hissi. Vastaa viestillä tähän numeroon tänään ennen kuutta. Kiitos, ja nähdään perjantaina!"
+      ],
+      "questions": [
+        {
+          "id": "ex4-l-muuttofirma-q1",
+          "type": "single_choice",
+          "prompt_fi": "Miksi muuttofirma tulee myöhemmin kuin oli sovittu?",
+          "options_fi": [
+            "Koska auto on rikki",
+            "Koska edellinen muutto kestää pidempään",
+            "Koska kadulla ei ole paikkaa muuttoautolle"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "ex4-l-muuttofirma-q2",
+          "type": "true_false",
+          "statement_fi": "Asiakas saa alennusta.",
+          "answer": true
+        },
+        {
+          "id": "ex4-l-muuttofirma-q3",
+          "type": "true_false",
+          "statement_fi": "Asiakkaan pitää purkaa huonekalut ennen muuttoa.",
+          "answer": false
+        },
+        {
+          "id": "ex4-l-muuttofirma-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mitä jääkaapille pitää tehdä?",
+          "options_fi": [
+            "Se pitää tyhjentää ja sammuttaa.",
+            "Se pitää kuljettaa omassa autossa.",
+            "Se pitää siirtää valmiiksi oven viereen."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "duration_seconds": 75.92,
+      "bytes": 377304,
+      "sha256": "85cc9ac274a4777aad94a4efd4adfe8dba064fb23a15c48762aca9703e785483",
+      "script_sha256": "dae857f05af569ea9155a437e1fc481c4316dd3f5677c278ce2315bd0170619a",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:56c38e299b02866671a3f6d58ab378dc824b1daf6b52110e07f6f71b1139fb75"
+      }
+    },
+    {
+      "id": "ex4-l-liikuntaneuvoja",
+      "title_fi": "Liikuntaneuvojan puhe",
+      "path": "assets/audio/exam/b1/ex4-l-liikuntaneuvoja.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice",
+      "segments_fi": [
+        "Kiitos kutsusta. Olen liikuntaneuvoja Jussi Virta, ja puhun tänään siitä, miten liikunnan voi aloittaa, kun aikaa on vähän.",
+        "Moni aloittaa liian kovaa. Ensimmäisellä viikolla juostaan joka päivä, ja toisella viikolla jalat ovat niin kipeät, että lenkkarit jäävät kaappiin. Minun neuvoni on yksinkertainen: aloita niin kevyesti, että se tuntuu melkein liian helpolta.",
+        "Kymmenen minuutin kävely lounastauolla riittää alkuun. Kun olet kävellyt näin kaksi viikkoa, lisää viisi minuuttia. Keho tottuu hitaasti.",
+        "Valitse laji, josta pidät. Jos et viihdy kuntosalilla, älä osta sinne korttia. Myös tanssi, puutarhatyöt ja lumityöt ovat liikuntaa.",
+        "Sovi liikunnasta jonkun kanssa. Kun kaveri odottaa ulkona, on vaikea jäädä sohvalle.",
+        "Tässä talossa toimii myös kävelyryhmä. Se kokoontuu tiistaisin kello kuusi pääoven edessä. Ryhmä on maksuton, eikä siihen tarvitse ilmoittautua.",
+        "Jos sinulla on jokin sairaus tai käytät säännöllisesti lääkkeitä, keskustele ensin lääkärin tai hoitajan kanssa.",
+        "Ja muista nukkua. Väsynyt ihminen ei jaksa liikkua. Nyt on aikaa kysymyksille."
+      ],
+      "questions": [
+        {
+          "id": "ex4-l-liikuntaneuvoja-q1",
+          "type": "single_choice",
+          "prompt_fi": "Minkä virheen monet tekevät neuvojan mielestä?",
+          "options_fi": [
+            "He liikkuvat alussa liikaa.",
+            "He valitsevat liian kalliin lajin.",
+            "He liikkuvat aina yksin."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "ex4-l-liikuntaneuvoja-q2",
+          "type": "open",
+          "prompt_fi": "Kuinka pitkä kävely riittää neuvojan mielestä alkuun?",
+          "model_answer_fi": "Kymmenen minuutin kävely."
+        },
+        {
+          "id": "ex4-l-liikuntaneuvoja-q3",
+          "type": "single_choice",
+          "prompt_fi": "Mitä neuvoja sanoo kuntosalista?",
+          "options_fi": [
+            "Se on paras paikka aloittaa liikunta.",
+            "Kaikkien ei tarvitse käydä siellä.",
+            "Sinne kannattaa aina mennä kaverin kanssa."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "ex4-l-liikuntaneuvoja-q4",
+          "type": "true_false",
+          "statement_fi": "Kävelyryhmään pitää ilmoittautua etukäteen.",
+          "answer": false
+        }
+      ],
+      "duration_seconds": 78.36,
+      "bytes": 390616,
+      "sha256": "4bf087b9fa4c8958a50eac44e2429dbae22bd7f8e0f2ae10628da5c5459e936f",
+      "script_sha256": "dd5ee74bd3030e372c1742c0baf06a2862f01424339c3addb70b60d7e5202e64",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:09378a03781d9a7764b48b75430ca9507bfd4dbcc479e7d4e45d8efe7bbdf250"
+      }
+    },
+    {
+      "id": "ex4-l-paikallisuutiset",
+      "title_fi": "Paikallisuutiset",
+      "path": "assets/audio/exam/b1/ex4-l-paikallisuutiset.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice",
+      "segments_fi": [
+        "Kello on viisi, ja nyt kuullaan paikallisuutiset. Uutiset lukee Aki Lehto.",
+        "Kaupunginvaltuusto päätti eilen, että keskustan kirjasto pysyy nykyisessä talossa eikä muuta kauppakeskukseen. Talo korjataan ensi vuonna. Korjauksen aikana kirjasto toimii vanhassa postitalossa.",
+        "Rantatien uusi silta avataan autoille maanantaina, kaksi viikkoa suunniteltua aikaisemmin. Pyöräilijät ja jalankulkijat pääsevät sillalle vasta syyskuussa. Siihen asti he käyttävät väliaikaista siltaa.",
+        "Kaupunki etsii vapaaehtoisia, jotka haluavat ulkoilla ikäihmisten kanssa. Aiempaa kokemusta ei tarvita. Ensimmäinen koulutus on torstai-iltana kaupungintalolla.",
+        "Punkit ovat tänä keväänä liikkeellä tavallista aikaisemmin. Terveyskeskus muistuttaa, että iho kannattaa tarkistaa aina metsäretken jälkeen.",
+        "Jääkiekkojoukkue Kiekko voitti eilen viimeisen ottelunsa ja pääsi ylempään sarjaan. Voittoa juhlitaan torilla lauantaina kello kolme.",
+        "Ja lopuksi sää. Huomenna on pilvistä ja sataa välillä vettä, mutta viikonloppuna aurinko paistaa. Seuraavat uutiset kuullaan kello kuusi."
+      ],
+      "questions": [
+        {
+          "id": "ex4-l-paikallisuutiset-q1",
+          "type": "single_choice",
+          "prompt_fi": "Missä kirjasto toimii ensi vuonna?",
+          "options_fi": [
+            "Kauppakeskuksessa",
+            "Kaupungintalolla",
+            "Vanhassa postitalossa"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "ex4-l-paikallisuutiset-q2",
+          "type": "true_false",
+          "statement_fi": "Silta avataan autoille aikaisemmin kuin suunniteltiin.",
+          "answer": true
+        },
+        {
+          "id": "ex4-l-paikallisuutiset-q3",
+          "type": "open",
+          "prompt_fi": "Milloin jalankulkijat pääsevät uudelle sillalle?",
+          "model_answer_fi": "Syyskuussa."
+        },
+        {
+          "id": "ex4-l-paikallisuutiset-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mitä kaupungin vapaaehtoiset tekevät?",
+          "options_fi": [
+            "Opastavat matkailijoita",
+            "Ulkoilevat ikäihmisten kanssa",
+            "Siivoavat puistoja"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "ex4-l-paikallisuutiset-q5",
+          "type": "true_false",
+          "statement_fi": "Vapaaehtoisella pitää olla aiempaa kokemusta.",
+          "answer": false
+        }
+      ],
+      "duration_seconds": 78.4,
+      "bytes": 395185,
+      "sha256": "c814e43e04af9bf152e197944c14856a5e79fa85fee830dc02d8fd29ba907447",
+      "script_sha256": "10e3dfe5496a160cb031198776aa39d9a9bc1ea254a94445ae422fc881dec716",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:ebcad63b0d7883072704921a363abd94b7cce2e4c16638d4f7a0da6e545b547f"
       }
     }
   ],
@@ -793,6 +1439,100 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-21-exam",
         "content_hash": "sha256:72cf2bb83c886d682f58c58270c3c86fe0b1ef60a422b7d81e341e47a9b4f5dc"
+      }
+    },
+    {
+      "id": "ex3-w-lainattu-kamera",
+      "kind": "message",
+      "prompt_fi": "Lainasit ystävältäsi kameran matkaa varten, mutta kamera putosi ja meni rikki. Kirjoita ystävällesi viesti. Kerro, mitä tapahtui, pyydä anteeksi, ehdota, miten korvaat vahingon, ja ehdota, milloin voisitte tavata.",
+      "required_points_fi": [
+        "mitä tapahtui",
+        "anteeksipyyntö",
+        "vahingon korvaaminen",
+        "ehdotus tapaamisesta"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:73c89b6787a4a546782de1494ae9f75674cf90b92272d997efbec5d258dee848"
+      }
+    },
+    {
+      "id": "ex3-w-hotellin-aamiainen",
+      "kind": "formal",
+      "prompt_fi": "Yövyit viime viikonloppuna hotellissa. Olit maksanut huoneesta, johon kuului aamiainen, mutta aamiaista ei ollut lainkaan. Lisäksi naapurihuoneesta kuului musiikkia koko yön. Kerroit ongelmista vastaanotossa, mutta asia ei korjaantunut. Kirjoita hotellin asiakaspalveluun. Kerro, milloin yövyit hotellissa ja mikä oli vikana, kerro, mitä vastaanotossa sanottiin, ja kerro, mitä toivot hotellilta.",
+      "required_points_fi": [
+        "yöpymisen ajankohta",
+        "ongelmat",
+        "mitä vastaanotossa sanottiin",
+        "toive hotellille"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:5b7356cefa06e8a2f1288b6f7395c2dfd8051d9572d3c83e275c0c9ef2ec6eca"
+      }
+    },
+    {
+      "id": "ex3-w-kaupat-yolla",
+      "kind": "opinion",
+      "prompt_fi": "Paikallislehti kysyy lukijoilta, pitäisikö ruokakauppojen olla auki ympäri vuorokauden. Kirjoita mielipiteesi. Kerro kantasi, perustele se kahdella syyllä ja kerro, mitä asia merkitsisi kaupan työntekijöille.",
+      "required_points_fi": [
+        "selkeä kanta",
+        "kaksi perustelua",
+        "työntekijöiden näkökulma"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:84809ae0f9b30bb1374536aca3cd0f9ca38f0a266b223b9647b22887040ee1f0"
+      }
+    },
+    {
+      "id": "ex4-w-loytynyt-kissa",
+      "kind": "message",
+      "prompt_fi": "Löysit talosi rappukäytävästä kissan. Sen kaulassa on lappu, jossa on omistajan puhelinnumero, mutta kukaan ei vastaa puhelimeen. Kirjoita omistajalle viesti. Kerro, missä ja milloin löysit kissan, kerro, missä se on nyt ja miten se voi, ja ehdota, milloin omistaja voi hakea sen.",
+      "required_points_fi": [
+        "missä ja milloin löysit kissan",
+        "missä kissa on nyt",
+        "kissan vointi",
+        "ehdotus noutoajasta"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:6991ff7eebf1bf96d778af90498def417032c9df6b68974d410511730a84dd9b"
+      }
+    },
+    {
+      "id": "ex4-w-bussipysakki",
+      "kind": "formal",
+      "prompt_fi": "Kaupunki aikoo poistaa bussipysäkin kotisi läheltä. Kirjoita kaupungin joukkoliikenteen asiakaspalveluun. Kerro, mistä pysäkistä on kyse, selitä, mitä muutos merkitsee sinulle ja naapureillesi, kysy päätöksen syytä ja ehdota toista ratkaisua.",
+      "required_points_fi": [
+        "mistä pysäkistä on kyse",
+        "muutoksen vaikutus",
+        "kysymys syystä",
+        "ehdotus"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:4644ca397d3906fec20d459cd502051ab83d5602c42d87cfec185fbaeae364b4"
+      }
+    },
+    {
+      "id": "ex4-w-kahvitauon-kieli",
+      "kind": "opinion",
+      "prompt_fi": "Työpaikallasi keskustellaan siitä, pitäisikö kahvitauolla puhua aina suomea, vaikka osa työntekijöistä puhuu keskenään jotain muuta kieltä. Kirjoita mielipiteesi työpaikan keskustelupalstalle. Kerro kantasi, perustele se kahdella syyllä ja ehdota sääntöä, joka sopisi kaikille.",
+      "required_points_fi": [
+        "selkeä kanta",
+        "kaksi perustelua",
+        "ehdotus säännöksi"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:7b5a71552cd19c0566325facb764418f767ef5d29f1f2db93143d5c80974babe"
       }
     }
   ],
@@ -953,6 +1693,180 @@
         "round": "2026-12-21-exam",
         "content_hash": "sha256:d92f1ae55ff2479f711fd106853313989712610c274aa82ff2d21dc3d850d968"
       }
+    },
+    {
+      "id": "ex3-s-auttaja",
+      "kind": "narrative",
+      "title_fi": "Kertominen: ihminen, joka auttoi sinua",
+      "prompt_fi": "Kerro ihmisestä, joka on auttanut sinua elämässäsi. Kuka hän on ja mistä tunnet hänet? Miten hän auttoi sinua, ja miltä se tuntui? Kerro lopuksi, pidättekö vielä yhteyttä.",
+      "required_points_fi": [
+        "kuka hän on ja mistä tunnet hänet",
+        "miten hän auttoi",
+        "miltä se tuntui",
+        "yhteydenpito nyt"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:ebe71303681f0e728bb9addf435ab86451a3ba24090fdabe3e44d8c5bc206a5f"
+      }
+    },
+    {
+      "id": "ex3-s-pesukone",
+      "kind": "dialogue",
+      "title_fi": "Keskustelu: käytetyn pesukoneen ostaminen",
+      "prompt_fi": "Olet nähnyt verkossa ilmoituksen: käytetty pesukone, 90 euroa. Soitat myyjälle. Lue, mitä hän sanoo, ja vastaa hänelle jokaisessa kohdassa.",
+      "turns": [
+        {
+          "id": "ex3-s-pesukone-t1",
+          "prompt_fi": "Myyjä: Timo Laakso, hei."
+        },
+        {
+          "id": "ex3-s-pesukone-t2",
+          "prompt_fi": "Myyjä: Joo, kone on vielä myynnissä. Se on viisi vuotta vanha ja toimii hyvin. Mitä haluaisit tietää siitä?"
+        },
+        {
+          "id": "ex3-s-pesukone-t3",
+          "prompt_fi": "Myyjä: Lähetän sinulle tarkemmat tiedot ja kuvia viestillä. Voin myös laskea hintaa vähän, jos haet koneen jo tällä viikolla. Mitä ehdotat?"
+        },
+        {
+          "id": "ex3-s-pesukone-t4",
+          "prompt_fi": "Myyjä: Se sopii. Kone painaa 70 kiloa, eikä talossa ole hissiä. Miten aiot kuljettaa sen?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:842f05dfd768def205a5226f5b5efd76f4ef8a4919fa4b75d8b0e70deb10c172"
+      }
+    },
+    {
+      "id": "ex3-s-apteekki-ja-tyo",
+      "kind": "situations",
+      "title_fi": "Tilanteet: apteekissa ja työpaikalla",
+      "prompt_fi": "Lue kolme arkista tilannetta. Reagoi jokaiseen luontevasti parilla lauseella.",
+      "turns": [
+        {
+          "id": "ex3-s-apteekki-ja-tyo-t1",
+          "prompt_fi": "Olet apteekissa ostamassa yskänlääkettä. Käytät jo toista lääkettä säännöllisesti ja haluat tietää, voitko ottaa molempia samaan aikaan. Mitä sanot?"
+        },
+        {
+          "id": "ex3-s-apteekki-ja-tyo-t2",
+          "prompt_fi": "Työkaverisi neuvoo sinua uuden kassajärjestelmän käytössä. Hän puhuu nopeasti, etkä ymmärrä kaikkea. Mitä sanot?"
+        },
+        {
+          "id": "ex3-s-apteekki-ja-tyo-t3",
+          "prompt_fi": "Työkaverisi jää tänään eläkkeelle. Olette tehneet töitä yhdessä monta vuotta. Mitä sanot hänelle?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:61be202208bcc3fe5553c2a9b9714463965e8b8202491aa2476b0643878b023e"
+      }
+    },
+    {
+      "id": "ex3-s-kesatyo",
+      "kind": "opinion",
+      "title_fi": "Mielipide: nuoret ja kesätyö",
+      "prompt_fi": "Pitäisikö jokaisen nuoren käydä kesätöissä, ennen kuin hän täyttää 18 vuotta? Kerro mielipiteesi, perustele se kahdella syyllä ja anna yksi esimerkki omasta elämästäsi tai kotimaastasi.",
+      "required_points_fi": [
+        "mielipide",
+        "kaksi perustelua",
+        "esimerkki"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:3c43afd0ec6b857bc0e065f16ec3717a7413dd4cd68fbefc4cff14be0e1c606d"
+      }
+    },
+    {
+      "id": "ex4-s-yllatysmatka",
+      "kind": "narrative",
+      "title_fi": "Kertominen: matka, joka ei mennyt suunnitelmien mukaan",
+      "prompt_fi": "Kerro matkasta, joka ei mennyt niin kuin olit suunnitellut. Minne olit menossa ja kenen kanssa? Mitä tapahtui, ja mitä teit silloin? Kerro lopuksi, mitä opit matkasta.",
+      "required_points_fi": [
+        "minne ja kenen kanssa",
+        "mitä tapahtui",
+        "mitä teit",
+        "mitä opit"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:a5fdb1db4c56718e83ceb1fe8b77f46b4bbc66c3fa2e65ef6637a6212e4af042"
+      }
+    },
+    {
+      "id": "ex4-s-avain-unohtui",
+      "kind": "dialogue",
+      "title_fi": "Keskustelu: avain jäi kotiin",
+      "prompt_fi": "On ilta, ja avaimesi jäi kotiin. Et pääse sisään omaan asuntoosi. Soitat huoltoyhtiön päivystykseen. Lue, mitä päivystäjä sanoo, ja vastaa hänelle jokaisessa kohdassa.",
+      "turns": [
+        {
+          "id": "ex4-s-avain-unohtui-t1",
+          "prompt_fi": "Päivystäjä: Huoltoyhtiön päivystys, hyvää iltaa. Kuinka voin auttaa?"
+        },
+        {
+          "id": "ex4-s-avain-unohtui-t2",
+          "prompt_fi": "Päivystäjä: Selvä. Mikä on osoite, ja mikä nimi ovessa on?"
+        },
+        {
+          "id": "ex4-s-avain-unohtui-t3",
+          "prompt_fi": "Päivystäjä: Pääsen sinne noin tunnin kuluttua. Oven avaaminen maksaa iltaisin 60 euroa. Sopiiko se?"
+        },
+        {
+          "id": "ex4-s-avain-unohtui-t4",
+          "prompt_fi": "Päivystäjä: Vielä yksi asia: minun pitää tarkistaa, kuka olette. Onko teillä mukana henkilöllisyystodistus, tai voiko joku muu todistaa, että asutte siellä?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:ade6a55b04cbf071b99f89a18d2f405f5e20173548ecfa2dde1e77f10d9b8a41"
+      }
+    },
+    {
+      "id": "ex4-s-elokuva-laakari-hissi",
+      "kind": "situations",
+      "title_fi": "Tilanteet: elokuvissa, lääkärissä ja portaissa",
+      "prompt_fi": "Lue kolme arkista tilannetta. Reagoi jokaiseen luontevasti parilla lauseella.",
+      "turns": [
+        {
+          "id": "ex4-s-elokuva-laakari-hissi-t1",
+          "prompt_fi": "Olet elokuvissa. Takanasi istuvat ihmiset puhuvat koko ajan, etkä kuule kunnolla. Mitä sanot heille?"
+        },
+        {
+          "id": "ex4-s-elokuva-laakari-hissi-t2",
+          "prompt_fi": "Lääkäri kertoo, miten sinun pitää ottaa uutta lääkettä, mutta et ole varma, ymmärsitkö oikein. Mitä sanot?"
+        },
+        {
+          "id": "ex4-s-elokuva-laakari-hissi-t3",
+          "prompt_fi": "Talon hissi on rikki. Naapurisi kantaa painavat ostoksesi kolmanteen kerrokseen. Mitä sanot hänelle?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:d0e82e2ba3028ffeb591084a4a4d2f35d18a323622ded20e6e2fc454979e52df"
+      }
+    },
+    {
+      "id": "ex4-s-aanikirja",
+      "kind": "opinion",
+      "title_fi": "Mielipide: kirja vai äänikirja",
+      "prompt_fi": "Onko parempi lukea kirja itse vai kuunnella se äänikirjana? Kerro mielipiteesi, perustele se kahdella syyllä ja kerro lyhyesti yhdestä kirjasta tai tarinasta, josta olet pitänyt.",
+      "required_points_fi": [
+        "mielipide",
+        "kaksi perustelua",
+        "esimerkki kirjasta tai tarinasta"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-kokeet",
+        "content_hash": "sha256:420d760bcba9b2632ee6591c7b4d8788b2b3ac5e568ccad162e59309a98addfc"
+      }
     }
   ],
   "blueprints": [
@@ -1061,7 +1975,7 @@
     },
     {
       "id": "yki-large-all-families",
-      "title_uk": "Велика репетиція: усі 13 типів завдань",
+      "title_uk": "Велика репетиція 1",
       "audience": "B1",
       "topic_ids": [
         "T01",
@@ -1134,6 +2048,162 @@
         {
           "skill": "speaking",
           "item_id": "ex2-s-some"
+        }
+      ]
+    },
+    {
+      "id": "yki-large-2",
+      "title_uk": "Велика репетиція 2",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "ex3-r-kaupunkipyorat"
+        },
+        {
+          "skill": "reading",
+          "item_id": "ex3-r-toimisto-muuttaa"
+        },
+        {
+          "skill": "reading",
+          "item_id": "ex3-r-harrastusmaksut"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex3-l-nayttoaika"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex3-l-teatterikierros"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex3-l-kansallispuisto"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex3-w-lainattu-kamera"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex3-w-hotellin-aamiainen"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex3-w-kaupat-yolla"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex3-s-auttaja"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex3-s-pesukone"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex3-s-apteekki-ja-tyo"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex3-s-kesatyo"
+        }
+      ]
+    },
+    {
+      "id": "yki-large-3",
+      "title_uk": "Велика репетиція 3",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "ex4-r-ensiapukurssi"
+        },
+        {
+          "skill": "reading",
+          "item_id": "ex4-r-leipomo"
+        },
+        {
+          "skill": "reading",
+          "item_id": "ex4-r-katupuut"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex4-l-muuttofirma"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex4-l-liikuntaneuvoja"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex4-l-paikallisuutiset"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex4-w-loytynyt-kissa"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex4-w-bussipysakki"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex4-w-kahvitauon-kieli"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex4-s-yllatysmatka"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex4-s-avain-unohtui"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex4-s-elokuva-laakari-hissi"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex4-s-aanikirja"
         }
       ]
     }

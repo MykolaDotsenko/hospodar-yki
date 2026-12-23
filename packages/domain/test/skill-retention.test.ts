@@ -91,6 +91,20 @@ describe("delayed 7/14/30 checks for all four skills (GL-03)", () => {
     expect(next.diagnostics.some(d => d.taskId.startsWith("d7-"))).toBe(false);
     expect(skillSummary(next).speaking.scored).toBe(0);
   });
+  it("a speaking check is answered aloud: the voice alone is an answer, the record says so without the sound; writing still needs a text", () => {
+    const when = "2026-11-08T12:00:00+02:00";
+    const run = (skill: "writing" | "speaking", e: { text: string; voice?: boolean }) => {
+      const s = learned([skill]), st = due(s, skill, when), check = st.due!.check;
+      const ss = skillCheckReducer(startSkillCheck(skill, 7, check), check, { type: "SUBMIT_TEXT", ...e });
+      return recordSkillCheck(s, bank, ss, at(when)).retention.at(-1)!;
+    };
+    const id = bank.speaking[0]!.id;
+    expect(run("speaking", { text: "", voice: true })).toMatchObject({ status: "ungraded", response: `[${id}] said aloud, sound not kept.` });
+    expect(run("speaking", { text: "Hana vuotaa.", voice: true }).response).toBe(`[${id}] said aloud, sound not kept. Hana vuotaa.`);
+    expect(run("speaking", { text: "Hana vuotaa." }).response).toBe(`[${id}] Hana vuotaa.`);
+    for (const skill of ["speaking", "writing"] as const) expect(() => run(skill, { text: " " })).toThrow(/Say or write/);
+    expect(() => run("writing", { text: "", voice: true })).toThrow(/Say or write/);
+  });
   it("listening: audio first; only a lesson this learner never met; text support makes it ungraded; honest when none left", () => {
     let s = learned(["listening"], D0, "b1long-3-q1");                                // met lesson 03 in LEARN
     const when = "2026-11-08T12:00:00+02:00";

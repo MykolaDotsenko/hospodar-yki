@@ -8,7 +8,8 @@ Inventory:
   content    every authored exercise/dictionary JSON (learning/, knowledge/) — the --next "no app loads" list
 
 "Used" means the new web app (apps/web) loads it: a media file's path appears in apps/web source or in a JSON file
-that apps/web imports (manifests list their files); a catalog or content file is imported by apps/web.
+that apps/web imports (manifests list their files), or the app globs its folder and its file name is the "id" of an entry
+in a JSON the app imports (a dictionary word names its recording); a catalog or content file is imported by apps/web.
 
 docs/material-usage-register.json lists every unused item with a reason. This check FAILS when
   - a saved item is unused and not registered (nothing new may lie unused silently),
@@ -82,13 +83,26 @@ def media_used(rel: str, text: str) -> bool:
     return any(k and k in text for k in keys)
 
 
+def named_by_id(root: Path) -> set[str]:
+    """Media in a folder apps/web globs whose file name is the "id" of an entry the app imports. The glob alone proves
+    nothing: it would also take a file no entry asks for."""
+    ids = {i for p in imported_json(root) for i in re.findall(r'"id":\s*"([^"]+)"', p.read_text(encoding="utf-8"))}
+    out: set[str] = set()
+    for f in _web_files(root):
+        for pattern in GLOB.findall(f.read_text(encoding="utf-8")):
+            out.update(p.resolve().relative_to(root.resolve()).as_posix() for p in f.parent.glob(pattern)
+                       if p.suffix.lower() in MEDIA_EXT and p.stem in ids and p.resolve().is_relative_to(root.resolve()))
+    return out
+
+
 def unused_items(root: Path = ROOT) -> dict[str, list[str]]:
     text = web_text(root)
     imported = {p.relative_to(root.resolve()).as_posix() for p in imported_json(root) if p.is_relative_to(root.resolve())}
     # A catalog/content file counts only when apps/web CODE imports it (by name or folder glob) — a mere mention inside
     # another JSON (e.g. "rubric_ref") does not load it.
     globbed = "\n".join(f.read_text(encoding="utf-8") for f in _web_files(root))
-    media = [m for m in media_files(root) if not media_used(m, text)]
+    by_id = named_by_id(root)
+    media = [m for m in media_files(root) if m not in by_id and not media_used(m, text)]
     sources = sorted(p.relative_to(root).as_posix() for p in root.glob(SOURCE_GLOB)
                      if p.relative_to(root).as_posix() not in imported and f"{p.parent.name}/{p.name}" not in globbed)
     content = sorted(p.relative_to(root).as_posix() for g in CONTENT_GLOBS for p in root.glob(g)

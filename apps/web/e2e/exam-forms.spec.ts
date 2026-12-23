@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -14,13 +14,17 @@ async function openSetup(page: Page) {
   await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeVisible();
 }
 const next = (page: Page) => page.getByRole("button", { name: "Seuraava" }).click();
+/** The large sets are one line until opened (the size of the set in hand is the open group). */
+const openLarge = (page: Page) => page.locator('.set-group[data-size="large"] > summary').click();
 
-test("exam practice forms: six sets with their size; a mini set is called a practice subset, the large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic", async ({ page }) => {
+test("exam practice forms: five mini and three large sets with their size; a mini set is called a practice subset, a large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic", async ({ page }) => {
   await openSetup(page);
   const sets = page.locator("fieldset", { has: page.locator("legend", { hasText: "Набір завдань" }) }).first();
-  await expect(sets.locator('input[name="bp"]')).toHaveCount(6);
+  await expect(sets.locator('input[name="bp"]')).toHaveCount(8);
+  await expect(sets.locator('[data-size="mini"] input')).toHaveCount(5);
+  await expect(sets.locator('[data-size="large"] input')).toHaveCount(3);
   await expect(sets.getByText("Міні-репетиція C: здоров'я й довкілля")).toBeVisible();
-  await expect(sets.locator("label", { hasText: "Велика репетиція: усі 13 типів завдань" }).locator("small")).toContainText("37 завдань · ще не бачив(ла)");
+  await expect(sets.locator("label", { hasText: "Велика репетиція 1" }).locator("small")).toContainText("37 завдань · ще не бачив(ла)");
   await expect(sets.locator("label", { hasText: "Міні-репетиція D" }).locator("small")).toContainText("15 завдань");
   await sets.getByLabel(/Міні-репетиція C/).check();
   const coverage = page.getByTestId("exam-coverage");
@@ -29,7 +33,13 @@ test("exam practice forms: six sets with their size; a mini set is called a prac
   await expect(coverage).toContainText("аудіювання: вибір із трьох, так / ні, коротка відповідь");
   await expect(coverage).toContainText("Теми: 3 з 9. Комунікативні функції: 4 з 6.");
   await expect(page.getByTestId("exam-coverage-all")).toHaveText("Усі набори разом: 13 з 13 типів завдань, 9 з 9 тем.");
-  await sets.getByLabel(/Велика репетиція/).check();
+  // One size at a time: the large sets open on request; a learner's choice there folds nothing (the page would jump).
+  await expect(sets.getByLabel(/Велика репетиція 1/)).toBeHidden();
+  await openLarge(page);
+  const before = await sets.getByLabel(/Велика репетиція 1/).boundingBox();
+  await sets.getByLabel(/Велика репетиція 1/).check();
+  await expect(sets.getByText("Міні-репетиція C: здоров'я й довкілля")).toBeVisible();
+  expect(await sets.getByLabel(/Велика репетиція 1/).boundingBox()).toEqual(before);
   await expect(coverage.locator("summary")).toHaveText("Що охоплює цей набір: 13 з 13 типів завдань — усі типи, теми й функції; обсяг і час не як на справжньому іспиті");
   await expect(coverage).toContainText("Теми: 9 з 9. Комунікативні функції: 6 з 6.");
   await expect(coverage.locator(".coverage-lines li")).toHaveText(["читання: вибір із трьох, так / ні, коротка відповідь", "аудіювання: вибір із трьох, так / ні, коротка відповідь", "письмо: особисте повідомлення, офіційний лист чи запит, думка з аргументами", "говоріння: розповідь, діалог, ситуації, думка"]);
@@ -42,7 +52,7 @@ test("exam bank form (listening true/false and open): a synthetic recording with
   await openSetup(page);
   await page.getByLabel(/Міні-репетиція C/).check();
   for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 5")).toBeVisible();
   await expect(page.locator(".pill", { hasText: "Osakoeharjoitus: Puheen ymmärtäminen · epävirallinen" })).toBeVisible();
   await expect(page.locator(".exam-audio audio, .exam-audio button").first()).toBeVisible();
@@ -76,11 +86,30 @@ test("exam bank form (listening true/false and open): a synthetic recording with
   expect(await serious(page)).toEqual([]);
 });
 
+test("a reading text in the rehearsal keeps its paragraphs (yki-constructive-alignment): every paragraph of the notice is its own block with space above it, on a phone without sideways scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openSetup(page);
+  await openLarge(page);
+  await page.getByLabel(/Велика репетиція 2/).check();
+  for (const s of ["Письмо", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await startRehearsal(page);
+  await expect(page.getByText("Tehtävä 1 / 12")).toBeVisible();
+  const paragraphs = page.locator(".exam-passage p");
+  await expect(paragraphs).toHaveCount(5);
+  await expect(paragraphs.first()).toContainText("Kaupunkipyörät palaavat kaduille");
+  await expect(paragraphs.last()).toHaveText("Kausi päättyy lokakuun lopussa.");
+  const [a, b] = [await paragraphs.nth(0).boundingBox(), await paragraphs.nth(1).boundingBox()];
+  expect(b!.y - (a!.y + a!.height)).toBeGreaterThanOrEqual(8);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await noLearningAids(page);
+});
+
 test("exam bank form (speaking dialogue): every turn is its own task with the situation in view, in the order of the conversation; three writing tasks and four speaking parts in the large set; results name the part, nothing is marked", async ({ page }) => {
   await openSetup(page);
-  await page.getByLabel(/Велика репетиція/).check();
+  await openLarge(page);
+  await page.getByLabel(/Велика репетиція 1/).check();
   for (const s of ["Читання", "Аудіювання"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 12")).toBeVisible();                       // 3 writing + 1 + 4 + 3 + 1 speaking
   await expect(page.locator(".exam-prompt")).toContainText("Kirjoita naapurillesi viesti");
   await page.getByRole("textbox").fill("Hei Liisa! Olen matkalla kaksi viikkoa. Voisitko kastella kukkani?");
@@ -105,4 +134,56 @@ test("exam bank form (speaking dialogue): every turn is its own task with the si
   await expect(page.locator('.answer-group[data-skill="speaking"] li')).toHaveCount(9);
   await expect(page.locator(".answer-group li").filter({ hasText: /Правильно|Неправильно|ключ:|приклад відповіді/ })).toHaveCount(0);
   await expect(page.locator(".skill-lines li", { hasText: "Письмо" }).first()).toContainText("1 без оцінки; 2 без відповіді");
+});
+
+test("review after a finished rehearsal (AC-20): nothing of it during the attempt; a wrong and a blank answer say why; the text comes back closed, with every answer's place marked by its question number", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await openSetup(page);
+  await page.getByLabel(/Міні-репетиція C/).check();
+  for (const s of ["Письмо", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await startRehearsal(page);
+  await expect(page.getByText("Tehtävä 1 / 5")).toBeVisible();
+  await page.getByLabel("Hänen pitää perua aika itse ja varata uusi aika verkossa.").check();              // wrong
+  await noLearningAids(page);
+  await expect(page.getByTestId("exam-review")).toHaveCount(0);
+  await expect(page.getByTestId("exam-why")).toHaveCount(0);
+  await next(page);
+  await page.getByLabel("Puhelimella tai verkossa").check();                                              // right
+  for (let n = 3; n <= 5; n++) { await next(page); await expect(page.getByText(`Tehtävä ${n} / 5`)).toBeVisible(); }
+  await page.getByRole("button", { name: "Lopeta koe" }).click(); await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+  const answers = page.locator('.answer-group[data-skill="reading"] ol > li');
+  await expect(answers.nth(0).getByTestId("exam-why")).toContainText("поліклініка телефонує сама");
+  await expect(answers.nth(1).getByTestId("exam-why")).toHaveCount(0);                                     // right: its place is in the text below
+  await expect(answers.nth(2).getByTestId("exam-why")).toContainText("завжди потрібен запис");              // left blank
+  const review = page.getByTestId("exam-review");
+  await expect(review).toHaveCount(1);
+  await expect(review.getByTestId("exam-review-text")).toBeHidden();
+  await review.locator("summary").click();
+  await expect(review.getByTestId("exam-review-text").locator("p")).toHaveCount(5);
+  await expect(review.locator("mark")).toHaveCount(5);
+  await expect(review.locator("mark").first()).toHaveText("terveysasema soittaa sinulle ja sopii uuden ajan ← питання 1");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await serious(page)).toEqual([]);
+});
+
+test("review of a recording (evidence-guided-listening): after the finish the script is readable and a press plays the recording from roughly the place of that answer", async ({ page }) => {
+  await openSetup(page);
+  await page.getByLabel(/Міні-репетиція C/).check();
+  for (const s of ["Письмо", "Читання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await startRehearsal(page);
+  for (let n = 2; n <= 5; n++) { await next(page); await expect(page.getByText(`Tehtävä ${n} / 5`)).toBeVisible(); }
+  await page.getByRole("button", { name: "Lopeta koe" }).click(); await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+  const review = page.getByTestId("exam-review");
+  await review.locator("summary").click();
+  await expect(review.locator("mark")).toHaveCount(5);
+  const places = review.getByRole("group", { name: "Послухати місце відповіді" }).getByRole("button");
+  await expect(places).toHaveCount(5);
+  const last = places.last();                                                                              // where the glass and the metal go
+  const [m, sec] = (await last.innerText()).match(/(\d+):(\d\d)/)!.slice(1).map(Number) as [number, number];
+  expect(m * 60 + sec).toBeGreaterThan(60);
+  await last.click();
+  await expect.poll(() => review.locator("audio").evaluate(a => (a as HTMLAudioElement).currentTime)).toBeGreaterThanOrEqual(m * 60 + sec);
+  expect(await serious(page)).toEqual([]);
 });

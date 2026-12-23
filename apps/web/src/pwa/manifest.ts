@@ -32,7 +32,7 @@ export function planOffline(files: OfflineFile[], buildId: string): OfflineManif
   };
   return {
     buildId, shell: shellFiles.map(f => f.url), shellBytes: shellFiles.reduce((n, f) => n + f.bytes, 0),
-    packs: [pack("audio", "Аудіо: аудіювання, записи текстів бібліотеки, медіатека й записи для іспиту", AUDIO, f => !captioned(f)),
+    packs: [pack("audio", "Аудіо: аудіювання, речення слів, записи текстів бібліотеки, медіатека й записи для іспиту", AUDIO, f => !captioned(f)),
       pack("stories", "Новели живим голосом", AUDIO, captioned), pack("pictures", "Фото: фото-місії, медіатека й слова словника", PICTURES),
       pack("video", "Відео: аудіювання з живими людьми, разом із субтитрами", VIDEO, captioned)].filter(p => (p.id !== "video" && p.id !== "stories") || p.files.length > 0),
     notOffline: { videos: list.filter(f => VIDEO.has(ext(f.url)) && !captioned(f)).length },

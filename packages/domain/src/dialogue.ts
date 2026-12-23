@@ -27,6 +27,7 @@
  * WHAT to do in it (`intent_uk`: «запитай, чи…»), never the Finnish words — a guard refuses an item whose situation or
  * turn goal already prints a Finnish word of the learner's scripted line.
  */
+import { glossMarks, validWordGlosses, type ReadingGloss } from "./reading.ts";
 export interface DialogueTurn { speaker: string; text_fi: string; intent_uk?: string }
 export interface DialogueQuestion { id: string; type: string; prompt_fi: string; model_answer_fi: string; evidence_fi: string }
 export interface DialogueNegotiation { repairTurn: number; clarification_fi: string; condition_change_fi: string }
@@ -40,6 +41,8 @@ export interface DialogueItem {
   id: string; title_fi: string; situation_uk?: string; turns: DialogueTurn[]; questions: DialogueQuestion[]; roleplay_transfer_fi: string;
   audio_status: string; quality_status: string; negotiation?: DialogueNegotiation;
   fork?: DialogueFork;
+  /** Explained words of the lines (method glosses): a meaning on request, at most READING_GLOSS_MAX on each way through the talk. */
+  glosses?: ReadingGloss[];
 }
 export type DialoguePhase = "turns" | "questions" | "roleplay" | "transfer" | "done";
 export type SelfJudgement = "same" | "partly" | "different";
@@ -92,7 +95,7 @@ function validFork(d: DialogueItem): boolean {
       f.other.turns[0]?.speaker !== LEARNER_SPEAKER || f.other.turns[1]?.speaker === LEARNER_SPEAKER ||
       f.other.turns[0].text_fi === d.turns[f.turn]!.text_fi || f.other.turns[0].intent_uk !== undefined) return false;
   if (d.negotiation && d.negotiation.repairTurn >= f.turn) return false;
-  const { fork: _fork, ...other } = dialogueOnRoute(d, "other");
+  const { fork: _fork, glosses: _glosses, ...other } = dialogueOnRoute(d, "other");      // the words are checked on both ways at once
   return validateDialogue(other);
 }
 
@@ -109,10 +112,26 @@ export function validateDialogue(x: unknown): x is DialogueItem {
   if (n !== undefined && (!n || !Number.isInteger(n.repairTurn) || d.turns[n.repairTurn]?.speaker !== LEARNER_SPEAKER ||
       typeof n.clarification_fi !== "string" || !n.clarification_fi.trim() ||
       typeof n.condition_change_fi !== "string" || !n.condition_change_fi.trim())) return false;
-  if (!validFork(d)) return false;
+  if (!validFork(d) || !validDialogueGlosses(d)) return false;
   // The highlighted evidence must exist in exactly one turn, otherwise the cue would point at the wrong line.
   return d.questions.every(q => q && /^[a-z\d_-]{1,100}$/i.test(q.id) && typeof q.model_answer_fi === "string" &&
     d.turns.filter(t => t.text_fi.includes(q.evidence_fi)).length === 1);
+}
+
+/** The lines of the talk on one way through it, one a row: the text the explained words are marked in. */
+export const dialogueText = (d: DialogueItem, route?: DialogueRoute | null): string => dialogueOnRoute(d, route).turns.map(t => t.text_fi).join("\n");
+/** The explained words that stand in this way through the talk (after a decision only one continuation is said). */
+export const dialogueGlosses = (d: DialogueItem, route?: DialogueRoute | null): ReadingGloss[] => {
+  const text = dialogueText(d, route);
+  return (d.glosses ?? []).filter(g => glossMarks(text, [g]) !== null);
+};
+/** Every explained word is said on some way through the talk, and on each way the set fits its text like that of a reading text. */
+function validDialogueGlosses(d: DialogueItem): boolean {
+  if (d.glosses === undefined) return true;
+  if (!Array.isArray(d.glosses) || !d.glosses.every(g => g && typeof g.term_fi === "string" && g.term_fi.trim())) return false;
+  const routes = d.fork ? ["main", "other"] as const : ["main"] as const;
+  return new Set(d.glosses.map(g => g.term_fi)).size === d.glosses.length &&
+    d.glosses.every(g => routes.some(r => dialogueGlosses(d, r).includes(g))) && routes.every(r => validWordGlosses(dialogueGlosses(d, r), dialogueText(d, r)));
 }
 
 export function startDialogue(d: DialogueItem): DialogueSession {

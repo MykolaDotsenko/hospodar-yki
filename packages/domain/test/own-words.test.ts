@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkSpelling, editOwnWord, firstAnswer, gapSentence, guessMark, markAt, newOwnWord, OWN_WORD_LIMIT, pairWords, parseWordList, plusLocalDays, reviewCard, selectableWord, sentenceAround, sessionWords,
+import { checkSpelling, editOwnWord, firstAnswer, gapSentence, glossEntry, guessMark, markAt, newOwnWord, OWN_WORD_LIMIT, pairWords, parseWordList, plusLocalDays, reviewCard, selectableWord, sentenceAround, sessionWords,
   shuffled, spellingDiff, startWordSession, studyWordOf, studyWordOfCard, taskOf, taskTarget, validOwnWord, validOwnWords, wordCard, wordReady, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
   type OwnWord, type OwnWordInput, type StudyWord, type WordMode, type WordSession } from "../src/index.ts";
 
@@ -25,6 +25,12 @@ describe("«Мій словник»: adding a word", () => {
     const filled = editOwnWord(w, { ...w, fi: "lääkäri", uk: "лікар" }, [w]);
     expect(filled).toMatchObject({ fi: "lääkäri", uk: "лікар", mark: "lääkäriin", id: w.id, addedAt: w.addedAt, card: w.card });
     expect(wordsDue([studyWordOf(filled)], today)).toHaveLength(1);               // due the same day
+  });
+  it("an explained word of a text becomes its dictionary form; without one it is the word itself, without a sentence's capital letter", () => {
+    expect(glossEntry("ilmoituksesta", "за повідомлення", "ilmoitus — повідомлення")).toEqual({ fi: "ilmoitus", uk: "повідомлення" });
+    expect(glossEntry("Valitettavasti", "на жаль")).toEqual({ fi: "valitettavasti", uk: "на жаль" });
+    expect(glossEntry("Kelassa", "у Kela", "Kela — Kela, служба соцстрахування")).toEqual({ fi: "Kela", uk: "Kela, служба соцстрахування" });
+    expect(glossEntry("YKI", "мовний іспит")).toEqual({ fi: "YKI", uk: "мовний іспит" });
   });
   it("finds the form the word has in its sentence, and leaves a doubtful one to the learner", () => {
     expect(appointment().mark).toBe("varata ajan");
@@ -124,6 +130,21 @@ describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)
     expect(x.send({ type: "WRITE", text: "avain" })).toMatchObject({ verdict: "exact" });
     x.send({ type: "NEXT" });
     expect(x.s).toMatchObject({ phase: "done", first: { [key.key]: false }, recalled: [key.key] });
+  });
+  it("by ear: a new word is understood first (the learner judges), a known one is written as it sounds in the sentence; a recording that does not play skips the word and moves no schedule", () => {
+    const word = studyWordOf(make({ fi: "avain", uk: "ключ", sentence_fi: "Unohdin avaimen sisälle.", mark: "avaimen" })), known = { ...word, key: "o-known", card: { ...word.card, stage: 1 } };
+    expect([taskOf(word, "hear"), taskOf(known, "hear")]).toEqual(["hear", "dictate"]);
+    const x = session([word, known, { ...known, key: "o-silent" }], "hear");
+    expect(x.send({ type: "WRITE", text: "avaimen" })).toMatchObject({ phase: "ask" });               // nothing to write while the sentence is only heard
+    expect(x.send({ type: "SHOW" })).toMatchObject({ phase: "shown", verdict: null });
+    expect(x.send({ type: "SKIP" })).toMatchObject({ phase: "shown" });                              // an answer that was given is not skipped away
+    expect(x.send({ type: "JUDGE", recalled: true }).first).toEqual({ [word.key]: true });
+    expect(x.send({ type: "WRITE", text: "avain" })).toMatchObject({ verdict: "base" });              // the dictionary form is not what sounded
+    x.send({ type: "NEXT" });
+    expect(x.s.queue[0]!.key).toBe("o-silent");
+    expect(x.send({ type: "SKIP" }).first).toEqual({ [word.key]: true, "o-known": false });           // the word that could not be heard has no answer
+    expect(x.send({ type: "WRITE", text: "avaimen" })).toMatchObject({ verdict: "exact" });
+    expect(x.send({ type: "NEXT" })).toMatchObject({ phase: "done" });
   });
   it("a sentence without the word asks for the entry itself, and shows no gap", () => {
     const w = study("talo"); expect(gapSentence(w)).toBeNull(); expect(writeTarget(w)).toBe("talo");

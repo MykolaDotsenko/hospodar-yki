@@ -30,9 +30,9 @@
         "type": "single_choice",
         "prompt_fi": "Miksi kielikahvila on ollut Nadialle hyödyllinen?",
         "options": [
-          "Hän on löytänyt asunnon",
+          "Hän on saanut työn keskustan kahvilasta",
           "Hän on saanut ystäviä ja rohkeutta puhua",
-          "Hän on vaihtanut työpaikkaa"
+          "Hän on löytänyt sieltä sopivan uimaryhmän"
         ],
         "correct_index": 1,
         "explanation_uk": "Мовне кафе («kielikahvila») допомогло знайти друзів та сміливіше говорити фінською.",
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:351bec1c426f7048e846b08ac3d89bf4e542f337a8ac634227a04443c653d983"
+      "round": "2026-12-23-vaihtoehdot",
+      "content_hash": "sha256:b5082db79874714a51dee0273429374b5ccbd6726d3de6facf70012f5ab0dadd"
     }
   },
   "listening": {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listeningReducer, startListening, type ListeningSession } from "@hospodar/domain";
+import { listeningReducer, secondListens, startListening, type ListeningSession } from "@hospodar/domain";
 import { listeningLessons, novellaLessons } from "../content/listening.ts";
 import { listeningFingerprint, listeningPayload, validListeningDraft } from "./listeningDraft.ts";
 
@@ -28,6 +28,28 @@ describe("LEARN Listening support-aware checkpoint reducer replay", () => {
     expect(validListeningDraft(listeningPayload(review, "", lesson), lesson)).toBe(true);
     const done = listeningReducer(review, lesson, { type: "FINISH" });
     expect(validListeningDraft(listeningPayload(done, "", lesson), lesson)).toBe(false);
+  });
+  it("the second listen to missed places resumes at its place with the choice being made; a forged or half-done one is refused", () => {
+    let s = listeningReducer(audio(), lesson, { type: "BEGIN_QUESTIONS" });
+    for (const q of lesson.questions) s = listeningReducer(s, lesson, { type: "ANSWER", questionId: q.id, optionIndex: (q.correct_index + 1) % 3 });
+    expect(s.phase).toBe("second");
+    const misses = secondListens(s, lesson), ok = (x: ListeningSession, input = "") => validListeningDraft(listeningPayload(x, input, lesson), lesson);
+    expect(misses).toHaveLength(lesson.questions.length);
+    const key = misses[0]!.correct_index, own = s.answers[misses[0]!.id]!;
+    expect([ok(s), ok(s, String(key)), ok(s, String(own)), ok(s, "7")]).toEqual([true, true, false, false]);
+    const answered = listeningReducer(s, lesson, { type: "SECOND_ANSWER", optionIndex: key });
+    expect([ok(answered), ok(answered, String(key))]).toEqual([true, false]);
+    const next = listeningReducer(answered, lesson, { type: "SECOND_NEXT" }), asked = listeningReducer(next, lesson, { type: "SECOND_KEY" });
+    expect([ok(next), ok(asked)]).toEqual([true, true]);
+    let feedback = listeningReducer(asked, lesson, { type: "SECOND_NEXT" });
+    for (const _ of misses.slice(2)) feedback = listeningReducer(listeningReducer(feedback, lesson, { type: "SECOND_KEY" }), lesson, { type: "SECOND_NEXT" });
+    expect([feedback.phase, ok(feedback), ok(listeningReducer(feedback, lesson, { type: "OPEN_REVIEW" }))]).toEqual(["feedback", true, true]);
+    expect(ok({ ...answered, phase: "feedback" })).toBe(false);
+    expect(ok({ ...next, second: { ...next.second!, at: 3 } })).toBe(false);
+    expect(ok({ ...s, second: { at: 0, answers: { forged: 1 } } })).toBe(false);
+    // a mission paused at its keys before this step existed: it opens at those keys, not back at the questions
+    const { second: _none, ...before } = feedback;
+    expect(ok(before)).toBe(true);
   });
   it("persists supported, ungraded listening attribution and prevents forging independent work", () => {
     let supported = listeningReducer(start(), lesson, { type: "SKIP_PREDICTION" });

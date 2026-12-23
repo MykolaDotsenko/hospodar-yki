@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /**
@@ -52,7 +52,7 @@ const SCREENS: Screen[] = [
   { name: "exam setup", open: async p => { await p.getByRole("button", { name: /Симуляція YKI/ }).click(); } },
   { name: "exam item", open: async p => {
     await p.getByRole("button", { name: /Симуляція YKI/ }).click();
-    await p.getByRole("button", { name: /Aloita/ }).click();
+    await startRehearsal(p);
     await expect(p.getByText("Tehtävä 1 / 9")).toBeVisible();
   } },
 ];

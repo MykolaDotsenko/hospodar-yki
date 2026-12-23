@@ -20,6 +20,19 @@ describe("YKI preparation cycle: unseen sets, labelled repeats, day-14 re-check,
     const afterAB = [...afterA, attempt("s2", "yki-mini-b", null, "2026-11-16T10:00:00Z")];
     expect(preferredBlueprint(afterAB, sets, ["reading"])).toBeNull();
   });
+  it("after a large set the next unseen set offered is a large one, after a mini set a mini one; only when none of that size is left is another size offered (EXAM-11, YKI-FID-06)", () => {
+    const all = ["mini-a", "mini-b", "large-1", "large-2"];
+    const sizeOf = (id: string) => id.split("-")[0]!;
+    const afterLarge = [attempt("s1", "large-1", null, "2026-11-01T10:00:00Z")];
+    expect(preferredBlueprint([], all, ["reading"], sizeOf)).toBe("mini-a");                                  // no rehearsal yet: the first set
+    expect(preferredBlueprint(afterLarge, all, ["reading"], sizeOf)).toBe("large-2");
+    expect(retestPlan(afterLarge, all, "2026-11-15", sizeOf)).toMatchObject({ due: true, unseenBlueprint: "large-2" });
+    const bothLarge = [...afterLarge, attempt("s2", "large-2", null, "2026-11-16T10:00:00Z")];
+    expect(retestPlan(bothLarge, all, "2026-11-30", sizeOf)).toMatchObject({ due: true, unseenBlueprint: "mini-a", noneLeft: false });
+    const afterMini = [attempt("s1", "mini-a", ["speaking"], "2026-11-01T10:00:00Z")];
+    expect(retestPlan(afterMini, all, "2026-11-15", sizeOf).unseenBlueprint).toBe("mini-b");
+    expect(retestPlan(afterLarge, all, "2026-11-15").unseenBlueprint).toBe("mini-a");                          // without a size: the first unseen, as before
+  });
   it("a repeat on a familiar set is labelled with exactly the skills it repeated (EXV-03)", () => {
     const h = [attempt("s1", "yki-mini-a", ["reading"], "2026-11-01T10:00:00Z"), attempt("s2", "yki-mini-a", null, "2026-11-03T10:00:00Z")];
     expect(repeatedSkills(h).get("s1")).toEqual([]);

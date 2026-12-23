@@ -61,7 +61,7 @@
           "prompt_fi": "Mitä Svjatoslav ymmärsi siskonsa kysymyksen jälkeen?",
           "options_fi": [
             "Hän ei ollut kertonut toivettaan kenellekään töissä.",
-            "Hänen kannattaisi etsiä uusi työpaikka.",
+            "Nimi Sami oli helpompi myös hänelle itselleen.",
             "Työkaverit eivät halunneet oppia hänen nimeään."
           ],
           "correct_index": 0,
@@ -94,8 +94,8 @@
       "text_sha256": "f4434eae445fe71cf92c2fd12acd511e49013bf3794f9513a178dc58c51b9e63",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:fbd4c751bb4dc1d5dad89e47c206003c1b93f435688ba46c435beeb9ddb457ef"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:9d549f99a3af2ba0781f243f0822e4ef24859f057bcfa2f992ac308358b09c7e"
       }
     },
     {
@@ -154,7 +154,7 @@
           "options_fi": [
             "He olivat juuri siivonneet koko asunnon.",
             "He eivät tienneet, että jokin häiritsi Maksymia.",
-            "He luulivat, että Maksym oli jo muuttanut."
+            "He luulivat, että Maksym oli jo löytänyt yksiön."
           ],
           "correct_index": 1,
           "why_uk": "Досі ніхто ні на що не скаржився, тож вони не знали про проблему.",
@@ -166,7 +166,7 @@
           "prompt_fi": "Mitä Maksym lopulta päätti?",
           "options_fi": [
             "Hän jää toistaiseksi ja säästää rahaa muuttoon.",
-            "Hän vuokraa yksiön heti kesäkuun alusta.",
+            "Hän vuokraa yksiön ja muuttaa siihen kesäkuussa.",
             "Hän pyytää kämppäkavereitaan muuttamaan pois."
           ],
           "correct_index": 0,
@@ -186,8 +186,8 @@
       "text_sha256": "e6569ae6da98f4821bc72e17ca7ebdc8626d3deb9882af9560742a5f5ccdb6fc",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:491dda6055ca0561cb3da7ac2fd2a283454821c15a02dd9f8e8e735de8ec0425"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:0bb437bdfaf032ef89af2b4862f766ecd720c72d6bc215ba5cd3fd0c323da74f"
       }
     },
     {
@@ -257,7 +257,7 @@
           "format": "single_choice",
           "prompt_fi": "Mitä opinnoista sovittiin?",
           "options_fi": [
-            "Olena aloittaa ne heti seuraavassa kuussa.",
+            "Olena aloittaa ne heti seuraavan kuukauden alussa.",
             "Niistä luovutaan, koska ne vievät liikaa aikaa.",
             "Olena ottaa asiasta selvää, ja siihen palataan pian."
           ],
@@ -278,8 +278,8 @@
       "text_sha256": "d7f641e36d55d64125425c36f2a242c7303d865cabfd2d4682fb779a4361bd1a",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-course",
-        "content_hash": "sha256:cb98f18d3523705a9ff84cd80ed9735be91527f308ae5e93d75548b0f551b4c6"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:caf6706c2299b8ba5baf099b16e09a02467782b51ba80683e95e0fb67ea9a5d4"
       }
     }
   ]

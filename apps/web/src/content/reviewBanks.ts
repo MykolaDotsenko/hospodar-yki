@@ -8,9 +8,16 @@ import type { ReviewSkill, ReviewSourceKind } from "@hospodar/domain";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import cloze from "../../../../learning/exercises/b1/grammar/contextual-cloze.json";
 import r08 from "../../../../learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json";
+import r08Later from "../../../../learning/exercises/b1/grammar/r08-new-sentences-v1.json";
 import structuredInput from "../../../../learning/exercises/b1/grammar/structured-input-v1.json";
+import objectCase from "../../../../learning/exercises/b1/grammar/object-case-v1.json";
+import placeCases from "../../../../learning/exercises/b1/grammar/place-cases-v1.json";
+import government from "../../../../learning/exercises/b1/grammar/verb-government-v1.json";
+import stemForms from "../../../../learning/exercises/b1/grammar/stem-forms-v1.json";
 import soundLength from "../../../../learning/exercises/b1/listening/sound-length-v1.json";
 import voiceSentences from "../../../../learning/exercises/b1/listening/voice-sentences-v1.json";
+import longTexts from "../../../../learning/exercises/b1/long-texts/long-texts-v1.json";
+import videoScenes from "../../../../learning/exercises/b1/listening/video-scenes-v1.json";
 import discovery from "../../../../learning/exercises/b1/grammar/corpus-discovery-v1.json";
 import collocations from "../../../../learning/exercises/b1/grammar/corpus-collocations-v1.json";
 import spoken from "../../../../learning/exercises/b1/grammar/corpus-spoken-v1.json";
@@ -19,7 +26,9 @@ import reactions from "../../../../learning/exercises/b1/high-yield/speaking-rea
 import speechActs from "../../../../learning/exercises/b1/high-yield/speech-acts-v1.json";
 import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argumentation-v1.json";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
+import instructionWords from "../../../../knowledge/dictionaries/b1/instruction-words-v1.json";
 import objectWords from "../../../../knowledge/dictionaries/b1/object-words-v1.json";
+import themeWords from "../../../../knowledge/dictionaries/b1/theme-words-v1.json";
 import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
 import forms from "../../../../learning/exercises/b1/grammar/ftb-frequency-cloze-v1.json";
 import tenses from "../../../../learning/exercises/grammar/tenses/lessons.json";
@@ -59,7 +68,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "r08" | "input" | "discovery" | "sounds" | "voices" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "r08" | "input" | "stem" | "discovery" | "sounds" | "voices" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -76,7 +85,7 @@ export const EXAM_ITEM_IDS = new Set((exam as unknown as { blueprints: { skill_b
   .flatMap(b => b.skill_blocks.map(s => s.item_id)));
 /** Content files that hold only EXAM configuration or forms: reviewed in the sealed exam process, not here. */
 export const EXAM_ONLY_FILES = ["learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json", "learning/exercises/b1/exam-patterns/exam-profiles-v1.json",
-  "learning/exercises/b1/exam-patterns/practice-forms-v2.json"];
+  "learning/exercises/b1/exam-patterns/practice-forms-v2.json", "learning/exercises/b1/exam-patterns/answer-review-v1.json"];
 /** Files a LEARN screen loads that hold no authored Finnish (Ukrainian criteria labels; a list of outbound links whose
  *  titles are the publishers' own; Ukrainian scenario roles, conditions and criteria; the generated list of word forms that
  *  the own-text rules look up and no screen shows): nothing for a reviewer. */
@@ -136,9 +145,24 @@ export const reviewBanks: ReviewBank[] = [
   { id: "r08", title_uk: "Значення → форма (R08)", skills: ["grammar"], audio: false, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Значення → форма»", walk: { screen: "r08", perItem: true },
     ...rows(r08, "exercises", `${B1}/grammar/r08-meaning-stems-original-drafts.json`) },
+  { id: "r08-later", title_uk: "Значення → форма: нові речення для повернення через 7 днів", skills: ["grammar"], audio: false, source: ORIGINAL,
+    where_uk: "Те саме завдання, коли воно повертається за тиждень або пізніше: те саме значення, інше слово", walk: { screen: "r08", perItem: true },
+    ...rows(r08Later, "items", `${B1}/grammar/r08-new-sentences-v1.json`) },
   { id: "structured-input", title_uk: "Що вирішує закінчення: форма → значення", skills: ["grammar", "reading", "listening"], audio: true, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Що вирішує закінчення»: перший прохід (тут); перевірка через 7 днів іде на нових реченнях набору", walk: { screen: "input", perItem: true },
     ...rows(structuredInput, "sets", `${B1}/grammar/structured-input-v1.json`) },
+  { id: "stem-forms", title_uk: "Основа слова: що змінюється перед закінченням", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Граматика → «Форма і значення» → «Основа слова»: перший прохід (тут); перевірка через 7 днів іде на нових словах набору", walk: { screen: "stem", perItem: true },
+    ...rows(stemForms, "sets", `${B1}/grammar/stem-forms-v1.json`) },
+  { id: "place-cases", title_uk: "Де, звідки, куди: форми місця в реченнях", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Граматика → «Форма і значення» → «Де, звідки, куди»: перший прохід (тут); перевірка через 7 днів іде на нових реченнях без карток", walk: { screen: "stem", perItem: true },
+    ...rows(placeCases, "sets", `${B1}/grammar/place-cases-v1.json`) },
+  { id: "verb-government", title_uk: "Дієслово вирішує відмінок: керування в реченнях", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Граматика → «Форма і значення» → «Дієслово вирішує відмінок»: перший прохід (тут); перевірка через 7 днів іде на тих самих дієсловах у нових реченнях", walk: { screen: "stem", perItem: true },
+    ...rows(government, "sets", `${B1}/grammar/verb-government-v1.json`) },
+  { id: "object-case", title_uk: "Весь предмет чи частина: форма додатка в реченнях", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Граматика → «Форма і значення» → «Весь предмет чи частина»: перший прохід (тут); перевірка через 7 днів іде на нових реченнях набору", walk: { screen: "stem", perItem: true },
+    ...rows(objectCase, "sets", `${B1}/grammar/object-case-v1.json`) },
   { id: "sound-length", title_uk: "Довгі й короткі звуки: фрази носіїв із Google FLEURS (CC BY 4.0)", skills: ["listening", "speaking", "writing"], audio: true,
     source: { kind: "licensed", license: "CC BY 4.0" },
     where_uk: "Головна → «Довгі й короткі звуки»: перший прохід (тут); перевірка через 7 днів іде на нових фразах і голосах набору", walk: { screen: "sounds", perItem: true },
@@ -147,6 +171,10 @@ export const reviewBanks: ReviewBank[] = [
     source: { kind: "licensed", license: "CC BY 4.0" },
     where_uk: "Головна → «Речення двома голосами»: перший прохід (тут); перевірка через 7 днів іде на нових реченнях набору", walk: { screen: "voices", perItem: true },
     ...rows(voiceSentences, "sets", `${B1}/listening/voice-sentences-v1.json`) },
+  { id: "video-scenes", title_uk: "Живі сцени: діалоги в ресторані з відео Omnia (CC BY-SA 4.0)", skills: ["listening", "speaking", "writing"], audio: false,
+    source: { kind: "licensed", license: "CC BY-SA 4.0" },
+    where_uk: "Головна → «Живі сцени»: перший прохід (тут); через 7 днів ті самі репліки з пам'яті", walk: { screen: "scenes", perItem: true },
+    ...rows(videoScenes, "scenes", `${B1}/listening/video-scenes-v1.json`) },
   { id: "discovery", title_uk: "Відкрий правило сам(а): речення з корпусу UD Finnish-FTB (CC BY 4.0)", skills: ["grammar"], audio: false,
     source: { kind: "licensed", license: "CC BY 4.0" },
     where_uk: "Граматика → «Відкрий правило сам(а)»: перший прохід (тут); перевірка через 7 днів іде на другому реченні набору", walk: { screen: "discovery", perItem: true },
@@ -189,6 +217,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "reading-library", title_uk: "Бібліотека для читання (A2.2–B2.1)", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Бібліотека для читання: текст разом з його перекладами слів", walk: { screen: "reading", perItem: true },
     ...rows(readingLibrary, "items", `${B1}/reading-library/graded-reading-v1.json`) },
+  { id: "long-texts", title_uk: "Довгі тексти різних жанрів (B1–B1+): шість питань, пастки й докази", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Головна → «Довгі тексти»; також у своїй темі в «Моєму господарстві»", walk: { screen: "longread", perItem: true },
+    ...rows(longTexts, "items", `${B1}/long-texts/long-texts-v1.json`) },
   { id: "reading-glosses", title_uk: "Переклад слова на дотик у текстах для читання", skills: ["reading", "vocabulary"], audio: false, source: ORIGINAL,
     where_uk: "Читання: позначені слова тексту; одне значення за раз, відповідь після нього — з підтримкою, без балу", walk: { screen: "reading", perItem: false },
     ...rows(readingGlosses, "items", `${B1}/contextual/reading-glosses-v1.json`) },
@@ -276,6 +307,12 @@ export const reviewBanks: ReviewBank[] = [
   { id: "object-words", title_uk: "Предмети з фото (набори «Мого словника»)", skills: ["vocabulary"], audio: false, source: ORIGINAL,
     where_uk: "«Мій словник»: готові набори за темами, пошук слова, картки, «Написати слово», «Що на фото?»", walk: null,
     ...rows(objectWords, "items", "knowledge/dictionaries/b1/object-words-v1.json") },
+  { id: "theme-words", title_uk: "Слова тем і слова, що зв'язують думки (набори «Мого словника»)", skills: ["vocabulary", "reading", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "«Мій словник»: готові набори за темами й «Слова, що зв'язують думки», пошук слова, картки, «Написати слово»; рядок «Слова теми» в кожному місці", walk: null,
+    ...rows(themeWords, "items", "knowledge/dictionaries/b1/theme-words-v1.json") },
+  { id: "instruction-words", title_uk: "Слова завдань та інструкцій (набір «Мого словника»)", skills: ["vocabulary", "reading"], audio: false, source: ORIGINAL,
+    where_uk: "«Мій словник»: готовий набір «Слова завдань та інструкцій», пошук слова, картки, «Написати слово»; посилання на набір — у результатах репетиції", walk: null,
+    ...rows(instructionWords, "items", "knowledge/dictionaries/b1/instruction-words-v1.json") },
   { id: "photo-situations", title_uk: "Фото → ситуація YKI (факт із фото, повідомлення, зміна ситуації)", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Місії з фото: розділ «Фото → ситуація YKI» (лише для допущених фото)", walk: { screen: "pictures", perItem: false },
     ...rows(photoSituations, "items", "learning/exercises/a1/image-led/photo-situations-v1.json") },

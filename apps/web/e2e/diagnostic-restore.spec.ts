@@ -164,7 +164,7 @@ test("Diagnostic: no discard once the reading keys are shown; «ще раз» re
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(0);
   await expect(page.getByText("Збігається з ключем · повторення")).toHaveCount(2);
   // The reading questions repeat; the listening part plays another recording, one not met yet — a first answer again.
-  await runRest(["Takin väri", "Vaihto tai rahojen palautus", "Hän tarvitsi takin seuraavalla viikolla", "Todistaakseen palautuksen"]);
+  await runRest(["Takin väri", "Vaihtoa tai rahojen palautusta", "Hän tarvitsi takin seuraavalla viikolla", "Todistaakseen palautuksen"]);
   const summary = page.getByRole("status").filter({ hasText: /Аудіювання:/ });
   await expect(summary).toContainText("Читання: 2 з 2 збіглися з ключем — це повторення тих самих питань, без балу");
   await expect(summary).toContainText("Аудіювання: «Kun verkkokaupan tilaus meni pieleen»: 4 з 4 з першої спроби");

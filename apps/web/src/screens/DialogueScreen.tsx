@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, dialogueEvidence, dialogueOnRoute, dialogueReducer, dialogueView, startDialogue, DialogueError, DIALOGUE_MAX_CHARS, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS,
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { addDiagnostic, dialogueEvidence, dialogueGlosses, dialogueOnRoute, dialogueText, dialogueReducer, dialogueView, startDialogue, DialogueError, DIALOGUE_MAX_CHARS, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS,
   type DialogueEvent, type DialogueItem, type DialogueSession, type LearnerState, type SelfJudgement, knownTaskIds } from "@hospodar/domain";
 import { clarificationAudio, dialogueByEar, dialogues, partnerAudio } from "../content/dialogues.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
@@ -19,6 +19,7 @@ import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
@@ -325,6 +326,15 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
   const heardOnly = (l: { index: number; mine: boolean }) => byEar && !l.mine && s.phase === "turns" && l.index >= s.turn - 1
     && !((l.index + 1) in s.replies) && !shownText.has(`t${l.index}`) ? partnerAudio(item, l.index, s.route) : null;
   const title = { turns: "Розмова", questions: "Що ти зрозумів(ла)?", roleplay: "Твоя ситуація", transfer: item.negotiation ? "Умова змінилася" : "Твоя ситуація", done: "Готово" }[s.phase];
+  // glosses: a word of a line that is already in view, its meaning on the learner's own tap. Nothing here is scored, and the
+  // own reply comes before the script's line, so a meaning gives no answer away. By ear, a line has no words to tap until its text is shown.
+  const route = s.route ?? null;
+  const talk = useMemo(() => ({ text: dialogueText(item, route), glosses: dialogueGlosses(item, route) }), [item, route]);
+  const words = useWordGlosses(talk.text, talk.glosses);
+  const lineStart = (i: number) => dialogueOnRoute(item, route).turns.slice(0, i).reduce((n, t) => n + t.text_fi.length + 1, 0);
+  const wordsInView = v.lines.some(l => l.text_fi !== null && !heardOnly(l) && words.marksIn(lineStart(l.index), l.text_fi.length));
+  const closeWord = useRef(words.close); closeWord.current = words.close;
+  useEffect(() => { closeWord.current(); }, [s.turn, s.phase]);                             // the next step of the talk starts without an open word
   const split = s.phase === "questions";                 // the conversation and a question about it: side by side on a wide screen
 
   return (
@@ -373,7 +383,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
                   {l.text_fi !== null && !heardOnly(l) && (
                     <p className={l.mine ? "script" : undefined} data-line-text={`t${l.index}`}>
                       {l.mine && <span className="muted">У сценарії: </span>}
-                      <span lang="fi">{l.evidence ? <span className="learning-cue">{l.text_fi}</span> : l.text_fi}</span>
+                      <span lang="fi">{l.evidence ? <span className="learning-cue">{words.withGlosses(l.text_fi, lineStart(l.index))}</span> : words.withGlosses(l.text_fi, lineStart(l.index))}</span>
                       {l.evidence && <span className="cue-label"> ← тут це сказано</span>}
                     </p>
                   )}
@@ -381,6 +391,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
               ))}
             </ol>
           )}
+          {wordsInView && (s.phase === "turns" || s.phase === "questions") && <GlossBox g={words} draft={false} />}
         </div>
         <div className={split ? "split-task" : undefined}>
           {s.phase === "turns" && (v.awaitingReply ? (

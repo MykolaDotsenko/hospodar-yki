@@ -41,7 +41,9 @@ REVIEWABLE_SOURCE_CATALOGS = ("sources/audio/oph-adult-spoken-finnish-2026-10.js
                               # Media library: the questions under each YouTube link and the task after each Yle episode
                               "sources/youtube/youtube-catalog.json",
                               "sources/publishers/publisher-episode-catalog.json")
-CONTENT_GLOBS = ("learning/exercises/**/*.json", "knowledge/dictionaries/**/*.json", *REVIEWABLE_SOURCE_CATALOGS)
+CONTENT_GLOBS = ("learning/exercises/**/*.json", "knowledge/dictionaries/**/*.json",
+                 "learning/plans/course-v1.json",      # the course by themes: its texts are proofread too, so an edited step needs a new marker
+                 *REVIEWABLE_SOURCE_CATALOGS)
 SCHEMA = "hospodar-review-card-v1"
 STATUSES = {"draft", "s2_reviewed", "published", "withdrawn"}
 REVIEWED = {"s2_reviewed", "published"}

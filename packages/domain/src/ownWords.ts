@@ -227,10 +227,14 @@ export function studyWordOfCard(card: PracticeCard, schedule: Card | undefined, 
   return { key: card.id, kind: "marked", fi: base ?? at.mark, uk: (base && baseMeaning) || card.reveal[0].text, sentence_fi: at.text, mark: at.mark, sentence_uk: "", cue: schedule.ownCue ?? "",
     own_fi: "", photoId, from: card.group, card: schedule };
 }
-/** The dictionary form and meaning of a gloss, when it is a single word; else the form in the text and the gloss. */
+/**
+ * The dictionary form and meaning of a gloss, when it is a single word; else the form in the text and the gloss — without the
+ * capital letter of a sentence's first word («Valitettavasti»). A name has its dictionary form written out, so it keeps its own.
+ */
 export function glossEntry(term_fi: string, gloss_uk: string, base_uk?: string): { fi: string; uk: string } {
   const parts = glossBaseParts(base_uk);
-  return parts?.length === 1 ? parts[0]! : { fi: term_fi, uk: gloss_uk };
+  if (parts?.length === 1) return parts[0]!;
+  return { fi: /^\p{Lu}\p{Ll}/u.test(term_fi) ? term_fi[0]!.toLocaleLowerCase("fi") + term_fi.slice(1) : term_fi, uk: gloss_uk };
 }
 
 /** Learnable = the meaning is filled in. */
@@ -238,12 +242,19 @@ export const wordReady = (w: Pick<StudyWord, "uk">): boolean => w.uk.trim().leng
 export const wordsDue = <T extends Pick<StudyWord, "uk" | "card">>(words: readonly T[], today: LocalDate = localDate()): T[] =>
   words.filter(w => wordReady(w) && w.card.due <= today).sort((a, b) => a.card.due.localeCompare(b.card.due) || a.card.stage - b.card.stage);
 
-/** `name`: the photo of the thing is the whole question — the word itself is asked for, without a translation in between. */
-export type WordTask = "meaning" | "write" | "name";
-export type WordMode = "learn" | "cards" | "write" | "photo";
-/** «Вчити»: first recognise the word, from the second step of the schedule on produce it. */
+/**
+ * `name`: the photo of the thing is the whole question — the word itself is asked for, without a translation in between.
+ * `hear`: the sentence is only heard — its meaning is remembered before any text; `dictate`: the word is written as it
+ * sounds in the sentence, whose other words can be read.
+ */
+export type WordTask = "meaning" | "write" | "name" | "hear" | "dictate";
+export type WordMode = "learn" | "cards" | "write" | "photo" | "hear";
+/** Tasks whose answer stays in the learner's head: the learner compares it and says how it went. */
+export const selfJudged = (task: WordTask): boolean => task === "meaning" || task === "hear";
+/** «Вчити» and «На слух»: first recognise the word, from the second step of the schedule on produce it. */
 export const taskOf = (w: Pick<StudyWord, "card">, mode: WordMode): WordTask =>
-  mode === "cards" ? "meaning" : mode === "write" ? "write" : mode === "photo" ? "name" : w.card.stage >= 1 ? "write" : "meaning";
+  mode === "cards" ? "meaning" : mode === "write" ? "write" : mode === "photo" ? "name"
+    : mode === "hear" ? (w.card.stage >= 1 ? "dictate" : "hear") : w.card.stage >= 1 ? "write" : "meaning";
 
 /** What the learner writes: the form that stands in the sentence, or the entry itself. */
 export const writeTarget = (w: Pick<StudyWord, "fi" | "mark" | "sentence_fi">): string => {
@@ -306,7 +317,9 @@ export interface WordSession {
   /** Words recalled at least once, in the order they were. */
   recalled: string[];
 }
-export type WordEvent = { type: "SHOW" } | { type: "WRITE"; text: string } | { type: "JUDGE"; recalled: boolean } | { type: "NEXT" };
+export type WordEvent = { type: "SHOW" } | { type: "WRITE"; text: string } | { type: "JUDGE"; recalled: boolean } | { type: "NEXT" }
+  /** The task cannot be done now (its recording does not play): the word leaves the session, its schedule does not move. */
+  | { type: "SKIP" };
 
 /** The words a session takes: those due first (longest waiting first), then — only in a mode the learner chose — the others. */
 export function sessionWords<T extends Pick<StudyWord, "uk" | "card">>(words: readonly T[], dueOnly: boolean, today: LocalDate = localDate(), size: number = WORD_SESSION_SIZE): T[] {
@@ -334,13 +347,17 @@ export function wordSessionReducer(s: WordSession, word: Pick<StudyWord, "key" |
   const now = s.queue[0];
   if (!now || now.key !== word.key) return s;
   switch (e.type) {
-    case "SHOW": return s.phase === "ask" ? { ...s, phase: "shown", answer: "", verdict: now.task === "meaning" ? null : "different" } : s;
+    case "SHOW": return s.phase === "ask" ? { ...s, phase: "shown", answer: "", verdict: selfJudged(now.task) ? null : "different" } : s;
     case "WRITE": {
       const answer = line(e.text, OWN_WORD_MAX.fi);
-      return s.phase === "ask" && now.task !== "meaning" && answer ? { ...s, phase: "shown", answer, verdict: checkSpelling(answer, word, now.task) } : s;
+      return s.phase === "ask" && !selfJudged(now.task) && answer ? { ...s, phase: "shown", answer, verdict: checkSpelling(answer, word, now.task) } : s;
     }
-    case "JUDGE": return s.phase === "shown" && now.task === "meaning" ? settle(s, e.recalled) : s;
-    case "NEXT": return s.phase === "shown" && now.task !== "meaning" ? settle(s, s.verdict === "exact") : s;
+    case "JUDGE": return s.phase === "shown" && selfJudged(now.task) ? settle(s, e.recalled) : s;
+    case "NEXT": return s.phase === "shown" && !selfJudged(now.task) ? settle(s, s.verdict === "exact") : s;
+    case "SKIP": {
+      const queue = s.queue.slice(1);
+      return s.phase === "ask" ? { ...s, queue, phase: queue.length ? "ask" : "done", answer: "", verdict: null } : s;
+    }
   }
 }
 /** What this step's answer will count as when it is settled: the first answer of the word, or null for a retry. */

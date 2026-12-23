@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
-import { brokenWords, allQuests } from "./helpers.ts";
+import { brokenWords, allQuests, throughSecondListen } from "./helpers.ts";
 
 /** yki-constructive-alignment: the 9 YKI themes × 4 skills map, counts only; listening lessons now live in their places. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -34,7 +34,7 @@ test("YKI map: 9 themes × 4 skills, honest content gaps, counts only — and a 
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await throughSecondListen(page);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
 

@@ -4,9 +4,7 @@ import { blockProgress, localDate, delayedTransferQueue, dueCheckDays, planSessi
 import { PLAN_DRAFTS, sessionCandidates, taskInfo } from "../content/session.ts";
 import { courseCandidates, courseTask, courseUnit } from "../content/course.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
-import { inputSets } from "../content/structuredInput.ts";
-import { soundSets } from "../content/soundLength.ts";
-import { voiceSets } from "../content/voiceSentences.ts";
+import { formView } from "../content/formChecks.ts";
 import { familyInfo } from "../content/workshop.ts";
 import { places } from "../content/places.ts";
 import { wordCards } from "../content/words.ts";
@@ -21,7 +19,7 @@ import { checkDaysUk, countUk } from "../ui/formatUk.ts";
 /** A plan lives only in memory for this page visit (MOT-11: nothing about it is stored without consent). */
 /** `course`: the unit the learner goes from while «Курс за темами» leads the new tasks (goals.ts), null when it does not. */
 export interface ActiveSession { plan: SessionPlan; choice: SessionChoice; course: { at: string | null } | null }
-export type PlanTarget = "meaning" | "discovery" | "sounds" | "voices" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external" | "pictures";
+export type PlanTarget = "meaning" | "discovery" | "sounds" | "voices" | "scenes" | "longread" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external" | "pictures";
 
 const KIND_UK: Record<SessionBlock["kind"], string> = { review: "Повторення", weak_spot: "Слабке місце", new_task: "Нова справа" };
 const placeTitle = (id: PlaceId | null) => (id ? places.find(p => p.id === id)?.title_uk ?? null : null);
@@ -46,12 +44,13 @@ function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = []): { ti
     // a due practice card is a phrase or task — or a word the learner marked in a text (named as a word)
     const words = b.items.filter(i => i.kind === "phrase" && wordCards.some(c => c.id === i.id)).length, phrases = n("phrase") - words;
     const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, phrases && `фрази — ${phrases}`, words && `мої слова — ${words}`, n("grammar") && `граматика — ${n("grammar")}`, n("form") && `форма на нових реченнях — ${n("form")}`,
-      n("recall") && `відповідь з пам'яті — ${n("recall")}`].filter(Boolean);
+      n("recall") && `відповідь з пам'яті — ${n("recall")}`, n("photo") && `нове фото — ${n("photo")}`].filter(Boolean);
     const why = [b.reasons.includes("DELAYED_CHECK_DUE")
       ? `${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"} — так видно, що справді залишилося в пам'яті` : null,
       b.reasons.includes("PHRASES_DUE") || b.reasons.includes("GRAMMAR_DUE") ? "настав запланований день повторення" : null,
       b.reasons.includes("FORM_CHECK_DUE") ? "минув тиждень, відколи ти розбирав(ла) форму" : null,
-      b.reasons.includes("RECALL_DUE") ? `настав день, який назвало завдання ${recallKinds(b)}` : null].filter(Boolean).join("; ");
+      b.reasons.includes("RECALL_DUE") ? `настав день, який назвало завдання ${recallKinds(b)}` : null,
+      b.reasons.includes("PHOTO_REPEAT_DUE") ? "минув тиждень після фото на цю тему" : null].filter(Boolean).join("; ");
     return { title: `Повтори: ${parts.join(", ")}`, place: null,
       why: `Чому зараз: ${why}.${b.later > 0 ? ` Ще ${b.later} — іншим разом, надолужувати не треба.` : ""}` };
   }
@@ -103,9 +102,10 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
     if (next.kind === "delayed") return go("retention", null);
     if (next.kind === "phrase") return go("practice", next.id);
     if (next.kind === "grammar") return go("mission", next.id);
-    if (next.kind === "form") return go(inputSets.some(s => s.id === next.id) ? "meaning" : soundSets.some(s => s.id === next.id) ? "sounds" : voiceSets.some(s => s.id === next.id) ? "voices" : "discovery", next.id);
+    if (next.kind === "form") return go(formView(next.id), next.id);
     // `<mission>-later`: straight into the recall, on the screen of its mission's kind
     if (next.kind === "recall") return go(pictureMissions.some(m => m.lesson.lesson_id === next.id) ? "pictures" : "external", next.done);
+    if (next.kind === "photo") return go("pictures", next.id);
     const t = taskInfo(next.id);
     if (t) go(t.view, t.id);
   }

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
-  completeMission, completedSentence, confidenceNote, type Confidence, locationSchemeFor, missionReducer, missionResult, missionView, onlyDotsDiffer, startMission,
+  completeMission, completedSentence, confidenceNote, type Confidence, isSpokenForm, locationSchemeFor, missionReducer, missionResult, missionView, normalizeFinnish, onlyDotsDiffer, startMission,
   type LearnerState, type MissionPhase, type MissionState, MissionError,
 } from "@hospodar/domain";
 import { exercises, type ClozeExercise } from "../content/cloze.ts";
@@ -283,25 +283,31 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
       {view.showPrompt && <p className="prompt" lang="fi">{task.prompt_fi}</p>}
       {view.showRepairHint && (
         <p className="feedback warn" role="status">
-          {onlyDotsDiffer(task, mission.firstAnswer)               // E07-G04 / FEED: name the slip, never forgive it
+          {isSpokenForm(task, mission.firstAnswer)                 // M3-06: said so by many, so it is no error – only not the written form
+            ? <span data-testid="spoken-hint">Так справді кажуть у розмові. Тут потрібна письмова форма – як у листі чи в іспитовому тексті.</span>
+            : onlyDotsDiffer(task, mission.firstAnswer)            // E07-G04 / FEED: name the slip, never forgive it
             ? <span data-testid="dots-hint">Поки не так, але різниця лише в крапках над літерами: <span lang="fi">a</span> чи <span lang="fi">ä</span>,
                 {" "}<span lang="fi">o</span> чи <span lang="fi">ö</span>. У фінській це різні звуки, а голосна закінчення підлаштовується під голосні
                 слова: <span lang="fi">talossa</span>, але <span lang="fi">kylässä</span>.<span className="fi-letters-note"> Немає <span lang="fi">ä</span>
                 {" "}чи <span lang="fi">ö</span> на клавіатурі — є кнопки під полем.</span></span>
             : <>Поки не так. {repairQuestionFor(task.grammar_tag)}</>}
-          {" "}Правильну форму покажемо після другої спроби.</p>
+          {" "}{isSpokenForm(task, mission.firstAnswer) ? "Її" : "Правильну форму"} покажемо після другої спроби.</p>
       )}
       {view.showKey && (
         <div className="feedback" role="status">
-          <p>{mission.firstCorrect ? "Правильно з першої спроби." : mission.repairCorrect ? "Друга спроба правильна — це керована підказка, тому повторимо завтра." : "Ось правильна форма. Повторимо завтра."}</p>
+          <p>{mission.firstCorrect ? "Правильно з першої спроби." : mission.repairCorrect ? "Друга спроба правильна — це керована підказка, тому повторимо завтра." : isSpokenForm(task, mission.firstAnswer) ? "Ось як це пишуть. Повторимо завтра." : "Ось правильна форма. Повторимо завтра."}</p>
           {task.meaning_uk && <p className="meaning-first"><span className="meaning-label">Зміст</span><span className="meaning-text">{task.meaning_uk}</span></p>}
           {task.semantic_relation_uk && <p className="meaning-first"><span className="meaning-label">Значення форми</span><span className="meaning-text">{task.semantic_relation_uk}</span></p>}
           {(() => {                                                            // the form in its sentence, not alone
             const c = completedSentence(task.prompt_fi, task.answer_fi);
             return <p className="key-sentence" lang="fi" data-testid="mission-key">{c ? <>{c.before}<span className="learning-cue">{c.answer}</span>{c.after}</> : <span className="learning-cue">{task.answer_fi}</span>}</p>;
           })()}
+          {(() => {                                                            // another right form: said beside the key, so the key does not read as a correction (M3-05)
+            const right = mission.firstCorrect ? mission.firstAnswer : mission.repairCorrect ? mission.secondAnswer : "";
+            return right && normalizeFinnish(right) !== normalizeFinnish(task.answer_fi) && <p data-testid="mission-also-right">Твоя форма <span lang="fi">{right}</span> тут теж правильна.</p>;
+          })()}
           {mission.firstCorrect === false && (                               // the own tries beside it, so the difference can be seen
-            <p className="muted" data-testid="mission-own">Твоя перша спроба: <span lang="fi">{mission.firstAnswer}</span>
+            <p className="muted" data-testid="mission-own">Твоя перша спроба: <span lang="fi">{mission.firstAnswer}</span>{isSpokenForm(task, mission.firstAnswer) && " (так кажуть, а не пишуть)"}
               {mission.secondAnswer && <> · друга: <span lang="fi">{mission.secondAnswer}</span></>}
               {(onlyDotsDiffer(task, mission.firstAnswer) || (mission.repairCorrect === false && onlyDotsDiffer(task, mission.secondAnswer)))
                 && <span data-testid="dots-note"> Різниця лише в крапках над літерами (<span lang="fi">a/ä, o/ö</span>) — у фінській це різні літери й різні звуки.</span>}</p>

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Dictionary sentences in which a speech recogniser did not make out the asked word after up to nine takes (23.12.2026). The recording stands beside the answer; the word is not asked by ear.",
+  "items": [
+    "ow-polynimuri",
+    "ow-sakset",
+    "ow-shakki",
+    "ow-silitysrauta",
+    "ow-suihku",
+    "tw-elake",
+    "tw-flunssa",
+    "tw-huoltoyhtio",
+    "tw-keittio",
+    "tw-kieltaa",
+    "tw-loppuunmyyty",
+    "tw-noutopiste",
+    "tw-sarkea",
+    "tw-takuuvuokra",
+    "tw-taloyhtio",
+    "tw-tietyo",
+    "tw-vuokralainen"
+  ]
+}

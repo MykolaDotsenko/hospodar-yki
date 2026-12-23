@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 
 /**
  * «Мій словник» (methods spaced-retrieval, multimedia-dual-code, chunk-learning, keyword-mnemonic-retrieval,
@@ -138,7 +138,7 @@ test("«Мій словник»: a Finnish word selected in a reading text is sa
 
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await expect(page.getByTestId("word-catcher")).toHaveCount(0);                                   // the exam has no dictionary
 });
@@ -192,10 +192,12 @@ test("«Мій словник»: a ready theme set adds chosen words with photos
   await openWords(page);
   await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
   await page.getByRole("button", { name: /^Житло та побут/ }).click();
-  const boxes = page.locator(".word-set input");
+  const boxes = page.getByRole("list", { name: "Предмети з фото" }).getByRole("checkbox");
   const things = page.getByRole("list", { name: "Предмети з фото" }), more = page.locator("details", { hasText: "Фрази й слова" }).last();
+  await page.locator("summary", { hasText: "Предмети з фото" }).click();
+  expect(await things.getByRole("listitem").count()).toBeGreaterThanOrEqual(5);
   await expect(things.getByRole("listitem").locator("img")).toHaveCount(await things.getByRole("listitem").count());      // every thing has its photo
-  await expect(more).not.toHaveAttribute("open", "");                                              // a long set opens in two parts
+  await expect(more).not.toHaveAttribute("open", "");                                              // a long set opens part by part
   await more.locator("summary").click();
   await expect(more.getByRole("checkbox").first()).toBeVisible();
   await more.locator("summary").click();
@@ -254,6 +256,7 @@ test("«Що на фото?»: only the photo of the thing asks for its name; th
   await openWords(page);
   await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
   await page.getByRole("button", { name: /^Житло та побут/ }).click();
+  await page.locator("summary", { hasText: "Предмети з фото" }).click();
   await page.getByRole("checkbox", { name: /^avain — / }).check();
   await page.getByRole("checkbox", { name: /^hissi — / }).check();
   await page.locator("summary", { hasText: "Фрази й слова" }).click();
@@ -266,6 +269,7 @@ test("«Що на фото?»: only the photo of the thing asks for its name; th
   await expect(start).toHaveCount(0);                                                              // two things are not a session yet
   await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
   await page.getByRole("button", { name: /^Житло та побут/ }).click();
+  await page.locator("summary", { hasText: "Предмети з фото" }).click();
   await page.getByRole("checkbox", { name: /^lukko — / }).check();
   await page.getByRole("button", { name: "Додати: 1" }).click();
   await page.getByRole("button", { name: "Інші теми" }).click();
@@ -341,4 +345,129 @@ test("«Мій словник» and WEB-07: own words are in the copy of my data
   await openWords(page);
   await expect(page.getByTestId("word-row")).toContainText("naapuri");
   await expect(page.getByTestId("word-count")).toContainText("На сьогодні все. Наступне повторення — завтра");
+});
+
+test("«Слова теми» (R8-16): a theme's own verbs, nouns and adjectives, eight at a tap; the forms and the question of the verb come only after the own answer; the place of the theme opens its set; linking words are a set of their own", async ({ page }) => {
+  await page.clock.install({ time: DAY1 });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("./");
+  await page.getByTestId("place-housing").click();
+  const row = page.getByTestId("place-words");
+  await expect(row).toContainText("обери, які вчити");
+  await row.click();                                                                               // from the theme's place straight to its words
+  await expect(page.getByRole("heading", { level: 1, name: "Житло та побут" })).toBeFocused();
+  for (const part of ["Дієслова", "Іменники", "Прикметники й прислівники", "Предмети з фото", "Фрази й слова з фото"]) await expect(page.locator("summary", { hasText: part })).toHaveCount(1);
+  await page.getByRole("button", { name: "Позначити наступні 8" }).click();
+  await expect(page.getByRole("list", { name: "Дієслова" }).getByRole("checkbox", { checked: true })).toHaveCount(8);
+  await expect(page.getByTestId("word-forms")).toHaveCount(0);
+  expect(await wide(page)).toBeLessThanOrEqual(0);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Додати: 8" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Додано: 8 слів." })).toBeVisible();
+  await page.getByRole("button", { name: "Вчити", exact: true }).click();
+
+  const run = page.getByTestId("word-study");                                                      // the first card: «korjata» gives its stem away only after the answer
+  await expect(run.getByRole("heading", { level: 1 })).toHaveText("Згадай значення");
+  await expect(page.getByTestId("word-forms")).toHaveCount(0);
+  await run.getByRole("button", { name: "Показати значення" }).click();
+  await expect(page.getByTestId("word-forms")).toContainText(/Форми: .+ · .+ · on /);
+  await expect(page.getByTestId("word-forms")).toContainText("Питання: ");
+  expect(await wide(page)).toBeLessThanOrEqual(0);
+  await run.getByRole("button", { name: "Завершити зараз" }).click();
+
+  await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
+  await expect(page.getByRole("button", { name: /^Житло та побут/ })).toContainText("у словнику: 8");
+  await page.getByRole("button", { name: /^Слова, що зв'язують думки/ }).click();
+  await page.locator("summary", { hasText: "Протиставлення й умова" }).click();
+  await page.getByRole("checkbox", { name: /^kuitenkin — / }).check();
+  await page.getByRole("button", { name: "Додати: 1" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Додано: 1 слово." })).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));                       // the bar in its own place, over no row
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Інші теми" }).click();
+  await page.getByRole("button", { name: "До словника" }).click();
+  await page.getByRole("button", { name: /^kuitenkin/ }).click();
+  await expect(page.getByTestId("word-forms")).toHaveCount(0);                                     // a linking word has no forms to learn
+});
+
+test.describe("a recording that does not load", () => {
+  // The service worker would fetch the file itself, out of reach of page.route.
+  test.use({ serviceWorkers: "block" });
+
+  test("«На слух» (evidence-guided-listening, spaced-retrieval): offered once three words have a recording, never for an own word without one; a new word is judged after its sentence was heard, the next day it is written as it sounds; a recording that does not play is passed and stays due", async ({ page }) => {
+    let broken = "";
+    await page.route("**/*.ogg", route => broken && route.request().url().includes(broken) ? route.abort() : route.continue());
+    await page.clock.install({ time: DAY1 });
+    await page.goto("./");
+    await openWords(page);
+    await page.getByRole("button", { name: "Додати перше слово" }).click();
+    await addOwn(page, "naapuri", "сусід", "Naapuri soittaa pianoa.");
+    await page.getByRole("button", { name: "До словника" }).click();
+    await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
+    await page.getByRole("button", { name: /^Житло та побут/ }).click();
+    const pick = async (fi: string) => { await page.getByRole("checkbox", { name: new RegExp(`^${fi} — `) }).check(); };
+    await pick("häiritä"); await pick("korjata");
+    await page.getByRole("button", { name: "Додати: 2" }).click();
+    await page.getByRole("button", { name: "Інші теми" }).click();
+    await page.getByRole("button", { name: "До словника" }).click();
+    await expect(page.getByTestId("word-row")).toHaveCount(3);
+    await expect(page.getByRole("button", { name: /^На слух/ })).toHaveCount(0);                      // two recordings among three words
+    await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
+    await page.getByRole("button", { name: /^Житло та побут/ }).click();
+    await pick("remontoida");
+    await page.getByRole("button", { name: "Додати: 1" }).click();
+    await page.getByRole("button", { name: "Інші теми" }).click();
+    await page.getByRole("button", { name: "До словника" }).click();
+    await page.getByRole("button", { name: /^На слух/ }).click();
+
+    const run = page.getByTestId("word-study"), sounds = () => page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+    await expect(run).toContainText("залишилося 3 слова");                                           // the own word has no recording and is not asked here
+    expect(await serious(page)).toEqual([]);
+    for (let i = 0; i < 3; i++) {
+      await expect(run.getByRole("heading", { level: 1 })).toHaveText("Що ти чуєш?");
+      await expect(run.locator("[lang=fi]")).toHaveCount(0);                                         // no Finnish text before the ear has worked
+      await sounds();
+      await expect(async () => { await run.getByRole("button", { name: "Показати текст і значення" }).click({ timeout: 500 }); await expect(run.getByTestId("word-meaning")).toBeVisible({ timeout: 500 }); }).toPass();
+      if (i === 0) expect(await serious(page)).toEqual([]);
+      await expect(async () => { await run.getByRole("button", { name: "Так", exact: true }).click({ timeout: 500 }); await expect(run.getByRole("button", { name: "Так", exact: true })).toHaveCount(0, { timeout: 500 }); }).toPass();
+    }
+    await expect(page.getByTestId("word-done")).toContainText("З першої спроби згадано 3 з 3 слів.");
+    await expect(page.getByRole("button", { name: "Ті самі слова на слух" })).toHaveCount(0);         // they have just been heard
+    await page.getByRole("button", { name: "До словника" }).click();
+
+    await page.clock.setFixedTime(DAY2);
+    broken = "tw-korjata";
+    await page.reload();
+    await openWords(page);
+    await page.getByRole("button", { name: /^На слух/ }).click();
+    const write = page.getByLabel("Пропущене слово — так, як воно звучить"), seen: string[] = [];
+    const wanted: Record<string, string> = { "Kova musiikki": "häiritsee", "Naapuri": "remontoi" };
+    for (let i = 0; i < 3; i++) {
+      await expect(run.getByRole("heading", { level: 1 })).toHaveText("Яке слово ти чуєш?");
+      const text = (await run.locator(".prompt").textContent())!;
+      seen.push(text);
+      if (text.startsWith("Huoltomies")) {
+        await page.locator("audio").evaluate(a => { void (a as HTMLAudioElement).play().catch(() => undefined); });
+        await expect(run.getByRole("button", { name: "Пропустити слово" })).toBeVisible();
+        await expect(run.getByRole("button", { name: "Не розчути" })).toBeDisabled();
+        await run.getByRole("button", { name: "Пропустити слово" }).click();
+      } else {
+        const form = Object.entries(wanted).find(([start]) => text.startsWith(start))![1];
+        await write.fill(form);
+        await expect(run.getByRole("button", { name: "Перевірити" })).toBeDisabled();                // written, but not heard yet
+        await sounds();
+        await run.getByRole("button", { name: "Перевірити" }).click();
+        await expect(run.getByRole("heading", { level: 1 })).toHaveText("Правильно");
+        await expect(run.locator(".word-sentence")).toContainText(form);
+        await expect(async () => { await run.getByRole("button", { name: "Далі" }).click({ timeout: 500 }); await expect(run.getByRole("button", { name: "Далі" })).toHaveCount(0, { timeout: 500 }); }).toPass();
+      }
+      if (i < 2) await expect.poll(() => run.locator(".prompt").textContent()).not.toBe(text);
+    }
+    expect(new Set(seen).size).toBe(3);
+    await expect(page.getByTestId("word-done")).toContainText("З першої спроби згадано 2 з 2 слів.");  // the silent one is no answer
+    await page.getByRole("button", { name: "До словника" }).click();
+    await expect(page.getByTestId("word-row").filter({ hasText: "korjata" })).toContainText("на сьогодні");
+    await expect(page.getByTestId("word-row").filter({ hasText: "häiritä" })).not.toContainText("на сьогодні");
+  });
 });

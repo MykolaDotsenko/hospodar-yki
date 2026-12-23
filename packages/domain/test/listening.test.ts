@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, isVideoLesson, listeningEvidence, listeningParts, parseVttCues, AUDIO_NOTE_FIELDS_UK, AUDIO_NOTE_MAX_CHARS, listeningReducer, listeningView, startListening, validateListeningLesson,
+import { addDiagnostic, answerPassages, answerPlaces, blankState, secondListens, isVideoLesson, listeningEvidence, listeningParts, parseVttCues, AUDIO_NOTE_FIELDS_UK, AUDIO_NOTE_MAX_CHARS, listeningReducer, listeningView, printedText, startListening, validateListeningLesson,
   ListeningError, type ListeningLesson } from "../src/index.ts";
 
 const lessons: ListeningLesson[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/audio-long/lessons.json", import.meta.url), "utf8")).lessons;
@@ -155,5 +155,71 @@ describe("listening in parts (UIO-02 active media boundaries, LEARN only)", () =
     expect([s.phase, s.parts]).toEqual(["listen", 0]);
     const done = go([{ type: "BEGIN_QUESTIONS" }, answer(1), answer(2), { type: "BEGIN_QUESTIONS" }, answer(3), { type: "FINISH" }], s);
     expect(listeningEvidence(done, P).every(e => e.status === "ungraded")).toBe(true);
+  });
+});
+
+describe("text of a printed book on the screen", () => {
+  it("line ends of the edition, its italics marks, its dash and the heading in capitals go; every word of the story stays", () => {
+    const raw = readFileSync(new URL("../../../assets/audio/human/short-stories/todellinen-prinsessa-original-text-fi.txt", import.meta.url), "utf8");
+    const text = printedText(raw);
+    expect(text.startsWith("Oli kerran prinssi, joka tahtoi puolisokseen prinsessaa, mutta ei hän olisi huolinut kuin todellisesta prinsessasta.")).toBe(true);
+    expect(text).not.toMatch(/_|--|[^\n]\n[^\n]/);
+    expect(text).toContain("vanha kuningas meni avaamaan. – Portin takana");
+    const words = (t: string) => t.match(/\p{L}+/gu)!;
+    expect(words(text)).toEqual(words(raw).slice(2));                       // only the two words of the heading are left out
+  });
+  it("a text without a heading, or of one paragraph only, keeps everything", () => {
+    expect(printedText("Yksi rivi\njatkuu.\n\nToinen kappale.")).toBe("Yksi rivi jatkuu.\n\nToinen kappale.");
+    expect(printedText("HÄTÄ-SEIS")).toBe("HÄTÄ-SEIS");
+  });
+});
+
+describe("second listen: a miss sends the learner back to its place in the recording before the key (IV-04)", () => {
+  const passages = L.questions.map((q, i) => ({ questionId: q.id, startSeconds: i * 10, endSeconds: i * 10 + 8 }));
+  const P: ListeningLesson = { ...L, passages };
+  const wrong = (i: number) => (L.questions[i]!.correct_index + 1) % 3, right = (i: number) => L.questions[i]!.correct_index;
+  const other = (i: number) => (L.questions[i]!.correct_index + 2) % 3;
+  const start = [{ type: "SKIP_PREDICTION" as const }, { type: "AUDIO_STARTED" as const }, { type: "BEGIN_QUESTIONS" as const }];
+  const go = (events: Parameters<typeof listeningReducer>[2][], l = P) => events.reduce((s, e) => listeningReducer(s, l, e), startListening(l));
+  it("each miss comes back with its own place and the options left, without key, reason or text; the key comes only after the second choice", () => {
+    let s = go([...start, ...answerAll(i => i === 1 || i === 3 ? wrong(i) : right(i))]);
+    expect(s.phase).toBe("second");
+    const v = listeningView(s, P);
+    expect(v.second).toMatchObject({ n: 1, of: 2, questionNumber: 2, first_fi: L.questions[1]!.options_fi[wrong(1)], startSeconds: 10, endSeconds: 18, outcome: null, key: null });
+    expect(v.second!.choices.map(c => c.index).sort()).toEqual([right(1), other(1)].sort());
+    expect([v.results, v.showTranscript, v.question, v.discardable]).toEqual([null, false, null, false]);
+    expect(() => listeningReducer(s, P, { type: "SECOND_NEXT" })).toThrow(ListeningError);
+    expect(() => listeningReducer(s, P, { type: "SECOND_ANSWER", optionIndex: wrong(1) })).toThrow(ListeningError);      // the same miss again is no answer
+    s = listeningReducer(s, P, { type: "SECOND_ANSWER", optionIndex: right(1) });
+    expect(listeningView(s, P).second).toMatchObject({ outcome: "right", key: { key_fi: L.questions[1]!.options_fi[right(1)] } });
+    for (const e of [{ type: "SECOND_ANSWER" as const, optionIndex: other(1) }, { type: "SECOND_KEY" as const }]) expect(() => listeningReducer(s, P, e)).toThrow(ListeningError);
+    s = listeningReducer(s, P, { type: "SECOND_NEXT" });
+    expect(listeningView(s, P).second).toMatchObject({ n: 2, questionNumber: 4, outcome: null });
+    s = listeningReducer(listeningReducer(s, P, { type: "SECOND_KEY" }), P, { type: "SECOND_NEXT" });
+    expect(s.phase).toBe("feedback");
+    expect(listeningView(s, P).results!.map(r => [r.isCorrect, r.rightOnSecond])).toEqual([[true, false], [false, true], [true, false], [false, false]]);
+  });
+  it("the second try is never evidence: only the first answers are scored, and a right second one stays a miss", () => {
+    const s = go([...start, ...answerAll(wrong), ...L.questions.flatMap((_, i) => [{ type: "SECOND_ANSWER" as const, optionIndex: right(i) }, { type: "SECOND_NEXT" as const }]), { type: "FINISH" as const }]);
+    const ev = listeningEvidence(s, P);
+    expect(ev.map(e => e.status === "scored" && e.correct)).toEqual(L.questions.map(() => false));
+    expect(JSON.stringify(ev)).not.toContain("second");
+  });
+  it("nothing to look for again, no second listen: all right, an unknown place, or only two options", () => {
+    expect(go([...start, ...answerAll(right)]).phase).toBe("feedback");
+    expect(go([...start, ...answerAll(wrong)], L).phase).toBe("feedback");
+    const two = { ...P, questions: P.questions.map(q => ({ ...q, options_fi: ["Oikein", "Väärin"], correct_index: 0 })) };
+    expect(secondListens({ answers: Object.fromEntries(two.questions.map(q => [q.id, 1])) }, two)).toEqual([]);
+  });
+  it("a place starts with the sentence of the answer and ends at the next known moment, a second later, never past the recording", () => {
+    const text = "Hyvä asiakas. Kauppa on kiinni maanantaina. Tervetuloa tiistaina.", q = { ...L.questions[0]!, evidence_fi: "kiinni maanantaina" };
+    const anchors = [{ at: 0, seconds: 0 }, { at: 14, seconds: 6 }, { at: 44, seconds: 14 }];
+    expect(answerPassages(text, [q], 20, anchors)).toEqual([{ questionId: q.id, startSeconds: 5, endSeconds: 15 }]);
+    expect(answerPassages(text, [{ ...q, evidence_fi: "tiistaina" }], 20, anchors)).toEqual([{ questionId: q.id, startSeconds: 13, endSeconds: 20 }]);
+    expect(answerPassages(text, [{ ...q, evidence_fi: "sunnuntaina" }], 20, anchors)).toEqual([]);
+    const bare = answerPassages(text, [q], 20)[0]!;
+    expect(bare.startSeconds).toBe(answerPlaces(text, [q], 20)[0]!.seekSeconds);
+    expect(bare.endSeconds).toBeGreaterThanOrEqual(bare.startSeconds + 4);
+    expect(bare.endSeconds).toBeLessThan(20);
   });
 });

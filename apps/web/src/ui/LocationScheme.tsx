@@ -1,6 +1,33 @@
 import { Fragment, useState } from "react";
-import { LOCATION_SERIES, locationCasesOf, type LocationRelation, type LocationScheme as Scheme } from "@hospodar/domain";
+import { LOCATION_SERIES, locationCasesOf, type LocationRelation, type LocationScheme as Scheme, type LocationSeries } from "@hospodar/domain";
 import { ScrollRegion } from "./ScrollRegion.tsx";
+
+/**
+ * The place itself: a house (an inside) or a platform (a surface, an open place) and what happens there – a mark in it,
+ * an arrow out of it or into it. Drawn from whatever is known: the place alone, or the place with its direction.
+ */
+export function PlacePicture({ relation, series, labelledBy }: { relation?: LocationRelation | undefined; series: LocationSeries; labelledBy: string }) {
+  const outer = series === "outer";
+  return (
+    <svg viewBox={outer ? "0 56 240 92" : "0 0 240 150"} role="img" aria-labelledby={labelledBy} data-relation={relation} data-series={series} focusable="false">
+      {outer ? <>
+        {/* the place: a platform on two legs — something is on it, leaves it, or comes onto it */}
+        <rect x="58" y="96" width="124" height="12" fill="none" stroke="currentColor" strokeWidth="3" />
+        <path d="M72 108 V134 M168 108 V134" fill="none" stroke="currentColor" strokeWidth="3" />
+        {relation === "in" && <rect x="112" y="78" width="16" height="16" fill="currentColor" />}
+        {relation === "from" && <path d="M120 82 H222 M208 70 L222 82 L208 94" fill="none" stroke="currentColor" strokeWidth="4" />}
+        {relation === "into" && <path d="M18 82 H112 M98 70 L112 82 L98 94" fill="none" stroke="currentColor" strokeWidth="4" />}
+      </> : <>
+        {/* the place: a square house under a roof */}
+        <path d="M120 18 L170 52 L70 52 Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="miter" />
+        <rect x="78" y="52" width="84" height="76" fill="none" stroke="currentColor" strokeWidth="3" />
+        {relation === "in" && <rect x="112" y="84" width="16" height="16" fill="currentColor" />}
+        {relation === "from" && <path d="M120 96 H214 M200 84 L214 96 L200 108" fill="none" stroke="currentColor" strokeWidth="4" />}
+        {relation === "into" && <path d="M18 96 H112 M98 84 L112 96 L98 108" fill="none" stroke="currentColor" strokeWidth="4" />}
+      </>}
+    </svg>
+  );
+}
 
 /**
  * UIO-06 semantic visual (packages/domain/src/locationCases.ts): in, out of, into a place (a house, -ssa/-sta/-Vn) or
@@ -17,7 +44,6 @@ export function LocationScheme({ scheme }: { scheme: Scheme }) {
   const [shown, setShown] = useState<LocationRelation>(scheme.current);
   const cases = locationCasesOf(scheme.series);
   const selected = cases.find(c => c.id === shown)!;
-  const outer = scheme.series === "outer";
   return (
     <details className="location-scheme">
       <summary>Схема: де? звідки? куди?</summary>
@@ -29,23 +55,7 @@ export function LocationScheme({ scheme }: { scheme: Scheme }) {
         ))}
       </div>
       <figure>
-        <svg viewBox={outer ? "0 56 240 92" : "0 0 240 150"} role="img" aria-labelledby="ls-caption" data-relation={shown} data-series={scheme.series} focusable="false">
-          {outer ? <>
-            {/* the place: a platform on two legs — something is on it, leaves it, or comes onto it */}
-            <rect x="58" y="96" width="124" height="12" fill="none" stroke="currentColor" strokeWidth="3" />
-            <path d="M72 108 V134 M168 108 V134" fill="none" stroke="currentColor" strokeWidth="3" />
-            {shown === "in" && <rect x="112" y="78" width="16" height="16" fill="currentColor" />}
-            {shown === "from" && <path d="M120 82 H222 M208 70 L222 82 L208 94" fill="none" stroke="currentColor" strokeWidth="4" />}
-            {shown === "into" && <path d="M18 82 H112 M98 70 L112 82 L98 94" fill="none" stroke="currentColor" strokeWidth="4" />}
-          </> : <>
-            {/* the place: a square house under a roof */}
-            <path d="M120 18 L170 52 L70 52 Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="miter" />
-            <rect x="78" y="52" width="84" height="76" fill="none" stroke="currentColor" strokeWidth="3" />
-            {shown === "in" && <rect x="112" y="84" width="16" height="16" fill="currentColor" />}
-            {shown === "from" && <path d="M120 96 H214 M200 84 L214 96 L200 108" fill="none" stroke="currentColor" strokeWidth="4" />}
-            {shown === "into" && <path d="M18 96 H112 M98 84 L112 96 L98 108" fill="none" stroke="currentColor" strokeWidth="4" />}
-          </>}
-        </svg>
+        <PlacePicture relation={shown} series={scheme.series} labelledBy="ls-caption" />
         <figcaption id="ls-caption">
           <span lang="fi">{selected.question_fi}</span> {selected.question_uk}. {selected.picture_uk}
           {shown === scheme.current && <> У цьому реченні: <strong lang="fi">{scheme.form_fi}</strong>.</>}

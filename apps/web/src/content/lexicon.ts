@@ -2,16 +2,19 @@
  * The app's own proofread words, for «Мій словник» (domain ownWords.ts): what the learner types or catches in a text is
  * looked up here, so a word gets its dictionary form, meaning, sentence and photo without typing; and nine life themes
  * give ready sets to choose from. Everything is read from the banks this build already shows (their release and exam
- * filters stay in force): names of things with a photo of the thing, set phrases, verbs with their case, words of the
- * photo missions, and the glosses of LEARN texts.
+ * filters stay in force): names of things with a photo of the thing, words of the theme (verbs, nouns, adjectives),
+ * linking words, set phrases, verbs with their case, words of the photo missions, and the glosses of LEARN texts and dialogues (not of the filmed scenes: their lines are spoken Finnish, no model sentence).
  *
- * A gloss of a text is offered only for a word the learner looks up themselves; the theme sets hold only things,
- * phrases and photo words, so they never hand over the glosses of a text not read yet.
+ * A gloss of a text is offered only for a word the learner looks up themselves; the theme sets hold only their own words,
+ * things, phrases and photo words, so they never hand over the glosses of a text not read yet.
  */
-import { glossEntry, glossSentence, PLACE_IDS, wordKey, type ChunkItem, type OwnWordInput, type PlaceId, type ReadingGloss, type RektioItem } from "@hospodar/domain";
+import { dialogueGlosses, dialogueText, glossEntry, glossSentence, longText, PLACE_IDS, wordKey, type ChunkItem, type OwnWordInput, type PlaceId, type ReadingGloss, type RektioItem } from "@hospodar/domain";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
 import objectWords from "../../../../knowledge/dictionaries/b1/object-words-v1.json";
+import instructionBank from "../../../../knowledge/dictionaries/b1/instruction-words-v1.json";
 import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
+import themeBank from "../../../../knowledge/dictionaries/b1/theme-words-v1.json";
+import { dialogues } from "./dialogues.ts";
 import { glossesFor, listeningLessons, mediaFor } from "./listening.ts";
 import { wordPhotos } from "./media.ts";
 import { photoWordItems } from "./photoWords.ts";
@@ -19,6 +22,7 @@ import { pictureMissions } from "./pictureMissions.ts";
 import { PICTURE_MISSION_PLACE } from "./pictureMissionPlaces.ts";
 import { practiceCards } from "./practice.ts";
 import { readingItems } from "./reading.ts";
+import { longTexts } from "./longTexts.ts";
 import { learnerPool } from "./release.ts";
 
 export interface LexiconEntry extends OwnWordInput {
@@ -70,6 +74,48 @@ const objects = learnerPool((objectWords as unknown as { items: ObjectWord[] }).
   ref: i.id, fi: i.word_fi, uk: i.meaning_uk, sentence_fi: i.sentence_fi, sentence_uk: i.sentence_uk, mark: i.mark_fi, photoId: i.image_id,
   from: THINGS, place: placeOf(i.theme), form: i.mark_fi }));
 
+/**
+ * The words tasks are worded with (EXAM-05): what to do, what a task consists of, how long and how many times. A ready set
+ * of its own, beside the nine themes: a task is lost when «perustele» or «enintään» is not understood. Learning material
+ * only: no simulator task is quoted here.
+ */
+interface InstructionWord { id: string; group: InstructionGroup; word_fi: string; meaning_uk: string; sentence_fi: string; mark_fi: string; sentence_uk: string }
+export type InstructionGroup = "answer" | "task" | "conditions";
+const instructionItems = learnerPool((instructionBank as unknown as { items: InstructionWord[] }).items);
+const instructionEntry = (i: InstructionWord): LexiconEntry => ({
+  ref: i.id, fi: i.word_fi, uk: i.meaning_uk, sentence_fi: i.sentence_fi, sentence_uk: i.sentence_uk, mark: i.mark_fi, photoId: null,
+  from: "Слова завдань", place: null, form: i.mark_fi });
+export const instructionWords = (group: InstructionGroup): LexiconEntry[] => instructionItems.filter(i => i.group === group).map(instructionEntry);
+const instructions = instructionItems.map(instructionEntry);
+
+/**
+ * The words a theme is talked about with (R8-16): verbs, abstract nouns, adjectives and adverbs that no photo can show,
+ * and the words that link two thoughts. Each carries the forms its stem is seen in and the question its verb asks.
+ */
+export type ThemePart = "verb" | "noun" | "adjective" | "adverb" | "link";
+export type LinkGroup = "because" | "contrast" | "add" | "time" | "attitude";
+interface ThemeWord { id: string; theme?: string; group?: LinkGroup; pos: ThemePart; word_fi: string; forms_fi?: string; asks_fi?: string; meaning_uk: string; sentence_fi: string; mark_fi: string; sentence_uk: string }
+export const THEME_WORDS = "Слова теми";
+const themeItems = learnerPool((themeBank as unknown as { items: ThemeWord[] }).items);
+const themeEntry = (i: ThemeWord): LexiconEntry => ({
+  ref: i.id, fi: i.word_fi, uk: i.meaning_uk, sentence_fi: i.sentence_fi, sentence_uk: i.sentence_uk, mark: i.mark_fi, photoId: null,
+  from: i.group ? "Слова, що зв'язують думки" : THEME_WORDS, place: placeOf(i.theme), form: i.mark_fi });
+const themed = themeItems.map(themeEntry);
+/** The theme's own words of these parts of speech, in the bank's order. */
+export const themeVocabulary = (place: PlaceId, parts: readonly ThemePart[]): LexiconEntry[] => themeItems.filter(i => i.theme === place && parts.includes(i.pos)).map(themeEntry);
+export const linkWords = (group: LinkGroup): LexiconEntry[] => themeItems.filter(i => i.group === group).map(themeEntry);
+
+/** What to learn with a word beside its meaning: its forms (a verb's with the person they belong to) and the question it asks. */
+export interface WordGrammar { forms: string; asks: string }
+const grammar = new Map(themeItems.filter(i => i.forms_fi || i.asks_fi).map(i => [wordKey(i.word_fi), { forms: formsLine(i.pos, i.forms_fi ?? ""), asks: i.asks_fi ?? "" }] as const));
+export const wordGrammar = (fi: string): WordGrammar | null => grammar.get(wordKey(fi)) ?? null;
+/** «haen, haki, hakenut» → «minä haen · hän haki · on hakenut»; a verb without «minä» (sataa, vuotaa) names no person. Other words: the forms as they are. */
+function formsLine(pos: ThemePart, forms: string): string {
+  const [now, past, done] = forms.split(", ");
+  if (pos !== "verb" || !now || !past || !done) return forms.split(", ").join(" · ");
+  return now.endsWith("n") ? `minä ${now} · hän ${past} · on ${done}` : `${now} · ${past} · on ${done}`;
+}
+
 const photoPlace = new Map(pictureMissions.map(m => [m.picture.id, PICTURE_MISSION_PLACE[m.lesson.lesson_id] ?? null]));
 const photos = photoWordItems.flatMap(p => p.words.map((w): LexiconEntry => {
   const e = glossEntry(w.term_fi, w.gloss_uk, w.base_uk);
@@ -84,17 +130,26 @@ const glossed = (text: string, id: string, from: string, glosses: readonly Readi
 });
 const texts = [
   ...readingItems.flatMap(i => glossed(i.text_fi, i.id, "Читання", i.glosses ?? [])),
+  ...longTexts.flatMap(t => glossed(longText(t), t.id, "Довгі тексти", t.glosses)),
   ...listeningLessons.flatMap(l => { const set = glossesFor(l), text = mediaFor(l).transcript; return set && text ? glossed(text, l.id, "Аудіювання", set.glosses) : []; }),
+  // both ways of a talk with a decision; a word they share is one entry (the first)
+  ...dialogues.flatMap(d => (d.fork ? ["main", "other"] as const : ["main"] as const).flatMap(r => glossed(dialogueText(d, r), d.id, "Діалоги", dialogueGlosses(d, r)))),
 ];
 
-/** One entry per word: a thing first (its photo shows only it), then words of photo missions, phrases, verbs and glosses. */
+/** One entry per word: a thing first (its photo shows only it), then the words of the themes, words of photo missions, phrases, verbs, words of tasks and glosses. */
 export const lexicon: readonly LexiconEntry[] = (() => {
   const seen = new Set<string>();
-  return [...objects, ...photos, ...phrases, ...verbs, ...texts].filter(e => { const k = wordKey(e.fi); return !seen.has(k) && !!seen.add(k); });
+  return [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...texts].filter(e => { const k = wordKey(e.fi); return !seen.has(k) && !!seen.add(k); });
 })();
 /** Every form the banks show, with its entry: the exact form first, then the dictionary form. */
+/** Entries whose own sentence is recorded (content/wordAudio.ts); the first entry with a sentence owns its recording. */
+export const voicedEntries: readonly LexiconEntry[] = [...themed, ...objects, ...instructions, ...phrases, ...verbs];
+
 const byForm = new Map<string, LexiconEntry>();
-for (const e of [...objects, ...photos, ...phrases, ...verbs, ...texts]) for (const k of [wordKey(e.form), wordKey(e.fi)]) if (!byForm.has(k)) byForm.set(k, e);
+for (const e of [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...texts]) for (const k of [wordKey(e.form), wordKey(e.fi)]) if (!byForm.has(k)) byForm.set(k, e);
+// The learned forms of a theme word lead to it too («varasin» → varata) — except forms that are more often another word.
+const OTHER_WORD = new Set(["tilaan", "korvaan", "mittaan", "vastaan", "tuuli", "tanssin", "tuen"]);
+for (const i of themeItems) for (const f of (i.forms_fi ?? "").split(", ")) if (f && !OTHER_WORD.has(f) && !byForm.has(wordKey(f))) byForm.set(wordKey(f), themeEntry(i));
 
 /** The entry of exactly this word or form, or null. */
 export const lookUp = (fi: string): LexiconEntry | null => byForm.get(wordKey(fi)) ?? null;
@@ -108,7 +163,7 @@ export function suggest(typed: string, limit = 4): LexiconEntry[] {
     .sort((a, b) => a.rank - b.rank || a.e.fi.length - b.e.fi.length || a.e.fi.localeCompare(b.e.fi, "fi")).map(x => x.e);
   return [...new Set([...(exact ? [exact] : []), ...found])].slice(0, limit);
 }
-/** The ready set of a theme: its things, then its photo words and phrases. */
+/** The ready set of a theme: its things and words, then its photo words and phrases. */
 export const themeWords = (place: PlaceId): LexiconEntry[] => lexicon.filter(e => e.place === place);
 /** What is stored of an entry: the learner's copy, theirs to change. */
 export const entryInput = ({ place: _place, form: _form, ...input }: LexiconEntry): OwnWordInput => input;

@@ -6,18 +6,23 @@ import {
 } from "@hospodar/domain";
 import { EXAM_ITEM_IDS, EXAM_ONLY_FILES, reviewBanks, reviewUnitCount, type ReviewBank, type ReviewUnit } from "../content/reviewBanks.ts";
 import { reviewHash } from "../content/reviewHash.ts";
-import { r08Drafts } from "../content/r08.ts";
+import { r08UnitTask } from "../content/r08.ts";
 import { readReviewSession, writeReviewSession, type ReviewSession } from "../storage/reviewDecisions.ts";
 import { cleanupReviewSandboxes, openReviewSandbox, type ReviewSandbox } from "../storage/reviewSandbox.ts";
 import type { LearnerSnapshot } from "../storage/learnerRepository.ts";
 import { R08MissionScreen } from "./R08MissionScreen.tsx";
 import { DiscoveryRun } from "./DiscoveryScreen.tsx";
+import { StemRun } from "./StemRun.tsx";
 import { StructuredInputRun } from "./StructuredInputRun.tsx";
 import { inputAll } from "../content/structuredInput.ts";
+import { wordSetsAll } from "../content/stemForms.ts";
 import { soundAll } from "../content/soundLength.ts";
 import { voiceAll } from "../content/voiceSentences.ts";
+import { videoScenesAll } from "../content/videoScenes.ts";
 import { SoundRun } from "./SoundRun.tsx";
 import { VoiceRun } from "./VoiceRun.tsx";
+import { SceneRun } from "./SceneRun.tsx";
+import { LongReadingScreen } from "./LongReadingScreen.tsx";
 import { discoveryAll } from "../content/corpusDiscovery.ts";
 import { MissionScreen } from "./MissionScreen.tsx";
 import { PracticeScreen } from "./PracticeScreen.tsx";
@@ -301,7 +306,7 @@ function FieldList({ value, stimulus = null }: { value: Record<string, unknown>;
             <dt>{k}{keyField && <span className="draft-note">ключ / зразок</span>}</dt>
             {/_fi$|^fi$/.test(k) && typeof v === "string" && CYRILLIC.test(v)
               ? <dd><FieldValue v={v} /> <span className="draft-note" data-testid="review-uk-in-fi">поле фінське, а текст український — поверни з причиною або підтверди свідомо</span></dd>
-              : <dd lang={/_fi$|^fi$/.test(k) ? "fi" : undefined}><FieldValue v={v} stimulus={stimulus} />{resolved && <KeyTarget r={resolved} />}
+              : <dd lang={/_fi$|^fi$/.test(k) ? "fi" : undefined}><FieldValue v={v} stimulus={stimulus} uk={/_uk$/.test(k)} />{resolved && <KeyTarget r={resolved} />}
                 {cues.map(c => <span key={c} className="draft-note" data-testid="review-key-cue" lang="uk">{c}; вирішуєш ти</span>)}</dd>}
           </div>
         );
@@ -315,11 +320,12 @@ function KeyTarget({ r }: { r: NonNullable<ResolvedKey> }) {
     ? <span className="review-key-target" data-testid="review-key-option"> → «<span lang={"uk" in r && r.uk ? undefined : "fi"}>{r.option}</span>»</span>
     : <span className="draft-note" data-testid="review-key-problem" lang="uk">{r.problem} — поверни з причиною</span>;
 }
-function FieldValue({ v, stimulus = null }: { v: unknown; stimulus?: string | null }) {
+/** `uk`: the value of a `*_uk` field — the Finnish it quotes is marked as Finnish, as on the learner's screen. */
+function FieldValue({ v, stimulus = null, uk = false }: { v: unknown; stimulus?: string | null; uk?: boolean }) {
   if (v === null || v === undefined) return <span className="muted">—</span>;
-  if (typeof v === "string") return <span className="review-text">{v}</span>;
+  if (typeof v === "string") return <span className="review-text">{uk ? <UkWithFi text={v} /> : v}</span>;
   if (typeof v !== "object") return <code>{String(v)}</code>;
-  if (Array.isArray(v)) return v.length === 0 ? <span className="muted">[]</span> : <ol start={0}>{v.map((x, i) => <li key={i}><FieldValue v={x} stimulus={stimulus} /></li>)}</ol>;
+  if (Array.isArray(v)) return v.length === 0 ? <span className="muted">[]</span> : <ol start={0}>{v.map((x, i) => <li key={i}><FieldValue v={x} stimulus={stimulus} uk={uk} /></li>)}</ol>;
   return <FieldList value={v as Record<string, unknown>} stimulus={stimulus} />;
 }
 
@@ -437,7 +443,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "discovery", "input", "sounds", "voices"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -447,7 +453,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   }, [needsSandbox]);
   const exit = onExit;
   const note = <p className="reviewer-banner" role="note">Пісочниця рецензента: відповіді не потрапляють у прогрес учня й зникнуть після виходу.</p>;
-  const r08Task = useMemo(() => (bank.walk?.screen === "r08" && unit ? r08Drafts.find(t => t.id === unit.id) ?? null : null), [bank, unit]);
+  const r08Task = useMemo(() => (bank.walk?.screen === "r08" && unit ? r08UnitTask(unit.id) : null), [bank, unit]);
   if (bank.walk?.screen === "r08") {
     if (!r08Task) return <p className="feedback error" role="alert">Чернетку не знайдено.</p>;
     return <><p className="muted">{r08Task.id} · {R08_CHOICE_UK[r08Task.semantic_relation]}</p><R08MissionScreen key={r08Task.id} task={r08Task} preview onExit={exit} /></>;
@@ -456,6 +462,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = inputAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><StructuredInputRun key={set.id} set={set} mode="discover" byEar={false} preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "stem") {
+    const set = wordSetsAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><StemRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "sounds") {
     const set = soundAll.find(x => x.id === unit?.id);
@@ -466,6 +477,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = voiceAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><VoiceRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "scenes") {
+    const scene = videoScenesAll.find(x => x.id === unit?.id);
+    if (!scene) return <p className="feedback error" role="alert">Сцену не знайдено.</p>;
+    return <><p className="muted">{scene.id}</p><SceneRun key={scene.id} scene={scene} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "discovery") {
     const set = discoveryAll.find(x => x.id === unit?.id);
@@ -484,6 +500,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
       {bank.walk?.screen === "practice" && <PracticeScreen {...common} initialCardId={id} />}
       {bank.walk?.screen === "dialogue" && <DialogueScreen {...common} initialId={id} />}
       {bank.walk?.screen === "reading" && <ReadingScreen {...common} initialId={id} />}
+      {bank.walk?.screen === "longread" && <LongReadingScreen {...common} initialId={id} preview />}
       {bank.walk?.screen === "writing" && <WritingClinicScreen {...common} initialId={id} />}
       {bank.walk?.screen === "listening" && <ListeningScreen {...common} initialId={id} />}
       {bank.walk?.screen === "pictures" && <PictureMissionScreen {...common} />}

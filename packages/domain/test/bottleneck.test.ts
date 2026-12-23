@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blankState, familyOfTag, workshopStatus, type GrammarFamily, type LearnerState, type MissionAttempt, type WorkshopItem } from "../src/index.ts";
+import { blankState, familyOfTag, isSpokenForm, workshopStatus, type GrammarFamily, type LearnerState, type MissionAttempt, type WorkshopItem } from "../src/index.ts";
 
 const families: GrammarFamily[] = [
   { id: "location", tags: ["inessiivi", "elatiivi", "illatiivi", "adessiivi"] },
@@ -22,6 +22,15 @@ describe("Майстерня слабких місць — deliberate practice, 
     expect(loc(withAttempts(attempt("l1", false, "2026-11-10T10:00:00"))).isBottleneck).toBe(false);
     const s = withAttempts(attempt("l1", false, "2026-11-10T10:00:00"), attempt("l2", false, "2026-11-11T10:00:00"));
     expect(loc(s)).toMatchObject({ isBottleneck: true, wrongFirst: 2, attempted: 2, wrongByTag: { illatiivi: 1, elatiivi: 1 } });
+  });
+  it("a form people say is no weak spot: the learner knows the form, only not how it is written (M3-06); every other wrong first answer still counts", () => {
+    const spoken = items.map(i => i.id === "p1" ? { ...i, spoken_forms_fi: ["käytiin"] } : i);
+    const past = (first: string) => workshopStatus(withAttempts({ ...attempt("p1", false, "2026-11-10T10:00:00"), firstAnswer: first }, attempt("p2", false, "2026-11-11T10:00:00")), families, spoken, "2026-11-12")
+      .find(f => f.family === "past")!;
+    expect(past("Käytiin ")).toMatchObject({ isBottleneck: false, attempted: 2, wrongFirst: 1, wrongByTag: { perfekti: 1 } });
+    expect(past("käydimme")).toMatchObject({ isBottleneck: true, attempted: 2, wrongFirst: 2, wrongByTag: { imperfekti: 1, perfekti: 1 } });
+    expect(isSpokenForm({}, "käytiin")).toBe(false);
+    expect(isSpokenForm({ spoken_forms_fi: ["käytiin"] }, "  ")).toBe(false);
   });
   it("a later correct review of the same task never clears the first wrong answer (MOT-09)", () => {
     const s = withAttempts(attempt("l1", false, "2026-11-01T10:00:00"), attempt("l2", false, "2026-11-01T11:00:00"), attempt("l1", true, "2026-11-04T10:00:00"));

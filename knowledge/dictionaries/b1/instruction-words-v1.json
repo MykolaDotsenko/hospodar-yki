@@ -1,0 +1,533 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-23",
+  "name": "Hospodar YKI — words of tasks and instructions",
+  "target_level": "A2.2-B1",
+  "method_ids": [
+    "chunk-learning",
+    "spaced-retrieval"
+  ],
+  "purpose_uk": "Слова, якими фінською формулюють завдання: що зробити, з чого складається завдання, скільки часу й скільки разів. Готовий набір «Мого словника»: слово, значення й коротка інструкція, у якій слово стоїть у потрібній формі. Набір не показує завдань симулятора і не стверджує, якими словами написано офіційний іспит.",
+  "rights": "project_original — words, sentences and translations written for this project",
+  "is_official_exam": false,
+  "items": [
+    {
+      "id": "iw-perustella",
+      "group": "answer",
+      "word_fi": "perustella",
+      "meaning_uk": "обґрунтовувати, пояснювати причину",
+      "sentence_fi": "Kerro mielipiteesi ja perustele se.",
+      "mark_fi": "perustele",
+      "sentence_uk": "Вислови свою думку й обґрунтуй її.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:d87048b9d1b58febf08e9ee4704b2320fa8a41043d4d32a1ef49ef7ed11f8f46"
+      }
+    },
+    {
+      "id": "iw-kuvailla",
+      "group": "answer",
+      "word_fi": "kuvailla",
+      "meaning_uk": "описувати",
+      "sentence_fi": "Kuvaile huonetta, jossa olet nyt.",
+      "mark_fi": "Kuvaile",
+      "sentence_uk": "Опиши кімнату, у якій ти зараз.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:7c96fc528bfd291c555f1c0353ea9ce7e29fb93d755dac3bf187aa68f66562cd"
+      }
+    },
+    {
+      "id": "iw-vertailla",
+      "group": "answer",
+      "word_fi": "vertailla",
+      "meaning_uk": "порівнювати",
+      "sentence_fi": "Vertaile kahta asuntoa ja kerro, kumman valitsisit.",
+      "mark_fi": "Vertaile",
+      "sentence_uk": "Порівняй два помешкання й скажи, яке з них було б твоїм вибором.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:21fa13bce3fe9541fe8b26ec465743bb5a321a7bda240782645689f5a5714692"
+      }
+    },
+    {
+      "id": "iw-ehdottaa",
+      "group": "answer",
+      "word_fi": "ehdottaa",
+      "meaning_uk": "пропонувати",
+      "sentence_fi": "Ehdota uutta aikaa tapaamiselle.",
+      "mark_fi": "Ehdota",
+      "sentence_uk": "Запропонуй новий час зустрічі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:1f6226beb9a9a749dd072eff48f4056222bd87dddecd397e81f6969a84cdf720"
+      }
+    },
+    {
+      "id": "iw-pyytaa-anteeksi",
+      "group": "answer",
+      "word_fi": "pyytää anteeksi",
+      "meaning_uk": "просити вибачення",
+      "sentence_fi": "Pyydä anteeksi, että olet myöhässä.",
+      "mark_fi": "Pyydä anteeksi",
+      "sentence_uk": "Вибачся за запізнення.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:f5292672943cf4d643a8633b9813672908910b4129d16db6d76e5d880e20de82"
+      }
+    },
+    {
+      "id": "iw-kiittaa",
+      "group": "answer",
+      "word_fi": "kiittää",
+      "meaning_uk": "дякувати",
+      "sentence_fi": "Kiitä kutsusta ja kerro, pääsetkö juhliin.",
+      "mark_fi": "Kiitä",
+      "sentence_uk": "Подякуй за запрошення й скажи, чи зможеш прийти на свято.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:abc338a2da5107cb8c84d3987c5ad4f258c0d1578da77a06ad82f2ce4cabb021"
+      }
+    },
+    {
+      "id": "iw-kutsua",
+      "group": "answer",
+      "word_fi": "kutsua",
+      "meaning_uk": "запрошувати; кликати",
+      "sentence_fi": "Kutsu naapurit pihatalkoisiin.",
+      "mark_fi": "Kutsu",
+      "sentence_uk": "Запроси сусідів на толоку у дворі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:f42be1594929f8a47db5a23b8aed141146928d06261e7f345f45bd1570aad3de"
+      }
+    },
+    {
+      "id": "iw-kieltaytya",
+      "group": "answer",
+      "word_fi": "kieltäytyä",
+      "meaning_uk": "відмовлятися",
+      "sentence_fi": "Kieltäydy kohteliaasti ja kerro syy.",
+      "mark_fi": "Kieltäydy",
+      "sentence_uk": "Ввічливо відмовся й назви причину.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:491799988fa44b30dd20a1180c7976e8d95adb4808b19472ed1be9c2c2625f76"
+      }
+    },
+    {
+      "id": "iw-valittaa",
+      "group": "answer",
+      "word_fi": "valittaa",
+      "meaning_uk": "скаржитися",
+      "sentence_fi": "Sinun pitää valittaa huonosta palvelusta.",
+      "mark_fi": "valittaa",
+      "sentence_uk": "Тобі треба поскаржитися на погане обслуговування.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:d8ea2843f709be37ca3055187664d41dd25fa2e1ece09da8dd333bf5f43a93ee"
+      }
+    },
+    {
+      "id": "iw-reagoida",
+      "group": "answer",
+      "word_fi": "reagoida",
+      "meaning_uk": "реагувати, відповідати на ситуацію",
+      "sentence_fi": "Reagoi tilanteeseen kohteliaasti.",
+      "mark_fi": "Reagoi",
+      "sentence_uk": "Відреагуй на ситуацію ввічливо.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:c339ddb2b5577486e24f2765275f69a8ab74011679eaa2e6bc8e7cacd45738ad"
+      }
+    },
+    {
+      "id": "iw-taydentaa",
+      "group": "answer",
+      "word_fi": "täydentää",
+      "meaning_uk": "доповнювати, заповнювати пропуск",
+      "sentence_fi": "Täydennä lause sopivalla sanalla.",
+      "mark_fi": "Täydennä",
+      "sentence_uk": "Доповни речення відповідним словом.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:efd7a5665cbe60d1e0d8ffc10375d08a14b26de40a7625a348e704de50078f27"
+      }
+    },
+    {
+      "id": "iw-yhdistaa",
+      "group": "answer",
+      "word_fi": "yhdistää",
+      "meaning_uk": "з'єднувати, поєднувати",
+      "sentence_fi": "Yhdistä kysymys ja oikea vastaus.",
+      "mark_fi": "Yhdistä",
+      "sentence_uk": "З'єднай запитання з правильною відповіддю.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:31141d2e685814433b6c0a01ba49026c74d2d2d0942e2d0d6bf500e73825a536"
+      }
+    },
+    {
+      "id": "iw-tarkistaa",
+      "group": "answer",
+      "word_fi": "tarkistaa",
+      "meaning_uk": "перевіряти",
+      "sentence_fi": "Tarkista vastauksesi, ennen kuin lopetat.",
+      "mark_fi": "Tarkista",
+      "sentence_uk": "Перевір свої відповіді, перш ніж закінчити.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:d1add3f003da81b72a9ca5501baabd8e3d02b73f4a7541d6f27bdbc118a19a53"
+      }
+    },
+    {
+      "id": "iw-nauhoittaa",
+      "group": "answer",
+      "word_fi": "nauhoittaa",
+      "meaning_uk": "записувати (звук)",
+      "sentence_fi": "Nauhoita vastauksesi ja kuuntele se lopuksi.",
+      "mark_fi": "Nauhoita",
+      "sentence_uk": "Запиши свою відповідь і наприкінці прослухай її.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:3b48cb278b78576b19a690ce76920b4f36c1416bf8b5e1dea76a93d81eaf4ca7"
+      }
+    },
+    {
+      "id": "iw-jattaa-tyhjaksi",
+      "group": "answer",
+      "word_fi": "jättää tyhjäksi",
+      "meaning_uk": "залишати порожнім",
+      "sentence_fi": "Yhden kohdan voi jättää tyhjäksi.",
+      "mark_fi": "jättää tyhjäksi",
+      "sentence_uk": "Один пункт можна залишити порожнім.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:a9a64469573ab07be93363c9ab2f71a063cb9a76db7e01141d3bf4f730a09143"
+      }
+    },
+    {
+      "id": "iw-tehtavananto",
+      "group": "task",
+      "word_fi": "tehtävänanto",
+      "meaning_uk": "формулювання завдання",
+      "sentence_fi": "Lue tehtävänanto, ennen kuin alat kirjoittaa.",
+      "mark_fi": "tehtävänanto",
+      "sentence_uk": "Прочитай формулювання завдання, перш ніж почнеш писати.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:ae11ddc4d4f7b03bb04c079b4bc22312fc1bf0d70bb2bc25ad6a00e73f0c020a"
+      }
+    },
+    {
+      "id": "iw-ohje",
+      "group": "task",
+      "word_fi": "ohje",
+      "meaning_uk": "інструкція, вказівка",
+      "sentence_fi": "Tässä ohjeessa kerrotaan, montako vastausta pitää valita.",
+      "mark_fi": "ohjeessa",
+      "sentence_uk": "У цій інструкції сказано, скільки відповідей треба вибрати.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:46c90e62668c9f1e7521319d509919a65755b3650ed1a289bfab47987a5f212c"
+      }
+    },
+    {
+      "id": "iw-vaihtoehto",
+      "group": "task",
+      "word_fi": "vaihtoehto",
+      "meaning_uk": "варіант (відповіді)",
+      "sentence_fi": "Vain yksi vaihtoehto on oikein.",
+      "mark_fi": "vaihtoehto",
+      "sentence_uk": "Правильний лише один варіант.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:5c42da7683163853b631090c025721caab4db268523c70169c1c5c1266de1d9f"
+      }
+    },
+    {
+      "id": "iw-vaittama",
+      "group": "task",
+      "word_fi": "väittämä",
+      "meaning_uk": "твердження",
+      "sentence_fi": "Onko väittämä oikein vai väärin?",
+      "mark_fi": "väittämä",
+      "sentence_uk": "Це твердження правильне чи ні?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:7e143972d5c4a7d5736781eff62c7e0a6badaa0ea3930545373ba7c591a8852a"
+      }
+    },
+    {
+      "id": "iw-kohta",
+      "group": "task",
+      "word_fi": "kohta",
+      "meaning_uk": "пункт; місце в тексті",
+      "sentence_fi": "Vastaa tehtävän jokaiseen kohtaan.",
+      "mark_fi": "kohtaan",
+      "sentence_uk": "Дай відповідь на кожен пункт завдання.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:9eee611b3dd202537e382148178febc1dd00a80933c9dee01f991326fbd30a0b"
+      }
+    },
+    {
+      "id": "iw-tilanne",
+      "group": "task",
+      "word_fi": "tilanne",
+      "meaning_uk": "ситуація",
+      "sentence_fi": "Lue tilanne ja mieti, mitä sanoisit.",
+      "mark_fi": "tilanne",
+      "sentence_uk": "Прочитай опис ситуації й подумай, що сказати.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:e7f68112242a4e4bda6226786823c66bf61098d17cece4ac5231269c5bfb8548"
+      }
+    },
+    {
+      "id": "iw-aihe",
+      "group": "task",
+      "word_fi": "aihe",
+      "meaning_uk": "тема",
+      "sentence_fi": "Valitse yksi aihe ja kirjoita siitä.",
+      "mark_fi": "aihe",
+      "sentence_uk": "Обери одну тему й напиши про неї.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:542338be5bd6fd1b9a3574d20ba49072459a6d4679666971774687a2f349294a"
+      }
+    },
+    {
+      "id": "iw-mielipide",
+      "group": "task",
+      "word_fi": "mielipide",
+      "meaning_uk": "думка, погляд на щось",
+      "sentence_fi": "Kirjoita mielipiteesi ilmaisesta joukkoliikenteestä.",
+      "mark_fi": "mielipiteesi",
+      "sentence_uk": "Напиши свою думку про безплатний громадський транспорт.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:32a73f21bc9e276e081977224b062cf6b0b08276a8f56b3860f3af8bba87f068"
+      }
+    },
+    {
+      "id": "iw-vastaanottaja",
+      "group": "task",
+      "word_fi": "vastaanottaja",
+      "meaning_uk": "одержувач, адресат",
+      "sentence_fi": "Mieti ensin, kuka on viestin vastaanottaja.",
+      "mark_fi": "vastaanottaja",
+      "sentence_uk": "Спершу подумай, хто одержувач повідомлення.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:704f7177e7945cbb739e38cdf5f0acc92449f17ad6fa21ae904cbb7289394b9a"
+      }
+    },
+    {
+      "id": "iw-kohtelias",
+      "group": "task",
+      "word_fi": "kohtelias",
+      "meaning_uk": "ввічливий",
+      "sentence_fi": "Kirjoita vuokranantajalle kohtelias viesti.",
+      "mark_fi": "kohtelias",
+      "sentence_uk": "Напиши власникові помешкання ввічливе повідомлення.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:a76647f80494f2dacb7c6c5df80583510d74cc5488bff768e26dfd05680d2111"
+      }
+    },
+    {
+      "id": "iw-keskustelukumppani",
+      "group": "task",
+      "word_fi": "keskustelukumppani",
+      "meaning_uk": "співрозмовник",
+      "sentence_fi": "Keskustelukumppani kysyy, ja sinä vastaat.",
+      "mark_fi": "Keskustelukumppani",
+      "sentence_uk": "Співрозмовник запитує, а ти відповідаєш.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:d6d69f59a53e2d43c94dbb15052827bb1defcc2ad27b962c752b3946cf8423f5"
+      }
+    },
+    {
+      "id": "iw-puheenvuoro",
+      "group": "task",
+      "word_fi": "puheenvuoro",
+      "meaning_uk": "черга говорити; репліка",
+      "sentence_fi": "Nyt on sinun puheenvuorosi.",
+      "mark_fi": "puheenvuorosi",
+      "sentence_uk": "Тепер твоя черга говорити.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:d9424a19657fd79bf636c14825935764350037af10640a6d2089b1c99bbca817"
+      }
+    },
+    {
+      "id": "iw-osakoe",
+      "group": "conditions",
+      "word_fi": "osakoe",
+      "meaning_uk": "частина іспиту, субтест",
+      "sentence_fi": "Kirjoittamisen osakoe alkaa kello kymmenen.",
+      "mark_fi": "osakoe",
+      "sentence_uk": "Письмова частина іспиту починається о десятій.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:2ee7a1175f57b02c5a226300453dadfd9a555f413efd5344d87288db6bf49ff3"
+      }
+    },
+    {
+      "id": "iw-aanite",
+      "group": "conditions",
+      "word_fi": "äänite",
+      "meaning_uk": "аудіозапис",
+      "sentence_fi": "Kuulet äänitteen kaksi kertaa.",
+      "mark_fi": "äänitteen",
+      "sentence_uk": "Запис прозвучить двічі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:b9719084af6310d9551eb28dc16a28744777cd871d426af7173d06a8fece9ea9"
+      }
+    },
+    {
+      "id": "iw-merkkiaani",
+      "group": "conditions",
+      "word_fi": "merkkiääni",
+      "meaning_uk": "звуковий сигнал",
+      "sentence_fi": "Aloita puhuminen merkkiäänen jälkeen.",
+      "mark_fi": "merkkiäänen",
+      "sentence_uk": "Починай говорити після сигналу.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:4f690c8b1d539ccaea8a6e6b943691936ec40a16a4a6e8b1e044c3bc7f2898d3"
+      }
+    },
+    {
+      "id": "iw-tauko",
+      "group": "conditions",
+      "word_fi": "tauko",
+      "meaning_uk": "пауза, перерва",
+      "sentence_fi": "Tauon aikana voit lukea seuraavat kysymykset.",
+      "mark_fi": "Tauon",
+      "sentence_uk": "Під час паузи можна прочитати наступні запитання.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:c1ca3d90e9fc6d41b93ae16cc411bda1b050b249845d605d35dd0c9e71c9a0c4"
+      }
+    },
+    {
+      "id": "iw-valmistautumisaika",
+      "group": "conditions",
+      "word_fi": "valmistautumisaika",
+      "meaning_uk": "час на підготовку",
+      "sentence_fi": "Valmistautumisaikaa on puoli minuuttia.",
+      "mark_fi": "Valmistautumisaikaa",
+      "sentence_uk": "На підготовку є пів хвилини.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:525be50004abbada93d24ae8db4d5a8fcc4f44d51f57c644a2fd446b4f4e59b0"
+      }
+    },
+    {
+      "id": "iw-aikaa-on-jaljella",
+      "group": "conditions",
+      "word_fi": "aikaa on jäljellä",
+      "meaning_uk": "лишається час",
+      "sentence_fi": "Aikaa on jäljellä kymmenen minuuttia.",
+      "mark_fi": "Aikaa on jäljellä",
+      "sentence_uk": "Лишається десять хвилин.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:98bf18e1e595fb50533bd3068505944d422b340d64b7349b032939f1491a009b"
+      }
+    },
+    {
+      "id": "iw-vahintaan",
+      "group": "conditions",
+      "word_fi": "vähintään",
+      "meaning_uk": "щонайменше",
+      "sentence_fi": "Kirjoita vähintään viisi lausetta.",
+      "mark_fi": "vähintään",
+      "sentence_uk": "Напиши щонайменше п'ять речень.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:b8d90c92dbd15c6168b9457710799086c82bc1db0113fca69c6cf09ed00e3055"
+      }
+    },
+    {
+      "id": "iw-enintaan",
+      "group": "conditions",
+      "word_fi": "enintään",
+      "meaning_uk": "щонайбільше",
+      "sentence_fi": "Vastauksessa saa olla enintään kymmenen sanaa.",
+      "mark_fi": "enintään",
+      "sentence_uk": "У відповіді може бути щонайбільше десять слів.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:cc19ddd46568bced227cd3ac0c15c664e1d88b8d1102b554c72b0136a3e02384"
+      }
+    },
+    {
+      "id": "iw-seuraava",
+      "group": "conditions",
+      "word_fi": "seuraava",
+      "meaning_uk": "наступний",
+      "sentence_fi": "Siirry seuraavaan tehtävään.",
+      "mark_fi": "seuraavaan",
+      "sentence_uk": "Перейди до наступного завдання.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:81450285d9bf60023aeee6fe382e1842983a8b48a889c36903cdfe7c067eeef5"
+      }
+    },
+    {
+      "id": "iw-edellinen",
+      "group": "conditions",
+      "word_fi": "edellinen",
+      "meaning_uk": "попередній",
+      "sentence_fi": "Et voi palata edelliseen osaan.",
+      "mark_fi": "edelliseen",
+      "sentence_uk": "До попередньої частини повернутися не можна.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ohjeet",
+        "content_hash": "sha256:2197d33785ba7d2c09c3bd5fd5e510b15e884cfe9804e4490c9a7ea809338230"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
-import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening } from "./helpers";
+import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening, throughSecondListen } from "./helpers";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -33,7 +33,7 @@ async function throughWriting(page: Page) {
 
 test("UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step", async ({ page }) => {
   const [k1, , k3, k4] = DIAGNOSTIC_LISTENING_KEYS;
-  await throughReading(page, [k1, "Odottamaan seuraavaa päivää", k3, k4]);
+  await throughReading(page, [k1, "Vaihtamaan toiseen bussiin", k3, k4]);
   await expect(page.getByRole("heading", { name: "Письмо" })).toBeVisible();
   expect(await serious(page)).toEqual([]);
   await throughWriting(page);
@@ -140,6 +140,7 @@ test("PER-01 diagnostic listening: the recording answered here is «уже пр�
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
+  await throughSecondListen(page);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Це повторення: відповіді збережено без балу/)).toBeVisible();
   await page.goto("./");

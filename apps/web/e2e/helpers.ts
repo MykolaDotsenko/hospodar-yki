@@ -59,7 +59,7 @@ export async function charsPerLine(page: Page, selector: string): Promise<number
 }
 
 /** The keys of the starting diagnostic's first listening recording (PER-01: «Muuttunut bussireitti», a LEARN lesson). */
-export const DIAGNOSTIC_LISTENING_KEYS = ["Putkiremontin takia", "Jäämään pois suurella pysäkillä ja kävelemään",
+export const DIAGNOSTIC_LISTENING_KEYS = ["Putkiremontin takia", "Kävelemään matkan loppuosan",
   "Hän saattaisi hieman myöhästyä", "Noin kaksi viikkoa"] as const;
 
 /**
@@ -111,6 +111,21 @@ export async function openVideoLesson(page: Page, title: RegExp) {
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();
 }
+/**
+ * After the last answer of a listening mission: the missed places are heard again before the keys (IV-04). Goes through
+ * them with «Показати ключ»; with nothing missed the keys are there at once.
+ */
+export async function throughSecondListen(page: Page) {
+  const again = page.getByTestId("second-listen"), keys = page.getByRole("heading", { name: "Що вийшло" });
+  await expect(again.or(keys).first()).toBeVisible();
+  for (let i = 0; i < 8 && await again.count(); i++) {
+    const title = await page.locator("h1").innerText();
+    await again.getByRole("button", { name: "Показати ключ" }).click();
+    await again.getByRole("button", { name: /^Далі/ }).click();
+    await expect(page.locator("h1")).not.toHaveText(title);
+  }
+  await expect(keys).toBeVisible();
+}
 /** Answers every question of the open lesson with its first shown option, one checkpoint at a time. */
 export async function answerLessonQuestions(page: Page, count: number) {
   for (let i = 0; i < count; i++) {
@@ -118,7 +133,7 @@ export async function answerLessonQuestions(page: Page, count: number) {
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await throughSecondListen(page);
 }
 /** The whole «Claes esittelee itsensä» lesson: heard, five own answers, saved. */
 export async function finishClaesLesson(page: Page) {

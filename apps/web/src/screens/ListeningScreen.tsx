@@ -18,6 +18,7 @@ import { countUk, durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { LevelLists } from "../ui/LevelLists.tsx";
 import { LineNow } from "../ui/LineNow.tsx";
+import { NextByEar } from "../ui/NextByEar.tsx";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { wordCards } from "../content/words.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
@@ -101,7 +102,8 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   const lesson = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (lesson) return <ListeningMission key={lesson.id} lesson={lesson} repository={repository} snapshot={snapshot}
-    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} />;
+    initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
+    onNext={id => setSelected(listeningLessons.find(l => l.id === id) ?? null)} />;
   if (dicto) {
     const cues = cuesFor(dicto.lesson);
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
@@ -186,9 +188,10 @@ function OwnTurn({ lesson }: { lesson: LiveVoice }) {
   );
 }
 
-function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel }: {
+function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, onNext }: {
   lesson: ListeningLesson; repository: LearnerRepository; snapshot: Snap; initialDraft: ListeningDraftRow | null;
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
+  /** Opens another recording in place of this one. */ onNext: (lessonId: string) => void;
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -268,6 +271,28 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     if (part.heard || a.currentTime < part.startSeconds - 0.3 || a.currentTime >= part.endSeconds - 0.3) a.currentTime = part.startSeconds;
     void a.play().catch(() => undefined);                // the learner pressed the button; a refused play is named under the player
   };
+  // The second listen (IV-04): one stretch of the recording from the learner's own button; it stops by itself at its end.
+  const second = v.second;
+  const stopAt = useRef<number | null>(null);
+  const [heardAgain, setHeardAgain] = useState<string | null>(null);   // which place was just played: its button steps back behind the answer
+  const playPassage = () => {
+    const a = audioRef.current;
+    if (!a || !second) return;
+    stopAt.current = second.endSeconds; a.currentTime = second.startSeconds; setHeardAgain(second.id);
+    void a.play().catch(() => { stopAt.current = null; });      // a refused play is named under the player
+  };
+  useEffect(() => {
+    const a = audioRef.current;
+    if (!a || !second) return;
+    const onTime = () => {
+      const end = stopAt.current;
+      if (end === null || a.currentTime < end) return;
+      stopAt.current = null;
+      if (a.currentTime < end + 1.5) a.pause();                  // further away: the learner moved on in the player, so it plays
+    };
+    a.addEventListener("timeupdate", onTime);
+    return () => { a.removeEventListener("timeupdate", onTime); stopAt.current = null; a.pause(); };
+  }, [second?.id]);
   const credit = creditFor(lesson);
   const video = videoLessonOf(lesson);                         // a real speaker on video: the same mission, with a picture
   const live = liveVoiceOf(lesson);                            // a real voice (a video, a story read aloud): its own note and turn
@@ -275,12 +300,14 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   // A new phase starts at its heading; the next question of the same phase gets the focus itself, so on a phone the
   // learner stays at the question instead of being sent back above the whole text (and a screen reader reads it).
   const questionRef = useRef<HTMLSpanElement>(null);
+  const outcomeRef = useRef<HTMLParagraphElement>(null);       // the second try is settled: what came out, in place of the form
   const lastPhase = useRef<string | null>(null);               // null until the first render: the screen opens at its heading
   useLayoutEffect(() => {
     const samePhase = lastPhase.current === s.phase; lastPhase.current = s.phase;
     if (samePhase && s.phase === "questions" && questionRef.current) questionRef.current.focus();
+    else if (samePhase && second?.key && outcomeRef.current) outcomeRef.current.focus();
     else heading.current?.focus();
-  }, [s.phase, s.index]);
+  }, [s.phase, s.index, second?.id, second?.outcome]);
   useEffect(() => {
     // Restored supported listening must not silently revert to standard speed.
     if (audioRef.current) {
@@ -334,9 +361,11 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     busy.current = true; setWorking(true); generation.current++; setError(null);
     try {
       await queue.current;
+      // Playing the recording again, or opening its text, does not take back a choice the learner has made but not sent.
+      const kept = event.type === "AUDIO_STARTED" || event.type === "REQUEST_SUPPORT" ? inputRef.current : "";
       // No question, key, feedback or transcript becomes visible before a verified IndexedDB receipt.
-      await checkpoint(next, "");
-      latest.current = next; setS(next); inputRef.current = ""; setValue("");
+      await checkpoint(next, kept);
+      latest.current = next; setS(next); inputRef.current = kept; setValue(kept);
       afterSaved?.();
     } catch (e) { handleError(e); }
     finally { busy.current = false; setWorking(false); }
@@ -381,7 +410,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   }
   async function pause() {
     if (busy.current) return;
-    const exact = s.phase === "predict" || s.phase === "questions" ? inputRef.current : "";
+    const exact = ["predict", "questions", "second"].includes(s.phase) ? inputRef.current : "";
     busy.current = true; setWorking(true); generation.current++; setError(null);
     try {
       await queue.current;
@@ -408,7 +437,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
   }
 
   const titles = { predict: "Про що, на твою думку, буде запис?", listen: part ? `Слухай: частина ${part.n} з ${part.of}` : "Слухай", questions: v.question?.kind === "gist" ? "Головне: про що це?" : "Деталі",
-    feedback: "Що вийшло", review: "Послухай ще раз із текстом", done: "Готово" };
+    second: second ? `Послухай ще раз: питання ${second.questionNumber}` : "", feedback: "Що вийшло", review: "Послухай ще раз із текстом", done: "Готово" };
   const player = v.showPlayer && media.audio && (
     <div className="audio-box">
       {/* The player loads nothing ahead (preload="none") and so reads «0:00 / 0:00» until played: say the length here. */}
@@ -425,7 +454,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       </TaskAudio>
       {/* A sound player shows no captions of its own: the line being said, once the text may be seen (read-while-listen-scaffold). */}
       {lines.length > 0 && v.showTranscript && <LineNow key={s.phase} audioRef={audioRef} lines={lines} />}
-      {(s.phase === "listen" || s.phase === "questions" || s.phase === "review") && (
+      {(s.phase === "listen" || s.phase === "questions" || s.phase === "second" || s.phase === "review") && (
         <div className="actions" role="group" aria-label="Швидкість">
           <button type="button" className="btn secondary" disabled={working} aria-pressed={rate === 1} onClick={() => setSpeed(1)}>1×</button>
           <button type="button" className="btn secondary" disabled={working} aria-pressed={rate === 0.75} onClick={() => setSpeed(0.75)}>{mediaContext(s) === "learn-task" ? "0,75× (підтримка)" : "0,75×"}</button>
@@ -435,7 +464,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
           )}
         </div>
       )}
-      {after && alternates.length > 0 && (
+      {after && s.phase !== "second" && alternates.length > 0 && (
         <div className="actions" role="group" aria-label="Інший темп запису">
           <button type="button" className="btn secondary" aria-pressed={variant === "normal"} onClick={() => setVariant("normal")}>Звичайний запис</button>
           {alternates.map(a => (
@@ -444,7 +473,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
           ))}
         </div>
       )}
-      {!v.independent && s.phase !== "review" && s.phase !== "done" && <p className="muted">З підтримкою відповіді зберігаються без оцінки — це не помилка.</p>}
+      {!v.independent && s.phase !== "second" && s.phase !== "review" && s.phase !== "done" && <p className="muted">З підтримкою відповіді зберігаються без оцінки — це не помилка.</p>}
     </div>
   );
   const notesBox = <AudioNotesBox notes={notes} onChange={setNotes} />;
@@ -452,7 +481,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     <section className="panel" data-accent="listening" aria-labelledby="lm-title">
       <Eyebrow accent="listening">Навчання · аудіювання</Eyebrow>
       <h1 id="lm-title" ref={heading} tabIndex={-1}>{titles[s.phase]}</h1>
-      <ThresholdRoute steps={["Прогноз", "Слухання", "Питання", "Перевірка", "З текстом"]} current={{ predict: 0, listen: 1, questions: 2, feedback: 3, review: 4, done: 5 }[s.phase]} accent="listening" />
+      <ThresholdRoute steps={["Прогноз", "Слухання", "Питання", "Перевірка", "З текстом"]} current={{ predict: 0, listen: 1, questions: 2, second: 3, feedback: 3, review: 4, done: 5 }[s.phase]} accent="listening" />
       <TrustNote of={lesson} />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене аудіювання відновлено з цього пристрою.</p>}
       {s.phase === "predict" && (
@@ -481,7 +510,48 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
           {part && !part.heard && <p className="muted" data-testid="parts-note">Запис сам зупиниться наприкінці кожної частини, і ти одразу відповіси на питання про почуте. Потім запис піде далі з того самого місця. Тексту й ключів ти не бачиш, тож відповіді лишаються самостійними, як і після цілого запису.</p>}
         </div>
       )}
-      {player}
+      {/* A video stays above its question (the picture must be in view); a sound player goes under it, so the question comes first. */}
+      {second && video && player}
+      {second && (
+        <div data-testid="second-listen">
+          {second.n === 1 && !second.key && <p>{second.of === 1 ? "Одна відповідь ще не збігається" : `Ще не збігаються відповіді: ${second.of}`}. Ключ поки закритий: послухай місце, де це сказано, і відповідай іще раз. Перші відповіді вже зафіксовано, друга не оцінюється.</p>}
+          <p className="question-line"><span className="muted">Питання {second.questionNumber} · </span><strong lang="fi">{second.prompt_fi}</strong></p>
+          {!second.key && <p>Перша відповідь: <span lang="fi">{second.first_fi}</span> — ні.</p>}
+          {second.key && <p ref={outcomeRef} tabIndex={-1} className="feedback" data-testid="second-outcome">
+            <strong>{second.outcome === "right" ? "Тепер правильно." : second.outcome === "wrong" ? "Знову ні." : "Ключ."}</strong>{" "}
+            {second.outcome === "right" ? null : "Правильно: "}<span lang="fi"><span className="learning-cue">{second.key.key_fi}</span></span>
+            {second.key.why_uk && <><br /><UkWithFi text={second.key.why_uk} /></>}
+            {second.key.evidence_fi && <><br />У записі: <span lang="fi">«{second.key.evidence_fi}»</span></>}
+          </p>}
+          <div className="actions">
+            <button type="button" className={second.key || heardAgain === second.id ? "btn secondary" : "btn"} disabled={working} onClick={playPassage}>
+              {second.key ? "Послухати це місце з цитатою" : heardAgain === second.id ? "Послухати це місце ще раз" : "Послухати це місце"}</button>
+            {second.key && <button type="button" className="btn" disabled={working} onClick={() => void transition({ type: "SECOND_NEXT" })}>
+              {working ? "Зберігаю…" : second.n < second.of ? "Далі: наступна помилка" : "Далі: усі відповіді"}</button>}
+          </div>
+          {!second.key && (
+            <form onSubmit={e => {
+              e.preventDefault();
+              if (!inputRef.current) { setError("Обери відповідь."); return; }
+              void transition({ type: "SECOND_ANSWER", optionIndex: Number(inputRef.current) });
+            }}>
+              <fieldset className="choices-set" disabled={working}>
+                <legend>Отже, яка відповідь?</legend>
+                {second.choices.map(({ index, text_fi }) => (
+                  <label key={index} className="radio"><input type="radio" name="lq2" checked={value === String(index)} onChange={() => changeValue(String(index))} /> <span lang="fi">{text_fi}</span></label>
+                ))}
+              </fieldset>
+              {error && <p className="feedback error" role="alert">{error}</p>}
+              <div className="actions">
+                <button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Відповісти ще раз"}</button>
+                <button type="button" className="btn secondary" disabled={working} onClick={() => void transition({ type: "SECOND_KEY" })}>Показати ключ</button>
+              </div>
+            </form>
+          )}
+          {second.key && error && <p className="feedback error" role="alert">{error}</p>}
+        </div>
+      )}
+      {!(second && video) && player}
       {v.showTranscript && media.transcript && (s.phase === "review" && places.length
         ? <div className="prompt transcript" lang="fi" data-testid="answer-places">
             {(() => {
@@ -548,7 +618,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
                 {/* Name both after a miss: a bare key after «Ще не так» reads as the learner's own answer. */}
                 {r.isCorrect
                   ? <><strong>{answeredBefore.has(r.id) ? "Збігається з ключем" : "Правильно"}</strong> · <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>
-                  : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi ?? "—"}</span> · ключ: <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span></>}
+                  : <><strong>Ще не так</strong> · твоя відповідь: <span lang="fi">{r.chosen_fi ?? "—"}</span> · ключ: <span lang="fi"><span className="learning-cue">{r.key_fi}</span></span>{r.rightOnSecond && <> · з другого разу на слух — правильно</>}</>}
                 {answeredBefore.has(r.id) && <><br /><span className="muted" data-testid={`repeat-${r.id}`}>Повторення: на це питання ти вже відповідав(ла) — без балу.</span></>}
                 {r.why_uk && <><br /><span className="muted"><UkWithFi text={r.why_uk} /></span></>}
                 {s.phase === "review" && (() => {
@@ -578,7 +648,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
             <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
             {status !== "idle" && v.discardable && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
           </div>
-          {!v.discardable && <p className="muted" data-testid="no-discard">Ключі вже показано, тому перші відповіді лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>}
+          {!v.discardable && <p className="muted" data-testid="no-discard">{second ? "Уже видно, де помилка" : "Ключі вже показано"}, тому перші відповіді лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>}
         </>
       )}
       {s.phase === "done" && (
@@ -594,6 +664,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
         <MediationStep itemId={lesson.id} title_fi={lesson.title_fi} source="listening" repository={repository} snapshot={snap.current}
           onSaved={saved => { snap.current = saved; onSaved(saved); }} />
       )}
+      {s.phase === "done" && video && <NextByEar topic={(video as { topic?: string }).topic} level={video.level_target} state={snapshot.state} onOpen={onNext} />}
     </section>
   );
 }

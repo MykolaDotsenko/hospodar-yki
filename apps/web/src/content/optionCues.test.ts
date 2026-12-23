@@ -1,0 +1,80 @@
+import { describe, expect, it } from "vitest";
+import longListening from "../../../../learning/exercises/b1/audio-long/lessons.json";
+import courseAudio from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
+import novellas from "../../../../learning/exercises/b1/audio-long/human-novellas-v1.json";
+import themeAudio from "../../../../learning/exercises/b1/audio-training/index.json";
+import scenes from "../../../../learning/exercises/b1/listening/video-scenes-v1.json";
+import voices from "../../../../learning/exercises/b1/listening/voice-sentences-v1.json";
+import videos from "../../../../learning/exercises/video/video-lessons-v1.json";
+import library from "../../../../learning/exercises/b1/reading-library/graded-reading-v1.json";
+import pack from "../../../../learning/exercises/b1/contextual/reading-pack-v1.json";
+import inference from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
+import paraphrase from "../../../../learning/exercises/b1/high-yield/paraphrase-drills.json";
+import masterclasses from "../../../../learning/exercises/b1/masterclasses/lessons.json";
+import discovery from "../../../../learning/exercises/b1/grammar/corpus-discovery-v1.json";
+import collocations from "../../../../learning/exercises/b1/grammar/corpus-collocations-v1.json";
+import photoRun from "../screens/PhotoSituationRun.tsx?raw";
+import practiceForms from "../../../../learning/exercises/b1/exam-patterns/practice-forms-v2.json";
+
+/**
+ * E03-G05: the wording of the options must not give the key away. A learner who has not understood the text can
+ * still notice that the longest option is the right one, or that «aina», «vain» and «ei koskaan» stand only in
+ * wrong ones. These are the cues a program can see; whether a distractor is plausible is checked by reading
+ * (editor round, solved first without and then with the text).
+ */
+interface Item { options: string[]; key: number }
+const keyed = (node: unknown, found: Item[] = []): Item[] => {
+  if (Array.isArray(node)) node.forEach(n => keyed(n, found));
+  else if (node && typeof node === "object") {
+    const o = node as Record<string, unknown>;
+    const options = [o.options_fi, o.choices_fi, o.options, o.options_uk].find((x): x is string[] => Array.isArray(x) && x.every(t => typeof t === "string"));
+    if (options && typeof o.correct_index === "number") found.push({ options, key: o.correct_index });
+    Object.values(o).forEach(n => keyed(n, found));
+  }
+  return found;
+};
+const BANKS: [string, unknown][] = [
+  ["long recordings", longListening], ["course recordings", courseAudio], ["novellas", novellas], ["theme recordings", themeAudio],
+  ["filmed scenes", scenes], ["voice sentences", voices], ["video lessons", videos], ["reading library", library],
+  ["reading pack and inference texts", [pack, inference]], ["the same in other words", paraphrase], ["masterclasses", masterclasses],
+  ["practice exam", practiceForms], ["what the examples have in common (Ukrainian)", [discovery, collocations]],
+];
+const ABSOLUTE = /(^|[^\p{L}])(aina|vain|varmasti|koskaan|kaikki|kaikille|kaikkien|jokainen|jokaisen|kokonaan|täysin|mitään|ketään|kukaan)(?=$|[^\p{L}])/iu;
+const share = (items: Item[], test: (i: Item, others: string[]) => boolean) =>
+  items.filter(i => test(i, i.options.filter((_, n) => n !== i.key))).length / items.length;
+const mean = (xs: string[]) => xs.reduce((n, x) => n + x.length, 0) / xs.length;
+
+describe("the wording of the options does not give the key away (E03-G05)", () => {
+  it.each(BANKS)("%s: neither «take the longest» nor «take the shortest» works, and a key is rarely much longer than the rest", (_, bank) => {
+    const items = keyed(bank);
+    expect(items.length).toBeGreaterThanOrEqual(12);
+    expect(items.every(i => i.options.length === 3 && new Set(i.options).size === 3)).toBe(true);
+    expect(share(items, (i, others) => i.options[i.key]!.length > Math.max(...others.map(o => o.length)))).toBeLessThanOrEqual(0.42);
+    expect(share(items, (i, others) => i.options[i.key]!.length < Math.min(...others.map(o => o.length)))).toBeLessThanOrEqual(0.42);
+    expect(share(items, (i, others) => i.options[i.key]!.length > 1.3 * mean(others))).toBeLessThanOrEqual(0.15);
+  });
+
+  it.each(BANKS)("%s: «always», «only» and «never» do not mark the wrong options", (_, bank) => {
+    const items = keyed(bank);
+    const inKeys = share(items, i => ABSOLUTE.test(i.options[i.key]!));
+    const wrong = items.flatMap(i => i.options.filter((__, n) => n !== i.key));
+    expect(wrong.filter(o => ABSOLUTE.test(o)).length / wrong.length).toBeLessThanOrEqual(inKeys + 0.1);
+  });
+
+  // «Куди? — saunaan…» over «місце, куди хтось іде»: the title of a set stands over its question.
+  it("the title of a set names no word that only the right hypothesis has", () => {
+    const words = (t: string) => new Set(t.toLocaleLowerCase("uk").match(/\p{L}{4,}/gu) ?? []);
+    const told = [...discovery.sets, ...collocations.sets].flatMap(s => {
+      const wrong = words(s.hypothesis.options_uk.filter((_, i) => i !== s.hypothesis.correct_index).join(" "));
+      const right = words(s.hypothesis.options_uk[s.hypothesis.correct_index]!);
+      return [...words(s.title_uk)].filter(w => right.has(w) && !wrong.has(w)).map(w => `${s.id}: ${w}`);
+    });
+    expect(told).toEqual([]);
+  });
+
+  // In the file the key of a photo situation stands first in two of three: the screen has to mix them.
+  it("a photo situation shows its options in the mixed order, not in the order of the file", () => {
+    expect(photoRun).toContain("shownChoices(`${item.id}-notice`, item.notice.options_fi)");
+    expect(photoRun).not.toMatch(/options_fi\.map\(/);
+  });
+});

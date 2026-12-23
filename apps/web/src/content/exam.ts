@@ -29,6 +29,9 @@ export const bankForms = containerPool((forms2 as unknown as { blueprints: (Exam
   f => f.skill_blocks.map(bankUnit));
 const isBankForm = (id: string) => bankForms.some(f => f.id === id);
 export const examBlueprints: StoredForm[] = [...miniForms, ...(bankForms as unknown as StoredForm[])];
+/** "large": several texts and recordings; "mini": one of each. The re-check after a rehearsal is offered on a set of the same size. */
+export const setSizeOf = (blueprintId: string): "large" | "mini" =>
+  (examBlueprints.find(b => b.id === blueprintId)?.skill_blocks.filter(s => s.skill === "reading").length ?? 0) > 1 ? "large" : "mini";
 /** Items of a blueprint, optionally restricted to a subset of skills (single-subtest practice, EXAM-03). */
 export const itemsFor = (blueprintId: string, skills: ExamSkill[] | null = null): ExamItem[] => {
   const b = examBlueprints.find(x => x.id === blueprintId);
@@ -45,6 +48,14 @@ export const exampleAnswerFor = (itemId: string): string | null => {
   }
   return bankExampleAnswer(examBank, itemId);
 };
+/** The stored text or recording of an attempt's source, for the review after the finish (content/examReview.ts). */
+type StoredText = { id: string; text_fi: string };
+type StoredRecording = { id: string; segments_fi: string[]; duration_seconds: number; sha256: string; subtitles_path?: string };
+export const examReading = (sourceId: string): StoredText | null =>
+  ((content.reading.items as StoredText[]).find(t => t.id === sourceId) ?? examBank.reading.find(t => t.id === sourceId)) ?? null;
+export const examListening = (sourceId: string): StoredRecording | null =>
+  ((content.listening.lessons as unknown as StoredRecording[]).find(l => l.id === sourceId)
+    ?? (examBank.listening as unknown as StoredRecording[]).find(l => l.id === sourceId)) ?? null;
 /** Recorded with every finished attempt, so history says which item-bank version was used. */
 export const examContentVersion = `mini-rehearsals ${(mini as { schema_version?: string; created_at?: string }).schema_version ?? "?"} · ${(mini as { created_at?: string }).created_at ?? "?"}`
   + ` · practice-forms ${(forms2 as { schema_version?: string }).schema_version ?? "?"} · ${(forms2 as { created_at?: string }).created_at ?? "?"}`;

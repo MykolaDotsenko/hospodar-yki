@@ -34,7 +34,7 @@ test("a learner is warned before keys are shown; the workspace lists every LEARN
   expect(await axe(page)).toEqual([]);
   await page.getByRole("button", { name: "Я рецензент(ка) — відкрити" }).click();
   await expect(page.getByRole("heading", { name: "Робоче місце рецензента" })).toBeVisible();
-  await expect(page.locator("tr[data-bank]")).toHaveCount(51);                       // + stories read by a person (comprehensible-input); + one sentence in two voices (high-variability-phonetics, shadowing); + video lessons (CURATED-10); + long and short sounds (high-variability-phonetics); + speech acts (pragmatic-speech-acts); + cues on the learner's own text (LEARN-11); + course recordings and the course plan (LEARN-02); + spoken and written Finnish (kirja-puhe); + collocation sets (corpus-collocation-noticing); + media library questions under YouTube links and Yle episodes; + photo as a YKI situation (information-gap-decisions); + words of a photo (multimedia-dual-code); + graded reading library (extensive-reading); + corpus discovery sets (guided-corpus-discovery); + listening transcript glosses; + questions for a writing partner (peer-writing-with-prompts); + reading word glosses (IV2-01); + recordings, corpus forms, tenses, clock, video questions, masterclasses, external missions (CURATED-09); + YouTube video missions (CURATED-10); rubric labels hold no Finnish
+  await expect(page.locator("tr[data-bank]")).toHaveCount(60);                       // + the form of a place (contrast-uk-fi, IV2-04); + theme words (R8-16); + long texts (IV-05); + words of tasks and instructions (EXAM-05); + the form of the object (explicit-context-grammar, M3-05); + the case a verb asks for (chunk-learning, M3-06); + new sentences for a returning «Значення → форма» task (explicit-context-grammar); + the stem of a word (finnish-morph-contrast); + stories read by a person (comprehensible-input); + one sentence in two voices (high-variability-phonetics, shadowing); + video lessons (CURATED-10); + long and short sounds (high-variability-phonetics); + speech acts (pragmatic-speech-acts); + cues on the learner's own text (LEARN-11); + course recordings and the course plan (LEARN-02); + spoken and written Finnish (kirja-puhe); + collocation sets (corpus-collocation-noticing); + media library questions under YouTube links and Yle episodes; + photo as a YKI situation (information-gap-decisions); + words of a photo (multimedia-dual-code); + graded reading library (extensive-reading); + corpus discovery sets (guided-corpus-discovery); + listening transcript glosses; + questions for a writing partner (peer-writing-with-prompts); + reading word glosses (IV2-01); + recordings, corpus forms, tenses, clock, video questions, masterclasses, external missions (CURATED-09); + YouTube video missions (CURATED-10); rubric labels hold no Finnish
   await expect(page.getByTestId("review-summary")).toContainText("Твоїх рішень у цьому браузері: 0");
   await expect(page.getByText(/Завдання пробного іспиту тут не показано/)).toBeVisible();
   expect(await axe(page)).toEqual([]);
@@ -194,20 +194,22 @@ test("every unit's browser hash equals the repository hash (one file format, one
 
 test("item-writing cues beside a key: «clearly the longest» and «only option word for word in the text» are named for the reviewer to judge; a key without them gets none", async ({ page }) => {
   await openReviewer(page);
-  await page.getByRole("button", { name: "Тексти для читання", exact: true }).click();
   const units = page.getByRole("list", { name: "Одиниці банку" });
   const keyRow = () => page.locator(".review-key").filter({ has: page.locator("dt", { hasText: /^correct_index/ }) }).first();
-  const cases: [RegExp, string | null][] = [
-    [/Lauantain poikkeusreitti/, "ключ помітно найдовший із варіантів — уважний учень може вгадати за довжиною; вирішуєш ти"],
-    [/Liikuntaryhmän kokeilukerta/, "ключ дослівно є в тексті, а інших варіантів там немає — його можна знайти пошуком слова, не розуміючи; вирішуєш ти"],
-    [/Kirjaston kielikahvila/, null],
+  const TEXTS = "Тексти для читання";
+  const cases: [string, RegExp, string | null][] = [
+    ["Теми YKI: тексти, діалоги, завдання, фрази", /Uusi lajitteluohje/, "ключ помітно найдовший із варіантів — уважний учень може вгадати за довжиною; вирішуєш ти"],
+    [TEXTS, /Liikuntaryhmän kokeilukerta/, "ключ дослівно є в тексті, а інших варіантів там немає — його можна знайти пошуком слова, не розуміючи; вирішуєш ти"],
+    [TEXTS, /Kirjaston kielikahvila/, null],
   ];
-  for (const [title, cue] of cases) {
+  for (const [bank, title, cue] of cases) {
+    await page.getByRole("button", { name: bank, exact: true }).click();
     await units.getByRole("button", { name: title }).click();
     await expect(page.locator("#unit-title")).toContainText(title);
     if (cue) await expect(keyRow().getByTestId("review-key-cue")).toHaveText(cue);
     else await expect(keyRow().getByTestId("review-key-cue")).toHaveCount(0);
     await page.getByRole("button", { name: "До банку", exact: true }).click();
+    await page.getByRole("button", { name: "До всіх банків" }).click();
   }
   expect(await axe(page)).toEqual([]);
 });

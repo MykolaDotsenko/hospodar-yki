@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /**
@@ -107,7 +107,7 @@ test("the exam's writing field has no letter row: the OPH 2027 editor is not ver
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await expect(page.getByRole("textbox").first()).toBeVisible();
   await expect(page.locator(".fi-letters")).toHaveCount(0);

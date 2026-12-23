@@ -9,7 +9,12 @@ The voice is Piper fi-harri-low from the Piper release v0.0.2 (trained on a CC0 
 synthetic voice and is named so everywhere; nobody has checked these recordings by ear.
 
     python3 scripts/render_exam_audio.py            # render what is missing or whose script changed
+    python3 scripts/render_exam_audio.py --measure  # where each script segment starts, read from the files (no Piper)
     python3 scripts/render_exam_audio.py --check    # verify files against the bank, render nothing
+
+The segments are joined with exactly GAP_SECONDS of digital silence, so their starts can be read from the finished file:
+as many silences of that length as there are joints, or the file is refused. The review after a finished rehearsal uses
+them to replay the place of an answer (assets/audio/exam/b1/segment-starts.json); never during the attempt.
 
 Environment: HOSPODAR_PIPER_VOICE (path to fi-harri-low.onnx), HOSPODAR_PIPER_BIN (default "piper").
 """
@@ -19,6 +24,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -33,6 +39,8 @@ PIPER = os.environ.get("HOSPODAR_PIPER_BIN", "piper")
 MODEL_SHA = "208847719a1906e2af69dfabc3be4f192536beb1394e253e294690a8ea239853"
 GAP_SECONDS = 0.6
 KIND = "tts_exam_practice"
+STARTS = OUT / "segment-starts.json"
+STARTS_SCHEMA = "hospodar-exam-segment-starts-v1"
 
 
 def run(args, **kw):
@@ -90,8 +98,46 @@ def render(unit: dict, tmp: pathlib.Path) -> dict:
             "script_sha256": script_sha(unit["segments_fi"])}
 
 
+def segment_starts(path: pathlib.Path, segments: int) -> list[float]:
+    log = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af",
+               f"silencedetect=noise=-50dB:d={GAP_SECONDS - 0.05:.2f}", "-f", "null", "-"]).stderr.decode()
+    ends = [round(float(m), 2) for m in re.findall(r"silence_end: ([\d.]+)", log)]
+    if len(ends) != segments - 1:
+        raise ValueError(f"{path.name}: {len(ends)} joints found, {segments - 1} expected")
+    return [0.0, *ends]
+
+
+def measure(doc: dict) -> None:
+    recordings = {u["id"]: {"audio_sha256": u["sha256"], "script_sha256": u["script_sha256"],
+                            "starts": segment_starts(ROOT / u["path"], len(u["segments_fi"]))} for u in doc["listening"]}
+    STARTS.write_text(json.dumps({
+        "schema": STARTS_SCHEMA,
+        "method": "ends of the 0.6 s digital silences that join the segments, read from the finished files; nobody listened",
+        "recordings": recordings}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def check_starts(doc: dict) -> list[str]:
+    if not STARTS.is_file():
+        return ["assets/audio/exam/b1/segment-starts.json is missing — run --measure"]
+    stored = json.loads(STARTS.read_text(encoding="utf-8"))
+    errors = [] if stored.get("schema") == STARTS_SCHEMA else ["segment-starts.json: unknown schema"]
+    rows = stored.get("recordings", {})
+    if set(rows) != {u["id"] for u in doc["listening"]}:
+        errors.append("segment-starts.json: not the recordings of the bank — run --measure")
+    for u in doc["listening"]:
+        r = rows.get(u["id"])
+        if not r:
+            continue
+        if (r["audio_sha256"], r["script_sha256"]) != (u.get("sha256"), u.get("script_sha256")):
+            errors.append(f"{u['id']}: the segment starts belong to another recording — run --measure")
+        s = r["starts"]
+        if len(s) != len(u["segments_fi"]) or s[0] != 0 or any(b - a < 2 for a, b in zip(s, s[1:])) or s[-1] >= u["duration_seconds"]:
+            errors.append(f"{u['id']}: the segment starts are not one rising list inside the recording")
+    return errors
+
+
 def check(doc: dict) -> list[str]:
-    errors = []
+    errors = check_starts(doc)
     for u in doc["listening"]:
         p = ROOT / u["path"]
         if not p.is_file():
@@ -126,6 +172,10 @@ def main(argv: list[str]) -> int:
             total = sum(u["duration_seconds"] for u in doc["listening"])
             print(f"PASS: {len(doc['listening'])} synthetic exam-practice recordings match the bank ({total:.0f} s in all; not checked by ear)")
         return 1 if errors else 0
+    if "--measure" in argv:
+        measure(doc)
+        print(f"measured the segment starts of {len(doc['listening'])} recordings")
+        return 0
     if not VOICE.is_file() or hashlib.sha256(VOICE.read_bytes()).hexdigest() != MODEL_SHA:
         raise SystemExit(f"Piper voice not found or SHA mismatch: {VOICE}")
     rendered = 0
@@ -153,6 +203,7 @@ def main(argv: list[str]) -> int:
     lib["counts"][KIND] = len(doc["listening"])
     lib["counts"]["total_files"] = len(lib["entries"])
     LIBRARY.write_text(json.dumps(lib, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    measure(doc)
     print(f"done: {rendered} rendered, {len(doc['listening'])} recordings in the bank, {len(lib['entries'])} audio files in the library")
     return 0
 

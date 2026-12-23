@@ -504,10 +504,6 @@
         },
         {
           "file": "learning/exercises/b1/audio-long/lessons.json",
-          "id": "b1long-01-vesikatko-ja-huoltokaynti"
-        },
-        {
-          "file": "learning/exercises/b1/audio-long/lessons.json",
           "id": "b1long-02-kurssi-ja-tyovuorot"
         },
         {
@@ -2405,39 +2401,7 @@
         },
         {
           "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-r-keittioapulainen"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-r-parvekeremontti"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-r-puhelimet-koulussa"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-l-lajittelu"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-l-juna-myohassa"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-l-pyorakorjaamo"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-l-tyoterveys"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
           "id": "ex2-l-opas-savonlinna"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-l-menovinkit"
         },
         {
           "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
@@ -4931,6 +4895,3881 @@
         {
           "file": "sources/youtube/youtube-catalog.json",
           "id": "yt-r13-MY5rLKhZ868"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-stems",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-stems.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto та граматика VISK звідси недоступні; форми звірено з корпусами UD, природність речень — судження редактора-ШІ.",
+      "files": [
+        "learning/exercises/b1/grammar/stem-forms-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-kauppa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-katu"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-ilta"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-ovi"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-vesi"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-nainen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-huone"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-lukea"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-ajatella"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-tavata"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-kallis"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-kysymys"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-terveys"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-tarvita"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-maksaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-taloja"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-ravintoloita"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-puhelin"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-sekoitus-sanat"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-sekoitus-verbit"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-sekoitus-pitkat"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-society"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-returns",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-returns.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto та граматика VISK звідси недоступні; більшість інших правильних форм зараховано за судженням редактора-ШІ.",
+      "files": [
+        "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+        "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+        "learning/exercises/b1/grammar/stem-forms-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-001-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-001-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-001-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-002-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-002-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-002-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-003-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-003-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-003-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-004-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-004-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-004-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-005-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-005-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-005-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-006-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-006-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-006-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-007-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-007-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-007-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-008-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-008-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-008-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-009-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-009-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-009-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-010-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-010-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-010-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-011-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-011-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-011-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-012-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-012-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-012-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-013-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-013-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-013-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-014-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-014-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-014-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-013"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-kauppa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-katu"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-ilta"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-vesi"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-rektio",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-rektio.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto звідси недоступні; твердження про норму — судження редактора-ШІ, звірене з корпусами UD.",
+      "files": [
+        "learning/exercises/b1/grammar/verb-government-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-osallistua"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-auttaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-loytaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-tuntua"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-oppia"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-tyytyvainen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-sairastua"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-sekoitus-arki"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/verb-government-v1.json",
+          "id": "rk-sekoitus-yhteiskunta"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-work"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-objekti",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-objekti.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto звідси недоступні; твердження про норму — судження редактора-ШІ, частину звірено з корпусами UD.",
+      "files": [
+        "learning/exercises/b1/grammar/object-case-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/object-case-v1.json",
+          "id": "ob-kielto"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/object-case-v1.json",
+          "id": "ob-paljonko"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/object-case-v1.json",
+          "id": "ob-kesken"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/object-case-v1.json",
+          "id": "ob-kasky"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/object-case-v1.json",
+          "id": "ob-monikko"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/object-case-v1.json",
+          "id": "ob-sekoitus-koti"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/object-case-v1.json",
+          "id": "ob-sekoitus-tyo"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-housing"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-ohjeet",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-ohjeet.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto звідси недоступні; твердження про норму — судження редактора-ШІ.",
+      "files": [
+        "knowledge/dictionaries/b1/instruction-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-perustella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kuvailla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vertailla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-ehdottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-pyytaa-anteeksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kiittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kutsua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kieltaytya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-valittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-reagoida"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-taydentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-yhdistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-tarkistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-nauhoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-jattaa-tyhjaksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-tehtavananto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-ohje"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vaihtoehto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vaittama"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kohta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-tilanne"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-aihe"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-mielipide"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vastaanottaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kohtelias"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-keskustelukumppani"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-puheenvuoro"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-osakoe"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-aanite"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-merkkiaani"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-tauko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-valmistautumisaika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-aikaa-on-jaljella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vahintaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-enintaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-seuraava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-edellinen"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-kohtaukset",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-kohtaukset.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto звідси недоступні; відео ніхто не дивився, тексту розмов зі звуком не звіряли.",
+      "files": [
+        "learning/exercises/b1/listening/video-scenes-v1.json",
+        "sources/youtube/youtube-video-missions-2026-12.json",
+        "sources/youtube/youtube-catalog.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-5"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-6"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-5"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-6"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-haastattelun-loppuosa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-miksi-opiskella-suomea"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r14-UdqWPqWBONc"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r14-h4xoroIBMqg"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-sanat",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-sanat.md",
+      "not_checked_uk": "Записів редактор не слухав; словник звідси недоступний, тож словникові форми й рівень слів — судження редактора-ШІ.",
+      "files": [
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-01-mina-ja-taustani-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-01-mina-ja-taustani-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-02-koti-ja-asuminen-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-02-koti-ja-asuminen-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-03-kaupat-ja-palvelut-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-03-kaupat-ja-palvelut-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-04-kulttuuri-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-04-kulttuuri-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-05-matkustaminen-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-05-matkustaminen-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-06-terveys-ja-hyvinvointi-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-06-terveys-ja-hyvinvointi-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-07-tyo-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-07-tyo-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-08-ymparisto-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-08-ymparisto-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-09-yhteiskunta-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-09-yhteiskunta-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-b1-read-inference-004-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-b1-read-inference-005-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-human-prinsessa-complete"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-dialogisanat",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-dialogisanat.md",
+      "not_checked_uk": "Словник звідси недоступний, тож словникові форми й рівень слів — судження редактора-ШІ.",
+      "files": [
+        "learning/exercises/b1/contextual/dialogues-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-01"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-02"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-03"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-04"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-05"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-06"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-07"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-08"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-09"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-10"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-11"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-12"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-13"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-14"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-15"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-16"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-17"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-18"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-pitkattekstit",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-pitkattekstit.md",
+      "not_checked_uk": "Сайти Kielitoimisto й державні сторінки звідси недоступні; рівень текстів — судження редактора-ШІ, на учнях не виміряно.",
+      "files": [
+        "learning/exercises/b1/long-texts/long-texts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-housing-ikkunat"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-services-lamppu"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-health-terveysasema"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-travel-yojuna"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-work-ohjaaja"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-society-kirjasto"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-environment-ruokajate"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-culture-puhelimet"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-identity-nimi"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-work-varasto"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-society-kansalaisopisto"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-health-palautuminen"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-kokeet",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-kokeet.md",
+      "not_checked_uk": "Перевірено 26 нових одиниць банку пробних іспитів (6 текстів, 6 сценаріїв аудіювання, 6 завдань письма, 8 завдань говоріння) і 8 старих, у яких змінено варіанти відповіді. Записи синтетичні, і на слух їх ніхто не перевіряв; складність наборів не зрівняно; відповідність цифровому YKI 2027 не підтверджено; письмо й говоріння учня застосунок не оцінює.",
+      "files": [
+        "learning/exercises/b1/exam-patterns/practice-forms-v2.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-keittioapulainen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-parvekeremontti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-puhelimet-koulussa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-r-kaupunkipyorat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-r-toimisto-muuttaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-r-harrastusmaksut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-r-ensiapukurssi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-r-leipomo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-r-katupuut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-lajittelu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-juna-myohassa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-pyorakorjaamo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-tyoterveys"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-menovinkit"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-nayttoaika"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-teatterikierros"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-kansallispuisto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-l-muuttofirma"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-l-liikuntaneuvoja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-l-paikallisuutiset"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-w-lainattu-kamera"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-w-hotellin-aamiainen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-w-kaupat-yolla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-w-loytynyt-kissa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-w-bussipysakki"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-w-kahvitauon-kieli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-s-auttaja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-s-pesukone"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-s-apteekki-ja-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-s-kesatyo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-s-yllatysmatka"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-s-avain-unohtui"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-s-elokuva-laakari-hissi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-s-aanikirja"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-review",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-review.md",
+      "not_checked_uk": "Перевірено 119 пояснень і цитат до 28 текстів і записів пробних іспитів та одне пояснення в записі b1long-01. Місця в записах знайдено за текстом і паузами між відрізками, на слух їх ніхто не перевіряв.",
+      "files": [
+        "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+        "learning/exercises/b1/audio-long/lessons.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-terveysasema"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-museoiden-yo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-asukasilta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-keittioapulainen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-parvekeremontti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-puhelimet-koulussa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-r-kaupunkipyorat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-r-toimisto-muuttaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-r-harrastusmaksut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-r-ensiapukurssi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-r-leipomo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-r-katupuut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-lajittelu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-juna-myohassa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-pyorakorjaamo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-tyoterveys"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-opas-savonlinna"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-menovinkit"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-l-nayttoaika"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-l-teatterikierros"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-l-kansallispuisto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-l-muuttofirma"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-l-liikuntaneuvoja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-l-paikallisuutiset"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ctx-reading-02-housing"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ctx-reading-03-services"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-b1long-01-vesikatko-ja-huoltokaynti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-b1long-02-kurssi-ja-tyovuorot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-01-vesikatko-ja-huoltokaynti"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-words",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-words.md",
+      "not_checked_uk": "Перевірено 358 слів: форми, речення, переклади. Форми, яких немає в корпусах UD, перевірено лише знаннями редактора; факти про Фінляндію не звірено з джерелами.",
+      "files": [
+        "knowledge/dictionaries/b1/theme-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-syntya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kasvaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-viihtya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jutella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kaivata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-toivoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-unohtaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-muistuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-esitella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-arvostaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-riidella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sopeutua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-erota"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-luvata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lapsuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-aidinkieli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sukulainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sisarus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-puoliso"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tuttava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-luonne"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tapa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-unelma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tulevaisuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kotimaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-harrastus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tavoite"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ujo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sosiaalinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ahkera"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-rohkea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ylpea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yksinainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-samanlainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-naimisissa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-nykyaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-remontoida"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-siivota"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-korjata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vuotaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lammittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sisustaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sijaita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hairita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-irtisanoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vuokrata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-asentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-pakata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vuokralainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vuokranantaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-isannoitsija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-taloyhtio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-takuuvuokra"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kerros"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-keittio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kylpyhuone"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kellari"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-huoltoyhtio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sahko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-melu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-asukas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-muutto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sijainti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kunto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tilava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hiljainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-valoisa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kalustettu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-siisti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-keskeinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-rikki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lahistolla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tilata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hyvittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-korvata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-veloittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-toimittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-peruuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jonottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-saastaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suositella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sovittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-valita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tarjota"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-alennus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tarjous"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-takuu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-asiakaspalvelija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-valikoima"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lasku"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-erapaiva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vakuutus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ajanvaraus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-laatu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-maksutapa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kateinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kampaaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-noutopiste"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-palaute"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-edullinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-viallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ilmainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-loppuunmyyty"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sahkoinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-asiantunteva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-voimassa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-saatavilla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-esiintya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jarjestaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-voittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-havita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-laulaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tanssia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-maalata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-juhlia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-harjoitella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-rentoutua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ihailla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kehua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-esitys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kirjailija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-nayttelija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yleiso"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-perinne"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-juhlapyha"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-elokuva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kilpailu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-joukkue"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-soitin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-taide"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-konsertti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ohjelma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-osallistumismaksu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jasen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tunnelma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vapaa-aika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suosittu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tylsa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jannittava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-perinteinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-maksullinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hauska"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-mieluummin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-matkustaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kaantya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ylittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-pysahtya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-nousta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-viivastya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-peruuntua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-pysakoida"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-noudattaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-majoittua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ehtia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suunnitella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-aikataulu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-matkustaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-maaranpaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-risteys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kyyti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-reitti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-onnettomuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tietyo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-nopeusrajoitus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-majoitus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ruuhka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vaihto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-liikenne"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-nahtavyys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-matkatavarat"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suora"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-turvallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-myohainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lahin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-perilla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-etukateen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-taynna"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-myohassa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sairastua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-parantua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-levata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-loukata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hengittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-liikkua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-mitata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hoitaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sarkea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-valttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-toipua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vasya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lopettaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-potilas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sairaanhoitaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-resepti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kipu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-flunssa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-verenpaine"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hoito"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-leikkaus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ruokavalio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-unettomuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tutkimus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-rokotus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sivuvaikutus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-paino"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-paivystys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-terve"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vasynyt"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kipea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-raskaana"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kiireellinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vakava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-terveellinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kunnolla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyoskennella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-palkata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-irtisanoutua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-neuvotella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-johtaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ansaita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kehittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-perehtya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-allekirjoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hyvaksya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kouluttautua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vastata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyonantaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyontekija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-esihenkilo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-palkka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyopaikkailmoitus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hakemus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-haastattelu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ammatti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ala"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-palaveri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyovuoro"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-osaaminen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-harjoittelu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyokaveri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyottomyys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-elake"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yrittaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tyoton"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-osa-aikainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kokenut"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-joustava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kiireinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vastuullinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-toissa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suojella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-saastuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kuluttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-heittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-istuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kerata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kasvattaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sataa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tuulla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sulaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jaatya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lisaantya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-hyodyntaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ilmasto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-luonto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-energia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kierratys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jate"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-elain"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kasvi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jarvi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-saari"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-myrsky"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-pakkanen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lampotila"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-paasto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sade"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kasvisruoka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-uusiutuva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-puhdas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-haitallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kestava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sateinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-liukas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kaytetty"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ulkona"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-aanestaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-paattaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vaatia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kieltaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sallia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-myontaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tukea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vastustaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kannattaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-rakentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tiedottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ilmoittautua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kansalainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kunta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vaalit"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-laki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-oikeus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-velvollisuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vero"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tuki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kokous"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yhdistys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vapaaehtoistyo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tasa-arvo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-maahanmuuttaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-viranomainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lomake"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yhteiskunta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-tiedote"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-julkinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-pakollinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vapaaehtoinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yhteinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-oikeudenmukainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-luotettava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-yhdessa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-siksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-joten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-silla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sen-vuoksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-siis"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jotta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kuitenkin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-silti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-toisin-kuin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-vaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ellei"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-muuten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lisaksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-seka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-eika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-myoskaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kuten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-eli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-etenkin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ensin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sen-jalkeen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ennen-kuin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-heti-kun"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kunnes"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-samalla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-lopulta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-valitettavasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-onneksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-todennakoisesti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ehka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-varmasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-suoraan-sanottuna"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-omasta-mielestani"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-ylipaataan"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-muodot",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-muodot.md",
+      "not_checked_uk": "Перевірено новий набір про дві форми додатка (5 речень, кожне двічі) і тему курсу, куди його додано. Твердження про норму – знання редактора, довідники не були доступні.",
+      "files": [
+        "learning/exercises/b1/grammar/object-case-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/object-case-v1.json",
+          "id": "ob-kaksi-muotoa"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-culture"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-vastaukset",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-vastaukset.md",
+      "not_checked_uk": "Перевірено, які ще відповіді правильні в кожному з 71 завдання й які форми лише розмовні. Твердження про норму – знання редактора й корпуси UD, довідники не були доступні.",
+      "files": [
+        "learning/exercises/b1/grammar/contextual-cloze.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-001"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-002"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-003"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-004"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-005"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-006"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-007"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-008"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-009"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-010"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-011"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-012"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-013"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-014"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-015"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-016"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-017"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-018"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-019"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-020"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-021"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-022"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-023"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-024"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-025"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-026"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-027"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-028"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-029"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-030"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-031"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-032"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-033"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-034"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-035"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-036"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-037"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-038"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-039"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-040"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-041"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-042"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-043"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-044"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-045"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-046"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-047"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-048"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-049"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-050"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-051"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-052"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-053"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-054"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-055"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-056"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-057"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-058"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-059"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-060"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-061"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-062"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-063"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-064"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-065"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-066"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-067"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-068"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-069"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-070"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/contextual-cloze.json",
+          "id": "b1-g-071"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-paikka",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-paikka.md",
+      "not_checked_uk": "Перевірено 60 речень про форми місця й чотири теми курсу, куди додано ці набори. Твердження про норму – знання редактора, довідники не були доступні.",
+      "files": [
+        "learning/exercises/b1/grammar/place-cases-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-unohtaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-ostaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-keittio"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-turku"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-sekoitus-koti"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-sekoitus-asiat"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-travel"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-vaihtoehdot",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-vaihtoehdot.md",
+      "not_checked_uk": "Перевірено змінені варіанти відповіді, питання й пояснення до них; самі тексти й записи не змінювалися. Твердження про норму – знання редактора, довідники не були доступні.",
+      "files": [
+        "learning/exercises/b1/listening/video-scenes-v1.json",
+        "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+        "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+        "learning/exercises/b1/high-yield/paraphrase-drills.json",
+        "learning/exercises/b1/contextual/reading-pack-v1.json",
+        "learning/exercises/b1/reading-library/graded-reading-v1.json",
+        "learning/exercises/b1/audio-long/lessons.json",
+        "learning/exercises/b1/audio-long/course-lessons-v1.json",
+        "learning/exercises/b1/masterclasses/lessons.json",
+        "learning/exercises/b1/audio-training/index.json",
+        "learning/exercises/b1/high-yield/reading-inference-bank.json",
+        "learning/exercises/b1/themes/01-mina-ja-taustani.json",
+        "learning/exercises/b1/themes/02-koti-ja-asuminen.json",
+        "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+        "learning/exercises/b1/themes/05-matkustaminen.json",
+        "learning/exercises/b1/themes/06-terveys-ja-hyvinvointi.json",
+        "learning/exercises/b1/themes/07-tyo.json",
+        "learning/exercises/b1/themes/08-ymparisto.json",
+        "learning/exercises/b1/themes/09-yhteiskunta.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-5"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-6"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-rektio-ela"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-partitive-object"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-kanssa-gen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-numeral-par"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-neg-existential"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-illative-direction"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-passive"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-necessive"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-relative"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-essive"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-translative"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-maan"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-indirect-ko"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-perfect"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-ennen-jalkeen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-comparative"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-paljon"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-ottaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-kayda"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-collocations-v1.json",
+          "id": "col-huomio"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-001"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-002"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-003"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-004"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-005"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-006"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-007"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-008"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-009"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-010"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-011"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-012"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-013"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-014"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-015"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-016"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-017"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-018"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-019"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-020"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-021"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-022"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-023"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/paraphrase-drills.json",
+          "id": "b1-par-024"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-01-identity"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-05-travel"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-06-health"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-07-work"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-08-environment"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-09-society"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pesutupa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ajanvaraus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pyorailen"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-poissa-kurssilta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-tyokalukirjasto"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-etatyo"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-muuttaessa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-harjoittelu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-reklamaatio"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-havikkiruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kasvisruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-jokamiehenoikeus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kuntalaisaloite"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vesivahinko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-melu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-lukupiiri"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuoropaallikko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-hoitajana"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-sahkonkulutus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-mista-kotoisin"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-nettivaraus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-tekoaly"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-omaishoito"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-kouluruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-talvipyoraily"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-kieli-tyossa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-sahkokatko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-reklamaatio"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-huijausviestit"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-putkiremontti"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-opinnot-tyon-ohessa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-03-verkkokaupan-palautus"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-04-muuttunut-bussireitti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-05-taloyhtion-pihatalkoot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-06-uimahallin-uusi-ryhma"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "b1plus-nimi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "b1plus-yksio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "b1plus-kehityskeskustelu"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-01-reading-deadline"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-02-reading-conditions"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-03-listening-gist"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-04-listening-purpose"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-05-speaking-negotiation"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-06-speaking-narrative"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-07-speaking-opinion"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-08-writing-formal"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-09-writing-informal"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-10-puhekieli-register"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-11-digital-typing"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-12-integrated-mission"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "01-mina-ja-taustani-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "02-koti-ja-asuminen-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "03-kaupat-ja-palvelut-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "03-kaupat-ja-palvelut-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "05-matkustaminen-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "05-matkustaminen-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "06-terveys-ja-hyvinvointi-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "06-terveys-ja-hyvinvointi-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "07-tyo-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "07-tyo-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "08-ymparisto-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "09-yhteiskunta-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "09-yhteiskunta-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "b1-read-inference-002-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "b1-read-inference-003-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "b1-read-inference-004-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "b1-read-inference-005-audio"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-002"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-003"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-004"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-005"
+        },
+        {
+          "file": "learning/exercises/b1/themes/01-mina-ja-taustani.json",
+          "id": "01-mina-ja-taustani-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/02-koti-ja-asuminen.json",
+          "id": "02-koti-ja-asuminen-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+          "id": "03-kaupat-ja-palvelut-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+          "id": "03-kaupat-ja-palvelut-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/05-matkustaminen.json",
+          "id": "05-matkustaminen-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/05-matkustaminen.json",
+          "id": "05-matkustaminen-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/06-terveys-ja-hyvinvointi.json",
+          "id": "06-terveys-ja-hyvinvointi-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/06-terveys-ja-hyvinvointi.json",
+          "id": "06-terveys-ja-hyvinvointi-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/07-tyo.json",
+          "id": "07-tyo-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/07-tyo.json",
+          "id": "07-tyo-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/08-ymparisto.json",
+          "id": "08-ymparisto-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/09-yhteiskunta.json",
+          "id": "09-yhteiskunta-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/09-yhteiskunta.json",
+          "id": "09-yhteiskunta-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-02-housing"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-03-services"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-01-vesikatko-ja-huoltokaynti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-02-kurssi-ja-tyovuorot"
         }
       ],
       "unchecked": []

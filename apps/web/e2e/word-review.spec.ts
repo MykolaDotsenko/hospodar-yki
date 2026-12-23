@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
+import { throughSecondListen } from "./helpers.ts";
 
 /**
  * Words met in a text come back for review (methods glosses, spaced-retrieval, keyword-mnemonic-retrieval; research #27
@@ -110,7 +111,7 @@ test("a word met in a listening transcript: marked in the review after the own a
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await throughSecondListen(page);
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   await page.locator(".transcript .gloss-term").first().click();
   const box = page.getByTestId("gloss-box");

@@ -89,7 +89,13 @@ export interface LearnerState {
   errors: ErrorEntry[];
   retention: RetentionEntry[];
 }
-export interface ClozeTask { id?: string; answer_fi: string; accepted_alternatives_fi?: string[] }
+export interface ClozeTask {
+  id?: string; answer_fi: string;
+  /** Other forms that are right in the very same sentence (koulussa / koululla): accepted, and said to be right beside the key. */
+  accepted_alternatives_fi?: string[];
+  /** Said so in everyday speech (me käytiin, lapset leikkii): not the written form asked for, and never called an error (M3-06). */
+  spoken_forms_fi?: string[];
+}
 
 export function blankState(): LearnerState {
   return { version: VERSION, attempts: [], cards: {}, diagnostics: [], errors: [], retention: [] };
@@ -245,6 +251,12 @@ export function checkCloze(task: ClozeTask, answer: unknown): { valid: boolean; 
   if (!typed) return { valid: false, correct: false };
   const accepted = [task.answer_fi, ...(task.accepted_alternatives_fi ?? [])];
   return { valid: true, correct: accepted.some(x => normalizeFinnish(x) === typed) };
+}
+
+/** The answer is what people say, not what they write in a letter or an exam text (M3-06). */
+export function isSpokenForm(task: Pick<ClozeTask, "spoken_forms_fi">, answer: unknown): boolean {
+  const typed = normalizeFinnish(answer);
+  return !!typed && (task?.spoken_forms_fi ?? []).some(f => normalizeFinnish(f) === typed);
 }
 
 const undotted = (t: string) => t.replace(/ä/gu, "a").replace(/ö/gu, "o");

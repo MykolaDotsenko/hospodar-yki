@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 
 /** TZ-EXAM-17 (headphone/mic part): advisory device check before the rehearsal; measures loudness only, never records. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -81,7 +81,7 @@ test("device check: silence and a 'not heard' report stay visible problems, but 
   await page.getByRole("button", { name: "Перевірити мікрофон" }).click();
   await expect(page.getByText(/Мікрофон не вловив голосу/)).toBeVisible({ timeout: 10_000 });
   await expect(page.getByTestId("device-pending")).toContainText("навушники, мікрофон");
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
 });
 

@@ -357,3 +357,48 @@ test("photo missions by level: one level open with its next three rows, the othe
   await expect(level.getByRole("button", { name: title })).toBeInViewport();
   expect(await serious(page)).toEqual([]);
 });
+
+test("IV-REQ-06 another photo after a week: the place comes back with a photo never described, first alone; at the end the learner's own two descriptions stand side by side, ungraded; the week then starts again", async ({ page }) => {
+  const finish = async (own: string, next: string) => {
+    await page.getByLabel(/Твоя відповідь фінською \(без підказок\)/).fill(own);
+    await page.getByRole("button", { name: "Готово" }).click();
+    await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+    await page.getByLabel(/без фото й підказок/).fill(next);
+    await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+    await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
+  };
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
+  await page.goto("./");
+  await openPictures(page);
+  await expect(page.getByTestId("photo-repeats-due")).toHaveCount(0);
+  await page.getByRole("button", { name: /Ринкова площа Турку/ }).click();
+  await finish("Tässä on tori ja ihmisiä.", "Anteeksi, paljonko yksi omena maksaa?");
+  await expect(page.getByTestId("two-descriptions")).toHaveCount(0);                       // nothing earlier to compare with
+
+  await page.clock.setFixedTime(new Date("2026-12-07T09:00:00"));                          // six days: not yet, and Progress names the day
+  await page.goto("./");
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.getByTestId("next-review")).toContainText("Наступне повторення — завтра (08.12.2026)");
+
+  await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
+  await page.goto("./");
+  await expect(page.locator(".today")).toContainText("Опиши нове фото:");
+  await openPictures(page);
+  const due = page.getByTestId("photo-repeats-due");
+  await expect(due.getByRole("button")).toHaveCount(1);
+  await expect(due.getByRole("button")).toContainText(/A1\.3 · тиждень тому: Ринкова площа Турку/);
+  expect(await serious(page)).toEqual([]);
+  await due.getByRole("button").click();
+  await expect(page.getByRole("heading", { name: "Що на фото?" })).toBeVisible();
+  await expect(page.getByText("Tässä on tori ja ihmisiä.")).toHaveCount(0);                // the earlier text waits for the end
+  await expect(page.getByRole("img", { name: /Turun kauppatori/ })).toHaveCount(0);
+  await finish("Kuvassa on kauppa. Ihmiset ostavat ruokaa.", "Anteeksi, missä maito on?");
+  const two = page.getByTestId("two-descriptions");
+  await expect(two.getByRole("heading", { level: 3 })).toHaveText(["7 днів тому", "Сьогодні"]);
+  await expect(two.locator(".own-description")).toHaveText(["Tässä on tori ja ihmisiä.", "Kuvassa on kauppa. Ihmiset ostavat ruokaa."]);
+  await expect(two.getByRole("img")).toHaveCount(2);
+  await expect(two).not.toContainText(/краще|бал|рівень/i);
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "До списку фото-місій" }).click();
+  await expect(page.getByTestId("photo-repeats-due")).toHaveCount(0);                      // done: the next one is a week away
+});

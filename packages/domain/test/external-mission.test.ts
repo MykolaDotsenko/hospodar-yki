@@ -95,8 +95,8 @@ describe("missions with an external source (CURATED-09): link only, own words fi
 describe("video missions (sources/youtube/youtube-video-missions-2026-12.json): a YouTube watch page as the source, link only", () => {
   const videos = items("sources/youtube/youtube-video-missions-2026-12.json");
   const ms = videos.map(toExternalMission);
-  it("video mission: all 63 load as listening missions on www.youtube.com — a video, own answer first, a new situation, a later recall the app can date", () => {
-    expect(ms).toHaveLength(63);
+  it("video mission: all 65 load as listening missions on www.youtube.com — a video, own answer first, a new situation, a later recall the app can date", () => {
+    expect(ms).toHaveLength(65);
     expect(ms.every(m => m !== null)).toBe(true);
     for (const m of ms as ExternalMission[]) {
       expect(m.skill, m.id).toBe("listening");
@@ -110,7 +110,7 @@ describe("video missions (sources/youtube/youtube-video-missions-2026-12.json): 
   });
   it("video mission (chapters and time codes): a long video names one part by its catalog time; the link opens at that part; a wrong time refuses the mission", () => {
     const withPart = (ms as ExternalMission[]).filter(m => m.segment);
-    expect(withPart.length).toBe(11);
+    expect(withPart.length).toBe(12);
     const y = (ms as ExternalMission[]).find(m => m.id === "ytm-yhteisollisyys")!;
     expect(y.segment).toEqual({ start: 452, end: 600, label_fi: "Maaseutu ja Helsinki" });
     expect(y.firstUrl).toBe("https://www.youtube.com/watch?v=dKVH9RdVWe4&t=452s");

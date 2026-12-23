@@ -103,4 +103,7 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-maria-soittaa-tyopaikalle": "work",
   "ytm-marian-tyohaastattelu": "work",
   "ytm-kahvipoytakeskustelu": "work",
+  // 23.12.2026: videos of the Omnia course (aoe.fi 2525)
+  "ytm-haastattelun-loppuosa": "work",
+  "ytm-miksi-opiskella-suomea": "identity",
 });

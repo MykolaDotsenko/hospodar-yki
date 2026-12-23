@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { clearDeedNote, deedDoneOn, deedNote, everTried, externalRecall, pictureRecall, hospodarAtPlace, localDate, markDeed, placeParts, placeProgress, PLACE_PART_SHOWN_WHOLE, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type PlacePart, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
+import { clearDeedNote, deedDoneOn, deedNote, discoveryStatus, everTried, externalRecall, pictureRecall, pictureRepeatsDue, hospodarAtPlace, localDate, markDeed, placeParts, placeProgress, PLACE_PART_SHOWN_WHOLE, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type PlacePart, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
 import { onDeedsChanged, readDeeds, updateDeeds } from "../storage/deeds.ts";
 import { readScenarioChecks, updateScenarioChecks } from "../storage/scenarioChecks.ts";
 import { scenarioScriptFor } from "../content/scenarioScripts.ts";
@@ -11,7 +11,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { WarmUpBox } from "./WarmUp.tsx";
 import { countUk, whenUk } from "../ui/formatUk.ts";
 import { externalMissions } from "../content/externalMissions.ts";
-import { pictureMissions } from "../content/pictureMissions.ts";
+import { pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 const PART_UK: Record<PlacePart, { title: string; fi?: string }> = {
@@ -26,8 +26,10 @@ const OPENED = new Map<PlaceId, ReadonlySet<PlacePart>>();
  * One place of «Моє господарство»: what being "господар" here means in real life, the real missions
  * of this place, the honest keys and the open door. Never locked; nothing decays (R08-MOT, GAM-01).
  */
-export function PlaceScreen({ id, state, open, onHome, guide = false }: {
+export function PlaceScreen({ id, state, open, onHome, words = null, guide = false }: {
   id: PlaceId; state: LearnerState; open: (view: QuestView, itemId: string, scenarioNote?: string) => void; onHome: () => void; guide?: boolean;
+  /** The ready word set of this place in «Мій словник»: how many words it has, how many the learner already took. */
+  words?: { total: number; mine: number; open: () => void } | null;
 }) {
   const place = places.find(p => p.id === id)!;
   // Private real-life marks and reflections: one copy for the whole screen, so a saved reflection shows at the top at once.
@@ -51,17 +53,27 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
     const m = q.view === "external" ? externalMissions.find(x => x.id === q.itemId) : undefined;
     return m ? externalRecall(m, state, today) : null;
   };
+  /** The photo of this place that comes back today in place of one described a week ago (pictureRepeat.ts). */
+  const newPhoto = pictureRepeatsDue(pictureBank(state), state, today).find(r => r.place === id)?.next.lesson_id ?? null;
   const away = (q: Quest) => q.view !== "pictures" ? "без зразка"
     : pictureMissions.find(x => x.lesson.lesson_id === q.itemId)?.audio ? "без фото, запису й зразка" : "без фото й зразка";
+  /** The scenes of a filmed conversation: their record is a mission card (discoveryStatus), not a diagnostic answer. */
+  const scenesOf = (q: Quest) => (q.sceneIds ?? []).map(sid => ({ id: sid, state: discoveryStatus({ id: sid }, state, today).state }));
   const status = (q: Quest) => {
+    if (q.view === "scenes") {
+      const s = scenesOf(q), due = s.filter(x => x.state === "due").length;
+      return `${countUk(s.length, ["сцена", "сцени", "сцен"])} на YouTube · пройдено ${s.filter(x => x.state !== "new").length}${due ? ` · сьогодні — з пам'яті: ${due}` : ""}`;
+    }
     const r = recallOf(q);
     if (r?.state === "due") return `ти вже пробував(ла) · сьогодні — з пам'яті, ${away(q)}`;
     if (r?.state === "upcoming") return `ти вже пробував(ла) · з пам'яті — ${whenUk(r.opens, today)}`;
+    if (q.view === "pictures" && q.itemId === newPhoto) return "ще не пробував(ла) · сьогодні — нове фото на знайому тему";
     if (q.view !== "practice") return tried(q.taskPrefix ?? q.itemId) ? "ти вже пробував(ла)" : "ще не пробував(ла)";
     const ids = practiceIdsOf(id, q.practiceKind!);
     return `${countUk(ids.length, ["картка", "картки", "карток"])} · пройдено ${ids.filter(tried).length}`;
   };
   const go = (q: Quest) => {
+    if (q.view === "scenes") { const s = scenesOf(q); return open("scenes", (s.find(x => x.state === "due") ?? s.find(x => x.state === "new") ?? s[0]!).id); }
     if (recallOf(q)?.state === "due") return open(q.view === "pictures" ? "pictures" : "external", `${q.itemId}-later`);
     if (q.view !== "practice") return open(q.view, q.itemId);
     const ids = practiceIdsOf(id, q.practiceKind!);
@@ -70,7 +82,8 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
 
   // The place by exam parts: one next quest per part, the rest one step away (placeParts).
   const parts = placeParts(place.quests, q => {
-    const due = recallOf(q)?.state === "due";
+    if (q.view === "scenes") { const s = scenesOf(q); return { started: s.some(x => x.state !== "new"), finished: s.every(x => x.state !== "new"), due: s.some(x => x.state === "due") }; }
+    const due = recallOf(q)?.state === "due" || (q.view === "pictures" && q.itemId === newPhoto);
     if (q.view !== "practice") { const t = tried(q.taskPrefix ?? q.itemId); return { started: t, finished: t, due }; }
     const ids = practiceIdsOf(id, q.practiceKind!);
     return { started: ids.some(tried), finished: ids.every(tried), due };
@@ -180,6 +193,11 @@ export function PlaceScreen({ id, state, open, onHome, guide = false }: {
                 {pt.reason === null && " Нового тут не лишилося — повторити можна будь-що."}</p>
               <ul className="choices" aria-label={`${title}: ${whole ? "справи" : pt.reason === null ? "перша справа" : "наступна справа"}`}>
                 {(whole ? pt.quests : [first]).map(row)}
+                {pt.part === "phrases" && words && words.total > 0 && (
+                  <li><button type="button" className="choice" data-testid="place-words" onClick={words.open}>
+                    <span>Мій словник · Слова теми</span>
+                    <small>{countUk(words.total, ["слово чи фраза", "слова й фрази", "слів і фраз"])} із реченнями{words.mine > 0 ? ` · у словнику: ${words.mine}` : " · обери, які вчити"}</small></button></li>
+                )}
               </ul>
               {!whole && (
                 <details className="part-rest" open={openParts.has(pt.part)} onToggle={e => rememberPart(pt.part, e.currentTarget.open)}>

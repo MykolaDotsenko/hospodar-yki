@@ -7,6 +7,9 @@
  *    always labelled as a repeat of familiar material — never as a new, unseen check (EXV-03);
  *  - 14 calendar days after the latest rehearsal, a set that is still unseen for those skills is offered as a delayed
  *    re-check; when none is left the app says so instead of recycling tasks (TZ-EXAM-14, TZ-EXAM-19);
+ *  - the set offered next is, when one is left, of the same size as the latest rehearsal (a large one after a large one):
+ *    a re-check of 15 tasks after a rehearsal of 37 would compare two different things. Same size is not same
+ *    difficulty: the sets are not equated and their results are never put on one scale;
  *  - after a rehearsal the learner gets a LEARN focus per skill (wrong or unanswered keyed tasks, ungraded productions)
  *    — review happens in LEARN on other material; exam tasks are never shown there (AC-20). Never a level or a grade.
  */
@@ -49,9 +52,16 @@ export function setStatuses(history: readonly PrepAttempt[], blueprintIds: reado
   });
 }
 
-/** The first set whose tasks for the chosen skills were never seen; null when none is left. */
-export function preferredBlueprint(history: readonly PrepAttempt[], blueprintIds: readonly string[], chosen: readonly PrepSkill[]): string | null {
-  return setStatuses(history, blueprintIds, chosen).find(s => s.unseenForChoice)?.blueprintId ?? null;
+/** What makes two sets comparable in size (the app: "mini" or "large"). */
+export type SetSizeOf = (blueprintId: string) => string;
+
+/** The first set whose tasks for the chosen skills were never seen — of the size of the latest rehearsal when one is
+ *  left, else of any size; null when none is left. */
+export function preferredBlueprint(history: readonly PrepAttempt[], blueprintIds: readonly string[], chosen: readonly PrepSkill[], sizeOf?: SetSizeOf): string | null {
+  const unseen = setStatuses(history, blueprintIds, chosen).filter(s => s.unseenForChoice).map(s => s.blueprintId);
+  const last = chronological(history).at(-1);
+  const sameSize = sizeOf && last && blueprintIds.includes(last.blueprintId) ? unseen.find(id => sizeOf(id) === sizeOf(last.blueprintId)) : undefined;
+  return sameSize ?? unseen[0] ?? null;
 }
 
 /** For each attempt: the skills it repeated from an earlier attempt on the same set (familiar material, not unseen). */
@@ -68,11 +78,11 @@ export function repeatedSkills(history: readonly PrepAttempt[]): Map<string, Pre
 }
 
 /** TZ-EXAM-19: 14 days after the latest rehearsal, an unseen set for the same skills is the delayed re-check. */
-export function retestPlan(history: readonly PrepAttempt[], blueprintIds: readonly string[], today: string): RetestPlan {
+export function retestPlan(history: readonly PrepAttempt[], blueprintIds: readonly string[], today: string, sizeOf?: SetSizeOf): RetestPlan {
   const last = chronological(history).at(-1);
   const lastOn = last ? localDay(last.finishedAt) : null;
   if (!last || !lastOn) return { lastOn: null, retestOn: null, due: false, unseenBlueprint: null, noneLeft: false };
-  const unseen = preferredBlueprint(history, blueprintIds, skillsOf(last));
+  const unseen = preferredBlueprint(history, blueprintIds, skillsOf(last), sizeOf);
   const retestOn = addDays(lastOn, EXAM_RETEST_AFTER_DAYS);
   return { lastOn, retestOn, due: Boolean(unseen) && dayNumber(today) >= dayNumber(retestOn), unseenBlueprint: unseen, noneLeft: !unseen };
 }

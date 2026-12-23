@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, skillTotals, dueCards, externalRecallsDue, homeExamStatus, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextPictureRecallDay, nextReviewDay, pictureRecallsDue, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
+import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, skillTotals, dueCards, externalRecallsDue, homeExamStatus, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextPictureRecallDay, nextPictureRepeatDay, nextReviewDay, pictureRecallsDue, pictureRepeatsDue, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { exercises } from "../content/cloze.ts";
 import { spacedCards } from "../content/words.ts";
 import { transferBank } from "../content/transfer.ts";
 import { externalMissions } from "../content/externalMissions.ts";
-import { pictureMissions } from "../content/pictureMissions.ts";
+import { pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import { ExamHistoryList } from "./ExamHistoryList.tsx";
 import { examBlueprints } from "../content/exam.ts";
@@ -75,9 +75,11 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const recallsDue = externalRecallsDue(externalMissions, state, today).length;
   const pictureLessons = pictureMissions.map(m => m.lesson);
   const voiceRecallsDue = pictureRecallsDue(pictureLessons, state, today).length;
-  // The nearest scheduled day of any kind: a card review or a mission's own later recall (same day → counted together).
+  const photos = pictureBank(state), photosBack = pictureRepeatsDue(photos, state, today).length;
+  // The nearest scheduled day of any kind: a card review, a mission's own later recall or another photo (same day → counted together).
   const next = [nextReviewDay(state, id => exercises.some(e => e.id === id) || spacedCards.some(c => c.id === id && isSpacedKind(c)), today),
-    nextExternalRecallDay(externalMissions, state, today), nextPictureRecallDay(pictureLessons, state, today)].filter((x): x is { day: string; count: number } => x !== null)
+    nextExternalRecallDay(externalMissions, state, today), nextPictureRecallDay(pictureLessons, state, today),
+    nextPictureRepeatDay(photos, state, today)].filter((x): x is { day: string; count: number } => x !== null)
     .reduce<{ day: string; count: number } | null>((m, x) => !m || x.day < m.day ? x : x.day === m.day ? { day: m.day, count: m.count + x.count } : m, null);
   const actions = [
     ...(reviews ? [{ text: `Повторити ${countUk(reviews, ["заплановане завдання", "заплановані завдання", "запланованих завдань"])}`, go: onLearn }] : []),
@@ -85,6 +87,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
     ...(retDue ? [{ text: "Пройти відкладену перевірку (нова ситуація)", go: onRetention }] : []),
     ...(recallsDue ? [{ text: `Відповісти з пам'яті: ${countUk(recallsDue, ["місія", "місії", "місій"])} із зовнішнім джерелом`, go: onExternal }] : []),
     ...(voiceRecallsDue ? [{ text: `Відповісти з пам'яті: ${countUk(voiceRecallsDue, ["фото-місія", "фото-місії", "фото-місій"])} з живим голосом`, go: onPictures }] : []),
+    ...(photosBack ? [{ text: `Описати нове фото на знайому тему: ${photosBack}`, go: onPictures }] : []),
   ].slice(0, 4);
   return (
     <section className="panel" aria-labelledby="prog-title">

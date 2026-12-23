@@ -1,5 +1,5 @@
-import { openPictures, openVideoLesson } from "./helpers.ts";
-import { expect, test, type Page } from "./fixtures";
+import { openPictures, openVideoLesson, throughSecondListen } from "./helpers.ts";
+import { expect, test, startRehearsal, type Page } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS } from "./helpers";
 
 /**
@@ -35,7 +35,7 @@ async function answerLesson(page: Page) {
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await throughSecondListen(page);
 }
 const listeningLine = async (page: Page) => {
   await page.goto("./");
@@ -194,7 +194,7 @@ test("media rules · EXAM listening: quiet until started, no browser speed menu,
   await page.goto("./");
   await page.getByRole("button", { name: /Симуляція YKI/ }).click();
   for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
-  await page.getByRole("button", { name: /Aloita/ }).click();
+  await startRehearsal(page);
   await expect(page.locator(".exam-audio audio")).toHaveCount(1);
   expect(await quiet(page)).toBe(true);
   expect(await noBrowserSpeedMenu(page)).toBe(true);
@@ -204,6 +204,25 @@ test("media rules · EXAM listening: quiet until started, no browser speed menu,
   await expect.poll(() => rate(page)).toBe(1);
   await expect(page.locator(".transcript, track")).toHaveCount(0);
   await expect(page.getByText(/Kuuntelukertoja ei rajoiteta · harjoitussääntö/)).toBeVisible();      // unlimited replay stays labelled practice
+});
+
+test("media rules · rehearsal review: no replay before the finish; after it the recording is quiet until pressed, without the browser's speed menu, and no speed is reset", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await startRehearsal(page);
+  await expect(page.locator(".exam-audio audio")).toHaveCount(1);
+  await expect(page.getByTestId("exam-review")).toHaveCount(0);
+  for (let n = 2; n <= 4; n++) { await page.getByRole("button", { name: "Seuraava" }).click(); await expect(page.getByText(`Tehtävä ${n} / 4`)).toBeVisible(); }
+  await page.getByRole("button", { name: "Lopeta koe" }).click(); await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await page.getByTestId("exam-review").locator("summary").click();
+  const again = page.getByTestId("exam-review").locator("audio");
+  await expect(again).toHaveAttribute("data-media-context", "learn-after");
+  await expect(again).toHaveAttribute("preload", "none");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  await slowDownOutsideApp(page);
+  expect(await rate(page)).toBe(0.5);                                                            // the answers are given: the speed is free
 });
 
 test("media rules · video lesson: quiet and nothing loaded until started; the browser's speed menu and captions stay off; a slower speed waits until the help is saved", async ({ page, browserName }) => {
@@ -306,6 +325,36 @@ test("media rules · form to meaning by ear: quiet until started, the answers st
   await expect(page.getByText("Soitin lääkärille.")).toHaveCount(0);
   await started(page);
   await answers.first().click();
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  await slowDownOutsideApp(page);
+  expect(await rate(page)).toBe(0.5);
+});
+
+test("media rules · dictionary word by ear: quiet until started, no text and no way on before the sentence sounds; a slower speed goes back to 1× before the answer; afterwards the text, the forms and free speed", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-words").click();
+  await page.getByRole("button", { name: /^Готові набори за темами/ }).click();
+  await page.getByRole("button", { name: /^Житло та побут/ }).click();
+  await page.getByRole("button", { name: "Позначити наступні 8" }).click();
+  await page.getByRole("button", { name: "Додати: 8" }).click();
+  await page.getByRole("button", { name: "Інші теми" }).click();
+  await page.getByRole("button", { name: "До словника" }).click();
+  await page.getByRole("button", { name: /^На слух/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Що ти чуєш?" })).toBeFocused();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  const show = page.getByRole("button", { name: "Показати текст і значення" });
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.locator("main")).toContainText("До відповіді запис звучить у звичайному темпі");
+  await expect(show).toBeDisabled();                                                              // a speed change is not listening
+  await expect(page.locator("main")).not.toContainText("Kova musiikki");
+  await started(page);
+  await show.click();
+  await expect(page.locator(".prompt")).toContainText("Kova musiikki häiritsee naapureita yöllä.");
+  await expect(page.getByTestId("word-forms")).toContainText("minä häiritsen");
   await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
   await slowDownOutsideApp(page);
   expect(await rate(page)).toBe(0.5);

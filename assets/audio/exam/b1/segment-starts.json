@@ -1,0 +1,167 @@
+{
+  "schema": "hospodar-exam-segment-starts-v1",
+  "method": "ends of the 0.6 s digital silences that join the segments, read from the finished files; nobody listened",
+  "recordings": {
+    "ex2-l-lajittelu": {
+      "audio_sha256": "038a1f69238a71c0e4175afb2ca3223f57c3f4024656b3dbd18d31fd2eb4934f",
+      "script_sha256": "09eb84d0ca9b03a6fdc3ea850f55741e8ecf3864c155d24449eee84ddbf80dab",
+      "starts": [
+        0.0,
+        9.64,
+        23.43,
+        37.37,
+        46.77,
+        57.96,
+        68.91,
+        76.23
+      ]
+    },
+    "ex2-l-juna-myohassa": {
+      "audio_sha256": "212126d01829fd7fd7d506c1d98ac0bef1dd1ad99327a7fd69b231226d4f0b65",
+      "script_sha256": "ed04ee55917ce070e1a8de6c9b1336ba937b723fbaa88caaf7c10ae1e6a3b061",
+      "starts": [
+        0.0,
+        12.44,
+        22.88,
+        35.86,
+        45.65,
+        58.47,
+        70.78
+      ]
+    },
+    "ex2-l-pyorakorjaamo": {
+      "audio_sha256": "72f1d04e9ce1b532356e0f1f1ea787c3da0a30d9301197c946220652f6a8fd77",
+      "script_sha256": "6a7e7dc1597a9277c0b605f71748f15bd76d7fbc5fdf1024284edbf4f97f4a98",
+      "starts": [
+        0.0,
+        8.1,
+        19.14,
+        33.13,
+        43.39,
+        53.29,
+        61.65
+      ]
+    },
+    "ex2-l-tyoterveys": {
+      "audio_sha256": "647adad79987e872454edecc55847408cb0627b6ca3d04126f4051955884f672",
+      "script_sha256": "74d011fc53a83d7541b5e3d0d66e759ee7a460908407d4be9dfb0df27391febf",
+      "starts": [
+        0.0,
+        8.97,
+        20.9,
+        32.3,
+        44.59,
+        58.31,
+        71.98,
+        80.06
+      ]
+    },
+    "ex2-l-opas-savonlinna": {
+      "audio_sha256": "9e7df69cbd6056691eda414467fc8c00fd2beeaac58e236d1cf009317576320a",
+      "script_sha256": "7265b4711e307574839a4ea75f6740b36428a14075a926b5fd5f824dcef0a618",
+      "starts": [
+        0.0,
+        10.43,
+        23.79,
+        34.65,
+        48.19,
+        60.46,
+        71.42,
+        82.52
+      ]
+    },
+    "ex2-l-menovinkit": {
+      "audio_sha256": "fe88c604bd1e12afb27a2e1f2a1ad983e95bdbc4274ed85963d5503b3e2dd1ee",
+      "script_sha256": "ef71f3c1a2843ad915b45283b4377d2aabdd205d9d8c6172936a5330dbe4371e",
+      "starts": [
+        0.0,
+        8.15,
+        21.78,
+        42.54,
+        59.33,
+        73.06,
+        83.87
+      ]
+    },
+    "ex3-l-nayttoaika": {
+      "audio_sha256": "c64c8eabdd035298a2d2f9944b47423ad3a70828ddaabd171c8c4bee76318358",
+      "script_sha256": "d2c56ce5576c158753c5eeefe2acf986c13d1fc8178d28ccd48d32111aab9c5f",
+      "starts": [
+        0.0,
+        12.09,
+        26.02,
+        41.62,
+        54.29,
+        63.83,
+        74.74
+      ]
+    },
+    "ex3-l-teatterikierros": {
+      "audio_sha256": "4c185286a54256fd31930f18f866d703927a13d5a22e62b31bcd5115d0926cc3",
+      "script_sha256": "1966f9b7b168647a5713b64139e602a73d070bda84b06eb04c5b91b57e9999e4",
+      "starts": [
+        0.0,
+        10.87,
+        26.9,
+        43.08,
+        55.94,
+        66.34,
+        78.78
+      ]
+    },
+    "ex3-l-kansallispuisto": {
+      "audio_sha256": "08c3820ba81f2e4537a044d24d58eb74ac9d4938baab58b73d8d54d96b9f14fc",
+      "script_sha256": "b7cfbbb122c769f4523e7219f701354a0fbd611002753f9e6267f1774b015d6a",
+      "starts": [
+        0.0,
+        9.62,
+        18.91,
+        33.32,
+        45.76,
+        54.5,
+        65.55,
+        76.33
+      ]
+    },
+    "ex4-l-muuttofirma": {
+      "audio_sha256": "85cc9ac274a4777aad94a4efd4adfe8dba064fb23a15c48762aca9703e785483",
+      "script_sha256": "dae857f05af569ea9155a437e1fc481c4316dd3f5677c278ce2315bd0170619a",
+      "starts": [
+        0.0,
+        9.1,
+        24.22,
+        35.63,
+        43.92,
+        55.59,
+        66.0
+      ]
+    },
+    "ex4-l-liikuntaneuvoja": {
+      "audio_sha256": "4bf087b9fa4c8958a50eac44e2429dbae22bd7f8e0f2ae10628da5c5459e936f",
+      "script_sha256": "dd5ee74bd3030e372c1742c0baf06a2862f01424339c3addb70b60d7e5202e64",
+      "starts": [
+        0.0,
+        8.71,
+        26.19,
+        36.34,
+        46.78,
+        53.94,
+        64.69,
+        72.59
+      ]
+    },
+    "ex4-l-paikallisuutiset": {
+      "audio_sha256": "c814e43e04af9bf152e197944c14856a5e79fa85fee830dc02d8fd29ba907447",
+      "script_sha256": "10e3dfe5496a160cb031198776aa39d9a9bc1ea254a94445ae422fc881dec716",
+      "starts": [
+        0.0,
+        5.51,
+        20.19,
+        34.63,
+        47.1,
+        57.14,
+        68.48
+      ]
+    }
+  }
+}

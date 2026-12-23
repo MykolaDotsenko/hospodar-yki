@@ -131,3 +131,61 @@ test("R08 learner route: when the browser keeps a run's draft after the run was 
   await expect(page.getByRole("heading", { name: "Що означає ця ситуація?" })).toBeVisible();    // a new run, not the saved one
   await expect(page.getByTestId("lesson-restored")).toHaveCount(0);
 });
+
+test("R08 learner route: a task that returns a week later asks the same meaning with another word, not met before; the row shows that sentence, the key comes with the earlier ones, and a reload keeps the sentence", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-01T09:00:00+02:00") });
+  await openList(page);
+  const list = page.getByRole("list", { name: "Завдання «значення → форма»" }), row = list.locator('[data-opens="r08:r08-g-001"]');
+  for (const day of ["2026-12-01", "2026-12-02", "2026-12-05"]) {                                // the same sentence while it is being learnt
+    await page.clock.setFixedTime(new Date(`${day}T09:00:00+02:00`));
+    await page.reload();
+    await page.getByTestId("nav-meaning").click();
+    await openForms(page);
+    await expect(row).toContainText("Olen ___ (kauppa).");
+    await row.click();
+    await page.getByRole("button", { name: /де\? — перебування/ }).click();
+    await page.getByLabel(/Впиши форму слова/).fill("kaupassa");
+    await page.getByRole("button", { name: "Перевірити" }).click();
+    await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+    await page.getByLabel(/Твоє речення фінською/).fill("Odotan kahvilassa.");
+    await page.getByRole("button", { name: "Завершити" }).click();
+    await expect(page.getByTestId("r08-done")).toContainText("правильна з першої спроби");
+  }
+  await expect(page.getByTestId("r08-next-review")).toContainText("з іншим словом, без підказки");
+
+  await page.clock.setFixedTime(new Date("2026-12-12T09:00:00+02:00"));
+  await page.reload();
+  await expect(page.getByTestId("nav-meaning")).toContainText("на сьогодні: 1");
+  await page.getByTestId("nav-meaning").click();
+  await openForms(page);
+  await expect(row).toContainText("Maito on ___ (jääkaappi).");
+  await expect(row).toContainText("повторити сьогодні: нове речення");
+  await expect(row).not.toContainText("kauppa");
+  await row.click();
+  await expect(page.locator("main")).not.toContainText("jääkaapissa");
+  await page.getByRole("button", { name: /де\? — перебування/ }).click();
+  await expect(page.getByLabel(/Впиши форму слова «jääkaappi» \(холодильник\)/)).toBeVisible();
+  await page.reload();                                                                          // mid-run: the same new sentence
+  await page.getByTestId("nav-meaning").click();
+  await openForms(page);
+  await expect(row).toContainText("незавершене");
+  await row.click();
+  await expect(page.getByText("Maito on ___ (jääkaappi).")).toBeVisible();
+  await page.getByLabel(/Впиши форму слова/).fill("jääkaappissa");
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByText("Відмінок правильний, але основа слова тут інша.", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("r08-same-meaning")).toHaveCount(0);
+  await page.getByLabel(/Ще раз форма слова/).fill("jääkaapissa");
+  await page.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(page.getByText("Молоко в холодильнику.")).toBeVisible();
+  await expect(page.getByRole("list", { name: "Те саме значення в інших реченнях" }).getByRole("listitem")).toHaveText(["kaupassa Olen ___ (kauppa)."]);
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/Твоє речення фінською/).fill("Juusto on jääkaapissa.");
+  await page.getByRole("button", { name: "Завершити" }).click();
+  await expect(page.getByTestId("r08-done")).toContainText("Нове речення, перша форма: ще не та.");
+  await expect(page.getByTestId("r08-next-review")).toContainText("завтра");
+  await expect(page.getByTestId("r08-next-review")).not.toContainText("з іншим словом");        // missed: the same sentence tomorrow
+  await page.getByRole("button", { name: "До списку" }).click();
+  await expect(row).toContainText("форма: ще не та (на іншому слові)");
+});

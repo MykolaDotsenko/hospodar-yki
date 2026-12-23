@@ -23,7 +23,7 @@
   "sets": [
     {
       "id": "cd-rektio-ela",
-      "title_uk": "Pitää, puhua, kertoa — і закінчення -sta/-stä",
+      "title_uk": "Sipulista, autoista, asiasta — чому тут -sta?",
       "focus_uk": "Дієслово вимагає елатива",
       "examples": [
         {
@@ -62,9 +62,9 @@
       "hypothesis": {
         "question_uk": "Чому виділені слова закінчуються на -sta/-stä?",
         "options_uk": [
-          "Так вимагає дієслово перед ними: pitää, puhua, kertoa",
+          "Так вимагає дієслово: pitää, puhua, kertoa",
           "Це місце, звідки хтось виходить або щось бере",
-          "Так позначають множину"
+          "Це кілька предметів: так позначають множину"
         ],
         "correct_index": 0
       },
@@ -94,13 +94,13 @@
       "transfer_prompt_uk": "Напиши своє речення: що ти любиш або про що любиш говорити (pitää / puhua + -sta/-stä).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-corpus",
-        "content_hash": "sha256:97fc295772766bdf3df4e8893c24a43dce8b9fa2cb43a29bcbebb5db88a9a5a8"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:463477fa89c4a6c926216402457b978f6f046c87b68a60e46518d8233b83f61e"
       }
     },
     {
       "id": "cd-partitive-object",
-      "title_uk": "Odottaa, pelätä, rakastaa — об'єкт на -a/-ä",
+      "title_uk": "Bussia, auringonlaskua, puhelinta — чому тут -a/-ta?",
       "focus_uk": "Партитив після дієслів почуття і дії без кінцевого результату",
       "examples": [
         {
@@ -139,9 +139,9 @@
       "hypothesis": {
         "question_uk": "Чому об'єкт у цих реченнях має закінчення -a/-ä або -ta/-tä?",
         "options_uk": [
-          "Бо об'єкт у множині",
-          "Так вимагають ці дієслова: їхня дія не має завершеного результату",
-          "Бо речення заперечне"
+          "Бо в усіх реченнях об'єкт стоїть у множині",
+          "Бо ці дієслова не називають результату",
+          "Бо в реченні сказано, що дія не відбулася"
         ],
         "correct_index": 1
       },
@@ -173,8 +173,8 @@
       "transfer_prompt_uk": "Напиши своє речення: на кого або на що ти чекаєш, чого боїшся чи що любиш (odottaa / pelätä / rakastaa + -a/-ä, -ta/-tä).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-corpus",
-        "content_hash": "sha256:ec9101b2f7473bd18371e57d26b8febb2e6ab71201c9a8ac0c93017374b1d75d"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:c56268874be67531440946a3995e27d41baf9bf992d8022944032df6a9b6676c"
       }
     },
     {
@@ -218,9 +218,9 @@
       "hypothesis": {
         "question_uk": "Що спільного в словах перед kanssa?",
         "options_uk": [
-          "Усі мають закінчення -n, бо це об'єкт дії",
-          "Усі мають закінчення -n, бо це місце",
-          "Усі мають закінчення -n: перед kanssa слово стоїть у генетиві"
+          "Закінчення -n: перед kanssa стоїть об'єкт дії",
+          "Закінчення -n: перед kanssa стоїть назва місця",
+          "Закінчення -n: перед kanssa стоїть генетив"
         ],
         "correct_index": 2
       },
@@ -250,8 +250,8 @@
       "transfer_prompt_uk": "Напиши своє речення: з ким ти любиш проводити час або говорити (… kanssa).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-corpus",
-        "content_hash": "sha256:babd6e79f586e200e75df5ae4c4493f9e1f3fdae5dc385fb8028015110e31d90"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:21d4c5bf8e17012b2a4e8c5365651d2ec899e55fb64580b1d4b879ed04e7bd88"
       }
     },
     {
@@ -297,7 +297,7 @@
         "options_uk": [
           "Однину з -a/-ä або -ta/-tä (партитив)",
           "Множину, як в українській «дві години»",
-          "Генетив на -n"
+          "Однину з -n, як перед kanssa (генетив)"
         ],
         "correct_index": 0
       },
@@ -325,13 +325,13 @@
       "transfer_prompt_uk": "Напиши своє речення з числом: скільки років, годин чи разів (kaksi, kolme…).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-corpus",
-        "content_hash": "sha256:619369e6f9153124d78f92579dd938892e96bdce1312d0946746dd68ac37bc54"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:3a945db9d40b6417b85d76490d34dc39e56b3bf9bd112847a69da81dbb513b7c"
       }
     },
     {
       "id": "cd-neg-existential",
-      "title_uk": "Ei ole … — чого немає",
+      "title_uk": "Kukkakauppaa, työpaikkoja, demokratiaa — чому тут -a?",
       "focus_uk": "У заперечному реченні буття те, чого немає, у партитиві",
       "examples": [
         {
@@ -370,9 +370,9 @@
       "hypothesis": {
         "question_uk": "Чому виділені слова мають закінчення -a/-ä або -ja/-jä?",
         "options_uk": [
-          "Бо це об'єкт, на який спрямована дія",
-          "У реченні «ei ole» (немає) те, чого немає, стоїть у партитиві",
-          "Бо всі ці слова в множині"
+          "Бо це об'єкт, на який спрямована дія в реченні",
+          "Бо те, чого немає, стоїть у партитиві",
+          "Бо всі ці слова стоять у множині"
         ],
         "correct_index": 1
       },
@@ -402,13 +402,13 @@
       "transfer_prompt_uk": "Напиши своє речення про те, чого немає у твоєму домі, місті чи на роботі (… ei ole …).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-corpus",
-        "content_hash": "sha256:756d2c9a92cb6421003fd6b8375bb4391e86a6c4eec342d6d5cbfffc9dbc3c08"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:a5e59ebc39799e9ffe5283d72eb26901b222a5a12d82bd0d5642ad2bc729bad4"
       }
     },
     {
       "id": "cd-illative-direction",
-      "title_uk": "Куди? — saunaan, kouluun, terveyskeskukseen",
+      "title_uk": "Saunaan, kouluun, yliopistoon — що показує це закінчення?",
       "focus_uk": "Рух усередину місця: ілатив",
       "examples": [
         {
@@ -447,13 +447,13 @@
       "hypothesis": {
         "question_uk": "Що спільного у виділених словах?",
         "options_uk": [
-          "Місце, де щось відбувається — де?",
-          "Місце, звідки рух — звідки?",
-          "Рух усередину місця — куди? Закінчення: подовжена голосна + n (-aan, -uun, -oon, -een)"
+          "Місце, де щось відбувається (де?): довга голосна + n",
+          "Місце, звідки хтось іде (звідки?): довга голосна + n",
+          "Місце, куди хтось іде (куди?): довга голосна + n"
         ],
         "correct_index": 2
       },
-      "rule_uk": "На питання «куди?» (усередину або до установи) слово має ілатив: остання голосна основи подовжується і додається -n: sauna → saunaan, koulu → kouluun, yliopisto → yliopistoon. В ілативі сильний ступінь, як в основній формі: kauppa → kauppaan (але генетив kaupan), Helsinki → Helsinkiin. Слова на -nen і слова на -us типу keskus мають основу на -se-, тому: toinen → toiseen, keskus → keskukseen. Слова з основою на довгу голосну отримують -seen: huone → huoneeseen, vapaa → vapaaseen. Односкладові слова: h + голосна + n: maa → maahan, työ → työhön.",
+      "rule_uk": "На питання «куди?» (усередину або до установи) слово має ілатив: остання голосна основи подовжується і додається -n: sauna → saunaan, koulu → kouluun, yliopisto → yliopistoon. В ілативі сильний ступінь: kauppa → kauppaan (але генетив kaupan), Helsinki → Helsinkiin. Слова на -nen і слова на -us типу keskus мають основу на -se-, тому: toinen → toiseen, keskus → keskukseen. Слова з основою на довгу голосну отримують -seen: huone → huoneeseen, vapaa → vapaaseen. Односкладові слова: h + голосна + n: maa → maahan, työ → työhön.",
       "new_situation": {
         "source_id": "xgz8y-4948",
         "source_file": "fi_ftb-ud-train.conllu",
@@ -477,8 +477,8 @@
       "transfer_prompt_uk": "Напиши своє речення: куди ти йдеш завтра або куди ходиш щотижня.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-corpus",
-        "content_hash": "sha256:5c0a3856aa05350d48984d1ed79c0cf103937204df76bd7d1ed6fe2d0386f8e5"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:cb0852abe2489f71763ca2bf4159d05af5afd47efc3c50ace272a73b63383b30"
       }
     },
     {
@@ -524,12 +524,12 @@
         "question_uk": "Хто виконує дію у виділених словах?",
         "options_uk": [
           "Конкретна людина, яку названо в реченні",
-          "Якісь люди; хто саме — не сказано або неважливо",
-          "Той, хто говорить"
+          "Якісь люди: хто саме, не сказано",
+          "Той, хто говорить, разом з іншими"
         ],
         "correct_index": 1
       },
-      "rule_uk": "Форма на -taan/-tään, -daan/-dään (а також mennään, tullaan, pestään) — це пасив: дію виконують люди, але хто саме, не сказано. Українською це «влаштовують», «кажуть», «використовують». Підмета в реченні немає, тому форма одна для всіх осіб. Як утворити: у дієслів на два голосні (kertoa, käyttää) візьми форму minä без -n і додай -taan/-tään; кінцеве a/ä при цьому стає e: kerron → kerrotaan, käytän → käytetään, järjestän → järjestetään. Решта дієслів додають -an/-än до інфінітива: haravoida → haravoidaan, mennä → mennään, haluta → halutaan. У розмовній мові так кажуть і замість me menemme: me mennään.",
+      "rule_uk": "Форма на -taan/-tään, -daan/-dään (а також mennään, tullaan, ollaan) — це пасив: дію виконують люди, але хто саме, не сказано. Українською це «влаштовують», «кажуть», «використовують». Підмета в реченні немає, тому форма одна для всіх осіб. Як утворити: у дієслів на два голосні (kertoa, käyttää) візьми форму minä без -n і додай -taan/-tään; кінцеве a/ä при цьому стає e: kerron → kerrotaan, käytän → käytetään, järjestän → järjestetään. Решта дієслів додають -an/-än до інфінітива: haravoida → haravoidaan, mennä → mennään, haluta → halutaan. У розмовній мові так кажуть і замість me menemme: me mennään.",
       "new_situation": {
         "source_id": "w85u6-3787",
         "source_file": "fi_ftb-ud-train.conllu",
@@ -559,8 +559,8 @@
       "transfer_prompt_uk": "Напиши одне-два речення про те, що роблять у тебе на роботі, на курсах або у твоєму місті (…taan/…tään).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:28e8fdf38aff07f49e768de3691fd5da207248d5cf6cde2e957ab012682a5ef8"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:8c69baf60d4082f1eb04f0277287568bbc0300058e94e7fa4c39c0b998c754a2"
       }
     },
     {
@@ -605,9 +605,9 @@
       "hypothesis": {
         "question_uk": "Чому виділені слова мають закінчення -n?",
         "options_uk": [
-          "Так позначають, кому належить річ",
-          "Так позначають того, хто мусить або має щось зробити",
-          "Це об'єкт дії"
+          "Так позначають того, кому належить річ",
+          "Так позначають того, хто має щось зробити",
+          "Так позначають того, на кого спрямована дія"
         ],
         "correct_index": 1
       },
@@ -637,8 +637,8 @@
       "transfer_prompt_uk": "Напиши, що треба зробити тобі цього тижня і що має зробити хтось із твоїх близьких (minun täytyy …, … pitää …).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:5b483594995f2ce9cb3bfcc2af0712db4f9604cf54b351a8680cceef31dac1e1"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:4fd5177f6478563de8cd8f1582ca06939336779e0427db4f8ae3101e9ce2df88"
       }
     },
     {
@@ -680,10 +680,10 @@
         }
       ],
       "hypothesis": {
-        "question_uk": "Від чого залежить форма слова joka?",
+        "question_uk": "Від чого залежить відмінок слова joka?",
         "options_uk": [
-          "Від ролі, яку воно має у своїй частині речення",
-          "Від форми слова перед комою",
+          "Від його ролі у своїй частині речення",
+          "Від відмінка слова, що стоїть перед комою",
           "Від того, йдеться про людину чи про річ"
         ],
         "correct_index": 0
@@ -712,8 +712,8 @@
       "transfer_prompt_uk": "Напиши два речення зі словом joka в потрібній формі: про місце, де ти живеш або працюєш, і про людину, яку ти добре знаєш.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:9658fc0b9e0d653781f40b57c969faa9a70464ad82afda8386ebade1890fb705"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:667376b1679349f561e1402756478f49c3a1d001e2e6e665a9354424205eb5a4"
       }
     },
     {
@@ -757,9 +757,9 @@
       "hypothesis": {
         "question_uk": "Що показує закінчення -na/-nä у цих словах?",
         "options_uk": [
-          "Місце, де щось відбувається",
+          "Місце, де людина в той час перебуває",
           "Стан, вік або роль людини в той час",
-          "Напрямок руху"
+          "Напрямок, у якому людина рухається"
         ],
         "correct_index": 1
       },
@@ -787,8 +787,8 @@
       "transfer_prompt_uk": "Напиши, ким ти працюєш або працював(ла) (toimin / työskentelen …na/…nä) і що любив(ла) робити в дитинстві (pienenä).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:5cf1875488165cf5cb655df407a68ea5f6a484fc8f9b7412cb9e7f4466644df4"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:1a866d66c635ed13c48e0d30a29f1d425b0aae99cca8f1bbebefcf5098049b2f"
       }
     },
     {
@@ -832,9 +832,9 @@
       "hypothesis": {
         "question_uk": "Що спільного у виділених слів на -ksi?",
         "options_uk": [
-          "Вони називають, ким або яким хтось чи щось стає",
-          "Вони називають, ким хтось був раніше",
-          "Вони показують, де щось лежить"
+          "Вони називають, ким або яким стає хтось чи щось",
+          "Вони називають, ким або яким хтось був раніше",
+          "Вони називають, кому або чому щось дістається"
         ],
         "correct_index": 0
       },
@@ -862,14 +862,14 @@
       "transfer_prompt_uk": "Напиши, на кого ти вчишся або ким хочеш стати (haluan tulla / valmistun …ksi).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:50216354f8761a0d4afa8e79a4af50105e1121648849b815a093afe45a2dc261"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:4451690a2ddacbdd119601f5d5d06602aff8ab15ea94bce582f986818e397fea"
       }
     },
     {
       "id": "cd-maan",
       "kind": "verb",
-      "title_uk": "Menin nukkumaan, oppia laittamaan — звідки -maan?",
+      "title_uk": "Nukkumaan, laittamaan, opiskelemaan — чому тут -maan?",
       "focus_uk": "Третій інфінітив: -maan/-mään",
       "examples": [
         {
@@ -906,11 +906,11 @@
         }
       ],
       "hypothesis": {
-        "question_uk": "Чому друге дієслово має закінчення -maan/-mään?",
+        "question_uk": "Чому виділене дієслово має закінчення -maan/-mään?",
         "options_uk": [
-          "Це минулий час",
-          "Так вимагає перше дієслово: mennä, oppia, tottua, lähteä",
-          "Так позначають множину"
+          "Так позначають дію, що вже минула",
+          "Так вимагає дієслово, що стоїть перед ним",
+          "Так позначають, що діють кілька людей"
         ],
         "correct_index": 1
       },
@@ -938,8 +938,8 @@
       "transfer_prompt_uk": "Напиши, що ти нещодавно навчився або навчилася робити (olen oppinut …maan/…mään) і що сьогодні підеш робити (menen …maan/…mään).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:3b1a6ad1cd20d733121d19a1edf1bc49ebd502a7b63a4e37958e3a2af085120a"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:2cbb9d799e6e48142248d0634434c226b3b0d961b69ecc5475864d17e37df310"
       }
     },
     {
@@ -985,8 +985,8 @@
         "question_uk": "Що означає -ko/-kö у виділених словах?",
         "options_uk": [
           "«Чи»: у реченні сховане питання",
-          "«Якщо»: це умова",
-          "«Щоб»: це мета"
+          "«Якщо»: у реченні названо умову",
+          "«Щоб»: у реченні названо мету"
         ],
         "correct_index": 0
       },
@@ -1019,8 +1019,8 @@
       "transfer_prompt_uk": "Напиши два речення: чого ти не знаєш (en tiedä, …ko …) і що хочеш запитати (haluaisin kysyä, …ko …).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:c397d0ba255e7f960bb39cb48eb457c576f3ca3448df384a8ebd0051bd887f5c"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:8e7aede29747e2c9a112939778b907b84fa5faed620cecd2a579c38f2acbc76f"
       }
     },
     {
@@ -1065,9 +1065,9 @@
       "hypothesis": {
         "question_uk": "Коли тут уживають olla + виділене слово?",
         "options_uk": [
-          "Коли дія колись була, а її результат важливий зараз",
-          "Коли дія буде завтра",
-          "Коли кажуть, якого саме дня це сталося"
+          "Коли зараз важливо, сталася дія чи ще ні",
+          "Коли дія почнеться пізніше, але вже запланована",
+          "Коли кажуть, якого саме дня сталася дія"
         ],
         "correct_index": 0
       },
@@ -1095,8 +1095,8 @@
       "transfer_prompt_uk": "Напиши два речення: чого ти вже навчився або навчилася у Фінляндії (olen oppinut …) і чого ще не зробив(ла) (en ole vielä …).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:6af65601a30605cdebcac65cc693052d4ac4e2500dacd530ab2e8d99fbffefc9"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:af4518ce28c216a716ecafe20e2451d555b735eaaadff8f656ccdfc20fc0bf45"
       }
     },
     {
@@ -1140,9 +1140,9 @@
       "hypothesis": {
         "question_uk": "Як змінюється слово біля ennen і jälkeen?",
         "options_uk": [
-          "Обидва слова вимагають однакової форми",
-          "Після ennen — форма на -a/-ä, перед jälkeen — форма на -n",
-          "Форма залежить від того, минуле це чи майбутнє"
+          "Біля обох слів — форма на -n",
+          "Біля ennen — форма на -a/-ä, біля jälkeen — на -n",
+          "Біля ennen — форма на -n, біля jälkeen — на -a/-ä"
         ],
         "correct_index": 1
       },
@@ -1170,8 +1170,8 @@
       "transfer_prompt_uk": "Напиши, що ти робиш до роботи або занять (ennen …) і що після них (… jälkeen).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:47c1d023de85902dfee24419052a2b138b9271dbe7c29ff2ddd4382b53a4708f"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:529cc5419088ed1afcad697512a38e45416bb73cdedbd4dc6e15953dcca5763a"
       }
     },
     {
@@ -1216,8 +1216,8 @@
         "question_uk": "Що додає до прикметника закінчення -mpi?",
         "options_uk": [
           "«Більшою мірою»: порівняння з кимось або чимось",
-          "«Найбільше з усіх»",
-          "«Не дуже», «трохи»"
+          "«Найбільшою мірою»: хтось або щось перше з усіх",
+          "«Малою мірою»: ознака є, але слабка"
         ],
         "correct_index": 0
       },
@@ -1247,8 +1247,8 @@
       "transfer_prompt_uk": "Порівняй двома реченнями своє теперішнє житло або місто з попереднім (… on …mpi kuin …).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:17e376a1359da3d5deb6019d8c1c2db0675f7d67393f2ff99a9d6522e886dbbb"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:69c25aec58557bdadf698765b920ef6e5b5303e9da39ecd121250c45d8647b0e"
       }
     },
     {
@@ -1290,11 +1290,11 @@
         }
       ],
       "hypothesis": {
-        "question_uk": "У якій формі стоїть те, чого багато або мало?",
+        "question_uk": "У якій формі стоїть у цих прикладах те, чого багато або мало?",
         "options_uk": [
-          "У називному відмінку множини: kirjat",
-          "У партитиві множини: -ia/-iä, -ja/-jä, -ita/-itä",
-          "У генетиві: kirjojen"
+          "У називному відмінку множини: -t, як kirjat",
+          "У партитиві множини: -iä, -ia або -ja",
+          "У генетиві множини: -en або -jen"
         ],
         "correct_index": 1
       },
@@ -1322,8 +1322,8 @@
       "transfer_prompt_uk": "Напиши, чого у твоєму районі багато, а чого мало (… on paljon …, … on vähän …).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-discovery",
-        "content_hash": "sha256:3f8bf771b942ae198f9451d215de8bb8a291a0faffb1415d80576f78095a4c0d"
+        "round": "2026-12-23-vaihtoehdot",
+        "content_hash": "sha256:1c172311dd13cc7ef13b35d48456b4c3a7a1476ef73fa0462b07a3d125973ec3"
       }
     }
   ]

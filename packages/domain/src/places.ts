@@ -36,7 +36,8 @@ export function placeOfTheme(key: string | null | undefined): PlaceId | null {
 }
 
 /** One LEARN content item that belongs to a place. Every evidence taskId of the item starts with `itemId`. */
-export interface PlaceItem { itemId: string; place: PlaceId; /** The YKI skill it trains; none for vocabulary/grammar-only cards. */ skill?: YkiSkill }
+export interface PlaceItem { itemId: string; place: PlaceId; /** The YKI skill it trains; none for vocabulary/grammar-only cards. */ skill?: YkiSkill;
+  /** Saved as a mission (a card under `itemId`), not as single answers: finishing it is one own attempt here, never a key. */ mission?: true }
 export const YKI_SKILLS = ["reading", "listening", "writing", "speaking"] as const;
 export type YkiSkill = typeof YKI_SKILLS[number];
 export interface PlaceIndex { readonly items: readonly PlaceItem[] }
@@ -46,7 +47,7 @@ export function buildPlaceIndex(items: PlaceItem[]): PlaceIndex {
   for (const i of items) {
     const prev = seen.get(i.itemId);
     if (prev && (prev.place !== i.place || prev.skill !== i.skill)) throw new Error(`item ${i.itemId} is assigned to two places or skills`);
-    seen.set(i.itemId, { itemId: i.itemId, place: i.place, ...(i.skill ? { skill: i.skill } : {}) });
+    seen.set(i.itemId, { itemId: i.itemId, place: i.place, ...(i.skill ? { skill: i.skill } : {}), ...(i.mission ? { mission: i.mission } : {}) });
   }
   // Longest id first, so "x-10" is never swallowed by "x-1".
   return Object.freeze({ items: Object.freeze([...seen.values()].sort((a, b) => b.itemId.length - a.itemId.length)) });
@@ -83,6 +84,11 @@ export function placeProgress(state: LearnerState, index: PlaceIndex): PlaceProg
     p.doorOpen = true;
     if (!tried.has(item.itemId)) { tried.add(item.itemId); p.itemsTried++; }
     if (outcome === "key") p.keys++; else if (outcome === "practice") p.practice++;
+  }
+  for (const i of index.items) {
+    if (!i.mission || tried.has(i.itemId) || !state.cards[i.itemId]) continue;
+    const p = out.get(i.place)!;
+    p.doorOpen = true; p.itemsTried++; p.practice++;
   }
   return PLACE_IDS.map(p => out.get(p)!);
 }

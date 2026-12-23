@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerPlaces, answerPlaceSegments, glossMarks, isEditorCheckedItem, READING_GLOSS_MAX, validWordGlosses } from "@hospodar/domain";
+import { answerPlaces, answerPlaceSegments, glossMarks, glossSentence, isEditorCheckedItem, READING_GLOSS_MAX, validWordGlosses } from "@hospodar/domain";
 import bank from "../../../../learning/exercises/b1/audio-long/listening-glosses-v1.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import { allListeningLessons, glossesFor, listeningLessons, mediaFor } from "./listening.ts";
@@ -24,6 +24,17 @@ describe("word glosses in listening transcripts (method glosses)", () => {
     // The lessons the EXAM rehearsals use exist in the data, so the check above is not vacuous.
     expect(allListeningLessons.some(l => examIds.has(l.id))).toBe(true);
     for (const l of allListeningLessons.filter(l => examIds.has(l.id))) expect(glossesFor(l)).toBeNull();
+  });
+
+  it("no recording of the learning pool is left without explained words, short theme recordings and the fairy tale included (23.12.2026)", () => {
+    expect(listeningLessons.filter(l => mediaFor(l).transcript && !glossesFor(l)).map(l => l.id)).toEqual([]);
+    for (const g of sets) expect(g.glosses.length, g.id).toBeGreaterThanOrEqual(5);                          // enough to read the text on, not one token word
+  });
+
+  it("the fairy tale is shown without the marks and line ends of its plain-text edition, so a marked word keeps its whole sentence", () => {
+    const text = mediaFor(listeningLessons.find(l => l.id === "human-prinsessa-complete")!).transcript!;
+    expect(text).not.toMatch(/_|--|PRINSESA/);
+    expect(glossSentence(text, "puolisokseen")).toMatch(/Oli kerran prinssi, joka tahtoi puolisokseen prinsessaa, mutta ei hän olisi huolinut/);
   });
 
   it("every glossed word can be tapped in the review: no mark crosses the edge of a marked answer place", () => {

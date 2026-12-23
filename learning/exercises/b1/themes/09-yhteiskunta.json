@@ -17,9 +17,9 @@
         "type": "single_choice",
         "prompt_fi": "Pitääkö digitukeen varata aika?",
         "options": [
-          "Kyllä, aina",
+          "Kyllä, verkossa",
           "Ei tarvitse",
-          "Vain verkkosivulla"
+          "Kyllä, palvelupisteessä"
         ],
         "correct_index": 1,
         "explanation_uk": "Чітко сказано «eikä aikaa tarvitse varata etukäteen».",
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:2cd8987cdcc54104facb9079d079b45985ed277ccc47618a08219fef9332eecd"
+      "round": "2026-12-23-vaihtoehdot",
+      "content_hash": "sha256:4a8754ceefd310bd447b9f52a576532b0931f8d62c9b94cceb4781192da057ff"
     }
   },
   "listening": {
@@ -82,8 +82,8 @@
         "prompt_fi": "Milloin kursseille voi alkaa ilmoittautua?",
         "options": [
           "Ensi maanantaina",
-          "Tänään",
-          "Ensi perjantaina"
+          "Jo tänään",
+          "Ensi tiistaina"
         ],
         "correct_index": 0,
         "explanation_uk": "Реєстрація починається наступного понеділка.",
@@ -95,8 +95,8 @@
         "prompt_fi": "Mistä saa apua lomakkeen täyttämiseen?",
         "options": [
           "Kirjaston digituesta",
-          "Kaupungin liikuntahallista",
-          "Bussinkuljettajalta"
+          "Kaupungin verkkosivuilta",
+          "Kurssin opettajalta"
         ],
         "correct_index": 0,
         "explanation_uk": "Співробітник скеровує до бібліотечної цифрової підтримки.",
@@ -111,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:7559a2ee099871d7d5798f9263b7dc73caaf85ca00e8554674df93099830b6d2"
+      "round": "2026-12-23-vaihtoehdot",
+      "content_hash": "sha256:0bbc746ff96ca367eb05054e3efaccde3a88dfa0d0551589c8499cd8d9f66457"
     }
   },
   "speaking": [

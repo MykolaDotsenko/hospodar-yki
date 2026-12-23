@@ -1,0 +1,2859 @@
+{
+  "schema_version": "1.0.0",
+  "id": "object-case-2026-12",
+  "mode": "LEARN",
+  "method_id": "explicit-context-grammar",
+  "created_at": "2026-12-23",
+  "origin": "original_hospodar_editorial_text",
+  "is_official_exam_content": false,
+  "is_official_yki": false,
+  "key_check": "67 of the 80 answer forms occur with the same lemma in the UD Finnish treebanks FTB, TDT and OOD; the others were checked by their inflection pattern. No sentence of a treebank is used. Kielitoimiston sanakirja was not reachable, so statements about the standard norm rest on the editor round.",
+  "instructions_uk": "Форму додатка вирішує зміст речення: заперечення, кількість, дія триває, справу завершено, пряме прохання чи пасив. Три приклади, шість речень, правило після першої відповіді, потім власний текст без оцінки. Через 7 днів – чотири нові речення, без правила до останньої відповіді.",
+  "sets": [
+    {
+      "id": "ob-kielto",
+      "level": "A2.2",
+      "part": "object",
+      "title_uk": "Зроблено чи ні: яка форма додатка?",
+      "focus_uk": "löysin avaimen, але en löytänyt lompakkoa",
+      "cue_uk": "Подивися на дієслово: це «так» чи «ні»?",
+      "examples": [
+        {
+          "lemma_fi": "avain",
+          "form_fi": "avaimen",
+          "text_fi": "Löysin avaimen.",
+          "gloss_uk": "Я знайшов (знайшла) ключ."
+        },
+        {
+          "lemma_fi": "lompakko",
+          "form_fi": "lompakkoa",
+          "text_fi": "En löytänyt lompakkoa.",
+          "gloss_uk": "Я не знайшов (знайшла) гаманця."
+        },
+        {
+          "lemma_fi": "ikkuna",
+          "form_fi": "ikkunaa",
+          "text_fi": "Älä avaa ikkunaa!",
+          "gloss_uk": "Не відчиняй вікна!"
+        }
+      ],
+      "rule_uk": "Після заперечення (en, ei, emme, älä…) додаток стоїть у партитиві (-a/-ä, -ta/-tä, -tta/-ttä), навіть коли предмет один: en löytänyt lompakkoa.\nКоли справу зроблено й ідеться про один цілий предмет – форма на -n: löysin avaimen.\nУкраїнською часто так само: «знайти ключ», але «не знайти ключа».",
+      "words": [
+        {
+          "lemma_fi": "lippu",
+          "meaning_uk": "квиток",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "En ostanut ___, koska konsertti peruttiin.",
+          "stem_fi": "lippu",
+          "ending_fi": "a",
+          "answer_fi": "lippua",
+          "accepted_alternatives_fi": [
+            "lippuja"
+          ],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "En"
+          },
+          "other_forms": [
+            {
+              "form_fi": "lipun",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "liput",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "lipussa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я не купив (купила) квитка, бо концерт скасували.",
+          "why_uk": "заперечення en → партитив"
+        },
+        {
+          "lemma_fi": "lasku",
+          "meaning_uk": "рахунок",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Maksoin ___ heti.",
+          "stem_fi": "lasku",
+          "ending_fi": "n",
+          "answer_fi": "laskun",
+          "accepted_alternatives_fi": [
+            "laskuni"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "оплатив"
+          },
+          "other_forms": [
+            {
+              "form_fi": "laskua",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "laskut",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "laskussa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я одразу оплатив (оплатила) рахунок.",
+          "why_uk": "справу зроблено, рахунок один і цілий → -n"
+        },
+        {
+          "lemma_fi": "asunto",
+          "meaning_uk": "квартира",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Löysimme ___ viime viikolla.",
+          "stem_fi": "asunno",
+          "ending_fi": "n",
+          "answer_fi": "asunnon",
+          "accepted_alternatives_fi": [
+            "asuntomme"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "знайшли"
+          },
+          "other_forms": [
+            {
+              "form_fi": "asuntoa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "asunnot",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "asunnossa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Минулого тижня ми знайшли квартиру.",
+          "why_uk": "справу зроблено → -n; nt → nn"
+        },
+        {
+          "lemma_fi": "kysymys",
+          "meaning_uk": "запитання",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "En ymmärtänyt ___.",
+          "stem_fi": "kysymys",
+          "ending_fi": "tä",
+          "answer_fi": "kysymystä",
+          "accepted_alternatives_fi": [
+            "kysymystäsi",
+            "kysymystänne",
+            "kysymyksiä"
+          ],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "En"
+          },
+          "other_forms": [
+            {
+              "form_fi": "kysymyksen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "kysymykset",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "kysymyksessä",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я не зрозумів (зрозуміла) запитання.",
+          "why_uk": "заперечення en → партитив"
+        },
+        {
+          "lemma_fi": "passi",
+          "meaning_uk": "паспорт",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Hän ei löytänyt ___.",
+          "stem_fi": "passi",
+          "ending_fi": "a",
+          "answer_fi": "passia",
+          "accepted_alternatives_fi": [
+            "passiaan",
+            "passiansa"
+          ],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "ei"
+          },
+          "other_forms": [
+            {
+              "form_fi": "passin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "passit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "passissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Він не знайшов паспорта.",
+          "why_uk": "заперечення ei → партитив"
+        },
+        {
+          "lemma_fi": "lomake",
+          "meaning_uk": "бланк",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Täytin ___ netissä.",
+          "stem_fi": "lomakkee",
+          "ending_fi": "n",
+          "answer_fi": "lomakkeen",
+          "accepted_alternatives_fi": [],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "заповнив"
+          },
+          "other_forms": [
+            {
+              "form_fi": "lomaketta",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "lomakkeet",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "lomakkeeseen",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Я заповнив (заповнила) бланк онлайн.",
+          "why_uk": "справу зроблено → -n; k → kk"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши 2–3 речення: що ти сьогодні зробив (зробила), а чого не зробив (зробила)?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "paketti",
+            "meaning_uk": "посилка",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Lähetin ___ eilen.",
+            "stem_fi": "paketi",
+            "ending_fi": "n",
+            "answer_fi": "paketin",
+            "accepted_alternatives_fi": [
+              "pakettini"
+            ],
+            "reason": "whole",
+            "decided_by": {
+              "uk": "відправив"
+            },
+            "other_forms": [
+              {
+                "form_fi": "pakettia",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "paketit",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "pakettiin",
+                "case_uk": "mihin?"
+              }
+            ],
+            "translation_uk": "Учора я відправив (відправила) посилку.",
+            "why_uk": "справу зроблено → -n; tt → t"
+          },
+          {
+            "lemma_fi": "sateenvarjo",
+            "meaning_uk": "парасолька",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Älä unohda ___!",
+            "stem_fi": "sateenvarjo",
+            "ending_fi": "a",
+            "answer_fi": "sateenvarjoa",
+            "accepted_alternatives_fi": [
+              "sateenvarjoasi"
+            ],
+            "reason": "negation",
+            "decided_by": {
+              "fi": "Älä"
+            },
+            "other_forms": [
+              {
+                "form_fi": "sateenvarjon",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "sateenvarjot",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "sateenvarjossa",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Не забудь парасольку!",
+            "why_uk": "заперечення älä → партитив"
+          },
+          {
+            "lemma_fi": "pöytä",
+            "meaning_uk": "стіл, столик",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Emme varanneet ___.",
+            "stem_fi": "pöytä",
+            "ending_fi": "ä",
+            "answer_fi": "pöytää",
+            "accepted_alternatives_fi": [],
+            "reason": "negation",
+            "decided_by": {
+              "fi": "Emme"
+            },
+            "other_forms": [
+              {
+                "form_fi": "pöydän",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "pöydät",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "pöydässä",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Ми не забронювали столика.",
+            "why_uk": "заперечення emme → партитив"
+          },
+          {
+            "lemma_fi": "työpaikka",
+            "meaning_uk": "робота, місце роботи",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Hän sai ___ sairaalasta.",
+            "stem_fi": "työpaika",
+            "ending_fi": "n",
+            "answer_fi": "työpaikan",
+            "accepted_alternatives_fi": [],
+            "reason": "whole",
+            "decided_by": {
+              "uk": "отримав"
+            },
+            "other_forms": [
+              {
+                "form_fi": "työpaikkaa",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "työpaikat",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "työpaikassa",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Він отримав роботу в лікарні.",
+            "why_uk": "справу зроблено → -n; kk → k"
+          }
+        ],
+        "transfer_prompt_uk": "Напиши 2–3 речення про покупки або документи: що ти вже купив (купила) чи отримав (отримала), а чого ще ні?"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:aee196b9235da9c59042cb65dd374e7ee7e1618d472a7cafa709cfa1e9fddb0b"
+      }
+    },
+    {
+      "id": "ob-paljonko",
+      "level": "A2.2",
+      "part": "object",
+      "title_uk": "Хліба чи весь хліб: скільки саме?",
+      "focus_uk": "ostin leipää, але join maidon loppuun",
+      "cue_uk": "Подумай: це якась кількість чи все, що було?",
+      "examples": [
+        {
+          "lemma_fi": "leipä",
+          "form_fi": "leipää",
+          "text_fi": "Ostin leipää.",
+          "gloss_uk": "Я купив (купила) хліба."
+        },
+        {
+          "lemma_fi": "maito",
+          "form_fi": "maidon",
+          "text_fi": "Kissa joi koko maidon.",
+          "gloss_uk": "Кішка випила все молоко."
+        },
+        {
+          "lemma_fi": "suola",
+          "form_fi": "suolaa",
+          "text_fi": "Keittoon tarvitaan suolaa.",
+          "gloss_uk": "У суп потрібно солі."
+        }
+      ],
+      "rule_uk": "Якась кількість, не все – партитив: ostin leipää.\nУсе, що було, до кінця – форма на -n: kissa joi koko maidon. Одна ціла річ – теж -n: ostin leivän (одну хлібину).\nУкраїнською різницю часто видно так само: «випити молока» – «випити все молоко».",
+      "words": [
+        {
+          "lemma_fi": "kahvi",
+          "meaning_uk": "кава",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Haluatko lisää ___?",
+          "stem_fi": "kahvi",
+          "ending_fi": "a",
+          "answer_fi": "kahvia",
+          "accepted_alternatives_fi": [],
+          "reason": "quantity",
+          "decided_by": {
+            "fi": "lisää"
+          },
+          "other_forms": [
+            {
+              "form_fi": "kahvin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "kahvit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "kahvissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Хочеш ще кави?",
+          "why_uk": "lisää – ще якась кількість → партитив"
+        },
+        {
+          "lemma_fi": "pizza",
+          "meaning_uk": "піца",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Söin koko ___.",
+          "stem_fi": "pizza",
+          "ending_fi": "n",
+          "answer_fi": "pizzan",
+          "accepted_alternatives_fi": [],
+          "reason": "whole",
+          "decided_by": {
+            "fi": "koko"
+          },
+          "other_forms": [
+            {
+              "form_fi": "pizzaa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "pizzat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "pizzassa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я з'їв (з'їла) цілу піцу.",
+          "why_uk": "koko – усе до кінця → -n"
+        },
+        {
+          "lemma_fi": "vesi",
+          "meaning_uk": "вода",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Kaadoin lasiin ___.",
+          "stem_fi": "vet",
+          "ending_fi": "tä",
+          "answer_fi": "vettä",
+          "accepted_alternatives_fi": [],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "води"
+          },
+          "other_forms": [
+            {
+              "form_fi": "veden",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "vedet",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "vedessä",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я налив (налила) у склянку води.",
+          "why_uk": "якась кількість → партитив; vesi → vet-"
+        },
+        {
+          "lemma_fi": "raha",
+          "meaning_uk": "гроші",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Lainasin veljelleni ___.",
+          "stem_fi": "raha",
+          "ending_fi": "a",
+          "answer_fi": "rahaa",
+          "accepted_alternatives_fi": [
+            "rahoja"
+          ],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "грошей"
+          },
+          "other_forms": [
+            {
+              "form_fi": "rahan",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "rahat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "rahasta",
+              "case_uk": "mistä?"
+            }
+          ],
+          "translation_uk": "Я позичив (позичила) братові грошей.",
+          "why_uk": "якась кількість → партитив"
+        },
+        {
+          "lemma_fi": "tee",
+          "meaning_uk": "чай",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Join ___ loppuun ja lähdin töihin.",
+          "stem_fi": "tee",
+          "ending_fi": "n",
+          "answer_fi": "teen",
+          "accepted_alternatives_fi": [
+            "teeni"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "fi": "loppuun"
+          },
+          "other_forms": [
+            {
+              "form_fi": "teetä",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "teet",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "teessä",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я допив (допила) чай і пішов (пішла) на роботу.",
+          "why_uk": "loppuun – усе до кінця → -n"
+        },
+        {
+          "lemma_fi": "kakku",
+          "meaning_uk": "торт",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Vieraat söivät koko ___.",
+          "stem_fi": "kaku",
+          "ending_fi": "n",
+          "answer_fi": "kakun",
+          "accepted_alternatives_fi": [],
+          "reason": "whole",
+          "decided_by": {
+            "fi": "koko"
+          },
+          "other_forms": [
+            {
+              "form_fi": "kakkua",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "kakut",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "kakussa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Гості з'їли весь торт.",
+          "why_uk": "koko – усе до кінця → -n; kk → k"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши 2–3 речення: що ти купуєш у магазині щотижня і що вдома вже з'їли або випили до кінця?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "mehu",
+            "meaning_uk": "сік",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Kuka joi koko ___?",
+            "stem_fi": "mehu",
+            "ending_fi": "n",
+            "answer_fi": "mehun",
+            "accepted_alternatives_fi": [],
+            "reason": "whole",
+            "decided_by": {
+              "fi": "koko"
+            },
+            "other_forms": [
+              {
+                "form_fi": "mehua",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "mehut",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "mehussa",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Хто випив увесь сік?",
+            "why_uk": "koko – усе до кінця → -n"
+          },
+          {
+            "lemma_fi": "juusto",
+            "meaning_uk": "сир",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Laitoin leivän päälle ___.",
+            "stem_fi": "juusto",
+            "ending_fi": "a",
+            "answer_fi": "juustoa",
+            "accepted_alternatives_fi": [],
+            "reason": "quantity",
+            "decided_by": {
+              "uk": "сиру"
+            },
+            "other_forms": [
+              {
+                "form_fi": "juuston",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "juustot",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "juustossa",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Я поклав (поклала) на хліб сиру.",
+            "why_uk": "якась кількість → партитив"
+          },
+          {
+            "lemma_fi": "hunaja",
+            "meaning_uk": "мед",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Haluaisin teehen ___.",
+            "stem_fi": "hunaja",
+            "ending_fi": "a",
+            "answer_fi": "hunajaa",
+            "accepted_alternatives_fi": [],
+            "reason": "quantity",
+            "decided_by": {
+              "uk": "меду"
+            },
+            "other_forms": [
+              {
+                "form_fi": "hunajan",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "hunajat",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "hunajassa",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Я хотів би (хотіла б) меду в чай.",
+            "why_uk": "якась кількість → партитив"
+          },
+          {
+            "lemma_fi": "romaani",
+            "meaning_uk": "роман",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Luin koko ___ yhdessä illassa.",
+            "stem_fi": "romaani",
+            "ending_fi": "n",
+            "answer_fi": "romaanin",
+            "accepted_alternatives_fi": [],
+            "reason": "whole",
+            "decided_by": {
+              "fi": "koko"
+            },
+            "other_forms": [
+              {
+                "form_fi": "romaania",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "romaanit",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "romaanissa",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Я прочитав (прочитала) весь роман за один вечір.",
+            "why_uk": "koko – усе до кінця → -n"
+          }
+        ],
+        "transfer_prompt_uk": "Напиши 2–3 речення про сніданок: чого ти береш трохи, а що з'їдаєш або випиваєш до кінця?"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:3c0cfc15b3d48d8cfb32192b65eae9243bb5057bdf89f4cb18e444e7ad948009"
+      }
+    },
+    {
+      "id": "ob-kesken",
+      "level": "B1",
+      "part": "object",
+      "title_uk": "Робити чи зробити: що каже додаток?",
+      "focus_uk": "luin kirjaa – читати, luin artikkelin – прочитати",
+      "cue_uk": "Подумай: дія ще триває чи її доведено до кінця?",
+      "examples": [
+        {
+          "lemma_fi": "kirja",
+          "form_fi": "kirjaa",
+          "text_fi": "Luin koko illan kirjaa.",
+          "gloss_uk": "Я весь вечір читав (читала) книжку."
+        },
+        {
+          "lemma_fi": "artikkeli",
+          "form_fi": "artikkelin",
+          "text_fi": "Luin artikkelin bussissa.",
+          "gloss_uk": "Я прочитав (прочитала) статтю в автобусі."
+        },
+        {
+          "lemma_fi": "sauna",
+          "form_fi": "saunaa",
+          "text_fi": "Isä lämmittää saunaa.",
+          "gloss_uk": "Тато топить сауну."
+        }
+      ],
+      "rule_uk": "Дія триває або тривала – партитив: luin koko illan kirjaa.\nДію доведено до кінця – форма на -n: luin artikkelin.\nФінське дієслово те саме (luin), тож «читати» чи «прочитати» показує додаток.\nПісля деяких дієслів майже завжди партитив: odottaa, etsiä, rakastaa, auttaa.",
+      "words": [
+        {
+          "lemma_fi": "hakemus",
+          "meaning_uk": "заява",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Kirjoitin ___ koko illan.",
+          "stem_fi": "hakemus",
+          "ending_fi": "ta",
+          "answer_fi": "hakemusta",
+          "accepted_alternatives_fi": [
+            "hakemustani"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "fi": "koko illan"
+          },
+          "other_forms": [
+            {
+              "form_fi": "hakemuksen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "hakemukset",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "hakemuksessa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я весь вечір писав (писала) заяву.",
+          "why_uk": "дія тривала → партитив"
+        },
+        {
+          "lemma_fi": "raportti",
+          "meaning_uk": "звіт",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Kirjoitin ___ tunnissa.",
+          "stem_fi": "raporti",
+          "ending_fi": "n",
+          "answer_fi": "raportin",
+          "accepted_alternatives_fi": [
+            "raporttini"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "fi": "tunnissa"
+          },
+          "other_forms": [
+            {
+              "form_fi": "raporttia",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "raportit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "raporttiin",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Я написав (написала) звіт за годину.",
+          "why_uk": "за годину – отже, до кінця → -n; tt → t"
+        },
+        {
+          "lemma_fi": "elokuva",
+          "meaning_uk": "фільм",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Katsoimme ___, kun puhelin soi.",
+          "stem_fi": "elokuva",
+          "ending_fi": "a",
+          "answer_fi": "elokuvaa",
+          "accepted_alternatives_fi": [],
+          "reason": "ongoing",
+          "decided_by": {
+            "uk": "дивилися"
+          },
+          "other_forms": [
+            {
+              "form_fi": "elokuvan",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "elokuvat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "elokuvassa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Ми дивилися фільм, коли задзвонив телефон.",
+          "why_uk": "дія тривала → партитив"
+        },
+        {
+          "lemma_fi": "auto",
+          "meaning_uk": "машина",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Naapuri korjasi ___ koko päivän.",
+          "stem_fi": "auto",
+          "ending_fi": "a",
+          "answer_fi": "autoa",
+          "accepted_alternatives_fi": [
+            "autoaan",
+            "autoansa"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "fi": "koko päivän"
+          },
+          "other_forms": [
+            {
+              "form_fi": "auton",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "autot",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "autossa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Сусід цілий день лагодив машину.",
+          "why_uk": "дія тривала → партитив"
+        },
+        {
+          "lemma_fi": "talo",
+          "meaning_uk": "будинок",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Rakensimme ___ kahdessa vuodessa.",
+          "stem_fi": "talo",
+          "ending_fi": "n",
+          "answer_fi": "talon",
+          "accepted_alternatives_fi": [
+            "talomme"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "fi": "kahdessa vuodessa"
+          },
+          "other_forms": [
+            {
+              "form_fi": "taloa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "talot",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "talossa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Ми збудували будинок за два роки.",
+          "why_uk": "за два роки – отже, до кінця → -n"
+        },
+        {
+          "lemma_fi": "aita",
+          "meaning_uk": "паркан",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Maalasin ___ valmiiksi.",
+          "stem_fi": "aida",
+          "ending_fi": "n",
+          "answer_fi": "aidan",
+          "accepted_alternatives_fi": [],
+          "reason": "whole",
+          "decided_by": {
+            "fi": "valmiiksi"
+          },
+          "other_forms": [
+            {
+              "form_fi": "aitaa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "aidat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "aitaan",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Я дофарбував (дофарбувала) паркан.",
+          "why_uk": "valmiiksi – до кінця → -n; t → d"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши 2–3 речення про вчорашній вечір: що ти робив (робила) довго, а що зробив (зробила) до кінця?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "lehti",
+            "meaning_uk": "газета",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Luen parhaillaan ___.",
+            "stem_fi": "lehte",
+            "ending_fi": "ä",
+            "answer_fi": "lehteä",
+            "accepted_alternatives_fi": [],
+            "reason": "ongoing",
+            "decided_by": {
+              "fi": "parhaillaan"
+            },
+            "other_forms": [
+              {
+                "form_fi": "lehden",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "lehdet",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "lehdessä",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Я саме читаю газету.",
+            "why_uk": "parhaillaan – дія триває → партитив"
+          },
+          {
+            "lemma_fi": "huone",
+            "meaning_uk": "кімната",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Siivosin ___ puolessa tunnissa.",
+            "stem_fi": "huonee",
+            "ending_fi": "n",
+            "answer_fi": "huoneen",
+            "accepted_alternatives_fi": [
+              "huoneeni"
+            ],
+            "reason": "whole",
+            "decided_by": {
+              "fi": "puolessa tunnissa"
+            },
+            "other_forms": [
+              {
+                "form_fi": "huonetta",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "huoneet",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "huoneeseen",
+                "case_uk": "mihin?"
+              }
+            ],
+            "translation_uk": "Я прибрав (прибрала) кімнату за пів години.",
+            "why_uk": "за пів години – отже, до кінця → -n"
+          },
+          {
+            "lemma_fi": "villapaita",
+            "meaning_uk": "светр",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Isoäiti neuloo ___ jo kolmatta viikkoa.",
+            "stem_fi": "villapaita",
+            "ending_fi": "a",
+            "answer_fi": "villapaitaa",
+            "accepted_alternatives_fi": [],
+            "reason": "ongoing",
+            "decided_by": {
+              "fi": "jo kolmatta viikkoa"
+            },
+            "other_forms": [
+              {
+                "form_fi": "villapaidan",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "villapaidat",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "villapaidassa",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Бабуся в'яже светр уже третій тиждень.",
+            "why_uk": "дія триває → партитив"
+          },
+          {
+            "lemma_fi": "polkupyörä",
+            "meaning_uk": "велосипед",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Isä sai ___ korjattua.",
+            "stem_fi": "polkupyörä",
+            "ending_fi": "n",
+            "answer_fi": "polkupyörän",
+            "accepted_alternatives_fi": [
+              "polkupyöränsä",
+              "polkupyöräni"
+            ],
+            "reason": "whole",
+            "decided_by": {
+              "uk": "вдалося полагодити"
+            },
+            "other_forms": [
+              {
+                "form_fi": "polkupyörää",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "polkupyörät",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "polkupyörässä",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Татові вдалося полагодити велосипед.",
+            "why_uk": "sai korjattua – до кінця → -n"
+          }
+        ],
+        "transfer_prompt_uk": "Напиши 2–3 речення про роботу або навчання: що ти саме робиш або пишеш, а що вже закінчив (закінчила)?"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:a15b16c40cd50694dc083e06d6611ab197b04b9f7a839096d932f5c311df161c"
+      }
+    },
+    {
+      "id": "ob-kasky",
+      "level": "B1",
+      "part": "object",
+      "title_uk": "Прохання, обов'язок, «роблять»: яка форма додатка?",
+      "focus_uk": "avaa ovi, але osta maitoa",
+      "cue_uk": "Подивися на дієслово: це пряме прохання, обов'язок чи «роблять»? Чи є заперечення? І чи йдеться про весь предмет?",
+      "examples": [
+        {
+          "lemma_fi": "ovi",
+          "form_fi": "ovi",
+          "text_fi": "Ole hyvä ja avaa ovi!",
+          "gloss_uk": "Відчини, будь ласка, двері!"
+        },
+        {
+          "lemma_fi": "maito",
+          "form_fi": "maitoa",
+          "text_fi": "Osta matkalla maitoa.",
+          "gloss_uk": "Купи дорогою молока."
+        },
+        {
+          "lemma_fi": "lasku",
+          "form_fi": "lasku",
+          "text_fi": "Lasku maksetaan verkossa.",
+          "gloss_uk": "Рахунок оплачують онлайн."
+        }
+      ],
+      "rule_uk": "Після прямого прохання (Avaa ovi!), після täytyy, pitää, on pakko і в пасиві (Lasku maksetaan) весь предмет стоїть без -n, у словниковій формі.\nАле у ввічливому Voisitko avata oven? форма на -n лишається.\nЗаперечення й неповна кількість і тут дають партитив: Älä avaa ovea! Osta maitoa!\nУ множині – закінчення -t: Sulje ovet!",
+      "words": [
+        {
+          "lemma_fi": "avain",
+          "meaning_uk": "ключ",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Ota ___ mukaan!",
+          "stem_fi": "avain",
+          "ending_fi": "",
+          "answer_fi": "avain",
+          "accepted_alternatives_fi": [
+            "avaimesi"
+          ],
+          "reason": "no_n",
+          "decided_by": {
+            "fi": "Ota"
+          },
+          "other_forms": [
+            {
+              "form_fi": "avaimen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "avainta",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "avaimet",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Візьми з собою ключ!",
+          "why_uk": "пряме прохання, весь предмет → словникова форма"
+        },
+        {
+          "lemma_fi": "lomake",
+          "meaning_uk": "бланк",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Minun täytyy täyttää ___ tänään.",
+          "stem_fi": "lomake",
+          "ending_fi": "",
+          "answer_fi": "lomake",
+          "accepted_alternatives_fi": [],
+          "reason": "no_n",
+          "decided_by": {
+            "fi": "täytyy"
+          },
+          "other_forms": [
+            {
+              "form_fi": "lomakkeen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "lomaketta",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "lomakkeet",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Мені треба сьогодні заповнити бланк.",
+          "why_uk": "täytyy, весь предмет → словникова форма"
+        },
+        {
+          "lemma_fi": "ikkuna",
+          "meaning_uk": "вікно",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Älä sulje ___, täällä on kuuma.",
+          "stem_fi": "ikkuna",
+          "ending_fi": "a",
+          "answer_fi": "ikkunaa",
+          "accepted_alternatives_fi": [
+            "ikkunoita"
+          ],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "Älä"
+          },
+          "other_forms": [
+            {
+              "form_fi": "ikkunan",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "ikkuna",
+              "case_uk": "словникова форма"
+            },
+            {
+              "form_fi": "ikkunat",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Не зачиняй вікна, тут жарко.",
+          "why_uk": "прохання із запереченням → партитив"
+        },
+        {
+          "lemma_fi": "koulu",
+          "meaning_uk": "школа",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Kylään rakennettiin ___.",
+          "stem_fi": "koulu",
+          "ending_fi": "",
+          "answer_fi": "koulu",
+          "accepted_alternatives_fi": [],
+          "reason": "no_n",
+          "decided_by": {
+            "uk": "збудували"
+          },
+          "other_forms": [
+            {
+              "form_fi": "koulun",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "koulua",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "koulut",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "У селі збудували школу.",
+          "why_uk": "пасив, весь предмет → словникова форма"
+        },
+        {
+          "lemma_fi": "kala",
+          "meaning_uk": "риба",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Osta ___ ja perunoita.",
+          "stem_fi": "kala",
+          "ending_fi": "a",
+          "answer_fi": "kalaa",
+          "accepted_alternatives_fi": [],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "риби"
+          },
+          "other_forms": [
+            {
+              "form_fi": "kalan",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "kala",
+              "case_uk": "словникова форма"
+            },
+            {
+              "form_fi": "kalat",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Купи риби й картоплі.",
+          "why_uk": "якась кількість → партитив"
+        },
+        {
+          "lemma_fi": "salasana",
+          "meaning_uk": "пароль",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Sinun pitää vaihtaa ___.",
+          "stem_fi": "salasana",
+          "ending_fi": "",
+          "answer_fi": "salasana",
+          "accepted_alternatives_fi": [
+            "salasanasi"
+          ],
+          "reason": "no_n",
+          "decided_by": {
+            "fi": "pitää"
+          },
+          "other_forms": [
+            {
+              "form_fi": "salasanan",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "salasanaa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "salasanat",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Тобі треба змінити пароль.",
+          "why_uk": "pitää, весь предмет → словникова форма"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши записку (2–3 речення): попроси щось купити, принести або зробити вдома.",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "sopimus",
+            "meaning_uk": "договір",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Allekirjoita ___ ja palauta se.",
+            "stem_fi": "sopimus",
+            "ending_fi": "",
+            "answer_fi": "sopimus",
+            "accepted_alternatives_fi": [],
+            "reason": "no_n",
+            "decided_by": {
+              "fi": "Allekirjoita"
+            },
+            "other_forms": [
+              {
+                "form_fi": "sopimuksen",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "sopimusta",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "sopimukset",
+                "case_uk": "множина на -t"
+              }
+            ],
+            "translation_uk": "Підпиши договір і поверни його.",
+            "why_uk": "пряме прохання, весь предмет → словникова форма"
+          },
+          {
+            "lemma_fi": "ruoka",
+            "meaning_uk": "їжа",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Sinun ei tarvitse tuoda ___.",
+            "stem_fi": "ruoka",
+            "ending_fi": "a",
+            "answer_fi": "ruokaa",
+            "accepted_alternatives_fi": [
+              "ruokia"
+            ],
+            "reason": "negation",
+            "decided_by": {
+              "fi": "ei"
+            },
+            "other_forms": [
+              {
+                "form_fi": "ruoan",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "ruoka",
+                "case_uk": "словникова форма"
+              },
+              {
+                "form_fi": "ruoat",
+                "case_uk": "множина на -t"
+              }
+            ],
+            "translation_uk": "Тобі не треба приносити їжі.",
+            "why_uk": "заперечення → партитив"
+          },
+          {
+            "lemma_fi": "auto",
+            "meaning_uk": "машина",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Meidän on pakko myydä ___.",
+            "stem_fi": "auto",
+            "ending_fi": "",
+            "answer_fi": "auto",
+            "accepted_alternatives_fi": [
+              "automme"
+            ],
+            "reason": "no_n",
+            "decided_by": {
+              "fi": "on pakko"
+            },
+            "other_forms": [
+              {
+                "form_fi": "auton",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "autoa",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "autot",
+                "case_uk": "множина на -t"
+              }
+            ],
+            "translation_uk": "Нам доведеться продати машину.",
+            "why_uk": "on pakko, весь предмет → словникова форма"
+          },
+          {
+            "lemma_fi": "juusto",
+            "meaning_uk": "сир",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Osta tullessasi ___.",
+            "stem_fi": "juusto",
+            "ending_fi": "a",
+            "answer_fi": "juustoa",
+            "accepted_alternatives_fi": [],
+            "reason": "quantity",
+            "decided_by": {
+              "uk": "сиру"
+            },
+            "other_forms": [
+              {
+                "form_fi": "juuston",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "juusto",
+                "case_uk": "словникова форма"
+              },
+              {
+                "form_fi": "juustot",
+                "case_uk": "множина на -t"
+              }
+            ],
+            "translation_uk": "Купи дорогою сюди сиру.",
+            "why_uk": "прохання, але якась кількість → партитив"
+          }
+        ],
+        "transfer_prompt_uk": "Напиши 2–3 речення новому сусідові: що йому треба зробити після переїзду?"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:a326466eba65cf1d49d4b879218107bf33d063ae63cb74aed3096dd022541ede"
+      }
+    },
+    {
+      "id": "ob-monikko",
+      "level": "B1",
+      "part": "object",
+      "title_uk": "Яблук чи всі вікна: коли предметів багато",
+      "focus_uk": "pesin ikkunat, але ostin omenia",
+      "cue_uk": "Подумай: ідеться про всі предмети чи про якусь кількість? Чи є заперечення? Чи дія довго тривала?",
+      "examples": [
+        {
+          "lemma_fi": "ikkuna",
+          "form_fi": "ikkunat",
+          "text_fi": "Pesimme kaikki ikkunat.",
+          "gloss_uk": "Ми помили всі вікна."
+        },
+        {
+          "lemma_fi": "omena",
+          "form_fi": "omenia",
+          "text_fi": "Ostin torilta omenia.",
+          "gloss_uk": "Я купив (купила) на ринку яблук."
+        },
+        {
+          "lemma_fi": "avain",
+          "form_fi": "avaimia",
+          "text_fi": "En löydä avaimia.",
+          "gloss_uk": "Я не можу знайти ключів."
+        }
+      ],
+      "rule_uk": "Усі предмети, про які йдеться, – закінчення -t: pesimme kaikki ikkunat.\nЯкась кількість, скільки саме – не сказано, – партитив множини: ostin omenia.\nЗаперечення й тривала дія теж дають партитив: en löydä avaimia.",
+      "words": [
+        {
+          "lemma_fi": "astia",
+          "meaning_uk": "посудина; у множині – посуд",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Tiskasin kaikki ___.",
+          "stem_fi": "astia",
+          "ending_fi": "t",
+          "answer_fi": "astiat",
+          "accepted_alternatives_fi": [],
+          "reason": "whole_plural",
+          "decided_by": {
+            "fi": "kaikki"
+          },
+          "other_forms": [
+            {
+              "form_fi": "astioita",
+              "case_uk": "партитив множини"
+            },
+            {
+              "form_fi": "astiaa",
+              "case_uk": "партитив однини"
+            },
+            {
+              "form_fi": "astian",
+              "case_uk": "форма однини на -n"
+            }
+          ],
+          "translation_uk": "Я помив (помила) весь посуд.",
+          "why_uk": "kaikki – усе → -t"
+        },
+        {
+          "lemma_fi": "mustikka",
+          "meaning_uk": "чорниця",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Poimin metsästä ___.",
+          "stem_fi": "mustikoi",
+          "ending_fi": "ta",
+          "answer_fi": "mustikoita",
+          "accepted_alternatives_fi": [
+            "mustikkaa"
+          ],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "чорниць"
+          },
+          "other_forms": [
+            {
+              "form_fi": "mustikat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "mustikan",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "mustikoissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я назбирав (назбирала) в лісі чорниць.",
+          "why_uk": "якась кількість → партитив множини"
+        },
+        {
+          "lemma_fi": "ovi",
+          "meaning_uk": "двері",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Suljin kaikki ___.",
+          "stem_fi": "ove",
+          "ending_fi": "t",
+          "answer_fi": "ovet",
+          "accepted_alternatives_fi": [],
+          "reason": "whole_plural",
+          "decided_by": {
+            "fi": "kaikki"
+          },
+          "other_forms": [
+            {
+              "form_fi": "ovia",
+              "case_uk": "партитив множини"
+            },
+            {
+              "form_fi": "oven",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "ovea",
+              "case_uk": "партитив однини"
+            }
+          ],
+          "translation_uk": "Я зачинив (зачинила) всі двері.",
+          "why_uk": "kaikki – усе → -t; -i → -e-"
+        },
+        {
+          "lemma_fi": "kynttilä",
+          "meaning_uk": "свічка",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Emme löytäneet kaupasta ___.",
+          "stem_fi": "kynttilöi",
+          "ending_fi": "tä",
+          "answer_fi": "kynttilöitä",
+          "accepted_alternatives_fi": [],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "Emme"
+          },
+          "other_forms": [
+            {
+              "form_fi": "kynttilät",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "kynttilän",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "kynttilää",
+              "case_uk": "партитив однини"
+            }
+          ],
+          "translation_uk": "Ми не знайшли в магазині свічок.",
+          "why_uk": "заперечення → партитив множини"
+        },
+        {
+          "lemma_fi": "kenkä",
+          "meaning_uk": "черевик",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Laitoin ___ jalkaan ja lähdin ulos.",
+          "stem_fi": "kengä",
+          "ending_fi": "t",
+          "answer_fi": "kengät",
+          "accepted_alternatives_fi": [
+            "kenkäni"
+          ],
+          "reason": "whole_plural",
+          "decided_by": {
+            "uk": "взув (взула) черевики"
+          },
+          "other_forms": [
+            {
+              "form_fi": "kenkiä",
+              "case_uk": "партитив множини"
+            },
+            {
+              "form_fi": "kengän",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "kenkää",
+              "case_uk": "партитив однини"
+            }
+          ],
+          "translation_uk": "Я взув (взула) черевики й вийшов (вийшла) надвір.",
+          "why_uk": "обидва черевики → -t; nk → ng"
+        },
+        {
+          "lemma_fi": "kukka",
+          "meaning_uk": "квітка",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Lapsi piirsi koko illan ___.",
+          "stem_fi": "kukki",
+          "ending_fi": "a",
+          "answer_fi": "kukkia",
+          "accepted_alternatives_fi": [],
+          "reason": "ongoing",
+          "decided_by": {
+            "fi": "koko illan"
+          },
+          "other_forms": [
+            {
+              "form_fi": "kukat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "kukan",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "kukkaa",
+              "case_uk": "партитив однини"
+            }
+          ],
+          "translation_uk": "Дитина весь вечір малювала квіти.",
+          "why_uk": "дія тривала → партитив множини"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши 2–3 речення про прибирання й покупки: які речі ти помив (помила) чи прибрав (прибрала) всі, а чого купив (купила) трохи?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "peruna",
+            "meaning_uk": "картопля",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Laitoin keittoon ___.",
+            "stem_fi": "perunoi",
+            "ending_fi": "ta",
+            "answer_fi": "perunoita",
+            "accepted_alternatives_fi": [
+              "perunaa"
+            ],
+            "reason": "quantity",
+            "decided_by": {
+              "uk": "картоплі"
+            },
+            "other_forms": [
+              {
+                "form_fi": "perunat",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "perunan",
+                "case_uk": "форма однини на -n"
+              },
+              {
+                "form_fi": "perunoissa",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Я поклав (поклала) в суп картоплі.",
+            "why_uk": "якась кількість → партитив множини"
+          },
+          {
+            "lemma_fi": "kirja",
+            "meaning_uk": "книжка",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Palautin kaikki ___ kirjastoon.",
+            "stem_fi": "kirja",
+            "ending_fi": "t",
+            "answer_fi": "kirjat",
+            "accepted_alternatives_fi": [
+              "kirjani"
+            ],
+            "reason": "whole_plural",
+            "decided_by": {
+              "fi": "kaikki"
+            },
+            "other_forms": [
+              {
+                "form_fi": "kirjoja",
+                "case_uk": "партитив множини"
+              },
+              {
+                "form_fi": "kirjan",
+                "case_uk": "форма однини на -n"
+              },
+              {
+                "form_fi": "kirjaa",
+                "case_uk": "партитив однини"
+              }
+            ],
+            "translation_uk": "Я повернув (повернула) всі книжки в бібліотеку.",
+            "why_uk": "kaikki – усе → -t"
+          },
+          {
+            "lemma_fi": "kutsu",
+            "meaning_uk": "запрошення",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "En lähettänyt ___.",
+            "stem_fi": "kutsuj",
+            "ending_fi": "a",
+            "answer_fi": "kutsuja",
+            "accepted_alternatives_fi": [],
+            "reason": "negation",
+            "decided_by": {
+              "fi": "En"
+            },
+            "other_forms": [
+              {
+                "form_fi": "kutsut",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "kutsun",
+                "case_uk": "форма однини на -n"
+              },
+              {
+                "form_fi": "kutsua",
+                "case_uk": "партитив однини"
+              }
+            ],
+            "translation_uk": "Я не розіслав (розіслала) запрошень.",
+            "why_uk": "заперечення → партитив множини"
+          },
+          {
+            "lemma_fi": "pullo",
+            "meaning_uk": "пляшка",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Vein kaikki ___ kauppaan.",
+            "stem_fi": "pullo",
+            "ending_fi": "t",
+            "answer_fi": "pullot",
+            "accepted_alternatives_fi": [],
+            "reason": "whole_plural",
+            "decided_by": {
+              "fi": "kaikki"
+            },
+            "other_forms": [
+              {
+                "form_fi": "pulloja",
+                "case_uk": "партитив множини"
+              },
+              {
+                "form_fi": "pullon",
+                "case_uk": "форма однини на -n"
+              },
+              {
+                "form_fi": "pulloa",
+                "case_uk": "партитив однини"
+              }
+            ],
+            "translation_uk": "Я відніс (віднесла) всі пляшки в магазин.",
+            "why_uk": "kaikki – усе → -t"
+          }
+        ],
+        "transfer_prompt_uk": "Напиши 2–3 речення про свято: що ти купив (купила), кого запросив (запросила), чого не встиг (не встигла) купити?"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:3ab401f88640a0e2618a0f9c69fea6921972367f226a4423ae4c859a0ea05b98"
+      }
+    },
+    {
+      "id": "ob-kaksi-muotoa",
+      "level": "B1",
+      "part": "object",
+      "both_forms": true,
+      "title_uk": "Одне речення, дві форми: що ти хочеш сказати?",
+      "focus_uk": "katsoin elokuvaa – дивитися, katsoin elokuvan – подивитися",
+      "cue_uk": "Подивися на переклад: усе доведено до кінця чи ні?",
+      "examples": [
+        {
+          "lemma_fi": "elokuva",
+          "form_fi": "elokuvaa",
+          "text_fi": "Katsoin illalla elokuvaa.",
+          "gloss_uk": "Увечері я дивився (дивилася) фільм."
+        },
+        {
+          "lemma_fi": "elokuva",
+          "form_fi": "elokuvan",
+          "text_fi": "Katsoin illalla elokuvan.",
+          "gloss_uk": "Увечері я подивився (подивилася) фільм."
+        },
+        {
+          "lemma_fi": "kakku",
+          "form_fi": "kakkua",
+          "text_fi": "Vieraat söivät kakkua.",
+          "gloss_uk": "Гості їли торт."
+        }
+      ],
+      "rule_uk": "У таких реченнях граматично правильні обидві форми, але вони кажуть різне.\nПартитив – дія тривала або йдеться про частину, а чи все до кінця, не сказано: katsoin elokuvaa, söin kakkua.\nФорма на -n – усе доведено до кінця: katsoin elokuvan, söin kakun.\nУкраїнською різницю тут показує дієслово: дивитися – подивитися. Фінською дієслово те саме, тож думай про додаток.",
+      "words": [
+        {
+          "lemma_fi": "romaani",
+          "meaning_uk": "роман",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Luin junamatkalla ___.",
+          "stem_fi": "romaani",
+          "ending_fi": "a",
+          "answer_fi": "romaania",
+          "accepted_alternatives_fi": [
+            "romaaniani"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "uk": "читав (читала)"
+          },
+          "other_forms": [
+            {
+              "form_fi": "romaanin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "romaanit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "romaanissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "У потязі я читав (читала) роман.",
+          "why_uk": "читав (читала), а чи до кінця, не сказано → партитив"
+        },
+        {
+          "lemma_fi": "puuro",
+          "meaning_uk": "каша",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Lapsi söi aamulla ___.",
+          "stem_fi": "puuro",
+          "ending_fi": "a",
+          "answer_fi": "puuroa",
+          "accepted_alternatives_fi": [
+            "puuroaan",
+            "puuroansa"
+          ],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "їла кашу"
+          },
+          "other_forms": [
+            {
+              "form_fi": "puuron",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "puurossa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "puuroon",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Уранці дитина їла кашу.",
+          "why_uk": "їла, а чи всю, не сказано → партитив"
+        },
+        {
+          "lemma_fi": "pyörä",
+          "meaning_uk": "велосипед",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Isä korjasi illalla ___.",
+          "stem_fi": "pyörä",
+          "ending_fi": "n",
+          "answer_fi": "pyörän",
+          "accepted_alternatives_fi": [
+            "pyöränsä",
+            "pyöräni"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "полагодив"
+          },
+          "other_forms": [
+            {
+              "form_fi": "pyörää",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "pyörät",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "pyörällä",
+              "case_uk": "millä?"
+            }
+          ],
+          "translation_uk": "Увечері тато полагодив велосипед.",
+          "why_uk": "полагодив – до кінця → -n"
+        },
+        {
+          "lemma_fi": "romaani",
+          "meaning_uk": "роман",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Luin junamatkalla ___.",
+          "stem_fi": "romaani",
+          "ending_fi": "n",
+          "answer_fi": "romaanin",
+          "accepted_alternatives_fi": [
+            "romaanini"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "прочитав (прочитала)"
+          },
+          "other_forms": [
+            {
+              "form_fi": "romaania",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "romaanit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "romaanissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "У потязі я прочитав (прочитала) роман.",
+          "why_uk": "прочитав (прочитала) – до кінця → -n"
+        },
+        {
+          "lemma_fi": "pyörä",
+          "meaning_uk": "велосипед",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Isä korjasi illalla ___.",
+          "stem_fi": "pyörä",
+          "ending_fi": "ä",
+          "answer_fi": "pyörää",
+          "accepted_alternatives_fi": [
+            "pyöräänsä",
+            "pyörääni"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "uk": "лагодив"
+          },
+          "other_forms": [
+            {
+              "form_fi": "pyörän",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "pyörät",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "pyörällä",
+              "case_uk": "millä?"
+            }
+          ],
+          "translation_uk": "Увечері тато лагодив велосипед.",
+          "why_uk": "лагодив, а чи закінчив, не сказано → партитив"
+        },
+        {
+          "lemma_fi": "puuro",
+          "meaning_uk": "каша",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Lapsi söi aamulla ___.",
+          "stem_fi": "puuro",
+          "ending_fi": "n",
+          "answer_fi": "puuron",
+          "accepted_alternatives_fi": [
+            "puuronsa"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "з'їла всю кашу"
+          },
+          "other_forms": [
+            {
+              "form_fi": "puuroa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "puurossa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "puuroon",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Уранці дитина з'їла всю кашу.",
+          "why_uk": "з'їла всю → -n"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши дві пари речень про свій тиждень: що ти робив (робила), а що зробив (зробила) до кінця. Дієслово в парі те саме, змінюй лише форму додатка.",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "kirje",
+            "meaning_uk": "лист",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Kirjoitin eilen ___ ystävälle.",
+            "stem_fi": "kirjee",
+            "ending_fi": "n",
+            "answer_fi": "kirjeen",
+            "accepted_alternatives_fi": [
+              "kirjeeni"
+            ],
+            "reason": "whole",
+            "decided_by": {
+              "uk": "написав (написала)"
+            },
+            "other_forms": [
+              {
+                "form_fi": "kirjettä",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "kirjeet",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "kirjeessä",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Учора я написав (написала) лист другові.",
+            "why_uk": "написав (написала) – до кінця → -n"
+          },
+          {
+            "lemma_fi": "mehu",
+            "meaning_uk": "сік",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Tyttö joi pihalla ___.",
+            "stem_fi": "mehu",
+            "ending_fi": "a",
+            "answer_fi": "mehua",
+            "accepted_alternatives_fi": [
+              "mehuaan",
+              "mehuansa"
+            ],
+            "reason": "quantity",
+            "decided_by": {
+              "uk": "пила сік"
+            },
+            "other_forms": [
+              {
+                "form_fi": "mehun",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "mehussa",
+                "case_uk": "missä?"
+              },
+              {
+                "form_fi": "mehuun",
+                "case_uk": "mihin?"
+              }
+            ],
+            "translation_uk": "Надворі дівчинка пила сік.",
+            "why_uk": "пила, а чи весь, не сказано → партитив"
+          },
+          {
+            "lemma_fi": "kirje",
+            "meaning_uk": "лист",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Kirjoitin eilen ___ ystävälle.",
+            "stem_fi": "kirje",
+            "ending_fi": "ttä",
+            "answer_fi": "kirjettä",
+            "accepted_alternatives_fi": [
+              "kirjettäni"
+            ],
+            "reason": "ongoing",
+            "decided_by": {
+              "uk": "писав (писала)"
+            },
+            "other_forms": [
+              {
+                "form_fi": "kirjeen",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "kirjeet",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "kirjeessä",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Учора я писав (писала) лист другові.",
+            "why_uk": "писав (писала), а чи до кінця, не сказано → партитив"
+          },
+          {
+            "lemma_fi": "mehu",
+            "meaning_uk": "сік",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Tyttö joi pihalla ___.",
+            "stem_fi": "mehu",
+            "ending_fi": "n",
+            "answer_fi": "mehun",
+            "accepted_alternatives_fi": [
+              "mehunsa"
+            ],
+            "reason": "whole",
+            "decided_by": {
+              "uk": "випила весь сік"
+            },
+            "other_forms": [
+              {
+                "form_fi": "mehua",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "mehussa",
+                "case_uk": "missä?"
+              },
+              {
+                "form_fi": "mehuun",
+                "case_uk": "mihin?"
+              }
+            ],
+            "translation_uk": "Надворі дівчинка випила весь сік.",
+            "why_uk": "випила весь → -n"
+          }
+        ],
+        "transfer_prompt_uk": "Напиши другові 2–3 речення: що на вихідних тобі вдалося довести до кінця, а що ти лише робив (робила)?"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-muodot",
+        "content_hash": "sha256:501f1021adb6d5411e78ac02bf5fe2298f43249ff907565836f41e8c24a0fe44"
+      }
+    },
+    {
+      "id": "ob-sekoitus-koti",
+      "level": "B1",
+      "part": "object",
+      "mixed": true,
+      "title_uk": "Мішанка: дім і покупки",
+      "focus_uk": "форму додатка вирішує зміст речення",
+      "cue_uk": "Перевір по черзі: чи є заперечення? чи дію доведено до кінця? чи йдеться про весь предмет? чи це прохання або обов'язок?",
+      "examples": [
+        {
+          "lemma_fi": "sohva",
+          "form_fi": "sohvan",
+          "text_fi": "Myin sohvan naapurille.",
+          "gloss_uk": "Я продав (продала) диван сусідові."
+        },
+        {
+          "lemma_fi": "matto",
+          "form_fi": "mattoa",
+          "text_fi": "En ostanut mattoa.",
+          "gloss_uk": "Я не купив (купила) килима."
+        },
+        {
+          "lemma_fi": "tuoli",
+          "form_fi": "tuoli",
+          "text_fi": "Tuo keittiöstä tuoli!",
+          "gloss_uk": "Принеси з кухні стілець!"
+        }
+      ],
+      "rule_uk": "Партитив – коли є заперечення, коли дія триває або коли йдеться про якусь кількість.\nУсе й до кінця – форма на -n, у множині – -t.\nПісля прямого прохання (Avaa ovi!), täytyy, pitää, on pakko і в пасиві замість форми на -n стоїть словникова форма; після voisitko форма на -n лишається.",
+      "words": [
+        {
+          "lemma_fi": "lamppu",
+          "meaning_uk": "лампа",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Vaihdoin ___ viime viikolla.",
+          "stem_fi": "lampu",
+          "ending_fi": "n",
+          "answer_fi": "lampun",
+          "accepted_alternatives_fi": [],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "поміняв"
+          },
+          "other_forms": [
+            {
+              "form_fi": "lamppua",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "lamput",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "lamppuun",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Минулого тижня я поміняв (поміняла) лампу.",
+          "why_uk": "справу зроблено → -n; pp → p"
+        },
+        {
+          "lemma_fi": "pesukone",
+          "meaning_uk": "пральна машина",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Emme osta vielä ___.",
+          "stem_fi": "pesukone",
+          "ending_fi": "tta",
+          "answer_fi": "pesukonetta",
+          "accepted_alternatives_fi": [],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "Emme"
+          },
+          "other_forms": [
+            {
+              "form_fi": "pesukoneen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "pesukoneet",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "pesukoneessa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Ми поки не купуємо пральної машини.",
+          "why_uk": "заперечення → партитив"
+        },
+        {
+          "lemma_fi": "käsi",
+          "meaning_uk": "рука",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Pese ___ ennen ruokaa!",
+          "stem_fi": "käde",
+          "ending_fi": "t",
+          "answer_fi": "kädet",
+          "accepted_alternatives_fi": [
+            "kätesi"
+          ],
+          "reason": "whole_plural",
+          "decided_by": {
+            "uk": "Помий руки"
+          },
+          "other_forms": [
+            {
+              "form_fi": "käsiä",
+              "case_uk": "партитив множини"
+            },
+            {
+              "form_fi": "käden",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "kättä",
+              "case_uk": "партитив однини"
+            }
+          ],
+          "translation_uk": "Помий руки перед їдою!",
+          "why_uk": "обидві руки → -t"
+        },
+        {
+          "lemma_fi": "puhelin",
+          "meaning_uk": "телефон",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Etsin ___ koko aamun.",
+          "stem_fi": "puhelin",
+          "ending_fi": "ta",
+          "answer_fi": "puhelinta",
+          "accepted_alternatives_fi": [
+            "puhelintani"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "fi": "koko aamun"
+          },
+          "other_forms": [
+            {
+              "form_fi": "puhelimen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "puhelimet",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "puhelimessa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я весь ранок шукав (шукала) телефон.",
+          "why_uk": "дія тривала → партитив; після etsiä він майже завжди"
+        },
+        {
+          "lemma_fi": "voi",
+          "meaning_uk": "масло",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Tuo kaupasta ___.",
+          "stem_fi": "voi",
+          "ending_fi": "ta",
+          "answer_fi": "voita",
+          "accepted_alternatives_fi": [],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "масла"
+          },
+          "other_forms": [
+            {
+              "form_fi": "voin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "voit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "voissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Принеси з магазину масла.",
+          "why_uk": "якась кількість → партитив"
+        },
+        {
+          "lemma_fi": "jääkaappi",
+          "meaning_uk": "холодильник",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Meidän täytyy ostaa ___.",
+          "stem_fi": "jääkaappi",
+          "ending_fi": "",
+          "answer_fi": "jääkaappi",
+          "accepted_alternatives_fi": [],
+          "reason": "no_n",
+          "decided_by": {
+            "fi": "täytyy"
+          },
+          "other_forms": [
+            {
+              "form_fi": "jääkaapin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "jääkaappia",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "jääkaapit",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Нам треба купити холодильник.",
+          "why_uk": "täytyy, весь предмет → словникова форма"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши повідомлення сусідові по квартирі (3 речення): що ти зробив (зробила) вдома, чого не встиг (не встигла) зробити і що треба купити?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "puuro",
+            "meaning_uk": "каша",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Söin aamulla vähän ___.",
+            "stem_fi": "puuro",
+            "ending_fi": "a",
+            "answer_fi": "puuroa",
+            "accepted_alternatives_fi": [],
+            "reason": "quantity",
+            "decided_by": {
+              "fi": "vähän"
+            },
+            "other_forms": [
+              {
+                "form_fi": "puuron",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "puurot",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "puurossa",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Уранці я з'їв (з'їла) трохи каші.",
+            "why_uk": "vähän – лише частина → партитив"
+          },
+          {
+            "lemma_fi": "olohuone",
+            "meaning_uk": "вітальня",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Siivosimme koko ___ ennen juhlia.",
+            "stem_fi": "olohuonee",
+            "ending_fi": "n",
+            "answer_fi": "olohuoneen",
+            "accepted_alternatives_fi": [
+              "olohuoneemme"
+            ],
+            "reason": "whole",
+            "decided_by": {
+              "fi": "koko"
+            },
+            "other_forms": [
+              {
+                "form_fi": "olohuonetta",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "olohuoneet",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "olohuoneeseen",
+                "case_uk": "mihin?"
+              }
+            ],
+            "translation_uk": "Перед святом ми прибрали всю вітальню.",
+            "why_uk": "koko – усе до кінця → -n"
+          },
+          {
+            "lemma_fi": "vuokra",
+            "meaning_uk": "плата за оренду житла",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Minun pitää maksaa ___ tänään.",
+            "stem_fi": "vuokra",
+            "ending_fi": "",
+            "answer_fi": "vuokra",
+            "accepted_alternatives_fi": [
+              "vuokrani"
+            ],
+            "reason": "no_n",
+            "decided_by": {
+              "fi": "pitää"
+            },
+            "other_forms": [
+              {
+                "form_fi": "vuokran",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "vuokraa",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "vuokrat",
+                "case_uk": "множина на -t"
+              }
+            ],
+            "translation_uk": "Мені треба сьогодні сплатити оренду за квартиру.",
+            "why_uk": "pitää, уся сума → словникова форма"
+          },
+          {
+            "lemma_fi": "laatikko",
+            "meaning_uk": "коробка",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Älä heitä ___ pois!",
+            "stem_fi": "laatikko",
+            "ending_fi": "a",
+            "answer_fi": "laatikkoa",
+            "accepted_alternatives_fi": [],
+            "reason": "negation",
+            "decided_by": {
+              "fi": "Älä"
+            },
+            "other_forms": [
+              {
+                "form_fi": "laatikon",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "laatikko",
+                "case_uk": "словникова форма"
+              },
+              {
+                "form_fi": "laatikot",
+                "case_uk": "множина на -t"
+              }
+            ],
+            "translation_uk": "Не викидай коробку!",
+            "why_uk": "заперечення älä → партитив"
+          }
+        ],
+        "transfer_prompt_uk": "Напиши 3 речення про переїзд: що ти вже купив (купила), чого не взяв (не взяла) з собою і що ще треба зробити?"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:2359707c3b9595530a4b8c1d4862e053dca999c6356fece1a3976e5720e57269"
+      }
+    },
+    {
+      "id": "ob-sekoitus-tyo",
+      "level": "B1+",
+      "part": "object",
+      "mixed": true,
+      "title_uk": "Мішанка: робота й установи",
+      "focus_uk": "форму додатка в листі вирішує зміст речення",
+      "cue_uk": "Перевір по черзі: чи є заперечення? чи дію доведено до кінця? чи йдеться про все? чи це обов'язок або «роблять»?",
+      "examples": [
+        {
+          "lemma_fi": "viesti",
+          "form_fi": "viestin",
+          "text_fi": "Lähetin viestin heti.",
+          "gloss_uk": "Я одразу надіслав (надіслала) повідомлення."
+        },
+        {
+          "lemma_fi": "ongelma",
+          "form_fi": "ongelmaa",
+          "text_fi": "Selvitämme ongelmaa parhaillaan.",
+          "gloss_uk": "Ми саме розбираємося з цією проблемою."
+        },
+        {
+          "lemma_fi": "kokous",
+          "form_fi": "kokous",
+          "text_fi": "Kokous siirrettiin perjantaille.",
+          "gloss_uk": "Нараду перенесли на п'ятницю."
+        }
+      ],
+      "rule_uk": "Партитив – коли є заперечення, коли дія триває або коли йдеться про якусь кількість.\nУсе й до кінця – форма на -n, у множині – -t.\nПісля прямого прохання (Avaa ovi!), täytyy, pitää, on pakko і в пасиві замість форми на -n стоїть словникова форма; після voisitko, voisitteko форма на -n лишається.",
+      "words": [
+        {
+          "lemma_fi": "ansioluettelo",
+          "meaning_uk": "резюме",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Lähetin ___ eilen sähköpostilla.",
+          "stem_fi": "ansioluettelo",
+          "ending_fi": "n",
+          "answer_fi": "ansioluettelon",
+          "accepted_alternatives_fi": [
+            "ansioluetteloni"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "надіслав"
+          },
+          "other_forms": [
+            {
+              "form_fi": "ansioluetteloa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "ansioluettelot",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "ansioluettelossa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Учора я надіслав (надіслала) резюме електронною поштою.",
+          "why_uk": "справу зроблено → -n"
+        },
+        {
+          "lemma_fi": "vastaus",
+          "meaning_uk": "відповідь",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "En ole vielä saanut ___.",
+          "stem_fi": "vastaus",
+          "ending_fi": "ta",
+          "answer_fi": "vastausta",
+          "accepted_alternatives_fi": [
+            "vastaustanne",
+            "vastaustasi",
+            "vastauksia"
+          ],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "En"
+          },
+          "other_forms": [
+            {
+              "form_fi": "vastauksen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "vastaukset",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "vastauksessa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я ще не отримав (отримала) відповіді.",
+          "why_uk": "заперечення → партитив"
+        },
+        {
+          "lemma_fi": "todistus",
+          "meaning_uk": "довідка",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Hakemukseen pitää liittää ___.",
+          "stem_fi": "todistus",
+          "ending_fi": "",
+          "answer_fi": "todistus",
+          "accepted_alternatives_fi": [],
+          "reason": "no_n",
+          "decided_by": {
+            "fi": "pitää"
+          },
+          "other_forms": [
+            {
+              "form_fi": "todistuksen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "todistusta",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "todistukset",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "До заяви треба додати довідку.",
+          "why_uk": "pitää, весь предмет → словникова форма"
+        },
+        {
+          "lemma_fi": "esitys",
+          "meaning_uk": "презентація",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Valmistelen parhaillaan ___.",
+          "stem_fi": "esitys",
+          "ending_fi": "tä",
+          "answer_fi": "esitystä",
+          "accepted_alternatives_fi": [
+            "esitystäni"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "fi": "parhaillaan"
+          },
+          "other_forms": [
+            {
+              "form_fi": "esityksen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "esitykset",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "esityksessä",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я саме готую презентацію.",
+          "why_uk": "parhaillaan – дія триває → партитив"
+        },
+        {
+          "lemma_fi": "työsopimus",
+          "meaning_uk": "трудовий договір",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Allekirjoitin ___ maanantaina.",
+          "stem_fi": "työsopimukse",
+          "ending_fi": "n",
+          "answer_fi": "työsopimuksen",
+          "accepted_alternatives_fi": [
+            "työsopimukseni"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "підписав"
+          },
+          "other_forms": [
+            {
+              "form_fi": "työsopimusta",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "työsopimukset",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "työsopimuksessa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "У понеділок я підписав (підписала) трудовий договір.",
+          "why_uk": "справу зроблено → -n; -us → -ukse-"
+        },
+        {
+          "lemma_fi": "lisätieto",
+          "meaning_uk": "додаткова інформація",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Voisitteko lähettää minulle ___?",
+          "stem_fi": "lisätietoj",
+          "ending_fi": "a",
+          "answer_fi": "lisätietoja",
+          "accepted_alternatives_fi": [
+            "lisätietoa"
+          ],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "більше інформації"
+          },
+          "other_forms": [
+            {
+              "form_fi": "lisätiedot",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "lisätiedon",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "lisätiedoissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Чи не могли б ви надіслати мені більше інформації?",
+          "why_uk": "якась кількість → партитив"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши 3 речення до установи: що ти надіслав (надіслала), чого ще не отримав (отримала) і про що просиш?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "ehdotus",
+            "meaning_uk": "пропозиція",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Esihenkilö hyväksyi kaikki ___.",
+            "stem_fi": "ehdotukse",
+            "ending_fi": "t",
+            "answer_fi": "ehdotukset",
+            "accepted_alternatives_fi": [
+              "ehdotuksemme",
+              "ehdotukseni"
+            ],
+            "reason": "whole_plural",
+            "decided_by": {
+              "fi": "kaikki"
+            },
+            "other_forms": [
+              {
+                "form_fi": "ehdotuksia",
+                "case_uk": "партитив множини"
+              },
+              {
+                "form_fi": "ehdotuksen",
+                "case_uk": "форма однини на -n"
+              },
+              {
+                "form_fi": "ehdotusta",
+                "case_uk": "партитив однини"
+              }
+            ],
+            "translation_uk": "Керівник схвалив усі пропозиції.",
+            "why_uk": "kaikki – усе → -t; -us → -ukse-"
+          },
+          {
+            "lemma_fi": "virhe",
+            "meaning_uk": "помилка",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Emme löytäneet raportista ___.",
+            "stem_fi": "virhe",
+            "ending_fi": "ttä",
+            "answer_fi": "virhettä",
+            "accepted_alternatives_fi": [
+              "virheitä"
+            ],
+            "reason": "negation",
+            "decided_by": {
+              "fi": "Emme"
+            },
+            "other_forms": [
+              {
+                "form_fi": "virheen",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "virheet",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "virheessä",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Ми не знайшли у звіті помилки.",
+            "why_uk": "заперечення → партитив"
+          },
+          {
+            "lemma_fi": "ohje",
+            "meaning_uk": "інструкція",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Verkkosivuilla julkaistiin ___.",
+            "stem_fi": "ohje",
+            "ending_fi": "",
+            "answer_fi": "ohje",
+            "accepted_alternatives_fi": [],
+            "reason": "no_n",
+            "decided_by": {
+              "uk": "опублікували"
+            },
+            "other_forms": [
+              {
+                "form_fi": "ohjeen",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "ohjetta",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "ohjeet",
+                "case_uk": "множина на -t"
+              }
+            ],
+            "translation_uk": "На сайті опублікували інструкцію.",
+            "why_uk": "пасив, весь предмет → словникова форма"
+          },
+          {
+            "lemma_fi": "tilaus",
+            "meaning_uk": "замовлення",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Käsittelemme parhaillaan ___.",
+            "stem_fi": "tilaus",
+            "ending_fi": "ta",
+            "answer_fi": "tilausta",
+            "accepted_alternatives_fi": [
+              "tilaustasi",
+              "tilaustanne",
+              "tilauksia"
+            ],
+            "reason": "ongoing",
+            "decided_by": {
+              "fi": "parhaillaan"
+            },
+            "other_forms": [
+              {
+                "form_fi": "tilauksen",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "tilaukset",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "tilauksessa",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Ми саме опрацьовуємо замовлення.",
+            "why_uk": "parhaillaan – дія триває → партитив"
+          }
+        ],
+        "transfer_prompt_uk": "Напиши 3 речення керівникові: що ти вже зробив (зробила), що саме готуєш і що тобі ще потрібно?"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-objekti",
+        "content_hash": "sha256:40cc60c234af85cce202e4dd5257e9da58ea207d4d3bfb14b0e308911d5e1ecc"
+      }
+    }
+  ]
+}

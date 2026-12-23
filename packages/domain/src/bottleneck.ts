@@ -5,6 +5,7 @@
  * Rules (evidence only from the learner's own FIRST attempts — MOT-07/09):
  *  - a family of confusable forms (e.g. location cases) is a bottleneck when the first attempt was wrong on
  *    at least two different tasks of that family; a later correct retry or a guided repair never clears it;
+ *    a form people really say (me käytiin) is no such miss: the learner knows the form, the task asks how it is written (M3-06);
  *  - the practice set is 3–5 tasks the learner has NEVER seen (a new situation, not memorised keys), mixed
  *    across the family's forms — most-missed form first, then round-robin (interleaving, not blocked drill);
  *    the form practised last in the family never opens the next set while another form still has a new task,
@@ -15,7 +16,7 @@
  *    answer is reported as delayed independent evidence — never as "mastered", a level or a YKI estimate;
  *  - when fewer than three new tasks remain the set is marked thin; no task is invented or repeated to fill it.
  */
-import type { LearnerState, LocalDate } from "./learner.ts";
+import { isSpokenForm, type LearnerState, type LocalDate } from "./learner.ts";
 
 export const BOTTLENECK_MIN_WRONG = 2;
 export const WORKSHOP_SET_MAX = 5;
@@ -23,7 +24,7 @@ export const WORKSHOP_SET_MIN = 3;
 export const RETEST_AFTER_DAYS = 7;
 
 export interface GrammarFamily { id: string; tags: readonly string[] }
-export interface WorkshopItem { id: string; tag: string }
+export interface WorkshopItem { id: string; tag: string; spoken_forms_fi?: string[] }
 export interface DelayedResult { taskId: string; gapDays: number; correct: boolean }
 export interface FamilyStatus {
   family: string;
@@ -63,9 +64,9 @@ export function familyOfTag(families: readonly GrammarFamily[]): Map<string, str
 
 export function workshopStatus(state: LearnerState, families: readonly GrammarFamily[], items: readonly WorkshopItem[], today: LocalDate): FamilyStatus[] {
   const tagFamily = familyOfTag(families);
-  const itemTag = new Map(items.map(i => [i.id, i.tag]));
+  const itemTag = new Map(items.map(i => [i.id, i.tag])), itemOf = new Map(items.map(i => [i.id, i]));
   // First attempt per task (attempts are append-only and chronological).
-  const first = new Map<string, { correct: boolean; on: LocalDate; at: string }>();
+  const first = new Map<string, { correct: boolean; spoken: boolean; on: LocalDate; at: string }>();
   const practiceDays = new Map<string, LocalDate[]>();                  // family → local days with any attempt
   const lastOfTag = new Map<string, string>();                          // tag → completedAt of its latest attempt (any attempt)
   const lastOfFamily = new Map<string, { tag: string; at: string }>();  // family → the form practised last
@@ -74,7 +75,7 @@ export function workshopStatus(state: LearnerState, families: readonly GrammarFa
     const fam = tag ? tagFamily.get(tag) : undefined;
     const on = typeof a.completedAt === "string" ? localOf(a.completedAt) : null;
     if (!fam || !on) continue;
-    if (!first.has(a.taskId)) first.set(a.taskId, { correct: a.firstCorrect === true, on, at: a.completedAt });
+    if (!first.has(a.taskId)) first.set(a.taskId, { correct: a.firstCorrect === true, spoken: isSpokenForm(itemOf.get(a.taskId)!, a.firstAnswer), on, at: a.completedAt });
     (practiceDays.get(fam) ?? practiceDays.set(fam, []).get(fam)!).push(on);
     if (a.completedAt >= (lastOfTag.get(tag!) ?? "")) lastOfTag.set(tag!, a.completedAt);
     if (a.completedAt >= (lastOfFamily.get(fam)?.at ?? "")) lastOfFamily.set(fam, { tag: tag!, at: a.completedAt });
@@ -84,7 +85,7 @@ export function workshopStatus(state: LearnerState, families: readonly GrammarFa
     const famItems = items.filter(i => f.tags.includes(i.tag));
     const seen = famItems.filter(i => first.has(i.id));
     const wrongByTag: Record<string, number> = {};
-    for (const i of seen) if (!first.get(i.id)!.correct) wrongByTag[i.tag] = (wrongByTag[i.tag] ?? 0) + 1;
+    for (const i of seen) if (!first.get(i.id)!.correct && !first.get(i.id)!.spoken) wrongByTag[i.tag] = (wrongByTag[i.tag] ?? 0) + 1;
     const wrongFirst = Object.values(wrongByTag).reduce((n, x) => n + x, 0);
 
     // Interleaved set of never-seen tasks: never the form just practised first; then the most-missed form, among

@@ -11,6 +11,7 @@ import { learnerPool } from "./release.ts";
 import { sessionTasks } from "./session.ts";
 import { practiceCards } from "./practice.ts";
 import { inputSets } from "./structuredInput.ts";
+import { wordSets } from "./stemForms.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
 import { voiceSets } from "./voiceSentences.ts";
 import { pictureMissions, missionTitle } from "./pictureMissions.ts";
@@ -20,7 +21,7 @@ type StoredStage = { id: CourseStageId; title: string; about_uk: string };
 export const courseStages = (plan as unknown as { stages: StoredStage[] }).stages;
 const stored = learnerPool((plan as unknown as { items: StoredUnit[] }).items);
 
-export type CourseView = "reading" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "voices" | "pictures";
+export type CourseView = "reading" | "longread" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "voices" | "pictures";
 /** One task of the course as the learner meets it: where it opens and what it is called. */
 export interface CourseTaskInfo extends CourseTask { view: CourseView; title: string; lang: "fi" | "uk"; minutes: number; skill: YkiSkill | null }
 
@@ -35,7 +36,7 @@ function resolve(id: string): CourseTaskInfo | null {
     return { id, store: "diagnostics", evidence: `${id}-transfer`, view: "practice", title: line?.text ?? "", lang: line?.lang === "fi" ? "fi" : "uk",
       minutes: phrase ? REVIEW_COST.phrase : CARD_MINUTES, skill: phrase ? null : card.attemptSkill === "writing" ? "writing" : "speaking" };
   }
-  const input = inputSets.find(s => s.id === id), set = input ?? discoverySets.find(s => s.id === id);
+  const input = inputSets.find(s => s.id === id) ?? wordSets.find(s => s.id === id), set = input ?? discoverySets.find(s => s.id === id);
   if (set) return { id, store: "cards", evidence: id, view: input ? "meaning" : "discovery", title: set.title_uk, lang: "uk", minutes: SET_MINUTES, skill: null };
   const voices = voiceSets.find(s => s.id === id);
   if (voices) return { id, store: "cards", evidence: id, view: "voices", title: voices.title_uk, lang: "uk", minutes: SET_MINUTES, skill: "listening" };

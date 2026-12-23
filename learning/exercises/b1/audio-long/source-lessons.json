@@ -36,11 +36,11 @@
           "prompt_fi": "Mikä aiheutti vesikatkon?",
           "options_fi": [
             "Rikkoutunut vesiputki",
-            "Taloyhtiön siivouspäivä",
-            "Liisan oma hana"
+            "Vika Liisan keittiössä",
+            "Kylpyhuoneen remontti"
           ],
           "correct_index": 0,
-          "why_uk": "Труба поблизу зламалася, воду відключили під час ремонту.",
+          "why_uk": "Неподалік зламалася труба, і вранці почали ремонт.",
           "id": "b1long-1-q1",
           "format": "single_choice"
         },
@@ -49,7 +49,7 @@
           "options_fi": [
             "Kello kahdeksaan mennessä",
             "Kello kahteen mennessä",
-            "Vasta seuraavana aamuna"
+            "Noin tunnin kuluttua"
           ],
           "correct_index": 1,
           "why_uk": "Орієнтовно до 14:00, точний час був невідомий.",
@@ -59,9 +59,9 @@
         {
           "prompt_fi": "Miten Liisa ratkaisi ystävien tapaamisen?",
           "options_fi": [
-            "Perui tapaamisen",
+            "Siirsi tapaamisen iltaan",
             "Siirsi tapaamisen kahvilaan",
-            "Kutsui huoltoyhtiön mukaan"
+            "Kutsui ystävät kotiin illaksi"
           ],
           "correct_index": 1,
           "why_uk": "Вона змінила місце зустрічі на кафе, а не скасувала її.",
@@ -72,8 +72,8 @@
           "prompt_fi": "Miksi Liisa antoi veden juosta hetken?",
           "options_fi": [
             "Vesi oli aluksi sameaa",
-            "Hana ei mennyt kiinni",
-            "Hän halusi täyttää pesukoneen"
+            "Hän odotti lämmintä vettä",
+            "Hän täytti juomavesipulloja"
           ],
           "correct_index": 0,
           "why_uk": "Вода після ремонту спочатку була мутною.",
@@ -116,8 +116,8 @@
           "prompt_fi": "Mikä oli Markuksen suurin harjoittelutarve?",
           "options_fi": [
             "Keskustelu ja puhelut",
-            "Matematiikka",
-            "Ajokortin teoriakoe"
+            "Kirjoittaminen ja kielioppi",
+            "Lukeminen ja sanasto"
           ],
           "correct_index": 0,
           "why_uk": "Він хотів більше розмовної практики, особливо телефонних дзвінків.",
@@ -127,9 +127,9 @@
         {
           "prompt_fi": "Mitä opettaja sanoi poissaoloista?",
           "options_fi": [
-            "Kaikki poissaolot olivat kiellettyjä",
+            "Poissaolosta piti ilmoittaa etukäteen",
             "Tehtävät ja yhteenvedon sai jälkikäteen",
-            "Kurssi loppui heti poissaolon jälkeen"
+            "Poissaolon sai korvata toisessa ryhmässä"
           ],
           "correct_index": 1,
           "why_uk": "Після пропуску можна отримати завдання та короткий підсумок.",
@@ -139,9 +139,9 @@
         {
           "prompt_fi": "Miten työvuoroista sovittiin?",
           "options_fi": [
-            "Kokeiltiin muutosta ensimmäinen kuukausi",
-            "Markus lopetti työnsä",
-            "Työpaikka maksoi kurssin"
+            "Muutosta kokeiltaisiin ensin kuukausi",
+            "Vuorot vaihtuisivat pysyvästi toisiin päiviin",
+            "Markus kävisi kurssilla vapaapäivinään"
           ],
           "correct_index": 0,
           "why_uk": "Керівник запропонував випробувати зміну графіка на місяць.",
@@ -151,9 +151,9 @@
         {
           "prompt_fi": "Mikä auttoi Markusta onnistumaan paremmin?",
           "options_fi": [
-            "Virheiden välttäminen kokonaan",
-            "Palautteen jälkeinen uusi yritys",
-            "Kaikkien fraasien ulkoa opettelu"
+            "Työkaverin antama esimerkki",
+            "Uusi yritys palautteen jälkeen",
+            "Puhelun kirjoittaminen etukäteen"
           ],
           "correct_index": 1,
           "why_uk": "Нова спроба після зворотного зв'язку допомогла найкраще.",
@@ -197,7 +197,7 @@
           "options_fi": [
             "Takin väri",
             "Takin koko",
-            "Hinta oli kaksinkertainen"
+            "Toimituslista"
           ],
           "correct_index": 0,
           "why_uk": "Товар прийшов неправильного кольору.",
@@ -208,9 +208,9 @@
         {
           "prompt_fi": "Mitä vaihtoehtoja kauppa tarjosi?",
           "options_fi": [
-            "Vaihto tai rahojen palautus",
-            "Vain alennuskuponki",
-            "Tuotteen korjaus kotona"
+            "Vaihtoa tai rahojen palautusta",
+            "Alennusta tai ilmaista toimitusta",
+            "Takin korjausta tai lahjakorttia"
           ],
           "correct_index": 0,
           "why_uk": "Запропонували обмін або повернення коштів.",
@@ -222,8 +222,8 @@
           "prompt_fi": "Miksi Sofia kysyi toimitusajasta?",
           "options_fi": [
             "Hän tarvitsi takin seuraavalla viikolla",
-            "Hän oli muuttamassa pois",
-            "Hän ei halunnut kuittia"
+            "Hän halusi verrata kauppoja keskenään",
+            "Hän aikoi hakea paketin heti töiden jälkeen"
           ],
           "correct_index": 0,
           "why_uk": "Куртка була потрібна наступного тижня.",
@@ -235,8 +235,8 @@
           "prompt_fi": "Miksi Sofia säilytti palautuskuitin?",
           "options_fi": [
             "Todistaakseen palautuksen",
-            "Saadakseen uuden koon ilman lupaa",
-            "Koska kauppa pyysi rahaa"
+            "Saadakseen takista alennusta",
+            "Seuratakseen pakettia"
           ],
           "correct_index": 0,
           "why_uk": "Щоб мати доказ повернення товару.",
@@ -280,8 +280,8 @@
           "prompt_fi": "Miksi bussireitti oli muuttunut?",
           "options_fi": [
             "Putkiremontin takia",
-            "Kesäloman vuoksi",
-            "Kuljettajan pyynnöstä"
+            "Uuden aikataulun takia",
+            "Keskustan ruuhkan takia"
           ],
           "correct_index": 0,
           "why_uk": "Причина — ремонт труб на вулиці.",
@@ -292,9 +292,9 @@
         {
           "prompt_fi": "Mitä kuljettaja suositteli?",
           "options_fi": [
-            "Jäämään pois suurella pysäkillä ja kävelemään",
-            "Odottamaan seuraavaa päivää",
-            "Ostamaan uuden lipun"
+            "Kävelemään matkan loppuosan",
+            "Vaihtamaan toiseen bussiin",
+            "Jäämään pois vanhalla pysäkillä"
           ],
           "correct_index": 0,
           "why_uk": "Вийти на великій зупинці й пройти пішки.",
@@ -306,8 +306,8 @@
           "prompt_fi": "Mitä Antti kertoi työkaverilleen?",
           "options_fi": [
             "Hän saattaisi hieman myöhästyä",
-            "Hän oli sairas",
-            "Hän vaihtoi työpaikkaa"
+            "Hän ei ehtisi palaveriin",
+            "Hän haluaisi siirtää palaveria"
           ],
           "correct_index": 0,
           "why_uk": "Попередив про можливе невелике запізнення.",
@@ -319,8 +319,8 @@
           "prompt_fi": "Kuinka kauan poikkeusreittiä saatettiin käyttää?",
           "options_fi": [
             "Noin kaksi viikkoa",
-            "Vain yksi tunti",
-            "Koko vuoden"
+            "Noin kaksi kuukautta",
+            "Keskiviikkoon asti"
           ],
           "correct_index": 0,
           "why_uk": "Орієнтовно два тижні.",
@@ -364,8 +364,8 @@
           "prompt_fi": "Mihin talkoissa keskityttiin?",
           "options_fi": [
             "Helppoihin siivous- ja istutustöihin",
-            "Vaarallisiin kattotöihin",
-            "Sähköjärjestelmän korjaukseen"
+            "Leikkipaikan ja penkkien korjaamiseen",
+            "Vanhojen puiden kaatamiseen"
           ],
           "correct_index": 0,
           "why_uk": "На толоці робили лише прості роботи: збирали сміття й садили квіти. Більші ремонти й небезпечні завдання лишили професіоналам.",
@@ -376,9 +376,9 @@
         {
           "prompt_fi": "Miksi asukkaille tehtiin kysely?",
           "options_fi": [
-            "Jotta hankinnoissa huomioitaisiin mielipiteet",
-            "Jotta valittaisiin uusi opettaja",
-            "Jotta lopetettaisiin kaikki huolto"
+            "Jotta heidän toiveensa otettaisiin huomioon",
+            "Jotta tiedettäisiin, ketkä tulevat talkoisiin",
+            "Jotta talkoille löytyisi sopiva päivä"
           ],
           "correct_index": 0,
           "why_uk": "Опитування визначало пріоритети спільних закупівель.",
@@ -390,8 +390,8 @@
           "prompt_fi": "Mikä oli monelle tärkeämpää?",
           "options_fi": [
             "Uusi penkki",
-            "Lisää kukkaistutuksia",
-            "Isompi autopaikka"
+            "Uudet kukat",
+            "Siisti leikkipaikka"
           ],
           "correct_index": 0,
           "why_uk": "Лавка виявилась важливішою для багатьох.",
@@ -403,8 +403,8 @@
           "prompt_fi": "Mitä hankinnasta päätettiin talkoopäivänä?",
           "options_fi": [
             "Pyydetään ensin tarjoukset",
-            "Ostetaan heti kallein penkki",
-            "Perutaan hanke varmasti"
+            "Ostetaan penkki seuraavalla viikolla",
+            "Siirretään asia seuraavaan kevääseen"
           ],
           "correct_index": 0,
           "why_uk": "Вирішили спочатку дізнатися ціну і зібрати пропозиції.",
@@ -448,8 +448,8 @@
           "prompt_fi": "Miksi Emilia halusi uuden harrastuksen?",
           "options_fi": [
             "Parantaakseen arjen jaksamista",
-            "Voittaakseen kilpailun",
-            "Saadakseen uuden työpaikan"
+            "Tutustuakseen uusiin ihmisiin",
+            "Oppiakseen uimaan paremmin"
           ],
           "correct_index": 0,
           "why_uk": "Довгі робочі дні втомлювали Емілію більше, ніж зазвичай, тож вона хотіла регулярніше рухатися, щоб мати сили на щодень (arjen jaksaminen). Далі в записі інші учасники групи називають ту саму причину: «arjen jaksamisen parantamiseksi».",
@@ -461,8 +461,8 @@
           "prompt_fi": "Mitä kurssimaksu kattoi?",
           "options_fi": [
             "Ohjauksen, muttei sisäänpääsyä",
-            "Kaikki ostettavat varusteet",
-            "Koko uimahallin käytön vuodeksi"
+            "Sisäänpääsyn, muttei ohjausta",
+            "Sekä ohjauksen että sisäänpääsyn"
           ],
           "correct_index": 0,
           "why_uk": "Оплата курсу покривала заняття з інструктором, але не вхід.",
@@ -473,9 +473,9 @@
         {
           "prompt_fi": "Miten ohjaaja suhtautui osallistujien taitoihin?",
           "options_fi": [
-            "Jokainen sai edetä omalla tavallaan",
-            "Kaikkien piti kilpailla",
-            "Aloittelijoita ei hyväksytty"
+            "Jokainen sai edetä omaa tahtiaan",
+            "Kaikkien piti oppia liikkeet tarkasti",
+            "Aloittelijoille neuvottiin helpompi ryhmä"
           ],
           "correct_index": 0,
           "why_uk": "Можна було працювати у власному темпі.",
@@ -487,8 +487,8 @@
           "prompt_fi": "Mikä saattoi auttaa Emiliaa voimaan paremmin?",
           "options_fi": [
             "Liikunta ja uudet ystävät",
-            "Ylimääräiset työvuorot",
-            "Kallis uusi väline"
+            "Lyhyemmät työpäivät ja lepo",
+            "Terveellisempi ruokavalio"
           ],
           "correct_index": 0,
           "why_uk": "Поліпшення могло бути і від активності, і від соціального спілкування.",

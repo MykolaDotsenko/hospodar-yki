@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { addDiagnostic, blankState, dialogueEvidence, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS, dialogueReducer, dialogueView, startDialogue, validateDialogue,
-  dialogueOnRoute, withNegotiation, DialogueError, type DialogueEvent, type DialogueItem, type DialogueSession, type NegotiationMoves } from "../src/index.ts";
+  dialogueGlosses, dialogueOnRoute, dialogueText, glossBaseParts, READING_GLOSS_MAX, withNegotiation, DialogueError, type DialogueEvent, type DialogueItem, type DialogueSession, type NegotiationMoves } from "../src/index.ts";
 
 const items: DialogueItem[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/contextual/dialogues-v1.json", import.meta.url), "utf8")).items;
 const D = items[0]!;
@@ -237,5 +237,33 @@ describe("the learner decides and the partner reacts to that decision (negotiati
     expect(bad({ ...f, other: { ...f.other, turns: f.other.turns.slice(0, 1) } })).toBe(false);
     expect(bad({ ...f, other: { ...f.other, questions: F.questions } })).toBe(false);
     expect(validateDialogue({ ...F, negotiation: { ...F.negotiation!, repairTurn: at } })).toBe(false);
+  });
+});
+
+describe("explained words in a dialogue (method glosses)", () => {
+  const g = (term_fi: string, gloss_uk = "слово") => ({ term_fi, gloss_uk });
+  const F = items.find(d => d.fork)!;                                    // two ways after the decision
+  const only = (route: "main" | "other") => dialogueOnRoute(F, route).turns[F.fork!.turn + 1]!.text_fi.match(/\p{L}{5,}/gu)!.find(w => !dialogueText(F, route === "main" ? "other" : "main").includes(w))!;
+
+  it("every dialogue has its explained words: whole words of its own lines, 4 to 8 on each way, each with a dictionary form the word card can read when it names one", () => {
+    for (const d of items) for (const route of d.fork ? ["main", "other"] as const : ["main"] as const) {
+      const set = dialogueGlosses(d, route);
+      expect(set.length, `${d.id} ${route}`).toBeGreaterThanOrEqual(4);
+      expect(set.length, `${d.id} ${route}`).toBeLessThanOrEqual(READING_GLOSS_MAX);
+      for (const w of set) if (w.base_uk) expect(glossBaseParts(w.base_uk), `${d.id}: ${w.term_fi}`).toHaveLength(1);
+    }
+  });
+  it("after a decision only the words of the way taken are there; a word said on neither way, said twice in the list, or a ninth word refuses the dialogue", () => {
+    const d = { ...F, glosses: [g(only("main")), g(only("other"))] };
+    expect(validateDialogue(d)).toBe(true);
+    expect(dialogueGlosses(d, "main").map(x => x.term_fi)).toEqual([only("main")]);
+    expect(dialogueGlosses(d, null).map(x => x.term_fi)).toEqual([only("main")]);
+    expect(dialogueGlosses(d, "other").map(x => x.term_fi)).toEqual([only("other")]);
+    expect(validateDialogue({ ...F, glosses: [g("eisanaa")] })).toBe(false);
+    expect(validateDialogue({ ...F, glosses: [g(only("main")), g(only("main"), "інше")] })).toBe(false);
+    expect(validateDialogue({ ...F, glosses: [g(only("main"), "sana")] })).toBe(false);                     // the meaning is not Ukrainian
+    const nine = [...new Set(dialogueText(F).match(/\p{L}{4,}/gu)!)].slice(0, 9).map(w => g(w));
+    expect(validateDialogue({ ...F, glosses: nine })).toBe(false);
+    expect(validateDialogue({ ...F, glosses: undefined })).toBe(true);
   });
 });

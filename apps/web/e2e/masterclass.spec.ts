@@ -26,12 +26,12 @@ test("masterclass (CURATED-09): own answers first; key, better version and model
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);           // no key between the two questions
   await expect(page.locator(".mc-input mark")).toHaveCount(0);                                    // nor a marked place
-  await page.getByLabel("Ei koskaan").check();
+  await page.getByLabel("Ei, se on auki maanantaihin asti").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   const results = page.getByRole("list", { name: "Твої відповіді й ключі" });
   await expect(results.locator("li").nth(0)).toContainText("Правильно з першої спроби");
   await expect(results.locator("li").nth(1)).toContainText("Ще не так");
-  await expect(results.locator("li").nth(1)).toContainText("Kyllä, jos ryhmä täyttyy");
+  await expect(results.locator("li").nth(1)).toContainText("Kyllä, jos ryhmä tulee täyteen");
   await expect(page.getByRole("radio")).toHaveCount(0);                                            // answers frozen
   // With the keys the place of each answer is marked in the text itself (as in reading), not only quoted below.
   const marks = page.locator(".mc-input mark.evidence-span");
@@ -81,7 +81,7 @@ test("a masterclass done again is practice: its two questions are no new first a
     await openLesson(page, /Määräajat ja poikkeukset/);
     await page.getByLabel("Keskiviikkona").check();
     await page.getByRole("button", { name: "Відповісти" }).click();
-    await page.getByLabel("Ei koskaan").check();
+    await page.getByLabel("Ei, se on auki maanantaihin asti").check();
     await page.getByRole("button", { name: "Відповісти" }).click();
     const results = page.getByRole("list", { name: "Твої відповіді й ключі" });
     await expect(results.locator("li")).toHaveCount(2);
@@ -129,7 +129,7 @@ test("pause and resume (COG-11): an unfinished masterclass survives a reload at 
   await openLesson(page, /Määräajat ja poikkeukset/);
   await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Ei koskaan").check();
+  await page.getByLabel("Ei, se on auki maanantaihin asti").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("list", { name: "Твої відповіді й ключі" })).toBeVisible();          // keys seen
   await page.reload();

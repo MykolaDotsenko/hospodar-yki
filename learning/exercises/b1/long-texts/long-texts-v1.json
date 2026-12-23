@@ -1,0 +1,3032 @@
+{
+  "schema_version": 1,
+  "id": "long-texts-v1",
+  "name": "Довгі тексти: 12 текстів різних жанрів із питаннями",
+  "created_at": "2026-12-23",
+  "origin": "original_ai_assisted",
+  "is_official_exam_content": false,
+  "licensing": "Original project content; no publisher or exam text copied.",
+  "notes_uk": "Люди, місця, фірми й заклади вигадані. Довжина текстів і кількість питань — рішення авторів, а не правила YKI. trap — чим збиває неправильний варіант: word — знайоме слово, інший зміст; opposite — навпаки; part — правда, але не про це питання; outside — у тексті цього немає.",
+  "items": [
+    {
+      "id": "long-housing-ikkunat",
+      "level": "B1",
+      "theme": "housing",
+      "genre": "notice",
+      "genre_uk": "Оголошення в будинку",
+      "title_fi": "Ikkunat vaihdetaan huhtikuussa",
+      "from_fi": "Asunto Oy Koivurinne · tiedote asukkaille · 3.3.",
+      "word_count": 257,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Hyvät asukkaat!",
+            "Kaikkien asuntojen ikkunat vaihdetaan huhtikuussa.",
+            "Vanhat ikkunat ovat 1970-luvulta, ja niistä vetää talvella niin paljon, että talon lämmityskulut ovat nousseet joka vuosi.",
+            "Remontista päätettiin taloyhtiön kokouksessa syksyllä, ja työt tekee Ikkuna-Aalto Oy."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Aikataulu"
+        },
+        {
+          "kind": "table",
+          "head_fi": [
+            "Rappu",
+            "Päivät"
+          ],
+          "rows_fi": [
+            [
+              "A",
+              "ma–ti 7.–8.4."
+            ],
+            [
+              "B",
+              "ke–to 9.–10.4."
+            ],
+            [
+              "C",
+              "ma–ti 14.–15.4."
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Työt alkavat joka päivä kello 8 ja päättyvät viimeistään kello 17.",
+            "Yhden asunnon ikkunoihin kuluu noin kolme tuntia, mutta tarkkaa kellonaikaa emme voi luvata etukäteen.",
+            "Jos päivä ei sovi teille lainkaan, voitte vaihtaa sen naapurin kanssa.",
+            "Kertokaa vaihdosta huoltoyhtiölle viimeistään viikkoa ennen töitä."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Ennen työpäivää"
+        },
+        {
+          "kind": "list",
+          "sentences_fi": [
+            "Siirtäkää huonekalut vähintään metrin päähän ikkunoista.",
+            "Ottakaa verhot ja kukat pois.",
+            "Peittäkää sängyt ja sohvat, sillä työstä tulee pölyä.",
+            "Tyhjentäkää parveke, sillä myös parvekkeen ovi vaihdetaan."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Suojamuovia saa ilmaiseksi huoltoyhtiön varastosta arkisin kello 9–11.",
+            "Jos ette voi siirtää huonekaluja itse, ilmoittakaa siitä isännöitsijälle viimeistään 28.3., niin järjestämme apua."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Kotona vai poissa?"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Teidän ei tarvitse olla kotona töiden aikana.",
+            "Jos kukaan ei ole paikalla, työntekijät käyttävät yleisavainta.",
+            "Lemmikkejä ei kuitenkaan saa jättää asuntoon yksin, koska ovi on välillä auki."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Melu ja piha"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Töistä kuuluu kovaa ääntä etenkin aamupäivisin.",
+            "Pihalla on töiden aikana kaksi isoa jätelavaa vanhoja ikkunoita varten, eikä niihin saa viedä omia jätteitä.",
+            "Talon eteen ei voi pysäköidä 7.–15.4., koska kuorma-autot tarvitsevat tilaa."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Kustannukset"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Ikkunoiden vaihto ei nosta vastiketta tänä vuonna.",
+            "Taloyhtiö maksaa työt säästöillään."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Uudet ikkunat"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Uudet ikkunat avataan eri tavalla kuin vanhat.",
+            "Siksi jokainen asunto saa käyttöohjeen, ja huoltoyhtiö esittelee ikkunoita pihalla torstaina 17.4. kello 17."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Terveisin isännöitsijä Laura Mäkelä"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-housing-ikkunat-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Mikä on tiedotteen tarkoitus?",
+          "options": [
+            {
+              "text_fi": "Kertoa remontin aikataulusta ja valmisteluista",
+              "why_uk": "Майже весь текст про дні робіт і підготовку: графік, меблі, тварини."
+            },
+            {
+              "text_fi": "Kertoa, miksi lämmitys on kallistunut",
+              "trap": "part",
+              "why_uk": "Про опалення є одне речення: це лише причина заміни вікон."
+            },
+            {
+              "text_fi": "Kysyä, haluavatko asukkaat taloon uudet ikkunat",
+              "trap": "opposite",
+              "why_uk": "Нічого не питають: рішення вже ухвалено, вікна замінять у всіх."
+            }
+          ],
+          "evidence_fi": "Kaikkien asuntojen ikkunat vaihdetaan huhtikuussa."
+        },
+        {
+          "id": "long-housing-ikkunat-2",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Asut B-rapussa. Mitä tiedät omasta aikataulustasi?",
+          "options": [
+            {
+              "text_fi": "Työt tehdään keskiviikkona tai torstaina",
+              "why_uk": "У таблиці навпроти B стоїть ke–to, тобто середа й четвер."
+            },
+            {
+              "text_fi": "Työntekijät tulevat asuntoosi kello 8",
+              "trap": "word",
+              "why_uk": "О 8-й починається робочий день у будинку. Точної години для квартири не обіцяють."
+            },
+            {
+              "text_fi": "Työt kestävät asunnossasi yhteensä kaksi päivää",
+              "trap": "word",
+              "why_uk": "Два дні — на весь під'їзд, а на одну квартиру йде близько трьох годин."
+            }
+          ],
+          "evidence_fi": "B ke–to 9.–10.4."
+        },
+        {
+          "id": "long-housing-ikkunat-3",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Kaikki asukkaat ovat remonttipäivänä töissä. Kenen pitää silti järjestää jotain sitä päivää varten?",
+          "options": [
+            {
+              "text_fi": "Sen, jolla on koira tai kissa",
+              "why_uk": "Lemmikki — домашня тварина, а двері під час робіт іноді відчинені."
+            },
+            {
+              "text_fi": "Sen, jolla ei ole yleisavainta",
+              "trap": "word",
+              "why_uk": "Yleisavain — ключ, яким користуються працівники. Мешканцям він не потрібен."
+            },
+            {
+              "text_fi": "Kaikkien, koska jonkun pitää olla kotona",
+              "trap": "opposite",
+              "why_uk": "У тексті навпаки: бути вдома не обов'язково."
+            }
+          ],
+          "evidence_fi": "Lemmikkejä ei kuitenkaan saa jättää asuntoon yksin, koska ovi on välillä auki."
+        },
+        {
+          "id": "long-housing-ikkunat-4",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Taloyhtiöllä on jo rahat uusiin ikkunoihin.",
+          "answer": true,
+          "trap": "word",
+          "why_uk": "«Säästöillään» — своїми заощадженнями: гроші вже зібрано, тож плата цього року не зростає.",
+          "evidence_fi": "Taloyhtiö maksaa työt säästöillään."
+        },
+        {
+          "id": "long-housing-ikkunat-5",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Et pysty siirtämään raskasta kirjahyllyä. Mitä teet?",
+          "options": [
+            {
+              "text_fi": "Kerron siitä isännöitsijälle maaliskuussa",
+              "why_uk": "Повідомити треба до 28.3., тоді допоможуть."
+            },
+            {
+              "text_fi": "Haen apua varastosta kello 9–11",
+              "trap": "word",
+              "why_uk": "На складі в ці години дають лише захисну плівку."
+            },
+            {
+              "text_fi": "Pyydän työntekijöitä siirtämään sen työpäivänä",
+              "trap": "outside",
+              "why_uk": "У тексті такого немає: про допомогу домовляються заздалегідь, до 28.3."
+            }
+          ],
+          "evidence_fi": "Jos ette voi siirtää huonekaluja itse, ilmoittakaa siitä isännöitsijälle viimeistään 28.3., niin järjestämme apua."
+        },
+        {
+          "id": "long-housing-ikkunat-6",
+          "type": "open",
+          "kind": "detail",
+          "prompt_fi": "Miksi sängyt ja sohvat pitää peittää?",
+          "model_answer_fi": "Koska työstä tulee pölyä.",
+          "evidence_fi": "Peittäkää sängyt ja sohvat, sillä työstä tulee pölyä."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "vetää",
+          "gloss_uk": "тягне холодом",
+          "base_uk": "vetää — тягнути, дути (про протяг)"
+        },
+        {
+          "term_fi": "lämmityskulut",
+          "gloss_uk": "витрати на опалення",
+          "base_uk": "kulut — витрати"
+        },
+        {
+          "term_fi": "päättyvät",
+          "gloss_uk": "закінчуються",
+          "base_uk": "päättyä — закінчуватися"
+        },
+        {
+          "term_fi": "Peittäkää",
+          "gloss_uk": "накрийте",
+          "base_uk": "peittää — накривати"
+        },
+        {
+          "term_fi": "isännöitsijälle",
+          "gloss_uk": "управителю будинку",
+          "base_uk": "isännöitsijä — управитель будинку"
+        },
+        {
+          "term_fi": "yleisavainta",
+          "gloss_uk": "загальний ключ (до всіх квартир)",
+          "base_uk": "yleisavain — універсальний ключ"
+        },
+        {
+          "term_fi": "vastiketta",
+          "gloss_uk": "щомісячний внесок власника",
+          "base_uk": "vastike — внесок на утримання будинку"
+        },
+        {
+          "term_fi": "säästöillään",
+          "gloss_uk": "своїми заощадженнями",
+          "base_uk": "säästö — заощадження, економія"
+        }
+      ],
+      "tip_uk": "В оголошенні спершу шукай, що маєш зробити саме ти й до якого дня. Причини й подробиці — потім.",
+      "own_fi": "Kotonasi vaihdetaan ikkunat. Olet sinä päivänä töissä, ja sinulla on kissa. Kirjoita isännöitsijälle viesti (40–60 sanaa): kerro, missä rapussa asut, mikä ongelmasi on ja mitä ehdotat.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:fbe81a5c98f6985dacb2e61d16e93cb5879697733e4199e48729ba81b35222f4"
+      }
+    },
+    {
+      "id": "long-services-lamppu",
+      "level": "B1",
+      "theme": "services",
+      "genre": "email",
+      "genre_uk": "Листування з магазином",
+      "title_fi": "Tilaus 48213: väärä tuote",
+      "from_fi": "Kaksi sähköpostiviestiä",
+      "word_count": 250,
+      "blocks": [
+        {
+          "kind": "meta",
+          "rows_fi": [
+            [
+              "Lähettäjä",
+              "Olena Koval"
+            ],
+            [
+              "Vastaanottaja",
+              "Kotivalo Oy, asiakaspalvelu"
+            ],
+            [
+              "Aihe",
+              "Tilaus 48213: väärä tuote"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Hei,",
+            "tilasin teiltä 2.10. pöytälampun, jonka hinta oli 59 euroa.",
+            "Paketti tuli eilen, mutta siinä oli lattialamppu.",
+            "Lisäksi lampun jalassa on naarmu.",
+            "Liitän mukaan kaksi kuvaa, joista näette lampun ja naarmun.",
+            "Olen tilannut teiltä ennenkin, ja kaikki on aina ollut kunnossa.",
+            "Tarvitsen pöytälampun ennen viikonloppua, koska se on lahja ystävälleni.",
+            "Voitteko lähettää oikean lampun nopeasti, vai onko parempi, että ostan sen jostain muualta?",
+            "Ja miten palautan väärän lampun?"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Ystävällisin terveisin",
+            "Olena Koval"
+          ]
+        },
+        {
+          "kind": "meta",
+          "rows_fi": [
+            [
+              "Lähettäjä",
+              "Kotivalo Oy, asiakaspalvelu"
+            ],
+            [
+              "Vastaanottaja",
+              "Olena Koval"
+            ],
+            [
+              "Aihe",
+              "Vs: Tilaus 48213: väärä tuote"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Hei Olena,",
+            "kiitos viestistäsi ja anteeksi virheemme.",
+            "Varastossa oli vierekkäin kaksi melkein samanlaista laatikkoa, ja ne menivät sekaisin.",
+            "Olemme nyt muuttaneet hyllyjen järjestystä, jotta sama ei tapahdu uudelleen.",
+            "Valitettavasti pöytälamppu on nyt loppu verkkokaupasta, ja uusi erä tulee vasta ensi viikon tiistaina.",
+            "Emme siis ehdi toimittaa sitä sinulle ennen viikonloppua."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Sinulla on kaksi vaihtoehtoa:"
+          ]
+        },
+        {
+          "kind": "list",
+          "sentences_fi": [
+            "Palautamme lampun hinnan kolmen arkipäivän kuluessa.",
+            "Voit hakea samanlaisen lampun Tampereen myymälästämme, jossa niitä on vielä muutama jäljellä."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Jos valitset myymälän, varaamme lampun sinulle perjantaihin asti.",
+            "Myymälä on aivan rautatieaseman vieressä, ja se on auki arkisin kello 10–19.",
+            "Ota mukaan tilausnumero.",
+            "Sinun ei tarvitse maksaa uudelleen, ja paketoimme lampun lahjaksi, jos haluat.",
+            "Lattialamppua sinun ei tarvitse lähettää takaisin, vaan saat pitää sen ilmaiseksi.",
+            "Naarmuista lamppua emme voi enää myydä.",
+            "Koska lamppu jää sinulle, emme voi antaa naarmusta erikseen hyvitystä.",
+            "Toimituskulut, 6,90 euroa, palautamme sinulle joka tapauksessa.",
+            "Kerrothan meille, kumman vaihtoehdon valitset."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Ystävällisin terveisin",
+            "Mikko Salo, asiakaspalvelu"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-services-lamppu-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Miksi Olena kirjoittaa yritykselle?",
+          "options": [
+            {
+              "text_fi": "Hän sai väärän lampun ja tarvitsee oikean pian",
+              "why_uk": "У пакунку була інша лампа, а правильна потрібна до вихідних: це подарунок."
+            },
+            {
+              "text_fi": "Lampussa on naarmu, ja hän haluaa sen takia alennusta",
+              "trap": "part",
+              "why_uk": "Подряпину Olena згадує, але знижки не просить. Головне — не та лампа."
+            },
+            {
+              "text_fi": "Paketti ei ole vielä tullut",
+              "trap": "opposite",
+              "why_uk": "Пакунок уже прийшов: «Paketti tuli eilen»."
+            }
+          ],
+          "evidence_fi": "Paketti tuli eilen, mutta siinä oli lattialamppu."
+        },
+        {
+          "id": "long-services-lamppu-2",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Mistä virhe johtui?",
+          "options": [
+            {
+              "text_fi": "Varastossa oli kaksi samannäköistä laatikkoa",
+              "why_uk": "«Menivät sekaisin» — їх переплутали, бо коробки були майже однакові."
+            },
+            {
+              "text_fi": "Olena tilasi vahingossa väärän lampun",
+              "trap": "opposite",
+              "why_uk": "Olena замовляла настільну лампу. Помилку магазин визнає своєю."
+            },
+            {
+              "text_fi": "Pöytälamppu oli loppu varastosta",
+              "trap": "word",
+              "why_uk": "Лампа закінчилася тепер, але помилка сталася не через це."
+            }
+          ],
+          "evidence_fi": "Varastossa oli vierekkäin kaksi melkein samanlaista laatikkoa, ja ne menivät sekaisin."
+        },
+        {
+          "id": "long-services-lamppu-3",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Olena haluaa antaa lampun lahjaksi lauantaina. Mitä hänen kannattaa tehdä?",
+          "options": [
+            {
+              "text_fi": "Hakea lamppu Tampereelta viimeistään perjantaina",
+              "why_uk": "Лише магазин у Тампере має лампу до вихідних і тримає її до п'ятниці."
+            },
+            {
+              "text_fi": "Odottaa uutta erää",
+              "trap": "word",
+              "why_uk": "Нова партія прийде аж наступного вівторка, уже після вихідних."
+            },
+            {
+              "text_fi": "Pyytää yritystä lähettämään lamppu kotiin",
+              "trap": "opposite",
+              "why_uk": "Магазин пише, що до вихідних доставити не встигне."
+            }
+          ],
+          "evidence_fi": "Jos valitset myymälän, varaamme lampun sinulle perjantaihin asti."
+        },
+        {
+          "id": "long-services-lamppu-4",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Olenan pitää lähettää lattialamppu takaisin yritykselle.",
+          "answer": false,
+          "trap": "opposite",
+          "why_uk": "«Ei tarvitse lähettää» — не треба надсилати: лампу можна залишити собі.",
+          "evidence_fi": "Lattialamppua sinun ei tarvitse lähettää takaisin, vaan saat pitää sen ilmaiseksi."
+        },
+        {
+          "id": "long-services-lamppu-5",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Minkä summan Olena saa takaisin, vaikka hän hakisi lampun myymälästä?",
+          "options": [
+            {
+              "text_fi": "Toimituskulut",
+              "why_uk": "«Joka tapauksessa» — у будь-якому разі, хай що Olena вибере."
+            },
+            {
+              "text_fi": "Lampun hinnan, 59 euroa",
+              "trap": "part",
+              "why_uk": "Ціну лампи повертають лише тоді, коли Olena вибере гроші, а не магазин."
+            },
+            {
+              "text_fi": "Hyvityksen naarmusta",
+              "trap": "opposite",
+              "why_uk": "Саме цього магазин дати не може."
+            }
+          ],
+          "evidence_fi": "Toimituskulut, 6,90 euroa, palautamme sinulle joka tapauksessa."
+        },
+        {
+          "id": "long-services-lamppu-6",
+          "type": "open",
+          "kind": "detail",
+          "prompt_fi": "Mitä yritys pyytää Olenaa tekemään?",
+          "model_answer_fi": "Kertomaan, kumman vaihtoehdon hän valitsee.",
+          "evidence_fi": "Kerrothan meille, kumman vaihtoehdon valitset."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "naarmu",
+          "gloss_uk": "подряпина",
+          "base_uk": "naarmu — подряпина"
+        },
+        {
+          "term_fi": "menivät sekaisin",
+          "gloss_uk": "переплуталися",
+          "base_uk": "mennä sekaisin — переплутатися"
+        },
+        {
+          "term_fi": "erä",
+          "gloss_uk": "партія (товару)",
+          "base_uk": "erä — партія, порція"
+        },
+        {
+          "term_fi": "toimittaa",
+          "gloss_uk": "доставити",
+          "base_uk": "toimittaa — доставляти"
+        },
+        {
+          "term_fi": "kuluessa",
+          "gloss_uk": "протягом"
+        },
+        {
+          "term_fi": "jäljellä",
+          "gloss_uk": "(ще) лишилося",
+          "base_uk": "olla jäljellä — лишатися"
+        },
+        {
+          "term_fi": "hyvitystä",
+          "gloss_uk": "компенсацію",
+          "base_uk": "hyvitys — компенсація, відшкодування"
+        },
+        {
+          "term_fi": "joka tapauksessa",
+          "gloss_uk": "у будь-якому разі"
+        }
+      ],
+      "tip_uk": "У листуванні тримай окремо, хто про що просить і що саме пропонує інша сторона. Питання часто перевіряють, чи не сплутано ці ролі.",
+      "own_fi": "Olet Olena. Vastaa asiakaspalvelulle (40–60 sanaa): kiitä vastauksesta, kerro, haluatko rahat takaisin vai haetko lampun myymälästä ja miksi, ja kysy yksi asia.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:7c2f16f07e20111460f4bda8d006cd80941994188e5fa36b6271af699f5663ff"
+      }
+    },
+    {
+      "id": "long-health-terveysasema",
+      "level": "B1",
+      "theme": "health",
+      "genre": "guide",
+      "genre_uk": "Інструкція для пацієнтів",
+      "title_fi": "Näin saat hoitoa Lehtolan terveysasemalta",
+      "from_fi": "Lehtolan terveysasema · ohje asiakkaille",
+      "word_count": 231,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Terveysaseman ajanvaraus muuttuu 1. kesäkuuta.",
+            "Tavoitteena on, että kiireellisissä asioissa saat arvion saman päivän aikana."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Kiireellinen asia"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Jos tarvitset hoitoa samana päivänä, soita terveysasemalle heti aamulla.",
+            "Puhelimeen vastaa sairaanhoitaja, joka arvioi tilanteesi.",
+            "Jos kaikki hoitajat ovat varattuja, jätä numerosi: soitamme takaisin kahden tunnin kuluessa.",
+            "Hengenvaarassa soita aina hätänumeroon 112."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Asia voi odottaa"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Muissa asioissa voit täyttää lomakkeen verkossa silloin, kun sinulle sopii, vaikka yöllä.",
+            "Hoitaja lukee lomakkeet arkisin ja vastaa viimeistään seuraavana arkipäivänä.",
+            "Moni asia hoituu viestillä, eikä vastaanotolle tarvitse tulla ollenkaan.",
+            "Voit lähettää lomakkeen myös lapsesi tai vanhempasi puolesta, jos sinulla on siihen lupa."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Iltaisin ja viikonloppuisin"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Terveysasema on auki vain arkisin kello 8–16.",
+            "Jos sairastut muuna aikana etkä voi odottaa aamuun, soita päivystysapuun numeroon 116 117.",
+            "Älä lähde päivystykseen soittamatta, sillä puhelimessa saat tietää, onko se tarpeen ja mihin sinun pitää mennä."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Ennen käyntiä"
+        },
+        {
+          "kind": "list",
+          "sentences_fi": [
+            "Ota mukaan henkilökortti ja lista lääkkeistäsi.",
+            "Tule paikalle kymmenen minuuttia ennen aikaasi ja ilmoittaudu automaatilla.",
+            "Jos tarvitset tulkin, kerro siitä jo silloin, kun varaat aikaa: tulkki on sinulle maksuton."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Jos et pääse tulemaan"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Peruuta aikasi viimeistään edellisenä päivänä kello 14.",
+            "Jos jätät ajan peruuttamatta, lähetämme 50 euron laskun.",
+            "Alle 18-vuotiaille laskua ei lähetetä.",
+            "Jos olet kuumeessa, älä tule vastaanotolle ilmoittamatta: moni käynti voidaan muuttaa puheluksi."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Vanha numero"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Vanha ajanvarausnumero toimii vielä kesäkuun loppuun asti.",
+            "Sen jälkeen numerosta kuulee vain nauhoitteen, jossa kerrotaan uusi numero.",
+            "Uusi numero lähetetään myös tekstiviestillä kaikille, jotka ovat antaneet puhelinnumeronsa."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-health-terveysasema-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Mistä ohje ennen kaikkea kertoo?",
+          "options": [
+            {
+              "text_fi": "Siitä, miten hoitoon pääsee",
+              "why_uk": "Кожен розділ пояснює крок: коли дзвонити, коли писати, як підготуватися."
+            },
+            {
+              "text_fi": "Siitä, mitä peruuttamaton aika maksaa",
+              "trap": "part",
+              "why_uk": "Про рахунок ідеться лише в одному розділі: це подробиця, а не тема всього тексту."
+            },
+            {
+              "text_fi": "Siitä, miksi lääkäreitä on liian vähän",
+              "trap": "outside",
+              "why_uk": "Про нестачу лікарів у тексті немає жодного слова."
+            }
+          ],
+          "evidence_fi": "Terveysaseman ajanvaraus muuttuu 1. kesäkuuta."
+        },
+        {
+          "id": "long-health-terveysasema-2",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Soitat aamulla, mutta kaikki hoitajat ovat varattuja. Jätät numerosi. Mitä tapahtuu?",
+          "options": [
+            {
+              "text_fi": "Sinulle soitetaan kahden tunnin sisällä",
+              "why_uk": "«Kahden tunnin kuluessa» — протягом двох годин."
+            },
+            {
+              "text_fi": "Saat vastauksen seuraavana arkipäivänä",
+              "trap": "word",
+              "why_uk": "Так відповідають на форму в інтернеті, а не на дзвінок."
+            },
+            {
+              "text_fi": "Sinun pitää soittaa huomisaamuna uudelleen",
+              "trap": "opposite",
+              "why_uk": "Навпаки: дзвонити ще раз не треба, тобі передзвонять."
+            }
+          ],
+          "evidence_fi": "Jos kaikki hoitajat ovat varattuja, jätä numerosi: soitamme takaisin kahden tunnin kuluessa."
+        },
+        {
+          "id": "long-health-terveysasema-3",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Kenelle verkkolomake sopii parhaiten?",
+          "options": [
+            {
+              "text_fi": "Sille, jonka polvi on ollut vähän kipeä jo viikkoja",
+              "why_uk": "Форма — для справ, які можуть почекати день-два."
+            },
+            {
+              "text_fi": "Sille, joka tarvitsee hoitoa vielä tänään",
+              "trap": "opposite",
+              "why_uk": "З терміновим треба дзвонити вранці, а не писати."
+            },
+            {
+              "text_fi": "Vain sille, joka on hereillä yöllä",
+              "trap": "word",
+              "why_uk": "Уночі форму теж можна заповнити, але не лише вночі: коли зручно."
+            }
+          ],
+          "evidence_fi": "Muissa asioissa voit täyttää lomakkeen verkossa silloin, kun sinulle sopii, vaikka yöllä."
+        },
+        {
+          "id": "long-health-terveysasema-4",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Tulkkia pitää pyytää ennen käyntiä.",
+          "answer": true,
+          "trap": "word",
+          "why_uk": "«Jo silloin, kun varaat aikaa» — ще тоді, коли записуєшся, тобто до візиту.",
+          "evidence_fi": "Jos tarvitset tulkin, kerro siitä jo silloin, kun varaat aikaa: tulkki on sinulle maksuton."
+        },
+        {
+          "id": "long-health-terveysasema-5",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Aikasi on torstaina kello 10. Milloin voit vielä peruuttaa sen ilman laskua?",
+          "options": [
+            {
+              "text_fi": "Keskiviikkona kello 13",
+              "why_uk": "Останній строк — напередодні до 14-ї."
+            },
+            {
+              "text_fi": "Keskiviikkona kello 16",
+              "trap": "part",
+              "why_uk": "День правильний, але після 14-ї вже пізно."
+            },
+            {
+              "text_fi": "Torstaina kello 8",
+              "trap": "word",
+              "why_uk": "«Edellisenä päivänä» — напередодні, а не вранці того самого дня."
+            }
+          ],
+          "evidence_fi": "Peruuta aikasi viimeistään edellisenä päivänä kello 14."
+        },
+        {
+          "id": "long-health-terveysasema-6",
+          "type": "open",
+          "kind": "detail",
+          "prompt_fi": "Mitä käynnille pitää ottaa mukaan?",
+          "model_answer_fi": "Henkilökortti ja lista lääkkeistä.",
+          "evidence_fi": "Ota mukaan henkilökortti ja lista lääkkeistäsi."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "arvion",
+          "gloss_uk": "оцінку (стану)",
+          "base_uk": "arvio — оцінка"
+        },
+        {
+          "term_fi": "Hengenvaarassa",
+          "gloss_uk": "у разі загрози життю",
+          "base_uk": "hengenvaara — загроза життю"
+        },
+        {
+          "term_fi": "vastaanotolle",
+          "gloss_uk": "на прийом",
+          "base_uk": "vastaanotto — прийом (у лікаря)"
+        },
+        {
+          "term_fi": "ilmoittaudu",
+          "gloss_uk": "зареєструйся",
+          "base_uk": "ilmoittautua — реєструватися, записуватися"
+        },
+        {
+          "term_fi": "tulkin",
+          "gloss_uk": "перекладача (усного)",
+          "base_uk": "tulkki — усний перекладач"
+        },
+        {
+          "term_fi": "Peruuta",
+          "gloss_uk": "скасуй",
+          "base_uk": "peruuttaa — скасовувати"
+        },
+        {
+          "term_fi": "nauhoitteen",
+          "gloss_uk": "записане повідомлення",
+          "base_uk": "nauhoite — запис"
+        },
+        {
+          "term_fi": "päivystykseen",
+          "gloss_uk": "до невідкладної допомоги",
+          "base_uk": "päivystys — невідкладна допомога"
+        }
+      ],
+      "tip_uk": "В інструкції кожен підзаголовок — окремий випадок. Спершу знайди свій випадок, а тоді читай лише про нього.",
+      "own_fi": "Sinulla on aika terveysasemalle torstaina, mutta et pääse tulemaan. Kirjoita viesti (40–60 sanaa): peruuta aikasi, kerro syy, pyydä uutta aikaa ja kerro, milloin sinulle sopii.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:d27f54c1a47231623ee5b4f051dcaa48d9a3c10dfc3fccbb837c6884b4035b9b"
+      }
+    },
+    {
+      "id": "long-travel-yojuna",
+      "level": "B1",
+      "theme": "travel",
+      "genre": "blog",
+      "genre_uk": "Блог про подорож",
+      "title_fi": "Yöjunalla pohjoiseen",
+      "from_fi": "Matkablogi · Katja Virta",
+      "word_count": 230,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Olen aina lentänyt Lappiin, koska se on nopeaa.",
+            "Viime helmikuussa päätin kokeilla yöjunaa.",
+            "Ystäväni piti ideaa outona: kaksitoista tuntia junassa!",
+            "Varasin matkan kolme viikkoa etukäteen, sillä halvimmat hytit myydään nopeasti loppuun."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Juna lähti Helsingistä vähän ennen iltakahdeksaa.",
+            "Olin varannut hytin, jossa oli kaksi sänkyä, pieni pöytä ja pistorasia.",
+            "Hytti oli pienempi kuin kuvissa, eikä matkalaukulle ollut oikein paikkaa.",
+            "Koska matkustin yksin, nostin sen yläsängylle.",
+            "Suihku ja vessa olivat käytävällä, mutta ne olivat siistejä, eikä niihin tarvinnut jonottaa."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Illalla menin ravintolavaunuun, ja siitä tuli matkan paras osa.",
+            "Tilasin keiton, joka ei ollut mitenkään erikoinen, mutta seura oli.",
+            "Samassa pöydässä istui eläkkeellä oleva opettaja, joka oli matkustanut samaa reittiä jo neljäkymmentä vuotta.",
+            "Vieressämme oli perhe, joka oli ensimmäistä kertaa matkalla katsomaan lunta.",
+            "Juttelimme melkein puoleenyöhön, vaikka en yleensä puhu tuntemattomille."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Nukkuminen ei ollut yhtä helppoa.",
+            "Juna heilui, ja heräsin jokaisella asemalla.",
+            "Seuraavalla kerralla otan mukaan korvatulpat.",
+            "Aamulla avasin verhon ja näin lumisen metsän, jonka takaa aurinko nousi.",
+            "Silloin unohdin, että olin nukkunut vain neljä tuntia."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Kannattaako yöjuna?"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Jos sinulla on vain viikonloppu aikaa, en suosittele sitä.",
+            "Hinnassa ei ollut suurta eroa: hytti maksoi lähes saman verran kuin lennot.",
+            "Säästin kuitenkin yhden hotelliyön, ja aamukahdeksalta olin jo perillä keskellä kaupunkia."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Paluumatkalle olin ostanut lentolipun.",
+            "Itse lento kesti puolitoista tuntia.",
+            "Kun laskin mukaan bussin, turvatarkastuksen ja odottamisen, aikaa meni kuitenkin melkein kuusi tuntia, eikä kukaan puhunut kenenkään kanssa.",
+            "Kun istuin koneessa, huomasin ikävöiväni ravintolavaunua."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-travel-yojuna-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Mitä Katja ajattelee yöjunamatkastaan?",
+          "options": [
+            {
+              "text_fi": "Matka kannatti, vaikka hän nukkui huonosti",
+              "why_uk": "Katja з теплом згадує потяг навіть у літаку, хоча сну було мало."
+            },
+            {
+              "text_fi": "Matka oli pettymys, koska hän heräsi monta kertaa",
+              "trap": "part",
+              "why_uk": "Прокидання — одна незручність, а не загальне враження."
+            },
+            {
+              "text_fi": "Yöjuna sopii parhaiten lyhyelle viikonloppumatkalle",
+              "trap": "opposite",
+              "why_uk": "Саме на вихідні Katja нічний потяг не радить."
+            }
+          ],
+          "evidence_fi": "Kun istuin koneessa, huomasin ikävöiväni ravintolavaunua."
+        },
+        {
+          "id": "long-travel-yojuna-2",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Miksi ravintolavaunu oli Katjasta matkan paras osa?",
+          "options": [
+            {
+              "text_fi": "Hän tutustui siellä muihin matkustajiin",
+              "why_uk": "Розмовляли майже до півночі, хоч зазвичай із незнайомими Katja не говорить."
+            },
+            {
+              "text_fi": "Ruoka oli siellä hyvää ja halpaa",
+              "trap": "opposite",
+              "why_uk": "Суп був звичайнісінький: «ei ollut mitenkään erikoinen». Сподобалася компанія."
+            },
+            {
+              "text_fi": "Sieltä näki auringon nousevan metsän takaa",
+              "trap": "word",
+              "why_uk": "Схід сонця Katja бачить зранку, відсунувши штору, а не у вагоні-ресторані."
+            }
+          ],
+          "evidence_fi": "Juttelimme melkein puoleenyöhön, vaikka en yleensä puhu tuntemattomille."
+        },
+        {
+          "id": "long-travel-yojuna-3",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Mitä Katja aikoo tehdä seuraavalla kerralla toisin?",
+          "options": [
+            {
+              "text_fi": "Ottaa mukaan jotain, mikä auttaa nukkumaan",
+              "why_uk": "Korvatulpat — беруші: щоб не прокидатися від шуму."
+            },
+            {
+              "text_fi": "Varata hytin, jossa on oma suihku",
+              "trap": "word",
+              "why_uk": "Душ був у коридорі, і це Katja не заважало."
+            },
+            {
+              "text_fi": "Matkustaa päivällä",
+              "trap": "outside",
+              "why_uk": "Про денний потяг у тексті не йдеться."
+            }
+          ],
+          "evidence_fi": "Seuraavalla kerralla otan mukaan korvatulpat."
+        },
+        {
+          "id": "long-travel-yojuna-4",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Katjan hytissä oli oma vessa.",
+          "answer": false,
+          "trap": "opposite",
+          "why_uk": "Туалет був «käytävällä» — у коридорі.",
+          "evidence_fi": "Suihku ja vessa olivat käytävällä, mutta ne olivat siistejä, eikä niihin tarvinnut jonottaa."
+        },
+        {
+          "id": "long-travel-yojuna-5",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Missä asiassa Katja säästi rahaa?",
+          "options": [
+            {
+              "text_fi": "Hänen ei tarvinnut maksaa hotelliyöstä",
+              "why_uk": "Ніч минула в потязі, тому готель на неї не потрібен."
+            },
+            {
+              "text_fi": "Yöjuna oli paljon halvempi kuin lento",
+              "trap": "opposite",
+              "why_uk": "Ціна була майже така сама, як за літак."
+            },
+            {
+              "text_fi": "Hän matkusti samassa hytissä toisen kanssa",
+              "trap": "opposite",
+              "why_uk": "Katja подорожує без компанії: «matkustin yksin»."
+            }
+          ],
+          "evidence_fi": "Säästin kuitenkin yhden hotelliyön, ja aamukahdeksalta olin jo perillä keskellä kaupunkia."
+        },
+        {
+          "id": "long-travel-yojuna-6",
+          "type": "open",
+          "kind": "detail",
+          "prompt_fi": "Kenelle Katja ei suosittele yöjunaa?",
+          "model_answer_fi": "Sille, jolla on vain viikonloppu aikaa.",
+          "evidence_fi": "Jos sinulla on vain viikonloppu aikaa, en suosittele sitä."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "outona",
+          "gloss_uk": "дивною",
+          "base_uk": "outo — дивний"
+        },
+        {
+          "term_fi": "hytin",
+          "gloss_uk": "купе",
+          "base_uk": "hytti — купе, каюта"
+        },
+        {
+          "term_fi": "käytävällä",
+          "gloss_uk": "у коридорі",
+          "base_uk": "käytävä — коридор, прохід"
+        },
+        {
+          "term_fi": "tuntemattomille",
+          "gloss_uk": "незнайомим",
+          "base_uk": "tuntematon — незнайомий"
+        },
+        {
+          "term_fi": "heilui",
+          "gloss_uk": "хитався",
+          "base_uk": "heilua — хитатися"
+        },
+        {
+          "term_fi": "korvatulpat",
+          "gloss_uk": "беруші",
+          "base_uk": "korvatulppa — беруш"
+        },
+        {
+          "term_fi": "perillä",
+          "gloss_uk": "на місці (приїхавши)"
+        },
+        {
+          "term_fi": "ikävöiväni",
+          "gloss_uk": "що сумую (за чимось)",
+          "base_uk": "ikävöidä — сумувати"
+        }
+      ],
+      "tip_uk": "В особистій розповіді автор хвалить і нарікає впереміш. Загальне враження шукай ближче до кінця, а не в окремій скарзі.",
+      "own_fi": "Kirjoita kommentti Katjan blogiin (40–60 sanaa): kerro omasta matkastasi junalla, bussilla tai lentokoneella, mitä matkalla tapahtui ja miten itse matkustaisit Lappiin.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:6f7c690078e2d9cf217e3d7ddf1d67ca798bdf1dba3573833eae5ff5d80780f7"
+      }
+    },
+    {
+      "id": "long-work-ohjaaja",
+      "level": "B1+",
+      "theme": "work",
+      "genre": "interview",
+      "genre_uk": "Інтерв'ю",
+      "title_fi": "Kokista koulunkäynninohjaajaksi",
+      "from_fi": "Haastattelu · Työ ja arki -lehti",
+      "word_count": 242,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Andrei Morar teki ruokaa ravintoloissa yli kaksikymmentä vuotta.",
+            "Nyt hän on koulunkäynninohjaaja ja auttaa alakoulun oppilaita Itäpuiston koulussa."
+          ]
+        },
+        {
+          "kind": "question",
+          "text_fi": "Miksi vaihdoit alaa 46-vuotiaana?"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Monet luulevat, että kyllästyin ruoanlaittoon, mutta se ei pidä paikkaansa.",
+            "Syy oli työaika.",
+            "Tein töitä iltaisin ja viikonloppuisin, ja tyttäreni kasvoi melkein ilman minua."
+          ]
+        },
+        {
+          "kind": "question",
+          "text_fi": "Miltä opiskelu tuntui pitkän tauon jälkeen?"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Ensimmäiset kuukaudet olivat vaikeita.",
+            "En pelännyt uusia asioita vaan kirjoittamista, sillä olin kirjoittanut suomeksi lähinnä ostoslistoja.",
+            "Onneksi oppilaitoksessa oli paja, jossa opettaja auttoi tehtävien kanssa kaksi kertaa viikossa.",
+            "Nuoremmat opiskelijat taas kysyivät minulta neuvoa harjoittelussa, joten autoimme toisiamme."
+          ]
+        },
+        {
+          "kind": "question",
+          "text_fi": "Miten pärjäsit taloudellisesti?"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Opiskelin oppisopimuksella, eli suurin osa opinnoista oli palkallista työtä koulussa.",
+            "Tulot olivat pienemmät kuin ravintolassa, ja luovuimme autosta kahdeksi vuodeksi.",
+            "Vaimoni mielestä se oli parasta, mitä perheellemme on tapahtunut: aloimme kaikki pyöräillä."
+          ]
+        },
+        {
+          "kind": "question",
+          "text_fi": "Millainen on tavallinen työpäiväsi?"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Aloitan kahdeksalta ja pääsen kotiin kolmelta.",
+            "Autan yhtä luokkaa tunneilla, valvon välitunteja ja istun usein sellaisen oppilaan vieressä, jonka on vaikea keskittyä.",
+            "Opettaja opettaa, ja minä huomaan, kuka on jäänyt jälkeen.",
+            "Parasta on hetki, jolloin lapsi sanoo, ettei tarvitse minua enää."
+          ]
+        },
+        {
+          "kind": "question",
+          "text_fi": "Onko kokin taidoista hyötyä uudessa työssä?"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Enemmän kuin uskoin.",
+            "Keittiössä oppii pysymään rauhallisena, kun kymmenen asiaa tapahtuu yhtä aikaa, ja luokassa on välillä aivan samanlaista.",
+            "Lisäksi pidän kerran viikossa kokkikerhoa, ja siellä hiljaisimmatkin lapset alkavat puhua."
+          ]
+        },
+        {
+          "kind": "question",
+          "text_fi": "Mitä sanoisit muille, jotka harkitsevat alan vaihtoa?"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Älä päätä vain sen perusteella, mitä luet netistä.",
+            "Pyydä päästä tutustumaan työhön yhdeksi päiväksi.",
+            "Minä luulin haluavani vanhusten hoitajaksi, mutta yksi päivä palvelutalossa riitti: se ei ollut minun paikkani."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-work-ohjaaja-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Mikä oli tärkein syy siihen, että Andrei vaihtoi alaa?",
+          "options": [
+            {
+              "text_fi": "Työajat eivät sopineet perheelle",
+              "why_uk": "Він працював вечорами й у вихідні, а донька росла майже без нього."
+            },
+            {
+              "text_fi": "Hän oli kyllästynyt ruoanlaittoon",
+              "trap": "opposite",
+              "why_uk": "Так думають інші, а Andrei каже: «se ei pidä paikkaansa» — це неправда."
+            },
+            {
+              "text_fi": "Hän sai ravintolassa liian pientä palkkaa",
+              "trap": "opposite",
+              "why_uk": "У ресторані він заробляв більше, ніж під час навчання."
+            }
+          ],
+          "evidence_fi": "Tein töitä iltaisin ja viikonloppuisin, ja tyttäreni kasvoi melkein ilman minua."
+        },
+        {
+          "id": "long-work-ohjaaja-2",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Mikä oli Andreille opiskelussa vaikeinta?",
+          "options": [
+            {
+              "text_fi": "Kirjoittaminen suomeksi",
+              "why_uk": "Раніше він писав фінською хіба що списки покупок."
+            },
+            {
+              "text_fi": "Uusien asioiden oppiminen",
+              "trap": "opposite",
+              "why_uk": "«En pelännyt uusia asioita» — нового він якраз не боявся."
+            },
+            {
+              "text_fi": "Työskentely nuorten opiskelijoiden kanssa",
+              "trap": "word",
+              "why_uk": "Молодші студенти в тексті є, але труднощів із ними не було: Andrei й вони допомагали одне одному."
+            }
+          ],
+          "evidence_fi": "En pelännyt uusia asioita vaan kirjoittamista, sillä olin kirjoittanut suomeksi lähinnä ostoslistoja."
+        },
+        {
+          "id": "long-work-ohjaaja-3",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Andrei sai opiskeluaikana palkkaa.",
+          "answer": true,
+          "trap": "word",
+          "why_uk": "Oppisopimus — навчання на робочому місці з оплатою: «palkallista työtä». Доходи були менші, але були.",
+          "evidence_fi": "Opiskelin oppisopimuksella, eli suurin osa opinnoista oli palkallista työtä koulussa."
+        },
+        {
+          "id": "long-work-ohjaaja-4",
+          "type": "choice",
+          "kind": "opinion",
+          "prompt_fi": "Mitä Andrein vaimo ajattelee siitä, että perhe luopui autosta?",
+          "options": [
+            {
+              "text_fi": "Se muutti perheen arkea hyvään suuntaan",
+              "why_uk": "«Parasta, mitä perheellemme on tapahtunut» — найкраще, що сталося з родиною."
+            },
+            {
+              "text_fi": "Se teki arjesta vaikeaa",
+              "trap": "opposite",
+              "why_uk": "Дружина каже протилежне: усі почали їздити велосипедом."
+            },
+            {
+              "text_fi": "Se oli tarpeen, koska auto oli rikki",
+              "trap": "outside",
+              "why_uk": "Про несправне авто не сказано: від нього відмовилися через менші доходи."
+            }
+          ],
+          "evidence_fi": "Vaimoni mielestä se oli parasta, mitä perheellemme on tapahtunut: aloimme kaikki pyöräillä."
+        },
+        {
+          "id": "long-work-ohjaaja-5",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Miksi Andrei vertaa luokkaa keittiöön?",
+          "options": [
+            {
+              "text_fi": "Molemmissa pitää pysyä rauhallisena",
+              "why_uk": "Десять справ одночасно — і на кухні, і в класі."
+            },
+            {
+              "text_fi": "Lapset tekevät luokassa ruokaa joka päivä",
+              "trap": "word",
+              "why_uk": "Готують лише в гуртку, і то раз на тиждень."
+            },
+            {
+              "text_fi": "Molemmissa työ jatkuu myöhään iltaan",
+              "trap": "opposite",
+              "why_uk": "У школі навпаки: о третій Andrei вже йде додому."
+            }
+          ],
+          "evidence_fi": "Keittiössä oppii pysymään rauhallisena, kun kymmenen asiaa tapahtuu yhtä aikaa, ja luokassa on välillä aivan samanlaista."
+        },
+        {
+          "id": "long-work-ohjaaja-6",
+          "type": "open",
+          "kind": "inference",
+          "prompt_fi": "Miksi Andrei neuvoo tutustumaan työhön ennen päätöstä?",
+          "model_answer_fi": "Koska työ voi olla erilaista kuin kuvittelee. Andrei huomasi yhdessä päivässä, ettei hoitajan työ sovi hänelle.",
+          "evidence_fi": "Minä luulin haluavani vanhusten hoitajaksi, mutta yksi päivä palvelutalossa riitti: se ei ollut minun paikkani."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "kyllästyin",
+          "gloss_uk": "мені набридло",
+          "base_uk": "kyllästyä — втрачати інтерес (до чогось), знудитися"
+        },
+        {
+          "term_fi": "ei pidä paikkaansa",
+          "gloss_uk": "це неправда",
+          "base_uk": "pitää paikkansa — відповідати дійсності"
+        },
+        {
+          "term_fi": "paja",
+          "gloss_uk": "майстерня (допомоги з навчанням)",
+          "base_uk": "paja — майстерня"
+        },
+        {
+          "term_fi": "oppisopimuksella",
+          "gloss_uk": "за договором навчання на роботі",
+          "base_uk": "oppisopimus — договір про навчання на робочому місці"
+        },
+        {
+          "term_fi": "luovuimme",
+          "gloss_uk": "ми відмовилися (від)",
+          "base_uk": "luopua — відмовлятися (від чогось)"
+        },
+        {
+          "term_fi": "harkitsevat",
+          "gloss_uk": "обмірковують",
+          "base_uk": "harkita — обмірковувати"
+        },
+        {
+          "term_fi": "sen perusteella",
+          "gloss_uk": "на підставі того",
+          "base_uk": "peruste — підстава"
+        },
+        {
+          "term_fi": "koulunkäynninohjaaja",
+          "gloss_uk": "помічник учителя, який допомагає учням на уроках",
+          "base_uk": "koulunkäynninohjaaja — помічник учителя"
+        }
+      ],
+      "tip_uk": "В інтерв'ю питання журналіста — готові підзаголовки. За ними швидко видно, де шукати потрібну відповідь.",
+      "own_fi": "Harkitset itsekin alan vaihtoa. Kirjoita Andreille viesti (40–60 sanaa): kerro, mitä teet nyt ja mitä haluaisit tehdä, ja kysy häneltä kaksi asiaa.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:10e8b8fa2f622bed1de3f7331c26eae3e9a457b2155da6c52f07f773b8e3a033"
+      }
+    },
+    {
+      "id": "long-society-kirjasto",
+      "level": "B1+",
+      "theme": "society",
+      "genre": "opinion",
+      "genre_uk": "Лист до редакції",
+      "title_fi": "Kirjasto on muutakin kuin kirjoja",
+      "from_fi": "Mielipide · paikallislehti",
+      "word_count": 229,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Kaupunki aikoo sulkea Harjulan lähikirjaston syksyllä ja siirtää kirjat keskustaan.",
+            "Suunnitelmaa perustellaan sillä, että lainausten määrä on laskenut neljänneksen viidessä vuodessa.",
+            "Luku pitää varmasti paikkansa, mutta se kertoo vain pienen osan totuudesta."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Olen käynyt kirjastossa lähes joka viikko kahdentoista vuoden ajan.",
+            "Tänä vuonna en ole lainannut yhtään kirjaa.",
+            "Silti olen viettänyt siellä kymmeniä tunteja: olen täyttänyt hakemuksia, auttanut naapuria verkkopankin kanssa ja harjoitellut suomea kielikahvilassa.",
+            "Tällaisia käyntejä ei laske kukaan.",
+            "Iltapäivisin lukusalissa istuu koululaisia, joiden vanhemmat ovat vielä töissä.",
+            "Kun kadultamme viime talvena katkesivat sähköt, kirjasto oli ainoa paikka, jossa sai ladattua puhelimen."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Kaupungin mukaan asukkaat voivat käyttää pääkirjastoa, jonne on matkaa vain seitsemän kilometriä.",
+            "Autolla se on kymmenen minuuttia.",
+            "Bussilla matka kestää vaihdon takia lähes tunnin, eikä iltaseitsemän jälkeen pääse enää takaisin.",
+            "Kenelle kirjasto siis jää?",
+            "Niille, joilla on auto."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Ymmärrän, että rahaa on vähän, enkä vaadi, että kaikki säilyy ennallaan.",
+            "Kaupunki laskee säästävänsä 140 000 euroa vuodessa.",
+            "Se on paljon, mutta samalla koulun iltapäiväkerho menettäisi tilansa, eikä uuden tilan hinnasta ole puhuttu mitään.",
+            "Siksi ehdotan ratkaisua, joka maksaa vähemmän mutta pitää ovet auki.",
+            "Kirjastossa voisi olla henkilökuntaa kolmena päivänä viikossa, ja muina päivinä sinne pääsisi omalla kirjastokortilla.",
+            "Näin toimitaan jo naapurikunnassa, ja siellä kulut ovat pienentyneet selvästi."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Ennen päätöstä kaupungin pitäisi laskea kävijät eikä vain lainatut kirjat.",
+            "Valtuusto käsittelee asiaa 12. kesäkuuta.",
+            "Toivon, että mahdollisimman moni kertoo valtuutetuille sitä ennen, mihin itse käyttää kirjastoa."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Natalia H., Harjula"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-society-kirjasto-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Mitä kirjoittaja haluaa?",
+          "options": [
+            {
+              "text_fi": "Että kirjasto säilyy pienemmillä kuluilla",
+              "why_uk": "Авторка готова на менше: персонал три дні на тиждень, а в інші дні — вхід за карткою."
+            },
+            {
+              "text_fi": "Että kirjaston toiminnassa ei muutu mitään",
+              "trap": "opposite",
+              "why_uk": "Навпаки: «enkä vaadi, että kaikki säilyy ennallaan»."
+            },
+            {
+              "text_fi": "Että kirjat siirretään keskustaan",
+              "trap": "part",
+              "why_uk": "Це план міста, а не бажання авторки."
+            }
+          ],
+          "evidence_fi": "Kirjastossa voisi olla henkilökuntaa kolmena päivänä viikossa, ja muina päivinä sinne pääsisi omalla kirjastokortilla."
+        },
+        {
+          "id": "long-society-kirjasto-2",
+          "type": "choice",
+          "kind": "opinion",
+          "prompt_fi": "Mitä kirjoittaja ajattelee lainausten määrästä?",
+          "options": [
+            {
+              "text_fi": "Luku on oikea, mutta se ei kerro kaikkea",
+              "why_uk": "«Pitää paikkansa, mutta…» — правда, але лише частина правди."
+            },
+            {
+              "text_fi": "Kaupunki on laskenut lainaukset väärin",
+              "trap": "opposite",
+              "why_uk": "Авторка визнає, що цифра правильна."
+            },
+            {
+              "text_fi": "Määrä on laskenut, koska kirjat ovat vanhoja",
+              "trap": "outside",
+              "why_uk": "Причини падіння в тексті не названо."
+            }
+          ],
+          "evidence_fi": "Luku pitää varmasti paikkansa, mutta se kertoo vain pienen osan totuudesta."
+        },
+        {
+          "id": "long-society-kirjasto-3",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Miksi kirjoittaja kertoo, ettei hän ole lainannut kirjoja?",
+          "options": [
+            {
+              "text_fi": "Hän haluaa näyttää, että kirjastoa tarvitaan muuhunkin",
+              "why_uk": "Далі одразу йде перелік: заяви, банк для сусіда, мовне кафе."
+            },
+            {
+              "text_fi": "Hän ei enää tarvitse kirjastoa",
+              "trap": "opposite",
+              "why_uk": "Авторка провела там десятки годин саме цього року."
+            },
+            {
+              "text_fi": "Hän on tyytymätön kirjaston kirjoihin",
+              "trap": "outside",
+              "why_uk": "Про якість книжок не сказано нічого."
+            }
+          ],
+          "evidence_fi": "Silti olen viettänyt siellä kymmeniä tunteja: olen täyttänyt hakemuksia, auttanut naapuria verkkopankin kanssa ja harjoitellut suomea kielikahvilassa."
+        },
+        {
+          "id": "long-society-kirjasto-4",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Pääkirjastosta pääsee bussilla kotiin Harjulaan vielä kello 20.",
+          "answer": false,
+          "trap": "opposite",
+          "why_uk": "Після сьомої вечора автобуса назад уже немає.",
+          "evidence_fi": "Bussilla matka kestää vaihdon takia lähes tunnin, eikä iltaseitsemän jälkeen pääse enää takaisin."
+        },
+        {
+          "id": "long-society-kirjasto-5",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Millä kirjoittaja perustelee ehdotustaan?",
+          "options": [
+            {
+              "text_fi": "Naapurikunnassa se on tuonut säästöjä",
+              "why_uk": "Там так уже працюють, і витрати помітно зменшилися."
+            },
+            {
+              "text_fi": "Asukkaat alkaisivat maksaa kirjastokortista",
+              "trap": "word",
+              "why_uk": "Картка в тексті є, але платити за неї ніхто не пропонує."
+            },
+            {
+              "text_fi": "Lainausten määrä alkaisi taas nousta",
+              "trap": "outside",
+              "why_uk": "Такого авторка не обіцяє."
+            }
+          ],
+          "evidence_fi": "Näin toimitaan jo naapurikunnassa, ja siellä kulut ovat pienentyneet selvästi."
+        },
+        {
+          "id": "long-society-kirjasto-6",
+          "type": "open",
+          "kind": "detail",
+          "prompt_fi": "Mitä kirjoittaja toivoo lukijoiden tekevän ennen 12. kesäkuuta?",
+          "model_answer_fi": "Kertovan valtuutetuille, mihin he käyttävät kirjastoa.",
+          "evidence_fi": "Toivon, että mahdollisimman moni kertoo valtuutetuille sitä ennen, mihin itse käyttää kirjastoa."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "perustellaan",
+          "gloss_uk": "обґрунтовують",
+          "base_uk": "perustella — обґрунтовувати"
+        },
+        {
+          "term_fi": "lainausten",
+          "gloss_uk": "позичань (книжок)",
+          "base_uk": "lainaus — позичання"
+        },
+        {
+          "term_fi": "neljänneksen",
+          "gloss_uk": "на чверть",
+          "base_uk": "neljännes — чверть"
+        },
+        {
+          "term_fi": "vaihdon",
+          "gloss_uk": "пересадки",
+          "base_uk": "vaihto — пересадка, обмін"
+        },
+        {
+          "term_fi": "säilyy ennallaan",
+          "gloss_uk": "лишається, як було",
+          "base_uk": "säilyä — зберігатися"
+        },
+        {
+          "term_fi": "Valtuusto",
+          "gloss_uk": "міська рада",
+          "base_uk": "valtuusto — рада"
+        },
+        {
+          "term_fi": "valtuutetuille",
+          "gloss_uk": "депутатам міської ради",
+          "base_uk": "valtuutettu — депутат ради"
+        },
+        {
+          "term_fi": "henkilökuntaa",
+          "gloss_uk": "персонал, працівники",
+          "base_uk": "henkilökunta — персонал"
+        }
+      ],
+      "tip_uk": "У тексті-думці розділяй два голоси: що каже автор, а що — той, з ким автор сперечається. Чужу думку часто подають як правильну відповідь.",
+      "own_fi": "Kirjoita lehteen lyhyt vastaus (50–70 sanaa): oletko samaa vai eri mieltä kirjoittajan kanssa? Perustele mielipiteesi ja kerro esimerkki omasta kaupungistasi.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:60a6139eb5cbc2ac253874740c8523aa66ff7be3602f03dfda52d0fb93f3ee59"
+      }
+    },
+    {
+      "id": "long-environment-ruokajate",
+      "level": "B1+",
+      "theme": "environment",
+      "genre": "news",
+      "genre_uk": "Новина",
+      "title_fi": "Vihko ja vaaka vähensivät ruokajätettä",
+      "from_fi": "Paikallisuutiset",
+      "word_count": 230,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Rantakylässä päättyi viime viikolla kokeilu, jossa kolmekymmentä kotitaloutta punnitsi ruokajätteensä neljän kuukauden ajan.",
+            "Kokeilun lopussa ruokaa päätyi roskiin noin kolmanneksen vähemmän kuin alussa."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Alussa osallistujat saivat vaa'an ja vihkon.",
+            "Heille ei annettu mitään neuvoja, vaan heidän piti vain kirjoittaa muistiin, mitä he heittivät pois ja miksi.",
+            "Juuri kirjoittaminen näyttää muuttaneen tottumuksia.",
+            "– Huomasin, että heitin joka sunnuntai roskiin samanlaisen salaattipussin, kertoo Pekka Nieminen.",
+            "– Ostin salaattia, koska halusin olla ihminen, joka syö salaattia."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Eniten roskiin päätyi leipää, kasviksia ja valmiiksi laitettua ruokaa.",
+            "Lihaa heitettiin pois vähän, luultavasti siksi, että se on kallista.",
+            "Tavallisin syy ei ollut vanhentunut päiväys vaan se, että ruokaa oli tehty liikaa.",
+            "Kattilaan laitetaan varmuuden vuoksi vähän enemmän, ja loput unohtuvat jääkaappiin."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Osallistujat keksivät myös omia keinoja.",
+            "Yksi perhe siirsi vanhimmat ruoat jääkaapissa silmien korkeudelle.",
+            "Toinen alkoi viettää torstaisin tähdepäivää, jolloin kauppaan ei mennä lainkaan.",
+            "– Ostoslista auttoi meitä vähemmän kuin luulin, Nieminen sanoo.",
+            "– Tärkeämpää oli katsoa kaappiin, ennen kuin lähtee kotoa."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Kaikissa kodeissa muutos ei onnistunut.",
+            "Kuudessa perheessä jätteen määrä pysyi samana, ja kahdessa se jopa kasvoi.",
+            "Projektipäällikkö Sanna Kallion mukaan syynä olivat usein vuorotyö ja pienet lapset.",
+            "Ruoka-ajat vaihtelevat, eikä kukaan tiedä aamulla, kuka syö illalla kotona."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Kallio muistuttaa myös, että kokeilu oli pieni ja että osallistujat ilmoittautuivat siihen itse.",
+            "– He olivat luultavasti jo valmiiksi kiinnostuneita asiasta, joten tulos ei kerro koko kaupungista."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Syksyllä kokeilu laajenee kahteen kouluun.",
+            "Siellä oppilaat punnitsevat jätteet itse ja saavat ehdottaa muutoksia ruokalistaan."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-environment-ruokajate-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Mikä on uutisen tärkein asia?",
+          "options": [
+            {
+              "text_fi": "Ruokajäte väheni, kun perheet seurasivat sitä itse",
+              "why_uk": "З цього починається новина: родини зважували й записували відходи — і викидати стали на третину менше."
+            },
+            {
+              "text_fi": "Lihaa heitetään pois vähemmän kuin leipää",
+              "trap": "part",
+              "why_uk": "Це правда, але лише одна подробиця з середини."
+            },
+            {
+              "text_fi": "Kokeilu epäonnistui, koska perheillä ei ollut aikaa",
+              "trap": "opposite",
+              "why_uk": "Не вдалося лише в кількох родинах, а загалом відходів поменшало."
+            }
+          ],
+          "evidence_fi": "Kokeilun lopussa ruokaa päätyi roskiin noin kolmanneksen vähemmän kuin alussa."
+        },
+        {
+          "id": "long-environment-ruokajate-2",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Mikä auttoi perheitä muuttamaan tapojaan?",
+          "options": [
+            {
+              "text_fi": "Se, että he tekivät muistiinpanoja jätteestä",
+              "why_uk": "«Tehdä muistiinpanoja» — робити нотатки. У тексті: «juuri kirjoittaminen»."
+            },
+            {
+              "text_fi": "Neuvot, jotka he saivat alussa",
+              "trap": "opposite",
+              "why_uk": "Порад якраз не давали: лише ваги й зошит."
+            },
+            {
+              "text_fi": "Se, että he säästivät ruoassa paljon rahaa",
+              "trap": "outside",
+              "why_uk": "Про заощаджені гроші в новині не сказано."
+            }
+          ],
+          "evidence_fi": "Juuri kirjoittaminen näyttää muuttaneen tottumuksia."
+        },
+        {
+          "id": "long-environment-ruokajate-3",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Miksi ruokaa päätyi useimmiten roskiin?",
+          "options": [
+            {
+              "text_fi": "Sitä oli laitettu liian paljon",
+              "why_uk": "Найчастіша причина — наготували забагато."
+            },
+            {
+              "text_fi": "Sen päiväys oli vanhentunut",
+              "trap": "opposite",
+              "why_uk": "«Ei ollut vanhentunut päiväys vaan…» — не термін, а інше."
+            },
+            {
+              "text_fi": "Se oli ollut liian kallista",
+              "trap": "word",
+              "why_uk": "«Kallista» сказано про м'ясо, і якраз його викидали мало."
+            }
+          ],
+          "evidence_fi": "Tavallisin syy ei ollut vanhentunut päiväys vaan se, että ruokaa oli tehty liikaa."
+        },
+        {
+          "id": "long-environment-ruokajate-4",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Ruokajäte väheni kaikissa perheissä.",
+          "answer": false,
+          "trap": "opposite",
+          "why_uk": "У шести родинах кількість не змінилася, а у двох навіть зросла.",
+          "evidence_fi": "Kuudessa perheessä jätteen määrä pysyi samana, ja kahdessa se jopa kasvoi."
+        },
+        {
+          "id": "long-environment-ruokajate-5",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Miksi tulos ei Sanna Kallion mielestä kerro koko kaupungista?",
+          "options": [
+            {
+              "text_fi": "Aihe kiinnosti osallistujia jo ennestään",
+              "why_uk": "Учасники зголосилися самі, тож це не випадкові мешканці."
+            },
+            {
+              "text_fi": "Perheissä oli pieniä lapsia ja vuorotyöntekijöitä",
+              "trap": "part",
+              "why_uk": "Цим Kallio пояснює, чому в декого не вийшло, а не межі самого дослідження."
+            },
+            {
+              "text_fi": "Kaupunki ei halunnut osallistua kokeiluun",
+              "trap": "outside",
+              "why_uk": "Про ставлення міста нічого не сказано."
+            }
+          ],
+          "evidence_fi": "– He olivat luultavasti jo valmiiksi kiinnostuneita asiasta, joten tulos ei kerro koko kaupungista."
+        },
+        {
+          "id": "long-environment-ruokajate-6",
+          "type": "open",
+          "kind": "inference",
+          "prompt_fi": "Mitä Pekka huomasi omista ostoksistaan?",
+          "model_answer_fi": "Hän osti salaattia joka viikko, mutta ei syönyt sitä.",
+          "evidence_fi": "– Huomasin, että heitin joka sunnuntai roskiin samanlaisen salaattipussin, kertoo Pekka Nieminen."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "kokeilu",
+          "gloss_uk": "експеримент, проба",
+          "base_uk": "kokeilu — спроба, експеримент"
+        },
+        {
+          "term_fi": "kotitaloutta",
+          "gloss_uk": "домогосподарств",
+          "base_uk": "kotitalous — домогосподарство"
+        },
+        {
+          "term_fi": "punnitsi",
+          "gloss_uk": "зважувало",
+          "base_uk": "punnita — зважувати"
+        },
+        {
+          "term_fi": "kolmanneksen",
+          "gloss_uk": "на третину",
+          "base_uk": "kolmannes — третина"
+        },
+        {
+          "term_fi": "tottumuksia",
+          "gloss_uk": "звички",
+          "base_uk": "tottumus — звичка"
+        },
+        {
+          "term_fi": "vanhentunut",
+          "gloss_uk": "прострочений",
+          "base_uk": "vanhentua — застарівати, втрачати термін"
+        },
+        {
+          "term_fi": "vaihtelevat",
+          "gloss_uk": "бувають різні",
+          "base_uk": "vaihdella — змінюватися, бути різним"
+        },
+        {
+          "term_fi": "laajenee",
+          "gloss_uk": "розшириться",
+          "base_uk": "laajeta — розширюватися"
+        }
+      ],
+      "tip_uk": "У новині головне стоїть на початку. Далі йдуть цитати, винятки й застереження: саме про них питають найхитріше.",
+      "own_fi": "Kirjoita naapuruston ryhmään viesti (40–60 sanaa): kerro, mitä ruokaa sinulta jää useimmin yli, mitä teet sille, ja anna muille yksi neuvo.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:9b406d5090ee4adf63cc376482e942346aefc06d41962ce06edb402c27a4b379"
+      }
+    },
+    {
+      "id": "long-culture-puhelimet",
+      "level": "B1+",
+      "theme": "culture",
+      "genre": "two-opinions",
+      "genre_uk": "Дві думки",
+      "title_fi": "Saako konsertissa kuvata?",
+      "from_fi": "Kaksi mielipidettä · kulttuurisivut",
+      "word_count": 235,
+      "blocks": [
+        {
+          "kind": "heading",
+          "text_fi": "Riikka: Puhelimet narikkaan"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Kävin lokakuussa konsertissa, jota olin odottanut puoli vuotta.",
+            "Näin lavan koko illan edessäni seisovan miehen puhelimen näytöltä.",
+            "En ollut maksanut siitä.",
+            "Konsertti on minulle yksi harvoista hetkistä, jolloin kukaan ei tavoita minua."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Siksi toivon, että puhelimet jätettäisiin narikkaan, kuten eräässä teatterissa jo tehdään.",
+            "Siellä ihmiset alkoivat väliajalla jutella keskenään, kun kukaan ei voinut selata puhelintaan.",
+            "Joku sanoo varmasti, ettei aikuisilta ihmisiltä saa kieltää mitään.",
+            "Samaa sanottiin aikoinaan tupakoinnista ravintoloissa, eikä kukaan enää kaipaa sitä.",
+            "Kun kuvaa, katsoo konserttia kuin se olisi jo ohi.",
+            "En siis halua vain kieltää, vaan saada jotain tilalle: hetken, jonka tuhat ihmistä kokee yhtä aikaa."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Samuli: Kielto menee liian pitkälle"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Ymmärrän, että jatkuva kuvaaminen ärsyttää.",
+            "Itse kuvaan ensimmäisen kappaleen ja laitan puhelimen sitten taskuun.",
+            "Narikka on kuitenkin huono ratkaisu.",
+            "Minulla on seitsemänvuotias lapsi, ja lastenhoitajan pitää pystyä tavoittamaan minut.",
+            "Moni tarvitsee puhelinta myös terveytensä takia.",
+            "Lisäksi narikan eteen syntyy jonoja.",
+            "Viime keväällä jonotin takkiani puoli tuntia, enkä halua jonottaa samalla tavalla puhelinta."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Lyhyestä videosta on myös iloa.",
+            "En olisi koskaan löytänyt suosikkibändiäni, jos ystäväni ei olisi lähettänyt minulle pätkää keikalta.",
+            "Säännöt toimivat, kun ne tuntuvat reiluilta.",
+            "Usein riittää, että esiintyjä pyytää itse: olen nähnyt, miten koko sali laittoi puhelimet pois yhden lauseen jälkeen.",
+            "Ehdotan, että kuvata saa yhden kappaleen ajan, ja sen jälkeen näytöt pimenevät."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Toimitus: Mitä sinä ajattelet?"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Lähetä meille oma mielipiteesi sunnuntaihin mennessä.",
+            "Kirjoita enintään sata sanaa ja kerro myös ikäsi.",
+            "Julkaisemme parhaat tekstit ensi viikolla."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-culture-puhelimet-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Mistä Riikka ja Samuli ovat samaa mieltä?",
+          "options": [
+            {
+              "text_fi": "Jatkuva kuvaaminen häiritsee muita",
+              "why_uk": "Riikka через це бачила сцену лише на чужому екрані, а Samuli теж розуміє, що це дратує."
+            },
+            {
+              "text_fi": "Puhelimet pitäisi jättää narikkaan",
+              "trap": "part",
+              "why_uk": "Так вважає лише Riikka. Samuli проти."
+            },
+            {
+              "text_fi": "Konsertissa saisi kuvata yhden kappaleen",
+              "trap": "part",
+              "why_uk": "Це пропозиція лише Samuli."
+            }
+          ],
+          "evidence_fi": "Ymmärrän, että jatkuva kuvaaminen ärsyttää."
+        },
+        {
+          "id": "long-culture-puhelimet-2",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Mitä Riikka tarkoittaa, kun hän sanoo: ”En ollut maksanut siitä”?",
+          "options": [
+            {
+              "text_fi": "Hän olisi halunnut nähdä lavan kunnolla",
+              "why_uk": "Платила за концерт, а дивилася на чужий екран."
+            },
+            {
+              "text_fi": "Hän oli saanut lipun lahjaksi",
+              "trap": "word",
+              "why_uk": "Слово «maksaa» тут не про квиток у подарунок: Riikka нарікає на те, що побачила."
+            },
+            {
+              "text_fi": "Lippu oli hänestä liian kallis",
+              "trap": "outside",
+              "why_uk": "Про ціну квитка нічого не сказано."
+            }
+          ],
+          "evidence_fi": "Näin lavan koko illan edessäni seisovan miehen puhelimen näytöltä."
+        },
+        {
+          "id": "long-culture-puhelimet-3",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Miksi Riikka puhuu tupakoinnista?",
+          "options": [
+            {
+              "text_fi": "Hän uskoo, että uuteen kieltoon totutaan",
+              "why_uk": "Колись і про куріння казали, що забороняти не можна, а тепер ніхто за ним не сумує."
+            },
+            {
+              "text_fi": "Hänestä aikuisilta ei saa kieltää mitään",
+              "trap": "part",
+              "why_uk": "Так, за її словами, скаже «хтось». Вона з цим не згодна."
+            },
+            {
+              "text_fi": "Konserteissa poltetaan hänen mielestään liikaa",
+              "trap": "word",
+              "why_uk": "Про куріння на концертах не йдеться: це лише порівняння."
+            }
+          ],
+          "evidence_fi": "Samaa sanottiin aikoinaan tupakoinnista ravintoloissa, eikä kukaan enää kaipaa sitä."
+        },
+        {
+          "id": "long-culture-puhelimet-4",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Samuli kuvaa itsekin konserteissa, mutta vain vähän.",
+          "answer": true,
+          "trap": "opposite",
+          "why_uk": "Лише першу пісню, а тоді телефон іде в кишеню. Заборону він критикує, але й сам обмежується.",
+          "evidence_fi": "Itse kuvaan ensimmäisen kappaleen ja laitan puhelimen sitten taskuun."
+        },
+        {
+          "id": "long-culture-puhelimet-5",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Miksi Samuli ei halua jättää omaa puhelintaan narikkaan?",
+          "options": [
+            {
+              "text_fi": "Hoitajan pitää saada häneen tarvittaessa yhteys",
+              "why_uk": "«Tavoittaa» — додзвонитися, знайти: з дитиною лишається няня."
+            },
+            {
+              "text_fi": "Hän haluaa lähettää konsertista videoita ystävilleen",
+              "trap": "word",
+              "why_uk": "Відео надіслав йому друг, і це аргумент на користь зйомки, а не проти гардероба."
+            },
+            {
+              "text_fi": "Hän pelkää, että puhelin varastetaan",
+              "trap": "outside",
+              "why_uk": "Про крадіжку в тексті нічого немає."
+            }
+          ],
+          "evidence_fi": "Minulla on seitsemänvuotias lapsi, ja lastenhoitajan pitää pystyä tavoittamaan minut."
+        },
+        {
+          "id": "long-culture-puhelimet-6",
+          "type": "open",
+          "kind": "detail",
+          "prompt_fi": "Minkä säännön Samuli ehdottaa?",
+          "model_answer_fi": "Kuvata saa vain yhden kappaleen ajan.",
+          "evidence_fi": "Ehdotan, että kuvata saa yhden kappaleen ajan, ja sen jälkeen näytöt pimenevät."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "narikkaan",
+          "gloss_uk": "у гардероб",
+          "base_uk": "narikka — гардероб"
+        },
+        {
+          "term_fi": "lavan",
+          "gloss_uk": "сцену",
+          "base_uk": "lava — сцена"
+        },
+        {
+          "term_fi": "tavoita",
+          "gloss_uk": "(ніхто не) дістане, не додзвониться",
+          "base_uk": "tavoittaa — застати, додзвонитися"
+        },
+        {
+          "term_fi": "kaipaa",
+          "gloss_uk": "сумує (за цим)",
+          "base_uk": "kaivata — сумувати, бракувати"
+        },
+        {
+          "term_fi": "ärsyttää",
+          "gloss_uk": "дратує",
+          "base_uk": "ärsyttää — дратувати"
+        },
+        {
+          "term_fi": "pätkää",
+          "gloss_uk": "уривок (відео)",
+          "base_uk": "pätkä — уривок, шматок"
+        },
+        {
+          "term_fi": "keikalta",
+          "gloss_uk": "з концерту",
+          "base_uk": "keikka — концерт (гурту), виступ"
+        },
+        {
+          "term_fi": "reiluilta",
+          "gloss_uk": "справедливими",
+          "base_uk": "reilu — справедливий, чесний"
+        }
+      ],
+      "tip_uk": "Коли думок дві, спершу визнач позицію кожного одним реченням. Питання часто приписують думку одного іншому.",
+      "own_fi": "Kirjoita oma mielipiteesi toimitukselle (50–70 sanaa): pitäisikö konsertissa saada käyttää puhelinta? Kerro kantasi, kaksi perustelua ja yksi oma kokemus.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:afad59bb2114a2628f4a65d338b779de05116a74dd1c2c94118095124b326765"
+      }
+    },
+    {
+      "id": "long-identity-nimi",
+      "level": "B1+",
+      "theme": "identity",
+      "genre": "column",
+      "genre_uk": "Колонка",
+      "title_fi": "Nimi, jota kukaan ei osaa sanoa",
+      "from_fi": "Kolumni · Jevhenija Bondar",
+      "word_count": 226,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Nimeni on Jevhenija.",
+            "Suomessa se on kirjoitettu ainakin kuudella eri tavalla: kahvikuppiin, sairaalan papereihin ja kerran jopa työsopimukseen.",
+            "Lääkärin odotushuoneessa tunnistan vuoroni siitä, että hoitaja katsoo ensin paperia, sitten kattoa ja vetää syvään henkeä."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Ensimmäisenä vuonna sanoin kaikille, että olen Jenni.",
+            "Se oli helppoa.",
+            "Kukaan ei kysynyt mitään, eikä minun tarvinnut toistaa nimeäni kolme kertaa puhelimessa.",
+            "Ajattelin olevani kohtelias.",
+            "Äitini ei pitänyt Jennistä.",
+            "Kun hän kerran soitti työpaikalleni ja pyysi Jevhenijaa puhelimeen, hänelle vastattiin, ettei siellä ole sellaista."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Sitten saimme uuden työkaverin, joka oli muuttanut Suomeen Vietnamista.",
+            "Hän esitteli itsensä koko nimellään, sanoi sen hitaasti kaksi kertaa ja odotti.",
+            "Kahvihuoneessa oli hetken aivan hiljaista.",
+            "Sitten kaikki yrittivät, ja viikon päästä nimi onnistui jo kaikilta.",
+            "Häntä ei hävettänyt lainkaan, vaikka minua hävetti hänen puolestaan."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Kotona mietin pitkään, miksi olin itse valinnut toisin.",
+            "En ollut ollut kohtelias vaan varovainen.",
+            "Olin pelännyt, että vaikea nimi tekee minustakin vaikean."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Seuraavana maanantaina vaihdoin nimikylttini.",
+            "Pomo kysyi, oliko Jenni lähtenyt.",
+            "Kaikki nauroivat, minäkin.",
+            "Kukaan ei suuttunut, vaikka olin pelännyt sitäkin.",
+            "Yksi työkaveri sanoi jopa miettineensä aina, mikä oikea nimeni on.",
+            "Nyt ohjeeni on yksinkertainen: sano ensin ”Jev”, sitten ”henija”.",
+            "Useimmat oppivat sen yhden kahvikupillisen aikana."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "En väitä, että kaikkien pitäisi tehdä samoin.",
+            "Moni pitää suomalaisesta lempinimestään, ja se on hyvä syy käyttää sitä.",
+            "Mutta jos käytät sitä vain siksi, ettei kenenkään tarvitsisi nähdä vaivaa, kokeile kerran toisin.",
+            "Ihmiset jaksavat enemmän kuin luulemme."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-identity-nimi-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Mikä on kolumnin tärkein ajatus?",
+          "options": [
+            {
+              "text_fi": "Omaa nimeään ei tarvitse piilottaa",
+              "why_uk": "Наприкінці авторка радить хоч раз спробувати інакше: люди впораються."
+            },
+            {
+              "text_fi": "Suomessa kannattaa ottaa suomalainen nimi",
+              "trap": "opposite",
+              "why_uk": "Авторка якраз відмовилася від імені Jenni."
+            },
+            {
+              "text_fi": "Ulkomaiset nimet kirjoitetaan usein väärin",
+              "trap": "part",
+              "why_uk": "Про помилки в написанні — лише перший абзац, з якого починається розповідь."
+            }
+          ],
+          "evidence_fi": "Mutta jos käytät sitä vain siksi, ettei kenenkään tarvitsisi nähdä vaivaa, kokeile kerran toisin."
+        },
+        {
+          "id": "long-identity-nimi-2",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Miksi kirjoittaja käytti aluksi nimeä Jenni?",
+          "options": [
+            {
+              "text_fi": "Hän ei halunnut vaikuttaa hankalalta",
+              "why_uk": "Вона боялася, що важке ім'я зробить «важкою» її саму."
+            },
+            {
+              "text_fi": "Pomo pyysi häntä vaihtamaan nimensä",
+              "trap": "outside",
+              "why_uk": "Такого прохання в тексті немає: про Jenni начальник питає вже після заміни таблички."
+            },
+            {
+              "text_fi": "Työsopimuksessa luki vahingossa Jenni",
+              "trap": "word",
+              "why_uk": "У договорі ім'я записали з помилкою, але Jenni вона назвалася сама."
+            }
+          ],
+          "evidence_fi": "Olin pelännyt, että vaikea nimi tekee minustakin vaikean."
+        },
+        {
+          "id": "long-identity-nimi-3",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Mitä uusi työkaveri teki, kun hän esitteli itsensä?",
+          "options": [
+            {
+              "text_fi": "Hän sanoi nimensä rauhallisesti ja antoi muille aikaa",
+              "why_uk": "Повільно, двічі — і чекав."
+            },
+            {
+              "text_fi": "Hän ehdotti itselleen lyhyttä lempinimeä",
+              "trap": "opposite",
+              "why_uk": "Навпаки: колега каже повне ім'я — «koko nimellään»."
+            },
+            {
+              "text_fi": "Hän kirjoitti nimensä taululle",
+              "trap": "outside",
+              "why_uk": "Про дошку чи папір нічого не сказано."
+            }
+          ],
+          "evidence_fi": "Hän esitteli itsensä koko nimellään, sanoi sen hitaasti kaksi kertaa ja odotti."
+        },
+        {
+          "id": "long-identity-nimi-4",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Uutta työkaveria hävetti, kun muut eivät osanneet sanoa hänen nimeään.",
+          "answer": false,
+          "trap": "opposite",
+          "why_uk": "Соромно було авторці, а людині, яка називала своє ім'я, — зовсім ні.",
+          "evidence_fi": "Häntä ei hävettänyt lainkaan, vaikka minua hävetti hänen puolestaan."
+        },
+        {
+          "id": "long-identity-nimi-5",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Miksi kaikki nauroivat, kun pomo kysyi Jennistä?",
+          "options": [
+            {
+              "text_fi": "Pomo vitsaili uudesta nimikyltistä",
+              "why_uk": "Jenni нікуди не пішла: просто на табличці тепер справжнє ім'я."
+            },
+            {
+              "text_fi": "Jenni oli sanonut itsensä irti",
+              "trap": "word",
+              "why_uk": "«Lähtenyt» сказано жартома: Jenni й авторка — одна людина."
+            },
+            {
+              "text_fi": "Pomo ei osannut sanoa uutta nimeä",
+              "trap": "outside",
+              "why_uk": "Про вимову начальника нічого не сказано."
+            }
+          ],
+          "evidence_fi": "Seuraavana maanantaina vaihdoin nimikylttini."
+        },
+        {
+          "id": "long-identity-nimi-6",
+          "type": "open",
+          "kind": "opinion",
+          "prompt_fi": "Milloin lempinimen käyttäminen on kirjoittajasta hyvä idea?",
+          "model_answer_fi": "Silloin, kun siitä itse pitää.",
+          "evidence_fi": "Moni pitää suomalaisesta lempinimestään, ja se on hyvä syy käyttää sitä."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "lempinimestään",
+          "gloss_uk": "(подобається) коротке ім'я, яким кличуть",
+          "base_uk": "lempinimi — прізвисько, скорочене ім'я"
+        },
+        {
+          "term_fi": "kohtelias",
+          "gloss_uk": "ввічлива",
+          "base_uk": "kohtelias — ввічливий"
+        },
+        {
+          "term_fi": "hävetti",
+          "gloss_uk": "було соромно",
+          "base_uk": "minua hävettää — мені соромно"
+        },
+        {
+          "term_fi": "puolestaan",
+          "gloss_uk": "(соромно) за цю людину",
+          "base_uk": "puolesta — за (когось)"
+        },
+        {
+          "term_fi": "varovainen",
+          "gloss_uk": "обережна",
+          "base_uk": "varovainen — обережний"
+        },
+        {
+          "term_fi": "nimikylttini",
+          "gloss_uk": "свою табличку з ім'ям",
+          "base_uk": "nimikyltti — табличка з ім'ям"
+        },
+        {
+          "term_fi": "En väitä",
+          "gloss_uk": "я не стверджую",
+          "base_uk": "väittää — стверджувати"
+        },
+        {
+          "term_fi": "nähdä vaivaa",
+          "gloss_uk": "докладати зусиль",
+          "base_uk": "nähdä vaivaa — докладати зусиль"
+        }
+      ],
+      "tip_uk": "У колонці думка автора часто змінюється посеред тексту. Стеж за словами на кшталт «sitten», «mutta», «nyt»: після них — поворот.",
+      "own_fi": "Kirjoita Jevhenijalle viesti (40–60 sanaa): kerro, miten sinun nimesi sanotaan, mitä ihmiset kysyvät siitä ja käytätkö Suomessa koko nimeäsi vai lempinimeä.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:14c9ddf1b6766c1f3534dae97d3b3619ab0eccd9304bfc6c082051b0887beb5e"
+      }
+    },
+    {
+      "id": "long-work-varasto",
+      "level": "B1",
+      "theme": "work",
+      "genre": "ad",
+      "genre_uk": "Вакансія",
+      "title_fi": "Haemme osa-aikaista varastotyöntekijää",
+      "from_fi": "Avoimet työpaikat · Pakettipiste Oy",
+      "word_count": 225,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Etsimme Vantaan varastollemme osa-aikaista työntekijää joulukauden ajaksi.",
+            "Pakettipiste on perheyritys, joka pakkaa ja lähettää pienten verkkokauppojen tilauksia ympäri Suomea.",
+            "Työ voi jatkua myös joulun jälkeen.",
+            "Meillä työskentelee noin neljäkymmentä ihmistä kymmenestä eri maasta."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Mitä teet meillä?"
+        },
+        {
+          "kind": "list",
+          "sentences_fi": [
+            "Keräät tuotteita verkkokauppojen tilauksiin.",
+            "Pakkaat tilaukset ja tarkistat, että osoite on oikein.",
+            "Autat tarvittaessa tavaran vastaanotossa."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Mitä odotamme sinulta?"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Et tarvitse aiempaa kokemusta varastotyöstä, sillä koulutamme sinut tehtäviin.",
+            "Trukkikortti on eduksi, mutta sitä ei vaadita.",
+            "Työ on fyysistä: kävelet päivän aikana jopa kymmenen kilometriä ja nostat välillä 15 kilon laatikoita.",
+            "Tärkeintä on, että olet huolellinen ja tulet ajoissa.",
+            "Työkielemme on suomi, mutta täydellistä kielitaitoa et tarvitse: riittää, että ymmärrät turvallisuusohjeet ja uskallat kysyä."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Työaika ja palkka"
+        },
+        {
+          "kind": "table",
+          "head_fi": [
+            "Vuoro",
+            "Kellonaika"
+          ],
+          "rows_fi": [
+            [
+              "Aamuvuoro",
+              "6–14"
+            ],
+            [
+              "Iltavuoro",
+              "14–22"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Työtä on 20–25 tuntia viikossa, ja saat tietää työvuorosi kaksi viikkoa etukäteen.",
+            "Suurin osa vuoroista on iltaisin.",
+            "Viikonloppuisin varasto on kiinni, paitsi kahtena viimeisenä viikonloppuna ennen joulua.",
+            "Palkka on 13,20 euroa tunnissa, ja iltavuorosta maksetaan lisäksi iltalisä."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Mitä saat meiltä?"
+        },
+        {
+          "kind": "list",
+          "sentences_fi": [
+            "Kolmen päivän perehdytyksen, josta maksetaan normaali palkka.",
+            "Turvakengät ja työvaatteet.",
+            "Ilmaisen pysäköintipaikan, ja bussikin pysähtyy portin vieressä."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Näin haet"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Lähetä lyhyt hakemus ja ansioluettelo viimeistään 20. lokakuuta.",
+            "Hakemuksen ei tarvitse olla hieno: puoli sivua riittää.",
+            "Kerro hakemuksessa, mihin vuoroihin pääset ja milloin voit aloittaa.",
+            "Haastattelemme hakijoita jo hakuaikana, joten älä odota viimeiseen päivään.",
+            "Emme vastaa kysymyksiin puhelimessa, mutta verkkosivuillamme on vastauksia tavallisimpiin kysymyksiin."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-work-varasto-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Kenelle paikka sopii?",
+          "options": [
+            {
+              "text_fi": "Myös opiskelijalle, jolla ei ole kokemusta",
+              "why_uk": "Досвіду не треба, а 20–25 годин на тиждень можна поєднати з навчанням."
+            },
+            {
+              "text_fi": "Vain sille, jolla on trukkikortti",
+              "trap": "opposite",
+              "why_uk": "Права на навантажувач — перевага, а не вимога."
+            },
+            {
+              "text_fi": "Sille, joka haluaa kokopäivätyötä koko vuodeksi",
+              "trap": "opposite",
+              "why_uk": "Робота неповна: 20–25 годин, на різдвяний сезон."
+            }
+          ],
+          "evidence_fi": "Et tarvitse aiempaa kokemusta varastotyöstä, sillä koulutamme sinut tehtäviin."
+        },
+        {
+          "id": "long-work-varasto-2",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Mitä ilmoituksessa sanotaan kielitaidosta?",
+          "options": [
+            {
+              "text_fi": "Turvallisuusohjeet pitää ymmärtää suomeksi",
+              "why_uk": "«Riittää, että…» — досить розуміти правила безпеки й не боятися питати."
+            },
+            {
+              "text_fi": "Suomea pitää osata täydellisesti",
+              "trap": "opposite",
+              "why_uk": "Сказано прямо: досконала мова не потрібна."
+            },
+            {
+              "text_fi": "Työssä pärjää hyvin, vaikka osaisi vain englantia",
+              "trap": "opposite",
+              "why_uk": "Навпаки: мова роботи — фінська, і правила безпеки треба розуміти фінською."
+            }
+          ],
+          "evidence_fi": "Työkielemme on suomi, mutta täydellistä kielitaitoa et tarvitse: riittää, että ymmärrät turvallisuusohjeet ja uskallat kysyä."
+        },
+        {
+          "id": "long-work-varasto-3",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Milloin työntekijä voi olla töissä lauantaina?",
+          "options": [
+            {
+              "text_fi": "Joulukuussa vähän ennen joulua",
+              "why_uk": "«Paitsi» — окрім: лише два останні вихідні перед Різдвом."
+            },
+            {
+              "text_fi": "Joka viikko, jos hän tekee iltavuoroa",
+              "trap": "word",
+              "why_uk": "Вечірня зміна є в будні, а у вихідні склад зазвичай зачинено."
+            },
+            {
+              "text_fi": "Ei koskaan",
+              "trap": "opposite",
+              "why_uk": "Є виняток: два вихідні перед Різдвом."
+            }
+          ],
+          "evidence_fi": "Viikonloppuisin varasto on kiinni, paitsi kahtena viimeisenä viikonloppuna ennen joulua."
+        },
+        {
+          "id": "long-work-varasto-4",
+          "type": "true_false",
+          "kind": "inference",
+          "statement_fi": "Hakemus kannattaa lähettää vasta 20. lokakuuta.",
+          "answer": false,
+          "trap": "word",
+          "why_uk": "20 жовтня — останній день, але співбесіди починаються раніше, тож краще не чекати.",
+          "evidence_fi": "Haastattelemme hakijoita jo hakuaikana, joten älä odota viimeiseen päivään."
+        },
+        {
+          "id": "long-work-varasto-5",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Mistä saa tuntipalkan lisäksi rahaa?",
+          "options": [
+            {
+              "text_fi": "Työstä kello 14–22",
+              "why_uk": "Це вечірня зміна, за неї платять iltalisä."
+            },
+            {
+              "text_fi": "Trukkikortista",
+              "trap": "word",
+              "why_uk": "Посвідчення — перевага під час відбору, але про доплату за нього не сказано."
+            },
+            {
+              "text_fi": "Viikonloppuvuorosta",
+              "trap": "outside",
+              "why_uk": "Про доплату за вихідні в оголошенні нічого немає."
+            }
+          ],
+          "evidence_fi": "Palkka on 13,20 euroa tunnissa, ja iltavuorosta maksetaan lisäksi iltalisä."
+        },
+        {
+          "id": "long-work-varasto-6",
+          "type": "open",
+          "kind": "detail",
+          "prompt_fi": "Mitkä kaksi asiaa hakemuksessa pitää kertoa?",
+          "model_answer_fi": "Mihin vuoroihin pääsee ja milloin voi aloittaa.",
+          "evidence_fi": "Kerro hakemuksessa, mihin vuoroihin pääset ja milloin voit aloittaa."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "osa-aikaista",
+          "gloss_uk": "на неповний день",
+          "base_uk": "osa-aikainen — з неповним робочим днем"
+        },
+        {
+          "term_fi": "tavaran vastaanotossa",
+          "gloss_uk": "під час приймання товару",
+          "base_uk": "vastaanotto — приймання"
+        },
+        {
+          "term_fi": "Trukkikortti",
+          "gloss_uk": "посвідчення водія навантажувача",
+          "base_uk": "trukkikortti — посвідчення на навантажувач"
+        },
+        {
+          "term_fi": "on eduksi",
+          "gloss_uk": "буде перевагою",
+          "base_uk": "etu — перевага, вигода"
+        },
+        {
+          "term_fi": "huolellinen",
+          "gloss_uk": "уважний, ретельний",
+          "base_uk": "huolellinen — ретельний"
+        },
+        {
+          "term_fi": "perehdytyksen",
+          "gloss_uk": "вступне навчання на новій роботі",
+          "base_uk": "perehdytys — ознайомлення з роботою, інструктаж"
+        },
+        {
+          "term_fi": "iltalisä",
+          "gloss_uk": "доплата за вечірню роботу",
+          "base_uk": "lisä — доплата, додаток"
+        },
+        {
+          "term_fi": "ansioluettelo",
+          "gloss_uk": "резюме",
+          "base_uk": "ansioluettelo — резюме"
+        }
+      ],
+      "tip_uk": "У вакансії відділяй обов'язкове від бажаного: «vaaditaan» — вимагають, «on eduksi» — буде перевагою, «et tarvitse» — не потрібно.",
+      "own_fi": "Haet osa-aikaista varastotyötä. Kirjoita hakemus (50–70 sanaa): kerro, kuka olet, miksi haet paikkaa, mihin vuoroihin pääset ja milloin voit aloittaa.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:f2906b2946de00dc747a1992a9e54667516276f228689fd30d947064236b5253"
+      }
+    },
+    {
+      "id": "long-society-kansalaisopisto",
+      "level": "B1",
+      "theme": "society",
+      "genre": "guide",
+      "genre_uk": "Правила запису",
+      "title_fi": "Näin ilmoittaudut syksyn kursseille",
+      "from_fi": "Järvikylän kansalaisopisto · ohje",
+      "word_count": 233,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Syksyn kursseille ilmoittaudutaan verkossa tai opiston toimistossa.",
+            "Suosituimmat kurssit täyttyvät muutamassa tunnissa, joten ole ajoissa.",
+            "Toimistossa voi ilmoittautua vasta kello 12, kun ilmoittautuminen verkossa on ollut auki jo kaksi tuntia."
+          ]
+        },
+        {
+          "kind": "table",
+          "head_fi": [
+            "Kurssit",
+            "Ilmoittautuminen alkaa"
+          ],
+          "rows_fi": [
+            [
+              "Kielet",
+              "ma 18.8. kello 10"
+            ],
+            [
+              "Liikunta ja tanssi",
+              "ti 19.8. kello 10"
+            ],
+            [
+              "Kädentaidot ja musiikki",
+              "ke 20.8. kello 10"
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Ennen kuin ilmoittaudut"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Luo verkossa käyttäjätili hyvissä ajoin, sillä sen avaaminen voi kestää vuorokauden.",
+            "Jos sinulla on tili viime vuodelta, tarkista, että puhelinnumerosi on oikein: kaikista muutoksista kerrotaan tekstiviestillä."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Oikea taso"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Jos et tiedä, mikä kielikurssi sopii sinulle, tee verkkosivuillamme lyhyt tasotesti.",
+            "Voit vaihtaa ryhmää vielä ensimmäisen kerran jälkeen, jos toisessa ryhmässä on tilaa."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Jos kurssi on täynnä"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Voit ilmoittautua varasijalle maksutta.",
+            "Kun paikka vapautuu, saat tekstiviestin, johon pitää vastata vuorokauden kuluessa.",
+            "Jos et vastaa, paikkaa tarjotaan seuraavalle.",
+            "Viime syksynä joka kolmas varasijalla ollut pääsi lopulta kurssille."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Maksu ja peruminen"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Lasku lähetetään sähköpostilla, kun kurssi on alkanut.",
+            "Voit perua paikkasi ilmaiseksi viimeistään seitsemän päivää ennen kurssin alkua.",
+            "Sen jälkeen kurssista pitää maksaa, vaikka et osallistuisi siihen.",
+            "Paikka ei peruunnu sillä, että jäät pois tai jätät laskun maksamatta.",
+            "Työttömät, opiskelijat ja eläkeläiset saavat 20 prosentin alennuksen, kun he näyttävät todistuksen toimistossa ennen kurssin alkua.",
+            "Kirjat ja materiaalit eivät kuulu hintaan, ellei kurssin tiedoissa sanota toisin."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Kurssi voi myös peruuntua"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Jos ilmoittautuneita on alle kahdeksan, kurssia ei järjestetä.",
+            "Kerromme siitä viimeistään kolme päivää ennen alkua, eikä sinun tarvitse maksaa mitään."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-society-kansalaisopisto-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Mistä ohje kertoo?",
+          "options": [
+            {
+              "text_fi": "Siitä, miten opiston kurssille pääsee",
+              "why_uk": "Перше речення називає тему, а розділи ведуть крок за кроком: запис, рівень, черга, оплата."
+            },
+            {
+              "text_fi": "Siitä, mitä uutta opisto tarjoaa syksyllä",
+              "trap": "outside",
+              "why_uk": "Про нові курси в тексті немає ні слова: є лише дні запису."
+            },
+            {
+              "text_fi": "Siitä, miten oma kielitaito testataan",
+              "trap": "part",
+              "why_uk": "Тест рівня — порада з одного розділу, та й то лише для мовних курсів."
+            }
+          ],
+          "evidence_fi": "Syksyn kursseille ilmoittaudutaan verkossa tai opiston toimistossa."
+        },
+        {
+          "id": "long-society-kansalaisopisto-2",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Haluat ruotsin kurssille. Milloin voit ilmoittautua aikaisintaan?",
+          "options": [
+            {
+              "text_fi": "Maanantaina 18.8. kello 10",
+              "why_uk": "Шведська — це мова, тож рядок «Kielet»."
+            },
+            {
+              "text_fi": "Tiistaina 19.8. kello 10",
+              "trap": "part",
+              "why_uk": "Вівторок — для спорту й танців."
+            },
+            {
+              "text_fi": "Heti, kun tilisi on avattu",
+              "trap": "word",
+              "why_uk": "Обліковий запис потрібен заздалегідь, але сам запис починається 18.8."
+            }
+          ],
+          "evidence_fi": "Kielet ma 18.8. kello 10"
+        },
+        {
+          "id": "long-society-kansalaisopisto-3",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Kurssi oli täynnä, mutta saat viestin vapaasta paikasta. Vastaat vasta kolmen päivän päästä. Mitä on todennäköisesti tapahtunut?",
+          "options": [
+            {
+              "text_fi": "Paikka on annettu jollekin toiselle",
+              "why_uk": "На відповідь є доба, а далі місце пропонують наступному."
+            },
+            {
+              "text_fi": "Paikka odottaa sinua, koska olit jonossa ensin",
+              "trap": "opposite",
+              "why_uk": "Місце не тримають: без відповіді його пропонують далі."
+            },
+            {
+              "text_fi": "Paikan hinta on noussut",
+              "trap": "outside",
+              "why_uk": "Про вищу ціну в правилах нічого немає."
+            }
+          ],
+          "evidence_fi": "Jos et vastaa, paikkaa tarjotaan seuraavalle."
+        },
+        {
+          "id": "long-society-kansalaisopisto-4",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Voit joutua maksamaan kurssista, jolla et ole käynyt kertaakaan.",
+          "answer": true,
+          "trap": "opposite",
+          "why_uk": "Якщо скасувати пізніше ніж за сім днів, платити треба, навіть якщо не ходиш.",
+          "evidence_fi": "Sen jälkeen kurssista pitää maksaa, vaikka et osallistuisi siihen."
+        },
+        {
+          "id": "long-society-kansalaisopisto-5",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Kurssi alkaa 10. syyskuuta. Minä päivänä voit vielä perua paikkasi ilmaiseksi?",
+          "options": [
+            {
+              "text_fi": "1. syyskuuta",
+              "why_uk": "Не пізніше ніж за сім днів: останній день — 3 вересня."
+            },
+            {
+              "text_fi": "5. syyskuuta",
+              "trap": "part",
+              "why_uk": "До початку лишається п'ять днів, а треба щонайменше сім."
+            },
+            {
+              "text_fi": "7. syyskuuta",
+              "trap": "word",
+              "why_uk": "За три дні повідомляє сам заклад, якщо курсу не буде."
+            }
+          ],
+          "evidence_fi": "Voit perua paikkasi ilmaiseksi viimeistään seitsemän päivää ennen kurssin alkua."
+        },
+        {
+          "id": "long-society-kansalaisopisto-6",
+          "type": "open",
+          "kind": "detail",
+          "prompt_fi": "Miksi puhelinnumeron pitää olla oikein?",
+          "model_answer_fi": "Koska muutoksista kerrotaan tekstiviestillä.",
+          "evidence_fi": "Jos sinulla on tili viime vuodelta, tarkista, että puhelinnumerosi on oikein: kaikista muutoksista kerrotaan tekstiviestillä."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "täyttyvät",
+          "gloss_uk": "заповнюються",
+          "base_uk": "täyttyä — заповнюватися"
+        },
+        {
+          "term_fi": "käyttäjätili",
+          "gloss_uk": "обліковий запис",
+          "base_uk": "käyttäjätili — обліковий запис"
+        },
+        {
+          "term_fi": "varasijalle",
+          "gloss_uk": "у список очікування",
+          "base_uk": "varasija — запасне місце"
+        },
+        {
+          "term_fi": "vapautuu",
+          "gloss_uk": "звільняється",
+          "base_uk": "vapautua — звільнятися"
+        },
+        {
+          "term_fi": "vuorokauden kuluessa",
+          "gloss_uk": "протягом доби",
+          "base_uk": "vuorokausi — доба"
+        },
+        {
+          "term_fi": "alennuksen",
+          "gloss_uk": "знижку",
+          "base_uk": "alennus — знижка"
+        },
+        {
+          "term_fi": "todistuksen",
+          "gloss_uk": "посвідчення, довідку",
+          "base_uk": "todistus — довідка, посвідчення"
+        },
+        {
+          "term_fi": "perua",
+          "gloss_uk": "скасувати",
+          "base_uk": "perua — скасовувати"
+        }
+      ],
+      "tip_uk": "У правилах найважливіші дрібні слова: «viimeistään», «vasta», «ennen», «jos». Саме вони вирішують, чи встигаєш і чи платиш.",
+      "own_fi": "Kurssi, jolle halusit, on täynnä. Kirjoita kansalaisopiston toimistoon viesti (40–60 sanaa): kerro, mille kurssille haluat, kysy varasijasta ja kysy, voitko saada alennusta.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:765df91ff078203df82d913a4f4afe7a0ceb4a23ffb4271a17a04289ab04acdf"
+      }
+    },
+    {
+      "id": "long-health-palautuminen",
+      "level": "B1+",
+      "theme": "health",
+      "genre": "voices",
+      "genre_uk": "Опитування: три людини",
+      "title_fi": "Ensimmäinen tunti töiden jälkeen",
+      "from_fi": "Gallup · Hyvinvointi-liite",
+      "word_count": 252,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Kysyimme kolmelta ihmiseltä, mitä he tekevät ensimmäisen tunnin aikana töiden jälkeen."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Leena, 58, sairaanhoitaja"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "En tee mitään.",
+            "Se kuulostaa laiskalta, mutta vaati minulta vuosien harjoittelun.",
+            "Ennen siivosin heti, kun tulin kotiin, koska ajattelin, että lepo pitää ansaita.",
+            "Nyt istun kaksikymmentä minuuttia keittiössä takki vielä päällä.",
+            "Perheeni tietää, ettei minulle silloin puhuta.",
+            "Kollegani nauravat, kun kerron takista, mutta kaksi heistä on alkanut tehdä samoin.",
+            "Tauon jälkeen jaksan taas kuunnella."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Omar, 34, rakennustyöntekijä"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Kaikki luulevat, että raskaan työn jälkeen pitää maata sohvalla.",
+            "Kokeilin sitä: nukahdin joka ilta seitsemältä ja heräsin kolmelta yöllä.",
+            "Nykyään käyn uimassa kolme kertaa viikossa suoraan töistä.",
+            "Uiminen ei ole minulle urheilua, enkä laske metrejä enkä minuutteja.",
+            "Työkaverit houkuttelevat minua kuntosalille, mutta siellä joku katsoo aina, paljonko nostan.",
+            "Vedessä selkä lakkaa hetkeksi muistuttamasta itsestään."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Iina, 27, ohjelmistokehittäjä"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Teen töitä kotona, joten minulla ei ole työmatkaa, jonka aikana ajatukset siirtyisivät pois työstä.",
+            "Aluksi suljin koneen, avasin heti puhelimen ja olin yhtä väsynyt kuin ennenkin.",
+            "Sitten keksin itselleni työmatkan: kävelen joka päivä saman kierroksen korttelin ympäri, ja puhelin jää kotiin.",
+            "Kierros kestää kaksikymmentä minuuttia, sateella vähemmän.",
+            "Naapurini luulee, että minulla on koira."
+          ]
+        },
+        {
+          "kind": "heading",
+          "text_fi": "Asiantuntija kommentoi"
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Työpsykologi Outi Rauhala ei ylläty siitä, että vastaukset ovat näin erilaisia.",
+            "– Yhtä oikeaa tapaa ei ole, hän sanoo.",
+            "– Tärkeintä on, että vapaa-aika eroaa työstä: istumatyön jälkeen liikettä, hälyn jälkeen hiljaisuutta.",
+            "Jos tauko tuntuu uudelta tehtävältä, se ei enää ole tauko.",
+            "Moni yrittää levätä selaamalla puhelinta, mutta silloin aivot tekevät samaa kuin työssä: lukevat, valitsevat ja vastaavat."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "sentences_fi": [
+            "Rauhalan mielestä yhtä tapaa kannattaa kokeilla kaksi viikkoa, ennen kuin päättää, toimiiko se."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "long-health-palautuminen-1",
+          "type": "choice",
+          "kind": "main",
+          "prompt_fi": "Mikä on asiantuntijan tärkein neuvo?",
+          "options": [
+            {
+              "text_fi": "Vapaa-ajan pitäisi olla erilaista kuin työ",
+              "why_uk": "Після сидячої роботи — рух, після шуму — тиша."
+            },
+            {
+              "text_fi": "Kaikkien pitäisi liikkua töiden jälkeen",
+              "trap": "opposite",
+              "why_uk": "«Yhtä oikeaa tapaa ei ole» — одного правильного способу немає."
+            },
+            {
+              "text_fi": "Töiden jälkeen ei saa tehdä mitään",
+              "trap": "part",
+              "why_uk": "Так робить Leena, але це не порада для всіх."
+            }
+          ],
+          "evidence_fi": "– Tärkeintä on, että vapaa-aika eroaa työstä: istumatyön jälkeen liikettä, hälyn jälkeen hiljaisuutta."
+        },
+        {
+          "id": "long-health-palautuminen-2",
+          "type": "choice",
+          "kind": "detail",
+          "prompt_fi": "Kuka on nukkunut huonosti?",
+          "options": [
+            {
+              "text_fi": "Omar",
+              "why_uk": "Засинав о сьомій вечора, а прокидався о третій ночі."
+            },
+            {
+              "text_fi": "Leena",
+              "trap": "word",
+              "why_uk": "Leena говорить про відпочинок (lepo), але не про сон."
+            },
+            {
+              "text_fi": "Iina",
+              "trap": "part",
+              "why_uk": "Iina була втомлена, але про сон не каже нічого."
+            }
+          ],
+          "evidence_fi": "Kokeilin sitä: nukahdin joka ilta seitsemältä ja heräsin kolmelta yöllä."
+        },
+        {
+          "id": "long-health-palautuminen-3",
+          "type": "choice",
+          "kind": "opinion",
+          "prompt_fi": "Mitä Leena ajattelee levosta nykyään?",
+          "options": [
+            {
+              "text_fi": "Levätä saa, vaikka kotityöt olisivat tekemättä",
+              "why_uk": "Раніше Leena спершу прибирала. Тепер сідає одразу, навіть у куртці."
+            },
+            {
+              "text_fi": "Lepo pitää ansaita siivoamalla",
+              "trap": "opposite",
+              "why_uk": "Так було раніше: «Ennen… ajattelin»."
+            },
+            {
+              "text_fi": "Lepo onnistuu vain silloin, kun on yksin kotona",
+              "trap": "opposite",
+              "why_uk": "Родина вдома: просто в ці хвилини з Leena не говорять."
+            }
+          ],
+          "evidence_fi": "Nyt istun kaksikymmentä minuuttia keittiössä takki vielä päällä."
+        },
+        {
+          "id": "long-health-palautuminen-4",
+          "type": "true_false",
+          "kind": "detail",
+          "statement_fi": "Omar käy uimassa, ennen kuin hän menee kotiin.",
+          "answer": true,
+          "trap": "word",
+          "why_uk": "«Suoraan töistä» — просто з роботи, не заходячи додому.",
+          "evidence_fi": "Nykyään käyn uimassa kolme kertaa viikossa suoraan töistä."
+        },
+        {
+          "id": "long-health-palautuminen-5",
+          "type": "choice",
+          "kind": "inference",
+          "prompt_fi": "Miksi naapuri luulee, että Iinalla on koira?",
+          "options": [
+            {
+              "text_fi": "Iina kävelee joka päivä saman reitin",
+              "why_uk": "Так зазвичай ходять ті, хто вигулює собаку."
+            },
+            {
+              "text_fi": "Iina puhuu usein koirista",
+              "trap": "word",
+              "why_uk": "Собака в тексті є лише у здогаді сусіда."
+            },
+            {
+              "text_fi": "Iina ostaa koiranruokaa",
+              "trap": "outside",
+              "why_uk": "Такого в тексті немає."
+            }
+          ],
+          "evidence_fi": "Sitten keksin itselleni työmatkan: kävelen joka päivä saman kierroksen korttelin ympäri, ja puhelin jää kotiin."
+        },
+        {
+          "id": "long-health-palautuminen-6",
+          "type": "open",
+          "kind": "inference",
+          "prompt_fi": "Miksi Iina tarvitsee oman ”työmatkan”?",
+          "model_answer_fi": "Koska hän tekee töitä kotona eivätkä ajatukset muuten siirry pois työstä.",
+          "evidence_fi": "Teen töitä kotona, joten minulla ei ole työmatkaa, jonka aikana ajatukset siirtyisivät pois työstä."
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "laiskalta",
+          "gloss_uk": "(звучить) ліниво",
+          "base_uk": "laiska — лінивий"
+        },
+        {
+          "term_fi": "ansaita",
+          "gloss_uk": "заслужити",
+          "base_uk": "ansaita — заробляти, заслуговувати"
+        },
+        {
+          "term_fi": "nukahdin",
+          "gloss_uk": "я засинав",
+          "base_uk": "nukahtaa — засинати"
+        },
+        {
+          "term_fi": "lakkaa",
+          "gloss_uk": "перестає",
+          "base_uk": "lakata — переставати"
+        },
+        {
+          "term_fi": "korttelin",
+          "gloss_uk": "кварталу",
+          "base_uk": "kortteli — квартал"
+        },
+        {
+          "term_fi": "ei ylläty",
+          "gloss_uk": "не дивується",
+          "base_uk": "yllättyä — дивуватися"
+        },
+        {
+          "term_fi": "eroaa",
+          "gloss_uk": "відрізняється",
+          "base_uk": "erota — відрізнятися"
+        },
+        {
+          "term_fi": "hälyn",
+          "gloss_uk": "шуму, гамору",
+          "base_uk": "häly — гамір"
+        }
+      ],
+      "tip_uk": "Коли в тексті кілька людей, запам'ятай про кожну одну річ. Тоді на питання «хто?» відповіси без повторного читання всього.",
+      "own_fi": "Vastaa samaan kysymykseen lehden nettisivulla (40–60 sanaa): mitä sinä teet ensimmäisen tunnin aikana töiden tai opiskelun jälkeen ja miksi se auttaa sinua?",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-pitkattekstit",
+        "content_hash": "sha256:f060ca5bcc056732a2fbafb7e5360aa1a1bd25b053e8813fc162ee8fca1e44f0"
+      }
+    }
+  ]
+}

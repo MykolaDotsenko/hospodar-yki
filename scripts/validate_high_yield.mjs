@@ -8,7 +8,7 @@ const opinion=load(root+"opinion-argumentation-v1.json");
 const ids=[...p,...s,...w,...r,...opinion].map(x=>x.id);ok(new Set(ids).size===ids.length,"Duplicate IDs");
 ok(p.length===24&&s.length===54&&w.length===37&&r.length===5,"Item count changed");
 ok(p.filter(x=>x.correct_index===0).length===12&&p.filter(x=>x.correct_index===1).length===12,"Answer key imbalance");
-for(const x of p)ok(x.choices_fi.length===2&&x.choices_fi[0]!==x.choices_fi[1]&&x.source_fi&&x.explanation_uk&&x.transfer_prompt_fi,"Bad paraphrase "+x.id);
+for(const x of p)ok(x.choices_fi.length===3&&new Set(x.choices_fi).size===3&&x.source_fi&&x.explanation_uk&&x.transfer_prompt_fi,"Bad paraphrase "+x.id);
 for(const x of s)ok(x.stimulus_fi&&x.model_answer_fi&&x.transfer_prompt_fi&&x.model_visibility==="after_first_attempt"&&!x.model_is_official_yki_answer,"Bad speaking "+x.id);
 for(const x of w){ok(x.issues.length>=3&&x.required.length>=4&&x.model_fi&&x.transfer_fi&&x.model_visibility==="after_attempt","Bad writing "+x.id);for(const issue of x.issues)ok(x.first_draft_fi.includes(issue.fragment_fi),"Missing fragment "+x.id)}
 let total=0;
