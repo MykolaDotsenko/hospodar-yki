@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createActor, type SnapshotFrom } from "xstate";
+import { reviewNote, sourceReview } from "@hospodar/domain";
 import { answerGroups, remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
-import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor } from "../content/exam.ts";
+import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor, setSizeOf } from "../content/exam.ts";
 import { durationFi } from "../ui/formatFi.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
@@ -12,6 +13,8 @@ import { countUk, daysBetween, daysUk } from "../ui/formatUk.ts";
 import { ExamDeviceCheck } from "./ExamDeviceCheck.tsx";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
+import { examReviewNotes, reviewSourceOf } from "../content/examReview.ts";
+import { ExamSourceReview } from "./ExamReview.tsx";
 import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
 import { backToRow } from "../ui/stepStart.ts";
 import { examProfileFile, examProfiles, pinOf, profileById } from "../content/examProfiles.ts";
@@ -162,6 +165,9 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onWords, o
                       {/* A short open reading or listening answer is not marked; like a key, its authored example follows the learner's own answer. */}
                       {d.status === "ungraded" && (it.skill === "reading" || it.skill === "listening") && exampleAnswerFor(d.id) &&
                         <> · приклад відповіді: <span lang="fi" data-testid="exam-example">{exampleAnswerFor(d.id)}</span></>}
+                      {/* Why the key is the key: beside every answer that was not right; a right one has its place in the review below. */}
+                      {d.status !== "correct" && reviewNote(session!, examReviewNotes, d.id) &&
+                        <><br /><span className="muted" data-testid="exam-why">{reviewNote(session!, examReviewNotes, d.id)!.why_uk}</span></>}
                       {/* An open answer (writing, a typed speaking plan, a short reading answer) can be read again after the finish —
                           the learner's own words, never a model or a mark. */}
                       {!it.options && (session!.answers[d.id] ?? "").trim() !== "" && (
@@ -173,6 +179,12 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onWords, o
                       {d.voice === "stored" && <StoredVoice receipt={session!.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => actor.send({ type: "VOICE_UNVERIFIED", itemId: d.id })} />}</li>;
                   })}
                 </ol>
+                {(() => {
+                  const stored = reviewSourceOf(src.sourceId);
+                  const review = stored && sourceReview(session!, stored, examReviewNotes, src.details.map(d => d.id));
+                  return review && <ExamSourceReview review={review} heading={src.heading ?? ""}
+                    audio={audioUrlFor(items.find(i => i.sourceId === src.sourceId)?.audioPath)} />;
+                })()}
               </Fragment>
             ))}
           </div>
@@ -311,7 +323,7 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
   const seconds = audio ? audioSecondsFor(item.sourceId) : null;
   return (
     <div className="exam-item">
-      {item.passage && <><h2 lang="fi">{item.heading}</h2><div className="exam-passage" lang="fi">{item.passage}</div></>}
+      {item.passage && <><h2 lang="fi">{item.heading}</h2><div className="exam-passage" lang="fi">{item.passage.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}</div></>}
       {item.skill === "listening" && (
         <div className="exam-audio">
           {/* Media rules: no speed aid in the exam (not an OPH-verified feature); any change goes back to 1×. */}
@@ -378,14 +390,18 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
   const ids = examBlueprints.map(b => b.id);
   const statuses = history ? setStatuses(history, ids, skills) : [];
   const [picked, setPicked] = useState(false);
+  const [openSizes, setOpenSizes] = useState<{ mini?: boolean; large?: boolean }>({});   // what the learner opened or closed; else the chosen size
   useEffect(() => {
     if (!history || picked) return;
-    const unseen = preferredBlueprint(history, ids, skills);
+    const unseen = preferredBlueprint(history, ids, skills, setSizeOf);
     if (unseen) setBlueprint(unseen);
   }, [history, skills, picked]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // The learner's own choice never folds a group: the page would jump under the finger.
+  const isOpen = (size: "mini" | "large") => openSizes[size] ?? setSizeOf(blueprint) === size;
+  const pick = (id: string) => { setOpenSizes({ mini: isOpen("mini"), large: isOpen("large") }); setPicked(true); setBlueprint(id); };
   const chosen = statuses.find(st => st.blueprintId === blueprint);
   const repeat = chosen ? skills.filter(k => chosen.seen.includes(k)) : [];
-  const plan = history ? retestPlan(history, ids, localDate()) : null;
+  const plan = history ? retestPlan(history, ids, localDate(), setSizeOf) : null;
   // TZ-EXAM-19: the re-check needs unseen tasks — say so before the last unseen set is spent early (never blocked).
   const spendsRetest = history ? usesUpRetest(history, ids, blueprint, skills, localDate()) : false;
   const titleOf = (id: string | null) => examBlueprints.find(b => b.id === id)?.title_uk ?? "";
@@ -408,17 +424,26 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
       {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна репетиція покаже знайомі завдання; нові набори з'являться, коли банк завдань поповниться.</p>}
       <fieldset className="choices-set set-list">
         <legend>Набір завдань</legend>
-        {examBlueprints.map(b => {
-          const st = statuses.find(x => x.blueprintId === b.id);
-          return <label key={b.id} className="radio"><input type="radio" name="bp" checked={blueprint === b.id} onChange={() => { setPicked(true); setBlueprint(b.id); }} />
-            <span>{b.title_uk}<small className="muted radio-note">{countUk(itemsFor(b.id).length, ["завдання", "завдання", "завдань"])} · {!st || st.seen.length === 0 ? "ще не бачив(ла)" : `уже бачив(ла): ${st.seen.map(k => SKILL_UK[k]).join(", ")}`}</small></span></label>;
+        {([["mini", "Міні-репетиції", "по одному тексту, запису й завданню на навичку"], ["large", "Великі репетиції", "усі 13 типів завдань, у кожній інші"]] as const).map(([size, name, note]) => {
+          const sets = examBlueprints.filter(b => setSizeOf(b.id) === size);
+          const mine = setSizeOf(blueprint) === size;
+          return sets.length > 0 && <details key={size} className="set-group" data-size={size} open={isOpen(size)}
+            onToggle={e => { const open = e.currentTarget.open; if (open !== isOpen(size)) setOpenSizes(o => ({ ...o, [size]: open })); }}>
+            {/* One decision at a time: the size of the set in hand is open, the other one is a single line (start stays near). */}
+            <summary><strong>{name}</strong> <span className="muted">· {note}{mine ? <span className="set-chosen">. Обрано: {titleOf(blueprint)}</span> : null}</span></summary>
+            {sets.map(b => {
+              const st = statuses.find(x => x.blueprintId === b.id);
+              return <label key={b.id} className="radio"><input type="radio" name="bp" checked={blueprint === b.id} onChange={() => pick(b.id)} />
+                <span>{b.title_uk}<small className="muted radio-note">{countUk(itemsFor(b.id).length, ["завдання", "завдання", "завдань"])} · {!st || st.seen.length === 0 ? "ще не бачив(ла)" : `уже бачив(ла): ${st.seen.map(k => SKILL_UK[k]).join(", ")}`}</small></span></label>;
+            })}
+          </details>;
         })}
         <ExamCoverage blueprintId={blueprint} />
         {repeat.length > 0 && <p className="feedback warn" role="status">Ці завдання ({repeat.map(k => SKILL_UK[k]).join(", ")}) ти вже бачив(ла). Результат покаже повторення знайомого, а не нову перевірку.</p>}
         {spendsRetest && plan?.retestOn && <p className="feedback warn" role="status" data-testid="exam-spends-retest">Це останній незнайомий набір для цих навичок. Якщо пройти його зараз, для повторної перевірки з {uaDate(plan.retestOn)} нових завдань не залишиться. Знайомий набір можна повторити будь-коли — результат покаже повторення, а не нову перевірку.</p>}
       </fieldset>
       <fieldset className="choices-set">
-        <legend>Навички (усі 4 — повна репетиція; частина — окремий тренувальний субтест)</legend>
+        <legend>Навички: усі чотири або частина</legend>
         {all.map(k => (
           <label key={k} className="radio"><input type="checkbox" checked={skills.includes(k)}
             onChange={e => setSkills(s => e.target.checked ? all.filter(x => s.includes(x) || x === k) : s.filter(x => x !== k))} /> <span>{SKILL_UK[k]} <span lang="fi" className="muted">·{"\u00a0"}{SKILL_FI[k]}</span></span></label>
@@ -512,7 +537,7 @@ const uaDate = (d: string) => d.split("-").reverse().join(".");
 function RecheckDue({ repository, onJump }: { repository: ExamRepository; onJump: () => void }) {
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   useEffect(() => { repository.history().then(setHistory, () => setHistory([])); }, [repository]);
-  const plan = history ? retestPlan(history, examBlueprints.map(b => b.id), localDate()) : null;
+  const plan = history ? retestPlan(history, examBlueprints.map(b => b.id), localDate(), setSizeOf) : null;
   if (!plan?.due || !plan.lastOn) return null;
   const title = examBlueprints.find(b => b.id === plan.unseenBlueprint)?.title_uk;
   return (
@@ -560,7 +585,7 @@ function NextSteps({ bySkill, repository, onLearn, problems = [] }: { bySkill: P
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   useEffect(() => { repository.history().then(setHistory, () => setHistory([])); }, [repository]);
   const focus = learnFocus(bySkill);
-  const plan = history ? retestPlan(history, examBlueprints.map(b => b.id), localDate()) : null;
+  const plan = history ? retestPlan(history, examBlueprints.map(b => b.id), localDate(), setSizeOf) : null;
   const title = examBlueprints.find(b => b.id === plan?.unseenBlueprint)?.title_uk;
   return (
     <section className="exam-next" aria-labelledby="ex-next">

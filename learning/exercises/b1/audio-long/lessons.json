@@ -37,7 +37,7 @@
             "Liisan oma hana"
           ],
           "correct_index": 0,
-          "why_uk": "Труба поблизу зламалася, воду відключили під час ремонту.",
+          "why_uk": "Неподалік зламалася труба, і вранці почали ремонт.",
           "id": "b1long-1-q1",
           "format": "single_choice"
         },
@@ -100,8 +100,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-final",
-        "content_hash": "sha256:1b490a41b3d254c7761bb44ccbb488188ef10c7223d257bb4cc04fce0df39130"
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:307cdb26611db03791321d51c2417ff30092edd862f21235fe85a00982ce1860"
       }
     },
     {

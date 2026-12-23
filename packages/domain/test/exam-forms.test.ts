@@ -23,6 +23,7 @@ const mapping = [...(audit.family_mapping as FamilyMappingRow[]), ...bankFamilyR
 const coverage = (f: ExamForm) => formCoverage({ ...f, skill_blocks: formCoverageBlocks(f, bank), claim: "practice_subset" }, taxonomy, mapping);
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 const large = forms.find(f => f.id === "yki-large-all-families")!;
+const larges = forms.filter(f => f.id.startsWith("yki-large-"));
 
 describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLAR-02)", () => {
   it("exam bank: the stored bank and its forms have no structural defect; the file says it is practice, exam-only and synthetic-voiced", () => {
@@ -57,16 +58,19 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
     expect(items.filter(i => i.sourceId === "ex2-s-ensimmainen-vuosi")).toHaveLength(1);
   });
 
-  it("exam coverage of the sets: families are derived from what an item is; all sets together cover the 13 task families; the large set alone covers 13 families, 9 topics and 6 functions; a mini set stays a practice subset", () => {
+  it("exam coverage of the sets: families are derived from what an item is; all sets together cover the 13 task families; each large set alone covers 13 families, 9 topics and 6 functions; a mini set stays a practice subset", () => {
     const rows = bankFamilyRows(bank);
     expect(rows.map(r => r.pattern_id).sort()).toEqual([...taxonomy.families].sort());
-    const big = coverage(large);
-    expect(big.families.missing).toEqual([]);
-    expect(big.topics.missing).toEqual([]);
-    expect(big.functions.missing).toEqual([]);
-    expect(big.complete).toBe(true);
-    expect(admitExamForm({ ...large, skill_blocks: formCoverageBlocks(large, bank), claim: "full" }, taxonomy, mapping).ok).toBe(true);
-    for (const f of forms.filter(x => x !== large)) {
+    expect(larges).toHaveLength(3);
+    for (const f of larges) {
+      const big = coverage(f);
+      expect(big.families.missing, f.id).toEqual([]);
+      expect(big.topics.missing, f.id).toEqual([]);
+      expect(big.functions.missing, f.id).toEqual([]);
+      expect(big.complete, f.id).toBe(true);
+      expect(admitExamForm({ ...f, skill_blocks: formCoverageBlocks(f, bank), claim: "full" }, taxonomy, mapping).ok, f.id).toBe(true);
+    }
+    for (const f of forms.filter(x => !larges.includes(x))) {
       const c = coverage(f);
       expect(c.complete, f.id).toBe(false);
       expect(c.families.present, f.id).toEqual(expect.arrayContaining(["LISTENING_MCQ", "LISTENING_TF", "LISTENING_OPEN", "READING_MCQ", "READING_TF", "READING_OPEN"]));
@@ -74,8 +78,8 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
     }
     const present = new Set([...forms.map(coverage), ...minis.map(m => formCoverage({ ...m, claim: "practice_subset" }, taxonomy, mapping))].flatMap(c => c.families.present));
     expect([...present].sort()).toEqual([...taxonomy.families].sort());
-    // without the large set the minis still reach every family: C–E bring listening true/false and open, a personal message, a narrative and a dialogue
-    const minisOnly = new Set([...forms.filter(x => x !== large).map(coverage), ...minis.map(m => formCoverage({ ...m, claim: "practice_subset" }, taxonomy, mapping))].flatMap(c => c.families.present));
+    // without the large sets the minis still reach every family: C–E bring listening true/false and open, a personal message, a narrative and a dialogue
+    const minisOnly = new Set([...forms.filter(x => !larges.includes(x)).map(coverage), ...minis.map(m => formCoverage({ ...m, claim: "practice_subset" }, taxonomy, mapping))].flatMap(c => c.families.present));
     expect([...minisOnly].sort()).toEqual([...taxonomy.families].sort());
   });
 
@@ -85,8 +89,20 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
     const miniIds = new Set(minis.flatMap(m => m.skill_blocks.flatMap(b => [b.item_id, ...(b.question_ids ?? [])])));
     const bankIds = [...bank.reading, ...bank.listening].flatMap(u => [u.id, ...u.questions.map(q => q.id)])
       .concat(bank.writing.map(w => w.id), bank.speaking.flatMap(s => [s.id, ...(s.turns ?? []).map(t => t.id)]));
-    expect(bankIds.every(id => id.startsWith("ex2-"))).toBe(true);
+    expect(bankIds.every(id => /^ex[234]-/.test(id))).toBe(true);
     expect(bankIds.filter(id => miniIds.has(id))).toEqual([]);
+  });
+
+  it("no button is a safe guess in the bank: the place of the key is spread over the three options, and the longest option is the key no more often than half the time (EXAM-09, QL-07)", () => {
+    for (const f of forms) {
+      const choices = buildFormItems(f, bank).filter(i => i.kind === "choice");
+      const longest = choices.filter(i => { const n = i.options!.map(o => o.length), k = n[Number(i.correct)]!; return n.every((x, j) => j === Number(i.correct) || x < k); });
+      expect(longest.length, `${f.id}: the key is the longest option`).toBeLessThanOrEqual(choices.length / 2);
+      if (!larges.includes(f)) continue;                                              // four questions of a mini set are too few to spread
+      for (const place of [0, 1, 2]) expect(choices.filter(i => Number(i.correct) === place).length, `${f.id}: key in place ${place}`).toBeGreaterThanOrEqual(2);
+      const tf = buildFormItems(f, bank).filter(i => i.kind === "boolean");
+      for (const v of ["true", "false"]) expect(tf.filter(i => i.correct === v).length, `${f.id}: ${v}`).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it("open listening and reading answers are never scored; the example answer exists only for open questions", () => {

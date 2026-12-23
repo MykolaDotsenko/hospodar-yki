@@ -206,6 +206,25 @@ test("media rules · EXAM listening: quiet until started, no browser speed menu,
   await expect(page.getByText(/Kuuntelukertoja ei rajoiteta · harjoitussääntö/)).toBeVisible();      // unlimited replay stays labelled practice
 });
 
+test("media rules · rehearsal review: no replay before the finish; after it the recording is quiet until pressed, without the browser's speed menu, and no speed is reset", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await startRehearsal(page);
+  await expect(page.locator(".exam-audio audio")).toHaveCount(1);
+  await expect(page.getByTestId("exam-review")).toHaveCount(0);
+  for (let n = 2; n <= 4; n++) { await page.getByRole("button", { name: "Seuraava" }).click(); await expect(page.getByText(`Tehtävä ${n} / 4`)).toBeVisible(); }
+  await page.getByRole("button", { name: "Lopeta koe" }).click(); await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await page.getByTestId("exam-review").locator("summary").click();
+  const again = page.getByTestId("exam-review").locator("audio");
+  await expect(again).toHaveAttribute("data-media-context", "learn-after");
+  await expect(again).toHaveAttribute("preload", "none");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  await slowDownOutsideApp(page);
+  expect(await rate(page)).toBe(0.5);                                                            // the answers are given: the speed is free
+});
+
 test("media rules · video lesson: quiet and nothing loaded until started; the browser's speed menu and captions stay off; a slower speed waits until the help is saved", async ({ page, browserName }) => {
   const asked: string[] = [];
   page.on("request", r => { if (/\.(webm|vtt)(\?|$)/.test(r.url())) asked.push(r.url()); });

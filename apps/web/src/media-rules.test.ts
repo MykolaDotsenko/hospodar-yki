@@ -65,6 +65,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/PictureMissionScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} voice mission` },
   // two exam players: the native one (unlimited plays, pause/seek allowed) and the counted one with no controls
   { file: "screens/ExamScreen.tsx", contexts: ["exam"], e2e: `${E2E} EXAM listening`, count: 2 },
+  // the review after a finished rehearsal: the recording once more, from the place of an answer on the learner's press
+  { file: "screens/ExamReview.tsx", contexts: ["learn-after"], e2e: `${E2E} rehearsal review` },
   // the read-aloud recording of a library text: by ear before the text (outside the task — the answers are reading
   // evidence, so a slower speed is the learner's free choice) and beside the text after the keys
   { file: "screens/ReadingScreen.tsx", contexts: ["library", "learn-after"], e2e: `${E2E} library text by ear`, count: 2 },
@@ -86,6 +88,7 @@ const PLAY_CALLS: Record<string, RegExp> = {
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,
   // evidence-guided-listening: «Послухати, де це сказано» in the review after the answers
   "screens/ListeningScreen.tsx": /const playFrom = \(sec: number\) => \{[\s\S]*?a\.play\(\)/,
+  "screens/ExamReview.tsx": /const from = \(seconds: number\) => \{[\s\S]*?a\.play\(\)/,
   // «Спробувати ще раз» after a recording that failed to load: the learner asked for the recording, so it starts (R11-13)
   "ui/TaskAudio.tsx": /const retry = \(\) => \{[\s\S]*?a\.play\(\)/,
 };
@@ -124,6 +127,7 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
     expect(read("screens/DictoglossRun.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("ui/EchoPlayer.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("screens/ListeningScreen.tsx")).toMatch(/s\.phase === "review"[\s\S]*?onClick=\{\(\) => playFrom\(/);   // only a button, only after the answers
+    expect(read("screens/ExamReview.tsx")).toMatch(/onClick=\{\(\) => from\(/);
     expect(read("screens/ExamScreen.tsx")).toMatch(/onClick=\{start\}/);
     expect(read("ui/TaskAudio.tsx")).toMatch(/problem === "failed" && <button[^>]*onClick=\{retry\}>Спробувати ще раз/);   // only that button, only after a failed load
     expect(tags(read("screens/ExamScreen.tsx"), "TaskAudio").filter(t => /\bbare\b/.test(t))).toHaveLength(1);

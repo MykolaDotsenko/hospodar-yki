@@ -5197,9 +5197,13 @@
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
           "contains": "EXAM-05: no result is computable before a durable finish; after it, objective only and never a grade"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "no button is a safe guess in the bank: the place of the key is spread over the three options, and the longest option is the key no more often than half the time (EXAM-09, QL-07)"
         }
       ],
-      "gap": "Six practice sets (the largest 37 tasks); no full sets written and checked by people; OPH 2027 rules unverified."
+      "gap": "Eight practice sets (three of 37 tasks, no task shared); no full sets written and checked by people; OPH 2027 rules unverified."
     },
     {
       "id": "QL-08",
@@ -6100,6 +6104,14 @@
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
           "contains": "EXAM-05: no result is computable before a durable finish; after it, objective only and never a grade"
+        },
+        {
+          "file": "packages/domain/test/exam-review.test.ts",
+          "contains": "nothing before the finish: neither the place nor the reason of an answer can be read from an open attempt"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "review after a finished rehearsal (AC-20): nothing of it during the attempt; a wrong and a blank answer say why; the text comes back closed, with every answer's place marked by its question number"
         }
       ]
     },
@@ -6397,7 +6409,7 @@
           "contains": "exam bank form (speaking dialogue): every turn is its own task with the situation in view, in the order of the conversation; three writing tasks and four speaking parts in the large set; results name the part, nothing is marked"
         }
       ],
-      "gap": "Full and subset practice sessions exist on six sets (two older mini rehearsals, three mini sets and one large set of 37 tasks from the EXAM-only bank, 21.12.2026); none has the length or timing of the real exam; official partial-day profiles not modelled."
+      "gap": "Full and subset practice sessions exist on eight sets (two older mini rehearsals, three mini sets and three large sets of 37 tasks from the EXAM-only bank, 21.–23.12.2026); none has the length or timing of the real exam; official partial-day profiles not modelled."
     },
     {
       "id": "EXAM-PILLAR-02",
@@ -6588,10 +6600,10 @@
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
-          "contains": "exam practice forms: six sets with their size; a mini set is called a practice subset, the large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
+          "contains": "exam practice forms: five mini and three large sets with their size; a mini set is called a practice subset, a large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
         }
       ],
-      "gap": "Six practice sets, the largest with 37 tasks over all 13 task families; still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the listening recordings are one synthetic voice."
+      "gap": "Eight practice sets, three of them with 37 tasks over all 13 task families; still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the listening recordings are one synthetic voice."
     },
     {
       "id": "EXAM-03",
@@ -6735,9 +6747,13 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "no button is a safe guess in the bank: the place of the key is spread over the three options, and the longest option is the key no more often than half the time (EXAM-09, QL-07)"
         }
       ],
-      "gap": "History records date, set, scope, content version and per-skill objective counts with the skipped tasks of each part (a skipped task is never hidden behind «0/1 із ключем»), and labels repeats of familiar material; there is no unseen item bank yet beyond the two mini sets."
+      "gap": "History records date, set, scope, content version and per-skill objective counts with the skipped tasks of each part (a skipped task is never hidden behind «0/1 із ключем»), and labels repeats of familiar material; unseen material is eight practice sets (three large ones, 23.12.2026), not equated in difficulty."
     },
     {
       "id": "EXAM-10",
@@ -6809,6 +6825,10 @@
         {
           "file": "app/tests/diagnostic-tasks.test.mjs",
           "contains": "EXAM-11 legacy diagnostic: writing and speaking come from theme tasks, never the EXAM mini rehearsals' prompts"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "the re-check after a large set is offered on another large set, not on a shorter one (EXAM-11, YKI-FID-06): in the plan, in the preselected set and on day 14"
         }
       ],
       "gap": "LEARN and EXAM pools are separated (audio by content hash; reading, practice and listening pools exclude exam items; the apps/web starting diagnostic uses theme tasks, not the mini rehearsals' d-w/d-s prompts) and exposure per set/skill means a used set is never offered as unseen; no held-out item bank exists; the legacy app/ diagnostic now uses the same theme tasks (app/diagnostic-tasks.mjs), never d-w1/d-s1."
@@ -7728,6 +7748,10 @@
         {
           "file": "app/tests/e03-construct-task-coverage.test.mjs",
           "contains": "Two existing mini forms have precisely 3+4+1+1 units, no fictitious full YKI claim"
+        },
+        {
+          "file": "packages/domain/test/examPrep.test.ts",
+          "contains": "after a large set the next unseen set offered is a large one, after a mini set a mini one; only when none of that size is left is another size offered (EXAM-11, YKI-FID-06)"
         }
       ],
       "gap": "A held-out bank checked by people is not built."
@@ -9997,6 +10021,14 @@
         {
           "file": "packages/domain/test/examPrep.test.ts",
           "contains": "LEARN focus lists only skills with wrong or unanswered keyed tasks or ungraded productions — counts, no grade"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "review after a finished rehearsal (AC-20): nothing of it during the attempt; a wrong and a blank answer say why; the text comes back closed, with every answer's place marked by its question number"
+        },
+        {
+          "file": "apps/web/src/content/examReview.test.ts",
+          "contains": "every reading and listening question of every practice set has one place in its text or recording and one Ukrainian reason; no note is left over"
         }
       ]
     },
@@ -12014,7 +12046,7 @@
           "contains": "Two existing mini forms have precisely 3+4+1+1 units, no fictitious full YKI claim"
         }
       ],
-      "gap": "9-item mini mock only."
+      "gap": "Practice sets only: the largest have 37 tasks over all 13 task families (three sets, 23.12.2026); the number of tasks and the duration of the real exam are not verified, so no set is called a full test."
     },
     {
       "id": "G-EX-08",
@@ -14361,7 +14393,7 @@
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
-          "contains": "exam practice forms: six sets with their size; a mini set is called a practice subset, the large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
+          "contains": "exam practice forms: five mini and three large sets with their size; a mini set is called a practice subset, a large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
@@ -14586,11 +14618,11 @@
         },
         {
           "file": "packages/domain/test/exam-forms.test.ts",
-          "contains": "exam coverage of the sets: families are derived from what an item is; all sets together cover the 13 task families; the large set alone covers 13 families, 9 topics and 6 functions; a mini set stays a practice subset"
+          "contains": "exam coverage of the sets: families are derived from what an item is; all sets together cover the 13 task families; each large set alone covers 13 families, 9 topics and 6 functions; a mini set stays a practice subset"
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
-          "contains": "exam practice forms: six sets with their size; a mini set is called a practice subset, the large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
+          "contains": "exam practice forms: five mini and three large sets with their size; a mini set is called a practice subset, a large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
         }
       ],
       "gap": "The coverage check runs on every set: families are derived from what an item is, topics and functions are declared per set and were confirmed by the language-editor round 2026-12-21-exam. The large set covers 13 families, 9 topics and 6 functions; the three new mini sets declare theirs; the two older mini sets (6 of 13 families) still declare no topics or functions. Coverage is structural: it says a family is present, not that its difficulty matches the exam."
@@ -14719,9 +14751,13 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "review after a finished rehearsal (AC-20): nothing of it during the attempt; a wrong and a blank answer say why; the text comes back closed, with every answer's place marked by its question number"
         }
       ],
-      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Home's «02» entry names the cycle (an open rehearsal to continue, the last rehearsal with its re-check date, «Пройти повторну перевірку» from day 14 with the days since, or no unseen set left), and the results of the latest rehearsal say on that day where the re-check starts. «Мій прогрес» → «Пробні іспити» says the same under «Далі», with a row to the exam only when a rehearsal is open or the re-check is due. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built."
+      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Home's «02» entry names the cycle (an open rehearsal to continue, the last rehearsal with its re-check date, «Пройти повторну перевірку» from day 14 with the days since, or no unseen set left), and the results of the latest rehearsal say on that day where the re-check starts. «Мій прогрес» → «Пробні іспити» says the same under «Далі», with a row to the exam only when a rehearsal is open or the re-check is due. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built. Since 23.12.2026 the results also explain the finished tasks themselves: why each wrong, blank or open answer is what it is, and the text or recording once more with every answer's place marked — shown only after the finish, never saved, and never in LEARN, where training goes on with other material."
     },
     {
       "id": "TZ-EXAM-20",
@@ -15110,6 +15146,14 @@
         {
           "file": "packages/domain/test/long-reading.test.ts",
           "contains": "no button is a safe guess: the shown place of the key and the length of the options give nothing away"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "a reading text in the rehearsal keeps its paragraphs (yki-constructive-alignment): every paragraph of the notice is its own block with space above it, on a phone without sideways scroll"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "review after a finished rehearsal (AC-20): nothing of it during the attempt; a wrong and a blank answer say why; the text comes back closed, with every answer's place marked by its question number"
         }
       ],
       "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule."
@@ -15989,9 +16033,13 @@
         {
           "file": "apps/web/src/content/listening.test.ts",
           "contains": "every LEARN recording but the printed story knows where each answer is said; a place is a short stretch inside the recording; an exam recording has none"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "review of a recording (evidence-guided-listening): after the finish the script is readable and a press plays the recording from roughly the place of that answer"
         }
       ],
-      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE (the screen says so). Since 22.12.2026 it comes from known moments of the recording where they exist: for the 23 synthetic theme recordings the measured start of every sentence (assets/audio/tts/harri/sentence-starts.json: each sentence synthesised alone with the same Piper speaker, shares scaled to the real length, 69 of 193 starts confirmed by a silence in the recording itself; bound to the transcript and recording by hash; NOT checked by ear), for the four long lessons the subtitle cue that holds the quote; a recording with neither still uses the sentence's share of the transcript. The replay begins one second before that start. Every LEARN recording whose transcript is its own script now has it: the inference-text recordings, the four long lessons (16 quotes, AI-editor round 2026-12-22-listening) and, since 22.12.2026, the nine theme dialogues and nine theme notices (36 quotes, round 2026-12-22-evidence). The LibriVox story has none: its transcript is the printed book, not a transcription of the reading. Not yet: word-level alignment, and any check of the starts by ear (needs a person). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: three open-licence videos of real speakers (1–3 minutes) are listening lessons too, with captions, parts, quotes and replays; nobody checked their captions or times by listening. The 20 stories read aloud (23.12.2026) have quotes and replays from the caption line of each quote; their times come from automatic alignment, nobody checked them by ear. «Живі сцени» (23.12.2026): the quote of each answer comes from the printed script of the scene; the film itself opens on YouTube and the app cannot see whether it was watched. Since 23.12.2026 the place of the answer is used before the key as well: after a miss the learner hears that stretch again without the text and chooses once more (191 questions, 47 of 48 LEARN recordings); the stretches are as approximate as the times they come from."
+      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE (the screen says so). Since 22.12.2026 it comes from known moments of the recording where they exist: for the 23 synthetic theme recordings the measured start of every sentence (assets/audio/tts/harri/sentence-starts.json: each sentence synthesised alone with the same Piper speaker, shares scaled to the real length, 69 of 193 starts confirmed by a silence in the recording itself; bound to the transcript and recording by hash; NOT checked by ear), for the four long lessons the subtitle cue that holds the quote; a recording with neither still uses the sentence's share of the transcript. The replay begins one second before that start. Every LEARN recording whose transcript is its own script now has it: the inference-text recordings, the four long lessons (16 quotes, AI-editor round 2026-12-22-listening) and, since 22.12.2026, the nine theme dialogues and nine theme notices (36 quotes, round 2026-12-22-evidence). The LibriVox story has none: its transcript is the printed book, not a transcription of the reading. Not yet: word-level alignment, and any check of the starts by ear (needs a person). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: three open-licence videos of real speakers (1–3 minutes) are listening lessons too, with captions, parts, quotes and replays; nobody checked their captions or times by listening. The 20 stories read aloud (23.12.2026) have quotes and replays from the caption line of each quote; their times come from automatic alignment, nobody checked them by ear. «Живі сцени» (23.12.2026): the quote of each answer comes from the printed script of the scene; the film itself opens on YouTube and the app cannot see whether it was watched. Since 23.12.2026 the place of the answer is used before the key as well: after a miss the learner hears that stretch again without the text and chooses once more (191 questions, 47 of 48 LEARN recordings); the stretches are as approximate as the times they come from. Since 23.12.2026 also after a finished rehearsal: the script of each of its recordings with the places of the answers and a replay from the measured start of the segment (0.6 s silences in the 12 bank recordings, subtitle cues in the two older ones), inside a segment by share of the text; not checked by ear."
     },
     {
       "id": "finnish-quantity-dual-track",
@@ -16435,9 +16483,17 @@
         {
           "file": "apps/web/src/content/examForms.test.ts",
           "contains": "exam-only bank: only content/exam.ts imports practice-forms-v2.json, and no other content file contains one of its ids"
+        },
+        {
+          "file": "packages/domain/test/examPrep.test.ts",
+          "contains": "after a large set the next unseen set offered is a large one, after a mini set a mini one; only when none of that size is left is another size offered (EXAM-11, YKI-FID-06)"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "the re-check after a large set is offered on another large set, not on a shorter one (EXAM-11, YKI-FID-06): in the plan, in the preselected set and on day 14"
         }
       ],
-      "gap": "EXAM items are excluded from LEARN pools (reading, practice); since 21.12.2026 the EXAM-only bank (25 units, four more sets) is a file no LEARN module imports, and a test fails when one of its ids appears in any other content file. Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, keeps the last unseen set for the day-14 re-check and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and parallel forms; the practice sets are not equated, so results across sets are never compared as a trend."
+      "gap": "EXAM items are excluded from LEARN pools (reading, practice); since 21.12.2026 the EXAM-only bank (51 units, six sets, three of them large since 23.12.2026) is a file no LEARN module imports, and a test fails when one of its ids appears in any other content file. Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, offers the day-14 re-check on an unseen set of the same size, keeps the last unseen set for it and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and parallel forms; the practice sets are not equated, so results across sets are never compared as a trend."
     },
     {
       "id": "learner-concept-map",

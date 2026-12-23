@@ -504,10 +504,6 @@
         },
         {
           "file": "learning/exercises/b1/audio-long/lessons.json",
-          "id": "b1long-01-vesikatko-ja-huoltokaynti"
-        },
-        {
-          "file": "learning/exercises/b1/audio-long/lessons.json",
           "id": "b1long-02-kurssi-ja-tyovuorot"
         },
         {
@@ -2405,39 +2401,7 @@
         },
         {
           "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-r-keittioapulainen"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-r-parvekeremontti"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-r-puhelimet-koulussa"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-l-lajittelu"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-l-juna-myohassa"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-l-pyorakorjaamo"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-l-tyoterveys"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
           "id": "ex2-l-opas-savonlinna"
-        },
-        {
-          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
-          "id": "ex2-l-menovinkit"
         },
         {
           "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
@@ -6026,6 +5990,301 @@
         {
           "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
           "id": "long-health-palautuminen"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-kokeet",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-kokeet.md",
+      "not_checked_uk": "Перевірено 26 нових одиниць банку пробних іспитів (6 текстів, 6 сценаріїв аудіювання, 6 завдань письма, 8 завдань говоріння) і 8 старих, у яких змінено варіанти відповіді. Записи синтетичні, і на слух їх ніхто не перевіряв; складність наборів не зрівняно; відповідність цифровому YKI 2027 не підтверджено; письмо й говоріння учня застосунок не оцінює.",
+      "files": [
+        "learning/exercises/b1/exam-patterns/practice-forms-v2.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-keittioapulainen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-parvekeremontti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-puhelimet-koulussa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-r-kaupunkipyorat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-r-toimisto-muuttaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-r-harrastusmaksut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-r-ensiapukurssi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-r-leipomo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-r-katupuut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-lajittelu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-juna-myohassa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-pyorakorjaamo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-tyoterveys"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-menovinkit"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-nayttoaika"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-teatterikierros"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-kansallispuisto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-l-muuttofirma"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-l-liikuntaneuvoja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-l-paikallisuutiset"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-w-lainattu-kamera"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-w-hotellin-aamiainen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-w-kaupat-yolla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-w-loytynyt-kissa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-w-bussipysakki"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-w-kahvitauon-kieli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-s-auttaja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-s-pesukone"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-s-apteekki-ja-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-s-kesatyo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-s-yllatysmatka"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-s-avain-unohtui"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-s-elokuva-laakari-hissi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-s-aanikirja"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-review",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-review.md",
+      "not_checked_uk": "Перевірено 119 пояснень і цитат до 28 текстів і записів пробних іспитів та одне пояснення в записі b1long-01. Місця в записах знайдено за текстом і паузами між відрізками, на слух їх ніхто не перевіряв.",
+      "files": [
+        "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+        "learning/exercises/b1/audio-long/lessons.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-terveysasema"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-museoiden-yo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-asukasilta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-keittioapulainen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-parvekeremontti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-puhelimet-koulussa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-r-kaupunkipyorat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-r-toimisto-muuttaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-r-harrastusmaksut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-r-ensiapukurssi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-r-leipomo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-r-katupuut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-lajittelu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-juna-myohassa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-pyorakorjaamo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-tyoterveys"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-opas-savonlinna"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-menovinkit"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-l-nayttoaika"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-l-teatterikierros"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-l-kansallispuisto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-l-muuttofirma"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-l-liikuntaneuvoja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-l-paikallisuutiset"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ctx-reading-02-housing"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ctx-reading-03-services"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-b1long-01-vesikatko-ja-huoltokaynti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-b1long-02-kurssi-ja-tyovuorot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-01-vesikatko-ja-huoltokaynti"
         }
       ],
       "unchecked": []

@@ -1,0 +1,910 @@
+{
+  "schema_version": "hospodar-exam-answer-review-v1",
+  "created_at": "2026-12-23",
+  "purpose_uk": "Розбір відповідей пробного іспиту: де в тексті чи записі сказано відповідь і чому вона така. Показується лише після завершення репетиції; не використовується в LEARN.",
+  "items": [
+    {
+      "id": "review-ex2-r-terveysasema",
+      "source_id": "ex2-r-terveysasema",
+      "questions": [
+        {
+          "id": "ex2-r-terveysasema-q1",
+          "evidence_fi": "terveysasema soittaa sinulle ja sopii uuden ajan",
+          "why_uk": "Кого записано на дні переїзду, тому поліклініка телефонує сама й домовляється про новий час; скасовувати нічого не треба. Лікарня — лише для невідкладних випадків."
+        },
+        {
+          "id": "ex2-r-terveysasema-q2",
+          "evidence_fi": "se varataan puhelimella tai verkossa",
+          "why_uk": "Черги на місці більше немає: записуються телефоном або в мережі. Про лист у тексті не сказано."
+        },
+        {
+          "id": "ex2-r-terveysasema-q3",
+          "evidence_fi": "Sinne tarvitaan aina ajanvaraus.",
+          "why_uk": "До лабораторії завжди потрібен запис. Не потрібне лише паперове направлення."
+        },
+        {
+          "id": "ex2-r-terveysasema-q4",
+          "evidence_fi": "Pysäköinti terveysaseman pihalla on maksutonta kaksi tuntia, mutta autoon pitää laittaa pysäköintikiekko.",
+          "why_uk": "Дві години безкоштовно, але з паркувальним годинником в авто: саме цю умову повторює твердження."
+        },
+        {
+          "id": "ex2-r-terveysasema-q5",
+          "evidence_fi": "jos soitat monta kertaa, joudut jonossa viimeiseksi",
+          "why_uk": "У відповіді має бути наслідок: хто дзвонить кілька разів, опиняється в кінці черги."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:96416bd47f98045ab544311e404a34cef7ae54f4b5676bfadb2d3f9d259d6531"
+      }
+    },
+    {
+      "id": "review-ex2-r-museoiden-yo",
+      "source_id": "ex2-r-museoiden-yo",
+      "questions": [
+        {
+          "id": "ex2-r-museoiden-yo-q1",
+          "evidence_fi": "alle 18-vuotiaat pääsevät sisään ilmaiseksi aikuisen seurassa",
+          "why_uk": "Безкоштовно — молодші за 18 років, якщо вони з дорослим. Куплений заздалегідь браслет теж коштує 12 євро, а про студентів не сказано."
+        },
+        {
+          "id": "ex2-r-museoiden-yo-q2",
+          "evidence_fi": "Ovella voi maksaa vain kortilla.",
+          "why_uk": "Браслет біля дверей продають, але платити там можна лише карткою, не готівкою."
+        },
+        {
+          "id": "ex2-r-museoiden-yo-q3",
+          "evidence_fi": "Bussiin mahtuu vain 40 matkustajaa, joten kauniilla säällä kannattaa kävellä: kaikki museot ovat alle kahden kilometrin päässä toisistaan.",
+          "why_uk": "Причин дві: в автобусі мало місць, а музеї близько один від одного. Автобус безкоштовний і ходить що пів години."
+        },
+        {
+          "id": "ex2-r-museoiden-yo-q4",
+          "evidence_fi": "Opastuksiin ei tarvitse ilmoittautua",
+          "why_uk": "Записуватися не треба; обмежена лише кількість місць — перші 20 людей."
+        },
+        {
+          "id": "ex2-r-museoiden-yo-q5",
+          "evidence_fi": "Isot reput ja sateenvarjot pitää jättää säilytyskaappeihin.",
+          "why_uk": "У відповіді має бути, що великий рюкзак залишають у шафі для зберігання."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:5665c8c342410f5a045141408d010cf1fde9af34a6e603b3b38f490f69dea7e9"
+      }
+    },
+    {
+      "id": "review-ex2-r-asukasilta",
+      "source_id": "ex2-r-asukasilta",
+      "questions": [
+        {
+          "id": "ex2-r-asukasilta-q1",
+          "evidence_fi": "Kaupungilla on rahaa vain yhteen vaihtoehtoon, joten asukkaiden mielipide on tärkeä.",
+          "why_uk": "Грошей вистачить лише на один із двох варіантів, тому місто питає мешканців. Роботи почнуться щонайраніше наступної весни, а про назву не йдеться."
+        },
+        {
+          "id": "ex2-r-asukasilta-q2",
+          "evidence_fi": "Molempiin vaihtoehtoihin kuuluu kävelyreitti joen rannalla.",
+          "why_uk": "Доріжка біля річки є в обох варіантах. Відмінність в іншому: дитячий майданчик і місце для собак або грядки й сцена."
+        },
+        {
+          "id": "ex2-r-asukasilta-q3",
+          "evidence_fi": "eikä sinne tarvitse ilmoittautua",
+          "why_uk": "Зустріч відкрита для всіх, і записуватися не треба."
+        },
+        {
+          "id": "ex2-r-asukasilta-q4",
+          "evidence_fi": "Jos et pääse paikalle, voit vastata verkkokyselyyn kaupungin sivuilla 20.4. asti. Kyselyyn voi vastata myös paperilla kirjastossa.",
+          "why_uk": "Є два способи: опитування в мережі або на папері в бібліотеці. Міська рада лише ухвалює рішення в червні."
+        },
+        {
+          "id": "ex2-r-asukasilta-q5",
+          "evidence_fi": "Lapsille on järjestetty ohjattua toimintaa liikuntasalissa",
+          "why_uk": "У відповіді має бути причина: для дітей у спортзалі підготовлено заняття."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:0c31f44087945b85c67a34ebb280e50d6a75ee0482caef75c7ee9162e1bace75"
+      }
+    },
+    {
+      "id": "review-ex2-r-keittioapulainen",
+      "source_id": "ex2-r-keittioapulainen",
+      "questions": [
+        {
+          "id": "ex2-r-keittioapulainen-q1",
+          "evidence_fi": "Työ on osa-aikaista, noin 25 tuntia viikossa. Työvuorot ovat pääosin iltaisin ja viikonloppuisin",
+          "why_uk": "Це неповна зайнятість, близько 25 годин на тиждень, а зміни — переважно ввечері й у вихідні."
+        },
+        {
+          "id": "ex2-r-keittioapulainen-q2",
+          "evidence_fi": "Aiempaa kokemusta ravintola-alalta ei vaadita",
+          "why_uk": "Досвіду не вимагають: першого тижня нового працівника навчають."
+        },
+        {
+          "id": "ex2-r-keittioapulainen-q3",
+          "evidence_fi": "voit suorittaa testin meidän kauttamme toukokuussa, ja maksamme sen puolestasi",
+          "why_uk": "Іспит на гігієнічний паспорт можна скласти через ресторан у травні, і ресторан його оплатить. Паспорт потрібен ще до початку роботи."
+        },
+        {
+          "id": "ex2-r-keittioapulainen-q4",
+          "evidence_fi": "Haastattelemme hakijoita jo hakuaikana",
+          "why_uk": "У відповіді має бути, що співбесіди проводять уже під час приймання заяв."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:30f8d9da82443957c58bd08c9d45d3b8c47bea355486e3b7724cc1fc5bdc14bb"
+      }
+    },
+    {
+      "id": "review-ex2-r-parvekeremontti",
+      "source_id": "ex2-r-parvekeremontti",
+      "questions": [
+        {
+          "id": "ex2-r-parvekeremontti-q1",
+          "evidence_fi": "jokaisen asukkaan pitää tyhjentää parvekkeensa kokonaan",
+          "why_uk": "Перед роботами балкон треба повністю звільнити. Три тижні — це час, коли балконом не можна користуватися, а не строк, на який треба виїхати."
+        },
+        {
+          "id": "ex2-r-parvekeremontti-q2",
+          "evidence_fi": "Viikonloppuisin töitä ei tehdä.",
+          "why_uk": "Працюють лише в будні, з 7 до 16; у вихідні, тобто й у суботу, робіт немає."
+        },
+        {
+          "id": "ex2-r-parvekeremontti-q3",
+          "evidence_fi": "Vuokralaisten ei tarvitse maksaa korjauksesta taloyhtiölle mitään.",
+          "why_uk": "Лист про витрати отримають власники квартир, а орендарі товариству нічого не платять."
+        },
+        {
+          "id": "ex2-r-parvekeremontti-q4",
+          "evidence_fi": "pesutuvan kuivaushuone on kesän ajan käytössä ilman varausta",
+          "why_uk": "У відповіді має бути сушильна кімната при пральні: на балконі влітку сушити не можна."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:51e2fc1c0fdd7d6564a39391d0844f659f23f951798af5160245738827c04111"
+      }
+    },
+    {
+      "id": "review-ex2-r-puhelimet-koulussa",
+      "source_id": "ex2-r-puhelimet-koulussa",
+      "questions": [
+        {
+          "id": "ex2-r-puhelimet-koulussa-q1",
+          "evidence_fi": "puhelimet ovat parkissa oppituntien ajan, ja välitunneista jokainen koulu sopii yhdessä oppilaiden ja vanhempien kanssa",
+          "why_uk": "Спільне правило потрібне лише для уроків, а про перерви кожна школа домовляється з учнями й батьками. Ще на початку авторка пише, що підтримує ідею не повністю."
+        },
+        {
+          "id": "ex2-r-puhelimet-koulussa-q2",
+          "evidence_fi": "Jo muutaman viikon jälkeen oppilaat keskittyivät paremmin",
+          "why_uk": "За кілька тижнів спроби учні стали уважніші, і на уроці більше говорили."
+        },
+        {
+          "id": "ex2-r-puhelimet-koulussa-q3",
+          "evidence_fi": "yksinäiselle lapselle puhelin voi olla ainoa turva pitkällä välitunnilla, ja siksi pelkkä kielto ei riitä. Koulun pitää myös järjestää välitunneille tekemistä",
+          "why_uk": "Для самотньої дитини телефон може бути єдиною опорою, тому школа має ще й запропонувати заняття. Батьків згадано з іншого приводу: дехто хоче мати змогу зв'язатися з дитиною будь-коли."
+        },
+        {
+          "id": "ex2-r-puhelimet-koulussa-q4",
+          "evidence_fi": "Kun lapset saavat itse osallistua sääntöjen tekemiseen, he myös noudattavat niitä paremmin.",
+          "why_uk": "У відповіді має бути наслідок: якщо діти беруть участь у створенні правил, то краще їх дотримуються."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:a36d03215b4f8cca4f8cfa4db92b5c8d4f76ea952b276e5435799a8edd3afdd9"
+      }
+    },
+    {
+      "id": "review-ex3-r-kaupunkipyorat",
+      "source_id": "ex3-r-kaupunkipyorat",
+      "questions": [
+        {
+          "id": "ex3-r-kaupunkipyorat-q1",
+          "evidence_fi": "Hintaan kuuluu rajaton määrä matkoja, mutta yksi matka saa kestää enintään 30 minuuttia.",
+          "why_uk": "Кількість поїздок необмежена, обмежена лише тривалість однієї — 30 хвилин. Тому варіанти «одна поїздка» і «весь день без обмеження часу» не підходять."
+        },
+        {
+          "id": "ex3-r-kaupunkipyorat-q2",
+          "evidence_fi": "Varmista aina, että pyörä lukittuu. Muuten matka jatkuu, ja maksat siitä.",
+          "why_uk": "Якщо замок не закрився, поїздка триває й гроші знімають далі. Десять хвилин додають, коли станція повна."
+        },
+        {
+          "id": "ex3-r-kaupunkipyorat-q3",
+          "evidence_fi": "sitä ei saa lainaksi asemilta",
+          "why_uk": "Шолом радять, але на станціях його не позичають."
+        },
+        {
+          "id": "ex3-r-kaupunkipyorat-q4",
+          "evidence_fi": "Näin seuraava käyttäjä tietää, ettei pyörää kannata ottaa.",
+          "why_uk": "У відповіді має бути мета: наступна людина побачить, що велосипед несправний, і не візьме його."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:a40a9f520a7cba4393a2deedaee7c75ab7f1478219b1441cf6a50d9583613d08"
+      }
+    },
+    {
+      "id": "review-ex3-r-toimisto-muuttaa",
+      "source_id": "ex3-r-toimisto-muuttaa",
+      "questions": [
+        {
+          "id": "ex3-r-toimisto-muuttaa-q1",
+          "evidence_fi": "Perjantaina 3.9. kaikki tekevät töitä kotona",
+          "why_uk": "У п'ятницю всі працюють удома, бо в новому офісі саме прокладають мережу. Там починають у понеділок 6.9."
+        },
+        {
+          "id": "ex3-r-toimisto-muuttaa-q2",
+          "evidence_fi": "Tietokonetta ei pakata laatikkoon, vaan otat sen mukaasi kotiin.",
+          "why_uk": "Комп'ютер не пакують, а забирають додому."
+        },
+        {
+          "id": "ex3-r-toimisto-muuttaa-q3",
+          "evidence_fi": "osa vanhoista huonekaluista jää yli, ja henkilökunta saa ostaa niitä halvalla",
+          "why_uk": "Нове приміщення менше, тому зайві меблі працівники можуть дешево купити."
+        },
+        {
+          "id": "ex3-r-toimisto-muuttaa-q4",
+          "evidence_fi": "Paperit, joissa on asiakkaiden tietoja, laitetaan lukittuun keräysastiaan",
+          "why_uk": "У відповіді має бути замкнений контейнер, а не звичайний збір макулатури."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:91ce9147fec8ea9b4211044aa7e50e12629920a2d68759f55d3877318902ae1d"
+      }
+    },
+    {
+      "id": "review-ex3-r-harrastusmaksut",
+      "source_id": "ex3-r-harrastusmaksut",
+      "questions": [
+        {
+          "id": "ex3-r-harrastusmaksut-q1",
+          "evidence_fi": "Kerhot kuitenkin loppuvat, kun lapsi siirtyy yläkouluun",
+          "why_uk": "Гуртки закінчуються саме тоді, коли дитина переходить до середньої школи (7–9 класи)."
+        },
+        {
+          "id": "ex3-r-harrastusmaksut-q2",
+          "evidence_fi": "jos nuori istuu illat yksin kotona, ongelmat voivat tulla myöhemmin paljon kalliimmiksi",
+          "why_uk": "У відповіді має бути порівняння витрат: проблеми самотнього підлітка згодом можуть коштувати місту більше."
+        },
+        {
+          "id": "ex3-r-harrastusmaksut-q3",
+          "evidence_fi": "Minusta seurat voisivat periä maksun perheen tulojen mukaan",
+          "why_uk": "Пропозиція — плата залежно від доходів родини. Автор прямо пише, що не пропонує зробити все безкоштовним для всіх."
+        },
+        {
+          "id": "ex3-r-harrastusmaksut-q4",
+          "evidence_fi": "Lapset kasvavat nopeasti, ja hyvätkin kengät jäävät pian pieniksi.",
+          "why_uk": "Діти швидко ростуть, і добре взуття скоро стає замале. Про погану якість чи зміну гуртків не йдеться."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:17a46fe340d8484f8ec2a2e472ed96ce50479ab787c6d748091b25fab9bdb460"
+      }
+    },
+    {
+      "id": "review-ex4-r-ensiapukurssi",
+      "source_id": "ex4-r-ensiapukurssi",
+      "questions": [
+        {
+          "id": "ex4-r-ensiapukurssi-q1",
+          "evidence_fi": "Todistuksen saa vain, jos osallistuu kurssille molempina iltoina.",
+          "why_uk": "Свідоцтво дають лише тим, хто був на курсі обидва вечори."
+        },
+        {
+          "id": "ex4-r-ensiapukurssi-q2",
+          "evidence_fi": "Ilmoittaudu verkkosivuillamme viimeistään viikkoa ennen kurssia.",
+          "why_uk": "Записатися треба щонайпізніше за тиждень. Три дні — це строк, щоб скасувати місце."
+        },
+        {
+          "id": "ex4-r-ensiapukurssi-q3",
+          "evidence_fi": "pääset jonoon, ja lähetämme sinulle tekstiviestin, kun paikka vapautuu",
+          "why_uk": "Людина потрапляє в чергу й отримує повідомлення, коли місце звільниться. Про інший курс чи повернення грошей не сказано."
+        },
+        {
+          "id": "ex4-r-ensiapukurssi-q4",
+          "evidence_fi": "peru paikkasi viimeistään kolme päivää ennen kurssia. Muuten joudut maksamaan kurssin, vaikka et tulisi paikalle.",
+          "why_uk": "У відповіді має бути умова: місце не скасовано щонайменше за три дні до курсу."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:272c26042af6f5bf624b608faaec8bf024f6a7eda504d29ff5a35ea94119d5b3"
+      }
+    },
+    {
+      "id": "review-ex4-r-leipomo",
+      "source_id": "ex4-r-leipomo",
+      "questions": [
+        {
+          "id": "ex4-r-leipomo-q1",
+          "evidence_fi": "Irena oli ollut kotimaassaan kirjanpitäjä",
+          "why_uk": "На батьківщині Ірена працювала бухгалтеркою; пекти хліб почала вже у Фінляндії."
+        },
+        {
+          "id": "ex4-r-leipomo-q2",
+          "evidence_fi": "Yksi naapuri pyysi minua leipomaan tyttärensä häihin. Häiden jälkeen puhelin alkoi soida",
+          "why_uk": "Після випічки на весілля сусідської доньки почали телефонувати замовники. Приміщення знайшли пізніше, і то був старий будинок, а не стара пекарня."
+        },
+        {
+          "id": "ex4-r-leipomo-q3",
+          "evidence_fi": "Numerot eivät pelottaneet Irenaa, sillä kirjanpito oli hänelle tuttua.",
+          "why_uk": "Цифри в плані й позиці не лякали, бо бухгалтерія вже була знайома: попередня професія допомогла."
+        },
+        {
+          "id": "ex4-r-leipomo-q4",
+          "evidence_fi": "Vaikeinta oli löytää sopiva tila.",
+          "why_uk": "У відповіді має бути пошук приміщення, а не гроші чи мова."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:5a99deedf64359470cff6604cfb9857b0d651b88a2b102aadcbc2c6213c4588a"
+      }
+    },
+    {
+      "id": "review-ex4-r-katupuut",
+      "source_id": "ex4-r-katupuut",
+      "questions": [
+        {
+          "id": "ex4-r-katupuut-q1",
+          "evidence_fi": "koska katua levennettiin",
+          "why_uk": "Берези зрубали, бо вулицю розширювали. Про хворі дерева йдеться пізніше й загалом."
+        },
+        {
+          "id": "ex4-r-katupuut-q2",
+          "evidence_fi": "Vanhojen puiden alla oli 24 astetta, leveällä uudella kadulla 31.",
+          "why_uk": "Того самого дня під старими деревами було на сім градусів прохолодніше, ніж на широкій новій вулиці: це й мало показати вимірювання."
+        },
+        {
+          "id": "ex4-r-katupuut-q3",
+          "evidence_fi": "koska matkalla kauppaan ei ole varjoa",
+          "why_uk": "У відповіді має бути причина: дорогою до крамниці немає тіні."
+        },
+        {
+          "id": "ex4-r-katupuut-q4",
+          "evidence_fi": "huonokuntoinen puu pitää tietysti kaataa",
+          "why_uk": "Хворе дерево, звісно, треба зрубати; захищають у листі лише здорові."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:d188f6f1af539eed2a4f6390fa5bd1e8aa43581f52e7b31c0f70abfd35f72bfa"
+      }
+    },
+    {
+      "id": "review-ex2-l-lajittelu",
+      "source_id": "ex2-l-lajittelu",
+      "questions": [
+        {
+          "id": "ex2-l-lajittelu-q1",
+          "evidence_fi": "Pihalle tulee kaksi uutta astiaa. Toinen on muovipakkauksille ja toinen biojätteelle.",
+          "why_uk": "Нові контейнери — для пластикових упаковок і біовідходів. Контейнерів для змішаного сміття стане менше, а скло й метал і далі возять до торгового центру."
+        },
+        {
+          "id": "ex2-l-lajittelu-q2",
+          "evidence_fi": "Pussit voi hakea huoltoyhtiön toimistosta",
+          "why_uk": "Пакети видають в офісі обслуговчої компанії. Дошка оголошень згадана лише як місце, де є додаткова інформація."
+        },
+        {
+          "id": "ex2-l-lajittelu-q3",
+          "evidence_fi": "Tavallista muovipussia biojätteeseen ei saa laittaa.",
+          "why_uk": "Для біовідходів годиться паперовий або біорозкладний пакет, а звичайний пластиковий заборонено."
+        },
+        {
+          "id": "ex2-l-lajittelu-q4",
+          "evidence_fi": "Jos lajittelu onnistuu hyvin, jätemaksu laskee ensi vuonna noin kymmenen prosenttia.",
+          "why_uk": "Якщо сортувати добре, плата зменшиться приблизно на десять відсотків; зрости вона може, коли змішаного сміття забагато."
+        },
+        {
+          "id": "ex2-l-lajittelu-q5",
+          "evidence_fi": "Lasi ja metalli viedään edelleen kauppakeskuksen kierrätyspisteeseen",
+          "why_uk": "У відповіді має бути пункт збору біля торгового центру: на подвір'ї для скла й металу немає місця."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:4abed4f4e794aaf892b323047ca84f654cc4824065c23f82974158c3a5ba500c"
+      }
+    },
+    {
+      "id": "review-ex2-l-juna-myohassa",
+      "source_id": "ex2-l-juna-myohassa",
+      "questions": [
+        {
+          "id": "ex2-l-juna-myohassa-q1",
+          "evidence_fi": "Syynä on ratatyö Tampereen pohjoispuolella.",
+          "why_uk": "Причину названо прямо: ремонт колії. Про погоду чи поломку не сказано."
+        },
+        {
+          "id": "ex2-l-juna-myohassa-q2",
+          "evidence_fi": "Vaasan juna odottaa meitä, joten ehditte vaihtaa",
+          "why_uk": "Поїзд до Вааси чекає, тож пасажири встигнуть пересісти."
+        },
+        {
+          "id": "ex2-l-juna-myohassa-q3",
+          "evidence_fi": "Bussi Kokkolasta Pietarsaareen ei sen sijaan odota meitä.",
+          "why_uk": "Автобус, на відміну від поїзда до Вааси, не чекає; наступний вирушає на годину пізніше."
+        },
+        {
+          "id": "ex2-l-juna-myohassa-q4",
+          "evidence_fi": "Viivästyksen vuoksi tarjoamme kaikille matkustajille maksuttoman kahvin tai teen.",
+          "why_uk": "Безкоштовно дають каву або чай. Вагон-ресторан згадано лише як місце, де їх отримати."
+        },
+        {
+          "id": "ex2-l-juna-myohassa-q5",
+          "evidence_fi": "Jos juna on perillä yli tunnin myöhässä, voitte hakea korvausta lipun hinnasta.",
+          "why_uk": "У відповіді має бути «понад годину». Сорок хвилин — це теперішнє запізнення."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:067c91aadbec4d6216b911150d70f1a337e4d9e06a892ea93d7758c075da58e0"
+      }
+    },
+    {
+      "id": "review-ex2-l-pyorakorjaamo",
+      "source_id": "ex2-l-pyorakorjaamo",
+      "questions": [
+        {
+          "id": "ex2-l-pyorakorjaamo-q1",
+          "evidence_fi": "Emme kuitenkaan vaihda rengasta ilman sinun lupaasi.",
+          "why_uk": "Майстер радить нову шину, але без дозволу її не міняє, тому й телефонує. Велосипед полагодити можна, він майже готовий."
+        },
+        {
+          "id": "ex2-l-pyorakorjaamo-q2",
+          "evidence_fi": "Jos haluat uuden renkaan, pyörä on valmis vasta torstaina",
+          "why_uk": "Із новою шиною — лише в четвер, бо її треба замовити. Сьогодні по обіді — якщо шину не міняти."
+        },
+        {
+          "id": "ex2-l-pyorakorjaamo-q3",
+          "evidence_fi": "Laskua emme valitettavasti voi lähettää.",
+          "why_uk": "Платять карткою або готівкою; рахунок майстерня не надсилає."
+        },
+        {
+          "id": "ex2-l-pyorakorjaamo-q4",
+          "evidence_fi": "Jos sinulla ei ole kuittia, näytä meille henkilötodistus.",
+          "why_uk": "Замість квитанції можна показати посвідчення особи."
+        },
+        {
+          "id": "ex2-l-pyorakorjaamo-q5",
+          "evidence_fi": "Soita minulle takaisin tai lähetä tekstiviesti tähän numeroon ja kerro, mitä teemme renkaalle.",
+          "why_uk": "У відповіді мають бути дві речі: зв'язатися (дзвінок або повідомлення) і сказати, що робити з шиною."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:070ac7c4f34ee297bbb55f86037023a6b0d4194f6643c2b978547c558bb8d42e"
+      }
+    },
+    {
+      "id": "review-ex2-l-tyoterveys",
+      "source_id": "ex2-l-tyoterveys",
+      "questions": [
+        {
+          "id": "ex2-l-tyoterveys-q1",
+          "evidence_fi": "Ilmoita poissaolosta omalle esihenkilöllesi ennen työvuoron alkua, mieluiten puhelimella.",
+          "why_uk": "Повідомляють свого керівника, до початку зміни й найкраще дзвінком. Електронна пошта медпрацівника — для запитань."
+        },
+        {
+          "id": "ex2-l-tyoterveys-q2",
+          "evidence_fi": "Voit olla poissa omalla ilmoituksella enintään kolme päivää.",
+          "why_uk": "За власною заявою можна бути відсутнім щонайбільше три дні, а не тиждень."
+        },
+        {
+          "id": "ex2-l-tyoterveys-q3",
+          "evidence_fi": "sen voi ottaa työajalla",
+          "why_uk": "Щеплення триває кілька хвилин, і зробити його можна в робочий час."
+        },
+        {
+          "id": "ex2-l-tyoterveys-q4",
+          "evidence_fi": "Jos olet sairaana pidempään, tarvitset todistuksen.",
+          "why_uk": "Після трьох днів потрібна довідка; найпростіше отримати її телефоном через дистанційний прийом."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:592d3054a51054e2be0de623308e918725a129f48f208b33c020f9502f440699"
+      }
+    },
+    {
+      "id": "review-ex2-l-opas-savonlinna",
+      "source_id": "ex2-l-opas-savonlinna",
+      "questions": [
+        {
+          "id": "ex2-l-opas-savonlinna-q1",
+          "evidence_fi": "Linnassa on paljon portaita, joten laittakaa jalkaan hyvät kengät.",
+          "why_uk": "Причина — сходи в замку. Дорога туди лише близько п'ятнадцяти хвилин, а про слизьку палубу не сказано."
+        },
+        {
+          "id": "ex2-l-opas-savonlinna-q2",
+          "evidence_fi": "juomat jokainen maksaa itse",
+          "why_uk": "Обід входить у ціну поїздки, а напої кожен оплачує сам."
+        },
+        {
+          "id": "ex2-l-opas-savonlinna-q3",
+          "evidence_fi": "Olkaa siis laiturilla viimeistään varttia vaille kaksi.",
+          "why_uk": "У відповіді має бути 13.45. О другій корабель уже відходить."
+        },
+        {
+          "id": "ex2-l-opas-savonlinna-q4",
+          "evidence_fi": "Ilta on vapaa.",
+          "why_uk": "Вечір вільний: концерт — лише для охочих, і квитків залишилося чотири."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:faa8eb9efd4fe7cc7c00236423459c82fbe64135fe6342e6e51b6ccb54e967c7"
+      }
+    },
+    {
+      "id": "review-ex2-l-menovinkit",
+      "source_id": "ex2-l-menovinkit",
+      "questions": [
+        {
+          "id": "ex2-l-menovinkit-q1",
+          "evidence_fi": "Ottakaa mukaan käteistä, sillä kaikissa kojuissa ei voi maksaa kortilla.",
+          "why_uk": "Не в кожній ятці приймають картку. Вхід безкоштовний, а про знижку не сказано."
+        },
+        {
+          "id": "ex2-l-menovinkit-q2",
+          "evidence_fi": "Tilaisuuteen on vapaa pääsy",
+          "why_uk": "На вечір поезії вхід вільний, тож квиток не потрібен."
+        },
+        {
+          "id": "ex2-l-menovinkit-q3",
+          "evidence_fi": "Elokuvassa on suomenkielinen tekstitys",
+          "why_uk": "У відповіді мають бути субтитри фінською."
+        },
+        {
+          "id": "ex2-l-menovinkit-q4",
+          "evidence_fi": "Jos sää on huono, lauantain ruokatapahtuma siirtyy urheiluhalliin.",
+          "why_uk": "За поганої погоди подію переносять до спортивної зали. Дня не змінюють і нічого не скасовують."
+        },
+        {
+          "id": "ex2-l-menovinkit-q5",
+          "evidence_fi": "Konserttiin pitää ilmoittautua",
+          "why_uk": "На концерт записуються, бо в залі лише сто місць."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:08c39761c9a727b0de1ae32e96975fb2498c06026b2d8054590acda35064e67d"
+      }
+    },
+    {
+      "id": "review-ex3-l-nayttoaika",
+      "source_id": "ex3-l-nayttoaika",
+      "questions": [
+        {
+          "id": "ex3-l-nayttoaika-q1",
+          "evidence_fi": "Näytössä on samaan aikaan muitakin hakijoita",
+          "why_uk": "На показі одночасно будуть й інші охочі, тому радять прийти вчасно."
+        },
+        {
+          "id": "ex3-l-nayttoaika-q2",
+          "evidence_fi": "Siinä luki, että vesi kuuluu vuokraan, mutta se ei pidä paikkaansa.",
+          "why_uk": "Помилка була у відомостях про воду: за неї платять окремо. Адресу й дату в'їзду названо без виправлень."
+        },
+        {
+          "id": "ex3-l-nayttoaika-q3",
+          "evidence_fi": "Lemmikit ovat sallittuja",
+          "why_uk": "Тварин тримати можна; заборонено курити — і в квартирі, і на балконі."
+        },
+        {
+          "id": "ex3-l-nayttoaika-q4",
+          "evidence_fi": "Vastaamme kaikille hakijoille viimeistään ensi viikon keskiviikkona.",
+          "why_uk": "Відповідь дадуть не пізніше середи наступного тижня. Завтра до четвертої телефонує той, кому не підходить четвер."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:1dbfa637730969a54d554d35944cf6f6ce3d1adb1f547b7d7d7e653548215063"
+      }
+    },
+    {
+      "id": "review-ex3-l-teatterikierros",
+      "source_id": "ex3-l-teatterikierros",
+      "questions": [
+        {
+          "id": "ex3-l-teatterikierros-q1",
+          "evidence_fi": "Ne korjataan, ja niitä käytetään uusissa esityksissä.",
+          "why_uk": "Старі костюми лагодять і використовують у нових виставах; викидати їх не викидають, а про продаж не сказано."
+        },
+        {
+          "id": "ex3-l-teatterikierros-q2",
+          "evidence_fi": "Vaatteisiin ei saa koskea, mutta kuvia saa ottaa.",
+          "why_uk": "У костюмерній можна фотографувати, але торкатися одягу не можна, тож і приміряти теж."
+        },
+        {
+          "id": "ex3-l-teatterikierros-q3",
+          "evidence_fi": "eikä lavasteista haluta vielä kuvia nettiin",
+          "why_uk": "У відповіді має бути причина: вистава нова, і декорацій поки не хочуть показувати в мережі."
+        },
+        {
+          "id": "ex3-l-teatterikierros-q4",
+          "evidence_fi": "Alennus on voimassa vain tänä iltana.",
+          "why_uk": "Знижка діє лише сьогодні ввечері, тому й квиток треба купити сьогодні."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:13c419a02ce2bd9f05fb50fb6a2eaa7f52ec13bac7c507e1a98c5ef1e7cf6dbd"
+      }
+    },
+    {
+      "id": "review-ex3-l-kansallispuisto",
+      "source_id": "ex3-l-kansallispuisto",
+      "questions": [
+        {
+          "id": "ex3-l-kansallispuisto-q1",
+          "evidence_fi": "Sunnuntaina voi tulla ukkosta, joten pitkät retket kannattaa tehdä lauantaina.",
+          "why_uk": "У неділю можлива гроза. Стежку частково закрито вже тепер, а автобус у вихідні ходить щогодини."
+        },
+        {
+          "id": "ex3-l-kansallispuisto-q2",
+          "evidence_fi": "Tulta ei saa tehdä missään, ei edes virallisilla nuotiopaikoilla.",
+          "why_uk": "Через пожежну небезпеку вогонь заборонено всюди, навіть на офіційних місцях."
+        },
+        {
+          "id": "ex3-l-kansallispuisto-q3",
+          "evidence_fi": "Juomavettä saa vain opastuskeskuksesta",
+          "why_uk": "У відповіді має бути інформаційний центр: колодязь у зоні відпочинку висох."
+        },
+        {
+          "id": "ex3-l-kansallispuisto-q4",
+          "evidence_fi": "Helpoimmin pääsette tänne bussilla numero seitsemänkymmentä",
+          "why_uk": "Найлегше автобусом. Стоянка заповнена ще до десятої, а вокзал — лише місце, звідки автобус вирушає."
+        },
+        {
+          "id": "ex3-l-kansallispuisto-q5",
+          "evidence_fi": "Sieltä saa myös kartan ilmaiseksi.",
+          "why_uk": "Мапу в інформаційному центрі дають безкоштовно."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:61745169bf8fb083959730711169d644c72f93d2e881a89b5262a6fdb278d073"
+      }
+    },
+    {
+      "id": "review-ex4-l-muuttofirma",
+      "source_id": "ex4-l-muuttofirma",
+      "questions": [
+        {
+          "id": "ex4-l-muuttofirma-q1",
+          "evidence_fi": "Päivän ensimmäinen muutto kestää kuitenkin pidempään kuin luulimme",
+          "why_uk": "Перше перевезення цього дня триває довше, ніж думали. Про авто чи місце на вулиці не сказано."
+        },
+        {
+          "id": "ex4-l-muuttofirma-q2",
+          "evidence_fi": "Saat laskusta kymmenen prosenttia alennusta.",
+          "why_uk": "Через запізнення рахунок зменшать на десять відсотків."
+        },
+        {
+          "id": "ex4-l-muuttofirma-q3",
+          "evidence_fi": "Huonekaluja sinun ei tarvitse purkaa.",
+          "why_uk": "Меблі розбирає й збирає сама фірма, інструменти в неї з собою."
+        },
+        {
+          "id": "ex4-l-muuttofirma-q4",
+          "evidence_fi": "Jääkaappi pitää tyhjentää ja sammuttaa jo torstai-iltana",
+          "why_uk": "Холодильник ще в четвер увечері звільняють і вимикають. Власним авто радять везти лампи й картини."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:8ffb94e067033fbc636e4b5c3d0630c404ec0fb67a3b85a8eead9cfd3eaea9b5"
+      }
+    },
+    {
+      "id": "review-ex4-l-liikuntaneuvoja",
+      "source_id": "ex4-l-liikuntaneuvoja",
+      "questions": [
+        {
+          "id": "ex4-l-liikuntaneuvoja-q1",
+          "evidence_fi": "Moni aloittaa liian kovaa.",
+          "why_uk": "Багато хто береться надто завзято: бігає щодня, і вже другого тижня болять ноги."
+        },
+        {
+          "id": "ex4-l-liikuntaneuvoja-q2",
+          "evidence_fi": "Kymmenen minuutin kävely lounastauolla riittää alkuun.",
+          "why_uk": "У відповіді має бути десять хвилин. П'ять хвилин додають аж за два тижні."
+        },
+        {
+          "id": "ex4-l-liikuntaneuvoja-q3",
+          "evidence_fi": "Jos et viihdy kuntosalilla, älä osta sinne korttia.",
+          "why_uk": "Кому в залі не подобається, тому він не потрібен: рух — це й танці, і робота в саду. Порада йти з кимось стосується руху загалом."
+        },
+        {
+          "id": "ex4-l-liikuntaneuvoja-q4",
+          "evidence_fi": "eikä siihen tarvitse ilmoittautua",
+          "why_uk": "Група з ходьби безкоштовна, і записуватися не треба."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:c90cf0115b918481fafaf0d2b606ecae05c8450d8f326a05a43c83ad7fc97d45"
+      }
+    },
+    {
+      "id": "review-ex4-l-paikallisuutiset",
+      "source_id": "ex4-l-paikallisuutiset",
+      "questions": [
+        {
+          "id": "ex4-l-paikallisuutiset-q1",
+          "evidence_fi": "Talo korjataan ensi vuonna. Korjauksen aikana kirjasto toimii vanhassa postitalossa.",
+          "why_uk": "Наступного року будівлю ремонтують, і бібліотека працює в колишній пошті. Переїзд до торгового центру якраз відхилили."
+        },
+        {
+          "id": "ex4-l-paikallisuutiset-q2",
+          "evidence_fi": "Rantatien uusi silta avataan autoille maanantaina, kaksi viikkoa suunniteltua aikaisemmin.",
+          "why_uk": "Для авто міст відкриють на два тижні раніше, ніж планували."
+        },
+        {
+          "id": "ex4-l-paikallisuutiset-q3",
+          "evidence_fi": "Pyöräilijät ja jalankulkijat pääsevät sillalle vasta syyskuussa.",
+          "why_uk": "У відповіді має бути вересень. У понеділок міст відкривають лише для авто."
+        },
+        {
+          "id": "ex4-l-paikallisuutiset-q4",
+          "evidence_fi": "Kaupunki etsii vapaaehtoisia, jotka haluavat ulkoilla ikäihmisten kanssa.",
+          "why_uk": "Волонтери гуляють із людьми старшого віку. Туристів і прибирання парків у новинах немає."
+        },
+        {
+          "id": "ex4-l-paikallisuutiset-q5",
+          "evidence_fi": "Aiempaa kokemusta ei tarvita.",
+          "why_uk": "Досвіду не вимагають. Для волонтерів буде навчання, перше — у четвер увечері."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:6f15ea9dad45ae245a8a92efdf223d1d1d6c0ed893f1d5a59d3746405e9173b7"
+      }
+    },
+    {
+      "id": "review-ctx-reading-02-housing",
+      "source_id": "ctx-reading-02-housing",
+      "questions": [
+        {
+          "id": "ctx-reading-02-housing-q1",
+          "evidence_fi": "Huolto tehdään kellarissa",
+          "why_uk": "Роботи йдуть у підвалі, тому працівникам не треба заходити до квартир."
+        },
+        {
+          "id": "ctx-reading-02-housing-q2",
+          "evidence_fi": "Katko koskee sekä lämmintä että kylmää vettä.",
+          "why_uk": "Вимикають і теплу, і холодну воду, а не лише холодну."
+        },
+        {
+          "id": "ctx-reading-02-housing-q3",
+          "evidence_fi": "hänen pitää ilmoittaa siitä huoltoyhtiölle mahdollisimman pian",
+          "why_uk": "У відповіді має бути: якнайшвидше повідомити обслуговчу компанію."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:972400e6f77f0dbc9753c57b1dae75aa0a1f07ef78838add7548a1b15fe6d58a"
+      }
+    },
+    {
+      "id": "review-ctx-reading-03-services",
+      "source_id": "ctx-reading-03-services",
+      "questions": [
+        {
+          "id": "ctx-reading-03-services-q1",
+          "evidence_fi": "voit valita uuden laitteen tai rahojen palautuksen",
+          "why_uk": "Вибір із двох: новий прилад або повернення грошей. Про платний ремонт не сказано."
+        },
+        {
+          "id": "ctx-reading-03-services-q2",
+          "evidence_fi": "varastotilanne voi pidentää toimitusaikaa",
+          "why_uk": "Зазвичай це близько тижня, але через ситуацію на складі доставка може тривати довше, тож твердження, що прилад точно привезуть за тиждень, хибне."
+        },
+        {
+          "id": "ctx-reading-03-services-q3",
+          "evidence_fi": "Säilytä palautuskuitti, kunnes asia on käsitelty loppuun.",
+          "why_uk": "У відповіді має бути межа часу: доки справу не завершено."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:938950d81561c776967885e4e143fe552807a4ec451b1c8e8ef724495a1f0e3d"
+      }
+    },
+    {
+      "id": "review-b1long-01-vesikatko-ja-huoltokaynti",
+      "source_id": "b1long-01-vesikatko-ja-huoltokaynti",
+      "questions": [
+        {
+          "id": "b1long-1-q1",
+          "evidence_fi": "lähellä oli rikkoutunut vesiputki",
+          "why_uk": "Неподалік зламалася труба, і вранці почали ремонт. Кран Лііси ні до чого: води не було в усьому будинку."
+        },
+        {
+          "id": "b1long-1-q2",
+          "evidence_fi": "Veden arvioitiin palaavan kello kahteen mennessä",
+          "why_uk": "За оцінкою, вода мала з'явитися до другої години дня; точного часу ще не знали."
+        },
+        {
+          "id": "b1long-1-q3",
+          "evidence_fi": "ehdotti kahvilassa tapaamista. Ystävät pitivät ajatusta hyvänä, joten suunnitelmaa muutettiin.",
+          "why_uk": "Зустріч перенесли до кав'ярні; скасовувати її зовсім Лііса не хотіла."
+        },
+        {
+          "id": "b1long-1-q4",
+          "evidence_fi": "Keittiössä vesi oli aluksi hieman sameaa, joten Liisa antoi sen juosta hetken.",
+          "why_uk": "Після ремонту вода спочатку була трохи каламутна, тому їй дали стекти."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:f7ce6b45446188111520202c1b32626d02936043d4e969b485c1f50dd64ab187"
+      }
+    },
+    {
+      "id": "review-b1long-02-kurssi-ja-tyovuorot",
+      "source_id": "b1long-02-kurssi-ja-tyovuorot",
+      "questions": [
+        {
+          "id": "b1long-2-q1",
+          "evidence_fi": "hän kaipasi enemmän keskusteluharjoituksia. Erityisesti puhelimessa puhuminen tuntui vaikealta",
+          "why_uk": "Бракувало розмовної практики, а найважче було говорити телефоном."
+        },
+        {
+          "id": "b1long-2-q2",
+          "evidence_fi": "poissaolon jälkeen sai aina tehtävät ja lyhyen yhteenvedon",
+          "why_uk": "Після пропуску дають завдання й короткий підсумок; пропускати не заборонено."
+        },
+        {
+          "id": "b1long-2-q3",
+          "evidence_fi": "ehdotti kokeilua ensimmäiseksi kuukaudeksi",
+          "why_uk": "Змінити графік на всі тижні керівництво не пообіцяло, але запропонувало спробувати перший місяць."
+        },
+        {
+          "id": "b1long-2-q4",
+          "evidence_fi": "Opettaja pyysi jokaista opiskelijaa yrittämään uudestaan palautteen jälkeen. Kun Markus toisti saman tilanteen hieman eri sanoilla, hän onnistui paljon paremmin.",
+          "why_uk": "Після відгуку ту саму ситуацію повторили іншими словами, і вийшло значно краще. Готові фрази допомагали лише спочатку."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-review",
+        "content_hash": "sha256:04c49268ee49835782b01f6cf2ea89d4a8fa457a016fa2388a2d50d227eb851e"
+      }
+    }
+  ]
+}

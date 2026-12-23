@@ -301,7 +301,7 @@ export function secondsAtPosition(position: number, transcriptLength: number, du
  * `durationSeconds` and `anchors` describe the normal recording. `tempo` is the one that is playing: a slower (0.87) or
  * faster (1.12) version of the same file, stretched evenly, says every sentence at `seconds / tempo`.
  */
-export function answerPlaces(transcript: string, questions: readonly ListeningQuestion[], durationSeconds: number, anchors: readonly TimeAnchor[] = [], tempo = 1): AnswerPlace[] {
+export function answerPlaces(transcript: string, questions: readonly Pick<ListeningQuestion, "id" | "evidence_fi">[], durationSeconds: number, anchors: readonly TimeAnchor[] = [], tempo = 1): AnswerPlace[] {
   if (!transcript || !(durationSeconds > 0) || !(tempo > 0)) return [];
   const out: AnswerPlace[] = [];
   questions.forEach((q, i) => {
