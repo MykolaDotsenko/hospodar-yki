@@ -36,7 +36,7 @@
           "gloss_uk": "Купую мамі квітку."
         }
       ],
-      "rule_uk": "Перед закінченнями -n, -ssa, -sta, -lla, -lta, -lle подвійні kk, pp, tt стають одинарними: kukka → kukan. Перед -a / -ä і у формі «куди?» на голосний + -n вони лишаються подвійними: kukkaa, kauppaan.",
+      "rule_uk": "Перед закінченнями -n, -ssa, -sta, -lla, -lta, -lle подвійні kk, pp, tt стають одинарними: kukka → kukan. Перед -a / -ä і у формі «куди?» з подвоєним голосним + -n вони лишаються подвійними: kukkaa, kauppaan.",
       "words": [
         {
           "lemma_fi": "keitto",
@@ -141,7 +141,7 @@
           {
             "lemma_fi": "luokka",
             "meaning_uk": "клас",
-            "ask_uk": "куди? голосний + -n",
+            "ask_uk": "куди? подвоєний голосний + -n",
             "prompt_fi": "Lapset menivät ___.",
             "stem_fi": "luokka",
             "ending_fi": "an",
@@ -167,8 +167,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:11456c220da9a9477fd7c37bebae16dc6cfeb2d3bfa9c37e56e91930293fcf14"
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:5d9634c50757c4177f28dc33458278f12c04bd168ea5fe38b9c3452fe395614f"
       }
     },
     {
@@ -197,7 +197,7 @@
           "gloss_uk": "Лікар оглянув ногу."
         }
       ],
-      "rule_uk": "Одинарні p, t, k теж слабшають перед -n, -ssa, -sta, -lla, -lta, -lle: t → d (kadun), p → v (leivän), k здебільшого зникає (jalan), але puku → puvun. У сполученнях st, sk, tk, ts змін немає: puisto → puiston, matka → matkan. Перед -a / -ä і у формі «куди?» на голосний + -n усе як у словнику: katua, katuun. Новіші запозичення не змінюються: mopo → mopon.",
+      "rule_uk": "Одинарні p, t, k теж слабшають перед -n, -ssa, -sta, -lla, -lta, -lle: t → d (kadun), p → v (leivän), k здебільшого зникає (jalan), але puku → puvun. У сполученнях st, sk, tk, ts змін немає: puisto → puiston, matka → matkan. Перед -a / -ä і у формі «куди?» з подвоєним голосним + -n усе як у словнику: katua, katuun. Новіші запозичення не змінюються: mopo → mopon.",
       "words": [
         {
           "lemma_fi": "pöytä",
@@ -330,8 +330,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:38c9bfd01034d2a64e49732769a92eb0447d1111a4a957e9e3dfb121adc4dfd3"
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:590914902304681c387f4e58078c76e6c86916258fb8e14f0b3b030c82b74c28"
       }
     },
     {
@@ -360,7 +360,7 @@
           "gloss_uk": "Живу у великому місті."
         }
       ],
-      "rule_uk": "П'ять сполучень змінюються так: lt → ll, nt → nn, rt → rr, mp → mm, nk → ng. Це буває перед -n, -ssa, -sta, -lla, -lta, -lle. Перед -a / -ä і у формі «куди?» на голосний + -n усе як у словнику: iltaa, rantaan.",
+      "rule_uk": "П'ять сполучень змінюються так: lt → ll, nt → nn, rt → rr, mp → mm, nk → ng. Це буває перед -n, -ssa, -sta, -lla, -lta, -lle. Перед -a / -ä і у формі «куди?» з подвоєним голосним + -n усе як у словнику: iltaa, rantaan.",
       "words": [
         {
           "lemma_fi": "silta",
@@ -491,8 +491,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:04f40a1f2943849caf4f398622279f986ef6e5802cd196fc47fb5c682429c10b"
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:b698ba5d5ee113caca81137f62f44348eb2eb5c23bf4edab6aaaac78a3a952b9"
       }
     },
     {
@@ -682,7 +682,7 @@
           "gloss_uk": "Забираю дитину з дитсадка."
         }
       ],
-      "rule_uk": "У цих словах -si перед -n, -ssa, -sta, -lla, -lta, -lle стає -de-: vesi → veden, käsi → käden. У партитиві та у формі «куди?» на голосний + -n замість d стоїть t: vettä, veteen. Не всі слова на -si такі: lapsi → lapsen, hissi → hissin.",
+      "rule_uk": "У цих словах -si перед -n, -ssa, -sta, -lla, -lta, -lle стає -de-: vesi → veden, käsi → käden. У партитиві та у формі «куди?» з подвоєним голосним + -n замість d стоїть t: vettä, veteen. Не всі слова на -si такі: lapsi → lapsen, hissi → hissin.",
       "words": [
         {
           "lemma_fi": "uusi",
@@ -813,8 +813,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:e891d28860643c6457b2f0f1ae7762c87e98c0933f0a61729905624d0a36f0e4"
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:c3d653d7b43be62c0c861d131b2d1ba201f751b4267968378fdf8620d1a8d390"
       }
     },
     {

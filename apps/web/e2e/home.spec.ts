@@ -143,6 +143,7 @@ test("before the app's script has arrived the page already shows the brand and �
     await page.goto("./", { waitUntil: "commit" });
     await expect(page.getByRole("status")).toHaveText("Відкриваю…");
     await expect(page.locator("header .brand")).toContainText("Hospodar YKI");
+    await page.evaluate(async () => { await document.fonts.ready; });              // measured in its own face, not in the fallback one
     const shell = await page.locator("header .brand").boundingBox();
     expect(shell?.x).toBeLessThan(40);                                          // at the left, where the app draws it
     arrive();

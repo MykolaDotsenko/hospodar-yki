@@ -36,6 +36,7 @@ TRAINING = f"{B1}/audio-training/index.json"
 ROWS: dict[str, object] = {
     f"{B1}/grammar/contextual-cloze.json": "exercises",
     f"{B1}/grammar/r08-meaning-stems-original-drafts.json": "exercises",
+    f"{B1}/grammar/r08-new-sentences-v1.json": "items",
     f"{B1}/grammar/structured-input-v1.json": "sets",
     f"{B1}/grammar/stem-forms-v1.json": "sets",
     f"{B1}/listening/sound-length-v1.json": "sets",

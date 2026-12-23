@@ -5111,6 +5111,216 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-returns",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-returns.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto та граматика VISK звідси недоступні; більшість інших правильних форм зараховано за судженням редактора-ШІ.",
+      "files": [
+        "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+        "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+        "learning/exercises/b1/grammar/stem-forms-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-001-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-001-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-001-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-002-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-002-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-002-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-003-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-003-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-003-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-004-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-004-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-004-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-005-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-005-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-005-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-006-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-006-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-006-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-007-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-007-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-007-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-008-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-008-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-008-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-009-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-009-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-009-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-010-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-010-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-010-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-011-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-011-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-011-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-012-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-012-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-012-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-013-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-013-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-013-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-014-1"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-014-2"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-new-sentences-v1.json",
+          "id": "r08-n-014-3"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json",
+          "id": "r08-g-013"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-kauppa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-katu"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-ilta"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/stem-forms-v1.json",
+          "id": "st-vesi"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

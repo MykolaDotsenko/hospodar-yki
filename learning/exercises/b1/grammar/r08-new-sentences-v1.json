@@ -1,0 +1,1292 @@
+{
+  "schema_version": "1.0.0",
+  "id": "r08-new-sentences-2026-12",
+  "mode": "LEARN",
+  "for_bank": "r08-meaning-stem-transfer-drafts-2026-10",
+  "method_id": "explicit-context-grammar",
+  "rights_status": "project_original",
+  "is_official_exam_content": false,
+  "instructions_uk": "Три нові речення до кожного завдання «Значення → форма»: те саме значення, інше слово. Учень бачить їх лише тоді, коли завдання повертається щонайменше через 7 днів після попередньої спроби.",
+  "items": [
+    {
+      "id": "r08-n-001-1",
+      "for_id": "r08-g-001",
+      "n": 1,
+      "prompt_fi": "Maito on ___ (jääkaappi).",
+      "lemma_fi": "jääkaappi",
+      "lemma_uk": "холодильник",
+      "answer_fi": "jääkaapissa",
+      "accepted_alternatives_fi": [
+        "jääkaapissani"
+      ],
+      "semantic_question_uk": "Де зараз молоко?",
+      "translation_uk": "Молоко в холодильнику.",
+      "explanation_uk": "Місце всередині → missä? → -ssa; pp → p: jääkaapi-.",
+      "stem_visual_after_answer": "jääkaappi → jääkaapissa",
+      "known_wrong_forms": [
+        {
+          "form": "jääkaappissa",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "jääkaappiin",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "jääkaapista",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, де зараз лежить продукт, який ти купуєш щотижня.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:fbc0d70d9cda581142976545edf95d4101492556b7897b6abd19e33cc936e95f"
+      }
+    },
+    {
+      "id": "r08-n-001-2",
+      "for_id": "r08-g-001",
+      "n": 2,
+      "prompt_fi": "Vanhempani asuvat ___ (Helsinki).",
+      "lemma_fi": "Helsinki",
+      "lemma_uk": "Гельсінкі",
+      "answer_fi": "Helsingissä",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Де живуть батьки?",
+      "translation_uk": "Мої батьки живуть у Гельсінкі.",
+      "explanation_uk": "Місце, де живуть → missä? → -ssä; nk → ng: Helsingi-.",
+      "stem_visual_after_answer": "Helsinki → Helsingissä",
+      "known_wrong_forms": [
+        {
+          "form": "Helsinkissä",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "Helsinkiin",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "Helsingistä",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, у якому місті живе хтось із твоїх близьких.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:e8131900d56ae1fee3dfcf8e55f8e47702c2db918f65b6eea61a4034d032cab1"
+      }
+    },
+    {
+      "id": "r08-n-001-3",
+      "for_id": "r08-g-001",
+      "n": 3,
+      "prompt_fi": "Hän opiskelee ___ (yliopisto).",
+      "lemma_fi": "yliopisto",
+      "lemma_uk": "університет",
+      "answer_fi": "yliopistossa",
+      "accepted_alternatives_fi": [
+        "yliopistolla"
+      ],
+      "semantic_question_uk": "Де людина навчається?",
+      "translation_uk": "Він навчається в університеті.",
+      "explanation_uk": "Місце навчання → missä? → -ssa; st не змінюється: yliopisto-.",
+      "known_wrong_forms": [
+        {
+          "form": "yliopistoon",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "yliopistosta",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, де ти зараз вивчаєш фінську мову.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:d49d48b10f0070590b07c48a79b5d9b39b85764b56e94b95117ff465fd3ec560"
+      }
+    },
+    {
+      "id": "r08-n-002-1",
+      "for_id": "r08-g-002",
+      "n": 1,
+      "prompt_fi": "Illalla menemme ___ (ravintola).",
+      "lemma_fi": "ravintola",
+      "lemma_uk": "ресторан",
+      "answer_fi": "ravintolaan",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Куди ми йдемо?",
+      "translation_uk": "Увечері ми йдемо в ресторан.",
+      "explanation_uk": "Рух усередину → mihin? → кінцевий голосний подвоюється + -n: ravintolaan.",
+      "known_wrong_forms": [
+        {
+          "form": "ravintolassa",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "ravintolasta",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, куди ти підеш увечері або у вихідні.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:b6f170d1824bf2027f5db14ce5359ad21675afe6316ae04237f340aeb9a92639"
+      }
+    },
+    {
+      "id": "r08-n-002-2",
+      "for_id": "r08-g-002",
+      "n": 2,
+      "prompt_fi": "Muutan ensi kuussa ___ (Turku).",
+      "lemma_fi": "Turku",
+      "lemma_uk": "Турку",
+      "answer_fi": "Turkuun",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Куди людина переїжджає?",
+      "translation_uk": "Наступного місяця я переїду в Турку.",
+      "explanation_uk": "Рух до міста → mihin? → кінцевий голосний подвоюється + -n; k лишається: Turkuun.",
+      "known_wrong_forms": [
+        {
+          "form": "Turussa",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "Turusta",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "Turuun",
+          "error_family": "stem_allomorphy"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, у яке місто ти хочеш поїхати наступного року.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:09b3a5f8105a06e044f6087fce558cb894cc778121ac0d5a11b1329fc24a6465"
+      }
+    },
+    {
+      "id": "r08-n-002-3",
+      "for_id": "r08-g-002",
+      "n": 3,
+      "prompt_fi": "Koira juoksi pihalta ___ (metsä).",
+      "lemma_fi": "metsä",
+      "lemma_uk": "ліс",
+      "answer_fi": "metsään",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Куди побіг собака?",
+      "translation_uk": "Собака побіг з двору в ліс.",
+      "explanation_uk": "Рух усередину → mihin? → кінцевий голосний подвоюється + -n: metsään.",
+      "known_wrong_forms": [
+        {
+          "form": "metsässä",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "metsästä",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, куди ти поведеш друга, який уперше приїхав у твоє місто.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:2a75af3b149243cfafb3e58690e4ece4323721ef22f68ed35fa46469a3c99042"
+      }
+    },
+    {
+      "id": "r08-n-003-1",
+      "for_id": "r08-g-003",
+      "n": 1,
+      "prompt_fi": "Lapset tulevat kotiin ___ (puisto).",
+      "lemma_fi": "puisto",
+      "lemma_uk": "парк",
+      "answer_fi": "puistosta",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Звідки повертаються діти?",
+      "translation_uk": "Діти повертаються додому з парку.",
+      "explanation_uk": "Рух зсередини → mistä? → -sta; st не змінюється: puisto-.",
+      "known_wrong_forms": [
+        {
+          "form": "puistossa",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "puistoon",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, звідки ти сьогодні повернувся (повернулася) додому.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:e6091e98b72ee8ac5c58569456e1c5e0c2eca02cdf6083baadfd7ae90f65afbe"
+      }
+    },
+    {
+      "id": "r08-n-003-2",
+      "for_id": "r08-g-003",
+      "n": 2,
+      "prompt_fi": "Bussi tulee ___ (Lahti) Helsinkiin.",
+      "lemma_fi": "Lahti",
+      "lemma_uk": "Лахті",
+      "answer_fi": "Lahdesta",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Звідки їде автобус?",
+      "translation_uk": "Автобус їде з Лахті до Гельсінкі.",
+      "explanation_uk": "Рух із міста → mistä? → -sta; ht → hd і -i → -e-: Lahde-.",
+      "stem_visual_after_answer": "Lahti → Lahdesta",
+      "known_wrong_forms": [
+        {
+          "form": "Lahtista",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "Lahdista",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "Lahteen",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, з якого міста ти приїхав(ла) або звідки приїжджають твої гості.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:3ade8a0db940e1af1ad8e44ccbec6848364dc2f5646fceced35c1f90eb84dadd"
+      }
+    },
+    {
+      "id": "r08-n-003-3",
+      "for_id": "r08-g-003",
+      "n": 3,
+      "prompt_fi": "Nousin ___ (sänky) vasta yhdeksältä.",
+      "lemma_fi": "sänky",
+      "lemma_uk": "ліжко",
+      "answer_fi": "sängystä",
+      "accepted_alternatives_fi": [
+        "sängystäni"
+      ],
+      "semantic_question_uk": "Звідки людина встала?",
+      "translation_uk": "Я встав (встала) з ліжка аж о дев'ятій.",
+      "explanation_uk": "Рух зсередини → mistä? → -stä; nk → ng: sängy-.",
+      "stem_visual_after_answer": "sänky → sängystä",
+      "known_wrong_forms": [
+        {
+          "form": "sänkystä",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "sängyssä",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "sänkyyn",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, о котрій ти виходиш з дому або з роботи.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:f2cc25e9019b715d1c6db9bf3680e50da4b659503455cf271bb81a5097d24f50"
+      }
+    },
+    {
+      "id": "r08-n-004-1",
+      "for_id": "r08-g-004",
+      "n": 1,
+      "prompt_fi": "Vastaus on tässä ___ (kirje).",
+      "lemma_fi": "kirje",
+      "lemma_uk": "лист",
+      "answer_fi": "kirjeessä",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Де міститься відповідь?",
+      "translation_uk": "Відповідь у цьому листі.",
+      "explanation_uk": "Місце → missä? → -ssä; більшість слів на -e подовжує голосний: kirjee-.",
+      "stem_visual_after_answer": "kirje → kirjeessä",
+      "known_wrong_forms": [
+        {
+          "form": "kirjessä",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "kirjeestä",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, у якому листі, повідомленні або документі є важлива для тебе інформація.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:34b5d687c573b9f3b74cc0a372e0fbc822614486467eff2859ae5d9067e78fc9"
+      }
+    },
+    {
+      "id": "r08-n-004-2",
+      "for_id": "r08-g-004",
+      "n": 2,
+      "prompt_fi": "Sukka on ___ (kenkä).",
+      "lemma_fi": "kenkä",
+      "lemma_uk": "черевик",
+      "answer_fi": "kengässä",
+      "accepted_alternatives_fi": [
+        "kengässäni"
+      ],
+      "semantic_question_uk": "Де зараз шкарпетка?",
+      "translation_uk": "Шкарпетка в черевику.",
+      "explanation_uk": "Місце → missä? → -ssä; nk → ng: kengä-.",
+      "stem_visual_after_answer": "kenkä → kengässä",
+      "known_wrong_forms": [
+        {
+          "form": "kenkässä",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "kengästä",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, де лежить річ, яку ти часто шукаєш.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:f0fb8fa48b7833195dda440b85013c6882ed8f4c0c882edb9ea9cc9a44369aca"
+      }
+    },
+    {
+      "id": "r08-n-004-3",
+      "for_id": "r08-g-004",
+      "n": 3,
+      "prompt_fi": "Lapset uivat tässä ___ (järvi).",
+      "lemma_fi": "järvi",
+      "lemma_uk": "озеро",
+      "answer_fi": "järvessä",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Де плавають діти?",
+      "translation_uk": "Діти плавають у цьому озері.",
+      "explanation_uk": "Місце → missä? → -ssä; у давніх словах на -i голосний -i переходить у -e-: järve-.",
+      "stem_visual_after_answer": "järvi → järvessä",
+      "known_wrong_forms": [
+        {
+          "form": "järvissä",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "järveen",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, де ти любиш плавати або відпочивати влітку.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:a30588503ecbc1a429d627e10554801e40067237f2c0075752ae4e56556239de"
+      }
+    },
+    {
+      "id": "r08-n-005-1",
+      "for_id": "r08-g-005",
+      "n": 1,
+      "prompt_fi": "Uimme kylmässä ___ (meri).",
+      "lemma_fi": "meri",
+      "lemma_uk": "море",
+      "answer_fi": "meressä",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Де ми плаваємо?",
+      "translation_uk": "Ми плаваємо в холодному морі.",
+      "explanation_uk": "Місце → missä? → -ssä; у давніх словах на -i голосний -i переходить у -e-: mere-.",
+      "stem_visual_after_answer": "meri → meressä",
+      "known_wrong_forms": [
+        {
+          "form": "merissä",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "merestä",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, де живе тварина, яку ти любиш.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:0065294db5e2672da08caee06a15edd32c06256e6d9d854d402672cf42d15f9e"
+      }
+    },
+    {
+      "id": "r08-n-005-2",
+      "for_id": "r08-g-005",
+      "n": 2,
+      "prompt_fi": "Kuvat ovat ___ (puhelin).",
+      "lemma_fi": "puhelin",
+      "lemma_uk": "телефон",
+      "answer_fi": "puhelimessa",
+      "accepted_alternatives_fi": [
+        "puhelimessani"
+      ],
+      "semantic_question_uk": "Де зберігаються фото?",
+      "translation_uk": "Фото в телефоні.",
+      "explanation_uk": "Місце → missä? → -ssa; іменник на -in: puhelime-.",
+      "stem_visual_after_answer": "puhelin → puhelimessa",
+      "known_wrong_forms": [
+        {
+          "form": "puhelinssa",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "puhelimesta",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, де ти зберігаєш важливі адреси або номери.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:3c2d060656e63a6543f20163e8b2e00069040da9ad9f0db5326c3f417d749a82"
+      }
+    },
+    {
+      "id": "r08-n-005-3",
+      "for_id": "r08-g-005",
+      "n": 3,
+      "prompt_fi": "Istumme pienessä ___ (huone).",
+      "lemma_fi": "huone",
+      "lemma_uk": "кімната",
+      "answer_fi": "huoneessa",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Де ми сидимо?",
+      "translation_uk": "Ми сидимо в маленькій кімнаті.",
+      "explanation_uk": "Місце → missä? → -ssa; більшість слів на -e подовжує голосний: huonee-.",
+      "stem_visual_after_answer": "huone → huoneessa",
+      "known_wrong_forms": [
+        {
+          "form": "huonessa",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "huoneesta",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, у якій кімнаті ти зараз і що там є.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:3fb77615c5308dbde4b484f76727e805ab975dfae284dc80024e24e64b923eca"
+      }
+    },
+    {
+      "id": "r08-n-006-1",
+      "for_id": "r08-g-006",
+      "n": 1,
+      "prompt_fi": "Passi on ___ (reppu).",
+      "lemma_fi": "reppu",
+      "lemma_uk": "рюкзак",
+      "answer_fi": "repussa",
+      "accepted_alternatives_fi": [
+        "repussani"
+      ],
+      "semantic_question_uk": "Де зараз паспорт?",
+      "translation_uk": "Паспорт у рюкзаку.",
+      "explanation_uk": "Місце всередині → missä? → -ssa; pp → p: repu-.",
+      "stem_visual_after_answer": "reppu → repussa",
+      "known_wrong_forms": [
+        {
+          "form": "reppussa",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "reppuun",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "repusta",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, що лежить у твоїй кишені або шухляді.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:b663f11572fed47795aac4c922f0d238dbbc9c6f1968fbf7d7f3c789172d5fca"
+      }
+    },
+    {
+      "id": "r08-n-006-2",
+      "for_id": "r08-g-006",
+      "n": 2,
+      "prompt_fi": "Lääkkeet ovat ___ (kaappi).",
+      "lemma_fi": "kaappi",
+      "lemma_uk": "шафа",
+      "answer_fi": "kaapissa",
+      "accepted_alternatives_fi": [
+        "kaapissani"
+      ],
+      "semantic_question_uk": "Де зараз ліки?",
+      "translation_uk": "Ліки в шафі.",
+      "explanation_uk": "Місце всередині → missä? → -ssa; pp → p: kaapi-.",
+      "stem_visual_after_answer": "kaappi → kaapissa",
+      "known_wrong_forms": [
+        {
+          "form": "kaappissa",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "kaappiin",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "kaapista",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, де у твоєму домі стоять чашки або лежать документи.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:a33999b988568adedb8629d0ba30b94a76933420f65b11ed7a5761b13696fd2b"
+      }
+    },
+    {
+      "id": "r08-n-006-3",
+      "for_id": "r08-g-006",
+      "n": 3,
+      "prompt_fi": "Kukka on ___ (ruukku).",
+      "lemma_fi": "ruukku",
+      "lemma_uk": "горщик",
+      "answer_fi": "ruukussa",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Де росте квітка?",
+      "translation_uk": "Квітка в горщику.",
+      "explanation_uk": "Місце всередині → missä? → -ssa; kk → k: ruuku-.",
+      "stem_visual_after_answer": "ruukku → ruukussa",
+      "known_wrong_forms": [
+        {
+          "form": "ruukkussa",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "ruukkuun",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, що стоїть на твоєму столі або у вазі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:033854f7eff88682011b3104f5183c1a1f9dd25b341369f84520705fcaec5bea"
+      }
+    },
+    {
+      "id": "r08-n-007-1",
+      "for_id": "r08-g-007",
+      "n": 1,
+      "prompt_fi": "Panen kakun ___ (uuni).",
+      "lemma_fi": "uuni",
+      "lemma_uk": "духовка",
+      "answer_fi": "uuniin",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Куди я ставлю пиріг?",
+      "translation_uk": "Я ставлю пиріг у духовку.",
+      "explanation_uk": "Рух усередину → mihin? → кінцевий голосний подвоюється + -n: uuniin.",
+      "known_wrong_forms": [
+        {
+          "form": "uunissa",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "uunista",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, куди ти кладеш продукти, коли повертаєшся з крамниці.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:70265b0d032c51dcce2dfaedcf50d9ceb5bdc980e50e0e4c083795e2e6444a6c"
+      }
+    },
+    {
+      "id": "r08-n-007-2",
+      "for_id": "r08-g-007",
+      "n": 2,
+      "prompt_fi": "Kaadan kahvia ___ (kuppi).",
+      "lemma_fi": "kuppi",
+      "lemma_uk": "чашка",
+      "answer_fi": "kuppiin",
+      "accepted_alternatives_fi": [
+        "kuppiini",
+        "kuppeihin"
+      ],
+      "semantic_question_uk": "Куди я наливаю каву?",
+      "translation_uk": "Я наливаю каву в чашку.",
+      "explanation_uk": "Рух усередину → mihin? → кінцевий голосний подвоюється + -n; pp лишається: kuppiin.",
+      "known_wrong_forms": [
+        {
+          "form": "kupissa",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "kupiin",
+          "error_family": "stem_allomorphy"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, куди ти наливаєш чай або воду, коли йдеш у дорогу.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:9b9e1673d3f2d4314e9cf495ce2a4b8829e42bae5c660e0258a231de8efa13ef"
+      }
+    },
+    {
+      "id": "r08-n-007-3",
+      "for_id": "r08-g-007",
+      "n": 3,
+      "prompt_fi": "Heitä roskat ___ (roskakori).",
+      "lemma_fi": "roskakori",
+      "lemma_uk": "кошик для сміття",
+      "answer_fi": "roskakoriin",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Куди викинути сміття?",
+      "translation_uk": "Викинь сміття в кошик.",
+      "explanation_uk": "Рух усередину → mihin? → кінцевий голосний подвоюється + -n: roskakoriin.",
+      "known_wrong_forms": [
+        {
+          "form": "roskakorissa",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "roskakorista",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Попроси когось покласти річ на її місце.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:fbcf8e5f9e83ba56de0804fa2b41e7167b4f4af3d66fab48f45ab1de2f0aac0e"
+      }
+    },
+    {
+      "id": "r08-n-008-1",
+      "for_id": "r08-g-008",
+      "n": 1,
+      "prompt_fi": "Otan maidon ___ (jääkaappi).",
+      "lemma_fi": "jääkaappi",
+      "lemma_uk": "холодильник",
+      "answer_fi": "jääkaapista",
+      "accepted_alternatives_fi": [
+        "jääkaapistani"
+      ],
+      "semantic_question_uk": "Звідки я беру молоко?",
+      "translation_uk": "Я беру молоко з холодильника.",
+      "explanation_uk": "Рух зсередини → mistä? → -sta; pp → p: jääkaapi-.",
+      "stem_visual_after_answer": "jääkaappi → jääkaapista",
+      "known_wrong_forms": [
+        {
+          "form": "jääkaappista",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "jääkaapissa",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "jääkaappiin",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, звідки ти береш продукти, коли готуєш сніданок.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:48057cc28241c0a54cfb1b7104773b0a4d42fa6c3875568a82e671ca18e94c69"
+      }
+    },
+    {
+      "id": "r08-n-008-2",
+      "for_id": "r08-g-008",
+      "n": 2,
+      "prompt_fi": "Otin rahaa ___ (lompakko).",
+      "lemma_fi": "lompakko",
+      "lemma_uk": "гаманець",
+      "answer_fi": "lompakosta",
+      "accepted_alternatives_fi": [
+        "lompakostani"
+      ],
+      "semantic_question_uk": "Звідки я взяв (взяла) гроші?",
+      "translation_uk": "Я взяв (взяла) гроші з гаманця.",
+      "explanation_uk": "Рух зсередини → mistä? → -sta; kk → k: lompako-.",
+      "stem_visual_after_answer": "lompakko → lompakosta",
+      "known_wrong_forms": [
+        {
+          "form": "lompakkosta",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "lompakossa",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "lompakkoon",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, звідки ти дістаєш квиток або картку, коли їдеш автобусом.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:88a516efe5ba267733e5e4dc2296a54370507e0f5ec7e7977e16e6b4f98eca99"
+      }
+    },
+    {
+      "id": "r08-n-008-3",
+      "for_id": "r08-g-008",
+      "n": 3,
+      "prompt_fi": "Lapsi otti lelun ___ (laatikko).",
+      "lemma_fi": "laatikko",
+      "lemma_uk": "коробка, шухляда",
+      "answer_fi": "laatikosta",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Звідки дитина взяла іграшку?",
+      "translation_uk": "Дитина взяла іграшку з коробки.",
+      "explanation_uk": "Рух зсередини → mistä? → -sta; kk → k: laatiko-.",
+      "stem_visual_after_answer": "laatikko → laatikosta",
+      "known_wrong_forms": [
+        {
+          "form": "laatikkosta",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "laatikossa",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "laatikkoon",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, звідки ти береш ключі, коли виходиш з дому.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:d4c1de663b5060593324289ec638c5f58e71172f8cd5b5ff939ede27c37ba6e8"
+      }
+    },
+    {
+      "id": "r08-n-009-1",
+      "for_id": "r08-g-009",
+      "n": 1,
+      "prompt_fi": "En osta uutta ___ (auto).",
+      "lemma_fi": "auto",
+      "lemma_uk": "автомобіль",
+      "answer_fi": "autoa",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "У якій формі додаток, коли дію заперечено?",
+      "translation_uk": "Я не купую нового автомобіля.",
+      "explanation_uk": "Після en osta заперечений об'єкт у partitiivi: autoa.",
+      "known_wrong_forms": [
+        {
+          "form": "auton",
+          "error_family": "object_boundedness"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, чого ти не купуєш цього місяця.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:6219936366344dead0303c8acf9f1de1756d022c4ecdfcd2c5f442b4ebe36ac3"
+      }
+    },
+    {
+      "id": "r08-n-009-2",
+      "for_id": "r08-g-009",
+      "n": 2,
+      "prompt_fi": "Emme löytäneet oikeaa ___ (avain).",
+      "lemma_fi": "avain",
+      "lemma_uk": "ключ",
+      "answer_fi": "avainta",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "У якій формі додаток, коли дію заперечено?",
+      "translation_uk": "Ми не знайшли потрібного ключа.",
+      "explanation_uk": "Після emme löytäneet заперечений об'єкт у partitiivi: avainta.",
+      "known_wrong_forms": [
+        {
+          "form": "avaimen",
+          "error_family": "object_boundedness"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, чого ти вчора не знайшов (знайшла) або не зробив (зробила).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:c52315ed094ebd0bd696b1d77de3cf5b2b7dd8af70453e01291a5fa995555417"
+      }
+    },
+    {
+      "id": "r08-n-009-3",
+      "for_id": "r08-g-009",
+      "n": 3,
+      "prompt_fi": "Hän ei lukenut tätä ___ (kirje).",
+      "lemma_fi": "kirje",
+      "lemma_uk": "лист",
+      "answer_fi": "kirjettä",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "У якій формі додаток, коли дію заперечено?",
+      "translation_uk": "Він не прочитав цього листа.",
+      "explanation_uk": "Після ei lukenut заперечений об'єкт у partitiivi: kirjettä.",
+      "known_wrong_forms": [
+        {
+          "form": "kirjeen",
+          "error_family": "object_boundedness"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, чого ти ще не прочитав (прочитала).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:f0139ca410e55d7cdb5a3b8dcb2f737c3086d7718ddade7f7447cb1bbe242465"
+      }
+    },
+    {
+      "id": "r08-n-010-1",
+      "for_id": "r08-g-010",
+      "n": 1,
+      "prompt_fi": "Luin ___ (kirja) loppuun.",
+      "lemma_fi": "kirja",
+      "lemma_uk": "книжка",
+      "answer_fi": "kirjan",
+      "accepted_alternatives_fi": [
+        "kirjani",
+        "kirjat"
+      ],
+      "semantic_question_uk": "Чи дію завершено стосовно цілого об'єкта?",
+      "translation_uk": "Я дочитав (дочитала) книжку до кінця.",
+      "explanation_uk": "Loppuun каже, що прочитано все → цілий об'єкт: в однині форма на -n — kirjan (у множині — kirjat).",
+      "known_wrong_forms": [
+        {
+          "form": "kirjaa",
+          "error_family": "object_boundedness"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, що ти вчора закінчив (закінчила).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:a8d31e14510dbd9d23954f230e20f1cb3bc80fe81c14a6d4a756139d2295d341"
+      }
+    },
+    {
+      "id": "r08-n-010-2",
+      "for_id": "r08-g-010",
+      "n": 2,
+      "prompt_fi": "Maksoin ___ (lasku) kokonaan.",
+      "lemma_fi": "lasku",
+      "lemma_uk": "рахунок",
+      "answer_fi": "laskun",
+      "accepted_alternatives_fi": [
+        "laskuni",
+        "laskut"
+      ],
+      "semantic_question_uk": "Чи дію завершено стосовно цілого об'єкта?",
+      "translation_uk": "Я повністю сплатив (сплатила) рахунок.",
+      "explanation_uk": "Kokonaan каже, що сплачено все → цілий об'єкт: в однині форма на -n — laskun (у множині — laskut).",
+      "known_wrong_forms": [
+        {
+          "form": "laskua",
+          "error_family": "object_boundedness"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, яку справу ти цього тижня довів (довела) до кінця.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:9834c91014a2704e778aacf916cd80f7e8e9018d0f88547e05cc5ecc8df0cd3d"
+      }
+    },
+    {
+      "id": "r08-n-010-3",
+      "for_id": "r08-g-010",
+      "n": 3,
+      "prompt_fi": "Kirjoitin ___ (hakemus) valmiiksi.",
+      "lemma_fi": "hakemus",
+      "lemma_uk": "заява",
+      "answer_fi": "hakemuksen",
+      "accepted_alternatives_fi": [
+        "hakemukseni",
+        "hakemukset"
+      ],
+      "semantic_question_uk": "Чи дію завершено стосовно цілого об'єкта?",
+      "translation_uk": "Я дописав (дописала) заяву.",
+      "explanation_uk": "Valmiiksi каже, що дію завершено → цілий об'єкт: в однині форма на -n — hakemuksen (у множині — hakemukset).",
+      "stem_visual_after_answer": "hakemus → hakemuksen",
+      "known_wrong_forms": [
+        {
+          "form": "hakemusta",
+          "error_family": "object_boundedness"
+        },
+        {
+          "form": "hakemusen",
+          "error_family": "stem_allomorphy"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, який документ або лист ти вже написав (написала).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:90f5ef1678255faafb5c12a0ca6a1b2beebe48b42ea6cf9efb94515ee0df6118"
+      }
+    },
+    {
+      "id": "r08-n-011-1",
+      "for_id": "r08-g-011",
+      "n": 1,
+      "prompt_fi": "Odotan ___ (vastaus).",
+      "lemma_fi": "vastaus",
+      "lemma_uk": "відповідь",
+      "answer_fi": "vastausta",
+      "accepted_alternatives_fi": [
+        "vastauksia",
+        "vastaustasi",
+        "vastaustanne"
+      ],
+      "semantic_question_uk": "Яку форму вимагає дієслово odottaa?",
+      "translation_uk": "Я чекаю на відповідь.",
+      "explanation_uk": "Odottaa вимагає partitiivi: odotan vastausta.",
+      "known_wrong_forms": [
+        {
+          "form": "vastauksen",
+          "error_family": "valency"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, на що або на кого ти зараз чекаєш.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:c87c4840625b378b62ecdb127595d87497dc34be5a64f491fbb1410b7128ee26"
+      }
+    },
+    {
+      "id": "r08-n-011-2",
+      "for_id": "r08-g-011",
+      "n": 2,
+      "prompt_fi": "Autan vanhaa ___ (naapuri).",
+      "lemma_fi": "naapuri",
+      "lemma_uk": "сусід",
+      "answer_fi": "naapuria",
+      "accepted_alternatives_fi": [
+        "naapuriani"
+      ],
+      "semantic_question_uk": "Яку форму вимагає дієслово auttaa?",
+      "translation_uk": "Я допомагаю старому сусідові.",
+      "explanation_uk": "Auttaa вимагає partitiivi, хоч українською «допомагаю кому?»: autan naapuria.",
+      "known_wrong_forms": [
+        {
+          "form": "naapurille",
+          "error_family": "valency"
+        },
+        {
+          "form": "naapurin",
+          "error_family": "valency"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, кому ти іноді допомагаєш.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:536886a33c098d040b176fec43851b7b4bf77ba69872a5cc54d9386cd00b36aa"
+      }
+    },
+    {
+      "id": "r08-n-011-3",
+      "for_id": "r08-g-011",
+      "n": 3,
+      "prompt_fi": "Etsin uutta ___ (asunto).",
+      "lemma_fi": "asunto",
+      "lemma_uk": "квартира",
+      "answer_fi": "asuntoa",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Яку форму вимагає дієслово etsiä?",
+      "translation_uk": "Я шукаю нову квартиру.",
+      "explanation_uk": "Etsiä вимагає partitiivi: etsin asuntoa.",
+      "known_wrong_forms": [
+        {
+          "form": "asunnon",
+          "error_family": "valency"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, що ти зараз шукаєш: роботу, курси чи загублену річ.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:3ef8d9f8a8dcb81fe0919d9db6c1be1e09bc7a8f1187ed72cd0ba976f08da2f1"
+      }
+    },
+    {
+      "id": "r08-n-012-1",
+      "for_id": "r08-g-012",
+      "n": 1,
+      "prompt_fi": "Pidän ___ (musiikki).",
+      "lemma_fi": "musiikki",
+      "lemma_uk": "музика",
+      "answer_fi": "musiikista",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Яку форму вимагає дієслово pitää у значенні «подобатися»?",
+      "translation_uk": "Мені подобається музика.",
+      "explanation_uk": "Pitää у значенні «подобатися» вимагає -sta; kk → k: musiikista.",
+      "stem_visual_after_answer": "musiikki → musiikista",
+      "known_wrong_forms": [
+        {
+          "form": "musiikkia",
+          "error_family": "valency"
+        },
+        {
+          "form": "musiikkista",
+          "error_family": "stem_allomorphy"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, яка пора року або їжа тобі подобається.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:426a576d2edf7fd20ab734c0b313c94416ea0e5dd2e2a466c0cf92df97e864c3"
+      }
+    },
+    {
+      "id": "r08-n-012-2",
+      "for_id": "r08-g-012",
+      "n": 2,
+      "prompt_fi": "Puhumme usein ___ (sää).",
+      "lemma_fi": "sää",
+      "lemma_uk": "погода",
+      "answer_fi": "säästä",
+      "accepted_alternatives_fi": [
+        "säistä"
+      ],
+      "semantic_question_uk": "Яку форму вимагає дієслово puhua, коли йдеться про тему?",
+      "translation_uk": "Ми часто говоримо про погоду.",
+      "explanation_uk": "Puhua «про що?» вимагає -stä: puhumme säästä.",
+      "known_wrong_forms": [
+        {
+          "form": "säätä",
+          "error_family": "valency"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, про що ти часто говориш із друзями.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:41fd9d08c2420fe5c2945e66371c6170d5bc33f9f16596f1decd10e4be6da987"
+      }
+    },
+    {
+      "id": "r08-n-012-3",
+      "for_id": "r08-g-012",
+      "n": 3,
+      "prompt_fi": "Olen kiinnostunut ___ (historia).",
+      "lemma_fi": "historia",
+      "lemma_uk": "історія",
+      "answer_fi": "historiasta",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Яку форму вимагає вислів olla kiinnostunut?",
+      "translation_uk": "Я цікавлюся історією.",
+      "explanation_uk": "Olla kiinnostunut вимагає -sta: kiinnostunut historiasta.",
+      "known_wrong_forms": [
+        {
+          "form": "historiaan",
+          "error_family": "valency"
+        },
+        {
+          "form": "historiaa",
+          "error_family": "valency"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, чим ти цікавишся.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:e29c043cb71d7ab12c6d47c059a929d900a382b17676edaa72f1a3e233544136"
+      }
+    },
+    {
+      "id": "r08-n-013-1",
+      "for_id": "r08-g-013",
+      "n": 1,
+      "prompt_fi": "Haluan tutustua tähän ___ (kaupunki).",
+      "lemma_fi": "kaupunki",
+      "lemma_uk": "місто",
+      "answer_fi": "kaupunkiin",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Від чого тут залежить форма слова kaupunki?",
+      "translation_uk": "Я хочу познайомитися з цим містом.",
+      "explanation_uk": "Руху тут немає: illatiivi (mihin?) вимагає саме дієслово tutustua. Кінцевий голосний подвоюється + -n, nk лишається: kaupunkiin.",
+      "known_wrong_forms": [
+        {
+          "form": "kaupunkia",
+          "error_family": "valency"
+        },
+        {
+          "form": "kaupungiin",
+          "error_family": "stem_allomorphy"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, з яким місцем або темою ти хочеш познайомитися ближче.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:11fc6a89a8fe46c1cbc7856eebff12b09dc936bb8dd583421a9cd639e7199286"
+      }
+    },
+    {
+      "id": "r08-n-013-2",
+      "for_id": "r08-g-013",
+      "n": 2,
+      "prompt_fi": "Osallistun huomenna ___ (kokous).",
+      "lemma_fi": "kokous",
+      "lemma_uk": "збори, нарада",
+      "answer_fi": "kokoukseen",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Від чого тут залежить форма слова kokous?",
+      "translation_uk": "Завтра я беру участь у нараді.",
+      "explanation_uk": "Руху тут немає: illatiivi (mihin?) вимагає саме дієслово osallistua; kokous → kokoukse- → kokoukseen.",
+      "stem_visual_after_answer": "kokous → kokoukseen",
+      "known_wrong_forms": [
+        {
+          "form": "kokouksessa",
+          "error_family": "valency"
+        },
+        {
+          "form": "kokousta",
+          "error_family": "valency"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, у чому ти береш або хочеш узяти участь.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:69695913c1b92bad15ffeac34e73602b5f800a2596b9daf37e8dc28177464b81"
+      }
+    },
+    {
+      "id": "r08-n-013-3",
+      "for_id": "r08-g-013",
+      "n": 3,
+      "prompt_fi": "Luotan tähän ___ (lääkäri).",
+      "lemma_fi": "lääkäri",
+      "lemma_uk": "лікар",
+      "answer_fi": "lääkäriin",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Від чого тут залежить форма слова lääkäri?",
+      "translation_uk": "Я довіряю цьому лікареві.",
+      "explanation_uk": "Руху тут немає: illatiivi (mihin?) вимагає саме дієслово luottaa, хоч українською «довіряю кому?»: luotan lääkäriin.",
+      "known_wrong_forms": [
+        {
+          "form": "lääkärille",
+          "error_family": "valency"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, кому ти довіряєш.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:70ae03f7adeafc1f7c6c4c48eb555b7143d851b3bdf2b8bc8836bc91d1f57ffa"
+      }
+    },
+    {
+      "id": "r08-n-014-1",
+      "for_id": "r08-g-014",
+      "n": 1,
+      "prompt_fi": "Hän opiskelee ___ (lääkäri).",
+      "lemma_fi": "lääkäri",
+      "lemma_uk": "лікар",
+      "answer_fi": "lääkäriksi",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Ким людина стане?",
+      "translation_uk": "Вона вчиться на лікарку.",
+      "explanation_uk": "Ким стане → -ksi: lääkäriksi.",
+      "known_wrong_forms": [
+        {
+          "form": "lääkärissä",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "lääkärinä",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, ким ти хочеш стати або ким хотів (хотіла) стати в дитинстві.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:bdc996f7cc7d2c90f391e4e11c6dfdf4993fd441b0b3732a4bb00cc798584b4d"
+      }
+    },
+    {
+      "id": "r08-n-014-2",
+      "for_id": "r08-g-014",
+      "n": 2,
+      "prompt_fi": "Sää muuttui ___ (kylmä).",
+      "lemma_fi": "kylmä",
+      "lemma_uk": "холодний",
+      "answer_fi": "kylmäksi",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Якою стала погода?",
+      "translation_uk": "Погода стала холодною.",
+      "explanation_uk": "Новий стан → -ksi: kylmäksi.",
+      "known_wrong_forms": [
+        {
+          "form": "kylmään",
+          "error_family": "case_selection"
+        },
+        {
+          "form": "kylmästä",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, яким стає ліс або парк восени.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:9aab6b7bb34c1076ffae88c3a164b4b38e534dfcdd89fdb6f8e894b48bc13ff8"
+      }
+    },
+    {
+      "id": "r08-n-014-3",
+      "for_id": "r08-g-014",
+      "n": 3,
+      "prompt_fi": "Talo maalattiin ___ (punainen).",
+      "lemma_fi": "punainen",
+      "lemma_uk": "червоний",
+      "answer_fi": "punaiseksi",
+      "accepted_alternatives_fi": [],
+      "semantic_question_uk": "Якого кольору став будинок?",
+      "translation_uk": "Будинок пофарбували в червоний колір.",
+      "explanation_uk": "Новий стан → -ksi; -nen → -se-: punaise-.",
+      "stem_visual_after_answer": "punainen → punaiseksi",
+      "known_wrong_forms": [
+        {
+          "form": "punaineksi",
+          "error_family": "stem_allomorphy"
+        },
+        {
+          "form": "punaiseen",
+          "error_family": "case_selection"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши, у який колір ти б пофарбував (пофарбувала) свою кімнату.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:5e6fb3ddb929397cc9c6dfcec1c72ee850fba691d7057037e84f6441a185338f"
+      }
+    }
+  ]
+}

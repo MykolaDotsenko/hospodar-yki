@@ -6,7 +6,7 @@ import {
 } from "@hospodar/domain";
 import { EXAM_ITEM_IDS, EXAM_ONLY_FILES, reviewBanks, reviewUnitCount, type ReviewBank, type ReviewUnit } from "../content/reviewBanks.ts";
 import { reviewHash } from "../content/reviewHash.ts";
-import { r08Drafts } from "../content/r08.ts";
+import { r08UnitTask } from "../content/r08.ts";
 import { readReviewSession, writeReviewSession, type ReviewSession } from "../storage/reviewDecisions.ts";
 import { cleanupReviewSandboxes, openReviewSandbox, type ReviewSandbox } from "../storage/reviewSandbox.ts";
 import type { LearnerSnapshot } from "../storage/learnerRepository.ts";
@@ -449,7 +449,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   }, [needsSandbox]);
   const exit = onExit;
   const note = <p className="reviewer-banner" role="note">Пісочниця рецензента: відповіді не потрапляють у прогрес учня й зникнуть після виходу.</p>;
-  const r08Task = useMemo(() => (bank.walk?.screen === "r08" && unit ? r08Drafts.find(t => t.id === unit.id) ?? null : null), [bank, unit]);
+  const r08Task = useMemo(() => (bank.walk?.screen === "r08" && unit ? r08UnitTask(unit.id) : null), [bank, unit]);
   if (bank.walk?.screen === "r08") {
     if (!r08Task) return <p className="feedback error" role="alert">Чернетку не знайдено.</p>;
     return <><p className="muted">{r08Task.id} · {R08_CHOICE_UK[r08Task.semantic_relation]}</p><R08MissionScreen key={r08Task.id} task={r08Task} preview onExit={exit} /></>;

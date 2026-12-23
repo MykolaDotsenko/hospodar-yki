@@ -30,6 +30,8 @@ export interface R08Task {
   learning_focus: R08Focus; stem_transparency: "transparent" | "semitransparent";
   known_wrong_forms?: Array<{ form: string; error_family: R08ErrorFamily }>;
   meaning_hint_uk?: string; form_hint_uk?: string; stem_visual_after_answer?: string; level?: string;
+  /** Only on a later new sentence of the task (r08Returns.ts): its number, the word's meaning and the whole sentence in Ukrainian. */
+  sentence_n?: number; lemma_uk?: string; translation_uk?: string;
 }
 export type R08Phase = "meaning" | "form" | "repair" | "feedback" | "transfer" | "done";
 export interface R08Session {
@@ -169,7 +171,7 @@ export const R08_CHOICE_UK: Record<R08Choice, string> = {
 };
 export const R08_FAMILY_UK: Record<R08ErrorFamily | "unclassified", string> = {
   case_selection: "Обрано не той відмінок для цього значення (M01).",
-  stem_allomorphy: "Відмінок правильний, але основа слова змінюється (M02).",
+  stem_allomorphy: "Відмінок правильний, але основа слова тут інша (M02).",
   valency: "Це дієслово вимагає іншого відмінка — рекція (M04).",
   object_boundedness: "Форма об'єкта залежить від заперечення чи завершеності дії (M03).",
   unclassified: "Цю помилку не класифіковано: порівняй свою форму з правильною.",
@@ -189,15 +191,18 @@ export function r08MissionResult(session: R08Session, task: R08Task): { taskId: 
   const m = session.firstMeaning.correct === null ? "help" : session.firstMeaning.correct ? "ok" : "other";
   const repair = session.repair && "answer" in session.repair ? session.repair : null;
   return {
-    taskId: task.id, grammarTag: `r08 ${task.semantic_relation} m:${m}`,
+    taskId: task.id, grammarTag: `r08 ${task.semantic_relation} m:${m}${task.sentence_n ? ` n:${task.sentence_n}` : ""}`,
     firstAnswer: session.firstForm.answer, firstCorrect: session.firstForm.correct === true,
     secondAnswer: repair?.answer ?? "", repairCorrect: repair ? repair.matchesKey : null,
     transferText: session.transfer.answer,
   };
 }
+const R08_TAG = /^r08 ([a-z_]+) m:(ok|other|help)(?: n:([1-9]))?$/;
+/** Which sentence of the task the record is about: 0 is the task's own, 1… its later new ones (r08Returns.ts). */
+export const r08SentenceOf = (grammarTag: string): number => Number(R08_TAG.exec(grammarTag)?.[3] ?? 0);
 /** The meaning decision a stored R08 record carries (null: not an R08 record). */
 export function r08MeaningOf(grammarTag: string): { relation: R08Choice; meaning: "ok" | "other" | "help" } | null {
-  const m = /^r08 ([a-z_]+) m:(ok|other|help)$/.exec(grammarTag);
+  const m = R08_TAG.exec(grammarTag);
   return m && (R08_CHOICES as readonly string[]).includes(m[1]!) ? { relation: m[1] as R08Choice, meaning: m[2] as "ok" | "other" | "help" } : null;
 }
 
@@ -206,12 +211,12 @@ export function r08MeaningOf(grammarTag: string): { relation: R08Choice; meaning
  * same machine on restore, so a reload continues at the same step with the first answers unchanged — it can never
  * reopen a frozen answer or skip a step. A reviewer preview, an untouched run and a finished run have no draft.
  */
-export interface R08Draft { taskId: string; events: R08Event[]; value: string; savedAt: string }
+export interface R08Draft { taskId: string; events: R08Event[]; value: string; savedAt: string; /** the new sentence it was written for */ n?: number }
 const LEARNER_EVENTS = ["CHOOSE_MEANING", "SUBMIT_FORM", "SUBMIT_REPAIR", "SKIP_REPAIR", "CONTINUE", "SUBMIT_TRANSFER"];
 export function r08Draft(task: R08Task, events: R08Event[], value: string, now: Date = new Date()): R08Draft | null {
   const s = replayR08(task, events);
   if (!s || s.preview || s.phase === "meaning" || s.phase === "done") return null;
-  return { taskId: task.id, events: events.map(e => ({ ...e })), value: String(value ?? "").slice(0, MAX_TEXT), savedAt: now.toISOString() };
+  return { taskId: task.id, events: events.map(e => ({ ...e })), value: String(value ?? "").slice(0, MAX_TEXT), savedAt: now.toISOString(), ...(task.sentence_n ? { n: task.sentence_n } : {}) };
 }
 /** The session the events lead to, or null when any event is not a learner step allowed at that point. */
 export function replayR08(task: R08Task, events: unknown): R08Session | null {
@@ -232,13 +237,13 @@ export function replayR08(task: R08Task, events: unknown): R08Session | null {
  */
 export function restoreR08Draft(raw: unknown, task: R08Task, saved: ReadonlyArray<{ taskId: string; completedAt: string }> = []): { draft: R08Draft; session: R08Session } | null {
   const d = raw as R08Draft | null;
-  if (!d || typeof d !== "object" || d.taskId !== task.id || typeof d.value !== "string" || d.value.length > MAX_TEXT ||
+  if (!d || typeof d !== "object" || d.taskId !== task.id || (d.n ?? 0) !== (task.sentence_n ?? 0) || typeof d.value !== "string" || d.value.length > MAX_TEXT ||
       typeof d.savedAt !== "string" || !Number.isFinite(Date.parse(d.savedAt))) return null;
   const draftAt = Date.parse(d.savedAt);
   if (saved.some(a => a.taskId === task.id && Date.parse(a.completedAt) >= draftAt)) return null;
   const session = replayR08(task, d.events);
   if (!session || session.phase === "meaning" || session.phase === "done") return null;
-  return { draft: { taskId: d.taskId, events: d.events.map(e => ({ ...e })), value: d.value, savedAt: d.savedAt }, session };
+  return { draft: { taskId: d.taskId, events: d.events.map(e => ({ ...e })), value: d.value, savedAt: d.savedAt, ...(d.n ? { n: d.n } : {}) }, session };
 }
 
 /**

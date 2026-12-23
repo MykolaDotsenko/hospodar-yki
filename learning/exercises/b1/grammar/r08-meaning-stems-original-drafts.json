@@ -500,8 +500,8 @@
       "answer_fi": "naapuriin",
       "accepted_alternatives_fi": [],
       "semantic_relation": "valency",
-      "semantic_question_uk": "Яку форму вимагає tutustua?",
-      "explanation_uk": "Tutustua johonkuhun → illatiivi; tutustun naapuriin.",
+      "semantic_question_uk": "Від чого тут залежить форма слова naapuri?",
+      "explanation_uk": "Руху тут немає: illatiivi (mihin?) вимагає саме дієслово tutustua: tutustun naapuriin.",
       "learning_focus": "valency",
       "stem_transparency": "transparent",
       "transfer_prompt_fi": "Скажи, з ким ти хочеш познайомитися на новому місці.",
@@ -514,8 +514,8 @@
       "stem_visual_after_answer": null,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-final",
-        "content_hash": "sha256:5d80cd684e39cb1129ad7cec620e7449b8e848b4176c52f751d785b703a51ac2"
+        "round": "2026-12-23-returns",
+        "content_hash": "sha256:6db35a5295414387fc2ddcbbf785c35ae5445986750958a079acc7175dd3baaf"
       }
     },
     {

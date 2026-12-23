@@ -8,6 +8,7 @@ import type { ReviewSkill, ReviewSourceKind } from "@hospodar/domain";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import cloze from "../../../../learning/exercises/b1/grammar/contextual-cloze.json";
 import r08 from "../../../../learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json";
+import r08Later from "../../../../learning/exercises/b1/grammar/r08-new-sentences-v1.json";
 import structuredInput from "../../../../learning/exercises/b1/grammar/structured-input-v1.json";
 import stemForms from "../../../../learning/exercises/b1/grammar/stem-forms-v1.json";
 import soundLength from "../../../../learning/exercises/b1/listening/sound-length-v1.json";
@@ -137,6 +138,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "r08", title_uk: "Значення → форма (R08)", skills: ["grammar"], audio: false, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Значення → форма»", walk: { screen: "r08", perItem: true },
     ...rows(r08, "exercises", `${B1}/grammar/r08-meaning-stems-original-drafts.json`) },
+  { id: "r08-later", title_uk: "Значення → форма: нові речення для повернення через 7 днів", skills: ["grammar"], audio: false, source: ORIGINAL,
+    where_uk: "Те саме завдання, коли воно повертається за тиждень або пізніше: те саме значення, інше слово", walk: { screen: "r08", perItem: true },
+    ...rows(r08Later, "items", `${B1}/grammar/r08-new-sentences-v1.json`) },
   { id: "structured-input", title_uk: "Що вирішує закінчення: форма → значення", skills: ["grammar", "reading", "listening"], audio: true, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Що вирішує закінчення»: перший прохід (тут); перевірка через 7 днів іде на нових реченнях набору", walk: { screen: "input", perItem: true },
     ...rows(structuredInput, "sets", `${B1}/grammar/structured-input-v1.json`) },
