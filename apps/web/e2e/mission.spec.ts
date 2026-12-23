@@ -73,6 +73,22 @@ test("wrong → repair without key → feedback with key in its sentence beside 
   await expect(page.getByText(/Немає запланованих повторень|Запланованих повторень немає/)).toHaveCount(0);
 });
 
+test("retrieval-cloze: a form people say is called spoken, never wrong, and another right form is said to be right beside the key (M3-05, M3-06)", async ({ page }) => {
+  await startMission(page);
+  await page.getByLabel("Впиши пропущену форму фінською").fill("kirjastoo");
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  await expect(page.getByTestId("spoken-hint")).toBeVisible();
+  await expect(page.locator("main")).not.toContainText(/Поки не так/);
+  await expect(page.locator("main")).not.toContainText(KEY);
+  expect(await axe(page)).toEqual([]);
+  await page.getByLabel("Впиши пропущену форму фінською").fill("kirjastolle");
+  await page.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(page.getByTestId("mission-also-right")).toHaveText("Твоя форма kirjastolle тут теж правильна.");
+  await expect(page.getByTestId("mission-key")).toHaveText(`Huomenna menen ${KEY}.`);
+  await expect(page.getByTestId("mission-own")).toHaveText("Твоя перша спроба: kirjastoo (так кажуть, а не пишуть) · друга: kirjastolle");
+  expect(await axe(page)).toEqual([]);
+});
+
 test("AC-47 first answer frozen: past it there is no discard that would restart the same task — not in repair, not after the key; leaving and coming back keeps the step", async ({ page }) => {
   await startMission(page);
   await page.getByLabel("Впиши пропущену форму фінською").fill("kirjasto");

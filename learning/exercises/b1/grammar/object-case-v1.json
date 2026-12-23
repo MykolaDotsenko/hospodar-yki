@@ -7,7 +7,7 @@
   "origin": "original_hospodar_editorial_text",
   "is_official_exam_content": false,
   "is_official_yki": false,
-  "key_check": "58 of the 70 answer forms occur with the same lemma in the UD Finnish treebanks FTB, TDT and OOD; the others were checked by their inflection pattern. No sentence of a treebank is used. Kielitoimiston sanakirja was not reachable, so statements about the standard norm rest on the editor round.",
+  "key_check": "67 of the 80 answer forms occur with the same lemma in the UD Finnish treebanks FTB, TDT and OOD; the others were checked by their inflection pattern. No sentence of a treebank is used. Kielitoimiston sanakirja was not reachable, so statements about the standard norm rest on the editor round.",
   "instructions_uk": "Форму додатка вирішує зміст речення: заперечення, кількість, дія триває, справу завершено, пряме прохання чи пасив. Три приклади, шість речень, правило після першої відповіді, потім власний текст без оцінки. Через 7 днів – чотири нові речення, без правила до останньої відповіді.",
   "sets": [
     {
@@ -1771,6 +1771,373 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-23-objekti",
         "content_hash": "sha256:3ab401f88640a0e2618a0f9c69fea6921972367f226a4423ae4c859a0ea05b98"
+      }
+    },
+    {
+      "id": "ob-kaksi-muotoa",
+      "level": "B1",
+      "part": "object",
+      "both_forms": true,
+      "title_uk": "Одне речення, дві форми: що ти хочеш сказати?",
+      "focus_uk": "katsoin elokuvaa – дивитися, katsoin elokuvan – подивитися",
+      "cue_uk": "Подивися на переклад: усе доведено до кінця чи ні?",
+      "examples": [
+        {
+          "lemma_fi": "elokuva",
+          "form_fi": "elokuvaa",
+          "text_fi": "Katsoin illalla elokuvaa.",
+          "gloss_uk": "Увечері я дивився (дивилася) фільм."
+        },
+        {
+          "lemma_fi": "elokuva",
+          "form_fi": "elokuvan",
+          "text_fi": "Katsoin illalla elokuvan.",
+          "gloss_uk": "Увечері я подивився (подивилася) фільм."
+        },
+        {
+          "lemma_fi": "kakku",
+          "form_fi": "kakkua",
+          "text_fi": "Vieraat söivät kakkua.",
+          "gloss_uk": "Гості їли торт."
+        }
+      ],
+      "rule_uk": "У таких реченнях граматично правильні обидві форми, але вони кажуть різне.\nПартитив – дія тривала або йдеться про частину, а чи все до кінця, не сказано: katsoin elokuvaa, söin kakkua.\nФорма на -n – усе доведено до кінця: katsoin elokuvan, söin kakun.\nУкраїнською різницю тут показує дієслово: дивитися – подивитися. Фінською дієслово те саме, тож думай про додаток.",
+      "words": [
+        {
+          "lemma_fi": "romaani",
+          "meaning_uk": "роман",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Luin junamatkalla ___.",
+          "stem_fi": "romaani",
+          "ending_fi": "a",
+          "answer_fi": "romaania",
+          "accepted_alternatives_fi": [
+            "romaaniani"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "uk": "читав (читала)"
+          },
+          "other_forms": [
+            {
+              "form_fi": "romaanin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "romaanit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "romaanissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "У потязі я читав (читала) роман.",
+          "why_uk": "читав (читала), а чи до кінця, не сказано → партитив"
+        },
+        {
+          "lemma_fi": "puuro",
+          "meaning_uk": "каша",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Lapsi söi aamulla ___.",
+          "stem_fi": "puuro",
+          "ending_fi": "a",
+          "answer_fi": "puuroa",
+          "accepted_alternatives_fi": [
+            "puuroaan",
+            "puuroansa"
+          ],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "їла кашу"
+          },
+          "other_forms": [
+            {
+              "form_fi": "puuron",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "puurossa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "puuroon",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Уранці дитина їла кашу.",
+          "why_uk": "їла, а чи всю, не сказано → партитив"
+        },
+        {
+          "lemma_fi": "pyörä",
+          "meaning_uk": "велосипед",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Isä korjasi illalla ___.",
+          "stem_fi": "pyörä",
+          "ending_fi": "n",
+          "answer_fi": "pyörän",
+          "accepted_alternatives_fi": [
+            "pyöränsä",
+            "pyöräni"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "полагодив"
+          },
+          "other_forms": [
+            {
+              "form_fi": "pyörää",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "pyörät",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "pyörällä",
+              "case_uk": "millä?"
+            }
+          ],
+          "translation_uk": "Увечері тато полагодив велосипед.",
+          "why_uk": "полагодив – до кінця → -n"
+        },
+        {
+          "lemma_fi": "romaani",
+          "meaning_uk": "роман",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Luin junamatkalla ___.",
+          "stem_fi": "romaani",
+          "ending_fi": "n",
+          "answer_fi": "romaanin",
+          "accepted_alternatives_fi": [
+            "romaanini"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "прочитав (прочитала)"
+          },
+          "other_forms": [
+            {
+              "form_fi": "romaania",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "romaanit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "romaanissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "У потязі я прочитав (прочитала) роман.",
+          "why_uk": "прочитав (прочитала) – до кінця → -n"
+        },
+        {
+          "lemma_fi": "pyörä",
+          "meaning_uk": "велосипед",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Isä korjasi illalla ___.",
+          "stem_fi": "pyörä",
+          "ending_fi": "ä",
+          "answer_fi": "pyörää",
+          "accepted_alternatives_fi": [
+            "pyöräänsä",
+            "pyörääni"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "uk": "лагодив"
+          },
+          "other_forms": [
+            {
+              "form_fi": "pyörän",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "pyörät",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "pyörällä",
+              "case_uk": "millä?"
+            }
+          ],
+          "translation_uk": "Увечері тато лагодив велосипед.",
+          "why_uk": "лагодив, а чи закінчив, не сказано → партитив"
+        },
+        {
+          "lemma_fi": "puuro",
+          "meaning_uk": "каша",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Lapsi söi aamulla ___.",
+          "stem_fi": "puuro",
+          "ending_fi": "n",
+          "answer_fi": "puuron",
+          "accepted_alternatives_fi": [
+            "puuronsa"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "з'їла всю кашу"
+          },
+          "other_forms": [
+            {
+              "form_fi": "puuroa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "puurossa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "puuroon",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Уранці дитина з'їла всю кашу.",
+          "why_uk": "з'їла всю → -n"
+        }
+      ],
+      "transfer_prompt_uk": "Напиши дві пари речень про свій тиждень: що ти робив (робила), а що зробив (зробила) до кінця. Дієслово в парі те саме, змінюй лише форму додатка.",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "kirje",
+            "meaning_uk": "лист",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Kirjoitin eilen ___ ystävälle.",
+            "stem_fi": "kirjee",
+            "ending_fi": "n",
+            "answer_fi": "kirjeen",
+            "accepted_alternatives_fi": [
+              "kirjeeni"
+            ],
+            "reason": "whole",
+            "decided_by": {
+              "uk": "написав (написала)"
+            },
+            "other_forms": [
+              {
+                "form_fi": "kirjettä",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "kirjeet",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "kirjeessä",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Учора я написав (написала) лист другові.",
+            "why_uk": "написав (написала) – до кінця → -n"
+          },
+          {
+            "lemma_fi": "mehu",
+            "meaning_uk": "сік",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Tyttö joi pihalla ___.",
+            "stem_fi": "mehu",
+            "ending_fi": "a",
+            "answer_fi": "mehua",
+            "accepted_alternatives_fi": [
+              "mehuaan",
+              "mehuansa"
+            ],
+            "reason": "quantity",
+            "decided_by": {
+              "uk": "пила сік"
+            },
+            "other_forms": [
+              {
+                "form_fi": "mehun",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "mehussa",
+                "case_uk": "missä?"
+              },
+              {
+                "form_fi": "mehuun",
+                "case_uk": "mihin?"
+              }
+            ],
+            "translation_uk": "Надворі дівчинка пила сік.",
+            "why_uk": "пила, а чи весь, не сказано → партитив"
+          },
+          {
+            "lemma_fi": "kirje",
+            "meaning_uk": "лист",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Kirjoitin eilen ___ ystävälle.",
+            "stem_fi": "kirje",
+            "ending_fi": "ttä",
+            "answer_fi": "kirjettä",
+            "accepted_alternatives_fi": [
+              "kirjettäni"
+            ],
+            "reason": "ongoing",
+            "decided_by": {
+              "uk": "писав (писала)"
+            },
+            "other_forms": [
+              {
+                "form_fi": "kirjeen",
+                "case_uk": "форма на -n"
+              },
+              {
+                "form_fi": "kirjeet",
+                "case_uk": "множина на -t"
+              },
+              {
+                "form_fi": "kirjeessä",
+                "case_uk": "missä?"
+              }
+            ],
+            "translation_uk": "Учора я писав (писала) лист другові.",
+            "why_uk": "писав (писала), а чи до кінця, не сказано → партитив"
+          },
+          {
+            "lemma_fi": "mehu",
+            "meaning_uk": "сік",
+            "ask_uk": "форма, якої вимагає зміст речення",
+            "prompt_fi": "Tyttö joi pihalla ___.",
+            "stem_fi": "mehu",
+            "ending_fi": "n",
+            "answer_fi": "mehun",
+            "accepted_alternatives_fi": [
+              "mehunsa"
+            ],
+            "reason": "whole",
+            "decided_by": {
+              "uk": "випила весь сік"
+            },
+            "other_forms": [
+              {
+                "form_fi": "mehua",
+                "case_uk": "партитив"
+              },
+              {
+                "form_fi": "mehussa",
+                "case_uk": "missä?"
+              },
+              {
+                "form_fi": "mehuun",
+                "case_uk": "mihin?"
+              }
+            ],
+            "translation_uk": "Надворі дівчинка випила весь сік.",
+            "why_uk": "випила весь → -n"
+          }
+        ],
+        "transfer_prompt_uk": "Напиши другові 2–3 речення: що на вихідних тобі вдалося довести до кінця, а що ти лише робив (робила)?"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-muodot",
+        "content_hash": "sha256:501f1021adb6d5411e78ac02bf5fe2298f43249ff907565836f41e8c24a0fe44"
       }
     },
     {

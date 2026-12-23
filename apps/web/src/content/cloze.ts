@@ -6,6 +6,8 @@ import { isReleasableItem, learnerPool } from "./release.ts";
 export interface ClozeExercise extends ClozeTask {
   id: string;
   prompt_fi: string;
+  /** Object and partitive tasks: the words of the sentence that leave one form only (M3-05). */
+  decided_by_fi?: string;
   answer_fi: string;
   meaning_uk?: string;
   explanation_uk?: string;

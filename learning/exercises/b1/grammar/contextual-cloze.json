@@ -9,8 +9,10 @@
     {
       "prompt_fi": "Huomenna menen ___ (kirjasto).",
       "answer_fi": "kirjastoon",
-      "accepted_alternatives_fi": [],
-      "explanation_uk": "Illatiivi відповідає на питання mihin? — куди?",
+      "accepted_alternatives_fi": [
+        "kirjastolle"
+      ],
+      "explanation_uk": "Illatiivi відповідає на питання mihin? — куди? Kirjastolle теж правильно: до бібліотеки як місця, не обов'язково всередину.",
       "grammar_tag": "illatiivi",
       "transfer_task_fi": "Kerro, minne menet huomenna.",
       "id": "b1-g-001",
@@ -21,34 +23,45 @@
       "meaning_review_status": "editorial_draft_pending_S2_review",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:9889224facc5c39c7e44220289397490ad6adb37dded6c845ccb23fbc10999af"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:23d3c06fc7775e4bd493924b6ee887cd9c231d8e3dfcdcfb4503bb6e1f25b9ce"
+      },
+      "spoken_forms_fi": [
+        "kirjastoo"
+      ]
     },
     {
-      "prompt_fi": "Tulin juuri ___ (kauppa).",
+      "prompt_fi": "Tulin juuri ___ (kauppa) kotiin.",
       "answer_fi": "kaupasta",
-      "accepted_alternatives_fi": [],
-      "explanation_uk": "Elatiivi відповідає на питання mistä? — звідки?",
+      "accepted_alternatives_fi": [
+        "kaupalta",
+        "kaupoilta"
+      ],
+      "explanation_uk": "Elatiivi відповідає на питання mistä? — звідки? Kaupalta теж правильно: від магазину як місця, а kaupoilta — після походу по магазинах.",
       "grammar_tag": "elatiivi",
       "transfer_task_fi": "Kerro, mistä tulet.",
       "id": "b1-g-002",
       "type": "contextual_cloze",
       "level": "A2.2-B1",
-      "meaning_uk": "Я щойно прийшов із магазину.",
+      "meaning_uk": "Я щойно прийшов (прийшла) додому з магазину.",
       "semantic_relation_uk": "рух із місця: звідки?",
       "meaning_review_status": "editorial_draft_pending_S2_review",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:cc7d92473174d7f566660a319a2fe0bd01e120c65baec65a226161bc80a53cd4"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:0297b336ce97a03712740370a7e02d7a8c0e46b0554136c28b19bb3df1adb76d"
+      },
+      "spoken_forms_fi": [
+        "kaupast"
+      ]
     },
     {
       "prompt_fi": "Olen nyt ___ (koulu).",
       "answer_fi": "koulussa",
-      "accepted_alternatives_fi": [],
-      "explanation_uk": "Inessiivi відповідає на missä?",
+      "accepted_alternatives_fi": [
+        "koululla"
+      ],
+      "explanation_uk": "Inessiivi відповідає на missä? Koululla теж правильно: на місці, у будівлі чи на подвір'ї школи, не обов'язково на уроках.",
       "grammar_tag": "inessiivi",
       "transfer_task_fi": "Kerro, missä olet tänään.",
       "id": "b1-g-003",
@@ -59,15 +72,23 @@
       "meaning_review_status": "editorial_draft_pending_S2_review",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:2000ff1fe026acb6c9ab426313dc21ccfe8169f0eb8c3aff6c8afbe294af62ef"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:05377d52e7d2605f3afcabc226f3d328c505cb45457faad751cee210813463f1"
+      },
+      "spoken_forms_fi": [
+        "koulus",
+        "koulul"
+      ]
     },
     {
       "prompt_fi": "Soitan huomenna ___ (lääkäri).",
       "answer_fi": "lääkärille",
-      "accepted_alternatives_fi": [],
-      "explanation_uk": "У цьому значенні soittaa jollekulle вимагає allatiivi.",
+      "accepted_alternatives_fi": [
+        "lääkärilleni",
+        "lääkäriin",
+        "lääkäreille"
+      ],
+      "explanation_uk": "У цьому значенні soittaa jollekulle вимагає allatiivi. Lääkäriin теж правильно: зателефонувати до лікарського кабінету, а не особисто лікареві.",
       "grammar_tag": "allatiivi",
       "transfer_task_fi": "Kenelle soitat ensi viikolla?",
       "id": "b1-g-004",
@@ -75,14 +96,19 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:afb503535c399ab472295e41d8a094eff1e2cfae9e508ea06f1a00c6a80e04db"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:1294fc782e09bc3e08d6088e37e79734641675ae34664d8c97b297dc67653b17"
+      },
+      "spoken_forms_fi": [
+        "lääkärii"
+      ]
     },
     {
-      "prompt_fi": "Odotan ___ (bussi).",
+      "prompt_fi": "Odotan ___ (bussi), mutta se ei tule.",
       "answer_fi": "bussia",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "bussiani"
+      ],
       "explanation_uk": "Odottaa + partitiivi: odotan bussia.",
       "grammar_tag": "rektio_partitiivi",
       "transfer_task_fi": "Kerro, mitä odotat tänään.",
@@ -91,12 +117,15 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:125605085531c2701a6d4e3e1caab8fc521c7b83d03d4af80c392487f1126276"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:adeff032ca0905a7b23444e86e41fbfef26e88bcede841a6690a5d992ed88821"
+      },
+      "spoken_forms_fi": [
+        "bussii"
+      ]
     },
     {
-      "prompt_fi": "Minulla ei ole ___ (aika).",
+      "prompt_fi": "Minulla ei ole nyt ___ (aika) jutella.",
       "answer_fi": "aikaa",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Після заперечення у такому реченні — partitiivi.",
@@ -107,14 +136,17 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:9ae6aed1b884981dac9381246b4534455ad75b6c4f8e31733f8e1791196a1474"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:80ad443b98d3746135d8b0ab215f7ec8e12245780189c74ee0fb285b4ed55d59"
+      },
+      "decided_by_fi": "ei"
     },
     {
       "prompt_fi": "Eilen ___ (mennä, minä) töihin bussilla.",
       "answer_fi": "menin",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "minä menin"
+      ],
       "explanation_uk": "Imperfekti, minä: mennä → menin.",
       "grammar_tag": "imperfekti",
       "transfer_task_fi": "Miten menit töihin eilen?",
@@ -123,9 +155,12 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:2dcaad5146b1ef57c35f3321088f3e0ac9248825414b66a2913a253c1433f033"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:ab83053bdaba18106ff92191451700fd5e285ae9ba3da278b5f344c4f019be55"
+      },
+      "spoken_forms_fi": [
+        "mä menin"
+      ]
     },
     {
       "prompt_fi": "Viime viikolla me ___ (käydä) museossa.",
@@ -139,15 +174,21 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:2bd47789e285ec74e7c037606eb16f0ddb3f8066bd033ed532d9c52ad2f6e86a"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:178341b5bab74679e4c1e17b692fe1657e6b0588249818f5a4e6d7cbba39078a"
+      },
+      "spoken_forms_fi": [
+        "käytiin",
+        "käytii"
+      ]
     },
     {
       "prompt_fi": "Hän ___ (asua) Suomessa jo kolme vuotta.",
       "answer_fi": "on asunut",
-      "accepted_alternatives_fi": [],
-      "explanation_uk": "Perfekti: on + asunut, тривалість донині.",
+      "accepted_alternatives_fi": [
+        "oli asunut"
+      ],
+      "explanation_uk": "Perfekti: on + asunut, тривалість донині. Oli asunut теж правильно, але в розповіді про минуле: на той час це тривало вже три роки.",
       "grammar_tag": "perfekti",
       "transfer_task_fi": "Kerro, kuinka kauan olet asunut nykyisessä kaupungissasi.",
       "id": "b1-g-009",
@@ -155,9 +196,13 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:db559484e1413c60c70b8a8c4627e185f8ce19fb5c345c8b0db2c07d6e3f5b40"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:53ab1fab0b4e60dea4a003a12dd916479bee043c832dd3865fd5f7a9e01b8700"
+      },
+      "spoken_forms_fi": [
+        "on asunu",
+        "oli asunu"
+      ]
     },
     {
       "prompt_fi": "En ___ (ymmärtää, preesens) tätä ohjetta.",
@@ -171,14 +216,16 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
+        "round": "2026-12-23-vastaukset",
         "content_hash": "sha256:3b5d730b66308e39b32761789d1d9c40be53926404259fad8f872d94b15ab2cc"
       }
     },
     {
       "prompt_fi": "Jos minulla olisi enemmän aikaa, ___ (opiskella, minä) suomea päivittäin.",
       "answer_fi": "opiskelisin",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "minä opiskelisin"
+      ],
       "explanation_uk": "Konditionaali в умовній конструкції: opiskelisin.",
       "grammar_tag": "konditionaali",
       "transfer_task_fi": "Mitä tekisit, jos sinulla olisi enemmän aikaa?",
@@ -187,14 +234,20 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:cd2de43714ebe56c0154924429621aa61964dd1e3f31f134a0d3f5fc3e174d6d"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:60b8de7e8c716741e0550c2780d1601f2c4592f5a9338c5a9766f30746dcf396"
+      },
+      "spoken_forms_fi": [
+        "mä opiskelisin"
+      ]
     },
     {
       "prompt_fi": "___ (voida, te, konditionaali) auttaa minua?",
       "answer_fi": "Voisitteko",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "Voisitteko te",
+        "Voisittekohan"
+      ],
       "explanation_uk": "Ввічливе запитання: voisitteko?",
       "grammar_tag": "politeness",
       "transfer_task_fi": "Pyydä kohteliaasti toista henkilöä toistamaan ohje.",
@@ -203,9 +256,13 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:8bd06cbaabd44a3ea952def78db2edaa9267213eb96ae6747322197af220f195"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:42c46cf9db1f07664330c465c38498caf34374094986606994596ecc3c3a3e8f"
+      },
+      "spoken_forms_fi": [
+        "Voisitteks",
+        "Voisitteks te"
+      ]
     },
     {
       "prompt_fi": "Olen kiinnostunut ___ (suomen kieli).",
@@ -219,12 +276,15 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:2b588091114c23d65b1818ae22485cd9260be73aa4fa65ebda3acee30339c7c7"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:09c1dc797433fc33eeb30ff2a4f4758dff52e25b1d8785061497a89986382e22"
+      },
+      "spoken_forms_fi": [
+        "suomen kielest"
+      ]
     },
     {
-      "prompt_fi": "Matkustan töihin ___ (bussi).",
+      "prompt_fi": "Kuljen töihin ___ (bussi).",
       "answer_fi": "bussilla",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Засіб пересування: bussilla.",
@@ -235,15 +295,25 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:1e766eb5d1ef4e4d0dc96fe2d2c3b930e33f0d2369cb02e54ecb24d8f9325c01"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:f7253ba961811e66d73f8f43f2be76acb5ea7f51596388c35c04735ecc39936a"
+      },
+      "spoken_forms_fi": [
+        "bussil"
+      ]
     },
     {
-      "prompt_fi": "Näen ___ (ystävä) huomenna.",
+      "prompt_fi": "Kutsun huomenna ___ (ystävä) syömään.",
       "answer_fi": "ystävän",
-      "accepted_alternatives_fi": [],
-      "explanation_uk": "У стверджувальному завершеному значенні «побачу одного друга» — genetiivi-об'єкт.",
+      "accepted_alternatives_fi": [
+        "ystäväni",
+        "ystävämme",
+        "ystävät",
+        "ystäviä",
+        "ystäviäni",
+        "ystäviämme"
+      ],
+      "explanation_uk": "Запросити когось кудись — дія з результатом, тому повний об'єкт у genetiivi: kutsun ystävän syömään. Ystäviä теж правильно: кількох друзів, без точного числа.",
       "grammar_tag": "object",
       "transfer_task_fi": "Kerro, kenet aiot tavata viikonloppuna.",
       "id": "b1-g-015",
@@ -251,9 +321,10 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:c7104306f797ba5a1baf757b1d3aa7df7e30cf39c04ea1260f511785de82cafa"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:265c83d81c0e10287a9321de635532cce6b4b018fee0ebf611ef031cac9c0a95"
+      },
+      "decided_by_fi": "syömään"
     },
     {
       "prompt_fi": "Ostin kaksi ___ (omena).",
@@ -267,14 +338,17 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
+        "round": "2026-12-23-vastaukset",
         "content_hash": "sha256:b4cdb35794cf6cd27f514dc6dea022c05b9f0de2124ecbaa4710c396008bc7f5"
       }
     },
     {
       "prompt_fi": "Nämä ___ (uusi kirja) ovat kiinnostavia.",
       "answer_fi": "uudet kirjat",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "uudet kirjani",
+        "uudet kirjamme"
+      ],
       "explanation_uk": "Прикметник та іменник разом — у називному відмінку множини: uudet kirjat.",
       "grammar_tag": "plural",
       "transfer_task_fi": "Kuvaile kaksi uutta asiaa huoneessa.",
@@ -283,8 +357,8 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:6e6a9d289ee24f671a44bc96dc5f89499d71b66cbd4896175cd718fbfaf5328f"
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:ba16500e1cfa7341a19e54a2c48b9cf3abbf41453d4ac9e57f757fc5fb3063e1"
       }
     },
     {
@@ -299,9 +373,12 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:f187d94934b621eb905314ba8452507ad099373792a859a4e7d37cf4ecbf4a92"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:7901d77b0694a6380eb9c1c3f88308e8b25089b2c92de22f69a4e30cfed56b02"
+      },
+      "spoken_forms_fi": [
+        "lähtee"
+      ]
     },
     {
       "prompt_fi": "Työt ___ (tehdä, passiivi, imperfekti) eilen.",
@@ -315,9 +392,12 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:77771591339e254b72023acd91954b1d52793c0dbfdf43f9aa3581c00b7671f7"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:d68324e0b59acae4abc4245d04e7a3145bf63f3885e69dfdf9fb32af9b941a4c"
+      },
+      "spoken_forms_fi": [
+        "tehtii"
+      ]
     },
     {
       "prompt_fi": "Hän ___ (ei, olla, imperfekti) kotona eilen.",
@@ -331,15 +411,20 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:352fe2bc6d133b9fdb0d11b4ddaf180a7ed74aa9988da3e8962e87b9a0520d8a"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:99b293cb9ec075e4b5f4dfe24663abbbcb375a18a88be87c70eede65d376d5ed"
+      },
+      "spoken_forms_fi": [
+        "ei ollu"
+      ]
     },
     {
       "prompt_fi": "Tulen ___ (työ) kotiin yleensä kello viisi.",
       "answer_fi": "töistä",
-      "accepted_alternatives_fi": [],
-      "explanation_uk": "Прийти з роботи: tulla töistä (elatiivi множинної лексикалізованої форми).",
+      "accepted_alternatives_fi": [
+        "työstä"
+      ],
+      "explanation_uk": "Прийти з роботи: tulla töistä. У значенні «на роботі, на роботу, з роботи» слово työ зазвичай стоїть у множині: töissä, töihin, töistä. Työstä теж правильно, але кажуть так рідше.",
       "grammar_tag": "elatiivi",
       "transfer_task_fi": "Mihin aikaan tulet yleensä töistä?",
       "id": "b1-g-021",
@@ -347,14 +432,23 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:622db9e9d99e45f9a827c4693b3db545a8ecb377c7a9a962724cca10f0497824"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:5c28b6aa0ceb41ff58922241007f8b0b3061310eea45e4b7a4372fa1fd534c05"
+      },
+      "spoken_forms_fi": [
+        "töist"
+      ]
     },
     {
       "prompt_fi": "Puhun huomenna ___ (opettaja) kanssa.",
       "answer_fi": "opettajan",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "opettajani",
+        "opettajamme",
+        "opettajien",
+        "opettajieni",
+        "opettajiemme"
+      ],
       "explanation_uk": "Postpositio kanssa вимагає genetiivi: opettajan kanssa.",
       "grammar_tag": "genetiivi",
       "transfer_task_fi": "Kenen kanssa haluaisit harjoitella suomea?",
@@ -363,8 +457,8 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:63ae823ace8c57fbade04f721a2d3f436c308032cf875df35138129c6237f6ee"
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:a66986cf5753646c42b413f42272a628e7032c8e998f35cbd4b3ed05fa025205"
       }
     },
     {
@@ -379,14 +473,19 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:35f3b307648567a5f929fb0f189974ad4e71f2bf36292a20839e9c6ebf25484c"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:a2a4863b538bd57e6da15976a562945647cc8990b33b6b94c4a9678aab811530"
+      },
+      "spoken_forms_fi": [
+        "haluun"
+      ]
     },
     {
       "prompt_fi": "Kaverini ___ (lukea, hän) kirjaa juuri nyt.",
       "answer_fi": "lukee",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "on lukemassa"
+      ],
       "explanation_uk": "Тип 1: lukea → hän lukee; тривалий процес із partitiivi kirjaa.",
       "grammar_tag": "verb_type_1",
       "transfer_task_fi": "Kerro, mitä joku perheenjäsen tekee juuri nyt.",
@@ -395,8 +494,8 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:bb22beaf9861f38dc60ec07f165229c0a10dc31a7acb0705075e1f6e54fb01dc"
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:6e6f602618547a27295f337981ce0fd55f795bec201b8f4c4d8961c3fc51471f"
       }
     },
     {
@@ -411,14 +510,20 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:4a8809b66ef59334106d985468ce584bf3f688d83fe33a006897ec5a5063e6db"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:4ac87a0d6b1aa46b76915944efaca38c524dde4b35d3efd6f3a7d3ec0640bd1a"
+      },
+      "spoken_forms_fi": [
+        "tiiät",
+        "tiät"
+      ]
     },
     {
-      "prompt_fi": "Lapset ___ (leikkiä) pihalla.",
+      "prompt_fi": "Lapset ___ (leikkiä, preesens) pihalla.",
       "answer_fi": "leikkivät",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "ovat leikkimässä"
+      ],
       "explanation_uk": "Тип 1: 3-тя особа множини — leikkivät.",
       "grammar_tag": "plural_verb",
       "transfer_task_fi": "Kerro, mitä naapurit tekevät viikonloppuna.",
@@ -427,12 +532,15 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:6ea35003ba62fcdaea943e3718b2e9c6bcb3d8701d63afa4c82ad11a2098bfea"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:1cc008fd55f43eeb0d5494dccc26642e40f3864308819368be2be33ef891d0fe"
+      },
+      "spoken_forms_fi": [
+        "leikkii"
+      ]
     },
     {
-      "prompt_fi": "En pidä ___ (melu).",
+      "prompt_fi": "En pidä liikenteen ___ (melu).",
       "answer_fi": "melusta",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Pitää jostakin → elatiivi: melusta.",
@@ -443,9 +551,12 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:ad8d47d1ef2d692fbf1ffb9ca7b7f4a640462484271a15684286011dc9f7e77a"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:fc4c174ad376b64337c75873a9896e283deb65ce5804dd56341264cdb2600577"
+      },
+      "spoken_forms_fi": [
+        "melust"
+      ]
     },
     {
       "prompt_fi": "Olemme ___ (asua) tässä talossa vuoden.",
@@ -459,7 +570,7 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
+        "round": "2026-12-23-vastaukset",
         "content_hash": "sha256:29a2a40965d6a442f92fe99add00decc6fbb5e4b147b9daa12fed253920c2ddb"
       }
     },
@@ -476,15 +587,20 @@
       "semantic_relation_uk": "перебування в місці: де?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:9a86b14faee1c75efb16e7457aa1d4f3d0b0c400607fc43e427fb2add77d7917"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:e842d1bfc109d10fed44152153d7ce9f1a0e9e3c4be9dbc9d414bd4efa77f9b4"
+      },
+      "spoken_forms_fi": [
+        "asunnos"
+      ]
     },
     {
       "prompt_fi": "Hain eilen paketin ___ (posti).",
       "answer_fi": "postista",
-      "accepted_alternatives_fi": [],
-      "explanation_uk": "Hakea jostakin — звідки? Elatiivi: postista.",
+      "accepted_alternatives_fi": [
+        "postilta"
+      ],
+      "explanation_uk": "Hakea jostakin — звідки? Elatiivi: postista. Postilta теж кажуть: від пошти як місця.",
       "grammar_tag": "elatiivi",
       "transfer_task_fi": "Kerro, mistä haet yleensä paketit.",
       "id": "b1-g-030",
@@ -493,9 +609,12 @@
       "semantic_relation_uk": "рух із місця: звідки?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:01a57d21119231ec8a0e0136a126735c7b10e842e19d8978e52eb748df6e013b"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:7ea165929dfd2effefc8223b29e5c7933fdfd418d72aedda39fad9b65914d0e6"
+      },
+      "spoken_forms_fi": [
+        "postist"
+      ]
     },
     {
       "prompt_fi": "Laitan maidon ___ (jääkaappi).",
@@ -510,14 +629,20 @@
       "semantic_relation_uk": "рух до місця: куди?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:55f930dd578d20d0e64bc30659de63f0d25395f5b5be6d50bce6c35d1ed86403"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:66473ec9e37dc501c28a338647ac65f1a7ce687440deed7b91294b4a82d0d615"
+      },
+      "spoken_forms_fi": [
+        "jääkaappii"
+      ]
     },
     {
       "prompt_fi": "Kirjat ovat ___ (pöytä).",
       "answer_fi": "pöydällä",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "pöydillä",
+        "pöydälläni"
+      ],
       "explanation_uk": "На поверхні — adessiivi -llä: pöytä → pöydällä (t → d).",
       "grammar_tag": "adessiivi",
       "transfer_task_fi": "Kerro, mitä keittiösi pöydällä on nyt.",
@@ -526,15 +651,24 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:2b378431e06e0890b78b77612bcd844c1ff0a6cffd8868e021bd1405121beb93"
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:6ec8a7fbf32e30f216ebe1cac3aae62f5a6cdbbe7368566a82ac766e2a3029d4"
       },
-      "semantic_relation_uk": "перебування на місці: де?"
+      "semantic_relation_uk": "перебування на місці: де?",
+      "spoken_forms_fi": [
+        "pöydäl"
+      ]
     },
     {
       "prompt_fi": "Annoin avaimet ___ (naapuri).",
       "answer_fi": "naapurille",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "naapurilleni",
+        "naapurillemme",
+        "naapureille",
+        "naapureilleni",
+        "naapureillemme"
+      ],
       "explanation_uk": "Antaa jollekulle — кому? Allatiivi: naapurille.",
       "grammar_tag": "allatiivi",
       "transfer_task_fi": "Kerro, kenelle annoit viimeksi lahjan.",
@@ -543,14 +677,16 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:f3fbbf8b034bb8fd8b9ce4055ff93e1cf48e3fa08d5e48be4340ab820aebc116"
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:25d908ce7422ac300daf77328b461eeee094281a7913b8a4765d9558a077407c"
       }
     },
     {
       "prompt_fi": "Työskentelen ___ (sairaala) hoitajana.",
       "answer_fi": "sairaalassa",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "sairaaloissa"
+      ],
       "explanation_uk": "Місце роботи всередині будівлі — missä? Inessiivi: sairaalassa.",
       "grammar_tag": "inessiivi",
       "transfer_task_fi": "Kerro, missä haluaisit työskennellä Suomessa.",
@@ -560,12 +696,15 @@
       "semantic_relation_uk": "перебування в місці: де?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:68067edf270b3349e3a3cba704cdca2560d44c1247d04644b9823492c346e2a8"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:32b82b6ab31d440bed5d5d821dc11e238edca5882abce1edc211b2cba2a513eb"
+      },
+      "spoken_forms_fi": [
+        "sairaalas"
+      ]
     },
     {
-      "prompt_fi": "Muutimme viime kuussa ___ (Oulu).",
+      "prompt_fi": "Muutimme viime kuussa Turusta ___ (Oulu).",
       "answer_fi": "Ouluun",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Muuttaa johonkin — куди? Illatiivi: кінцевий голосний подовжується й додається -n: Oulu → Ouluun. Деякі міста беруть -lle: Tampereelle, Vantaalle.",
@@ -577,9 +716,12 @@
       "semantic_relation_uk": "рух до місця: куди?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:124bd6ada948c30677f313b0edd38513682d719abb71fd90872c5f4695825b3e"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:c0c7f93da8ac30526f6ea871aeb3cc1a7e2de2f174d8c13584d6bbdc08a095cd"
+      },
+      "spoken_forms_fi": [
+        "Ouluu"
+      ]
     },
     {
       "prompt_fi": "Rakastan ___ (musiikki).",
@@ -593,14 +735,25 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:9d4d9f0c0eae97781a7aea5556bd201e709e461b4edd36f193d3519be54d9d91"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:d1134adc4525c55d3d8e482666f99ca5b5e6b0d340ea19e1fd106fc5339e5fc8"
+      },
+      "spoken_forms_fi": [
+        "musiikkii"
+      ]
     },
     {
       "prompt_fi": "Hän puhui kokouksessa ___ (uusi projekti).",
       "answer_fi": "uudesta projektista",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "uusista projekteista",
+        "uudesta projektistaan",
+        "uudesta projektistansa",
+        "uudesta projektistamme",
+        "uudesta projektistani",
+        "uusista projekteistaan",
+        "uusista projekteistamme"
+      ],
       "explanation_uk": "Puhua jostakin — про що? Elatiivi, і прикметник теж: uudesta projektista.",
       "grammar_tag": "rektio_elatiivi",
       "transfer_task_fi": "Kerro, mistä puhuit viimeksi työkaverin kanssa.",
@@ -609,14 +762,24 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:8b69ce3d3de3f98413b461a63d00baf2a3622c19c76b88bf58a906b241697c75"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:d9a184055660b98cc5c0c599eabdb07204401c812071b2ec46d41d4b49d343e8"
+      },
+      "spoken_forms_fi": [
+        "uudest projektist"
+      ]
     },
     {
-      "prompt_fi": "Autan ___ (naapuri) muutossa.",
+      "prompt_fi": "Autan usein ___ (naapuri).",
       "answer_fi": "naapuria",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "naapuriani",
+        "naapuriamme",
+        "naapureita",
+        "naapureja",
+        "naapureitani",
+        "naapureitamme"
+      ],
       "explanation_uk": "Auttaa + partitiivi: autan naapuria.",
       "grammar_tag": "rektio_partitiivi",
       "transfer_task_fi": "Kerro, ketä autat usein ja missä asiassa.",
@@ -625,14 +788,20 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:7870bce2f95e3bf930b323afc65ae485ab8ab0b8b23a1caa09eba884d7c9938b"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:b1cc6abbc4d041b36dcc5c41d67ced1ac27f076d3575f646bcbde99a0cd9b355"
+      },
+      "spoken_forms_fi": [
+        "naapurii"
+      ]
     },
     {
       "prompt_fi": "Huolehdin ___ (lapset) iltaisin.",
       "answer_fi": "lapsista",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "lapsistani",
+        "lapsistamme"
+      ],
       "explanation_uk": "Huolehtia jostakin → elatiivi; у множині: lapset → lapsista.",
       "grammar_tag": "rektio_elatiivi",
       "transfer_task_fi": "Kerro, mistä huolehdit kotona.",
@@ -641,14 +810,20 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:6540f2c6e977a8918cb0011010f5edeb37ba8ff31a803ca05a7284b73938dca3"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:fea916fde65b535caab05be9ff0b9e7bcc3d884cba9ef2e5ad4ca27ba7d05dd7"
+      },
+      "spoken_forms_fi": [
+        "lapsist"
+      ]
     },
     {
       "prompt_fi": "Mietin pitkään ___ (vastaus) opettajan kysymykseen.",
       "answer_fi": "vastausta",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "vastaustani",
+        "vastauksia"
+      ],
       "explanation_uk": "Miettiä — дія без завершеного результату, тому partitiivi: vastaus → vastausta.",
       "grammar_tag": "rektio_partitiivi",
       "transfer_task_fi": "Kerro, mitä asiaa mietit paljon tällä hetkellä.",
@@ -657,8 +832,8 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:301d3591f329c0fd17c0a64b87698a5a86896d8ab3201b5aa277d728d7b06542"
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:f2a94ca7985185d2200ae5e855e68c006cb5802f66ed519981e25b4f9b68afe9"
       }
     },
     {
@@ -676,14 +851,20 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:3731d42543e00fc8fa56d61e18a6616e579a4627a9bc9fb690f09b33f925b6d9"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:b2c7f36a372486aed148b3b0eee07f2818179ba2346e8db2f92de3d4bdeb787a"
+      },
+      "spoken_forms_fi": [
+        "avustas",
+        "avust"
+      ]
     },
     {
       "prompt_fi": "Viime kesänä ___ (matkustaa, minä) Lappiin.",
       "answer_fi": "matkustin",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "minä matkustin"
+      ],
       "explanation_uk": "Imperfekti, minä: matkustaa → matkustin (кінцеве a перед i випадає).",
       "grammar_tag": "imperfekti",
       "transfer_task_fi": "Kerro, minne matkustit viime vuonna.",
@@ -692,15 +873,18 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:bdccf0b083e461cb85d04b5c530e5e9fe0a5fcedc7440fbaba0d31610e398af0"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:bcab9e5c9ef3418d2ee8640eab536524fbb34ebdab26519a642cf05dd4ca97c8"
+      },
+      "spoken_forms_fi": [
+        "mä matkustin"
+      ]
     },
     {
       "prompt_fi": "Eilen lääkäri ___ (antaa) minulle reseptin.",
       "answer_fi": "antoi",
       "accepted_alternatives_fi": [],
-      "explanation_uk": "Imperfekti, hän: antaa → antoi (у дієсловах на -aa з a в першому складі кінцеве a перед i стає o).",
+      "explanation_uk": "Imperfekti, hän: antaa → antoi (у двоскладових дієсловах на -aa з a в першому складі кінцеве a перед i стає o).",
       "grammar_tag": "imperfekti",
       "transfer_task_fi": "Kerro, mitä lääkäri tai hoitaja sanoi sinulle viimeksi.",
       "id": "b1-g-043",
@@ -708,15 +892,20 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:2bc0b61e337538c80dc43305e9745df3891c191f328520e0e70c6b4adf3b644a"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:c532bd66db4e67e17739700a59b0c6894926ef675403e9acabf525927ea022f8"
+      },
+      "spoken_forms_fi": [
+        "anto"
+      ]
     },
     {
       "prompt_fi": "Oletko koskaan ___ (käydä) Helsingissä?",
       "answer_fi": "käynyt",
-      "accepted_alternatives_fi": [],
-      "explanation_uk": "Perfekti в питанні про досвід «колись»: oletko käynyt.",
+      "accepted_alternatives_fi": [
+        "käymässä"
+      ],
+      "explanation_uk": "Perfekti в питанні про досвід «колись»: oletko käynyt. Käymässä — уже інше питання: чи буваєш ти там.",
       "grammar_tag": "perfekti",
       "transfer_task_fi": "Kerro, missä et ole vielä koskaan käynyt Suomessa.",
       "id": "b1-g-044",
@@ -724,9 +913,12 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:c7569f60f597829a5bab8a94b65c2de8432f91c19ab45a4b74c151dd5988ea7f"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:84371b2a2e28e9d8c90c0205f105d22b0c87c0dd527f996cdf5485d5cbd0a42b"
+      },
+      "spoken_forms_fi": [
+        "käyny"
+      ]
     },
     {
       "prompt_fi": "En ___ (nukkua) hyvin viime yönä.",
@@ -740,9 +932,12 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:3c8227e85a882b3f98d7b02116f0d7b18b85233cda732cdbdf32f2377931308d"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:6a79f3bb027f39ccf9ebc4250a19783767454c52a66e1187fe16f7e593ff70d8"
+      },
+      "spoken_forms_fi": [
+        "nukkunu"
+      ]
     },
     {
       "prompt_fi": "Uusi koulu ___ (avata, passiivi, imperfekti) syksyllä.",
@@ -756,12 +951,15 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:04ada9db107067b668f69cf1a8d2871868744785dbba44f523c60279e379d93c"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:0f8eb283699d5ee8d21ec12b8c63302fd9057eba80ddcb93d612b6121126dc3b"
+      },
+      "spoken_forms_fi": [
+        "avattii"
+      ]
     },
     {
-      "prompt_fi": "Lapset ovat jo ___ (syödä).",
+      "prompt_fi": "Lapset ovat jo ___ (syödä) lounaan.",
       "answer_fi": "syöneet",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Перфект, 3-тя особа множини: ovat + syöneet (у множині -neet).",
@@ -772,8 +970,8 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:3aff4a31e2e8c2208602b9ca0f71f53829c3d6d50b87753c111117c4d0d4bb8c"
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:d9d6971ff75491570de520a2ba79810f34c9bbcade2e0e044dafde9af360ddd2"
       }
     },
     {
@@ -788,7 +986,7 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
+        "round": "2026-12-23-vastaukset",
         "content_hash": "sha256:9ddd46657f4e0c47fb851e0c4b5d1ee63f55702050023943938d9bc98299977d"
       }
     },
@@ -804,7 +1002,7 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
+        "round": "2026-12-23-vastaukset",
         "content_hash": "sha256:75db60f780a55580ad82d89ab408d50cac308900881126103697e049c4972e99"
       }
     },
@@ -820,9 +1018,13 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:f8ac966896aaa4ef8fb90c9619e2c27d6d9a4248374ecb2f1075fe479958f8f9"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:9ab0dfb05c80636085e990d2d3cf6d3b4a7fcdd9061079a85c7c02dceb59b24b"
+      },
+      "spoken_forms_fi": [
+        "tavataan",
+        "tavataa"
+      ]
     },
     {
       "prompt_fi": "Hän ei ___ (puhua, preesens) ruotsia.",
@@ -836,14 +1038,16 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
+        "round": "2026-12-23-vastaukset",
         "content_hash": "sha256:2118e3ab63275a3c8eb66a1fc1f3cb40cf69d764f1222a3242b6bfd80a72549d"
       }
     },
     {
       "prompt_fi": "___ (ottaa, minä, konditionaali) mielelläni lisää kahvia.",
       "answer_fi": "Ottaisin",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "Minä ottaisin"
+      ],
       "explanation_uk": "Konditionaali, minä: otta + isi + n → ottaisin; так м'яко висловлюють бажання.",
       "grammar_tag": "konditionaali",
       "transfer_task_fi": "Kerro, mitä ottaisit mieluiten kahvilassa.",
@@ -852,9 +1056,14 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:50e8362633bf4703a020a53d2e64765a643bb3c793d218520a5f760299cbde18"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:7a531347d77a6d9d7a667a617c4f1ecd47d8329edba41bd8f13007bc62966b95"
+      },
+      "spoken_forms_fi": [
+        "Mä ottaisin",
+        "Ottasin",
+        "Mä ottasin"
+      ]
     },
     {
       "prompt_fi": "___ (minä) täytyy soittaa Kelaan huomenna.",
@@ -868,9 +1077,12 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:40fe0f4fb2dc59476771aaac215fb10a98a83d11095a5456ac340b71fc60af0e"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:648276eccb684290b2a165a6a5b22a928671d8b548954d3a9c6b693362a0f243"
+      },
+      "spoken_forms_fi": [
+        "Mun"
+      ]
     },
     {
       "prompt_fi": "Naapurit ___ (tehdä, preesens) remonttia koko viikon.",
@@ -884,14 +1096,20 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:f19faa2f9f34d9def5f9e80e6c9da54117e20f479d9e950e93fff57ac16d7334"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:4d26757162b73211dbb5a910bc898bf0760c5e6325b568a1db85f087aff4d0a5"
+      },
+      "spoken_forms_fi": [
+        "tekee"
+      ]
     },
     {
       "prompt_fi": "___ (saada, minä, konditionaali + -ko) lasin vettä?",
       "answer_fi": "Saisinko",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "Saisinko minä",
+        "Saisinkohan"
+      ],
       "explanation_uk": "Ввічливе прохання: saisinko — konditionaali з питальною часткою -ko.",
       "grammar_tag": "politeness",
       "transfer_task_fi": "Pyydä kahvilassa kohteliaasti jotakin.",
@@ -900,9 +1118,15 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:2879d969bbdd3cf214412666c7411c5bfa3b455926f9442b187a96ad6b770000"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:3c8717a9580986127cc20da8ceed56f6665eec435fb5f7702a60bd2922d38687"
+      },
+      "spoken_forms_fi": [
+        "Saisinks",
+        "Saisinks mä",
+        "Saisinko mä",
+        "Saisko"
+      ]
     },
     {
       "prompt_fi": "Me ___ (asua, preesens) kerrostalossa.",
@@ -916,15 +1140,19 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:38961a241b440219e820214719b8f3d631b842bafdc973be0d20fca8ad9a58e5"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:e435b2e132ba309be43d1d46a04d0fd112806ccc8582c528f324bd1efd7dfac2"
+      },
+      "spoken_forms_fi": [
+        "asutaan",
+        "asutaa"
+      ]
     },
     {
-      "prompt_fi": "Juon aamuisin ___ (kahvi), en teetä.",
+      "prompt_fi": "Juon aamuisin paljon ___ (kahvi).",
       "answer_fi": "kahvia",
       "accepted_alternatives_fi": [],
-      "explanation_uk": "Речовина в невизначеній кількості — partitiivi: kahvia.",
+      "explanation_uk": "Після paljon («багато») незлічуване слово стоїть у partitiivi: paljon kahvia.",
       "grammar_tag": "partitiivi",
       "transfer_task_fi": "Kerro, mitä juot ja syöt aamulla.",
       "id": "b1-g-057",
@@ -932,15 +1160,22 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:71d36da981fcfda3d3048703ee9429cb67878b4e16f4cf09be1d21a6b2fb3de4"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:1ea952e02a5205bfe917d489d5cbd574cfb091ffb4c4a9f451ae57271aabe5dd"
+      },
+      "spoken_forms_fi": [
+        "kahvii"
+      ],
+      "decided_by_fi": "paljon"
     },
     {
-      "prompt_fi": "Luen ___ (kirja) loppuun tänään.",
+      "prompt_fi": "Luin ___ (kirja) yhdessä illassa.",
       "answer_fi": "kirjan",
-      "accepted_alternatives_fi": [],
-      "explanation_uk": "Дію буде завершено (loppuun) — повний об'єкт у genetiivi: kirjan.",
+      "accepted_alternatives_fi": [
+        "kirjani",
+        "kirjat"
+      ],
+      "explanation_uk": "Yhdessä illassa («за один вечір») — книжку прочитано до кінця, тому повний об'єкт у genetiivi: luin kirjan.",
       "grammar_tag": "object",
       "transfer_task_fi": "Kerro, minkä työn tai tehtävän teet tänään valmiiksi.",
       "id": "b1-g-058",
@@ -948,17 +1183,19 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:b75f2cc64b17930c1ffa2125884dca458ed3cca964c7ff76f37233a443fb82b5"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:368413f27deb3b80723d6c778f158e7c5c8f1207a08a304f493f45114822da2e"
+      },
+      "decided_by_fi": "yhdessä illassa"
     },
     {
-      "prompt_fi": "Luen ___ (kirja) joka ilta.",
+      "prompt_fi": "Luen ___ (kirja) jo toista viikkoa.",
       "answer_fi": "kirjaa",
       "accepted_alternatives_fi": [
+        "kirjaani",
         "kirjoja"
       ],
-      "explanation_uk": "Дія триває й не завершується — об'єкт у partitiivi: luen kirjaa.",
+      "explanation_uk": "«Вже другий тиждень» — читання ще триває, тому об'єкт у partitiivi: luen kirjaa.",
       "grammar_tag": "object",
       "transfer_task_fi": "Kerro, mitä luet tai katsot iltaisin.",
       "id": "b1-g-059",
@@ -966,9 +1203,10 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:0ab5aeaf37472bd6209a48c95e82b8e8b827cdc78d29e3a3446ca6614d8060f2"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:d26e9913fbc962c046d631a39c60714fc31901d2905bc2c403727d6523b0d36a"
+      },
+      "decided_by_fi": "jo toista viikkoa"
     },
     {
       "prompt_fi": "Odotan sinua ___ (asema) edessä.",
@@ -982,7 +1220,7 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
+        "round": "2026-12-23-vastaukset",
         "content_hash": "sha256:1ee510f0bbf5cb83d0f18475fb9ca35d620481389ac6d652e48dbb5385227815"
       }
     },
@@ -998,14 +1236,17 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
+        "round": "2026-12-23-vastaukset",
         "content_hash": "sha256:bd667f5de8820e655e933a5db95e1d9fc63e29bb01fc4bd8053f368579314bd3"
       }
     },
     {
       "prompt_fi": "___ (lapsi, monikko) menevät kouluun kahdeksalta.",
       "answer_fi": "Lapset",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "Lapseni",
+        "Lapsemme"
+      ],
       "explanation_uk": "Підмет у множині — називний відмінок множини: lapsi → lapset.",
       "grammar_tag": "plural",
       "transfer_task_fi": "Kerro, mitä lapset tai nuoret tekevät kaupungissasi.",
@@ -1014,14 +1255,16 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:59ab251300597e833bd5454a5232ae8b18cab8be781b849123d5ee076fda602c"
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:bb3559064274e0307543686ed3d4dd5a4acdfe55c9337e9153881b0fcb5aea05"
       }
     },
     {
       "prompt_fi": "Kaupassa ei ollut ___ (maito).",
       "answer_fi": "maitoa",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "maitoja"
+      ],
       "explanation_uk": "У запереченні «чогось немає» — partitiivi: ei ollut maitoa.",
       "grammar_tag": "partitiivi",
       "transfer_task_fi": "Kerro, mitä kaupassa ei ollut, kun kävit siellä viimeksi.",
@@ -1030,9 +1273,13 @@
       "level": "A2.2-B1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-cloze",
-        "content_hash": "sha256:184c8cbe9a6028bea45efb3bc20e7981736b874a344a94ba6e362d319ee756fd"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:f09c6c1bd46f00eca3020dce1fbf9dc41161c4f205b523ad76f295d4c71a4734"
+      },
+      "spoken_forms_fi": [
+        "maitoo"
+      ],
+      "decided_by_fi": "ei ollut"
     },
     {
       "prompt_fi": "Odotan sinua ___ (bussipysäkki).",
@@ -1047,14 +1294,19 @@
       "semantic_relation_uk": "перебування на місці: де?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:942f649df1582edefe576cfdff00c14879778ab40260057fc4c8d825d6722582"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:47d88ea1ba166e10c49344c91422525f72198f5851bc89f2af882da49e840b64"
+      },
+      "spoken_forms_fi": [
+        "bussipysäkil"
+      ]
     },
     {
       "prompt_fi": "Pelaamme lauantaisin jalkapalloa ___ (kenttä).",
       "answer_fi": "kentällä",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "kentillä"
+      ],
       "explanation_uk": "Де? Відкрите місце — adessiivi -llä: kenttä → kentällä (tt → t).",
       "grammar_tag": "adessiivi",
       "transfer_task_fi": "Kerro, missä lapset ja aikuiset pelaavat tai urheilevat sinun asuinalueellasi.",
@@ -1064,14 +1316,20 @@
       "semantic_relation_uk": "перебування на місці: де?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:3a35752c7d1fd67194406196974d3b3af4c7bb72ac9eee8bb83e6a0f8a41f46a"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:a1b532652c724ed2abe8019d39fe813345189a2682bce9e8ac4662eb43493d0e"
+      },
+      "spoken_forms_fi": [
+        "kentäl"
+      ]
     },
     {
-      "prompt_fi": "Ota avaimet ___ (pöytä).",
+      "prompt_fi": "Ota avaimet ___ (pöytä), kun lähdet.",
       "answer_fi": "pöydältä",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "pöydältäni",
+        "pöydältäsi"
+      ],
       "explanation_uk": "Звідки? З поверхні — ablatiivi -ltä: pöytä → pöydältä (t → d).",
       "grammar_tag": "ablatiivi",
       "transfer_task_fi": "Kerro, mitä otat aamulla mukaan pöydältä tai hyllyltä.",
@@ -1081,12 +1339,15 @@
       "semantic_relation_uk": "рух із місця: звідки?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:bfaa74a45cfad0e934c0d644cc56ea7518fa7fe1f7e9f80b724276f2cd83aa69"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:332265956660554697ee1e2aad8ac617a5f748e2defc5a6362e16d128831e62f"
+      },
+      "spoken_forms_fi": [
+        "pöydält"
+      ]
     },
     {
-      "prompt_fi": "Bussi lähtee ___ (asema) keskustaan kello kahdeksan.",
+      "prompt_fi": "Bussi lähtee ___ (asema) kohti keskustaa kello kahdeksan.",
       "answer_fi": "asemalta",
       "accepted_alternatives_fi": [],
       "explanation_uk": "Lähteä — звідки? (mistä?) Про це місце кажуть asemalla, тому «від станції» — ablatiivi -lta: asemalta.",
@@ -1098,9 +1359,12 @@
       "semantic_relation_uk": "рух із місця: звідки?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:af1663f2521918147edbdb14b920f477b2998e1cadec814ebeaeb5a4a5b9b1e1"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:d5cfc22af9102d444eb140b6631b4334c792b36edb42292f31467d00d3fe1507"
+      },
+      "spoken_forms_fi": [
+        "asemalt"
+      ]
     },
     {
       "prompt_fi": "Toin mansikat ___ (tori) kotiin.",
@@ -1115,14 +1379,20 @@
       "semantic_relation_uk": "рух із місця: звідки?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:598315bff460fc15beca85a2d81a09484cf0ed181d2de82c442e70a21affa7fd"
-      }
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:7d91aeee46a6e21df4d7fb45f1bb738d17070f2a72e6414eed9bb1cd961a7c52"
+      },
+      "spoken_forms_fi": [
+        "torilt"
+      ]
     },
     {
       "prompt_fi": "Laita kirje ___ (pöytä).",
       "answer_fi": "pöydälle",
-      "accepted_alternatives_fi": [],
+      "accepted_alternatives_fi": [
+        "pöydälleni",
+        "pöydällesi"
+      ],
       "explanation_uk": "Laittaa — куди? (mihin?) На поверхню — allatiivi -lle: pöytä → pöydälle (t → d).",
       "grammar_tag": "allatiivi",
       "transfer_task_fi": "Kerro, mihin laitat avaimet, kun tulet kotiin.",
@@ -1132,8 +1402,8 @@
       "semantic_relation_uk": "рух до місця: куди?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
-        "content_hash": "sha256:53461428618e4ecbb84800edbb91a6489eda10c259e6559c3bd7ce95b8340ca0"
+        "round": "2026-12-23-vastaukset",
+        "content_hash": "sha256:561628a263697291eb118eb90a8a32cf40bc585dbb27994f76d1519fe28e227f"
       }
     },
     {
@@ -1149,7 +1419,7 @@
       "semantic_relation_uk": "рух до місця: куди?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
+        "round": "2026-12-23-vastaukset",
         "content_hash": "sha256:4dba8b76e4e07b7913e3062046660aa5f62d289244eca955be9d323545d2f656"
       }
     },
@@ -1166,7 +1436,7 @@
       "semantic_relation_uk": "рух до місця: куди?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-location",
+        "round": "2026-12-23-vastaukset",
         "content_hash": "sha256:b235b010c03b4319f0720c2d6a9dfb935f6e8bf72474ef4f6b58722bc39e0a41"
       }
     }

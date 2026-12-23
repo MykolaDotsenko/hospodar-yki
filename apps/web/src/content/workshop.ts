@@ -34,7 +34,8 @@ export function familyInput(family: string, state: Pick<LearnerState, "cards">, 
   const next = own.find(s => s.state === "due") ?? own.find(s => s.state === "new");
   return next ? { set: next.set, due: next.state === "due" } : null;
 }
-export const workshopItems: WorkshopItem[] = exercises.filter(e => e.grammar_tag).map(e => ({ id: e.id, tag: e.grammar_tag! }));
+export const workshopItems: WorkshopItem[] = exercises.filter(e => e.grammar_tag)
+  .map(e => ({ id: e.id, tag: e.grammar_tag!, ...(e.spoken_forms_fi ? { spoken_forms_fi: e.spoken_forms_fi } : {}) }));
 export const familyInfo = (id: string) => FAMILIES.find(f => f.id === id)!;
 
 /** Learner-facing names of the bank's internal tags: real Finnish grammar terms stay Finnish, the rest is Ukrainian. */
