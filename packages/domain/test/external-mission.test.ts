@@ -95,8 +95,8 @@ describe("missions with an external source (CURATED-09): link only, own words fi
 describe("video missions (sources/youtube/youtube-video-missions-2026-12.json): a YouTube watch page as the source, link only", () => {
   const videos = items("sources/youtube/youtube-video-missions-2026-12.json");
   const ms = videos.map(toExternalMission);
-  it("video mission: all 60 load as listening missions on www.youtube.com — a video, own answer first, a new situation, a later recall the app can date", () => {
-    expect(ms).toHaveLength(60);
+  it("video mission: all 63 load as listening missions on www.youtube.com — a video, own answer first, a new situation, a later recall the app can date", () => {
+    expect(ms).toHaveLength(63);
     expect(ms.every(m => m !== null)).toBe(true);
     for (const m of ms as ExternalMission[]) {
       expect(m.skill, m.id).toBe("listening");
