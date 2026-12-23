@@ -15311,6 +15311,14 @@
         {
           "file": "apps/web/e2e/link-ideas.spec.ts",
           "contains": "link ideas: seven days later three new pairs, all written before any key or rule, then an own text without a model; the writing workshop offers the check (spaced-retrieval)"
+        },
+        {
+          "file": "packages/domain/test/word-parts.test.ts",
+          "contains": "understanding and building stay two results in the record; the check opens after seven days and closes the set"
+        },
+        {
+          "file": "apps/web/e2e/word-parts.spec.ts",
+          "contains": "word parts: seven days later new words, no part, key or rule before the last answer; the long texts offer the check (spaced-retrieval)"
         }
       ],
       "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review). 23.12.2026: «Мій словник» gives the learner's own words the same 1/3/7/14/30 days: recognition first, writing the word from the second step on, a missed word again in the same session; the schedule was not compared with another one. The lines of a filmed scene are asked once more from their meaning after seven days (23.12.2026). 23.12.2026: the ready sets now also hold the verbs, nouns and adjectives of each theme and linking words, so a learner can pick eight at a time; one review of word cards found larger effects for massed than for spaced practice, so the schedule stays a design choice. 23.12.2026: the same schedule can be answered by ear: a new word is understood in the recorded sentence, a known one is written as it sounds. 23.12.2026: a place described in a photo mission comes back after seven days with another, unmet photo (after the mission's own recall from memory, when it has one)."
@@ -15605,6 +15613,10 @@
         {
           "file": "apps/web/e2e/link-ideas.spec.ts",
           "contains": "link ideas: a wrong link is named with what it says, the key waits for an own repair, and a sentence the app does not know is never called wrong (prompted-self-repair, M3-05)"
+        },
+        {
+          "file": "apps/web/e2e/word-parts.spec.ts",
+          "contains": "word parts: the meaning is chosen before any help; a miss brings the parts and one more choice, and the rule comes with the second key (prompted-self-repair)"
         }
       ]
     },
@@ -15659,9 +15671,13 @@
         {
           "file": "packages/domain/test/long-reading.test.ts",
           "contains": "twelve texts of nine life themes, longer than any other LEARN text, each with six questions whose key stands in one line of the text"
+        },
+        {
+          "file": "packages/domain/test/word-parts.test.ts",
+          "contains": "one set is about parts that mislead: the way of reading is a guess to be checked, not a promise (counter-evidence in research #26 §14)"
         }
       ],
-      "gap": "Graded reading library A2.2→B2.1 (43 texts), each with a read-aloud recording (58 min; ONE synthetic voice, not checked by ear — not multi-talker audio), and a small pool of listening lessons; since 23.12.2026 also 20 easy-Finnish short stories read by a person (A2.2 6, B1 13, B1+ 1; 96 min; one slow reading voice, captions aligned automatically and not checked by ear); levels not calibrated on learners. Since 23.12.2026 also 16 acted restaurant scenes between several people (26 min, video by link, the publisher's printed script after the answers); the script was not compared with the sound here. Since 23.12.2026 also twelve whole texts of 225–257 words in the form of their genre (B1 6, B1+ 6), with 96 explained words after the answers; levels are an editorial estimate."
+      "gap": "Graded reading library A2.2→B2.1 (43 texts), each with a read-aloud recording (58 min; ONE synthetic voice, not checked by ear — not multi-talker audio), and a small pool of listening lessons; since 23.12.2026 also 20 easy-Finnish short stories read by a person (A2.2 6, B1 13, B1+ 1; 96 min; one slow reading voice, captions aligned automatically and not checked by ear); levels not calibrated on learners. Since 23.12.2026 also 16 acted restaurant scenes between several people (26 min, video by link, the publisher's printed script after the answers); the script was not compared with the sound here. Since 23.12.2026 also twelve whole texts of 225–257 words in the form of their genre (B1 6, B1+ 6), with 96 explained words after the answers; levels are an editorial estimate. 23.12.2026: ten sets train guessing a long unknown word from its parts and checking the guess against the sentence."
     },
     {
       "id": "feedback-uptake-not-rewriting",
@@ -16234,9 +16250,13 @@
         {
           "file": "apps/web/src/content/lexicon.test.ts",
           "contains": "each theme has the words it is talked about with (R8-16): verbs, nouns and adjectives with a translated sentence, their forms and the question of the verb; common in the news or named here"
+        },
+        {
+          "file": "packages/domain/test/word-parts.test.ts",
+          "contains": "every set is valid: five words and three to build, a week later three new words and two to build; no word is met in two sets"
         }
       ],
-      "gap": "132 chunks + 40 rektio items playable as retrieval → example → new sentence, scheduled after self-reported failure. 22.12.2026: 42 set phrases of 14 speech acts stand beside the learner's own answer in the series of situations and in the single reaction card; the learner may mark up to five at a time, and a marked phrase returns the next day on the 1/3/7/14/30 schedule (asked from its Ukrainian meaning, then used in a situation of the learner's own). Whether the phrases reach the learner's free speech is not measured. 23.12.2026: phrases of the nine themes can be added to «Мій словник» as ready sets, each with its sentence; a session ends with an optional own sentence, kept with the word and not graded. «Дієслово вирішує відмінок» (23.12.2026) teaches the verb together with its question as one unit (pitää mistä? → kahvista) and asks the same verbs again a week later with new words. 23.12.2026: 358 theme and linking words are kept with their sentence, their forms and the question of the verb (tarjota mitä? kenelle?), shown after the own answer."
+      "gap": "132 chunks + 40 rektio items playable as retrieval → example → new sentence, scheduled after self-reported failure. 22.12.2026: 42 set phrases of 14 speech acts stand beside the learner's own answer in the series of situations and in the single reaction card; the learner may mark up to five at a time, and a marked phrase returns the next day on the 1/3/7/14/30 schedule (asked from its Ukrainian meaning, then used in a situation of the learner's own). Whether the phrases reach the learner's free speech is not measured. 23.12.2026: phrases of the nine themes can be added to «Мій словник» as ready sets, each with its sentence; a session ends with an optional own sentence, kept with the word and not graded. «Дієслово вирішує відмінок» (23.12.2026) teaches the verb together with its question as one unit (pitää mistä? → kahvista) and asks the same verbs again a week later with new words. 23.12.2026: 358 theme and linking words are kept with their sentence, their forms and the question of the verb (tarjota mitä? kenelle?), shown after the own answer. 23.12.2026: «З чого складене слово» works with the parts of 80 long words and 50 words to build; that knowing the parts helps in new texts is not measured."
     },
     {
       "id": "evidence-guided-listening",
@@ -16740,6 +16760,10 @@
         {
           "file": "apps/web/e2e/practice.spec.ts",
           "contains": "Paraphrase: frozen choice, key only after it, retell without options, verified save survives reload"
+        },
+        {
+          "file": "apps/web/e2e/word-parts.spec.ts",
+          "contains": "word parts: a word built wrong gets the hint its letters allow, never the answer; an unfinished run resumes; understanding and building are reported apart"
         }
       ]
     },

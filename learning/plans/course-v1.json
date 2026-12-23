@@ -109,7 +109,8 @@
           "ids": [
             "si-henkilo",
             "st-huone",
-            "ob-kielto"
+            "ob-kielto",
+            "wp-viimeinen"
           ]
         },
         {
@@ -128,8 +129,8 @@
       "return_id": "a2-picture-waste-yard",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-objekti",
-        "content_hash": "sha256:899758fe2ff32d2fdd99367b26a44b9e9e47302d1758737e0f24a7bd57a11760"
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:6edbe1d64a28e85f12e85a10ba3941e858d84d6f5611908c19c18118a3847db4"
       }
     },
     {
@@ -498,7 +499,8 @@
           "ids": [
             "cd-kanssa-gen",
             "st-ajatella",
-            "rk-auttaa"
+            "rk-auttaa",
+            "wp-tekija"
           ]
         },
         {
@@ -517,8 +519,8 @@
       "return_id": "a2-picture-kela",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-rektio",
-        "content_hash": "sha256:70358685dfd69006390fd5d94eec7a91c4f7f45c8e37e60839ce06f7a82fb3f6"
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:9e32682a6b08281b3fa75405b5d7c4cf86e85e187386dfd0384a0ab0dc525c4a"
       }
     },
     {
@@ -1169,7 +1171,8 @@
           "ids": [
             "pk-onks",
             "st-ravintoloita",
-            "li-onko"
+            "li-onko",
+            "wp-pitka"
           ]
         },
         {
@@ -1188,8 +1191,8 @@
       "return_id": "opinion-006",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-ajatukset",
-        "content_hash": "sha256:f4e4d9572bcbc3ca4a6cf8263251225eb742a57afadf7a1aad98e64f1025b933"
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:8f98dbcf80b5e96cea77640daf65cf451a50ca8ee8986b4597525a95dbfa0827"
       }
     },
     {
@@ -1225,7 +1228,8 @@
           "ids": [
             "pk-eiku",
             "ob-kaksi-muotoa",
-            "st-maksaa"
+            "st-maksaa",
+            "wp-arvaus"
           ]
         },
         {
@@ -1244,8 +1248,8 @@
       "return_id": "opinion-008",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-muodot",
-        "content_hash": "sha256:fbe707cea18e111621d90b4ef18c0b06b345c810c95a42a7733c0446825fb6c3"
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:f390edafd0560147b9a23ad6206db039b0a61aa9546c594e335ea0065ccde121"
       }
     },
     {
@@ -1281,7 +1285,8 @@
           "ids": [
             "pk-me-mennaan",
             "st-tarvita",
-            "pa-turku"
+            "pa-turku",
+            "wp-nen"
           ]
         },
         {
@@ -1300,8 +1305,8 @@
       "return_id": "opinion-010",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-paikka",
-        "content_hash": "sha256:b6d0c6904c092096f7982b52768b74c06d2d63c4ff2bf425b179ea98acaf395b"
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:15a925151973e78f59e38f377430d5485ca46845c21491092816c80b8a94ae76"
       }
     },
     {
@@ -1393,7 +1398,8 @@
           "ids": [
             "col-tehda",
             "st-kysymys",
-            "rk-tyo"
+            "rk-tyo",
+            "wp-genetiivi"
           ]
         },
         {
@@ -1412,8 +1418,8 @@
       "return_id": "b1-react-009",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-rektio",
-        "content_hash": "sha256:b237aed831b7e076d681f6f895481e4f1daee9d82ea13cf20a458ed96d0d801c"
+        "round": "2026-12-23-sanan",
+        "content_hash": "sha256:506014fce67293dd5ed56806eb44177a7487bcd4c783a68e7fa3829bf274e0e5"
       }
     },
     {

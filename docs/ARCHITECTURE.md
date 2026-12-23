@@ -1176,6 +1176,16 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Where it stands:** in eight topics of the course, and as one row above the tasks of the writing workshop (`linkNext`: a check due today first, else the next new set).
 - **Limits:** the key is a list, so a right sentence can stay open. The comma rules are the editor's knowledge. Whether own texts become more coherent is not measured.
 
+**23.12.2026 – what a long word is made of (chunk-learning, productive-paraphrasing, comprehensible-input, prompted-self-repair, spaced-retrieval; QL-01):** «З чого складене слово» stands before «Зв'язати думки» in «Форма і значення». Bank `learning/exercises/b1/grammar/word-parts-v1.json`: 10 sets, 80 words in sentences and 50 words to build, editor round `2026-12-23-sanan`. Domain `packages/domain/src/wordParts.ts`, screen `apps/web/src/screens/WordPartsRun.tsx`.
+- **Understand first:** a word stands in its sentence with three meanings. A miss shows the parts and a cue and leaves two meanings to choose from; the key comes after the second choice. The rule comes with the second key.
+- **Then build:** from known parts the learner writes one word. What the letters show is named (`buildSlip`: written apart, hyphen, dots, order of the parts); the word itself is never shown before an own second try or a wish to see it.
+- **Two results, never one score:** «Зрозуміло одразу» and «Утворено одразу» count first answers only.
+- **A set cannot give itself away:** `validatePartsSet` refuses a set whose rule or cues contain a word that is still ahead.
+- **After seven days** three new words and two to build, all answered before any part, key or rule.
+- **Where it stands:** in six topics of the course (the others have no room within 90 minutes) and as one row above the list of long texts (`partsNext`). `nextSet` picks the set there and in the writing workshop: a check due today first, else the next new one.
+- **«Додати у словник»** beside each key keeps the word with its meaning and sentence (`KeepWord`).
+- **Limits:** that the rarer words are common, and that they are written as one word, is the editor's knowledge; no dictionary was available. The effect on reading is not measured.
+
 **23.12.2026 – the older cloze missions judge an answer more fairly (retrieval-cloze; M3-05, M3-06):** all 71 tasks of `contextual-cloze.json` went through a second editor round (`2026-12-23-vastaukset`).
 - **Another right form is accepted** (`accepted_alternatives_fi`, 35 tasks: koululla beside koulussa) and called right beside the key. In 12 sentences a second answer stayed open that the task did not mean; the sentence was changed so that one meaning is left.
 - **A form people say** (`spoken_forms_fi`, 49 tasks: me käytiin, lapset leikkii) is named as spoken, and the written form is asked for. The first answer still does not count as right, but «Майстерня» does not count it as a weak spot (`isSpokenForm`).

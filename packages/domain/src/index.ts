@@ -65,6 +65,7 @@ export * from "./corpusDiscovery.ts";
 export * from "./structuredInput.ts";
 export * from "./stemForms.ts";
 export * from "./linkIdeas.ts";
+export * from "./wordParts.ts";
 export * from "./soundLength.ts";
 export * from "./voiceSentences.ts";
 export * from "./videoScenes.ts";

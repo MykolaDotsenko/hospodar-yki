@@ -14,9 +14,11 @@ import { R08MissionScreen } from "./R08MissionScreen.tsx";
 import { DiscoveryRun } from "./DiscoveryScreen.tsx";
 import { StemRun } from "./StemRun.tsx";
 import { LinkRun } from "./LinkRun.tsx";
+import { WordPartsRun } from "./WordPartsRun.tsx";
 import { StructuredInputRun } from "./StructuredInputRun.tsx";
 import { inputAll } from "../content/structuredInput.ts";
 import { linkAll } from "../content/linkIdeas.ts";
+import { partsAll } from "../content/wordParts.ts";
 import { wordSetsAll } from "../content/stemForms.ts";
 import { soundAll } from "../content/soundLength.ts";
 import { voiceAll } from "../content/voiceSentences.ts";
@@ -469,6 +471,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = wordSetsAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><StemRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "parts") {
+    const set = partsAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><WordPartsRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "link") {
     const set = linkAll.find(x => x.id === unit?.id);

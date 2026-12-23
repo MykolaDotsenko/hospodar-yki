@@ -8867,6 +8867,92 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-sanan",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-sanan-osat.md",
+      "not_checked_uk": "Перевірено 80 слів у реченнях, 50 слів для утворення і шість тем курсу, куди додано ці набори. Те, що рідкісніші слова звичайні й пишуться разом, – знання редактора, словник не був доступний.",
+      "files": [
+        "learning/exercises/b1/grammar/word-parts-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-viimeinen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-genetiivi"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-nen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-tekija"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-minen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-ominaisuus"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-ilman"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-paikka"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-pitka"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-arvaus"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-work"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

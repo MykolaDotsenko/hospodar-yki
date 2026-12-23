@@ -708,6 +708,10 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .link-thoughts { border-top: 1px solid var(--stroke); font-size: 1.1rem; }
 .link-thoughts li { padding-block: var(--space-xs); border-bottom: 1px solid var(--stroke); }
 .link-also ul { margin-top: 0; }
+/* «З чого складене слово»: a part and what it means share one ruled row; a long meaning goes under it on a narrow screen */
+.word-parts { list-style: none; margin: var(--space-sm) 0; padding: 0; max-width: 40ch; border-top: 1px solid var(--stroke); }
+.word-parts li { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); padding-block: var(--space-xs); border-bottom: 1px solid var(--stroke); }
+.word-parts li > :first-child { font-weight: 700; min-width: 9ch; }
 .discovery-rule { white-space: pre-line; }   /* a longer rule is stored in short paragraphs */
 .fi-affix { white-space: nowrap; }   /* an ending such as «-a/-ä» never breaks at its hyphen */
 mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(--cue-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; }

@@ -30,6 +30,7 @@ import { R08Screen } from "./screens/R08MissionScreen.tsx";
 import { learnerR08Tasks } from "./content/r08.ts";
 import { inputSets } from "./content/structuredInput.ts";
 import { linkSets } from "./content/linkIdeas.ts";
+import { partsSets } from "./content/wordParts.ts";
 import { wordSets } from "./content/stemForms.ts";
 import { soundSets } from "./content/soundLength.ts";
 import { voiceSets } from "./content/voiceSentences.ts";
@@ -88,7 +89,7 @@ const initialView = (): View => (location.hash === "#review" && !IN_RELEASE ? "r
 const leaveReview = () => { try { history.pushState(null, "", location.pathname + location.search); } catch { /* stays one entry */ } };
 /** Release build: a learner screen whose pool is empty (everything withheld by the editor) shows «Тут ще порожньо» instead. */
 const EMPTY_IN_RELEASE: Partial<Record<View, boolean>> = IN_RELEASE ? {
-  course: courseUnits.length === 0, library: libraryTexts.length === 0, mission: exercises.length === 0, meaning: learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length === 0, discovery: discoverySets.length === 0, sounds: soundSets.length === 0, voices: voiceSets.length === 0, scenes: videoScenes.length === 0, longread: longTexts.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
+  course: courseUnits.length === 0, library: libraryTexts.length === 0, mission: exercises.length === 0, meaning: learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length + partsSets.length === 0, discovery: discoverySets.length === 0, sounds: soundSets.length === 0, voices: voiceSets.length === 0, scenes: videoScenes.length === 0, longread: longTexts.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
   reading: readingItems.length === 0, writing: clinicItems.length === 0, listening: listeningLessons.length === 0,
   pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, exam: examBlueprints.length === 0,
 } : {};
@@ -120,7 +121,7 @@ const HOME: Nav<View, PlaceId> = { view: "home", place: null, startId: null, wor
 const screenTitle = (view: View, placeTitle?: string | null) =>
   `${view === "place" && placeTitle ? `${placeTitle} · ${VIEW_TITLE.place}` : VIEW_TITLE[view]} — Hospodar YKI`;
 /** Release build: how many learner tasks this build carries — shown on Home, so an empty build says so. */
-const RELEASED_TASKS = exercises.length + learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length + discoverySets.length + soundSets.length + voiceSets.length + videoScenes.length + longTexts.length + practiceCards.length + dialogues.length + readingItems.length + clinicItems.length + listeningLessons.length + pictureMissions.length + masterclasses.length + externalMissions.length;
+const RELEASED_TASKS = exercises.length + learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length + partsSets.length + discoverySets.length + soundSets.length + voiceSets.length + videoScenes.length + longTexts.length + practiceCards.length + dialogues.length + readingItems.length + clinicItems.length + listeningLessons.length + pictureMissions.length + masterclasses.length + externalMissions.length;
 
 export function App({ repository, examRepository, voiceStore, wordStore, markUrl }: { repository: LearnerRepository; examRepository: ExamRepository; voiceStore: VoiceStore; wordStore: WordStore; markUrl: string }) {
   const [view, setView] = useState<View>(initialView);
@@ -323,7 +324,8 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
           back={courseBack} /></Suspense>}
         {view === "voices" && !EMPTY_IN_RELEASE.voices && snapshot && <Suspense fallback={loadingScreen}><VoiceScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId}
           back={courseBack} /></Suspense>}
-        {view === "longread" && !EMPTY_IN_RELEASE.longread && snapshot && <Suspense fallback={loadingScreen}><LongReadingScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={taskBack} /></Suspense>}
+        {view === "longread" && !EMPTY_IN_RELEASE.longread && snapshot && <Suspense fallback={loadingScreen}><LongReadingScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={taskBack}
+          onWordParts={EMPTY_IN_RELEASE.meaning ? undefined : id => goTo("meaning", id)} /></Suspense>}
         {view === "scenes" && !EMPTY_IN_RELEASE.scenes && snapshot && <Suspense fallback={loadingScreen}><SceneScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId}
           onListen={EMPTY_IN_RELEASE.listening ? undefined : id => goTo("listening", id)} /></Suspense>}
         {view === "external" && !EMPTY_IN_RELEASE.external && snapshot && <ExternalMissionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}

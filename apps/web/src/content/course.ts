@@ -12,6 +12,7 @@ import { sessionTasks } from "./session.ts";
 import { practiceCards } from "./practice.ts";
 import { inputSets } from "./structuredInput.ts";
 import { linkSets } from "./linkIdeas.ts";
+import { partsSets } from "./wordParts.ts";
 import { wordSets } from "./stemForms.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
 import { voiceSets } from "./voiceSentences.ts";
@@ -37,7 +38,8 @@ function resolve(id: string): CourseTaskInfo | null {
     return { id, store: "diagnostics", evidence: `${id}-transfer`, view: "practice", title: line?.text ?? "", lang: line?.lang === "fi" ? "fi" : "uk",
       minutes: phrase ? REVIEW_COST.phrase : CARD_MINUTES, skill: phrase ? null : card.attemptSkill === "writing" ? "writing" : "speaking" };
   }
-  const input = inputSets.find(s => s.id === id) ?? wordSets.find(s => s.id === id) ?? linkSets.find(s => s.id === id), set = input ?? discoverySets.find(s => s.id === id);
+  const input = inputSets.find(s => s.id === id) ?? wordSets.find(s => s.id === id) ?? linkSets.find(s => s.id === id) ?? partsSets.find(s => s.id === id), set = input ?? discoverySets.find(s => s.id === id);
+  if (partsSets.some(s => s.id === id)) return { id, store: "cards", evidence: id, view: "meaning", title: set!.title_uk, lang: "uk", minutes: SET_MINUTES, skill: null };
   if (linkSets.some(s => s.id === id)) return { id, store: "cards", evidence: id, view: "meaning", title: set!.title_uk, lang: "uk", minutes: LINK_MINUTES, skill: null };
   if (set) return { id, store: "cards", evidence: id, view: input ? "meaning" : "discovery", title: set.title_uk, lang: "uk", minutes: SET_MINUTES, skill: null };
   const voices = voiceSets.find(s => s.id === id);
