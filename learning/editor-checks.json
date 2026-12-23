@@ -8076,6 +8076,68 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-paikka",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-paikka.md",
+      "not_checked_uk": "Перевірено 60 речень про форми місця й чотири теми курсу, куди додано ці набори. Твердження про норму – знання редактора, довідники не були доступні.",
+      "files": [
+        "learning/exercises/b1/grammar/place-cases-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-unohtaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-ostaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-keittio"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-turku"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-sekoitus-koti"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/place-cases-v1.json",
+          "id": "pa-sekoitus-asiat"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-travel"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

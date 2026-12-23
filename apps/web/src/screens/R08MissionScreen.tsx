@@ -3,7 +3,7 @@ import { advanceR08, choosesForm, completeMission, createR08Trial, discoveryMode
   R08_CHOICE_UK, R08_FAMILY_UK, type InputMode, type InputSet, type LearnerState, type R08Event, type R08Session, type R08Task, type StemMode, type StemSet } from "@hospodar/domain";
 import { learnerR08Sentences, learnerR08Tasks, r08TaskNow } from "../content/r08.ts";
 import { inputByEar, inputSets } from "../content/structuredInput.ts";
-import { governmentSets, objectSets, STEM_GROUPS, stemSets, wordSets } from "../content/stemForms.ts";
+import { governmentSets, objectSets, placeSets, STEM_GROUPS, stemSets, wordSets } from "../content/stemForms.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { inputDrafts, r08Drafts, stemDrafts } from "../storage/practiceDrafts.ts";
@@ -20,17 +20,19 @@ import { StemReread, StemRun } from "./StemRun.tsx";
 type Snap = { state: LearnerState; revision: number };
 /** A learner run saves through the ordinary mission store; a reviewer preview has none and records nothing. */
 export interface R08Saving { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null }
-/** The five groups of the list. */
-type Group = "input" | "stem" | "rektio" | "object" | "form";
+/** The six groups of the list. */
+type Group = "input" | "stem" | "place" | "rektio" | "object" | "form";
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 /**
- * «Форма і значення»: five groups — understand what an ending says, build the word in front of it, recall the case a verb
- * asks for, choose the form of the object, then decide and write the form a meaning needs.
+ * «Форма і значення»: six groups — understand what an ending says, build the word in front of it, build the form of a place
+ * from its two decisions, recall the case a verb asks for, choose the form of the object, then decide and write the form a meaning needs.
  * - «Що вирішує закінчення» (structured-input-grammar): sets of sentences whose meaning only one ending decides, read or
  *   heard; a day-7 check on new sentences (StructuredInputRun.tsx).
  * - «Основа слова» (finnish-morph-contrast): the ending is given, the stem changes (kauppa → kaupassa); a day-7 check on
  *   new words (StemRun.tsx).
+ * - «Де, звідки, куди» (contrast-uk-fi, explicit-context-grammar; M01, IV2-04): the verb's question and the type of place are
+ *   chosen on cards that draw the picture, then the form; the last words and the day-7 check come without cards.
  * - «Дієслово вирішує відмінок» (chunk-learning, contrast-uk-fi; M04, M3-06): the same steps with the ending left to the
  *   learner; the day-7 check asks the same verbs in new sentences.
  * - «Весь предмет чи частина» (explicit-context-grammar, contrast-uk-fi; M03, M3-05): what the sentence says decides the
@@ -71,9 +73,9 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
   const inputRank = (s: { id: string }) => { const st = statusOf(s).state; return unfinished.has(s.id) ? 0 : st === "due" ? 1 : st === "new" ? 2 : st === "waiting" ? 3 : 4; };
   const sets = [...inputSets].sort((a, b) => inputRank(a) - inputRank(b));
   const inOrder = (list: readonly StemSet[]) => [...list].sort((a, b) => inputRank(a) - inputRank(b) || Number(!!a.mixed) - Number(!!b.mixed));
-  const stems = inOrder(stemSets), rektio = inOrder(governmentSets), objects = inOrder(objectSets);
+  const stems = inOrder(stemSets), rektio = inOrder(governmentSets), objects = inOrder(objectSets), places = inOrder(placeSets);
   if (stem) {
-    const next = (isGovernment(stem.set) ? rektio : stem.set.part === "object" ? objects : stems).find(s => s.id !== stem.set.id && inputRank(s) < 3) ?? null;
+    const next = (isGovernment(stem.set) ? rektio : stem.set.part === "object" ? objects : stem.set.part === "place" ? places : stems).find(s => s.id !== stem.set.id && inputRank(s) < 3) ?? null;
     return <StemRun key={`${stem.set.id}:${stem.mode}`} set={stem.set} mode={stem.mode} preview={false} onExit={workshop ? workshop.onBack : () => setStem(null)} exitLabel={workshop?.label}
       saving={{ repository, snapshot, onSaved, onNext: next && !workshop ? () => setStem({ set: next, mode: discoveryModeNow(statusOf(next)) ?? "discover" }) : null }} />;
   }
@@ -90,8 +92,8 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
       saving={{ repository, snapshot, onSaved, onNext: next ? () => setOpen(next) : null }} />;
   }
   // One group at a time: the one the learner came back from, else understanding first; a group with something due or unfinished is always open.
-  const busy: Record<Group, boolean> = { input: sets.some(s => inputRank(s) < 2), stem: stems.some(s => inputRank(s) < 2), rektio: rektio.some(s => inputRank(s) < 2), object: objects.some(s => inputRank(s) < 2), form: ordered.some(t => rank(t) < 2) };
-  const first: Group = sets.some(s => inputRank(s) === 2) ? "input" : stems.some(s => inputRank(s) === 2) ? "stem" : rektio.some(s => inputRank(s) === 2) ? "rektio" : objects.some(s => inputRank(s) === 2) ? "object" : "form";
+  const busy: Record<Group, boolean> = { input: sets.some(s => inputRank(s) < 2), stem: stems.some(s => inputRank(s) < 2), place: places.some(s => inputRank(s) < 2), rektio: rektio.some(s => inputRank(s) < 2), object: objects.some(s => inputRank(s) < 2), form: ordered.some(t => rank(t) < 2) };
+  const first: Group = sets.some(s => inputRank(s) === 2) ? "input" : stems.some(s => inputRank(s) === 2) ? "stem" : places.some(s => inputRank(s) === 2) ? "place" : rektio.some(s => inputRank(s) === 2) ? "rektio" : objects.some(s => inputRank(s) === 2) ? "object" : "form";
   const isOpen = (g: Group) => busy[g] || (last ? last === g : !Object.values(busy).some(Boolean) && first === g);
   const tally = (dueToday: number, done: number) => `${dueToday > 0 ? ` · на сьогодні: ${dueToday}` : ""}${done > 0 ? ` · пройдено ${done}` : ""}`;
   const inputNote = (s: InputSet) => {
@@ -169,6 +171,13 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
               {wordRows(g.sets, "stem", g.title_uk)}
             </div>
           ))}
+        </details>
+      )}
+      {places.length > 0 && (
+        <details className="part-rest" open={isOpen("place")} data-testid="meaning-place">
+          <summary><span>Де, звідки, куди · {countUk(places.length, ["набір", "набори", "наборів"])}{tally(places.filter(s => inputRank(s) === 1).length, places.filter(s => statusOf(s).state === "done").length)}</span></summary>
+          <p className="muted">Українською «забути <strong>де</strong>?», а фінською <span lang="fi">unohtaa mihin?</span> Склади схему з питання й типу місця, впиши форму, а далі роби те саме без карток. Через 7 днів — чотири нові речення.</p>
+          {wordRows(places, "place", "Де, звідки, куди")}
         </details>
       )}
       {rektio.length > 0 && (

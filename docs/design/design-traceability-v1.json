@@ -865,7 +865,7 @@
           "contains": "UIO-06 outer cases: a place task in -lla/-lta/-lle gets a platform, not a house — on / off / onto, the own form in the outer rows of the table; a means («bussilla») gets no picture"
         }
       ],
-      "gap": "Built for both series of location cases in the LEARN cloze mission: a house for -ssa/-sta/-Vn (8 items with an editor's spatial meaning) and a platform for -lla/-lta/-lle (9 items; 8 of them new tasks of 22.12.2026, editor round 2026-12-22-location). The static table shows both series, the own form in its row, and a note that the series of a place name is often lexical (asemalla but kaupassa). A means («bussilla»), a person («naapurille») or a case without an editor's spatial meaning gets no picture. ENFORCED is the guarded rule (after the attempt, on request, static equivalent, no motion), not a learning effect: UX-I03 (visual vs static) NOT RUN. Other grammar families have no picture."
+      "gap": "Built for both series of location cases in the LEARN cloze mission: a house for -ssa/-sta/-Vn (8 items with an editor's spatial meaning) and a platform for -lla/-lta/-lle (9 items; 8 of them new tasks of 22.12.2026, editor round 2026-12-22-location). The static table shows both series, the own form in its row, and a note that the series of a place name is often lexical (asemalla but kaupassa). A means («bussilla»), a person («naapurille») or a case without an editor's spatial meaning gets no picture. ENFORCED is the guarded rule (after the attempt, on request, static equivalent, no motion), not a learning effect: UX-I03 (visual vs static) NOT RUN. Since 23.12.2026 the learner also builds the same picture in «Де, звідки, куди» (IV2-04). Other grammar families have no picture."
     },
     {
       "id": "UIO-07",
@@ -1399,8 +1399,18 @@
       "id": "MULTI-06",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Visual maps only if learner generates Finnish; keyboard equivalent",
-      "status": "NOT_YET",
-      "plan": "experiment only"
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/place-cases.spec.ts",
+          "contains": "place builder (IV2-04, IV2-AC-08): the picture is drawn from the learner's own two choices, made in plain lists, and says nothing about right or wrong before the form is written"
+        },
+        {
+          "file": "apps/web/e2e/place-cases.spec.ts",
+          "contains": "place builder: the cards fall away after four words, an own explanation comes before the model and the rule, then an own text (contrast-uk-fi, explicit-context-grammar)"
+        }
+      ],
+      "gap": "The one map a learner builds belongs to a Finnish form that the learner writes, and it works from the keyboard. No map is offered for its own sake."
     },
     {
       "id": "MULTI-07",
@@ -4437,8 +4447,18 @@
       "id": "R4-10",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Finnish variants and context-dependent puhekieli human-reviewed",
-      "status": "NOT_YET",
-      "plan": "Vetting accepted variants in an editor round."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/src/content/cloze.test.ts",
+          "contains": "another right form of the same sentence is accepted, a spoken one is told apart, and no form stands in two lists"
+        },
+        {
+          "file": "packages/domain/test/verb-government.test.ts",
+          "contains": "a colloquial form is named as spoken, never as simply wrong – and it is still not the written answer (M3-06, M3-08)"
+        }
+      ],
+      "gap": "In keyed grammar tasks other right forms are accepted and spoken forms are named as spoken, both listed by an AI language editor. No person has reviewed the lists, and free writing or speech is not judged for register."
     },
     {
       "id": "R4-11",
@@ -4537,6 +4557,10 @@
         {
           "file": "packages/domain/test/object-case.test.ts",
           "contains": "a right word in another form is named by that form; a wrong stem, a wrong ending and an unknown form stay apart"
+        },
+        {
+          "file": "packages/domain/test/place-cases.test.ts",
+          "contains": "a wrong place form is known by what it says; a wrong stem and an unknown form stay apart (M3-02)"
         }
       ]
     },
@@ -4602,9 +4626,29 @@
         {
           "file": "apps/web/e2e/object-case.spec.ts",
           "contains": "object case: the sentence decides the form; a right word in another form is named, the set's question is asked again and the reason comes only with the key"
+        },
+        {
+          "file": "apps/web/e2e/object-case.spec.ts",
+          "contains": "object case: where either form is right, the same sentence comes twice and the translation decides"
+        },
+        {
+          "file": "packages/domain/test/object-case.test.ts",
+          "contains": "where either form is right, the same sentence is asked twice and the meaning alone decides: both forms get written, and neither is called wrong Finnish (M3-05)"
+        },
+        {
+          "file": "apps/web/src/content/cloze.test.ts",
+          "contains": "another right form of the same sentence is accepted, a spoken one is told apart, and no form stands in two lists"
+        },
+        {
+          "file": "apps/web/src/content/cloze.test.ts",
+          "contains": "every object and partitive task quotes the words of its own sentence that decide the form (M3-05)"
+        },
+        {
+          "file": "apps/web/e2e/mission.spec.ts",
+          "contains": "retrieval-cloze: a form people say is called spoken, never wrong, and another right form is said to be right beside the key (M3-05, M3-06)"
         }
       ],
-      "gap": "Negation, quantity and boundedness each have their own sets in «Весь предмет чи частина» (23.12.2026), every item quotes the words that decide its form, and other right forms are accepted. Missing: the older cloze tasks on the object and the partitive quote no deciding words, and a sentence where two forms are both right with different meanings is only read («Що вирішує закінчення»), not yet written both ways."
+      "gap": "Negation, quantity and boundedness each have their own sets in «Весь предмет чи частина» (23.12.2026), every item quotes the words that decide its form, and other right forms are accepted. Since 23.12.2026 «Одне речення, дві форми» has the learner write the same sentence both ways (luin romaania – читав, luin romaanin – прочитав): the meaning decides, and the other form is called right Finnish that says something else. The 71 older cloze tasks accept the other right forms of their sentence (koulussa / koululla), and each object and partitive task among them quotes the words that decide its form. Which other forms are right is the AI language editor's judgement; a right form nobody thought of can still be refused."
     },
     {
       "id": "M3-06",
@@ -4631,9 +4675,21 @@
         {
           "file": "apps/web/src/content/stemForms.test.ts",
           "contains": "what is said about a verb is a rule of written Finnish: a colloquial form is called spoken, never wrong"
+        },
+        {
+          "file": "apps/web/src/content/cloze.test.ts",
+          "contains": "another right form of the same sentence is accepted, a spoken one is told apart, and no form stands in two lists"
+        },
+        {
+          "file": "apps/web/e2e/mission.spec.ts",
+          "contains": "retrieval-cloze: a form people say is called spoken, never wrong, and another right form is said to be right beside the key (M3-05, M3-06)"
+        },
+        {
+          "file": "packages/domain/test/bottleneck.test.ts",
+          "contains": "a form people say is no weak spot"
         }
       ],
-      "gap": "Holds in «Дієслово вирішує відмінок» (11 sets, 132 sentences since 23.12.2026): every item carries the verb, its question and the complement; 10 forms people say (nukkua after pystyä, -lle after näyttää and the like) are listed as spoken. The older cloze tasks and phrase cards list no spoken forms, so there such a form is still only «not the expected one». The list of spoken forms is the AI language editor's judgement checked against UD treebanks, not a survey of usage."
+      "gap": "Holds in «Дієслово вирішує відмінок» (11 sets, 132 sentences since 23.12.2026): every item carries the verb, its question and the complement; 10 forms people say (nukkua after pystyä, -lle after näyttää and the like) are listed as spoken. Since 23.12.2026 the older cloze tasks list spoken forms too (me käytiin, lapset leikkii): the mission says that people do say so and asks for the written form, and the workshop does not count such an answer as a weak spot. The phrase cards list none, so there such a form is still only «not the expected one». The list of spoken forms is the AI language editor's judgement checked against UD treebanks, not a survey of usage."
     },
     {
       "id": "M3-07",
@@ -8774,8 +8830,22 @@
       "id": "IV2-04",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "Visual explanation builder (mihin → minne → kirjastoon) then own sentence",
-      "status": "NOT_YET",
-      "plan": "With UIO-06 visual interaction + static alternative."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/place-cases.spec.ts",
+          "contains": "place builder (IV2-04, IV2-AC-08): the picture is drawn from the learner's own two choices, made in plain lists, and says nothing about right or wrong before the form is written"
+        },
+        {
+          "file": "apps/web/e2e/place-cases.spec.ts",
+          "contains": "place builder: the cards fall away after four words, an own explanation comes before the model and the rule, then an own text (contrast-uk-fi, explicit-context-grammar)"
+        },
+        {
+          "file": "packages/domain/test/place-cases.test.ts",
+          "contains": "the cards come with the first four words only: without both choices no answer is taken, the choices freeze with the form, and the check has no cards (IV2-04, V05)"
+        }
+      ],
+      "gap": "Built for the forms of a place in «Де, звідки, куди» (23.12.2026): two choices make the picture, then the form, and from the fifth word on no cards; an own text ends the run. ENFORCED is the guarded order of steps, not a learning effect: UX-I03 (picture against words alone) NOT RUN. Other grammar has no builder."
     },
     {
       "id": "IV2-05",
@@ -8867,9 +8937,13 @@
         {
           "file": "apps/web/e2e/step-focus.spec.ts",
           "contains": "wide screen (IV2-10): while the dialogue's questions are answered the conversation stays beside the question"
+        },
+        {
+          "file": "apps/web/e2e/place-cases.spec.ts",
+          "contains": "place builder at 320 px: two lists, the picture beside its words and the field fit without horizontal scroll (IV2-10)"
         }
       ],
-      "gap": "Reflow tested; LEARN reading, the photo mission and a dialogue's questions keep the source (text, photo, conversation) and the task side by side on a wide screen (one column on a phone). No diagrams yet to test text+diagram proximity."
+      "gap": "Reflow tested; LEARN reading, the photo mission and a dialogue's questions keep the source (text, photo, conversation) and the task side by side on a wide screen (one column on a phone). Since 23.12.2026 the picture of the place builder stands beside its words at 320 px. Not measured at 200% text on a real phone; the scheme in the cloze feedback (UIO-06) keeps its table under the picture."
     },
     {
       "id": "IV2-11",
@@ -8956,8 +9030,14 @@
       "id": "IV2-AC-05",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "Video questions at scene boundaries; interruption keeps player/focus/keyboard",
-      "status": "NOT_YET",
-      "plan": "With IV2-05."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson in parts (UIO-02): a real playback stops by itself after a paragraph, then the question comes"
+        }
+      ],
+      "gap": "In the three open-licence videos the playback stops after a paragraph of speech and goes on after the question, only when the learner chose parts. The boundaries come from the speech, not from reviewed scene changes. YouTube videos are links, so the app cannot stop them."
     },
     {
       "id": "IV2-AC-06",
@@ -8977,8 +9057,18 @@
       "id": "IV2-AC-08",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "Every interactive diagram has list/select alternative + independent explanation",
-      "status": "NOT_YET",
-      "plan": "With IV2-04."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/place-cases.spec.ts",
+          "contains": "place builder (IV2-04, IV2-AC-08): the picture is drawn from the learner's own two choices, made in plain lists, and says nothing about right or wrong before the form is written"
+        },
+        {
+          "file": "packages/domain/test/place-cases.test.ts",
+          "contains": "after the words the learner explains a form in own words before the own text; the record keeps first forms and cards apart, never the explanation"
+        }
+      ],
+      "gap": "Both location diagrams are worked with buttons or lists, never by dragging, and their content also stands in words. An own explanation is asked for in «Де, звідки, куди» only; the scheme in the feedback of a cloze mission (UIO-06) is looked at, with no explanation after it."
     },
     {
       "id": "IV2-AC-09",
@@ -9033,8 +9123,18 @@
       "id": "IV2-AC-12",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "Audio lab shows 'ungraded pronunciation', no numeric accent score",
-      "status": "NOT_YET",
-      "plan": "With IV2-07."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: the phrase stays unwritten until the ear has decided"
+        },
+        {
+          "file": "packages/domain/test/sound-length.test.ts",
+          "contains": "perception, spelling and speech stay apart: short and long are counted for themselves, speaking leaves no result"
+        }
+      ],
+      "gap": "Saying a phrase aloud leaves no result and no number; what the ear decided is counted for itself. Nothing in the app judges pronunciation."
     },
     {
       "id": "IV2-AC-13",
@@ -9289,8 +9389,14 @@
       "id": "IV-10",
       "source": "research/ux/18-interactive-visual-learning-evidence-2026-10.md",
       "summary": "Finnish minimal-pair audio (tuli/tuuli)",
-      "status": "NOT_YET",
-      "plan": "With IV2-07 / GL-04."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/sound-length.spec.ts",
+          "contains": "long and short sounds: the phrase stays unwritten until the ear has decided"
+        }
+      ],
+      "gap": "Built with natural phrases from licensed human recordings in which only the length of a sound differs. No recording of the isolated words tuli/tuuli made for this purpose."
     },
     {
       "id": "IV-11",
@@ -12692,15 +12798,35 @@
       "id": "YTP-05",
       "source": "sources/youtube/YOUTUBE-LEARNING-CATALOG.md",
       "summary": "Chapter start_seconds for navigation; no claim of precise chapter ends",
-      "status": "NOT_YET",
-      "plan": "With an embedded player (YTP-02)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/external-missions.spec.ts",
+          "contains": "video mission (chapters and time codes): a long video names its part with player times; the link opens at that part, before and after the own answer"
+        },
+        {
+          "file": "packages/domain/test/video-scenes.test.ts",
+          "contains": "the link opens YouTube's own page at the start of the scene and adds nothing else"
+        }
+      ],
+      "gap": "Links open the video at the start of the part. There is no embedded player, so moving between chapters happens on YouTube; the app shows the end time as a guide only."
     },
     {
       "id": "YTP-06",
       "source": "sources/youtube/YOUTUBE-LEARNING-CATALOG.md",
       "summary": "Independent learning attempt before any model answer shown in a video",
-      "status": "NOT_YET",
-      "plan": "Video tasks with model-answer segments (YTP-12)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/external-missions.spec.ts",
+          "contains": "video mission (CURATED-10): a YouTube video in its life place — opened only as a link, own answer about what was heard first, self-check after"
+        },
+        {
+          "file": "apps/web/e2e/video-scenes.spec.ts",
+          "contains": "a filmed scene: YouTube opens at its second and nothing of it loads here; the script and the key come only after three answers"
+        }
+      ],
+      "gap": "In the video missions and filmed scenes the own answer comes before the model or the script. What a video itself shows on YouTube is outside the app; no person has watched every video for answers given away early."
     },
     {
       "id": "YTP-07",
@@ -13231,8 +13357,18 @@
       "id": "V5-AC-12",
       "source": "sources/youtube/YOUTUBE-AND-YLE-B1-HIGH-VALUE-ROUND5-2026-10.md",
       "summary": "Short clips kept for listening, speaking and writing practice",
-      "status": "NOT_YET",
-      "plan": "Video-based tasks per skill; a person has to watch the clips."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/video-scenes.spec.ts",
+          "contains": "a filmed scene: YouTube opens at its second and nothing of it loads here; the script and the key come only after three answers"
+        },
+        {
+          "file": "apps/web/e2e/external-missions.spec.ts",
+          "contains": "video mission (CURATED-10): a YouTube video in its life place — opened only as a link, own answer about what was heard first, self-check after"
+        }
+      ],
+      "gap": "Short clips serve listening and an own spoken or written reply. No clip leads to a longer writing task of its own."
     },
     {
       "id": "MOCK-VID-01",
@@ -13874,8 +14010,18 @@
       "id": "E03-G04",
       "source": "research/yki/e03-construct-task-coverage-audit-2026-10.json",
       "summary": "Listening open/T-F and speaking multi-turn + narrative implemented after S2/audio licensing",
-      "status": "NOT_YET",
-      "plan": "Open gate in the audit (NOT_DONE)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "exam forms: parts stay contiguous in exam order; listening asks true/false and open questions too; a dialogue is one recorded turn per item under one source"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "exam bank form (speaking dialogue): every turn is its own task with the situation in view"
+        }
+      ],
+      "gap": "Open and true/false listening, a dialogue of several turns and a narrative task are built in the practice sets. The audio is synthetic; licensed human recordings for the exam bank are missing."
     },
     {
       "id": "E03-G05",
@@ -13994,8 +14140,18 @@
       "id": "E05-G06",
       "source": "research/yki/e05-authentic-listening-audit-2026-10.json",
       "summary": "At least all three historical listening question families represented in reviewed original item bank; current mini only MCQ",
-      "status": "NOT_YET",
-      "plan": "Open gate in the audit (NOT_DONE)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "exam forms: parts stay contiguous in exam order; listening asks true/false and open questions too; a dialogue is one recorded turn per item under one source"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "exam bank form (listening true/false and open): a synthetic recording with its length, Oikein / Väärin and a short written answer"
+        }
+      ],
+      "gap": "All three question families stand in the exam-only practice bank. The recordings are synthetic, and the tasks were proofread by an AI language editor, not by a person."
     },
     {
       "id": "E05-G07",
@@ -15546,9 +15702,21 @@
         {
           "file": "apps/web/e2e/object-case.spec.ts",
           "contains": "object case: the sentence decides the form; a right word in another form is named, the set's question is asked again and the reason comes only with the key"
+        },
+        {
+          "file": "apps/web/e2e/object-case.spec.ts",
+          "contains": "object case: where either form is right, the same sentence comes twice and the translation decides"
+        },
+        {
+          "file": "apps/web/e2e/place-cases.spec.ts",
+          "contains": "place builder: the cards fall away after four words, an own explanation comes before the model and the rule, then an own text (contrast-uk-fi, explicit-context-grammar)"
+        },
+        {
+          "file": "apps/web/e2e/place-cases.spec.ts",
+          "contains": "place builder: seven days later four new sentences without cards, and no verdict or rule before the last one"
         }
       ],
-      "gap": "Contextual cloze with tag-specific repair. Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row «Форма і значення», apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. The rule is one short text beside the contrasting forms, shown after two answers without it and tested on new sentences after 7 days. Since 23.12.2026 «Основа слова» adds 21 sets on the stem in front of a given ending: the rule comes with the key of the first word, never before an own form, and is tested on unseen words after 7 days. Since 23.12.2026 each of the 14 R08 tasks also returns with a new sentence: the same meaning with another word on days 7, 14 and 30 (42 proofread sentences), so a remembered answer no longer passes for a known form. Limits: one sentence at a time, in writing, and the row names the question; use in free text and speech is not followed; no measured learning effect. Since 23.12.2026 «Дієслово вирішує відмінок» adds 11 sets on the case a verb asks for: here the rule waits for the last word, because it lists the very verbs still to come."
+      "gap": "Contextual cloze with tag-specific repair. Since 20.12.2026 the 14 R08 tasks, all proofread by the AI language editor, reach learners in «Значення → форма» (Home row «Форма і значення», apps/web view `meaning`): the meaning choice comes first, then the learner's own form; a form that does not match goes to an own repair with the editor-tagged cause and no key; the key appears only after it; then an ungraded new sentence. The run is saved at its end as a grammar mission whose record keeps the meaning decision apart from the form (`r08 <relation> m:<ok|other|help>`), scheduled 1/3/7/14/30 like the cloze missions; an unfinished run is kept on this device as the learner's own steps and replayed, so a reload never reopens a frozen answer. Research codes (M01…M04) are shown to reviewers only. Since 22.12.2026 «Що вирішує закінчення» (first group of «Форма і значення») holds 10 proofread sets, 70 original sentences whose meaning only one ending decides: direction (Turkuun/Turusta), people (-lle/-lta/-lla), clock times, object case, who does it to whom, number with -ni, person, tense, conditional, -maan/-masta/-matta. The rule is one short text beside the contrasting forms, shown after two answers without it and tested on new sentences after 7 days. Since 23.12.2026 «Основа слова» adds 21 sets on the stem in front of a given ending: the rule comes with the key of the first word, never before an own form, and is tested on unseen words after 7 days. Since 23.12.2026 each of the 14 R08 tasks also returns with a new sentence: the same meaning with another word on days 7, 14 and 30 (42 proofread sentences), so a remembered answer no longer passes for a known form. Limits: one sentence at a time, in writing, and the row names the question; use in free text and speech is not followed; no measured learning effect. Since 23.12.2026 one more set asks the same sentence twice, once for each object form, so the meaning alone decides. Since 23.12.2026 «Дієслово вирішує відмінок» adds 11 sets on the case a verb asks for: here the rule waits for the last word, because it lists the very verbs still to come. Since 23.12.2026 «Де, звідки, куди» adds 6 sets on the form of a place: an own explanation comes before the rule."
     },
     {
       "id": "metacognitive-listening",
@@ -17076,9 +17244,21 @@
         {
           "file": "apps/web/e2e/object-case.spec.ts",
           "contains": "object case: the sentence decides the form; a right word in another form is named, the set's question is asked again and the reason comes only with the key"
+        },
+        {
+          "file": "apps/web/e2e/object-case.spec.ts",
+          "contains": "object case: where either form is right, the same sentence comes twice and the translation decides"
+        },
+        {
+          "file": "apps/web/e2e/place-cases.spec.ts",
+          "contains": "place builder (IV2-04, IV2-AC-08): the picture is drawn from the learner's own two choices, made in plain lists, and says nothing about right or wrong before the form is written"
+        },
+        {
+          "file": "packages/domain/test/place-cases.test.ts",
+          "contains": "every form stands on two recorded decisions, the verb's question and the type of place, and so does every other form of the word"
         }
       ],
-      "gap": "Ukrainian explanations with Finnish examples exist. Since 23.12.2026 the key of a verb in «Дієслово вирішує відмінок» sets the Ukrainian question beside the Finnish one where they differ («дякую кому?» – kiittää ketä?; «знайти де?» – löytää mistä?). «Весь предмет чи частина» sets «читати / прочитати» and «випити молока / все молоко» beside the two Finnish object forms. It is an editorial comparison of two languages, not a ranking of what Ukrainian speakers get wrong (R03: no verified UA-L1 error ranking); other areas of grammar have no systematic contrast notes."
+      "gap": "Ukrainian explanations with Finnish examples exist. Since 23.12.2026 the key of a verb in «Дієслово вирішує відмінок» sets the Ukrainian question beside the Finnish one where they differ («дякую кому?» – kiittää ketä?; «знайти де?» – löytää mistä?). «Весь предмет чи частина» sets «читати / прочитати» and «випити молока / все молоко» beside the two Finnish object forms, and «Одне речення, дві форми» (23.12.2026) has both written from the Ukrainian pair (читав / прочитав). «Де, звідки, куди» (23.12.2026) sets the Ukrainian question against the Finnish one («забути де?» – unohtaa mihin?, «купити де?» – ostaa mistä?) and shows that «в» and «на» do not decide between -ssa and -lla. It is an editorial comparison of two languages, not a ranking of what Ukrainian speakers get wrong (R03: no verified UA-L1 error ranking); other areas of grammar have no systematic contrast notes."
     },
     {
       "id": "immersive-vr-roleplay",

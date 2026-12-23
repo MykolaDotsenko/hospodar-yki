@@ -1,0 +1,3098 @@
+{
+  "schema_version": "1.0.0",
+  "id": "place-cases-2026-12",
+  "mode": "LEARN",
+  "method_id": "contrast-uk-fi",
+  "created_at": "2026-12-23",
+  "origin": "original_hospodar_editorial_text",
+  "is_official_exam_content": false,
+  "is_official_yki": false,
+  "key_check": "23.12.2026: 37 of the 60 answer forms are attested with the same dictionary form and case in the Finnish UD treebanks (FTB, TDT, OOD); the other forms were read by the AI language editor (round 2026-12-23-paikka). No dictionary was consulted and no person has checked them.",
+  "instructions_uk": "Форма місця складається з двох рішень: питання дієслова (де? звідки? куди?) і тип місця (усередині чи на поверхні). У перших чотирьох реченнях їх обирають на картках, і схема складається з власних виборів; далі картки зникають. Потім власне пояснення поруч зі зразком, правило й власний текст без оцінки. Через 7 днів – чотири нові речення без карток і без правила до останньої відповіді.",
+  "sets": [
+    {
+      "id": "pa-unohtaa",
+      "level": "A2.2",
+      "part": "place",
+      "title_uk": "Забути в автобусі: bussissa чи bussiin?",
+      "focus_uk": "забути, залишити, залишитися: фінською – «куди?»",
+      "cue_uk": "Подумай: це простір усередині чи поверхня або відкрите місце?",
+      "examples": [
+        {
+          "lemma_fi": "auto",
+          "form_fi": "autoon",
+          "text_fi": "Unohdin avaimet autoon.",
+          "gloss_uk": "Я забув (забула) ключі в машині."
+        },
+        {
+          "lemma_fi": "laukku",
+          "form_fi": "laukussa",
+          "text_fi": "Avaimet ovat laukussa.",
+          "gloss_uk": "Ключі в сумці."
+        },
+        {
+          "lemma_fi": "toimisto",
+          "form_fi": "toimistoon",
+          "text_fi": "Jäin eilen toimistoon iltaan asti.",
+          "gloss_uk": "Учора я лишився (лишилася) в офісі до вечора."
+        }
+      ],
+      "rule_uk": "Українською і «ключі лежать у машині», і «я забув (забула) ключі в машині» відповідають на питання «де?».\nФінською друге речення питає «куди?»: річ потрапила в машину й лишилася там.\nТак поводяться unohtaa, jättää, jäädä, часто й nukahtaa: nukahdin sohvalle.\nЯкщо просто перебуваєш або щось робиш на місці – olla, istua, tavata, syödä, – питання missä?",
+      "words": [
+        {
+          "lemma_fi": "taksi",
+          "meaning_uk": "таксі",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Unohdin hanskat ___.",
+          "stem_fi": "taksi",
+          "ending_fi": "in",
+          "answer_fi": "taksiin",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "unohtaa",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "taksissa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "taksista",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "taksilta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "taksille",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Я забув (забула) рукавички в таксі.",
+          "why_uk": "unohtaa питає mihin?, а українською «забути де?»"
+        },
+        {
+          "lemma_fi": "kahvila",
+          "meaning_uk": "кав'ярня",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Istun jo ___ ja odotan sinua.",
+          "stem_fi": "kahvila",
+          "ending_fi": "ssa",
+          "answer_fi": "kahvilassa",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "istua",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "kahvilasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "kahvilalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kahvilalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kahvilalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kahvilaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я вже сиджу в кав'ярні й чекаю на тебе.",
+          "why_uk": "istua missä?: людина вже там"
+        },
+        {
+          "lemma_fi": "laituri",
+          "meaning_uk": "перон, платформа",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Matkalaukku jäi ___.",
+          "stem_fi": "laituri",
+          "ending_fi": "lle",
+          "answer_fi": "laiturille",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "jäädä",
+          "relation": "into",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "laiturissa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "laiturista",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "laiturilla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "laiturilta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "laituriin",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Валіза залишилася на пероні.",
+          "why_uk": "jäädä питає «куди?»; перон – відкрите місце, тому -lle"
+        },
+        {
+          "lemma_fi": "penkki",
+          "meaning_uk": "лавка",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Unohdin sateenvarjon ___.",
+          "stem_fi": "penki",
+          "ending_fi": "lle",
+          "answer_fi": "penkille",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "unohtaa",
+          "relation": "into",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "penkissä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "penkistä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "penkillä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "penkiltä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "penkkiin",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я забув (забула) парасольку на лавці.",
+          "why_uk": "unohtaa питає «куди?»; лавка – поверхня, тому -lle; kk → k"
+        },
+        {
+          "lemma_fi": "hissi",
+          "meaning_uk": "ліфт",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Tapasin naapurin ___.",
+          "stem_fi": "hissi",
+          "ending_fi": "ssä",
+          "answer_fi": "hississä",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "tavata",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "hissistä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "hissiltä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "hissille",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "hissiin",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я зустрів (зустріла) сусіда в ліфті.",
+          "why_uk": "tavata missä?: зустріч відбулася всередині"
+        },
+        {
+          "lemma_fi": "asema",
+          "meaning_uk": "станція",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Jätin polkupyörän ___.",
+          "stem_fi": "asema",
+          "ending_fi": "lle",
+          "answer_fi": "asemalle",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "jättää",
+          "relation": "into",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "asemassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "asemasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "asemalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "asemalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "asemaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я залишив (залишила) велосипед на станції.",
+          "why_uk": "jättää питає «куди?»; asema має форми -lla, -lta, -lle"
+        }
+      ],
+      "explain": {
+        "prompt_uk": "Поясни своїми словами: чому Unohdin hanskat taksiin, а не taksissa?",
+        "model_uk": "Unohtaa питає mihin?: рукавички потрапили в таксі й лишилися там. Українською кажемо «забути де?», тому тягне написати taksissa."
+      },
+      "transfer_prompt_uk": "Напиши 2–3 речення: яку річ і де ти колись забув (забула) або залишив (залишила)? Де вона зараз?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "juna",
+            "meaning_uk": "потяг",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Laturini jäi ___.",
+            "stem_fi": "juna",
+            "ending_fi": "an",
+            "answer_fi": "junaan",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "jäädä",
+            "relation": "into",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "junassa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "junasta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "junalta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "junalle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              }
+            ],
+            "translation_uk": "Мій зарядний пристрій залишився в потязі.",
+            "why_uk": "jäädä питає mihin?, а українською «залишитися де?»"
+          },
+          {
+            "lemma_fi": "ravintola",
+            "meaning_uk": "ресторан",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Syömme tänään ___.",
+            "stem_fi": "ravintola",
+            "ending_fi": "ssa",
+            "answer_fi": "ravintolassa",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "syödä",
+            "relation": "in",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "ravintolasta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "ravintolalla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "ravintolalta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "ravintolalle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "ravintolaan",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Сьогодні ми їмо в ресторані.",
+            "why_uk": "syödä missä?: просто щось роблять на місці"
+          },
+          {
+            "lemma_fi": "uimaranta",
+            "meaning_uk": "пляж",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Unohdin repun ___.",
+            "stem_fi": "uimaranna",
+            "ending_fi": "lle",
+            "answer_fi": "uimarannalle",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "unohtaa",
+            "relation": "into",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "uimarannassa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "uimarannasta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "uimarannalla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "uimarannalta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "uimarantaan",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Я забув (забула) рюкзак на пляжі.",
+            "why_uk": "unohtaa питає «куди?»; пляж – відкрите місце, тому -lle; t → n"
+          },
+          {
+            "lemma_fi": "pysäkki",
+            "meaning_uk": "зупинка",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Bussi seisoo jo ___.",
+            "stem_fi": "pysäki",
+            "ending_fi": "llä",
+            "answer_fi": "pysäkillä",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "seistä",
+            "relation": "in",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "pysäkissä",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "pysäkistä",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "pysäkiltä",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "pysäkille",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "pysäkkiin",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Автобус уже стоїть на зупинці.",
+            "why_uk": "seistä missä?; kk → k"
+          }
+        ],
+        "transfer_prompt_uk": "Ти загубив (загубила) річ у дорозі. Напиши 2–3 речення до бюро знахідок: що це, де ти її забув (забула), де ти зараз."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-paikka",
+        "content_hash": "sha256:ad2d2dd1c30c51b204634f0db9f1a578d7d8a7a5906269f3a2409dc0b54a5bc0"
+      }
+    },
+    {
+      "id": "pa-ostaa",
+      "level": "A2.2",
+      "part": "place",
+      "title_uk": "Купити в супермаркеті: marketissa чи marketista?",
+      "focus_uk": "купити, знайти, прочитати: фінською – «звідки?»",
+      "cue_uk": "Подумай: це простір усередині чи поверхня або відкрите місце?",
+      "examples": [
+        {
+          "lemma_fi": "kirpputori",
+          "form_fi": "kirpputorilta",
+          "text_fi": "Ostin kengät kirpputorilta.",
+          "gloss_uk": "Я купив (купила) взуття на блошиному ринку."
+        },
+        {
+          "lemma_fi": "leipomo",
+          "form_fi": "leipomossa",
+          "text_fi": "Työskentelen leipomossa.",
+          "gloss_uk": "Я працюю в пекарні."
+        },
+        {
+          "lemma_fi": "laatikko",
+          "form_fi": "laatikosta",
+          "text_fi": "Löysin kuitin laatikosta.",
+          "gloss_uk": "Я знайшов (знайшла) чек у шухляді."
+        }
+      ],
+      "rule_uk": "Українською і «працювати в магазині», і «купити в магазині» – «де?».\nФінською покупка йде «звідти»: ostaa mistä? Так само поводяться löytää, etsiä, lukea, tilata, vuokrata: річ чи інформацію беруть звідти.\nЯкщо просто щось робиш у цьому місці – olla, syödä, työskennellä, leikkiä, asua – питання missä?",
+      "words": [
+        {
+          "lemma_fi": "tavaratalo",
+          "meaning_uk": "універмаг",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Ostin takin ___.",
+          "stem_fi": "tavaratalo",
+          "ending_fi": "sta",
+          "answer_fi": "tavaratalosta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "ostaa",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "tavaratalossa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "tavaratalolla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "tavaratalolta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "tavaratalolle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "tavarataloon",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я купив (купила) куртку в універмазі.",
+          "why_uk": "ostaa питає mistä?, а українською «купити де?»"
+        },
+        {
+          "lemma_fi": "reppu",
+          "meaning_uk": "рюкзак",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Etsin lippua ___.",
+          "stem_fi": "repu",
+          "ending_fi": "sta",
+          "answer_fi": "repusta",
+          "accepted_alternatives_fi": [
+            "repustani"
+          ],
+          "verb_fi": "etsiä",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "repussa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "repulla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "repulta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "repulle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "reppuun",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я шукаю квиток у рюкзаку.",
+          "why_uk": "etsiä питає mistä?; pp → p"
+        },
+        {
+          "lemma_fi": "ruokala",
+          "meaning_uk": "їдальня",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Syömme usein ___.",
+          "stem_fi": "ruokala",
+          "ending_fi": "ssa",
+          "answer_fi": "ruokalassa",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "syödä",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "ruokalasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "ruokalalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "ruokalalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "ruokalalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "ruokalaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Ми часто їмо в їдальні.",
+          "why_uk": "syödä missä?: просто щось роблять на місці"
+        },
+        {
+          "lemma_fi": "lattia",
+          "meaning_uk": "підлога",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Löysin korun ___.",
+          "stem_fi": "lattia",
+          "ending_fi": "lta",
+          "answer_fi": "lattialta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "löytää",
+          "relation": "from",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "lattiassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "lattiasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "lattialla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lattialle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lattiaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я знайшов (знайшла) прикрасу на підлозі.",
+          "why_uk": "löytää питає «звідки?»; підлога – поверхня, тому -lta"
+        },
+        {
+          "lemma_fi": "lehti",
+          "meaning_uk": "газета",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Luin uutisen ___.",
+          "stem_fi": "lehde",
+          "ending_fi": "stä",
+          "answer_fi": "lehdestä",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "lukea",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "lehdessä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "lehdellä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lehdeltä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lehdelle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lehteen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я прочитав (прочитала) новину в газеті.",
+          "why_uk": "lukea питає mistä?; t → d"
+        },
+        {
+          "lemma_fi": "leikkikenttä",
+          "meaning_uk": "дитячий майданчик",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Lapset ovat ___.",
+          "stem_fi": "leikkikentä",
+          "ending_fi": "llä",
+          "answer_fi": "leikkikentällä",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "olla",
+          "relation": "in",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "leikkikentässä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "leikkikentästä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "leikkikentältä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "leikkikentälle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "leikkikenttään",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Діти на дитячому майданчику.",
+          "why_uk": "olla missä?; майданчик – відкрите місце, тому -llä; tt → t"
+        }
+      ],
+      "explain": {
+        "prompt_uk": "Поясни своїми словами: чому Etsin lippua repusta, а не repussa?",
+        "model_uk": "Etsiä питає mistä?: квиток шукають, щоб дістати його з рюкзака. Українською «шукати де?», тому тягне написати repussa."
+      },
+      "transfer_prompt_uk": "Напиши 2–3 речення: де ти купуєш одяг і продукти й де шукаєш ключі, коли їх немає на місці?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "keskusta",
+            "meaning_uk": "центр",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Vuokrasin asunnon ___.",
+            "stem_fi": "keskusta",
+            "ending_fi": "sta",
+            "answer_fi": "keskustasta",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "vuokrata",
+            "relation": "from",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "keskustassa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "keskustalla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "keskustalta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "keskustalle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "keskustaan",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Я винайняв (винайняла) квартиру в центрі.",
+            "why_uk": "vuokrata питає mistä?, а українською «винайняти де?»"
+          },
+          {
+            "lemma_fi": "kerrostalo",
+            "meaning_uk": "багатоповерхівка",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Asumme ___.",
+            "stem_fi": "kerrostalo",
+            "ending_fi": "ssa",
+            "answer_fi": "kerrostalossa",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "asua",
+            "relation": "in",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "kerrostalosta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "kerrostalolla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kerrostalolta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kerrostalolle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kerrostaloon",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Ми живемо в багатоповерхівці.",
+            "why_uk": "asua missä?: люди там живуть"
+          },
+          {
+            "lemma_fi": "verkkokauppa",
+            "meaning_uk": "інтернет-магазин",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Tilasin kirjan ___.",
+            "stem_fi": "verkkokaupa",
+            "ending_fi": "sta",
+            "answer_fi": "verkkokaupasta",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "tilata",
+            "relation": "from",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "verkkokaupassa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "verkkokaupalla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "verkkokaupalta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "verkkokaupalle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "verkkokauppaan",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Я замовив (замовила) книжку в інтернет-магазині.",
+            "why_uk": "tilata питає mistä?; pp → p"
+          },
+          {
+            "lemma_fi": "tori",
+            "meaning_uk": "ринок",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Ostimme marjoja ___.",
+            "stem_fi": "tori",
+            "ending_fi": "lta",
+            "answer_fi": "torilta",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "ostaa",
+            "relation": "from",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "torissa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "torista",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "torilla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "torille",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "toriin",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Ми купили ягоди на ринку.",
+            "why_uk": "ostaa питає «звідки?»; tori має форми -lla, -lta, -lle"
+          }
+        ],
+        "transfer_prompt_uk": "Друг щойно приїхав до твого міста. Напиши йому 2–3 речення: де купити одяг, де поїсти, де шукати квартиру."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-paikka",
+        "content_hash": "sha256:554ca0e15a36e971c54dbaf17fbc4a47308fa684e54fe16635121ae2389a3457"
+      }
+    },
+    {
+      "id": "pa-keittio",
+      "level": "A2.2–B1",
+      "part": "place",
+      "title_uk": "На кухні, на вулиці: -ssa чи -lla?",
+      "focus_uk": "українською «на», а фінською – як коли",
+      "cue_uk": "Подумай: це простір усередині чи поверхня або відкрите місце?",
+      "examples": [
+        {
+          "lemma_fi": "keittiö",
+          "form_fi": "keittiössä",
+          "text_fi": "Isoäiti on keittiössä.",
+          "gloss_uk": "Бабуся на кухні."
+        },
+        {
+          "lemma_fi": "katu",
+          "form_fi": "kadulla",
+          "text_fi": "Auto seisoo kadulla.",
+          "gloss_uk": "Машина стоїть на вулиці."
+        },
+        {
+          "lemma_fi": "posti",
+          "form_fi": "postista",
+          "text_fi": "Tulin juuri postista.",
+          "gloss_uk": "Я щойно прийшов (прийшла) з пошти."
+        }
+      ],
+      "rule_uk": "Українські «в» і «на» не підказують фінської форми.\nПростір зі стінами – здебільшого -ssa, -sta, -Vn: keittiössä, postissa. Багато подій – так само: konsertissa, kokouksessa.\nПоверхня чи відкрите місце – здебільшого -lla, -lta, -lle: kadulla, asemalla, lentokentällä (але metsässä, puistossa). Так само lomalla, luennolla.\nНове місце найкраще вчити одразу з формою: postissa, asemalla.",
+      "words": [
+        {
+          "lemma_fi": "kerros",
+          "meaning_uk": "поверх",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Asumme 3. ___.",
+          "stem_fi": "kerrokse",
+          "ending_fi": "ssa",
+          "answer_fi": "kerroksessa",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "asua",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "kerroksesta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "kerroksella",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kerrokselta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kerrokselle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kerrokseen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Ми живемо на третьому поверсі.",
+          "why_uk": "поверх – простір усередині будинку, тому -ssa; 3. тут читають kolmannessa"
+        },
+        {
+          "lemma_fi": "rautatieasema",
+          "meaning_uk": "залізнична станція",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Juna seisoo jo ___.",
+          "stem_fi": "rautatieasema",
+          "ending_fi": "lla",
+          "answer_fi": "rautatieasemalla",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "seistä",
+          "relation": "in",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "rautatieasemassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "rautatieasemasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "rautatieasemalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "rautatieasemalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "rautatieasemaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Потяг уже стоїть на залізничній станції.",
+          "why_uk": "seistä missä?; asema має форми -lla, -lta, -lle"
+        },
+        {
+          "lemma_fi": "konsertti",
+          "meaning_uk": "концерт",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Menemme illalla ___.",
+          "stem_fi": "konsertti",
+          "ending_fi": "in",
+          "answer_fi": "konserttiin",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "mennä",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "konsertissa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "konsertista",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "konsertilla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "konsertilta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "konsertille",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Увечері ми йдемо на концерт.",
+          "why_uk": "концерт – ніби простір, куди заходиш: -Vn"
+        },
+        {
+          "lemma_fi": "lentokenttä",
+          "meaning_uk": "аеропорт",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Bussi lähtee ___ joka tunti.",
+          "stem_fi": "lentokentä",
+          "ending_fi": "ltä",
+          "answer_fi": "lentokentältä",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "lähteä",
+          "relation": "from",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "lentokentässä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "lentokentästä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "lentokentällä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lentokentälle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lentokenttään",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Автобус відправляється з аеропорту щогодини.",
+          "why_uk": "kenttä – поле, відкрите місце, тому -ltä; tt → t"
+        },
+        {
+          "lemma_fi": "kokous",
+          "meaning_uk": "нарада",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Olen nyt ___, soitan myöhemmin.",
+          "stem_fi": "kokoukse",
+          "ending_fi": "ssa",
+          "answer_fi": "kokouksessa",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "olla",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "kokouksesta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "kokouksella",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kokoukselta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kokoukselle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kokoukseen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я зараз на нараді, зателефоную пізніше.",
+          "why_uk": "olla missä?; kokous має форми -ssa, -sta, -Vn, як і konsertti"
+        },
+        {
+          "lemma_fi": "loma",
+          "meaning_uk": "відпустка",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Lähden kesäkuussa ___.",
+          "stem_fi": "loma",
+          "ending_fi": "lle",
+          "answer_fi": "lomalle",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "lähteä",
+          "relation": "into",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "lomassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "lomasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "lomalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lomalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lomaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "У червні я йду у відпустку.",
+          "why_uk": "loma має форми -lla, -lta, -lle"
+        }
+      ],
+      "explain": {
+        "prompt_uk": "Поясни своїми словами: чому kerroksessa й keittiössä, хоча українською «на поверсі» й «на кухні»?",
+        "model_uk": "Фінською важить, чи це простір усередині чогось. Поверх і кухня – це простір усередині будинку, тому -ssa. Українське «на» тут не допомагає."
+      },
+      "transfer_prompt_uk": "Напиши 2–3 речення: на якому поверсі ти живеш, куди виходиш гуляти і де буваєш у будні?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "näyttely",
+            "meaning_uk": "виставка",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Tapasimme sattumalta ___.",
+            "stem_fi": "näyttely",
+            "ending_fi": "ssä",
+            "answer_fi": "näyttelyssä",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "tavata",
+            "relation": "in",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "näyttelystä",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "näyttelyllä",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "näyttelyltä",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "näyttelylle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "näyttelyyn",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Ми випадково зустрілися на виставці.",
+            "why_uk": "tavata missä?; näyttely має форми -ssä, -stä, -Vn, як і konsertti"
+          },
+          {
+            "lemma_fi": "kurssi",
+            "meaning_uk": "курс",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Olen maanantaisin suomen ___.",
+            "stem_fi": "kurssi",
+            "ending_fi": "lla",
+            "answer_fi": "kurssilla",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "olla",
+            "relation": "in",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "kurssissa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "kurssista",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "kurssilta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kurssille",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kurssiin",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Щопонеділка я на курсі фінської.",
+            "why_uk": "kurssi має форми -lla, -lta, -lle"
+          },
+          {
+            "lemma_fi": "huolto",
+            "meaning_uk": "техобслуговування, сервіс",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Vien auton huomenna ___.",
+            "stem_fi": "huolto",
+            "ending_fi": "on",
+            "answer_fi": "huoltoon",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "viedä",
+            "relation": "into",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "huollossa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "huollosta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "huollolla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "huollolta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "huollolle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              }
+            ],
+            "translation_uk": "Завтра я віджену машину на техобслуговування.",
+            "why_uk": "viedä mihin?; huolto має форми -ssa, -sta, -Vn"
+          },
+          {
+            "lemma_fi": "työpaikka",
+            "meaning_uk": "робоче місце, робота",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Tulen suoraan ___.",
+            "stem_fi": "työpaika",
+            "ending_fi": "lta",
+            "answer_fi": "työpaikalta",
+            "accepted_alternatives_fi": [
+              "työpaikaltani"
+            ],
+            "verb_fi": "tulla",
+            "relation": "from",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "työpaikassa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "työpaikasta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "työpaikalla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "työpaikalle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "työpaikkaan",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Я їду просто з роботи.",
+            "why_uk": "työpaikka має форми -lla, -lta, -lle; kk → k"
+          }
+        ],
+        "transfer_prompt_uk": "Розкажи про вчорашній день у 2–3 реченнях: де ти був (була), звідки й куди йшов (йшла)."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-paikka",
+        "content_hash": "sha256:8b9cf4032bded8149859b5d6cd9fa9b0d3a10f8b84a2864a34674de6a5252ddf"
+      }
+    },
+    {
+      "id": "pa-turku",
+      "level": "B1",
+      "part": "place",
+      "title_uk": "Turussa, але Tampereella",
+      "focus_uk": "міста й країни: у кожної назви своя форма",
+      "cue_uk": "Подивися на кінець назви, а якщо він не підказує, згадай речення, де ти її чув (чула).",
+      "examples": [
+        {
+          "lemma_fi": "Lviv",
+          "form_fi": "Lvivissä",
+          "text_fi": "Olen syntynyt Lvivissä.",
+          "gloss_uk": "Я народився (народилася) у Львові."
+        },
+        {
+          "lemma_fi": "Tampere",
+          "form_fi": "Tampereelle",
+          "text_fi": "Muutimme Tampereelle.",
+          "gloss_uk": "Ми переїхали до Тампере."
+        },
+        {
+          "lemma_fi": "Turku",
+          "form_fi": "Turusta",
+          "text_fi": "Juna tulee Turusta kello viisi.",
+          "gloss_uk": "Потяг прибуває з Турку о п'ятій."
+        }
+      ],
+      "rule_uk": "Більшість міст і країн має -ssa, -sta, -Vn: Helsingissä, Oulusta, Ukrainaan.\nНазви міст на -niemi, -joki, -järvi, -mäki здебільшого мають -lla, -lta, -lle: Rovaniemellä, Seinäjoelta.\nІнші назви з -lla просто запам'ятовують: Tampereella, Vantaalla, Raumalla, Imatralla.",
+      "words": [
+        {
+          "lemma_fi": "Espoo",
+          "meaning_uk": "Еспоо",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Asun nykyään ___.",
+          "stem_fi": "Espoo",
+          "ending_fi": "ssa",
+          "answer_fi": "Espoossa",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "asua",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "Espoosta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Espoolla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Espoolta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Espoolle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Espooseen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Зараз я живу в Еспоо.",
+          "why_uk": "Espoo має -ssa, як більшість міст"
+        },
+        {
+          "lemma_fi": "Rovaniemi",
+          "meaning_uk": "Рованіємі",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Lennämme huomenna ___.",
+          "stem_fi": "Rovanieme",
+          "ending_fi": "lle",
+          "answer_fi": "Rovaniemelle",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "lentää",
+          "relation": "into",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "Rovaniemessä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Rovaniemestä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Rovaniemellä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Rovaniemeltä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Rovaniemeen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Завтра ми летимо до Рованіємі.",
+          "why_uk": "назви міст на -niemi здебільшого мають -lle"
+        },
+        {
+          "lemma_fi": "Lahti",
+          "meaning_uk": "Лахті",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Bussi lähti ___ myöhässä.",
+          "stem_fi": "Lahde",
+          "ending_fi": "sta",
+          "answer_fi": "Lahdesta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "lähteä",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "Lahdessa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Lahdella",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Lahdelta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Lahdelle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Lahteen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Автобус із запізненням виїхав з Лахті.",
+          "why_uk": "lähteä «звідки?»; Lahti має -sta; t → d"
+        },
+        {
+          "lemma_fi": "Vantaa",
+          "meaning_uk": "Вантаа",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Veljeni opiskelee ___.",
+          "stem_fi": "Vantaa",
+          "ending_fi": "lla",
+          "answer_fi": "Vantaalla",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "opiskella",
+          "relation": "in",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "Vantaassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Vantaasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Vantaalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Vantaalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Vantaaseen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Мій брат навчається у Вантаа.",
+          "why_uk": "Vantaa має -lla: цю назву запам'ятовують"
+        },
+        {
+          "lemma_fi": "Ukraina",
+          "meaning_uk": "Україна",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Muutin Suomeen ___.",
+          "stem_fi": "Ukraina",
+          "ending_fi": "sta",
+          "answer_fi": "Ukrainasta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "muuttaa",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "Ukrainassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Ukrainalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Ukrainalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Ukrainalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Ukrainaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я переїхав (переїхала) до Фінляндії з України.",
+          "why_uk": "muuttaa mihin? – Suomeen, mistä? – Ukrainasta; назви країн здебільшого мають -sta"
+        },
+        {
+          "lemma_fi": "Seinäjoki",
+          "meaning_uk": "Сейняйокі",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Tämä paketti tuli ___.",
+          "stem_fi": "Seinäjoe",
+          "ending_fi": "lta",
+          "answer_fi": "Seinäjoelta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "tulla",
+          "relation": "from",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "Seinäjoessa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Seinäjoesta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Seinäjoella",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Seinäjoelle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Seinäjokeen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Ця посилка прийшла із Сейняйокі.",
+          "why_uk": "назви міст на -joki здебільшого мають -lta; k зникає"
+        }
+      ],
+      "explain": {
+        "prompt_uk": "Чому Rovaniemellä, але Turussa? Поясни своїми словами й додай, як ти це запам'ятаєш.",
+        "model_uk": "Допомагає кінець назви: niemi – мис, joki – річка, järvi – озеро, mäki – пагорб. Це місця просто неба, тому здебільшого -lla. Інші назви здебільшого мають -ssa, а винятки, як Tampereella чи Vantaalla, найлегше вивчити в реченні про себе або друзів."
+      },
+      "transfer_prompt_uk": "Напиши 2–3 речення: звідки ти, де живеш зараз і куди хотів би (хотіла б) поїхати?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "Kuopio",
+            "meaning_uk": "Куопіо",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Menemme viikonloppuna ___.",
+            "stem_fi": "Kuopio",
+            "ending_fi": "on",
+            "answer_fi": "Kuopioon",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "mennä",
+            "relation": "into",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "Kuopiossa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "Kuopiosta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "Kuopiolla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "Kuopiolta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "Kuopiolle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              }
+            ],
+            "translation_uk": "На вихідні ми їдемо до Куопіо.",
+            "why_uk": "Kuopio – як більшість міст: -Vn"
+          },
+          {
+            "lemma_fi": "Riihimäki",
+            "meaning_uk": "Рііхімякі",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Siskoni muutti ___.",
+            "stem_fi": "Riihimäe",
+            "ending_fi": "lle",
+            "answer_fi": "Riihimäelle",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "muuttaa",
+            "relation": "into",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "Riihimäessä",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "Riihimäestä",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "Riihimäellä",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "Riihimäeltä",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "Riihimäkeen",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Моя сестра переїхала до Рііхімякі.",
+            "why_uk": "назви міст на -mäki здебільшого мають -lle; k зникає"
+          },
+          {
+            "lemma_fi": "Kiova",
+            "meaning_uk": "Київ",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Tulin eilen ___.",
+            "stem_fi": "Kiova",
+            "ending_fi": "sta",
+            "answer_fi": "Kiovasta",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "tulla",
+            "relation": "from",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "Kiovassa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "Kiovalla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "Kiovalta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "Kiovalle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "Kiovaan",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Учора я приїхав (приїхала) з Києва.",
+            "why_uk": "Kiova – як більшість міст: -sta"
+          },
+          {
+            "lemma_fi": "Kemijärvi",
+            "meaning_uk": "Кеміярві",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Olin kesällä töissä ___.",
+            "stem_fi": "Kemijärve",
+            "ending_fi": "llä",
+            "answer_fi": "Kemijärvellä",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "olla",
+            "relation": "in",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "Kemijärvessä",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "Kemijärvestä",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "Kemijärveltä",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "Kemijärvelle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "Kemijärveen",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Улітку я працював (працювала) в Кеміярві.",
+            "why_uk": "назви міст на -järvi здебільшого мають -llä"
+          }
+        ],
+        "transfer_prompt_uk": "Знайомство на курсі: розкажи у 2–3 реченнях, де живуть твої рідні й друзі та куди вони їздять."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-paikka",
+        "content_hash": "sha256:1b94ee5c80ae7972088a34795ec72b9a93287bd4921858ad5911413ab52c5aab"
+      }
+    },
+    {
+      "id": "pa-sekoitus-koti",
+      "level": "B1",
+      "part": "place",
+      "mixed": true,
+      "title_uk": "Мішанка: дім і двір",
+      "focus_uk": "усі питання й обидва типи місць разом",
+      "cue_uk": "Подумай: це простір усередині чи поверхня або відкрите місце?",
+      "examples": [
+        {
+          "lemma_fi": "kaappi",
+          "form_fi": "kaappiin",
+          "text_fi": "Laitoin lasit kaappiin.",
+          "gloss_uk": "Я поставив (поставила) склянки в шафу."
+        },
+        {
+          "lemma_fi": "jääkaappi",
+          "form_fi": "jääkaapista",
+          "text_fi": "Otin maidon jääkaapista.",
+          "gloss_uk": "Я взяв (взяла) молоко з холодильника."
+        },
+        {
+          "lemma_fi": "ikkunalauta",
+          "form_fi": "ikkunalaudalla",
+          "text_fi": "Kukat ovat ikkunalaudalla.",
+          "gloss_uk": "Квіти на підвіконні."
+        }
+      ],
+      "rule_uk": "Спершу питання дієслова, потім тип місця.\nMissä? – уже там: olla, nukkua, juoda kahvia.\nMistä? – звідти: ottaa, löytää, lukea.\nMihin? – туди або залишилося там: laittaa, muuttaa, jättää, unohtaa.\nУсередині чогось – здебільшого -ssa, -sta, -Vn; на поверхні й просто неба – здебільшого -lla, -lta, -lle.",
+      "words": [
+        {
+          "lemma_fi": "eteinen",
+          "meaning_uk": "передпокій",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Jätin kengät ___.",
+          "stem_fi": "eteise",
+          "ending_fi": "en",
+          "answer_fi": "eteiseen",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "jättää",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "eteisessä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "eteisestä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "eteisellä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "eteiseltä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "eteiselle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Я залишив (залишила) взуття в передпокої.",
+          "why_uk": "jättää питає mihin?, а українською «залишити де?»"
+        },
+        {
+          "lemma_fi": "matto",
+          "meaning_uk": "килим",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Kissa nukkuu ___.",
+          "stem_fi": "mato",
+          "ending_fi": "lla",
+          "answer_fi": "matolla",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "nukkua",
+          "relation": "in",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "matossa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "matosta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "matolta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "matolle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "mattoon",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Кіт спить на килимі.",
+          "why_uk": "nukkua missä?; килим – поверхня, тому -lla; tt → t"
+        },
+        {
+          "lemma_fi": "postilaatikko",
+          "meaning_uk": "поштова скринька",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Löysin kirjeen ___.",
+          "stem_fi": "postilaatiko",
+          "ending_fi": "sta",
+          "answer_fi": "postilaatikosta",
+          "accepted_alternatives_fi": [
+            "postilaatikostani"
+          ],
+          "verb_fi": "löytää",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "postilaatikossa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "postilaatikolla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "postilaatikolta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "postilaatikolle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "postilaatikkoon",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я знайшов (знайшла) лист у поштовій скриньці.",
+          "why_uk": "löytää питає mistä?, а українською «знайти де?»; kk → k"
+        },
+        {
+          "lemma_fi": "pesukone",
+          "meaning_uk": "пральна машина",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Laitoin lakanat ___.",
+          "stem_fi": "pesukonee",
+          "ending_fi": "seen",
+          "answer_fi": "pesukoneeseen",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "laittaa",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "pesukoneessa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "pesukoneesta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "pesukoneelta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "pesukoneelle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Я поклав (поклала) простирадла в пральну машину.",
+          "why_uk": "laittaa питає mihin?: туди, усередину машини"
+        },
+        {
+          "lemma_fi": "terassi",
+          "meaning_uk": "тераса",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Toin tuolit ___.",
+          "stem_fi": "terassi",
+          "ending_fi": "lta",
+          "answer_fi": "terassilta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "tuoda",
+          "relation": "from",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "terassissa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "terassista",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "terassilla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "terassille",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "terassiin",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Я приніс (принесла) стільці з тераси.",
+          "why_uk": "tuoda «звідки?»; тераса – відкрите місце, тому -lta"
+        },
+        {
+          "lemma_fi": "kellari",
+          "meaning_uk": "підвал",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Polkupyörä on ___.",
+          "stem_fi": "kellari",
+          "ending_fi": "ssa",
+          "answer_fi": "kellarissa",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "olla",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "kellarista",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "kellarilla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kellarilta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kellarille",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kellariin",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Велосипед у підвалі.",
+          "why_uk": "olla missä?; підвал – простір усередині"
+        }
+      ],
+      "explain": {
+        "prompt_uk": "Поясни своїми словами: чому Löysin kirjeen postilaatikosta, а не postilaatikossa?",
+        "model_uk": "Löytää питає mistä?: лист беруть зі скриньки. Українською «знайти де?», тому тягне написати postilaatikossa."
+      },
+      "transfer_prompt_uk": "Опиши свій дім у 2–3 реченнях: де стоять речі, куди ти їх кладеш і звідки береш?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "parveke",
+            "meaning_uk": "балкон",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Juomme kahvia ___.",
+            "stem_fi": "parvekkee",
+            "ending_fi": "lla",
+            "answer_fi": "parvekkeella",
+            "accepted_alternatives_fi": [
+              "parvekkeellamme"
+            ],
+            "verb_fi": "juoda",
+            "relation": "in",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "parvekkeessa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "parvekkeesta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "parvekkeelta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "parvekkeelle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "parvekkeeseen",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Ми п'ємо каву на балконі.",
+            "why_uk": "juoda missä?; parveke має форми -lla, -lta, -lle; k → kk"
+          },
+          {
+            "lemma_fi": "kuivaushuone",
+            "meaning_uk": "сушильня",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Unohdin pyykit ___.",
+            "stem_fi": "kuivaushuonee",
+            "ending_fi": "seen",
+            "answer_fi": "kuivaushuoneeseen",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "unohtaa",
+            "relation": "into",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "kuivaushuoneessa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "kuivaushuoneesta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "kuivaushuoneella",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kuivaushuoneelta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kuivaushuoneelle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              }
+            ],
+            "translation_uk": "Я забув (забула) білизну в сушильні.",
+            "why_uk": "unohtaa питає mihin?, а українською «забути де?»"
+          },
+          {
+            "lemma_fi": "ilmoitustaulu",
+            "meaning_uk": "дошка оголошень",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Luin asiasta ___.",
+            "stem_fi": "ilmoitustaulu",
+            "ending_fi": "lta",
+            "answer_fi": "ilmoitustaululta",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "lukea",
+            "relation": "from",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "ilmoitustaulussa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "ilmoitustaulusta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "ilmoitustaululla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "ilmoitustaululle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "ilmoitustauluun",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Я прочитав (прочитала) про це на дошці оголошень.",
+            "why_uk": "lukea питає «звідки?»; дошка – поверхня, тому -lta"
+          },
+          {
+            "lemma_fi": "kaupunginosa",
+            "meaning_uk": "район міста",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Muutimme eri ___.",
+            "stem_fi": "kaupunginosa",
+            "ending_fi": "an",
+            "answer_fi": "kaupunginosaan",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "muuttaa",
+            "relation": "into",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "kaupunginosassa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "kaupunginosasta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "kaupunginosalla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kaupunginosalta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kaupunginosalle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              }
+            ],
+            "translation_uk": "Ми переїхали в інший район.",
+            "why_uk": "muuttaa питає mihin?; район – місце, у якому живуть: -Vn"
+          }
+        ],
+        "transfer_prompt_uk": "Новий сусід питає, де що в будинку. Напиши йому 2–3 речення про сушильню, сміття або велосипеди."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-paikka",
+        "content_hash": "sha256:53d94219beebdf9edadf5fb75aec9ec4675fce5144718235c4c8a430d894d896"
+      }
+    },
+    {
+      "id": "pa-sekoitus-asiat",
+      "level": "B1",
+      "part": "place",
+      "mixed": true,
+      "title_uk": "Мішанка: справи в місті",
+      "focus_uk": "аптека, паркінг, сайт, практика",
+      "cue_uk": "Подумай: це простір усередині чи поверхня або відкрите місце?",
+      "examples": [
+        {
+          "lemma_fi": "kirjasto",
+          "form_fi": "kirjastoon",
+          "text_fi": "Palautin kirjat kirjastoon.",
+          "gloss_uk": "Я повернув (повернула) книжки до бібліотеки."
+        },
+        {
+          "lemma_fi": "automaatti",
+          "form_fi": "automaatista",
+          "text_fi": "Ostin lipun automaatista.",
+          "gloss_uk": "Я купив (купила) квиток в автоматі."
+        },
+        {
+          "lemma_fi": "pankki",
+          "form_fi": "pankissa",
+          "text_fi": "Kävin eilen pankissa.",
+          "gloss_uk": "Учора я ходив (ходила) до банку."
+        }
+      ],
+      "rule_uk": "Спершу питання дієслова, потім тип місця.\nLöytyä, kysyä, hakea питають «звідки?», хоча українською часто «де?»: ohjeet löytyvät netistä.\nJättää, unohtaa, здебільшого й pysäköidä питають «куди?»: pysäköin parkkipaikalle.\nKäydä питає missä?, хоча українською «ходити куди?»: kävin pankissa.\nУсередині чогось – здебільшого -ssa, -sta, -Vn; поверхня, відкрите місце, сторінка сайту – здебільшого -lla, -lta, -lle.",
+      "words": [
+        {
+          "lemma_fi": "neuvonta",
+          "meaning_uk": "довідкова",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Kysy lisää ___.",
+          "stem_fi": "neuvonna",
+          "ending_fi": "sta",
+          "answer_fi": "neuvonnasta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "kysyä",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "neuvonnassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "neuvonnalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "neuvonnalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "neuvonnalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "neuvontaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Запитай докладніше в довідковій.",
+          "why_uk": "kysyä питає mistä?; t → n"
+        },
+        {
+          "lemma_fi": "parkkihalli",
+          "meaning_uk": "критий паркінг",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Jätin auton ___.",
+          "stem_fi": "parkkihalli",
+          "ending_fi": "in",
+          "answer_fi": "parkkihalliin",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "jättää",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "parkkihallissa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "parkkihallista",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "parkkihallilla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "parkkihallilta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "parkkihallille",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Я залишив (залишила) машину в критому паркінгу.",
+          "why_uk": "jättää питає mihin?, а українською «залишити де?»"
+        },
+        {
+          "lemma_fi": "etusivu",
+          "meaning_uk": "головна сторінка",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Lomake löytyy ___.",
+          "stem_fi": "etusivu",
+          "ending_fi": "lta",
+          "answer_fi": "etusivulta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "löytyä",
+          "relation": "from",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "etusivussa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "etusivusta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "etusivulla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "etusivulle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "etusivuun",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Бланк є на головній сторінці сайту.",
+          "why_uk": "löytyä питає «звідки?»; сторінка – ніби поверхня, тому -lta"
+        },
+        {
+          "lemma_fi": "apteekki",
+          "meaning_uk": "аптека",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Kävin aamulla ___.",
+          "stem_fi": "apteeki",
+          "ending_fi": "ssa",
+          "answer_fi": "apteekissa",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "käydä",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "apteekista",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "apteekilla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "apteekilta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "apteekille",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "apteekkiin",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Уранці я ходив (ходила) до аптеки.",
+          "why_uk": "käydä питає missä?, хоча українською «ходити куди?»; kk → k"
+        },
+        {
+          "lemma_fi": "pääovi",
+          "meaning_uk": "головний вхід",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Tavataan ___!",
+          "stem_fi": "pääove",
+          "ending_fi": "lla",
+          "answer_fi": "pääovella",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "tavata",
+          "relation": "in",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "pääovessa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "pääovesta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "pääovelta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "pääovelle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "pääoveen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Зустріньмося біля головного входу!",
+          "why_uk": "tavata missä?; місце біля дверей – ovella"
+        },
+        {
+          "lemma_fi": "päiväkoti",
+          "meaning_uk": "дитячий садок",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Pääsin harjoitteluun ___.",
+          "stem_fi": "päiväkoti",
+          "ending_fi": "in",
+          "answer_fi": "päiväkotiin",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "päästä",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "päiväkodissa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "päiväkodista",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "päiväkodilla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "päiväkodilta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "päiväkodille",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Мене взяли на практику в дитячий садок.",
+          "why_uk": "päästä mihin?; t лишається: päiväkotiin, але päiväkodissa"
+        }
+      ],
+      "explain": {
+        "prompt_uk": "Поясни своїми словами: чому Kävin apteekissa, хоча українською «ходив (ходила) до аптеки»?",
+        "model_uk": "Käydä питає missä?: важливо, що людина побувала в аптеці й уже повернулася. З mennä інакше: menen apteekkiin."
+      },
+      "transfer_prompt_uk": "Напиши 2–3 речення про свої справи в місті: куди ти ходив (ходила), де запитував (запитувала), де поставив (поставила) машину чи велосипед?",
+      "delayed_check": {
+        "words": [
+          {
+            "lemma_fi": "pesula",
+            "meaning_uk": "хімчистка, пральня",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Hain puvun ___.",
+            "stem_fi": "pesula",
+            "ending_fi": "sta",
+            "answer_fi": "pesulasta",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "hakea",
+            "relation": "from",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "pesulassa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "pesulalla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "pesulalta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "pesulalle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "pesulaan",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Я забрав (забрала) костюм у хімчистці.",
+            "why_uk": "hakea питає mistä?, а українською можна «забрати де?»"
+          },
+          {
+            "lemma_fi": "kassa",
+            "meaning_uk": "каса",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Unohdin lompakon ___.",
+            "stem_fi": "kassa",
+            "ending_fi": "lle",
+            "answer_fi": "kassalle",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "unohtaa",
+            "relation": "into",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "kassassa",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "kassasta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "kassalla",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kassalta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "kassaan",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Я забув (забула) гаманець на касі.",
+            "why_uk": "unohtaa питає «куди?»; місце біля каси – kassalla, kassalta, kassalle"
+          },
+          {
+            "lemma_fi": "koulutus",
+            "meaning_uk": "навчання, тренінг",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Olen huomenna ___.",
+            "stem_fi": "koulutukse",
+            "ending_fi": "ssa",
+            "answer_fi": "koulutuksessa",
+            "accepted_alternatives_fi": [],
+            "verb_fi": "olla",
+            "relation": "in",
+            "series": "inner",
+            "other_forms": [
+              {
+                "form_fi": "koulutuksesta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "koulutuksella",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "outer"
+              },
+              {
+                "form_fi": "koulutukselta",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "koulutukselle",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "koulutukseen",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Завтра я на навчанні.",
+            "why_uk": "olla missä?; koulutus має форми -ssa, -sta, -Vn, а kurssi – -lla, -lta, -lle"
+          },
+          {
+            "lemma_fi": "tili",
+            "meaning_uk": "банківський рахунок",
+            "ask_uk": "форма місця для цього речення",
+            "prompt_fi": "Palkka on jo ___.",
+            "stem_fi": "tili",
+            "ending_fi": "llä",
+            "answer_fi": "tilillä",
+            "accepted_alternatives_fi": [
+              "tililläni"
+            ],
+            "verb_fi": "olla",
+            "relation": "in",
+            "series": "outer",
+            "other_forms": [
+              {
+                "form_fi": "tilissä",
+                "case_uk": "missä?",
+                "relation": "in",
+                "series": "inner"
+              },
+              {
+                "form_fi": "tilistä",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "inner"
+              },
+              {
+                "form_fi": "tililtä",
+                "case_uk": "mistä?",
+                "relation": "from",
+                "series": "outer"
+              },
+              {
+                "form_fi": "tilille",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "outer"
+              },
+              {
+                "form_fi": "tiliin",
+                "case_uk": "mihin?",
+                "relation": "into",
+                "series": "inner"
+              }
+            ],
+            "translation_uk": "Зарплата вже на рахунку.",
+            "why_uk": "olla missä?; tili має форми -lla, -lta, -lle"
+          }
+        ],
+        "transfer_prompt_uk": "Ти запізнюєшся на зустріч. Напиши 2–3 речення: звідки ти їдеш, де ти зараз і де вам зустрітися."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-paikka",
+        "content_hash": "sha256:fc292f3b85c24505523da774c91cd7cf53af6624de956f33b348045f07cbc5c9"
+      }
+    }
+  ]
+}

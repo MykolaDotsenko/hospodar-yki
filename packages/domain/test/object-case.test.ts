@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advanceStem, blankState, choosesForm, completeStem, createStem, isGovernment, normalizeFinnish, PARTITIVE_REASONS, stemOutcomes, stemResult, stemSlip, validateStemSet,
+import { advanceStem, blankState, choosesForm, completeStem, createStem, isGovernment, normalizeFinnish, PARTITIVE_REASONS, stemOutcomes, stemResult, stemSlip, stemTwin, validateStemSet,
   type StemEvent, type StemSet, type StemWord } from "../src/index.ts";
 import bank from "../../../learning/exercises/b1/grammar/object-case-v1.json";
 
@@ -43,8 +43,27 @@ describe("«Весь предмет чи частина» (explicit-context-gram
       expect(partitive.filter(x => !x).length, s.id).toBeGreaterThanOrEqual(2);
       partitive.forEach((x, i) => { if (i > 1) expect(x === partitive[i - 1] && x === partitive[i - 2], `${s.id} ${i}`).toBe(false); });
     }
-    const sentences = sets.flatMap(all).map(w => w.prompt_fi);
+    const sentences = sets.flatMap(s => s.both_forms ? [...new Set(all(s).map(w => w.prompt_fi))] : all(s).map(w => w.prompt_fi));
     expect(new Set(sentences).size).toBe(sentences.length);
+  });
+  it("where either form is right, the same sentence is asked twice and the meaning alone decides: both forms get written, and neither is called wrong Finnish (M3-05)", () => {
+    const set = sets.find(s => s.id === "ob-kaksi-muotoa")!, bad = (change: (s: StemSet) => void) => { const c = structuredClone(set); change(c); return validateStemSet(c); };
+    expect([set.both_forms, sets.filter(s => s.both_forms).length]).toEqual([true, 1]);
+    for (const list of [set.words, set.delayed_check.words]) for (const w of list) {
+      const pair = list.filter(x => x.prompt_fi === w.prompt_fi), other = pair.find(x => x !== w)!;
+      expect(pair, w.prompt_fi).toHaveLength(2);
+      expect(pair.map(x => PARTITIVE_REASONS.includes(x.reason!)).sort(), w.prompt_fi).toEqual([false, true]);
+      expect([w.decided_by!.fi, w.translation_uk === other.translation_uk]).toEqual([undefined, false]);
+      expect(stemSlip(w, other.answer_fi, "object"), w.prompt_fi).toBe("case");
+      expect(stemTwin(set, w, other.answer_fi), w.prompt_fi).toBe(true);
+      for (const a of [w.answer_fi, w.other_forms!.find(o => o.form_fi !== other.answer_fi)!.form_fi]) expect(stemTwin(set, w, a), a).toBe(false);
+    }
+    expect(stemTwin(sets.find(s => s.id === "ob-kesken")!, set.words[0]!, set.words[3]!.answer_fi)).toBe(false);       // elsewhere the sentence itself decides
+    expect(bad(() => {})).toBe(true);
+    expect(bad(s => { delete s.both_forms; })).toBe(false);
+    expect(bad(s => { s.words[0]!.translation_uk = s.words[3]!.translation_uk; })).toBe(false);
+    expect(bad(s => { s.words[0]!.decided_by = { fi: "Luin" }; })).toBe(false);
+    expect(bad(s => { [s.words[2], s.words[3]] = [s.words[3]!, s.words[2]!]; [s.words[1], s.words[2]] = [s.words[2]!, s.words[1]!]; })).toBe(false);      // side by side the second answer is a copy of the first
   });
   it("a right word in another form is named by that form; a wrong stem, a wrong ending and an unknown form stay apart (M3-02)", () => {
     const slip = (w: StemWord, a: string) => stemSlip(w, a, "object");

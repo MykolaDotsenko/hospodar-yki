@@ -220,7 +220,8 @@
           "kind": "form",
           "ids": [
             "cd-illative-direction",
-            "st-ovi"
+            "st-ovi",
+            "pa-ostaa"
           ]
         },
         {
@@ -239,8 +240,8 @@
       "return_id": "a2-picture-library-reservations",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:c4ac7193f3551ca1e8309dc37091aabfed0d605b81d145284103050953e971e4"
+        "round": "2026-12-23-paikka",
+        "content_hash": "sha256:d9e36415fdfd60b4e13823ec1700b7fc93d862968d22655ff9dc4d662a52ef1d"
       }
     },
     {
@@ -275,7 +276,8 @@
           "kind": "form",
           "ids": [
             "si-paikka",
-            "st-ilta"
+            "st-ilta",
+            "pa-unohtaa"
           ]
         },
         {
@@ -294,8 +296,8 @@
       "return_id": "a2-picture-tram-winter",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:8973e3df24e13e7d86e54020d101fd69e005450b00a8b85239cbeed1777ff954"
+        "round": "2026-12-23-paikka",
+        "content_hash": "sha256:6c13f7894f6027de1fedc2516ae22521cc7408e2cd34b11f1cc7abd901dbd694"
       }
     },
     {
@@ -384,7 +386,8 @@
           "kind": "form",
           "ids": [
             "si-kuka-tekee",
-            "st-lukea"
+            "st-lukea",
+            "pa-keittio"
           ]
         },
         {
@@ -403,8 +406,8 @@
       "return_id": "a2-picture-construction-site",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:a47ba3bbc5bea81cd6827cfcf30a48d63a9fcb77545766bc6f602b606bd604bb"
+        "round": "2026-12-23-paikka",
+        "content_hash": "sha256:b63ccf5025e3f3f750d830cdb4b6e0327cfbc9b40ac2116bc3922894d9faadaa"
       }
     },
     {
@@ -1216,6 +1219,7 @@
           "kind": "form",
           "ids": [
             "pk-eiku",
+            "ob-kaksi-muotoa",
             "st-maksaa"
           ]
         },
@@ -1235,8 +1239,8 @@
       "return_id": "opinion-008",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:a54c74c8ae53c66703f7cb00ccd7cf7e402ac1b5a30d181cf72b57b7a62884ad"
+        "round": "2026-12-23-muodot",
+        "content_hash": "sha256:fbe707cea18e111621d90b4ef18c0b06b345c810c95a42a7733c0446825fb6c3"
       }
     },
     {
@@ -1271,7 +1275,8 @@
           "kind": "form",
           "ids": [
             "pk-me-mennaan",
-            "st-tarvita"
+            "st-tarvita",
+            "pa-turku"
           ]
         },
         {
@@ -1290,8 +1295,8 @@
       "return_id": "opinion-010",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:1f597226b15a8b5e6538e4a8750952ec57e96548eabcf056acdc26df172300ba"
+        "round": "2026-12-23-paikka",
+        "content_hash": "sha256:b6d0c6904c092096f7982b52768b74c06d2d63c4ff2bf425b179ea98acaf395b"
       }
     },
     {

@@ -773,3 +773,16 @@ mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(-
 .catch-bar p { margin: 0 auto; max-width: 46em; }
 .catch-bar .btn { width: 100%; user-select: none; -webkit-user-select: none; }
 .catch-bar p:empty { display: none; }
+
+/* IV2-04 place builder: two lists of radio buttons, then the picture drawn from them. No motion; the chain also stands in words. */
+.place-builder { display: grid; gap: var(--space-base) var(--space-lg); margin-block: var(--space-base); }
+.place-builder fieldset { border: 0; border-top: 1px solid var(--stroke); margin: 0; padding: var(--space-sm) 0 0; }
+.place-builder legend { font-weight: 700; padding: 0 var(--space-sm) 0 0; }
+.place-builder .radio { margin-top: 0; }
+.place-figure { display: flex; align-items: center; gap: var(--space-base); margin: var(--space-sm) 0; color: var(--navy); }   /* picture and words side by side (IV2-10) */
+.place-figure svg { flex: none; width: 120px; height: auto; }
+.place-figure figcaption { color: var(--ink); min-width: 0; }
+.place-figure + p + details, [data-slip="case"] + details { margin-top: var(--space-sm); }
+@media (min-width: 700px) { .place-builder { grid-template-columns: 1fr 1fr; } .place-builder > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 359px) { .place-figure svg { width: 88px; } }   /* room for the words beside it */
+@media (forced-colors: active) { .place-figure svg { color: CanvasText; } }

@@ -20,7 +20,16 @@
  * object is decided by the sentence – negation, an amount, an action still going on, a whole thing done, a request or a
  * passive. The rule is about meaning and names none of the words to come, so it stands with the first key as in the stem
  * sets, and the check asks new words. Every sentence quotes what decides its form (`decided_by`): one that leaves two
- * forms open is refused (M3-05), and a wrong answer meets the set's question (`cue_uk`), not the reason.
+ * forms open is refused (M3-05), and a wrong answer meets the set's question (`cue_uk`), not the reason. One set turns
+ * this round (`both_forms`): the same sentence twice, right with either form, and the Ukrainian meaning alone decides
+ * which one says it (luin romaania – читав, luin romaanin – прочитав).
+ *
+ * «Де, звідки, куди» (part `place`; contrast-uk-fi, explicit-context-grammar; #30 M01; research/ux №20 IV2-04, IV2-AC-08):
+ * a place form is two decisions – which question the verb asks (missä? mistä? mihin?) and whether the place is an inside
+ * or a surface. For the first `PLACE_CARDS` words the learner makes both on cards, and the picture is drawn from those
+ * choices; the cards then fall away, and the check has none. A wrong form is answered with what it SAYS (its own place
+ * and direction), never with the key. Before the rule stands the learner's own explanation, next to a model (`explain`).
+ * The choice of the case, the type of place and the stem stay three separate findings (M3-02).
  *
  * Evidence limits: the one controlled study with adult beginners of Finnish that trained word forms (#30, R03-E01) was
  * short (three weeks), analysed 71 of 173 enrolled people and says nothing about writing or speaking at B1; it had no
@@ -31,11 +40,15 @@
  * answers whose ending was right and stem was not). The card counts the runs exactly as for guided discovery.
  */
 import { DISCOVERY_CHECK_DAYS, discoveryModeNow, discoveryStatus } from "./corpusDiscovery.ts";
+import type { LocationRelation, LocationSeries } from "./locationCases.ts";
 import { completeMission, localDate, normalizeFinnish, plusLocalDays, type LearnerState, type LocalDate, type MissionResult } from "./learner.ts";
 
 const MAX_TEXT = 1600, MAX_WORD = 60;
 export const STEM_WORDS = 6;
 export const STEM_CHECK_WORDS = 4;
+
+/** Place sets: so many words of the first run come with the cards; the rest, and the whole check, without. */
+export const PLACE_CARDS = 4;
 
 /** The same six verbs return in the check of a government set. */
 export const GOVERNMENT_CHECK_WORDS = 6;
@@ -43,6 +56,9 @@ export const GOVERNMENT_CHECK_WORDS = 6;
 /** Why the object has its form. The first three ask for the partitive; `no_n` is the dictionary form after a request, a must and in the passive. */
 export type ObjectReason = "negation" | "quantity" | "ongoing" | "whole" | "whole_plural" | "no_n";
 export const PARTITIVE_REASONS: readonly ObjectReason[] = Object.freeze(["negation", "quantity", "ongoing"]);
+
+/** A place form as its two decisions: the verb's question and the type of place. */
+export interface PlaceChoice { relation: LocationRelation; series: LocationSeries }
 
 export interface StemExample { lemma_fi: string; form_fi: string; text_fi: string; gloss_uk: string; verb_fi?: string; governs_fi?: string }
 export interface StemWord {
@@ -54,39 +70,49 @@ export interface StemWord {
   /** Government sets: the verb (or «olla» + adjective) and the question it asks: pitää, mistä?. */
   verb_fi?: string; governs_fi?: string;
   /** The same word in other forms, each with its question – to name what was written, never to guess (M3-02, M3-07). */
-  other_forms?: Array<{ form_fi: string; case_uk: string }>;
+  other_forms?: Array<{ form_fi: string; case_uk: string } & Partial<PlaceChoice>>;
   /** Heard in everyday speech after this verb; told apart from an error, not taken for the written form (M3-06). */
   spoken_forms_fi?: string[];
   /** Object sets: why this form, and the words of the sentence (fi) or of its translation (uk) that decide it (M3-05). */
   reason?: ObjectReason; decided_by?: { fi?: string; uk?: string };
+  /** Place sets: the two decisions behind the key. */
+  relation?: LocationRelation; series?: LocationSeries;
 }
 export interface StemPart { words: StemWord[]; transfer_prompt_uk: string }
 export interface StemSet extends StemPart {
-  id: string; level: string; part: "nominal" | "verb" | "government" | "object";
+  id: string; level: string; part: "nominal" | "verb" | "government" | "object" | "place";
   /** Several types together (interleaving): offered after the sets of one type, never locked. */
   mixed?: boolean;
   /** Object sets: the question a learner asks the sentence; shown after a wrong first answer. */
   cue_uk?: string;
+  /** Object sets: every sentence comes twice and takes either form; only what is meant decides (M3-05: written both ways). */
+  both_forms?: boolean;
+  /** Place sets: after the words the learner explains one of the forms; the model stands beside the own words, not before. */
+  explain?: { prompt_uk: string; model_uk: string };
   title_uk: string; focus_uk: string; examples: StemExample[]; rule_uk: string; delayed_check: StemPart;
 }
 
 export type StemMode = "discover" | "check";
-export type StemPhase = "word" | "repair" | "key" | "again" | "again_key" | "keys" | "transfer" | "done";
+export type StemPhase = "word" | "repair" | "key" | "again" | "again_key" | "keys" | "explain" | "transfer" | "done";
 export type StemEvent =
-  | { type: "SUBMIT_WORD"; answer: string }
+  | { type: "SUBMIT_WORD"; answer: string; place?: PlaceChoice }
   | { type: "SUBMIT_REPAIR"; answer: string }
   | { type: "SKIP_REPAIR" }
   | { type: "SUBMIT_AGAIN"; answer: string }
   | { type: "CONTINUE" }
+  | { type: "SUBMIT_EXPLAIN"; answer: string }
   | { type: "SUBMIT_TRANSFER"; answer: string };
 export type StemRepair = { answer: string; correct: boolean } | { skipped: true };
-export interface StemAnswer { answer: string; correct: boolean; repair: StemRepair | null }
+/** `place`: what was chosen on the cards, frozen with the form. */
+export interface StemAnswer { answer: string; correct: boolean; repair: StemRepair | null; place?: PlaceChoice }
 export interface StemSession {
   setId: string; mode: StemMode; phase: StemPhase; preview: boolean;
   /** One frozen first answer per word, in order; its repair beside it. */
   answers: StemAnswer[];
   /** The words that came back at the end of the first run (a guided try, never the first answer). */
   again: Array<{ at: number; answer: string; correct: boolean }>;
+  /** Place sets: the learner's own explanation (never judged). */
+  explain?: string;
   transfer: { answer: string } | null;
 }
 
@@ -95,7 +121,11 @@ const fold = (s: string) => normalizeFinnish(s).replace(/[äå]/g, "a").replace(
 const keysOf = (w: StemWord) => [w.answer_fi, ...w.accepted_alternatives_fi].map(k => normalizeFinnish(k));
 export const isGovernment = (set: Pick<StemSet, "part">): boolean => set.part === "government";
 /** The ending is the learner's to choose, so a right word in another form is a finding of its own. */
-export const choosesForm = (set: Pick<StemSet, "part">): boolean => set.part === "government" || set.part === "object";
+export const choosesForm = (set: Pick<StemSet, "part">): boolean => set.part === "government" || set.part === "object" || set.part === "place";
+export const isPlace = (set: Pick<StemSet, "part">): boolean => set.part === "place";
+/** Does this word come with the cards? Only in the first run, and only its first words. */
+export const placeCards = (set: Pick<StemSet, "part">, mode: StemMode, at: number): boolean => isPlace(set) && mode === "discover" && at < PLACE_CARDS;
+export const samePlace = (a: Partial<PlaceChoice> | undefined, b: Partial<PlaceChoice> | undefined): boolean => !!a && !!b && a.relation === b.relation && a.series === b.series;
 export const stemPart = (set: StemSet, mode: StemMode): StemPart => mode === "check" ? set.delayed_check : set;
 export function checkStemWord(w: StemWord, answer: unknown): boolean {
   const typed = normalizeFinnish(answer);
@@ -116,6 +146,9 @@ export function checkStemWord(w: StemWord, answer: unknown): boolean {
 export type StemSlip = "dots" | "lemma" | "glued" | "stem" | "ending" | "other" | "case" | "spoken";
 /** The listed other form of the word the learner wrote, if it is one. */
 export const stemOtherForm = (w: StemWord, answer: unknown) => { const typed = normalizeFinnish(answer); return w.other_forms?.find(o => normalizeFinnish(o.form_fi) === typed); };
+/** Where either form is right: the learner wrote the sentence's other form – good Finnish that says something else. */
+export const stemTwin = (set: StemSet, w: StemWord, answer: unknown): boolean => !!set.both_forms &&
+  [...set.words, ...set.delayed_check.words].some(x => x.prompt_fi === w.prompt_fi && x.translation_uk !== w.translation_uk && checkStemWord(x, answer));
 /** Does the typed form really carry the key's ending? A short ending also closes other cases: auton ~ -n, kahvissa ~ -a. */
 function carriesEnding(typed: string, ending: string, stem: string): boolean {
   if (!ending || !typed.endsWith(ending) || typed.length <= ending.length) return false;
@@ -149,17 +182,33 @@ const REASONS: readonly ObjectReason[] = [...PARTITIVE_REASONS, "whole", "whole_
 const validObject = (w: StemWord) => validOthers(w) && !!w.reason && REASONS.includes(w.reason) &&
   (filled(w.decided_by?.fi) ? w.prompt_fi.includes(w.decided_by!.fi!) : filled(w.decided_by?.uk) && w.translation_uk.includes(w.decided_by!.uk!)) &&
   (w.reason === "no_n" ? w.ending_fi === "" && w.answer_fi === w.lemma_fi : w.reason === "whole" ? w.ending_fi === "n" : w.reason === "whole_plural" ? w.ending_fi === "t" : /[aä]$/.test(w.ending_fi));
+const RELATIONS: readonly unknown[] = ["in", "from", "into"], SERIES: readonly unknown[] = ["inner", "outer"];
+const isPlaceChoice = (p: unknown): p is PlaceChoice => !!p && RELATIONS.includes((p as PlaceChoice).relation) && SERIES.includes((p as PlaceChoice).series);
+const PLACE_END: Record<string, RegExp> = { "in:inner": /ss[aä]$/, "from:inner": /st[aä]$/, "into:inner": /[aeiouyäö]n$/, "in:outer": /ll[aä]$/, "from:outer": /lt[aä]$/, "into:outer": /lle$/ };
+const endsAsPlace = (form: string, p: PlaceChoice) => PLACE_END[`${p.relation}:${p.series}`]!.test(form);
+/** Every listed other form knows its own place and direction, so that a wrong one can be answered with what it says. */
+const validPlace = (w: StemWord) => validOthers(w) && filled(w.verb_fi) && isPlaceChoice(w) && endsAsPlace(w.answer_fi, w) &&
+  w.other_forms!.every(o => isPlaceChoice(o) && !samePlace(o, w) && endsAsPlace(o.form_fi, o));
 const VALID_WORD: Record<StemSet["part"], (w: StemWord) => boolean> = {
   nominal: w => normalizeFinnish(w.answer_fi) !== normalizeFinnish(w.lemma_fi), verb: w => normalizeFinnish(w.answer_fi) !== normalizeFinnish(w.lemma_fi),
-  government: w => filled(w.verb_fi) && filled(w.governs_fi) && validOthers(w), object: validObject,
+  government: w => filled(w.verb_fi) && filled(w.governs_fi) && validOthers(w), object: validObject, place: validPlace,
 };
-const ID: Record<StemSet["part"], RegExp> = { nominal: /^st-[a-z-]+$/, verb: /^st-[a-z-]+$/, government: /^rk-[a-z-]+$/, object: /^ob-[a-z-]+$/ };
+const ID: Record<StemSet["part"], RegExp> = { nominal: /^st-[a-z-]+$/, verb: /^st-[a-z-]+$/, government: /^rk-[a-z-]+$/, object: /^ob-[a-z-]+$/, place: /^pa-[a-z-]+$/ };
 function validPart(p: StemPart | undefined, count: number, part: StemSet["part"]): boolean {
   return !!p && Array.isArray(p.words) && p.words.length === count && filled(p.transfer_prompt_uk) &&
     p.words.every(w => filled(w.lemma_fi) && filled(w.meaning_uk) && filled(w.ask_uk) && filled(w.stem_fi) && (part === "object" ? typeof w.ending_fi === "string" : filled(w.ending_fi)) &&
       w.answer_fi === w.stem_fi + w.ending_fi && w.answer_fi.length <= MAX_WORD &&
       w.prompt_fi?.split("___").length === 2 && Array.isArray(w.accepted_alternatives_fi) && w.accepted_alternatives_fi.every(filled) &&
       filled(w.translation_uk) && filled(w.why_uk) && VALID_WORD[part](w));
+}
+/** Each sentence stands twice, never side by side, once with the partitive and once without; the translation, not the Finnish, decides. */
+function pairedForms(words: readonly StemWord[]): boolean {
+  return words.every((w, i) => {
+    const twin = words.findIndex((x, j) => j !== i && x.prompt_fi === w.prompt_fi), other = words[twin];
+    return !!other && Math.abs(twin - i) > 1 && words.filter(x => x.prompt_fi === w.prompt_fi).length === 2 && other.lemma_fi === w.lemma_fi &&
+      PARTITIVE_REASONS.includes(w.reason!) !== PARTITIVE_REASONS.includes(other.reason!) && other.translation_uk !== w.translation_uk && !filled(w.decided_by?.fi) &&
+      !!w.other_forms?.some(o => normalizeFinnish(o.form_fi) === normalizeFinnish(other.answer_fi));
+  });
 }
 export function validateStemSet(s: StemSet): boolean {
   if (!s || !ID[s.part]?.test(s.id ?? "") || !filled(s.level) || !filled(s.title_uk) || !filled(s.focus_uk) || !filled(s.rule_uk)) return false;
@@ -176,8 +225,12 @@ export function validateStemSet(s: StemSet): boolean {
     const partitive = list.map(w => PARTITIVE_REASONS.includes(w.reason!));
     return partitive.filter(Boolean).length >= 2 && partitive.filter(x => !x).length >= 2 && !partitive.some((x, i) => i > 1 && x === partitive[i - 1] && x === partitive[i - 2]);
   }))) return false;
+  if (isPlace(s) && (!filled(s.cue_uk) || !filled(s.explain?.prompt_uk) || !filled(s.explain?.model_uk) || ![s.words, s.delayed_check.words].every(list =>   // both decisions stay open in every run, never the same one three times in a row
+    new Set(list.map(w => w.relation)).size > 1 && new Set(list.map(w => w.series)).size > 1 && !list.some((w, i) => i > 1 && samePlace(w, list[i - 1]) && samePlace(w, list[i - 2]))))) return false;
+  if (s.both_forms && (s.part !== "object" || !pairedForms(s.words) || !pairedForms(s.delayed_check.words))) return false;
   // the words of the check are new: never an example or a practised word of the same set (M3-04, M3-09)
-  const all = [...s.examples, ...s.words, ...s.delayed_check.words].map(w => normalizeFinnish(w.lemma_fi));
+  const lemmas = (list: ReadonlyArray<{ lemma_fi: string }>) => { const l = list.map(w => normalizeFinnish(w.lemma_fi)); return s.both_forms ? [...new Set(l)] : l; };
+  const all = [s.examples, s.words, s.delayed_check.words].flatMap(lemmas);
   return new Set(all).size === all.length;
 }
 
@@ -202,11 +255,14 @@ export function advanceStem(s: StemSession, set: StemSet, ev: StemEvent): StemSe
     if (!answer) throw new Error("Empty answer");
     return answer;
   };
+  const afterWords: StemPhase = isPlace(set) ? "explain" : "transfer";
   const patchLast = (repair: StemRepair): StemAnswer[] => s.answers.map((a, i) => i === s.answers.length - 1 ? { ...a, repair } : a);
   switch (`${s.phase}:${ev.type}`) {
     case "word:SUBMIT_WORD": {
       const answer = own(MAX_WORD), correct = checkStemWord(words[s.answers.length]!, answer);
-      const answers = [...s.answers, { answer, correct, repair: null }];
+      const place = placeCards(set, s.mode, s.answers.length) ? ev.type === "SUBMIT_WORD" ? ev.place : undefined : null;
+      if (place !== null && !isPlaceChoice(place)) throw new Error("Choose the question and the place");
+      const answers: StemAnswer[] = [...s.answers, { answer, correct, repair: null, ...(place ? { place: { relation: place.relation, series: place.series } } : {}) }];
       // The check keeps every key back until the last word is written: the first key would teach the others.
       const phase: StemPhase = s.mode === "check" ? (answers.length < words.length ? "word" : "keys") : correct ? "key" : "repair";
       return { ...s, answers, phase };
@@ -217,12 +273,13 @@ export function advanceStem(s: StemSession, set: StemSet, ev: StemEvent): StemSe
     }
     case "repair:SKIP_REPAIR": return { ...s, phase: "key", answers: patchLast({ skipped: true }) };
     case "key:CONTINUE":
-      return { ...s, phase: s.answers.length < words.length ? "word" : stemLeft(s).length > 0 ? "again" : "transfer" };
+      return { ...s, phase: s.answers.length < words.length ? "word" : stemLeft(s).length > 0 ? "again" : afterWords };
     case "again:SUBMIT_AGAIN": {
       const answer = own(MAX_WORD), at = stemLeft(s)[0]!;
       return { ...s, phase: "again_key", again: [...s.again, { at, answer, correct: checkStemWord(words[at]!, answer) }] };
     }
-    case "again_key:CONTINUE": return { ...s, phase: stemLeft(s).length > 0 ? "again" : "transfer" };
+    case "again_key:CONTINUE": return { ...s, phase: stemLeft(s).length > 0 ? "again" : afterWords };
+    case "explain:SUBMIT_EXPLAIN": return { ...s, phase: "transfer", explain: own(MAX_TEXT) };
     case "keys:CONTINUE": return { ...s, phase: "transfer" };
     case "transfer:SUBMIT_TRANSFER": return { ...s, phase: "done", transfer: { answer: own(MAX_TEXT) } };
     default: throw new Error(`Event ${ev.type} does not belong to phase ${s.phase}`);
@@ -230,12 +287,13 @@ export function advanceStem(s: StemSession, set: StemSet, ev: StemEvent): StemSe
 }
 
 /** Right FIRST answers of a run, how many had the right ending on a wrong stem and – where the learner chooses the form – how many were the right word in another form. */
-export interface StemResult { right: number; of: number; stem: number; case?: number }
+export interface StemResult { right: number; of: number; stem: number; case?: number; /** Place sets, first run: cards laid right, out of the words that had them. */ cards?: number; cardsOf?: number }
 export function stemResult(s: Pick<StemSession, "answers" | "mode">, set: StemSet): StemResult {
   const { words } = stemPart(set, s.mode);
   const slips = s.answers.map((a, i) => a.correct ? null : stemSlip(words[i]!, a.answer, set.part));
   return { right: s.answers.filter(a => a.correct).length, of: s.answers.length, stem: slips.filter(x => x === "stem" || x === "glued").length,
-    ...(choosesForm(set) ? { case: slips.filter(x => x === "case").length } : {}) };
+    ...(choosesForm(set) ? { case: slips.filter(x => x === "case").length } : {}),
+    ...(isPlace(set) && s.mode === "discover" ? { cards: s.answers.filter((a, i) => a.place && samePlace(a.place, words[i]!)).length, cardsOf: s.answers.filter(a => a.place).length } : {}) };
 }
 
 /** The mission record of a finished learner run. Only first answers count; repairs and the last round stay out of it. */
@@ -244,7 +302,7 @@ export function stemMissionResult(s: StemSession, set: StemSet): MissionResult {
   if (s.preview) throw new TypeError("A reviewer preview is never learner evidence");
   if (s.phase !== "done" || !s.transfer) throw new TypeError("The run is not finished");
   const r = stemResult(s, set);
-  return { taskId: set.id, grammarTag: `st ${s.mode === "check" ? "d7" : "run"} w:${r.right}/${r.of} s:${r.stem}${r.case === undefined ? "" : ` c:${r.case}`}`,
+  return { taskId: set.id, grammarTag: `st ${s.mode === "check" ? "d7" : "run"} w:${r.right}/${r.of} s:${r.stem}${r.case === undefined ? "" : ` c:${r.case}`}${r.cards === undefined ? "" : ` b:${r.cards}/${r.cardsOf}`}`,
     firstAnswer: s.answers.map(a => a.answer).join(" · "), firstCorrect: r.right === r.of, secondAnswer: "", repairCorrect: null, transferText: s.transfer.answer };
 }
 /** Saves a finished run; the first run brings the set back for its check after 7 days. */
@@ -257,8 +315,8 @@ export function completeStem(state: LearnerState, s: StemSession, set: StemSet, 
 export function stemOutcomes(setId: string, attempts: LearnerState["attempts"]): { run: StemResult | null; check: StemResult | null } {
   const find = (kind: "run" | "d7"): StemResult | null => {
     for (const a of attempts) {
-      const m = a.taskId === setId ? /^st (run|d7) w:(\d+)\/(\d+) s:(\d+)(?: c:(\d+))?$/.exec(a.grammarTag) : null;
-      if (m && m[1] === kind) return { right: Number(m[2]), of: Number(m[3]), stem: Number(m[4]), ...(m[5] === undefined ? {} : { case: Number(m[5]) }) };
+      const m = a.taskId === setId ? /^st (run|d7) w:(\d+)\/(\d+) s:(\d+)(?: c:(\d+))?(?: b:(\d+)\/(\d+))?$/.exec(a.grammarTag) : null;
+      if (m && m[1] === kind) return { right: Number(m[2]), of: Number(m[3]), stem: Number(m[4]), ...(m[5] === undefined ? {} : { case: Number(m[5]) }), ...(m[6] === undefined ? {} : { cards: Number(m[6]), cardsOf: Number(m[7]) }) };
     }
     return null;
   };
@@ -267,8 +325,8 @@ export function stemOutcomes(setId: string, attempts: LearnerState["attempts"]):
 
 /** An unfinished learner run kept on this device: the learner's own events, replayed on restore (as in guided discovery). */
 export interface StemDraft { setId: string; mode: StemMode; reviews: number; events: StemEvent[]; value: string; savedAt: string }
-const EVENTS = ["SUBMIT_WORD", "SUBMIT_REPAIR", "SKIP_REPAIR", "SUBMIT_AGAIN", "CONTINUE", "SUBMIT_TRANSFER"];
-const MAX_EVENTS = STEM_WORDS * 5 + 1;                                         // every word: first, repair, on, again, on; then the text
+const EVENTS = ["SUBMIT_WORD", "SUBMIT_REPAIR", "SKIP_REPAIR", "SUBMIT_AGAIN", "CONTINUE", "SUBMIT_EXPLAIN", "SUBMIT_TRANSFER"];
+const MAX_EVENTS = STEM_WORDS * 5 + 2;                                         // every word: first, repair, on, again, on; then the explanation (place sets) and the text
 export function replayStem(set: StemSet, mode: StemMode, events: unknown): StemSession | null {
   if (!Array.isArray(events) || events.length > MAX_EVENTS) return null;
   try {

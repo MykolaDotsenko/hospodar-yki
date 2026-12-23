@@ -5,7 +5,7 @@ import { courseUnits } from "./course.ts";
 import { exercises } from "./cloze.ts";
 import { formChecksDue, formView } from "./formChecks.ts";
 import { showsDraft } from "./release.ts";
-import { familyStems, governmentAll, governmentSets, objectAll, objectSets, STEM_GROUPS, stemAll, stemSets, TAG_STEMS, wordSets } from "./stemForms.ts";
+import { familyStems, governmentAll, governmentSets, objectAll, objectSets, placeAll, placeSets, STEM_GROUPS, stemAll, stemSets, TAG_STEMS, wordSets } from "./stemForms.ts";
 
 const card = (due: string, reviews = 1) => ({ stage: 1, due, reviews, failures: 0, lastCorrect: true, lastReviewed: null }) as unknown as LearnerState["cards"][string];
 
@@ -49,13 +49,15 @@ describe("«Основа слова»: the bank as learners meet it (finnish-mor
     const none = blankState(), today = "2026-12-23";
     expect(familyStems({ wrongByTag: { negation: 3, verb_type_4: 1, kpt: 2 } }, none, today)).toMatchObject({ set: { id: "st-lukea" }, due: false });
     expect(familyStems({ wrongByTag: { kpt: 2 } }, { cards: { "st-lukea": card("2026-12-30"), "st-kauppa": card("2026-12-23") } }, today)).toMatchObject({ set: { id: "st-kauppa" }, due: true });
-    expect(familyStems({ wrongByTag: { inessiivi: 2, elatiivi: 1 } }, none, today)).toBeNull();
+    expect(familyStems({ wrongByTag: { negation: 2, conditional: 1 } }, none, today)).toBeNull();
     expect(familyStems({ wrongByTag: { verb_type_4: 2 } }, { cards: { "st-tavata": card("2026-12-30") } }, today)).toBeNull();
     // a case a verb asks for: its own sets, never one about the stem
     expect(familyStems({ wrongByTag: { rektio_partitiivi: 2 } }, { cards: { "rk-pitaa": card("2026-12-30") } }, today)).toMatchObject({ set: { id: "rk-auttaa" }, due: false });
     // …and the form of the object: understood by meaning, so again its own sets
     expect(familyStems({ wrongByTag: { object: 2, plural: 1 } }, none, today)).toMatchObject({ set: { id: "ob-kesken" }, due: false });
-    for (const [tag, ids] of Object.entries(TAG_STEMS)) for (const id of ids) expect(id.slice(0, 3), `${tag} ${id}`).toBe(tag.startsWith("rektio_") ? "rk-" : tag === "object" ? "ob-" : "st-");
+    // …and the form of a place: the direction and the type of place, never the stem
+    expect(familyStems({ wrongByTag: { illatiivi: 2, elatiivi: 1 } }, none, today)).toMatchObject({ set: { id: "pa-unohtaa" }, due: false });
+    for (const [tag, ids] of Object.entries(TAG_STEMS)) for (const id of ids) expect(id.slice(0, 3), `${tag} ${id}`).toBe(tag.startsWith("rektio_") ? "rk-" : tag === "object" ? "ob-" : /tiivi$|siivi$/.test(tag) && tag !== "genetiivi" ? "pa-" : "st-");
   });
 });
 
@@ -95,5 +97,23 @@ describe("«Весь предмет чи частина»: the bank as learners 
       if (!s.mixed) expect(used.has(s.id), s.id).toBe(true);
     }
     expect(formChecksDue({ ...blankState(), cards: { "ob-kielto": card("2026-12-20") } }, "2026-12-23").map(f => f.id)).toEqual(["ob-kielto"]);
+  });
+});
+
+describe("«Де, звідки, куди»: the bank as learners meet it (contrast-uk-fi, explicit-context-grammar, IV2-04)", () => {
+  it("every set reaches learners proofread, has its seven-day check on the common list, and every set of one kind stands in the course", () => {
+    expect(placeSets.length).toBe(placeAll.length);
+    const used = new Set(courseUnits.flatMap(u => u.steps.flatMap(s => s.tasks.map(t => t.id))));
+    for (const s of placeSets) {
+      expect(showsDraft(s.id), s.id).toBe(false);
+      expect(formView(s.id)).toBe("meaning");
+      if (!s.mixed) expect(used.has(s.id), s.id).toBe(true);
+    }
+    expect(formChecksDue({ ...blankState(), cards: { "pa-turku": card("2026-12-20") } }, "2026-12-23").map(f => f.id)).toEqual(["pa-turku"]);
+  });
+  it("«Майстерня» offers the place set behind each of the six place cases, and one that really asks that case", () => {
+    const rel = { inessiivi: ["in", "inner"], elatiivi: ["from", "inner"], illatiivi: ["into", "inner"], adessiivi: ["in", "outer"], ablatiivi: ["from", "outer"], allatiivi: ["into", "outer"] };
+    for (const [tag, [relation, series]] of Object.entries(rel)) for (const id of TAG_STEMS[tag]!)
+      expect(wordSets.find(s => s.id === id)!.words.some(w => w.relation === relation && w.series === series), `${tag} ${id}`).toBe(true);
   });
 });

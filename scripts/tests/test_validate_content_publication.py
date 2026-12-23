@@ -208,6 +208,7 @@ class EditorCheckTests(unittest.TestCase):
         errors, stats = check(load_files())
         self.assertEqual([e for e in errors if "editor_check" in e], [])
         self.assertGreaterEqual(stats["editor_checked"], 0)
+        self.assertIn("learning/plans/course-v1.json", load_files())      # an edited course step needs a new marker too
 
 
 if __name__ == "__main__":

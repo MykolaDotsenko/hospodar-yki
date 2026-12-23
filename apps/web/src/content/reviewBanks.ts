@@ -11,6 +11,7 @@ import r08 from "../../../../learning/exercises/b1/grammar/r08-meaning-stems-ori
 import r08Later from "../../../../learning/exercises/b1/grammar/r08-new-sentences-v1.json";
 import structuredInput from "../../../../learning/exercises/b1/grammar/structured-input-v1.json";
 import objectCase from "../../../../learning/exercises/b1/grammar/object-case-v1.json";
+import placeCases from "../../../../learning/exercises/b1/grammar/place-cases-v1.json";
 import government from "../../../../learning/exercises/b1/grammar/verb-government-v1.json";
 import stemForms from "../../../../learning/exercises/b1/grammar/stem-forms-v1.json";
 import soundLength from "../../../../learning/exercises/b1/listening/sound-length-v1.json";
@@ -153,6 +154,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "stem-forms", title_uk: "Основа слова: що змінюється перед закінченням", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Основа слова»: перший прохід (тут); перевірка через 7 днів іде на нових словах набору", walk: { screen: "stem", perItem: true },
     ...rows(stemForms, "sets", `${B1}/grammar/stem-forms-v1.json`) },
+  { id: "place-cases", title_uk: "Де, звідки, куди: форми місця в реченнях", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Граматика → «Форма і значення» → «Де, звідки, куди»: перший прохід (тут); перевірка через 7 днів іде на нових реченнях без карток", walk: { screen: "stem", perItem: true },
+    ...rows(placeCases, "sets", `${B1}/grammar/place-cases-v1.json`) },
   { id: "verb-government", title_uk: "Дієслово вирішує відмінок: керування в реченнях", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Дієслово вирішує відмінок»: перший прохід (тут); перевірка через 7 днів іде на тих самих дієсловах у нових реченнях", walk: { screen: "stem", perItem: true },
     ...rows(government, "sets", `${B1}/grammar/verb-government-v1.json`) },
