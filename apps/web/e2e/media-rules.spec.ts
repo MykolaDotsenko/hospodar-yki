@@ -1,4 +1,4 @@
-import { openPictures, openVideoLesson } from "./helpers.ts";
+import { openPictures, openVideoLesson, throughSecondListen } from "./helpers.ts";
 import { expect, test, startRehearsal, type Page } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS } from "./helpers";
 
@@ -35,7 +35,7 @@ async function answerLesson(page: Page) {
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await throughSecondListen(page);
 }
 const listeningLine = async (page: Page) => {
   await page.goto("./");

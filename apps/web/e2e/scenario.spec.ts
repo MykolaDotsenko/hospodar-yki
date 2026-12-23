@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
+import { throughSecondListen } from "./helpers.ts";
 
 /** task-based: «Ціла справа» — one life situation per place, understand → say → write; done = own attempt, never a grade. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -30,6 +31,7 @@ test("whole task in a place: ordered steps, the first opens its lesson directly,
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
+  await throughSecondListen(page);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
 
@@ -66,6 +68,7 @@ test("whole task run (task-based): a role and goal; a purpose before understandi
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
+  await throughSecondListen(page);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
   await page.getByTestId("scenario-banner").getByRole("button", { name: "Назад до справи" }).click();
@@ -104,6 +107,7 @@ test("a completed scenario step can be revisited with its original purpose", asy
     await expect(choice).toBeChecked();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
+  await throughSecondListen(page);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
   await page.getByTestId("scenario-banner").getByRole("button", { name: "Назад до справи" }).click();
@@ -133,6 +137,7 @@ test("a step leads back to its whole task (task-based): save-and-exit returns to
     await choice.check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
+  await throughSecondListen(page);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   const done = page.locator(".feedback", { hasText: "Самостійні відповіді записано окремо" });
   await expect(done).toBeVisible();

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
+import { throughSecondListen } from "./helpers.ts";
 
 const PREDICTION = "Luulen, että puhutaan vesikatkosta ja korjaustöistä.";
 async function choose(page: Page) {
@@ -22,7 +23,7 @@ async function answerAll(page: Page) {
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
     if (i < 3) await expect(page.getByText(`Питання ${i + 2} з 4`)).toBeVisible();
-    else await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+    else await throughSecondListen(page);
   }
 }
 test("LEARN Listening: exact prediction survives reload; no first answer or key shown early", async ({ page }) => {
@@ -60,7 +61,7 @@ test("LEARN Listening: exact prediction survives reload; no first answer or key 
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
     if (i < 3) await expect(page.getByText(`Питання ${i + 2} з 4`)).toBeVisible();
-    else await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+    else await throughSecondListen(page);
   }
   await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();

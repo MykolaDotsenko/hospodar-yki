@@ -1,5 +1,5 @@
 /** Listening lessons + their media, read from the single physical owners (learning/, assets/audio). */
-import { admitMedia, admitVideo, cueParagraphs, heldOutReadingIds, isVideoLesson, listeningParts, parseVttCues, printedText, shuffleOptions, validateListeningLesson, validWordGlosses, type ListeningLesson, type ReadingGloss, type TimeAnchor, type VttCue } from "@hospodar/domain";
+import { admitMedia, answerPassages, admitVideo, cueParagraphs, heldOutReadingIds, isVideoLesson, listeningParts, parseVttCues, printedText, shuffleOptions, validateListeningLesson, validWordGlosses, type ListeningLesson, type ReadingGloss, type TimeAnchor, type VttCue } from "@hospodar/domain";
 import sentenceStarts from "../../../../assets/audio/tts/harri/sentence-starts.json";
 import data from "../../../../learning/exercises/b1/audio-long/lessons.json";
 import courseData from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
@@ -204,6 +204,9 @@ for (const l of listeningLessons) {
   // Not enumerable: the parts are derived from the unit, they are not content — the unit's JSON (and so its content
   // hash, which the editor check is bound to) stays exactly what the repository file says.
   if (parts && mediaFor(l).audio) Object.defineProperty(l, "parts", { value: Object.freeze(parts), enumerable: false });
+  // The place of each answer, for a second listen after a miss (IV-04); derived in the same way, so not enumerable either.
+  const { audio, transcript } = mediaFor(l), passages = transcript ? answerPassages(transcript, l.questions, l.duration_seconds, anchorsFor(l)) : [];
+  if (audio && passages.length) Object.defineProperty(l, "passages", { value: Object.freeze(passages), enumerable: false });
 }
 
 /**

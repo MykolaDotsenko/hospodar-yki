@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
 import { readFileSync } from "node:fs";
-import { charsPerLine, allQuests } from "./helpers.ts";
+import { charsPerLine, allQuests, throughSecondListen } from "./helpers.ts";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -19,7 +19,7 @@ async function answerAll(page: Page) {
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
     if (i < 3) await expect(page.getByText(`Питання ${i + 2} з 4`)).toBeVisible();
-    else await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+    else await throughSecondListen(page);
   }
 }
 
@@ -248,7 +248,7 @@ test("saved theme recording (CURATED-09): a place's notice is a listening lesson
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await throughSecondListen(page);
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   await expect(page.locator(".transcript")).toContainText("Matkustajatiedote");
   const normal = await page.locator("audio").getAttribute("src");
@@ -289,7 +289,7 @@ test("evidence-guided-listening: only in the review after the answers, the trans
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await throughSecondListen(page);
   await expect(page.getByTestId("answer-places")).toHaveCount(0);                                 // keys first, places only with the text
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   const marks = page.getByTestId("answer-places").locator("mark");
@@ -334,7 +334,7 @@ test("where it is said, theme recordings: after the answers both questions of a 
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await throughSecondListen(page);
   await page.getByRole("button", { name: /Послухати ще раз із текстом/ }).click();
   const marks = page.getByTestId("answer-places").locator("mark");
   await expect(marks).toHaveCount(2);
@@ -383,7 +383,7 @@ test("first answers are honest evidence: the options are shown in a fixed per-qu
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await throughSecondListen(page);
   const verdicts = await page.locator(".skill-lines li strong").allInnerTexts();
   expect(verdicts).toHaveLength(4);
   expect(verdicts.filter(v => v === "Правильно").length).toBeLessThan(4);                  // the old «all right» is gone
@@ -464,7 +464,7 @@ test("listening in parts (UIO-02): chosen before the first answer; the recording
     await page.locator('input[name="lq"]').first().check();
     await page.getByRole("button", { name: "Відповісти" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+  await throughSecondListen(page);
   await expect(page.locator(".skill-lines li")).toHaveCount(4);
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Зберегти результат" }).click();
@@ -493,4 +493,88 @@ test("listening in parts: a real playback stops by itself in the pause after the
   expect(at.paused).toBe(true);
   expect(at.t).toBeGreaterThanOrEqual(end1!);
   expect(at.t).toBeLessThan(end1! + 0.56);                                                     // inside the half-second pause, before the next sentence
+});
+
+test("a missed answer sends the ear back to its place first (IV-04, prompted-self-repair): that stretch plays and stops by itself, no text or key; a second choice, then the key with its quote; only the first answers count", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  await startedPlaying(page);
+  await page.getByRole("button", { name: "До питань" }).click();
+  // the third shown option of question 1 and the first of the others: misses and hits as they fall
+  const first: string[] = [];
+  for (let i = 0; i < 4; i++) {
+    await expect(page.getByText(`Питання ${i + 1} з 4`)).toBeVisible();
+    const pick = page.locator('input[name="lq"]').first();
+    first.push(await pick.locator("xpath=..").innerText());
+    await pick.check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  const step = page.getByTestId("second-listen"), heading = page.locator("h1");
+  await expect(heading).toHaveText(/^Послухай ще раз: питання \d$/);
+  await expect(heading).toBeFocused();
+  await expect(step).toContainText(/Ще не збігаються відповіді: \d|Одна відповідь ще не збігається/);
+  await expect(step).toContainText("друга не оцінюється");
+  const asked = Number((await heading.innerText()).match(/\d$/)![0]);
+  await expect(step).toContainText(first[asked - 1]!.trim());                                       // the own first answer is named, and is no option any more
+  await expect(page.locator('input[name="lq2"]')).toHaveCount(2);
+  await expect(page.locator(".learning-cue, .transcript, audio track")).toHaveCount(0);
+  await expect(step).not.toContainText("У записі");
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);            // the learner knows what missed: no restart
+  expect(await serious(page)).toEqual([]);
+  // The place: from its start, not from the start of the recording; the player stops at its end.
+  const audio = page.locator("audio");
+  await audio.evaluate((a: HTMLAudioElement) => { a.muted = true; });
+  await step.getByRole("button", { name: "Послухати це місце" }).click();
+  await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => !a.paused && a.currentTime > 5)).toBe(true);
+  const from = await audio.evaluate((a: HTMLAudioElement) => a.currentTime);
+  await expect(step.getByRole("button", { name: "Послухати це місце ще раз" })).toBeVisible();
+  await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.paused), { timeout: 40_000 }).toBe(true);
+  const stopped = await audio.evaluate((a: HTMLAudioElement) => [a.currentTime, a.duration] as const);
+  expect(stopped[0]).toBeGreaterThan(from + 1);
+  expect(stopped[0]).toBeLessThan(stopped[1] - 5);
+  // The choice being made and the step itself survive a reload.
+  await page.locator('input[name="lq2"]').first().check();
+  const second = (await page.locator('input[name="lq2"]').first().locator("xpath=..").innerText()).trim();
+  await page.getByRole("button", { name: "Зберегти та вийти" }).click();
+  await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
+  await page.reload();
+  await page.getByTestId("nav-listening").click();
+  await expect(heading).toHaveText(`Послухай ще раз: питання ${asked}`);
+  await expect(page.locator('input[name="lq2"]').first()).toBeChecked();
+  await step.getByRole("button", { name: "Відповісти ще раз" }).click();
+  const outcome = page.getByTestId("second-outcome");
+  await expect(outcome).toBeFocused();                                                              // the form is gone: the focus is on what came out
+  const key = (await outcome.locator(".learning-cue").innerText()).trim();
+  await expect(outcome).toContainText(second === key ? "Тепер правильно." : "Знову ні.");
+  await expect(outcome).toContainText("У записі: «");
+  await expect(page.locator(".transcript")).toHaveCount(0);
+  expect(await serious(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await step.getByRole("button", { name: /^Далі/ }).click();
+  await throughSecondListen(page);
+  const row = page.locator(".skill-lines li").nth(asked - 1);
+  await expect(row).toContainText("Ще не так · твоя відповідь:");                                    // the first answer stays what it was
+  if (second === key) await expect(row).toContainText("з другого разу на слух — правильно"); else await expect(row).not.toContainText("з другого разу");
+  const hits = await page.locator(".skill-lines li strong", { hasText: "Правильно" }).count();
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
+  await page.goto("./");
+  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText(`${hits} з 4 перевірених відповідей`);
+});
+
+test("starting the recording again while a question is open keeps the choice already made; only sending it moves on", async ({ page }) => {
+  await open(page);
+  await startedPlaying(page);
+  await page.getByRole("button", { name: "До питань" }).click();
+  await expect(page.getByText("Питання 1 з 4")).toBeVisible();
+  const pick = page.locator('input[name="lq"]').nth(1);
+  await pick.check();
+  await startedPlaying(page);                                                                       // to make sure, before sending
+  await expect(page.getByText("Чернетку підтверджено в сховищі пристрою.")).toBeVisible();
+  await expect(pick).toBeChecked();
+  await page.getByRole("button", { name: "Показати текст (підтримка)" }).click();
+  await expect(page.locator(".transcript")).toBeVisible();
+  await expect(pick).toBeChecked();
+  await expect(page.getByText("Питання 1 з 4")).toBeVisible();
 });
