@@ -9,16 +9,17 @@
  *   3. grammar items scheduled for today
  *   4. a form the learner worked out a week ago, now on new sentences and without the rule (corpusDiscovery.ts, structuredInput.ts)
  *   5. a later own recall the learner was given at the end of a mission — external source or live voice + photo (the day it named has come)
- *   6. a course unit finished a week ago comes back with a new situation (course.ts; only while the learner follows the course)
- *   7. the next step of the course, while the learner follows it (LEARN-02: an explicit choice, like the focus below)
- *   8. brand-new learner → the short starting diagnostic
- *   9. without the course: the skill the learner chose as «фокус навчання» (MODE-05, LEARN-03, changeable any time);
+ *   6. another photo of a place described a week ago (pictureRepeat.ts)
+ *   7. a course unit finished a week ago comes back with a new situation (course.ts; only while the learner follows the course)
+ *   8. the next step of the course, while the learner follows it (LEARN-02: an explicit choice, like the focus below)
+ *   9. brand-new learner → the short starting diagnostic
+ *  10. without the course: the skill the learner chose as «фокус навчання» (MODE-05, LEARN-03, changeable any time);
  *      without a focus, a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity)
  * Deterministic, explainable, never a level or readiness estimate. The learner can always choose something else.
  */
 import { skillTotals, type LearnerState, type Skill } from "./learner.ts";
 
-export type TodayKind = "delayed_check" | "word_review" | "phrase_review" | "grammar_review" | "form_check" | "own_recall" | "course_return" | "course_step" | "diagnostic" | "skill_practice";
+export type TodayKind = "delayed_check" | "word_review" | "phrase_review" | "grammar_review" | "form_check" | "own_recall" | "photo_repeat" | "course_return" | "course_step" | "diagnostic" | "skill_practice";
 export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "week_later" | "chosen_course" | "start_here" | "never_practised" | "least_practised" | "chosen_focus";
 export interface TodayAction { kind: TodayKind; reason: TodayReason; count: number; skill: Skill | null }
 export interface TodayInput {
@@ -27,6 +28,8 @@ export interface TodayInput {
   wordsDue?: number;
   /** Later own recalls open today (externalRecallsDue + pictureRecallsDue; laterRecall.ts). */
   recallsDue?: number;
+  /** Places whose photo mission comes back today with another photo (pictureRepeatsDue). */
+  photoRepeatsDue?: number;
   /** Any saved LEARN evidence at all (missions, practice, diagnostic). */
   hasAnyEvidence: boolean;
   practice: Record<Skill, number>;
@@ -80,6 +83,7 @@ export function todayPlan(input: TodayInput): TodayAction[] {
   if (count(input.grammarDue)) plan.push({ kind: "grammar_review", reason: "scheduled_today", count: count(input.grammarDue), skill: null });
   if (count(input.formChecksDue ?? 0)) plan.push({ kind: "form_check", reason: "week_later", count: count(input.formChecksDue ?? 0), skill: null });
   if (count(input.recallsDue ?? 0)) plan.push({ kind: "own_recall", reason: "named_day", count: count(input.recallsDue ?? 0), skill: null });
+  if (count(input.photoRepeatsDue ?? 0)) plan.push({ kind: "photo_repeat", reason: "week_later", count: count(input.photoRepeatsDue ?? 0), skill: null });
   if (input.course && count(input.course.returnsDue)) plan.push({ kind: "course_return", reason: "week_later", count: count(input.course.returnsDue), skill: null });
   const courseLeads = !!input.course?.hasStep;
   if (courseLeads) plan.push({ kind: "course_step", reason: "chosen_course", count: 0, skill: null });

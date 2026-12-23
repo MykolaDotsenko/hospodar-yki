@@ -3,12 +3,14 @@
  * A1.3–B1.1), joined with rights-admitted local photos and human recordings. No admitted photo or recording → the
  * mission is not offered. Both run the same flow: own first answer (frozen) → models → a new situation without them.
  */
-import { validatePictureLesson, type PictureLesson } from "@hospodar/domain";
+import { knownTaskIds, situationDone, validatePictureLesson, type LearnerState, type PictureBank, type PictureLesson } from "@hospodar/domain";
 import data from "../../../../learning/exercises/a1/image-led/lessons.json";
 import voiced from "../../../../learning/exercises/a1/audio-visual/lessons.json";
 import { illustrations, openRecordings, pictures } from "./media.ts";
 import { builtFrom, learnerPool } from "./release.ts";
 import { photoWordsFor } from "./photoWords.ts";
+import { PICTURE_MISSION_PLACE } from "./pictureMissionPlaces.ts";
+import { photoSituations } from "./photoSituations.ts";
 
 interface VoiceLesson {
   lesson_id: string; level: string; title_uk: string; image_id: string; audio_id: string; audio_relation_uk: string;
@@ -51,3 +53,13 @@ export const pictureMissions = [...byLevel(photoMissions), ...voiceMissions];
  */
 export const missionTitle = (m: { lesson: PictureLesson; picture: { alt_uk: string } }) =>
   m.lesson.title_uk || m.picture.alt_uk.split(/\.\s/)[0]!.replace(/\.\s*$/, "");
+
+/**
+ * What the return with another photo works on (domain pictureRepeat.ts): the missions, their life places and the photos
+ * this learner already met in «Фото → ситуація YKI», which shows many of the same photos.
+ */
+export function pictureBank(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">): PictureBank {
+  const known = knownTaskIds(state);
+  return { lessons: pictureMissions.map(m => m.lesson), placeOf: id => PICTURE_MISSION_PLACE[id] ?? null,
+    metImages: new Set(photoSituations.filter(x => situationDone(x.item, known)).map(x => x.item.image_id)) };
+}

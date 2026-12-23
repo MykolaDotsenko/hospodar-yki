@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { clearDeedNote, deedDoneOn, deedNote, discoveryStatus, everTried, externalRecall, pictureRecall, hospodarAtPlace, localDate, markDeed, placeParts, placeProgress, PLACE_PART_SHOWN_WHOLE, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type PlacePart, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
+import { clearDeedNote, deedDoneOn, deedNote, discoveryStatus, everTried, externalRecall, pictureRecall, pictureRepeatsDue, hospodarAtPlace, localDate, markDeed, placeParts, placeProgress, PLACE_PART_SHOWN_WHOLE, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type PlacePart, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
 import { onDeedsChanged, readDeeds, updateDeeds } from "../storage/deeds.ts";
 import { readScenarioChecks, updateScenarioChecks } from "../storage/scenarioChecks.ts";
 import { scenarioScriptFor } from "../content/scenarioScripts.ts";
@@ -11,7 +11,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { WarmUpBox } from "./WarmUp.tsx";
 import { countUk, whenUk } from "../ui/formatUk.ts";
 import { externalMissions } from "../content/externalMissions.ts";
-import { pictureMissions } from "../content/pictureMissions.ts";
+import { pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 
 const PART_UK: Record<PlacePart, { title: string; fi?: string }> = {
@@ -53,6 +53,8 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
     const m = q.view === "external" ? externalMissions.find(x => x.id === q.itemId) : undefined;
     return m ? externalRecall(m, state, today) : null;
   };
+  /** The photo of this place that comes back today in place of one described a week ago (pictureRepeat.ts). */
+  const newPhoto = pictureRepeatsDue(pictureBank(state), state, today).find(r => r.place === id)?.next.lesson_id ?? null;
   const away = (q: Quest) => q.view !== "pictures" ? "без зразка"
     : pictureMissions.find(x => x.lesson.lesson_id === q.itemId)?.audio ? "без фото, запису й зразка" : "без фото й зразка";
   /** The scenes of a filmed conversation: their record is a mission card (discoveryStatus), not a diagnostic answer. */
@@ -65,6 +67,7 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
     const r = recallOf(q);
     if (r?.state === "due") return `ти вже пробував(ла) · сьогодні — з пам'яті, ${away(q)}`;
     if (r?.state === "upcoming") return `ти вже пробував(ла) · з пам'яті — ${whenUk(r.opens, today)}`;
+    if (q.view === "pictures" && q.itemId === newPhoto) return "ще не пробував(ла) · сьогодні — нове фото на знайому тему";
     if (q.view !== "practice") return tried(q.taskPrefix ?? q.itemId) ? "ти вже пробував(ла)" : "ще не пробував(ла)";
     const ids = practiceIdsOf(id, q.practiceKind!);
     return `${countUk(ids.length, ["картка", "картки", "карток"])} · пройдено ${ids.filter(tried).length}`;
@@ -80,7 +83,7 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
   // The place by exam parts: one next quest per part, the rest one step away (placeParts).
   const parts = placeParts(place.quests, q => {
     if (q.view === "scenes") { const s = scenesOf(q); return { started: s.some(x => x.state !== "new"), finished: s.every(x => x.state !== "new"), due: s.some(x => x.state === "due") }; }
-    const due = recallOf(q)?.state === "due";
+    const due = recallOf(q)?.state === "due" || (q.view === "pictures" && q.itemId === newPhoto);
     if (q.view !== "practice") { const t = tried(q.taskPrefix ?? q.itemId); return { started: t, finished: t, due }; }
     const ids = practiceIdsOf(id, q.practiceKind!);
     return { started: ids.some(tried), finished: ids.every(tried), due };

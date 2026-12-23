@@ -2,7 +2,7 @@
  * Candidates for «План заняття» (packages/domain/src/sessionPlan.ts), built only from LEARN pools that already exclude
  * EXAM items and, in a release build, unpublished items (learnerPool). Nothing here is stored.
  */
-import { delayedTransferQueue, dueCards, externalRecallsDue, localDate, pictureRecallsDue, placeOfTask, practiceDue, skillRetentionQueue, skillRetentionTaskId, workshopStatus,
+import { delayedTransferQueue, dueCards, externalRecallsDue, localDate, pictureRecallsDue, pictureRepeatsDue, placeOfTask, practiceDue, skillRetentionQueue, skillRetentionTaskId, workshopStatus,
   type LearnerState, type SessionCandidates, type SessionTask, type YkiSkill } from "@hospodar/domain";
 import { exercises } from "./cloze.ts";
 import { spacedCards } from "./words.ts";
@@ -17,7 +17,7 @@ import { clinicItems } from "./writingClinic.ts";
 import { dialogues } from "./dialogues.ts";
 import { placeIndex } from "./places.ts";
 import { externalMissions } from "./externalMissions.ts";
-import { pictureMissions } from "./pictureMissions.ts";
+import { pictureBank, pictureMissions } from "./pictureMissions.ts";
 import { showsDraft } from "./release.ts";
 
 /** Editorial estimates in minutes, shown as «≈» (not measured): a reading text or a recording with its questions, a
@@ -71,7 +71,8 @@ export function sessionCandidates(state: LearnerState, now: Date = new Date()): 
   const weak = workshopStatus(state, FAMILIES, workshopItems, today).filter(w => w.isBottleneck && w.set.length > 0);
   const pick = weak.find(w => w.retestDue) ?? weak[0];
   return {
-    review: { delayed, phrases, grammar, forms: formChecksDue(state, today).map(f => f.id), recalls },
+    review: { delayed, phrases, grammar, forms: formChecksDue(state, today).map(f => f.id), recalls,
+      photos: pictureRepeatsDue(pictureBank(state), state, today).map(r => r.next.lesson_id) },
     weakSpot: pick ? { family: pick.family, retestDue: pick.retestDue, set: pick.set } : null,
     tasks: sessionTasks,
   };

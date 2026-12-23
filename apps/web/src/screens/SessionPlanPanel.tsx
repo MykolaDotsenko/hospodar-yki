@@ -44,12 +44,13 @@ function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = []): { ti
     // a due practice card is a phrase or task — or a word the learner marked in a text (named as a word)
     const words = b.items.filter(i => i.kind === "phrase" && wordCards.some(c => c.id === i.id)).length, phrases = n("phrase") - words;
     const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, phrases && `фрази — ${phrases}`, words && `мої слова — ${words}`, n("grammar") && `граматика — ${n("grammar")}`, n("form") && `форма на нових реченнях — ${n("form")}`,
-      n("recall") && `відповідь з пам'яті — ${n("recall")}`].filter(Boolean);
+      n("recall") && `відповідь з пам'яті — ${n("recall")}`, n("photo") && `нове фото — ${n("photo")}`].filter(Boolean);
     const why = [b.reasons.includes("DELAYED_CHECK_DUE")
       ? `${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"} — так видно, що справді залишилося в пам'яті` : null,
       b.reasons.includes("PHRASES_DUE") || b.reasons.includes("GRAMMAR_DUE") ? "настав запланований день повторення" : null,
       b.reasons.includes("FORM_CHECK_DUE") ? "минув тиждень, відколи ти розбирав(ла) форму" : null,
-      b.reasons.includes("RECALL_DUE") ? `настав день, який назвало завдання ${recallKinds(b)}` : null].filter(Boolean).join("; ");
+      b.reasons.includes("RECALL_DUE") ? `настав день, який назвало завдання ${recallKinds(b)}` : null,
+      b.reasons.includes("PHOTO_REPEAT_DUE") ? "минув тиждень після фото на цю тему" : null].filter(Boolean).join("; ");
     return { title: `Повтори: ${parts.join(", ")}`, place: null,
       why: `Чому зараз: ${why}.${b.later > 0 ? ` Ще ${b.later} — іншим разом, надолужувати не треба.` : ""}` };
   }
@@ -104,6 +105,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
     if (next.kind === "form") return go(formView(next.id), next.id);
     // `<mission>-later`: straight into the recall, on the screen of its mission's kind
     if (next.kind === "recall") return go(pictureMissions.some(m => m.lesson.lesson_id === next.id) ? "pictures" : "external", next.done);
+    if (next.kind === "photo") return go("pictures", next.id);
     const t = taskInfo(next.id);
     if (t) go(t.view, t.id);
   }

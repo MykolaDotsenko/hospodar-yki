@@ -1,4 +1,4 @@
-import { wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, sameKindDue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+import { wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, sameKindDue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
   type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds, LIBRARY_LEVELS } from "@hospodar/domain";
 import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
@@ -21,7 +21,7 @@ import { spacedCards } from "../content/words.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
 import { externalMissions } from "../content/externalMissions.ts";
-import { pictureMissions } from "../content/pictureMissions.ts";
+import { missionTitle, pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import { Icon, type IconName } from "../ui/icons.tsx";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
 import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type PlanTarget } from "./SessionPlanPanel.tsx";
@@ -46,13 +46,15 @@ const SKILL_WHAT: Record<Skill, string> = {
 };
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
 
+/** A photo that comes back today in place of one described a week ago: its mission and the title of the earlier one. */
+type NewPhoto = { id: string; title: string; earlier: string };
 /** Later own recalls open today, by kind of mission; `first` is where the oldest one waits. */
 type RecallsDue = { external: number; pictures: number; first: "external" | "pictures" };
 
 /** What the learner reads for each recommended step: the action, why now, and the button. Never a level or a score. */
 /** `checkDays`: the delayed checks open today by day (dueCheckDays), so «why now» names the day and what is checked. */
 function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }, checkDays: readonly DueCheckDay[] = [],
-  moves: { back?: CourseMove; step?: CourseMove; form?: FormCheck } = {}, state: LearnerState | null = null): { title: string; titleFi?: string; why: string; cta: string; go: HomeTarget; move?: CourseMove; form?: FormCheck } {
+  moves: { back?: CourseMove; step?: CourseMove; form?: FormCheck; photo?: NewPhoto } = {}, state: LearnerState | null = null): { title: string; titleFi?: string; why: string; cta: string; go: HomeTarget; move?: CourseMove; form?: FormCheck; photo?: NewPhoto } {
   switch (a.kind) {
     case "delayed_check": return { title: "Сьогодні є відкладена перевірка: нове завдання без підказки.", go: "retention", cta: "Пройти",
       why: `Чому зараз: ${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"}. Так видно, що справді залишилося в пам'яті.` };
@@ -75,6 +77,8 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
         : recalls.external === 0 ? `Відповідай з пам'яті, без фото, запису й зразка: ${countUk(a.count, ["фото-місія", "фото-місії", "фото-місій"])} з живим голосом.`
         : `Відповідай з пам'яті, без джерела й зразка: ${countUk(a.count, ["місія", "місії", "місій"])} — ${recalls.external} із зовнішнім джерелом і ${recalls.pictures} з живим голосом.`,
       why: "Чому зараз: наприкінці місії завдання саме назвало цей день. Відповідь через кілька днів без підказок показує, що справді залишилося в пам'яті." };
+    case "photo_repeat": return { title: `Опиши нове фото: «${moves.photo!.title}».`, go: "pictures", cta: "Відкрити нове фото", photo: moves.photo,
+      why: `Чому зараз: минув тиждень після фото «${moves.photo!.earlier}». Та сама тема, але це фото ти ще не описував(ла), тож видно, що вже скажеш без прикладів.${a.count > 1 ? ` Таких фото зараз ${a.count}.` : ""}` };
     case "course_return": return { title: `Курс · ${unitName(moves.back!.unit)}: нова ситуація.`, go: "course", cta: "Відкрити нову ситуацію", move: moves.back,
       why: `Чому зараз: минув тиждень після блоку. Та сама тема, але без його текстів, — так видно, що залишилося в пам'яті.${a.count > 1 ? ` Таких тем зараз ${a.count}.` : ""}` };
     case "course_step": {
@@ -130,16 +134,19 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const recallsDue = externalDue.length + pictureDue.length;
   const recalls: RecallsDue = { external: externalDue.length, pictures: pictureDue.length,
     first: pictureDue.length > 0 && (externalDue.length === 0 || pictureDue[0]!.opens < externalDue[0]!.opens) ? "pictures" : "external" };
+  const photosBack = state ? pictureRepeatsDue(pictureBank(state), state) : [];
+  const titleOf = (id: string) => missionTitle(pictureMissions.find(m => m.lesson.lesson_id === id)!);
+  const photo = photosBack[0] && { id: photosBack[0].next.lesson_id, title: titleOf(photosBack[0].next.lesson_id), earlier: titleOf(photosBack[0].earlier.lesson_id) };
   // «Курс за темами» while the learner follows it: its open return and its next step lead the new tasks.
   const led = followedCourse(goals), kept = courseUnit(goals?.course?.at);
   const moves = state && led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }) : [];
   const back = moves.find(m => m.kind === "return"), step = moves.find(m => m.kind === "step");
   const openMove = (m: CourseMove) => { const t = courseTask(moveTasks(m, state!)[0]!.id); start(t.view, t.id, m.unit.id); };
   const formChecks = state ? formChecksDue(state) : [];
-  const plan = state ? todayPlan({ delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, practice, focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null,
+  const plan = state ? todayPlan({ delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, practice, focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null,
     hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
-  const [first, ...rest] = plan.map(a => describe(a, recalls, checkDays, { back, step, form: formChecks[0] }, state));
-  const act = (d: NonNullable<typeof first>) => d.move ? openMove(d.move) : d.form ? start(d.form.view, d.form.id) : go(d.go);
+  const [first, ...rest] = plan.map(a => describe(a, recalls, checkDays, { back, step, form: formChecks[0], photo }, state));
+  const act = (d: NonNullable<typeof first>) => d.move ? openMove(d.move) : d.form ? start(d.form.view, d.form.id) : d.photo ? start("pictures", d.photo.id) : go(d.go);
   const tileState = (skill: Skill) => {
     const q = skillQueue.find(x => x.skill === skill);
     const saved = practice[skill] ? `Збережено відповідей: ${practice[skill]}` : "Ще не тренувалося";
@@ -173,7 +180,7 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
     { id: "practice", icon: "practice", label: `Практика без підказки${practiceDueNow.length > 0 ? ` · повторити ${practiceDueNow.length}` : ""}`, note: "П'ять ситуацій поспіль, фрази, власна думка", to: "practice" },
     { id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" },
     { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${externalDue.length > 0 ? ` · з пам'яті сьогодні: ${externalDue.length}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
-    { id: "pictures", icon: "photo", label: `Фото-місії${pictureDue.length > 0 ? ` · з пам'яті сьогодні: ${pictureDue.length}` : ""}`, note: "Справжні місця у Фінляндії, деякі — з живим голосом", to: "pictures" },
+    { id: "pictures", icon: "photo", label: `Фото-місії${pictureDue.length > 0 ? ` · з пам'яті сьогодні: ${pictureDue.length}` : ""}${photosBack.length > 0 ? ` · нове фото сьогодні: ${photosBack.length}` : ""}`, note: "Справжні місця у Фінляндії, деякі — з живим голосом", to: "pictures" },
     { id: "media", icon: "media", label: "Медіатека", note: "Живі голоси й відео з джерелами", to: "media" },
     { id: "diagnostic", icon: "start", label: state && diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" },
   ];

@@ -1261,3 +1261,12 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **What guards it:** `apps/web/src/content/optionCues.test.ts` measures 13 banks. «Take the longest» and «take the shortest» may be right in at most 42 % of the questions of a bank (chance is 33 %), a key may be 1.3 times longer than the rest in at most 15 %, and absolute words may not mark the wrong options.
 - **What it does not guard:** whether a wrong option is believable. That was read by an AI language editor who first solved the questions with the text (round `2026-12-23-vaihtoehdot`).
 - **Limits:** no learner has answered these questions. Evidence and counter-evidence: `research/pedagogy/26-global-effective-language-learning-2026-10.md` §12.
+
+## 23.12.2026: a photo mission returns with another photo (IV-REQ-06, IV-06; method `spaced-retrieval`)
+
+- **Rule** (`packages/domain/src/pictureRepeat.ts`): seven days after the last photo mission of a life place, one photo of the same place that the learner has not met comes back. It is the photo nearest in level; of two equally near the harder one. A photo counts as met when any mission or a «Фото → ситуація YKI» task has shown it.
+- **One return per place:** six finished missions ask for one new photo, not six, and a new photo mission starts the week again. A mission that names its own day comes back from memory first; the week starts with that answer.
+- **Where it shows:** at the top of «Фото-місії», as a step of «Сьогодні» after the recalls from memory, in the review part of «План заняття» (≈5 minutes), in «Мій прогрес» with the next day, and in its place.
+- **At the end:** the learner's own first descriptions of the two photos stand side by side, each with its photo. No grade, no count, no word on which is better. The earlier text is not shown before that.
+- **Nothing new is stored:** the return is derived from the saved answers. When the earlier answer has left the kept history (120 records), nothing is offered.
+- **Limits:** the week is a design choice. «Я і моя історія» has no photo missions. No effect on writing or speaking is measured.

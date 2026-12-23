@@ -388,6 +388,10 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 .credit { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
 .note-form .field { margin-top: var(--space-sm); }
 .picture-figure { margin: var(--space-base) 0; max-width: 560px; }
+/* The learner's own two descriptions of two photos (PictureMissionScreen): under each other on a phone, side by side when there is room. */
+.two-descriptions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-base) var(--space-lg); align-items: start; }
+.two-descriptions h3 { margin-top: 0; }
+.own-description { white-space: pre-line; overflow-wrap: anywhere; }
 /* «Збільшити фото»: the photo at its own width inside its frame; the frame scrolls both ways, the page never sideways. */
 .photo-zoom.on { overflow: auto; max-height: 70vh; }
 .photo-zoom.on .media-img { max-width: none; }

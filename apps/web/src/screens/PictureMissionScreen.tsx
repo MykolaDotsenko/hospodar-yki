@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { addDiagnostic, localDate, pictureEarlierTransfer, pictureEvidence, pictureRecall, pictureRecallEvidence, pictureRecallSkill, pictureRecallSubject,
-  pictureReducer, pictureView, recallsOpenToday, startPicture, NORMAL_RATE, PICTURE_MAX_CHARS, SUPPORT_RATE,
+import { addDiagnostic, earlierDescription, localDate, pictureEarlierTransfer, pictureEvidence, pictureRecall, pictureRecallEvidence, pictureRecallSkill, pictureRecallSubject,
+  pictureReducer, pictureRepeatsDue, pictureView, recallsOpenToday, startPicture, NORMAL_RATE, PICTURE_MAX_CHARS, SUPPORT_RATE,
   glossBaseParts, glossMarks, markedWordIds, scheduleMarkedWords, type PhotoWords,
   type LearnerState, type MissionRecall, type PictureSession, type PictureEvent, knownTaskIds, restoreSituationDraft, situationDone } from "@hospodar/domain";
-import { missionTitle, pictureMissions } from "../content/pictureMissions.ts";
+import { missionTitle, pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import { picturePayload, validPictureDraft } from "../storage/pictureDraft.ts";
 import type { LearnerRepository, PictureDraftRow } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -18,7 +18,7 @@ import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { LaterRecallRun } from "../ui/LaterRecallRun.tsx";
 import { pictureRecallTexts, readPictureRecallDraft } from "../storage/practiceDrafts.ts";
-import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
+import { countUk, dateUk, daysUk, whenUk } from "../ui/formatUk.ts";
 import { LevelLists, type LevelRow } from "../ui/LevelLists.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
@@ -119,6 +119,8 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
   const done = knownTaskIds(snapshot.state);
   const today = localDate();
   const due = recallsOpenToday(pictureMissions, x => pictureRecallSubject(x.lesson), snapshot.state, today);
+  const byId = (id: string) => pictureMissions.find(x => x.lesson.lesson_id === id)!;
+  const newPhotos = pictureRepeatsDue(pictureBank(snapshot.state), snapshot.state, today).map(r => ({ next: byId(r.next.lesson_id), earlier: byId(r.earlier.lesson_id) }));
   const photoOnly = pictureMissions.filter(x => !x.audio), withVoice = pictureMissions.filter(x => x.audio);
   const row = (x: Mission) => (
     <li key={x.lesson.lesson_id}><button type="button" className="choice" data-opens={`mission:${x.lesson.lesson_id}`} onClick={() => setSelected(x)}>
@@ -143,6 +145,18 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
             <li key={x.lesson.lesson_id}><button type="button" className="choice" data-opens={`recall:${x.lesson.lesson_id}`} onClick={() => setRecall(x)}>
               <span>{missionTitle(x)}</span>
               <small>{x.lesson.level} · місію пройдено {dateUk(finished)} · {readPictureRecallDraft(x.lesson.lesson_id) ? "незавершена відповідь — продовжиться" : "відповісти з пам'яті"}</small>
+            </button></li>
+          ))}
+        </ul>
+      </section>}
+      {newPhotos.length > 0 && <section aria-labelledby="pm-new" data-testid="photo-repeats-due">
+        <h2 id="pm-new">Сьогодні — нове фото на знайому тему</h2>
+        <p className="muted">Минув тиждень після фото на цю тему. Опиши інше, якого ще не бачив(ла) у місіях. Наприкінці поруч стануть обидва твої описи.</p>
+        <ul className="choices" aria-label="Сьогодні — нове фото на знайому тему">
+          {newPhotos.map(({ next, earlier }) => (
+            <li key={next.lesson.lesson_id}><button type="button" className="choice" data-opens={`mission:${next.lesson.lesson_id}`} onClick={() => setSelected(next)}>
+              <span>{missionTitle(next)}</span>
+              <small>{next.lesson.level} · тиждень тому: {missionTitle(earlier)}</small>
             </button></li>
           ))}
         </ul>
@@ -203,6 +217,8 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   const [working, setWorking] = useState(false);
   const [status, setStatus] = useState<"idle" | "dirty" | "saving" | "saved" | "error">(initialDraft ? "saved" : "idle");
   const [error, setError] = useState<string | null>(null);
+  // Met for the first time in this run: only then the end compares it with an earlier photo (pictureRepeat.ts).
+  const [firstMeeting] = useState(() => !knownTaskIds(snapshot.state).has(`${lesson.lesson_id}-transfer`));
   const heading = useRef<HTMLHeadingElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [rate, setRate] = useState<number>(NORMAL_RATE);
@@ -429,9 +445,36 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
                   <span className="muted">Місія повернеться в цьому списку й у «Сьогодні» — {audio ? "без фото, запису, прикладів" : "без фото, прикладів"} і твоєї сьогоднішньої відповіді. Нагадувань поза застосунком не буде.</span></p>
               : <p data-testid="voice-later"><strong>Ідея на інший день — без прикладів:</strong> <span lang="fi">{v.later_fi}</span> <span className="muted">Нагадування не буде.</span></p>;
           })()}
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
         </div>
       )}
+      {s.phase === "done" && firstMeeting && <TwoDescriptions m={m} own={s.first} state={snapshot.state} />}
+      {s.phase === "done" && <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>}
+    </section>
+  );
+}
+
+/**
+ * The learner's own first descriptions of two photos of one place, the earlier at least a week old (domain
+ * earlierDescription): each beside its photo, both made before any model. A comparison for the learner — no grade, no
+ * count, no word on which is better. Nothing when there is no earlier photo.
+ */
+function TwoDescriptions({ m, own, state }: { m: Mission; own: string; state: LearnerState }) {
+  const e = earlierDescription(m.lesson, pictureBank(state), state);
+  const before = e && pictureMissions.find(x => x.lesson.lesson_id === e.lesson.lesson_id);
+  if (!e || !before) return null;
+  return (
+    <section aria-labelledby="pm-two" data-testid="two-descriptions">
+      <h2 id="pm-two">Два твої описи</h2>
+      <p>Обидва без прикладів. Порівняй сам(а): що сьогодні вдалося сказати, чого тоді не було? Чого ще бракує?</p>
+      <div className="two-descriptions">
+        {[{ when: `${daysUk(e.days)} тому`, x: before, text: e.text }, { when: "Сьогодні", x: m, text: own }].map(d => (
+          <div key={d.x.lesson.lesson_id}>
+            <h3>{d.when}</h3>
+            <PhotoFigure picture={d.x.picture} />
+            <p lang="fi" className="own-description">{d.text}</p>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
