@@ -19,5 +19,6 @@ These are real authoring files consumed by the Web MVP and validators, not catal
 | Human/synthetic listening and B1 recordings | [audio-training](b1/audio-training/README.md), [audio-long](b1/audio-long/README.md) |
 | Mock exam practice and diagnostics | [exam-patterns](b1/exam-patterns/README.md), [diagnostics](b1/diagnostics/) |
 | Video-based comprehension prompts | [video exercises](video/exercises.json) |
+| Listening lessons on videos of real speakers | [video lessons](video/video-lessons-v1.json) |
 
 The binary media files are physically under [assets](../../assets/README.md), not inside these lesson folders. IDs and versions are independent of file paths. Exams reveal no answers before finish; production speaking/writing remain ungraded without appropriate calibrated review. [Contribution policy](../CONTRIBUTING.md) · [contracts](../../docs/CONTRACTS.md).

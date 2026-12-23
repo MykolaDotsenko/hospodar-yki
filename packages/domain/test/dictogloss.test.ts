@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { dictoglossEvidence, dictoglossReducer, dictoglossView, markShared, nextDictoglossCue, parseVttCues, startDictogloss,
+import { dictoglossEvidence, dictoglossReducer, cueParagraphs, dictoglossView, markShared, nextDictoglossCue, parseVttCues, startDictogloss,
   DICTOGLOSS_MAX_LISTENS, type DictoglossSession } from "../src/index.ts";
 
 const vtt = readFileSync(new URL("../../../assets/audio/long/b1/b1long-03-verkkokaupan-palautus.vtt", import.meta.url), "utf8");
@@ -12,6 +12,17 @@ describe("dictogloss: listen to a segment (max twice) → reconstruct → compar
     expect(cues[0]).toMatchObject({ start: 0, text: expect.stringMatching(/^Sofia oli tilannut verkkokaupasta/) });
     expect(cues[1]!.start).toBeCloseTo(11.238, 3);
     expect(parseVttCues("WEBVTT\n\nNOTE x\n\nbroken --> line\ntext")).toEqual([]);
+  });
+  it("video captions: the cue ids `paragraph.line` join the lines into the paragraphs where the video may stop; cues without them stay as they are", () => {
+    const cap = "WEBVTT\n\n1.1\n00:00:01.000 --> 00:00:02.000\nHei,\n\n1.2\n00:00:02.000 --> 00:00:03.500\nolen Jenni.\n\n2.1\n00:00:04.000 --> 00:00:05.000\nAsun täällä.\n";
+    const lines = parseVttCues(cap);
+    expect(lines.map(c => c.id)).toEqual(["1.1", "1.2", "2.1"]);
+    expect(cueParagraphs(lines)).toEqual([{ start: 1, end: 3.5, text: "Hei, olen Jenni." }, { start: 4, end: 5, text: "Asun täällä." }]);
+    const plain = parseVttCues(vtt);
+    expect(plain.every(c => c.id === undefined)).toBe(true);
+    expect(cueParagraphs(plain)).toEqual(plain);
+    expect(cueParagraphs([])).toEqual([]);
+    expect(cueParagraphs([lines[0]!, plain[0]!])).toEqual([lines[0], plain[0]]);          // half-numbered: nothing is guessed
   });
   it("the transcript stays hidden until the own reconstruction; at most two listens; writing needs a listen first", () => {
     const cue = parseVttCues(vtt)[0]!;

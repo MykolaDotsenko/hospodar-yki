@@ -38,8 +38,10 @@ describe("media rights gate (AGENTS media rule)", () => {
     expect(["CC0-1.0", "CC0 1.0", "cc01.0"].map(normaliseLicence)).toEqual(["CC0 1.0", "CC0 1.0", "CC0 1.0"]);
     expect(admitMedia({ ...ok, license: "CC0-1.0" })).toMatchObject({ ok: true, licence: "CC0 1.0" });
   });
-  it("A11Y-03: a video is admitted only with a reviewed WebVTT caption file; the 3 open videos have none", () => {
-    for (const v of video) expect(admitVideo(v, (v as { captions_path?: string }).captions_path)).toMatchObject({ ok: false, reason: expect.stringContaining("WCAG 1.2.2") });
+  it("A11Y-03: a video is admitted only with a WebVTT caption file; each of the 3 open videos names its own", () => {
+    for (const v of video) expect(admitVideo(v, (v as { captions_path?: string }).captions_path)).toMatchObject({ ok: true });
+    for (const v of video) expect((v as { captions_path?: string }).captions_path).toBe(v.path.replace(/\.webm$/, ".fi.vtt"));
+    for (const v of video) expect(admitVideo(v, undefined)).toMatchObject({ ok: false, reason: expect.stringContaining("WCAG 1.2.2") });
     expect(admitVideo(video[0]!, "assets/video/open/jenni-puhekieli.fi.vtt")).toMatchObject({ ok: true });
     expect(admitVideo(video[0]!, "assets/video/../x.vtt")).toMatchObject({ ok: false });
     expect(admitVideo(video[0]!, "assets/video/open/x.srt")).toMatchObject({ ok: false });

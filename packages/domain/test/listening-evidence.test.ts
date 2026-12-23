@@ -38,6 +38,13 @@ describe("evidence-guided-listening: where each answer is said, only for the rev
     for (const bad of [[{ at: s3, seconds: 90 }, { at: s2, seconds: 40 }], [{ at: s2, seconds: 400 }], [{ at: s2, seconds: 50 }, { at: s3, seconds: 20 }], [{ at: s2, seconds: Number.NaN }]])
       expect(secondsAtPosition(s2, T.length, 100, bad)).toBeCloseTo((100 * s2) / T.length, 5);
   });
+  it("where it is said: in a long spoken sentence the replay starts at the caption line with the quote, not at the start of the sentence", () => {
+    const text = "Ja mä oon asunut paljon ulkomailla, ja mä oon huomannut paljon, et ihmiset on erilaisia siellä.";
+    const at = text.indexOf("et ihmiset"), q = { id: "x-q1", evidence_fi: "ihmiset on erilaisia" };
+    const place = (anchors: { at: number; seconds: number }[]) => answerPlaces(text, [q as never], 30, anchors)[0]!.seekSeconds;
+    expect(place([{ at: 0, seconds: 0 }, { at, seconds: 20 }])).toBe(19);
+    expect(place([{ at: 0, seconds: 0 }])).toBe(0);                                        // no closer moment known: the sentence
+  });
   it("where it is said: a slower or faster version of the recording says the sentence later or earlier — the replay is counted for the version that is playing", () => {
     const s2 = T.indexOf("Kulku"), s3 = T.indexOf("Ilmoita"), qs = [q("q1", "sisäpihan ovesta"), q("q5", "perjantaina")];
     const anchors = [{ at: 0, seconds: 0 }, { at: s2, seconds: 40 }, { at: s3, seconds: 90 }];

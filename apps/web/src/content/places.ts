@@ -7,7 +7,7 @@
  * Life goals and real-life deeds are Ukrainian editorial drafts (no Finnish answer keys); the app never
  * tracks the deeds (MOT-03). Status: draft, editorial.
  */
-import { buildPlaceIndex, buildScenario, placeOfTheme, PLACE_IDS, type ScenarioStep, type PlaceId, type PlaceItem, type PlacePart, type PracticeKind, type YkiSkill } from "@hospodar/domain";
+import { buildPlaceIndex, buildScenario, isVideoLesson, placeOfTheme, PLACE_IDS, type ScenarioStep, type PlaceId, type PlaceItem, type PlacePart, type PracticeKind, type YkiSkill } from "@hospodar/domain";
 import { readingItems } from "./reading.ts";
 import { dialogues } from "./dialogues.ts";
 import { clinicItems } from "./writingClinic.ts";
@@ -80,7 +80,7 @@ for (const l of listeningLessons) {
   const p = placeOfTheme((l as unknown as { topic?: string }).topic); if (!p) continue;      // literature stories belong to no place
   const prefix = questionPrefix(l.questions.map(q => q.id));
   indexItems.push({ itemId: prefix, place: p, skill: "listening" });
-  questsBy.get(p)!.push({ view: "listening", part: "listening", skill: "listening", itemId: l.id, taskPrefix: prefix, kindUk: "Аудіювання", title: l.title_fi, titleLang: "fi" });
+  questsBy.get(p)!.push({ view: "listening", part: "listening", skill: "listening", itemId: l.id, taskPrefix: prefix, kindUk: isVideoLesson(l) ? "Відео" : "Аудіювання", title: l.title_fi, titleLang: "fi" });
 }
 /** Practice kinds → the YKI skill they train; vocabulary and rektio cards train no single skill. */
 const PRACTICE_SKILL: Partial<Record<PracticeKind, YkiSkill>> = { paraphrase: "reading", reaction: "speaking", opinion: "speaking" };

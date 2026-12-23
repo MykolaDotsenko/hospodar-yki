@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { addDiagnostic, type LearnerState, type Skill } from "@hospodar/domain";
+import { addDiagnostic, hasDiagnosticEvidence, type LearnerState, type Skill } from "@hospodar/domain";
 import { mediaUnits, dialectRecordings, everydayRecordings, illustrations, librivoxWorks, pictures, segmentsOf, sourceTitle, videoQuestions, videos, videosWithoutCaptions } from "../content/media.ts";
+import { mediaFor, videoLessons } from "../content/listening.ts";
 import { externalLinks } from "../content/externalLinks.ts";
 import { learnMore } from "../content/learnMore.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
@@ -25,7 +26,9 @@ type OpenRecording = (typeof everydayRecordings)[number];
 const PICTURE_PROMPT_FI = "Kuvaile kuvaa: Missä paikka on? Mitä siellä voi tehdä? Mitä sinä tekisit siellä?";
 
 /** Licensed repo media. Every item: learner-started playback, visible credit + licence + source; notes saved ungraded. */
-export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
+export function MediaScreen({ repository, snapshot, onSaved, onHome, onLesson, focus, back }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
+  /** Opens a video as a listening task: own answers first, the captions as help or afterwards. */
+  onLesson?: (lessonId: string) => void;
   /** «echo»: opened from the speaking area — the first recording with an echo player, its phrases open, focus on them. */
   focus?: "echo" | null;
   back?: { label: string; go: () => void } }) {
@@ -116,24 +119,40 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, focus, back
 
         {tab === "video" && (
           <>
-            {videos.length === 0 && <p>Відео відтворюються лише з перевіреними субтитрами (доступність, WCAG 1.2.2). Поки що жодне відео їх не має.</p>}
+            {videos.length === 0 && <p>Відео відтворюються лише з субтитрами (доступність, WCAG 1.2.2). Поки що жодне відео їх не має.</p>}
             <ul className="media-grid">
-              {videos.map(v => (
+              {videos.map(v => {
+                // A video with a task is first watched as that task: with its captions on here, the later answers would
+                // no longer be the learner's own listening. Afterwards it is free to watch again.
+                const lesson = onLesson ? videoLessons.find(l => l.video_id === v.id) : undefined;
+                if (lesson && !lesson.questions.every(q => hasDiagnosticEvidence(snapshot.state, q.id))) return (
+                  <li key={v.id} className="media-card" data-testid={`video-task-${v.id}`}>
+                    <h3 lang="fi">{lesson.title_fi}</h3>
+                    <p className="muted">{lesson.level_target} · {durationUk(v.duration_seconds)} · {lesson.voice_uk}</p>
+                    {lesson.poster_path && <img src={mediaFor(lesson).poster ?? undefined} alt="" width={640} height={360} loading="lazy" className="media-img" />}
+                    <p>Спершу подивися як завдання: власні відповіді, потім ключі, субтитри й текст. Після цього відео відкрите й тут.</p>
+                    <div className="actions"><button type="button" className="btn" onClick={() => onLesson!(lesson.id)}>Дивитися із завданням</button></div>
+                    <CreditLine c={v.credit} />
+                  </li>
+                );
+                return (
                 <li key={v.id} className="media-card">
-                  <h3 lang="fi">{sourceTitle(v.credit.source, v.id)}</h3>
+                  <h3 lang="fi">{lesson?.title_fi ?? sourceTitle(v.credit.source, v.id)}</h3>
                   <p className="muted">{durationUk(v.duration_seconds)} · фінські субтитри</p>
-                  <video className="media-video" controls preload="none" src={v.url} aria-label={`Відео: ${sourceTitle(v.credit.source, v.id)}`}>
+                  <video className="media-video" controls preload="none" src={v.url} poster={(lesson && mediaFor(lesson).poster) ?? undefined} width={640} height={360} playsInline
+                    aria-label={`Відео: ${lesson?.title_fi ?? sourceTitle(v.credit.source, v.id)}`}>
                     <track kind="captions" srcLang="fi" label="Suomi" src={v.captions} default />
                   </video>
                   <CreditLine c={v.credit} />
                   <VideoQuestions id={v.id} />
                   {note(`media-${v.id}`, "listening", videoQuestions(v.id).length ? "Твої відповіді на питання (фінською, без оцінки)" : "Що ти зрозумів(ла)? (фінською, без оцінки)")}
                 </li>
-              ))}
+                );
+              })}
               {videosWithoutCaptions.map(v => (
                 <li key={v.id} className="media-card unavailable">
                   <h3 lang="fi">{sourceTitle(v.credit?.source ?? null, v.id)}</h3>
-                  <p><strong>Поки недоступне тут:</strong> немає перевірених субтитрів. Відео з'явиться, коли субтитри підготує й перевірить редактор.</p>
+                  <p><strong>Поки недоступне тут:</strong> немає субтитрів. Відео з'явиться, коли вони будуть готові.</p>
                   {v.credit?.source && <p><a href={v.credit.source} target="_blank" rel="noopener noreferrer">Подивитися на сайті джерела ↗</a></p>}
                   {v.credit && <CreditLine c={v.credit} />}
                   <VideoQuestions id={v.id} />

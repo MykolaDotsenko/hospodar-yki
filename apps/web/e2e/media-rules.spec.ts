@@ -1,4 +1,4 @@
-import { openPictures } from "./helpers.ts";
+import { openPictures, openVideoLesson } from "./helpers.ts";
 import { expect, test, type Page } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS } from "./helpers";
 
@@ -204,6 +204,22 @@ test("media rules · EXAM listening: quiet until started, no browser speed menu,
   await expect.poll(() => rate(page)).toBe(1);
   await expect(page.locator(".transcript, track")).toHaveCount(0);
   await expect(page.getByText(/Kuuntelukertoja ei rajoiteta · harjoitussääntö/)).toBeVisible();      // unlimited replay stays labelled practice
+});
+
+test("media rules · video lesson: quiet and nothing loaded until started; the browser's speed menu and captions stay off; a slower speed waits until the help is saved", async ({ page }) => {
+  const asked: string[] = [];
+  page.on("request", r => { if (/\.(webm|vtt)(\?|$)/.test(r.url())) asked.push(r.url()); });
+  await openVideoLesson(page, /Claes esittelee itsensä/);
+  expect(await quiet(page)).toBe(true);
+  const video = page.locator("video");
+  await expect(video).toHaveAttribute("controlslist", /noplaybackrate/);
+  await expect(video.locator("track")).toHaveCount(0);
+  expect(await video.evaluate(v => (v as HTMLVideoElement).preload)).toBe("none");
+  expect(asked).toEqual([]);
+  await video.evaluate(v => { (v as HTMLVideoElement).playbackRate = 0.5; });
+  await expect(page.getByText(/З підтримкою відповіді зберігаються без оцінки/)).toBeVisible();
+  await expect.poll(() => video.evaluate(v => (v as HTMLVideoElement).playbackRate)).toBe(0.75);
+  await expect(page.locator(".transcript, track")).toHaveCount(0);                                 // slower is not text
 });
 
 test("media rules · media library: every recording and video is quiet and loads nothing until the learner starts it", async ({ page }) => {

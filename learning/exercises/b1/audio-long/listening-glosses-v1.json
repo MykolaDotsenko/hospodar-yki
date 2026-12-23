@@ -375,6 +375,165 @@
         "round": "2026-12-22-course",
         "content_hash": "sha256:c204f9fa599bddd4de642f68cb25b0180869041405092374d6497c88e24634d6"
       }
+    },
+    {
+      "id": "gloss-video-jenni",
+      "lesson_id": "video-jenni",
+      "glosses": [
+        {
+          "term_fi": "niinku",
+          "gloss_uk": "ніби, типу (заповнює паузу)",
+          "base_uk": "niin kuin — як, ніби"
+        },
+        {
+          "term_fi": "hiljaisia",
+          "gloss_uk": "тихі, мовчазні",
+          "base_uk": "hiljainen — тихий"
+        },
+        {
+          "term_fi": "hirveesti",
+          "gloss_uk": "страшенно, дуже",
+          "base_uk": "hirveästi — жахливо, дуже"
+        },
+        {
+          "term_fi": "ilkeitä",
+          "gloss_uk": "злі, неприємні",
+          "base_uk": "ilkeä — злий, неприємний"
+        },
+        {
+          "term_fi": "törkeä",
+          "gloss_uk": "груба, нахабна",
+          "base_uk": "törkeä — грубий, нахабний"
+        },
+        {
+          "term_fi": "mielenkiintoinen",
+          "gloss_uk": "цікава",
+          "base_uk": "mielenkiintoinen — цікавий"
+        },
+        {
+          "term_fi": "kaikkialla",
+          "gloss_uk": "усюди",
+          "base_uk": "kaikkialla — усюди, скрізь"
+        },
+        {
+          "term_fi": "viisumi",
+          "gloss_uk": "віза",
+          "base_uk": "viisumi — віза"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-video",
+        "content_hash": "sha256:d293b4bdf62edc0489525255118c08f27debcd37ef8b8932aa7ba74429fa431d"
+      }
+    },
+    {
+      "id": "gloss-video-claes",
+      "lesson_id": "video-claes",
+      "glosses": [
+        {
+          "term_fi": "ammatiltani",
+          "gloss_uk": "за фахом (я)",
+          "base_uk": "ammatti — професія, фах"
+        },
+        {
+          "term_fi": "näytelmiä",
+          "gloss_uk": "п'єси",
+          "base_uk": "näytelmä — п'єса"
+        },
+        {
+          "term_fi": "eduskunnassa",
+          "gloss_uk": "у парламенті",
+          "base_uk": "eduskunta — парламент Фінляндії"
+        },
+        {
+          "term_fi": "puheenjohtaja",
+          "gloss_uk": "голова (партії)",
+          "base_uk": "puheenjohtaja — голова (партії, зборів)"
+        },
+        {
+          "term_fi": "keskivaiheilla",
+          "gloss_uk": "у середині (періоду)",
+          "base_uk": "keskivaihe — середина, середній етап"
+        },
+        {
+          "term_fi": "edelleen",
+          "gloss_uk": "і далі, як і раніше",
+          "base_uk": "edelleen — і далі, досі"
+        },
+        {
+          "term_fi": "tilaisuuksissa",
+          "gloss_uk": "на заходах",
+          "base_uk": "tilaisuus — захід, подія, нагода"
+        },
+        {
+          "term_fi": "eläkkeellä",
+          "gloss_uk": "на пенсії",
+          "base_uk": "eläke — пенсія"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-video",
+        "content_hash": "sha256:ccd88245ce182ed33d69313006b2c9a141f7a29329d5576b34dde4bbb7df9d6a"
+      }
+    },
+    {
+      "id": "gloss-video-kinola",
+      "lesson_id": "video-kinola",
+      "glosses": [
+        {
+          "term_fi": "valmistui",
+          "gloss_uk": "було збудовано",
+          "base_uk": "valmistua — ставати готовим, закінчувати навчання"
+        },
+        {
+          "term_fi": "valkokangas",
+          "gloss_uk": "екран у кінотеатрі",
+          "base_uk": "valkokangas — кіноекран"
+        },
+        {
+          "term_fi": "vinoon",
+          "gloss_uk": "навскіс",
+          "base_uk": "vino — косий, похилий"
+        },
+        {
+          "term_fi": "konehuone",
+          "gloss_uk": "кінобудка, де стоять проєктори",
+          "base_uk": "konehuone — апаратна, машинне відділення"
+        },
+        {
+          "term_fi": "näyttämönä",
+          "gloss_uk": "як сцену",
+          "base_uk": "näyttämö — сцена театру"
+        },
+        {
+          "term_fi": "rakennuttaja",
+          "gloss_uk": "замовник будівництва",
+          "base_uk": "rakennuttaja — той, хто замовляє будівництво"
+        },
+        {
+          "term_fi": "säätiö",
+          "gloss_uk": "фонд",
+          "base_uk": "säätiö — фонд, фундація"
+        },
+        {
+          "term_fi": "Sokeitten",
+          "gloss_uk": "сліпих (фонд сліпих)",
+          "base_uk": "sokea — сліпий, незрячий"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-video",
+        "content_hash": "sha256:3c0670164a9b1dd86a9f41b77108bfed9e3bf77b316016d8a1aca4c851d7e39e"
+      }
     }
   ]
 }

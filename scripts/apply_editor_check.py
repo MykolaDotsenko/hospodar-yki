@@ -63,6 +63,7 @@ ROWS: dict[str, object] = {
     "learning/exercises/grammar/tenses/lessons.json": ["exercises", "lessons"],
     "learning/exercises/grammar/time-and-clock/lessons.json": ["exercises", "examples"],
     "learning/exercises/video/exercises.json": "items",
+    "learning/exercises/video/video-lessons-v1.json": "lessons",
     f"{B1}/masterclasses/lessons.json": "lessons",
     "sources/audio/oph-adult-spoken-finnish-2026-10.json": "items",
     "sources/learning/a2-b1-verified-source-missions-2026-10.json": "items",

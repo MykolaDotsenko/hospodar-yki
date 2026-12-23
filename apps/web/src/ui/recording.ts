@@ -9,7 +9,7 @@ export type RecordingProblem = "unsupported" | "offline_missing" | "failed";
 
 const MIME: Record<string, string> = {
   ogg: "audio/ogg; codecs=vorbis", oga: "audio/ogg; codecs=vorbis", opus: "audio/ogg; codecs=opus",
-  mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4",
+  mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4", webm: "video/webm; codecs=\"vp9, opus\"",
 };
 const extension = (src: string) => /\.([a-z0-9]+)(?:[?#].*)?$/i.exec(src)?.[1]?.toLowerCase() ?? null;
 
@@ -37,7 +37,7 @@ export async function recordingProblem(src: string, env: RecordingEnv): Promise<
 
 function browserEnv(): RecordingEnv {
   return {
-    canPlayType: mime => document.createElement("audio").canPlayType(mime),
+    canPlayType: mime => document.createElement(mime.startsWith("video/") ? "video" : "audio").canPlayType(mime),
     online: navigator.onLine,
     // The service worker answers media from its offline cache; without the Cache API nothing can be saved offline.
     cached: async url => {
@@ -80,10 +80,11 @@ export function recordingProblemUk(problem: RecordingProblem, src: string): stri
 }
 
 /** How to avoid it next time — null when retrying now is the whole answer. */
-export function recordingNextTimeUk(problem: RecordingProblem): string | null {
+export function recordingNextTimeUk(problem: RecordingProblem, src = ""): string | null {
   switch (problem) {
     case "unsupported": return "Слухати можна в іншому браузері — наприклад, Firefox або Chrome.";
-    case "offline_missing": return "Щоб слухати без інтернету, збережи аудіо заздалегідь: «Офлайн-доступ» на головній.";
+    case "offline_missing": return extension(src) === "webm" ? "Щоб дивитися без інтернету, збережи відео заздалегідь: «Офлайн-доступ» на головній."
+      : "Щоб слухати без інтернету, збережи аудіо заздалегідь: «Офлайн-доступ» на головній.";
     case "failed": return null;
   }
 }

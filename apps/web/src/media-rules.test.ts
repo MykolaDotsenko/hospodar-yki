@@ -41,6 +41,7 @@ const E2E = "media rules ·";
 /** Every raw media element in the app, with its context and why it is not the shared task player. */
 const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: string; why: string }[] = [
   { file: "ui/TaskAudio.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} LEARN listening`, why: "the shared task player itself" },
+  { file: "ui/TaskAudio.tsx", tag: "video", context: "learn-task", e2e: `${E2E} video lesson`, why: "the shared task player with a picture: a real speaker on video; its captions only as recorded help or after the answers" },
   { file: "screens/DictoglossRun.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} dictogloss`, why: "no controls; one segment, started only by the learner's button, at most twice" },
   { file: "screens/MediaScreen.tsx", tag: "video", context: "library", e2e: `${E2E} media library`, why: "watching outside a task" },
   { file: "screens/MediaScreen.tsx", tag: "audio", context: "library", e2e: `${E2E} media library`, why: "listening outside a task" },

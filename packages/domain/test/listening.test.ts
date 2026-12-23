@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, listeningEvidence, listeningParts, parseVttCues, AUDIO_NOTE_FIELDS_UK, AUDIO_NOTE_MAX_CHARS, listeningReducer, listeningView, startListening, validateListeningLesson,
+import { addDiagnostic, blankState, isVideoLesson, listeningEvidence, listeningParts, parseVttCues, AUDIO_NOTE_FIELDS_UK, AUDIO_NOTE_MAX_CHARS, listeningReducer, listeningView, startListening, validateListeningLesson,
   ListeningError, type ListeningLesson } from "../src/index.ts";
 
 const lessons: ListeningLesson[] = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/audio-long/lessons.json", import.meta.url), "utf8")).lessons;
@@ -12,6 +12,13 @@ describe("listening mission (IV-REQ-04)", () => {
   it("all 6 real lessons are valid and synthetic single-voice", () => {
     expect(lessons).toHaveLength(6);
     for (const l of lessons) { expect(validateListeningLesson(l)).toBe(true); expect(listeningView(startListening(l), l).synthetic).toBe(true); }
+  });
+  it("a lesson may be a video of a real speaker under assets/video, never a file from elsewhere", () => {
+    const video = { ...L, path: "assets/video/open/jenni-puhekieli.webm" };
+    expect(isVideoLesson(video) && validateListeningLesson(video)).toBe(true);
+    expect(isVideoLesson(L)).toBe(false);
+    for (const path of ["https://example.org/x.webm", "assets/video/../x.webm", "assets/video/open/x.mp4", "assets/images/x.webm"])
+      expect(validateListeningLesson({ ...L, path }), path).toBe(false);
   });
   it("questions require starting the audio first; no transcript or key before answering", () => {
     const s = run([{ type: "SKIP_PREDICTION" }]);

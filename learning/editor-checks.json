@@ -4429,6 +4429,51 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-video",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-video.md",
+      "not_checked_uk": "На слух записів ніхто не звіряв: сумнівні місця порівняно зі звуком лише за допомогою розпізнавання мовлення. Назви Sokeitten säätiö й Arina та ім'я Gustaf у цитаті не підтверджено.",
+      "files": [
+        "learning/exercises/video/video-lessons-v1.json",
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/video/video-lessons-v1.json",
+          "id": "video-jenni"
+        },
+        {
+          "file": "learning/exercises/video/video-lessons-v1.json",
+          "id": "video-claes"
+        },
+        {
+          "file": "learning/exercises/video/video-lessons-v1.json",
+          "id": "video-kinola"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-video-jenni"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-video-claes"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-video-kinola"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

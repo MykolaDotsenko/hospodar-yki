@@ -766,9 +766,13 @@
         {
           "file": "apps/web/src/storage/listeningDraft.test.ts",
           "contains": "rejects a forged draft: a question before its part was heard, parts on a lesson without them, an impossible count, a whole-recording draft back in the recording"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson in parts (UIO-02): a real playback stops by itself after a paragraph, then the question comes (Chromium decodes the video)"
         }
       ],
-      "gap": "Built 22.12.2026 for LEARN listening as an optional way to listen («Частинами»), chosen before the first answer: the recording stops by itself at the end of a part (a subtitle cue end = a script paragraph; one cue after the answer where that does not run into the next answer), its position is kept, the question about what was just heard comes only after the part was played to the boundary, then the recording goes on; replay of a part is free; text and keys stay hidden, so the answers are scored as independent first answers like after the whole recording. Limits: only the four LEARN long lessons have subtitle cues and answer evidence (3–4 parts of 20–60 s each); no video (YouTube is link-only and cannot be paused by the app); the pause tells the learner that the answer was in the part just heard, which a whole-recording listen does not; boundaries come from cue timestamps and nobody checked by ear that every stop falls in a pause (Chromium test: one boundary); one synthetic voice. The comparison with listening to the whole recording (PSY-E01, UX-I studies) is NOT RUN. EXAM never uses it."
+      "gap": "Built 22.12.2026 for LEARN listening as an optional way to listen («Частинами»), chosen before the first answer: the recording stops by itself at the end of a part (a subtitle cue end = a script paragraph; one cue after the answer where that does not run into the next answer), its position is kept, the question about what was just heard comes only after the part was played to the boundary, then the recording goes on; replay of a part is free; text and keys stay hidden, so the answers are scored as independent first answers like after the whole recording. Limits: only the four LEARN long lessons and, since 23.12.2026, the three open-licence videos have cues and answer evidence; YouTube is link-only and cannot be paused by the app; the pause tells the learner that the answer was in the part just heard, which a whole-recording listen does not; boundaries come from cue timestamps and nobody checked by ear that every stop falls in a pause (Chromium test: one boundary); one synthetic voice. The comparison with listening to the whole recording (PSY-E01, UX-I studies) is NOT RUN. EXAM never uses it."
     },
     {
       "id": "UIO-03",
@@ -6182,9 +6186,13 @@
         {
           "file": "scripts/tests/test_validate_visual_assets.py",
           "contains": "test_one_photo_is_one_word_that_stands_in_its_sentence"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson (A11Y-03, CURATED-10): a real speaker, own answers without captions; then the keys, the captions on, the quotes in the text and an own turn aloud; scored as own answers"
         }
       ],
-      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). Since 20.12.2026, 46 Finnish-language situational YouTube videos (in media round 3: 17 more catalog videos and 11 new ones found by web search, title and channel confirmed by oEmbed, for culture, environment, housing, society and identity, which had few) of the catalog are learning missions in their life places (own answer about what was heard → self-check after a second viewing → new situation without the video → recall in 1/3/7 days; ungraded; link only; tasks written from title, channel and topic tags — the task author did not watch the videos; separate AI-editor check); the other 54 of the 100 catalog links (two link-only outdoor videos of the parallel intake are missions too) stay in the media library (four Daily Finnish videos answered 401 on oEmbed and were left out). Nine long videos name one part by the catalog's chapter time (publisher chapter titles where the description gives them, otherwise an editorial label); the link opens the watch page at that time with YouTube's own «t» parameter, and the self-check offers the same part again; the times come from the catalog, not from playback — a person must confirm them. The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication. The second intake of 20.12.2026 added three further photo missions, six CC BY transport voice missions and six link-only videos, including two publisher-described interviews; verified source metadata and chapter starts are not a playback check. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. No automatic recurring search is claimed. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
+      "gap": "The search log and the due reminder (--report, --next; every 3 days) exist; earlier rounds (21–28.10.2026) are logged without counts. Round 19.12.2026 (owner direction: systematic A1.3–B2.1 media): 14 open-licensed Commons photos of Finnish everyday places, each with its own ungraded photo mission in a life place and a separate AI-editor check; 17 YouTube links (title and channel confirmed by oEmbed; chapters, timecodes and captions not readable here — a person must watch them); 97 open-licensed human recordings catalogued but not downloaded (Commons HTTP 429). Since 20.12.2026, 46 Finnish-language situational YouTube videos (in media round 3: 17 more catalog videos and 11 new ones found by web search, title and channel confirmed by oEmbed, for culture, environment, housing, society and identity, which had few) of the catalog are learning missions in their life places (own answer about what was heard → self-check after a second viewing → new situation without the video → recall in 1/3/7 days; ungraded; link only; tasks written from title, channel and topic tags — the task author did not watch the videos; separate AI-editor check); the other 54 of the 100 catalog links (two link-only outdoor videos of the parallel intake are missions too) stay in the media library (four Daily Finnish videos answered 401 on oEmbed and were left out). Nine long videos name one part by the catalog's chapter time (publisher chapter titles where the description gives them, otherwise an editorial label); the link opens the watch page at that time with YouTube's own «t» parameter, and the self-check offers the same part again; the times come from the catalog, not from playback — a person must confirm them. The rounds themselves are recurring work for an AI assistant outside the app plus a person for rights, listening and publication. The second intake of 20.12.2026 added three further photo missions, six CC BY transport voice missions and six link-only videos, including two publisher-described interviews; verified source metadata and chapter starts are not a playback check. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. No automatic recurring search is claimed. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: Finnish captions, listening lessons, places and an own turn aloud for the three licensed videos that could not be played before (sources/audio/SEARCH-ROUND-2026-12-23-VIDEO.md)."
     },
     {
       "id": "EXAM-PILLAR-01",
@@ -8485,9 +8493,17 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson (A11Y-03, CURATED-10): a real speaker, own answers without captions; then the keys, the captions on, the quotes in the text and an own turn aloud; scored as own answers"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson: captions asked for before the answers come at once, are recorded as help first, and the answers stay ungraded"
         }
       ],
-      "gap": "Built for audio listening; not for video."
+      "gap": "Built for audio listening and for the three captioned videos; the last step of the ladder (a new audio-only passage right after the video) is not built."
     },
     {
       "id": "IV2-03",
@@ -8507,8 +8523,14 @@
       "id": "IV2-05",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "Video decision points: 1–2 questions at semantic boundaries",
-      "status": "NOT_YET",
-      "plan": "Needs verified scene boundaries (UIO-02)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson in parts (UIO-02): a real playback stops by itself after a paragraph, then the question comes (Chromium decodes the video)"
+        }
+      ],
+      "gap": "Built 23.12.2026 for the three open-licence videos: 1–2 questions after a paragraph of speech, only when the learner chose «Частинами». Boundaries come from the speech, not from reviewed scene changes, and nobody checked them by listening. YouTube videos are links and cannot be paused by the app."
     },
     {
       "id": "IV2-06",
@@ -9398,11 +9420,19 @@
       "evidence": [
         {
           "file": "packages/domain/test/media.test.ts",
-          "contains": "A11Y-03: a video is admitted only with a reviewed WebVTT caption file; the 3 open videos have none"
+          "contains": "A11Y-03: a video is admitted only with a WebVTT caption file; each of the 3 open videos names its own"
         },
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "pictures: alt text, credit + licence link, ungraded description; uncaptioned video never playable (A11Y-03); illustrations credited"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video in the media library (A11Y-03): before its task the card offers the task, no player with captions; after the own answers the video is free to watch, always with captions"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson (A11Y-03, CURATED-10): a real speaker, own answers without captions; then the keys, the captions on, the quotes in the text and an own turn aloud; scored as own answers"
         }
       ]
     },
@@ -11269,9 +11299,17 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "media library: licensed voices with credit, learner-started, same text in two voices; axe clean"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson (A11Y-03, CURATED-10): a real speaker, own answers without captions; then the keys, the captions on, the quotes in the text and an own turn aloud; scored as own answers"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video in the media library (A11Y-03): before its task the card offers the task, no player with captions; after the own answers the video is free to watch, always with captions"
         }
       ],
-      "gap": "Uncaptioned videos are not played (A11Y-03); no captioned video exists yet."
+      "gap": "Three captioned videos play with seek and a slower speed as support (23.12.2026); files are served with the app, not from a streaming service, and Firefox/WebKit decoding is checked only in CI."
     },
     {
       "id": "WEB-05",
@@ -11557,9 +11595,17 @@
         {
           "file": "packages/domain/test/media.test.ts",
           "contains": "every repo media entry used by apps/web is admitted, exists on disk, and hashes match where recorded"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson (A11Y-03, CURATED-10): a real speaker, own answers without captions; then the keys, the captions on, the quotes in the text and an own turn aloud; scored as own answers"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video in the media library (A11Y-03): before its task the card offers the task, no player with captions; after the own answers the video is free to watch, always with captions"
         }
       ],
-      "gap": "No captioned video exists, so none is playable (A11Y-03); no question flow on video."
+      "gap": "Web only: rights check, player, captions and text, answers with keys for three videos. The Android player (Media3) is not built."
     },
     {
       "id": "UC-09",
@@ -12626,8 +12672,14 @@
       "id": "IV4-AC-04",
       "source": "sources/youtube/YOUTUBE-B1PLUS-HIGH-VALUE-ROUND4-2026-10.md",
       "summary": "Model answers, hints and visible captions in videos make a result 'assisted'",
-      "status": "NOT_YET",
-      "plan": "With video tasks; assisted labelling exists for audio (support)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson: captions asked for before the answers come at once, are recorded as help first, and the answers stay ungraded"
+        }
+      ],
+      "gap": "Holds for the app's own videos: captions before the answers are recorded as help and the answers stay ungraded. On YouTube the app cannot see whether captions were on."
     },
     {
       "id": "IV4-AC-05",
@@ -12827,9 +12879,13 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "wrong → repair without key → feedback with key in its sentence beside the own tries → transfer → saved; survives reload"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson (A11Y-03, CURATED-10): a real speaker, own answers without captions; then the keys, the captions on, the quotes in the text and an own turn aloud; scored as own answers"
         }
       ],
-      "gap": "Loop exists for app content; not yet for any video."
+      "gap": "On the three open-licence videos the loop runs own answers → keys with the quote replayed → own speech in a new situation; there is no self-repair step and no day-7 retest of a video. YouTube missions have no keys."
     },
     {
       "id": "V5-AC-09",
@@ -13270,9 +13326,17 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson: captions asked for before the answers come at once, are recorded as help first, and the answers stay ungraded"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video in the media library (A11Y-03): before its task the card offers the task, no player with captions; after the own answers the video is free to watch, always with captions"
         }
       ],
-      "gap": "VTT timing not editorially verified (AUD-02); uncaptioned videos are not played (A11Y-03), so no video is available yet."
+      "gap": "Caption times are measured by aligning words with the sound and proofread as text, but nobody checked them by listening (AUD-02); the app says so under the text."
     },
     {
       "id": "R10-11",
@@ -15509,9 +15573,17 @@
         {
           "file": "packages/domain/test/listening-evidence.test.ts",
           "contains": "where it is said: a slower or faster version of the recording says the sentence later or earlier — the replay is counted for the version that is playing"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson (A11Y-03, CURATED-10): a real speaker, own answers without captions; then the keys, the captions on, the quotes in the text and an own turn aloud; scored as own answers"
+        },
+        {
+          "file": "apps/web/e2e/video-lesson.spec.ts",
+          "contains": "video lesson in parts (UIO-02): a real playback stops by itself after a paragraph, then the question comes (Chromium decodes the video)"
         }
       ],
-      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE (the screen says so). Since 22.12.2026 it comes from known moments of the recording where they exist: for the 23 synthetic theme recordings the measured start of every sentence (assets/audio/tts/harri/sentence-starts.json: each sentence synthesised alone with the same Piper speaker, shares scaled to the real length, 69 of 193 starts confirmed by a silence in the recording itself; bound to the transcript and recording by hash; NOT checked by ear), for the four long lessons the subtitle cue that holds the quote; a recording with neither still uses the sentence's share of the transcript. The replay begins one second before that start. Every LEARN recording whose transcript is its own script now has it: the inference-text recordings, the four long lessons (16 quotes, AI-editor round 2026-12-22-listening) and, since 22.12.2026, the nine theme dialogues and nine theme notices (36 quotes, round 2026-12-22-evidence). The LibriVox story has none: its transcript is the printed book, not a transcription of the reading. Not yet: word-level alignment, and any check of the starts by ear (needs a person). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
+      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE (the screen says so). Since 22.12.2026 it comes from known moments of the recording where they exist: for the 23 synthetic theme recordings the measured start of every sentence (assets/audio/tts/harri/sentence-starts.json: each sentence synthesised alone with the same Piper speaker, shares scaled to the real length, 69 of 193 starts confirmed by a silence in the recording itself; bound to the transcript and recording by hash; NOT checked by ear), for the four long lessons the subtitle cue that holds the quote; a recording with neither still uses the sentence's share of the transcript. The replay begins one second before that start. Every LEARN recording whose transcript is its own script now has it: the inference-text recordings, the four long lessons (16 quotes, AI-editor round 2026-12-22-listening) and, since 22.12.2026, the nine theme dialogues and nine theme notices (36 quotes, round 2026-12-22-evidence). The LibriVox story has none: its transcript is the printed book, not a transcription of the reading. Not yet: word-level alignment, and any check of the starts by ear (needs a person). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: three open-licence videos of real speakers (1–3 minutes) are listening lessons too, with captions, parts, quotes and replays; nobody checked their captions or times by listening."
     },
     {
       "id": "finnish-quantity-dual-track",

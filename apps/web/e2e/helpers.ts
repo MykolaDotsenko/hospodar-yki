@@ -102,3 +102,30 @@ export async function openPictures(page: Page) {
   await page.getByTestId("nav-pictures").click();
   await unfoldPictures(page);
 }
+
+/** A video lesson (Listening → «Живі люди на відео») up to the listening step, nothing started yet. */
+export async function openVideoLesson(page: Page, title: RegExp) {
+  await page.goto("./");
+  await page.getByTestId("nav-listening").click();
+  await page.getByRole("list", { name: "Відео" }).getByRole("button", { name: title }).click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();
+}
+/** Answers every question of the open lesson with its first shown option, one checkpoint at a time. */
+export async function answerLessonQuestions(page: Page, count: number) {
+  for (let i = 0; i < count; i++) {
+    await expect(page.getByText(`Питання ${i + 1} з ${count}`)).toBeVisible();
+    await page.locator('input[name="lq"]').first().check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Що вийшло" })).toBeVisible();
+}
+/** The whole «Claes esittelee itsensä» lesson: heard, five own answers, saved. */
+export async function finishClaesLesson(page: Page) {
+  await openVideoLesson(page, /Claes esittelee itsensä/);
+  await page.locator("video").evaluate(v => v.dispatchEvent(new Event("playing")));
+  await page.getByRole("button", { name: "До питань" }).click();
+  await answerLessonQuestions(page, 5);
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
+}

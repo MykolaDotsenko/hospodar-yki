@@ -68,9 +68,12 @@ export class ListeningError extends Error {
   constructor(public readonly code: "AUDIO_NOT_STARTED" | "NOT_ALLOWED" | "INVALID_ANSWER", m: string) { super(m); this.name = "ListeningError"; }
 }
 
+/** A lesson on a video of a real speaker: the same mission as with a recording, on the picture as well (assets/video, WebM). */
+export const isVideoLesson = (l: Pick<ListeningLesson, "path">): boolean => /^assets\/video\/[a-z0-9_/-]+\.webm$/.test(l.path);
+
 export function validateListeningLesson(l: unknown): l is ListeningLesson {
   const x = l as ListeningLesson;
-  return Boolean(x && typeof x.id === "string" && x.id && typeof x.path === "string" && x.path.startsWith("assets/audio/") &&
+  return Boolean(x && typeof x.id === "string" && x.id && typeof x.path === "string" && (x.path.startsWith("assets/audio/") || isVideoLesson(x)) &&
     !x.path.includes("..") && Number.isFinite(x.duration_seconds) && x.duration_seconds > 0 &&
     Array.isArray(x.questions) && x.questions.length >= 1 &&
     x.questions.every(q => q && typeof q.id === "string" && Array.isArray(q.options_fi) && q.options_fi.length >= 2 &&
@@ -257,7 +260,8 @@ export function answerPlaces(transcript: string, questions: readonly ListeningQu
     if (!ev) return;
     const start = transcript.indexOf(ev);
     if (start < 0 || transcript.indexOf(ev, start + 1) >= 0) return;               // missing or ambiguous: no claim
-    const sentence = sentenceStartBefore(transcript, start);
+    // A sentence of free speech may run on for half a minute: a known moment inside it (a caption line) starts closer.
+    const sentence = anchors.reduce((at, a) => a.at <= start && a.at > at ? a.at : at, sentenceStartBefore(transcript, start));
     out.push({ questionId: q.id, questionNumber: i + 1, start, end: start + ev.length,
       seekSeconds: Math.max(0, Math.floor(secondsAtPosition(sentence, transcript.length, durationSeconds, anchors) / tempo) - 1) });
   });

@@ -87,7 +87,7 @@ describe("LEARN listening in parts (UIO-02): the checkpoint replays the alternat
   it("every LEARN long lesson with cues and evidence has parts; a lesson without them has none", () => {
     expect(listeningLessons.filter(l => l.parts).map(l => l.id)).toEqual(
       ["b1long-03-verkkokaupan-palautus", "b1long-04-muuttunut-bussireitti", "b1long-05-taloyhtion-pihatalkoot", "b1long-06-uimahallin-uusi-ryhma",
-        "b1plus-nimi", "b1plus-yksio", "b1plus-kehityskeskustelu"]);
+        "b1plus-nimi", "b1plus-yksio", "b1plus-kehityskeskustelu", "video-jenni", "video-claes", "video-kinola"]);
     expect(P.parts!.map(p => p.questionIds.length)).toEqual([1, 2, 1]);
     expect(whole.parts).toBeUndefined();
     // Derived, not content: the unit serialises exactly as its repository file (the editor check is bound to that hash).

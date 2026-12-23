@@ -53,7 +53,10 @@ export function glossSentence(text: string, term: string): string | null {
   const raw = text.slice(start, end), sentence = raw.trim();
   if (sentence.length <= WORD_SENTENCE_MAX) return sentence;
   const at = mark.start - start - (raw.length - raw.trimStart().length);           // the word's place in the trimmed sentence
-  const from = Math.max(0, at - 90), to = Math.min(sentence.length, at + term.length + 90);
+  // Cut between words, never inside one: the nearest space within the 90 characters on each side.
+  let from = Math.max(0, at - 90), to = Math.min(sentence.length, at + term.length + 90);
+  if (from > 0) from = Math.min(at, sentence.indexOf(" ", from) + 1);
+  if (to < sentence.length) to = Math.max(at + term.length, sentence.lastIndexOf(" ", to));
   return `${from > 0 ? "…" : ""}${sentence.slice(from, to).trim()}${to < sentence.length ? "…" : ""}`;
 }
 

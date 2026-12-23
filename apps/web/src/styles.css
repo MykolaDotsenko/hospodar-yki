@@ -375,6 +375,8 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 .media-img { display: block; width: 100%; height: auto; background: var(--surface-subtle); }
 .media-svg { max-width: 240px; }
 .media-video { display: block; width: 100%; height: auto; background: var(--ink); }
+/* Captions keep a readable size on a phone, where the browser's own 5% of the picture height is about 8 px; full screen keeps the larger one. */
+.media-video::cue { font-size: max(.9375rem, 100%); line-height: 1.3; }
 .player { margin: var(--space-sm) 0; }
 .player figcaption { font-size: .85rem; font-weight: 700; color: var(--muted); }
 .player audio { width: 100%; }

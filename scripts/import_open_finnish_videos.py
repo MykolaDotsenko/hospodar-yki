@@ -21,6 +21,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "assets/video/catalog.json"
 RESULT = ROOT / "assets/video/open/available.json"
+KEPT_FIELDS = ("captions_path", "captions_source", "captions_checked_by_listening", "poster_path")
 MAX_BYTES = 16 * 1024 * 1024
 ALLOWED_LICENSES = {"CC BY 3.0", "CC BY-SA 3.0", "CC BY-SA 4.0"}
 USER_AGENT = "HospodarYKI-media-import/1.0 (+https://github.com/MykolaDotsenko/hospodar-yki)"
@@ -101,6 +102,9 @@ def main() -> int:
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     seen = set()
     records = []
+    # Captions and posters are added by hand after an import; a new import keeps them.
+    previous = json.loads(RESULT.read_text(encoding="utf-8")) if RESULT.exists() else {}
+    kept = {a["id"]: {k: a[k] for k in KEPT_FIELDS if k in a} for a in previous.get("assets", [])}
     downloaded = 0
     for item in catalog["items"]:
         name = item["id"]
@@ -131,10 +135,11 @@ def main() -> int:
             rec["state"] = "download_or_validation_failed"
             rec["error"] = str(ex)[:300]
             print("FAILED", name, rec["error"], file=sys.stderr)
+        rec.update(kept.get(name, {}))
         records.append(rec)
     RESULT.parent.mkdir(parents=True, exist_ok=True)
     RESULT.write_text(json.dumps({"schema_version": "1.0.0", "imported_count": downloaded,
-       "total_sources": len(records), "assets": records, "note": "All source material is unofficial, teacher review pending; no captions claimed"}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+       "total_sources": len(records), "assets": records, "note": previous.get("note", "Unofficial learning material; a video without captions_path is never played")}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if downloaded == 0:
         raise RuntimeError("ZERO video binaries imported; do not claim completed download")
     return 0

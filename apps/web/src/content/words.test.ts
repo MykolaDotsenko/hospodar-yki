@@ -33,7 +33,8 @@ describe("word review cards built from the real gloss banks", () => {
       expect(c.reviewStatus).not.toBe("published");
       const sentence = c.prompt.find(l => l.mark)!;
       expect(sentence.mark).toBe(g.term_fi);
-      expect(text).toContain(sentence.text);                                       // its own sentence, never invented
+      const shown = sentence.text.replace(/^…|…$/g, "");                           // a very long spoken sentence is cut around the word
+      expect(` ${text.replace(/\s+/g, " ")} `, `${id}: ${g.term_fi}`).toMatch(new RegExp(`[\\s"“”«(]${shown.replace(/\s+/g, " ").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d])`, "u"));   // its own sentence in whole words, never invented
       expect(sentence.text.length).toBeLessThanOrEqual(222);
       expect(JSON.stringify(c.prompt)).not.toContain(g.gloss_uk);                  // the meaning only after the own answer
       expect(c.reveal[0]).toMatchObject({ text: g.gloss_uk, lang: "uk" });

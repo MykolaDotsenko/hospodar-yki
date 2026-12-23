@@ -62,7 +62,7 @@ export function OfflineScreen({ onHome }: { onHome: () => void }) {
         : (
           <>
             <p aria-live="polite"><strong>Сам застосунок:</strong> {isOfflineReady() ? "відкривається без інтернету" : "ще готується до роботи без інтернету — відкрий сторінку ще раз з інтернетом"} ({sizeUk(manifest.shellBytes)}).</p>
-            <p>Аудіо й фото без інтернету працюють лише після того, як ти їх збережеш тут. Нічого не завантажується само.</p>
+            <p>Аудіо, фото й відео без інтернету працюють лише після того, як ти їх збережеш тут. Нічого не завантажується само.</p>
             <ul className="skill-lines" aria-label="Офлайн-пакети">
               {rows.map(r => (
                 <li key={r.pack.id}>
@@ -78,7 +78,7 @@ export function OfflineScreen({ onHome }: { onHome: () => void }) {
             </ul>
             {busy && <progress max={busy.total} value={busy.done} aria-label="Прогрес збереження">{busy.done} / {busy.total}</progress>}
             {message && <p className={message.error ? "feedback error" : "feedback"} role={message.error ? "alert" : "status"}>{message.text}</p>}
-            {manifest.notOffline.videos > 0 && <p className="muted">Відео ({manifest.notOffline.videos}) офлайн не зберігаються: без перевірених субтитрів вони тут не відтворюються.</p>}
+            {manifest.notOffline.videos > 0 && <p className="muted">Відео ({manifest.notOffline.videos}) офлайн не зберігаються: без субтитрів вони тут не відтворюються.</p>}
             {estimate && <p className="muted">Браузер виділив цьому сайту {sizeUk(estimate.quota)}, використано {sizeUk(estimate.usage)}. Браузер може очистити офлайн-файли, якщо на пристрої мало місця — тоді стан тут покаже це.</p>}
           </>
         )}
