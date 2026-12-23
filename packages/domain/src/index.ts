@@ -70,6 +70,7 @@ export * from "./wordParts.ts";
 export * from "./spokenNumbers.ts";
 export * from "./briefs.ts";
 export * from "./toldStories.ts";
+export * from "./phoneCalls.ts";
 export * from "./soundLength.ts";
 export * from "./voiceSentences.ts";
 export * from "./videoScenes.ts";

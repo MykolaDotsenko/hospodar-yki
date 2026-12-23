@@ -46,7 +46,7 @@ describe("«Коротко на слух» (yki-constructive-alignment, evidence
     same(d("number", "400000"), ["400 000", "400.000", "yli 400 000", "400 tuhatta", "neljäsataatuhatta"]);
     same(d("number", "2000"), ["noin 2000", "2 tuhatta", "kaksi tuhatta"]);
     same(d("number", "52"), ["52 m2", "52m2", "52 neliötä"]);
-    same(d("number", "10"), ["10min", "noin 10 minuuttia"]);
+    same(d("number", "10"), ["10min", "noin 10 minuuttia", "enintään 10 minuuttia", "korkeintaan 10"]);
     same(d("word", "torstaina", "x", ["torstai"]), ["Torstaina", "torstai."]);
     for (const [x, no] of [[d("time", "14.35"), "4.35"], [d("price", "24,90"), "24"], [d("date", "12.3."), "3.12."], [d("phone", "040 123"), "+358 40 123"], [d("number", "40"), "14"], [d("number", "40"), "40 000"], [d("date", "3.11.", "marraskuun kolmantena"), "marraskuun 13."], [d("price", "14,50"), "14"], [d("number", "13"), "13.30"]] as const) expect(checkDetail(x, no), no).toBe(false);
     for (const [kind, x] of [["time", "25.00"], ["time", "aamulla"], ["price", "halpa"], ["date", "huomenna"], ["phone", "ei"], ["hours", "9"], ["number", "monta"]] as const) expect(readDetail(kind, x), x).toBeNull();

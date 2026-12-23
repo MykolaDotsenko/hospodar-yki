@@ -730,6 +730,21 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .told-order .choice small { padding-left: 1.6rem; }
 .told-timeline li { padding-block: var(--space-xs); }
 .told-gap { display: block; margin-block: var(--space-xs); }
+/* «Розмова телефоном»: whose turn it is, what to say, the seconds left; afterwards the call as ruled lines */
+.call-now { display: flex; justify-content: space-between; gap: var(--space-md); margin: 0; padding-block: var(--space-sm); border-block: 1px solid var(--stroke); font-weight: 700; min-height: 1.5em; }
+.call-now[data-line="mine"] { background: var(--learn-tint); padding-inline: var(--space-sm); }
+.call-left { font-variant-numeric: tabular-nums; }
+.call-cue { font-size: 1.25rem; line-height: 1.45; margin-block: var(--space-md); max-width: 34em; }
+.call-plan li { padding-block: var(--space-xs); }
+.call-script { padding: 0; list-style: none; }
+.call-script > li { padding-block: var(--space-md); border-top: 1px solid var(--stroke); }
+.call-script > li > p { margin-block: 0 var(--space-xs); }
+.call-script > li > p[lang="fi"] { font-size: 1.1rem; }
+.call-script > li > .btn, .call-script > li > audio { margin-block: var(--space-xs) var(--space-sm); }
+.call-did { margin-top: var(--space-sm); display: flex; flex-wrap: wrap; column-gap: var(--space-md); }
+.call-did legend { width: 100%; }
+.call-did .radio + .radio { margin-top: 0; }   /* three short answers on one line, at one height */
+.btn[aria-disabled="true"] { cursor: default; background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); }
 .discovery-rule { white-space: pre-line; }   /* a longer rule is stored in short paragraphs */
 .fi-affix { white-space: nowrap; }   /* an ending such as «-a/-ä» never breaks at its hyphen */
 mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(--cue-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; }

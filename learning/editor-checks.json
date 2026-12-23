@@ -9516,6 +9516,100 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-puhelut",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-puhelut.md",
+      "not_checked_uk": "Перевірено 18 дзвінків у двох читаннях: репліки, переклади, підказки, самоперевірку, можливі відповіді, запитання з ключами, повідомлення на автовідповідач і фрази для телефону; у курсі — дев'ять тем, куди додано дзвінок. Записи озвучив один синтетичний голос, на слух їх ніхто не перевіряв. Ціни й порядок дій у дзвінках вигадані.",
+      "files": [
+        "learning/exercises/b1/speaking/phone-calls-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/speaking/phone-calls-v1.json",
+          "id": "pc-identity"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/phone-calls-v1.json",
+          "id": "pc-housing"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/phone-calls-v1.json",
+          "id": "pc-services"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/phone-calls-v1.json",
+          "id": "pc-culture"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/phone-calls-v1.json",
+          "id": "pc-travel"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/phone-calls-v1.json",
+          "id": "pc-health"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/phone-calls-v1.json",
+          "id": "pc-work"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/phone-calls-v1.json",
+          "id": "pc-environment"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/phone-calls-v1.json",
+          "id": "pc-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-society"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

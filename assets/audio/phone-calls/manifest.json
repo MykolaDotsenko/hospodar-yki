@@ -1,0 +1,2245 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "The partner's lines of the phone calls of LEARN «Розмова телефоном», one recording for each line. Not an exam recording.",
+  "texts": "learning/exercises/b1/speaking/phone-calls-v1.json",
+  "synthetic": true,
+  "speakers": 1,
+  "checked_by_ear": false,
+  "voice": {
+    "name": "Piper fi-harri-low",
+    "model_sha256": "208847719a1906e2af69dfabc3be4f192536beb1394e253e294690a8ea239853",
+    "sample_rate_hz": 16000,
+    "source": "https://github.com/rhasspy/piper/releases/tag/v0.0.2",
+    "dataset_licence": "CC0-1.0"
+  },
+  "limits": "One synthetic voice speaks for every partner: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
+  "sentences": "[start, end] of each sentence in seconds, in the order of the text",
+  "total_seconds": 774.54,
+  "total_bytes": 4089795,
+  "items": [
+    {
+      "id": "pc-identity-1-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-1-r1.ogg",
+      "duration_seconds": 4.75,
+      "bytes": 26017,
+      "sha256": "04c72fe98fa69851973aa6441ded643ff3d03cc5f3b965a606f86bb509ad4c44",
+      "text_sha256": "0825cb3c33993d25ae38cfa4956b495eb03bbe63b1fd98d535b3090274284bde",
+      "sentences": [
+        [
+          0.0,
+          3.02
+        ],
+        [
+          3.47,
+          4.75
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-1-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-1-r2.ogg",
+      "duration_seconds": 6.77,
+      "bytes": 34478,
+      "sha256": "6b73972e62ea38b7aa83def1fa6bad18a6627cae0077e2ae1781d8eb6af4e489",
+      "text_sha256": "028b4a4d7b96f2208f5d6d39c340de609ffc3095ea977e5977210d1183c8d7d7",
+      "sentences": [
+        [
+          0.0,
+          0.88
+        ],
+        [
+          1.33,
+          2.91
+        ],
+        [
+          3.36,
+          6.77
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-1-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-1-r3.ogg",
+      "duration_seconds": 8.96,
+      "bytes": 46070,
+      "sha256": "51f2ec2ce21ea3805b7066747b6c0f09daebd725c99f9c9d82672643b4012156",
+      "text_sha256": "4c0181bff4e8fb65143f670a46f65853bc7aabe105a9f32a737b461eb16b412e",
+      "sentences": [
+        [
+          0.0,
+          0.66
+        ],
+        [
+          1.11,
+          4.82
+        ],
+        [
+          5.27,
+          8.96
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-1-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-1-r4.ogg",
+      "duration_seconds": 5.01,
+      "bytes": 27611,
+      "sha256": "7e911e56ba46f0fd50c36849095e37eaf1a5ce84b70b902c7964b9b510588aa4",
+      "text_sha256": "cc396205014ed75c3ea430269489ac98af7a87b2595da712085e7a5341cb6543",
+      "sentences": [
+        [
+          0.0,
+          2.72
+        ],
+        [
+          3.17,
+          5.01
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-1-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-1-r5.ogg",
+      "duration_seconds": 13.91,
+      "bytes": 72408,
+      "sha256": "69ca8f493e8f8cd5cee0e19deb988d6f62b76d375065ffda2d64f26f7a64367b",
+      "text_sha256": "c8bbfc610fd6745edbb57c25cb2e2e4cfc1c4e95f9e5de7643c4e2f040dda43c",
+      "sentences": [
+        [
+          0.0,
+          2.02
+        ],
+        [
+          2.47,
+          8.88
+        ],
+        [
+          9.33,
+          13.91
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-1-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-1-r6.ogg",
+      "duration_seconds": 8.44,
+      "bytes": 41150,
+      "sha256": "76e450ee56941615ce4554e2ba59c7a0e543764e42affc4bf468d80c1e2fd201",
+      "text_sha256": "84a9d23cdfaff315bcb81c4b4e5476524196ecc952c0d8a89937fd35ba3b982e",
+      "sentences": [
+        [
+          0.0,
+          0.38
+        ],
+        [
+          0.83,
+          4.31
+        ],
+        [
+          4.76,
+          6.53
+        ],
+        [
+          6.98,
+          8.44
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-2-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-2-r1.ogg",
+      "duration_seconds": 5.67,
+      "bytes": 30497,
+      "sha256": "c8a46e446bca43e6fe810dff991389818c81da4ee62890b035c6ccd4f4b50b2d",
+      "text_sha256": "df3276182e853bfed1991e0ddf2ca54b91ba6ebef2797c7b106523c8185cd9b5",
+      "sentences": [
+        [
+          0.0,
+          2.69
+        ],
+        [
+          3.14,
+          5.67
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-2-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-2-r2.ogg",
+      "duration_seconds": 8.45,
+      "bytes": 44274,
+      "sha256": "5798dc23729ca1699b82528abf3d89b259f310ee571f6abe2dfb2deb0e1dd50e",
+      "text_sha256": "2c2fa97ebcd687f44573aa8ccbcb5eba9cf1a9e9ea1ae39f4ff74e69f1b1f397",
+      "sentences": [
+        [
+          0.0,
+          0.59
+        ],
+        [
+          1.04,
+          6.03
+        ],
+        [
+          6.48,
+          8.45
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-2-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-2-r3.ogg",
+      "duration_seconds": 5.81,
+      "bytes": 32767,
+      "sha256": "1a78babbe1ea116c15c8d01d729174bc9e3f031beec4bf42a372915409eb8798",
+      "text_sha256": "059560173580190f6fd4781e3013e4006d23f233051b0cc0020cf3a5cca7c181",
+      "sentences": [
+        [
+          0.0,
+          1.81
+        ],
+        [
+          2.26,
+          5.81
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-2-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-2-r4.ogg",
+      "duration_seconds": 7.68,
+      "bytes": 40608,
+      "sha256": "0706ef2d8264276e3c44112b26e1836e302bb5202f91c6a6afeaa01c72ff9ea1",
+      "text_sha256": "e6284725ec1cd637149dd780269bdf2663b5c60830aeb74f2e4fd7c6de390869",
+      "sentences": [
+        [
+          0.0,
+          1.18
+        ],
+        [
+          1.63,
+          5.95
+        ],
+        [
+          6.4,
+          7.68
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-2-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-2-r5.ogg",
+      "duration_seconds": 11.36,
+      "bytes": 59326,
+      "sha256": "ffbba648ea4613281dc17190feb220e8ec443c7503d1e116f7e753906032f252",
+      "text_sha256": "57cacdf1b720c8ac866302e173f8f48588a6a3f6d4819381b4e11af742d13c96",
+      "sentences": [
+        [
+          0.0,
+          3.26
+        ],
+        [
+          3.71,
+          8.34
+        ],
+        [
+          8.79,
+          11.36
+        ]
+      ]
+    },
+    {
+      "id": "pc-identity-2-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-identity-2-r6.ogg",
+      "duration_seconds": 5.97,
+      "bytes": 31400,
+      "sha256": "ce27f86418433e29a9da965c41b2bad5a00976a50e7e6e48e8a97f7013f413e3",
+      "text_sha256": "55aba49fc43686e77a281cd04e4b4d8e54db0e8d58be717c1f978437db95ff6f",
+      "sentences": [
+        [
+          0.0,
+          0.83
+        ],
+        [
+          1.28,
+          3.97
+        ],
+        [
+          4.42,
+          5.97
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-1-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-1-r1.ogg",
+      "duration_seconds": 4.0,
+      "bytes": 24069,
+      "sha256": "be827348df1937f943b2293a93f6700646cf8d0c1a808f51f04cb5f09d4af060",
+      "text_sha256": "c875ef3c9511a24b3ac2d4a38d4a54cac53b335cec3dcb68c270bce6787c00a0",
+      "sentences": [
+        [
+          0.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-1-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-1-r2.ogg",
+      "duration_seconds": 6.23,
+      "bytes": 33736,
+      "sha256": "74392275e3ee3b0fed9c89b2f04d58b7c5702e25a622ed06e877757bc02e0e04",
+      "text_sha256": "0ad23559b692a64613878e7d611cfa293a385854b54780fd07766cafab7d83d1",
+      "sentences": [
+        [
+          0.0,
+          1.42
+        ],
+        [
+          1.87,
+          6.23
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-1-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-1-r3.ogg",
+      "duration_seconds": 5.54,
+      "bytes": 29276,
+      "sha256": "00e0fb6908ce9005a9f69cba1cf03a0312e8278d977b5a2f5e341255f4fd2e5f",
+      "text_sha256": "85ad4a61295f5b8cc6e3ee499b0abb4c30059ffe5978494bb21b189ab9d5007c",
+      "sentences": [
+        [
+          0.0,
+          1.26
+        ],
+        [
+          1.71,
+          5.54
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-1-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-1-r4.ogg",
+      "duration_seconds": 3.3,
+      "bytes": 19617,
+      "sha256": "2bfbe3957e9b4df6675e0e55b2849a06bc3f10031d7c22820a51cd046ab5e8d0",
+      "text_sha256": "f93cd09b2cd0f08c667751a9a2a2f61f376dfa0310e28c148ac6eb5a8f3f7bc7",
+      "sentences": [
+        [
+          0.0,
+          1.02
+        ],
+        [
+          1.47,
+          3.3
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-1-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-1-r5.ogg",
+      "duration_seconds": 16.36,
+      "bytes": 82971,
+      "sha256": "26aa7630009aca593cf0b9c700a9dd2c4362bbe6c358f2fe469206a55c0d0d66",
+      "text_sha256": "df203a8db774450f7f84757f23f42a77c4b5e25696a71e42a32f3cd3c3b253d0",
+      "sentences": [
+        [
+          0.0,
+          4.53
+        ],
+        [
+          4.98,
+          10.16
+        ],
+        [
+          10.61,
+          14.77
+        ],
+        [
+          15.22,
+          16.36
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-1-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-1-r6.ogg",
+      "duration_seconds": 7.49,
+      "bytes": 38243,
+      "sha256": "8214f1cfe6b17798c2814f502ef834239ac616fdc75f81fcd675213412cbebb6",
+      "text_sha256": "b4168ee21d2513453f55223f1746ae6c6e544c33c79cb5d2a7ee7d533c126c05",
+      "sentences": [
+        [
+          0.0,
+          2.4
+        ],
+        [
+          2.85,
+          5.7
+        ],
+        [
+          6.15,
+          7.49
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-2-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-2-r1.ogg",
+      "duration_seconds": 3.74,
+      "bytes": 22646,
+      "sha256": "d4103669e35b6eed6aa7c17f2dd51a351758318a13ecd796e49f815b200eb452",
+      "text_sha256": "0f8ee3b37abcbb5c714971c7f7b94b70191a88b0fc3703c3bf19ac2a7e7b5ba4",
+      "sentences": [
+        [
+          0.0,
+          3.74
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-2-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-2-r2.ogg",
+      "duration_seconds": 5.11,
+      "bytes": 27685,
+      "sha256": "93325650137bc66b35fbfb4d4bfb3199e4a668f6279cf5e7ac225d1524594387",
+      "text_sha256": "b94711fda275c9c8b2e3e4e71c10ca753ae6f376d788555f94fb66f18d300cab",
+      "sentences": [
+        [
+          0.0,
+          1.63
+        ],
+        [
+          2.08,
+          5.11
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-2-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-2-r3.ogg",
+      "duration_seconds": 7.06,
+      "bytes": 35432,
+      "sha256": "74bfad955adb11242f36095835c077dc00388c8d4e4bc8cd6377138b72806d3e",
+      "text_sha256": "06042eb09dd0bc8aa168e4bf71c2e7f899d7e3027cd48b5961603b8806796264",
+      "sentences": [
+        [
+          0.0,
+          0.8
+        ],
+        [
+          1.25,
+          5.22
+        ],
+        [
+          5.67,
+          7.06
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-2-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-2-r4.ogg",
+      "duration_seconds": 8.45,
+      "bytes": 44517,
+      "sha256": "040ddca3d6ea7ee0b722225551321520c4d18ceab68a701cf869ff85da0ed109",
+      "text_sha256": "3a0380593278c2749e6c4c751083601f643cf40466bb7c181fb5c7e4932270b0",
+      "sentences": [
+        [
+          0.0,
+          2.51
+        ],
+        [
+          2.96,
+          8.45
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-2-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-2-r5.ogg",
+      "duration_seconds": 11.54,
+      "bytes": 59827,
+      "sha256": "2ac218cd52992125c4b7fe82119ff9ad87aa528a0efccc6b97ce0154bfb20549",
+      "text_sha256": "431ff05271605605b73975ef33482d5ed21fc01c6be7fb45a55bceabe28978c8",
+      "sentences": [
+        [
+          0.0,
+          1.55
+        ],
+        [
+          2.0,
+          7.39
+        ],
+        [
+          7.84,
+          11.54
+        ]
+      ]
+    },
+    {
+      "id": "pc-housing-2-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-housing-2-r6.ogg",
+      "duration_seconds": 7.24,
+      "bytes": 37053,
+      "sha256": "94bd090e06791ab487a78a852c40b228f36c6f14535b1d4a116b580e54e3de8e",
+      "text_sha256": "c2a5fdc57c9c9377b08fff058a895123706ca86948629a866730b60e863c9740",
+      "sentences": [
+        [
+          0.0,
+          1.86
+        ],
+        [
+          2.31,
+          5.49
+        ],
+        [
+          5.94,
+          7.24
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-1-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-1-r1.ogg",
+      "duration_seconds": 3.06,
+      "bytes": 19686,
+      "sha256": "420b0fbb908679be6cd739bc97a6128e8a52fb9b6818cb0b0bdbdff9ce069ab3",
+      "text_sha256": "ab1083c21b7f653f8c97d62da2021e59c686309fc6ed0a045728cd2bf76ac9fa",
+      "sentences": [
+        [
+          0.0,
+          3.06
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-1-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-1-r2.ogg",
+      "duration_seconds": 5.7,
+      "bytes": 31548,
+      "sha256": "d86e23b910d00b0a3d98042bb56eb90eb85a2bf36ade1d9866c7cc74bf948bff",
+      "text_sha256": "7ddc9af3b6d2f22c0030205c3f8155e19ff3f602a495058bea07b19a13ecbe6a",
+      "sentences": [
+        [
+          0.0,
+          0.96
+        ],
+        [
+          1.41,
+          5.7
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-1-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-1-r3.ogg",
+      "duration_seconds": 7.28,
+      "bytes": 38768,
+      "sha256": "c22286e050a1e4f74bef0fe2186e5e464b675feff341133c2a592a2240d9142b",
+      "text_sha256": "2bf5191debdc6b51b5eda00af76e33063f8c76586e99a1dac019049d66591622",
+      "sentences": [
+        [
+          0.0,
+          1.58
+        ],
+        [
+          2.03,
+          7.28
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-1-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-1-r4.ogg",
+      "duration_seconds": 6.39,
+      "bytes": 35893,
+      "sha256": "c3015a494ec306e8a7cb058375818fc7794240a1ce9e3a5700e420d5ced1f7a2",
+      "text_sha256": "0f50a7db278abb24c1d87f7d5b8c517c56b215813e9e6a2e3ade26244a69c368",
+      "sentences": [
+        [
+          0.0,
+          0.78
+        ],
+        [
+          1.23,
+          6.39
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-1-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-1-r5.ogg",
+      "duration_seconds": 9.78,
+      "bytes": 50217,
+      "sha256": "03d5a91b3c3693df7e71352622d6818038c9b531920cc10ec9e18bf69c6f4c02",
+      "text_sha256": "bf0a03fbfcfe069861959794f5c7363247415f80229a6e58a0c9430f9f8e1e55",
+      "sentences": [
+        [
+          0.0,
+          0.8
+        ],
+        [
+          1.25,
+          6.53
+        ],
+        [
+          6.98,
+          9.78
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-1-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-1-r6.ogg",
+      "duration_seconds": 8.88,
+      "bytes": 45685,
+      "sha256": "4a941ff48801d92ea7a67b5e87cfed92cbea7860be47d855dbdc6f91678e14aa",
+      "text_sha256": "e1d44df285018a626afbb4d0966c26d4b5452e6480f8c136d5625a04282e2cf1",
+      "sentences": [
+        [
+          0.0,
+          0.82
+        ],
+        [
+          1.27,
+          6.05
+        ],
+        [
+          6.5,
+          8.88
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-2-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-2-r1.ogg",
+      "duration_seconds": 4.64,
+      "bytes": 25049,
+      "sha256": "60966980ee1396208d7f3575476d7b78405677040187ddf1c48537397b829c70",
+      "text_sha256": "a8e73d0f1afb1d0ef3fefeffbacf0dae98d5cef7510cd26c352d4c8d852b7d74",
+      "sentences": [
+        [
+          0.0,
+          2.96
+        ],
+        [
+          3.41,
+          4.64
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-2-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-2-r2.ogg",
+      "duration_seconds": 4.72,
+      "bytes": 25396,
+      "sha256": "66d41da9c14716c9f13d65372ff9ba17dc2775806e32b6aa35e3a2516b7e41e0",
+      "text_sha256": "232da2416902a951009cd9a7bab589e839ee268ef2c93fd0f423b81894670d0a",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          4.72
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-2-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-2-r3.ogg",
+      "duration_seconds": 5.7,
+      "bytes": 30067,
+      "sha256": "14bfd7088c18d4ef4449d44290c6a68b56fd5b78cf5b40504910c3de0919c1cf",
+      "text_sha256": "87a721f51f62004d463d5337027a9d4b442e7de58d159f8218d54c1c29a7bd9e",
+      "sentences": [
+        [
+          0.0,
+          1.3
+        ],
+        [
+          1.75,
+          5.7
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-2-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-2-r4.ogg",
+      "duration_seconds": 6.32,
+      "bytes": 36287,
+      "sha256": "fb58437b898bb78ebb8f32d624d3f2a571371e0d15b6825683fd41cad2a5fc73",
+      "text_sha256": "014bd8ae9df21747930d8aaa59792845c8dfae95d1c295444dfe46cc8b306ee0",
+      "sentences": [
+        [
+          0.0,
+          3.7
+        ],
+        [
+          4.15,
+          6.32
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-2-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-2-r5.ogg",
+      "duration_seconds": 9.04,
+      "bytes": 47519,
+      "sha256": "49dadeea00d252e38c5251c77367b0ca183e14b08e5a51def687e3ccef9a8394",
+      "text_sha256": "81ae210b5c301afa006548fb145f76b05a05a5f55cc8a411cf9c35f49b97e9c3",
+      "sentences": [
+        [
+          0.0,
+          2.94
+        ],
+        [
+          3.39,
+          5.63
+        ],
+        [
+          6.08,
+          9.04
+        ]
+      ]
+    },
+    {
+      "id": "pc-services-2-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-services-2-r6.ogg",
+      "duration_seconds": 7.3,
+      "bytes": 38227,
+      "sha256": "2811f7610e6484a7177dceab99d8d9ffc0e37d62ad944f663f5b72546385eeff",
+      "text_sha256": "7a9c757e45e5110f14af8221bb1c1d70d3d20ec15e3f35ae2c4a44145df2bf5d",
+      "sentences": [
+        [
+          0.0,
+          1.49
+        ],
+        [
+          1.94,
+          5.73
+        ],
+        [
+          6.18,
+          7.3
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-1-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-1-r1.ogg",
+      "duration_seconds": 3.65,
+      "bytes": 21579,
+      "sha256": "8405b945ccdeb4620c534efa0d86cfff2bff08d392ec432741084e0f554d149d",
+      "text_sha256": "891d9cedb121fb740c0f5c486aa19bc76f65e1149efd84bb1f83b7af2cb1d78f",
+      "sentences": [
+        [
+          0.0,
+          3.65
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-1-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-1-r2.ogg",
+      "duration_seconds": 6.35,
+      "bytes": 33079,
+      "sha256": "336e4016ad91b10ee2548fdf9d476b1d0792151a5b4d730fdb91b1279eb66904",
+      "text_sha256": "5691b7a3bb1e6451fb1f941a5d73de5223d9b4354587bf7020043bee56ada1e5",
+      "sentences": [
+        [
+          0.0,
+          0.99
+        ],
+        [
+          1.44,
+          6.35
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-1-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-1-r3.ogg",
+      "duration_seconds": 7.08,
+      "bytes": 35265,
+      "sha256": "7d7c4e4e37e65e32b9c3b20c20e2b6f97d7c8d8fcf259272d7d11191d51d4efd",
+      "text_sha256": "2bac8a1a1a1917e20e3deeab368299cee2a37b28168e894ab9d0da6c65c7db2e",
+      "sentences": [
+        [
+          0.0,
+          1.49
+        ],
+        [
+          1.94,
+          4.23
+        ],
+        [
+          4.68,
+          7.08
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-1-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-1-r4.ogg",
+      "duration_seconds": 10.31,
+      "bytes": 55734,
+      "sha256": "89f845fffca5ba98fbea8ac2a24f33aa80fc901bc96645240a8c9abe200dbd8d",
+      "text_sha256": "1d13ef90f4e75e87211e579161aa8bc5b0b09b4bcc00bad85b402fe33ca82390",
+      "sentences": [
+        [
+          0.0,
+          0.93
+        ],
+        [
+          1.38,
+          4.16
+        ],
+        [
+          4.61,
+          10.31
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-1-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-1-r5.ogg",
+      "duration_seconds": 11.46,
+      "bytes": 59185,
+      "sha256": "0302408f7cf393bbe2ee38bf941ab4db0821ceffb12e920a25216d518e795285",
+      "text_sha256": "b8811b37189a01691f1870e0353a92b60b6fe30d69dbb65c3bd04058d8573528",
+      "sentences": [
+        [
+          0.0,
+          2.18
+        ],
+        [
+          2.63,
+          7.04
+        ],
+        [
+          7.49,
+          11.46
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-1-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-1-r6.ogg",
+      "duration_seconds": 8.8,
+      "bytes": 42896,
+      "sha256": "c21810e7bbeef8c4cb25951d9976de9887455627977d4262d0982c500388826b",
+      "text_sha256": "1b0c30d02f78775ab9e8f4fdbbeb9d8b885a6bfa038173f6bf4019c062638c9e",
+      "sentences": [
+        [
+          0.0,
+          3.9
+        ],
+        [
+          4.35,
+          7.12
+        ],
+        [
+          7.57,
+          8.8
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-2-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-2-r1.ogg",
+      "duration_seconds": 0.82,
+      "bytes": 7550,
+      "sha256": "ed8362873219d524223c2af3af5830a0fe40eaad673515850f28ed3bf99ef09d",
+      "text_sha256": "d496ee26a14b9856a804eea4b56301667a03b52cf50fc5767bd26cf734ca5ea5",
+      "sentences": [
+        [
+          0.0,
+          0.82
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-2-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-2-r2.ogg",
+      "duration_seconds": 6.05,
+      "bytes": 31643,
+      "sha256": "1a9d7c3cfec9635592d4cde9f2ab9bb7e098a00e43caf803c60413c85b51a72f",
+      "text_sha256": "bcda2c6e12611ba9363466090a570744b5563e267debc954c9bdb2d150fe7645",
+      "sentences": [
+        [
+          0.0,
+          1.81
+        ],
+        [
+          2.26,
+          6.05
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-2-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-2-r3.ogg",
+      "duration_seconds": 5.81,
+      "bytes": 30866,
+      "sha256": "454a2e22f0478cacb5b803281863bcf5c742326b65c30de571f2916cc1b82d36",
+      "text_sha256": "be26e332730610d974d31024bad4909f70b6290c17ccee8dcd4053eeae531b5b",
+      "sentences": [
+        [
+          0.0,
+          3.57
+        ],
+        [
+          4.02,
+          5.81
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-2-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-2-r4.ogg",
+      "duration_seconds": 7.43,
+      "bytes": 37566,
+      "sha256": "6cfe55a4bb532f4c85c15b566a6810483d4a4da363d09ad64a656c5b28d0d438",
+      "text_sha256": "50a18b52ad31232dd68ef94a0671b06751011b0a7573ccdfffcf2dff4320b58d",
+      "sentences": [
+        [
+          0.0,
+          1.54
+        ],
+        [
+          1.99,
+          5.31
+        ],
+        [
+          5.76,
+          7.43
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-2-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-2-r5.ogg",
+      "duration_seconds": 9.78,
+      "bytes": 52765,
+      "sha256": "9b8302f5496816955ae27061899506ebeebfe76526200c6e433527cf5750cc59",
+      "text_sha256": "0de6b6e832205fec0898f2e17cae05df0eafb0a361bc2853c097fe0e88eefdbb",
+      "sentences": [
+        [
+          0.0,
+          4.11
+        ],
+        [
+          4.56,
+          9.78
+        ]
+      ]
+    },
+    {
+      "id": "pc-culture-2-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-culture-2-r6.ogg",
+      "duration_seconds": 10.21,
+      "bytes": 52898,
+      "sha256": "5eca0be897dcfc10d5ac2098a9b052a770155c9c545d272f434cfba511051668",
+      "text_sha256": "69d4b47ec811a6ed1abd8a98cd3676dd1e3c48efa2d1e9dbcd33828484bbdea3",
+      "sentences": [
+        [
+          0.0,
+          2.18
+        ],
+        [
+          2.63,
+          8.34
+        ],
+        [
+          8.79,
+          10.21
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-1-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-1-r1.ogg",
+      "duration_seconds": 3.22,
+      "bytes": 19768,
+      "sha256": "8578f3dfde24ffb977c368f597b6e99021defdb97d189d2781ebf13ca30c6e87",
+      "text_sha256": "24b2c04be9e96b9a8541db3826b9be3b35591e50aab3d6c7ac0625db602683d2",
+      "sentences": [
+        [
+          0.0,
+          3.22
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-1-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-1-r2.ogg",
+      "duration_seconds": 4.93,
+      "bytes": 26795,
+      "sha256": "400c9395fc5be4a1ff8557750081dc0d0ef08f44e3fb42bab0d7cdd04b334478",
+      "text_sha256": "36ac23d59d9512ddef424ba4c263d3b986ab545d30fe9d7965f4fc634014b78f",
+      "sentences": [
+        [
+          0.0,
+          1.06
+        ],
+        [
+          1.51,
+          4.93
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-1-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-1-r3.ogg",
+      "duration_seconds": 6.63,
+      "bytes": 34049,
+      "sha256": "9c5a8fc4878536ac65fb5850c0273631d89f16aa2342d46b0e2eade8df7ad716",
+      "text_sha256": "50a232761124ae5658d0e867800e9d7e042765ec6682cbf07d187310ccebf155",
+      "sentences": [
+        [
+          0.0,
+          1.26
+        ],
+        [
+          1.71,
+          4.02
+        ],
+        [
+          4.47,
+          6.63
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-1-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-1-r4.ogg",
+      "duration_seconds": 8.76,
+      "bytes": 44152,
+      "sha256": "a67c5eda3938e0c3af9b2d8c6068d1d0f9dab10596b034067b6bd50d83522e02",
+      "text_sha256": "382ef01fd6112cd288ed12f258e1cee295810105e9e65f3d1b94ba066ee3519d",
+      "sentences": [
+        [
+          0.0,
+          1.98
+        ],
+        [
+          2.43,
+          5.01
+        ],
+        [
+          5.46,
+          8.76
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-1-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-1-r5.ogg",
+      "duration_seconds": 11.72,
+      "bytes": 59849,
+      "sha256": "033870dc82e5275cf54b1dd9771dac5a11a1da939d9d3121f72b23b16fa6755f",
+      "text_sha256": "a59ed10d3097693bef3bc6e58d796e7df37e6e98bd4dee43df6bfb1f5ef41648",
+      "sentences": [
+        [
+          0.0,
+          5.31
+        ],
+        [
+          5.76,
+          7.47
+        ],
+        [
+          7.92,
+          11.72
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-1-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-1-r6.ogg",
+      "duration_seconds": 9.65,
+      "bytes": 48804,
+      "sha256": "a774655574bf82db702587d270e4098a199bdccc4da69874b3ab6c2987c18ea0",
+      "text_sha256": "949d99d79ca41dba74b60ab149867e435186b6f487e153b0936d92a70e4a6115",
+      "sentences": [
+        [
+          0.0,
+          2.05
+        ],
+        [
+          2.5,
+          7.54
+        ],
+        [
+          7.99,
+          9.65
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-2-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-2-r1.ogg",
+      "duration_seconds": 5.14,
+      "bytes": 26526,
+      "sha256": "ea9713e2e9368ed747affb4af868e2cd649b0896c304a6252988a5e405edb350",
+      "text_sha256": "8b0024c989b9a254a8ada040c5508544fbbdb7661aa972f149fc78d9b3516a78",
+      "sentences": [
+        [
+          0.0,
+          3.38
+        ],
+        [
+          3.83,
+          5.14
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-2-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-2-r2.ogg",
+      "duration_seconds": 6.19,
+      "bytes": 32220,
+      "sha256": "54cbfc23990e4f82e50f8c1fe7c97ccd26a29cb68c894ca3b8d5d5c0fbdbdbff",
+      "text_sha256": "0907042245b8dd2f3bfec7b29ff7f6ae14d43bd1508d718d63034bbbb3c898e0",
+      "sentences": [
+        [
+          0.0,
+          0.94
+        ],
+        [
+          1.39,
+          6.19
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-2-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-2-r3.ogg",
+      "duration_seconds": 4.34,
+      "bytes": 23194,
+      "sha256": "147c089689e3c7bf4bc56f270676ae26a411a2e020c83e1c4f37ca5ff5fa2147",
+      "text_sha256": "8fec879da3722aa338f2951534a658148f4fcfe0fe01cfb094a1989ddc441ac1",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          4.34
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-2-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-2-r4.ogg",
+      "duration_seconds": 10.79,
+      "bytes": 56046,
+      "sha256": "9058f6a67c37d23f185421573b007eee0529a030c911a26b06a04568e639142e",
+      "text_sha256": "d778c243a57f3283a0d36c6bcfce35f0e58e53d35fa82c9a20d19daace3428c5",
+      "sentences": [
+        [
+          0.0,
+          1.6
+        ],
+        [
+          2.05,
+          7.63
+        ],
+        [
+          8.08,
+          10.79
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-2-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-2-r5.ogg",
+      "duration_seconds": 14.23,
+      "bytes": 74309,
+      "sha256": "bdf66a324813572704204d4000553eebae69182dd21d143069a5c8095cf869a0",
+      "text_sha256": "a08282ea2ec5f01ca9c756d9cf47c27a3a77fa9e56c67e87f0296147408aa9c9",
+      "sentences": [
+        [
+          0.0,
+          1.86
+        ],
+        [
+          2.31,
+          6.63
+        ],
+        [
+          7.08,
+          14.23
+        ]
+      ]
+    },
+    {
+      "id": "pc-travel-2-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-travel-2-r6.ogg",
+      "duration_seconds": 7.16,
+      "bytes": 34890,
+      "sha256": "5887529317dbd205369556d9a23b588934cf21a85eb38794044b9752c9987c44",
+      "text_sha256": "66e63ed53b4e7187cb3f3222c21fdd828da3d845099c460797692032b2abcce0",
+      "sentences": [
+        [
+          0.0,
+          2.48
+        ],
+        [
+          2.93,
+          5.68
+        ],
+        [
+          6.13,
+          7.16
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-1-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-1-r1.ogg",
+      "duration_seconds": 3.1,
+      "bytes": 19724,
+      "sha256": "282dedcd51a69240804ab2a60329e75ac2247df6e2375fd422f8cd513a84b825",
+      "text_sha256": "7f385eb40cc2c72431ece353bf9fa2dc44d3be05cdf22a40a4a39ce15923604b",
+      "sentences": [
+        [
+          0.0,
+          3.1
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-1-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-1-r2.ogg",
+      "duration_seconds": 6.85,
+      "bytes": 34193,
+      "sha256": "2977a390bd2783cd56233328c2aec8f533d8921408c96677d0506079ac10881c",
+      "text_sha256": "abdc37b19c87c3a7cfbf26a31dc83642932c67a9d17108dc00ace1dd2cdf0b37",
+      "sentences": [
+        [
+          0.0,
+          1.3
+        ],
+        [
+          1.75,
+          4.91
+        ],
+        [
+          5.36,
+          6.85
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-1-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-1-r3.ogg",
+      "duration_seconds": 6.08,
+      "bytes": 33326,
+      "sha256": "de4d46792027380a059d2e9f4de76e5c27d4a8468a66c50318a805b7ab75f3e2",
+      "text_sha256": "7ba70ca0eea966ac969ea50683ac6ce0d5f937d7726f0e0322668d676f07b563",
+      "sentences": [
+        [
+          0.0,
+          1.73
+        ],
+        [
+          2.18,
+          6.08
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-1-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-1-r4.ogg",
+      "duration_seconds": 6.29,
+      "bytes": 34595,
+      "sha256": "d5f485e39a44bdfe42d85a31af3a413213956dc2a8155f3568a6eed9f883863c",
+      "text_sha256": "c7b47ddb36029aefbcaf3207551c3f52d37b4ee4dd8d5ef5da0413f9a918c879",
+      "sentences": [
+        [
+          0.0,
+          2.27
+        ],
+        [
+          2.72,
+          6.29
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-1-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-1-r5.ogg",
+      "duration_seconds": 10.32,
+      "bytes": 53369,
+      "sha256": "7214a573bcb198a4c733f74ebb02d1a5e679a4456e56b9487ea66e20486f371d",
+      "text_sha256": "3a644db175cea735236ffde058b1445d4b4a149e26e99d887d0ff443cde4d6b1",
+      "sentences": [
+        [
+          0.0,
+          0.85
+        ],
+        [
+          1.3,
+          4.69
+        ],
+        [
+          5.14,
+          10.32
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-1-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-1-r6.ogg",
+      "duration_seconds": 10.53,
+      "bytes": 53762,
+      "sha256": "d99eb3acabf9c270b9268decaf2ef7e4ee78867e46948a4f93e9e69a65667a61",
+      "text_sha256": "268c722e83a25e44699253b4b12b2feeefe72ae274fc8b60bd86a76291e26167",
+      "sentences": [
+        [
+          0.0,
+          3.36
+        ],
+        [
+          3.81,
+          9.07
+        ],
+        [
+          9.52,
+          10.53
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-2-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-2-r1.ogg",
+      "duration_seconds": 3.7,
+      "bytes": 22233,
+      "sha256": "0318b1f7c642001aaede3ff45da181d260d03e98dd103583bf780db43d92ce93",
+      "text_sha256": "fe902eee064c72c133cf4dc6ba978cfbb2e1f785f0ae4824a63567f2c7344a8b",
+      "sentences": [
+        [
+          0.0,
+          3.7
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-2-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-2-r2.ogg",
+      "duration_seconds": 5.49,
+      "bytes": 29664,
+      "sha256": "a0fa0cf5cf7b0c02efd92d7cb8c262ec2e416c61a8419e57febca91717abe2ab",
+      "text_sha256": "4cb108a6602140876a541c9872c4a1c0c149c0f8dda0eb84416962a5e21bd925",
+      "sentences": [
+        [
+          0.0,
+          1.3
+        ],
+        [
+          1.75,
+          5.49
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-2-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-2-r3.ogg",
+      "duration_seconds": 4.55,
+      "bytes": 24878,
+      "sha256": "5f7525c04b2c5933c1e526576d4517ed4cc1b2d93095d09f12fe708b3255697f",
+      "text_sha256": "9b3c20ed7cded852eeeb346a75a8a0061c203b3848807fa453e51568319596a1",
+      "sentences": [
+        [
+          0.0,
+          0.61
+        ],
+        [
+          1.06,
+          4.55
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-2-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-2-r4.ogg",
+      "duration_seconds": 7.35,
+      "bytes": 40406,
+      "sha256": "d405bce24836f34d16806bb8a0ac68846f3fede4ce70703b2a081773f2d21e9f",
+      "text_sha256": "609376e184668f9cb5d203568cffdb578b6c95792358f7c725e6b845bcdcb1a4",
+      "sentences": [
+        [
+          0.0,
+          1.18
+        ],
+        [
+          1.63,
+          7.35
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-2-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-2-r5.ogg",
+      "duration_seconds": 11.44,
+      "bytes": 59528,
+      "sha256": "03b81fb85a735e4e2e1e8ab40f89bbffc09b4bbd7b67de143f2295b5b02a141f",
+      "text_sha256": "c0bfa7ff1f6d0fcf5671c8c759f80b95fc76fa671d6c11a798e45d34db392cf1",
+      "sentences": [
+        [
+          0.0,
+          1.52
+        ],
+        [
+          1.97,
+          7.78
+        ],
+        [
+          8.23,
+          11.44
+        ]
+      ]
+    },
+    {
+      "id": "pc-health-2-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-health-2-r6.ogg",
+      "duration_seconds": 9.17,
+      "bytes": 47314,
+      "sha256": "b5066b6a1fcfa31a0aa601c2e7241001a240e705cd379347320eda1af72aa0d6",
+      "text_sha256": "203a301869aecd29154492346958a3e4f77883a5688bf0c853a90579856a9e22",
+      "sentences": [
+        [
+          0.0,
+          3.07
+        ],
+        [
+          3.52,
+          7.79
+        ],
+        [
+          8.24,
+          9.17
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-1-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-1-r1.ogg",
+      "duration_seconds": 3.23,
+      "bytes": 20790,
+      "sha256": "340e7d3da1ff2652359af448c01ecec27a464f3d156219b1b1d136e15fc458e3",
+      "text_sha256": "08face57e1c709ea767ff5ad608200f82107c0bdc3e3e1c43ed7f5cf60a351d7",
+      "sentences": [
+        [
+          0.0,
+          3.23
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-1-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-1-r2.ogg",
+      "duration_seconds": 6.74,
+      "bytes": 34725,
+      "sha256": "125234d45cae88fe98b76701f8aa0cbb058e610ceb76d42893f01eade2d9280b",
+      "text_sha256": "0dce3b12540f2c76b4ce2e92d72020601fd66a4495bf98956f420aaff9191b29",
+      "sentences": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          2.45,
+          3.79
+        ],
+        [
+          4.24,
+          6.74
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-1-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-1-r3.ogg",
+      "duration_seconds": 3.41,
+      "bytes": 19573,
+      "sha256": "439de2c10699ca506fa716f2e50d27c0075ebaf4879d817e451b8cec805066f4",
+      "text_sha256": "6e4ff82a95c11ab916cba9e3645307a7736916f48412ea2c1b03b2a9a5df8748",
+      "sentences": [
+        [
+          0.0,
+          0.66
+        ],
+        [
+          1.11,
+          3.41
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-1-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-1-r4.ogg",
+      "duration_seconds": 5.49,
+      "bytes": 27512,
+      "sha256": "562e6579c7bf3b15952189494d5f1c1ab7e277f00c893abd7a1793b4d5c451ac",
+      "text_sha256": "c660f7969468783558e1b451c48667ba6121f917c46ebd413edc6a2ccf1080b4",
+      "sentences": [
+        [
+          0.0,
+          0.46
+        ],
+        [
+          0.91,
+          3.44
+        ],
+        [
+          3.89,
+          5.49
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-1-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-1-r5.ogg",
+      "duration_seconds": 11.32,
+      "bytes": 59468,
+      "sha256": "a486e67c6da9aff9702168cd987f6a2663e69acb09ecc5667fd68246e5293ae7",
+      "text_sha256": "8ff3485e8de7e955680c41f9b666cd81d0cbf50fbbd053998f5b385831bbe970",
+      "sentences": [
+        [
+          0.0,
+          3.41
+        ],
+        [
+          3.86,
+          6.71
+        ],
+        [
+          7.16,
+          11.32
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-1-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-1-r6.ogg",
+      "duration_seconds": 6.16,
+      "bytes": 31640,
+      "sha256": "4952dfd5f4af6518ad30ec090d45649c9a1addb32a77eddb366586423117ecf6",
+      "text_sha256": "593eda0e620e1db7def4eba2f95d614cfc889b45d2163c19d44f7600657606e9",
+      "sentences": [
+        [
+          0.0,
+          2.22
+        ],
+        [
+          2.67,
+          4.43
+        ],
+        [
+          4.88,
+          6.16
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-2-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-2-r1.ogg",
+      "duration_seconds": 1.76,
+      "bytes": 12616,
+      "sha256": "eb143bd7cbc411f2133afc32f3369be1ec747465665583b581db18e763d4e70c",
+      "text_sha256": "ab292b082a092f171ebe2b4d48d16a1195c71b55f1154a396876ddaef6ec1924",
+      "sentences": [
+        [
+          0.0,
+          1.76
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-2-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-2-r2.ogg",
+      "duration_seconds": 7.23,
+      "bytes": 38445,
+      "sha256": "08c9bcdb254c5aa7358b8bb304ec410a16bd98e51a40c2db67558fb196088df3",
+      "text_sha256": "e6e6a9b869a3f47790faa65a131c685e9aac53aa674184ebd10b94c764a7b976",
+      "sentences": [
+        [
+          0.0,
+          3.57
+        ],
+        [
+          4.02,
+          7.23
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-2-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-2-r3.ogg",
+      "duration_seconds": 5.25,
+      "bytes": 28538,
+      "sha256": "09a4100d82066cd5ff2eda372d7c1a7ae9a4f4ab070a000f8d702b4df8e2638b",
+      "text_sha256": "031d43fca6ee3127db9f0e345e13e1e6924c149e151095c4acfc6d6ca49c0199",
+      "sentences": [
+        [
+          0.0,
+          1.09
+        ],
+        [
+          1.54,
+          5.25
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-2-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-2-r4.ogg",
+      "duration_seconds": 8.85,
+      "bytes": 45322,
+      "sha256": "068f93e2efe0e7222992dd832de5b14dcd37963746691b354409f352315d8f02",
+      "text_sha256": "5d37752a9f67b9b67d1320ce2c0c291f3a97488d02d29a4767461cd2ed8cc8e5",
+      "sentences": [
+        [
+          0.0,
+          2.11
+        ],
+        [
+          2.56,
+          4.29
+        ],
+        [
+          4.74,
+          8.85
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-2-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-2-r5.ogg",
+      "duration_seconds": 10.0,
+      "bytes": 52051,
+      "sha256": "e470dfa030ada1c8018113d7119f6f40ccd6a6f1d2e66851c4780b57d9a50268",
+      "text_sha256": "0c12b67b126acf79a1e32f6bb3c3ce4b9231c1069956e268bd473b87ad7912a4",
+      "sentences": [
+        [
+          0.0,
+          2.14
+        ],
+        [
+          2.59,
+          4.39
+        ],
+        [
+          4.84,
+          10.0
+        ]
+      ]
+    },
+    {
+      "id": "pc-work-2-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-work-2-r6.ogg",
+      "duration_seconds": 8.12,
+      "bytes": 39685,
+      "sha256": "5f061633f1f868c1649ba8c284d9ebc75d7caee212dae82e0392c546640d7c98",
+      "text_sha256": "a9a3919e166ffef7b23e09a929631ddcc009a5e54d2705ebb32ea48b5d1dcd23",
+      "sentences": [
+        [
+          0.0,
+          0.78
+        ],
+        [
+          1.23,
+          3.7
+        ],
+        [
+          4.15,
+          7.19
+        ],
+        [
+          7.64,
+          8.12
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-1-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-1-r1.ogg",
+      "duration_seconds": 2.67,
+      "bytes": 18160,
+      "sha256": "6a95d6f539867782d7419284e5fc149df8e18c1575fdf95033e400b661df689a",
+      "text_sha256": "15cf88cd285ab13aee1735e026c37d8494746fa020911a1611eedb53ef6534e9",
+      "sentences": [
+        [
+          0.0,
+          2.67
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-1-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-1-r2.ogg",
+      "duration_seconds": 5.23,
+      "bytes": 27812,
+      "sha256": "855c61e610a42f689c5d65c0ae4896f141634e916f69319d9fb4c38537fb2624",
+      "text_sha256": "b0f19cd10af5ea014633ad0ebcc90e214bdbf9adef6f798cea709ea7e7739a52",
+      "sentences": [
+        [
+          0.0,
+          1.76
+        ],
+        [
+          2.21,
+          5.23
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-1-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-1-r3.ogg",
+      "duration_seconds": 7.4,
+      "bytes": 37568,
+      "sha256": "e603fa0b0f1047cbf90543cf770bdc00016b195602624948d736a67a2d68af35",
+      "text_sha256": "0f88897cc3032d27884a5860844de6cec67fec5f27d62781825b9ca07f80f6b6",
+      "sentences": [
+        [
+          0.0,
+          1.47
+        ],
+        [
+          1.92,
+          3.99
+        ],
+        [
+          4.44,
+          7.4
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-1-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-1-r4.ogg",
+      "duration_seconds": 8.82,
+      "bytes": 45513,
+      "sha256": "275cab1f368a63353142b79d41b9ef49677816493e8799d9efe94e64394b7396",
+      "text_sha256": "c247a99c13bfaef4e3002373aef225807aa8f6b2a75529ef844f0f37ed562848",
+      "sentences": [
+        [
+          0.0,
+          1.25
+        ],
+        [
+          1.7,
+          5.2
+        ],
+        [
+          5.65,
+          8.82
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-1-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-1-r5.ogg",
+      "duration_seconds": 8.02,
+      "bytes": 43446,
+      "sha256": "d51059ab853949fee8c351084ed3295e29446d591fdede776ccb653fa9c6eec6",
+      "text_sha256": "cb33edc6d309746bd5c4ffc6f07e264805dc8b37d2191b4666e4d23d3f2b77da",
+      "sentences": [
+        [
+          0.0,
+          2.93
+        ],
+        [
+          3.38,
+          8.02
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-1-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-1-r6.ogg",
+      "duration_seconds": 7.19,
+      "bytes": 38414,
+      "sha256": "e886826ae306f6cf9e1ff5917974d3d6a57d18bcb62157c2c0a37ce1b2f6d635",
+      "text_sha256": "1a3d8966d74668c9b1efc453d4bcf0d87699bca35c6df67330fb981898cf7632",
+      "sentences": [
+        [
+          0.0,
+          2.96
+        ],
+        [
+          3.41,
+          5.35
+        ],
+        [
+          5.8,
+          7.19
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-2-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-2-r1.ogg",
+      "duration_seconds": 3.46,
+      "bytes": 21963,
+      "sha256": "f6296ad9ae519e0d7e7be85fc2e871c845f420bab1fbf7a517bf194d14678d63",
+      "text_sha256": "2fa881040249e3f7d2cc000c1549c1f22acaa2c758bef47545294c8f5f7c6a9b",
+      "sentences": [
+        [
+          0.0,
+          3.46
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-2-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-2-r2.ogg",
+      "duration_seconds": 5.6,
+      "bytes": 30820,
+      "sha256": "37e9d857633669fda1c73df08ec25bc1c592c685e7c0a9a457a123a0d68c757c",
+      "text_sha256": "9330f8fd6ebf577e2cd5d8eba62c5a0d63c29c2216e76fa46aa55696efe70465",
+      "sentences": [
+        [
+          0.0,
+          1.18
+        ],
+        [
+          1.63,
+          5.6
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-2-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-2-r3.ogg",
+      "duration_seconds": 5.97,
+      "bytes": 29736,
+      "sha256": "2b04e2fe3fb2a86b73aeb16108bd8dd06c0df0096fbc336d394909eb1e014b45",
+      "text_sha256": "1d9d50c6f33c3125ec437dc2462ed134818fd10e441a298c72d160707679d83b",
+      "sentences": [
+        [
+          0.0,
+          1.23
+        ],
+        [
+          1.68,
+          4.15
+        ],
+        [
+          4.6,
+          5.97
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-2-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-2-r4.ogg",
+      "duration_seconds": 9.12,
+      "bytes": 46695,
+      "sha256": "291f553c138c71e851312011de0c94b9021fb5e513db8a252593064b689bd5bf",
+      "text_sha256": "c22106ffe1490c644e7a4fa3df51c9a08b6b8017edcf951ed329d162eb67d5aa",
+      "sentences": [
+        [
+          0.0,
+          1.41
+        ],
+        [
+          1.86,
+          5.94
+        ],
+        [
+          6.39,
+          9.12
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-2-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-2-r5.ogg",
+      "duration_seconds": 9.76,
+      "bytes": 53188,
+      "sha256": "3e31d62526be3e3e0f7f31c973f491fc6a1678540ca0c054a767656e084b5bfa",
+      "text_sha256": "f5b9673ba558732aee35510ac008d14b8760c4edce1cd0cf2674a72476023115",
+      "sentences": [
+        [
+          0.0,
+          5.41
+        ],
+        [
+          5.86,
+          9.76
+        ]
+      ]
+    },
+    {
+      "id": "pc-environment-2-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-environment-2-r6.ogg",
+      "duration_seconds": 9.81,
+      "bytes": 51075,
+      "sha256": "cf8d585047e54130d8499003afd6500d36fc2a22404dbade003bf51207bff32e",
+      "text_sha256": "68ae0c015b2b44c7a12b2cdb9334d1c00e91e19d9ef8c9f1fb8846b079d05b0a",
+      "sentences": [
+        [
+          0.0,
+          5.17
+        ],
+        [
+          5.62,
+          8.19
+        ],
+        [
+          8.64,
+          9.81
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-1-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-1-r1.ogg",
+      "duration_seconds": 4.72,
+      "bytes": 25491,
+      "sha256": "1094c63c62b36bd7651aa111569fcce60daa7d445ddf59a75d07edb09c8d5361",
+      "text_sha256": "f8a80b6de36fb5d676e1ee32c6c3a936ce1187298d9bd4f673f5b55832c8c29b",
+      "sentences": [
+        [
+          0.0,
+          2.86
+        ],
+        [
+          3.31,
+          4.72
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-1-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-1-r2.ogg",
+      "duration_seconds": 7.6,
+      "bytes": 39069,
+      "sha256": "4b219937f25adf4b2064cfc61adc24a065b706911d7b991a815d07f68cacf108",
+      "text_sha256": "cc55de105914dadcbd41ddb9317a686574ee5e2581df3ec1b8695a2fa91ec342",
+      "sentences": [
+        [
+          0.0,
+          2.38
+        ],
+        [
+          2.83,
+          7.6
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-1-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-1-r3.ogg",
+      "duration_seconds": 5.88,
+      "bytes": 30474,
+      "sha256": "08c29c1f2d1eaa5032d2f96dd381bd46e68631a31c4fb4b5fece87f0120b7501",
+      "text_sha256": "4f5da36c5c28f8aadcca5b6aa52fedc5d85d5d18168e9872c299ebca2a0a60a0",
+      "sentences": [
+        [
+          0.0,
+          0.59
+        ],
+        [
+          1.04,
+          4.0
+        ],
+        [
+          4.45,
+          5.88
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-1-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-1-r4.ogg",
+      "duration_seconds": 7.97,
+      "bytes": 41331,
+      "sha256": "4aa1d568e66c0a6acb9921b25790ce801560d766947f66e9587f9496e98373da",
+      "text_sha256": "9704e43b678858866f5b69c57ea51622e4549ae6da2253b8ad13896e6baee239",
+      "sentences": [
+        [
+          0.0,
+          0.78
+        ],
+        [
+          1.23,
+          4.96
+        ],
+        [
+          5.41,
+          7.97
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-1-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-1-r5.ogg",
+      "duration_seconds": 11.17,
+      "bytes": 59051,
+      "sha256": "a1e366854764b48342f360bd0b387e4fec05c1f60ab9570a9bbb484e2d369be0",
+      "text_sha256": "70e73616b9fc82a0dae0bb4f097ac471b5fd878631b546b742fdac1bf87f9a5e",
+      "sentences": [
+        [
+          0.0,
+          5.68
+        ],
+        [
+          6.13,
+          11.17
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-1-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-1-r6.ogg",
+      "duration_seconds": 8.61,
+      "bytes": 44116,
+      "sha256": "8df7dc7b1979a718966be26019b2526e818da0d278a24bfc55836c039119feab",
+      "text_sha256": "e1baab52f9cd068b58749915c8eb0b0ace49ddc46c26975146a18b37aa020d82",
+      "sentences": [
+        [
+          0.0,
+          5.04
+        ],
+        [
+          5.49,
+          7.07
+        ],
+        [
+          7.52,
+          8.61
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-2-r1",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-2-r1.ogg",
+      "duration_seconds": 3.07,
+      "bytes": 18962,
+      "sha256": "593a2f8e0c0957a19f01121ff3ff432743ff3855b76cf988ae4d0317afc45277",
+      "text_sha256": "73b171186a575396f32c917135274a4c7b947ae6e2314e387f0cfb7acfb68e7a",
+      "sentences": [
+        [
+          0.0,
+          3.07
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-2-r2",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-2-r2.ogg",
+      "duration_seconds": 6.67,
+      "bytes": 37064,
+      "sha256": "655746e8cd71784e1981f63f32aeca84fe51cd5e052cf202c05f10a6e1fda302",
+      "text_sha256": "674b2996ec2170560d7eb680d502a8b9d4d4fd02e41f49d2f5987abb3af1bc47",
+      "sentences": [
+        [
+          0.0,
+          1.7
+        ],
+        [
+          2.15,
+          6.67
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-2-r3",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-2-r3.ogg",
+      "duration_seconds": 6.36,
+      "bytes": 32979,
+      "sha256": "e073920911bd2f379cbe00611ec4581271983e67ec799b221e987e2344d1eed5",
+      "text_sha256": "906703fa424caeaf5621036d500e3fd2cc96a49d227399b7863072e1e7f84ed0",
+      "sentences": [
+        [
+          0.0,
+          0.85
+        ],
+        [
+          1.3,
+          4.1
+        ],
+        [
+          4.55,
+          6.36
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-2-r4",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-2-r4.ogg",
+      "duration_seconds": 6.43,
+      "bytes": 35605,
+      "sha256": "f4c4ca9db701f2c9a2f16fd735bff561793b2a6adfe948321d642e6899a05d57",
+      "text_sha256": "3ae753dd9fbb0b40cb5dc42a142896446f7b8092d1b6fadb3490b760e100d4f1",
+      "sentences": [
+        [
+          0.0,
+          2.62
+        ],
+        [
+          3.07,
+          6.43
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-2-r5",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-2-r5.ogg",
+      "duration_seconds": 6.88,
+      "bytes": 36956,
+      "sha256": "ff0616d092f04af395b82488196d10bc4f43a9c92b7c2a2a800977c8820dc511",
+      "text_sha256": "48efbfd573d28a7c96c62f8bc85da7e94f96ffe51f19d688c5ee6716fd5ba31a",
+      "sentences": [
+        [
+          0.0,
+          3.3
+        ],
+        [
+          3.75,
+          6.88
+        ]
+      ]
+    },
+    {
+      "id": "pc-society-2-r6",
+      "level": "B1",
+      "path": "assets/audio/phone-calls/pc-society-2-r6.ogg",
+      "duration_seconds": 9.19,
+      "bytes": 46635,
+      "sha256": "716c2e0150cd22e471fcf69927804e6648d4f4f189c3a115b238572d2ac10e92",
+      "text_sha256": "c0ab692a10214edbe207846496cd6a4a0c300a8195ba8fc1d45eacc02c2140ee",
+      "sentences": [
+        [
+          0.0,
+          2.85
+        ],
+        [
+          3.3,
+          7.7
+        ],
+        [
+          8.15,
+          9.19
+        ]
+      ]
+    }
+  ]
+}

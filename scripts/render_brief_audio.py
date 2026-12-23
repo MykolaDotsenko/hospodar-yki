@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Voice «Коротко на слух» and the stories of «Розкажи, як було» with one synthetic voice (LEARN, never EXAM).
+"""Voice «Коротко на слух», the stories of «Розкажи, як було» and the partner of «Розмова телефоном» with one synthetic voice (LEARN, never EXAM).
 
 Every text is synthesized sentence by sentence and joined with short silences at an unchanged speed: one OGG/Vorbis file
-per recording in assets/audio/short-recordings/ and assets/audio/told-stories/. The manifest of each folder keeps where
+per recording in assets/audio/short-recordings/ and assets/audio/told-stories/, one per line of a call in
+assets/audio/phone-calls/. The manifest of each folder keeps where
 each sentence starts and ends, so a learner who missed something hears that sentence again and not the whole recording.
 The banks write numbers as words, so what is printed is what is said.
 
@@ -40,7 +41,7 @@ class Collection:
     kind: str
     noun: str
     suffix: str                                 # of the id in assets/audio/library.json
-    seconds: tuple[int, int]
+    seconds: tuple[float, float]
     purpose: str
     limits: str
     texts: Callable[[dict], list[dict]]         # the recordings of one set
@@ -64,7 +65,11 @@ BRIEFS = Collection("learning/exercises/b1/listening/short-recordings-v1.json", 
 STORIES = Collection("learning/exercises/b1/speaking/told-stories-v1.json", "assets/audio/told-stories", "tts_told_stories", "told stories", "told-story", (25, 60),
                      "Stories of 25-60 seconds that people tell about something that happened, for LEARN «Розкажи, як було». Not an exam recording.",
                      f"One synthetic voice reads every teller, women and men alike: {LIMITS}", lambda s: [s["story"]])
-COLLECTIONS = (BRIEFS, STORIES)
+CALLS = Collection("learning/exercises/b1/speaking/phone-calls-v1.json", "assets/audio/phone-calls", "tts_phone_calls", "lines of phone calls", "phone-line", (0.8, 25),
+                   "The partner's lines of the phone calls of LEARN «Розмова телефоном», one recording for each line. Not an exam recording.",
+                   f"One synthetic voice speaks for every partner: {LIMITS}",
+                   lambda s: [{"id": f"{c['id']}-r{n}", "text_fi": t["partner_fi"]} for c in (s["call"], s["delayed_check"]["call"]) for n, t in enumerate(c["turns"], 1)])
+COLLECTIONS = (BRIEFS, STORIES, CALLS)
 
 
 def sentences(text: str) -> list[str]:

@@ -31,7 +31,7 @@ export const HOW: Record<DetailKind, { uk: string; mode: "text" | "decimal" | "n
 const EMPTY: BriefInput = { gist: null, details: ["", "", ""], reply: "" };
 
 /** What the answer itself shows about a miss; the key is never in it. */
-function Slip({ detail, written }: { detail: BriefDetail; written: string }) {
+export function Slip({ detail, written }: { detail: BriefDetail; written: string }) {
   const slip = detailSlip(detail, written);
   return <p data-testid="detail-slip" data-slip={slip ?? "none"}>{slip === "empty" ? "Поле лишилося порожнім. Тепер прозвучить саме це речення."
     : slip === "kind" ? `Тут потрібне інше: ${HOW[detail.kind].uk}.`

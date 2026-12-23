@@ -57,7 +57,7 @@ export interface BriefSession { setId: string; mode: BriefMode; phase: BriefPhas
 const MONTHS = ["tammikuuta", "helmikuuta", "maaliskuuta", "huhtikuuta", "toukokuuta", "kesäkuuta", "heinäkuuta", "elokuuta", "syyskuuta", "lokakuuta", "marraskuuta", "joulukuuta"];
 const clean = (x: unknown) => normalizeFinnish(String(x ?? "").replace(/[\u2010-\u2015\u2212]/g, "-")).replace(/[!?;]+$/, "").trim();
 /** «noin 30 €», «klo 18 jälkeen», «su 13.30»: words that belong to the sentence, not to the thing itself. */
-const bare = (x: string): string => x.replace(/^(?:noin|n\.|yli|vähintään|jopa|vain|viimeistään)\s+/, "").replace(/^(?:ma|ti|ke|to|pe|la|su|maanantai|tiistai|keskiviikko|torstai|perjantai|lauantai|sunnuntai)(?:na)?\s+(?=(?:klo|kello)?\.?\s*\d)/, "")
+const bare = (x: string): string => x.replace(/^(?:noin|n\.|yli|vähintään|enintään|korkeintaan|jopa|vain|viimeistään)\s+/, "").replace(/^(?:ma|ti|ke|to|pe|la|su|maanantai|tiistai|keskiviikko|torstai|perjantai|lauantai|sunnuntai)(?:na)?\s+(?=(?:klo|kello)?\.?\s*\d)/, "")
   .replace(/\s+(?:jälkeen|asti|saakka|mennessä|alkaen|lähtien|aamulla|illalla|iltapäivällä)$/, "");
 const digitsOf = (x: string) => Number(x.replace(/[\s.]/g, ""));
 const GROUPED = "\\d{1,3}(?:[\\s.]\\d{3})+|\\d+";                                     // 400 000, 400.000, 400000

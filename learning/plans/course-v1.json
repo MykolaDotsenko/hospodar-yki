@@ -1082,6 +1082,7 @@
         {
           "kind": "speaking",
           "ids": [
+            "pc-identity",
             "opinion-001"
           ]
         },
@@ -1095,8 +1096,8 @@
       "return_id": "opinion-002",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:953969ba82a42afcf92834257fe87d0c16aa2218a7dc76bda37122e0e26d801a"
+        "round": "2026-12-23-puhelut",
+        "content_hash": "sha256:4df74808a3ac55c012df152db5b963ce337c871894a6d7b0ab04605029d11bef"
       }
     },
     {
@@ -1138,6 +1139,7 @@
         {
           "kind": "speaking",
           "ids": [
+            "pc-housing",
             "opinion-003"
           ]
         },
@@ -1151,8 +1153,8 @@
       "return_id": "opinion-004",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-ajatukset",
-        "content_hash": "sha256:5cad3777b4c21f27e00b0961993cb86e55ea1a2605c881bbfba6853b22183d56"
+        "round": "2026-12-23-puhelut",
+        "content_hash": "sha256:27c1a3ad00e9748bfa7040f3c972a5824a8695645751c1665893f48e0361c141"
       }
     },
     {
@@ -1195,6 +1197,7 @@
         {
           "kind": "speaking",
           "ids": [
+            "pc-services",
             "opinion-005"
           ]
         },
@@ -1208,8 +1211,8 @@
       "return_id": "opinion-006",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:6123333ad55031c30fab675901059fdd96c5082ea6bf7715b0bba2b0b4cc63af"
+        "round": "2026-12-23-puhelut",
+        "content_hash": "sha256:ef4eff6fa8b7b4438360efa7014e5f4a9c040fdb98c6f69fe581add6a9fc11ce"
       }
     },
     {
@@ -1252,6 +1255,7 @@
         {
           "kind": "speaking",
           "ids": [
+            "pc-culture",
             "opinion-007"
           ]
         },
@@ -1265,8 +1269,8 @@
       "return_id": "opinion-008",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-sanan",
-        "content_hash": "sha256:f390edafd0560147b9a23ad6206db039b0a61aa9546c594e335ea0065ccde121"
+        "round": "2026-12-23-puhelut",
+        "content_hash": "sha256:ed2969d2b481ee3ff451856c7bc02854f3d43002622668e61b79224f619cc46a"
       }
     },
     {
@@ -1309,6 +1313,7 @@
         {
           "kind": "speaking",
           "ids": [
+            "pc-travel",
             "opinion-009"
           ]
         },
@@ -1322,8 +1327,8 @@
       "return_id": "opinion-010",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-sanan",
-        "content_hash": "sha256:15a925151973e78f59e38f377430d5485ca46845c21491092816c80b8a94ae76"
+        "round": "2026-12-23-puhelut",
+        "content_hash": "sha256:23454802597f2ed5f12de21b0a501bba225b095314a352ce7021c8740be823ff"
       }
     },
     {
@@ -1365,6 +1370,7 @@
         {
           "kind": "speaking",
           "ids": [
+            "pc-health",
             "opinion-011"
           ]
         },
@@ -1378,8 +1384,8 @@
       "return_id": "opinion-012",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-ajatukset",
-        "content_hash": "sha256:3f62d66d7b2837dd72320b18af78058e881b6164f2f16a30478907668731c70d"
+        "round": "2026-12-23-puhelut",
+        "content_hash": "sha256:ac13edfa178f1d4f1c8d8e05749d84e954b078a434eee3feb7533863b7e45e4e"
       }
     },
     {
@@ -1423,6 +1429,7 @@
         {
           "kind": "speaking",
           "ids": [
+            "pc-work",
             "opinion-014"
           ]
         },
@@ -1436,8 +1443,8 @@
       "return_id": "b1-react-009",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:1dbe78fcb843823b59d9eb185a86cfd25bea80f58bcd72dee4fb6ad21ee4df7b"
+        "round": "2026-12-23-puhelut",
+        "content_hash": "sha256:a3c243dac54912f93621c459818d7af2c6c995f66ed5f220b8490c941f282a7e"
       }
     },
     {
@@ -1479,6 +1486,7 @@
         {
           "kind": "speaking",
           "ids": [
+            "pc-environment",
             "opinion-016"
           ]
         },
@@ -1492,8 +1500,8 @@
       "return_id": "opinion-015",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-ajatukset",
-        "content_hash": "sha256:63a015a57077f7abc2d65ebfb32b176730648d0009fc9bda29f44c3a5c800123"
+        "round": "2026-12-23-puhelut",
+        "content_hash": "sha256:2bab57f4f476d1fe9280f56383e30bb5ebe9ce2208b41114b3de5909c0380fac"
       }
     },
     {
@@ -1536,6 +1544,7 @@
         {
           "kind": "speaking",
           "ids": [
+            "pc-society",
             "opinion-017"
           ]
         },
@@ -1549,8 +1558,8 @@
       "return_id": "opinion-018",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:cf0aa03a5118d5956312c318d6ff876977a22abd2abe61b2649777dd996f509e"
+        "round": "2026-12-23-puhelut",
+        "content_hash": "sha256:c5b8735fcb2a858cd1e4b05ffa472d0f6858d0dc3ddd1989b4ae57f8eb288527"
       }
     }
   ]
