@@ -25,7 +25,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   await expect(mark).not.toBeChecked();
   await mark.check();
   await expect(mark).toBeChecked();
-  await expect(page.getByTestId("word-marked")).toContainText("слово повернеться в «Практику» завтра");
+  await expect(page.getByTestId("word-marked")).toContainText("слово з'явиться в «Моєму словнику» і повернеться завтра");
   await page.getByRole("button", { name: "Ohjaaja" }).click();                                          // marked and unmarked again: not scheduled
   await expect(mark).not.toBeChecked();
   await mark.check();
@@ -48,7 +48,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   await page.getByRole("button", { name: "Далі: написати" }).click();
   await page.getByLabel(/Твій текст фінською/).fill("Hei! Tulen kielikahvilaan ensi keskiviikkona.");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByTestId("words-scheduled")).toContainText("Позначене слово повернеться в «Практику» завтра");
+  await expect(page.getByTestId("words-scheduled")).toContainText("Позначене слово тепер у «Моєму словнику» і повернеться завтра");
 
   // The same day: listed as the learner's own word with its date, not yet due, never pushed.
   await page.goto("./");
@@ -64,7 +64,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   // The next day: due on Home and in «Практика»; the card itself.
   await page.clock.setFixedTime(DAY2);
   await page.goto("./");
-  await expect(page.getByText("Повтори слова, які ти позначив(ла): 1.")).toBeVisible();
+  await expect(page.getByText("Повтори слова зі свого словника: 1 слово.")).toBeVisible();
   await page.getByTestId("nav-practice").click();
   await expect(page.getByRole("status").filter({ hasText: "Сьогодні на повторення" })).toContainText("1 — слова, які ти позначив(ла).");
   await page.getByRole("button", { name: "Повторити" }).click();
@@ -127,7 +127,7 @@ test("a word met in a listening transcript: marked in the review after the own a
   await expect(page.getByTestId("gloss-box").getByRole("checkbox", { name: "Повторити це слово згодом" })).toBeChecked();
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();                // marking changed no answer
-  await expect(page.getByTestId("words-scheduled")).toContainText("Позначене слово повернеться в «Практику» завтра");
+  await expect(page.getByTestId("words-scheduled")).toContainText("Позначене слово тепер у «Моєму словнику» і повернеться завтра");
 
   await page.clock.setFixedTime(DAY2);
   await page.goto("./");

@@ -4,7 +4,8 @@
  *
  * Order — what the evidence ranks highest comes first:
  *   1. a delayed 7/14/30 check that is due (independent delayed transfer is the outcome that matters)
- *   2. phrases the learner did not recall last time (spaced retrieval of confirmed problem items)
+ *   2. words of the learner's own dictionary whose day has come (ownWords.ts: spaced retrieval of what they chose themselves),
+ *      then phrases they did not recall last time
  *   3. grammar items scheduled for today
  *   4. a form the learner worked out a week ago, now on new sentences and without the rule (corpusDiscovery.ts, structuredInput.ts)
  *   5. a later own recall the learner was given at the end of a mission — external source or live voice + photo (the day it named has come)
@@ -17,11 +18,13 @@
  */
 import { skillTotals, type LearnerState, type Skill } from "./learner.ts";
 
-export type TodayKind = "delayed_check" | "phrase_review" | "grammar_review" | "form_check" | "own_recall" | "course_return" | "course_step" | "diagnostic" | "skill_practice";
+export type TodayKind = "delayed_check" | "word_review" | "phrase_review" | "grammar_review" | "form_check" | "own_recall" | "course_return" | "course_step" | "diagnostic" | "skill_practice";
 export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "week_later" | "chosen_course" | "start_here" | "never_practised" | "least_practised" | "chosen_focus";
 export interface TodayAction { kind: TodayKind; reason: TodayReason; count: number; skill: Skill | null }
 export interface TodayInput {
   delayedDue: number; phrasesDue: number; grammarDue: number;
+  /** Words of «Мій словник» due today: own entries and words marked in texts (ownWords.ts wordsDue). `phrasesDue` leaves them out. */
+  wordsDue?: number;
   /** Later own recalls open today (externalRecallsDue + pictureRecallsDue; laterRecall.ts). */
   recallsDue?: number;
   /** Any saved LEARN evidence at all (missions, practice, diagnostic). */
@@ -72,6 +75,7 @@ export function dueCheckDays(skills: ReadonlyArray<{ skill: Skill; due: { day: n
 export function todayPlan(input: TodayInput): TodayAction[] {
   const plan: TodayAction[] = [];
   if (count(input.delayedDue)) plan.push({ kind: "delayed_check", reason: "due_today", count: count(input.delayedDue), skill: null });
+  if (count(input.wordsDue ?? 0)) plan.push({ kind: "word_review", reason: "scheduled_today", count: count(input.wordsDue ?? 0), skill: null });
   if (count(input.phrasesDue)) plan.push({ kind: "phrase_review", reason: "missed_last_time", count: count(input.phrasesDue), skill: null });
   if (count(input.grammarDue)) plan.push({ kind: "grammar_review", reason: "scheduled_today", count: count(input.grammarDue), skill: null });
   if (count(input.formChecksDue ?? 0)) plan.push({ kind: "form_check", reason: "week_later", count: count(input.formChecksDue ?? 0), skill: null });

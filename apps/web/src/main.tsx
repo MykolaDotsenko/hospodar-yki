@@ -5,6 +5,7 @@ import { App } from "./App.tsx";
 import { createLearnerRepository } from "./storage/learnerRepository.ts";
 import { createExamRepository } from "./storage/examRepository.ts";
 import { createVoiceStore } from "./storage/voiceStore.ts";
+import { createWordStore } from "./storage/wordStore.ts";
 import "./fonts.css";
 import "./styles.css";
 import { registerServiceWorker } from "./pwa/offline.ts";
@@ -16,7 +17,7 @@ document.head.append(icon);
 installDoubleTapGuard(document);                                // a second tap never acts on the next step
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode><App repository={createLearnerRepository()} examRepository={createExamRepository()} voiceStore={createVoiceStore()} markUrl={markUrl} /></StrictMode>,
+  <StrictMode><App repository={createLearnerRepository()} examRepository={createExamRepository()} voiceStore={createVoiceStore()} wordStore={createWordStore()} markUrl={markUrl} /></StrictMode>,
 );
 
 void registerServiceWorker();

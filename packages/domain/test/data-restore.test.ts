@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addDiagnostic, blankState, buildDataExport, completeMission, inspectWebLearnBackup,
-  recordDelayedTransfer, serialiseDataExport, type TransferBank, type LearnerState } from "../src/index.ts";
+  newOwnWord, recordDelayedTransfer, serialiseDataExport, type OwnWord, type TransferBank, type LearnerState } from "../src/index.ts";
 
 const T = new Date("2026-11-04T10:00:00.000Z");
 const saved = () => completeMission(blankState(), {
@@ -140,5 +140,25 @@ describe("Regression: WEB-07 backup restore preserves real 7/14/30 retention ent
     raw.learn.state.retention[0].promptVersion = "1.0.0";
     raw.learn.state.retention[0].officialGrade = "YKI-4";
     expect(inspectWebLearnBackup(JSON.stringify(raw))).toMatchObject({ ok: false, reason: "UNSAFE_LEARN_DATA" });
+  });
+});
+
+describe("«Мій словник» in the copy of the learner's data", () => {
+  const word = newOwnWord({ fi: "lasku", uk: "рахунок", sentence_fi: "Maksoin laskun eilen." }, [], "o-1", new Date("2026-12-23T10:00:00Z"));
+  const file = (words?: unknown) => serialiseDataExport(buildDataExport({ learn: { state: blankState(), revision: 0, imports: [], ...(words === undefined ? {} : { words: words as OwnWord[] }) },
+    exam: { current: null, history: [] }, exportedAt: new Date("2026-12-23T12:00:00Z") }));
+
+  it("own words are exported with their count and restored exactly; a copy made before the dictionary still restores, with no words", () => {
+    const checked = inspectWebLearnBackup(file([word]));
+    expect(checked).toMatchObject({ ok: true, words: [word], counts: { words: 1 } });
+    const old = inspectWebLearnBackup(file());
+    expect(old).toMatchObject({ ok: true, words: [] });
+    expect(old.ok && "words" in old.counts).toBe(false);
+  });
+
+  it("a copy with a changed count, a word twice or a field this version does not know is refused", () => {
+    expect(inspectWebLearnBackup(file([word]).replace('"words": 1', '"words": 2'))).toEqual({ ok: false, reason: "COUNT_MISMATCH" });
+    expect(inspectWebLearnBackup(file([word, { ...word, id: "o-2" }]))).toEqual({ ok: false, reason: "UNSAFE_WORDS" });
+    expect(inspectWebLearnBackup(file([{ ...word, picture: "data:…" }]))).toEqual({ ok: false, reason: "UNSAFE_WORDS" });
   });
 });

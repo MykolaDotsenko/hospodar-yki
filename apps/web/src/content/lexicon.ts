@@ -1,0 +1,103 @@
+/**
+ * The app's own proofread words, for «Мій словник» (domain ownWords.ts): what the learner types or catches in a text is
+ * looked up here, so a word gets its dictionary form, meaning, sentence and photo without typing; and nine life themes
+ * give ready sets to choose from. Everything is read from the banks this build already shows (their release and exam
+ * filters stay in force): set phrases, verbs with their case, photo words, and the glosses of LEARN texts.
+ *
+ * A gloss of a text is offered only for a word the learner looks up themselves; the theme sets hold only phrases and
+ * photo words, so they never hand over the glosses of a text not read yet.
+ */
+import { glossEntry, glossSentence, PLACE_IDS, wordKey, type ChunkItem, type OwnWordInput, type PlaceId, type ReadingGloss, type RektioItem } from "@hospodar/domain";
+import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
+import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
+import { glossesFor, listeningLessons, mediaFor } from "./listening.ts";
+import { photoWordItems } from "./photoWords.ts";
+import { pictureMissions } from "./pictureMissions.ts";
+import { PICTURE_MISSION_PLACE } from "./pictureMissionPlaces.ts";
+import { practiceCards } from "./practice.ts";
+import { readingItems } from "./reading.ts";
+
+export interface LexiconEntry extends OwnWordInput {
+  ref: string; uk: string; sentence_fi: string; sentence_uk: string; photoId: string | null; from: string;
+  /** The life theme of a ready set, or null: found only by looking the word up. */
+  place: PlaceId | null;
+  /** The form that stands in the text, when it differs from `fi`: a word caught as «laskun» finds «lasku». */
+  form: string;
+}
+/**
+ * What stands in the example for the phrase, where it cannot be found by comparing words: the words are apart
+ * («Tilaukseni on jo viikon myöhässä»), or the case after the verb is the whole point («Odotan bussia»). The learner
+ * writes exactly this part, so it is the part worth writing. Every other phrase is found by the domain (guessMark).
+ */
+export const MARKS: Readonly<Record<string, string>> = {
+  "ctx-identity-004": "tutustua uusiin ihmisiin", "ctx-identity-008": "itsenäisesti", "ctx-identity-012": "uusia ystäviä", "ctx-housing-004": "ajoissa",
+  "ctx-housing-006": "on vetoa", "ctx-housing-012": "kirjallisen vahvistuksen", "ctx-services-002": "palauttaa tämän tuotteen", "ctx-services-003": "toiseen kokoon",
+  "ctx-services-005": "Saisinko kuitin", "ctx-services-006": "myöhässä", "ctx-services-010": "varaus", "ctx-services-011": "eräpäivään mennessä",
+  "ctx-culture-001": "tapahtumaan", "ctx-culture-003": "keskusteluryhmään", "ctx-culture-006": "Lainasin", "ctx-culture-008": "vapaita paikkoja",
+  "ctx-culture-011": "Ilmoittauduin", "ctx-travel-012": "kestää", "ctx-health-003": "kuumetta", "ctx-health-010": "yhteyttä terveyskeskukseen",
+  "ctx-work-006": "Osallistun", "ctx-work-009": "työssä", "ctx-environment-005": "kierrätykseen", "ctx-society-007": "maksuton", "ctx-society-012": "lisätietoja",
+  "rektio-001": "Odotan bussia", "rektio-002": "auttaa minua", "rektio-003": "Tarvitsen uutta tietoa", "rektio-004": "Etsin uutta asuntoa",
+  "rektio-005": "Pelkään lentämistä", "rektio-006": "Rakastan suomalaista luontoa", "rektio-007": "Opiskelen suomea", "rektio-008": "Harrastan uintia",
+  "rektio-009": "Puhuimme kurssin aikataulusta", "rektio-010": "uudesta työpaikastani", "rektio-011": "Pidän tästä kaupungista",
+  "rektio-012": "Tykkään tästä elokuvasta", "rektio-014": "Nautin rauhallisesta viikonlopusta",
+  "rektio-015": "Keskustelimme työvuoroista", "rektio-016": "riippuu säästä", "rektio-017": "Huolehdin lasten turvallisuudesta",
+  "rektio-018": "Selviydyin vaikeasta tilanteesta", "rektio-019": "Sovimme uudesta tapaamisajasta", "rektio-020": "Maksoin lipusta",
+  "rektio-021": "Osallistun kielikurssiin", "rektio-022": "Tutustuin uusiin naapureihini", "rektio-024": "Luotan tähän tietoon",
+  "rektio-025": "vaikuttaa matkasuunnitelmiimme", "rektio-026": "suomen opiskeluun", "rektio-027": "Valmistaudun YKI-testiin", "rektio-028": "Vastaa tähän kysymykseen",
+  "rektio-029": "Kuulun tähän harrastusryhmään", "rektio-030": "lääkärille", "rektio-031": "Vastaan asiakkaalle", "rektio-032": "esihenkilölle",
+  "rektio-033": "uudelle työntekijälle", "rektio-034": "opettajalle", "rektio-035": "kuljettajalle", "rektio-036": "Kysyn neuvoa opettajalta",
+  "rektio-037": "asiakaspalvelulta", "rektio-038": "Pystyn tulemaan", "rektio-039": "Opin käyttämään", "rektio-040": "Onnistuin varaamaan",
+};
+const offered = new Set(practiceCards.map(c => c.id));
+const placeOf = (x: unknown): PlaceId | null => PLACE_IDS.find(p => p === x) ?? null;
+type Chunk = ChunkItem & { theme: string; context_uk: string };
+
+const phrases = (chunks as unknown as { items: Chunk[] }).items.filter(i => offered.has(i.id)).map((i): LexiconEntry => ({
+  ref: i.id, fi: i.expression_fi, uk: i.meaning_uk, sentence_fi: i.context_fi, sentence_uk: i.context_uk, photoId: null, ...(MARKS[i.id] ? { mark: MARKS[i.id]! } : {}),
+  from: "Фрази для життя", place: placeOf(i.theme), form: i.expression_fi }));
+const verbs = (rektio as unknown as { items: RektioItem[] }).items.filter(i => offered.has(i.id)).map((i): LexiconEntry => ({
+  ref: i.id, fi: i.construction_fi, uk: i.meaning_uk, sentence_fi: i.example_fi, sentence_uk: i.example_uk, photoId: null, ...(MARKS[i.id] ? { mark: MARKS[i.id]! } : {}),
+  from: "Керування дієслів", place: null, form: i.construction_fi }));
+
+const photoPlace = new Map(pictureMissions.map(m => [m.picture.id, PICTURE_MISSION_PLACE[m.lesson.lesson_id] ?? null]));
+const photos = photoWordItems.flatMap(p => p.words.map((w): LexiconEntry => {
+  const e = glossEntry(w.term_fi, w.gloss_uk, w.base_uk);
+  return { ref: `${p.id}:${wordKey(w.term_fi).replace(/[^a-z\d]+/g, "_")}`, ...e, sentence_fi: w.sentence_fi, sentence_uk: "", mark: w.term_fi, photoId: p.image_id,
+    from: "Слова з фото", place: photoPlace.get(p.image_id) ?? null, form: w.term_fi };
+}));
+
+const glossed = (text: string, id: string, from: string, glosses: readonly ReadingGloss[]): LexiconEntry[] => glosses.flatMap(g => {
+  const sentence = glossSentence(text, g.term_fi);
+  return sentence ? [{ ref: `${id}:${wordKey(g.term_fi).replace(/[^a-z\d]+/g, "_")}`, ...glossEntry(g.term_fi, g.gloss_uk, g.base_uk), sentence_fi: sentence, sentence_uk: "", mark: g.term_fi,
+    photoId: null, from, place: null, form: g.term_fi }] : [];
+});
+const texts = [
+  ...readingItems.flatMap(i => glossed(i.text_fi, i.id, "Читання", i.glosses ?? [])),
+  ...listeningLessons.flatMap(l => { const set = glossesFor(l), text = mediaFor(l).transcript; return set && text ? glossed(text, l.id, "Аудіювання", set.glosses) : []; }),
+];
+
+/** One entry per word: a photo word first (it brings its picture), then phrases, verbs and glosses. */
+export const lexicon: readonly LexiconEntry[] = (() => {
+  const seen = new Set<string>();
+  return [...photos, ...phrases, ...verbs, ...texts].filter(e => { const k = wordKey(e.fi); return !seen.has(k) && !!seen.add(k); });
+})();
+/** Every form the banks show, with its entry: the exact form first, then the dictionary form. */
+const byForm = new Map<string, LexiconEntry>();
+for (const e of [...photos, ...phrases, ...verbs, ...texts]) for (const k of [wordKey(e.form), wordKey(e.fi)]) if (!byForm.has(k)) byForm.set(k, e);
+
+/** The entry of exactly this word or form, or null. */
+export const lookUp = (fi: string): LexiconEntry | null => byForm.get(wordKey(fi)) ?? null;
+/** Entries whose word (or one of its words) begins with what was typed; the shortest first. */
+export function suggest(typed: string, limit = 4): LexiconEntry[] {
+  const q = wordKey(typed);
+  if (q.length < 2) return [];
+  const starts = (e: LexiconEntry) => { const k = wordKey(e.fi); return k.startsWith(q) ? 0 : k.split(/[\s/]+/).some(w => w.startsWith(q)) ? 1 : 2; };
+  const exact = lookUp(typed);
+  const found = lexicon.map(e => ({ e, rank: starts(e) })).filter(x => x.rank < 2)
+    .sort((a, b) => a.rank - b.rank || a.e.fi.length - b.e.fi.length || a.e.fi.localeCompare(b.e.fi, "fi")).map(x => x.e);
+  return [...new Set([...(exact ? [exact] : []), ...found])].slice(0, limit);
+}
+/** The ready set of a theme: its photo words, then its phrases. */
+export const themeWords = (place: PlaceId): LexiconEntry[] => lexicon.filter(e => e.place === place);
+/** What is stored of an entry: the learner's copy, theirs to change. */
+export const entryInput = ({ place: _place, form: _form, ...input }: LexiconEntry): OwnWordInput => input;

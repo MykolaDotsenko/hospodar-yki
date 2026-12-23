@@ -9,12 +9,13 @@
  * No grade, level or pass prediction is added — the export holds raw records only.
  */
 import type { LearnerState } from "./learner.ts";
+import type { OwnWord } from "./ownWords.ts";
 
 export const DATA_EXPORT_FORMAT = "hospodar-yki-web-export";
 export const DATA_EXPORT_VERSION = 1;
 
 export interface DataExportInput {
-  learn: { state: LearnerState; revision: number; imports: unknown[] };
+  learn: { state: LearnerState; revision: number; imports: unknown[]; /** «Мій словник» (ownWords.ts), without own pictures. */ words?: OwnWord[] };
   exam: { current: unknown | null; history: unknown[] };
   exportedAt: Date;
   contentVersion?: string;
@@ -22,22 +23,25 @@ export interface DataExportInput {
 export interface DataExportCounts {
   attempts: number; diagnostics: number; errors: number; retention: number; cards: number; imports: number;
   examCurrent: number; examHistory: number;
+  /** Absent in a copy made before the dictionary existed (23.12.2026): such a file still verifies and restores. */
+  words?: number;
 }
 export interface DataExport {
   format: typeof DATA_EXPORT_FORMAT; version: typeof DATA_EXPORT_VERSION; exportedAt: string; contentVersion: string;
   notice_uk: string;
   counts: DataExportCounts;
-  learn: { revision: number; state: LearnerState; importReceipts: unknown[] };
+  learn: { revision: number; state: LearnerState; importReceipts: unknown[]; words?: OwnWord[] };
   exam: { current: unknown | null; history: unknown[] };
 }
 
 const NOTICE_UK = "Копія твоїх даних з Hospodar YKI (нова вебверсія) на цьому пристрої. Навчання й пробні іспити — окремі розділи. " +
   "Тут немає оцінки рівня чи прогнозу YKI. Файл може містити твої власні тексти — зберігай його приватно.";
 
-export function countsOf(learn: { state: LearnerState; imports: unknown[] }, exam: { current: unknown | null; history: unknown[] }): DataExportCounts {
+export function countsOf(learn: { state: LearnerState; imports: unknown[]; words?: readonly unknown[] }, exam: { current: unknown | null; history: unknown[] }): DataExportCounts {
   const s = learn.state;
   return { attempts: s.attempts.length, diagnostics: s.diagnostics.length, errors: s.errors.length, retention: s.retention.length,
-    cards: Object.keys(s.cards).length, imports: learn.imports.length, examCurrent: exam.current ? 1 : 0, examHistory: exam.history.length };
+    cards: Object.keys(s.cards).length, imports: learn.imports.length, examCurrent: exam.current ? 1 : 0, examHistory: exam.history.length,
+    ...(learn.words ? { words: learn.words.length } : {}) };
 }
 
 export function buildDataExport(input: DataExportInput): DataExport {
@@ -47,7 +51,7 @@ export function buildDataExport(input: DataExportInput): DataExport {
     format: DATA_EXPORT_FORMAT, version: DATA_EXPORT_VERSION, exportedAt: input.exportedAt.toISOString(),
     contentVersion: input.contentVersion ?? "unversioned", notice_uk: NOTICE_UK,
     counts: countsOf(input.learn, input.exam),
-    learn: { revision: input.learn.revision, state: input.learn.state, importReceipts: [...input.learn.imports] },
+    learn: { revision: input.learn.revision, state: input.learn.state, importReceipts: [...input.learn.imports], ...(input.learn.words ? { words: [...input.learn.words] } : {}) },
     exam: { current: input.exam.current, history: [...input.exam.history] },
   };
 }
@@ -67,8 +71,8 @@ export function verifyDataExport(text: string): DataExportCheck {
   const s = d.learn?.state;
   if (!s || s.version !== 1 || !Array.isArray(s.attempts) || !Array.isArray(s.diagnostics) || !Array.isArray(s.errors) ||
       !Array.isArray(s.retention) || !s.cards || typeof s.cards !== "object" || !Array.isArray(d.learn.importReceipts) ||
-      !d.exam || !Array.isArray(d.exam.history) || !d.counts) return { ok: false, reason: "MALFORMED" };
-  const counts = countsOf({ state: s, imports: d.learn.importReceipts }, d.exam);
+      !d.exam || !Array.isArray(d.exam.history) || !d.counts || (d.learn.words !== undefined && !Array.isArray(d.learn.words))) return { ok: false, reason: "MALFORMED" };
+  const counts = countsOf({ state: s, imports: d.learn.importReceipts, ...(d.learn.words ? { words: d.learn.words } : {}) }, d.exam);
   const keys = Object.keys(counts) as (keyof DataExportCounts)[];
   if (keys.some(k => d.counts[k] !== counts[k]) || Object.keys(d.counts).length !== keys.length) return { ok: false, reason: "COUNT_MISMATCH" };
   return { ok: true, counts };

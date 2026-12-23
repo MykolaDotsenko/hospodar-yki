@@ -55,7 +55,7 @@ test("words of this photo: only after the own description, beside the photo; a m
   await expect(page.getByTestId("photo-words")).toHaveCount(0);                                    // gone with the photo
   await page.getByLabel(/без фото й підказок/).fill("Bussipysäkki on torin vieressä.");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByTestId("words-scheduled")).toContainText("Позначене слово повернеться в «Практику» завтра");
+  await expect(page.getByTestId("words-scheduled")).toContainText("Позначене слово тепер у «Моєму словнику» і повернеться завтра");
 
   await page.goto("./");
   await page.getByTestId("nav-practice").click();
@@ -67,7 +67,7 @@ test("words of this photo: only after the own description, beside the photo; a m
 
   await page.clock.setFixedTime(DAY2);
   await page.goto("./");
-  await expect(page.getByText("Повтори слова, які ти позначив(ла): 1.")).toBeVisible();
+  await expect(page.getByText("Повтори слова зі свого словника: 1 слово.")).toBeVisible();
   await page.getByTestId("nav-practice").click();
   await page.getByRole("button", { name: "Повторити" }).click();
   await expect(page.locator(".skill-lines")).toContainText("Речення про фото, яке ти описував(ла)");

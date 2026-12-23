@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import type { Skill } from "@hospodar/domain";
 
 export type Accent = Skill | "grammar";
-export type IconName = Accent | "practice" | "photo" | "media" | "start" | "steps" | "ok" | "mic" | "stop" | "play" | "key" | "home";
+export type IconName = Accent | "practice" | "photo" | "media" | "start" | "steps" | "ok" | "mic" | "stop" | "play" | "key" | "home" | "words";
 
 const PATHS: Record<IconName, ReactNode> = {
   reading: <><path d="M12 6.5c-2.6-1.6-5.4-1.8-8-.9v13c2.6-.9 5.4-.7 8 .9" /><path d="M12 6.5c2.6-1.6 5.4-1.8 8-.9v13c-2.6-.9-5.4-.7-8 .9z" /></>,
@@ -24,6 +24,7 @@ const PATHS: Record<IconName, ReactNode> = {
   play: <path d="M8 5.8v12.4l9.6-6.2z" />,
   stop: <rect x="6.5" y="6.5" width="11" height="11" rx="2" />,
   key: <><circle cx="8" cy="12" r="3.6" /><path d="M11.6 12h8.9M17.5 12v3M20.5 12v2.2" /></>,
+  words: <><path d="M6.5 4.5H19v15H6.5A1.5 1.5 0 0 1 5 18V6a1.5 1.5 0 0 1 1.5-1.5z" /><path d="M8.5 4.5v15" /><path d="M11.8 9h4M11.8 12.3h2.6" /></>,
   home: <><path d="M4 11.2L12 4.5l8 6.7" /><path d="M6.3 9.6V19.5h11.4V9.6" /><path d="M10.2 19.5v-5h3.6v5" /></>,
 };
 

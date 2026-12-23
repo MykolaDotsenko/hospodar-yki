@@ -471,7 +471,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
 /**
  * «Слова з цього фото» (domain photoWords.ts): things really visible on the photo, each in a sentence about it, with its
  * meaning there and the dictionary form — after the own description only, while the photo stays in view. A marked word
- * comes back in «Практика» from tomorrow, without the photo and without the meaning.
+ * is in «Мій словник» and comes back from tomorrow, without the photo and without the meaning.
  */
 function PhotoWordsList({ words, marked, disabled, onToggle }: { words: PhotoWords; marked: readonly string[]; disabled: boolean; onToggle: (term: string) => void }) {
   const sentence = (text: string, term: string) => {
@@ -481,7 +481,7 @@ function PhotoWordsList({ words, marked, disabled, onToggle }: { words: PhotoWor
   return (
     <section aria-labelledby="pm-words" data-testid="photo-words">
       <h2 id="pm-words">Слова з цього фото</h2>
-      <p className="muted">Що видно на фото — у реченнях. Познач слова, які хочеш запам'ятати: з завтрашнього дня вони повертатимуться в «Практику» — без фото й без перекладу.</p>
+      <p className="muted">Що видно на фото — у реченнях. Познач слова, які хочеш запам'ятати: вони з'являться в «Моєму словнику» і з завтрашнього дня повертатимуться на повторення.</p>
       <ul className="photo-words" aria-label="Слова з цього фото">
         {words.words.map(w => {
           // the dictionary form only when it says something new (another form or another meaning than the line above)

@@ -33,7 +33,7 @@ export const spacedCards: PracticeCard[] = [...practiceCards, ...wordCards, ...p
 if (new Set(spacedCards.map(c => c.id)).size !== spacedCards.length) throw new Error("two review cards share an id");
 /** How «Практика» names the learner's own marked words (not a bank of its own: listed only once a word is marked). */
 export const WORD_KIND = { kind: "word" as const, title: "Мої слова",
-  about: "Слова, які ти позначив(ла) під час читання, аудіювання чи фото-місії: згадай значення в реченні, потім ужий слово у власному реченні." };
+  about: "Слова, які ти позначив(ла) під час читання, аудіювання чи фото-місії: згадай значення в реченні, потім ужий слово у власному реченні. Ці самі слова є в «Моєму словнику», розклад спільний." };
 /** The same for set phrases marked beside an own reaction (domain actPhrases.ts). */
 export const PHRASE_KIND = { kind: "phrase" as const, title: "Мої фрази",
   about: "Готові фрази, які ти позначив(ла) в ситуаціях: згадай їх фінською, потім ужий у своїй ситуації." };

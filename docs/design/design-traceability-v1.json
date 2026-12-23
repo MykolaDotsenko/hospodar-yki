@@ -6847,9 +6847,13 @@
         {
           "file": "packages/domain/test/practice.test.ts",
           "contains": "every real item of the five banks becomes a valid, unpublished card with a unique id"
+        },
+        {
+          "file": "apps/web/e2e/dictionary.spec.ts",
+          "contains": "a word from the app in one tap, an own word with its sentence; recall first, the meaning after; a missed word returns in the session and only the first answer moves the schedule"
         }
       ],
-      "gap": "Contextual cloze/R08 model exist; 132 contextual chunks + 40 rektio items are playable as own-answer → example → self-comparison → new-sentence cards in apps/web «Практика без підказки» (proofread by the AI language editor, ungraded; a self-reported miss schedules the card on 1/3/7/14/30); rektio cards are interleaved by case (interleaving-grammar)."
+      "gap": "Contextual cloze/R08 model exist; 132 contextual chunks + 40 rektio items are playable as own-answer → example → self-comparison → new-sentence cards in apps/web «Практика без підказки» (proofread by the AI language editor, ungraded; a self-reported miss schedules the card on 1/3/7/14/30); rektio cards are interleaved by case (interleaving-grammar). 23.12.2026: «Мій словник» keeps the learner's own words and phrases with the sentence they were met in and asks for the form that sentence needs."
     },
     {
       "id": "LEARN-09",
@@ -7132,6 +7136,10 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "a video that shows a model answer says so on its card: own attempt first, the model only after (LE-01)"
+        },
+        {
+          "file": "apps/web/e2e/dictionary.spec.ts",
+          "contains": "a Finnish word selected in a reading text is saved with its own sentence and no meaning is shown in the task; never in EXAM"
         }
       ]
     },
@@ -11328,6 +11336,18 @@
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "a stale tab cannot erase progress it has not seen (REVISION_CONFLICT, nothing removed)"
+        },
+        {
+          "file": "apps/web/e2e/dictionary.spec.ts",
+          "contains": "own words are in the copy of my data, erased with LEARN and restored with their schedule"
+        },
+        {
+          "file": "apps/web/src/storage/wordStore.test.ts",
+          "contains": "a copy is restored only into an empty dictionary and only whole; erasing leaves neither words nor pictures"
+        },
+        {
+          "file": "apps/web/src/storage/wordStore.test.ts",
+          "contains": "saving one task (a word, a card) carries the learner's paused drafts along; a draft that was already stale stays stale"
         }
       ],
       "note": "Local export/erase in apps/web is tested; GDPR legal review, restore-from-export and Android Room parity are not done."
@@ -14635,9 +14655,21 @@
         {
           "file": "packages/domain/test/act-phrases.test.ts",
           "contains": "set phrases: only marked ones are scheduled, from the next day; recalled = one step up, not recalled = tomorrow again; nothing is scored"
+        },
+        {
+          "file": "apps/web/e2e/dictionary.spec.ts",
+          "contains": "a word from the app in one tap, an own word with its sentence; recall first, the meaning after; a missed word returns in the session and only the first answer moves the schedule"
+        },
+        {
+          "file": "packages/domain/test/own-words.test.ts",
+          "contains": "1/3/7/14/30: a first recall on its day moves a word on, an early one changes nothing, a miss brings it back tomorrow"
+        },
+        {
+          "file": "packages/domain/test/own-words.test.ts",
+          "contains": "a word not recalled comes back after others until it is recalled, but only its first answer counts"
         }
       ],
-      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review)."
+      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review). 23.12.2026: «Мій словник» gives the learner's own words the same 1/3/7/14/30 days: recognition first, writing the word from the second step on, a missed word again in the same session; the schedule was not compared with another one."
     },
     {
       "id": "yki-constructive-alignment",
@@ -15280,6 +15312,10 @@
         {
           "file": "apps/web/src/content/externalMissionPlaces.test.ts",
           "contains": "everyday video intake: four distinct link-only missions and a publisher-sourced timed work segment"
+        },
+        {
+          "file": "apps/web/e2e/dictionary.spec.ts",
+          "contains": "a ready theme set adds chosen words with photos; pairs are a warm-up that moves no schedule; a pasted list and an own picture are kept"
         }
       ],
       "gap": " Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim."
@@ -15374,9 +15410,17 @@
         {
           "file": "apps/web/e2e/reaction-series.spec.ts",
           "contains": "set phrases marked while looking back return the next day: asked from the meaning, compared by the learner, used in an own situation; ungraded"
+        },
+        {
+          "file": "apps/web/src/content/lexicon.test.ts",
+          "contains": "each of the nine themes has a ready set of phrases and photo words, without glosses of texts and without exam items"
+        },
+        {
+          "file": "apps/web/e2e/dictionary.spec.ts",
+          "contains": "writing asks for the form its sentence needs; missing dots and letters are shown, then the word returns"
         }
       ],
-      "gap": "132 chunks + 40 rektio items playable as retrieval → example → new sentence, scheduled after self-reported failure. 22.12.2026: 42 set phrases of 14 speech acts stand beside the learner's own answer in the series of situations and in the single reaction card; the learner may mark up to five at a time, and a marked phrase returns the next day on the 1/3/7/14/30 schedule (asked from its Ukrainian meaning, then used in a situation of the learner's own). Whether the phrases reach the learner's free speech is not measured."
+      "gap": "132 chunks + 40 rektio items playable as retrieval → example → new sentence, scheduled after self-reported failure. 22.12.2026: 42 set phrases of 14 speech acts stand beside the learner's own answer in the series of situations and in the single reaction card; the learner may mark up to five at a time, and a marked phrase returns the next day on the 1/3/7/14/30 schedule (asked from its Ukrainian meaning, then used in a situation of the learner's own). Whether the phrases reach the learner's free speech is not measured. 23.12.2026: phrases of the nine themes can be added to «Мій словник» as ready sets, each with its sentence; a session ends with an optional own sentence, kept with the word and not graded."
     },
     {
       "id": "evidence-guided-listening",
@@ -15561,9 +15605,13 @@
         {
           "file": "packages/domain/test/warm-up.test.ts",
           "contains": "warm-up prefers genuinely fresh phrases over archived ones"
+        },
+        {
+          "file": "apps/web/e2e/dictionary.spec.ts",
+          "contains": "a Finnish word selected in a reading text is saved with its own sentence and no meaning is shown in the task; never in EXAM"
         }
       ],
-      "gap": "Practice cards are 1–3 minute and reachable from the life place they belong to. Each place with phrase cards now offers an optional «Перед справою» warm-up next to its real-life deed (about 2 minutes): the learner's own note from the last deed first, then three phrase cards of that place (due reviews first, then phrases not met yet), each phrase shown only after an own recall or an honest «не пригадую» (the try is frozen, no automatic judgement), then the first sentence the learner means to say there, to take along. Nothing is stored, scheduled or scored, and no reminder or notification ever opens it (the method's own limit). Not yet: no measure of delayed productive use per minute of practice (the method's measurement; needs a study), and no time-of-day or location prompt — by design. The warm-up uses archived diagnostic identities when distinguishing previously answered phrases from new ones."
+      "gap": "Practice cards are 1–3 minute and reachable from the life place they belong to. Each place with phrase cards now offers an optional «Перед справою» warm-up next to its real-life deed (about 2 minutes): the learner's own note from the last deed first, then three phrase cards of that place (due reviews first, then phrases not met yet), each phrase shown only after an own recall or an honest «не пригадую» (the try is frozen, no automatic judgement), then the first sentence the learner means to say there, to take along. Nothing is stored, scheduled or scored, and no reminder or notification ever opens it (the method's own limit). Not yet: no measure of delayed productive use per minute of practice (the method's measurement; needs a study), and no time-of-day or location prompt — by design. The warm-up uses archived diagnostic identities when distinguishing previously answered phrases from new ones. 23.12.2026: a Finnish word selected on any LEARN screen is saved with its sentence in one tap and learned in sessions of at most eight words. Selecting by a long press was checked in a browser only, not on a phone."
     },
     {
       "id": "structured-input-grammar",
@@ -16032,9 +16080,13 @@
         {
           "file": "apps/web/e2e/photo-words.spec.ts",
           "contains": "words of this photo: only after the own description, beside the photo; a marked word (kept over a reload) comes back the next day without photo or meaning"
+        },
+        {
+          "file": "packages/domain/test/own-words.test.ts",
+          "contains": "a word marked in a text is learned in the same dictionary, with its gloss, sentence and schedule"
         }
       ],
-      "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; since 18.12.2026 an on-demand word gloss in all 9 LEARN reading texts (57 glosses, at most 8 per text, one meaning at a time, the dictionary form only on request; answers given after a gloss are saved as supported and ungraded, also over a reload); since 18.12.2026 also in the transcripts of the 4 long LEARN listening lessons (32 glosses), only in the review after the learner's own answers, so no answer changes (never in the support transcript before the answers, never in a lesson an EXAM rehearsal uses). Since 19.12.2026 a word whose meaning is open can be marked «Повторити це слово згодом» (a checkbox; in reading while the text is shown, in listening only in the review after the own answers); marking is not support and changes no answer, survives a pause, and the text's final save schedules the word: it comes back in «Практика» the next day as its own sentence from that text, the meaning first from memory, the gloss only after, then an own new Finnish sentence (spaced-retrieval). Gaps: the glosses are editorial, proofread by the AI language editor; no glosses in the short training transcripts, the human-voiced stories or dialogues; single vs combined gloss not compared as controlled variants (IV2-AC-01); no delayed vocabulary outcome measured."
+      "gap": "Ukrainian gloss after the attempt in picture missions and phrase cards; since 18.12.2026 an on-demand word gloss in all 9 LEARN reading texts (57 glosses, at most 8 per text, one meaning at a time, the dictionary form only on request; answers given after a gloss are saved as supported and ungraded, also over a reload); since 18.12.2026 also in the transcripts of the 4 long LEARN listening lessons (32 glosses), only in the review after the learner's own answers, so no answer changes (never in the support transcript before the answers, never in a lesson an EXAM rehearsal uses). Since 19.12.2026 a word whose meaning is open can be marked «Повторити це слово згодом» (a checkbox; in reading while the text is shown, in listening only in the review after the own answers); marking is not support and changes no answer, survives a pause, and the text's final save schedules the word: it comes back in «Практика» the next day as its own sentence from that text, the meaning first from memory, the gloss only after, then an own new Finnish sentence (spaced-retrieval). Gaps: the glosses are editorial, proofread by the AI language editor; no glosses in the short training transcripts, the human-voiced stories or dialogues; single vs combined gloss not compared as controlled variants (IV2-AC-01); no delayed vocabulary outcome measured. 23.12.2026: marked glossed words stand in «Мій словник» beside the learner's own ones, on one schedule."
     },
     {
       "id": "interleaving-grammar",
@@ -16195,9 +16247,13 @@
         {
           "file": "packages/domain/test/words.test.ts",
           "contains": "not due on the day of marking; due the next day; «same» climbs 1 → 3 days, anything else → tomorrow; own cue kept"
+        },
+        {
+          "file": "apps/web/e2e/dictionary.spec.ts",
+          "contains": "writing asks for the form its sentence needs; missing dots and letters are shown, then the word returns"
         }
       ],
-      "gap": "After a phrase/rektio card is judged 'partly' or 'different' (so it enters the 1/3/7/14/30 schedule) the learner may write an own memory cue (sound-alike word, image, situation; any language, ≤200 characters, one line). It is stored with that card only (never for a phrase known at first sight — the method's 'not for every word' limit), shown on the next review only on request before answering (the answer is then labelled 'after opening own memory cue'), editable or removable after the phrase is shown, never a key, never scored, never changes the schedule; then recall → the existing new-sentence transfer. Safe schema change: optional `ownCue` on the card, old states/exports read and restore unchanged, export → restore is lossless, a non-normalised cue or any other extra card field is rejected, the legacy app ignores the field. Since 19.12.2026 the same optional cue is offered for a word the learner marked in a reading text or listening transcript once its review is judged 'partly' or 'different', and kept with that word. Not yet: cues for grammar-mission cards, no guidance on cue quality, opening the cue does not fade or change scheduling, and no 14-day recall/use study (evidence is one EFL experiment)."
+      "gap": "After a phrase/rektio card is judged 'partly' or 'different' (so it enters the 1/3/7/14/30 schedule) the learner may write an own memory cue (sound-alike word, image, situation; any language, ≤200 characters, one line). It is stored with that card only (never for a phrase known at first sight — the method's 'not for every word' limit), shown on the next review only on request before answering (the answer is then labelled 'after opening own memory cue'), editable or removable after the phrase is shown, never a key, never scored, never changes the schedule; then recall → the existing new-sentence transfer. Safe schema change: optional `ownCue` on the card, old states/exports read and restore unchanged, export → restore is lossless, a non-normalised cue or any other extra card field is rejected, the legacy app ignores the field. Since 19.12.2026 the same optional cue is offered for a word the learner marked in a reading text or listening transcript once its review is judged 'partly' or 'different', and kept with that word. Not yet: cues for grammar-mission cards, no guidance on cue quality, opening the cue does not fade or change scheduling, and no 14-day recall/use study (evidence is one EFL experiment). 23.12.2026: in «Мій словник» an own association is offered after a word that did not come back and is shown again only with the meaning."
     },
     {
       "id": "micro-missions",
@@ -16374,6 +16430,14 @@
         {
           "file": "packages/domain/test/words.test.ts",
           "contains": "the card: the word in its own sentence (emphasised there, never alone), gloss and dictionary form only in the reveal, a new sentence last"
+        },
+        {
+          "file": "apps/web/src/content/lexicon.test.ts",
+          "contains": "every entry makes a valid word with a meaning and a sentence it really stands in, so it can be learned in context"
+        },
+        {
+          "file": "packages/domain/test/own-words.test.ts",
+          "contains": "the written word is checked against the form its sentence needs; only the exact one counts as recalled"
         }
       ]
     },

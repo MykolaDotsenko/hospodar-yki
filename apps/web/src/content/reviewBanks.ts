@@ -255,7 +255,7 @@ export const reviewBanks: ReviewBank[] = [
     where_uk: "Місії з фото (лише ті, для яких є допущене фото)", walk: { screen: "pictures", perItem: false },
     ...rows(pictures, "items", "learning/exercises/a1/image-led/lessons.json") },
   { id: "photo-words", title_uk: "Слова з фото (після власного опису фото)", skills: ["vocabulary", "reading"], audio: false, source: ORIGINAL,
-    where_uk: "Місії з фото: крок «Приклади» після власного опису; позначені слова — у «Практиці» (без фото й перекладу)", walk: { screen: "pictures", perItem: false },
+    where_uk: "Місії з фото: крок «Приклади» після власного опису; позначені слова — у «Моєму словнику» (переклад після власної відповіді)", walk: { screen: "pictures", perItem: false },
     ...rows(photoWords, "items", "learning/exercises/a1/image-led/photo-words-v1.json") },
   { id: "photo-situations", title_uk: "Фото → ситуація YKI (факт із фото, повідомлення, зміна ситуації)", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Місії з фото: розділ «Фото → ситуація YKI» (лише для допущених фото)", walk: { screen: "pictures", perItem: false },

@@ -1,0 +1,274 @@
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { firstAnswer, gapSentence, localDate, markAt, OWN_CUE_MAX_CHARS, OWN_WORD_MAX, pairWords, sessionWords, shuffled, spellingDiff, startWordSession, withOwnCue, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
+  type LearnerState, type StudyWord, type WordEvent, type WordMode, type WordSession } from "@hospodar/domain";
+import { reviewedMarked } from "../content/myWords.ts";
+import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
+import type { LearnerRepository } from "../storage/learnerRepository.ts";
+import type { StoredWord, WordStore } from "../storage/wordStore.ts";
+import { SayWord, useFinnishVoice } from "../ui/DeviceVoice.tsx";
+import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { countUk, whenUk } from "../ui/formatUk.ts";
+import { Icon } from "../ui/icons.tsx";
+import { Eyebrow } from "../ui/MissionChrome.tsx";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { focusQuietly } from "../ui/stepStart.ts";
+import { WordPicture } from "../ui/WordPicture.tsx";
+
+export type Snap = { state: LearnerState; revision: number };
+export interface StudyProps {
+  words: readonly StudyWord[]; own: ReadonlyMap<string, StoredWord>; store: WordStore; onWords: () => Promise<void>;
+  repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void;
+}
+const FORMS = ["слово", "слова", "слів"] as const;
+
+/** The sentence with the word emphasised in the form it has there. */
+export function InSentence({ w }: { w: Pick<StudyWord, "sentence_fi" | "mark"> }): ReactNode {
+  const m = markAt(w.sentence_fi, w.mark);
+  return m ? <>{w.sentence_fi.slice(0, m.start)}<strong className="word-asked">{w.sentence_fi.slice(m.start, m.end)}</strong>{w.sentence_fi.slice(m.end)}</> : w.sentence_fi;
+}
+
+/**
+ * One session (domain ownWords.ts): own recall first, the meaning or the spelling only after it; a word not recalled
+ * comes back in the same session; the first answer of each word is saved at once — the rest never moves the schedule.
+ */
+export function WordStudy({ mode, words, own, store, onWords, repository, snapshot, onSaved, onList, onAgain }: StudyProps & { mode: WordMode; onList: () => void; onAgain: () => void }) {
+  const chosen = useMemo(() => sessionWords(words, mode === "learn"), []);          // the set stays the same while its words are being saved
+  const [s, setS] = useState<WordSession>(() => startWordSession(chosen, mode));
+  const [step, setStep] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<{ text: string; retry: WordEvent } | null>(null);
+  const [text, setText] = useState("");
+  const voice = useFinnishVoice();
+  const title = useRef<HTMLHeadingElement>(null);
+  const live = useMemo(() => new Map(words.map(w => [w.key, w])), [words]);
+  const now = s.queue[0], word = now ? live.get(now.key) ?? chosen.find(w => w.key === now.key)! : null;
+  useLayoutEffect(() => { if (step > 0) { window.scrollTo(0, 0); if (title.current) focusQuietly(title.current); } }, [step]);
+
+  /** The first answer of a word goes to where the word lives. Nothing moves on until it is confirmed. */
+  async function keep(w: StudyWord, recalled: boolean) {
+    if (w.kind === "own") {
+      const at = own.get(w.key);
+      if (at) { await store.review(w.key, at.revision, recalled); await onWords(); }
+    } else onSaved(await repository.commit(reviewedMarked(snapshot.state, w.key, recalled), snapshot.revision));
+  }
+  async function send(e: WordEvent) {
+    if (!word || !now || saving) return;
+    const next = wordSessionReducer(s, word, e);
+    if (next === s) return;
+    // known the moment the answer is given: by the letters in «write», by the learner's own judgement in «meaning»
+    const settled = e.type === "JUDGE" ? e.recalled : next.phase === "shown" && now.task === "write" ? next.verdict === "exact" : null;
+    const first = settled === null ? null : firstAnswer(s, settled);
+    if (first !== null) {
+      setSaving(true); setError(null);
+      try { await keep(word, first); }
+      catch (err) { if ((err as { code?: string }).code === "REVISION_CONFLICT") await onWords().catch(() => {}); setError({ text: writeFailureAdvice(err), retry: e }); setSaving(false); return; }
+      setSaving(false);
+    }
+    setS(next); setText("");
+    if (next.queue !== s.queue || next.phase === "done") setStep(n => n + 1);
+  }
+
+  if (s.phase === "done" || !word || !now) return <Done {...{ s, chosen, live, own, store, onWords, onList, onAgain, title, words }} />;
+  const left = s.queue.length, target = writeTarget(word), gap = gapSentence(word), known = own.get(word.key);
+  const asked = now.task === "meaning";
+  return (
+    <section className="panel word-study" aria-labelledby="ws-title" data-testid="word-study">
+      <Eyebrow accent="reading">Мій словник · {left === 1 ? "останнє слово" : `залишилося ${countUk(left, FORMS)}`}</Eyebrow>
+      <h1 id="ws-title" ref={title} tabIndex={-1}>{s.phase === "shown" ? (asked ? "Звір значення" : s.verdict === "exact" ? "Правильно" : s.answer ? "Ще не так" : "Ось це слово") : asked ? "Згадай значення" : "Напиши фінською"}</h1>
+      {now.retry > 0 && s.phase === "ask" && <p className="muted">Це слово щойно не вдалося згадати, тому воно повернулося.</p>}
+
+      {asked ? (
+        <>
+          <div className="prompt" lang="fi"><p className="word-big">{word.fi}</p>{word.sentence_fi && <p><InSentence w={word} /></p>}</div>
+          <SayWord key={word.key} text={word.fi} voice={voice} />
+          {s.phase === "ask" ? <div className="actions"><button type="button" className="btn" onClick={() => void send({ type: "SHOW" })}>Показати значення</button></div> : <>
+            <Answer word={word} store={store} own={known} />
+            {error ? null : <p className="muted">Чи згадалося саме це значення?</p>}
+            <div className="actions">
+              <button type="button" className="btn" disabled={saving} onClick={() => void send({ type: "JUDGE", recalled: true })}>Пам'ятаю</button>
+              <button type="button" className="btn secondary" disabled={saving} onClick={() => void send({ type: "JUDGE", recalled: false })}>Ще ні</button>
+            </div>
+          </>}
+        </>
+      ) : s.phase === "ask" ? (
+        <form onSubmit={e => { e.preventDefault(); void send({ type: "WRITE", text }); }} autoComplete="off">
+          <div className="prompt"><p className="word-big">{word.uk}</p>
+            {gap ? <p lang="fi">{gap.before}<span className="word-gap"><span aria-hidden="true">＿＿＿</span><span className="visually-hidden" lang="uk">пропуск</span></span>{gap.after}</p> : null}
+            {word.sentence_uk && <p className="muted">{word.sentence_uk}</p>}</div>
+          <WordPicture word={word} store={store} own={known} quiet />
+          <label className="field" htmlFor="ws-answer">{gap ? "Слово у формі, якої потребує речення" : "Фінське слово"}</label>
+          <input id="ws-answer" className="answer" lang="fi" maxLength={OWN_WORD_MAX.fi} autoCapitalize="none" autoCorrect="off" spellCheck={false} value={text} onChange={e => setText(e.target.value)} />
+          <FinnishLetters target="ws-answer" />
+          <div className="actions">
+            <button type="submit" className="btn" disabled={saving || !text.trim()}>{saving ? "Зберігаю…" : "Перевірити"}</button>
+            <button type="button" className="btn secondary" disabled={saving} onClick={() => void send({ type: "SHOW" })}>Не пам'ятаю</button>
+          </div>
+        </form>
+      ) : (
+        <>
+          <Verdict s={s} target={target} />
+          <SayWord key={word.key} text={target} voice={voice} />
+          <Answer word={word} store={store} own={known} full />
+          {s.verdict !== "exact" && <CueNote word={word} own={known} {...{ store, onWords, repository, snapshot, onSaved }} />}
+          <div className="actions"><button type="button" className="btn" disabled={saving} onClick={() => void send({ type: "NEXT" })}>Далі</button></div>
+        </>
+      )}
+      {error && <div className="feedback error" role="alert"><p>Відповідь НЕ збережено. {error.text}</p>
+        <button type="button" className="btn secondary" onClick={() => void send(error.retry)}>Повторити збереження</button></div>}
+      <p className="word-leave"><button type="button" className="link-btn" onClick={onList}>Завершити зараз</button></p>
+    </section>
+  );
+}
+
+/** What the word means, after the own answer: meaning, sentence with its translation, picture, own association. */
+function Answer({ word, store, own, full = false }: { word: StudyWord; store: WordStore; own: StoredWord | undefined; full?: boolean }) {
+  return (
+    <div className="word-answer">
+      {full ? <>{word.sentence_fi && <p className="word-sentence" lang="fi"><InSentence w={word} /></p>}
+        <p>{word.fi !== writeTarget(word) && <>Словникова форма: <span lang="fi">{word.fi}</span> — </>}{word.uk}</p></> : <p className="word-big" data-testid="word-meaning">{word.uk}</p>}
+      {word.sentence_uk && <p className="muted">{word.sentence_uk}</p>}
+      {word.cue && <p>Твоя асоціація: {word.cue}</p>}
+      <WordPicture word={word} store={store} own={own} />
+    </div>
+  );
+}
+
+const VERDICT: Record<Exclude<WordSession["verdict"], "exact" | null>, string> = {
+  dots: "Літери ті самі, але крапки над ä чи ö змінюють слово.",
+  base: "Це словникова форма. У реченні потрібна інша.",
+  close: "Майже. Подивись на підкреслені літери.",
+  different: "У словнику записано інше.",
+};
+/** The learner's spelling beside the saved one; letters that were missing are underlined and named for a screen reader. */
+function Verdict({ s, target }: { s: WordSession; target: string }) {
+  if (s.verdict === "exact") return <p className="feedback" role="status"><Icon name="ok" /> <strong lang="fi">{target}</strong></p>;
+  const back = s.queue[0]!.retry >= WORD_RETRIES_MAX ? "Слово повернеться завтра." : s.queue.length === 1 ? "Далі напишеш його ще раз." : "Слово повернеться за кілька карток.";
+  const diff = spellingDiff(s.answer, target), missed = diff.filter(d => !d.given && d.ch.trim());
+  return (
+    <div className="feedback" role="status" data-testid="word-verdict" data-verdict={s.verdict ?? ""}>
+      {s.answer && <p>{VERDICT[s.verdict as keyof typeof VERDICT]}</p>}
+      <p className="word-big" lang="fi">{s.answer && s.verdict !== "different" ? <><span aria-hidden="true">{diff.map((d, i) => d.given ? d.ch : <u key={i}>{d.ch}</u>)}</span><span className="visually-hidden">{target}</span></> : target}</p>
+      {s.answer && <p>Твоя відповідь: <span lang="fi">{s.answer}</span>{s.verdict === "close" && missed.length > 0 && <span className="visually-hidden">. Не вистачає літер: {missed.map(d => d.ch).join(", ")}</span>}</p>}
+      <p className="muted">{back}</p>
+    </div>
+  );
+}
+
+/** keyword-mnemonic-retrieval: only for a word that did not come back, and only if the learner wants it. */
+function CueNote({ word, own, store, onWords, repository, snapshot, onSaved }: { word: StudyWord; own: StoredWord | undefined } & Pick<StudyProps, "store" | "onWords" | "repository" | "snapshot" | "onSaved">) {
+  const id = useId();
+  const [cue, setCue] = useState(word.cue);
+  const [state, setState] = useState<"idle" | "saving" | "saved" | { error: string }>("idle");
+  async function save() {
+    setState("saving");
+    try {
+      if (own) { await store.edit(word.key, own.revision, { ...own.word, cue }); await onWords(); }
+      else { const card = snapshot.state.cards[word.key]!; onSaved(await repository.commit({ ...snapshot.state, cards: { ...snapshot.state.cards, [word.key]: withOwnCue(card, cue) } }, snapshot.revision)); }
+      setState("saved");
+    } catch (e) { setState({ error: writeFailureAdvice(e) }); }
+  }
+  return (
+    <details className="word-more">
+      <summary>{word.cue ? "Змінити свою асоціацію" : "Додати свою асоціацію"}</summary>
+      <label className="field" htmlFor={id}>Що допоможе згадати <span lang="fi">{word.fi}</span>?</label>
+      <input id={id} className="answer" lang="uk" maxLength={own ? OWN_WORD_MAX.cue : OWN_CUE_MAX_CHARS} value={cue} onChange={e => { setCue(e.target.value); setState("idle"); }} />
+      <div className="actions"><button type="button" className="btn secondary" disabled={state === "saving" || cue.trim() === word.cue} onClick={() => void save()}>Зберегти асоціацію</button></div>
+      <p role="status">{state === "saved" && "Збережено."}</p>
+      {typeof state === "object" && <p className="feedback error" role="alert">{state.error}</p>}
+    </details>
+  );
+}
+
+/** The end of a session: what was recalled at the first try and when each word returns. No score, no streak. */
+function Done({ s, chosen, live, own, store, onWords, onList, onAgain, title, words }: {
+  s: WordSession; chosen: readonly StudyWord[]; live: ReadonlyMap<string, StudyWord>; title: React.RefObject<HTMLHeadingElement | null>; onList: () => void; onAgain: () => void;
+} & Pick<StudyProps, "own" | "store" | "onWords" | "words">) {
+  const today = localDate(), answered = chosen.filter(w => Object.hasOwn(s.first, w.key)), firstTry = answered.filter(w => s.first[w.key]).length;
+  const more = wordsDue(words, today).length;
+  // one new sentence with a word of this session — the one that was hardest, if it is the learner's own entry
+  const forText = answered.find(w => !s.first[w.key] && own.has(w.key)) ?? answered.find(w => own.has(w.key));
+  return (
+    <section className="panel" aria-labelledby="ws-title" data-testid="word-done">
+      <Eyebrow accent="reading">Мій словник</Eyebrow>
+      <h1 id="ws-title" ref={title} tabIndex={-1}>{answered.length ? "Готово на зараз" : "На сьогодні слів немає"}</h1>
+      {answered.length > 0 && <>
+        <p>З першої спроби згадано {firstTry} з {countUk(answered.length, ["слова", "слів", "слів"])}.</p>
+        <ul className="skill-lines" aria-label="Слова цього заняття">
+          {answered.map(w => { const at = live.get(w.key) ?? w; return (
+            <li key={w.key}><strong lang="fi">{at.fi}</strong> — {at.uk}<br /><span className="muted">{s.first[w.key] ? "згадано" : "не з першої спроби"} · повернеться {at.card.due > today ? whenUk(at.card.due, today) : "сьогодні"}</span></li>); })}
+        </ul>
+      </>}
+      {forText && <OwnSentence key={forText.key} word={live.get(forText.key) ?? forText} own={own.get(forText.key)!} store={store} onWords={onWords} />}
+      <div className="actions">
+        {more > 0 && <button type="button" className="btn" onClick={onAgain}>Далі: ще {countUk(Math.min(more, WORD_SESSION_SIZE), FORMS)}</button>}
+        <button type="button" className={more > 0 ? "btn secondary" : "btn"} onClick={onList}>До словника</button>
+      </div>
+    </section>
+  );
+}
+/** chunk-learning, isolated-word-lists-only: a word is learned when it is used. Optional, ungraded, kept with the word. */
+export function OwnSentence({ word, own, store, onWords }: { word: StudyWord; own: StoredWord; store: WordStore; onWords: () => Promise<void> }) {
+  const id = useId();
+  const [text, setText] = useState(own.word.own_fi);
+  const [state, setState] = useState<"idle" | "saving" | "saved" | { error: string }>("idle");
+  async function save() {
+    setState("saving");
+    try { await store.edit(own.word.id, own.revision, { ...own.word, own_fi: text }); await onWords(); setState("saved"); }
+    catch (e) { setState({ error: writeFailureAdvice(e) }); }
+  }
+  return (
+    <div className="word-own">
+      <label className="field" htmlFor={id}>Своє речення зі словом <span lang="fi">{word.fi}</span> (за бажанням)</label>
+      <textarea id={id} className="answer" lang="fi" rows={2} maxLength={OWN_WORD_MAX.sentence} value={text} onChange={e => { setText(e.target.value); setState("idle"); }} />
+      <FinnishLetters target={id} />
+      <div className="actions"><button type="button" className="btn secondary" disabled={state === "saving" || !text.trim() || text.trim() === own.word.own_fi} onClick={() => void save()}>Зберегти речення</button></div>
+      <p role="status">{state === "saved" && "Збережено біля слова. Не оцінюється."}</p>
+      {typeof state === "object" && <p className="feedback error" role="alert">{state.error}</p>}
+      {state === "saved" && <OwnTextLook id="word-own" texts={[text]} />}
+    </div>
+  );
+}
+
+/** «Знайти пари»: recognition, a warm-up before recall. Nothing is saved and the schedule does not move. */
+export function WordPairs({ words, onList, onLearn }: { words: readonly StudyWord[]; onList: () => void; onLearn: () => void }) {
+  const [round, setRound] = useState(0);
+  // every round starts from another place of the list, so all words get their turn
+  const board = useMemo(() => pairWords([...words.slice((round * 5) % Math.max(1, words.length)), ...words.slice(0, (round * 5) % Math.max(1, words.length))]), [round]);
+  const order = useMemo(() => board ? shuffled(board.length, n => Math.floor(Math.random() * n)) : [], [board]);
+  const [left, setLeft] = useState<string | null>(null), [right, setRight] = useState<string | null>(null);
+  const [found, setFound] = useState<readonly string[]>([]);
+  const [note, setNote] = useState("");
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { setLeft(null); setRight(null); setFound([]); setNote(""); if (round > 0 && title.current) focusQuietly(title.current); }, [round]);
+  if (!board) return (
+    <section className="panel" aria-labelledby="wp-title"><Eyebrow accent="reading">Мій словник</Eyebrow><h1 id="wp-title" tabIndex={-1}>Знайти пари</h1>
+      <p>Для пар потрібно щонайменше три слова з різними значеннями.</p>
+      <div className="actions"><button type="button" className="btn" onClick={onList}>До словника</button></div></section>);
+  const press = (side: "left" | "right", key: string) => {
+    const l = side === "left" ? key : left, r = side === "right" ? key : right;
+    if (!l || !r) { setLeft(l); setRight(r); setNote(""); return; }
+    setLeft(null); setRight(null);
+    if (l === r) { const all = [...found, l]; setFound(all); setNote(all.length === board.length ? "Усі пари знайдено." : "Пара."); }
+    else setNote("Це не пара. Спробуй інше значення.");
+  };
+  const cell = (w: StudyWord, side: "left" | "right") => {
+    const done = found.includes(w.key);
+    return <li key={w.key}><button type="button" className="pair-cell" aria-pressed={(side === "left" ? left : right) === w.key} disabled={done} onClick={() => press(side, w.key)}>
+      {done && <Icon name="ok" size={16} />}{side === "left" ? <span lang="fi">{w.fi}</span> : <span>{w.uk}</span>}</button></li>;
+  };
+  const all = found.length === board.length;
+  return (
+    <section className="panel" aria-labelledby="wp-title" data-testid="word-pairs">
+      <Eyebrow accent="reading">Мій словник · розминка</Eyebrow>
+      <h1 id="wp-title" ref={title} tabIndex={-1}>Знайти пари</h1>
+      <p className="muted">Обери слово, потім його значення. На розклад повторень це не впливає.</p>
+      <div className="pair-board"><ul aria-label="Фінські слова">{board.map(w => cell(w, "left"))}</ul><ul aria-label="Значення">{order.map(i => cell(board[i]!, "right"))}</ul></div>
+      <p role="status" className="pair-note">{note}</p>
+      <div className="actions">
+        {all && <button type="button" className="btn" onClick={onLearn}>Тепер згадати без підказок</button>}
+        {all && words.length > board.length && <button type="button" className="btn secondary" onClick={() => setRound(n => n + 1)}>Інші пари</button>}
+        <button type="button" className="btn secondary" onClick={onList}>До словника</button>
+      </div>
+    </section>
+  );
+}
