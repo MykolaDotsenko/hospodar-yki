@@ -30,7 +30,7 @@ const finish = (page: Page, unit: string, day: string) => page.evaluate(({ steps
       const row = get.result, sample = row.state.diagnostics.at(-1), at = `${day}T09:00:00.000Z`, nextWeek = new Date(Date.parse(at) + 7 * 86400000).toISOString().slice(0, 10);
       const add = (taskId: string, skill: string) => row.state.diagnostics.push({ ...sample, taskId, skill, status: "ungraded", completedAt: at });
       for (const s of steps) for (const id of s.ids) {
-        if (s.kind === "form") {
+        if (s.kind === "form" || id.startsWith("vx-")) {
           row.state.cards[id] = { stage: 1, due: nextWeek, reviews: 1, failures: 0, lastCorrect: true, lastReviewed: at };
           row.state.attempts.push({ taskId: id, firstAnswer: "x", firstCorrect: true, finalCorrect: true, transfer: "x", completedAt: at });
         } else if (s.kind === "listening") add(s.heard, "listening");
@@ -121,7 +121,7 @@ test("LEARN-02 the learner starts the course at a stage: Home, the plan and the 
 
 test("AC-03 every step of a unit opens its own task, names the step and comes back to the unit — at each of the three stages", async ({ page }) => {
   await openCourse(page);
-  const kinds = { reading: "прочитай", listening: "послухай", phrases: "фрази теми", form: "одна форма", speaking: "скажи", writing: "напиши" } as const;
+  const kinds = { reading: "прочитай", listening: "послухай", phrases: "фрази теми", form: "граматика", speaking: "скажи", writing: "напиши" } as const;
   for (const id of ["course-a22-services", "course-b1-housing", "course-b1plus-work"]) {
     await openUnit(page, id);
     for (const [i, s] of unitOf(id).steps.entries()) {

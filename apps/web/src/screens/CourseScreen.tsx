@@ -10,7 +10,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { countUk, whenUk } from "../ui/formatUk.ts";
 
 /** What each step asks for, in the learner's words; phrases and the form serve all four skills. */
-export const COURSE_STEP_UK: Record<CourseStepKind, string> = { reading: "Прочитай", listening: "Послухай", phrases: "Фрази теми", form: "Одна форма", speaking: "Скажи", writing: "Напиши" };
+export const COURSE_STEP_UK: Record<CourseStepKind, string> = { reading: "Прочитай", listening: "Послухай", phrases: "Фрази теми", form: "Граматика", speaking: "Скажи", writing: "Напиши" };
 export const unitName = (u: CourseUnit) => `${places.find(p => p.id === u.place)!.title_uk} · ${courseStage(u.stage).title}`;
 const cards = (n: number) => countUk(n, ["картка", "картки", "карток"]);
 const Title = ({ t }: { t: CourseTaskInfo }) => t.lang === "fi" ? <span lang="fi">{t.title}</span> : <UkWithFi text={t.title} />;
@@ -72,7 +72,7 @@ function Overview({ state, today, led, position, follow, onUnit, onHome, error }
     <section className="panel course" aria-labelledby="course-title">
       <p className="eyebrow">Навчання</p>
       <h1 id="course-title">Курс за темами</h1>
-      <p>Дев'ять тем іспиту на трьох сходинках. У кожному блоці ти читаєш, слухаєш, береш фрази й одну форму, а потім кажеш і пишеш своє. Через тиждень після блоку тема повертається новою ситуацією.</p>
+      <p>Дев'ять тем іспиту на трьох сходинках. У кожному блоці ти читаєш, слухаєш, береш фрази й граматику, а потім кажеш і пишеш своє. Через тиждень після блоку тема повертається новою ситуацією.</p>
 
       {led ? (
         <section className="course-next" aria-labelledby="course-next-title" data-testid="course-next">
@@ -141,7 +141,7 @@ function Unit({ unit, state, today, led, position, follow, onUnit, onTask, onHom
   const go = (t: CourseTaskInfo) => onTask(t, unit.id);
   /** The task a step opens: its first unfinished one, or its first when everything there is done (once more). */
   const taskOf = (i: number) => courseTask((moveTasks({ kind: "step", unit, step: i }, state)[0] ?? unit.steps[i]!.tasks[0]!).id);
-  const what = (i: number) => { const s = unit.steps[i]!; return s.tasks.length > 1 ? <>{cards(s.tasks.length)}</> : <Title t={courseTask(s.tasks[0]!.id)} />; };
+  const what = (i: number) => { const s = unit.steps[i]!; return s.kind === "phrases" ? <>{cards(s.tasks.length)}</> : <Title t={taskOf(i)} />; };
   const back = unit.back ? courseTask(unit.back.id) : null;
   const course = led ? courseNext(courseUnits, state, position, today) : null;
   const onward = p.next === null && p.back.state !== "due" && course && course.unit !== unit ? course.unit : null;
@@ -167,7 +167,7 @@ function Unit({ unit, state, today, led, position, follow, onUnit, onTask, onHom
         {p.steps.map((s, i) => (
           <li key={s.kind}><button type="button" className="choice" data-testid={`course-step-${s.kind}`} data-done={s.complete ? "yes" : "no"} onClick={() => go(taskOf(i))}>
             <span>{i + 1}. {COURSE_STEP_UK[s.kind]} · {what(i)}</span>
-            <small>{unit.steps[i]!.tasks.some(t => checks.has(t.id)) ? "зроблено · сьогодні перевірка на нових реченнях" : s.complete ? <><Icon name="ok" size={15} /> зроблено · можна ще раз</> : s.done > 0 ? `зроблено ${s.done} з ${s.of}` : `≈ ${courseStepMinutes(unit.steps[i]!)} хв`}</small>
+            <small>{unit.steps[i]!.tasks.some(t => checks.has(t.id)) ? "зроблено · сьогодні перевірка на нових реченнях" : s.complete ? <><Icon name="ok" size={15} /> зроблено · можна ще раз</> : s.done > 0 ? `зроблено ${s.done} з ${s.of}` : `${s.of > 1 && s.kind !== "phrases" ? `${countUk(s.of, ["завдання", "завдання", "завдань"])} · ` : ""}≈ ${courseStepMinutes(unit.steps[i]!)} хв`}</small>
           </button></li>
         ))}
       </ol>

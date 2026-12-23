@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "date": "2026-12-20",
+  "date": "2026-12-23",
   "name": "Guided corpus discovery: real Finnish sentences → own hypothesis → rule → new sentence",
   "kind": "licensed_third_party_derived_example_bank",
-  "count": 6,
+  "count": 17,
   "method_id": "guided-corpus-discovery",
   "provenance": {
     "title": "Universal Dependencies / UD_Finnish-FTB (FTB1U, derived from FinnTreeBank 1 and VISK)",
@@ -479,6 +479,851 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-20-corpus",
         "content_hash": "sha256:5c0a3856aa05350d48984d1ed79c0cf103937204df76bd7d1ed6fe2d0386f8e5"
+      }
+    },
+    {
+      "id": "cd-passive",
+      "kind": "verb",
+      "title_uk": "Järjestetään, käytetään — хто це робить?",
+      "focus_uk": "Пасив теперішнього часу: -taan/-tään",
+      "examples": [
+        {
+          "source_id": "s3j5w-4338",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Työttömille järjestetään uusia kursseja .",
+          "text_fi": "Työttömille järjestetään uusia kursseja.",
+          "target_fi": "järjestetään",
+          "gloss_uk": "Для безробітних влаштовують нові курси."
+        },
+        {
+          "source_id": "onwq3-5399",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Sähköistä tiedotusta käytetään nyt myös firman sisällä .",
+          "text_fi": "Sähköistä tiedotusta käytetään nyt myös firman sisällä.",
+          "target_fi": "käytetään",
+          "gloss_uk": "Електронне сповіщення тепер використовують і всередині фірми."
+        },
+        {
+          "source_id": "g53gf-2254",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Naapurissa haravoidaan jo pihaa .",
+          "text_fi": "Naapurissa haravoidaan jo pihaa.",
+          "target_fi": "haravoidaan",
+          "gloss_uk": "У сусідів уже згрібають листя на подвір'ї."
+        },
+        {
+          "source_id": "bmz8i-5268",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Omasta stressistä kerrotaan nykyään avoimemmin kuin ennen .",
+          "text_fi": "Omasta stressistä kerrotaan nykyään avoimemmin kuin ennen.",
+          "target_fi": "kerrotaan",
+          "gloss_uk": "Про власний стрес нині розповідають відвертіше, ніж раніше."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Хто виконує дію у виділених словах?",
+        "options_uk": [
+          "Конкретна людина, яку названо в реченні",
+          "Якісь люди; хто саме — не сказано або неважливо",
+          "Той, хто говорить"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "Форма на -taan/-tään, -daan/-dään (а також mennään, tullaan, pestään) — це пасив: дію виконують люди, але хто саме, не сказано. Українською це «влаштовують», «кажуть», «використовують». Підмета в реченні немає, тому форма одна для всіх осіб. Як утворити: у дієслів на два голосні (kertoa, käyttää) візьми форму minä без -n і додай -taan/-tään; кінцеве a/ä при цьому стає e: kerron → kerrotaan, käytän → käytetään, järjestän → järjestetään. Решта дієслів додають -an/-än до інфінітива: haravoida → haravoidaan, mennä → mennään, haluta → halutaan. У розмовній мові так кажуть і замість me menemme: me mennään.",
+      "new_situation": {
+        "source_id": "w85u6-3787",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Kaikki kolme Suomen kotiottelua näytetään televisiossa .",
+        "prompt_fi": "Kaikki kolme Suomen kotiottelua ___ (näyttää) televisiossa.",
+        "lemma_fi": "näyttää",
+        "answer_fi": "näytetään",
+        "accepted_alternatives_fi": [
+          "näytettiin",
+          "näytettäisiin"
+        ],
+        "translation_uk": "Усі три домашні матчі збірної Фінляндії покажуть по телевізору."
+      },
+      "delayed_check": {
+        "source_id": "xh9mu-5123",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Tämä asia tutkitaan todella tarkkaan .",
+        "prompt_fi": "Tämä asia ___ (tutkia) todella tarkkaan.",
+        "lemma_fi": "tutkia",
+        "answer_fi": "tutkitaan",
+        "accepted_alternatives_fi": [
+          "tutkittiin",
+          "tutkittaisiin"
+        ],
+        "translation_uk": "Цю справу розслідують дуже ретельно."
+      },
+      "transfer_prompt_uk": "Напиши одне-два речення про те, що роблять у тебе на роботі, на курсах або у твоєму місті (…taan/…tään).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:28e8fdf38aff07f49e768de3691fd5da207248d5cf6cde2e957ab012682a5ef8"
+      }
+    },
+    {
+      "id": "cd-necessive",
+      "kind": "verb",
+      "title_uk": "Minun täytyy, heidän pitäisi — звідки -n?",
+      "focus_uk": "Генетив того, хто має щось зробити",
+      "examples": [
+        {
+          "source_id": "fvjn8-7155",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Minun täytyy nyt mennä .",
+          "text_fi": "Minun täytyy nyt mennä.",
+          "target_fi": "Minun",
+          "gloss_uk": "Мені зараз треба йти."
+        },
+        {
+          "source_id": "yovsc-15040",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Heidän pitäisi ostaa kertalippu .",
+          "text_fi": "Heidän pitäisi ostaa kertalippu.",
+          "target_fi": "Heidän",
+          "gloss_uk": "Їм слід купити разовий квиток."
+        },
+        {
+          "source_id": "ie3vp-15388",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Opiskelijoiden täytyy valmistua viidessä vuodessa .",
+          "text_fi": "Opiskelijoiden täytyy valmistua viidessä vuodessa.",
+          "target_fi": "Opiskelijoiden",
+          "gloss_uk": "Студенти мусять закінчити навчання за п'ять років."
+        },
+        {
+          "source_id": "x46rk-8104",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Teidän pitäisi olla valmiita hoitamaan asia .",
+          "text_fi": "Teidän pitäisi olla valmiita hoitamaan asia.",
+          "target_fi": "Teidän",
+          "gloss_uk": "Ви маєте бути готові залагодити справу."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Чому виділені слова мають закінчення -n?",
+        "options_uk": [
+          "Так позначають, кому належить річ",
+          "Так позначають того, хто мусить або має щось зробити",
+          "Це об'єкт дії"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "Біля täytyy, pitää (треба), pitäisi (слід), kannattaa (варто), ei tarvitse (не треба) той, хто має діяти, стоїть у генетиві (-n): minun, sinun, hänen, teidän, heidän; Annan täytyy, opiskelijoiden pitäisi. Саме дієслово не змінюється за особами: minun täytyy, heidän täytyy. Друга дія — в інфінітиві: mennä, ostaa. Українською так само стоїть непрямий відмінок: «мені треба», «їм слід».",
+      "new_situation": {
+        "source_id": "r1e0l-2852",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Meidän täytyy voida pysähtyä .",
+        "prompt_fi": "___ (me) täytyy voida pysähtyä.",
+        "lemma_fi": "me",
+        "answer_fi": "Meidän",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Нам треба мати змогу зупинитися."
+      },
+      "delayed_check": {
+        "source_id": "ymosz-15190",
+        "source_file": "fi_ftb-ud-dev.conllu",
+        "original_text_fi": "Koiran ei pitäisi olla minkään muun asian korvike .",
+        "prompt_fi": "___ (koira) ei pitäisi olla minkään muun asian korvike.",
+        "lemma_fi": "koira",
+        "answer_fi": "Koiran",
+        "accepted_alternatives_fi": [
+          "Koirien"
+        ],
+        "translation_uk": "Собака не має бути заміною чогось іншого."
+      },
+      "transfer_prompt_uk": "Напиши, що треба зробити тобі цього тижня і що має зробити хтось із твоїх близьких (minun täytyy …, … pitää …).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:5b483594995f2ce9cb3bfcc2af0712db4f9604cf54b351a8680cceef31dac1e1"
+      }
+    },
+    {
+      "id": "cd-relative",
+      "title_uk": "Joka — в якій формі?",
+      "focus_uk": "Відносний займенник joka",
+      "examples": [
+        {
+          "source_id": "x30h1-6014",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Kirjoitin kirjan , jonka halusin itse lukea .",
+          "text_fi": "Kirjoitin kirjan, jonka halusin itse lukea.",
+          "target_fi": "jonka",
+          "gloss_uk": "Я написав(ла) книжку, яку сам(а) хотів(ла) прочитати."
+        },
+        {
+          "source_id": "wco59-14522",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Musta laatikko sisältää asioita , joista tavallinen autoilija ei ymmärrä mitään .",
+          "text_fi": "Musta laatikko sisältää asioita, joista tavallinen autoilija ei ymmärrä mitään.",
+          "target_fi": "joista",
+          "gloss_uk": "Чорна скринька містить речі, у яких звичайний водій нічого не розуміє."
+        },
+        {
+          "source_id": "x0mbk-13535",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Matkat ovat pitkiä paikkoihin , joissa tulkkipalveluja saa .",
+          "text_fi": "Matkat ovat pitkiä paikkoihin, joissa tulkkipalveluja saa.",
+          "target_fi": "joissa",
+          "gloss_uk": "Дорога до місць, де можна отримати послуги перекладача, довга."
+        },
+        {
+          "source_id": "cpb91-15067",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Automaatin vieressä tulee olla puhelinnumero , johon voi hätätilanteessa soittaa .",
+          "text_fi": "Automaatin vieressä tulee olla puhelinnumero, johon voi hätätilanteessa soittaa.",
+          "target_fi": "johon",
+          "gloss_uk": "Поруч з автоматом має бути номер телефону, на який можна подзвонити в екстреному випадку."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Від чого залежить форма слова joka?",
+        "options_uk": [
+          "Від ролі, яку воно має у своїй частині речення",
+          "Від форми слова перед комою",
+          "Від того, йдеться про людину чи про річ"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "Joka — «який». Число воно бере від слова, яке пояснює (asioita, paikkoihin — множина, тому joista, joissa), а відмінок — від своєї ролі у другій частині речення, а не від форми слова перед комою: lukea kirjan → kirja, jonka luin; puhua asiasta → asia, josta puhun; soittaa numeroon → numero, johon soitan. Перед joka ставимо кому. Підказка: перетвори другу частину на окреме речення й подивися, у якій формі там стояло б слово.",
+      "new_situation": {
+        "source_id": "cag9k-4180",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Tiesin sukunimen ja tiesin talon , jossa kundi asui .",
+        "prompt_fi": "Tiesin sukunimen ja tiesin talon, ___ (joka) kundi asui.",
+        "lemma_fi": "joka",
+        "answer_fi": "jossa",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Я знав(ла) прізвище й знав(ла) будинок, у якому жив той хлопець."
+      },
+      "delayed_check": {
+        "source_id": "rx5km-10796",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Hänelle , jolla on jo kaikkea , voi ostaa vaikka paahtoleipätelineen .",
+        "prompt_fi": "Hänelle, ___ (joka) on jo kaikkea, voi ostaa vaikka paahtoleipätelineen.",
+        "lemma_fi": "joka",
+        "answer_fi": "jolla",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Тому, хто вже все має, можна купити хоча б підставку для тостів."
+      },
+      "transfer_prompt_uk": "Напиши два речення зі словом joka в потрібній формі: про місце, де ти живеш або працюєш, і про людину, яку ти добре знаєш.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:9658fc0b9e0d653781f40b57c969faa9a70464ad82afda8386ebade1890fb705"
+      }
+    },
+    {
+      "id": "cd-essive",
+      "title_uk": "Sairaana, väsyneenä — що каже -na/-nä?",
+      "focus_uk": "Есив: -na/-nä",
+      "examples": [
+        {
+          "source_id": "kmear-2368",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Hän on ollut sairaana .",
+          "text_fi": "Hän on ollut sairaana.",
+          "target_fi": "sairaana",
+          "gloss_uk": "Він хворів (був хворий)."
+        },
+        {
+          "source_id": "ape4m-4961",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Äiti saapui väsyneenä kotiin .",
+          "text_fi": "Äiti saapui väsyneenä kotiin.",
+          "target_fi": "väsyneenä",
+          "gloss_uk": "Мама прийшла додому втомлена."
+        },
+        {
+          "source_id": "gzitp-4447",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Nyt viisikymppisenä olen kiitollinen elämälle .",
+          "text_fi": "Nyt viisikymppisenä olen kiitollinen elämälle.",
+          "target_fi": "viisikymppisenä",
+          "gloss_uk": "Тепер, у свої п'ятдесят, я відчуваю вдячність до життя."
+        },
+        {
+          "source_id": "g0ymr-9157",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Hän valmistui puusepäksi , mutta toimii talonmiehenä .",
+          "text_fi": "Hän valmistui puusepäksi, mutta toimii talonmiehenä.",
+          "target_fi": "talonmiehenä",
+          "gloss_uk": "Він вивчився на столяра, але працює двірником."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що показує закінчення -na/-nä у цих словах?",
+        "options_uk": [
+          "Місце, де щось відбувається",
+          "Стан, вік або роль людини в той час",
+          "Напрямок руху"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "Есив (-na/-nä) каже, у якому стані, віці чи ролі хтось є в цей час: sairaana (хворим), väsyneenä (втомленим), nuorena (замолоду), sihteerinä (секретарем, як секретар). Українською тут часто орудний відмінок: «працює секретарем». Порівняй: hän on sairas (він хворий) — hän on sairaana (він зараз хворіє). Основа — як у генетиві, але приголосні завжди в сильному ступені: nuori → nuoren → nuorena, poika → pojan → poikana. Прикметник і іменник стоять в однаковій формі: hyvänä ystävänä. Той самий -na/-nä є в днях: maanantaina.",
+      "new_situation": {
+        "source_id": "i2i5v-7175",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Äitini toimii tarkkailuluokan opettajana .",
+        "prompt_fi": "Äitini toimii tarkkailuluokan ___ (opettaja).",
+        "lemma_fi": "opettaja",
+        "answer_fi": "opettajana",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Моя мама працює вчителькою спеціального класу (tarkkailuluokka — застаріла назва такого класу)."
+      },
+      "delayed_check": {
+        "source_id": "deb3l-4520",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Lapsena olin hyvä 100 metrillä .",
+        "prompt_fi": "___ (lapsi) olin hyvä 100 metrillä.",
+        "lemma_fi": "lapsi",
+        "answer_fi": "Lapsena",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "У дитинстві мені добре давалася стометрівка."
+      },
+      "transfer_prompt_uk": "Напиши, ким ти працюєш або працював(ла) (toimin / työskentelen …na/…nä) і що любив(ла) робити в дитинстві (pienenä).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:5cf1875488165cf5cb655df407a68ea5f6a484fc8f9b7412cb9e7f4466644df4"
+      }
+    },
+    {
+      "id": "cd-translative",
+      "title_uk": "Iloiseksi, kuuluisaksi — що каже -ksi?",
+      "focus_uk": "Транслатив: -ksi",
+      "examples": [
+        {
+          "source_id": "gu305-2820",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Haluaisin tulla kuuluisaksi .",
+          "text_fi": "Haluaisin tulla kuuluisaksi.",
+          "target_fi": "kuuluisaksi",
+          "gloss_uk": "Я хотів(ла) б стати знаменитістю."
+        },
+        {
+          "source_id": "b8hux-4330",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Hän tuli asiasta hyvin iloiseksi .",
+          "text_fi": "Hän tuli asiasta hyvin iloiseksi.",
+          "target_fi": "iloiseksi",
+          "gloss_uk": "Він дуже цьому зрадів."
+        },
+        {
+          "source_id": "vtdv9-8719",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Yksi valmistui lennonjohtajaksi .",
+          "text_fi": "Yksi valmistui lennonjohtajaksi.",
+          "target_fi": "lennonjohtajaksi",
+          "gloss_uk": "Одна людина вивчилася на авіадиспетчера."
+        },
+        {
+          "source_id": "f3par-7757",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Näin saat kakun kuohkeaksi .",
+          "text_fi": "Näin saat kakun kuohkeaksi.",
+          "target_fi": "kuohkeaksi",
+          "gloss_uk": "Так торт у тебе вийде пухким."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що спільного у виділених слів на -ksi?",
+        "options_uk": [
+          "Вони називають, ким або яким хтось чи щось стає",
+          "Вони називають, ким хтось був раніше",
+          "Вони показують, де щось лежить"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "Транслатив (-ksi) називає результат зміни: ким або яким хтось чи щось стає. Він стоїть біля дієслів tulla, muuttua, kasvaa, valmistua, ryhtyä та у виразі saada jokin joksikin. Порівняй: hän on lääkäri — hän valmistui lääkäriksi. Основа як у генетиві, з чергуванням: kaupunki → kaupungin → kaupungiksi, nuori → nuoren → nuoreksi. Той самий -ksi буває про строк і мету: viikoksi (на тиждень), lahjaksi (у подарунок).",
+      "new_situation": {
+        "source_id": "xx1na-8668",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Hän kasvoi isoksi pojaksi .",
+        "prompt_fi": "Hän kasvoi isoksi ___ (poika).",
+        "lemma_fi": "poika",
+        "answer_fi": "pojaksi",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Він виріс великим хлопцем."
+      },
+      "delayed_check": {
+        "source_id": "lpr18-8720",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Isokallio ryhtyikin kauppamieheksi .",
+        "prompt_fi": "Isokallio ryhtyikin ___ (kauppamies).",
+        "lemma_fi": "kauppamies",
+        "answer_fi": "kauppamieheksi",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Ісокалліо таки став торговцем."
+      },
+      "transfer_prompt_uk": "Напиши, на кого ти вчишся або ким хочеш стати (haluan tulla / valmistun …ksi).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:50216354f8761a0d4afa8e79a4af50105e1121648849b815a093afe45a2dc261"
+      }
+    },
+    {
+      "id": "cd-maan",
+      "kind": "verb",
+      "title_uk": "Menin nukkumaan, oppia laittamaan — звідки -maan?",
+      "focus_uk": "Третій інфінітив: -maan/-mään",
+      "examples": [
+        {
+          "source_id": "z3w8d-4228",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Otin aspiriinin ja menin nukkumaan .",
+          "text_fi": "Otin aspiriinin ja menin nukkumaan.",
+          "target_fi": "nukkumaan",
+          "gloss_uk": "Я прийняв(ла) аспірин і вирушив(ла) спати."
+        },
+        {
+          "source_id": "vdxh5-4588",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Pitää oppia laittamaan suomalaista kotiruokaa .",
+          "text_fi": "Pitää oppia laittamaan suomalaista kotiruokaa.",
+          "target_fi": "laittamaan",
+          "gloss_uk": "Треба навчитися готувати фінську домашню їжу."
+        },
+        {
+          "source_id": "wy2ob-2855",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Pojat tottuivat vihdoinkin tulemaan ajoissa .",
+          "text_fi": "Pojat tottuivat vihdoinkin tulemaan ajoissa.",
+          "target_fi": "tulemaan",
+          "gloss_uk": "Хлопці нарешті звикли приходити вчасно."
+        },
+        {
+          "source_id": "znj2a-3507",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Olen lähdössä ulkomaille opiskelemaan .",
+          "text_fi": "Olen lähdössä ulkomaille opiskelemaan.",
+          "target_fi": "opiskelemaan",
+          "gloss_uk": "Збираюся їхати за кордон учитися."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Чому друге дієслово має закінчення -maan/-mään?",
+        "options_uk": [
+          "Це минулий час",
+          "Так вимагає перше дієслово: mennä, oppia, tottua, lähteä",
+          "Так позначають множину"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "Після одних дієслів друга дія стоїть у звичайному інфінітиві (haluan nukkua, voin tulla), а після інших — у формі на -maan/-mään. Її вимагають дієслова руху (mennä, tulla, lähteä) та oppia, tottua, joutua, pystyä, ryhtyä, ruveta, päästä. Основа — як у формі he: he nukkuvat → nukkumaan, he tulevat → tulemaan. Запам'ятовуй парами: menen nukkumaan, opin laittamaan, joudun odottamaan.",
+      "new_situation": {
+        "source_id": "ttj52-1886",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Vieraat joutuvat istumaan lähekkäin ja seläkkäin .",
+        "prompt_fi": "Vieraat joutuvat ___ (istua) lähekkäin ja seläkkäin.",
+        "lemma_fi": "istua",
+        "answer_fi": "istumaan",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Гостям доводиться сидіти впритул і спинами одне до одного."
+      },
+      "delayed_check": {
+        "source_id": "qeq3r-2807",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Tulkaa katsomaan Akselia ja Elinaa .",
+        "prompt_fi": "Tulkaa ___ (katsoa) Akselia ja Elinaa.",
+        "lemma_fi": "katsoa",
+        "answer_fi": "katsomaan",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Приходьте подивитися на Акселя й Еліну!"
+      },
+      "transfer_prompt_uk": "Напиши, що ти нещодавно навчився або навчилася робити (olen oppinut …maan/…mään) і що сьогодні підеш робити (menen …maan/…mään).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:3b1a6ad1cd20d733121d19a1edf1bc49ebd502a7b63a4e37958e3a2af085120a"
+      }
+    },
+    {
+      "id": "cd-indirect-ko",
+      "kind": "verb",
+      "title_uk": "En tiedä, olemmeko… — що робить -ko?",
+      "focus_uk": "Непряме питання з -ko/-kö",
+      "examples": [
+        {
+          "source_id": "je3vw-7451",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Mistä tiedät , tuleeko hän jo tänään ?",
+          "text_fi": "Mistä tiedät, tuleeko hän jo tänään?",
+          "target_fi": "tuleeko",
+          "gloss_uk": "Звідки ти знаєш, чи прийде він уже сьогодні?"
+        },
+        {
+          "source_id": "vler3-11121",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "En vain tiedä , olemmeko karkuteillä vai emme .",
+          "text_fi": "En vain tiedä, olemmeko karkuteillä vai emme.",
+          "target_fi": "olemmeko",
+          "gloss_uk": "Я просто не знаю, чи ми в бігах, чи ні."
+        },
+        {
+          "source_id": "xthir-14147",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Vaimo kysyi , oliko siellä nyt ihana kevät .",
+          "text_fi": "Vaimo kysyi, oliko siellä nyt ihana kevät.",
+          "target_fi": "oliko",
+          "gloss_uk": "Дружина запитала, чи там тепер чудова весна."
+        },
+        {
+          "source_id": "xc3zk-3050",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Rantalainen haluaa tietää , onko hän riittävän älykäs päästäkseen jäseneksi .",
+          "text_fi": "Rantalainen haluaa tietää, onko hän riittävän älykäs päästäkseen jäseneksi.",
+          "target_fi": "onko",
+          "gloss_uk": "Ранталайнен хоче знати, чи вистачить йому розуму, щоб його прийняли."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що означає -ko/-kö у виділених словах?",
+        "options_uk": [
+          "«Чи»: у реченні сховане питання",
+          "«Якщо»: це умова",
+          "«Щоб»: це мета"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "Українське «чи» в непрямому питанні («не знаю, чи…», «запитав, чи…») фінською — це закінчення -ko/-kö на дієслові, а не окреме слово: En tiedä, tuleeko hän (не знаю, чи він прийде). Дієслово з -ko/-kö стоїть першим у своїй частині, перед ним кома. Порядок слів такий самий, як у прямому питанні: Tuleeko hän? «…чи ні» — це vai + заперечне дієслово в тій самій особі: tuleeko hän vai ei, olemmeko … vai emme. Не плутай із jos — це «якщо».",
+      "new_situation": {
+        "source_id": "i40dg-10413",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Kysypäs , pääseekö hän tulemaan tänään .",
+        "prompt_fi": "Kysypäs, ___ (päästä) hän tulemaan tänään.",
+        "lemma_fi": "päästä",
+        "answer_fi": "pääseekö",
+        "accepted_alternatives_fi": [
+          "pääsisikö",
+          "pääsikö"
+        ],
+        "translation_uk": "Спитай-но, чи зможе він сьогодні прийти."
+      },
+      "delayed_check": {
+        "source_id": "hqzdk-10451",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Minusta on ihan yhdentekevää , sataako vai ei .",
+        "prompt_fi": "Minusta on ihan yhdentekevää, ___ (sataa) vai ei.",
+        "lemma_fi": "sataa",
+        "answer_fi": "sataako",
+        "accepted_alternatives_fi": [
+          "satoiko"
+        ],
+        "translation_uk": "Мені зовсім байдуже, чи дощить, чи ні."
+      },
+      "transfer_prompt_uk": "Напиши два речення: чого ти не знаєш (en tiedä, …ko …) і що хочеш запитати (haluaisin kysyä, …ko …).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:c397d0ba255e7f960bb39cb48eb457c576f3ca3448df384a8ebd0051bd887f5c"
+      }
+    },
+    {
+      "id": "cd-perfect",
+      "kind": "verb",
+      "title_uk": "Olen oppinut, on kasvanut — коли так кажуть?",
+      "focus_uk": "Перфект: olla + -nut/-nyt, -neet",
+      "examples": [
+        {
+          "source_id": "m6yme-4411",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Olen tilannut sinulle ajan oikein mukavalta lääkäriltä .",
+          "text_fi": "Olen tilannut sinulle ajan oikein mukavalta lääkäriltä.",
+          "target_fi": "tilannut",
+          "gloss_uk": "Я записав(ла) тебе на прийом до дуже приємного лікаря."
+        },
+        {
+          "source_id": "a40m6-2589",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Olen oppinut käyttämään erilaisia mausteyrttejä .",
+          "text_fi": "Olen oppinut käyttämään erilaisia mausteyrttejä.",
+          "target_fi": "oppinut",
+          "gloss_uk": "Я вже вмію користуватися різними пряними травами."
+        },
+        {
+          "source_id": "xj9gp-3132",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Pyöräilykypärän suosio on kasvanut kohisten .",
+          "text_fi": "Pyöräilykypärän suosio on kasvanut kohisten.",
+          "target_fi": "kasvanut",
+          "gloss_uk": "Популярність велосипедних шоломів стрімко зросла."
+        },
+        {
+          "source_id": "vx6j1-2303",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Monet eivät vielä ole epäonnekseen saaneet työpaikkaa .",
+          "text_fi": "Monet eivät vielä ole epäonnekseen saaneet työpaikkaa.",
+          "target_fi": "saaneet",
+          "gloss_uk": "Багато хто, на жаль, досі не отримав роботи."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Коли тут уживають olla + виділене слово?",
+        "options_uk": [
+          "Коли дія колись була, а її результат важливий зараз",
+          "Коли дія буде завтра",
+          "Коли кажуть, якого саме дня це сталося"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "Перфект = olla в теперішньому часі + форма на -nut/-nyt (в однині) або -neet (у множині): olen oppinut, hän on oppinut, he ovat oppineet. Після l, r, s приголосний n уподібнюється: tulla → tullut, nousta → noussut. Перфект показує, що дія вже сталася, а результат є або важливий тепер: olen tilannut ajan — запис уже є. Ним кажуть і про те, що триває досі: olen asunut Suomessa kaksi vuotta (живу у Фінляндії вже два роки). Якщо кажеш, коли саме це було, бери імперфект: tilasin ajan eilen. Заперечення: en ole tilannut, he eivät ole saaneet.",
+      "new_situation": {
+        "source_id": "ukcwj-2867",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Olen tottunut purjehtimaan joka säällä .",
+        "prompt_fi": "Olen ___ (tottua) purjehtimaan joka säällä.",
+        "lemma_fi": "tottua",
+        "answer_fi": "tottunut",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Я звик(ла) ходити під вітрилом за будь-якої погоди."
+      },
+      "delayed_check": {
+        "source_id": "ivt5m-9164",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Olen käynyt siellä kaksi kertaa .",
+        "prompt_fi": "Olen ___ (käydä) siellä kaksi kertaa.",
+        "lemma_fi": "käydä",
+        "answer_fi": "käynyt",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Я їздив(ла) туди двічі."
+      },
+      "transfer_prompt_uk": "Напиши два речення: чого ти вже навчився або навчилася у Фінляндії (olen oppinut …) і чого ще не зробив(ла) (en ole vielä …).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:6af65601a30605cdebcac65cc693052d4ac4e2500dacd530ab2e8d99fbffefc9"
+      }
+    },
+    {
+      "id": "cd-ennen-jalkeen",
+      "title_uk": "Ennen і jälkeen — у якій формі слово поруч?",
+      "focus_uk": "Ennen + партитив, генетив + jälkeen",
+      "examples": [
+        {
+          "source_id": "c603r-1775",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Niin lopettelin työni ennen lomaa .",
+          "text_fi": "Niin lopettelin työni ennen lomaa.",
+          "target_fi": "lomaa",
+          "gloss_uk": "Отак я потроху завершував(ла) роботу перед відпусткою."
+        },
+        {
+          "source_id": "gwal5-8477",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Aamulla hän heräsi ennen kellonsoittoa .",
+          "text_fi": "Aamulla hän heräsi ennen kellonsoittoa.",
+          "target_fi": "kellonsoittoa",
+          "gloss_uk": "Уранці він прокинувся ще до дзвінка будильника."
+        },
+        {
+          "source_id": "olrap-6821",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Hän halusi peruskoulun jälkeen mennä työhön .",
+          "text_fi": "Hän halusi peruskoulun jälkeen mennä työhön.",
+          "target_fi": "peruskoulun",
+          "gloss_uk": "Після основної школи він хотів піти працювати."
+        },
+        {
+          "source_id": "auief-8436",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Toisen maailmansodan jälkeen hänestä tehtiin yllättäen puolustusministeri .",
+          "text_fi": "Toisen maailmansodan jälkeen hänestä tehtiin yllättäen puolustusministeri.",
+          "target_fi": "maailmansodan",
+          "gloss_uk": "Після Другої світової війни його несподівано призначили міністром оборони."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Як змінюється слово біля ennen і jälkeen?",
+        "options_uk": [
+          "Обидва слова вимагають однакової форми",
+          "Після ennen — форма на -a/-ä, перед jälkeen — форма на -n",
+          "Форма залежить від того, минуле це чи майбутнє"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "Ennen стоїть перед словом і вимагає партитива: ennen lomaa, ennen kello viittä. Jälkeen стоїть після слова і вимагає генетива: loman jälkeen, koulun jälkeen. Тож міняються і місце, і відмінок. Якщо далі ціла частина з дієсловом, потрібні ennen kuin та sen jälkeen kun: ennen kuin lähden, sen jälkeen kun olen syönyt.",
+      "new_situation": {
+        "source_id": "a827g-10286",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Jos ei nähdä ennen kesää , niin kivat lomat !",
+        "prompt_fi": "Jos ei nähdä ennen ___ (kesä), niin kivat lomat!",
+        "lemma_fi": "kesä",
+        "answer_fi": "kesää",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Якщо не побачимося до літа, то гарних канікул!"
+      },
+      "delayed_check": {
+        "source_id": "vx0k6-9170",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Maija asuu rajan takana ensi vuoden jälkeen .",
+        "prompt_fi": "Maija asuu rajan takana ensi ___ (vuosi) jälkeen.",
+        "lemma_fi": "vuosi",
+        "answer_fi": "vuoden",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Після наступного року Майя житиме за кордоном."
+      },
+      "transfer_prompt_uk": "Напиши, що ти робиш до роботи або занять (ennen …) і що після них (… jälkeen).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:47c1d023de85902dfee24419052a2b138b9271dbe7c29ff2ddd4382b53a4708f"
+      }
+    },
+    {
+      "id": "cd-comparative",
+      "title_uk": "Parempi, siistimpi — що додає -mpi?",
+      "focus_uk": "Вищий ступінь: -mpi + kuin",
+      "examples": [
+        {
+          "source_id": "dhy42-4579",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Hän on parempi kuin minä .",
+          "text_fi": "Hän on parempi kuin minä.",
+          "target_fi": "parempi",
+          "gloss_uk": "Він кращий за мене."
+        },
+        {
+          "source_id": "h237r-4694",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Asunto oli paljon siistimpi kuin naapurissa .",
+          "text_fi": "Asunto oli paljon siistimpi kuin naapurissa.",
+          "target_fi": "siistimpi",
+          "gloss_uk": "У квартирі було набагато охайніше, ніж у сусідів."
+        },
+        {
+          "source_id": "to9vn-4191",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Nyt hän oli yksinäisempi kuin koskaan aikaisemmin .",
+          "text_fi": "Nyt hän oli yksinäisempi kuin koskaan aikaisemmin.",
+          "target_fi": "yksinäisempi",
+          "gloss_uk": "Тепер він був самотніший, ніж будь-коли раніше."
+        },
+        {
+          "source_id": "fkxt8-6387",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Miikael on minua kymmenisen vuotta vanhempi .",
+          "text_fi": "Miikael on minua kymmenisen vuotta vanhempi.",
+          "target_fi": "vanhempi",
+          "gloss_uk": "Мікаель років на десять старший за мене."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "Що додає до прикметника закінчення -mpi?",
+        "options_uk": [
+          "«Більшою мірою»: порівняння з кимось або чимось",
+          "«Найбільше з усіх»",
+          "«Не дуже», «трохи»"
+        ],
+        "correct_index": 0
+      },
+      "rule_uk": "Вищий ступінь — це -mpi: siisti → siistimpi, yksinäinen → yksinäisempi. Основа як у генетиві: suuri → suuren → suurempi. У двоскладових слів на -a/-ä кінцевий голосний змінюється на e: vanha → vanhempi. Hyvä має свою форму: parempi. Порівнюємо через kuin: parempi kuin minä. Можна й без kuin, тоді друге слово стоїть у партитиві: minua vanhempi (старший за мене). «Набагато» — paljon parempi.",
+      "new_situation": {
+        "source_id": "nqxp8-4993",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Hän on paljon mukavampi kuin luulin .",
+        "prompt_fi": "Hän on paljon ___ (mukava) kuin luulin.",
+        "lemma_fi": "mukava",
+        "answer_fi": "mukavampi",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Він набагато приємніший, ніж я думав(ла)."
+      },
+      "delayed_check": {
+        "source_id": "mulcn-4728",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Traditio on aina helpompi pitää hengissä kuin synnyttää uudelleen .",
+        "prompt_fi": "Traditio on aina ___ (helppo) pitää hengissä kuin synnyttää uudelleen.",
+        "lemma_fi": "helppo",
+        "answer_fi": "helpompi",
+        "accepted_alternatives_fi": [
+          "helpompaa"
+        ],
+        "translation_uk": "Традицію завжди легше зберегти, ніж відродити."
+      },
+      "transfer_prompt_uk": "Порівняй двома реченнями своє теперішнє житло або місто з попереднім (… on …mpi kuin …).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:17e376a1359da3d5deb6019d8c1c2db0675f7d67393f2ff99a9d6522e886dbbb"
+      }
+    },
+    {
+      "id": "cd-paljon",
+      "title_uk": "Paljon ihmisiä, vähän kirjoja — яка тут форма?",
+      "focus_uk": "Paljon, vähän + партитив множини",
+      "examples": [
+        {
+          "source_id": "z8324-5007",
+          "source_file": "fi_ftb-ud-dev.conllu",
+          "original_text_fi": "Paikalla oli paljon ihmisiä .",
+          "text_fi": "Paikalla oli paljon ihmisiä.",
+          "target_fi": "ihmisiä",
+          "gloss_uk": "Там було багато людей."
+        },
+        {
+          "source_id": "ip9uv-15070",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Kun harrastuksia on paljon , joutuu joskus tekemään valintoja .",
+          "text_fi": "Kun harrastuksia on paljon, joutuu joskus tekemään valintoja.",
+          "target_fi": "harrastuksia",
+          "gloss_uk": "Коли захоплень багато, іноді доводиться вибирати."
+        },
+        {
+          "source_id": "cgv4h-8021",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Olen korjannut liian vähän kirjoituksia .",
+          "text_fi": "Olen korjannut liian vähän kirjoituksia.",
+          "target_fi": "kirjoituksia",
+          "gloss_uk": "Я виправив(ла) замало текстів."
+        },
+        {
+          "source_id": "c0awr-8985",
+          "source_file": "fi_ftb-ud-train.conllu",
+          "original_text_fi": "Kirjastoissa on paitsi paljon kirjoja myös tietokoneet kieliohjelmineen .",
+          "text_fi": "Kirjastoissa on paitsi paljon kirjoja myös tietokoneet kieliohjelmineen.",
+          "target_fi": "kirjoja",
+          "gloss_uk": "У бібліотеках є не лише багато книжок, а й комп'ютери з мовними програмами."
+        }
+      ],
+      "hypothesis": {
+        "question_uk": "У якій формі стоїть те, чого багато або мало?",
+        "options_uk": [
+          "У називному відмінку множини: kirjat",
+          "У партитиві множини: -ia/-iä, -ja/-jä, -ita/-itä",
+          "У генетиві: kirjojen"
+        ],
+        "correct_index": 1
+      },
+      "rule_uk": "Біля paljon, vähän, enemmän, liikaa (перед ними чи після них) те, що можна порахувати, стоїть у партитиві множини: paljon ihmisiä, vähän kirjoja. Те, чого не рахують, — у партитиві однини: paljon aikaa, vähän rahaa. Форма множини має -i- або -j- перед закінченням: ihminen → ihmisiä, kirja → kirjoja, kone → koneita. Дієслово тоді в однині: paikalla oli paljon ihmisiä.",
+      "new_situation": {
+        "source_id": "zlj5p-15172",
+        "source_file": "fi_ftb-ud-test.conllu",
+        "original_text_fi": "Jos esineitä on kadonnut paljon , rikoksen on täytynyt jatkua kauan .",
+        "prompt_fi": "Jos ___ (esine) on kadonnut paljon, rikoksen on täytynyt jatkua kauan.",
+        "lemma_fi": "esine",
+        "answer_fi": "esineitä",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Якщо зникло багато предметів, злочин, мабуть, тривав довго."
+      },
+      "delayed_check": {
+        "source_id": "ers5l-11540",
+        "source_file": "fi_ftb-ud-train.conllu",
+        "original_text_fi": "Miksi Helsingissä on niin paljon asianajajia ja Lapissa poroja ?",
+        "prompt_fi": "Miksi Helsingissä on niin paljon ___ (asianajaja) ja Lapissa poroja?",
+        "lemma_fi": "asianajaja",
+        "answer_fi": "asianajajia",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Чому в Гельсінкі так багато адвокатів, а в Лапландії — оленів?"
+      },
+      "transfer_prompt_uk": "Напиши, чого у твоєму районі багато, а чого мало (… on paljon …, … on vähän …).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-discovery",
+        "content_hash": "sha256:3f8bf771b942ae198f9451d215de8bb8a291a0faffb1415d80576f78095a4c0d"
       }
     }
   ]

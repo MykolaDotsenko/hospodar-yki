@@ -41,9 +41,10 @@ export interface DiscoverySet {
   /**
    * "collocation": a verb + noun collocation set (corpus-collocation-noticing); "register": real colloquial sentences and
    * their standard counterparts (kirja-puhe): the question asks what was said, so no translation or standard form is
-   * shown before the learner's own answer; absent: a word-form set (guided-corpus-discovery).
+   * shown before the learner's own answer; "verb": a word-form set about a verb or its subject, the same run as an absent
+   * kind (a word-form set, guided-corpus-discovery), listed apart.
    */
-  kind?: "collocation" | "register";
+  kind?: "collocation" | "register" | "verb";
   /** Missions with a licensed human recording whose publisher script contains the set's colloquial form. */
   heard_in?: string[];
   examples: DiscoveryExample[];

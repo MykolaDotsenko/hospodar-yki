@@ -6760,9 +6760,13 @@
         {
           "file": "apps/web/e2e/course.spec.ts",
           "contains": "LEARN-02 regular return: a finished unit comes back seven days later with a new situation of the same place, first on Home; done, it leaves the way to the next unit"
+        },
+        {
+          "file": "apps/web/src/content/course.test.ts",
+          "contains": "every grammar discovery set and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time"
         }
       ],
-      "gap": "«Курс за темами» since 22.12.2026: 27 units (nine places at A2.2, B1 and B1+), six steps each, a new situation seven days after the last step. The stage is the author's estimate of the materials, not a measured level of the learner; the starting diagnostic does not advise a stage; each unit returns once; no learning effect is measured."
+      "gap": "«Курс за темами» since 22.12.2026: 27 units (nine places at A2.2, B1 and B1+), six steps each, a new situation seven days after the last step. Since 23.12.2026 a B1 unit has two grammar sets and a B1+ unit also a set of sentences in two natural voices. The stage is the author's estimate of the materials, not a measured level of the learner; the starting diagnostic does not advise a stage; each unit returns once; no learning effect is measured."
     },
     {
       "id": "LEARN-03",
@@ -9604,6 +9608,10 @@
         {
           "file": "apps/web/e2e/course.spec.ts",
           "contains": "LEARN-02 the learner starts the course at a stage: Home, the plan and the course lead to the same next step, a step's task names its unit and returns to it, and stopping keeps the place"
+        },
+        {
+          "file": "apps/web/src/content/course.test.ts",
+          "contains": "every grammar discovery set and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time"
         }
       ],
       "gap": "Each unit shows its goal, its six steps with minutes and what is done. Writing and speaking steps stay ungraded."
@@ -15336,9 +15344,17 @@
         {
           "file": "apps/web/src/content/formChecks.test.ts",
           "contains": "both kinds of set in one list, the longest waiting first; not before the day, not after the check, never a set the learner has not opened — and «План заняття» gets the same list"
+        },
+        {
+          "file": "apps/web/e2e/corpus-discovery.spec.ts",
+          "contains": "corpus discovery about verbs: a group of its own, closed until opened; a guess, the rule, a verb form written into a new sentence, and an accepted other form counts as right"
+        },
+        {
+          "file": "apps/web/src/content/course.test.ts",
+          "contains": "every grammar discovery set and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time"
         }
       ],
-      "gap": "Since 20.12.2026 «Відкрий правило сам(а)» (Home row, apps/web view `discovery`): 6 sets, 36 real sentences from UD Finnish-FTB (CC BY 4.0, attribution on screen), proofread by the AI language editor (round 2026-12-20-corpus). Four sentences with the form highlighted → own hypothesis (frozen; «Не знаю — покажи правило» is an honest path) → rule → one gap in an unseen sentence (first answer frozen, exact key + listed alternatives) → guided repair → key → own sentence (ungraded); 7 days later a check on a second unseen sentence before any example or rule — the method's measurement, recorded as `corpus d7`. Partial: only 6 sets (elative rektio, partitive object, kanssa + genitive, numeral + partitive, negative existential, illative); one check per set, no further spacing; the corpus sentences are selected by hand, not levelled; no learner study of whether discovery beats a stated rule for these learners (DDL meta-analyses: benefits with wide heterogeneity, mostly short-term)."
+      "gap": "Since 20.12.2026 «Відкрий правило сам(а)» (Home row, apps/web view `discovery`): 17 sets (6 on 20.12, 11 on 23.12.2026), 102 real sentences from UD Finnish-FTB (CC BY 4.0, attribution on screen), proofread by the AI language editor (rounds 2026-12-20-corpus and 2026-12-23-discovery). Four sentences with the form highlighted → own hypothesis (frozen; «Не знаю — покажи правило» is an honest path) → rule → one gap in an unseen sentence (first answer frozen, exact key + listed alternatives) → guided repair → key → own sentence (ungraded); 7 days later a check on a second unseen sentence before any example or rule — the method's measurement, recorded as `corpus d7`. Eleven new sets: passive, necessive, joka, essive, translative, ennen/jälkeen, comparative, paljon/vähän, -maan, indirect -ko, perfect; all stand in the course. Partial: one check per set, no further spacing; the corpus sentences are selected by hand, not levelled; no learner study of whether discovery beats a stated rule for these learners (DDL meta-analyses: benefits with wide heterogeneity, mostly short-term)."
     },
     {
       "id": "hybrid-ai-teacher-loop",

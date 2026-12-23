@@ -4518,6 +4518,139 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-discovery",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-discovery.md",
+      "not_checked_uk": "Словник і поради Kielitoimisto та граматика VISK з цього середовища недоступні. Форму helpompaa біля інфінітива зараховано зі знання редактора, без джерела. У курсі перевірено лише місце нових наборів і цілі блоків, а не всі тексти блоку.",
+      "files": [
+        "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-passive"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-necessive"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-relative"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-essive"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-translative"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-maan"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-indirect-ko"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-perfect"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-ennen-jalkeen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-comparative"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/corpus-discovery-v1.json",
+          "id": "cd-paljon"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-society"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

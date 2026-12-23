@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { blankState, courseMoves, PLACE_IDS } from "@hospodar/domain";
 import { courseCandidates, courseGoal, courseMissing, courseStages, courseStepMinutes, courseTask, courseUnits, moveTasks } from "./course.ts";
+import { discoverySets } from "./corpusDiscovery.ts";
 import { examBlueprints } from "./exam.ts";
 import { showsDraft } from "./release.ts";
+import { voiceSets } from "./voiceSentences.ts";
 import plan from "../../../../learning/plans/course-v1.json";
 
 const ids = courseUnits.flatMap(u => [...u.steps.flatMap(s => s.tasks), ...(u.back ? [u.back] : [])].map(t => t.id));
@@ -35,7 +37,7 @@ describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/cou
   });
 
   it("a step opens on the screen of its kind, and what a plan block waits for is the evidence the step itself counts", () => {
-    const view = { reading: ["reading"], listening: ["listening"], phrases: ["practice"], form: ["meaning", "discovery"], speaking: ["dialogue", "practice"], writing: ["writing"] } as const;
+    const view = { reading: ["reading"], listening: ["listening", "voices"], phrases: ["practice"], form: ["meaning", "discovery"], speaking: ["dialogue", "practice"], writing: ["writing"] } as const;
     for (const u of courseUnits) {
       for (const s of u.steps) for (const t of s.tasks) expect(view[s.kind] as readonly string[], `${u.id} ${s.kind} ${t.id}`).toContain(courseTask(t.id).view);
       expect(["pictures", "practice", "reading", "listening", "writing", "dialogue"], u.back!.id).toContain(courseTask(u.back!.id).view);
@@ -45,5 +47,19 @@ describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/cou
     expect(block).toMatchObject({ unit: "course-b1-work", step: "reading", skill: "reading", place: "work" });
     expect(block.items.map(i => i.id)).toEqual(moveTasks(first, state).map(t => t.id));
     expect(block.items[0]).toMatchObject({ kind: "course", store: "diagnostics", done: courseTask(block.items[0]!.id).evidence });
+  });
+
+  it("every grammar discovery set and every two-voice set stands in the course; a step with two of them opens the one still to do, and a plan takes one at a time", () => {
+    const used = new Set(courseUnits.flatMap(u => u.steps.flatMap(s => s.tasks.map(t => t.id))));
+    for (const s of [...discoverySets.filter(s => s.kind !== "register"), ...voiceSets]) expect(used.has(s.id), s.id).toBe(true);
+    const work = courseUnits.find(u => u.id === "course-b1-work")!, at = work.steps.findIndex(s => s.kind === "form"), step = { kind: "step" as const, unit: work, step: at };
+    const [first, second] = work.steps[at]!.tasks.map(t => t.id) as [string, string], state = blankState();
+    expect(moveTasks(step, state).map(t => t.id)).toEqual([first, second]);
+    const block = courseCandidates(state, { at: work.id }).find(c => c.unit === work.id && c.step === "form")!;
+    expect(block.items.map(i => i.id)).toEqual([first]);
+    expect(block.minutes).toBeLessThanOrEqual(10);
+    state.cards[first] = { stage: 1, due: "2026-12-30", reviews: 1, failures: 0, lastCorrect: true, lastReviewed: "2026-12-23T09:00:00.000Z" };
+    expect(moveTasks(step, state).map(t => t.id)).toEqual([second]);
+    expect(courseCandidates(state, { at: work.id }).find(c => c.unit === work.id && c.step === "form")!.items.map(i => i.id)).toEqual([second]);
   });
 });

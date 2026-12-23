@@ -1097,3 +1097,10 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Result:** meaning and words are counted apart in the record tag; no level, no points.
 - **Player:** `VoiceButtons` now has the slower speed (0.75×) that the task promises for the time after the answer.
 - **Limits:** read speech, not conversation; voices are told apart by an automatic comparison and texts matched by two recognisers, nobody has listened to the recordings; no effect on listening is measured.
+
+**23.12.2026 – eleven more grammar sets, all in the course (guided-corpus-discovery, explicit-context-grammar; R03, LEARN-02, AC-03; QL-02):** `corpus-discovery-v1.json` now holds 17 sets (102 real sentences from UD Finnish-FTB, CC BY 4.0). New: passive, necessive (*minun täytyy*), *joka* in its cases, essive, translative, *ennen / jälkeen*, comparative, *paljon / vähän* + partitive, *-maan*, *-ko* in an indirect question, perfect. Editor round `2026-12-23-discovery`.
+
+- **List:** five of them are about the verb and stand in their own closed group «Форма дієслова» (`kind: "verb"`); the run itself is unchanged.
+- **Course:** a B1 unit now has two grammar sets, a B1+ unit a recording and «Речення двома голосами» (`course-v1.json`, 17 new ids; 57–65 minutes a unit by the author's estimate). The step is called «Граматика», names the task that is still to do and shows how many are done. A plan takes one task of such a step, so it still fits a ten-minute session.
+- **A finished unit from before** shows its step as «зроблено 1 з 2»: the unit counts as finished again after the new task. Nothing saved is changed.
+- **Limits:** one check per set after seven days; the sentences are chosen by hand, not levelled; no learning effect is measured.
