@@ -59,8 +59,8 @@
         "En ymmärrä.",
         "Voisitko sanoa uudelleen, kiitos?"
       ],
-      "transfer_task_fi": "Olet bussissa etkä kuule pysäkin nimeä. Miten pyydät kuljettajaa toistamaan sen?",
-      "transfer_task_uk": "Тепер автобус: попроси повторити назву зупинки.",
+      "transfer_task_fi": "Olet kahvilassa etkä kuule, mitä kahvi maksaa. Miten pyydät myyjää toistamaan hinnan?",
+      "transfer_task_uk": "Тепер кав'ярня: попроси повторити ціну.",
       "delayed_prompt_fi": "Kerro viikon päästä ilman mallia, miten pyydät puhumaan hitaammin.",
       "scaffold_illustration_id": "communication-repair-ladder",
       "review_days": [
@@ -73,8 +73,8 @@
       "response_status": "ungraded",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:f07cb1241a65da38badd40bd238e93612be650df02db540fda281381335f4595"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:42114ac77c524ebf5b367bc4fe42e31349bc711ce5e41fa846f6ebe116e28b9f"
       }
     },
     {

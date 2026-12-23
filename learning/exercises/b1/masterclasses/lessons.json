@@ -627,14 +627,14 @@
         {
           "id": "transfer",
           "kind": "new_unseen_task",
-          "prompt_fi": "Kerro eri tarina matkasta, joka ei mennyt suunnitelmien mukaan.",
+          "prompt_fi": "Kerro toinen tarina. Aiheena on päivä, jolloin sait hyviä uutisia.",
           "automatic_yki_grade": false
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:d30d5bf8457822da725f1da22f02f74f0633e8afd22c08b3cc616c33d3c08fb6"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:1c06839d169fd901e5a79467a33a7c8b27d304b689e15991c696e9e1213c6c8a"
       }
     },
     {

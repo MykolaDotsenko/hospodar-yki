@@ -9284,6 +9284,83 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-harjoitus",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-harjoitus.md",
+      "not_checked_uk": "Перевірено 17 нових текстів у 13 завданнях, які повторювали тему репетиції. Решту полів цих завдань вичитано в попередніх раундах. Словником редактор не користувався.",
+      "files": [
+        "learning/exercises/a1/audio-visual/lessons.json",
+        "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+        "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+        "learning/exercises/b1/masterclasses/lessons.json",
+        "learning/exercises/b1/reading-library/graded-reading-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-045"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-051"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/speaking-reaction-bank.json",
+          "id": "b1-react-037"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-026"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-031"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-034"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-036"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-06-speaking-narrative"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ensimmainen-talvi"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-mokkiviikonloppu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-melu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-hoitajana"
+        },
+        {
+          "file": "learning/exercises/a1/audio-visual/lessons.json",
+          "id": "av-a13-shop-repair"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

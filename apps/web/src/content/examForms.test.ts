@@ -19,7 +19,41 @@ const walk = (dir: string, out: string[] = []): string[] => {
   return out;
 };
 
+/** The words that carry a task's topic, cut to five letters so that most case endings do not matter. */
+const COMMON = new Set(("kerro mitä sano sanot sinä sinun sinua sinulla sinulle että joka jossa jotka missä mistä miten kuka olet olette oletko olit kuin ovat sekä mutta voisi kun milloin hänen häntä " +
+  "hänelle mikä miksi yksi kaksi toinen asia tilanne uusi eri tarina kirjoita viesti mielipide mielipiteesi siitä kysy ehdota esimerkki esimerkiksi perustele perustelua pitäisikö kannattaako haluat").split(" "));
+const topicWords = (text: string) => new Set((text.toLowerCase().match(/[a-zåäö]{4,}/g) ?? []).filter(w => !COMMON.has(w)).map(w => w.slice(0, 5)));
+/** Same topic: at least three shared topic words that make up most of the shorter prompt, or four that make up half of it. */
+const sameTopic = (learn: string, exam: string) => {
+  const own = topicWords(learn), other = topicWords(exam), shared = [...own].filter(w => other.has(w)).length;
+  return (shared >= 3 && shared / own.size >= 0.6) || (shared >= 4 && shared / own.size >= 0.5);
+};
+
 describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () => {
+  it("a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)", () => {
+    const exam = [...examBank.writing.map(u => ({ id: u.id, text: u.prompt_fi })), ...examBank.speaking.flatMap(u =>
+      u.kind === "situations" ? u.turns!.map(t => ({ id: t.id, text: t.prompt_fi })) : [{ id: u.id, text: u.prompt_fi }])];
+    expect(exam).toHaveLength(35);
+    const learn: { id: string; text: string }[] = [];
+    const collect = (node: unknown, id: string): void => {
+      if (Array.isArray(node)) { for (const x of node) collect(x, id); return; }
+      if (!node || typeof node !== "object") return;
+      const o = node as Record<string, unknown>, own = String(o.id ?? o.lesson_id ?? id);
+      const asksAboutText = "options_fi" in o || "evidence_fi" in o;                                          // a question about a given text or recording
+      for (const [key, value] of Object.entries(o)) {
+        if (typeof value !== "string") collect(value, own);
+        else if (!asksAboutText && !value.includes("___") && /(prompt|task|transfer|stimulus|own|speak|writing|situation|roleplay)\w*_fi$/.test(key) && !key.startsWith("model")) learn.push({ id: own, text: value });
+      }
+    };
+    for (const f of walk("learning/exercises")) if (f.endsWith(".json") && !/exam-patterns|diagnostics/.test(f)) collect(JSON.parse(readFileSync(new URL(f, ROOT), "utf8")), f);
+    expect(learn.length).toBeGreaterThan(850);
+    // Looked at by hand and kept: the same number is called, but about water on the floor, not about a key left at home.
+    const kept = new Set(["lib-b12-vesivahinko"]);
+    const repeated = learn.filter(l => !kept.has(l.id)).flatMap(l => exam.filter(e => sameTopic(l.text, e.text)).map(e => `${l.id} = ${e.id}: ${l.text}`));
+    expect(repeated).toEqual([]);
+    expect(sameTopic("Työkaverisi jää eläkkeelle, ja tänään on hänen viimeinen työpäivänsä.", exam.find(e => e.id === "ex3-s-apteekki-ja-tyo-t3")!.text)).toBe(true);    // what this rule caught on 23.12.2026
+  });
+
   it("exam-only bank: only content/exam.ts imports practice-forms-v2.json, and no other content file contains one of its ids", () => {
     const importers = walk("apps/web/src").filter(f => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f))
       .filter(f => /import[^;]*practice-forms-v2\.json/.test(readFileSync(new URL(f, ROOT), "utf8")));

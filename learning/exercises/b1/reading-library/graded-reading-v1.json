@@ -358,16 +358,16 @@
           "base_uk": "nauttia — отримувати задоволення"
         }
       ],
-      "speaking_transfer_fi": "Kerro, millainen oli sinun ensimmäinen talvesi tai vaikein vuodenaikasi uudessa paikassa.",
-      "writing_transfer_fi": "Kirjoita kolme neuvoa ihmiselle, joka viettää ensimmäistä talveaan Suomessa.",
+      "speaking_transfer_fi": "Mistä vuodenajasta pidät eniten ja mistä vähiten? Kerro, mitä teet kumpanakin vuodenaikana.",
+      "writing_transfer_fi": "Kirjoita Pekalle lyhyt viesti. Kiitä häntä neuvosta ja kerro, miten talvi meni.",
       "provenance": "project_original",
       "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
       "quality_status": "pending_S2_teacher_review",
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-library2",
-        "content_hash": "sha256:b1f4bb98099564e6fdec22ac71a18c0868db9bdbe3355cd798a9a0b1803499cb"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:a5b959eaa986ae0f5ecb6a9efe6a3feff58cef16c216d9679e2f1a35baf49e04"
       }
     },
     {
@@ -818,7 +818,7 @@
           "base_uk": "kuikka — чорношия гагара"
         }
       ],
-      "speaking_transfer_fi": "Kerro viikonlopusta, jolloin olit luonnossa tai ilman puhelinta.",
+      "speaking_transfer_fi": "Voisitko olla koko viikonlopun ilman puhelinta? Kerro, mitä tekisit ja mikä olisi vaikeaa.",
       "writing_transfer_fi": "Kirjoita kiitosviesti Matille mökkiviikonlopusta. Kerro, mikä oli parasta.",
       "provenance": "project_original",
       "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
@@ -826,8 +826,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-library2",
-        "content_hash": "sha256:916efd1280a7fb60f7282274e99fd99d231859ecdee9d739061ea4827b3cfec6"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:be800c73833fe48047c58b04d3bfe6266ec03ffd06072a0ed94bff86b4fbf84a"
       }
     },
     {
@@ -2445,7 +2445,7 @@
           "base_uk": "muistutus — офіційне нагадування"
         }
       ],
-      "speaking_transfer_fi": "Mene naapurin luo ja pyydä kohteliaasti, että hän hiljentää musiikin. Selitä syy.",
+      "speaking_transfer_fi": "Talosi pihavalot eivät ole toimineet kahteen viikkoon. Soita isännöitsijälle. Kerro ongelmasta, selitä, miksi se pitää korjata pian, ja kysy, milloin valot korjataan.",
       "writing_transfer_fi": "Kirjoita isännöitsijän vastaus Dmytrolle: mitä taloyhtiö aikoo tehdä?",
       "provenance": "project_original",
       "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
@@ -2453,8 +2453,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:c38b0282fdaad6e24d45672a6d45a4311efee2f3a3a88cd340446fb4644653ef"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:ecb51033b88492c0238e284570ffcd0f53f07d8787e79edf385b9a73646d049f"
       }
     },
     {
@@ -2829,7 +2829,7 @@
           "base_uk": "ammatti — професія"
         }
       ],
-      "speaking_transfer_fi": "Kerro tilanteesta, jossa joku auttoi sinua uudessa työssä tai koulussa.",
+      "speaking_transfer_fi": "Kerro omasta ensimmäisestä päivästäsi uudessa työssä tai koulussa.",
       "writing_transfer_fi": "Kirjoita lyhyt kiitosviesti Raijalle ensimmäisen yövuoron jälkeen.",
       "provenance": "project_original",
       "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
@@ -2837,8 +2837,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:d798502d16d00202ecf4e31d85c0159a402367e063f418e4949cf943ab66bc5c"
+        "round": "2026-12-23-harjoitus",
+        "content_hash": "sha256:d4b40c9635f8eb29e08d7d53ddd788209ee603e31e9474289ed3317a1c9a4c4f"
       }
     },
     {

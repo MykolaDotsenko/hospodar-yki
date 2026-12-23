@@ -6699,9 +6699,13 @@
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
           "contains": "exam practice forms: five mini and three large sets with their size; a mini set is called a practice subset, a large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
+        },
+        {
+          "file": "apps/web/src/content/examForms.test.ts",
+          "contains": "a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)"
         }
       ],
-      "gap": "Eight practice sets, three of them with 37 tasks over all 13 task families; still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the listening recordings are one synthetic voice."
+      "gap": "Eight practice sets, three of them with 37 tasks over all 13 task families; since 23.12.2026 no LEARN speaking or writing prompt shares its wording with an exam-only one (the two oldest mini sets are not covered); still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the listening recordings are one synthetic voice."
     },
     {
       "id": "EXAM-03",
@@ -16943,9 +16947,13 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "the re-check after a large set is offered on another large set, not on a shorter one (EXAM-11, YKI-FID-06): in the plan, in the preselected set and on day 14"
+        },
+        {
+          "file": "apps/web/src/content/examForms.test.ts",
+          "contains": "a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)"
         }
       ],
-      "gap": "EXAM items are excluded from LEARN pools (reading, practice); since 21.12.2026 the EXAM-only bank (51 units, six sets, three of them large since 23.12.2026) is a file no LEARN module imports, and a test fails when one of its ids appears in any other content file. Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, offers the day-14 re-check on an unseen set of the same size, keeps the last unseen set for it and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and parallel forms; the practice sets are not equated, so results across sets are never compared as a trend."
+      "gap": "EXAM items are excluded from LEARN pools (reading, practice); since 21.12.2026 the EXAM-only bank (51 units, six sets, three of them large since 23.12.2026) is a file no LEARN module imports, and a test fails when one of its ids appears in any other content file. Since 23.12.2026 a test also compares the wording of every LEARN speaking and writing prompt with the 35 exam-only prompts and fails on a shared topic; 13 LEARN tasks that repeated a rehearsal topic got a different situation (round 2026-12-23-harjoitus). The comparison is by shared words, so the same idea in other words can still slip through, and the two oldest mini sets (A, B) are not covered: part of their tasks has long been in LEARN. Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, offers the day-14 re-check on an unseen set of the same size, keeps the last unseen set for it and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and parallel forms; the practice sets are not equated, so results across sets are never compared as a trend."
     },
     {
       "id": "learner-concept-map",
