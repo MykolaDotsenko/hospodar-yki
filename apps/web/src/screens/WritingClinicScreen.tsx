@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "re
 import { addDiagnostic, clinicEvidence, clinicReducer, clinicView, startClinic, ClinicError, CLINIC_MAX_CHARS, CLINIC_PLAN_FRAME_UK, CLINIC_PLAN_MAX_CHARS,
   clinicTaskKind, placeOfTheme, type ClinicEvent, type ClinicItem, type ClinicSession, type ClinicTaskKind, type LearnerState, knownTaskIds, localDate, workshopStatus } from "@hospodar/domain";
 import { clinicItems, contentFirstHint, FOCUS_UK, writingCriteria } from "../content/writingClinic.ts";
+import { linkNext } from "../content/linkIdeas.ts";
 import { places } from "../content/places.ts";
 import { FAMILIES, familyInfo, workshopItems } from "../content/workshop.ts";
 import { clinicPayload, validClinicDraft } from "../storage/clinicDraft.ts";
@@ -29,12 +30,14 @@ const KINDS: { kind: ClinicTaskKind; title: string; note: string }[] = [
 ];
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice }: {
+export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
   /** Opens a new task of a family of forms that a cue pointed at in the learner's own new text. */
   onPractice?: (taskId: string) => void;
+  /** Opens the next set of «Зв'язати думки»: joining sentences before a whole text. */
+  onLink?: (setId: string) => void;
 }) {
   const [selected, setSelected] = useState<ClinicItem | null>(() => clinicItems.find(i => i.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -89,13 +92,17 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
     initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} />;
-  const done = knownTaskIds(snapshot.state);
+  const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null;
   return (
     <section className="panel" data-accent="writing" aria-labelledby="wc-title">
       <Eyebrow accent="writing">Навчання · письмо</Eyebrow>
       <h1 id="wc-title">Майстерня письма</h1>
       <p>Спершу пишеш сам(а), потім шукаєш проблеми в слабкій чернетці, бачиш зразок, переписуєш свій текст і пишеш новий — уже без зразка.</p>
       <TrustNote many of={clinicItems}>Письмо автоматично не оцінюється.</TrustNote>
+      {link && <ul className="choices" aria-label="Перед текстом"><li><button type="button" className="choice" data-opens={`link:${link.set.id}`} onClick={() => onLink!(link.set.id)}>
+        <span>Перед текстом: {link.set.title_uk}</span>
+        <small>{link.due ? "перевірка сьогодні: три нові пари" : "як зв'язати дві думки в одне речення · зв'язність є серед критеріїв письма YKI"}</small>
+      </button></li></ul>}
       {KINDS.map(k => {
         // Within a kind the rows follow the order of the life places, so the same place is found in the same spot of each group.
         const placeOrder = (i: ClinicItem) => { const n = places.findIndex(p => p.id === placeOfTheme(i.topic)); return n < 0 ? places.length : n; };

@@ -13,8 +13,10 @@ import type { LearnerSnapshot } from "../storage/learnerRepository.ts";
 import { R08MissionScreen } from "./R08MissionScreen.tsx";
 import { DiscoveryRun } from "./DiscoveryScreen.tsx";
 import { StemRun } from "./StemRun.tsx";
+import { LinkRun } from "./LinkRun.tsx";
 import { StructuredInputRun } from "./StructuredInputRun.tsx";
 import { inputAll } from "../content/structuredInput.ts";
+import { linkAll } from "../content/linkIdeas.ts";
 import { wordSetsAll } from "../content/stemForms.ts";
 import { soundAll } from "../content/soundLength.ts";
 import { voiceAll } from "../content/voiceSentences.ts";
@@ -467,6 +469,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = wordSetsAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><StemRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "link") {
+    const set = linkAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><LinkRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "sounds") {
     const set = soundAll.find(x => x.id === unit?.id);

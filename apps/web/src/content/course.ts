@@ -11,6 +11,7 @@ import { learnerPool } from "./release.ts";
 import { sessionTasks } from "./session.ts";
 import { practiceCards } from "./practice.ts";
 import { inputSets } from "./structuredInput.ts";
+import { linkSets } from "./linkIdeas.ts";
 import { wordSets } from "./stemForms.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
 import { voiceSets } from "./voiceSentences.ts";
@@ -26,7 +27,7 @@ export type CourseView = "reading" | "longread" | "listening" | "writing" | "dia
 export interface CourseTaskInfo extends CourseTask { view: CourseView; title: string; lang: "fi" | "uk"; minutes: number; skill: YkiSkill | null }
 
 /** Editorial estimates in minutes, shown as «≈» (not measured), like the ones of the session plan. */
-const CARD_MINUTES = 10, SET_MINUTES = 8, PHOTO_MINUTES = 8;
+const CARD_MINUTES = 10, SET_MINUTES = 8, LINK_MINUTES = 12, PHOTO_MINUTES = 8;
 function resolve(id: string): CourseTaskInfo | null {
   const t = sessionTasks.find(x => x.id === id);
   if (t) return { id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix, view: t.view, title: t.title_fi, lang: "fi", minutes: t.minutes, skill: t.skill };
@@ -36,7 +37,8 @@ function resolve(id: string): CourseTaskInfo | null {
     return { id, store: "diagnostics", evidence: `${id}-transfer`, view: "practice", title: line?.text ?? "", lang: line?.lang === "fi" ? "fi" : "uk",
       minutes: phrase ? REVIEW_COST.phrase : CARD_MINUTES, skill: phrase ? null : card.attemptSkill === "writing" ? "writing" : "speaking" };
   }
-  const input = inputSets.find(s => s.id === id) ?? wordSets.find(s => s.id === id), set = input ?? discoverySets.find(s => s.id === id);
+  const input = inputSets.find(s => s.id === id) ?? wordSets.find(s => s.id === id) ?? linkSets.find(s => s.id === id), set = input ?? discoverySets.find(s => s.id === id);
+  if (linkSets.some(s => s.id === id)) return { id, store: "cards", evidence: id, view: "meaning", title: set!.title_uk, lang: "uk", minutes: LINK_MINUTES, skill: null };
   if (set) return { id, store: "cards", evidence: id, view: input ? "meaning" : "discovery", title: set.title_uk, lang: "uk", minutes: SET_MINUTES, skill: null };
   const voices = voiceSets.find(s => s.id === id);
   if (voices) return { id, store: "cards", evidence: id, view: "voices", title: voices.title_uk, lang: "uk", minutes: SET_MINUTES, skill: "listening" };

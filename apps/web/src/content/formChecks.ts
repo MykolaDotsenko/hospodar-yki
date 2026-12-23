@@ -5,6 +5,7 @@
  */
 import { discoveryStatus, localDate, type LearnerState } from "@hospodar/domain";
 import { inputSets } from "./structuredInput.ts";
+import { linkSets } from "./linkIdeas.ts";
 import { wordSets } from "./stemForms.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
 import { soundSets } from "./soundLength.ts";
@@ -14,11 +15,11 @@ import { videoScenes } from "./videoScenes.ts";
 export interface FormCheck { id: string; title_uk: string; view: "meaning" | "discovery" | "sounds" | "voices" | "scenes"; opens: string }
 /** The screen a form set opens on. */
 export const formView = (id: string): FormCheck["view"] =>
-  [...inputSets, ...wordSets].some(s => s.id === id) ? "meaning" : soundSets.some(s => s.id === id) ? "sounds" : voiceSets.some(s => s.id === id) ? "voices" : videoScenes.some(s => s.id === id) ? "scenes" : "discovery";
+  [...inputSets, ...wordSets, ...linkSets].some(s => s.id === id) ? "meaning" : soundSets.some(s => s.id === id) ? "sounds" : voiceSets.some(s => s.id === id) ? "voices" : videoScenes.some(s => s.id === id) ? "scenes" : "discovery";
 export function formChecksDue(state: Pick<LearnerState, "cards">, today: string = localDate()): FormCheck[] {
   const due = (sets: readonly { id: string; title_uk: string }[], view: FormCheck["view"]) => sets.flatMap(s => {
     const st = discoveryStatus(s, state, today);
     return st.state === "due" ? [{ id: s.id, title_uk: s.title_uk, view, opens: st.opens }] : [];
   });
-  return [...due(inputSets, "meaning"), ...due(wordSets, "meaning"), ...due(discoverySets, "discovery"), ...due(soundSets, "sounds"), ...due(voiceSets, "voices"), ...due(videoScenes, "scenes")].sort((a, b) => a.opens.localeCompare(b.opens));
+  return [...due(inputSets, "meaning"), ...due(wordSets, "meaning"), ...due(linkSets, "meaning"), ...due(discoverySets, "discovery"), ...due(soundSets, "sounds"), ...due(voiceSets, "voices"), ...due(videoScenes, "scenes")].sort((a, b) => a.opens.localeCompare(b.opens));
 }

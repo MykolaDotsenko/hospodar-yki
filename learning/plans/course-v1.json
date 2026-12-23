@@ -331,7 +331,8 @@
           "kind": "form",
           "ids": [
             "si-kello",
-            "st-vesi"
+            "st-vesi",
+            "li-syy"
           ]
         },
         {
@@ -350,8 +351,8 @@
       "return_id": "a2-picture-health-centre-doors",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:ea5ae07175278a96e27a99a4e7aba6d5aa7f8afab05da6f402dc836ab3328171"
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:9aeb741781ba2e329feb059f38d402543e1dba0a5fefa98765f1e49294875aa3"
       }
     },
     {
@@ -776,7 +777,8 @@
           "ids": [
             "cd-partitive-object",
             "cd-maan",
-            "st-tavata"
+            "st-tavata",
+            "li-aika"
           ]
         },
         {
@@ -795,8 +797,8 @@
       "return_id": "b1-picture-closed-underpass",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:8799f01515d807def45f32ee466a1d89243ddae301b1a7647192ff99eccfdcfd"
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:705ae0bd75d40ab914bca73afec4f6ed97055e4f2306977024d9c8c4b6d64ef1"
       }
     },
     {
@@ -943,7 +945,8 @@
           "ids": [
             "cd-neg-existential",
             "cd-paljon",
-            "st-kallis"
+            "st-kallis",
+            "li-vaikka"
           ]
         },
         {
@@ -962,8 +965,8 @@
       "return_id": "b1-picture-airport-recycling",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:5e6024ca0c625927fd6954c9fb4e00e06dc549ad3a3e7b7c66732bd4001b1e46"
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:a2b0a2e63afb4fd78cc0354fed3fb10cd01ba6b1907fe7e9df58468192bc52bb"
       }
     },
     {
@@ -1110,7 +1113,8 @@
           "ids": [
             "col-pitaa",
             "cd-comparative",
-            "ob-monikko"
+            "ob-monikko",
+            "li-joka"
           ]
         },
         {
@@ -1129,8 +1133,8 @@
       "return_id": "opinion-004",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-objekti",
-        "content_hash": "sha256:5a5449f928943615d50bed47e9b404a7c24a71d3b9312afa74ff45c7cc56315b"
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:5cad3777b4c21f27e00b0961993cb86e55ea1a2605c881bbfba6853b22183d56"
       }
     },
     {
@@ -1164,7 +1168,8 @@
           "kind": "form",
           "ids": [
             "pk-onks",
-            "st-ravintoloita"
+            "st-ravintoloita",
+            "li-onko"
           ]
         },
         {
@@ -1183,8 +1188,8 @@
       "return_id": "opinion-006",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:813b84e4b2a64d735d69614d4fb804edbf090da2cbf7062aa43d9f6a47318a57"
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:f4e4d9572bcbc3ca4a6cf8263251225eb742a57afadf7a1aad98e64f1025b933"
       }
     },
     {
@@ -1331,7 +1336,8 @@
           "kind": "form",
           "ids": [
             "pk-oon",
-            "st-terveys"
+            "st-terveys",
+            "li-jos"
           ]
         },
         {
@@ -1350,8 +1356,8 @@
       "return_id": "opinion-012",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:926e2ff5e35fb21263049e1988f190453fbb71119326271e94fc9ea9049b9b95"
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:3f62d66d7b2837dd72320b18af78058e881b6164f2f16a30478907668731c70d"
       }
     },
     {
@@ -1442,7 +1448,8 @@
           "kind": "form",
           "ids": [
             "col-huomio",
-            "st-taloja"
+            "st-taloja",
+            "li-jotta"
           ]
         },
         {
@@ -1461,8 +1468,8 @@
       "return_id": "opinion-015",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:539da4f39697f54a61c3c34c97d6b9ba6dcd6e5a549fb34bf9bf20d5ecfb1d2d"
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:63a015a57077f7abc2d65ebfb32b176730648d0009fc9bda29f44c3a5c800123"
       }
     },
     {
@@ -1497,7 +1504,8 @@
           "kind": "form",
           "ids": [
             "col-ottaa",
-            "st-puhelin"
+            "st-puhelin",
+            "li-jossa"
           ]
         },
         {
@@ -1516,8 +1524,8 @@
       "return_id": "opinion-018",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-stems",
-        "content_hash": "sha256:ac28b4d3835de7392545b98b4cf568e14813648ff7c431551d91eeca1c76ae3c"
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:bc60bbd1462786fbf5bdba7e3bfc1f25a42657241b51af9615a88e40dd99842e"
       }
     }
   ]

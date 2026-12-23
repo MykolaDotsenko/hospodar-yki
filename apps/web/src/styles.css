@@ -703,6 +703,11 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .voice-row > span { min-width: 4.5rem; }
 .stem-pair { font-weight: 700; color: var(--ink); }   /* kauppa → kaupassa: the two forms side by side */
 .stem-group { margin: var(--space-base) 0 0; font-size: 1rem; }
+/* «Зв'язати думки»: the two thoughts as ruled rows; the other good sentences right under the key */
+.link-thoughts, .link-also ul { list-style: none; margin: var(--space-sm) 0; padding: 0; max-width: 70ch; }
+.link-thoughts { border-top: 1px solid var(--stroke); font-size: 1.1rem; }
+.link-thoughts li { padding-block: var(--space-xs); border-bottom: 1px solid var(--stroke); }
+.link-also ul { margin-top: 0; }
 .discovery-rule { white-space: pre-line; }   /* a longer rule is stored in short paragraphs */
 .fi-affix { white-space: nowrap; }   /* an ending such as «-a/-ä» never breaks at its hyphen */
 mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(--cue-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; }

@@ -8773,6 +8773,100 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-ajatukset",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-ajatukset.md",
+      "not_checked_uk": "Перевірено 80 пар думок і вісім тем курсу, куди додано ці набори. Твердження про норму, зокрема про коми, – знання редактора, довідники не були доступні.",
+      "files": [
+        "learning/exercises/b1/grammar/link-ideas-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-syy"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-vaikka"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-aika"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-jos"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-jotta"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-onko"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-joka"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-jossa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-sekoitus-viesti"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/link-ideas-v1.json",
+          "id": "li-sekoitus-mielipide"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a22-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-society"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

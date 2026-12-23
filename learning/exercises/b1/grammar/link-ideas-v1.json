@@ -1,0 +1,2777 @@
+{
+  "schema_version": "1.0.0",
+  "id": "link-ideas-2026-12",
+  "mode": "LEARN",
+  "created_at": "2026-12-23",
+  "title": "Hospodar YKI — «Зв'язати думки»: joining short sentences by what they mean",
+  "purpose": "LEARN: two short sentences and what has to be said become one sentence (cause, contrast, time, condition, purpose, indirect question, relative clause); then a choppy text is edited. Seven days later three new pairs and an own text. No level claim, no EXAM item.",
+  "method_ids": [
+    "explicit-context-grammar",
+    "yki-constructive-alignment",
+    "writing-revision",
+    "contrast-uk-fi",
+    "spaced-retrieval"
+  ],
+  "origin": "original_hospodar_editorial_text",
+  "is_official_exam_content": false,
+  "is_official_yki": false,
+  "instructions_uk": "Дві короткі думки фінською й те, що треба сказати, українською. Учень сам обирає зв'язок і пише одне речення. Застосунок звіряє його зі списком правильних варіантів, називає іншу зв'язку або її брак, а незнайоме речення лишає учневі на порівняння. Потім учень править уривок із коротких речень і бачить зразок. Через 7 днів – три нові пари без правила й власний текст.",
+  "sets": [
+    {
+      "id": "li-syy",
+      "level": "A2.2",
+      "title_uk": "Причина чи наслідок",
+      "focus_uk": "koska і sillä називають причину, joten і siksi – те, що з неї вийшло",
+      "examples": [
+        {
+          "text_fi": "Olen väsynyt, koska heräsin viideltä.",
+          "link_fi": "koska",
+          "gloss_uk": "Я втомлений (втомлена), бо прокинувся (прокинулася) о п'ятій."
+        },
+        {
+          "text_fi": "Heräsin viideltä, joten olen väsynyt.",
+          "link_fi": "joten",
+          "gloss_uk": "Я прокинувся (прокинулася) о п'ятій, тож я втомлений (втомлена)."
+        },
+        {
+          "text_fi": "Heräsin viideltä. Siksi olen väsynyt.",
+          "link_fi": "Siksi",
+          "gloss_uk": "Я прокинувся (прокинулася) о п'ятій. Тому я втомлений (втомлена)."
+        }
+      ],
+      "rule_uk": "Причину називають koska і sillä: Jäin kotiin, koska olin sairas. Наслідок називають joten і siksi: Olin sairas, joten jäin kotiin.\n\nРечення з koska може стояти й першим: Koska olin sairas, jäin kotiin. Речення з sillä завжди друге.\n\nSiksi не з'єднує речення саме: воно починає нове речення або стоїть після ja. Перед koska, sillä і joten – кома.",
+      "pairs": [
+        {
+          "a_fi": "En tullut töihin.",
+          "b_fi": "Olin sairas.",
+          "say_uk": "Я не прийшов (прийшла) на роботу, бо хворів (хворіла).",
+          "links_fi": [
+            "koska",
+            "sillä",
+            "joten",
+            "siksi",
+            "sen vuoksi",
+            "sen takia"
+          ],
+          "answer_fi": "En tullut töihin, koska olin sairas.",
+          "also_fi": [
+            "Olin sairas, joten en tullut töihin.",
+            "Koska olin sairas, en tullut töihin."
+          ],
+          "accepted_alternatives_fi": [
+            "En tullut töihin, koska minä olin sairas.",
+            "En tullut töihin, sillä olin sairas.",
+            "En tullut töihin, sillä minä olin sairas.",
+            "Olin sairas, joten minä en tullut töihin.",
+            "Minä olin sairas, joten en tullut töihin.",
+            "Minä olin sairas, joten minä en tullut töihin.",
+            "Olin sairas. Siksi en tullut töihin.",
+            "Olin sairas. Sen vuoksi en tullut töihin.",
+            "Olin sairas. Sen takia en tullut töihin.",
+            "Olin sairas ja siksi en tullut töihin.",
+            "Olin sairas ja sen vuoksi en tullut töihin.",
+            "Olin sairas ja sen takia en tullut töihin.",
+            "Koska olin sairas, minä en tullut töihin.",
+            "Koska minä olin sairas, en tullut töihin.",
+            "Koska minä olin sairas, minä en tullut töihin."
+          ],
+          "traps": [
+            {
+              "text_fi": "En tullut töihin, joten olin sairas.",
+              "why_uk": "joten відкриває наслідок. Виходить, що хвороба почалася через те, що тебе не було на роботі."
+            },
+            {
+              "text_fi": "Olin sairas, koska en tullut töihin.",
+              "why_uk": "koska відкриває причину. Виходить, що хвороба почалася через те, що тебе не було на роботі."
+            }
+          ],
+          "why_uk": "Хвороба – причина, тож вона стоїть після koska."
+        },
+        {
+          "a_fi": "Bussi oli myöhässä.",
+          "b_fi": "Myöhästyin kokouksesta.",
+          "say_uk": "Автобус запізнився, тож я спізнився (спізнилася) на нараду.",
+          "links_fi": [
+            "koska",
+            "sillä",
+            "joten",
+            "siksi",
+            "sen vuoksi",
+            "sen takia"
+          ],
+          "answer_fi": "Bussi oli myöhässä, joten myöhästyin kokouksesta.",
+          "also_fi": [
+            "Bussi oli myöhässä. Siksi myöhästyin kokouksesta.",
+            "Myöhästyin kokouksesta, koska bussi oli myöhässä."
+          ],
+          "accepted_alternatives_fi": [
+            "Bussi oli myöhässä, joten minä myöhästyin kokouksesta.",
+            "Bussi oli myöhässä. Siksi minä myöhästyin kokouksesta.",
+            "Bussi oli myöhässä. Sen vuoksi myöhästyin kokouksesta.",
+            "Bussi oli myöhässä. Sen vuoksi minä myöhästyin kokouksesta.",
+            "Bussi oli myöhässä. Sen takia myöhästyin kokouksesta.",
+            "Bussi oli myöhässä. Sen takia minä myöhästyin kokouksesta.",
+            "Bussi oli myöhässä, ja siksi myöhästyin kokouksesta.",
+            "Bussi oli myöhässä, ja siksi minä myöhästyin kokouksesta.",
+            "Bussi oli myöhässä, ja sen vuoksi myöhästyin kokouksesta.",
+            "Bussi oli myöhässä, ja sen vuoksi minä myöhästyin kokouksesta.",
+            "Bussi oli myöhässä, ja sen takia myöhästyin kokouksesta.",
+            "Bussi oli myöhässä, ja sen takia minä myöhästyin kokouksesta.",
+            "Myöhästyin kokouksesta, sillä bussi oli myöhässä.",
+            "Minä myöhästyin kokouksesta, koska bussi oli myöhässä.",
+            "Minä myöhästyin kokouksesta, sillä bussi oli myöhässä.",
+            "Koska bussi oli myöhässä, myöhästyin kokouksesta.",
+            "Koska bussi oli myöhässä, minä myöhästyin kokouksesta."
+          ],
+          "traps": [
+            {
+              "text_fi": "Bussi oli myöhässä, koska myöhästyin kokouksesta.",
+              "why_uk": "koska відкриває причину. Виходить, що автобус запізнився через тебе."
+            },
+            {
+              "text_fi": "Myöhästyin kokouksesta, joten bussi oli myöhässä.",
+              "why_uk": "joten відкриває наслідок. Виходить, що автобус запізнився через тебе."
+            }
+          ],
+          "why_uk": "Спізнення на нараду – наслідок, тож воно стоїть після joten."
+        },
+        {
+          "a_fi": "Kauppa on kiinni.",
+          "b_fi": "Tänään on pyhäpäivä.",
+          "say_uk": "Магазин зачинений, адже сьогодні свято.",
+          "links_fi": [
+            "koska",
+            "sillä",
+            "joten",
+            "siksi",
+            "sen vuoksi",
+            "sen takia"
+          ],
+          "answer_fi": "Kauppa on kiinni, sillä tänään on pyhäpäivä.",
+          "also_fi": [
+            "Kauppa on kiinni, koska tänään on pyhäpäivä.",
+            "Tänään on pyhäpäivä, joten kauppa on kiinni."
+          ],
+          "accepted_alternatives_fi": [
+            "Koska tänään on pyhäpäivä, kauppa on kiinni.",
+            "Tänään on pyhäpäivä. Siksi kauppa on kiinni.",
+            "Tänään on pyhäpäivä. Sen vuoksi kauppa on kiinni.",
+            "Tänään on pyhäpäivä. Sen takia kauppa on kiinni.",
+            "Tänään on pyhäpäivä, ja siksi kauppa on kiinni.",
+            "Tänään on pyhäpäivä, ja sen vuoksi kauppa on kiinni.",
+            "Tänään on pyhäpäivä, ja sen takia kauppa on kiinni."
+          ],
+          "traps": [
+            {
+              "text_fi": "Kauppa on kiinni, joten tänään on pyhäpäivä.",
+              "why_uk": "joten відкриває наслідок. Виходить, що свято настало через зачинений магазин."
+            },
+            {
+              "text_fi": "Sillä tänään on pyhäpäivä, kauppa on kiinni.",
+              "why_uk": "Речення з sillä не може стояти першим. Першою може стояти частина з koska."
+            }
+          ],
+          "why_uk": "sillä і koska обидва називають причину. sillä звучить трохи книжніше й стоїть тільки в другому реченні."
+        },
+        {
+          "a_fi": "Sähköt katkesivat.",
+          "b_fi": "Hissi ei toimi.",
+          "say_uk": "Зникло світло, тому ліфт не працює.",
+          "links_fi": [
+            "koska",
+            "sillä",
+            "joten",
+            "siksi",
+            "sen vuoksi",
+            "sen takia"
+          ],
+          "answer_fi": "Sähköt katkesivat, joten hissi ei toimi.",
+          "also_fi": [
+            "Sähköt katkesivat. Siksi hissi ei toimi.",
+            "Hissi ei toimi, koska sähköt katkesivat."
+          ],
+          "accepted_alternatives_fi": [
+            "Sähköt katkesivat. Sen vuoksi hissi ei toimi.",
+            "Sähköt katkesivat. Sen takia hissi ei toimi.",
+            "Sähköt katkesivat, ja siksi hissi ei toimi.",
+            "Sähköt katkesivat, ja sen vuoksi hissi ei toimi.",
+            "Sähköt katkesivat, ja sen takia hissi ei toimi.",
+            "Hissi ei toimi, sillä sähköt katkesivat.",
+            "Koska sähköt katkesivat, hissi ei toimi."
+          ],
+          "traps": [
+            {
+              "text_fi": "Sähköt katkesivat, koska hissi ei toimi.",
+              "why_uk": "koska відкриває причину. Виходить, що світло зникло через ліфт."
+            },
+            {
+              "text_fi": "Hissi ei toimi, joten sähköt katkesivat.",
+              "why_uk": "joten відкриває наслідок. Виходить, що світло зникло через ліфт."
+            }
+          ],
+          "why_uk": "Ліфт не працює – наслідок. Його відкриває joten або siksi."
+        },
+        {
+          "a_fi": "En voi jäädä ylitöihin.",
+          "b_fi": "Haen lapsen päiväkodista.",
+          "say_uk": "Я не можу залишитися працювати понаднормово, бо забираю дитину із садка.",
+          "links_fi": [
+            "koska",
+            "sillä",
+            "joten",
+            "siksi",
+            "sen vuoksi",
+            "sen takia"
+          ],
+          "answer_fi": "En voi jäädä ylitöihin, koska haen lapsen päiväkodista.",
+          "also_fi": [
+            "Haen lapsen päiväkodista, joten en voi jäädä ylitöihin."
+          ],
+          "accepted_alternatives_fi": [
+            "En voi jäädä ylitöihin, koska minä haen lapsen päiväkodista.",
+            "En voi jäädä ylitöihin, sillä haen lapsen päiväkodista.",
+            "En voi jäädä ylitöihin, sillä minä haen lapsen päiväkodista.",
+            "Minä en voi jäädä ylitöihin, koska haen lapsen päiväkodista.",
+            "Minä en voi jäädä ylitöihin, koska minä haen lapsen päiväkodista.",
+            "Minä en voi jäädä ylitöihin, sillä haen lapsen päiväkodista.",
+            "Minä en voi jäädä ylitöihin, sillä minä haen lapsen päiväkodista.",
+            "Koska haen lapsen päiväkodista, en voi jäädä ylitöihin.",
+            "Haen lapsen päiväkodista. Siksi en voi jäädä ylitöihin.",
+            "Haen lapsen päiväkodista. Sen vuoksi en voi jäädä ylitöihin.",
+            "Haen lapsen päiväkodista. Sen takia en voi jäädä ylitöihin.",
+            "Haen lapsen päiväkodista ja siksi en voi jäädä ylitöihin.",
+            "Haen lapsen päiväkodista ja sen vuoksi en voi jäädä ylitöihin.",
+            "Haen lapsen päiväkodista ja sen takia en voi jäädä ylitöihin."
+          ],
+          "traps": [
+            {
+              "text_fi": "En voi jäädä ylitöihin, joten haen lapsen päiväkodista.",
+              "why_uk": "joten відкриває наслідок: не можу залишитися, тож забираю дитину. А треба пояснити, чому не можеш."
+            }
+          ],
+          "why_uk": "Дитина в садку – причина, тож вона стоїть після koska."
+        }
+      ],
+      "text": {
+        "prompt_uk": "Повідомлення вчительці розпадається на шматочки. Зв'яжи речення там, де одне є причиною чи наслідком іншого. Решту лиши як є.",
+        "rough_fi": "Hei Sari!\nEn pääse tänään kurssille. Poikani on kipeä. Haluan pysyä mukana. Luen kappaleen kotona. Voitko lähettää kotitehtävät minulle?\nTerveisin Olena",
+        "model_fi": "Hei Sari!\nEn pääse tänään kurssille, koska poikani on kipeä. Haluan pysyä mukana, joten luen kappaleen kotona. Voitko lähettää kotitehtävät minulle?\nTerveisin Olena",
+        "marks_fi": [
+          "koska",
+          "joten"
+        ],
+        "checks_uk": [
+          "Чи зрозуміло, чому тебе не буде?",
+          "Чи видно, чому ти читатимеш розділ удома?",
+          "Чи прохання лишилося окремим реченням?"
+        ]
+      },
+      "delayed_check": {
+        "pairs": [
+          {
+            "a_fi": "Myöhästyin junasta.",
+            "b_fi": "Herätyskello ei soinut.",
+            "say_uk": "Я спізнився (спізнилася) на потяг, бо не задзвонив будильник.",
+            "links_fi": [
+              "koska",
+              "sillä",
+              "joten",
+              "siksi",
+              "sen vuoksi",
+              "sen takia"
+            ],
+            "answer_fi": "Myöhästyin junasta, koska herätyskello ei soinut.",
+            "also_fi": [
+              "Herätyskello ei soinut, joten myöhästyin junasta."
+            ],
+            "accepted_alternatives_fi": [
+              "Myöhästyin junasta, sillä herätyskello ei soinut.",
+              "Minä myöhästyin junasta, koska herätyskello ei soinut.",
+              "Minä myöhästyin junasta, sillä herätyskello ei soinut.",
+              "Herätyskello ei soinut, joten minä myöhästyin junasta.",
+              "Koska herätyskello ei soinut, myöhästyin junasta.",
+              "Koska herätyskello ei soinut, minä myöhästyin junasta.",
+              "Herätyskello ei soinut. Siksi myöhästyin junasta.",
+              "Herätyskello ei soinut. Sen vuoksi myöhästyin junasta.",
+              "Herätyskello ei soinut. Sen takia myöhästyin junasta.",
+              "Herätyskello ei soinut, ja siksi myöhästyin junasta.",
+              "Herätyskello ei soinut, ja sen vuoksi myöhästyin junasta.",
+              "Herätyskello ei soinut, ja sen takia myöhästyin junasta."
+            ],
+            "traps": [
+              {
+                "text_fi": "Myöhästyin junasta, joten herätyskello ei soinut.",
+                "why_uk": "joten відкриває наслідок. Виходить, що будильник мовчав через твоє спізнення."
+              }
+            ],
+            "why_uk": "Будильник – причина: koska."
+          },
+          {
+            "a_fi": "Vuokra nousi.",
+            "b_fi": "Etsimme halvempaa asuntoa.",
+            "say_uk": "Оренда подорожчала, тож ми шукаємо дешевше житло.",
+            "links_fi": [
+              "koska",
+              "sillä",
+              "joten",
+              "siksi",
+              "sen vuoksi",
+              "sen takia"
+            ],
+            "answer_fi": "Vuokra nousi, joten etsimme halvempaa asuntoa.",
+            "also_fi": [
+              "Etsimme halvempaa asuntoa, koska vuokra nousi."
+            ],
+            "accepted_alternatives_fi": [
+              "Vuokra nousi, joten me etsimme halvempaa asuntoa.",
+              "Vuokra nousi. Siksi etsimme halvempaa asuntoa.",
+              "Vuokra nousi. Sen vuoksi etsimme halvempaa asuntoa.",
+              "Vuokra nousi. Sen takia etsimme halvempaa asuntoa.",
+              "Vuokra nousi, ja siksi etsimme halvempaa asuntoa.",
+              "Vuokra nousi, ja sen vuoksi etsimme halvempaa asuntoa.",
+              "Vuokra nousi, ja sen takia etsimme halvempaa asuntoa.",
+              "Koska vuokra nousi, etsimme halvempaa asuntoa.",
+              "Etsimme halvempaa asuntoa, sillä vuokra nousi."
+            ],
+            "traps": [
+              {
+                "text_fi": "Vuokra nousi, koska etsimme halvempaa asuntoa.",
+                "why_uk": "koska відкриває причину. Виходить, що оренда зросла через ваші пошуки."
+              }
+            ],
+            "why_uk": "Пошук житла – наслідок: joten."
+          },
+          {
+            "a_fi": "Ota sateenvarjo mukaan.",
+            "b_fi": "Iltapäivällä sataa.",
+            "say_uk": "Візьми парасольку, бо після обіду буде дощ.",
+            "links_fi": [
+              "koska",
+              "sillä",
+              "joten",
+              "siksi",
+              "sen vuoksi",
+              "sen takia"
+            ],
+            "answer_fi": "Ota sateenvarjo mukaan, koska iltapäivällä sataa.",
+            "also_fi": [
+              "Iltapäivällä sataa, joten ota sateenvarjo mukaan."
+            ],
+            "accepted_alternatives_fi": [
+              "Ota sateenvarjo mukaan, sillä iltapäivällä sataa.",
+              "Koska iltapäivällä sataa, ota sateenvarjo mukaan."
+            ],
+            "traps": [
+              {
+                "text_fi": "Ota sateenvarjo mukaan, joten iltapäivällä sataa.",
+                "why_uk": "joten відкриває наслідок. Виходить, що дощ піде через парасольку."
+              }
+            ],
+            "why_uk": "Дощ – причина: koska або sillä."
+          }
+        ],
+        "own_prompt_uk": "Напиши знайомим два-три речення: чому ти сьогодні не прийдеш і що робитимеш натомість. Нехай буде видно причину й наслідок."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:889984645cd074fcb533fcbda57540b3d4d578360fff292c5fc97910faf08b43"
+      }
+    },
+    {
+      "id": "li-vaikka",
+      "level": "B1",
+      "title_uk": "Але, хоча, усе одно",
+      "focus_uk": "vaikka вже означає «хоча», тому mutta після нього зайве",
+      "examples": [
+        {
+          "text_fi": "Asunto on pieni, mutta se on hyvällä paikalla.",
+          "link_fi": "mutta",
+          "gloss_uk": "Квартира мала, але розташована добре."
+        },
+        {
+          "text_fi": "Vaikka asunto on pieni, viihdyn siinä.",
+          "link_fi": "Vaikka",
+          "gloss_uk": "Хоча квартира мала, мені в ній добре."
+        },
+        {
+          "text_fi": "Asunto on pieni. Viihdyn siinä silti.",
+          "link_fi": "silti",
+          "gloss_uk": "Квартира мала. Мені в ній усе одно добре."
+        }
+      ],
+      "rule_uk": "mutta (але) ставить дві думки поруч. vaikka (хоча) відкриває те, що могло б завадити: Vaikka satoi, lähdimme ulos.\n\nУкраїнською можна сказати «хоч і дощило, але ми пішли». Фінською досить одного слова: або vaikka, або mutta.\n\nkuitenkin (однак) і silti (усе одно) зазвичай стоять усередині другого речення: Se on kuitenkin kallis. Але silti може його й почати: Silti lähdimme ulos. У запереченні kuitenkin стає kuitenkaan: En kuitenkaan osta sitä.",
+      "pairs": [
+        {
+          "a_fi": "Satoi koko päivän.",
+          "b_fi": "Lähdimme retkelle.",
+          "say_uk": "Хоча цілий день дощило, ми вирушили в похід.",
+          "links_fi": [
+            "mutta",
+            "vaikka",
+            "kuitenkin",
+            "kuitenkaan",
+            "silti",
+            "siitä huolimatta"
+          ],
+          "answer_fi": "Vaikka satoi koko päivän, lähdimme retkelle.",
+          "also_fi": [
+            "Lähdimme retkelle, vaikka satoi koko päivän.",
+            "Satoi koko päivän, mutta lähdimme silti retkelle."
+          ],
+          "accepted_alternatives_fi": [
+            "Vaikka satoi koko päivän, lähdimme silti retkelle.",
+            "Vaikka satoi koko päivän, me lähdimme retkelle.",
+            "Vaikka satoi koko päivän, me lähdimme silti retkelle.",
+            "Satoi koko päivän, mutta lähdimme retkelle.",
+            "Satoi koko päivän, mutta lähdimme kuitenkin retkelle.",
+            "Satoi koko päivän, mutta me lähdimme retkelle.",
+            "Satoi koko päivän, mutta me lähdimme kuitenkin retkelle.",
+            "Satoi koko päivän. Me lähdimme silti retkelle.",
+            "Satoi koko päivän. Me lähdimme kuitenkin retkelle.",
+            "Satoi koko päivän. Lähdimme silti retkelle.",
+            "Satoi koko päivän. Lähdimme kuitenkin retkelle.",
+            "Satoi koko päivän. Silti lähdimme retkelle.",
+            "Satoi koko päivän. Siitä huolimatta lähdimme retkelle.",
+            "Satoi koko päivän, mutta silti lähdimme retkelle.",
+            "Satoi koko päivän, mutta siitä huolimatta lähdimme retkelle.",
+            "Me lähdimme retkelle, vaikka satoi koko päivän.",
+            "Satoi koko päivän, mutta me lähdimme silti retkelle."
+          ],
+          "traps": [
+            {
+              "text_fi": "Vaikka satoi koko päivän, mutta lähdimme retkelle.",
+              "why_uk": "Українською «хоч…, але…» можливо, а фінською vaikka вже все сказало. mutta тут зайве."
+            }
+          ],
+          "why_uk": "Дощ міг би завадити: його відкриває vaikka."
+        },
+        {
+          "a_fi": "Takki on kallis.",
+          "b_fi": "Ostan sen.",
+          "say_uk": "Пальто дороге, але я його куплю.",
+          "links_fi": [
+            "mutta",
+            "vaikka",
+            "kuitenkin",
+            "kuitenkaan",
+            "silti",
+            "siitä huolimatta"
+          ],
+          "answer_fi": "Takki on kallis, mutta ostan sen.",
+          "also_fi": [
+            "Ostan takin, vaikka se on kallis.",
+            "Takki on kallis. Ostan sen silti."
+          ],
+          "accepted_alternatives_fi": [
+            "Takki on kallis, mutta ostan sen silti.",
+            "Takki on kallis, mutta ostan sen kuitenkin.",
+            "Takki on kallis, mutta minä ostan sen silti.",
+            "Takki on kallis, mutta minä ostan sen kuitenkin.",
+            "Takki on kallis. Silti ostan sen.",
+            "Takki on kallis, mutta silti ostan sen.",
+            "Takki on kallis. Ostan sen kuitenkin.",
+            "Vaikka takki on kallis, ostan sen.",
+            "Vaikka takki on kallis, ostan sen silti.",
+            "Vaikka takki on kallis, minä ostan sen.",
+            "Vaikka takki on kallis, minä ostan sen silti.",
+            "Takki on kallis, mutta minä ostan sen."
+          ],
+          "traps": [
+            {
+              "text_fi": "Vaikka takki on kallis, mutta ostan sen.",
+              "why_uk": "Після vaikka слово mutta не потрібне: «хоча» вже сказано."
+            }
+          ],
+          "why_uk": "Дві думки стоять поруч, друга сперечається з першою: mutta."
+        },
+        {
+          "a_fi": "Hän on asunut Suomessa vain vuoden.",
+          "b_fi": "Hän puhuu hyvin suomea.",
+          "say_uk": "Хоча він (вона) живе у Фінляндії лише рік, фінською говорить добре.",
+          "links_fi": [
+            "mutta",
+            "vaikka",
+            "kuitenkin",
+            "kuitenkaan",
+            "silti",
+            "siitä huolimatta"
+          ],
+          "answer_fi": "Vaikka hän on asunut Suomessa vain vuoden, hän puhuu hyvin suomea.",
+          "also_fi": [
+            "Hän on asunut Suomessa vain vuoden, mutta hän puhuu hyvin suomea.",
+            "Hän puhuu hyvin suomea, vaikka hän on asunut Suomessa vain vuoden."
+          ],
+          "accepted_alternatives_fi": [
+            "Hän on asunut Suomessa vain vuoden, mutta hän puhuu suomea hyvin.",
+            "Hän on asunut Suomessa vain vuoden, mutta hän puhuu silti hyvin suomea.",
+            "Hän on asunut Suomessa vain vuoden, mutta hän puhuu silti suomea hyvin.",
+            "Hän on asunut Suomessa vain vuoden mutta puhuu hyvin suomea.",
+            "Hän on asunut Suomessa vain vuoden mutta puhuu suomea hyvin.",
+            "Hän on asunut Suomessa vain vuoden mutta puhuu silti hyvin suomea.",
+            "Hän on asunut Suomessa vain vuoden mutta puhuu silti suomea hyvin.",
+            "Hän on asunut Suomessa vain vuoden. Silti hän puhuu hyvin suomea.",
+            "Vaikka hän on asunut Suomessa vain vuoden, hän puhuu suomea hyvin.",
+            "Vaikka hän on asunut Suomessa vain vuoden, hän puhuu silti hyvin suomea.",
+            "Hän puhuu hyvin suomea, vaikka on asunut Suomessa vain vuoden.",
+            "Hän puhuu suomea hyvin, vaikka on asunut Suomessa vain vuoden.",
+            "Hän puhuu suomea hyvin, vaikka hän on asunut Suomessa vain vuoden.",
+            "Hän on asunut Suomessa vain vuoden. Hän puhuu silti hyvin suomea.",
+            "Hän on asunut Suomessa vain vuoden. Hän puhuu kuitenkin hyvin suomea."
+          ],
+          "traps": [
+            {
+              "text_fi": "Vaikka hän on asunut Suomessa vain vuoden, mutta hän puhuu hyvin suomea.",
+              "why_uk": "Після vaikka слово mutta не потрібне: «хоча» вже сказано."
+            }
+          ],
+          "why_uk": "Один рік – те, що могло б завадити: vaikka."
+        },
+        {
+          "a_fi": "Soitin lääkäriasemalle kolme kertaa.",
+          "b_fi": "Kukaan ei vastannut.",
+          "say_uk": "Я тричі дзвонив (дзвонила) до клініки, але ніхто не відповів.",
+          "links_fi": [
+            "mutta",
+            "vaikka",
+            "kuitenkin",
+            "kuitenkaan",
+            "silti",
+            "siitä huolimatta"
+          ],
+          "answer_fi": "Soitin lääkäriasemalle kolme kertaa, mutta kukaan ei vastannut.",
+          "also_fi": [
+            "Vaikka soitin lääkäriasemalle kolme kertaa, kukaan ei vastannut.",
+            "Soitin lääkäriasemalle kolme kertaa. Kukaan ei kuitenkaan vastannut."
+          ],
+          "accepted_alternatives_fi": [
+            "Soitin lääkäriasemalle kolme kertaa, mutta kukaan ei kuitenkaan vastannut.",
+            "Minä soitin lääkäriasemalle kolme kertaa, mutta kukaan ei vastannut.",
+            "Minä soitin lääkäriasemalle kolme kertaa, mutta kukaan ei kuitenkaan vastannut.",
+            "Kukaan ei vastannut, vaikka soitin lääkäriasemalle kolme kertaa.",
+            "Soitin lääkäriasemalle kolme kertaa. Silti kukaan ei vastannut.",
+            "Soitin lääkäriasemalle kolme kertaa, mutta silti kukaan ei vastannut."
+          ],
+          "traps": [
+            {
+              "text_fi": "Soitin lääkäriasemalle kolme kertaa. Kukaan ei kuitenkin vastannut.",
+              "why_uk": "Слово вибрано добре, але після заперечення kuitenkin змінюється на kuitenkaan."
+            },
+            {
+              "text_fi": "Vaikka soitin lääkäriasemalle kolme kertaa, mutta kukaan ei vastannut.",
+              "why_uk": "Після vaikka слово mutta не потрібне: «хоча» вже сказано."
+            }
+          ],
+          "why_uk": "Друга думка руйнує очікування від першої: mutta. У запереченні kuitenkin стає kuitenkaan."
+        },
+        {
+          "a_fi": "Työ on raskasta.",
+          "b_fi": "Pidän siitä.",
+          "say_uk": "Робота важка, але мені вона все одно подобається.",
+          "links_fi": [
+            "mutta",
+            "vaikka",
+            "kuitenkin",
+            "kuitenkaan",
+            "silti",
+            "siitä huolimatta"
+          ],
+          "answer_fi": "Työ on raskasta, mutta pidän siitä silti.",
+          "also_fi": [
+            "Työ on raskasta. Pidän siitä silti.",
+            "Vaikka työ on raskasta, pidän siitä."
+          ],
+          "accepted_alternatives_fi": [
+            "Työ on raskasta, mutta pidän siitä.",
+            "Työ on raskasta, mutta pidän siitä kuitenkin.",
+            "Työ on raskasta, mutta minä pidän siitä.",
+            "Työ on raskasta, mutta minä pidän siitä kuitenkin.",
+            "Työ on raskasta, mutta minä pidän siitä silti.",
+            "Työ on raskasta, mutta pidän silti siitä.",
+            "Työ on raskasta, mutta pidän kuitenkin siitä.",
+            "Työ on raskasta, mutta minä pidän silti siitä.",
+            "Työ on raskasta, mutta minä pidän kuitenkin siitä.",
+            "Työ on raskasta. Pidän siitä kuitenkin.",
+            "Työ on raskasta. Pidän kuitenkin siitä.",
+            "Työ on raskasta. Pidän silti siitä.",
+            "Työ on raskasta. Silti pidän siitä.",
+            "Työ on raskasta, mutta silti pidän siitä.",
+            "Pidän työstä, vaikka se on raskasta.",
+            "Vaikka työ on raskasta, pidän siitä silti.",
+            "Vaikka työ on raskasta, minä pidän siitä.",
+            "Vaikka työ on raskasta, minä pidän siitä silti."
+          ],
+          "traps": [
+            {
+              "text_fi": "Vaikka työ on raskasta, mutta pidän siitä.",
+              "why_uk": "Після vaikka слово mutta не потрібне: «хоча» вже сказано."
+            }
+          ],
+          "why_uk": "silti – «усе одно». Саме воно речень не з'єднує: це робить mutta."
+        }
+      ],
+      "text": {
+        "prompt_uk": "Напиши подрузі про нове житло. Речення вже є, але не видно, де одне сперечається з іншим. Зв'яжи їх там, де це потрібно.",
+        "rough_fi": "Hei!\nAsumme nyt uudessa kodissa. Talo on vanha. Asunto on valoisa ja lämmin. Keittiö on pieni. Siellä mahtuu syömään. Matka töihin on pitkä. En halua muuttaa pois.\nTerveisin Iryna",
+        "model_fi": "Hei!\nAsumme nyt uudessa kodissa. Talo on vanha, mutta asunto on valoisa ja lämmin. Vaikka keittiö on pieni, siellä mahtuu syömään. Matka töihin on pitkä. En kuitenkaan halua muuttaa pois.\nTerveisin Iryna",
+        "marks_fi": [
+          "mutta",
+          "Vaikka",
+          "kuitenkaan"
+        ],
+        "checks_uk": [
+          "Чи видно, що кожному недоліку щось протиставлено?",
+          "Чи немає в одному реченні vaikka і mutta разом?",
+          "Чи не повторюється mutta кілька разів поспіль?"
+        ]
+      },
+      "delayed_check": {
+        "pairs": [
+          {
+            "a_fi": "Juna oli täynnä.",
+            "b_fi": "Löysin istumapaikan.",
+            "say_uk": "Потяг був повний, але я знайшов (знайшла) місце.",
+            "links_fi": [
+              "mutta",
+              "vaikka",
+              "kuitenkin",
+              "kuitenkaan",
+              "silti",
+              "siitä huolimatta"
+            ],
+            "answer_fi": "Juna oli täynnä, mutta löysin istumapaikan.",
+            "also_fi": [
+              "Vaikka juna oli täynnä, löysin istumapaikan.",
+              "Löysin istumapaikan, vaikka juna oli täynnä."
+            ],
+            "accepted_alternatives_fi": [
+              "Juna oli täynnä, mutta löysin silti istumapaikan.",
+              "Juna oli täynnä, mutta löysin kuitenkin istumapaikan.",
+              "Juna oli täynnä, mutta minä löysin silti istumapaikan.",
+              "Juna oli täynnä, mutta minä löysin kuitenkin istumapaikan.",
+              "Juna oli täynnä. Löysin silti istumapaikan.",
+              "Juna oli täynnä. Löysin kuitenkin istumapaikan.",
+              "Juna oli täynnä. Silti löysin istumapaikan.",
+              "Juna oli täynnä, mutta minä löysin istumapaikan.",
+              "Vaikka juna oli täynnä, löysin silti istumapaikan."
+            ],
+            "traps": [
+              {
+                "text_fi": "Vaikka juna oli täynnä, mutta löysin istumapaikan.",
+                "why_uk": "Після vaikka слово mutta не потрібне."
+              }
+            ],
+            "why_uk": "Друга думка сперечається з першою: mutta."
+          },
+          {
+            "a_fi": "Olen väsynyt.",
+            "b_fi": "Menen illalla jumppaan.",
+            "say_uk": "Хоча я втомлений (втомлена), увечері піду на тренування.",
+            "links_fi": [
+              "mutta",
+              "vaikka",
+              "kuitenkin",
+              "kuitenkaan",
+              "silti",
+              "siitä huolimatta"
+            ],
+            "answer_fi": "Vaikka olen väsynyt, menen illalla jumppaan.",
+            "also_fi": [
+              "Menen illalla jumppaan, vaikka olen väsynyt.",
+              "Olen väsynyt. Menen silti illalla jumppaan."
+            ],
+            "accepted_alternatives_fi": [
+              "Olen väsynyt mutta menen illalla jumppaan.",
+              "Olen väsynyt mutta menen silti illalla jumppaan.",
+              "Olen väsynyt mutta minä menen illalla jumppaan.",
+              "Olen väsynyt mutta minä menen silti illalla jumppaan.",
+              "Olen väsynyt mutta menen illalla silti jumppaan.",
+              "Olen väsynyt mutta minä menen illalla silti jumppaan.",
+              "Olen väsynyt mutta menen kuitenkin illalla jumppaan.",
+              "Olen väsynyt mutta minä menen kuitenkin illalla jumppaan.",
+              "Olen väsynyt. Silti menen illalla jumppaan.",
+              "Olen väsynyt. Menen kuitenkin illalla jumppaan.",
+              "Vaikka olen väsynyt, menen silti illalla jumppaan.",
+              "Vaikka olen väsynyt, minä menen illalla jumppaan.",
+              "Vaikka olen väsynyt, minä menen silti illalla jumppaan.",
+              "Vaikka minä olen väsynyt, menen illalla jumppaan.",
+              "Vaikka minä olen väsynyt, menen silti illalla jumppaan.",
+              "Vaikka minä olen väsynyt, minä menen illalla jumppaan.",
+              "Vaikka minä olen väsynyt, minä menen silti illalla jumppaan."
+            ],
+            "traps": [
+              {
+                "text_fi": "Vaikka olen väsynyt, mutta menen illalla jumppaan.",
+                "why_uk": "Після vaikka слово mutta не потрібне."
+              }
+            ],
+            "why_uk": "Втома могла б завадити: vaikka."
+          },
+          {
+            "a_fi": "Ohje on pitkä.",
+            "b_fi": "Se on helppo ymmärtää.",
+            "say_uk": "Інструкція довга, однак її легко зрозуміти.",
+            "links_fi": [
+              "mutta",
+              "vaikka",
+              "kuitenkin",
+              "kuitenkaan",
+              "silti",
+              "siitä huolimatta"
+            ],
+            "answer_fi": "Ohje on pitkä, mutta se on helppo ymmärtää.",
+            "also_fi": [
+              "Ohje on pitkä. Se on kuitenkin helppo ymmärtää.",
+              "Vaikka ohje on pitkä, se on helppo ymmärtää."
+            ],
+            "accepted_alternatives_fi": [
+              "Ohje on pitkä mutta helppo ymmärtää.",
+              "Ohje on pitkä. Silti se on helppo ymmärtää.",
+              "Ohje on pitkä, mutta se on silti helppo ymmärtää.",
+              "Ohje on pitkä, mutta se on kuitenkin helppo ymmärtää.",
+              "Ohje on pitkä. Se on silti helppo ymmärtää.",
+              "Vaikka ohje on pitkä, se on silti helppo ymmärtää.",
+              "Ohje on helppo ymmärtää, vaikka se on pitkä."
+            ],
+            "traps": [
+              {
+                "text_fi": "Vaikka ohje on pitkä, mutta se on helppo ymmärtää.",
+                "why_uk": "Після vaikka слово mutta не потрібне."
+              }
+            ],
+            "why_uk": "mutta між реченнями або kuitenkin усередині другого."
+          }
+        ],
+        "own_prompt_uk": "Напиши два-три речення про місце, де ти живеш: що там не ідеально й чому тобі там усе одно добре (або ні)."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:e17a25995e81ebc089f94ee838cd247ed1bfc48d9f35175e2dc6f8a9be7c342e"
+      }
+    },
+    {
+      "id": "li-aika",
+      "level": "B1",
+      "title_uk": "Коли, перш ніж, доки не",
+      "focus_uk": "kunnes – це вже «доки не»: українське «не» окремо не перекладають",
+      "examples": [
+        {
+          "text_fi": "Kun olin lapsi, asuimme maalla.",
+          "link_fi": "Kun",
+          "gloss_uk": "Коли я був дитиною (була дитиною), ми жили в селі."
+        },
+        {
+          "text_fi": "Pese kädet, ennen kuin syöt.",
+          "link_fi": "ennen kuin",
+          "gloss_uk": "Помий руки, перш ніж їсти."
+        },
+        {
+          "text_fi": "Odotin, kunnes sade loppui.",
+          "link_fi": "kunnes",
+          "gloss_uk": "Я чекав (чекала), доки не закінчився дощ."
+        }
+      ],
+      "rule_uk": "kun – коли, heti kun – щойно, ennen kuin – перш ніж, sen jälkeen kun – після того як, kunnes – доки не.\n\nУкраїнське «доки не» – це одне слово kunnes, без заперечення: Odota, kunnes hän tulee.\n\nПро майбутнє фінською говорять теперішнім часом: Soitan, kun tulen kotiin – «Подзвоню, коли прийду додому».\n\nПеред такою частиною ставлять кому. Якщо вона стоїть першою, кома йде після неї.",
+      "pairs": [
+        {
+          "a_fi": "Soitan sinulle.",
+          "b_fi": "Tulen kotiin.",
+          "say_uk": "Я подзвоню тобі, коли прийду додому.",
+          "links_fi": [
+            "kun"
+          ],
+          "answer_fi": "Soitan sinulle, kun tulen kotiin.",
+          "also_fi": [
+            "Kun tulen kotiin, soitan sinulle."
+          ],
+          "accepted_alternatives_fi": [
+            "Soitan sinulle, kun minä tulen kotiin.",
+            "Soitan sinulle sitten, kun tulen kotiin.",
+            "Soitan sinulle sitten, kun minä tulen kotiin.",
+            "Minä soitan sinulle, kun tulen kotiin.",
+            "Minä soitan sinulle, kun minä tulen kotiin.",
+            "Minä soitan sinulle sitten, kun tulen kotiin.",
+            "Minä soitan sinulle sitten, kun minä tulen kotiin.",
+            "Kun tulen kotiin, minä soitan sinulle.",
+            "Kun minä tulen kotiin, soitan sinulle.",
+            "Kun minä tulen kotiin, minä soitan sinulle.",
+            "Kun tulen kotiin, niin soitan sinulle."
+          ],
+          "traps": [
+            {
+              "text_fi": "Tulen kotiin, kun soitan sinulle.",
+              "why_uk": "Тут навпаки: виходить «прийду додому, коли подзвоню»."
+            }
+          ],
+          "why_uk": "Обидві дії ще попереду, а фінською вони в теперішньому часі."
+        },
+        {
+          "a_fi": "Lue sopimus huolellisesti.",
+          "b_fi": "Allekirjoitat sen.",
+          "say_uk": "Уважно прочитай договір, перш ніж його підписати.",
+          "links_fi": [
+            "ennen kuin"
+          ],
+          "answer_fi": "Lue sopimus huolellisesti, ennen kuin allekirjoitat sen.",
+          "also_fi": [
+            "Ennen kuin allekirjoitat sopimuksen, lue se huolellisesti."
+          ],
+          "accepted_alternatives_fi": [
+            "Lue sopimus huolellisesti, ennen kuin sinä allekirjoitat sen.",
+            "Lue sopimus huolellisesti ennen sen allekirjoittamista.",
+            "Ennen kuin allekirjoitat sen, lue sopimus huolellisesti."
+          ],
+          "traps": [
+            {
+              "text_fi": "Allekirjoitat sopimuksen, ennen kuin luet sen huolellisesti.",
+              "why_uk": "Тут навпаки: спершу підпис, потім читання."
+            }
+          ],
+          "why_uk": "Спершу читання, потім підпис: ennen kuin відкриває те, що буде пізніше."
+        },
+        {
+          "a_fi": "Odota tässä.",
+          "b_fi": "Lääkäri kutsuu sinut sisään.",
+          "say_uk": "Зачекай тут, доки лікар тебе не покличе.",
+          "links_fi": [
+            "kunnes"
+          ],
+          "answer_fi": "Odota tässä, kunnes lääkäri kutsuu sinut sisään.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Odota tässä, kunnes lääkäri kutsuu sinut.",
+            "Odota tässä siihen asti, kun lääkäri kutsuu sinut sisään.",
+            "Odota tässä siihen saakka, kun lääkäri kutsuu sinut sisään.",
+            "Odota tässä siihen asti, että lääkäri kutsuu sinut sisään.",
+            "Odota tässä siihen saakka, että lääkäri kutsuu sinut sisään."
+          ],
+          "traps": [
+            {
+              "text_fi": "Odota tässä, kunnes lääkäri ei kutsu sinua sisään.",
+              "why_uk": "Українське «доки не» – це одне слово kunnes. Заперечення ei тут зайве й міняє зміст."
+            }
+          ],
+          "why_uk": "kunnes – «доки не». Дієслово після нього без заперечення."
+        },
+        {
+          "a_fi": "Lapset menivät nukkumaan.",
+          "b_fi": "Katsoimme elokuvan.",
+          "say_uk": "Після того як діти пішли спати, ми подивилися фільм.",
+          "links_fi": [
+            "sen jälkeen kun",
+            "sen jälkeen",
+            "kun"
+          ],
+          "answer_fi": "Sen jälkeen kun lapset menivät nukkumaan, katsoimme elokuvan.",
+          "also_fi": [
+            "Lapset menivät nukkumaan. Sen jälkeen katsoimme elokuvan.",
+            "Kun lapset olivat menneet nukkumaan, katsoimme elokuvan."
+          ],
+          "accepted_alternatives_fi": [
+            "Sen jälkeen kun lapset menivät nukkumaan, me katsoimme elokuvan.",
+            "Sen jälkeen kun lapset olivat menneet nukkumaan, katsoimme elokuvan.",
+            "Sen jälkeen kun lapset olivat menneet nukkumaan, me katsoimme elokuvan.",
+            "Kun lapset menivät nukkumaan, katsoimme elokuvan.",
+            "Kun lapset menivät nukkumaan, me katsoimme elokuvan.",
+            "Katsoimme elokuvan sen jälkeen, kun lapset menivät nukkumaan.",
+            "Katsoimme elokuvan sen jälkeen, kun lapset olivat menneet nukkumaan.",
+            "Me katsoimme elokuvan sen jälkeen, kun lapset menivät nukkumaan.",
+            "Me katsoimme elokuvan sen jälkeen, kun lapset olivat menneet nukkumaan.",
+            "Katsoimme elokuvan, kun lapset olivat menneet nukkumaan.",
+            "Me katsoimme elokuvan, kun lapset olivat menneet nukkumaan.",
+            "Lapset menivät nukkumaan, ja sen jälkeen katsoimme elokuvan.",
+            "Lapset menivät nukkumaan, ja sen jälkeen me katsoimme elokuvan.",
+            "Lapset menivät nukkumaan. Sitten katsoimme elokuvan.",
+            "Lapset menivät nukkumaan. Sitten me katsoimme elokuvan.",
+            "Lapset menivät nukkumaan, ja sitten katsoimme elokuvan.",
+            "Lapset menivät nukkumaan, ja sitten me katsoimme elokuvan."
+          ],
+          "traps": [
+            {
+              "text_fi": "Lapset menivät nukkumaan, sen jälkeen kun katsoimme elokuvan.",
+              "why_uk": "Тут навпаки: спершу фільм, потім сон."
+            }
+          ],
+          "why_uk": "Те, що було раніше, стоїть після sen jälkeen kun."
+        },
+        {
+          "a_fi": "Varaan liput.",
+          "b_fi": "Saan palkan.",
+          "say_uk": "Щойно отримаю зарплату, я забронюю квитки.",
+          "links_fi": [
+            "heti kun",
+            "kun"
+          ],
+          "answer_fi": "Heti kun saan palkan, varaan liput.",
+          "also_fi": [
+            "Varaan liput heti, kun saan palkan."
+          ],
+          "accepted_alternatives_fi": [
+            "Heti kun saan palkan, minä varaan liput.",
+            "Heti kun minä saan palkan, varaan liput.",
+            "Heti kun minä saan palkan, minä varaan liput.",
+            "Kun saan palkan, varaan heti liput."
+          ],
+          "traps": [
+            {
+              "text_fi": "Saan palkan, heti kun varaan liput.",
+              "why_uk": "Тут навпаки: виходить, що зарплату дадуть за бронювання."
+            }
+          ],
+          "why_uk": "heti kun – «щойно». Майбутнє знову в теперішньому часі."
+        }
+      ],
+      "text": {
+        "prompt_uk": "Розповідь про суботу порубана на шматочки. Покажи, що було раніше, що пізніше й доки щось тривало. Не кожне речення треба з'єднувати.",
+        "rough_fi": "Lauantaina lähdimme mökille. Söimme aamiaisen. Pakkasimme auton. Tulimme perille. Lapset juoksivat heti rantaan. Lämmitin saunan. Uimme järvessä. Aurinko laski.",
+        "model_fi": "Lauantaina lähdimme mökille. Söimme aamiaisen, ennen kuin pakkasimme auton. Kun tulimme perille, lapset juoksivat heti rantaan. Sen jälkeen lämmitin saunan. Uimme järvessä, kunnes aurinko laski.",
+        "marks_fi": [
+          "ennen kuin",
+          "Kun",
+          "Sen jälkeen",
+          "kunnes"
+        ],
+        "checks_uk": [
+          "Чи видно, що було спершу, а що потім?",
+          "Чи зрозуміло, доки ви купалися?",
+          "Чи лишилися в тексті й короткі речення?"
+        ]
+      },
+      "delayed_check": {
+        "pairs": [
+          {
+            "a_fi": "Täytä lomake.",
+            "b_fi": "Tulet vastaanotolle.",
+            "say_uk": "Заповни анкету, перш ніж прийти на прийом.",
+            "links_fi": [
+              "ennen kuin"
+            ],
+            "answer_fi": "Täytä lomake, ennen kuin tulet vastaanotolle.",
+            "also_fi": [
+              "Ennen kuin tulet vastaanotolle, täytä lomake."
+            ],
+            "accepted_alternatives_fi": [
+              "Täytä lomake, ennen kuin sinä tulet vastaanotolle."
+            ],
+            "traps": [
+              {
+                "text_fi": "Tulet vastaanotolle, ennen kuin täytät lomakkeen.",
+                "why_uk": "Тут навпаки: спершу прийом, потім анкета."
+              }
+            ],
+            "why_uk": "Прийом буде пізніше: ennen kuin."
+          },
+          {
+            "a_fi": "Etsin avaimia.",
+            "b_fi": "Löysin ne takin taskusta.",
+            "say_uk": "Я шукав (шукала) ключі, доки не знайшов (знайшла) їх у кишені куртки.",
+            "links_fi": [
+              "kunnes"
+            ],
+            "answer_fi": "Etsin avaimia, kunnes löysin ne takin taskusta.",
+            "also_fi": [],
+            "accepted_alternatives_fi": [
+              "Etsin avaimia, kunnes minä löysin ne takin taskusta.",
+              "Minä etsin avaimia, kunnes löysin ne takin taskusta.",
+              "Minä etsin avaimia, kunnes minä löysin ne takin taskusta.",
+              "Etsin avaimia siihen asti, kun löysin ne takin taskusta.",
+              "Etsin avaimia siihen saakka, kun löysin ne takin taskusta."
+            ],
+            "traps": [
+              {
+                "text_fi": "Etsin avaimia, kunnes en löytänyt niitä takin taskusta.",
+                "why_uk": "«Доки не» – це вже kunnes. Заперечення зайве: виходить, що ключі не знайшлися."
+              }
+            ],
+            "why_uk": "kunnes без заперечення."
+          },
+          {
+            "a_fi": "Muutin Suomeen.",
+            "b_fi": "En osannut sanaakaan suomea.",
+            "say_uk": "Коли я переїхав (переїхала) до Фінляндії, я не знав (знала) жодного слова фінською.",
+            "links_fi": [
+              "kun"
+            ],
+            "answer_fi": "Kun muutin Suomeen, en osannut sanaakaan suomea.",
+            "also_fi": [
+              "En osannut sanaakaan suomea, kun muutin Suomeen."
+            ],
+            "accepted_alternatives_fi": [
+              "Kun muutin Suomeen, minä en osannut sanaakaan suomea.",
+              "Kun minä muutin Suomeen, en osannut sanaakaan suomea.",
+              "Kun minä muutin Suomeen, minä en osannut sanaakaan suomea.",
+              "Kun muutin Suomeen, en osannut suomea sanaakaan.",
+              "Kun muutin Suomeen, minä en osannut suomea sanaakaan.",
+              "Kun minä muutin Suomeen, en osannut suomea sanaakaan.",
+              "Kun minä muutin Suomeen, minä en osannut suomea sanaakaan."
+            ],
+            "why_uk": "Переїзд і незнання мови – в той самий час: kun."
+          }
+        ],
+        "own_prompt_uk": "Розкажи трьома-чотирма реченнями про свій ранок: що було спершу, що потім і доки щось тривало."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:df665437c875095a21f2e4529495879e30f2501cb5280184d916053e41f9b823"
+      }
+    },
+    {
+      "id": "li-jos",
+      "level": "B1",
+      "title_uk": "Якщо і якби",
+      "focus_uk": "реальна умова – теперішній час, уявна – -isi- в обох частинах",
+      "examples": [
+        {
+          "text_fi": "Jos sataa, jäämme kotiin.",
+          "link_fi": "Jos",
+          "gloss_uk": "Якщо піде дощ, ми залишимося вдома."
+        },
+        {
+          "text_fi": "Jos minulla olisi auto, ajaisin töihin.",
+          "link_fi": "Jos",
+          "gloss_uk": "Якби в мене була машина, я їздив (їздила) б нею на роботу."
+        },
+        {
+          "text_fi": "Lähdemme kävelylle, ellei sada.",
+          "link_fi": "ellei",
+          "gloss_uk": "Ми підемо гуляти, якщо не буде дощу."
+        }
+      ],
+      "rule_uk": "jos – і «якщо», і «якби». Різницю показує дієслово.\n\nЯкщо (так може бути): Jos minulla on aikaa, tulen.\nЯкби (уявляю): Jos minulla olisi aikaa, tulisin. Суфікс -isi- стоїть в обох частинах.\n\nellei = jos ei: ellei sada. Заперечення вже всередині, і воно змінюється за особами: ellen, ellet, ellei, ellemme, ellette, elleivät.",
+      "pairs": [
+        {
+          "a_fi": "Sinulla on kuumetta.",
+          "b_fi": "Jää kotiin.",
+          "say_uk": "Якщо в тебе температура, залишайся вдома.",
+          "links_fi": [
+            "jos",
+            "ellei"
+          ],
+          "answer_fi": "Jos sinulla on kuumetta, jää kotiin.",
+          "also_fi": [
+            "Jää kotiin, jos sinulla on kuumetta."
+          ],
+          "accepted_alternatives_fi": [
+            "Jos sinulla on kuumetta, niin jää kotiin."
+          ],
+          "why_uk": "Так може бути: jos і теперішній час."
+        },
+        {
+          "a_fi": "Minulla ei ole aikaa.",
+          "b_fi": "En käy kuntosalilla.",
+          "say_uk": "Якби я мав (мала) час, я ходив (ходила) б у спортзал.",
+          "links_fi": [
+            "jos",
+            "ellei"
+          ],
+          "answer_fi": "Jos minulla olisi aikaa, kävisin kuntosalilla.",
+          "also_fi": [
+            "Kävisin kuntosalilla, jos minulla olisi aikaa."
+          ],
+          "accepted_alternatives_fi": [
+            "Jos minulla olisi aikaa, minä kävisin kuntosalilla.",
+            "Jos minulla olisi aikaa, niin kävisin kuntosalilla.",
+            "Jos minulla olisi aikaa, niin minä kävisin kuntosalilla.",
+            "Minä kävisin kuntosalilla, jos minulla olisi aikaa."
+          ],
+          "traps": [
+            {
+              "text_fi": "Jos minulla on aikaa, käyn kuntosalilla.",
+              "why_uk": "Правильне речення, але воно каже «якщо маю час, ходжу». Для «якби» потрібне -isi- в обох частинах."
+            },
+            {
+              "text_fi": "Jos minulla olisi aikaa, käyn kuntosalilla.",
+              "why_uk": "Перша частина вже уявна. Друга теж: у ній бракує -isi-."
+            }
+          ],
+          "why_uk": "Насправді часу немає, тож це «якби»: olisi, kävisin."
+        },
+        {
+          "a_fi": "Juna ei ole myöhässä.",
+          "b_fi": "Olen perillä kuudelta.",
+          "say_uk": "Я буду на місці о шостій, якщо потяг не запізниться.",
+          "links_fi": [
+            "jos",
+            "ellei"
+          ],
+          "answer_fi": "Olen perillä kuudelta, jos juna ei ole myöhässä.",
+          "also_fi": [
+            "Olen perillä kuudelta, ellei juna ole myöhässä.",
+            "Jos juna ei ole myöhässä, olen perillä kuudelta."
+          ],
+          "accepted_alternatives_fi": [
+            "Ellei juna ole myöhässä, olen perillä kuudelta.",
+            "Ellei juna ole myöhässä, minä olen perillä kuudelta.",
+            "Minä olen perillä kuudelta, jos juna ei ole myöhässä.",
+            "Olen perillä kuudelta, jos juna ei myöhästy.",
+            "Olen perillä kuudelta, ellei juna myöhästy.",
+            "Jos juna ei myöhästy, olen perillä kuudelta."
+          ],
+          "traps": [
+            {
+              "text_fi": "Olen perillä kuudelta, ellei juna ei ole myöhässä.",
+              "why_uk": "ellei вже означає «якщо не». Друге ei зайве."
+            }
+          ],
+          "why_uk": "jos ei або одним словом ellei."
+        },
+        {
+          "a_fi": "Peruutat ajan ajoissa.",
+          "b_fi": "Sinun ei tarvitse maksaa.",
+          "say_uk": "Якщо вчасно скасуєш запис, платити не доведеться.",
+          "links_fi": [
+            "jos",
+            "ellei"
+          ],
+          "answer_fi": "Jos peruutat ajan ajoissa, sinun ei tarvitse maksaa.",
+          "also_fi": [
+            "Sinun ei tarvitse maksaa, jos peruutat ajan ajoissa."
+          ],
+          "accepted_alternatives_fi": [
+            "Jos peruutat ajan ajoissa, ei tarvitse maksaa.",
+            "Jos sinä peruutat ajan ajoissa, ei tarvitse maksaa.",
+            "Jos sinä peruutat ajan ajoissa, sinun ei tarvitse maksaa.",
+            "Jos peruutat ajan ajoissa, niin sinun ei tarvitse maksaa.",
+            "Ei tarvitse maksaa, jos peruutat ajan ajoissa."
+          ],
+          "traps": [
+            {
+              "text_fi": "Peruutat ajan ajoissa, jos sinun ei tarvitse maksaa.",
+              "why_uk": "Тут навпаки: умовою стало те, що платити не треба."
+            }
+          ],
+          "why_uk": "Умова – вчасно скасувати, вона стоїть після jos."
+        },
+        {
+          "a_fi": "En tiedä vastausta.",
+          "b_fi": "En kerro sitä sinulle.",
+          "say_uk": "Якби я знав (знала) відповідь, я б тобі сказав (сказала).",
+          "links_fi": [
+            "jos",
+            "ellei"
+          ],
+          "answer_fi": "Jos tietäisin vastauksen, kertoisin sen sinulle.",
+          "also_fi": [
+            "Kertoisin sen sinulle, jos tietäisin vastauksen."
+          ],
+          "accepted_alternatives_fi": [
+            "Jos tietäisin vastauksen, kertoisin sinulle.",
+            "Jos tietäisin vastauksen, minä kertoisin sinulle.",
+            "Jos tietäisin vastauksen, minä kertoisin sen sinulle.",
+            "Jos tietäisin vastauksen, niin kertoisin sinulle.",
+            "Jos tietäisin vastauksen, niin kertoisin sen sinulle.",
+            "Jos tietäisin vastauksen, niin minä kertoisin sinulle.",
+            "Jos tietäisin vastauksen, niin minä kertoisin sen sinulle.",
+            "Jos minä tietäisin vastauksen, kertoisin sinulle.",
+            "Jos minä tietäisin vastauksen, kertoisin sen sinulle.",
+            "Jos minä tietäisin vastauksen, minä kertoisin sinulle.",
+            "Jos minä tietäisin vastauksen, minä kertoisin sen sinulle.",
+            "Jos minä tietäisin vastauksen, niin kertoisin sinulle.",
+            "Jos minä tietäisin vastauksen, niin kertoisin sen sinulle.",
+            "Jos minä tietäisin vastauksen, niin minä kertoisin sinulle.",
+            "Jos minä tietäisin vastauksen, niin minä kertoisin sen sinulle.",
+            "Kertoisin sinulle, jos tietäisin vastauksen.",
+            "Kertoisin sinulle, jos minä tietäisin vastauksen.",
+            "Kertoisin sen sinulle, jos minä tietäisin vastauksen.",
+            "Minä kertoisin sinulle, jos tietäisin vastauksen.",
+            "Minä kertoisin sinulle, jos minä tietäisin vastauksen.",
+            "Minä kertoisin sen sinulle, jos tietäisin vastauksen.",
+            "Minä kertoisin sen sinulle, jos minä tietäisin vastauksen.",
+            "Kertoisin sinulle vastauksen, jos tietäisin sen."
+          ],
+          "traps": [
+            {
+              "text_fi": "Jos tiedän vastauksen, kerron sen sinulle.",
+              "why_uk": "Правильне речення, але воно каже «якщо знаю, скажу». Для «якби» потрібне -isi- в обох частинах."
+            },
+            {
+              "text_fi": "Jos tietäisin vastausta, kertoisin sen sinulle.",
+              "why_uk": "Уявне речення складено правильно. Лишилася форма додатка: без заперечення – vastauksen."
+            }
+          ],
+          "why_uk": "Насправді ти не знаєш, тож це «якби». Заперечення зникає, і додаток стає vastauksen."
+        }
+      ],
+      "text": {
+        "prompt_uk": "У повідомленні сусідам загубилися всі «якщо». Поверни їх туди, де одне залежить від іншого.",
+        "rough_fi": "Hei naapurit!\nJärjestämme lauantaina pihatalkoot. Sää on hyvä. Aloitamme kymmeneltä. Sataa. Siirrämme talkoot sunnuntaihin. Ette pääse mukaan. Ilmoittakaa siitä minulle.\nTerveisin Iryna",
+        "model_fi": "Hei naapurit!\nJärjestämme lauantaina pihatalkoot. Jos sää on hyvä, aloitamme kymmeneltä. Jos sataa, siirrämme talkoot sunnuntaihin. Ilmoittakaa minulle, jos ette pääse mukaan.\nTerveisin Iryna",
+        "marks_fi": [
+          "Jos",
+          "jos"
+        ],
+        "checks_uk": [
+          "Чи зрозуміло, що буде за гарної погоди, а що за дощу?",
+          "Чи кожне jos стоїть біля своєї умови, а не біля наслідку?"
+        ]
+      },
+      "delayed_check": {
+        "pairs": [
+          {
+            "a_fi": "Tarvitset apua.",
+            "b_fi": "Soita minulle.",
+            "say_uk": "Якщо потрібна допомога, подзвони мені.",
+            "links_fi": [
+              "jos",
+              "ellei"
+            ],
+            "answer_fi": "Jos tarvitset apua, soita minulle.",
+            "also_fi": [
+              "Soita minulle, jos tarvitset apua."
+            ],
+            "accepted_alternatives_fi": [
+              "Jos tarvitset apua, niin soita minulle.",
+              "Jos sinä tarvitset apua, soita minulle.",
+              "Jos sinä tarvitset apua, niin soita minulle."
+            ],
+            "why_uk": "Так може бути: jos і теперішній час."
+          },
+          {
+            "a_fi": "Asunto ei ole lähempänä keskustaa.",
+            "b_fi": "En kävele töihin.",
+            "say_uk": "Якби квартира була ближче до центру, я ходив (ходила) б на роботу пішки.",
+            "links_fi": [
+              "jos",
+              "ellei"
+            ],
+            "answer_fi": "Jos asunto olisi lähempänä keskustaa, kävelisin töihin.",
+            "also_fi": [
+              "Kävelisin töihin, jos asunto olisi lähempänä keskustaa."
+            ],
+            "accepted_alternatives_fi": [
+              "Jos asunto olisi lähempänä keskustaa, minä kävelisin töihin.",
+              "Jos asunto olisi lähempänä keskustaa, niin kävelisin töihin.",
+              "Jos asunto olisi lähempänä keskustaa, niin minä kävelisin töihin."
+            ],
+            "traps": [
+              {
+                "text_fi": "Jos asunto on lähempänä keskustaa, kävelen töihin.",
+                "why_uk": "Це «якщо», а не «якби». Для уявного потрібне -isi- в обох частинах."
+              }
+            ],
+            "why_uk": "Насправді не так: olisi, kävelisin."
+          },
+          {
+            "a_fi": "En ehdi tänään kauppaan.",
+            "b_fi": "Käyn siellä huomenna.",
+            "say_uk": "Якщо я сьогодні не встигну до магазину, піду туди завтра.",
+            "links_fi": [
+              "jos",
+              "ellei"
+            ],
+            "answer_fi": "Jos en ehdi tänään kauppaan, käyn siellä huomenna.",
+            "also_fi": [
+              "Ellen ehdi tänään kauppaan, käyn siellä huomenna."
+            ],
+            "accepted_alternatives_fi": [
+              "Jos en ehdi tänään kauppaan, minä käyn siellä huomenna.",
+              "Jos en ehdi tänään kauppaan, niin käyn siellä huomenna.",
+              "Jos en ehdi tänään kauppaan, niin minä käyn siellä huomenna.",
+              "Jos minä en ehdi tänään kauppaan, käyn siellä huomenna.",
+              "Jos minä en ehdi tänään kauppaan, minä käyn siellä huomenna.",
+              "Jos minä en ehdi tänään kauppaan, niin käyn siellä huomenna.",
+              "Jos minä en ehdi tänään kauppaan, niin minä käyn siellä huomenna.",
+              "Käyn kaupassa huomenna, jos en ehdi sinne tänään.",
+              "Käyn kaupassa huomenna, ellen ehdi sinne tänään.",
+              "Käyn siellä huomenna, jos en ehdi tänään kauppaan.",
+              "Jos en ehdi kauppaan tänään, käyn siellä huomenna."
+            ],
+            "traps": [
+              {
+                "text_fi": "Ellen en ehdi tänään kauppaan, käyn siellä huomenna.",
+                "why_uk": "ellen вже означає «якщо я не». en зайве."
+              }
+            ],
+            "why_uk": "jos en або одним словом ellen."
+          }
+        ],
+        "own_prompt_uk": "Напиши два-три речення: що ти зробиш у вихідні, якщо буде гарна погода, і що ти зробив (зробила) б, якби мав (мала) вільний тиждень."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:02d501d35235fe451fb18e26a4c78e5b22334d7e6d0b3a219a3f65cac82bb9bc"
+      }
+    },
+    {
+      "id": "li-jotta",
+      "level": "B1",
+      "title_uk": "Щоб: jotta чи että",
+      "focus_uk": "мета – jotta, зміст бажання чи слів – että",
+      "examples": [
+        {
+          "text_fi": "Puhu hitaammin, jotta ymmärrän.",
+          "link_fi": "jotta",
+          "gloss_uk": "Говори повільніше, щоб я зрозумів (зрозуміла)."
+        },
+        {
+          "text_fi": "Haluan, että puhut hitaammin.",
+          "link_fi": "että",
+          "gloss_uk": "Я хочу, щоб ти говорив (говорила) повільніше."
+        },
+        {
+          "text_fi": "Luulen, että hän on kotona.",
+          "link_fi": "että",
+          "gloss_uk": "Я думаю, що він (вона) вдома."
+        }
+      ],
+      "rule_uk": "Українське «щоб» фінською розходиться на два слова.\n\nМета (навіщо?) – jotta: Kirjoita se ylös, jotta muistat.\nЗміст (чого хочу? що важливо?) – että: Haluan, että tulet. On tärkeää, että tulet.\n\n«Що» після luulen, tiedän, sanoi – теж että.\n\nІз запереченням jotta і että часто зливаються: jottet, ettet, ettei. Тоді ettet і ettei можуть називати й мету: Kirjoita se ylös, ettet unohda. Після jotta буває й форма з -isi-: jotta voisin.",
+      "pairs": [
+        {
+          "a_fi": "Kirjoita osoite ylös.",
+          "b_fi": "Et unohda sitä.",
+          "say_uk": "Запиши адресу, щоб її не забути.",
+          "links_fi": [
+            "jotta",
+            "ettei",
+            "jottei"
+          ],
+          "answer_fi": "Kirjoita osoite ylös, jotta et unohda sitä.",
+          "also_fi": [
+            "Kirjoita osoite ylös, ettet unohda sitä."
+          ],
+          "accepted_alternatives_fi": [
+            "Kirjoita osoite ylös, jottet unohda sitä.",
+            "Kirjoita osoite ylös, jotta et unohtaisi sitä.",
+            "Kirjoita osoite ylös, jotta sinä et unohda sitä.",
+            "Kirjoita osoite ylös, jotta sinä et unohtaisi sitä.",
+            "Kirjoita osoite ylös, ettet unohtaisi sitä.",
+            "Kirjoita osoite ylös, jottet unohtaisi sitä."
+          ],
+          "traps": [
+            {
+              "text_fi": "Kirjoita osoite ylös, että et unohda sitä.",
+              "why_uk": "У розмові так кажуть. У тексті для мети пишуть jotta et або ettet."
+            }
+          ],
+          "why_uk": "Навіщо записати? Мета: jotta."
+        },
+        {
+          "a_fi": "Haluan…",
+          "b_fi": "Lapset oppivat suomea.",
+          "say_uk": "Я хочу, щоб діти навчилися фінської.",
+          "links_fi": [
+            "että"
+          ],
+          "answer_fi": "Haluan, että lapset oppivat suomea.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Minä haluan, että lapset oppivat suomea.",
+            "Haluan, että lapset oppivat suomen.",
+            "Haluan, että lapset oppisivat suomea.",
+            "Minä haluan, että lapset oppisivat suomea."
+          ],
+          "traps": [
+            {
+              "text_fi": "Haluan, jotta lapset oppivat suomea.",
+              "why_uk": "Після haluan стоїть не мета, а зміст бажання: чого хочу? Його відкриває että."
+            }
+          ],
+          "why_uk": "Чого хочу? Зміст бажання: että, хоч українською тут теж «щоб»."
+        },
+        {
+          "a_fi": "Säästän rahaa.",
+          "b_fi": "Voin ostaa auton.",
+          "say_uk": "Я заощаджую гроші, щоб купити машину.",
+          "links_fi": [
+            "jotta"
+          ],
+          "answer_fi": "Säästän rahaa, jotta voin ostaa auton.",
+          "also_fi": [
+            "Säästän rahaa, jotta voisin ostaa auton."
+          ],
+          "accepted_alternatives_fi": [
+            "Säästän rahaa, jotta minä voin ostaa auton.",
+            "Säästän rahaa, jotta minä voisin ostaa auton.",
+            "Minä säästän rahaa, jotta voin ostaa auton.",
+            "Minä säästän rahaa, jotta voisin ostaa auton.",
+            "Minä säästän rahaa, jotta minä voin ostaa auton.",
+            "Minä säästän rahaa, jotta minä voisin ostaa auton.",
+            "Säästän rahaa voidakseni ostaa auton.",
+            "Säästän rahaa ostaakseni auton."
+          ],
+          "traps": [
+            {
+              "text_fi": "Säästän rahaa, että voin ostaa auton.",
+              "why_uk": "У розмові так кажуть, а в листі чи тексті для мети обирають jotta."
+            }
+          ],
+          "why_uk": "Навіщо заощаджую? Мета: jotta."
+        },
+        {
+          "a_fi": "Isännöitsijä ilmoitti…",
+          "b_fi": "Vesi katkaistaan huomenna.",
+          "say_uk": "Управитель повідомив, що завтра вимкнуть воду.",
+          "links_fi": [
+            "että"
+          ],
+          "answer_fi": "Isännöitsijä ilmoitti, että vesi katkaistaan huomenna.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Isännöitsijä ilmoitti, että huomenna katkaistaan vesi.",
+            "Isännöitsijä ilmoitti, että huomenna vesi katkaistaan."
+          ],
+          "traps": [
+            {
+              "text_fi": "Isännöitsijä ilmoitti, jotta vesi katkaistaan huomenna.",
+              "why_uk": "jotta каже «з такою метою». Тут ідеться про зміст повідомлення: että."
+            }
+          ],
+          "why_uk": "Що повідомив? Зміст слів: että."
+        },
+        {
+          "a_fi": "On tärkeää…",
+          "b_fi": "Kaikki lajittelevat jätteet.",
+          "say_uk": "Важливо, щоб усі сортували сміття.",
+          "links_fi": [
+            "että"
+          ],
+          "answer_fi": "On tärkeää, että kaikki lajittelevat jätteet.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "On tärkeää, että kaikki lajittelevat jätteensä.",
+            "On tärkeää, että kaikki lajittelisivat jätteet."
+          ],
+          "traps": [
+            {
+              "text_fi": "On tärkeää, jotta kaikki lajittelevat jätteet.",
+              "why_uk": "Що важливо? Тут зміст, а не мета, тому että."
+            }
+          ],
+          "why_uk": "Що важливо? Зміст: että, хоч українською «щоб»."
+        }
+      ],
+      "text": {
+        "prompt_uk": "Повідомлення сусідам про велосипеди. Покажи, навіщо щось робити і чого ти хочеш. Де зв'язку немає, лиши крапку.",
+        "rough_fi": "Hei naapurit!\nPyörävaraston ovi on ollut auki öisin. Sulkekaa ovi iltaisin. Pyörät pysyvät tallessa. Laitan oveen lapun. Kaikki muistavat asian. Toivon yhtä asiaa. Lapset voivat jättää pyöränsä varastoon huoletta.\nTerveisin Olena",
+        "model_fi": "Hei naapurit!\nPyörävaraston ovi on ollut auki öisin. Sulkekaa ovi iltaisin, jotta pyörät pysyvät tallessa. Laitan oveen lapun, jotta kaikki muistavat asian. Toivon, että lapset voivat jättää pyöränsä varastoon huoletta.\nTerveisin Olena",
+        "marks_fi": [
+          "jotta",
+          "että"
+        ],
+        "checks_uk": [
+          "Чи зрозуміло, навіщо зачиняти двері?",
+          "Чи після toivon стоїть että, а не jotta?"
+        ]
+      },
+      "delayed_check": {
+        "pairs": [
+          {
+            "a_fi": "Laitan puhelimen äänettömälle.",
+            "b_fi": "Se ei häiritse muita.",
+            "say_uk": "Я вимкну звук на телефоні, щоб він не заважав іншим.",
+            "links_fi": [
+              "jotta",
+              "ettei",
+              "jottei"
+            ],
+            "answer_fi": "Laitan puhelimen äänettömälle, jotta se ei häiritse muita.",
+            "also_fi": [
+              "Laitan puhelimen äänettömälle, ettei se häiritse muita."
+            ],
+            "accepted_alternatives_fi": [
+              "Laitan puhelimen äänettömälle, jotta se ei häiritsisi muita.",
+              "Minä laitan puhelimen äänettömälle, jotta se ei häiritsisi muita.",
+              "Laitan puhelimen äänettömälle, ettei se häiritsisi muita.",
+              "Laitan puhelimen äänettömälle, jottei se häiritse muita.",
+              "Laitan puhelimen äänettömälle, jottei se häiritsisi muita.",
+              "Minä laitan puhelimen äänettömälle, jotta se ei häiritse muita."
+            ],
+            "traps": [
+              {
+                "text_fi": "Laitan puhelimen äänettömälle, että se ei häiritse muita.",
+                "why_uk": "У розмові так кажуть. У тексті для мети пишуть jotta se ei або ettei se."
+              }
+            ],
+            "why_uk": "Навіщо? Мета: jotta."
+          },
+          {
+            "a_fi": "Toivon…",
+            "b_fi": "Saat pian töitä.",
+            "say_uk": "Сподіваюся, що ти скоро знайдеш роботу.",
+            "links_fi": [
+              "että"
+            ],
+            "answer_fi": "Toivon, että saat pian töitä.",
+            "also_fi": [],
+            "accepted_alternatives_fi": [
+              "Toivon, että saisit pian töitä.",
+              "Toivon, että sinä saat pian töitä.",
+              "Toivon, että sinä saisit pian töitä.",
+              "Minä toivon, että saat pian töitä.",
+              "Minä toivon, että saisit pian töitä.",
+              "Minä toivon, että sinä saat pian töitä.",
+              "Minä toivon, että sinä saisit pian töitä.",
+              "Toivon, että saat töitä pian."
+            ],
+            "traps": [
+              {
+                "text_fi": "Toivon, jotta saat pian töitä.",
+                "why_uk": "Після toivon стоїть зміст надії: että."
+              }
+            ],
+            "why_uk": "На що сподіваюся? Зміст: että."
+          },
+          {
+            "a_fi": "Lääkäri haluaa…",
+            "b_fi": "Lepään viikon.",
+            "say_uk": "Лікар хоче, щоб я тиждень відпочивав (відпочивала).",
+            "links_fi": [
+              "että"
+            ],
+            "answer_fi": "Lääkäri haluaa, että lepään viikon.",
+            "also_fi": [],
+            "accepted_alternatives_fi": [
+              "Lääkäri haluaa, että minä lepään viikon.",
+              "Lääkäri haluaa, että lepäisin viikon."
+            ],
+            "traps": [
+              {
+                "text_fi": "Lääkäri haluaa, jotta lepään viikon.",
+                "why_uk": "Чого хоче лікар? Зміст бажання: että."
+              }
+            ],
+            "why_uk": "Чого хоче? Зміст: että."
+          }
+        ],
+        "own_prompt_uk": "Напиши знайомим два-три речення: що для тебе важливо у вивченні фінської і що ти робиш, щоб швидше заговорити."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:9dab5e5a942688caa510093305f4bb49dd95be986da08fbf8bac1b08fa2cba56"
+      }
+    },
+    {
+      "id": "li-onko",
+      "level": "B1",
+      "title_uk": "Чи, де, скільки: питання всередині речення",
+      "focus_uk": "«чи» – це -ko/-kö на дієслові, а не jos",
+      "examples": [
+        {
+          "text_fi": "En tiedä, onko kirjasto auki.",
+          "link_fi": "onko",
+          "gloss_uk": "Я не знаю, чи відчинена бібліотека."
+        },
+        {
+          "text_fi": "Muistatko, missä avaimet ovat?",
+          "link_fi": "missä",
+          "gloss_uk": "Ти пам'ятаєш, де ключі?"
+        },
+        {
+          "text_fi": "Kysyin, lähteekö juna ajoissa.",
+          "link_fi": "lähteekö",
+          "gloss_uk": "Я спитав (спитала), чи потяг відходить вчасно."
+        }
+      ],
+      "rule_uk": "Слова «чи» у таких реченнях немає. Його роботу робить -ko / -kö: воно стає на дієслово, а дієслово – на перше місце. Kauppa on auki → En tiedä, onko kauppa auki.\n\njos сюди не підходить: воно означає «якщо».\n\nЗ питальним словом (missä, milloin, paljonko) порядок слів той самий, що й у звичайному питанні. Перед питанням ставлять кому.",
+      "pairs": [
+        {
+          "a_fi": "En tiedä…",
+          "b_fi": "Kauppa on auki.",
+          "say_uk": "Я не знаю, чи магазин відчинений.",
+          "links_fi": [],
+          "answer_fi": "En tiedä, onko kauppa auki.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Minä en tiedä, onko kauppa auki."
+          ],
+          "traps": [
+            {
+              "text_fi": "En tiedä, jos kauppa on auki.",
+              "why_uk": "jos – це «якщо». «Чи» показує -ko на дієслові, яке стає першим."
+            },
+            {
+              "text_fi": "En tiedä, kauppa on auki.",
+              "why_uk": "Це два речення поруч. «Чи» показує -ko на дієслові, яке стає першим."
+            },
+            {
+              "text_fi": "En tiedä, onko kauppa on auki.",
+              "why_uk": "onko – це вже дієслово on разом із -ko. Друге on зайве."
+            },
+            {
+              "text_fi": "En tiedä, että onko kauppa auki.",
+              "why_uk": "У розмові так кажуть. У тексті että тут зайве: досить onko."
+            }
+          ],
+          "why_uk": "on + ko → onko, і воно стає першим."
+        },
+        {
+          "a_fi": "Voitteko kertoa…",
+          "b_fi": "Juna lähtee tältä laiturilta.",
+          "say_uk": "Чи не могли б ви сказати, чи потяг відходить із цієї платформи?",
+          "links_fi": [],
+          "answer_fi": "Voitteko kertoa, lähteekö juna tältä laiturilta?",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Voitteko te kertoa, lähteekö juna tältä laiturilta?"
+          ],
+          "traps": [
+            {
+              "text_fi": "Voitteko kertoa, jos juna lähtee tältä laiturilta?",
+              "why_uk": "jos – це «якщо». «Чи» показує -kö на дієслові, яке стає першим."
+            },
+            {
+              "text_fi": "Voitteko kertoa, juna lähtee tältä laiturilta?",
+              "why_uk": "«Чи» ще не видно: дієслово має стати першим і взяти -kö."
+            }
+          ],
+          "why_uk": "lähtee + kö → lähteekö, і воно стає першим."
+        },
+        {
+          "a_fi": "Haluaisin tietää…",
+          "b_fi": "Paljonko kurssi maksaa?",
+          "say_uk": "Я хотів (хотіла) б знати, скільки коштує курс.",
+          "links_fi": [],
+          "answer_fi": "Haluaisin tietää, paljonko kurssi maksaa.",
+          "also_fi": [
+            "Haluaisin tietää, kuinka paljon kurssi maksaa."
+          ],
+          "accepted_alternatives_fi": [
+            "Haluaisin tietää, miten paljon kurssi maksaa.",
+            "Haluaisin tietää, mitä kurssi maksaa.",
+            "Minä haluaisin tietää, paljonko kurssi maksaa.",
+            "Minä haluaisin tietää, kuinka paljon kurssi maksaa.",
+            "Minä haluaisin tietää, miten paljon kurssi maksaa.",
+            "Minä haluaisin tietää, mitä kurssi maksaa.",
+            "Haluaisin tietää, paljonko maksaa kurssi.",
+            "Minä haluaisin tietää, paljonko maksaa kurssi."
+          ],
+          "traps": [
+            {
+              "text_fi": "Haluaisin tietää, että paljonko kurssi maksaa.",
+              "why_uk": "У розмові так кажуть. У тексті että тут зайве: досить paljonko."
+            }
+          ],
+          "why_uk": "Після питального слова порядок той самий, що й у прямому питанні."
+        },
+        {
+          "a_fi": "Kysy lääkäriltä…",
+          "b_fi": "Voit ajaa autoa.",
+          "say_uk": "Спитай лікаря, чи можна тобі водити машину.",
+          "links_fi": [],
+          "answer_fi": "Kysy lääkäriltä, voitko ajaa autoa.",
+          "also_fi": [
+            "Kysy lääkäriltä, saatko ajaa autoa."
+          ],
+          "accepted_alternatives_fi": [
+            "Kysy lääkäriltä, voitko sinä ajaa autoa.",
+            "Kysy lääkäriltä, saatko sinä ajaa autoa.",
+            "Kysy lääkäriltä, voitko ajaa autolla.",
+            "Kysy lääkäriltä, saatko ajaa autolla."
+          ],
+          "traps": [
+            {
+              "text_fi": "Kysy lääkäriltä, jos voit ajaa autoa.",
+              "why_uk": "jos – це «якщо». «Чи» показує -ko на дієслові, яке стає першим."
+            }
+          ],
+          "why_uk": "voit + ko → voitko."
+        },
+        {
+          "a_fi": "En muista…",
+          "b_fi": "Suljin ikkunan.",
+          "say_uk": "Я не пам'ятаю, чи зачинив (зачинила) вікно.",
+          "links_fi": [],
+          "answer_fi": "En muista, suljinko ikkunan.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "En muista, suljinko minä ikkunan.",
+            "Minä en muista, suljinko ikkunan.",
+            "Minä en muista, suljinko minä ikkunan.",
+            "En muista, laitoinko ikkunan kiinni.",
+            "En muista, olenko sulkenut ikkunan."
+          ],
+          "traps": [
+            {
+              "text_fi": "En muista, jos suljin ikkunan.",
+              "why_uk": "jos – це «якщо». «Чи» показує -ko на дієслові, яке стає першим."
+            },
+            {
+              "text_fi": "En muista, että suljin ikkunan.",
+              "why_uk": "että – це «що»: «не пам'ятаю, що зачинив (зачинила) вікно». Для «чи» потрібне -ko."
+            }
+          ],
+          "why_uk": "suljin + ko → suljinko: -ko стає після особового закінчення."
+        }
+      ],
+      "text": {
+        "prompt_uk": "Лист про квартиру. Прямі питання одне за одним звучать як допит. Сховай їх усередину ввічливих речень: Haluaisin kysyä…, Voisitteko kertoa…",
+        "rough_fi": "Hei!\nOlen kiinnostunut asunnosta. Onko asunto vielä vapaa? Milloin voin tulla katsomaan sitä? Kuuluuko vesi vuokraan? Voinko pitää lemmikkiä?\nYstävällisin terveisin\nAndrii",
+        "model_fi": "Hei!\nOlen kiinnostunut asunnosta. Haluaisin kysyä, onko asunto vielä vapaa ja milloin voin tulla katsomaan sitä. Voisitteko myös kertoa, kuuluuko vesi vuokraan ja voinko pitää lemmikkiä?\nYstävällisin terveisin\nAndrii",
+        "marks_fi": [
+          "onko",
+          "milloin",
+          "kuuluuko",
+          "voinko"
+        ],
+        "checks_uk": [
+          "Чи лишилися всі питання?",
+          "Чи після Haluaisin kysyä стоїть кома й питальна форма?",
+          "Чи приємно було б тобі отримати такий лист?"
+        ]
+      },
+      "delayed_check": {
+        "pairs": [
+          {
+            "a_fi": "En ole varma…",
+            "b_fi": "Hän tulee huomenna töihin.",
+            "say_uk": "Я не впевнений (впевнена), чи він (вона) завтра прийде на роботу.",
+            "links_fi": [],
+            "answer_fi": "En ole varma, tuleeko hän huomenna töihin.",
+            "also_fi": [],
+            "accepted_alternatives_fi": [
+              "En ole varma, tuleeko hän töihin huomenna.",
+              "Minä en ole varma, tuleeko hän töihin huomenna.",
+              "Minä en ole varma, tuleeko hän huomenna töihin."
+            ],
+            "traps": [
+              {
+                "text_fi": "En ole varma, jos hän tulee huomenna töihin.",
+                "why_uk": "jos – це «якщо». «Чи» показує -ko на дієслові, яке стає першим."
+              }
+            ],
+            "why_uk": "tulee + ko → tuleeko."
+          },
+          {
+            "a_fi": "Tiedätkö…",
+            "b_fi": "Missä lähin apteekki on?",
+            "say_uk": "Ти знаєш, де найближча аптека?",
+            "links_fi": [],
+            "answer_fi": "Tiedätkö, missä lähin apteekki on?",
+            "also_fi": [
+              "Tiedätkö, missä on lähin apteekki?"
+            ],
+            "accepted_alternatives_fi": [
+              "Tiedätkö sinä, missä lähin apteekki on?"
+            ],
+            "why_uk": "Питальне слово вже з'єднує: порядок не міняється."
+          },
+          {
+            "a_fi": "Voisitteko tarkistaa…",
+            "b_fi": "Paketti on saapunut.",
+            "say_uk": "Чи не могли б ви перевірити, чи надійшла посилка?",
+            "links_fi": [],
+            "answer_fi": "Voisitteko tarkistaa, onko paketti saapunut?",
+            "also_fi": [],
+            "accepted_alternatives_fi": [
+              "Voisitteko te tarkistaa, onko paketti saapunut?",
+              "Voisitteko tarkistaa, onko paketti tullut?"
+            ],
+            "traps": [
+              {
+                "text_fi": "Voisitteko tarkistaa, jos paketti on saapunut?",
+                "why_uk": "jos – це «якщо». «Чи» показує -ko на дієслові, яке стає першим."
+              }
+            ],
+            "why_uk": "on + ko → onko."
+          }
+        ],
+        "own_prompt_uk": "Напиши ввічливе повідомлення на курси: спитай двома-трьома реченнями, чи є вільні місця, коли починається навчання і скільки воно коштує. Почни з Haluaisin tietää… або Voisitteko kertoa…"
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:489f6a5fb9f40ba7b39a222ea5da8257073f7a95599dcdf74b780b703911fda9"
+      }
+    },
+    {
+      "id": "li-joka",
+      "level": "B1",
+      "title_uk": "Який, якого, чий: joka, jonka, jota",
+      "focus_uk": "форму joka вибирає його власне речення",
+      "examples": [
+        {
+          "text_fi": "Naapuri, joka asuu alakerrassa, soittaa pianoa.",
+          "link_fi": "joka",
+          "gloss_uk": "Сусід, який живе поверхом нижче, грає на піаніно."
+        },
+        {
+          "text_fi": "Puhelin, jonka ostin, on hyvä.",
+          "link_fi": "jonka",
+          "gloss_uk": "Телефон, який я купив (купила), хороший."
+        },
+        {
+          "text_fi": "Elokuva, jota katsoimme, oli pitkä.",
+          "link_fi": "jota",
+          "gloss_uk": "Фільм, який ми дивилися, був довгий."
+        }
+      ],
+      "rule_uk": "joka бере ту форму, якої вимагає його власна частина речення.\n\nХто? що? – joka, у множині jotka: naapuri, joka asuu…\nКого? що? цілком – jonka: puhelin, jonka ostin; у множині jotka: sanat, jotka opin.\nТой самий відмінок, що й після katsoa, odottaa, auttaa – jota: elokuva, jota katsoimme.\nЧий? – теж jonka: mies, jonka auto…\n\nУкраїнське «який» теж змінюється, але відмінок не завжди той самий: «якій я допоміг (допомогла)» – jota autoin.\n\nЧастину з joka відділяють комами з обох боків.",
+      "pairs": [
+        {
+          "a_fi": "Minulla on naapuri.",
+          "b_fi": "Hän puhuu ukrainaa.",
+          "say_uk": "У мене є сусід, який говорить українською.",
+          "links_fi": [
+            "joka"
+          ],
+          "answer_fi": "Minulla on naapuri, joka puhuu ukrainaa.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Minulla on naapuri, joka osaa ukrainaa."
+          ],
+          "traps": [
+            {
+              "text_fi": "Minulla on naapuri, kuka puhuu ukrainaa.",
+              "why_uk": "kuka – це питальне «хто?». Поєднує речення joka."
+            }
+          ],
+          "why_uk": "Хто говорить? Він – діяч: joka."
+        },
+        {
+          "a_fi": "Kirja on hyvä.",
+          "b_fi": "Luin sen viikonloppuna.",
+          "say_uk": "Книжка, яку я прочитав (прочитала) у вихідні, хороша.",
+          "links_fi": [
+            "jonka"
+          ],
+          "answer_fi": "Kirja, jonka luin viikonloppuna, on hyvä.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Kirja, jonka minä luin viikonloppuna, on hyvä.",
+            "Luin viikonloppuna kirjan, joka on hyvä.",
+            "Viikonloppuna luin kirjan, joka on hyvä."
+          ],
+          "traps": [
+            {
+              "text_fi": "Kirja, joka luin viikonloppuna, on hyvä.",
+              "why_uk": "joka – той, хто діє. А читав (читала) ти, і книжку прочитано всю. Подивися: luin sen."
+            },
+            {
+              "text_fi": "Kirja, jota luin viikonloppuna, on hyvä.",
+              "why_uk": "Речення правильне, але каже «яку я читав (читала)»: до кінця чи ні – невідомо. Прочитано цілком – інша форма."
+            }
+          ],
+          "why_uk": "Прочитано цілу книжку: luin sen → jonka."
+        },
+        {
+          "a_fi": "Nainen on lääkäri.",
+          "b_fi": "Autoin häntä eilen.",
+          "say_uk": "Жінка, якій я вчора допоміг (допомогла), – лікарка.",
+          "links_fi": [
+            "jota"
+          ],
+          "answer_fi": "Nainen, jota autoin eilen, on lääkäri.",
+          "also_fi": [
+            "Autoin eilen naista, joka on lääkäri."
+          ],
+          "accepted_alternatives_fi": [
+            "Nainen, jota eilen autoin, on lääkäri.",
+            "Nainen, jota minä eilen autoin, on lääkäri.",
+            "Nainen, jota minä autoin eilen, on lääkäri.",
+            "Eilen autoin naista, joka on lääkäri."
+          ],
+          "traps": [
+            {
+              "text_fi": "Nainen, jolle autoin eilen, on lääkäri.",
+              "why_uk": "Українською «якій», а фінською auttaa питає ketä? Подивися: autoin häntä."
+            }
+          ],
+          "why_uk": "auttaa ketä? → häntä → jota."
+        },
+        {
+          "a_fi": "Minulla on kaksi työkaveria.",
+          "b_fi": "He osaavat espanjaa.",
+          "say_uk": "У мене є двоє колег, які знають іспанську.",
+          "links_fi": [
+            "jotka"
+          ],
+          "answer_fi": "Minulla on kaksi työkaveria, jotka osaavat espanjaa.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Minulla on kaksi työkaveria, jotka puhuvat espanjaa."
+          ],
+          "traps": [
+            {
+              "text_fi": "Minulla on kaksi työkaveria, joka osaa espanjaa.",
+              "why_uk": "Колег двоє, тож потрібна множина: і займенник, і дієслово."
+            },
+            {
+              "text_fi": "Minulla on kaksi työkaveria, joka osaavat espanjaa.",
+              "why_uk": "Дієслово вже в множині. Займенник теж має бути в множині."
+            }
+          ],
+          "why_uk": "Їх двоє: he osaavat → jotka osaavat."
+        },
+        {
+          "a_fi": "Mies soitti minulle.",
+          "b_fi": "Hänen autonsa on pihalla.",
+          "say_uk": "Мені подзвонив чоловік, чия машина стоїть у дворі.",
+          "links_fi": [
+            "jonka"
+          ],
+          "answer_fi": "Minulle soitti mies, jonka auto on pihalla.",
+          "also_fi": [
+            "Mies, jonka auto on pihalla, soitti minulle."
+          ],
+          "accepted_alternatives_fi": [],
+          "traps": [
+            {
+              "text_fi": "Minulle soitti mies, jonka autonsa on pihalla.",
+              "why_uk": "jonka вже каже «чия». Закінчення -nsa зайве."
+            },
+            {
+              "text_fi": "Minulle soitti mies, joka auto on pihalla.",
+              "why_uk": "Чия машина? Потрібна форма, що показує власника."
+            }
+          ],
+          "why_uk": "Чия машина? hänen → jonka, і -nsa зникає."
+        }
+      ],
+      "text": {
+        "prompt_uk": "Розповідь про роботу. З'єднай речення про ту саму людину чи місце. Одне-два короткі речення лиши: текст із самих joka важко читати.",
+        "rough_fi": "Olen töissä kahvilassa. Se on lähellä satamaa. Minulla on kaksi työkaveria. He ovat kotoisin Virosta. Esimieheni opettaa minulle uusia sanoja. Kirjoitan ne vihkoon. Meillä käy paljon asiakkaita. Palvelen heitä suomeksi.",
+        "model_fi": "Olen töissä kahvilassa, joka on lähellä satamaa. Minulla on kaksi työkaveria, jotka ovat kotoisin Virosta. Esimieheni opettaa minulle uusia sanoja, jotka kirjoitan vihkoon. Meillä käy paljon asiakkaita. Palvelen heitä suomeksi.",
+        "marks_fi": [
+          "joka",
+          "jotka"
+        ],
+        "checks_uk": [
+          "Чи зрозуміло, до якого слова належить кожне joka?",
+          "Чи форма правильна: один – joka, кілька – jotka?",
+          "Чи лишилися короткі речення, щоб текст дихав?"
+        ]
+      },
+      "delayed_check": {
+        "pairs": [
+          {
+            "a_fi": "Minulla on ystävä.",
+            "b_fi": "Hän asuu Oulussa.",
+            "say_uk": "У мене є друг, який живе в Оулу.",
+            "links_fi": [
+              "joka"
+            ],
+            "answer_fi": "Minulla on ystävä, joka asuu Oulussa.",
+            "also_fi": [],
+            "accepted_alternatives_fi": [],
+            "traps": [
+              {
+                "text_fi": "Minulla on ystävä, kuka asuu Oulussa.",
+                "why_uk": "kuka – питальне «хто?». Поєднує речення joka."
+              }
+            ],
+            "why_uk": "Хто живе? joka."
+          },
+          {
+            "a_fi": "Takki on liian pieni.",
+            "b_fi": "Tilasin sen netistä.",
+            "say_uk": "Куртка, яку я замовив (замовила) в інтернеті, замала.",
+            "links_fi": [
+              "jonka"
+            ],
+            "answer_fi": "Takki, jonka tilasin netistä, on liian pieni.",
+            "also_fi": [
+              "Tilasin netistä takin, joka on liian pieni."
+            ],
+            "accepted_alternatives_fi": [
+              "Takki, jonka minä tilasin netistä, on liian pieni."
+            ],
+            "traps": [
+              {
+                "text_fi": "Takki, joka tilasin netistä, on liian pieni.",
+                "why_uk": "joka – той, хто діє. А замовив (замовила) ти. Подивися: tilasin sen."
+              }
+            ],
+            "why_uk": "tilasin sen → jonka."
+          },
+          {
+            "a_fi": "Bussi ei tullut.",
+            "b_fi": "Odotin sitä.",
+            "say_uk": "Автобус, на який я чекав (чекала), не приїхав.",
+            "links_fi": [
+              "jota"
+            ],
+            "answer_fi": "Bussi, jota odotin, ei tullut.",
+            "also_fi": [],
+            "accepted_alternatives_fi": [
+              "Bussi, jota minä odotin, ei tullut."
+            ],
+            "traps": [
+              {
+                "text_fi": "Bussi, jolle odotin, ei tullut.",
+                "why_uk": "Українською «чекати на що», а фінською odottaa mitä? Подивися: odotin sitä."
+              },
+              {
+                "text_fi": "Bussi, jonka odotin, ei tullut.",
+                "why_uk": "odottaa питає mitä? Подивися: odotin sitä."
+              }
+            ],
+            "why_uk": "odottaa mitä? → sitä → jota."
+          }
+        ],
+        "own_prompt_uk": "Опиши трьома-чотирма реченнями людину й річ, які для тебе важливі. У двох реченнях поєднай думки словом joka в потрібній формі."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:54aa2c6325d6bf1fc2813835dd9f2d099e83bdb4d9b200f7ffd3574958a1f6dd"
+      }
+    },
+    {
+      "id": "li-jossa",
+      "level": "B1+",
+      "title_uk": "У якому, про який, на який: jossa, josta, jolle",
+      "focus_uk": "питання дієслова → та сама форма joka",
+      "examples": [
+        {
+          "text_fi": "Kaupunki, jossa asun, on pieni.",
+          "link_fi": "jossa",
+          "gloss_uk": "Місто, у якому я живу, невелике."
+        },
+        {
+          "text_fi": "Työ, josta kerroin, alkaa huomenna.",
+          "link_fi": "josta",
+          "gloss_uk": "Робота, про яку я розповідав (розповідала), починається завтра."
+        },
+        {
+          "text_fi": "Ystävä, jolle kirjoitin, vastasi heti.",
+          "link_fi": "jolle",
+          "gloss_uk": "Друг, якому я написав (написала), відповів одразу."
+        }
+      ],
+      "rule_uk": "Спитай так, як питає дієслово другого речення, і візьми ту саму форму joka.\n\nasun missä? – jossa · kerroin mistä? – josta · menen mihin? – johon\nmatkustan millä? – jolla · sain keneltä? – jolta · kirjoitin kenelle? – jolle\n\nПрийменників немає: «у», «про», «на» сховані в закінченні. Українське «де» («місто, де я живу») – теж jossa.",
+      "pairs": [
+        {
+          "a_fi": "Talo on yli sata vuotta vanha.",
+          "b_fi": "Asumme siinä.",
+          "say_uk": "Будинку, у якому ми живемо, понад сто років.",
+          "links_fi": [
+            "jossa"
+          ],
+          "answer_fi": "Talo, jossa asumme, on yli sata vuotta vanha.",
+          "also_fi": [
+            "Asumme talossa, joka on yli sata vuotta vanha."
+          ],
+          "accepted_alternatives_fi": [
+            "Talo, jossa me asumme, on yli sata vuotta vanha.",
+            "Me asumme talossa, joka on yli sata vuotta vanha."
+          ],
+          "traps": [
+            {
+              "text_fi": "Talo, missä asumme, on yli sata vuotta vanha.",
+              "why_uk": "У розмові так кажуть. У тексті після іменника обирають форму слова joka."
+            }
+          ],
+          "why_uk": "asumme missä? siinä → jossa."
+        },
+        {
+          "a_fi": "Kurssi alkaa tammikuussa.",
+          "b_fi": "Ilmoittauduin sille.",
+          "say_uk": "Курс, на який я записався (записалася), починається в січні.",
+          "links_fi": [
+            "jolle"
+          ],
+          "answer_fi": "Kurssi, jolle ilmoittauduin, alkaa tammikuussa.",
+          "also_fi": [
+            "Ilmoittauduin kurssille, joka alkaa tammikuussa."
+          ],
+          "accepted_alternatives_fi": [
+            "Kurssi, jolle minä ilmoittauduin, alkaa tammikuussa.",
+            "Kurssi, johon ilmoittauduin, alkaa tammikuussa.",
+            "Kurssi, johon minä ilmoittauduin, alkaa tammikuussa."
+          ],
+          "why_uk": "ilmoittauduin mille? sille → jolle."
+        },
+        {
+          "a_fi": "Kahvila on kiinni sunnuntaisin.",
+          "b_fi": "Pidän siitä.",
+          "say_uk": "Кав'ярня, яка мені подобається, щонеділі зачинена.",
+          "links_fi": [
+            "josta"
+          ],
+          "answer_fi": "Kahvila, josta pidän, on kiinni sunnuntaisin.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Kahvila, josta pidän, on sunnuntaisin kiinni.",
+            "Kahvila, josta minä pidän, on sunnuntaisin kiinni.",
+            "Kahvila, josta minä pidän, on kiinni sunnuntaisin.",
+            "Pidän kahvilasta, joka on kiinni sunnuntaisin."
+          ],
+          "traps": [
+            {
+              "text_fi": "Kahvila, jota pidän, on kiinni sunnuntaisin.",
+              "why_uk": "pitää у значенні «подобатися» питає mistä? Подивися: pidän siitä."
+            },
+            {
+              "text_fi": "Kahvila, joka pidän, on kiinni sunnuntaisin.",
+              "why_uk": "pitää питає mistä? Подивися: pidän siitä."
+            }
+          ],
+          "why_uk": "pidän mistä? siitä → josta."
+        },
+        {
+          "a_fi": "Kokous kesti kaksi tuntia.",
+          "b_fi": "Osallistuin siihen.",
+          "say_uk": "Нарада, у якій я брав (брала) участь, тривала дві години.",
+          "links_fi": [
+            "johon"
+          ],
+          "answer_fi": "Kokous, johon osallistuin, kesti kaksi tuntia.",
+          "also_fi": [
+            "Osallistuin kokoukseen, joka kesti kaksi tuntia."
+          ],
+          "accepted_alternatives_fi": [
+            "Kokous, johon minä osallistuin, kesti kaksi tuntia."
+          ],
+          "traps": [
+            {
+              "text_fi": "Kokous, jossa osallistuin, kesti kaksi tuntia.",
+              "why_uk": "Українською «у якій», а фінською osallistua питає mihin? Подивися: osallistuin siihen."
+            }
+          ],
+          "why_uk": "osallistuin mihin? siihen → johon."
+        },
+        {
+          "a_fi": "Naapuri muutti pois.",
+          "b_fi": "Annoin hänelle vara-avaimen.",
+          "say_uk": "Сусід, якому я дав (дала) запасний ключ, переїхав.",
+          "links_fi": [
+            "jolle"
+          ],
+          "answer_fi": "Naapuri, jolle annoin vara-avaimen, muutti pois.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Naapuri, jolle annoin vara-avaimen, on muuttanut pois.",
+            "Naapuri, jolle minä annoin vara-avaimen, on muuttanut pois.",
+            "Naapuri, jolle olin antanut vara-avaimen, muutti pois.",
+            "Naapuri, jolle minä olin antanut vara-avaimen, muutti pois.",
+            "Annoin vara-avaimen naapurille, joka muutti pois."
+          ],
+          "traps": [
+            {
+              "text_fi": "Naapuri, joka annoin vara-avaimen, muutti pois.",
+              "why_uk": "joka – той, хто діє сам. А тут: дав (дала) кому?"
+            }
+          ],
+          "why_uk": "annoin kenelle? hänelle → jolle."
+        }
+      ],
+      "text": {
+        "prompt_uk": "Оголошення про пошук житла. З'єднай речення про те саме місце чи людину. Не з'єднуй усе підряд.",
+        "rough_fi": "Etsimme uutta asuntoa. Nykyinen asuntomme on pieni. Olemme asuneet siinä viisi vuotta. Haluamme muuttaa taloon. Talossa on hissi. Lähellä pitäisi olla puisto. Voimme mennä sinne lasten kanssa. Soittakaa tai kirjoittakaa meille!",
+        "model_fi": "Etsimme uutta asuntoa. Nykyinen asuntomme, jossa olemme asuneet viisi vuotta, on pieni. Haluamme muuttaa taloon, jossa on hissi. Lähellä pitäisi olla puisto, johon voimme mennä lasten kanssa. Soittakaa tai kirjoittakaa meille!",
+        "marks_fi": [
+          "jossa",
+          "johon"
+        ],
+        "checks_uk": [
+          "Чи зрозуміло, що мале саме теперішнє житло?",
+          "Чи стоять коми з обох боків, коли jossa всередині речення?",
+          "Чи немає зайвого siinä або sinne поруч із jossa чи johon?"
+        ]
+      },
+      "delayed_check": {
+        "pairs": [
+          {
+            "a_fi": "Kaupunki on meren rannalla.",
+            "b_fi": "Synnyin siellä.",
+            "say_uk": "Місто, у якому я народився (народилася), стоїть біля моря.",
+            "links_fi": [
+              "jossa"
+            ],
+            "answer_fi": "Kaupunki, jossa synnyin, on meren rannalla.",
+            "also_fi": [
+              "Synnyin kaupungissa, joka on meren rannalla."
+            ],
+            "accepted_alternatives_fi": [
+              "Kaupunki, jossa minä synnyin, on meren rannalla.",
+              "Kaupunki, jossa olen syntynyt, on meren rannalla."
+            ],
+            "traps": [
+              {
+                "text_fi": "Kaupunki, missä synnyin, on meren rannalla.",
+                "why_uk": "У розмові так кажуть. У тексті після іменника обирають форму слова joka."
+              }
+            ],
+            "why_uk": "synnyin missä? → jossa."
+          },
+          {
+            "a_fi": "Elokuva tulee tänään televisiosta.",
+            "b_fi": "Kerroin sinulle siitä.",
+            "say_uk": "Фільм, про який я тобі розповідав (розповідала), сьогодні покажуть по телевізору.",
+            "links_fi": [
+              "josta"
+            ],
+            "answer_fi": "Elokuva, josta kerroin sinulle, tulee tänään televisiosta.",
+            "also_fi": [],
+            "accepted_alternatives_fi": [
+              "Elokuva, josta kerroin sinulle, tulee televisiosta tänään.",
+              "Elokuva, josta minä kerroin sinulle, tulee televisiosta tänään.",
+              "Elokuva, josta sinulle kerroin, tulee tänään televisiosta.",
+              "Elokuva, josta minä sinulle kerroin, tulee tänään televisiosta.",
+              "Elokuva, josta minä kerroin sinulle, tulee tänään televisiosta."
+            ],
+            "traps": [
+              {
+                "text_fi": "Elokuva, jota kerroin sinulle, tulee tänään televisiosta.",
+                "why_uk": "kertoa «про що» питає mistä? Подивися: kerroin siitä."
+              }
+            ],
+            "why_uk": "kerroin mistä? siitä → josta."
+          },
+          {
+            "a_fi": "Asiakas kiitti minua.",
+            "b_fi": "Soitin hänelle eilen.",
+            "say_uk": "Клієнт, якому я вчора подзвонив (подзвонила), подякував мені.",
+            "links_fi": [
+              "jolle"
+            ],
+            "answer_fi": "Asiakas, jolle soitin eilen, kiitti minua.",
+            "also_fi": [
+              "Soitin eilen asiakkaalle, joka kiitti minua."
+            ],
+            "accepted_alternatives_fi": [
+              "Asiakas, jolle eilen soitin, kiitti minua.",
+              "Asiakas, jolle minä eilen soitin, kiitti minua.",
+              "Asiakas, jolle minä soitin eilen, kiitti minua."
+            ],
+            "traps": [
+              {
+                "text_fi": "Asiakas, joka soitin eilen, kiitti minua.",
+                "why_uk": "joka – той, хто діє сам. А тут: подзвонив (подзвонила) кому?"
+              }
+            ],
+            "why_uk": "soitin kenelle? hänelle → jolle."
+          }
+        ],
+        "own_prompt_uk": "Опиши трьома-чотирма реченнями місце, де ти працюєш або вчишся: що там є, хто там, що тобі подобається. Використай jossa і josta."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:268234b3e1aedd4c5bbd888e4ca60d6c236d7981f5ce165f74488cd6166335e8"
+      }
+    },
+    {
+      "id": "li-sekoitus-viesti",
+      "level": "B1",
+      "title_uk": "Мішанка: повідомлення про справу",
+      "focus_uk": "спершу зв'язок між думками, потім слово для нього",
+      "mixed": true,
+      "examples": [
+        {
+          "text_fi": "Kirjoitan, koska pesukone on rikki.",
+          "link_fi": "koska",
+          "gloss_uk": "Пишу, бо зламалася пральна машина."
+        },
+        {
+          "text_fi": "Soita, kun ehdit.",
+          "link_fi": "kun",
+          "gloss_uk": "Подзвони, коли матимеш час."
+        },
+        {
+          "text_fi": "Haluaisin tietää, milloin korjaaja tulee.",
+          "link_fi": "milloin",
+          "gloss_uk": "Я хотів (хотіла) б знати, коли прийде майстер."
+        }
+      ],
+      "rule_uk": "Спершу спитай себе, як пов'язані думки, і лише тоді шукай слово.\n\nЧому? – koska · Що з того? – joten · За якої умови? – jos · Коли? – kun · Навіщо? – jotta · Що саме? – että · Чи? – -ko на дієслові · Який? – joka\n\nЯкщо жодне питання не підходить, лиши крапку. Коротке речення – теж добре речення.",
+      "pairs": [
+        {
+          "a_fi": "Kirjoitan teille.",
+          "b_fi": "Keittiön hana vuotaa.",
+          "say_uk": "Я пишу вам, бо на кухні протікає кран.",
+          "links_fi": [
+            "koska",
+            "sillä",
+            "joten",
+            "siksi",
+            "sen vuoksi",
+            "sen takia"
+          ],
+          "answer_fi": "Kirjoitan teille, koska keittiön hana vuotaa.",
+          "also_fi": [
+            "Keittiön hana vuotaa, joten kirjoitan teille."
+          ],
+          "accepted_alternatives_fi": [
+            "Kirjoitan teille, sillä keittiön hana vuotaa.",
+            "Minä kirjoitan teille, koska keittiön hana vuotaa.",
+            "Minä kirjoitan teille, sillä keittiön hana vuotaa.",
+            "Keittiön hana vuotaa. Siksi kirjoitan teille.",
+            "Keittiön hana vuotaa, ja siksi kirjoitan teille.",
+            "Koska keittiön hana vuotaa, kirjoitan teille."
+          ],
+          "traps": [
+            {
+              "text_fi": "Kirjoitan teille, joten keittiön hana vuotaa.",
+              "why_uk": "joten відкриває наслідок. Виходить, що кран протікає через твій лист."
+            }
+          ],
+          "why_uk": "Чому пишу? koska."
+        },
+        {
+          "a_fi": "Olen kotona vasta viideltä.",
+          "b_fi": "Korjaaja voi tulla illalla.",
+          "say_uk": "Я буду вдома лише о п'ятій, тож майстер може прийти ввечері.",
+          "links_fi": [
+            "koska",
+            "sillä",
+            "joten",
+            "siksi",
+            "sen vuoksi",
+            "sen takia"
+          ],
+          "answer_fi": "Olen kotona vasta viideltä, joten korjaaja voi tulla illalla.",
+          "also_fi": [
+            "Olen kotona vasta viideltä. Siksi korjaaja voi tulla illalla."
+          ],
+          "accepted_alternatives_fi": [
+            "Minä olen kotona vasta viideltä, joten korjaaja voi tulla illalla.",
+            "Koska olen kotona vasta viideltä, korjaaja voi tulla illalla.",
+            "Korjaaja voi tulla illalla, koska olen kotona vasta viideltä.",
+            "Korjaaja voi tulla illalla, sillä olen kotona vasta viideltä."
+          ],
+          "why_uk": "Що з того? joten."
+        },
+        {
+          "a_fi": "Haluaisin tietää…",
+          "b_fi": "Korjaus kuuluu vuokraan.",
+          "say_uk": "Я хотів (хотіла) б знати, чи входить ремонт у вартість оренди.",
+          "links_fi": [],
+          "answer_fi": "Haluaisin tietää, kuuluuko korjaus vuokraan.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Haluaisin tietää, sisältyykö korjaus vuokraan.",
+            "Minä haluaisin tietää, sisältyykö korjaus vuokraan.",
+            "Minä haluaisin tietää, kuuluuko korjaus vuokraan."
+          ],
+          "traps": [
+            {
+              "text_fi": "Haluaisin tietää, jos korjaus kuuluu vuokraan.",
+              "why_uk": "jos – це «якщо». «Чи» показує -ko на дієслові, яке стає першим."
+            }
+          ],
+          "why_uk": "Чи входить? kuuluu + ko."
+        },
+        {
+          "a_fi": "En vastaa puhelimeen.",
+          "b_fi": "Lähettäkää tekstiviesti.",
+          "say_uk": "Якщо я не відповім на дзвінок, надішліть повідомлення.",
+          "links_fi": [
+            "jos",
+            "ellei"
+          ],
+          "answer_fi": "Jos en vastaa puhelimeen, lähettäkää tekstiviesti.",
+          "also_fi": [
+            "Lähettäkää tekstiviesti, jos en vastaa puhelimeen."
+          ],
+          "accepted_alternatives_fi": [
+            "Ellen vastaa puhelimeen, lähettäkää tekstiviesti.",
+            "Lähettäkää tekstiviesti, ellen vastaa puhelimeen.",
+            "Jos en vastaa puhelimeen, niin lähettäkää tekstiviesti.",
+            "Jos minä en vastaa puhelimeen, lähettäkää tekstiviesti.",
+            "Jos minä en vastaa puhelimeen, niin lähettäkää tekstiviesti."
+          ],
+          "why_uk": "За якої умови? jos."
+        },
+        {
+          "a_fi": "Toivon…",
+          "b_fi": "Asia järjestyy pian.",
+          "say_uk": "Сподіваюся, що все скоро владнається.",
+          "links_fi": [
+            "että"
+          ],
+          "answer_fi": "Toivon, että asia järjestyy pian.",
+          "also_fi": [],
+          "accepted_alternatives_fi": [
+            "Toivon, että asia järjestyisi pian.",
+            "Minä toivon, että asia järjestyy pian.",
+            "Minä toivon, että asia järjestyisi pian."
+          ],
+          "traps": [
+            {
+              "text_fi": "Toivon, jotta asia järjestyy pian.",
+              "why_uk": "Після toivon стоїть зміст надії: että."
+            }
+          ],
+          "why_uk": "На що сподіваюся? että."
+        }
+      ],
+      "text": {
+        "prompt_uk": "Повідомлення колезі про зміну. Думки зрозумілі, але не пов'язані. Для кожного місця спитай: чому? за якої умови? навіщо?",
+        "rough_fi": "Hei Kari!\nPerjantain työvuoro ei sovi minulle. Minulla on hammaslääkäri kello 14. Voinko vaihtaa vuoron? Voin tulla lauantaina. Se sopii sinulle. Kerro vastauksesi huomenna. Voin suunnitella viikonloppua.\nTerveisin Denys",
+        "model_fi": "Hei Kari!\nPerjantain työvuoro ei sovi minulle, koska minulla on hammaslääkäri kello 14. Voinko vaihtaa vuoron? Voin tulla lauantaina, jos se sopii sinulle. Kerro vastauksesi huomenna, jotta voin suunnitella viikonloppua.\nTerveisin Denys",
+        "marks_fi": [
+          "koska",
+          "jos",
+          "jotta"
+        ],
+        "checks_uk": [
+          "Чи зрозуміло, чому п'ятниця не підходить?",
+          "Чи видно, що субота – це пропозиція, а не рішення?",
+          "Чи питання лишилося коротким і помітним?"
+        ]
+      },
+      "delayed_check": {
+        "pairs": [
+          {
+            "a_fi": "En pääse huomenna kurssille.",
+            "b_fi": "Minulla on työhaastattelu.",
+            "say_uk": "Я завтра не зможу прийти на курс, бо маю співбесіду.",
+            "links_fi": [
+              "koska",
+              "sillä",
+              "joten",
+              "siksi",
+              "sen vuoksi",
+              "sen takia"
+            ],
+            "answer_fi": "En pääse huomenna kurssille, koska minulla on työhaastattelu.",
+            "also_fi": [
+              "Minulla on työhaastattelu, joten en pääse huomenna kurssille."
+            ],
+            "accepted_alternatives_fi": [
+              "En pääse huomenna kurssille, sillä minulla on työhaastattelu.",
+              "Minä en pääse huomenna kurssille, koska minulla on työhaastattelu.",
+              "Minä en pääse huomenna kurssille, sillä minulla on työhaastattelu.",
+              "Koska minulla on työhaastattelu, en pääse huomenna kurssille.",
+              "Minulla on huomenna työhaastattelu, joten en pääse kurssille.",
+              "Minulla on työhaastattelu. Siksi en pääse huomenna kurssille."
+            ],
+            "why_uk": "Чому? koska."
+          },
+          {
+            "a_fi": "Palautan kirjat.",
+            "b_fi": "Kirjasto aukeaa.",
+            "say_uk": "Я поверну книжки, коли відчиниться бібліотека.",
+            "links_fi": [
+              "kun"
+            ],
+            "answer_fi": "Palautan kirjat, kun kirjasto aukeaa.",
+            "also_fi": [
+              "Kun kirjasto aukeaa, palautan kirjat."
+            ],
+            "accepted_alternatives_fi": [
+              "Palautan kirjat, kun kirjasto avataan.",
+              "Palautan kirjat, kun kirjasto avautuu.",
+              "Minä palautan kirjat, kun kirjasto aukeaa.",
+              "Minä palautan kirjat, kun kirjasto avataan.",
+              "Minä palautan kirjat, kun kirjasto avautuu."
+            ],
+            "traps": [
+              {
+                "text_fi": "Kirjasto aukeaa, kun palautan kirjat.",
+                "why_uk": "Тут навпаки: бібліотека відчиниться, коли ти повернеш книжки."
+              }
+            ],
+            "why_uk": "Коли? kun."
+          },
+          {
+            "a_fi": "Voisitteko kertoa…",
+            "b_fi": "Paikkoja on vielä jäljellä.",
+            "say_uk": "Чи не могли б ви сказати, чи ще лишилися місця?",
+            "links_fi": [],
+            "answer_fi": "Voisitteko kertoa, onko paikkoja vielä jäljellä?",
+            "also_fi": [
+              "Voisitteko kertoa, onko vielä paikkoja jäljellä?"
+            ],
+            "accepted_alternatives_fi": [
+              "Voisitteko te kertoa, onko paikkoja vielä jäljellä?",
+              "Voisitteko kertoa, onko vielä paikkoja?"
+            ],
+            "traps": [
+              {
+                "text_fi": "Voisitteko kertoa, jos paikkoja on vielä jäljellä?",
+                "why_uk": "jos – це «якщо». «Чи» показує -ko на дієслові, яке стає першим."
+              }
+            ],
+            "why_uk": "Чи лишилися? on + ko."
+          }
+        ],
+        "own_prompt_uk": "Напиши сусідам коротке повідомлення: у тебе в суботу гості. Поясни, чому буде гучно, до котрої години, і попроси сказати, якщо це заважатиме."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:a5579c44ab11d0662174fdb59cd90f5150fa60d1ba69c5c8fe1a54e60456a63a"
+      }
+    },
+    {
+      "id": "li-sekoitus-mielipide",
+      "level": "B1+",
+      "title_uk": "Мішанка: твоя думка",
+      "focus_uk": "причина, ще одна причина, заперечення собі, висновок",
+      "mixed": true,
+      "examples": [
+        {
+          "text_fi": "Pyöräily on hyvä tapa liikkua, koska se ei saastuta.",
+          "link_fi": "koska",
+          "gloss_uk": "Велосипед – добрий спосіб пересування, бо він не забруднює довкілля."
+        },
+        {
+          "text_fi": "Pyöräily on terveellistä. Lisäksi se on halpaa.",
+          "link_fi": "Lisäksi",
+          "gloss_uk": "Їздити велосипедом корисно. Крім того, це дешево."
+        },
+        {
+          "text_fi": "Talvella pyöräily on kuitenkin vaikeaa.",
+          "link_fi": "kuitenkin",
+          "gloss_uk": "Однак узимку велосипедом їздити важко."
+        }
+      ],
+      "rule_uk": "Думка тримається на кроках: твердження → koska (причина) → lisäksi (ще одна) → vaikka або kuitenkin (що кажуть проти) → siksi (висновок).\n\nНа кожен крок досить одного слова. Багато сполучників не роблять текст кращим: читач має бачити, як думка рухається, а не самі слова-зв'язки.\n\nlisäksi і siksi зазвичай починають нове речення.",
+      "pairs": [
+        {
+          "a_fi": "Julkinen liikenne on tärkeää.",
+          "b_fi": "Kaikilla ei ole autoa.",
+          "say_uk": "Громадський транспорт важливий, бо не в усіх є машина.",
+          "links_fi": [
+            "koska",
+            "sillä",
+            "joten",
+            "siksi",
+            "sen vuoksi",
+            "sen takia"
+          ],
+          "answer_fi": "Julkinen liikenne on tärkeää, koska kaikilla ei ole autoa.",
+          "also_fi": [
+            "Kaikilla ei ole autoa, joten julkinen liikenne on tärkeää."
+          ],
+          "accepted_alternatives_fi": [
+            "Julkinen liikenne on tärkeää, sillä kaikilla ei ole autoa.",
+            "Koska kaikilla ei ole autoa, julkinen liikenne on tärkeää.",
+            "Kaikilla ei ole autoa. Siksi julkinen liikenne on tärkeää."
+          ],
+          "traps": [
+            {
+              "text_fi": "Julkinen liikenne on tärkeää, joten kaikilla ei ole autoa.",
+              "why_uk": "joten відкриває наслідок. Виходить, що машин немає через автобуси."
+            }
+          ],
+          "why_uk": "Причина твердження: koska."
+        },
+        {
+          "a_fi": "Etätyö säästää aikaa.",
+          "b_fi": "Se vähentää liikennettä.",
+          "say_uk": "Дистанційна робота заощаджує час. Крім того, вона зменшує рух на дорогах.",
+          "links_fi": [
+            "lisäksi",
+            "ja"
+          ],
+          "answer_fi": "Etätyö säästää aikaa. Lisäksi se vähentää liikennettä.",
+          "also_fi": [
+            "Etätyö säästää aikaa ja vähentää liikennettä."
+          ],
+          "accepted_alternatives_fi": [
+            "Etätyö säästää aikaa, ja se vähentää liikennettä.",
+            "Etätyö säästää aikaa, ja se vähentää myös liikennettä.",
+            "Etätyö säästää aikaa, ja lisäksi se vähentää liikennettä.",
+            "Etätyö säästää aikaa, ja lisäksi se vähentää myös liikennettä.",
+            "Etätyö säästää aikaa ja vähentää lisäksi liikennettä.",
+            "Etätyö säästää aikaa ja vähentää myös liikennettä.",
+            "Etätyö säästää aikaa. Se vähentää lisäksi liikennettä.",
+            "Etätyö säästää aikaa. Se vähentää myös liikennettä."
+          ],
+          "why_uk": "Ще один аргумент: lisäksi."
+        },
+        {
+          "a_fi": "Verkko-ostokset ovat käteviä.",
+          "b_fi": "Vaatteita ei voi sovittaa etukäteen.",
+          "say_uk": "Купувати онлайн зручно, однак одяг не можна приміряти заздалегідь.",
+          "links_fi": [
+            "mutta",
+            "vaikka",
+            "kuitenkin",
+            "kuitenkaan",
+            "silti",
+            "siitä huolimatta"
+          ],
+          "answer_fi": "Verkko-ostokset ovat käteviä, mutta vaatteita ei voi sovittaa etukäteen.",
+          "also_fi": [
+            "Verkko-ostokset ovat käteviä. Vaatteita ei kuitenkaan voi sovittaa etukäteen.",
+            "Vaikka verkko-ostokset ovat käteviä, vaatteita ei voi sovittaa etukäteen."
+          ],
+          "accepted_alternatives_fi": [
+            "Verkko-ostokset ovat käteviä, vaikka vaatteita ei voi sovittaa etukäteen.",
+            "Verkko-ostokset ovat käteviä, mutta vaatteita ei kuitenkaan voi sovittaa etukäteen."
+          ],
+          "traps": [
+            {
+              "text_fi": "Verkko-ostokset ovat käteviä. Vaatteita ei kuitenkin voi sovittaa etukäteen.",
+              "why_uk": "Слово вибрано добре, але після заперечення kuitenkin змінюється на kuitenkaan."
+            }
+          ],
+          "why_uk": "Те, що говорить проти: mutta або kuitenkaan."
+        },
+        {
+          "a_fi": "Liikunta parantaa unta.",
+          "b_fi": "Lapset tarvitsevat sitä joka päivä.",
+          "say_uk": "Фізична активність покращує сон. Тому діти потребують її щодня.",
+          "links_fi": [
+            "koska",
+            "sillä",
+            "joten",
+            "siksi",
+            "sen vuoksi",
+            "sen takia"
+          ],
+          "answer_fi": "Liikunta parantaa unta. Siksi lapset tarvitsevat sitä joka päivä.",
+          "also_fi": [
+            "Liikunta parantaa unta, joten lapset tarvitsevat sitä joka päivä.",
+            "Lapset tarvitsevat liikuntaa joka päivä, koska se parantaa unta."
+          ],
+          "accepted_alternatives_fi": [
+            "Liikunta parantaa unta. Siksi lapset tarvitsevat liikuntaa joka päivä.",
+            "Liikunta parantaa unta. Sen vuoksi lapset tarvitsevat sitä joka päivä.",
+            "Liikunta parantaa unta. Sen vuoksi lapset tarvitsevat liikuntaa joka päivä.",
+            "Liikunta parantaa unta. Sen takia lapset tarvitsevat sitä joka päivä.",
+            "Liikunta parantaa unta. Sen takia lapset tarvitsevat liikuntaa joka päivä.",
+            "Liikunta parantaa unta, ja siksi lapset tarvitsevat sitä joka päivä.",
+            "Liikunta parantaa unta, ja siksi lapset tarvitsevat liikuntaa joka päivä.",
+            "Liikunta parantaa unta, ja sen vuoksi lapset tarvitsevat sitä joka päivä.",
+            "Liikunta parantaa unta, ja sen vuoksi lapset tarvitsevat liikuntaa joka päivä.",
+            "Liikunta parantaa unta, ja sen takia lapset tarvitsevat sitä joka päivä.",
+            "Liikunta parantaa unta, ja sen takia lapset tarvitsevat liikuntaa joka päivä.",
+            "Liikunta parantaa unta, joten lapset tarvitsevat liikuntaa joka päivä.",
+            "Koska liikunta parantaa unta, lapset tarvitsevat sitä joka päivä.",
+            "Lapset tarvitsevat liikuntaa joka päivä, sillä se parantaa unta."
+          ],
+          "why_uk": "Висновок: siksi."
+        },
+        {
+          "a_fi": "Kielikurssi on kallis.",
+          "b_fi": "Se kannattaa käydä.",
+          "say_uk": "Хоча мовний курс дорогий, його варто пройти.",
+          "links_fi": [
+            "mutta",
+            "vaikka",
+            "kuitenkin",
+            "kuitenkaan",
+            "silti",
+            "siitä huolimatta"
+          ],
+          "answer_fi": "Vaikka kielikurssi on kallis, se kannattaa käydä.",
+          "also_fi": [
+            "Kielikurssi on kallis, mutta se kannattaa käydä.",
+            "Kielikurssi kannattaa käydä, vaikka se on kallis."
+          ],
+          "accepted_alternatives_fi": [
+            "Vaikka kielikurssi on kallis, se kannattaa silti käydä.",
+            "Kielikurssi on kallis, mutta se kannattaa silti käydä.",
+            "Kielikurssi on kallis, mutta se kannattaa kuitenkin käydä.",
+            "Kielikurssi on kallis. Se kannattaa silti käydä.",
+            "Kielikurssi on kallis. Se kannattaa kuitenkin käydä.",
+            "Kielikurssi on kallis. Silti se kannattaa käydä."
+          ],
+          "traps": [
+            {
+              "text_fi": "Vaikka kielikurssi on kallis, mutta se kannattaa käydä.",
+              "why_uk": "Після vaikka слово mutta не потрібне: «хоча» вже сказано."
+            }
+          ],
+          "why_uk": "Те, що могло б завадити: vaikka."
+        }
+      ],
+      "text": {
+        "prompt_uk": "Думка про бібліотеки: усі аргументи є, але вони стоять поруч, як список. Покажи причину, другий аргумент, заперечення й висновок.",
+        "rough_fi": "Mielestäni kirjastot ovat tärkeitä. Ne ovat kaikille ilmaisia. Kirjastossa voi lukea ja opiskella. Siellä voi tavata ihmisiä. Monet lukevat nykyään puhelimesta. Paperikirjoja tarvitaan yhä. Kirjastojen rahoitusta ei pitäisi leikata.",
+        "model_fi": "Mielestäni kirjastot ovat tärkeitä, koska ne ovat kaikille ilmaisia. Kirjastossa voi lukea ja opiskella. Lisäksi siellä voi tavata ihmisiä. Vaikka monet lukevat nykyään puhelimesta, paperikirjoja tarvitaan yhä. Siksi kirjastojen rahoitusta ei pitäisi leikata.",
+        "marks_fi": [
+          "koska",
+          "Lisäksi",
+          "Vaikka",
+          "Siksi"
+        ],
+        "checks_uk": [
+          "Чи видно, де причина, а де висновок?",
+          "Чи є місце, де ти зважаєш на думку інших?",
+          "Чи кожне слово-зв'язка справді щось каже?"
+        ]
+      },
+      "delayed_check": {
+        "pairs": [
+          {
+            "a_fi": "Kesäaika tuntuu monesta turhalta.",
+            "b_fi": "Kelloja siirretään yhä.",
+            "say_uk": "Хоча літній час багатьом здається зайвим, годинники досі переводять.",
+            "links_fi": [
+              "mutta",
+              "vaikka",
+              "kuitenkin",
+              "kuitenkaan",
+              "silti",
+              "siitä huolimatta"
+            ],
+            "answer_fi": "Vaikka kesäaika tuntuu monesta turhalta, kelloja siirretään yhä.",
+            "also_fi": [
+              "Kesäaika tuntuu monesta turhalta, mutta kelloja siirretään yhä."
+            ],
+            "accepted_alternatives_fi": [
+              "Kelloja siirretään yhä, vaikka kesäaika tuntuu monesta turhalta.",
+              "Kesäaika tuntuu monesta turhalta. Kelloja siirretään silti yhä.",
+              "Kesäaika tuntuu monesta turhalta. Kelloja siirretään kuitenkin yhä.",
+              "Kesäaika tuntuu monesta turhalta. Silti kelloja siirretään yhä.",
+              "Vaikka kesäaika tuntuu monesta turhalta, kelloja siirretään silti yhä."
+            ],
+            "traps": [
+              {
+                "text_fi": "Vaikka kesäaika tuntuu monesta turhalta, mutta kelloja siirretään yhä.",
+                "why_uk": "Після vaikka слово mutta не потрібне."
+              }
+            ],
+            "why_uk": "Те, що могло б завадити: vaikka."
+          },
+          {
+            "a_fi": "Ruokahävikkiä pitää vähentää.",
+            "b_fi": "Se kuormittaa ympäristöä.",
+            "say_uk": "Харчових відходів має бути менше, бо вони шкодять довкіллю.",
+            "links_fi": [
+              "koska",
+              "sillä",
+              "joten",
+              "siksi",
+              "sen vuoksi",
+              "sen takia"
+            ],
+            "answer_fi": "Ruokahävikkiä pitää vähentää, koska se kuormittaa ympäristöä.",
+            "also_fi": [
+              "Ruokahävikki kuormittaa ympäristöä, joten sitä pitää vähentää."
+            ],
+            "accepted_alternatives_fi": [
+              "Ruokahävikkiä pitää vähentää, sillä se kuormittaa ympäristöä.",
+              "Koska ruokahävikki kuormittaa ympäristöä, sitä pitää vähentää.",
+              "Ruokahävikki kuormittaa ympäristöä. Siksi sitä pitää vähentää."
+            ],
+            "traps": [
+              {
+                "text_fi": "Ruokahävikkiä pitää vähentää, joten se kuormittaa ympäristöä.",
+                "why_uk": "joten відкриває наслідок. Виходить, що відходи шкодять довкіллю через те, що їх треба зменшувати."
+              }
+            ],
+            "why_uk": "Причина: koska."
+          },
+          {
+            "a_fi": "Taloyhtiön sauna on halpa.",
+            "b_fi": "Siellä tapaa naapureita.",
+            "say_uk": "Спільна сауна дешева. Крім того, там зустрічаєш сусідів.",
+            "links_fi": [
+              "lisäksi",
+              "ja"
+            ],
+            "answer_fi": "Taloyhtiön sauna on halpa. Lisäksi siellä tapaa naapureita.",
+            "also_fi": [
+              "Taloyhtiön sauna on halpa, ja siellä tapaa naapureita."
+            ],
+            "accepted_alternatives_fi": [
+              "Taloyhtiön sauna on halpa, ja siellä tapaa myös naapureita.",
+              "Taloyhtiön sauna on halpa, ja lisäksi siellä tapaa naapureita.",
+              "Taloyhtiön sauna on halpa, ja lisäksi siellä tapaa myös naapureita.",
+              "Taloyhtiön sauna on halpa. Siellä tapaa lisäksi naapureita.",
+              "Taloyhtiön sauna on halpa. Siellä tapaa myös naapureita."
+            ],
+            "why_uk": "Ще один аргумент: lisäksi."
+          }
+        ],
+        "own_prompt_uk": "Напиши свою думку трьома-п'ятьма реченнями: чи потрібні школярам телефони на уроках? Дай причину, одне «однак» і висновок."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-23-ajatukset",
+        "content_hash": "sha256:6c578ee1278588719884cbd07b76344fe4b5144a2133c73f249b1d2c356de055"
+      }
+    }
+  ]
+}

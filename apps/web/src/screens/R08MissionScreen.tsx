@@ -1,12 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceR08, choosesForm, completeMission, createR08Trial, discoveryModeNow, discoveryStatus, dueCards, inputOutcomes, isGovernment, localDate, restoreInputDraft, r08Draft, r08MeaningOf, r08MissionResult, r08ContrastSet, r08SameMeaning, r08SeenSentence, r08SentenceNow, r08SentenceOf, r08View, restoreR08Draft, restoreStemDraft, stemOutcomes,
-  R08_CHOICE_UK, R08_FAMILY_UK, type InputMode, type InputSet, type LearnerState, type R08Event, type R08Session, type R08Task, type StemMode, type StemSet } from "@hospodar/domain";
+import { advanceR08, choosesForm, completeMission, createR08Trial, discoveryModeNow, discoveryStatus, dueCards, inputOutcomes, isGovernment, localDate, restoreInputDraft, linkOutcomes, r08Draft, r08MeaningOf, r08MissionResult, r08ContrastSet, r08SameMeaning, r08SeenSentence, r08SentenceNow, r08SentenceOf, r08View, restoreLinkDraft, restoreR08Draft, restoreStemDraft, stemOutcomes,
+  R08_CHOICE_UK, R08_FAMILY_UK, type InputMode, type InputSet, type LearnerState, type LinkMode, type LinkSet, type R08Event, type R08Session, type R08Task, type StemMode, type StemSet } from "@hospodar/domain";
 import { learnerR08Sentences, learnerR08Tasks, r08TaskNow } from "../content/r08.ts";
 import { inputByEar, inputSets } from "../content/structuredInput.ts";
+import { linkSets } from "../content/linkIdeas.ts";
 import { governmentSets, objectSets, placeSets, STEM_GROUPS, stemSets, wordSets } from "../content/stemForms.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
-import { inputDrafts, r08Drafts, stemDrafts } from "../storage/practiceDrafts.ts";
+import { inputDrafts, linkDrafts, r08Drafts, stemDrafts } from "../storage/practiceDrafts.ts";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
@@ -16,17 +17,19 @@ import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { Uk } from "./DiscoveryScreen.tsx";
 import { InputReread, meaningUk, StructuredInputRun } from "./StructuredInputRun.tsx";
 import { StemReread, StemRun } from "./StemRun.tsx";
+import { LinkReread, LinkRun } from "./LinkRun.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 /** A learner run saves through the ordinary mission store; a reviewer preview has none and records nothing. */
 export interface R08Saving { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null }
-/** The six groups of the list. */
-type Group = "input" | "stem" | "place" | "rektio" | "object" | "form";
+/** The seven groups of the list. */
+type Group = "input" | "stem" | "place" | "rektio" | "object" | "form" | "link";
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 /**
- * «Форма і значення»: six groups — understand what an ending says, build the word in front of it, build the form of a place
- * from its two decisions, recall the case a verb asks for, choose the form of the object, then decide and write the form a meaning needs.
+ * «Форма і значення»: seven groups — understand what an ending says, build the word in front of it, build the form of a place
+ * from its two decisions, recall the case a verb asks for, choose the form of the object, then decide and write the form a meaning needs, and at
+ * last join two thoughts into one sentence.
  * - «Що вирішує закінчення» (structured-input-grammar): sets of sentences whose meaning only one ending decides, read or
  *   heard; a day-7 check on new sentences (StructuredInputRun.tsx).
  * - «Основа слова» (finnish-morph-contrast): the ending is given, the stem changes (kauppa → kaupassa); a day-7 check on
@@ -39,6 +42,8 @@ const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAIL
  *   form of the object – negation, an amount, an action going on, a whole thing done, a request; day-7 check on new sentences.
  * - «Значення → форма» (R03/R08; explicit-context-grammar, finnish-morph-contrast): the proofread meaning → form tasks. A
  *   row is new, unfinished, due again today (1/3/7/14/30 after a wrong first form) or done.
+ * - «Зв'язати думки» (explicit-context-grammar, yki-constructive-alignment, writing-revision; R04 coherence): two short
+ *   sentences become one, then a choppy text is edited; day-7 check on new pairs (LinkRun.tsx).
  */
 export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, workshop }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
   initialId?: string | null;
@@ -57,23 +62,35 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
   });
   const [stemRead, setStemRead] = useState<StemSet | null>(() => { const s = workshop ? wordSets.find(x => x.id === initialId) : null; return s && !discoveryModeNow(statusOf(s)) ? s : null; });
   const [reread, setReread] = useState<InputSet | null>(() => { const s = workshop ? inputSets.find(x => x.id === initialId) : null; return s && !discoveryModeNow(statusOf(s)) ? s : null; });
+  const [link, setLink] = useState<{ set: LinkSet; mode: LinkMode } | null>(() => {
+    const set = linkSets.find(s => s.id === initialId), mode = set ? discoveryModeNow(statusOf(set)) : null;
+    return set && mode ? { set, mode } : null;
+  });
+  const [linkRead, setLinkRead] = useState<LinkSet | null>(() => { const s = workshop ? linkSets.find(x => x.id === initialId) : null; return s && !discoveryModeNow(statusOf(s)) ? s : null; });
   const [byEar, setByEar] = useState(false);                                  // the learner's choice on this screen; not stored
   const [last, setLast] = useState<Group | null>(null);
-  useSubScreen(stem ? `stem:${stem.set.id}` : stemRead ? `stem:${stemRead.id}` : run ? `input:${run.set.id}` : reread ? `input:${reread.id}` : open ? `r08:${open.id}` : "list");
+  useSubScreen(link ? `link:${link.set.id}` : linkRead ? `link:${linkRead.id}` : stem ? `stem:${stem.set.id}` : stemRead ? `stem:${stemRead.id}` : run ? `input:${run.set.id}` : reread ? `input:${reread.id}` : open ? `r08:${open.id}` : "list");
   // A finished run is a grammar mission: its card (kept beyond the recent history) or its record marks it as done.
   const known = new Set([...Object.keys(snapshot.state.cards), ...snapshot.state.attempts.map(a => a.taskId)]);
   const due = new Set(dueCards(snapshot.state, today).map(c => c.id));
   // Only a draft that would really be restored counts as unfinished (not one left behind by a run already saved).
-  const stored = r08Drafts.read(), storedInput = inputDrafts.read(), storedStem = stemDrafts.read();
+  const stored = r08Drafts.read(), storedInput = inputDrafts.read(), storedStem = stemDrafts.read(), storedLink = linkDrafts.read();
   const unfinished = new Set([...learnerR08Tasks.filter(t => restoreR08Draft(stored[t.id], r08TaskNow(t, snapshot.state, draftOf(stored[t.id])), snapshot.state.attempts)).map(t => t.id),
     ...inputSets.filter(s => restoreInputDraft(storedInput[s.id], s, snapshot.state, today)).map(s => s.id),
-    ...wordSets.filter(s => restoreStemDraft(storedStem[s.id], s, snapshot.state, today)).map(s => s.id)]);
+    ...wordSets.filter(s => restoreStemDraft(storedStem[s.id], s, snapshot.state, today)).map(s => s.id),
+    ...linkSets.filter(s => restoreLinkDraft(storedLink[s.id], s, snapshot.state, today)).map(s => s.id)]);
   const rank = (t: R08Task) => unfinished.has(t.id) ? 0 : due.has(t.id) ? 1 : !known.has(t.id) ? 2 : 3;
   const ordered = [...learnerR08Tasks].sort((a, b) => rank(a) - rank(b));
   const inputRank = (s: { id: string }) => { const st = statusOf(s).state; return unfinished.has(s.id) ? 0 : st === "due" ? 1 : st === "new" ? 2 : st === "waiting" ? 3 : 4; };
   const sets = [...inputSets].sort((a, b) => inputRank(a) - inputRank(b));
-  const inOrder = (list: readonly StemSet[]) => [...list].sort((a, b) => inputRank(a) - inputRank(b) || Number(!!a.mixed) - Number(!!b.mixed));
-  const stems = inOrder(stemSets), rektio = inOrder(governmentSets), objects = inOrder(objectSets), places = inOrder(placeSets);
+  const inOrder = <S extends { id: string; mixed?: boolean }>(list: readonly S[]) => [...list].sort((a, b) => inputRank(a) - inputRank(b) || Number(!!a.mixed) - Number(!!b.mixed));
+  const stems = inOrder(stemSets), rektio = inOrder(governmentSets), objects = inOrder(objectSets), places = inOrder(placeSets), links = inOrder(linkSets);
+  if (link) {
+    const next = links.find(s => s.id !== link.set.id && inputRank(s) < 3) ?? null;
+    return <LinkRun key={`${link.set.id}:${link.mode}`} set={link.set} mode={link.mode} preview={false} onExit={workshop ? workshop.onBack : () => setLink(null)} exitLabel={workshop?.label}
+      saving={{ repository, snapshot, onSaved, onNext: next && !workshop ? () => setLink({ set: next, mode: discoveryModeNow(statusOf(next)) ?? "discover" }) : null }} />;
+  }
+  if (linkRead) return <LinkReread set={linkRead} status={statusOf(linkRead)} state={snapshot.state} onExit={workshop ? workshop.onBack : () => setLinkRead(null)} exitLabel={workshop?.label} />;
   if (stem) {
     const next = (isGovernment(stem.set) ? rektio : stem.set.part === "object" ? objects : stem.set.part === "place" ? places : stems).find(s => s.id !== stem.set.id && inputRank(s) < 3) ?? null;
     return <StemRun key={`${stem.set.id}:${stem.mode}`} set={stem.set} mode={stem.mode} preview={false} onExit={workshop ? workshop.onBack : () => setStem(null)} exitLabel={workshop?.label}
@@ -92,8 +109,8 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
       saving={{ repository, snapshot, onSaved, onNext: next ? () => setOpen(next) : null }} />;
   }
   // One group at a time: the one the learner came back from, else understanding first; a group with something due or unfinished is always open.
-  const busy: Record<Group, boolean> = { input: sets.some(s => inputRank(s) < 2), stem: stems.some(s => inputRank(s) < 2), place: places.some(s => inputRank(s) < 2), rektio: rektio.some(s => inputRank(s) < 2), object: objects.some(s => inputRank(s) < 2), form: ordered.some(t => rank(t) < 2) };
-  const first: Group = sets.some(s => inputRank(s) === 2) ? "input" : stems.some(s => inputRank(s) === 2) ? "stem" : places.some(s => inputRank(s) === 2) ? "place" : rektio.some(s => inputRank(s) === 2) ? "rektio" : objects.some(s => inputRank(s) === 2) ? "object" : "form";
+  const busy: Record<Group, boolean> = { input: sets.some(s => inputRank(s) < 2), stem: stems.some(s => inputRank(s) < 2), place: places.some(s => inputRank(s) < 2), rektio: rektio.some(s => inputRank(s) < 2), object: objects.some(s => inputRank(s) < 2), form: ordered.some(t => rank(t) < 2), link: links.some(s => inputRank(s) < 2) };
+  const first: Group = sets.some(s => inputRank(s) === 2) ? "input" : stems.some(s => inputRank(s) === 2) ? "stem" : places.some(s => inputRank(s) === 2) ? "place" : rektio.some(s => inputRank(s) === 2) ? "rektio" : objects.some(s => inputRank(s) === 2) ? "object" : ordered.some(t => rank(t) === 2) || links.length === 0 ? "form" : "link";
   const isOpen = (g: Group) => busy[g] || (last ? last === g : !Object.values(busy).some(Boolean) && first === g);
   const tally = (dueToday: number, done: number) => `${dueToday > 0 ? ` · на сьогодні: ${dueToday}` : ""}${done > 0 ? ` · пройдено ${done}` : ""}`;
   const inputNote = (s: InputSet) => {
@@ -113,6 +130,15 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     if (st.state === "waiting") return `перевірка на нових ${choosesForm(s) ? "реченнях" : "словах"} — ${whenUk(st.opens, today)}`;
     const o = stemOutcomes(s.id, snapshot.state.attempts).check;
     return o ? `пройдено · через тиждень з першої спроби: ${o.right} з ${o.of}` : "пройдено";
+  };
+  const linkNote = (s: LinkSet) => {
+    const st = statusOf(s);
+    if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
+    if (st.state === "new") return "ще не пройдено";
+    if (st.state === "due") return "перевірка сьогодні: нові пари, без правила";
+    if (st.state === "waiting") return `перевірка на нових парах — ${whenUk(st.opens, today)}`;
+    const o = linkOutcomes(s.id, snapshot.state.attempts).check;
+    return o ? `пройдено · через тиждень збіглося з ключем: ${o.right} з ${o.of}` : "пройдено";
   };
   const wordRows = (list: readonly StemSet[], group: Group, label: string) => (
     <ul className="choices" aria-label={label}>
@@ -134,7 +160,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
       <Eyebrow accent="grammar">Навчання · граматика</Eyebrow>
       <h1 id="r08-list-title">Форма і значення</h1>
       <p>Одне закінчення змінює те, що сказано, а перед ним часто змінюється й саме слово. Спершу навчися це помічати, потім пиши форму без підказки.</p>
-      <TrustNote many of={[...inputSets, ...wordSets, ...learnerR08Tasks]}>Твій текст у кінці не оцінюється автоматично.</TrustNote>
+      <TrustNote many of={[...inputSets, ...wordSets, ...learnerR08Tasks, ...linkSets]}>Твій текст у кінці не оцінюється автоматично.</TrustNote>
       {sets.length > 0 && (
         <details className="part-rest" open={isOpen("input")} data-testid="meaning-input">
           <summary><span>Що вирішує закінчення · {countUk(sets.length, ["набір", "набори", "наборів"])}{tally(sets.filter(s => inputRank(s) === 1).length, sets.filter(s => statusOf(s).state === "done").length)}</span></summary>
@@ -207,6 +233,25 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
           ))}
         </ul>
       </details>
+      {links.length > 0 && (
+        <details className="part-rest" open={isOpen("link")} data-testid="meaning-link">
+          <summary><span>Зв'язати думки · {countUk(links.length, ["набір", "набори", "наборів"])}{tally(links.filter(s => inputRank(s) === 1).length, links.filter(s => statusOf(s).state === "done").length)}</span></summary>
+          <p className="muted">Дві короткі думки — одне речення: чому, хоча, коли, якщо, щоб, чи, який. Потім зв'язуєш цілий текст. Через 7 днів — три нові пари.</p>
+          <ul className="choices" aria-label="Зв'язати думки">
+            {links.map(s => {
+              const st = statusOf(s), runs = unfinished.has(s.id) || discoveryModeNow(st) !== null;
+              return (
+                <li key={s.id}><button type="button" className="choice" data-opens={`link:${s.id}`}
+                  onClick={() => { setLast("link"); if (runs) setLink({ set: s, mode: discoveryModeNow(st) ?? "discover" }); else setLinkRead(s); }}>
+                  <span>{s.title_uk}</span>
+                  {(st.state === "waiting" || st.state === "done") && <span className="choice-uk"><Uk text={s.focus_uk} /></span>}   {/* the focus names the links: only after the first run */}
+                  <small>{s.level} · {linkNote(s)}{runs ? "" : " · переглянути речення і правило"}</small>
+                </button></li>
+              );
+            })}
+          </ul>
+        </details>
+      )}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );
