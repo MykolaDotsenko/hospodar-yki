@@ -744,6 +744,19 @@ mark.dg-shared { background: var(--surface-subtle); color: var(--ink); border-bo
 .call-did { margin-top: var(--space-sm); display: flex; flex-wrap: wrap; column-gap: var(--space-md); }
 .call-did legend { width: 100%; }
 .call-did .radio + .radio { margin-top: 0; }   /* three short answers on one line, at one height */
+/* A task from the exam's point of view: the instruction and the letter it comes with, then what each place of it asks for */
+.task-text { padding-block: var(--space-sm); border-block: 1px solid var(--stroke); font-size: 1.1rem; max-width: 34em; }
+.task-text p { margin: 0; }
+.task-text blockquote { margin: var(--space-md) 0 0; padding: var(--space-md); background: var(--surface-subtle); }
+.task-marks { border-top: 1px solid var(--stroke); }
+.task-marks legend { padding-top: var(--space-sm); }
+.task-marks .radio { border-bottom: 1px solid var(--stroke); }
+.task-marks .radio + .radio { margin-top: 0; }
+.task-key { padding: 0; list-style: none; }
+.task-key > li { padding-block: var(--space-sm); border-bottom: 1px solid var(--stroke); }
+.task-key > li > p { margin: 0; }
+.task-key > li > p[lang="fi"] { font-size: 1.1rem; }
+.task-take-uk { display: block; color: var(--muted); }
 .btn[aria-disabled="true"] { cursor: default; background: var(--surface-subtle); color: var(--muted); border-color: var(--stroke); }
 .discovery-rule { white-space: pre-line; }   /* a longer rule is stored in short paragraphs */
 .fi-affix { white-space: nowrap; }   /* an ending such as «-a/-ä» never breaks at its hyphen */

@@ -9610,6 +9610,75 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-tehtavat",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-tehtavat.md",
+      "not_checked_uk": "Перевірено 24 завдання для письма у двох читаннях: вказівки й листи, що саме просять, адресата й тон, можливі та слабші тексти, причини й цитати. Слабший і сильніший текст не порівнювали з оціненими роботами YKI. Назви, ціни й порядок дій вигадані.",
+      "files": [
+        "learning/exercises/b1/exam-prep/writing-tasks-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-uusi-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-tulen-kylaan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-tyopaikan-juhla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-tiedote"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-peruutus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kirpputori"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kadonnut-kirja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-verkkopalvelu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kurssi-peruttu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kasvisruoka"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-verkkokurssi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-parveke"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

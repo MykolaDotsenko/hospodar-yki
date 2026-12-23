@@ -27,6 +27,7 @@ const SCREENS: Screen[] = [
   { name: "linking two thoughts (from writing)", open: nav("writing", async p => { await p.locator("[data-opens^='link:']").click(); }) },
   { name: "dialogue item", open: nav("speaking", async p => { await p.getByRole("button", { name: /Uusi naapuri/ }).first().click(); }) },
   { name: "phone call", open: nav("speaking", async p => { await p.locator("[data-opens^='calls:pc-']").first().click(); }) },
+  { name: "task to text", open: nav("writing", async p => { await p.locator("[data-opens^='tasktext:yt-']").first().click(); }) },
   { name: "told story", open: nav("speaking", async p => { await p.locator("[data-opens^='told:ta-']").first().click(); }) },
   { name: "five situations: start", open: nav("speaking", async p => { await p.getByTestId("dialogue-to-series").click(); }) },
   { name: "five situations: look back", open: nav("practice", async p => {
@@ -284,7 +285,7 @@ test("AC-43 / COG-05: after feedback the single form cue never borrows a skill c
 test("A10-12 page titled (WCAG 2.4.2): every screen names itself in the tab title, never the bare app name; a place adds its own name; one h1 and no skipped heading level", async ({ page }) => {
   test.setTimeout(120_000);
   const expected: Record<string, string> = {
-    "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання", "short recordings": "Коротко на слух", "phone call": "Розмова телефоном", "told story": "Розкажи, як було",
+    "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання", "short recordings": "Коротко на слух", "phone call": "Розмова телефоном", "task to text": "Від завдання до тексту", "told story": "Розкажи, як було",
     "writing item": "Письмо", "dialogue item": "Говоріння", "practice card": "Практика без підказки", "picture mission": "Фото-місії",
     "media library": "Медіатека", "place (Моє господарство)": "Житло та побут · Моє господарство", "workshop (слабкі місця)": "Майстерня слабких місць",
     "diagnostic": "Стартова діагностика", "progress": "Мій прогрес", "my data": "Мої дані", "offline": "Офлайн-доступ",
