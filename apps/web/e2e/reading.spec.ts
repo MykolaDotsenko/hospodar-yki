@@ -10,7 +10,7 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   await expect(page.getByRole("button", { name: /Kirjaston kielikahvila/ })).toBeVisible();
   // EXAM-11: texts used by the mini YKI rehearsals are not offered in LEARN
   await expect(page.getByRole("button", { name: /Taloyhtiön|Asukas|ctx-reading-02/ })).toHaveCount(0);
-  expect(await page.locator(".choices .choice").count()).toBe(7);
+  await expect(page.locator('[data-opens^="text:"]')).toHaveCount(7);                                   // the rows of texts; below them stand the sets of «Кілька текстів разом»
   await page.getByRole("button", { name: /Kirjaston kielikahvila/ }).click();
   await expect(page.locator("mark.evidence-span")).toHaveCount(0);
   await expect(page.getByText("Lyhyt tutustumisharjoitus.", { exact: true })).toHaveCount(0);
