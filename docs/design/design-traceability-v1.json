@@ -10156,6 +10156,10 @@
         {
           "file": "apps/web/e2e/step-focus.spec.ts",
           "contains": "a field touched the moment a new step appears keeps the focus and the typed text: the step puts the focus on its heading as it is drawn, never after the learner has already acted"
+        },
+        {
+          "file": "apps/web/e2e/step-focus.spec.ts",
+          "contains": "a slow device: while a screen still looks for a draft its waiting line holds the focus"
         }
       ],
       "gap": "A data table that scrolls inside its own box (320 px or 200 % text) is then a named, focusable region the arrow keys scroll (WCAG 2.1.1, apps/web/src/ui/ScrollRegion.tsx); the calm-mode switch stays in the header on a phone. Focus order (WCAG 2.4.3): after an in-page action the keyboard focus moves to what the action brought, to the heading of a new (sub-)screen or back to the row of a list instead of falling to <body>. Measured by a slow sweep of the E2E suite at 390 px (each click followed for 220 ms): 671 such events over 214 actions before, 13 over 7 on 19.12 — each while the pressed button is still switched off by its own action (test sound, microphone check, saving for offline, a counted recording, a dictogloss segment) or before the reload after «Оновити зараз»; the focus is back on the button or on the player's row when the action ends. The sweep covers the states the E2E suite walks, not every state of the app. Screen reader (TalkBack/VoiceOver) and real devices not tested."

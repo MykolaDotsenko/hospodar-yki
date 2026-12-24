@@ -80,7 +80,7 @@ import type { StudyArea } from "@hospodar/domain";
 import { useStudyMeter } from "./ui/useStudyMeter.ts";
 import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
 import { flushOnLeave } from "./ui/leaveFlush.ts";
-import { watchSteps } from "./ui/stepStart.ts";
+import { onWaitingLine, watchSteps } from "./ui/stepStart.ts";
 import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readFont, readGuide, readLetters, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
 
 type View = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "fast" | "listeners" | "scenes" | "longread" | "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
@@ -228,7 +228,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
       const heading = main?.querySelector<HTMLElement>("h1");
       if (!main || !heading) return;                                      // not there yet: the watcher waits for it
       awaitingHeading.current = false;
-      if (active && active !== document.body && active !== main && main.contains(active)) return;
+      if (active && active !== document.body && active !== main && main.contains(active) && !onWaitingLine(active)) return;
       if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
       heading.focus({ preventScroll: true });
     });
