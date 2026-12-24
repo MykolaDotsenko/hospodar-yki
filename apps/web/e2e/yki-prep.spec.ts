@@ -261,3 +261,18 @@ test("«День іспиту» (yki-constructive-alignment, digital-task-litera
   expect(await top("yki-day-page")).toBeLessThan(await top("yki-reading"));
   await expect(page.getByTestId("yki-day-page")).toHaveCount(1);
 });
+
+test("YKI-FID-10: rules read before the first exam day of 2027 are called old once that day has passed, on every page that shows them", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-16T10:00:00"));
+  await open(page);
+  await expect(page.getByTestId("yki-old-facts")).toHaveCount(0);
+  await page.clock.setFixedTime(new Date("2027-01-17T10:00:00"));
+  await page.reload();
+  await page.getByTestId("nav-yki").click();
+  await expect(page.getByTestId("yki-old-facts")).toHaveText("Правила могли змінитися. Останній раз їх перевіряли 23.12.2026. Звір із джерелами, перш ніж на них покладатися.");
+  await page.getByTestId("yki-day-page").click();
+  await expect(page.getByTestId("yki-old-facts")).toContainText("24.12.2026");
+  await press(page, "До всіх частин");
+  await page.getByTestId("yki-writing").click();
+  await expect(page.getByTestId("yki-old-facts")).toBeVisible();
+});

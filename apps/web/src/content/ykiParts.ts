@@ -4,7 +4,7 @@
  * exercises themselves come from their own banks through the same registry as the course, so no EXAM item, no withheld
  * item and no task that does not exist can stand here. A kind with nothing left in a release build is left out.
  */
-import { SERIES_SIZE, YKI_SKILLS, type CourseTask, type OfficialExamDay, type PartStep, type YkiSkill } from "@hospodar/domain";
+import { SERIES_SIZE, YKI_SKILLS, factsOld, type CourseTask, type OfficialExamDay, type PartStep, type YkiSkill } from "@hospodar/domain";
 import plan from "../../../../learning/plans/yki-parts-v1.json";
 import { learnerPool } from "./release.ts";
 import { sessionTasks } from "./session.ts";
@@ -35,6 +35,8 @@ type Stored = YkiPartText | YkiGeneralText | YkiDayText;
 const items = learnerPool((plan as unknown as { items: Stored[] }).items);
 export const officialDays = (plan as unknown as { official_days: OfficialExamDay[] }).official_days;
 export const checkedOn = (plan as { checked_on: string }).checked_on;
+/** YKI-FID-10: whether what was read on that day may have changed since. */
+export const oldFacts = (on: string, today: string) => factsOld(on, officialDays[0]!.date, today);
 export const ykiGeneral = items.find((i): i is YkiGeneralText => i.id === "yki-prep-general") ?? null;
 export const ykiDay = items.find((i): i is YkiDayText => i.id === "yki-prep-day") ?? null;
 export const ykiPart = (skill: YkiSkill): YkiPartText | null => items.find((i): i is YkiPartText => "skill" in i && i.skill === skill) ?? null;

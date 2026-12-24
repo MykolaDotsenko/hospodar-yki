@@ -8078,14 +8078,22 @@
       "id": "YKI-FID-10",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "After the Nov 2026 pilot, recheck OPH announcements; versioned runtime evidence",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "app/tests/e01-e02-official-demo-entrypoints.test.mjs",
           "contains": "E01 source recheck dated and 2027 exact mode still blocked"
+        },
+        {
+          "file": "packages/domain/test/exam-plan.test.ts",
+          "contains": "YKI-FID-10: what was read on the official pages is called old after two months, and at once when the first exam day after the reading has passed"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "YKI-FID-10: rules read before the first exam day of 2027 are called old once that day has passed, on every page that shows them"
         }
       ],
-      "gap": "Recheck is a dated manual step; no automated freshness check."
+      "note": "The pages of Opetushallitus were read again on 23.-24.12.2026, after the November tests; the learner sees that date, and the app and the validator (a warning, not a failure) say when it is old. Reading them again stays a person's or an agent's work."
     },
     {
       "id": "MODE-01",
@@ -8979,7 +8987,7 @@
           "contains": "E01 source recheck dated and 2027 exact mode still blocked"
         }
       ],
-      "gap": "Manual dated recheck; no automated freshness gate."
+      "gap": "The app and the validator now say when the reading of the official pages is old (YKI-FID-10); the evidence of the live digital exam itself is still missing, so no behaviour is unlocked."
     },
     {
       "id": "IV2-01",

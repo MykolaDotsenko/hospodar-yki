@@ -25,6 +25,12 @@ const shift = (day: string, days: number) => new Date(ms(day) + days * 864e5).to
 /** Whole days from `today` to `day`; negative when it has passed. */
 export const daysUntil = (day: string, today: string): number => Math.round((ms(day) - ms(today)) / 864e5);
 
+/** How long a reading of the official pages is trusted without a reminder. */
+export const FACTS_FRESH_DAYS = 60;
+/** YKI-FID-10: a check is old after two months, or once the first exam day it was read before has passed — the pages may say more by then. */
+export const factsOld = (checkedOn: string, firstExamDay: string, today: string): boolean =>
+  daysUntil(today, checkedOn) > FACTS_FRESH_DAYS || (checkedOn <= firstExamDay && today > firstExamDay);
+
 /** Tolerant reader: an impossible day reads as «no day yet», unknown parts are dropped, none left means all four. */
 export function examPlanOf(raw: unknown): ExamPlan | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;

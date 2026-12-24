@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blankState, examCountdown, examDaysAhead, examParts, examPlanOf, goalRecord, familiarStep, lastDays, newThisWeek, newUntilExam, nextPart, nextPartStep, parseGoalRecord, partProgress, partTried, planParts, planSession, registrationOf, todayPlan,
+import { blankState, examCountdown, examDaysAhead, examParts, examPlanOf, factsOld, goalRecord, familiarStep, lastDays, newThisWeek, newUntilExam, nextPart, nextPartStep, parseGoalRecord, partProgress, partTried, planParts, planSession, registrationOf, todayPlan,
   weekOf, type LearnerState, type OfficialExamDay } from "../src/index.ts";
 
 const ALL = ["reading", "listening", "writing", "speaking"] as const;
@@ -136,5 +136,15 @@ describe("«Підготовка до YKI»: the learner's exam plan (yki-constr
     expect(planParts({ date: "2027-03-10", parts: ["reading", "speaking"] }, "2027-03-10")).toEqual(["reading", "speaking"]);
     expect(planParts({ date: "2027-03-10", parts: ["reading", "speaking"] }, "2027-03-11")).toBeNull();
     expect(planParts({ date: null, parts: [...ALL] }, "2026-12-23")).toBeNull();
+  });
+
+  it("YKI-FID-10: what was read on the official pages is called old after two months, and at once when the first exam day after the reading has passed", () => {
+    const first = "2027-01-16";
+    expect(factsOld("2026-12-24", first, "2026-12-24")).toBe(false);
+    expect(factsOld("2026-12-24", first, "2027-01-16")).toBe(false);
+    expect(factsOld("2026-12-24", first, "2027-01-17")).toBe(true);
+    expect(factsOld("2027-01-20", first, "2027-03-21")).toBe(false);
+    expect(factsOld("2027-01-20", first, "2027-03-22")).toBe(true);
+    expect(factsOld("2026-10-01", first, "2026-12-01")).toBe(true);
   });
 });

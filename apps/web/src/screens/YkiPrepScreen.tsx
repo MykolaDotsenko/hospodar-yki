@@ -3,7 +3,7 @@ import { daysUntil, examCountdown, examDaysAhead, examParts, familiarStep, goalR
   registrationOf, setStatuses, WEEK_PACES, weekOf, YKI_SKILLS, type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type StudyWord, type WeekPace, type YkiSkill } from "@hospodar/domain";
 import { examBlueprints } from "../content/exam.ts";
 import { formChecksDue } from "../content/formChecks.ts";
-import { checkedOn, dayBriefs, officialDays, partSteps, partTarget, stepText, ykiDay, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
+import { checkedOn, dayBriefs, officialDays, oldFacts, partSteps, partTarget, stepText, ykiDay, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { writeGoals } from "../storage/goals.ts";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
@@ -54,8 +54,9 @@ export function YkiPrepScreen(p: PrepProps) {
 }
 type Inner = PrepProps & { today: string; due: ReadonlySet<string> };
 
-function Sources({ list, on = checkedOn }: { list: readonly PartSource[]; on?: string }) {
-  return <p className="muted">Перевірено {dateUk(on)}: {list.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer"><span lang="fi">{s.title}</span> ↗</a></span>)}.</p>;
+function Sources({ list, on = checkedOn, today }: { list: readonly PartSource[]; on?: string; today: string }) {
+  return <>{oldFacts(on, today) && <p data-testid="yki-old-facts"><b>Правила могли змінитися.</b> Останній раз їх перевіряли {dateUk(on)}. Звір із джерелами, перш ніж на них покладатися.</p>}
+    <p className="muted">Перевірено {dateUk(on)}: {list.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer"><span lang="fi">{s.title}</span> ↗</a></span>)}.</p></>;
 }
 
 /** What a step of a part says about itself: what came back today, how much is done — a count, never a grade. */
@@ -112,7 +113,7 @@ function Overview({ state, goals, history, onGoals, onPart, onRehearse, onHome, 
         <h2>Що відомо про іспит</h2>
         <Bullets items={ykiGeneral.facts_uk} />
         <p className="muted"><UkWithFi text={ykiGeneral.unknown_uk} /></p>
-        <Sources list={ykiGeneral.sources} />
+        <Sources list={ykiGeneral.sources} today={today} />
       </>)}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
@@ -128,7 +129,7 @@ function DayPage({ state, goals, onPart, onDayBriefs, onDayWords, onHome, today 
       <h1 id="yki-day-title">День іспиту</h1>
       {text.sections.map(s => <Fragment key={s.id}><h2>{s.title_uk}</h2><Bullets items={s.items_uk} /></Fragment>)}
       <p className="muted"><strong>Чого ми не знаємо.</strong> <UkWithFi text={text.unknown_uk} /></p>
-      <Sources list={text.sources} on={text.checked_on} />
+      <Sources list={text.sources} on={text.checked_on} today={today} />
       {(briefs || onDayWords) && <>
         <h2>Зрозуміти оголошення цього дня</h2>
         <ul className="choices">
@@ -170,7 +171,7 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
         <h2>На що зважати</h2>
         <Bullets items={text.watch_uk} />
         <p className="muted"><strong>Чого ми не знаємо.</strong> <UkWithFi text={text.unknown_uk} /></p>
-        <Sources list={text.sources} />
+        <Sources list={text.sources} today={today} />
       </details>
       <h2>Вправи</h2>
       <ul className="choices" aria-label="Вправи цієї частини">
