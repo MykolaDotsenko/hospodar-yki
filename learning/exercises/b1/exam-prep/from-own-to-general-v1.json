@@ -1,0 +1,1755 @@
+{
+  "schema_version": "1.0.0",
+  "id": "from-own-to-general-2026-12",
+  "mode": "LEARN",
+  "created_at": "2026-12-24",
+  "type": "own_to_general",
+  "origin": "original",
+  "is_official_yki": false,
+  "learn_only": true,
+  "purpose_uk": "«Від свого до загального»: власна коротка відповідь, потім два тексти однієї людини (лише про себе й розвинений) і рішення, що додалося; чотири особисті речення, сказані для всіх; власна відповідь ще раз, ширше; через 7 днів нові речення без ключа й нове питання.",
+  "limits_uk": "Речення й тексти написано для застосунку. Перевіряється лише збіг речення із записаними варіантами; власні тексти ніхто не оцінює. Це не завдання YKI і не зразки рівнів: опубліковані критерії лише пояснюють, навіщо вправа.",
+  "research": "research/yki/26-four-exam-parts-preparation-2026-12.md",
+  "sets": [
+    {
+      "id": "ge-voi",
+      "level": "B1+",
+      "title_uk": "Можна: не «я можу», а «можна»",
+      "pair": {
+        "question_fi": "Miksi kirjastosta on hyötyä?",
+        "question_uk": "Чому бібліотека корисна?",
+        "own_fi": "Käyn usein kirjastossa. Lainaan sieltä kirjoja ja lehtiä. Voin myös opiskella siellä rauhassa. Se on minulle tärkeä paikka.",
+        "wider_fi": "Kirjasto ei ole enää vain kirjoja varten. Siellä voi opiskella, lukea lehtiä tai tulostaa asiakirjoja. Siksi siitä on hyötyä myös niille, joilla ei ole kotona tietokonetta tai omaa rauhaa. Toisaalta pienillä paikkakunnilla kirjasto saattaa olla auki vain muutamana päivänä viikossa. Itse käyn siellä opiskelemassa, koska kotona on usein liian meluisaa.",
+        "notice": [
+          {
+            "uk": "Сказано, що там може робити будь-хто",
+            "right": true,
+            "fi": "Siellä voi opiskella, lukea lehtiä tai tulostaa asiakirjoja."
+          },
+          {
+            "uk": "Про себе не сказано нічого",
+            "right": false,
+            "why_uk": "Власний приклад лишився в останньому реченні. Тепер він підтримує загальну думку."
+          },
+          {
+            "uk": "Пояснено, кому це потрібно й чому",
+            "right": true,
+            "fi": "Siksi siitä on hyötyä myös niille, joilla ei ole kotona tietokonetta tai omaa rauhaa."
+          },
+          {
+            "uk": "Автор про щось просить",
+            "right": false,
+            "why_uk": "Прохання тут немає: це думка, а не лист до установи."
+          },
+          {
+            "uk": "Автор називає й інший бік",
+            "right": true,
+            "fi": "Toisaalta pienillä paikkakunnilla kirjasto saattaa olla auki vain muutamana päivänä viikossa."
+          }
+        ]
+      },
+      "rule_uk": "«voin» – я можу, «voi» – можна. Дієслово стоїть у третій особі, а хто саме, не сказано: будь-хто. В українській таке речення часто починається зі слова «можна». У фінській перед «voi» зазвичай щось стоїть: предмет, місце або час («kirjoja», «täällä», «kesällä»). Так само: «saa» – можна, дозволено; «pääsee» – можна дістатися; «ei voi» – не можна. Форма предмета не змінюється.",
+      "items": [
+        {
+          "from_fi": "Voin lainata kirjoja ilmaiseksi.",
+          "say_uk": "Книжки можна брати безкоштовно.",
+          "answer_fi": "Kirjoja voi lainata ilmaiseksi.",
+          "also_fi": [
+            "Kirjoja saa lainata ilmaiseksi."
+          ],
+          "accepted_fi": [
+            "Kirjoja voidaan lainata ilmaiseksi",
+            "Kirjoja pystyy lainaamaan ilmaiseksi",
+            "Ilmaiseksi (voi|saa) lainata kirjoja",
+            "Kirjoja lainataan ilmaiseksi",
+            "(Kirjat|Kirjan) voi lainata ilmaiseksi",
+            "Kirjoja voi lainata maksutta"
+          ],
+          "mine_fi": [
+            "voin"
+          ],
+          "verbs_fi": [
+            "voi"
+          ],
+          "why_uk": "«voin» → «voi». На перше місце стало «kirjoja»: з дієслова таке речення зазвичай не починають."
+        },
+        {
+          "from_fi": "Voin varata lääkäriajan netissä.",
+          "say_uk": "Записатися до лікаря можна в інтернеті.",
+          "answer_fi": "Lääkäriajan voi varata netissä.",
+          "also_fi": [
+            "Netissä voi varata lääkäriajan."
+          ],
+          "accepted_fi": [
+            "(Lääkäriajan|Lääkärinajan|Ajan lääkäriin|Ajan lääkärille) (voi|saa) varata (netissä|netistä|internetissä|verkossa)",
+            "(Netissä|Internetissä|Verkossa) voi varata (lääkärinajan|ajan lääkäriin|ajan lääkärille|lääkäriajan)",
+            "Lääkäriaika voidaan varata netissä",
+            "Lääkärille voi varata ajan (netissä|netistä|internetissä|verkossa)",
+            "Netistä voi varata (lääkäriajan|ajan lääkärille|ajan lääkäriin)",
+            "Lääkäriajan voi varata (netin|internetin) kautta"
+          ],
+          "mine_fi": [
+            "voin"
+          ],
+          "verbs_fi": [
+            "voi"
+          ],
+          "why_uk": "Предмет стає першим, але форма в нього та сама: «lääkäriajan». «Voin» → «voi»."
+        },
+        {
+          "from_fi": "En voi maksaa täällä käteisellä.",
+          "say_uk": "Тут не можна платити готівкою.",
+          "answer_fi": "Täällä ei voi maksaa käteisellä.",
+          "also_fi": [
+            "Käteisellä ei voi maksaa täällä."
+          ],
+          "accepted_fi": [
+            "Täällä ei (saa maksaa|voida maksaa|pysty maksamaan) käteisellä",
+            "Käteisellä ei täällä voi maksaa",
+            "Täällä käteisellä ei voi maksaa",
+            "Täällä ei voi käteisellä maksaa",
+            "Täällä ei käy käteinen",
+            "Käteinen ei käy täällä"
+          ],
+          "mine_fi": [
+            "en"
+          ],
+          "verbs_fi": [
+            "ei",
+            "voi"
+          ],
+          "why_uk": "«en voi» – я не можу, «ei voi» – не можна."
+        },
+        {
+          "from_fi": "Pääsen keskustaan bussilla kymmenessä minuutissa.",
+          "say_uk": "До центру можна дістатися автобусом за десять хвилин.",
+          "answer_fi": "Keskustaan pääsee bussilla kymmenessä minuutissa.",
+          "also_fi": [
+            "Bussilla pääsee keskustaan kymmenessä minuutissa."
+          ],
+          "accepted_fi": [
+            "Kymmenessä minuutissa pääsee bussilla keskustaan",
+            "Keskustaan voi (päästä|mennä) bussilla kymmenessä minuutissa",
+            "Kymmenessä minuutissa pääsee keskustaan bussilla",
+            "Keskustaan pääsee kymmenessä minuutissa bussilla",
+            "Bussilla pääsee kymmenessä minuutissa keskustaan",
+            "Bussilla keskustaan pääsee kymmenessä minuutissa",
+            "Bussilla voi (päästä|mennä) keskustaan kymmenessä minuutissa"
+          ],
+          "mine_fi": [
+            "pääsen"
+          ],
+          "verbs_fi": [
+            "pääsee"
+          ],
+          "why_uk": "«pääsee» – можна дістатися. Окреме слово «можна» не потрібне."
+        }
+      ],
+      "own": {
+        "task_fi": "Miksi kaupungissa tarvitaan puistoja?",
+        "task_uk": "Навіщо в місті парки?",
+        "model_fi": "Puistoja tarvitaan, koska kaupungissa asutaan lähekkäin eikä kaikilla ole omaa pihaa. Puistossa voi kävellä, tavata ystäviä tai vain istua hetken rauhassa. Lapset voivat leikkiä siellä turvallisesti. Toisaalta puistojen hoito maksaa, ja kaupungin pitää säästää. Minusta se raha kannattaa silti käyttää: omassa lähipuistossani on väkeä joka ilta.",
+        "checks_uk": [
+          "Чи є речення, правдиве для всіх: з «voi», «saa» чи «pääsee»?",
+          "Чи названо й інший бік: toisaalta, kuitenkin, tosin?",
+          "Чи є власний приклад? Одного речення вистачить."
+        ]
+      },
+      "delayed_check": {
+        "items": [
+          {
+            "from_fi": "Voin palauttaa kirjat mihin tahansa kirjastoon.",
+            "say_uk": "Книжки можна повернути в будь-яку бібліотеку.",
+            "answer_fi": "Kirjat voi palauttaa mihin tahansa kirjastoon.",
+            "also_fi": [
+              "Kirjat saa palauttaa mihin tahansa kirjastoon."
+            ],
+            "accepted_fi": [
+              "Mihin tahansa kirjastoon voi palauttaa kirjat",
+              "Kirjat (voidaan|saa) palauttaa mihin tahansa kirjastoon",
+              "Kirjat voi palauttaa mihin kirjastoon tahansa",
+              "(Kirjoja|Kirjan) voi palauttaa mihin tahansa kirjastoon",
+              "Kirjat voi palauttaa mihin (vain|hyvänsä) kirjastoon"
+            ],
+            "mine_fi": [
+              "voin"
+            ],
+            "verbs_fi": [
+              "voi"
+            ],
+            "why_uk": "«Kirjat» стало на перше місце, «voin» змінилося на «voi»."
+          },
+          {
+            "from_fi": "En saa pysäköidä tähän.",
+            "say_uk": "Тут не можна паркуватися.",
+            "answer_fi": "Tähän ei saa pysäköidä.",
+            "also_fi": [],
+            "accepted_fi": [
+              "(Tähän|Tässä) ei (saa|voi) pysäköidä",
+              "Tähän pysäköiminen on kielletty",
+              "Täällä ei saa pysäköidä",
+              "(Tähän|Tässä|Täällä) ei saa parkkeerata"
+            ],
+            "mine_fi": [
+              "en"
+            ],
+            "verbs_fi": [
+              "ei",
+              "saa"
+            ],
+            "why_uk": "«ei saa» – не можна, заборонено."
+          },
+          {
+            "from_fi": "Saan alennusta opiskelijakortilla.",
+            "say_uk": "Зі студентським квитком можна отримати знижку.",
+            "answer_fi": "Opiskelijakortilla saa alennusta.",
+            "also_fi": [
+              "Alennusta saa opiskelijakortilla."
+            ],
+            "accepted_fi": [
+              "Opiskelijakortilla (saa|voi saada) (alennusta|alennuksen)",
+              "Alennuksen saa opiskelijakortilla"
+            ],
+            "mine_fi": [
+              "saan"
+            ],
+            "verbs_fi": [
+              "saa"
+            ],
+            "why_uk": "Тут «saa» – «можна отримати», а не «дозволено». Хто саме, неважливо."
+          }
+        ],
+        "own": {
+          "task_fi": "Miksi ihmiset käyvät torilla, vaikka kaupassa on samat tuotteet?",
+          "task_uk": "Чому люди ходять на ринок, хоча в магазині є ті самі продукти?",
+          "model_fi": "Torilla voi ostaa vihanneksia ja marjoja suoraan tuottajalta. Myyjältä voi myös kysyä, mistä ruoka tulee ja miten se on kasvatettu. Kaupassa siihen ei yleensä ole aikaa. Toisaalta torilla saattaa olla kalliimpaa, eikä siellä voi aina maksaa kortilla. Itse ostan kesällä marjat torilta ja kaiken muun kaupasta.",
+          "checks_uk": [
+            "Чи є речення, правдиве для всіх: з «voi», «saa» чи «ei voi»?",
+            "Чи названо й інший бік: toisaalta, kuitenkin, tosin?",
+            "Чи є власний приклад? Одного речення вистачить."
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-yleistys",
+        "content_hash": "sha256:e942f85505e1f6fc7812cd9b5cd29953e6f0b267772a4979eae9cfa0bf5e5bda"
+      }
+    },
+    {
+      "id": "ge-pitaa",
+      "level": "B1+",
+      "title_uk": "Треба, варто, не обов'язково",
+      "pair": {
+        "question_fi": "Miten ruokaan voi käyttää vähemmän rahaa?",
+        "question_uk": "Як витрачати менше грошей на їжу?",
+        "own_fi": "Minulla ei ole paljon rahaa. Teen ruokaa kotona ja ostan halpoja tuotteita. Minun pitää aina katsoa hintoja. Se on joskus tylsää.",
+        "wider_fi": "Ruokaan ei tarvitse käyttää paljon rahaa, jos suunnittelee viikon ateriat etukäteen. Kauppaan kannattaa mennä listan kanssa eikä nälkäisenä. Näin kotiin ei tule turhia ostoksia, eikä ruokaa mene roskiin. Suunnitteluun kuluu tosin aikaa, eikä kaikilla ole sitä työpäivän jälkeen. Itse teen listan sunnuntaina, ja se riittää koko viikoksi.",
+        "notice": [
+          {
+            "uk": "Порада годиться кожному",
+            "right": true,
+            "fi": "Kauppaan kannattaa mennä listan kanssa eikä nälkäisenä."
+          },
+          {
+            "uk": "Сказано, що це дає",
+            "right": true,
+            "fi": "Näin kotiin ei tule turhia ostoksia, eikä ruokaa mene roskiin."
+          },
+          {
+            "uk": "Наведено точні ціни",
+            "right": false,
+            "why_uk": "Цін у тексті немає. Для загальної думки вони й не потрібні."
+          },
+          {
+            "uk": "Автор визнає, що це не завжди легко",
+            "right": true,
+            "fi": "Suunnitteluun kuluu tosin aikaa, eikä kaikilla ole sitä työpäivän jälkeen."
+          },
+          {
+            "uk": "Розповідається, як було раніше",
+            "right": false,
+            "why_uk": "Увесь текст про теперішнє."
+          }
+        ]
+      },
+      "rule_uk": "«Minun pitää» – мені треба. Без «minun» виходить «треба» для всіх: «Kuitti pitää säilyttää». Дієслово не змінюється, а на перше місце стає те, про що мова: «kuitti», «ruokaa», «kaikkea». Так само: «kannattaa» – варто, «täytyy» – треба, «ei tarvitse» – не обов'язково. Обережно: «ei tarvitse» – не обов'язково, а «ei saa» – не можна.",
+      "items": [
+        {
+          "from_fi": "Minun pitää varata aika etukäteen.",
+          "say_uk": "Записуватися треба заздалегідь.",
+          "answer_fi": "Aika pitää varata etukäteen.",
+          "also_fi": [
+            "Aika täytyy varata etukäteen.",
+            "Aika on varattava etukäteen."
+          ],
+          "accepted_fi": [
+            "Etukäteen (pitää|täytyy) varata aika",
+            "Aika (kuuluu|tulee) varata etukäteen",
+            "Aika (pitää|täytyy) etukäteen varata",
+            "Ajat (pitää|täytyy) varata etukäteen"
+          ],
+          "mine_fi": [
+            "minun"
+          ],
+          "verbs_fi": [
+            "pitää"
+          ],
+          "why_uk": "Зникло «minun», а на перше місце стало «aika»: порада стала загальною."
+        },
+        {
+          "from_fi": "Minun ei tarvitse ostaa kaikkea uutena.",
+          "say_uk": "Не все обов'язково купувати новим.",
+          "answer_fi": "Kaikkea ei tarvitse ostaa uutena.",
+          "also_fi": [],
+          "accepted_fi": [
+            "Kaikkea ei tarvitse uutena ostaa",
+            "Kaikkea ei ole pakko ostaa uutena",
+            "Uutena ei tarvitse ostaa kaikkea",
+            "Ei kaikkea tarvitse ostaa uutena"
+          ],
+          "mine_fi": [
+            "minun"
+          ],
+          "verbs_fi": [
+            "ei",
+            "tarvitse"
+          ],
+          "why_uk": "«ei tarvitse» – не обов'язково. Перед ним стало «kaikkea»."
+        },
+        {
+          "from_fi": "Minun kannattaa tehdä ruokaa valmiiksi pakastimeen.",
+          "say_uk": "Їжу варто готувати наперед і класти в морозильник.",
+          "answer_fi": "Ruokaa kannattaa tehdä valmiiksi pakastimeen.",
+          "also_fi": [
+            "Pakastimeen kannattaa tehdä ruokaa valmiiksi."
+          ],
+          "accepted_fi": [
+            "Ruokaa kannattaa tehdä pakastimeen valmiiksi",
+            "Valmiiksi kannattaa tehdä ruokaa pakastimeen",
+            "Ruokaa kannattaa tehdä valmiiksi ja laittaa pakastimeen"
+          ],
+          "mine_fi": [
+            "minun"
+          ],
+          "verbs_fi": [
+            "kannattaa"
+          ],
+          "why_uk": "«kannattaa» – варто, є сенс. Форма для всіх осіб одна."
+        },
+        {
+          "from_fi": "Minun täytyy säilyttää kuitti.",
+          "say_uk": "Чек треба зберігати.",
+          "answer_fi": "Kuitti täytyy säilyttää.",
+          "also_fi": [
+            "Kuitti pitää säilyttää.",
+            "Kuitti on säilytettävä."
+          ],
+          "accepted_fi": [
+            "Kuitti (tulee|kuuluu) säilyttää"
+          ],
+          "mine_fi": [
+            "minun"
+          ],
+          "verbs_fi": [
+            "täytyy"
+          ],
+          "why_uk": "«Kuitti» на початку: саме про нього мова. Форма без «-n», як і в «minun täytyy säilyttää kuitti»."
+        }
+      ],
+      "own": {
+        "task_fi": "Miten kotona voi säästää sähköä?",
+        "task_uk": "Як удома заощаджувати електроенергію?",
+        "model_fi": "Sähköä voi säästää pienillä teoilla. Valot kannattaa sammuttaa, kun huoneesta lähtee, eikä pesukonetta kannata käynnistää puolityhjänä. Samalla laskusta tulee pienempi. Toisaalta sähkölämmitteisessä talossa suurin osa sähköstä kuluu lämmitykseen, eikä valojen sammuttaminen silloin auta paljon. Meillä lasku pieneni vasta, kun ikkunat korjattiin.",
+        "checks_uk": [
+          "Чи є порада для всіх: «pitää», «kannattaa» чи «ei tarvitse» без «minun»?",
+          "Чи сказано, що це дає?",
+          "Чи названо й інший бік: toisaalta, kuitenkin, tosin?"
+        ]
+      },
+      "delayed_check": {
+        "items": [
+          {
+            "from_fi": "Minun pitää palauttaa avain ennen puoltapäivää.",
+            "say_uk": "Ключ треба повернути до полудня.",
+            "answer_fi": "Avain pitää palauttaa ennen puoltapäivää.",
+            "also_fi": [
+              "Avain täytyy palauttaa ennen puoltapäivää."
+            ],
+            "accepted_fi": [
+              "Avain on palautettava ennen puoltapäivää",
+              "Avain (tulee|kuuluu) palauttaa ennen puoltapäivää",
+              "Ennen puoltapäivää (pitää|täytyy) palauttaa avain",
+              "Ennen puoltapäivää avain (pitää|täytyy) palauttaa"
+            ],
+            "mine_fi": [
+              "minun"
+            ],
+            "verbs_fi": [
+              "pitää"
+            ],
+            "why_uk": "Без «minun», а «avain» стало на перше місце."
+          },
+          {
+            "from_fi": "Minun ei tarvitse tulostaa lippua.",
+            "say_uk": "Квиток не обов'язково друкувати.",
+            "answer_fi": "Lippua ei tarvitse tulostaa.",
+            "also_fi": [],
+            "accepted_fi": [
+              "Lippua ei ole pakko tulostaa"
+            ],
+            "mine_fi": [
+              "minun"
+            ],
+            "verbs_fi": [
+              "ei",
+              "tarvitse"
+            ],
+            "why_uk": "Із запереченням предмет у партитиві: «lippua». Він просто стає першим."
+          },
+          {
+            "from_fi": "Minun kannattaa lukea sopimus huolellisesti.",
+            "say_uk": "Договір варто уважно прочитати.",
+            "answer_fi": "Sopimus kannattaa lukea huolellisesti.",
+            "also_fi": [],
+            "accepted_fi": [
+              "Huolellisesti kannattaa lukea sopimus",
+              "Sopimus kannattaa huolellisesti lukea",
+              "Sopimus kannattaa lukea (huolella|tarkasti|tarkkaan)",
+              "Sopimus on hyvä lukea huolellisesti"
+            ],
+            "mine_fi": [
+              "minun"
+            ],
+            "verbs_fi": [
+              "kannattaa"
+            ],
+            "why_uk": "«Sopimus» на початку, «minun» зникло."
+          }
+        ],
+        "own": {
+          "task_fi": "Mitä kannattaa tehdä ennen työhaastattelua?",
+          "task_uk": "Що варто зробити перед співбесідою?",
+          "model_fi": "Haastatteluun kannattaa valmistautua hyvin. Ensin pitää ottaa selvää, mitä yritys tekee, ja miettiä muutama kysymys valmiiksi. Vastauksia ei kannata opetella ulkoa, koska silloin puhe kuulostaa jäykältä. Toisaalta ilman harjoittelua moni jännittää niin paljon, että unohtaa tärkeimmän. Itse harjoittelin ystävän kanssa, ja se auttoi.",
+          "checks_uk": [
+            "Чи є порада для всіх без «minun»?",
+            "Чи пояснено, чому так краще?",
+            "Чи є власний приклад? Одного речення вистачить."
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-yleistys",
+        "content_hash": "sha256:381a46adc9669934fe3db41d0273a8854a231922e8dd237de163ce58680b1faf"
+      }
+    },
+    {
+      "id": "ge-kun",
+      "level": "B1+",
+      "title_uk": "Коли людина…: kun nukkuu, jos juo",
+      "pair": {
+        "question_fi": "Miksi uni on tärkeää?",
+        "question_uk": "Чому сон важливий?",
+        "own_fi": "Nukun liian vähän. Katson illalla puhelinta ja menen myöhään nukkumaan. Aamulla olen väsynyt. Haluan nukkua enemmän.",
+        "wider_fi": "Kun nukkuu huonosti, ei jaksa keskittyä työhön eikä opiskeluun. Moni katsoo illalla puhelinta, vaikka tietää, että se häiritsee unta. Jos puhelimen jättää yöksi toiseen huoneeseen, nukahtaa helpommin. Syy ei tietenkään ole aina puhelimessa: myös vuorotyö, melu tai huolet voivat valvottaa. Itse nukun paremmin, kun kävelen illalla puoli tuntia.",
+        "notice": [
+          {
+            "uk": "Пояснено, що буває з людиною, коли вона погано спить",
+            "right": true,
+            "fi": "Kun nukkuu huonosti, ei jaksa keskittyä työhön eikä opiskeluun."
+          },
+          {
+            "uk": "Сказано, скільки годин треба спати",
+            "right": false,
+            "why_uk": "Про тривалість сну нічого не сказано: «puoli tuntia» – це про прогулянку."
+          },
+          {
+            "uk": "Є порада, яка годиться кожному",
+            "right": true,
+            "fi": "Jos puhelimen jättää yöksi toiseen huoneeseen, nukahtaa helpommin."
+          },
+          {
+            "uk": "Визнано, що причина може бути й інша",
+            "right": true,
+            "fi": "Syy ei tietenkään ole aina puhelimessa: myös vuorotyö, melu tai huolet voivat valvottaa."
+          },
+          {
+            "uk": "Автор звертається до читача на «ти»",
+            "right": false,
+            "why_uk": "Звертання «sinä» немає: дієслова в третій особі без «hän»."
+          }
+        ]
+      },
+      "rule_uk": "«Kun nukun, olen…» – коли я сплю, я… «Kun nukkuu, on…» – коли людина спить, вона… Обидва дієслова стоять у третій особі, і слова «людина» немає. З «hän» це була б конкретна людина. В українській тут кажуть «людина», «ти» або «ми», а у фінській окреме слово не потрібне. Частина з «kun» чи «jos» сама займає перше місце, тому друге дієслово зазвичай стоїть одразу після коми.",
+      "items": [
+        {
+          "from_fi": "Kun valvon myöhään, olen aamulla väsynyt.",
+          "say_uk": "Коли людина допізна не лягає спати, вранці вона втомлена.",
+          "answer_fi": "Kun valvoo myöhään, on aamulla väsynyt.",
+          "also_fi": [
+            "Jos valvoo myöhään, on aamulla väsynyt."
+          ],
+          "accepted_fi": [
+            "(Kun|Jos) valvoo myöhään aamulla on väsynyt",
+            "(Kun|Jos) ihminen valvoo myöhään (hän|) on aamulla väsynyt",
+            "(Kun|Jos) valvoo (pitkään|liian myöhään) on aamulla väsynyt",
+            "(Kun|Jos) valvoo (myöhään|pitkään|liian myöhään) on väsynyt aamulla"
+          ],
+          "mine_fi": [
+            "valvon",
+            "olen"
+          ],
+          "verbs_fi": [
+            "valvoo",
+            "on"
+          ],
+          "why_uk": "«valvon» → «valvoo», «olen» → «on». Без «hän»."
+        },
+        {
+          "from_fi": "Jos juon kahvia illalla, en saa unta.",
+          "say_uk": "Якщо пити каву ввечері, не заснеш.",
+          "answer_fi": "Jos juo kahvia illalla, ei saa unta.",
+          "also_fi": [
+            "Kun juo kahvia illalla, ei saa unta."
+          ],
+          "accepted_fi": [
+            "(Jos|Kun) (juo illalla|illalla juo) kahvia ei saa unta",
+            "(Jos|Kun) ihminen juo (kahvia illalla|illalla kahvia) (hän|) ei saa unta",
+            "(Jos|Kun) juo kahvia illalla ei (nukahda|voi nukahtaa)",
+            "(Jos|Kun) juo kahvia illalla ei (pysty nukahtamaan|voi nukkua)"
+          ],
+          "mine_fi": [
+            "juon",
+            "en"
+          ],
+          "verbs_fi": [
+            "juo",
+            "ei",
+            "saa"
+          ],
+          "why_uk": "«juon» → «juo», «en saa» → «ei saa»."
+        },
+        {
+          "from_fi": "Kun liikun joka päivä, jaksan paremmin.",
+          "say_uk": "Коли щодня рухатися, сил більше.",
+          "answer_fi": "Kun liikkuu joka päivä, jaksaa paremmin.",
+          "also_fi": [
+            "Jos liikkuu joka päivä, jaksaa paremmin."
+          ],
+          "accepted_fi": [
+            "(Kun|Jos) joka päivä liikkuu jaksaa paremmin",
+            "(Kun|Jos) ihminen liikkuu joka päivä (hän|) jaksaa paremmin"
+          ],
+          "mine_fi": [
+            "liikun",
+            "jaksan"
+          ],
+          "verbs_fi": [
+            "liikkuu",
+            "jaksaa"
+          ],
+          "why_uk": "«liikun» → «liikkuu» (k → kk), «jaksan» → «jaksaa»."
+        },
+        {
+          "from_fi": "Kun asun kaukana keskustasta, tarvitsen auton.",
+          "say_uk": "Коли живеш далеко від центру, потрібна машина.",
+          "answer_fi": "Kun asuu kaukana keskustasta, tarvitsee auton.",
+          "also_fi": [
+            "Jos asuu kaukana keskustasta, tarvitsee auton."
+          ],
+          "accepted_fi": [
+            "(Kun|Jos) asuu kaukana keskustasta (tarvitsee autoa|tarvitaan auto|tarvitaan autoa)",
+            "(Kun|Jos) ihminen asuu kaukana keskustasta (hän|) tarvitsee (auton|autoa)"
+          ],
+          "mine_fi": [
+            "asun",
+            "tarvitsen"
+          ],
+          "verbs_fi": [
+            "asuu",
+            "tarvitsee"
+          ],
+          "why_uk": "«tarvitsen» → «tarvitsee». Форма предмета («auton») не змінюється."
+        }
+      ],
+      "own": {
+        "task_fi": "Miksi kannattaa liikkua joka päivä?",
+        "task_uk": "Чому варто щодня рухатися?",
+        "model_fi": "Kun liikkuu säännöllisesti, nukkuu paremmin ja jaksaa enemmän. Liikunnan ei tarvitse olla urheilua: jos kävelee töihin tai kauppaan, sekin on hyvä alku. Moni luulee, että tarvitaan kallis kuntosali, mutta niin ei ole. Toisaalta väsyneenä tai sairaana on parempi levätä. Minä aloitin portaista: en käytä enää hissiä, jos en kanna mitään painavaa.",
+        "checks_uk": [
+          "Чи є речення з «kun» або «jos», де обидва дієслова в третій особі без «hän»?",
+          "Чи названо й інший бік: toisaalta, kuitenkin, tosin?",
+          "Чи є власний приклад? Одного речення вистачить."
+        ]
+      },
+      "delayed_check": {
+        "items": [
+          {
+            "from_fi": "Kun luen paljon, opin uusia sanoja.",
+            "say_uk": "Коли багато читаєш, вивчаєш нові слова.",
+            "answer_fi": "Kun lukee paljon, oppii uusia sanoja.",
+            "also_fi": [
+              "Jos lukee paljon, oppii uusia sanoja."
+            ],
+            "accepted_fi": [
+              "(Kun|Jos) paljon lukee oppii uusia sanoja",
+              "(Kun|Jos) ihminen lukee paljon (hän|) oppii uusia sanoja"
+            ],
+            "mine_fi": [
+              "luen",
+              "opin"
+            ],
+            "verbs_fi": [
+              "lukee",
+              "oppii"
+            ],
+            "why_uk": "«luen» → «lukee» (k повертається), «opin» → «oppii» (p → pp)."
+          },
+          {
+            "from_fi": "Jos myöhästyn kokeesta, en pääse sisään.",
+            "say_uk": "Якщо запізнитися на іспит, усередину не пустять.",
+            "answer_fi": "Jos myöhästyy kokeesta, ei pääse sisään.",
+            "also_fi": [
+              "Kun myöhästyy kokeesta, ei pääse sisään."
+            ],
+            "accepted_fi": [
+              "(Jos|Kun) kokeesta myöhästyy ei pääse sisään",
+              "(Jos|Kun) myöhästyy kokeesta sisään ei pääse",
+              "Jos (joku|ihminen) myöhästyy kokeesta (hän|) ei pääse sisään"
+            ],
+            "mine_fi": [
+              "myöhästyn",
+              "en"
+            ],
+            "verbs_fi": [
+              "myöhästyy",
+              "ei",
+              "pääse"
+            ],
+            "why_uk": "«myöhästyn» → «myöhästyy», «en pääse» → «ei pääse»."
+          },
+          {
+            "from_fi": "Kun muutan uuteen maahan, tarvitsen apua.",
+            "say_uk": "Коли людина переїжджає в нову країну, їй потрібна допомога.",
+            "answer_fi": "Kun muuttaa uuteen maahan, tarvitsee apua.",
+            "also_fi": [
+              "Jos muuttaa uuteen maahan, tarvitsee apua."
+            ],
+            "accepted_fi": [
+              "(Kun|Jos) uuteen maahan muuttaa tarvitsee apua",
+              "(Kun|Jos) ihminen muuttaa uuteen maahan (hän|) tarvitsee apua",
+              "(Kun|Jos) muuttaa uuteen maahan tarvitaan apua"
+            ],
+            "mine_fi": [
+              "muutan",
+              "tarvitsen"
+            ],
+            "verbs_fi": [
+              "muuttaa",
+              "tarvitsee"
+            ],
+            "why_uk": "«muutan» → «muuttaa» (t → tt). Українське «їй» зникає."
+          }
+        ],
+        "own": {
+          "task_fi": "Mikä auttaa, kun opettelee uutta kieltä?",
+          "task_uk": "Що допомагає вчити нову мову?",
+          "model_fi": "Kun opettelee uutta kieltä, tekee paljon virheitä, ja se kuuluu asiaan. Jos odottaa, että osaa kaiken täydellisesti, ei koskaan uskalla puhua. Siksi kannattaa aloittaa lyhyistä keskusteluista esimerkiksi kaupassa. Toisaalta pelkkä puhuminen ei riitä, vaan sanoja pitää myös kerrata. Itse opin parhaiten, kun kirjoitan illalla kolme uutta lausetta.",
+          "checks_uk": [
+            "Чи є речення з «kun» або «jos» про будь-кого?",
+            "Чи сказано, чому це допомагає?",
+            "Чи названо й інший бік: toisaalta, kuitenkin, tosin?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-yleistys",
+        "content_hash": "sha256:0caab6fedfc1d76a4f7aa73a4d86c14e22a4a68f6d71f2d4eca8cb6530292ad3"
+      }
+    },
+    {
+      "id": "ge-tapana",
+      "level": "B1+",
+      "title_uk": "Так заведено: juodaan, riisutaan, ei soiteta",
+      "pair": {
+        "question_fi": "Mikä suomalaisessa arjessa tuntuu aluksi oudolta?",
+        "question_uk": "Що у фінських буднях спершу здається дивним?",
+        "own_fi": "Juon nyt enemmän kahvia kuin ennen. Riisun kengät, kun menen kylään. Syön lounaan jo kello yksitoista. Se oli minulle aluksi outoa.",
+        "wider_fi": "Suomessa juodaan paljon kahvia, ja sitä tarjotaan melkein joka tilanteessa: kokouksessa, kylässä ja jopa autoliikkeessä. Kengät riisutaan ovella, koska lattiat halutaan pitää puhtaina. Lounas syödään aikaisin, usein jo ennen puoltapäivää. Kaikki eivät tietenkään elä samalla tavalla, ja tavat muuttuvat koko ajan. Minä totuin aikaiseen lounaaseen nopeasti, mutta en vieläkään juo kahvia illalla.",
+        "notice": [
+          {
+            "uk": "Сказано, що так заведено в країні",
+            "right": true,
+            "fi": "Suomessa juodaan paljon kahvia, ja sitä tarjotaan melkein joka tilanteessa: kokouksessa, kylässä ja jopa autoliikkeessä."
+          },
+          {
+            "uk": "Пояснено причину звичаю",
+            "right": true,
+            "fi": "Kengät riisutaan ovella, koska lattiat halutaan pitää puhtaina."
+          },
+          {
+            "uk": "Сказано, який звичай кращий",
+            "right": false,
+            "why_uk": "Автор описує й пояснює, але не оцінює."
+          },
+          {
+            "uk": "Немає жодного слова про себе",
+            "right": false,
+            "why_uk": "Останнє речення – власний досвід автора."
+          },
+          {
+            "uk": "Автор не каже, що так живуть усі",
+            "right": true,
+            "fi": "Kaikki eivät tietenkään elä samalla tavalla, ja tavat muuttuvat koko ajan."
+          }
+        ]
+      },
+      "rule_uk": "«Juon» – я п'ю, «juodaan» – п'ють, так заведено. Це фінський пасив. В українській так само кажуть «п'ють», «знімають», не називаючи хто. Предмет без «-n»: «syön lounaan» → «lounas syödään». Заперечення: «ei juoda», «ei soiteta». Перед дієсловом стоїть місце, час або предмет: «Suomessa juodaan», «Kengät riisutaan».",
+      "items": [
+        {
+          "from_fi": "Käyn saunassa lauantaina.",
+          "say_uk": "У суботу ходять у сауну.",
+          "answer_fi": "Lauantaina käydään saunassa.",
+          "also_fi": [
+            "Saunassa käydään lauantaina."
+          ],
+          "accepted_fi": [
+            "Lauantaisin käydään saunassa",
+            "Saunassa käydään lauantaisin",
+            "(Lauantaina|Lauantaisin) (mennään saunaan|saunotaan)"
+          ],
+          "mine_fi": [
+            "käyn"
+          ],
+          "verbs_fi": [
+            "käydään"
+          ],
+          "why_uk": "«käyn» → «käydään». День перейшов на початок."
+        },
+        {
+          "from_fi": "Annan opettajalle keväällä kukkia.",
+          "say_uk": "Навесні вчителям дарують квіти.",
+          "answer_fi": "Keväällä opettajalle annetaan kukkia.",
+          "also_fi": [
+            "Opettajalle annetaan keväällä kukkia."
+          ],
+          "accepted_fi": [
+            "Keväällä (annetaan opettajalle|opettajille annetaan|annetaan opettajille) kukkia",
+            "Opettajille annetaan keväällä kukkia",
+            "Opettajalle annetaan kukkia keväällä",
+            "Opettajille annetaan kukkia keväällä",
+            "Keväällä annetaan kukkia (opettajalle|opettajille)"
+          ],
+          "mine_fi": [
+            "annan"
+          ],
+          "verbs_fi": [
+            "annetaan"
+          ],
+          "why_uk": "«annan» → «annetaan»."
+        },
+        {
+          "from_fi": "Varaan saunavuoron etukäteen.",
+          "say_uk": "Час у будинковій сауні бронюють заздалегідь.",
+          "answer_fi": "Saunavuoro varataan etukäteen.",
+          "also_fi": [
+            "Saunavuorot varataan etukäteen."
+          ],
+          "accepted_fi": [
+            "Etukäteen varataan saunavuoro",
+            "Saunavuoroja varataan etukäteen"
+          ],
+          "mine_fi": [
+            "varaan"
+          ],
+          "verbs_fi": [
+            "varataan"
+          ],
+          "why_uk": "«saunavuoron» → «saunavuoro»: з пасивом такий предмет стоїть без «-n»."
+        },
+        {
+          "from_fi": "En puhu elokuvissa puhelimeen.",
+          "say_uk": "У кіно не розмовляють по телефону.",
+          "answer_fi": "Elokuvissa ei puhuta puhelimeen.",
+          "also_fi": [
+            "Elokuvissa ei puhuta puhelimessa."
+          ],
+          "accepted_fi": [
+            "Puhelimeen ei puhuta elokuvissa",
+            "Elokuvissa ei saa puhua (puhelimeen|puhelimessa)"
+          ],
+          "mine_fi": [
+            "en"
+          ],
+          "verbs_fi": [
+            "ei",
+            "puhuta"
+          ],
+          "why_uk": "«en puhu» → «ei puhuta»."
+        }
+      ],
+      "own": {
+        "task_fi": "Miten häitä juhlitaan sinun kotimaassasi?",
+        "task_uk": "Як святкують весілля у твоїй країні?",
+        "model_fi": "Ukrainassa häitä juhlitaan usein kaksi päivää. Vieraita kutsutaan paljon, ja ruokaa tuodaan pöytään koko illan. Hääparille annetaan leipää ja suolaa, koska niiden uskotaan tuovan onnea. Nykyään moni pitää kuitenkin pienet häät, koska suuri juhla on kallis. Meidän häissämme oli vain kaksikymmentä vierasta, ja se oli juuri sopivasti.",
+        "checks_uk": [
+          "Чи є речення про те, як заведено: «juhlitaan», «kutsutaan», «annetaan»?",
+          "Чи пояснено, навіщо чи чому так?",
+          "Чи застережено, що так роблять не всі або що це змінюється?"
+        ]
+      },
+      "delayed_check": {
+        "items": [
+          {
+            "from_fi": "Vien tyhjät pullot kauppaan.",
+            "say_uk": "Порожні пляшки відносять у магазин.",
+            "answer_fi": "Tyhjät pullot viedään kauppaan.",
+            "also_fi": [
+              "Tyhjät pullot palautetaan kauppaan."
+            ],
+            "accepted_fi": [
+              "Kauppaan viedään tyhjät pullot",
+              "Tyhjiä pulloja viedään kauppaan"
+            ],
+            "mine_fi": [
+              "vien"
+            ],
+            "verbs_fi": [
+              "viedään"
+            ],
+            "why_uk": "«vien» → «viedään»."
+          },
+          {
+            "from_fi": "Syön jouluna kinkkua.",
+            "say_uk": "На Різдво їдять шинку.",
+            "answer_fi": "Jouluna syödään kinkkua.",
+            "also_fi": [
+              "Kinkkua syödään jouluna."
+            ],
+            "accepted_fi": [
+              "Joulun aikaan syödään kinkkua",
+              "Jouluisin syödään kinkkua",
+              "Kinkkua syödään jouluisin"
+            ],
+            "mine_fi": [
+              "syön"
+            ],
+            "verbs_fi": [
+              "syödään"
+            ],
+            "why_uk": "«syön» → «syödään». Час стоїть на початку."
+          },
+          {
+            "from_fi": "En soita ihmisille myöhään illalla.",
+            "say_uk": "Пізно ввечері людям не телефонують.",
+            "answer_fi": "Ihmisille ei soiteta myöhään illalla.",
+            "also_fi": [
+              "Myöhään illalla ei soiteta ihmisille."
+            ],
+            "accepted_fi": [
+              "Illalla myöhään ei soiteta ihmisille",
+              "Ihmisille ei soiteta illalla myöhään",
+              "(Myöhään illalla|Illalla myöhään) ihmisille ei soiteta"
+            ],
+            "mine_fi": [
+              "en"
+            ],
+            "verbs_fi": [
+              "ei",
+              "soiteta"
+            ],
+            "why_uk": "«en soita» → «ei soiteta»."
+          }
+        ],
+        "own": {
+          "task_fi": "Miten vieraat otetaan vastaan kotimaassasi ja Suomessa?",
+          "task_uk": "Як приймають гостей у твоїй країні й у Фінляндії?",
+          "model_fi": "Meillä vieraille tarjotaan aina ruokaa, vaikka he sanoisivat, etteivät ole nälkäisiä. Pöytä katetaan, ennen kuin vieraat tulevat, ja lähtiessä annetaan usein jotain mukaan. Suomessa vierailusta sovitaan yleensä etukäteen, ja pelkkä kahvi riittää. Kumpikaan tapa ei ole toista parempi, ne ovat vain erilaisia. Itse olen oppinut kysymään, milloin sopii tulla.",
+          "checks_uk": [
+            "Чи є речення про те, як заведено: «tarjotaan», «sovitaan»?",
+            "Чи порівняно обидві країни?",
+            "Чи є власний приклад? Одного речення вистачить."
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-yleistys",
+        "content_hash": "sha256:dc319770cd452b6cc19da9bd2aba0eebce1add81f1067d10f7651189a50bfcc3"
+      }
+    },
+    {
+      "id": "ge-ennen",
+      "level": "B1+",
+      "title_uk": "Раніше робили: kirjoitettiin, pestiin, ei lukittu",
+      "pair": {
+        "question_fi": "Miten yhteydenpito on muuttunut?",
+        "question_uk": "Як змінилося спілкування на відстані?",
+        "own_fi": "Lapsena kirjoitin mummolle kirjeitä. Nyt lähetän hänelle viestejä puhelimella. Soitan hänelle myös videopuheluita. Se on helppoa.",
+        "wider_fi": "Ennen kirjoitettiin kirjeitä, ja vastausta odotettiin viikkoja. Nykyään viesti menee perille heti, vaikka sukulaiset asuisivat toisella puolella maailmaa. Se auttaa varsinkin niitä, jotka ovat muuttaneet kauas kotoa. Samalla on kuitenkin menetetty jotain: kirjeet säästettiin, mutta viestit unohdetaan jo seuraavana päivänä. Minulla on yhä tallessa mummoni kirjeet, ja luen niitä joskus.",
+        "notice": [
+          {
+            "uk": "Сказано, як робили всі, а не лише автор",
+            "right": true,
+            "fi": "Ennen kirjoitettiin kirjeitä, ja vastausta odotettiin viikkoja."
+          },
+          {
+            "uk": "Про бабусю більше нічого не сказано",
+            "right": false,
+            "why_uk": "Бабусині листи згадано в останньому реченні як власний приклад."
+          },
+          {
+            "uk": "Пояснено, кому зміна допомогла найбільше",
+            "right": true,
+            "fi": "Se auttaa varsinkin niitä, jotka ovat muuttaneet kauas kotoa."
+          },
+          {
+            "uk": "Названо й втрату",
+            "right": true,
+            "fi": "Samalla on kuitenkin menetetty jotain: kirjeet säästettiin, mutta viestit unohdetaan jo seuraavana päivänä."
+          },
+          {
+            "uk": "Автор радить знову писати листи",
+            "right": false,
+            "why_uk": "Поради немає: автор лише порівнює."
+          }
+        ]
+      },
+      "rule_uk": "«Kirjoitin» – я писав (писала), «kirjoitettiin» – писали. Це пасив у минулому: «maksettiin», «leikittiin», «pestiin». Заперечення: «ei kirjoitettu», «ei ostettu». Предмет без «-n»: «korjasin vanhan» → «korjattiin vanha». Для порівняння з теперішнім: «ennen» – раніше, «nykyään» – тепер.",
+      "items": [
+        {
+          "from_fi": "Ennen kuuntelin iltaisin radiota.",
+          "say_uk": "Раніше вечорами слухали радіо.",
+          "answer_fi": "Ennen kuunneltiin iltaisin radiota.",
+          "also_fi": [
+            "Ennen iltaisin kuunneltiin radiota."
+          ],
+          "accepted_fi": [
+            "Ennen (radiota kuunneltiin iltaisin|kuunneltiin radiota iltaisin)",
+            "Iltaisin kuunneltiin ennen radiota",
+            "Radiota kuunneltiin ennen iltaisin",
+            "(Aikaisemmin|Aiemmin) kuunneltiin iltaisin radiota",
+            "(Aikaisemmin|Aiemmin) kuunneltiin radiota iltaisin"
+          ],
+          "mine_fi": [
+            "kuuntelin"
+          ],
+          "verbs_fi": [
+            "kuunneltiin"
+          ],
+          "why_uk": "«kuuntelin» → «kuunneltiin» (nt → nn)."
+        },
+        {
+          "from_fi": "Ennen maksoin laskut pankissa.",
+          "say_uk": "Раніше рахунки оплачували в банку.",
+          "answer_fi": "Ennen laskut maksettiin pankissa.",
+          "also_fi": [
+            "Ennen maksettiin laskut pankissa."
+          ],
+          "accepted_fi": [
+            "Laskut maksettiin ennen pankissa",
+            "(Aikaisemmin|Aiemmin) laskut maksettiin pankissa",
+            "Ennen pankissa maksettiin laskut",
+            "Ennen laskuja maksettiin pankissa",
+            "(Ennen|Aikaisemmin|Aiemmin) maksettiin (laskut|laskuja) pankissa"
+          ],
+          "mine_fi": [
+            "maksoin"
+          ],
+          "verbs_fi": [
+            "maksettiin"
+          ],
+          "why_uk": "«maksoin» → «maksettiin»."
+        },
+        {
+          "from_fi": "Ennen leikin ulkona iltaan asti.",
+          "say_uk": "Раніше гралися надворі до вечора.",
+          "answer_fi": "Ennen leikittiin ulkona iltaan asti.",
+          "also_fi": [],
+          "accepted_fi": [
+            "Ennen ulkona leikittiin iltaan (asti|saakka)",
+            "Ennen leikittiin ulkona iltaan saakka",
+            "Ulkona leikittiin ennen iltaan asti",
+            "Ennen leikittiin iltaan asti ulkona",
+            "(Aikaisemmin|Aiemmin) leikittiin ulkona iltaan (asti|saakka)"
+          ],
+          "mine_fi": [
+            "leikin"
+          ],
+          "verbs_fi": [
+            "leikittiin"
+          ],
+          "why_uk": "«leikin» → «leikittiin»."
+        },
+        {
+          "from_fi": "Ennen en ostanut uutta, vaan korjasin vanhan.",
+          "say_uk": "Раніше не купували нове, а лагодили старе.",
+          "answer_fi": "Ennen ei ostettu uutta, vaan korjattiin vanha.",
+          "also_fi": [
+            "Ennen uutta ei ostettu, vaan vanha korjattiin."
+          ],
+          "accepted_fi": [
+            "Ennen ei ostettu uutta vaan (vanha korjattiin|korjattiin vanhaa)",
+            "Ennen uutta ei ostettu vaan korjattiin vanha",
+            "(Ennen|Aikaisemmin|Aiemmin) ei ostettu uutta vaan korjattiin (vanha|vanhat|vanhoja)"
+          ],
+          "mine_fi": [
+            "en",
+            "korjasin"
+          ],
+          "verbs_fi": [
+            "ei",
+            "ostettu",
+            "korjattiin"
+          ],
+          "why_uk": "«en ostanut» → «ei ostettu», «korjasin vanhan» → «korjattiin vanha»: без «-n»."
+        }
+      ],
+      "own": {
+        "task_fi": "Miten kaupassa käyminen on muuttunut?",
+        "task_uk": "Як змінилися покупки в магазині?",
+        "model_fi": "Ennen ostokset tehtiin lähikaupassa, ja myyjä tunsi asiakkaat nimeltä. Nykyään ruokaa tilataan myös verkosta, ja ostokset maksetaan usein itsepalvelukassalla. Se on nopeaa, joten iltaisin jää enemmän aikaa muuhun. Samalla on kuitenkin kadonnut paljon pieniä kauppoja, ja moni vanhus kaipaa juttuseuraa. Minä käyn yhä samassa kaupassa kuin kymmenen vuotta sitten.",
+        "checks_uk": [
+          "Чи є речення про те, як робили раніше всі: «tehtiin», «ostettiin», «maksettiin»?",
+          "Чи порівняно з теперішнім («nykyään»)?",
+          "Чи названо і користь, і втрату?"
+        ]
+      },
+      "delayed_check": {
+        "items": [
+          {
+            "from_fi": "Ennen pesin pyykit käsin.",
+            "say_uk": "Раніше білизну прали руками.",
+            "answer_fi": "Ennen pyykit pestiin käsin.",
+            "also_fi": [
+              "Ennen pestiin pyykit käsin."
+            ],
+            "accepted_fi": [
+              "Pyykit pestiin ennen käsin",
+              "Ennen (pyykkiä pestiin|pestiin pyykkiä) käsin",
+              "Ennen pyykki pestiin käsin",
+              "(Ennen|Aikaisemmin|Aiemmin) pestiin (pyykki|pyykit|vaatteet) käsin",
+              "(Ennen|Aikaisemmin|Aiemmin) (pyykit|pyykki|vaatteet) pestiin käsin"
+            ],
+            "mine_fi": [
+              "pesin"
+            ],
+            "verbs_fi": [
+              "pestiin"
+            ],
+            "why_uk": "«pesin» → «pestiin»."
+          },
+          {
+            "from_fi": "Lauantaina lämmitin saunan.",
+            "say_uk": "У суботу топили сауну.",
+            "answer_fi": "Lauantaina lämmitettiin sauna.",
+            "also_fi": [
+              "Sauna lämmitettiin lauantaina."
+            ],
+            "accepted_fi": [
+              "Lauantaina sauna lämmitettiin",
+              "(Lauantaisin|Lauantaina) lämmitettiin saunaa",
+              "Lauantaisin lämmitettiin sauna",
+              "Lauantaisin sauna lämmitettiin",
+              "Sauna lämmitettiin lauantaisin"
+            ],
+            "mine_fi": [
+              "lämmitin"
+            ],
+            "verbs_fi": [
+              "lämmitettiin"
+            ],
+            "why_uk": "«saunan» → «sauna»: з пасивом без «-n»."
+          },
+          {
+            "from_fi": "Ennen en lukinnut ovea.",
+            "say_uk": "Раніше двері не замикали.",
+            "answer_fi": "Ennen ovea ei lukittu.",
+            "also_fi": [
+              "Ennen ei lukittu ovea."
+            ],
+            "accepted_fi": [
+              "Ovea ei ennen lukittu",
+              "Ennen ovia ei lukittu",
+              "Ennen ei lukittu ovia",
+              "(Aikaisemmin|Aiemmin) (ovea|ovia) ei lukittu",
+              "(Aikaisemmin|Aiemmin) ei lukittu (ovea|ovia)"
+            ],
+            "mine_fi": [
+              "en"
+            ],
+            "verbs_fi": [
+              "ei",
+              "lukittu"
+            ],
+            "why_uk": "«en lukinnut» → «ei lukittu»."
+          }
+        ],
+        "own": {
+          "task_fi": "Miten lasten vapaa-aika on muuttunut?",
+          "task_uk": "Як змінилося дозвілля дітей?",
+          "model_fi": "Ennen lapset olivat paljon ulkona, eikä heitä valvottu koko ajan. Koulun jälkeen pelattiin pihalla, ja kotiin tultiin vasta syömään. Nykyään lapset viedään harrastuksiin usein autolla, ja vapaa-aika suunnitellaan etukäteen. Toisaalta lapset saavat nyt kokeilla lajeja, joita ennen ei ollut. Omassa lapsuudessani paras paikka oli metsä talon takana.",
+          "checks_uk": [
+            "Чи є речення про те, як робили раніше всі?",
+            "Чи порівняно з теперішнім («nykyään»)?",
+            "Чи є власний приклад? Одного речення вистачить."
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-yleistys",
+        "content_hash": "sha256:275373803bb523d65a6fb0685f4d85b89df46e09271584de6e4f8b64a748b9cf"
+      }
+    },
+    {
+      "id": "ge-moni",
+      "level": "B1+",
+      "title_uk": "Багато хто, більшість, дехто, не всі",
+      "pair": {
+        "question_fi": "Miksi osa ihmisistä pyöräilee töihin?",
+        "question_uk": "Чому частина людей їздить на роботу велосипедом?",
+        "own_fi": "Pyöräilen töihin. Se on halpaa, ja pysyn kunnossa. Talvella menen bussilla. Pidän pyöräilystä.",
+        "wider_fi": "Moni pyöräilee töihin, koska se on halpaa ja siinä pysyy kunnossa. Useimmat vaihtavat kuitenkin talvella bussiin, kun tiet ovat liukkaita. Jotkut ajavat silti ympäri vuoden. Kaikille pyöräily ei sovi, esimerkiksi jos työmatka on pitkä tai lapset pitää viedä päiväkotiin. Minä kuulun niihin, jotka odottavat kevättä.",
+        "notice": [
+          {
+            "uk": "Автор не каже, що всі роблять однаково",
+            "right": true,
+            "fi": "Useimmat vaihtavat kuitenkin talvella bussiin, kun tiet ovat liukkaita."
+          },
+          {
+            "uk": "Наведено точні відсотки",
+            "right": false,
+            "why_uk": "Чисел немає. Слів «moni», «useimmat», «jotkut» досить, якщо точних даних не знаєш."
+          },
+          {
+            "uk": "Визнано, кому це не підходить",
+            "right": true,
+            "fi": "Kaikille pyöräily ei sovi, esimerkiksi jos työmatka on pitkä tai lapset pitää viedä päiväkotiin."
+          },
+          {
+            "uk": "Причину названо для багатьох, а не лише для себе",
+            "right": true,
+            "fi": "Moni pyöräilee töihin, koska se on halpaa ja siinä pysyy kunnossa."
+          },
+          {
+            "uk": "Автор умовляє всіх їздити велосипедом",
+            "right": false,
+            "why_uk": "Автор пояснює, але нікого не вмовляє."
+          }
+        ]
+      },
+      "rule_uk": "«Moni» й «monet» – багато хто, але дієслово різне: «moni pyöräilee» (однина), «monet pyöräilevät» (множина). З множиною йдуть і «useimmat» – більшість, «jotkut» – дехто, «kaikki» – всі. «Suurin osa» та «osa» беруть однину. «Не всі» – «kaikki eivät»: «Kaikki eivät pidä saunasta». Такі слова чесніші, ніж «усі» чи «завжди».",
+      "items": [
+        {
+          "from_fi": "Teen ostokset lauantaina.",
+          "say_uk": "Багато хто робить покупки в суботу.",
+          "answer_fi": "Moni tekee ostokset lauantaina.",
+          "also_fi": [
+            "Monet tekevät ostokset lauantaina."
+          ],
+          "accepted_fi": [
+            "(Moni|Moni ihminen) (tekee ostokset|tekee ostoksia|käy kaupassa|käy ostoksilla) (lauantaina|lauantaisin)",
+            "(Monet|Monet ihmiset) (tekevät ostokset|tekevät ostoksia|käyvät kaupassa|käyvät ostoksilla) (lauantaina|lauantaisin)",
+            "(Lauantaina|Lauantaisin) moni tekee (ostokset|ostoksia)",
+            "(Lauantaina|Lauantaisin) monet tekevät (ostokset|ostoksia)",
+            "Moni tekee (lauantaina|lauantaisin) (ostokset|ostoksia)",
+            "Monet tekevät (lauantaina|lauantaisin) (ostokset|ostoksia)"
+          ],
+          "mine_fi": [
+            "teen"
+          ],
+          "verbs_fi": [
+            "tekee"
+          ],
+          "why_uk": "«moni» – однина: «tekee». З «monet» було б «tekevät»."
+        },
+        {
+          "from_fi": "En osta uutta puhelinta joka vuosi.",
+          "say_uk": "Більшість не купує новий телефон щороку.",
+          "answer_fi": "Useimmat eivät osta uutta puhelinta joka vuosi.",
+          "also_fi": [
+            "Suurin osa ei osta uutta puhelinta joka vuosi."
+          ],
+          "accepted_fi": [
+            "Useimmat ihmiset eivät osta uutta puhelinta joka vuosi",
+            "(Suurin osa ihmisistä|Enemmistö) ei osta uutta puhelinta joka vuosi",
+            "Useimmat eivät osta joka vuosi uutta puhelinta",
+            "Suurin osa ei osta joka vuosi uutta puhelinta",
+            "Useimmat ihmiset eivät osta joka vuosi uutta puhelinta",
+            "(Suurin osa ihmisistä|Enemmistö) ei osta joka vuosi uutta puhelinta"
+          ],
+          "mine_fi": [
+            "en"
+          ],
+          "verbs_fi": [
+            "eivät",
+            "osta"
+          ],
+          "why_uk": "«useimmat» – множина, тому «eivät osta»."
+        },
+        {
+          "from_fi": "Työskentelen mieluummin yöllä.",
+          "say_uk": "Дехто охочіше працює вночі.",
+          "answer_fi": "Jotkut työskentelevät mieluummin yöllä.",
+          "also_fi": [
+            "Osa työskentelee mieluummin yöllä."
+          ],
+          "accepted_fi": [
+            "(Jotkut|Jotkut ihmiset|Eräät|Muutamat) (työskentelevät|tekevät töitä|ovat töissä) mieluummin yöllä",
+            "(Osa|Osa ihmisistä|Joku) (työskentelee|tekee töitä|on töissä) mieluummin yöllä",
+            "Jotkut tekevät mieluummin töitä yöllä",
+            "(Osa|Osa ihmisistä) tekee mieluummin töitä yöllä"
+          ],
+          "mine_fi": [
+            "työskentelen"
+          ],
+          "verbs_fi": [
+            "työskentelevät"
+          ],
+          "why_uk": "«jotkut» – множина: «työskentelevät»."
+        },
+        {
+          "from_fi": "En pidä saunasta.",
+          "say_uk": "Не всі люблять сауну.",
+          "answer_fi": "Kaikki eivät pidä saunasta.",
+          "also_fi": [],
+          "accepted_fi": [
+            "Kaikki ihmiset eivät pidä saunasta",
+            "Kaikki eivät (rakasta saunaa|tykkää saunasta|pidä saunomisesta)",
+            "Ihan kaikki eivät pidä saunasta",
+            "Eivät kaikki pidä saunasta",
+            "Kaikki eivät tykkää saunomisesta"
+          ],
+          "mine_fi": [
+            "en"
+          ],
+          "verbs_fi": [
+            "eivät",
+            "pidä"
+          ],
+          "why_uk": "«Не всі» – «kaikki eivät»: заперечення стоїть після «kaikki» й у множині."
+        }
+      ],
+      "own": {
+        "task_fi": "Miksi osa ihmisistä haluaa asua kaupungissa ja osa maalla?",
+        "task_uk": "Чому одні хочуть жити в місті, а інші в селі?",
+        "model_fi": "Moni haluaa asua kaupungissa, koska työ ja palvelut ovat lähellä. Jotkut taas kaipaavat hiljaisuutta ja omaa pihaa. Useimmat eivät voi valita aivan vapaasti, sillä maalla on vähemmän työpaikkoja. Toisaalta etätyö on antanut osalle mahdollisuuden muuttaa pois kaupungista. Minä viihdyn kaupungissa, mutta kesällä ymmärrän niitä, jotka ovat lähteneet.",
+        "checks_uk": [
+          "Чи сказано, що різні люди роблять по-різному: «moni», «jotkut», «useimmat»?",
+          "Чи дієслово в потрібній формі: «moni haluaa», але «monet haluavat»?",
+          "Чи є власний приклад? Одного речення вистачить."
+        ]
+      },
+      "delayed_check": {
+        "items": [
+          {
+            "from_fi": "Asun vuokralla.",
+            "say_uk": "Багато хто живе в орендованому житлі.",
+            "answer_fi": "Moni asuu vuokralla.",
+            "also_fi": [
+              "Monet asuvat vuokralla."
+            ],
+            "accepted_fi": [
+              "(Moni ihminen|Moni) asuu (vuokralla|vuokra-asunnossa)",
+              "(Monet ihmiset|Monet) asuvat (vuokralla|vuokra-asunnossa|vuokra-asunnoissa)"
+            ],
+            "mine_fi": [
+              "asun"
+            ],
+            "verbs_fi": [
+              "asuu"
+            ],
+            "why_uk": "«moni asuu» – однина, «monet asuvat» – множина."
+          },
+          {
+            "from_fi": "En jaksa lukea pitkiä ohjeita.",
+            "say_uk": "Більшості бракує терпіння на довгі інструкції.",
+            "answer_fi": "Useimmat eivät jaksa lukea pitkiä ohjeita.",
+            "also_fi": [
+              "Suurin osa ei jaksa lukea pitkiä ohjeita."
+            ],
+            "accepted_fi": [
+              "Useimmat ihmiset eivät jaksa lukea pitkiä ohjeita",
+              "(Suurin osa ihmisistä|Enemmistö) ei jaksa lukea pitkiä ohjeita"
+            ],
+            "mine_fi": [
+              "en"
+            ],
+            "verbs_fi": [
+              "eivät",
+              "jaksa"
+            ],
+            "why_uk": "«useimmat eivät» – множина."
+          },
+          {
+            "from_fi": "En uskalla puhua vierasta kieltä.",
+            "say_uk": "Не всі наважуються говорити іноземною мовою.",
+            "answer_fi": "Kaikki eivät uskalla puhua vierasta kieltä.",
+            "also_fi": [],
+            "accepted_fi": [
+              "Kaikki ihmiset eivät uskalla puhua vierasta kieltä",
+              "Ihan kaikki eivät uskalla puhua vierasta kieltä",
+              "Kaikki eivät uskalla puhua (vieraita kieliä|vieraalla kielellä)",
+              "Eivät kaikki uskalla puhua vierasta kieltä"
+            ],
+            "mine_fi": [
+              "en"
+            ],
+            "verbs_fi": [
+              "eivät",
+              "uskalla"
+            ],
+            "why_uk": "«Не всі» – «kaikki eivät»."
+          }
+        ],
+        "own": {
+          "task_fi": "Miksi jotkut ottavat lemmikin ja toiset eivät?",
+          "task_uk": "Чому дехто бере домашню тварину, а дехто ні?",
+          "model_fi": "Moni ottaa koiran, koska sen kanssa pitää lähteä ulos joka päivä. Samalla moni tutustuu uusiin ihmisiin. Kaikki eivät kuitenkaan voi ottaa eläintä: joku on allerginen, ja jonkun työpäivät ovat liian pitkiä. Jotkut eivät halua lemmikkiä, koska silloin on vaikeampi matkustaa. Meillä ei ole koiraa, mutta ulkoilutan joskus naapurin koiraa.",
+          "checks_uk": [
+            "Чи є хоча б два з цих слів: «moni», «useimmat», «jotkut», «kaikki eivät»?",
+            "Чи названо причини обох сторін?",
+            "Чи є власний приклад? Одного речення вистачить."
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-yleistys",
+        "content_hash": "sha256:3173a98e5a309395bdcfbc09c83d4d50b3db21dd5d63880005b3096d74a4969b"
+      }
+    },
+    {
+      "id": "ge-ehdotus",
+      "level": "B2.1",
+      "title_uk": "Можна було б: пропозиція без «я хочу»",
+      "pair": {
+        "question_fi": "Miten talon pihasta saisi viihtyisämmän?",
+        "question_uk": "Як зробити подвір'я будинку приємнішим?",
+        "own_fi": "Haluan, että pihalla on penkkejä. Haluan myös enemmän kukkia. Nyt en istu pihalla koskaan. Voin auttaa.",
+        "wider_fi": "Pihalla ei nyt viihdytä, koska siellä ei ole paikkaa, missä istua. Sinne voisi hankkia pari penkkiä ja muutaman kukkalaatikon. Kukat voitaisiin istuttaa yhdessä keväällä, jolloin naapurit tutustuisivat toisiinsa. Kaikki maksaa tietysti jotain, mutta penkkejä löytyy käytettyinäkin. Minä voin kysyä, ketkä lähtisivät mukaan.",
+        "notice": [
+          {
+            "uk": "Замість «я хочу» сказано «можна було б»",
+            "right": true,
+            "fi": "Sinne voisi hankkia pari penkkiä ja muutaman kukkalaatikon."
+          },
+          {
+            "uk": "Сказано, яку користь матимуть сусіди",
+            "right": true,
+            "fi": "Kukat voitaisiin istuttaa yhdessä keväällä, jolloin naapurit tutustuisivat toisiinsa."
+          },
+          {
+            "uk": "Автор на когось скаржиться",
+            "right": false,
+            "why_uk": "Нікого не звинувачено: названо проблему й пропозицію."
+          },
+          {
+            "uk": "Передбачено, що хтось скаже «дорого», і дано відповідь",
+            "right": true,
+            "fi": "Kaikki maksaa tietysti jotain, mutta penkkejä löytyy käytettyinäkin."
+          },
+          {
+            "uk": "Автор не пропонує власної допомоги",
+            "right": false,
+            "why_uk": "Пропонує: в останньому реченні автор береться розпитати сусідів."
+          }
+        ]
+      },
+      "rule_uk": "Пропозиція м'якша, коли в ній немає «haluan»: «voisi» – можна було б, «pitäisi» – слід було б, «kannattaisi» – варто було б. Придивись до предмета: «voisi ostaa penkin», але «voitaisiin ostaa penkki» і «pitäisi ostaa penkki». З пасивом і з «pitäisi» він стоїть без «-n».",
+      "items": [
+        {
+          "from_fi": "Hankin leikkipaikalle keinun.",
+          "say_uk": "На дитячий майданчик можна було б поставити гойдалку.",
+          "answer_fi": "Leikkipaikalle voisi hankkia keinun.",
+          "also_fi": [
+            "Leikkipaikalle voitaisiin hankkia keinu."
+          ],
+          "accepted_fi": [
+            "Leikkipaikalle voisi (hankkia|ostaa|laittaa|panna|rakentaa) (keinun|keinuja)",
+            "Leikkipaikalle voitaisiin (hankkia|ostaa|laittaa|panna|rakentaa) (keinu|keinuja)",
+            "Keinun voisi hankkia leikkipaikalle",
+            "Leikkipaikalle voisi asentaa (keinun|keinuja)",
+            "Leikkipaikalle voitaisiin asentaa (keinu|keinuja)",
+            "Keinu voitaisiin hankkia leikkipaikalle"
+          ],
+          "mine_fi": [
+            "hankin"
+          ],
+          "verbs_fi": [
+            "voisi"
+          ],
+          "why_uk": "«voisi hankkia keinun»: предмет із «-n», як у «hankin keinun»."
+        },
+        {
+          "from_fi": "Siirrän kokouksen aamuun.",
+          "say_uk": "Збори можна було б перенести на ранок.",
+          "answer_fi": "Kokouksen voisi siirtää aamuun.",
+          "also_fi": [
+            "Kokous voitaisiin siirtää aamuun."
+          ],
+          "accepted_fi": [
+            "Kokouksen voisi siirtää (aamulle|aamuksi)",
+            "Kokous voitaisiin siirtää (aamulle|aamuksi)"
+          ],
+          "mine_fi": [
+            "siirrän"
+          ],
+          "verbs_fi": [
+            "voisi"
+          ],
+          "why_uk": "«voisi siirtää»: пропозиція, а не рішення. У пасиві було б «kokous voitaisiin»."
+        },
+        {
+          "from_fi": "Vaihdan rikkinäisen lampun.",
+          "say_uk": "Несправну лампу слід було б замінити.",
+          "answer_fi": "Rikkinäinen lamppu pitäisi vaihtaa.",
+          "also_fi": [
+            "Rikkinäinen lamppu täytyisi vaihtaa."
+          ],
+          "accepted_fi": [
+            "Rikkinäinen lamppu (olisi vaihdettava|tulisi vaihtaa|olisi syytä vaihtaa|olisi hyvä vaihtaa)",
+            "Rikkinäinen lamppu kannattaisi vaihtaa",
+            "Rikkinäinen lamppu (pitäisi|täytyisi) vaihtaa uuteen"
+          ],
+          "mine_fi": [
+            "vaihdan"
+          ],
+          "verbs_fi": [
+            "pitäisi"
+          ],
+          "why_uk": "Із «pitäisi» предмет без «-n»: «rikkinäinen lamppu»."
+        },
+        {
+          "from_fi": "En pysäköi pihalle.",
+          "say_uk": "На подвір'ї не слід було б паркуватися.",
+          "answer_fi": "Pihalle ei pitäisi pysäköidä.",
+          "also_fi": [
+            "Pihalla ei pitäisi pysäköidä."
+          ],
+          "accepted_fi": [
+            "(Pihalle|Pihalla) ei (saisi|kannattaisi|tulisi) pysäköidä"
+          ],
+          "mine_fi": [
+            "en"
+          ],
+          "verbs_fi": [
+            "ei",
+            "pitäisi"
+          ],
+          "why_uk": "«en pysäköi» → «ei pitäisi pysäköidä». М'якше, ніж «ei saa»."
+        }
+      ],
+      "own": {
+        "task_fi": "Mitä asuinalueellasi voisi parantaa?",
+        "task_uk": "Що можна було б поліпшити у твоєму районі?",
+        "model_fi": "Asuinalueellani on hyvä koulu ja kauppa, mutta iltaisin täällä on kovin pimeää. Kävelytielle pitäisi lisätä valoja, koska moni ei uskalla kulkea siellä talvella. Vanhaan koulurakennukseen voisi tehdä paikan, jossa nuoret ja vanhukset tapaisivat toisiaan. Kaikkea ei voi tehdä kerralla, sillä rahaa on vähän. Siksi ensin pitäisi selvittää, mitä asukkaat itse pitävät tärkeimpänä.",
+        "checks_uk": [
+          "Чи є пропозиція з «voisi», «pitäisi» чи «kannattaisi» замість «haluan»?",
+          "Чи сказано, навіщо це іншим?",
+          "Чи передбачено, що можуть закинути інші (гроші, час)?"
+        ]
+      },
+      "delayed_check": {
+        "items": [
+          {
+            "from_fi": "Järjestän syksyllä yhteisen illan.",
+            "say_uk": "Восени можна було б влаштувати спільний вечір.",
+            "answer_fi": "Syksyllä voisi järjestää yhteisen illan.",
+            "also_fi": [
+              "Syksyllä voitaisiin järjestää yhteinen ilta."
+            ],
+            "accepted_fi": [
+              "Yhteisen illan voisi järjestää syksyllä",
+              "Yhteinen ilta voitaisiin järjestää syksyllä"
+            ],
+            "mine_fi": [
+              "järjestän"
+            ],
+            "verbs_fi": [
+              "voisi"
+            ],
+            "why_uk": "«voisi järjestää yhteisen illan», але «voitaisiin järjestää yhteinen ilta»."
+          },
+          {
+            "from_fi": "Korjaan oven ennen talvea.",
+            "say_uk": "Двері слід було б полагодити до зими.",
+            "answer_fi": "Ovi pitäisi korjata ennen talvea.",
+            "also_fi": [
+              "Ovi täytyisi korjata ennen talvea."
+            ],
+            "accepted_fi": [
+              "Ennen talvea pitäisi korjata ovi",
+              "Ovi (olisi korjattava|tulisi korjata|olisi hyvä korjata|olisi syytä korjata) ennen talvea",
+              "Ennen talvea ovi (pitäisi|täytyisi|tulisi) korjata",
+              "Ovi kannattaisi korjata ennen talvea"
+            ],
+            "mine_fi": [
+              "korjaan"
+            ],
+            "verbs_fi": [
+              "pitäisi"
+            ],
+            "why_uk": "«oven» → «ovi»: із «pitäisi» без «-n»."
+          },
+          {
+            "from_fi": "Kysyn ensin asukkailta.",
+            "say_uk": "Спершу варто було б запитати мешканців.",
+            "answer_fi": "Ensin kannattaisi kysyä asukkailta.",
+            "also_fi": [
+              "Asukkailta kannattaisi kysyä ensin."
+            ],
+            "accepted_fi": [
+              "Asukkailta kannattaisi ensin kysyä",
+              "Ensin (pitäisi|voisi|voitaisiin|olisi hyvä) kysyä asukkailta"
+            ],
+            "mine_fi": [
+              "kysyn"
+            ],
+            "verbs_fi": [
+              "kannattaisi"
+            ],
+            "why_uk": "«kannattaisi» – варто було б."
+          }
+        ],
+        "own": {
+          "task_fi": "Miten suomen kielen kurssista saisi vielä paremman?",
+          "task_uk": "Як зробити курс фінської ще кращим?",
+          "model_fi": "Kurssilla opitaan paljon kielioppia, mutta puhumiseen jää liian vähän aikaa. Joka tunnin alussa voisi jutella kymmenen minuuttia parin kanssa. Kerran kuussa voitaisiin käydä yhdessä esimerkiksi museossa tai torilla. Kaikki eivät tietysti pääse mukaan päivällä, joten osa tapaamisista pitäisi järjestää illalla. Minä voisin etsiä ensimmäisen paikan.",
+          "checks_uk": [
+            "Чи є пропозиція без «haluan»?",
+            "Чи сказано, яку проблему вона вирішує?",
+            "Чи передбачено, кому це може не підійти?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-yleistys",
+        "content_hash": "sha256:ac6ee75452d609656de0063f71eb727d6529cd324ab9daa2ad2392a748a25202"
+      }
+    },
+    {
+      "id": "ge-kaksi-puolta",
+      "level": "B2.1",
+      "title_uk": "Два боки однієї думки: усе разом",
+      "mixed": true,
+      "pair": {
+        "question_fi": "Onko etätyö hyvä asia?",
+        "question_uk": "Чи добре працювати віддалено?",
+        "own_fi": "Teen etätyötä kaksi päivää viikossa. Pidän siitä, koska silloin en istu bussissa. Kotona minulla on joskus yksinäistä. Haluan jatkaa näin.",
+        "wider_fi": "Etätyö säästää aikaa, koska työmatkat jäävät pois. Kotona voi myös keskittyä paremmin kuin meluisassa toimistossa. Toisaalta työkavereita tapaa harvemmin, ja pienetkin asiat pitää sopia viesteillä. Kaikkea työtä ei edes voi tehdä kotona: sairaanhoitajaa tai bussinkuljettajaa tarvitaan paikan päällä. Siksi hyvä ratkaisu on usein työskennellä osa viikosta kotona ja osa työpaikalla, kuten itse teen.",
+        "notice": [
+          {
+            "uk": "Після користі названо й втрату",
+            "right": true,
+            "fi": "Toisaalta työkavereita tapaa harvemmin, ja pienetkin asiat pitää sopia viesteillä."
+          },
+          {
+            "uk": "Автор так і не каже, що думає",
+            "right": false,
+            "why_uk": "Каже: останнє речення – його чи її висновок."
+          },
+          {
+            "uk": "Показано, кого це не стосується, з прикладом",
+            "right": true,
+            "fi": "Kaikkea työtä ei edes voi tehdä kotona: sairaanhoitajaa tai bussinkuljettajaa tarvitaan paikan päällä."
+          },
+          {
+            "uk": "Є висновок, який враховує обидва боки",
+            "right": true,
+            "fi": "Siksi hyvä ratkaisu on usein työskennellä osa viikosta kotona ja osa työpaikalla, kuten itse teen."
+          },
+          {
+            "uk": "Усе сказано короткими реченнями",
+            "right": false,
+            "why_uk": "Навпаки: речення довші й пов'язані словами «koska», «toisaalta», «siksi»."
+          }
+        ]
+      },
+      "rule_uk": "Обери форму за змістом: можна – «voi»; треба – «pitää» без «minun»; так заведено – «juodaan»; коли людина… – «kun tekee»; не всі – «kaikki eivät». Другий бік починай словом «toisaalta» (з іншого боку), а висновок – словом «siksi» (тому). Спершу одна думка, далі інша, наприкінці висновок.",
+      "items": [
+        {
+          "from_fi": "Voin aloittaa työt aikaisemmin.",
+          "say_uk": "Почати роботу можна раніше.",
+          "answer_fi": "Työt voi aloittaa aikaisemmin.",
+          "also_fi": [
+            "Työn voi aloittaa aikaisemmin."
+          ],
+          "accepted_fi": [
+            "(Työt|Työn|Työnteon|Työpäivän) voi aloittaa (aikaisemmin|aiemmin)",
+            "Työt pystyy aloittamaan aikaisemmin",
+            "Työt (saa|voidaan) aloittaa (aikaisemmin|aiemmin)"
+          ],
+          "mine_fi": [
+            "voin"
+          ],
+          "verbs_fi": [
+            "voi"
+          ],
+          "why_uk": "Можна – «voi». «Työt» стало на початок."
+        },
+        {
+          "from_fi": "Minun pitää tehdä tauko joka tunti.",
+          "say_uk": "Перерву треба робити щогодини.",
+          "answer_fi": "Tauko pitää tehdä joka tunti.",
+          "also_fi": [
+            "Tauko täytyy tehdä joka tunti."
+          ],
+          "accepted_fi": [
+            "(Tauko|Taukoja) (pitää|täytyy|tulee) (tehdä|pitää) (joka tunti|tunnin välein)",
+            "Joka tunti (pitää|täytyy) (tehdä|pitää) tauko",
+            "Tauko on (tehtävä|pidettävä) joka tunti",
+            "Tauko pitää (tehdä|pitää) kerran tunnissa"
+          ],
+          "mine_fi": [
+            "minun"
+          ],
+          "verbs_fi": [
+            "pitää"
+          ],
+          "why_uk": "Треба – «pitää» без «minun»."
+        },
+        {
+          "from_fi": "Kun teen töitä yksin, kaipaan juttuseuraa.",
+          "say_uk": "Коли працюєш на самоті, бракує розмов.",
+          "answer_fi": "Kun tekee töitä yksin, kaipaa juttuseuraa.",
+          "also_fi": [
+            "Jos tekee töitä yksin, kaipaa juttuseuraa."
+          ],
+          "accepted_fi": [
+            "(Kun|Jos) (yksin tekee töitä|työskentelee yksin|tekee yksin töitä) kaipaa juttuseuraa",
+            "(Kun|Jos) ihminen tekee töitä yksin (hän|) kaipaa juttuseuraa",
+            "(Kun|Jos) tehdään töitä yksin kaivataan juttuseuraa"
+          ],
+          "mine_fi": [
+            "teen",
+            "kaipaan"
+          ],
+          "verbs_fi": [
+            "tekee",
+            "kaipaa"
+          ],
+          "why_uk": "Коли людина… – обидва дієслова в третій особі: «tekee», «kaipaa»."
+        },
+        {
+          "from_fi": "En pidä etätyöstä.",
+          "say_uk": "Не всі люблять працювати віддалено.",
+          "answer_fi": "Kaikki eivät pidä etätyöstä.",
+          "also_fi": [],
+          "accepted_fi": [
+            "Kaikki ihmiset eivät pidä etätyöstä",
+            "Kaikki eivät (tykkää etätyöstä|pidä etätöistä|pidä etätyöskentelystä)",
+            "Eivät kaikki pidä etätyöstä",
+            "Kaikki eivät tykkää etätöistä"
+          ],
+          "mine_fi": [
+            "en"
+          ],
+          "verbs_fi": [
+            "eivät",
+            "pidä"
+          ],
+          "why_uk": "Не всі – «kaikki eivät»."
+        }
+      ],
+      "own": {
+        "task_fi": "Onko hyvä, että melkein kaikki asiat hoidetaan netissä?",
+        "task_uk": "Чи добре, що майже всі справи вирішують в інтернеті?",
+        "model_fi": "Netissä asiat voi hoitaa silloin, kun se itselle sopii, eikä jonossa tarvitse seistä. Siitä on hyötyä varsinkin niille, jotka asuvat kaukana palveluista. Toisaalta kaikki eivät osaa käyttää verkkopalveluja, ja virheitä on vaikea korjata ilman ihmistä. Siksi puhelinpalvelu pitäisi säilyttää netin rinnalla. Itse hoidan pankkiasiat netissä, mutta vaikeissa asioissa soitan.",
+        "checks_uk": [
+          "Чи є обидва боки: користь і втрата?",
+          "Чи є висновок, який їх враховує («siksi»)?",
+          "Чи є принаймні два загальні речення: «voi», «pitää», «kaikki eivät»?"
+        ]
+      },
+      "delayed_check": {
+        "items": [
+          {
+            "from_fi": "Kun teen ostokset verkossa, säästän aikaa.",
+            "say_uk": "Коли купуєш в інтернеті, заощаджуєш час.",
+            "answer_fi": "Kun tekee ostokset verkossa, säästää aikaa.",
+            "also_fi": [
+              "Jos tekee ostokset verkossa, säästää aikaa."
+            ],
+            "accepted_fi": [
+              "(Kun|Jos) tekee (ostokset|ostoksia) (verkossa|netissä) (säästää aikaa|aikaa säästyy)",
+              "(Kun|Jos) ostokset tekee verkossa säästää aikaa",
+              "(Kun|Jos) ostokset tehdään verkossa säästetään aikaa",
+              "(Kun|Jos) ostaa (verkosta|netistä) säästää aikaa",
+              "(Kun|Jos) ihminen tekee ostokset verkossa (hän|) säästää aikaa"
+            ],
+            "mine_fi": [
+              "teen",
+              "säästän"
+            ],
+            "verbs_fi": [
+              "tekee",
+              "säästää"
+            ],
+            "why_uk": "Коли людина… – «tekee», «säästää»."
+          },
+          {
+            "from_fi": "Matkustan juhannuksena mökille.",
+            "say_uk": "На Юганнус їдуть на дачу.",
+            "answer_fi": "Juhannuksena matkustetaan mökille.",
+            "also_fi": [
+              "Juhannuksena mennään mökille."
+            ],
+            "accepted_fi": [
+              "Mökille matkustetaan juhannuksena",
+              "Juhannuksena (mennään|lähdetään|ajetaan) mökille",
+              "Mökille (mennään|lähdetään|ajetaan) juhannuksena",
+              "Juhannukseksi (mennään|lähdetään) mökille"
+            ],
+            "mine_fi": [
+              "matkustan"
+            ],
+            "verbs_fi": [
+              "matkustetaan"
+            ],
+            "why_uk": "Так заведено – пасив: «matkustetaan»."
+          },
+          {
+            "from_fi": "En voi hakea paikkaa ilman todistusta.",
+            "say_uk": "Без свідоцтва подати заявку на місце не можна.",
+            "answer_fi": "Paikkaa ei voi hakea ilman todistusta.",
+            "also_fi": [
+              "Ilman todistusta ei voi hakea paikkaa."
+            ],
+            "accepted_fi": [
+              "Paikkaa ei (saa|voida) hakea ilman todistusta",
+              "Ilman todistusta paikkaa ei voi hakea"
+            ],
+            "mine_fi": [
+              "en"
+            ],
+            "verbs_fi": [
+              "ei",
+              "voi"
+            ],
+            "why_uk": "Не можна – «ei voi». «Paikkaa» стало на початок."
+          }
+        ],
+        "own": {
+          "task_fi": "Kannattaako tavaroita ostaa käytettyinä?",
+          "task_uk": "Чи варто купувати вживані речі?",
+          "model_fi": "Käytettynä voi ostaa melkein mitä tahansa, ja samalla säästää rahaa. Varsinkin lastenvaatteita ei kannata ostaa uusina, koska ne jäävät pieniksi muutamassa kuukaudessa. Toisaalta käytetyllä tavaralla ei yleensä ole takuuta, ja sopivan löytämiseen kuluu aikaa. Siksi kalliit laitteet ostetaan usein mieluummin uusina. Minä etsin ensin käytettyä ja ostan uutta vasta, jos en löydä mitään.",
+          "checks_uk": [
+            "Чи є обидва боки?",
+            "Чи є висновок, який їх враховує?",
+            "Чи є власний приклад? Одного речення вистачить."
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-yleistys",
+        "content_hash": "sha256:bcd2371cab6702d647a62d7576c27987d0e61f6da32820ff59a3f523c4ded0ce"
+      }
+    }
+  ]
+}

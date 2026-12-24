@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { blankState, examCountdown, examDaysAhead, examParts, examPlanOf, goalRecord, nextPart, nextPartStep, parseGoalRecord, partProgress, partTried, planParts, planSession, registrationOf, todayPlan,
-  type LearnerState, type OfficialExamDay } from "../src/index.ts";
+import { blankState, examCountdown, examDaysAhead, examParts, examPlanOf, factsOld, goalRecord, familiarStep, lastDays, newThisWeek, newUntilExam, nextPart, nextPartStep, parseGoalRecord, partProgress, partTried, planParts, planSession, registrationOf, todayPlan,
+  weekOf, type LearnerState, type OfficialExamDay } from "../src/index.ts";
 
 const ALL = ["reading", "listening", "writing", "speaking"] as const;
 const day = (date: string, open: string, close: string, parts = [...ALL] as OfficialExamDay["parts"]): OfficialExamDay => ({ date, parts, registration_open: open, registration_close: close });
@@ -57,10 +57,67 @@ describe("«Підготовка до YKI»: the learner's exam plan (yki-constr
   });
 
   it("among the parts: first the one where something came back, then the one with the fewest finished tasks, in exam order", () => {
-    const p = (done: number, due: string[] = [], next: string | null = "x") => [{ id: "s", done, total: 9, due, next }];
+    const p = (done: number, due: string[] = [], next: string | null = "x") => [{ id: "s", done, total: 9, due, next, known: [] }];
     expect(nextPart([{ skill: "reading", progress: p(2) }, { skill: "writing", progress: p(1) }, { skill: "speaking", progress: p(1) }])).toBe("writing");
     expect(nextPart([{ skill: "reading", progress: p(0) }, { skill: "speaking", progress: p(5, ["s1"]) }])).toBe("speaking");
     expect(nextPart([{ skill: "reading", progress: p(9, [], null) }])).toBeNull();
+  });
+
+  it("«Цей тиждень»: Monday to Sunday, only exercises finished for the first time in it are new, and nothing is carried over", () => {
+    expect(weekOf("2026-12-24")).toEqual({ from: "2026-12-21", to: "2026-12-27" });      // Thursday
+    expect(weekOf("2026-12-21").from).toBe("2026-12-21");
+    expect(weekOf("2026-12-27").from).toBe("2026-12-21");                                // Sunday closes the week, it does not open one
+    expect(weekOf("2027-03-28")).toEqual({ from: "2027-03-22", to: "2027-03-28" });      // the clocks change that night
+    const cards = (id: string) => ({ id, store: "cards" as const, evidence: id }), said = (id: string) => ({ id, store: "diagnostics" as const, evidence: id });
+    const steps = [{ id: "a", tasks: [cards("a1"), cards("a2")] }, { id: "series", tasks: ["s1", "s2", "s3", "s4", "s5", "s6"].map(said), size: 5 }];
+    const state = blankState() as LearnerState, at = (day: string) => new Date(`${day}T12:00:00`).toISOString();
+    const run = (taskId: string, day: string) => { state.attempts.push({ taskId, completedAt: at(day) } as LearnerState["attempts"][number]);
+      state.cards[taskId] = { stage: 1, due: "2027-01-30", reviews: (state.cards[taskId]?.reviews ?? 0) + 1, failures: 0, lastCorrect: true, lastReviewed: at(day) }; };
+    expect(newThisWeek(steps, state, "2026-12-24")).toBe(0);
+    run("a1", "2026-12-20"); run("a1", "2026-12-23");                                     // new last week, repeated in this one
+    expect(newThisWeek(steps, state, "2026-12-24")).toBe(0);
+    run("a2", "2026-12-21");
+    expect(newThisWeek(steps, state, "2026-12-24")).toBe(1);
+    state.diagnostics = ["s1", "s2", "s3", "s4", "s5"].map(taskId => ({ taskId, completedAt: at("2026-12-22") })) as unknown as LearnerState["diagnostics"];
+    expect(newThisWeek(steps, state, "2026-12-24")).toBe(2);                              // five situations in one sitting are one exercise
+    expect(newThisWeek(steps, state, "2026-12-28")).toBe(0);
+  });
+
+  it("the pace is the learner's own word: kept alone too, anything else reads as no pace, and it says how many exercises fit before the exam", () => {
+    expect(examPlanOf({ date: null, parts: [...ALL], pace: 2 })).toEqual({ date: null, parts: [...ALL], pace: 2 });
+    for (const pace of [0, 4, "2", null, 1.5]) expect(examPlanOf({ date: "2027-02-13", parts: [...ALL], pace })).toEqual({ date: "2027-02-13", parts: [...ALL] });
+    expect(parseGoalRecord(JSON.parse(JSON.stringify(goalRecord([], "2026-12-24", null, null, { date: null, parts: [...ALL], pace: 3 }))))?.exam?.pace).toBe(3);
+    expect(newUntilExam("2027-02-13", 2, "2026-12-24")).toBe(14);                         // seven weeks up to 05.02, the last day a new set still returns
+    expect(newUntilExam("2027-01-01", 2, "2026-12-24")).toBe(2);                          // 24.12 is the last such day: this week only
+    expect(newUntilExam("2026-12-30", 2, "2026-12-24")).toBeNull();
+    expect(newUntilExam(null, 2, "2026-12-24")).toBeNull();
+  });
+
+  it("the least practised part of this week comes first; in the last days only known work is offered, another part every day", () => {
+    const p = (done: number, week: number, known: string[] = []) => ({ progress: [{ id: "s", done, total: 9, due: [], next: "x", known: known.map(id => ({ id, on: "2027-01-10", again: true })) }], week });
+    expect(nextPart([{ skill: "reading", ...p(1, 1) }, { skill: "writing", ...p(5, 0) }])).toBe("writing");
+    expect(nextPart([{ skill: "reading", ...p(1, 0) }, { skill: "writing", ...p(5, 0) }])).toBe("reading");
+    const plan = { date: "2027-02-13", parts: [...ALL] };
+    expect([lastDays(plan, "2027-02-05"), lastDays(plan, "2027-02-06"), lastDays(plan, "2027-02-13"), lastDays(plan, "2027-02-14"), lastDays(null, "2027-02-06")]).toEqual([false, true, true, false, false]);
+    const three = [{ skill: "reading" as const, ...p(3, 0, ["r"]) }, { skill: "listening" as const, ...p(0, 0) }, { skill: "writing" as const, ...p(3, 0, ["w"]) }, { skill: "speaking" as const, ...p(3, 0, ["s"]) }];
+    expect([6, 5, 4, 3, 2, 1, 0].map(d => nextPart(three, d))).toEqual(["reading", "writing", "speaking", "reading", "writing", "speaking", "reading"]);
+    expect(nextPart([{ skill: "reading", ...p(0, 0) }], 5)).toBe("reading");              // nothing is known yet: better a new one than nothing
+  });
+
+  it("known work of a part: what came back, then a task to do again by the longest pause, then finished sets to look through, one a day", () => {
+    const sets = (id: string) => ({ id, store: "cards" as const, evidence: id }), task = (id: string) => ({ id, store: "diagnostics" as const, evidence: id });
+    const steps = [{ id: "a", tasks: [sets("a1"), sets("a2")] }, { id: "b", tasks: [task("b1"), task("b2")] }, { id: "series", tasks: [task("s1")], size: 5 }];
+    const state = blankState() as LearnerState, at = (day: string) => new Date(`${day}T12:00:00`).toISOString();
+    const said = (taskId: string, day: string) => ({ taskId, completedAt: at(day) }) as unknown as LearnerState["diagnostics"][number];
+    const look = (due: string[] = [], today = "2027-02-08") => partProgress(steps, state, new Set(due), today);
+    expect(familiarStep(look())).toBeNull();
+    for (const id of ["a1", "a2"]) state.cards[id] = { stage: 1, due: "2027-03-01", reviews: 1, failures: 0, lastCorrect: true, lastReviewed: at("2027-01-05") };
+    expect([4, 3, 2].map(turn => familiarStep(look(), turn)?.id)).toEqual(["a1", "a2", "a1"]);
+    state.diagnostics = [said("b1", "2027-01-20"), said("b2", "2027-01-10"), said("s1", "2027-01-01")];
+    expect(familiarStep(look())).toMatchObject({ id: "b2", due: false, step: { id: "b" } });  // a series picks its own situations, so it is never «the same again»
+    state.diagnostics.push(said("b2", "2027-02-08"));
+    expect(familiarStep(look())?.id).toBe("b1");                                             // b2 was done today
+    expect(familiarStep(look(["a2"]))).toMatchObject({ id: "a2", due: true });
   });
 
   it("«Сьогодні» offers new practice only from the parts the learner takes; what is due from other skills still comes", () => {
@@ -79,5 +136,29 @@ describe("«Підготовка до YKI»: the learner's exam plan (yki-constr
     expect(planParts({ date: "2027-03-10", parts: ["reading", "speaking"] }, "2027-03-10")).toEqual(["reading", "speaking"]);
     expect(planParts({ date: "2027-03-10", parts: ["reading", "speaking"] }, "2027-03-11")).toBeNull();
     expect(planParts({ date: null, parts: [...ALL] }, "2026-12-23")).toBeNull();
+  });
+
+  it("YKI-FID-10: what was read on the official pages is called old after two months, and at once when the first exam day after the reading has passed", () => {
+    const first = "2027-01-16";
+    expect(factsOld("2026-12-24", first, "2026-12-24")).toBe(false);
+    expect(factsOld("2026-12-24", first, "2027-01-16")).toBe(false);
+    expect(factsOld("2026-12-24", first, "2027-01-17")).toBe(true);
+    expect(factsOld("2027-01-20", first, "2027-03-21")).toBe(false);
+    expect(factsOld("2027-01-20", first, "2027-03-22")).toBe(true);
+    expect(factsOld("2026-10-01", first, "2026-12-01")).toBe(true);
+  });
+  it("level 4 is the learner's own word: kept with the plan, and only then the harder kinds take their turn; without it they come last (yki-constructive-alignment)", () => {
+    expect(examPlanOf({ date: null, parts: [...ALL], target: 4 })).toEqual({ date: null, parts: [...ALL], target: 4 });
+    for (const target of [3, 5, "4", null]) expect(examPlanOf({ date: "2027-02-13", parts: [...ALL], target })).toEqual({ date: "2027-02-13", parts: [...ALL] });
+    const task = (id: string) => ({ id, store: "cards" as const, evidence: id });
+    const steps = [{ id: "a", tasks: [task("a1"), task("a2")] }, { id: "hard", level: 4 as const, tasks: [task("h1")] }];
+    const with_ = (ids: string[]) => { const state = blankState(); for (const id of ids) state.cards[id] = { stage: 1, due: "2027-01-01", reviews: 1, failures: 0, lastCorrect: true, lastReviewed: "2026-12-20T09:00:00.000Z" }; return state; };
+    const look = (done: string[], target?: 4, due: string[] = []) => partProgress(steps, with_(done), new Set(due), "2026-12-24", target);
+    expect(nextPartStep(look(["a1"]))).toMatchObject({ id: "a", next: "a2" });                       // not needed: the usual work goes on
+    expect(nextPartStep(look(["a1"], 4))).toMatchObject({ id: "hard", next: "h1", extra: false });     // needed: each kind in turn
+    expect(nextPartStep(look(["a1", "a2"]))).toMatchObject({ id: "hard", next: "h1", extra: true });    // nothing else is left
+    expect(nextPartStep(look(["h1"], undefined, ["h1"]))).toMatchObject({ id: "hard", due: ["h1"] });   // begun by choice: it comes back like the rest
+    expect(partTried(look(["a1"]))).toBe(true);
+    expect(partTried(look(["a1"], 4))).toBe(false);
   });
 });

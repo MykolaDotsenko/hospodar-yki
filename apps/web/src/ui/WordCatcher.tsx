@@ -57,6 +57,7 @@ export function WordCatcher({ store, words, from, onAdded }: { store: WordStore;
       timer.current = setTimeout(() => { const c = caughtWord(getSelection()); setCaught(c); if (c) setSaid(null); }, caughtWord(getSelection()) ? 200 : 700);
     };
     document.addEventListener("selectionchange", changed);
+    if (caughtWord(getSelection())) changed();                              // this script comes after the screen: a word selected before it still counts
     return () => { document.removeEventListener("selectionchange", changed); clearTimeout(timer.current); };
   }, []);
   useEffect(() => { if (!said || said.error) return; const t = setTimeout(() => setSaid(null), 6000); return () => clearTimeout(t); }, [said]);

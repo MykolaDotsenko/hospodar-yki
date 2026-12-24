@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { markAt, newOwnWord, PLACE_IDS, validOwnWord, wordKey, writeTarget } from "@hospodar/domain";
+import { CORE_GROUPS, CORE_ROUND, markAt, newOwnWord, PLACE_IDS, validOwnWord, wordKey, writeTarget } from "@hospodar/domain";
 import { examBlueprints, itemsFor } from "./exam.ts";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import newsWords from "../../../../knowledge/dictionaries/b1/frequency/yle-news-top10000-v1.1.1.tsv?raw";
-import { entryInput, instructionWords, lexicon, linkWords, lookUp, MARKS, suggest, THEME_WORDS, themeVocabulary, themeWords, THINGS, wordGrammar } from "./lexicon.ts";
+import { coreEntry, coreItems, entryInput, examDayWords, instructionWords, lexicon, linkWords, lookUp, MARKS, suggest, THEME_WORDS, themeVocabulary, themeWords, THINGS, wordGrammar } from "./lexicon.ts";
 import { isThingPhoto, photoOf, pictures, wordPhotos } from "./media.ts";
 
 const NOW = new Date("2026-12-23T10:00:00");
@@ -94,7 +94,7 @@ describe("the app's own words for «Мій словник»", () => {
   });
 
   it("the words tasks are worded with are a set of their own (EXAM-05): translated, found by their form, in no theme, and quoting no simulator task", () => {
-    const groups = (["answer", "task", "conditions"] as const).map(instructionWords), set = groups.flat();
+    const groups = (["answer", "task", "conditions", "day"] as const).map(instructionWords), set = groups.flat();
     for (const g of groups) expect(g.length).toBeGreaterThanOrEqual(8);
     expect(set.map(e => e.fi)).toEqual(expect.arrayContaining(["perustella", "vaihtoehto", "väittämä", "tehtävänanto", "enintään", "vähintään"]));
     const tasks = [...examBlueprints.flatMap(b => itemsFor(b.id)).flatMap(i => [i.prompt, i.passage ?? ""])].join(" ");
@@ -105,5 +105,32 @@ describe("the app's own words for «Мій словник»", () => {
       expect(tasks, e.fi).not.toContain(e.sentence_fi);
     }
     expect(lookUp("perustele")).toMatchObject({ fi: "perustella", from: "Слова завдань" });
+    const day = examDayWords();                                                // the exam day: six words other sets teach already, and its own
+    expect(day.before.map(e => e.fi)).toEqual(["henkilöllisyystodistus", "voimassa", "ajoissa", "myöhästyä", "ilmoittautua", "perua"]);
+    expect(day.there.map(e => e.fi)).toEqual(expect.arrayContaining(["valvoja", "testipaikka", "kielletty", "todistus"]));
+  });
+
+  it("the core words (R8-16) are common words no other set has: a sentence with a translation, the forms a verb needs, six groups by frequency, no simulator text", () => {
+    const rank = new Map(newsWords.split("\n").slice(1).map((l, i) => [l.split("\t")[0]!.toLowerCase(), i] as const));
+    const others = new Set(lexicon.filter(e => !e.ref.startsWith("cw-") && [THINGS, THEME_WORDS, "Слова завдань"].includes(e.from)).map(e => wordKey(e.fi)));
+    const tasks = examBlueprints.flatMap(b => itemsFor(b.id)).flatMap(i => [i.prompt, i.passage ?? ""]).join(" ");
+    expect(coreItems.length).toBeGreaterThanOrEqual(700);
+    expect(new Set(coreItems.map(i => wordKey(i.word_fi))).size).toBe(coreItems.length);
+    expect(new Set(coreItems.map(i => i.sentence_fi)).size).toBe(coreItems.length);
+    for (const i of coreItems) {
+      const e = coreEntry(i);
+      expect(others.has(wordKey(i.word_fi)), i.word_fi).toBe(false);
+      expect(lexicon.some(x => wordKey(x.fi) === wordKey(i.word_fi)), i.word_fi).toBe(true);          // found by typing it, whichever list has it
+      expect([markAt(e.sentence_fi, e.mark ?? e.fi) !== null, e.place], i.word_fi).toEqual([true, null]);
+      expect([i.meaning_uk, i.sentence_uk].every(t => /\p{Script=Cyrillic}/u.test(t) && !/[ыэъё]/iu.test(t)), i.word_fi).toBe(true);
+      expect(tasks, i.word_fi).not.toContain(i.sentence_fi);
+      if (i.pos === "verb") expect(wordGrammar(i.word_fi)?.forms, i.word_fi).toMatch(/^(minä \S+ · hän \S+|\S+ · \S+) · on \S+$/u);
+      else if (["noun", "adjective"].includes(i.pos) && !["viime", "eri", "kyse"].includes(i.word_fi)) expect(wordGrammar(i.word_fi)?.forms, i.word_fi).toMatch(/\S/u);
+    }
+    // the groups are ordered: the first is made of clearly more frequent words than the last, and each lasts several rounds
+    const middle = (g: number) => { const r = coreItems.filter(i => i.group === g).map(i => rank.get(i.word_fi) ?? 10_000).sort((a, b) => a - b); return r[Math.floor(r.length / 2)]!; };
+    for (const g of CORE_GROUPS) expect(coreItems.filter(i => i.group === g).length, String(g)).toBeGreaterThanOrEqual(CORE_ROUND * 5);
+    expect(middle(1)).toBeLessThan(middle(6));
+    expect(lookUp("kertoi")).toMatchObject({ fi: "kertoa", from: "Базові слова" });      // caught in a text in one of its forms
   });
 });

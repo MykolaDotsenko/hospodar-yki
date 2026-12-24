@@ -110,5 +110,20 @@ def validate() -> dict:
                 len(x["skill_blocks"]) for x in mocks["blueprints"])}
 
 
+PREP = ROOT / "learning/plans/yki-parts-v1.json"
+FRESH_DAYS = 60  # the same rule as factsOld in packages/domain/src/examPlan.ts
+
+
+def old_facts(today: date) -> list[str]:
+    """YKI-FID-10: official pages read too long ago, or before the first exam day that has passed since."""
+    plan = json.loads(PREP.read_text(encoding="utf-8"))
+    first = date.fromisoformat(plan["official_days"][0]["date"])
+    read = {"official_days": plan["checked_on"], **{i["id"]: i.get("checked_on", plan["checked_on"]) for i in plan["items"]}}
+    late = lambda d: (today - d).days > FRESH_DAYS or d <= first < today
+    return [f"{name}: read {on}" for name, on in read.items() if late(date.fromisoformat(on))]
+
+
 if __name__ == "__main__":
     print(json.dumps(validate(), ensure_ascii=False))
+    for line in old_facts(date.today()):
+        print(f"::warning file={PREP.relative_to(ROOT)}::YKI-FID-10 read the official pages again — {line}")

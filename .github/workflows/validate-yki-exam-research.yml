@@ -9,6 +9,7 @@ on:
       - 'learning/exercises/b1/audio-long/lessons.json'
       - 'learning/exercises/b1/contextual/reading-pack-v1.json'
       - 'learning/exercises/b1/diagnostics/baseline-v1.json'
+      - 'learning/plans/yki-parts-v1.json'
       - 'scripts/validate_yki_exam_research.py'
       - '.github/workflows/validate-yki-exam-research.yml'
   pull_request:
@@ -19,6 +20,7 @@ on:
       - 'learning/exercises/b1/audio-long/lessons.json'
       - 'learning/exercises/b1/contextual/reading-pack-v1.json'
       - 'learning/exercises/b1/diagnostics/baseline-v1.json'
+      - 'learning/plans/yki-parts-v1.json'
       - 'scripts/validate_yki_exam_research.py'
       - '.github/workflows/validate-yki-exam-research.yml'
 permissions:

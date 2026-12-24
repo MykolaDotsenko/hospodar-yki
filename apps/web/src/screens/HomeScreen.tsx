@@ -2,7 +2,7 @@ import { examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseM
   type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
 import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
-import { daysLeftUk, partsUk } from "./YkiPrepScreen.tsx";
+import { daysLeftUk, partsUk, weekLine } from "./YkiPrepScreen.tsx";
 import { formChecksDue, type FormCheck } from "../content/formChecks.ts";
 import { exercises } from "../content/cloze.ts";
 import { spacedCards } from "../content/words.ts";
@@ -22,7 +22,7 @@ import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "taskspeak" | "twice" | "packs" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "fast" | "listeners" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 export const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
@@ -53,8 +53,18 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
         why: `Чому зараз: минув тиждень після цього набору. Нові записи показують, чи чуєш зміст і точні дані без тексту.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "tasktext") return { title: `Нове завдання для письма: минув тиждень після «${moves.form!.title_uk}».`, go: "tasktext", cta: "Почати завдання", form: moves.form,
         why: `Чому зараз: інше завдання такого самого виду показує, чи ти вже сам(а) помічаєш усе, що просять.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "letter") return { title: `Згадай фрази для листа: «${moves.form!.title_uk}».`, go: "letter", cta: "Згадати фрази", form: moves.form,
+        why: `Чому зараз: минув тиждень. Фрази з пам'яті й новий лист показують, що вже твоє.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "general") return { title: `Скажи не лише про себе. Набір: ${moves.form!.title_uk}.`, go: "general", cta: "До речень", form: moves.form,
+        why: `Чому зараз: минув щонайменше тиждень. Нові речення й нове питання допоможуть побачити, що запам'яталося.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "twice") return { title: `Новий запис, який звучить двічі: минув тиждень після «${moves.form!.title_uk}».`, go: "twice", cta: "Слухати новий запис", form: moves.form,
         why: `Чому зараз: незнайомий запис показує, скільки ти розумієш на слух сам(а).${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "fast") return { title: `Новий уривок живої розмови: минув тиждень після «${moves.form!.title_uk}».`, go: "fast", cta: "Слухати новий уривок", form: moves.form,
+        why: `Чому зараз: схожі розмовні форми звучать у незнайомому записі. Побачиш, скільки слів ти вже впізнаєш.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "listeners") return { title: `Нова справа для двох слухачів: минув тиждень після вправи «${moves.form!.title_uk}».`, go: "listeners", cta: "Почати нову справу", form: moves.form,
+        why: `Чому зараз: інші слухачі й інша справа показують, чи ти вже й без підказок зважаєш на того, з ким говориш.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "views") return { title: `Двоє інших авторів, нове питання: минув тиждень після «${moves.form!.title_uk}».`, go: "views", cta: "Читати нові тексти", form: moves.form,
+        why: `Чому зараз: ті самі маленькі слова стоять у нових реченнях. Побачиш, чи чуєш тон у незнайомому тексті.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "packs") return { title: `Три нові тексти разом: минув тиждень після «${moves.form!.title_uk}».`, go: "packs", cta: "Читати нові тексти", form: moves.form,
         why: `Чому зараз: незнайомі тексти показують, що ти встигаєш прочитати й зрозуміти сам(а).${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "taskspeak") return { title: `Нове завдання для говоріння: минув тиждень після «${moves.form!.title_uk}».`, go: "taskspeak", cta: "Почати завдання", form: moves.form,
@@ -133,6 +143,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const photo = photosBack[0] && { id: photosBack[0].next.lesson_id, title: titleOf(photosBack[0].next.lesson_id), earlier: titleOf(photosBack[0].earlier.lesson_id) };
   // «Курс за темами» while the learner follows it: its open return and its next step lead the new tasks.
   const exam = examCountdown(goals?.exam, localDate()), parts = planParts(goals?.exam, localDate());   // the learner's own exam day and parts
+  const week = state ? weekLine(goals?.exam, state, localDate()) : null;
   const led = followedCourse(goals), kept = courseUnit(goals?.course?.at);
   const moves = state && led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }) : [];
   const back = moves.find(m => m.kind === "return"), step = moves.find(m => m.kind === "step");
@@ -183,6 +194,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
           <strong>Підготовка до YKI</strong>
           <small>Чотири частини іспиту окремо: що просять, де гублять бали й вправи саме для цієї частини.</small>
           {exam && <small className="mode-status">{daysLeftUk(exam.daysLeft)} · {exam.daysLeft < 0 ? "обери наступний день або прибери дату" : `${dateUk(goals!.exam!.date!)}, ${partsUk(goals!.exam!.parts)}`}</small>}
+          {week && <small className="mode-status" data-testid="yki-week">{week}</small>}
           <span className="mode-cta">Готуватися →</span>
         </button>
         <button type="button" className="mode-entry mode-entry-exam" data-testid="door-exam" onClick={() => go("exam")} aria-describedby="exam-note">

@@ -1,0 +1,2700 @@
+{
+  "schema_version": "1.0.0",
+  "id": "fast-speech-2026-12",
+  "mode": "LEARN",
+  "created_at": "2026-12-24",
+  "type": "fast_speech",
+  "origin": "questions_original_recordings_open_licence",
+  "is_official_yki": false,
+  "learn_only": true,
+  "purpose_uk": "«Швидка розмовна фінська»: уривок живої розмови без підготовки. Спершу два питання про думку й ставлення мовця, потім запис зупиняється, а учень записує останні слова; далі сказане розмовною і стандартною фінською, увесь уривок ще раз, ключ, інший уривок. Через 7 днів — новий уривок.",
+  "note_uk": "Записи — справжні розмови з відкритою ліцензією (assets/audio/human/nopea-puhe). Питання й пояснення написано для застосунку. Рівень B1+–B2.1 визначено всередині проєкту, це не рівень YKI.",
+  "limits_uk": "Перевіряється, скільки слів почуто і чи зрозуміло думку мовця. Текст розмов склали з програм розпізнавання, на слух його ніхто не звіряв. Ефект вправи не виміряно, рівень не називається.",
+  "research": "research/yki/26-four-exam-parts-preparation-2026-12.md",
+  "sets": [
+    {
+      "id": "fs-miesten-talo",
+      "level": "B1+",
+      "topic": "society",
+      "title_uk": "Дім для чоловіків",
+      "focus_uk": "Як у швидкій розмові звучать «наш», «двояке» і «не треба»",
+      "sounds": [
+        {
+          "said_fi": "meiän",
+          "standard_fi": "meidän",
+          "rule_uk": "Звук d у розмові часто зникає — між голосними й після h: «meiän» замість «meidän», «kahenlaista» замість «kahdenlaista»."
+        },
+        {
+          "said_fi": "ei tarvi",
+          "standard_fi": "ei tarvitse",
+          "rule_uk": "Дієслово «tarvita» в розмові коротше: «ei tarvi» замість «ei tarvitse»."
+        },
+        {
+          "said_fi": "ihmiset tulee",
+          "standard_fi": "ihmiset tulevat",
+          "rule_uk": "У розмові дієслово після «ihmiset», «miehet» здебільшого стоїть в однині."
+        }
+      ],
+      "main": {
+        "id": "tekeminen-ja-kohtaaminen",
+        "audio": "assets/audio/human/nopea-puhe/tekeminen-ja-kohtaaminen.mp3",
+        "seconds": 26.04,
+        "scene_uk": "Mattila — дім для чоловіків у Тампере. Людина з цього дому говорить про те, що там роблять.",
+        "text_fi": "Meiän Mattilassa kaikki se, mitä täällä tehdään, niin se tekeminenhän ei sinällään ole se päätavoite ja tarkotus, ja jotenkin että saatas mahdollisimman monenlaista toimintaa vaan sen tekemisen takia, vaan nimenomaan se, että se tekeminen on se paikka, missä päästään kohtaamaan muita, saadaan yhteisiä juttuja, yhteisöä rakennetaan, syntyy hyviä ystävyyksiä, tapahtuu kaikenlaisia hienoja asioita.",
+        "questions": [
+          {
+            "fi": "Mikä Mattilassa on puhujan mielestä tärkeintä?",
+            "options_fi": [
+              "Monipuolinen ohjelma",
+              "Toisten ihmisten seura",
+              "Uusien taitojen oppiminen"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "se tekeminen on se paikka, missä päästään kohtaamaan muita",
+            "why_uk": "Заняття — лише нагода познайомитися. Про багато різних занять сказано навпаки: робити щось просто заради заняття тут не мета."
+          },
+          {
+            "fi": "Miten puhuja suhtautuu talon toimintaan?",
+            "options_fi": [
+              "Hän on siitä iloinen.",
+              "Hän on siitä huolissaan.",
+              "Hän on siihen väsynyt."
+            ],
+            "correct_index": 0,
+            "evidence_fi": "tapahtuu kaikenlaisia hienoja asioita",
+            "why_uk": "Наприкінці перелічено лише добре: спільні справи, дружба, «hienoja asioita»."
+          }
+        ],
+        "stops": [
+          {
+            "from": 0.32,
+            "to": 6.78,
+            "words": [
+              {
+                "said_fi": "ei",
+                "standard_fi": "ei"
+              },
+              {
+                "said_fi": "sinällään",
+                "standard_fi": "sinällään"
+              },
+              {
+                "said_fi": "ole",
+                "standard_fi": "ole"
+              },
+              {
+                "said_fi": "se",
+                "standard_fi": "se"
+              },
+              {
+                "said_fi": "päätavoite",
+                "standard_fi": "päätavoite"
+              }
+            ],
+            "meaning_uk": "саме собою це не головна мета",
+            "note_uk": "«Sinällään» — «саме собою», у розмові воно трапляється часто."
+          },
+          {
+            "from": 7.99,
+            "to": 11.65,
+            "words": [
+              {
+                "said_fi": "vaan",
+                "standard_fi": "vain"
+              },
+              {
+                "said_fi": "sen",
+                "standard_fi": "sen"
+              },
+              {
+                "said_fi": "tekemisen",
+                "standard_fi": "tekemisen"
+              },
+              {
+                "said_fi": "takia",
+                "standard_fi": "takia"
+              }
+            ],
+            "meaning_uk": "просто заради самого заняття",
+            "note_uk": "Перше слово тут «vain» («лише»): у розмові воно звучить як «vaan»."
+          },
+          {
+            "from": 11.62,
+            "to": 17.21,
+            "words": [
+              {
+                "said_fi": "missä",
+                "standard_fi": "missä"
+              },
+              {
+                "said_fi": "päästään",
+                "standard_fi": "päästään"
+              },
+              {
+                "said_fi": "kohtaamaan",
+                "standard_fi": "kohtaamaan"
+              },
+              {
+                "said_fi": "muita",
+                "standard_fi": "muita"
+              }
+            ],
+            "meaning_uk": "де вдається зустріти інших"
+          },
+          {
+            "from": 17.53,
+            "to": 23.31,
+            "words": [
+              {
+                "said_fi": "syntyy",
+                "standard_fi": "syntyy"
+              },
+              {
+                "said_fi": "hyviä",
+                "standard_fi": "hyviä"
+              },
+              {
+                "said_fi": "ystävyyksiä",
+                "standard_fi": "ystävyyksiä"
+              }
+            ],
+            "meaning_uk": "виникають добрі дружні стосунки"
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "tarkotus",
+            "gloss_uk": "мета, сенс",
+            "base_uk": "tarkoitus — мета, сенс"
+          },
+          {
+            "term_fi": "saatas",
+            "gloss_uk": "щоб вийшло, щоб було",
+            "base_uk": "saataisiin — від saada, «щоб ми мали»"
+          },
+          {
+            "term_fi": "monenlaista",
+            "gloss_uk": "різноманітне",
+            "base_uk": "monenlainen — різноманітний"
+          },
+          {
+            "term_fi": "nimenomaan",
+            "gloss_uk": "саме",
+            "base_uk": "nimenomaan — саме, якраз"
+          },
+          {
+            "term_fi": "juttuja",
+            "gloss_uk": "справи, розмови",
+            "base_uk": "juttu — справа, історія"
+          },
+          {
+            "term_fi": "ystävyyksiä",
+            "gloss_uk": "дружні стосунки",
+            "base_uk": "ystävyys — дружба"
+          }
+        ]
+      },
+      "place": {
+        "id": "sattumalta-taalla",
+        "audio": "assets/audio/human/nopea-puhe/sattumalta-taalla.mp3",
+        "seconds": 17.03,
+        "scene_uk": "Розмовляють викладачі фінської. Хтось із них порівнює два схожі слова.",
+        "text_fi": "Semmonen ajatus, että kun ihmiset tulee yhteen, niin voi olla kahenlaista. Et voi olla kokoontumista, ja sit voi olla kohtaamista. Ja niitten ero on se, että se kokoontuminen on semmonen, että hei, me nyt ollaan vaan sattumalta täällä.",
+        "questions": [],
+        "stops": [
+          {
+            "from": 6.83,
+            "to": 10.89,
+            "words": [
+              {
+                "said_fi": "ja",
+                "standard_fi": "ja"
+              },
+              {
+                "said_fi": "sit",
+                "standard_fi": "sitten",
+                "also_fi": [
+                  "sitte"
+                ]
+              },
+              {
+                "said_fi": "voi",
+                "standard_fi": "voi"
+              },
+              {
+                "said_fi": "olla",
+                "standard_fi": "olla"
+              },
+              {
+                "said_fi": "kohtaamista",
+                "standard_fi": "kohtaamista"
+              }
+            ],
+            "meaning_uk": "а ще може бути зустріч",
+            "note_uk": "«Sit» — це «sitten»: у переліку воно означає «а ще»."
+          },
+          {
+            "from": 11.15,
+            "to": 16.84,
+            "words": [
+              {
+                "said_fi": "hei",
+                "standard_fi": "hei"
+              },
+              {
+                "said_fi": "me",
+                "standard_fi": "me"
+              },
+              {
+                "said_fi": "nyt",
+                "standard_fi": "nyt"
+              },
+              {
+                "said_fi": "ollaan",
+                "standard_fi": "olemme"
+              },
+              {
+                "said_fi": "vaan",
+                "standard_fi": "vain"
+              },
+              {
+                "said_fi": "sattumalta",
+                "standard_fi": "sattumalta"
+              },
+              {
+                "said_fi": "täällä",
+                "standard_fi": "täällä"
+              }
+            ],
+            "meaning_uk": "та ми тут просто випадково",
+            "note_uk": "«Me ollaan» — розмовне «me olemme», а «vaan» тут — «vain»."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "kokoontumista",
+            "gloss_uk": "збирання разом",
+            "base_uk": "kokoontuminen — коли люди збираються в одному місці"
+          },
+          {
+            "term_fi": "kohtaamista",
+            "gloss_uk": "справжня зустріч",
+            "base_uk": "kohtaaminen — зустріч, коли люди помічають одне одного"
+          },
+          {
+            "term_fi": "ero",
+            "gloss_uk": "різниця",
+            "base_uk": "ero — різниця"
+          },
+          {
+            "term_fi": "sattumalta",
+            "gloss_uk": "випадково",
+            "base_uk": "sattumalta — випадково"
+          }
+        ]
+      },
+      "delayed_check": {
+        "clip": {
+          "id": "miehet-keskenaan",
+          "audio": "assets/audio/human/nopea-puhe/miehet-keskenaan.mp3",
+          "seconds": 20.14,
+          "scene_uk": "Той самий дім. Ідеться про групу, у якій чоловіки розмовляють між собою.",
+          "text_fi": "On hyvin tärkeetä, että miehet keskenään puhuu miehille tärkeistä asioista. Se on se pointti. Ja sillon kun miehet voi sen tehdä keskenään, että siellä ei ole naisia mukana, ni siinä ei tarvi kenenkään miehen ruveta pörhistelemään tai esittään mitään muuta semmosta erityistä, vaan ollaan nöyrästi sen asian äärellä.",
+          "questions": [
+            {
+              "fi": "Mitä hyvää miesten omassa ryhmässä on?",
+              "options_fi": [
+                "Siellä saa ammattilaisen apua.",
+                "Siellä tutustuu naapureihin.",
+                "Siellä voi olla oma itsensä."
+              ],
+              "correct_index": 2,
+              "evidence_fi": "ei tarvi kenenkään miehen ruveta pörhistelemään",
+              "why_uk": "«Pörhistellä» — розпушуватися, хизуватися. Якщо хизуватися не треба, можна бути собою."
+            },
+            {
+              "fi": "Millä asenteella ryhmässä keskustellaan?",
+              "options_fi": [
+                "Vaatimattomasti",
+                "Kilpaillen",
+                "Leikkisästi"
+              ],
+              "correct_index": 0,
+              "evidence_fi": "ollaan nöyrästi sen asian äärellä",
+              "why_uk": "«Nöyrästi» — скромно, без пихи."
+            }
+          ],
+          "stops": [
+            {
+              "from": 0.06,
+              "to": 5.61,
+              "words": [
+                {
+                  "said_fi": "puhuu",
+                  "standard_fi": "puhuvat"
+                },
+                {
+                  "said_fi": "miehille",
+                  "standard_fi": "miehille"
+                },
+                {
+                  "said_fi": "tärkeistä",
+                  "standard_fi": "tärkeistä"
+                },
+                {
+                  "said_fi": "asioista",
+                  "standard_fi": "asioista"
+                }
+              ],
+              "meaning_uk": "говорять про важливі для чоловіків речі",
+              "note_uk": "Почуте «puhuu» стосується багатьох: на письмі було б «miehet puhuvat»."
+            },
+            {
+              "from": 9.88,
+              "to": 13.06,
+              "words": [
+                {
+                  "said_fi": "ni",
+                  "standard_fi": "niin"
+                },
+                {
+                  "said_fi": "siinä",
+                  "standard_fi": "siinä"
+                },
+                {
+                  "said_fi": "ei",
+                  "standard_fi": "ei"
+                },
+                {
+                  "said_fi": "tarvi",
+                  "standard_fi": "tarvitse"
+                },
+                {
+                  "said_fi": "kenenkään",
+                  "standard_fi": "kenenkään"
+                },
+                {
+                  "said_fi": "miehen",
+                  "standard_fi": "miehen"
+                }
+              ],
+              "meaning_uk": "то там жодному чоловікові не треба"
+            },
+            {
+              "from": 15.87,
+              "to": 19.93,
+              "words": [
+                {
+                  "said_fi": "ollaan",
+                  "standard_fi": "ollaan"
+                },
+                {
+                  "said_fi": "nöyrästi",
+                  "standard_fi": "nöyrästi"
+                },
+                {
+                  "said_fi": "sen",
+                  "standard_fi": "sen"
+                },
+                {
+                  "said_fi": "asian",
+                  "standard_fi": "asian"
+                },
+                {
+                  "said_fi": "äärellä",
+                  "standard_fi": "äärellä"
+                }
+              ],
+              "meaning_uk": "зосереджуються на справі, без пихи",
+              "note_uk": "«Olla jonkin äärellä» — бути зайнятим чимось, зосередженим на цьому."
+            }
+          ],
+          "glosses": [
+            {
+              "term_fi": "keskenään",
+              "gloss_uk": "між собою",
+              "base_uk": "keskenään — між собою"
+            },
+            {
+              "term_fi": "pointti",
+              "gloss_uk": "суть",
+              "base_uk": "pointti — суть, головна думка (розмовне)"
+            },
+            {
+              "term_fi": "ruveta",
+              "gloss_uk": "починати",
+              "base_uk": "ruveta — починати, братися"
+            },
+            {
+              "term_fi": "pörhistelemään",
+              "gloss_uk": "хизуватися",
+              "base_uk": "pörhistellä — розпушувати пір'я; хизуватися"
+            },
+            {
+              "term_fi": "esittään",
+              "gloss_uk": "удавати",
+              "base_uk": "esittää — удавати, грати роль"
+            },
+            {
+              "term_fi": "äärellä",
+              "gloss_uk": "зосередившись на (справі)",
+              "base_uk": "äärellä — біля, поруч; тут «зосередившись на справі»"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-nopea",
+        "content_hash": "sha256:ea57d26dd40cf17a0711ed62df716a35e9d02b5999b8b95ccb4158901ef67ace"
+      }
+    },
+    {
+      "id": "fs-uusi-tyontekija",
+      "level": "B1+",
+      "topic": "work",
+      "title_uk": "Новий працівник",
+      "focus_uk": "Як у швидкій розмові звучать «а якщо», «що нам тоді робити» й «усі говорять»",
+      "sounds": [
+        {
+          "said_fi": "sit jos",
+          "standard_fi": "sitten jos",
+          "rule_uk": "«Sitten» у розмові скорочується до «sit» або «sitte»."
+        },
+        {
+          "said_fi": "suomee",
+          "standard_fi": "suomea",
+          "rule_uk": "Сполучення ea та eä часто звучать як довге ee: «suomee», «kauheen» замість «kauhean»."
+        },
+        {
+          "said_fi": "me tehään",
+          "standard_fi": "me teemme",
+          "rule_uk": "«Me» з пасивною формою — звичайне розмовне «ми»: «me tehään», «me puhutaan»."
+        },
+        {
+          "said_fi": "miehet jää",
+          "standard_fi": "miehet jäävät",
+          "rule_uk": "Багато людей, а дієслово в однині: «kaikki puhuu», «miehet jää», «ne on»."
+        }
+      ],
+      "main": {
+        "id": "mitas-me-sitte",
+        "audio": "assets/audio/human/nopea-puhe/mitas-me-sitte.mp3",
+        "seconds": 19.38,
+        "scene_uk": "Викладачі фінської говорять про робочі місця, куди приходять люди з інших країн.",
+        "text_fi": "Ne tilanteet on kauheen kiusallisia siellä työelämässä, kun tiedetään, että meille tulee joku, joka ei puhu suomee, miten mä nyt suhtaudun siihen, ja sit jos se puhuuki väärin, sit jos se tekee jonkun virheen, ja jos ei se vielä tajua suomalaisesta työkulttuurista mitään, niin mitäs me sitte tehään.",
+        "questions": [
+          {
+            "fi": "Kenen ajatuksia puhuja kuvaa?",
+            "options_fi": [
+              "Työpaikan suomalaisten",
+              "Uuden työntekijän",
+              "Suomen kielen opettajien"
+            ],
+            "correct_index": 0,
+            "evidence_fi": "meille tulee joku, joka ei puhu suomee, miten mä nyt suhtaudun siihen",
+            "why_uk": "«До нас прийде хтось, хто не говорить фінською»: так думають ті, хто вже там працює. Мовець говорить їхніми словами."
+          },
+          {
+            "fi": "Mikä tunne näistä ajatuksista välittyy?",
+            "options_fi": [
+              "Ylpeys",
+              "Uteliaisuus",
+              "Epävarmuus"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "niin mitäs me sitte tehään",
+            "why_uk": "Одне «а якщо» за другим і питання «що ми тоді робитимемо» — це непевність."
+          }
+        ],
+        "stops": [
+          {
+            "from": 0.06,
+            "to": 3.64,
+            "words": [
+              {
+                "said_fi": "kauheen",
+                "standard_fi": "kauhean"
+              },
+              {
+                "said_fi": "kiusallisia",
+                "standard_fi": "kiusallisia"
+              },
+              {
+                "said_fi": "siellä",
+                "standard_fi": "siellä"
+              },
+              {
+                "said_fi": "työelämässä",
+                "standard_fi": "työelämässä"
+              }
+            ],
+            "meaning_uk": "страшенно ніякові там, на роботі",
+            "note_uk": "«Kauheen» тут означає «дуже», а не «жахливо»."
+          },
+          {
+            "from": 7.07,
+            "to": 9.48,
+            "words": [
+              {
+                "said_fi": "meille",
+                "standard_fi": "meille"
+              },
+              {
+                "said_fi": "tulee",
+                "standard_fi": "tulee"
+              },
+              {
+                "said_fi": "joku",
+                "standard_fi": "joku"
+              },
+              {
+                "said_fi": "joka",
+                "standard_fi": "joka"
+              },
+              {
+                "said_fi": "ei",
+                "standard_fi": "ei"
+              },
+              {
+                "said_fi": "puhu",
+                "standard_fi": "puhu"
+              },
+              {
+                "said_fi": "suomee",
+                "standard_fi": "suomea"
+              }
+            ],
+            "meaning_uk": "до нас прийде хтось, хто не говорить фінською"
+          },
+          {
+            "from": 9.45,
+            "to": 12.52,
+            "words": [
+              {
+                "said_fi": "sit",
+                "standard_fi": "sitten",
+                "also_fi": [
+                  "sitte"
+                ]
+              },
+              {
+                "said_fi": "jos",
+                "standard_fi": "jos"
+              },
+              {
+                "said_fi": "se",
+                "standard_fi": "hän"
+              },
+              {
+                "said_fi": "puhuuki",
+                "standard_fi": "puhuukin"
+              },
+              {
+                "said_fi": "väärin",
+                "standard_fi": "väärin"
+              }
+            ],
+            "meaning_uk": "а якщо та людина раптом говоритиме неправильно",
+            "note_uk": "У розмові про людину часто кажуть «se», а не «hän». «Puhuuki» — це «puhuukin»: кінцеве n зникло."
+          },
+          {
+            "from": 14.98,
+            "to": 19.18,
+            "words": [
+              {
+                "said_fi": "niin",
+                "standard_fi": "niin",
+                "also_fi": [
+                  "ni"
+                ]
+              },
+              {
+                "said_fi": "mitäs",
+                "standard_fi": "mitäs"
+              },
+              {
+                "said_fi": "me",
+                "standard_fi": "me"
+              },
+              {
+                "said_fi": "sitte",
+                "standard_fi": "sitten",
+                "also_fi": [
+                  "sit"
+                ]
+              },
+              {
+                "said_fi": "tehään",
+                "standard_fi": "teemme",
+                "also_fi": [
+                  "tehdään"
+                ]
+              }
+            ],
+            "meaning_uk": "то що нам тоді робити",
+            "note_uk": "«Mitäs» — це «mitä» з розмовним -s: питання звучить м'якше."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "kiusallisia",
+            "gloss_uk": "ніякові, незручні",
+            "base_uk": "kiusallinen — ніяковий, незручний"
+          },
+          {
+            "term_fi": "suhtaudun",
+            "gloss_uk": "ставлюся",
+            "base_uk": "suhtautua johonkin — ставитися до чогось"
+          },
+          {
+            "term_fi": "virheen",
+            "gloss_uk": "помилку",
+            "base_uk": "virhe — помилка"
+          },
+          {
+            "term_fi": "tajua",
+            "gloss_uk": "розуміє",
+            "base_uk": "tajuta — розуміти, усвідомлювати"
+          },
+          {
+            "term_fi": "työkulttuurista",
+            "gloss_uk": "у тому, як тут працюють",
+            "base_uk": "työkulttuuri — як прийнято працювати"
+          }
+        ]
+      },
+      "place": {
+        "id": "miehet-jaa-vahemmalle",
+        "audio": "assets/audio/human/nopea-puhe/miehet-jaa-vahemmalle.mp3",
+        "seconds": 13.43,
+        "scene_uk": "Людина з дому Mattila говорить про гроші на роботу з чоловіками й на роботу з жінками.",
+        "text_fi": "Naiset on tässä onnistunu luomaan sellasen paremman markkinointipuheen, millä he saavat rahoja. Ja en nyt vähättele sitä, etteikö naiset tarttis, mutta miehet jää vähemmälle. Näin minä itse sitä tulkitsen.",
+        "questions": [],
+        "stops": [
+          {
+            "from": 0.06,
+            "to": 1.75,
+            "words": [
+              {
+                "said_fi": "naiset",
+                "standard_fi": "naiset"
+              },
+              {
+                "said_fi": "on",
+                "standard_fi": "ovat"
+              },
+              {
+                "said_fi": "tässä",
+                "standard_fi": "tässä"
+              },
+              {
+                "said_fi": "onnistunu",
+                "standard_fi": "onnistuneet",
+                "also_fi": [
+                  "onnistunut"
+                ]
+              }
+            ],
+            "meaning_uk": "жінкам це вдалося",
+            "note_uk": "На письмі: «naiset ovat onnistuneet»."
+          },
+          {
+            "from": 7.31,
+            "to": 11.45,
+            "words": [
+              {
+                "said_fi": "mutta",
+                "standard_fi": "mutta"
+              },
+              {
+                "said_fi": "miehet",
+                "standard_fi": "miehet"
+              },
+              {
+                "said_fi": "jää",
+                "standard_fi": "jäävät"
+              },
+              {
+                "said_fi": "vähemmälle",
+                "standard_fi": "vähemmälle"
+              }
+            ],
+            "meaning_uk": "але чоловікам дістається менше",
+            "note_uk": "«Jäädä vähemmälle» — отримувати менше, ніж інші."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "luomaan",
+            "gloss_uk": "створити",
+            "base_uk": "luoda — створювати"
+          },
+          {
+            "term_fi": "markkinointipuheen",
+            "gloss_uk": "промову, що добре продає",
+            "base_uk": "markkinointipuhe — слова, якими себе рекламують"
+          },
+          {
+            "term_fi": "vähättele",
+            "gloss_uk": "применшую",
+            "base_uk": "vähätellä — применшувати"
+          },
+          {
+            "term_fi": "tarttis",
+            "gloss_uk": "потребували б",
+            "base_uk": "tarvitsisi — від tarvita, «потребувати»"
+          },
+          {
+            "term_fi": "tulkitsen",
+            "gloss_uk": "тлумачу, розумію",
+            "base_uk": "tulkita — тлумачити"
+          }
+        ]
+      },
+      "delayed_check": {
+        "clip": {
+          "id": "kaikki-puhuu-englantia",
+          "audio": "assets/audio/human/nopea-puhe/kaikki-puhuu-englantia.mp3",
+          "seconds": 13.35,
+          "scene_uk": "Викладачі фінської говорять про студентів на практиці.",
+          "text_fi": "Et se on myös semmonen juttu, mitä monelta opiskelijalta kuulee, että ei saa puhua, että täällä kaikki puhuu englantia, ja sit se on niin helppoo, että just asiat hoituu nopeesti ja vaivattomasti.",
+          "questions": [
+            {
+              "fi": "Mitä opiskelijat kertovat puhujalle?",
+              "options_fi": [
+                "He eivät ehdi käydä tunneilla.",
+                "He eivät pääse käyttämään suomea.",
+                "He eivät tutustu työkavereihin."
+              ],
+              "correct_index": 1,
+              "evidence_fi": "ei saa puhua, että täällä kaikki puhuu englantia",
+              "why_uk": "«Ei saa puhua» тут не заборона, а скарга: поговорити фінською не вдається, бо всі переходять на англійську."
+            },
+            {
+              "fi": "Miksi tilanne on puhujan mukaan tällainen?",
+              "options_fi": [
+                "Näin työt sujuvat paremmin.",
+                "Näin on talossa sovittu.",
+                "Näin kukaan ei loukkaannu."
+              ],
+              "correct_index": 0,
+              "evidence_fi": "asiat hoituu nopeesti ja vaivattomasti",
+              "why_uk": "Справи залагоджуються швидко й без зусиль."
+            }
+          ],
+          "stops": [
+            {
+              "from": 0.06,
+              "to": 3.23,
+              "words": [
+                {
+                  "said_fi": "mitä",
+                  "standard_fi": "jota"
+                },
+                {
+                  "said_fi": "monelta",
+                  "standard_fi": "monelta"
+                },
+                {
+                  "said_fi": "opiskelijalta",
+                  "standard_fi": "opiskelijalta"
+                },
+                {
+                  "said_fi": "kuulee",
+                  "standard_fi": "kuulee"
+                }
+              ],
+              "meaning_uk": "що чуєш від багатьох студентів",
+              "note_uk": "На письмі після іменника стоїть «joka» (тут «jota»), а в розмові часто кажуть «mikä», «mitä»."
+            },
+            {
+              "from": 4.41,
+              "to": 8.0,
+              "words": [
+                {
+                  "said_fi": "täällä",
+                  "standard_fi": "täällä"
+                },
+                {
+                  "said_fi": "kaikki",
+                  "standard_fi": "kaikki"
+                },
+                {
+                  "said_fi": "puhuu",
+                  "standard_fi": "puhuvat"
+                },
+                {
+                  "said_fi": "englantia",
+                  "standard_fi": "englantia"
+                }
+              ],
+              "meaning_uk": "тут усі говорять англійською"
+            },
+            {
+              "from": 7.97,
+              "to": 13.16,
+              "words": [
+                {
+                  "said_fi": "asiat",
+                  "standard_fi": "asiat"
+                },
+                {
+                  "said_fi": "hoituu",
+                  "standard_fi": "hoituvat"
+                },
+                {
+                  "said_fi": "nopeesti",
+                  "standard_fi": "nopeasti"
+                },
+                {
+                  "said_fi": "ja",
+                  "standard_fi": "ja"
+                },
+                {
+                  "said_fi": "vaivattomasti",
+                  "standard_fi": "vaivattomasti"
+                }
+              ],
+              "meaning_uk": "справи залагоджуються швидко й без зусиль",
+              "note_uk": "«Nopeesti» — «nopeasti»: ea звучить як довге ee."
+            }
+          ],
+          "glosses": [
+            {
+              "term_fi": "semmonen",
+              "gloss_uk": "такий",
+              "base_uk": "semmoinen, sellainen — такий"
+            },
+            {
+              "term_fi": "juttu",
+              "gloss_uk": "справа, річ",
+              "base_uk": "juttu — справа, історія"
+            },
+            {
+              "term_fi": "hoituu",
+              "gloss_uk": "залагоджується",
+              "base_uk": "hoitua — залагоджуватися"
+            },
+            {
+              "term_fi": "vaivattomasti",
+              "gloss_uk": "без зусиль",
+              "base_uk": "vaivattomasti — легко, без зусиль"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-nopea",
+        "content_hash": "sha256:778884fc18011ec8205dd520725a8cf1660213d782ce3be66ab82ec9851ccc59"
+      }
+    },
+    {
+      "id": "fs-virheeton-kieli",
+      "level": "B1+",
+      "topic": "education",
+      "title_uk": "Бездоганна мова",
+      "focus_uk": "Як у швидкій розмові звучать «коли ти», «ми не бачимо» і «немає»",
+      "sounds": [
+        {
+          "said_fi": "ku sä",
+          "standard_fi": "kun sinä",
+          "rule_uk": "«Kun» часто втрачає n, а «sinä» звучить як «sä»."
+        },
+        {
+          "said_fi": "kauheen monessa",
+          "standard_fi": "kauhean monessa",
+          "rule_uk": "«Kauheen» — це «дуже», а не «жахливо»."
+        },
+        {
+          "said_fi": "me ei nähdä",
+          "standard_fi": "me emme näe",
+          "rule_uk": "«Me» + «ei» + пасивна форма: так у розмові кажуть «ми не…»."
+        },
+        {
+          "said_fi": "sil ei oo",
+          "standard_fi": "sillä ei ole",
+          "rule_uk": "«Ei oo» — це «ei ole»; кінцеве ä у «sillä» теж зникає."
+        }
+      ],
+      "main": {
+        "id": "ei-tarvitse-olla-tiptop",
+        "audio": "assets/audio/human/nopea-puhe/ei-tarvitse-olla-tiptop.mp3",
+        "seconds": 18.89,
+        "scene_uk": "Викладачі фінської говорять про мову на роботі.",
+        "text_fi": "Tulee mieleeni, ku sä puhuit pukeutumisesta, ni vähän tulee se mieleen myös, että tavallaan se, että kaikki ulkonäkö on ihan tismalleen tiptop, niin ei sitä vaadita kauheen monessa tilanteessa, että sama koskee kielenkäyttöä, että se on ehkä outoa olettaa, että se on ihan täydellistä joka tilanteessa.",
+        "questions": [
+          {
+            "fi": "Mitä puhuja ajattelee virheettömästä kielestä?",
+            "options_fi": [
+              "Se on harvoin välttämätöntä.",
+              "Se on nuorille luonnollista.",
+              "Se on hoitotyössä pakollista."
+            ],
+            "correct_index": 0,
+            "evidence_fi": "ei sitä vaadita kauheen monessa tilanteessa",
+            "why_uk": "Бездоганності вимагають мало де. Очікувати її завжди — дивно, «outoa»."
+          },
+          {
+            "fi": "Mihin puhuja vertaa kieltä?",
+            "options_fi": [
+              "Siihen, miten ihminen liikkuu",
+              "Siihen, mitä ihminen syö",
+              "Siihen, miltä ihminen näyttää"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "kaikki ulkonäkö on ihan tismalleen tiptop, niin ei sitä vaadita kauheen monessa tilanteessa, että sama koskee kielenkäyttöä",
+            "why_uk": "Розмова почалася з одягу, і мову порівняно із зовнішнім виглядом: «sama koskee kielenkäyttöä»."
+          }
+        ],
+        "stops": [
+          {
+            "from": 0.06,
+            "to": 2.13,
+            "words": [
+              {
+                "said_fi": "ku",
+                "standard_fi": "kun"
+              },
+              {
+                "said_fi": "sä",
+                "standard_fi": "sinä"
+              },
+              {
+                "said_fi": "puhuit",
+                "standard_fi": "puhuit"
+              },
+              {
+                "said_fi": "pukeutumisesta",
+                "standard_fi": "pukeutumisesta"
+              }
+            ],
+            "meaning_uk": "коли ти говорив (говорила) про одяг"
+          },
+          {
+            "from": 9.01,
+            "to": 12.52,
+            "words": [
+              {
+                "said_fi": "ei",
+                "standard_fi": "ei"
+              },
+              {
+                "said_fi": "sitä",
+                "standard_fi": "sitä"
+              },
+              {
+                "said_fi": "vaadita",
+                "standard_fi": "vaadita"
+              },
+              {
+                "said_fi": "kauheen",
+                "standard_fi": "kauhean"
+              },
+              {
+                "said_fi": "monessa",
+                "standard_fi": "monessa"
+              },
+              {
+                "said_fi": "tilanteessa",
+                "standard_fi": "tilanteessa"
+              }
+            ],
+            "meaning_uk": "цього вимагають не так уж і часто"
+          },
+          {
+            "from": 12.49,
+            "to": 14.33,
+            "words": [
+              {
+                "said_fi": "että",
+                "standard_fi": "että"
+              },
+              {
+                "said_fi": "sama",
+                "standard_fi": "sama"
+              },
+              {
+                "said_fi": "koskee",
+                "standard_fi": "koskee"
+              },
+              {
+                "said_fi": "kielenkäyttöä",
+                "standard_fi": "kielenkäyttöä"
+              }
+            ],
+            "meaning_uk": "що те саме стосується вживання мови",
+            "note_uk": "«Koskea jotakin» — стосуватися чогось."
+          },
+          {
+            "from": 14.3,
+            "to": 17.67,
+            "words": [
+              {
+                "said_fi": "outoa",
+                "standard_fi": "outoa"
+              },
+              {
+                "said_fi": "olettaa",
+                "standard_fi": "olettaa"
+              },
+              {
+                "said_fi": "että",
+                "standard_fi": "että"
+              },
+              {
+                "said_fi": "se",
+                "standard_fi": "se"
+              },
+              {
+                "said_fi": "on",
+                "standard_fi": "on"
+              },
+              {
+                "said_fi": "ihan",
+                "standard_fi": "ihan"
+              },
+              {
+                "said_fi": "täydellistä",
+                "standard_fi": "täydellistä"
+              }
+            ],
+            "meaning_uk": "дивно припускати, що вона зовсім бездоганна"
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "pukeutumisesta",
+            "gloss_uk": "про одяг, про те, як одягатися",
+            "base_uk": "pukeutuminen — манера одягатися"
+          },
+          {
+            "term_fi": "ulkonäkö",
+            "gloss_uk": "зовнішній вигляд",
+            "base_uk": "ulkonäkö — зовнішність"
+          },
+          {
+            "term_fi": "tismalleen",
+            "gloss_uk": "точнісінько",
+            "base_uk": "tismalleen — точнісінько (розмовне)"
+          },
+          {
+            "term_fi": "tiptop",
+            "gloss_uk": "ідеально, як із голочки",
+            "base_uk": "tiptop — бездоганний (розмовне)"
+          },
+          {
+            "term_fi": "koskee",
+            "gloss_uk": "стосується",
+            "base_uk": "koskea — стосуватися"
+          },
+          {
+            "term_fi": "olettaa",
+            "gloss_uk": "припускати",
+            "base_uk": "olettaa — припускати"
+          }
+        ]
+      },
+      "place": {
+        "id": "ei-ongelmana-vaan-ratkaisuna",
+        "audio": "assets/audio/human/nopea-puhe/ei-ongelmana-vaan-ratkaisuna.mp3",
+        "seconds": 10.87,
+        "scene_uk": "Людина згадує, з чого в Тампере починали роботу з чоловіками.",
+        "text_fi": "Ja me haluttiin, että jos me lähdetään tekemään setlementtiläistä miestyötä, niin me ei nähdä miestä ongelman kautta eikä ongelmana vaan ratkaisuna.",
+        "questions": [],
+        "stops": [
+          {
+            "from": 0.06,
+            "to": 3.09,
+            "words": [
+              {
+                "said_fi": "jos",
+                "standard_fi": "jos"
+              },
+              {
+                "said_fi": "me",
+                "standard_fi": "me"
+              },
+              {
+                "said_fi": "lähdetään",
+                "standard_fi": "lähdemme"
+              },
+              {
+                "said_fi": "tekemään",
+                "standard_fi": "tekemään"
+              }
+            ],
+            "meaning_uk": "якщо ми беремося робити",
+            "note_uk": "«Lähteä tekemään» — братися за щось; іти нікуди не треба."
+          },
+          {
+            "from": 5.05,
+            "to": 8.79,
+            "words": [
+              {
+                "said_fi": "me",
+                "standard_fi": "me"
+              },
+              {
+                "said_fi": "ei",
+                "standard_fi": "emme"
+              },
+              {
+                "said_fi": "nähdä",
+                "standard_fi": "näe"
+              },
+              {
+                "said_fi": "miestä",
+                "standard_fi": "miestä"
+              },
+              {
+                "said_fi": "ongelman",
+                "standard_fi": "ongelman"
+              },
+              {
+                "said_fi": "kautta",
+                "standard_fi": "kautta"
+              }
+            ],
+            "meaning_uk": "ми не дивимося на чоловіка крізь призму проблеми",
+            "note_uk": "На письмі: «emme näe miestä»."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "haluttiin",
+            "gloss_uk": "ми хотіли",
+            "base_uk": "me haluttiin = me halusimme"
+          },
+          {
+            "term_fi": "setlementtiläistä",
+            "gloss_uk": "сетлементський (рух громадських домів)",
+            "base_uk": "setlementti — рух громадських домів, де люди допомагають одне одному"
+          },
+          {
+            "term_fi": "miestyötä",
+            "gloss_uk": "роботу з чоловіками",
+            "base_uk": "miestyö — підтримка чоловіків, робота з ними"
+          },
+          {
+            "term_fi": "ratkaisuna",
+            "gloss_uk": "як розв'язок",
+            "base_uk": "ratkaisu — розв'язок, рішення"
+          }
+        ]
+      },
+      "delayed_check": {
+        "clip": {
+          "id": "karkkipussi",
+          "audio": "assets/audio/human/nopea-puhe/karkkipussi.mp3",
+          "seconds": 22.36,
+          "scene_uk": "Викладачі фінської говорять про правильні форми.",
+          "text_fi": "Et se formaali kielen oppimisen tilanne vaikka luokassa, jossa harjotellaan vaikka jotain tiettyä rakennetta, niin silloinhan meidän täytyy tietysti sitä rakennetta vaatia siltä opiskelijalta. Mut et jos me toivotaan, et se opiskelija testaa sitä rakennetta sitte vaikka R-kioskilla, ni se, et meneekö se oikein vai ei, ni sil ei oo tuon taivaallista merkitystä, jos se saa sen karkkipussin ostettua.",
+          "questions": [
+            {
+              "fi": "Milloin opettajan pitää puhujan mielestä vaatia oikeaa muotoa?",
+              "options_fi": [
+                "Aina kun opiskelija puhuu",
+                "Silloin kun sitä opetellaan",
+                "Vasta kokeessa"
+              ],
+              "correct_index": 1,
+              "evidence_fi": "silloinhan meidän täytyy tietysti sitä rakennetta vaatia siltä opiskelijalta",
+              "why_uk": "Ідеться про той час, коли в класі тренують певну форму."
+            },
+            {
+              "fi": "Mitä puhuja ajattelee virheestä, joka tehdään ostoksilla?",
+              "options_fi": [
+                "Se jää helposti tavaksi.",
+                "Se on korjattava heti.",
+                "Se ei haittaa."
+              ],
+              "correct_index": 2,
+              "evidence_fi": "sil ei oo tuon taivaallista merkitystä",
+              "why_uk": "«Ei tuon taivaallista merkitystä» — не має анінайменшого значення."
+            }
+          ],
+          "stops": [
+            {
+              "from": 3.39,
+              "to": 5.94,
+              "words": [
+                {
+                  "said_fi": "vaikka",
+                  "standard_fi": "vaikka"
+                },
+                {
+                  "said_fi": "jotain",
+                  "standard_fi": "jotakin"
+                },
+                {
+                  "said_fi": "tiettyä",
+                  "standard_fi": "tiettyä"
+                },
+                {
+                  "said_fi": "rakennetta",
+                  "standard_fi": "rakennetta"
+                }
+              ],
+              "meaning_uk": "скажімо, якусь певну форму",
+              "note_uk": "«Vaikka» тут не «хоча», а «наприклад»."
+            },
+            {
+              "from": 12.6,
+              "to": 17.54,
+              "words": [
+                {
+                  "said_fi": "meneekö",
+                  "standard_fi": "meneekö"
+                },
+                {
+                  "said_fi": "se",
+                  "standard_fi": "se"
+                },
+                {
+                  "said_fi": "oikein",
+                  "standard_fi": "oikein"
+                },
+                {
+                  "said_fi": "vai",
+                  "standard_fi": "vai"
+                },
+                {
+                  "said_fi": "ei",
+                  "standard_fi": "ei"
+                }
+              ],
+              "meaning_uk": "чи вийде це правильно, чи ні",
+              "note_uk": "«Mennä oikein» — вийти правильно."
+            },
+            {
+              "from": 17.43,
+              "to": 22.16,
+              "words": [
+                {
+                  "said_fi": "jos",
+                  "standard_fi": "jos"
+                },
+                {
+                  "said_fi": "se",
+                  "standard_fi": "hän"
+                },
+                {
+                  "said_fi": "saa",
+                  "standard_fi": "saa"
+                },
+                {
+                  "said_fi": "sen",
+                  "standard_fi": "sen"
+                },
+                {
+                  "said_fi": "karkkipussin",
+                  "standard_fi": "karkkipussin"
+                },
+                {
+                  "said_fi": "ostettua",
+                  "standard_fi": "ostettua"
+                }
+              ],
+              "meaning_uk": "якщо та людина зуміє купити той пакетик цукерок",
+              "note_uk": "«Saada ostettua» — зуміти купити, довести покупку до кінця."
+            }
+          ],
+          "glosses": [
+            {
+              "term_fi": "formaali",
+              "gloss_uk": "формальний, навчальний",
+              "base_uk": "formaali — формальний"
+            },
+            {
+              "term_fi": "rakennetta",
+              "gloss_uk": "граматичну форму",
+              "base_uk": "rakenne — будова, граматична конструкція"
+            },
+            {
+              "term_fi": "vaatia",
+              "gloss_uk": "вимагати",
+              "base_uk": "vaatia — вимагати"
+            },
+            {
+              "term_fi": "testaa",
+              "gloss_uk": "випробовує",
+              "base_uk": "testata — випробовувати"
+            },
+            {
+              "term_fi": "tuon taivaallista",
+              "gloss_uk": "анінайменше",
+              "base_uk": "ei tuon taivaallista — анінайменше"
+            },
+            {
+              "term_fi": "merkitystä",
+              "gloss_uk": "значення",
+              "base_uk": "merkitys — значення"
+            },
+            {
+              "term_fi": "karkkipussin",
+              "gloss_uk": "пакетик цукерок",
+              "base_uk": "karkkipussi — пакетик цукерок"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-nopea",
+        "content_hash": "sha256:1df74b77c2f9a90333d45fbcc0daae7da7adafa89fd60246683cc164af64ece8"
+      }
+    },
+    {
+      "id": "fs-luokan-ovi",
+      "level": "B2.1",
+      "topic": "education",
+      "title_uk": "Двері класу",
+      "focus_uk": "Як у швидкій розмові звучать «а коли», «мені не треба» і «ці»",
+      "sounds": [
+        {
+          "said_fi": "sit kun",
+          "standard_fi": "sitten kun",
+          "rule_uk": "Два слова зливаються в одне: «sitkun», «sitku»."
+        },
+        {
+          "said_fi": "ei oo mitään",
+          "standard_fi": "ei ole mitään",
+          "rule_uk": "«Ei oo» — це «ei ole»: «oo» звучить швидко, його легко не почути."
+        },
+        {
+          "said_fi": "mun ei tarvi",
+          "standard_fi": "minun ei tarvitse",
+          "rule_uk": "«Minun» звучить як «mun», «tarvitse» — як «tarvi»."
+        },
+        {
+          "said_fi": "siin alettii",
+          "standard_fi": "siinä alettiin",
+          "rule_uk": "Кінцеві голосні й n зникають: «siin», «niit», «alettii»."
+        }
+      ],
+      "main": {
+        "id": "luokan-ovi",
+        "audio": "assets/audio/human/nopea-puhe/luokan-ovi.mp3",
+        "seconds": 37.2,
+        "scene_uk": "Викладачі фінської говорять про те, як студенти сприймають мову.",
+        "text_fi": "On musta ehkä suomen kielen opettamisen ja oppimisen isoin ongelma, et jollain tavalla aika monesta omastaki opiskelijasta välittyy se, että suomen kieltä ei pidetä jotenkin todellisena asiana, et se on jotain, mitä opiskellaan vaan sitä suomen kielen oppituntia varten. Ja sit kun luokan ovi menee kiinni, niin sen jälkeen sillä, mitä on puhuttu luokassa, ni ei oo mitään yhteyttä omaan elämään.",
+        "questions": [
+          {
+            "fi": "Mitä suomi on monelle opiskelijalle?",
+            "options_fi": [
+              "Kieli, jota kuulee kaikkialla",
+              "Aine, joka jää kouluun",
+              "Harrastus, josta on iloa"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "mitä opiskellaan vaan sitä suomen kielen oppituntia varten",
+            "why_uk": "Фінську вчать лише для уроку: двері зачинилися — і з життям вона не пов'язана."
+          },
+          {
+            "fi": "Miten puhuja suhtautuu asiaan?",
+            "options_fi": [
+              "Se on hänestä vakava pulma.",
+              "Se on hänestä alussa tavallista.",
+              "Se on hänestä muiden vika."
+            ],
+            "correct_index": 0,
+            "evidence_fi": "opettamisen ja oppimisen isoin ongelma",
+            "why_uk": "Мовець називає це, мабуть, найбільшою проблемою у викладанні й навчанні."
+          }
+        ],
+        "stops": [
+          {
+            "from": 11.39,
+            "to": 15.11,
+            "words": [
+              {
+                "said_fi": "omastaki",
+                "standard_fi": "omastakin"
+              },
+              {
+                "said_fi": "opiskelijasta",
+                "standard_fi": "opiskelijasta"
+              },
+              {
+                "said_fi": "välittyy",
+                "standard_fi": "välittyy"
+              },
+              {
+                "said_fi": "se",
+                "standard_fi": "se"
+              }
+            ],
+            "meaning_uk": "і по власних студентах видно те",
+            "note_uk": "«Välittyä» — передаватися, бути помітним."
+          },
+          {
+            "from": 14.18,
+            "to": 18.63,
+            "words": [
+              {
+                "said_fi": "suomen",
+                "standard_fi": "suomen"
+              },
+              {
+                "said_fi": "kieltä",
+                "standard_fi": "kieltä"
+              },
+              {
+                "said_fi": "ei",
+                "standard_fi": "ei"
+              },
+              {
+                "said_fi": "pidetä",
+                "standard_fi": "pidetä"
+              }
+            ],
+            "meaning_uk": "фінську мову не вважають",
+            "note_uk": "«Pitää jotakin jonakin» — вважати чимось: «pidetä todellisena asiana»."
+          },
+          {
+            "from": 23.14,
+            "to": 29.01,
+            "words": [
+              {
+                "said_fi": "sit",
+                "standard_fi": "sitten",
+                "also_fi": [
+                  "sitte"
+                ]
+              },
+              {
+                "said_fi": "kun",
+                "standard_fi": "kun",
+                "also_fi": [
+                  "ku"
+                ]
+              },
+              {
+                "said_fi": "luokan",
+                "standard_fi": "luokan"
+              },
+              {
+                "said_fi": "ovi",
+                "standard_fi": "ovi"
+              },
+              {
+                "said_fi": "menee",
+                "standard_fi": "menee"
+              },
+              {
+                "said_fi": "kiinni",
+                "standard_fi": "kiinni"
+              }
+            ],
+            "meaning_uk": "а коли двері класу зачиняються"
+          },
+          {
+            "from": 32.25,
+            "to": 37.0,
+            "words": [
+              {
+                "said_fi": "ei",
+                "standard_fi": "ei"
+              },
+              {
+                "said_fi": "oo",
+                "standard_fi": "ole"
+              },
+              {
+                "said_fi": "mitään",
+                "standard_fi": "mitään"
+              },
+              {
+                "said_fi": "yhteyttä",
+                "standard_fi": "yhteyttä"
+              },
+              {
+                "said_fi": "omaan",
+                "standard_fi": "omaan"
+              },
+              {
+                "said_fi": "elämään",
+                "standard_fi": "elämään"
+              }
+            ],
+            "meaning_uk": "немає ніякого зв'язку з власним життям"
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "välittyy",
+            "gloss_uk": "помітно, передається",
+            "base_uk": "välittyä — передаватися, бути помітним"
+          },
+          {
+            "term_fi": "todellisena",
+            "gloss_uk": "справжньою",
+            "base_uk": "todellinen — справжній"
+          },
+          {
+            "term_fi": "oppituntia",
+            "gloss_uk": "урок",
+            "base_uk": "oppitunti — урок"
+          },
+          {
+            "term_fi": "varten",
+            "gloss_uk": "для",
+            "base_uk": "varten — для (з партитивом)"
+          },
+          {
+            "term_fi": "yhteyttä",
+            "gloss_uk": "зв'язку",
+            "base_uk": "yhteys — зв'язок"
+          }
+        ]
+      },
+      "place": {
+        "id": "pikkuhiljaa",
+        "audio": "assets/audio/human/nopea-puhe/pikkuhiljaa.mp3",
+        "seconds": 21.24,
+        "scene_uk": "Людина розповідає, як після в'язниці та лікування знову вчилася вести свої справи.",
+        "text_fi": "Ja sitten siin alettii opettelee niit asioita, ettei sit tuu kertarysäyksellä, et niit pikkuhiljaa opetellaan. Ja pikkuhiljaa se siviiliin siirtyminenkin tapahtuu pikkuhiljaa, ja vastuuotto tulee pikkuhiljaa. Ni se ollu tosi tärkee juttu.",
+        "questions": [],
+        "stops": [
+          {
+            "from": 0.06,
+            "to": 3.29,
+            "words": [
+              {
+                "said_fi": "siin",
+                "standard_fi": "siinä"
+              },
+              {
+                "said_fi": "alettii",
+                "standard_fi": "alettiin"
+              },
+              {
+                "said_fi": "opettelee",
+                "standard_fi": "opettelemaan",
+                "also_fi": [
+                  "opetella",
+                  "opetteleen"
+                ]
+              },
+              {
+                "said_fi": "niit",
+                "standard_fi": "niitä"
+              },
+              {
+                "said_fi": "asioita",
+                "standard_fi": "asioita"
+              }
+            ],
+            "meaning_uk": "там почали вчитися цих речей",
+            "note_uk": "У швидкій мові майже кожне слово втратило кінець."
+          },
+          {
+            "from": 14.79,
+            "to": 21.04,
+            "words": [
+              {
+                "said_fi": "tosi",
+                "standard_fi": "tosi"
+              },
+              {
+                "said_fi": "tärkee",
+                "standard_fi": "tärkeä"
+              },
+              {
+                "said_fi": "juttu",
+                "standard_fi": "juttu"
+              }
+            ],
+            "meaning_uk": "дуже важлива річ",
+            "note_uk": "«Tärkee» — «tärkeä»: eä звучить як довге ee."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "kertarysäyksellä",
+            "gloss_uk": "одним махом",
+            "base_uk": "kertarysäyksellä — одним махом, усе одразу"
+          },
+          {
+            "term_fi": "pikkuhiljaa",
+            "gloss_uk": "потроху",
+            "base_uk": "pikkuhiljaa — потроху, поступово"
+          },
+          {
+            "term_fi": "siviiliin",
+            "gloss_uk": "до життя на волі",
+            "base_uk": "siviili — цивільне життя, тут: життя після в'язниці"
+          },
+          {
+            "term_fi": "siirtyminenkin",
+            "gloss_uk": "і перехід теж",
+            "base_uk": "siirtyminen — перехід"
+          },
+          {
+            "term_fi": "vastuuotto",
+            "gloss_uk": "прийняття відповідальності",
+            "base_uk": "vastuunotto — прийняття відповідальності (від «ottaa vastuuta»)"
+          }
+        ]
+      },
+      "delayed_check": {
+        "clip": {
+          "id": "kolme-kertaa-suomeksi",
+          "audio": "assets/audio/human/nopea-puhe/kolme-kertaa-suomeksi.mp3",
+          "seconds": 24.97,
+          "scene_uk": "Викладачі фінської говорять про власну роботу на уроці.",
+          "text_fi": "Kun tietyst kaikki tuntee sitä, että opettaa hirveen tärkeitä asioita, et on kauheen kova tarve varmistaa sitä, et ymmärtääkö kaikki, et pitää tavallaan myös kovettaa itteensä jossain vaiheessa, että uskoo siihen, et okei, nää on nyt toistettu aika monta kertaa suomeks, enää mun ei tarvi kääntää englanniks, vaan voin puhua myös pelkästään suomea.",
+          "questions": [
+            {
+              "fi": "Miksi opettaja vaihtaa helposti englantiin?",
+              "options_fi": [
+                "Hän haluaa harjoitella kieltä.",
+                "Hän haluaa säästää aikaa.",
+                "Hän haluaa auttaa jokaista."
+              ],
+              "correct_index": 2,
+              "evidence_fi": "kauheen kova tarve varmistaa sitä, et ymmärtääkö kaikki",
+              "why_uk": "Дуже хочеться впевнитися, що зрозуміли всі, тому вчитель перекладає."
+            },
+            {
+              "fi": "Mihin puhuja kannustaa opettajia?",
+              "options_fi": [
+                "Luottamaan suomeen",
+                "Puhumaan hitaammin",
+                "Kysymään, mikä jäi epäselväksi"
+              ],
+              "correct_index": 0,
+              "evidence_fi": "voin puhua myös pelkästään suomea",
+              "why_uk": "Сказано фінською вже багато разів, отже, можна не перекладати, а далі говорити лише фінською."
+            }
+          ],
+          "stops": [
+            {
+              "from": 0,
+              "to": 5.25,
+              "words": [
+                {
+                  "said_fi": "opettaa",
+                  "standard_fi": "opettaa"
+                },
+                {
+                  "said_fi": "hirveen",
+                  "standard_fi": "hirveän"
+                },
+                {
+                  "said_fi": "tärkeitä",
+                  "standard_fi": "tärkeitä"
+                },
+                {
+                  "said_fi": "asioita",
+                  "standard_fi": "asioita"
+                }
+              ],
+              "meaning_uk": "навчає страшенно важливих речей",
+              "note_uk": "«Hirveen» — розмовне «дуже»."
+            },
+            {
+              "from": 13.14,
+              "to": 16.76,
+              "words": [
+                {
+                  "said_fi": "nää",
+                  "standard_fi": "nämä"
+                },
+                {
+                  "said_fi": "on",
+                  "standard_fi": "on"
+                },
+                {
+                  "said_fi": "nyt",
+                  "standard_fi": "nyt"
+                },
+                {
+                  "said_fi": "toistettu",
+                  "standard_fi": "toistettu"
+                },
+                {
+                  "said_fi": "aika",
+                  "standard_fi": "aika"
+                },
+                {
+                  "said_fi": "monta",
+                  "standard_fi": "monta"
+                },
+                {
+                  "said_fi": "kertaa",
+                  "standard_fi": "kertaa"
+                }
+              ],
+              "meaning_uk": "це вже повторено чимало разів",
+              "note_uk": "«On toistettu» — пасив, «повторено»: тут «on» стоїть і на письмі, хоч речей кілька."
+            },
+            {
+              "from": 15.86,
+              "to": 19.72,
+              "words": [
+                {
+                  "said_fi": "enää",
+                  "standard_fi": "enää"
+                },
+                {
+                  "said_fi": "mun",
+                  "standard_fi": "minun"
+                },
+                {
+                  "said_fi": "ei",
+                  "standard_fi": "ei"
+                },
+                {
+                  "said_fi": "tarvi",
+                  "standard_fi": "tarvitse"
+                },
+                {
+                  "said_fi": "kääntää",
+                  "standard_fi": "kääntää"
+                },
+                {
+                  "said_fi": "englanniks",
+                  "standard_fi": "englanniksi"
+                }
+              ],
+              "meaning_uk": "більше мені не треба перекладати англійською"
+            }
+          ],
+          "glosses": [
+            {
+              "term_fi": "varmistaa",
+              "gloss_uk": "упевнитися",
+              "base_uk": "varmistaa — упевнитися, перевірити"
+            },
+            {
+              "term_fi": "kovettaa",
+              "gloss_uk": "загартувати",
+              "base_uk": "kovettaa — робити твердим, загартовувати"
+            },
+            {
+              "term_fi": "itteensä",
+              "gloss_uk": "себе",
+              "base_uk": "itseään — себе"
+            },
+            {
+              "term_fi": "toistettu",
+              "gloss_uk": "повторено",
+              "base_uk": "toistaa — повторювати"
+            },
+            {
+              "term_fi": "kääntää",
+              "gloss_uk": "перекладати",
+              "base_uk": "kääntää — перекладати; повертати"
+            },
+            {
+              "term_fi": "pelkästään",
+              "gloss_uk": "лише",
+              "base_uk": "pelkästään — лише, виключно"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-nopea",
+        "content_hash": "sha256:282ed14af74c4651e63ace9f74bb46be8efb5e2d9dcdf448723ffda197d826f9"
+      }
+    },
+    {
+      "id": "fs-monta-kielta",
+      "level": "B2.1",
+      "topic": "work",
+      "title_uk": "Кілька мов на роботі",
+      "focus_uk": "Як у швидкій розмові звучать «у мене», «ніж» і «де»",
+      "sounds": [
+        {
+          "said_fi": "muuta kun",
+          "standard_fi": "muuta kuin",
+          "rule_uk": "«Kuin» («ніж») у розмові звучить як «kun» або «ku». Про час чи порівняння йдеться, видно з речення."
+        },
+        {
+          "said_fi": "mulla",
+          "standard_fi": "minulla",
+          "rule_uk": "«Minulla», «minun», «minut» у розмові — «mulla», «mun», «mut»."
+        },
+        {
+          "said_fi": "kyl",
+          "standard_fi": "kyllä",
+          "rule_uk": "На початку фрази «kyl» часто не «так», а «справді, таки»."
+        },
+        {
+          "said_fi": "mis tietää",
+          "standard_fi": "missä tietää",
+          "rule_uk": "Кінцеві голосні зникають: «mis», «sielt», «siin»."
+        }
+      ],
+      "main": {
+        "id": "kieli-on-koodi",
+        "audio": "assets/audio/human/nopea-puhe/kieli-on-koodi.mp3",
+        "seconds": 28.87,
+        "scene_uk": "Викладачі фінської говорять про людей, які на роботі користуються кількома мовами.",
+        "text_fi": "Ku työelämässäkin ajatellaan, että se luonteva monikielisyys, et se jollain tavalla olis nimenomaan kuormittavampaa tai jollain tavalla sotkis sitä suomen kielen oppimista esimerkiks tai sotkis englannin oppimista tai mitä ikinä, se tuntuu jotenkin aika mielenkiintoselta ajatuksena, koska eihän kieli oo muuta kun koodi. Kyl me voidaan kaikkia muitakin koodeja vaihtaa yhtäkkiä. Mulla voi olla ensin toisellaiset vaatteet päällä ja sit seuraavana hetkenä ihan toisellaiset vaatteet päällä, ja sekin on koodi.",
+        "questions": [
+          {
+            "fi": "Mitä puhuja ajattelee väitteestä, että monikielisyys haittaa oppimista?",
+            "options_fi": [
+              "Väite koskee vain lapsia.",
+              "Väite ei vakuuta häntä.",
+              "Väite pitää paikkansa."
+            ],
+            "correct_index": 1,
+            "evidence_fi": "se tuntuu jotenkin aika mielenkiintoselta ajatuksena",
+            "why_uk": "«Цікава думка» тут — ввічлива незгода: далі одразу пояснено, чому це не так."
+          },
+          {
+            "fi": "Miksi vaatteet otetaan puheeksi?",
+            "options_fi": [
+              "Ne osoittavat, että vaihtaminen on helppoa.",
+              "Ne kertovat, mistä maasta ihminen tulee.",
+              "Ne vaikuttavat siihen, miten työ sujuu."
+            ],
+            "correct_index": 0,
+            "evidence_fi": "Kyl me voidaan kaikkia muitakin koodeja vaihtaa yhtäkkiä",
+            "why_uk": "Одяг — теж код, і змінити його можна вмить. Отже, і з мовами так."
+          }
+        ],
+        "stops": [
+          {
+            "from": 6.87,
+            "to": 11.75,
+            "words": [
+              {
+                "said_fi": "sotkis",
+                "standard_fi": "sotkisi"
+              },
+              {
+                "said_fi": "sitä",
+                "standard_fi": "sitä"
+              },
+              {
+                "said_fi": "suomen",
+                "standard_fi": "suomen"
+              },
+              {
+                "said_fi": "kielen",
+                "standard_fi": "kielen"
+              },
+              {
+                "said_fi": "oppimista",
+                "standard_fi": "oppimista"
+              }
+            ],
+            "meaning_uk": "заважало б вивченню фінської",
+            "note_uk": "«Sotkis» — «sotkisi»: у розмові кінцеве i умовного способу зникає."
+          },
+          {
+            "from": 15.14,
+            "to": 19.55,
+            "words": [
+              {
+                "said_fi": "eihän",
+                "standard_fi": "eihän"
+              },
+              {
+                "said_fi": "kieli",
+                "standard_fi": "kieli"
+              },
+              {
+                "said_fi": "oo",
+                "standard_fi": "ole"
+              },
+              {
+                "said_fi": "muuta",
+                "standard_fi": "muuta"
+              },
+              {
+                "said_fi": "kun",
+                "standard_fi": "kuin",
+                "also_fi": [
+                  "ku"
+                ]
+              },
+              {
+                "said_fi": "koodi",
+                "standard_fi": "koodi"
+              }
+            ],
+            "meaning_uk": "адже мова — це не що інше, як код",
+            "note_uk": "«Eihän» — «адже не»: мовець нагадує про очевидне."
+          },
+          {
+            "from": 19.93,
+            "to": 22.01,
+            "words": [
+              {
+                "said_fi": "kyl",
+                "standard_fi": "kyllä"
+              },
+              {
+                "said_fi": "me",
+                "standard_fi": "me"
+              },
+              {
+                "said_fi": "voidaan",
+                "standard_fi": "voimme"
+              },
+              {
+                "said_fi": "kaikkia",
+                "standard_fi": "kaikkia"
+              },
+              {
+                "said_fi": "muitakin",
+                "standard_fi": "muitakin"
+              },
+              {
+                "said_fi": "koodeja",
+                "standard_fi": "koodeja"
+              },
+              {
+                "said_fi": "vaihtaa",
+                "standard_fi": "vaihtaa"
+              }
+            ],
+            "meaning_uk": "адже ми можемо змінювати й усі інші коди"
+          },
+          {
+            "from": 25.57,
+            "to": 27.83,
+            "words": [
+              {
+                "said_fi": "ihan",
+                "standard_fi": "ihan"
+              },
+              {
+                "said_fi": "toisellaiset",
+                "standard_fi": "toisenlaiset"
+              },
+              {
+                "said_fi": "vaatteet",
+                "standard_fi": "vaatteet"
+              },
+              {
+                "said_fi": "päällä",
+                "standard_fi": "päällä"
+              }
+            ],
+            "meaning_uk": "зовсім інший одяг на мені"
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "luonteva",
+            "gloss_uk": "природна",
+            "base_uk": "luonteva — природний, невимушений"
+          },
+          {
+            "term_fi": "monikielisyys",
+            "gloss_uk": "багатомовність",
+            "base_uk": "monikielisyys — багатомовність"
+          },
+          {
+            "term_fi": "kuormittavampaa",
+            "gloss_uk": "важче, більше навантаження",
+            "base_uk": "kuormittava — такий, що навантажує"
+          },
+          {
+            "term_fi": "sotkis",
+            "gloss_uk": "плутало б, заважало б",
+            "base_uk": "sotkea — плутати, заважати"
+          },
+          {
+            "term_fi": "mitä ikinä",
+            "gloss_uk": "хоч що",
+            "base_uk": "mitä ikinä — будь-що"
+          },
+          {
+            "term_fi": "yhtäkkiä",
+            "gloss_uk": "раптом, умить",
+            "base_uk": "yhtäkkiä — раптом"
+          },
+          {
+            "term_fi": "päällä",
+            "gloss_uk": "на собі",
+            "base_uk": "olla päällä — бути вдягненим"
+          }
+        ]
+      },
+      "place": {
+        "id": "vanhaan-ja-tuttuun",
+        "audio": "assets/audio/human/nopea-puhe/vanhaan-ja-tuttuun.mp3",
+        "seconds": 7.94,
+        "scene_uk": "Людина, яка починала життя наново, говорить про тих, хто не знаходить місця в суспільстві.",
+        "text_fi": "Jos kokee, et ei oo mahdollista millään tapaa liittyy, ni sit on ehkä helpompi vaan mennä siihen vanhaan ja tuttuun, mis tietää, et pärjää.",
+        "questions": [],
+        "stops": [
+          {
+            "from": 0.06,
+            "to": 3.02,
+            "words": [
+              {
+                "said_fi": "mahdollista",
+                "standard_fi": "mahdollista"
+              },
+              {
+                "said_fi": "millään",
+                "standard_fi": "millään"
+              },
+              {
+                "said_fi": "tapaa",
+                "standard_fi": "tavalla"
+              },
+              {
+                "said_fi": "liittyy",
+                "standard_fi": "liittyä"
+              }
+            ],
+            "meaning_uk": "(не)можливо жодним чином долучитися",
+            "note_uk": "Перед цим звучить «ei oo», тому «millään tapaa» — «жодним чином». «Liittyy» тут — це «liittyä»."
+          },
+          {
+            "from": 4.41,
+            "to": 7.74,
+            "words": [
+              {
+                "said_fi": "mis",
+                "standard_fi": "missä"
+              },
+              {
+                "said_fi": "tietää",
+                "standard_fi": "tietää"
+              },
+              {
+                "said_fi": "et",
+                "standard_fi": "että"
+              },
+              {
+                "said_fi": "pärjää",
+                "standard_fi": "pärjää"
+              }
+            ],
+            "meaning_uk": "де знаєш, що даси собі раду"
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "kokee",
+            "gloss_uk": "відчуває",
+            "base_uk": "kokea — відчувати, переживати"
+          },
+          {
+            "term_fi": "liittyy",
+            "gloss_uk": "долучитися",
+            "base_uk": "liittyä — долучатися"
+          },
+          {
+            "term_fi": "tuttuun",
+            "gloss_uk": "до знайомого",
+            "base_uk": "tuttu — знайомий"
+          },
+          {
+            "term_fi": "pärjää",
+            "gloss_uk": "дає собі раду",
+            "base_uk": "pärjätä — давати собі раду"
+          }
+        ]
+      },
+      "delayed_check": {
+        "clip": {
+          "id": "tekstia-tulee",
+          "audio": "assets/audio/human/nopea-puhe/tekstia-tulee.mp3",
+          "seconds": 27.3,
+          "scene_uk": "Викладачі фінської говорять про те, як зустрічають гостя з-за кордону.",
+          "text_fi": "Et jos sinne tulee joku, ni se automaattinen oletus, et me puhutaan englantia, ei oo muita vaihtoehtoja, että tässä nyt. Ja sit itekki on kokenu sen, että kun on vaikka jossain Englannissa, niin vähät ne välittää siitä, että ymmärtääkö sitä paikallista aksenttia vai ei. Sielt tulee tekstiä ja sillä on selvittävä.",
+          "questions": [
+            {
+              "fi": "Mikä on puhujan mielestä ongelma?",
+              "options_fi": [
+                "Vieraita tulee harvoin.",
+                "Suomea puhutaan epäselvästi.",
+                "Englanti valitaan miettimättä."
+              ],
+              "correct_index": 2,
+              "evidence_fi": "se automaattinen oletus, et me puhutaan englantia",
+              "why_uk": "Прийшов гість — і всі самі собою переходять на англійську, ніби іншого вибору немає."
+            },
+            {
+              "fi": "Miten puhujan mielestä Englannissa toimitaan?",
+              "options_fi": [
+                "Kuulijalta kysytään, ymmärtääkö hän.",
+                "Kuulijan vaikeuksista ei piitata.",
+                "Kuulijalle puhutaan hitaammin."
+              ],
+              "correct_index": 1,
+              "evidence_fi": "vähät ne välittää siitä",
+              "why_uk": "«Vähät ne välittää» — їм байдуже: говорять далі, а ти давай собі раду."
+            }
+          ],
+          "stops": [
+            {
+              "from": 1.4,
+              "to": 6.17,
+              "words": [
+                {
+                  "said_fi": "ei",
+                  "standard_fi": "ei"
+                },
+                {
+                  "said_fi": "oo",
+                  "standard_fi": "ole"
+                },
+                {
+                  "said_fi": "muita",
+                  "standard_fi": "muita"
+                },
+                {
+                  "said_fi": "vaihtoehtoja",
+                  "standard_fi": "vaihtoehtoja"
+                }
+              ],
+              "meaning_uk": "немає інших варіантів"
+            },
+            {
+              "from": 11.18,
+              "to": 15.93,
+              "words": [
+                {
+                  "said_fi": "vähät",
+                  "standard_fi": "vähät"
+                },
+                {
+                  "said_fi": "ne",
+                  "standard_fi": "he"
+                },
+                {
+                  "said_fi": "välittää",
+                  "standard_fi": "välittävät"
+                },
+                {
+                  "said_fi": "siitä",
+                  "standard_fi": "siitä"
+                }
+              ],
+              "meaning_uk": "їм до цього байдуже",
+              "note_uk": "Речення без «ei», а зміст заперечний: «vähät» — «мало, анітрохи»."
+            },
+            {
+              "from": 19.07,
+              "to": 23.06,
+              "words": [
+                {
+                  "said_fi": "sielt",
+                  "standard_fi": "sieltä",
+                  "also_fi": [
+                    "siel"
+                  ]
+                },
+                {
+                  "said_fi": "tulee",
+                  "standard_fi": "tulee"
+                },
+                {
+                  "said_fi": "tekstiä",
+                  "standard_fi": "tekstiä"
+                }
+              ],
+              "meaning_uk": "звідти слова так і сиплються",
+              "note_uk": "«Tekstiä tulee» — хтось говорить багато й без зупинки."
+            }
+          ],
+          "glosses": [
+            {
+              "term_fi": "oletus",
+              "gloss_uk": "припущення",
+              "base_uk": "oletus — припущення"
+            },
+            {
+              "term_fi": "vaihtoehtoja",
+              "gloss_uk": "варіантів",
+              "base_uk": "vaihtoehto — варіант"
+            },
+            {
+              "term_fi": "kokenu",
+              "gloss_uk": "відчув (відчула) на собі",
+              "base_uk": "kokea — відчувати, переживати"
+            },
+            {
+              "term_fi": "aksenttia",
+              "gloss_uk": "вимову, акцент",
+              "base_uk": "aksentti — акцент"
+            },
+            {
+              "term_fi": "selvittävä",
+              "gloss_uk": "треба впоратися",
+              "base_uk": "selvitä — дати собі раду; «on selvittävä» — треба впоратися"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-nopea",
+        "content_hash": "sha256:1a0decacb176ceb4e6788c2638ccbd54ba736b9b1eaea13548caaa8fb519feaa"
+      }
+    },
+    {
+      "id": "fs-hoitajan-kieli",
+      "level": "B2.1",
+      "topic": "work",
+      "title_uk": "Медсестра і фермер",
+      "focus_uk": "Як у швидкій розмові звучать «якби поїхала», «цієї» і «якогось»",
+      "sounds": [
+        {
+          "said_fi": "lähtis",
+          "standard_fi": "lähtisi",
+          "rule_uk": "Умовний спосіб без кінцевого i: «lähtis», «sotkis», «tarttis»."
+        },
+        {
+          "said_fi": "tän homman",
+          "standard_fi": "tämän homman",
+          "rule_uk": "«Tämän» — «tän», «tämä» — «tää», «nämä» — «nää»."
+        },
+        {
+          "said_fi": "jonku",
+          "standard_fi": "jonkun",
+          "rule_uk": "Кінцеве n у швидкій мові часто не чути."
+        },
+        {
+          "said_fi": "kouluttautunu",
+          "standard_fi": "kouluttautunut",
+          "rule_uk": "Дієприкметник без кінцевого t: «kouluttautunu», «mieltyny», «sanonu»."
+        }
+      ],
+      "main": {
+        "id": "vaasan-sairaala",
+        "audio": "assets/audio/human/nopea-puhe/vaasan-sairaala.mp3",
+        "seconds": 27.98,
+        "scene_uk": "Хтось із викладачів розповідає, як пояснює на робочому місці, що таке рівень B1.",
+        "text_fi": "Aika usein se aukee sillä, että mä harjottelunohjaajalle sitte oon sanonu, että tää B1-taso on se, todellakin, mitä Suomessa sairaanhoitajalta virallisesti vaaditaan. Mutta se suurin piirtein tarkottaa samaa, kun suomalainen sairaanhoitaja valmistuessaan osaa ruotsin kieltä. Ja sitä voi verrata siihen, et jos tää sairaanhoitaja lähtis vaikka Vaasan keskussairaalaan töihin, niin millaiset mahdollisuudet hänellä on selviytyä hänen ruotsin kielellään siellä.",
+        "questions": [
+          {
+            "fi": "Mitä puhuja haluaa vertauksella sanoa?",
+            "options_fi": [
+              "Hoitajia tarvitaan eniten Vaasassa.",
+              "Hoitajan pitää oppia myös ruotsia.",
+              "Hoitajalta ei pidä odottaa liikaa."
+            ],
+            "correct_index": 2,
+            "evidence_fi": "millaiset mahdollisuudet hänellä on selviytyä hänen ruotsin kielellään siellä",
+            "why_uk": "Кожен може уявити, як важко було б працювати шкільною шведською. Так само важко з B1 фінською."
+          },
+          {
+            "fi": "Kuka puhujan esimerkissä joutuu vaikeaan tilanteeseen?",
+            "options_fi": [
+              "Ulkomaalainen uudessa maassa",
+              "Suomalainen toisen kielen keskellä",
+              "Ohjaaja kiireisellä osastolla"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "jos tää sairaanhoitaja lähtis vaikka Vaasan keskussairaalaan töihin",
+            "why_uk": "У порівнянні місцями поміняно ролі: фінська медсестра їде туди, де багато хто говорить шведською."
+          }
+        ],
+        "stops": [
+          {
+            "from": 4.65,
+            "to": 9.75,
+            "words": [
+              {
+                "said_fi": "mitä",
+                "standard_fi": "mitä"
+              },
+              {
+                "said_fi": "Suomessa",
+                "standard_fi": "Suomessa"
+              },
+              {
+                "said_fi": "sairaanhoitajalta",
+                "standard_fi": "sairaanhoitajalta"
+              },
+              {
+                "said_fi": "virallisesti",
+                "standard_fi": "virallisesti"
+              },
+              {
+                "said_fi": "vaaditaan",
+                "standard_fi": "vaaditaan"
+              }
+            ],
+            "meaning_uk": "чого у Фінляндії офіційно вимагають від медсестри"
+          },
+          {
+            "from": 10.09,
+            "to": 15.7,
+            "words": [
+              {
+                "said_fi": "kun",
+                "standard_fi": "kuin"
+              },
+              {
+                "said_fi": "suomalainen",
+                "standard_fi": "suomalainen"
+              },
+              {
+                "said_fi": "sairaanhoitaja",
+                "standard_fi": "sairaanhoitaja"
+              },
+              {
+                "said_fi": "valmistuessaan",
+                "standard_fi": "valmistuessaan"
+              },
+              {
+                "said_fi": "osaa",
+                "standard_fi": "osaa"
+              },
+              {
+                "said_fi": "ruotsin",
+                "standard_fi": "ruotsin"
+              },
+              {
+                "said_fi": "kieltä",
+                "standard_fi": "kieltä"
+              }
+            ],
+            "meaning_uk": "як фінська медсестра на час випуску знає шведську",
+            "note_uk": "«Kun» тут — це «kuin» («як»): «samaa kuin» — «те саме, що». «Valmistuessaan» — «коли закінчує навчання»; кілька складів звучать дуже швидко."
+          },
+          {
+            "from": 18.85,
+            "to": 22.41,
+            "words": [
+              {
+                "said_fi": "lähtis",
+                "standard_fi": "lähtisi"
+              },
+              {
+                "said_fi": "vaikka",
+                "standard_fi": "vaikka"
+              },
+              {
+                "said_fi": "Vaasan",
+                "standard_fi": "Vaasan"
+              },
+              {
+                "said_fi": "keskussairaalaan",
+                "standard_fi": "keskussairaalaan"
+              },
+              {
+                "said_fi": "töihin",
+                "standard_fi": "töihin"
+              }
+            ],
+            "meaning_uk": "поїхала б, скажімо, працювати до центральної лікарні Вааси",
+            "note_uk": "«Vaikka» тут — «наприклад, скажімо». Вааса — двомовне місто: частина мешканців говорить шведською."
+          },
+          {
+            "from": 22.61,
+            "to": 27.78,
+            "words": [
+              {
+                "said_fi": "hänen",
+                "standard_fi": "hänen"
+              },
+              {
+                "said_fi": "ruotsin",
+                "standard_fi": "ruotsin"
+              },
+              {
+                "said_fi": "kielellään",
+                "standard_fi": "kielellään"
+              },
+              {
+                "said_fi": "siellä",
+                "standard_fi": "siellä"
+              }
+            ],
+            "meaning_uk": "з її шведською там"
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "aukee",
+            "gloss_uk": "стає зрозумілим",
+            "base_uk": "aueta — відкриватися, ставати зрозумілим"
+          },
+          {
+            "term_fi": "harjottelunohjaajalle",
+            "gloss_uk": "керівникові практики",
+            "base_uk": "harjoittelunohjaaja — керівник практики"
+          },
+          {
+            "term_fi": "vaaditaan",
+            "gloss_uk": "вимагають",
+            "base_uk": "vaatia — вимагати"
+          },
+          {
+            "term_fi": "suurin piirtein",
+            "gloss_uk": "приблизно",
+            "base_uk": "suurin piirtein — приблизно"
+          },
+          {
+            "term_fi": "valmistuessaan",
+            "gloss_uk": "закінчуючи навчання",
+            "base_uk": "valmistua — закінчувати навчання"
+          },
+          {
+            "term_fi": "verrata",
+            "gloss_uk": "порівняти",
+            "base_uk": "verrata johonkin — порівнювати з чимось"
+          },
+          {
+            "term_fi": "selviytyä",
+            "gloss_uk": "упоратися",
+            "base_uk": "selviytyä — упоратися, дати собі раду"
+          }
+        ]
+      },
+      "place": {
+        "id": "osa-toimintaa",
+        "audio": "assets/audio/human/nopea-puhe/osa-toimintaa.mp3",
+        "seconds": 13.9,
+        "scene_uk": "Дім Mattila в Тампере. Хтось продовжує думку іншого гостя й говорить про власний досвід.",
+        "text_fi": "Joo, jos mä täydennän, ni noi, mitä Jukka sano, ni ne on tärkeitä asioita ja ne on osa sitä toimintaa, mut ainaki itse henkilökohtasesti mihin minä olen mieltyny Mattilassa, niin on se yhteisöllisyys.",
+        "questions": [],
+        "stops": [
+          {
+            "from": 3.83,
+            "to": 7.12,
+            "words": [
+              {
+                "said_fi": "ja",
+                "standard_fi": "ja"
+              },
+              {
+                "said_fi": "ne",
+                "standard_fi": "ne"
+              },
+              {
+                "said_fi": "on",
+                "standard_fi": "ovat"
+              },
+              {
+                "said_fi": "osa",
+                "standard_fi": "osa"
+              },
+              {
+                "said_fi": "sitä",
+                "standard_fi": "sitä"
+              },
+              {
+                "said_fi": "toimintaa",
+                "standard_fi": "toimintaa"
+              }
+            ],
+            "meaning_uk": "і вони — частина цієї діяльності"
+          },
+          {
+            "from": 7.09,
+            "to": 12.27,
+            "words": [
+              {
+                "said_fi": "mihin",
+                "standard_fi": "mihin"
+              },
+              {
+                "said_fi": "minä",
+                "standard_fi": "minä"
+              },
+              {
+                "said_fi": "olen",
+                "standard_fi": "olen",
+                "also_fi": [
+                  "oon"
+                ]
+              },
+              {
+                "said_fi": "mieltyny",
+                "standard_fi": "mieltynyt"
+              },
+              {
+                "said_fi": "Mattilassa",
+                "standard_fi": "Mattilassa"
+              }
+            ],
+            "meaning_uk": "що мені особисто припало до душі в Mattila",
+            "note_uk": "«Mieltyä johonkin» — уподобати щось."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "täydennän",
+            "gloss_uk": "доповню",
+            "base_uk": "täydentää — доповнювати"
+          },
+          {
+            "term_fi": "henkilökohtasesti",
+            "gloss_uk": "особисто",
+            "base_uk": "henkilökohtaisesti — особисто"
+          },
+          {
+            "term_fi": "mieltyny",
+            "gloss_uk": "уподобав (уподобала)",
+            "base_uk": "mieltyä johonkin — уподобати щось"
+          },
+          {
+            "term_fi": "yhteisöllisyys",
+            "gloss_uk": "відчуття спільноти",
+            "base_uk": "yhteisöllisyys — почуття, що ви разом"
+          }
+        ]
+      },
+      "delayed_check": {
+        "clip": {
+          "id": "farmarin-kahvipoyta",
+          "audio": "assets/audio/human/nopea-puhe/farmarin-kahvipoyta.mp3",
+          "seconds": 23.61,
+          "scene_uk": "Викладачі фінської говорять про те, що означає знати мову.",
+          "text_fi": "Joka paikassa on erilaista kielitaitoo, et mä oon joskus puhunu siitä, että esimerkiks vaikka olen suomen kielen opettaja ja aika pitkälle kouluttautunu tän homman kanssa, niin jos mut heitetään jonku kainuulaisen farmarin kanssa kahvipöytään, niin en todennäkösesti tiedä paljonkaan niitä asioita, mitä hän puhuu.",
+          "questions": [
+            {
+              "fi": "Mitä puhuja myöntää itsestään?",
+              "options_fi": [
+                "Hänkin tekee kirjoitusvirheitä.",
+                "Hän on unohtanut kotiseutunsa murteen.",
+                "Hänkään ei hallitse kaikkea sanastoa."
+              ],
+              "correct_index": 2,
+              "evidence_fi": "en todennäkösesti tiedä paljonkaan niitä asioita, mitä hän puhuu",
+              "why_uk": "Навіть викладачеві фінської за столом у фермера багато що було б незрозуміле."
+            },
+            {
+              "fi": "Mitä esimerkki farmarista osoittaa?",
+              "options_fi": [
+                "Ammateilla on oma kielensä.",
+                "Kahvipöydässä oppii parhaiten.",
+                "Opettajia tarvitaan maalla."
+              ],
+              "correct_index": 0,
+              "evidence_fi": "Joka paikassa on erilaista kielitaitoo",
+              "why_uk": "У кожному місці потрібна своя мова: у школі одна, на фермі інша."
+            }
+          ],
+          "stops": [
+            {
+              "from": 6.07,
+              "to": 9.08,
+              "words": [
+                {
+                  "said_fi": "olen",
+                  "standard_fi": "olen",
+                  "also_fi": [
+                    "oon"
+                  ]
+                },
+                {
+                  "said_fi": "suomen",
+                  "standard_fi": "suomen"
+                },
+                {
+                  "said_fi": "kielen",
+                  "standard_fi": "kielen"
+                },
+                {
+                  "said_fi": "opettaja",
+                  "standard_fi": "opettaja"
+                }
+              ],
+              "meaning_uk": "я викладаю фінську мову"
+            },
+            {
+              "from": 11.88,
+              "to": 13.8,
+              "words": [
+                {
+                  "said_fi": "kouluttautunu",
+                  "standard_fi": "kouluttautunut"
+                },
+                {
+                  "said_fi": "tän",
+                  "standard_fi": "tämän"
+                },
+                {
+                  "said_fi": "homman",
+                  "standard_fi": "homman"
+                },
+                {
+                  "said_fi": "kanssa",
+                  "standard_fi": "kanssa"
+                }
+              ],
+              "meaning_uk": "вивчився (вивчилася) цієї справи",
+              "note_uk": "«Homma» — розмовне «справа, робота»."
+            },
+            {
+              "from": 14.06,
+              "to": 17.82,
+              "words": [
+                {
+                  "said_fi": "jonku",
+                  "standard_fi": "jonkun"
+                },
+                {
+                  "said_fi": "kainuulaisen",
+                  "standard_fi": "kainuulaisen"
+                },
+                {
+                  "said_fi": "farmarin",
+                  "standard_fi": "farmarin"
+                },
+                {
+                  "said_fi": "kanssa",
+                  "standard_fi": "kanssa"
+                },
+                {
+                  "said_fi": "kahvipöytään",
+                  "standard_fi": "kahvipöytään"
+                }
+              ],
+              "meaning_uk": "з якимось фермером із Кайнуу до столу на каву",
+              "note_uk": "«Kainuulainen» — з Кайнуу, краю на сході Фінляндії."
+            }
+          ],
+          "glosses": [
+            {
+              "term_fi": "kouluttautunu",
+              "gloss_uk": "здобув (здобула) освіту",
+              "base_uk": "kouluttautua — здобувати освіту"
+            },
+            {
+              "term_fi": "homman",
+              "gloss_uk": "справи",
+              "base_uk": "homma — справа, робота (розмовне)"
+            },
+            {
+              "term_fi": "heitetään",
+              "gloss_uk": "кинуть",
+              "base_uk": "heittää — кидати; тут «якби мене раптом посадили»"
+            },
+            {
+              "term_fi": "kainuulaisen",
+              "gloss_uk": "із Кайнуу",
+              "base_uk": "kainuulainen — з Кайнуу, краю на сході Фінляндії"
+            },
+            {
+              "term_fi": "farmarin",
+              "gloss_uk": "фермера",
+              "base_uk": "farmari — фермер"
+            },
+            {
+              "term_fi": "todennäkösesti",
+              "gloss_uk": "імовірно",
+              "base_uk": "todennäköisesti — імовірно"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-nopea",
+        "content_hash": "sha256:b8b14eefb5cb777e5cbc83812b2f084f2988b3bfc37116479b31aae9dfcb1681"
+      }
+    }
+  ]
+}

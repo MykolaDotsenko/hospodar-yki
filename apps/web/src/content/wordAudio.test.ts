@@ -10,7 +10,7 @@ describe("dictionary words by ear", () => {
   it("every word of the ready sets has its sentence recorded and stands in it; a changed sentence has no recording; a word a speech recogniser could not make out is never asked by ear", () => {
     const parts = ["verb", "noun", "adjective", "adverb"] as const;
     const sets = [...PLACE_IDS.flatMap(p => [...themeVocabulary(p, parts), ...themeWords(p).filter(e => e.from === THINGS)]),
-      ...(["because", "contrast", "add", "time", "attitude"] as const).flatMap(linkWords), ...(["answer", "task", "conditions"] as const).flatMap(instructionWords)];
+      ...(["because", "contrast", "add", "time", "attitude"] as const).flatMap(linkWords), ...(["answer", "task", "conditions", "day"] as const).flatMap(instructionWords)];
     expect(sets.length).toBeGreaterThan(500);
     for (const e of sets) { expect(sentenceAudio(e.sentence_fi), e.fi).not.toBeNull(); expect(markAt(e.sentence_fi, e.mark ?? e.fi), e.fi).not.toBeNull(); }
     const keys = new Set(manifest.items.map(i => i.key)), asked = sets.filter(e => hearable({ sentence_fi: e.sentence_fi, mark: e.mark ?? e.fi }));

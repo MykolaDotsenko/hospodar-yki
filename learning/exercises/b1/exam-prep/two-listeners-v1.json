@@ -1,0 +1,1095 @@
+{
+  "schema_version": "1.0.0",
+  "id": "two-listeners-2026-12",
+  "mode": "LEARN",
+  "created_at": "2026-12-24",
+  "type": "two_listeners",
+  "origin": "original",
+  "is_official_yki": false,
+  "learn_only": true,
+  "purpose_uk": "«Двом слухачам»: розповісти вголос про ту саму справу спершу близькій людині, потім представникові установи; одразу відповісти на загальне запитання; знайти у власних відповідях три речі; розкласти шість реплік за слухачами; порівняти з можливими відповідями й сказати ще раз. Через 7 днів – інша справа й інші слухачі без підказок.",
+  "limits_uk": "Тексти написано для застосунку. Перевіряється лише те, кому пасують шість реплік; власне мовлення ніхто не розпізнає і не оцінює. Це не завдання YKI і не зразки рівнів. Ключ стосується цієї розмови, де один слухач каже «sinä», а другий – «te»: у Фінляндії «sinä» часто кажуть і незнайомим.",
+  "research": "research/yki/26-four-exam-parts-preparation-2026-12.md",
+  "sets": [
+    {
+      "id": "tl-valot",
+      "level": "B1+",
+      "place": "housing",
+      "title_uk": "Темна стежка",
+      "main": {
+        "id": "tl-valot-1",
+        "title_uk": "Темна стежка",
+        "situation_fi": "Kotisi lähellä on polku, jota pitkin lapset kävelevät kouluun. Polun valaisimet ovat olleet pimeinä kaksi viikkoa. Olet ilmoittanut asiasta kaupungin verkkosivuilla, mutta mitään ei ole tapahtunut. Haluat, että valot korjataan.",
+        "a": {
+          "who_uk": "сусід, з яким ви на «ти»",
+          "to_uk": "сусідові",
+          "opens_fi": "Moi! Sä näytät vähän huolestuneelta. Onko jotain sattunut?"
+        },
+        "b": {
+          "who_uk": "інженер, який відповідає за освітлення вулиць",
+          "to_uk": "інженерові",
+          "opens_fi": "Kaupungin katuvalaistus, hyvää päivää. Miten voin auttaa teitä?"
+        },
+        "tell_uk": "де ця стежка, відколи темно й що повідомлення вже надіслано",
+        "ask": {
+          "fi": "Onko tämä mielestänne yleinen ongelma kaupungissa? Mistä se voisi johtua?",
+          "uk": "Чи це, на вашу думку, поширена проблема в місті? Яка може бути причина?"
+        },
+        "lines": [
+          {
+            "fi": "Osaatteko sanoa, milloin valot korjataan?",
+            "to": "b",
+            "why_uk": "«Osaatteko» – форма на «ви». Інженер теж звертається до тебе на «ви»."
+          },
+          {
+            "fi": "Arvaa mitä, polku on vieläkin ihan pimeänä!",
+            "to": "a",
+            "why_uk": "«Arvaa mitä» («вгадай що») – так починають розмову з близькою людиною."
+          },
+          {
+            "fi": "Valot ovat olleet pimeinä kaksi viikkoa.",
+            "to": "both",
+            "why_uk": "Це факт. Він однаковий для обох."
+          },
+          {
+            "fi": "Mua harmittaa, kun kukaan ei tee mitään.",
+            "to": "a",
+            "why_uk": "«Mua» – розмовна форма слова «minua». Про досаду розповідають близьким; інженерові краще сказати, що сталося."
+          },
+          {
+            "fi": "Soitan polusta, joka kulkee Koivukujalta koululle.",
+            "to": "b",
+            "why_uk": "Сусід знає цю стежку. Інженерові треба сказати, про яке місце мова."
+          },
+          {
+            "fi": "Lapset kulkevat sitä kautta kouluun joka aamu.",
+            "to": "both",
+            "why_uk": "Це факт, і для обох він важливий."
+          }
+        ],
+        "models": {
+          "a_fi": "No, se polku on vieläkin ihan pimeänä. Mä oon tosi huolissani, kun lapset kävelee siitä joka aamu kouluun. Ilmoitin siitä kaupungille, mutta mitään ei oo tapahtunut. Voisitko säkin laittaa niille viestin?",
+          "b_fi": "Hyvää päivää. Soitan polusta, joka kulkee Koivukujalta koululle. Sen valaisimet ovat olleet pimeinä kaksi viikkoa. Tein asiasta ilmoituksen verkkosivuillanne, mutta mitään ei ole tapahtunut. Lapset käyttävät polkua joka aamu, joten haluaisin tietää, milloin valot korjataan. Voisitteko tarkistaa asian?",
+          "ask_fi": "Luulen, että tämä on melko yleistä, varsinkin syksyllä. Kaupungissa on paljon valaisimia, eikä kaikkia vikoja huomata heti. Moni myös ajattelee, että joku muu on jo ilmoittanut asiasta."
+        },
+        "words": [
+          {
+            "fi": "valaisin (valaisimet)",
+            "uk": "світильник, ліхтар"
+          },
+          {
+            "fi": "olla pimeänä",
+            "uk": "не світити (про лампи), бути темним"
+          },
+          {
+            "fi": "ilmoittaa asiasta",
+            "uk": "повідомити про це"
+          },
+          {
+            "fi": "korjata",
+            "uk": "полагодити"
+          }
+        ]
+      },
+      "shifts": [
+        {
+          "a_fi": "No, se polku on vieläkin ihan pimeänä.",
+          "b_fi": "Soitan polusta, joka kulkee Koivukujalta koululle.",
+          "uk": "Сусід знає, про яку стежку мова. Інженер не знає, тому місце треба назвати."
+        },
+        {
+          "a_fi": "Mä oon tosi huolissani",
+          "b_fi": "joten haluaisin tietää, milloin valot korjataan",
+          "uk": "Близькій людині кажеш, що відчуваєш. Установі – чого хочеш."
+        },
+        {
+          "a_fi": "Voisitko säkin laittaa niille viestin?",
+          "b_fi": "Voisitteko tarkistaa asian?",
+          "uk": "«Voisitko» – на «ти», «voisitteko» – на «ви». Суфікс -isi- робить обидва прохання ввічливими."
+        }
+      ],
+      "delayed_check": {
+        "matter": {
+          "id": "tl-valot-2",
+          "title_uk": "Екскаватор удосвіта",
+          "situation_fi": "Talosi edessä korjataan katua. Työt alkavat joka aamu jo ennen kuutta, myös lauantaisin. Et saa nukuttua, koska kaivinkone pitää kovaa ääntä. Talon ovessa ei ole mitään tiedotetta. Haluat tietää, kuinka kauan työt kestävät ja voisivatko ne alkaa myöhemmin.",
+          "a": {
+            "who_uk": "друг, з яким ти п'єш каву",
+            "to_uk": "другові",
+            "opens_fi": "Moi! Nukuitko sä huonosti? Näytät tosi väsyneeltä."
+          },
+          "b": {
+            "who_uk": "керівник дорожніх робіт",
+            "to_uk": "керівникові",
+            "opens_fi": "Työnjohtaja puhelimessa. Kertokaa vain, mitä asianne koskee."
+          },
+          "tell_uk": "де ти живеш, що шум не дає спати й що оголошення на дверях немає",
+          "ask": {
+            "fi": "Miten kaupungin pitäisi mielestänne tiedottaa katutöistä asukkaille?",
+            "uk": "Як, на вашу думку, місто має повідомляти мешканців про дорожні роботи?"
+          },
+          "lines": [
+            {
+              "fi": "Oon ihan poikki, en oo nukkunut moneen yöhön.",
+              "to": "a",
+              "why_uk": "«Oon poikki» («я без сил»), «en oo» – розмовні форми для близької людини."
+            },
+            {
+              "fi": "Työt alkavat joka aamu ennen kuutta.",
+              "to": "both",
+              "why_uk": "Це факт, однаковий для обох."
+            },
+            {
+              "fi": "Olisiko mahdollista aloittaa vasta seitsemältä?",
+              "to": "b",
+              "why_uk": "Змінити час може лише керівник робіт. «Olisiko mahdollista» – ввічливе прохання."
+            },
+            {
+              "fi": "Asun aivan työmaan vieressä, osoitteessa Satamakatu 8.",
+              "to": "b",
+              "why_uk": "Друг знає, де ти живеш. Керівникові робіт це треба сказати."
+            },
+            {
+              "fi": "Osaatteko sanoa, kuinka kauan työt kestävät?",
+              "to": "b",
+              "why_uk": "«Osaatteko» – форма на «ви». Скільки триватимуть роботи, знає їхній керівник."
+            },
+            {
+              "fi": "Siis ne alkaa kaivaa keskellä yötä!",
+              "to": "a",
+              "why_uk": "«Siis» на початку, «ne alkaa» замість «he alkavat» і перебільшення («серед ночі») – це жива розмова з другом."
+            }
+          ],
+          "models": {
+            "a_fi": "No en oo nukkunut kunnolla koko viikkona. Meidän talon edessä kaivetaan katua, ja ne aloittaa joka aamu ennen kuutta, jopa lauantaisin! Ovessa ei oo mitään lappua, joten en edes tiedä, kauanko tää kestää. Voisinko mä nukkua viikonlopun sun luona?",
+            "b_fi": "Hyvää päivää. Asun aivan työmaan vieressä, osoitteessa Satamakatu kahdeksan. Työt alkavat joka aamu ennen kuutta, myös lauantaisin. Kaivinkone pitää niin kovaa ääntä, etten saa nukuttua. Ovessa ei ole mitään tiedotetta. Haluaisin tietää, kuinka kauan työt kestävät. Voisitteko aloittaa vasta seitsemältä?",
+            "ask_fi": "Mielestäni jokaiseen taloon pitäisi tuoda tiedote hyvissä ajoin. Kaikki eivät seuraa kaupungin verkkosivuja. Kun ihmiset tietävät, milloin melu alkaa ja loppuu, he myös hyväksyvät sen helpommin."
+          },
+          "words": [
+            {
+              "fi": "kaivinkone",
+              "uk": "екскаватор"
+            },
+            {
+              "fi": "pitää kovaa ääntä",
+              "uk": "сильно шуміти"
+            },
+            {
+              "fi": "tiedote",
+              "uk": "письмове оголошення, повідомлення для мешканців"
+            },
+            {
+              "fi": "työmaa",
+              "uk": "місце робіт, будмайданчик"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kuulijat",
+        "content_hash": "sha256:b54d9acef4128f7136f347ca8e8bb58a847467b7d3a28026158abed38596407e"
+      }
+    },
+    {
+      "id": "tl-tyovuorot",
+      "level": "B1+",
+      "place": "work",
+      "title_uk": "Графік приходить запізно",
+      "main": {
+        "id": "tl-tyovuorot-1",
+        "title_uk": "Графік приходить запізно",
+        "situation_fi": "Työpaikallasi seuraavan viikon työvuorolista tulee vasta perjantaina. Siksi et voi sopia menoja etukäteen, ja lasten hoitoa on vaikea järjestää. Olet puhunut asiasta esihenkilölle kaksi kertaa, mutta mikään ei ole muuttunut. Haluat, että lista tulee ajoissa.",
+        "a": {
+          "who_uk": "колега з твоєї зміни",
+          "to_uk": "колезі",
+          "opens_fi": "Moi! Tiedätkö sä jo, milloin oot ensi viikolla töissä?"
+        },
+        "b": {
+          "who_uk": "радник з охорони праці",
+          "to_uk": "радникові",
+          "opens_fi": "Työsuojelun puhelinneuvonta, hyvää päivää. Voitte kertoa rauhassa, mistä on kyse."
+        },
+        "tell_uk": "де ти працюєш, коли приходить графік і що розмови з керівником уже були",
+        "ask": {
+          "fi": "Kuinka tavallista tällainen on teidän alallanne? Miksi työnantajat mielestänne toimivat näin?",
+          "uk": "Наскільки це поширено у вашій галузі? Чому роботодавці, на вашу думку, так роблять?"
+        },
+        "lines": [
+          {
+            "fi": "Lista tulee vasta perjantaina.",
+            "to": "both",
+            "why_uk": "Це факт: його кажеш обом."
+          },
+          {
+            "fi": "Olen töissä siivousalan yrityksessä, jossa on noin kolmekymmentä työntekijää.",
+            "to": "b",
+            "why_uk": "Колега працює там само. Радник не знає, де ти працюєш."
+          },
+          {
+            "fi": "Mitä jos mentäis yhdessä puhumaan sille?",
+            "to": "a",
+            "why_uk": "«Mentäis» – розмовне «menisimme» («може, підемо»), «sille» – тут про керівника. Так пропонують колезі."
+          },
+          {
+            "fi": "Lasten hoitoa on vaikea järjestää etukäteen.",
+            "to": "both",
+            "why_uk": "Факт, і слова нейтральні: вони пасують обом."
+          },
+          {
+            "fi": "Voisitteko neuvoa, mitä minun kannattaa tehdä seuraavaksi?",
+            "to": "b",
+            "why_uk": "«Voisitteko» – ввічливо й на «ви»; порадити може саме ця служба."
+          },
+          {
+            "fi": "En mä voi ikinä sopia mitään, ihan tyhmää!",
+            "to": "a",
+            "why_uk": "«Mä» і «ihan tyhmää» («дурня якась») – розмова з людиною, яка тебе знає."
+          }
+        ],
+        "models": {
+          "a_fi": "En tiedä! Lista tulee taas vasta perjantaina, enkä mä voi sopia mitään. Mä oon puhunut pomolle jo kaksi kertaa. Mitä jos mentäis yhdessä puhumaan sille? Ehkä se kuuntelee, jos säkin oot mukana.",
+          "b_fi": "Hyvää päivää. Olen töissä siivousalan yrityksessä, jossa on noin kolmekymmentä työntekijää. Saamme seuraavan viikon työvuorolistan vasta perjantaina, joten lasten hoitoa on vaikea järjestää. Olen puhunut asiasta esihenkilölle kaksi kertaa, mutta mikään ei ole muuttunut. Toivoisin, että lista tulisi ajoissa. Voisitteko neuvoa, mitä minun kannattaa tehdä seuraavaksi?",
+          "ask_fi": "Olen kuullut samasta asiasta monelta tuttavalta, joten se on varmaan melko tavallista. Luulen, että työntekijöitä on liian vähän ja listat tehdään kiireessä. Kaikki työntekijät eivät myöskään tiedä, mitä laki sanoo, eivätkä siksi uskalla valittaa."
+        },
+        "words": [
+          {
+            "fi": "työvuorolista",
+            "uk": "графік змін"
+          },
+          {
+            "fi": "etukäteen",
+            "uk": "заздалегідь"
+          },
+          {
+            "fi": "esihenkilö",
+            "uk": "керівник, начальник (нейтральне слово)"
+          },
+          {
+            "fi": "ajoissa",
+            "uk": "вчасно"
+          }
+        ]
+      },
+      "shifts": [
+        {
+          "a_fi": "En tiedä! Lista tulee taas vasta perjantaina",
+          "b_fi": "Olen töissä siivousalan yrityksessä, jossa on noin kolmekymmentä työntekijää.",
+          "uk": "Колега знає місце роботи. Радникові спершу кажеш, де ти працюєш."
+        },
+        {
+          "a_fi": "Mä oon puhunut pomolle jo kaksi kertaa.",
+          "b_fi": "Olen puhunut asiasta esihenkilölle kaksi kertaa, mutta mikään ei ole muuttunut.",
+          "uk": "Факт той самий. Міняються слова: «mä oon» – «olen», «pomo» («шеф») – «esihenkilö» («керівник»)."
+        },
+        {
+          "a_fi": "Mitä jos mentäis yhdessä puhumaan sille?",
+          "b_fi": "Voisitteko neuvoa, mitä minun kannattaa tehdä seuraavaksi?",
+          "uk": "Колезі пропонуєш зробити щось разом. Радника просиш про те, що він може дати: про пораду."
+        }
+      ],
+      "delayed_check": {
+        "matter": {
+          "id": "tl-tyovuorot-2",
+          "title_uk": "Слизьке взуття",
+          "situation_fi": "Olet töissä ravintolan keittiössä. Sait työnantajalta työkengät, mutta ne ovat liian pienet, ja niiden pohja on liukas. Olet kaatunut jo kerran. Työnantaja lupasi uudet kengät kuukausi sitten, mutta niitä ei ole tullut. Haluat kunnolliset kengät.",
+          "a": {
+            "who_uk": "друг, який працює в іншому місці",
+            "to_uk": "другові",
+            "opens_fi": "Hei, miksi sä kävelet noin varovasti? Sattuuko sun jalkaan?"
+          },
+          "b": {
+            "who_uk": "фахівець медичної служби для працівників",
+            "to_uk": "медичній службі",
+            "opens_fi": "Työterveydestä hyvää päivää. Kertoisitteko, mitä on tapahtunut?"
+          },
+          "tell_uk": "де ти працюєш, що не так із взуттям і що падіння вже було",
+          "ask": {
+            "fi": "Miksi ihmiset mielestänne jatkavat työtä, vaikka työpaikalla ei ole turvallista?",
+            "uk": "Чому, на вашу думку, люди працюють далі, хоча на роботі небезпечно?"
+          },
+          "lines": [
+            {
+              "fi": "Työskentelen ravintolan keittiössä, jossa lattia on usein märkä.",
+              "to": "b",
+              "why_uk": "Друг знає, де ти працюєш. Медична служба має почути, де і в яких умовах."
+            },
+            {
+              "fi": "Olen kaatunut jo kerran.",
+              "to": "both",
+              "why_uk": "Це факт, і форма «olen» нейтральна."
+            },
+            {
+              "fi": "Työkengät ovat liian pienet.",
+              "to": "both",
+              "why_uk": "Факт, сказаний нейтрально: він пасує обом."
+            },
+            {
+              "fi": "Uusia kenkiä ei ole tullut kuukauteen.",
+              "to": "both",
+              "why_uk": "Факт: скільки вже триває чекання, важливо для обох."
+            },
+            {
+              "fi": "Ootko sä joskus joutunut odottamaan näin kauan?",
+              "to": "a",
+              "why_uk": "«Ootko sä» – розмовне «oletko sinä». Питаєш друга про його досвід."
+            },
+            {
+              "fi": "Voisitteko olla yhteydessä työnantajaani?",
+              "to": "b",
+              "why_uk": "Зв'язатися з роботодавцем може служба. «Voisitteko» – ввічливо й на «ви»."
+            }
+          ],
+          "models": {
+            "a_fi": "Joo, nää työkengät on ihan surkeet. Ne on liian pienet, ja mä oon jo kerran kaatunut niillä. Pomo lupasi uudet, mutta niitä ei oo tullut kuukauteen. Mitä sä tekisit mun tilanteessa?",
+            "b_fi": "Hyvää päivää. Työskentelen ravintolan keittiössä, jossa lattia on usein märkä. Työkenkäni ovat liian pienet, ja niiden pohja on liukas, joten olen jo kerran kaatunut. Työnantaja lupasi uudet kengät kuukausi sitten, mutta niitä ei ole tullut. Voisitteko olla yhteydessä työnantajaani?",
+            "ask_fi": "Moni pelkää menettävänsä työpaikan, jos hän valittaa. Varsinkin uusi työntekijä ajattelee helposti, että hänen pitää vain jaksaa. Mielestäni jokaisen pitäisi heti ensimmäisenä päivänä saada tietää, kenelle ongelmista kerrotaan."
+          },
+          "words": [
+            {
+              "fi": "pohja",
+              "uk": "тут: підошва"
+            },
+            {
+              "fi": "liukas",
+              "uk": "слизький"
+            },
+            {
+              "fi": "kaatua (kaatunut)",
+              "uk": "упасти"
+            },
+            {
+              "fi": "työterveys",
+              "uk": "медична служба для працівників"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kuulijat",
+        "content_hash": "sha256:3eb2ce864cf2f7e5f355b2ec5973b10789916494cdb6f72bba09a65eed8787a6"
+      }
+    },
+    {
+      "id": "tl-harrastus",
+      "level": "B1+",
+      "place": "culture",
+      "title_uk": "Дорогий гурток",
+      "main": {
+        "id": "tl-harrastus-1",
+        "title_uk": "Дорогий гурток",
+        "situation_fi": "Lapsesi pelaa koripalloa. Seura nosti kausimaksun 300 eurosta 450 euroon, ja siitä kerrottiin vasta viikkoa ennen kauden alkua. Muutama lapsi on jo lopettanut. Haluat tietää, miksi maksu nousi, ja haluat maksaa sen kahdessa osassa.",
+        "a": {
+          "who_uk": "мама чи тато дитини з тієї самої команди",
+          "to_uk": "знайомим із команди",
+          "opens_fi": "Moi! Ootko sä nähnyt sen uuden laskun?"
+        },
+        "b": {
+          "who_uk": "голова спортивного клубу",
+          "to_uk": "голові клубу",
+          "opens_fi": "Hyvää iltaa, olen seuran puheenjohtaja. Mitä haluaisitte kysyä?"
+        },
+        "tell_uk": "у якій команді дитина, як пізно сказали про нову плату й що дехто з дітей уже пішов",
+        "ask": {
+          "fi": "Miten harrastusten kalleus mielestänne vaikuttaa lapsiin ja perheisiin?",
+          "uk": "Як, на вашу думку, висока ціна гуртків впливає на дітей і родини?"
+        },
+        "lines": [
+          {
+            "fi": "Ei oo todellista! Mistä mä semmoiset rahat otan?",
+            "to": "a",
+            "why_uk": "«Ei oo todellista» («не може бути») і «semmoiset» («такі») – так обурюються серед знайомих."
+          },
+          {
+            "fi": "Lapseni pelaa alle kymmenvuotiaiden joukkueessa.",
+            "to": "b",
+            "why_uk": "Знайомі це знають. Голова клубу – ні: дітей і команд багато."
+          },
+          {
+            "fi": "Maksu nousi 150 euroa.",
+            "to": "both",
+            "why_uk": "Це факт. Число однакове для всіх."
+          },
+          {
+            "fi": "Olisiko mahdollista maksaa se kahdessa osassa?",
+            "to": "b",
+            "why_uk": "Дозволити це може клуб. «Olisiko mahdollista» – ввічливе прохання."
+          },
+          {
+            "fi": "Meinaatko sä maksaa kaiken kerralla?",
+            "to": "a",
+            "why_uk": "«Meinaatko sä» – розмовне «aiotko sinä» («ти збираєшся?»)."
+          },
+          {
+            "fi": "Muutama lapsi on jo lopettanut.",
+            "to": "both",
+            "why_uk": "Факт, важливий і для клубу, і для знайомих."
+          }
+        ],
+        "models": {
+          "a_fi": "Joo, ei oo todellista! Sataviisikymmentä euroa lisää, ja siitä kerrotaan viikkoa ennen. Mistä mä semmoiset rahat otan? Muutama lapsi on jo lopettanut. Meinaatko sä maksaa kaiken kerralla, vai kysytäänkö yhdessä, voiko sen maksaa osissa?",
+          "b_fi": "Hyvää iltaa. Lapseni pelaa alle kymmenvuotiaiden joukkueessa. Kausimaksu nousi sataviisikymmentä euroa, ja saimme tietää siitä vasta viikkoa ennen kauden alkua. Monelle perheelle se on iso summa, ja muutama lapsi on jo lopettanut. Voisitteko kertoa, miksi maksu nousi? Olisiko mahdollista maksaa se kahdessa osassa?",
+          "ask_fi": "Jos harrastus on kallis, kaikki lapset eivät voi osallistua. Silloin raha erottaa kaverit toisistaan, eikä se ole mielestäni oikein. Toisaalta seurakin tarvitsee rahaa saliin ja valmentajiin. Ehkä kunta voisi auttaa niitä perheitä, joilla on vähän rahaa."
+        },
+        "words": [
+          {
+            "fi": "seura",
+            "uk": "тут: спортивний клуб"
+          },
+          {
+            "fi": "kausimaksu",
+            "uk": "плата за сезон"
+          },
+          {
+            "fi": "lopettaa",
+            "uk": "кинути, припинити"
+          },
+          {
+            "fi": "maksaa osissa",
+            "uk": "платити частинами"
+          }
+        ]
+      },
+      "shifts": [
+        {
+          "a_fi": "Mistä mä semmoiset rahat otan?",
+          "b_fi": "Monelle perheelle se on iso summa",
+          "uk": "Власне обурення стало доводом, який стосується не лише тебе."
+        },
+        {
+          "a_fi": "Muutama lapsi on jo lopettanut.",
+          "b_fi": "muutama lapsi on jo lopettanut",
+          "uk": "Факти не міняються. Їх кажеш однаково обом."
+        },
+        {
+          "a_fi": "Meinaatko sä maksaa kaiken kerralla",
+          "b_fi": "Olisiko mahdollista maksaa se kahdessa osassa?",
+          "uk": "Знайомих питаєш про їхній намір. У клубу просиш дозволу, і «olisiko mahdollista» звучить м'якше, ніж «voinko»."
+        }
+      ],
+      "delayed_check": {
+        "matter": {
+          "id": "tl-harrastus-2",
+          "title_uk": "Група після школи закривається",
+          "situation_fi": "Lapsesi käy koulun jälkeen iltapäiväkerhossa. Sait viestin, että kerho loppuu syyslomalla, koska ohjaajaa ei ole. Olet töissä neljään asti, etkä voi jättää seitsenvuotiasta yksin. Muillakin perheillä on sama ongelma. Haluat, että koulu etsii ratkaisun.",
+          "a": {
+            "who_uk": "хтось із батьків однокласників",
+            "to_uk": "знайомим батькам",
+            "opens_fi": "Hei, luitko sä sen viestin kerhosta?"
+          },
+          "b": {
+            "who_uk": "директор школи",
+            "to_uk": "директорові",
+            "opens_fi": "Rehtori puhelimessa, hyvää päivää. Miten voin olla teille avuksi?"
+          },
+          "tell_uk": "у якому класі дитина, до котрої ти на роботі й що так само в інших родин",
+          "ask": {
+            "fi": "Kenen pitäisi mielestänne järjestää lasten iltapäivät: koulun, kunnan vai perheiden itsensä?",
+            "uk": "Хто, на вашу думку, має дбати про дітей після школи: школа, громада чи самі родини?"
+          },
+          "lines": [
+            {
+              "fi": "Olen töissä neljään asti.",
+              "to": "both",
+              "why_uk": "Це факт, і слова нейтральні. Обом він пояснює, у чому річ."
+            },
+            {
+              "fi": "Voitaisko me hakea lapset vuorotellen?",
+              "to": "a",
+              "why_uk": "«Voitaisko me» – розмовне «voisimmeko me». Забирати дітей по черзі домовляються з іншими батьками."
+            },
+            {
+              "fi": "Lapseni on ensimmäisellä luokalla ja käy iltapäiväkerhossa.",
+              "to": "b",
+              "why_uk": "Інші батьки знають твою дитину. Директорові треба сказати, про кого мова."
+            },
+            {
+              "fi": "Joo, luin. Mitä me nyt oikein tehdään?",
+              "to": "a",
+              "why_uk": "«Joo», «me tehdään» замість «me teemme» – розмовна фінська."
+            },
+            {
+              "fi": "Voisitteko pyytää apua esimerkiksi kunnalta?",
+              "to": "b",
+              "why_uk": "«Voisitteko» – ввічливо й на «ви». Звернутися до громади від школи може директор."
+            },
+            {
+              "fi": "Mulla on keskiviikot vapaana.",
+              "to": "a",
+              "why_uk": "«Mulla» – розмовне «minulla». Про вільні дні кажеш тим, з ким домовляєшся."
+            }
+          ],
+          "models": {
+            "a_fi": "Joo, luin. Mitä me nyt oikein tehdään? Mä oon töissä neljään asti, enkä mä voi jättää seitsenvuotiasta yksin kotiin. Voitaisko me hakea lapset vuorotellen? Mulla on keskiviikot vapaana, entä sulla?",
+            "b_fi": "Hyvää päivää. Lapseni on ensimmäisellä luokalla ja käy iltapäiväkerhossa. Sain viestin, että kerho loppuu syyslomalla. Olen töissä neljään asti, enkä voi jättää seitsenvuotiasta yksin. Monella muulla perheellä on sama tilanne. Voisitteko pyytää apua esimerkiksi kunnalta?",
+            "ask_fi": "Mielestäni päävastuu on kunnalla, koska kaikilla perheillä ei ole isovanhempia lähellä. Koulu voi antaa tilat, mutta sen ei tarvitse tehdä kaikkea yksin. Perheetkin voivat auttaa esimerkiksi vuorotellen. Tärkeintä on, ettei pieni lapsi ole tuntikausia yksin."
+          },
+          "words": [
+            {
+              "fi": "iltapäiväkerho",
+              "uk": "група для дітей після уроків"
+            },
+            {
+              "fi": "ohjaaja",
+              "uk": "керівник групи, вихователь"
+            },
+            {
+              "fi": "syysloma",
+              "uk": "осінні канікули"
+            },
+            {
+              "fi": "ratkaisu",
+              "uk": "рішення, вихід"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kuulijat",
+        "content_hash": "sha256:00e79730f519ce11ef78952c155ab34034e82f5ee22499be67126be45c800fcb"
+      }
+    },
+    {
+      "id": "tl-soitto",
+      "level": "B2.1",
+      "place": "health",
+      "title_uk": "Обіцяли передзвонити",
+      "main": {
+        "id": "tl-soitto-1",
+        "title_uk": "Обіцяли передзвонити",
+        "situation_fi": "Soitit maanantaina terveysasemalle, koska polvesi on ollut kipeä monta viikkoa. Automaatti lupasi, että sinulle soitetaan takaisin saman päivän aikana. Nyt on torstai, eikä kukaan ole soittanut. Tarvitset ajan lääkärille ja haluat tietää, mitä nyt pitää tehdä.",
+        "a": {
+          "who_uk": "рідна людина, яка знає про коліно й про дзвінок",
+          "to_uk": "рідній людині",
+          "opens_fi": "No moi! Saitko sä sen lääkäriajan?"
+        },
+        "b": {
+          "who_uk": "радник, який допомагає захистити права пацієнта",
+          "to_uk": "радникові",
+          "opens_fi": "Potilasasiavastaava, hyvää päivää. Kuinka voin auttaa teitä?"
+        },
+        "tell_uk": "куди й коли був дзвінок, що болить і що пообіцяв автомат",
+        "ask": {
+          "fi": "Toimiiko takaisinsoitto mielestänne yleensä hyvin? Kenelle se voi olla vaikeaa?",
+          "uk": "Чи добре, на вашу думку, загалом працює зворотний дзвінок? Кому з ним може бути важко?"
+        },
+        "lines": [
+          {
+            "fi": "Viitsisitkö sä viedä mut sinne huomenna?",
+            "to": "a",
+            "why_uk": "«Viitsisitkö sä» («якщо тобі не важко»), «mut» замість «minut» – прохання до рідної людини."
+          },
+          {
+            "fi": "Kukaan ei ole soittanut takaisin.",
+            "to": "both",
+            "why_uk": "Це факт, його кажеш обом."
+          },
+          {
+            "fi": "Soitin Lehtolan terveysasemalle maanantaiaamuna.",
+            "to": "b",
+            "why_uk": "Рідна людина знає про дзвінок. Радникові треба сказати, куди й коли."
+          },
+          {
+            "fi": "No en saanut, ja mua alkaa jo suututtaa!",
+            "to": "a",
+            "why_uk": "«Mua suututtaa» («мене це злить») – так кажуть близьким. Радникові корисніше почути, що сталося."
+          },
+          {
+            "fi": "Voisitteko neuvoa, mitä minun pitäisi nyt tehdä?",
+            "to": "b",
+            "why_uk": "«Voisitteko» – ввічливо й на «ви». Радити – саме робота цієї людини."
+          },
+          {
+            "fi": "En ole vieläkään saanut aikaa lääkärille.",
+            "to": "both",
+            "why_uk": "Факт. Рідній людині це відповідь, радникові – суть справи."
+          }
+        ],
+        "models": {
+          "a_fi": "No en saanut, ja mua alkaa jo suututtaa! Ne lupasi soittaa maanantaina, ja nyt on torstai. Polvi on niin kipeä, etten mä pääse kunnolla portaita ylös. Viitsisitkö sä viedä mut sinne huomenna? Mä kysyn sitten itse tiskiltä.",
+          "b_fi": "Hyvää päivää. Soitin Lehtolan terveysasemalle maanantaiaamuna, koska polveni on ollut kipeä monta viikkoa. Automaatti lupasi, että minulle soitetaan saman päivän aikana. Nyt on torstai, eikä kukaan ole soittanut. Tarvitsen ajan lääkärille. Voisitteko neuvoa, mitä minun pitäisi nyt tehdä?",
+          "ask_fi": "Monelle se sopii hyvin, koska puhelimessa ei tarvitse jonottaa. Vaikeaa se on niille, jotka eivät voi vastata kesken työpäivän. Myös sellaiselle, joka vasta opettelee suomea, puhelu voi olla hankala, koska siihen ei ehdi valmistautua."
+        },
+        "words": [
+          {
+            "fi": "terveysasema",
+            "uk": "медичний центр, поліклініка"
+          },
+          {
+            "fi": "soittaa takaisin",
+            "uk": "передзвонити"
+          },
+          {
+            "fi": "saman päivän aikana",
+            "uk": "протягом того самого дня"
+          },
+          {
+            "fi": "aika lääkärille",
+            "uk": "запис до лікаря"
+          }
+        ]
+      },
+      "shifts": [
+        {
+          "a_fi": "No en saanut, ja mua alkaa jo suututtaa!",
+          "b_fi": "Nyt on torstai, eikä kukaan ole soittanut.",
+          "uk": "Рідній людині кажеш, що злишся. Установі – що й коли сталося: факти переконують краще."
+        },
+        {
+          "a_fi": "Ne lupasi soittaa maanantaina",
+          "b_fi": "Automaatti lupasi, että minulle soitetaan saman päivän aikana.",
+          "uk": "Розмовне «ne» – «вони», і рідній людині ясно, хто. Радникові називаєш, хто й що саме пообіцяв."
+        },
+        {
+          "a_fi": "Viitsisitkö sä viedä mut sinne huomenna?",
+          "b_fi": "Voisitteko neuvoa, mitä minun pitäisi nyt tehdä?",
+          "uk": "Обидва прохання ввічливі (-isi-). Міняється «ти» на «ви», і кожного просиш про те, що ця людина справді може."
+        }
+      ],
+      "delayed_check": {
+        "matter": {
+          "id": "tl-soitto-2",
+          "title_uk": "Лист, який важко зрозуміти",
+          "situation_fi": "Sait sairaalasta kirjeen, jossa kerrotaan, miten tutkimukseen valmistaudutaan. Kirje on kolme sivua pitkä ja täynnä vaikeita sanoja. Et tiedä, saako ennen tutkimusta syödä. Tutkimus on ensi tiistaina. Haluat selvät ohjeet.",
+          "a": {
+            "who_uk": "хтось із друзів, хто добре знає фінську",
+            "to_uk": "другові",
+            "opens_fi": "Moi! Mikä paperi sulla on kädessä?"
+          },
+          "b": {
+            "who_uk": "працівник лікарні",
+            "to_uk": "працівникові лікарні",
+            "opens_fi": "Sairaalan ajanvaraus, hyvää päivää. Mitä asianne koskee?"
+          },
+          "tell_uk": "на коли призначено обстеження й що саме в листі незрозуміло",
+          "ask": {
+            "fi": "Uudistamme parhaillaan potilaskirjeitä. Millaisia niiden pitäisi mielestänne olla?",
+            "uk": "Ми саме переробляємо листи для пацієнтів. Якими вони, на вашу думку, мають бути?"
+          },
+          "lines": [
+            {
+              "fi": "Siis kuka tällaista oikein ymmärtää?",
+              "to": "a",
+              "why_uk": "«Siis» і «oikein» додають почуття («та хто це взагалі зрозуміє?»). Другові так сказати можна, а для лікарні це прозвучить як докір."
+            },
+            {
+              "fi": "Sain teiltä kirjeen, joka koskee ensi tiistain tutkimusta.",
+              "to": "b",
+              "why_uk": "«Teiltä» – «від вас», і одразу ясно, про який лист мова."
+            },
+            {
+              "fi": "Voisitteko lähettää minulle selvemmät ohjeet?",
+              "to": "b",
+              "why_uk": "Надіслати зрозуміліші вказівки може лише лікарня. «Voisitteko» – ввічливо й на «ви»."
+            },
+            {
+              "fi": "Voisitteko kertoa lyhyesti, mitä minun pitää tehdä ennen tutkimusta?",
+              "to": "b",
+              "why_uk": "«Voisitteko» – ввічливо й на «ви». Правила знає лікарня."
+            },
+            {
+              "fi": "Osaatko sä sanoa, mitä tää sana tarkoittaa?",
+              "to": "a",
+              "why_uk": "«Osaatko sä», «tää» замість «tämä» – питання другові."
+            },
+            {
+              "fi": "En tiedä, saako ennen tutkimusta syödä.",
+              "to": "both",
+              "why_uk": "Це те, чого ти не знаєш, і сказати так можна обом."
+            }
+          ],
+          "models": {
+            "a_fi": "Tää on sairaalasta. Mulla on tiistaina tutkimus, ja tässä on kolme sivua ohjeita. Siis kuka tällaista oikein ymmärtää? En edes tiedä, saako sitä ennen syödä. Osaatko sä sanoa, mitä tää sana tarkoittaa?",
+            "b_fi": "Hyvää päivää. Sain teiltä kirjeen, joka koskee ensi tiistain tutkimusta. Kirje on pitkä, ja siinä on monta sanaa, joita en ymmärrä. En tiedä esimerkiksi, saako ennen tutkimusta syödä. Voisitteko kertoa lyhyesti, mitä minun pitää tehdä ennen tutkimusta?",
+            "ask_fi": "Mielestäni tärkeimmän asian pitäisi olla heti alussa. Lyhyet lauseet ja tavalliset sanat auttavat kaikkia, eivät vain niitä, jotka opettelevat suomea. Lisäksi kirjeessä voisi olla puhelinnumero, josta saa apua."
+          },
+          "words": [
+            {
+              "fi": "tutkimus",
+              "uk": "тут: медичне обстеження"
+            },
+            {
+              "fi": "valmistautua",
+              "uk": "підготуватися"
+            },
+            {
+              "fi": "selvä ohje",
+              "uk": "зрозуміла вказівка"
+            },
+            {
+              "fi": "koskea (koskee)",
+              "uk": "стосуватися"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kuulijat",
+        "content_hash": "sha256:ffe517f3c458329689a3c86e9763175d66dbb55690e6372bb04f0ab407b14372"
+      }
+    },
+    {
+      "id": "tl-verkossa",
+      "level": "B2.1",
+      "place": "society",
+      "title_uk": "Усе лише в інтернеті",
+      "main": {
+        "id": "tl-verkossa-1",
+        "title_uk": "Усе лише в інтернеті",
+        "situation_fi": "Iäkäs naapurisi ei käytä internetiä. Hän on käynyt vuosia uimahallissa kaksi kertaa viikossa. Nyt uimahalliin pääsee vain, jos varaa ajan verkossa. Siksi naapurisi ei ole päässyt uimaan kuukauteen. Haluat, että ajan voi varata myös puhelimitse.",
+        "a": {
+          "who_uk": "друг, з яким ти плаваєш",
+          "to_uk": "другові",
+          "opens_fi": "Moi! Miksi sä tulit tänään yksin? Missä sun naapuri on?"
+        },
+        "b": {
+          "who_uk": "працівник спортивної служби громади",
+          "to_uk": "спортивній службі",
+          "opens_fi": "Liikuntapalvelut, hyvää päivää. Kertokaa, miten voimme auttaa teitä."
+        },
+        "tell_uk": "про кого мова, як часто ця людина плавала й чому тепер не може",
+        "ask": {
+          "fi": "Kuinka moni on mielestänne samassa tilanteessa? Mitä palveluissa pitäisi ottaa huomioon?",
+          "uk": "Скільком людям, на вашу думку, так само важко? На що треба зважати в таких послугах?"
+        },
+        "lines": [
+          {
+            "fi": "Ajan voi varata vain verkossa.",
+            "to": "both",
+            "why_uk": "Це факт, і слова нейтральні."
+          },
+          {
+            "fi": "Eihän se mitään nettiä käytä!",
+            "to": "a",
+            "why_uk": "«Eihän» («та ж не»), «se» про людину й «netti» – розмовна фінська."
+          },
+          {
+            "fi": "Soitan iäkkään naapurini puolesta.",
+            "to": "b",
+            "why_uk": "Друг знає, про кого мова. Службі треба пояснити, від чийого імені ти дзвониш."
+          },
+          {
+            "fi": "Olisiko mahdollista varata aika myös puhelimitse?",
+            "to": "b",
+            "why_uk": "Змінити це може служба. «Olisiko mahdollista» – ввічлива пропозиція."
+          },
+          {
+            "fi": "Kaikki eivät osaa varata aikaa verkossa.",
+            "to": "both",
+            "why_uk": "Загальна думка, і слова нейтральні: пасує обом."
+          },
+          {
+            "fi": "Keksitkö sä, miten me voitais auttaa sitä?",
+            "to": "a",
+            "why_uk": "«Keksitkö sä» («не придумаєш?»), «me voitais» замість «me voisimme» – шукаєш вихід разом із другом."
+          }
+        ],
+        "models": {
+          "a_fi": "Se ei pääse enää tänne, kun aika pitää varata netissä. Eihän se mitään nettiä käytä! Se on uinut täällä vuosia, ja nyt se on istunut kuukauden kotona. Keksitkö sä, miten me voitais auttaa sitä?",
+          "b_fi": "Hyvää päivää. Soitan iäkkään naapurini puolesta. Hän on käynyt vuosia uimahallissanne kaksi kertaa viikossa. Nyt ajan voi varata vain verkossa, eikä hän käytä internetiä. Siksi hän ei ole päässyt uimaan kuukauteen. Olisiko mahdollista varata aika myös puhelimitse?",
+          "ask_fi": "Heitä on varmasti paljon, koska kaikki eivät ole oppineet käyttämään verkkopalveluja. Joillakin ei ole edes älypuhelinta. Mielestäni jokaisessa palvelussa pitäisi olla puhelinnumero tai paikka, jossa saa apua ihmiseltä. Muuten osa ihmisistä jää kokonaan ulkopuolelle."
+        },
+        "words": [
+          {
+            "fi": "iäkäs (iäkkään)",
+            "uk": "літній, похилого віку"
+          },
+          {
+            "fi": "varata aika",
+            "uk": "забронювати час, записатися"
+          },
+          {
+            "fi": "puhelimitse",
+            "uk": "телефоном"
+          },
+          {
+            "fi": "ei ole päässyt uimaan",
+            "uk": "не вдалося потрапити до басейну"
+          }
+        ]
+      },
+      "shifts": [
+        {
+          "a_fi": "Se ei pääse enää tänne",
+          "b_fi": "Siksi hän ei ole päässyt uimaan kuukauteen.",
+          "uk": "У розмові про людину часто кажуть «se». В офіційній розмові – «hän»."
+        },
+        {
+          "a_fi": "Eihän se mitään nettiä käytä!",
+          "b_fi": "eikä hän käytä internetiä",
+          "uk": "Те саме: спершу з почуттям, потім рівно. «Netti» – розмовне слово, «internet» – нейтральне."
+        },
+        {
+          "a_fi": "Keksitkö sä, miten me voitais auttaa sitä?",
+          "b_fi": "Olisiko mahdollista varata aika myös puhelimitse?",
+          "uk": "З другом шукаєш вихід разом. Службі пропонуєш те, що вона може змінити."
+        }
+      ],
+      "delayed_check": {
+        "matter": {
+          "id": "tl-verkossa-2",
+          "title_uk": "П'ять місяців у черзі",
+          "situation_fi": "Ilmoittauduit suomen kielen kurssille viisi kuukautta sitten. Olet edelleen jonossa, eikä kukaan ole kertonut, milloin kurssi alkaa. Et voi hakea uutta työtä, koska työnantajat vaativat parempaa kielitaitoa. Haluat tietää, milloin pääset kurssille.",
+          "a": {
+            "who_uk": "хтось із друзів із попереднього курсу",
+            "to_uk": "другові",
+            "opens_fi": "Moikka! Joko sä pääsit sille uudelle kurssille?"
+          },
+          "b": {
+            "who_uk": "працівник служби, яка допомагає новим мешканцям",
+            "to_uk": "службі",
+            "opens_fi": "Kotoutumispalvelut, hyvää päivää. Millaista apua te tarvitsette?"
+          },
+          "tell_uk": "на який курс і коли тебе записано та чому чекати важко",
+          "ask": {
+            "fi": "Millä tavalla pitkä odotus mielestänne vaikuttaa ihmisiin, jotka ovat juuri muuttaneet Suomeen?",
+            "uk": "Як, на вашу думку, довге чекання впливає на людей, які щойно переїхали до Фінляндії?"
+          },
+          "lines": [
+            {
+              "fi": "Ilmoittauduin teidän suomen kurssillenne viisi kuukautta sitten.",
+              "to": "b",
+              "why_uk": "«Teidän suomen kurssillenne» – «на ваш курс фінської». Службі треба сказати, про який запис мова."
+            },
+            {
+              "fi": "Kukaan ei ole kertonut, milloin kurssi alkaa.",
+              "to": "both",
+              "why_uk": "Це факт. Він однаковий і для друга, і для служби."
+            },
+            {
+              "fi": "Olen edelleen jonossa.",
+              "to": "both",
+              "why_uk": "Це факт, і слова нейтральні."
+            },
+            {
+              "fi": "Haluaisitko sä opiskella yhdessä sillä aikaa?",
+              "to": "a",
+              "why_uk": "«Haluaisitko sä» – пропозиція другові на «ти»."
+            },
+            {
+              "fi": "Työnantajat vaativat parempaa kielitaitoa.",
+              "to": "both",
+              "why_uk": "Факт. Другові він пояснює, чому ти сумуєш, службі – чому це терміново."
+            },
+            {
+              "fi": "Osaatteko arvioida, milloin seuraava kurssi alkaa?",
+              "to": "b",
+              "why_uk": "«Osaatteko arvioida» («чи можете ви сказати приблизно») – ввічливо й на «ви»."
+            }
+          ],
+          "models": {
+            "a_fi": "En oo päässyt! Mä oon ollut jonossa viisi kuukautta enkä oo kuullut niiltä mitään, ihan naurettavaa. Töitäkään en voi hakea, kun kaikki vaatii parempaa kielitaitoa. Haluaisitko sä opiskella yhdessä sillä aikaa?",
+            "b_fi": "Hyvää päivää. Ilmoittauduin teidän suomen kurssillenne viisi kuukautta sitten, ja olen edelleen jonossa. Kukaan ei ole kertonut, milloin kurssi alkaa. Asia on minulle tärkeä, koska työnantajat vaativat parempaa kielitaitoa. Osaatteko arvioida, milloin seuraava kurssi alkaa?",
+            "ask_fi": "Ensimmäiset kuukaudet ovat tärkeitä. Jos ihminen joutuu odottamaan pitkään, hän jää helposti yksin kotiin eikä uskalla puhua suomea. Toisaalta osa opiskelee itse tai tapaa ihmisiä harrastuksissa. Kaikilla ei kuitenkaan ole siihen mahdollisuutta."
+          },
+          "words": [
+            {
+              "fi": "ilmoittautua kurssille",
+              "uk": "записатися на курс"
+            },
+            {
+              "fi": "edelleen",
+              "uk": "досі, і далі"
+            },
+            {
+              "fi": "olla jonossa",
+              "uk": "стояти в черзі"
+            },
+            {
+              "fi": "kielitaito",
+              "uk": "знання мови"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kuulijat",
+        "content_hash": "sha256:d7ee8d9cccebaf83fa78ddd7b00efd50d60dc65a77ff94fe012cbb8d6a2a708f"
+      }
+    },
+    {
+      "id": "tl-roskat",
+      "level": "B2.1",
+      "place": "environment",
+      "title_uk": "Сміття на березі",
+      "main": {
+        "id": "tl-roskat-1",
+        "title_uk": "Сміття на березі",
+        "situation_fi": "Kävelet usein järven rannalla. Rannan roska-astiat ovat olleet täynnä koko heinäkuun, ja linnut levittävät roskia ympäriinsä. Olet itsekin kerännyt niitä muutaman kerran. Haluat, että astiat tyhjennetään useammin.",
+        "a": {
+          "who_uk": "друг, з яким ви зустрілися на березі",
+          "to_uk": "другові",
+          "opens_fi": "Hei, mitä sä oikein teet noiden roskien kanssa?"
+        },
+        "b": {
+          "who_uk": "депутат міської ради на зустрічі з мешканцями",
+          "to_uk": "депутатові",
+          "opens_fi": "Hyvää päivää, olen kaupunginvaltuutettu. Mitä te toivoisitte meiltä päättäjiltä?"
+        },
+        "tell_uk": "який це берег, відколи повні баки й що вже зроблено",
+        "ask": {
+          "fi": "Miksi ihmiset mielestänne jättävät roskia luontoon, vaikka kaikki tietävät, että se on väärin?",
+          "uk": "Чому, на вашу думку, люди лишають сміття на природі, хоча всі знають, що це погано?"
+        },
+        "lines": [
+          {
+            "fi": "Kato nyt tätä, ihan kamala sotku!",
+            "to": "a",
+            "why_uk": "«Kato» – розмовне «katso» («глянь»). Друг стоїть поруч і все бачить."
+          },
+          {
+            "fi": "Haluaisin kertoa Hietarannan uimarannasta.",
+            "to": "b",
+            "why_uk": "Друг сам на цьому березі. Депутатові треба назвати місце."
+          },
+          {
+            "fi": "Roska-astiat ovat olleet täynnä koko heinäkuun.",
+            "to": "both",
+            "why_uk": "Це факт, однаковий для обох."
+          },
+          {
+            "fi": "Autatko sä mua vähän? Tässä on toinen pussi.",
+            "to": "a",
+            "why_uk": "«Autatko sä mua» – пряме прохання до друга, розмовне «mua» замість «minua»."
+          },
+          {
+            "fi": "Mä en jaksa enää katsoa tätä.",
+            "to": "a",
+            "why_uk": "«Mä en jaksa» («вже не маю сил») – почуття, яким ділишся з другом. Депутатові краще сказати, що саме не так."
+          },
+          {
+            "fi": "Voisitteko ottaa asian esiin valtuustossa?",
+            "to": "b",
+            "why_uk": "«Voisitteko» – на «ви». Порушити питання на раді може саме депутат."
+          }
+        ],
+        "models": {
+          "a_fi": "Kato nyt tätä, ihan kamala sotku! Nää astiat on olleet täynnä koko heinäkuun, ja linnut levittää roskia joka paikkaan. Mä oon kerännyt niitä jo muutaman kerran. Autatko sä mua vähän? Tässä on toinen pussi.",
+          "b_fi": "Hyvää päivää. Haluaisin kertoa Hietarannan uimarannasta. Sen roska-astiat ovat olleet täynnä koko heinäkuun, ja linnut levittävät roskia ympäriinsä. Olen itsekin kerännyt niitä muutaman kerran, mutta se ei riitä. Toivoisin, että astiat tyhjennettäisiin useammin. Voisitteko ottaa asian esiin valtuustossa?",
+          "ask_fi": "Uskon, että useimmat eivät tee sitä tahallaan. Kun astia on täynnä, roskat jätetään sen viereen ja ajatellaan, että joku muu vie ne pois. Osa taas ei tunne paikkaa omakseen. Siksi yhteinen siivouspäivä voisi auttaa enemmän kuin kiellot."
+        },
+        "words": [
+          {
+            "fi": "roska-astia",
+            "uk": "смітник, бак"
+          },
+          {
+            "fi": "levittää ympäriinsä",
+            "uk": "розносити навколо"
+          },
+          {
+            "fi": "tyhjentää",
+            "uk": "спорожняти"
+          },
+          {
+            "fi": "kaupunginvaltuutettu",
+            "uk": "депутат міської ради"
+          }
+        ]
+      },
+      "shifts": [
+        {
+          "a_fi": "Kato nyt tätä, ihan kamala sotku!",
+          "b_fi": "Haluaisin kertoa Hietarannan uimarannasta.",
+          "uk": "Друг усе бачить сам. Депутатові спершу називаєш місце."
+        },
+        {
+          "a_fi": "Mä oon kerännyt niitä jo muutaman kerran.",
+          "b_fi": "Olen itsekin kerännyt niitä muutaman kerran, mutta se ei riitä.",
+          "uk": "Факт той самий. Для депутата він стає доводом: сил мешканців не досить."
+        },
+        {
+          "a_fi": "Autatko sä mua vähän?",
+          "b_fi": "Voisitteko ottaa asian esiin valtuustossa?",
+          "uk": "З другом досить прямого питання. Депутата просиш ввічливо й про те, що належить до його роботи."
+        }
+      ],
+      "delayed_check": {
+        "matter": {
+          "id": "tl-roskat-2",
+          "title_uk": "Сніг на тротуарі",
+          "situation_fi": "Talvella sinun kadullasi jalkakäytävät aurataan vasta iltapäivällä. Aamulla siellä on mahdotonta kulkea lastenvaunujen tai rollaattorin kanssa. Ajorata on kuitenkin puhdas jo aamulla. Olet kuullut, että kaupunki säästää. Haluat, että jalkakäytävät aurataan ensin.",
+          "a": {
+            "who_uk": "сусід у дворі",
+            "to_uk": "сусідові",
+            "opens_fi": "Huomenta! Pääsitkö sä vaunujen kanssa ollenkaan portista ulos?"
+          },
+          "b": {
+            "who_uk": "журналіст місцевої газети",
+            "to_uk": "журналістові",
+            "opens_fi": "Hyvää päivää, soitan paikallislehdestä. Saisinko kysyä, mitä te ajattelette kaupungin lumitöistä?"
+          },
+          "tell_uk": "яка це вулиця, хто на ній живе й кому важко пройти",
+          "ask": {
+            "fi": "Jos kaupungin täytyy säästää, mistä muusta se voisi mielestänne säästää?",
+            "uk": "Якщо місту треба заощаджувати, на чому ще, на вашу думку, це можна робити?"
+          },
+          "lines": [
+            {
+              "fi": "Rollaattorin kanssa täällä on mahdotonta kulkea.",
+              "to": "both",
+              "why_uk": "Це факт, і слова нейтральні: пасує обом."
+            },
+            {
+              "fi": "Asun Mäkitiellä, jossa on paljon lapsiperheitä ja vanhuksia.",
+              "to": "b",
+              "why_uk": "Сусід живе там само. Журналістові треба сказати, що це за вулиця."
+            },
+            {
+              "fi": "Lainaatko sä mulle lapiota?",
+              "to": "a",
+              "why_uk": "«Lainaatko sä mulle» – пряме прохання до сусіда, «mulle» замість «minulle»."
+            },
+            {
+              "fi": "Ajorata on puhdas jo aamulla.",
+              "to": "both",
+              "why_uk": "Факт, і слова нейтральні: так можна сказати обом."
+            },
+            {
+              "fi": "Pääsin, mutta kengät on ihan märät!",
+              "to": "a",
+              "why_uk": "Це відповідь на запитання сусіда; «kengät on» замість «kengät ovat» – розмовна форма."
+            },
+            {
+              "fi": "Voisitteko kirjoittaa tästä lehteen?",
+              "to": "b",
+              "why_uk": "«Voisitteko» – ввічливо й на «ви», і в газету пише журналіст."
+            }
+          ],
+          "models": {
+            "a_fi": "Pääsin, mutta kengät on ihan märät! Jalkakäytävää ei oo taaskaan aurattu, vaikka ajorata on puhdas. Rollaattorin kanssa tuolta ei pääse mitenkään. Lainaatko sä mulle lapiota? Mä teen tähän edes pienen polun.",
+            "b_fi": "Hyvää päivää. Asun Mäkitiellä, jossa on paljon lapsiperheitä ja vanhuksia. Meidän kadullamme jalkakäytävät aurataan vasta iltapäivällä, vaikka ajorata on puhdas jo aamulla. Lastenvaunujen tai rollaattorin kanssa on silloin mahdotonta kulkea. Mielestäni jalkakäytävät pitäisi aurata ensin. Voisitteko kirjoittaa tästä lehteen?",
+            "ask_fi": "Se on vaikea kysymys. Ehkä ajorataa ei tarvitse aurata yhtä usein kaduilla, joilla on vähän liikennettä. Jalkakäytävistä ei mielestäni kannata säästää, koska kaatumiset maksavat terveydenhuollolle paljon."
+          },
+          "words": [
+            {
+              "fi": "jalkakäytävä",
+              "uk": "тротуар"
+            },
+            {
+              "fi": "aurata (aurataan)",
+              "uk": "чистити від снігу"
+            },
+            {
+              "fi": "ajorata",
+              "uk": "проїжджа частина"
+            },
+            {
+              "fi": "rollaattori",
+              "uk": "ходунки на колесах"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kuulijat",
+        "content_hash": "sha256:59abc8dabc1a1f668295c550c7b53f4333f921c5f469a508b8d00aa8830c1e5d"
+      }
+    }
+  ]
+}

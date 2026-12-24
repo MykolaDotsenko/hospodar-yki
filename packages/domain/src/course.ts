@@ -66,6 +66,12 @@ export function courseTaskDone(t: CourseTask, state: Evidence): { done: false } 
   return mine.length ? { done: true, on: earliest(mine.map(d => dayOf(d.completedAt))) } : { done: false };
 }
 
+/** The last local day a finished task was run; empty when it was, but no run of it is in the known history any more. */
+export function courseTaskLastRun(t: CourseTask, state: Evidence): LocalDate | "" {
+  const runs = t.store === "cards" ? (state.attempts ?? []).filter(a => a.taskId === t.evidence) : (state.diagnostics ?? []).filter(d => matches(d.taskId, t.evidence));
+  return runs.map(r => dayOf(r.completedAt)).filter((d): d is LocalDate => d !== null).sort().at(-1) ?? "";
+}
+
 /** The local day `days` after `day`. */
 const after = (day: LocalDate, days: number): LocalDate => {
   const [y, m, d] = day.split("-").map(Number) as [number, number, number];

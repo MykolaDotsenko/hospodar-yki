@@ -52,6 +52,7 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "screens/CallRun.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} phone call`, why: "no controls; the partner of a phone call: one line after another at the usual speed, each after the learner's own «Готово» or at the end of the practice window the learner has chosen" },
   { file: "screens/CallRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers of a phone call, heard again once it is over, on request, only in the tab" },
   { file: "screens/TaskSpeakRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer to a speaking task, heard to see whether everything asked for is in it, on request, only in the tab" },
+  { file: "screens/TwoListenersRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers to two listeners, heard to see how each was spoken to and what each was told, on request, only in the tab" },
   { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
   { file: "screens/ThreeTellings.tsx", tag: "audio", context: "own-recording", e2e: "", why: "a round just told, heard again with its long stops, on request, only in the tab" },
   { file: "screens/ThreeTellings.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the rounds side by side at the end, on request, only in the tab" },

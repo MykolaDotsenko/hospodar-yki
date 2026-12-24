@@ -4,7 +4,7 @@
  * exercises themselves come from their own banks through the same registry as the course, so no EXAM item, no withheld
  * item and no task that does not exist can stand here. A kind with nothing left in a release build is left out.
  */
-import { YKI_SKILLS, type CourseTask, type OfficialExamDay, type PartStep, type YkiSkill } from "@hospodar/domain";
+import { SERIES_SIZE, YKI_SKILLS, factsOld, type CourseTask, type OfficialExamDay, type PartStep, type YkiSkill } from "@hospodar/domain";
 import plan from "../../../../learning/plans/yki-parts-v1.json";
 import { learnerPool } from "./release.ts";
 import { sessionTasks } from "./session.ts";
@@ -17,22 +17,33 @@ import { voiceSets } from "./voiceSentences.ts";
 import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
 import { writingTasks } from "./examTasks.ts";
+import { letterSets } from "./letterPhrases.ts";
+import { generalSets } from "./ownToGeneral.ts";
 import { speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
+import { viewSets } from "./twoViews.ts";
+import { fastSets } from "./fastSpeech.ts";
+import { listenerSets } from "./twoListeners.ts";
 import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
 import { taskById, type CourseView } from "./course.ts";
 
 export interface PartSource { title: string; url: string }
-interface StoredStep { id: string; title_uk: string; why_uk: string }
+/** `level: 4`: the step stands in its own group, for whoever needs level 4 (ExamPlan.target). */
+interface StoredStep { id: string; title_uk: string; why_uk: string; level?: 4 }
 export interface YkiPartText { id: string; skill: YkiSkill; facts_uk: string[]; watch_uk: string[]; unknown_uk: string; steps: StoredStep[]; rehearsal_uk: string; sources: PartSource[] }
 export interface YkiGeneralText { id: string; facts_uk: string[]; unknown_uk: string; sources: PartSource[] }
-type Stored = YkiPartText | YkiGeneralText;
+/** The day itself: what the official pages say to do before it, to bring, to keep to and to expect after it. */
+export interface YkiDayText { id: string; checked_on: string; sections: { id: string; title_uk: string; items_uk: string[] }[]; unknown_uk: string; sources: PartSource[] }
+type Stored = YkiPartText | YkiGeneralText | YkiDayText;
 
 const items = learnerPool((plan as unknown as { items: Stored[] }).items);
 export const officialDays = (plan as unknown as { official_days: OfficialExamDay[] }).official_days;
 export const checkedOn = (plan as { checked_on: string }).checked_on;
-export const ykiGeneral = items.find((i): i is YkiGeneralText => !("skill" in i)) ?? null;
+/** YKI-FID-10: whether what was read on that day may have changed since. */
+export const oldFacts = (on: string, today: string) => factsOld(on, officialDays[0]!.date, today);
+export const ykiGeneral = items.find((i): i is YkiGeneralText => i.id === "yki-prep-general") ?? null;
+export const ykiDay = items.find((i): i is YkiDayText => i.id === "yki-prep-day") ?? null;
 export const ykiPart = (skill: YkiSkill): YkiPartText | null => items.find((i): i is YkiPartText => "skill" in i && i.skill === skill) ?? null;
 
 export type PartView = CourseView | "library";
@@ -43,26 +54,31 @@ const session = (view: string): CourseTask[] => sessionTasks.filter(t => t.view 
 /** The tasks behind each kind of exercise, in the order of their own bank. */
 const TASKS: Record<string, () => CourseTask[]> = {
   packs: () => cardsOf(packSets),
+  views: () => cardsOf(viewSets),
   longread: () => session("longread"),
   evidence: () => session("reading"),
   parts: () => cardsOf(partsSets),
   library: () => libraryTexts.map(t => ({ id: t.id, store: "diagnostics", evidence: `${t.id}-transfer` })),
   twice: () => cardsOf(twiceSets),
+  fast: () => cardsOf(fastSets),
   briefs: () => cardsOf(briefSets),
   lessons: () => session("listening"),
   voices: () => cardsOf(voiceSets),
   tasktext: () => cardsOf(writingTasks),
+  phrases: () => cardsOf(letterSets),
   links: () => cardsOf(linkSets),
+  general: () => cardsOf(generalSets),
   clinic: () => session("writing"),
   taskspeak: () => cardsOf(speakingTasks),
   series: () => seriesReady ? seriesItems.map(i => ({ id: i.id, store: "diagnostics", evidence: i.id })) : [],
   calls: () => cardsOf(callSets),
   told: () => cardsOf(toldSets),
+  listeners: () => cardsOf(listenerSets),
   opinion: () => practiceCards.filter(c => c.kind === "opinion").map(c => ({ id: c.id, store: "diagnostics", evidence: `${c.id}-transfer` })),
 };
 export const STEP_KINDS = Object.keys(TASKS);
 const built = new Map<YkiSkill, PartStep[]>(YKI_SKILLS.map(skill => [skill,
-  (ykiPart(skill)?.steps ?? []).map(s => ({ id: s.id, tasks: TASKS[s.id]!() })).filter(s => s.tasks.length > 0)]));
+  (ykiPart(skill)?.steps ?? []).map(s => ({ id: s.id, tasks: TASKS[s.id]!(), ...(s.id === "series" ? { size: SERIES_SIZE } : {}), ...(s.level ? { level: s.level } : {}) })).filter(s => s.tasks.length > 0)]));
 export const partSteps = (skill: YkiSkill): readonly PartStep[] => built.get(skill) ?? [];
 export const stepText = (skill: YkiSkill, step: string): StoredStep => ykiPart(skill)!.steps.find(s => s.id === step)!;
 /** A situation opens as the series of five it belongs to; everything else opens as itself. */
@@ -77,5 +93,10 @@ const FROM = "yki-";
 export const partMark = (skill: YkiSkill): string => `${FROM}${skill}`;
 /** The rehearsal of every part of the plan, opened from the hub. */
 export const PLAN_MARK = `${FROM}plan`;
+/** «День іспиту»: its page in the app's history, and the mark of a task opened from it. */
+export const DAY_PAGE = "day";
+export const DAY_MARK = `${FROM}${DAY_PAGE}`;
+/** The recordings of that day; null where this build has no such set. */
+export const dayBriefs = briefSets.find(s => s.id === "br-examday") ?? null;
 export const partOfMark = (mark: string | null | undefined): YkiSkill | null => YKI_SKILLS.find(s => partMark(s) === mark) ?? null;
 export const isPart = (id: string | null | undefined): id is YkiSkill => YKI_SKILLS.some(s => s === id);

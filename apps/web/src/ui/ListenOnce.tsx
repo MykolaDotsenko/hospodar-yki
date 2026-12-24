@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "./icons.tsx";
 import { recordingProblemUk, useRecordingProblem } from "./recording.ts";
 
-const LEAD = 0.1, TAIL = 0.15;
+/** Air on both sides of a passage; a passage that ends in the middle of speech brings its own (`air`). */
+const AIR: readonly [number, number] = [0.1, 0.15];
 const clock = (s: number) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, "0")}`;
 
 /**
@@ -10,9 +11,9 @@ const clock = (s: number) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.f
  * it for a moment and go on from the same place, but nothing sounds twice inside one listening. It counts only once the end
  * has sounded; a recording that cannot play counts nothing and can be tried again. Always the usual speed.
  */
-export function ListenOnce({ src, span, whole, about, heard, startLabel, doneText, onHeard }: {
+export function ListenOnce({ src, span, whole, about, heard, startLabel, doneText, onHeard, air = AIR }: {
   src: string; span: readonly [number, number]; whole: boolean; /** What the recording is, for a screen reader. */ about: string;
-  heard: boolean; startLabel: string; doneText: string; onHeard: () => void;
+  heard: boolean; startLabel: string; doneText: string; onHeard: () => void; air?: readonly [number, number];
 }) {
   const audio = useRef<HTMLAudioElement>(null), done = useRef<HTMLParagraphElement>(null);
   const [state, setState] = useState<"still" | "playing" | "paused">("still");
@@ -32,7 +33,7 @@ export function ListenOnce({ src, span, whole, about, heard, startLabel, doneTex
     const a = audio.current;
     if (!a || a.paused) return;
     setAt(Math.floor(Math.min(length, Math.max(0, a.currentTime - from))));
-    if (!whole && a.currentTime >= to + TAIL) finish();
+    if (!whole && a.currentTime >= to + air[1]) finish();
   }
   function finish() {
     audio.current?.pause();
@@ -44,7 +45,7 @@ export function ListenOnce({ src, span, whole, about, heard, startLabel, doneTex
     if (!a) return;
     if (problem) recheck();
     if (a.error) a.load();
-    if (state === "still") { try { a.currentTime = Math.max(0, from - (whole ? 0 : LEAD)); } catch { /* before metadata: the browser seeks once it has loaded */ } }
+    if (state === "still") { try { a.currentTime = Math.max(0, from - (whole ? 0 : air[0])); } catch { /* before metadata: the browser seeks once it has loaded */ } }
     a.play().then(() => setState("playing"), (e: unknown) => { if ((e as { name?: string })?.name !== "AbortError") { failed(); setState("still"); } });
   }
   return (

@@ -25,13 +25,21 @@ const SCREENS: Screen[] = [
   { name: "short recordings", open: nav("listening", async p => { await p.locator("[data-opens^='briefs:']").first().click(); }) },
   { name: "a recording heard twice", open: nav("listening", async p => { await p.locator("[data-opens^='twice:tl-']").first().click(); }) },
   { name: "several texts at a time", open: nav("reading", async p => { await p.locator("[data-opens^='packs:kt-']").first().click(); }) },
-  { name: "writing item", open: nav("writing", async p => { await p.locator(".choice:not([data-opens^='link:']):not([data-opens^='tasktext:'])").first().click(); }) },
+  { name: "writing item", open: nav("writing", async p => { await p.locator("[data-opens^='task:']").first().click(); }) },
   { name: "linking two thoughts (from writing)", open: nav("writing", async p => { await p.locator("[data-opens^='link:']").click(); }) },
   { name: "dialogue item", open: nav("speaking", async p => { await p.getByRole("button", { name: /Uusi naapuri/ }).first().click(); }) },
   { name: "phone call", open: nav("speaking", async p => { await p.locator("[data-opens^='calls:pc-']").first().click(); }) },
   { name: "exam preparation", open: async p => { await p.getByTestId("nav-yki").click(); } },
   { name: "exam preparation, one part", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-writing").click(); } },
+  { name: "exam preparation, the day itself", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-day-page").click(); } },
+  { name: "core words", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-core-words").click(); } },
+  { name: "core words: the meaning", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-core-words").click(); await p.getByTestId("core-go").click(); await p.getByRole("button", { name: "Показати значення" }).click(); } },
+  { name: "letter phrases", open: nav("writing", async p => { await p.locator("[data-opens^='letter:lp-']").first().click(); }) },
+  { name: "own to general", open: nav("writing", async p => { await p.locator("[data-opens^='general:ge-']").first().click(); }) },
+  { name: "two views", open: nav("reading", async p => { await p.locator("[data-opens^='views:kk-']").first().click(); }) },
+  { name: "fast speech", open: nav("listening", async p => { await p.locator("[data-opens^='fast:fs-']").first().click(); }) },
   { name: "task to text", open: nav("writing", async p => { await p.locator("[data-opens^='tasktext:yt-']").first().click(); }) },
+  { name: "two listeners", open: nav("speaking", async p => { await p.locator("[data-opens^='listeners:tl-']").first().click(); }) },
   { name: "told story", open: nav("speaking", async p => { await p.locator("[data-opens^='told:ta-']").first().click(); }) },
   { name: "five situations: start", open: nav("speaking", async p => { await p.getByTestId("dialogue-to-series").click(); }) },
   { name: "five situations: look back", open: nav("practice", async p => {
@@ -289,7 +297,7 @@ test("AC-43 / COG-05: after feedback the single form cue never borrows a skill c
 test("A10-12 page titled (WCAG 2.4.2): every screen names itself in the tab title, never the bare app name; a place adds its own name; one h1 and no skipped heading level", async ({ page }) => {
   test.setTimeout(120_000);
   const expected: Record<string, string> = {
-    "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання", "short recordings": "Коротко на слух", "a recording heard twice": "Послухати двічі", "several texts at a time": "Кілька текстів разом", "phone call": "Розмова телефоном", "task to text": "Від завдання до тексту", "told story": "Розкажи, як було",
+    "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання", "short recordings": "Коротко на слух", "a recording heard twice": "Послухати двічі", "several texts at a time": "Кілька текстів разом", "phone call": "Розмова телефоном", "task to text": "Від завдання до тексту", "letter phrases": "Фрази для листа", "own to general": "Від свого до загального", "two views": "Дві думки про одне", "fast speech": "Швидка розмовна фінська", "two listeners": "Двом слухачам", "told story": "Розкажи, як було",
     "writing item": "Письмо", "dialogue item": "Говоріння", "practice card": "Практика без підказки", "picture mission": "Фото-місії",
     "media library": "Медіатека", "place (Моє господарство)": "Житло та побут · Моє господарство", "workshop (слабкі місця)": "Майстерня слабких місць",
     "diagnostic": "Стартова діагностика", "progress": "Мій прогрес", "my data": "Мої дані", "offline": "Офлайн-доступ",

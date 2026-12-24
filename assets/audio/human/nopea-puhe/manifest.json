@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-24",
+  "purpose": "Eighteen short passages of unscripted talk, no second of them in the listening lessons, for LEARN «Швидка розмовна фінська» (learning/exercises/b1/exam-prep/fast-speech-v1.json). Not exam recordings.",
+  "sources": [
+    {
+      "id": "tamk",
+      "work": "Kielitaito-odotukset ja S2-oppijan tukeminen työharjoittelupaikoilla (podcast)",
+      "speakers": "Johanna Granlund, Terhi Tapaninen, Maiju Paldán",
+      "publisher": "Tampereen ammattikorkeakoulu (TAMK)",
+      "source_page": "https://aoe.fi/#/materiaali/4870",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit_uk": "Розмовляють Johanna Granlund, Terhi Tapaninen, Maiju Paldán, викладачі фінської мови. Уривок із подкасту «Kielitaito-odotukset ja S2-oppijan tukeminen työharjoittelupaikoilla», Tampereen ammattikorkeakoulu",
+      "source_files": [
+        {
+          "file": "https://aoe.fi/api/v1/download/file/kokokeskustelumaijupaldanterhitapaninenjajohannagranlund-1748612160725.mp3",
+          "sha256": "1c82ac6e7b88826998bbbcc59d4eacb96bec0288b030c570b5b8ea1f4fa46ca2",
+          "bytes": 28718016
+        }
+      ],
+      "other_passages": "assets/audio/human/tamk-keskustelu/manifest.json"
+    },
+    {
+      "id": "sotepeda",
+      "work": "Kokemuksia kiinnittymisestä digitalisoituvaan yhteiskuntaan (podcast, 2020)",
+      "speakers": "Eeva-Mari Miettinen, Pete",
+      "publisher": "Sotepeda 24/7, Tampereen ammattikorkeakoulu (TAMK)",
+      "source_page": "https://aoe.fi/#/materiaali/657",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit_uk": "Eeva-Mari Miettinen розпитує Pete. Уривок із подкасту «Kokemuksia kiinnittymisestä digitalisoituvaan yhteiskuntaan», Sotepeda 24/7, Tampereen ammattikorkeakoulu",
+      "source_files": [
+        {
+          "file": "https://aoe.fi/api/v1/download/file/podcastlisenssillaaeo-1600799773021.mp4",
+          "sha256": "1d7de2e6d5e3bb13e8462b901afcfb0f4580dc3c4bfd0deab968ee6a362acb21",
+          "bytes": 40428828
+        }
+      ],
+      "other_passages": "assets/audio/human/sotepeda-digitaidot/manifest.json"
+    },
+    {
+      "id": "mattila",
+      "work": "Miestämö podcastit, osat 1–3 (2022)",
+      "speakers": "Markus Halonen and the guests of the podcast at Mattila, Tampere",
+      "publisher": "LAB-ammattikorkeakoulu",
+      "source_page": "https://aoe.fi/#/materiaali/2606",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit_uk": "Розмовляють ведучий і гості дому Mattila в Тампере. Уривок із подкасту «Miestämö»: Markus Halonen, Harri Sarjanoja, Kati Ojala, LAB-ammattikorkeakoulu",
+      "source_files": [
+        {
+          "part": 1,
+          "file": "https://aoe.fi/api/v1/download/file/miestamopodcastosa11-1670937701198.mp3",
+          "sha256": "e18ed4d828811f3aef06248c1db56ab803f48dac02c928f5f2d10c822940962d",
+          "bytes": 14495902
+        },
+        {
+          "part": 2,
+          "file": "https://aoe.fi/api/v1/download/file/miestamopodcastosa2-1670937701256.mp3",
+          "sha256": "2289346930b10dccd866f0c16799122c629f6474aa4d4573deb327a714bfacb4",
+          "bytes": 16405273
+        },
+        {
+          "part": 3,
+          "file": "https://aoe.fi/api/v1/download/file/miestamopodcastosa3-1670937701302.mp3",
+          "sha256": "d211261783e5cf475f4a02c55356386999885c8bfac2684b3dab7828bd1b00b1",
+          "bytes": 15540364
+        }
+      ],
+      "other_passages": "assets/audio/human/miestamo-mattila/manifest.json"
+    }
+  ],
+  "speaker_note": "The publishers name the speakers for the whole recording, not who says which sentence; the app does not guess.",
+  "changes": "The passages are cut out of the publishers' recordings, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The texts are new: the words come from three independent speech recognisers, and doubtful places were scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out of the text but heard in the recording; colloquial forms are kept as they are said. Each passage and its text are shared under the licence of its source.",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а сумнівні місця автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі («niinku», «tota») пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 374.5,
+  "total_bytes": 4500342,
+  "items": [
+    {
+      "id": "tekeminen-ja-kohtaaminen",
+      "source": "mattila",
+      "part": 2,
+      "path": "assets/audio/human/nopea-puhe/tekeminen-ja-kohtaaminen.mp3",
+      "start_seconds": 311.8,
+      "end_seconds": 337.8,
+      "duration_seconds": 26.04,
+      "bytes": 312887,
+      "sha256": "bfce151e2e7d928cc21461337733e08e46def6bbad4c89cf911cfe2fea5f4650"
+    },
+    {
+      "id": "sattumalta-taalla",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/sattumalta-taalla.mp3",
+      "start_seconds": 2592.16,
+      "end_seconds": 2609.16,
+      "duration_seconds": 17.03,
+      "bytes": 204740,
+      "sha256": "6449980dd7a5d21c93fe93f02b7946b67939fd8a87738f8776e6c41f07b64e9a"
+    },
+    {
+      "id": "miehet-keskenaan",
+      "source": "mattila",
+      "part": 2,
+      "path": "assets/audio/human/nopea-puhe/miehet-keskenaan.mp3",
+      "start_seconds": 453.42,
+      "end_seconds": 473.51,
+      "duration_seconds": 20.14,
+      "bytes": 242043,
+      "sha256": "ad3714790798212ae24bdfb641f898a73812badf076be4704d86ad46e1dcb785"
+    },
+    {
+      "id": "mitas-me-sitte",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/mitas-me-sitte.mp3",
+      "start_seconds": 1258.9,
+      "end_seconds": 1278.24,
+      "duration_seconds": 19.38,
+      "bytes": 232952,
+      "sha256": "d3856d5bc72a64a24317c79f743cc9c269377e4a1c789a2aa96aae838535b51e"
+    },
+    {
+      "id": "miehet-jaa-vahemmalle",
+      "source": "mattila",
+      "part": 3,
+      "path": "assets/audio/human/nopea-puhe/miehet-jaa-vahemmalle.mp3",
+      "start_seconds": 418.42,
+      "end_seconds": 431.82,
+      "duration_seconds": 13.43,
+      "bytes": 161481,
+      "sha256": "028239b6439f06f748d654808d2aec3e9d1ce5890c2fb7db29000d2ed406880e"
+    },
+    {
+      "id": "kaikki-puhuu-englantia",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/kaikki-puhuu-englantia.mp3",
+      "start_seconds": 1969.82,
+      "end_seconds": 1983.14,
+      "duration_seconds": 13.35,
+      "bytes": 160541,
+      "sha256": "2d8235d5ac2f49604e09571843916b1e2442ccd75b13d8987ab67aeb08207606"
+    },
+    {
+      "id": "ei-tarvitse-olla-tiptop",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/ei-tarvitse-olla-tiptop.mp3",
+      "start_seconds": 2522.92,
+      "end_seconds": 2541.78,
+      "duration_seconds": 18.89,
+      "bytes": 226996,
+      "sha256": "c2f34a7d090916b743f7b4e177473aed8c5330cf0a1275de4ddbff32f8b4d108"
+    },
+    {
+      "id": "ei-ongelmana-vaan-ratkaisuna",
+      "source": "mattila",
+      "part": 1,
+      "path": "assets/audio/human/nopea-puhe/ei-ongelmana-vaan-ratkaisuna.mp3",
+      "start_seconds": 241.68,
+      "end_seconds": 252.5,
+      "duration_seconds": 10.87,
+      "bytes": 130761,
+      "sha256": "77b3a178d3621fca2036f61c809ff8d5799208fcc26a047be8a2d339832a1280"
+    },
+    {
+      "id": "karkkipussi",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/karkkipussi.mp3",
+      "start_seconds": 2499.84,
+      "end_seconds": 2522.16,
+      "duration_seconds": 22.36,
+      "bytes": 268688,
+      "sha256": "8754d3a4a8df1c2365414ad41f1059b130f65e291fd27aca1a0d80627cbf6258"
+    },
+    {
+      "id": "luokan-ovi",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/luokan-ovi.mp3",
+      "start_seconds": 2244.34,
+      "end_seconds": 2281.5,
+      "duration_seconds": 37.2,
+      "bytes": 446738,
+      "sha256": "43bda23de1b5318f82f21667c80f4b68711f5f429e1b8483fb955a0798044d71"
+    },
+    {
+      "id": "pikkuhiljaa",
+      "source": "sotepeda",
+      "path": "assets/audio/human/nopea-puhe/pikkuhiljaa.mp3",
+      "start_seconds": 491.8,
+      "end_seconds": 513.0,
+      "duration_seconds": 21.24,
+      "bytes": 255209,
+      "sha256": "55cf91533016662dfc13cc3439193e9a16d0eceb0573b340f85f5ed3425bc785"
+    },
+    {
+      "id": "kolme-kertaa-suomeksi",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/kolme-kertaa-suomeksi.mp3",
+      "start_seconds": 2191.6,
+      "end_seconds": 2216.54,
+      "duration_seconds": 24.97,
+      "bytes": 300035,
+      "sha256": "179d5ab58edd400aa7cc7d9a8ed3b4312c30f5a89bffa01f50e8cb167a56e610"
+    },
+    {
+      "id": "kieli-on-koodi",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/kieli-on-koodi.mp3",
+      "start_seconds": 2045.9,
+      "end_seconds": 2074.72,
+      "duration_seconds": 28.87,
+      "bytes": 346742,
+      "sha256": "6e9c8b692ba9680347536cda9939556ecb292c73f317ee6af2e0d9ec56907e47"
+    },
+    {
+      "id": "vanhaan-ja-tuttuun",
+      "source": "sotepeda",
+      "path": "assets/audio/human/nopea-puhe/vanhaan-ja-tuttuun.mp3",
+      "start_seconds": 652.98,
+      "end_seconds": 660.88,
+      "duration_seconds": 7.94,
+      "bytes": 95653,
+      "sha256": "1aacab6aa99fa01b1daf6d3926175e605674f4d7734f04d250674ddae2c506f5"
+    },
+    {
+      "id": "tekstia-tulee",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/tekstia-tulee.mp3",
+      "start_seconds": 1903.24,
+      "end_seconds": 1930.5,
+      "duration_seconds": 27.3,
+      "bytes": 327934,
+      "sha256": "21d788a173bf40a26304846106316d5f3bc52ce34398ca04dadaf030ef5af415"
+    },
+    {
+      "id": "vaasan-sairaala",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/vaasan-sairaala.mp3",
+      "start_seconds": 654.24,
+      "end_seconds": 682.18,
+      "duration_seconds": 27.98,
+      "bytes": 336084,
+      "sha256": "6e45d61739b676fe8542a8c61dae22104b348f3938b031cfc28bc7606f415cce"
+    },
+    {
+      "id": "osa-toimintaa",
+      "source": "mattila",
+      "part": 2,
+      "path": "assets/audio/human/nopea-puhe/osa-toimintaa.mp3",
+      "start_seconds": 244.2,
+      "end_seconds": 258.06,
+      "duration_seconds": 13.9,
+      "bytes": 167124,
+      "sha256": "3264dd2d81bcbd382deb7a55b84358337d0dad60173bd69819c67677b783e44e"
+    },
+    {
+      "id": "farmarin-kahvipoyta",
+      "source": "tamk",
+      "path": "assets/audio/human/nopea-puhe/farmarin-kahvipoyta.mp3",
+      "start_seconds": 715.88,
+      "end_seconds": 739.46,
+      "duration_seconds": 23.61,
+      "bytes": 283734,
+      "sha256": "5fca32e602bd9fadcd7efa3f5ae80a6438758295a99a6f9995089b1bea122e0c"
+    }
+  ]
+}

@@ -14,8 +14,8 @@
   },
   "limits": "One synthetic voice reads every caller, station and radio item: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
   "sentences": "[start, end] of each sentence in seconds, in the order of the text",
-  "total_seconds": 899.68,
-  "total_bytes": 4484489,
+  "total_seconds": 1018.0,
+  "total_bytes": 5065839,
   "items": [
     {
       "id": "br-housing-1",
@@ -1413,6 +1413,181 @@
         [
           15.42,
           18.74
+        ]
+      ]
+    },
+    {
+      "id": "br-examday-1",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-examday-1.ogg",
+      "duration_seconds": 24.35,
+      "bytes": 119935,
+      "sha256": "6e34422d70450b9ba6cccded41ae24727a6c986166fa23373e7048c5260bf37b",
+      "text_sha256": "bf81efa7c7ea4fa5d90867e7f46e4a293b5dc9f0c3962856674e3c83cdf73496",
+      "sentences": [
+        [
+          0.0,
+          2.35
+        ],
+        [
+          2.8,
+          4.35
+        ],
+        [
+          4.8,
+          7.19
+        ],
+        [
+          7.64,
+          12.9
+        ],
+        [
+          13.35,
+          15.24
+        ],
+        [
+          15.69,
+          20.14
+        ],
+        [
+          20.59,
+          24.35
+        ]
+      ]
+    },
+    {
+      "id": "br-examday-2",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-examday-2.ogg",
+      "duration_seconds": 26.75,
+      "bytes": 131239,
+      "sha256": "9f3b9641cb5d1856e81a493eed820004b41442c1b43df4652a7d6baf5a1eed14",
+      "text_sha256": "50238affb70261e92702ab624895a5aa4d0bcd1912c39f89918c4983fc6bf952",
+      "sentences": [
+        [
+          0.0,
+          4.19
+        ],
+        [
+          4.64,
+          9.63
+        ],
+        [
+          10.08,
+          15.03
+        ],
+        [
+          15.48,
+          19.06
+        ],
+        [
+          19.51,
+          24.18
+        ],
+        [
+          24.63,
+          26.75
+        ]
+      ]
+    },
+    {
+      "id": "br-examday-3",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-examday-3.ogg",
+      "duration_seconds": 23.4,
+      "bytes": 117865,
+      "sha256": "0569bf0523d14c619d7df5f03774113a93afa9298d32993513e39638c14cc14d",
+      "text_sha256": "b16273d09cc92bcf9fd518e674399b64b427adcd945c0d2d3a8c8dea9b4962b9",
+      "sentences": [
+        [
+          0.0,
+          3.49
+        ],
+        [
+          3.94,
+          9.01
+        ],
+        [
+          9.46,
+          12.9
+        ],
+        [
+          13.35,
+          16.85
+        ],
+        [
+          17.3,
+          23.4
+        ]
+      ]
+    },
+    {
+      "id": "br-examday-4",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-examday-4.ogg",
+      "duration_seconds": 22.67,
+      "bytes": 110108,
+      "sha256": "d32b51b2dbe58fb2f387f06776414d434688ca8f6e1698164f80b0f1fa363f7b",
+      "text_sha256": "89134a1a4b36182ebaacc443b34eb5142400fa714f33e834aec8223b571e0bf7",
+      "sentences": [
+        [
+          0.0,
+          2.88
+        ],
+        [
+          3.33,
+          8.08
+        ],
+        [
+          8.53,
+          12.1
+        ],
+        [
+          12.55,
+          15.09
+        ],
+        [
+          15.54,
+          18.55
+        ],
+        [
+          19.0,
+          22.67
+        ]
+      ]
+    },
+    {
+      "id": "br-examday-5",
+      "level": "B1",
+      "path": "assets/audio/short-recordings/br-examday-5.ogg",
+      "duration_seconds": 21.15,
+      "bytes": 102203,
+      "sha256": "224a35a88be393dfde6b6d4e5502ccb74f9d4b3c09755063aa4c8151aa754c77",
+      "text_sha256": "e85378d990a277fb47026660ff7b8dbf05ec4390d9c4d7dc01ce5b85272de5cd",
+      "sentences": [
+        [
+          0.0,
+          2.93
+        ],
+        [
+          3.38,
+          7.19
+        ],
+        [
+          7.64,
+          10.23
+        ],
+        [
+          10.68,
+          13.69
+        ],
+        [
+          14.14,
+          16.3
+        ],
+        [
+          16.75,
+          21.15
         ]
       ]
     }

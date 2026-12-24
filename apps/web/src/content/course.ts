@@ -19,9 +19,14 @@ import { briefSets } from "./briefs.ts";
 import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
 import { writingTasks } from "./examTasks.ts";
+import { letterSets } from "./letterPhrases.ts";
+import { generalSets } from "./ownToGeneral.ts";
 import { speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
+import { viewSets } from "./twoViews.ts";
+import { fastSets } from "./fastSpeech.ts";
+import { listenerSets } from "./twoListeners.ts";
 import { voiceSets } from "./voiceSentences.ts";
 import { pictureMissions, missionTitle } from "./pictureMissions.ts";
 
@@ -30,12 +35,12 @@ type StoredStage = { id: CourseStageId; title: string; about_uk: string };
 export const courseStages = (plan as unknown as { stages: StoredStage[] }).stages;
 const stored = learnerPool((plan as unknown as { items: StoredUnit[] }).items);
 
-export type CourseView = "reading" | "longread" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "taskspeak" | "twice" | "packs" | "pictures";
+export type CourseView = "reading" | "longread" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "fast" | "listeners" | "pictures";
 /** One task of the course as the learner meets it: where it opens and what it is called. */
 export interface CourseTaskInfo extends CourseTask { view: CourseView; title: string; lang: "fi" | "uk"; minutes: number; skill: YkiSkill | null }
 
 /** Editorial estimates in minutes, shown as «≈» (not measured), like the ones of the session plan. */
-const CARD_MINUTES = 10, SET_MINUTES = 8, LINK_MINUTES = 12, PHOTO_MINUTES = 8, TOLD_MINUTES = 15, CALL_MINUTES = 12, TASK_MINUTES = 20, SAY_MINUTES = 12, TWICE_MINUTES = 10, PACK_TASK_MINUTES = 25;
+const CARD_MINUTES = 10, SET_MINUTES = 8, LINK_MINUTES = 12, PHOTO_MINUTES = 8, TOLD_MINUTES = 15, CALL_MINUTES = 12, LISTENER_MINUTES = 12, TASK_MINUTES = 20, LETTER_MINUTES = 15, GENERAL_MINUTES = 15, SAY_MINUTES = 12, TWICE_MINUTES = 10, PACK_TASK_MINUTES = 25, VIEWS_MINUTES = 20, FAST_MINUTES = 15;
 function resolve(id: string): CourseTaskInfo | null {
   const t = sessionTasks.find(x => x.id === id);
   if (t) return { id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix, view: t.view, title: t.title_fi, lang: "fi", minutes: t.minutes, skill: t.skill };
@@ -56,12 +61,22 @@ function resolve(id: string): CourseTaskInfo | null {
   const told = toldSets.find(s => s.id === id);
   const asked = writingTasks.find(s => s.id === id);
   if (asked) return { id, store: "cards", evidence: id, view: "tasktext", title: asked.title_uk, lang: "uk", minutes: TASK_MINUTES, skill: "writing" };
+  const letter = letterSets.find(s => s.id === id);
+  if (letter) return { id, store: "cards", evidence: id, view: "letter", title: letter.title_uk, lang: "uk", minutes: LETTER_MINUTES, skill: "writing" };
+  const general = generalSets.find(s => s.id === id);
+  if (general) return { id, store: "cards", evidence: id, view: "general", title: general.title_uk, lang: "uk", minutes: GENERAL_MINUTES, skill: "writing" };
   const spoken = speakingTasks.find(s => s.id === id);
   if (spoken) return { id, store: "cards", evidence: id, view: "taskspeak", title: spoken.title_uk, lang: "uk", minutes: SAY_MINUTES, skill: "speaking" };
   const twice = twiceSets.find(s => s.id === id);
   if (twice) return { id, store: "cards", evidence: id, view: "twice", title: twice.title_uk, lang: "uk", minutes: TWICE_MINUTES, skill: "listening" };
   const several = packSets.find(s => s.id === id);
   if (several) return { id, store: "cards", evidence: id, view: "packs", title: several.title_uk, lang: "uk", minutes: PACK_TASK_MINUTES, skill: "reading" };
+  const fast = fastSets.find(s => s.id === id);
+  if (fast) return { id, store: "cards", evidence: id, view: "fast", title: fast.title_uk, lang: "uk", minutes: FAST_MINUTES, skill: "listening" };
+  const listeners = listenerSets.find(s => s.id === id);
+  if (listeners) return { id, store: "cards", evidence: id, view: "listeners", title: listeners.title_uk, lang: "uk", minutes: LISTENER_MINUTES, skill: "speaking" };
+  const views = viewSets.find(s => s.id === id);
+  if (views) return { id, store: "cards", evidence: id, view: "views", title: views.title_uk, lang: "uk", minutes: VIEWS_MINUTES, skill: "reading" };
   const phone = callSets.find(s => s.id === id);
   if (phone) return { id, store: "cards", evidence: id, view: "calls", title: phone.title_uk, lang: "uk", minutes: CALL_MINUTES, skill: "speaking" };
   if (told) return { id, store: "cards", evidence: id, view: "told", title: told.title_uk, lang: "uk", minutes: TOLD_MINUTES, skill: "speaking" };

@@ -5,7 +5,7 @@ import { examBlueprints, itemsFor } from "./exam.ts";
 import { seriesItem } from "./reactionSeries.ts";
 import { libraryTexts } from "./reading.ts";
 import { taskById } from "./course.ts";
-import { checkedOn, isPart, officialDays, partMark, partOfMark, partSteps, partTarget, PLAN_MARK, STEP_KINDS, ykiGeneral, ykiPart } from "./ykiParts.ts";
+import { checkedOn, DAY_MARK, DAY_PAGE, dayBriefs, isPart, officialDays, partMark, partOfMark, partSteps, partTarget, PLAN_MARK, STEP_KINDS, ykiDay, ykiGeneral, ykiPart } from "./ykiParts.ts";
 
 const examIds = new Set(examBlueprints.flatMap(b => itemsFor(b.id).map(i => i.id)));
 describe("«Підготовка до YKI»: the four parts (yki-constructive-alignment, EXAM-PILLAR-04, LEARN-02)", () => {
@@ -38,8 +38,22 @@ describe("«Підготовка до YKI»: the four parts (yki-constructive-al
   });
 
   it("the texts promise no level, score, time or result", () => {
-    const all = JSON.stringify([ykiGeneral, ...YKI_SKILLS.map(ykiPart)]);
+    const all = JSON.stringify([ykiGeneral, ykiDay, ...YKI_SKILLS.map(ykiPart)]);
     expect(all).not.toMatch(/гаранту|складеш|твій рівень|ти готов|прогноз|\d+\s*(хв|секунд)/i);
+  });
+
+  it("«День іспиту» is told from the official pages alone, dated, with what they do not say; its recordings are there", () => {
+    const day = ykiDay!;
+    expect(day.sections.map(x => x.id)).toEqual(["before", "bring", "rules", "after"]);
+    for (const x of day.sections) expect(x.items_uk.length, x.id).toBeGreaterThanOrEqual(3);
+    expect(day.checked_on >= checkedOn).toBe(true);
+    for (const s of day.sources) expect(s.url).toMatch(/^https:\/\/(www\.oph\.fi|ykitesti\.solki\.jyu\.fi)\//);
+    const bring = day.sections[1]!.items_uk.join(" ");
+    for (const paper of ["passi", "henkilökortti", "oleskelulupakortti"]) expect(bring).toContain(paper);
+    expect(bring).toMatch(/Водійські права[^.]*не підходять/);
+    expect(day.unknown_uk).toMatch(/не сказано/);
+    expect(dayBriefs?.id).toBe("br-examday");
+    expect([partOfMark(DAY_MARK), isPart(DAY_PAGE)]).toEqual([null, false]);          // a page of its own, not a fifth part
   });
 
   it("the mark of a part leads back to it and to nothing else", () => {

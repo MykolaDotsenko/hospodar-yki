@@ -39,7 +39,7 @@ function Cue({ pair, answer }: { pair: LinkPair; answer: string }) {
       {look.verdict === "trap" ? <Uk text={look.trap!.why_uk} />
         : look.verdict === "other_link" ? <>Ти вибрав(ла) <span lang="fi">{look.link!.fi}</span>, це «{look.link!.uk}». Перечитай українське речення: чи такий там зв'язок?</>
         : look.verdict === "no_link" ? "Думки стоять поруч, а зв'язку між ними ще не видно. Подумай, як друга пов'язана з першою."
-        : look.verdict === "words" ? look.dots ? <>Схоже, бракує крапок над ä чи ö: <span lang="fi">{look.words!.join(", ")}</span>.</>
+        : look.verdict === "words" ? look.dots ? <>Перевір крапки над літерами (<span lang="fi">a</span> чи <span lang="fi">ä</span>, <span lang="fi">o</span> чи <span lang="fi">ö</span>): <span lang="fi">{look.words!.join(", ")}</span>.</>
           : <>Цього немає в завданні: <span lang="fi">{look.words!.join(", ")}</span>. Перевір написання. Якщо так і задумано, порівняй своє речення з ключем.</>
         : "Застосунок знає не всі правильні речення, і саме такого в нього немає. Перечитай своє: порядок слів, закінчення. Тоді порівняй його з ключем."}
     </p>
@@ -61,7 +61,7 @@ function Keyed({ pair, answer, bare }: { pair: LinkPair; answer?: LinkAnswer; ba
     </div>
   );
 }
-const resultUk = (r: LinkResult) => `Збіглося з ключем з першої спроби: ${r.right} з ${r.of}.${r.open > 0 ? ` Ще ${countUk(r.open, ["речення", "речення", "речень"])} порівнюєш ти, а не застосунок.` : ""}`;
+const resultUk = (r: LinkResult) => `Збіглося з ключем з першої спроби: ${r.right} з ${r.of}.${r.open > 0 ? ` З решти ${countUk(r.open, ["речення", "речення", "речень"])} застосунок не оцінює: порівняй із ключем.` : ""}`;
 
 /** A set between its runs: the rule, the sentences already met and the text; the pairs of the check only once they were answered. */
 export function LinkReread({ set, status, state, onExit, exitLabel = "До списку" }: { set: LinkSet; status: DiscoveryStatus; state: LearnerState; onExit: () => void; exitLabel?: string }) {
@@ -147,7 +147,7 @@ export function LinkRun({ set, mode, preview, onExit, exitLabel = "До спис
       try { linkDrafts.clear(set.id); } catch { /* saved; a draft from before this record is refused on restore */ }
     } catch (err) {
       setSaveState("idle");
-      setError(`Не збережено (${code(err)}). Твій текст нікуди не зник. ${writeFailureAdvice(err)}`);
+      setError(`Не збережено (${code(err)}). Твій текст лишається на цьому екрані. ${writeFailureAdvice(err)}`);
     } finally { busy.current = false; }
   }
   const submit = (e: FormEvent) => {

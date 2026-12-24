@@ -1872,6 +1872,225 @@
         "round": "2026-12-23-lyhyesti",
         "content_hash": "sha256:68b65700bf8fc4011e2e0bf6f187ec61879567cb83943cae29698cdf12f00308"
       }
+    },
+    {
+      "id": "br-examday",
+      "level": "B1",
+      "place": "society",
+      "title_uk": "День мовного тесту",
+      "briefs": [
+        {
+          "id": "br-examday-1",
+          "genre": "notice",
+          "situation_uk": "Перед початком тесту говорить наглядачка. Дізнайся, що буде з телефоном і коли починають.",
+          "text_fi": "Huomenta kaikille ja tervetuloa. Sulkekaa puhelimet. Antakaa puhelimet ja kellot minulle. Saatte ne takaisin vasta, kun koko testi on ohi, ette siis tauolla. Aloitamme kello yhdeksän. Jos tarvitsette apua, nostakaa käsi, niin tulen luoksenne. Kahvia ja vettä saa tauolla toisesta kerroksesta.",
+          "translation_uk": "Доброго ранку всім і ласкаво просимо. Вимкніть телефони. Віддайте мені телефони й годинники. Ви отримаєте їх назад лише тоді, коли закінчиться весь тест, тобто не на перерві. Починаємо о дев'ятій. Якщо потрібна допомога, підніміть руку, і я підійду до вас. Каву й воду на перерві можна взяти на другому поверсі.",
+          "gist": {
+            "prompt_fi": "Milloin puhelimen saa takaisin?",
+            "options_fi": [
+              "Heti tauon alussa",
+              "Seuraavana aamuna",
+              "Testin jälkeen"
+            ],
+            "correct_index": 2,
+            "evidence_fi": "vasta, kun koko testi on ohi",
+            "why_uk": "Vasta – «лише тоді»: телефон повернуть, коли закінчиться весь тест, а не на перерві."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan testi alkaa?",
+              "kind": "time",
+              "answer_fi": "9.00",
+              "accepted_fi": [],
+              "evidence_fi": "kello yhdeksän"
+            },
+            {
+              "prompt_fi": "Mistä kerroksesta saa kahvia?",
+              "kind": "word",
+              "answer_fi": "toisesta",
+              "accepted_fi": [
+                "toisesta kerroksesta",
+                "toinen",
+                "toinen kerros",
+                "2",
+                "2. kerroksesta",
+                "2. kerros",
+                "2 kerros",
+                "2 kerroksesta",
+                "2. krs",
+                "2 krs",
+                "kaksi",
+                "toisessa",
+                "toisessa kerroksessa",
+                "kakkoskerros",
+                "kakkoskerroksesta",
+                "2:sta"
+              ],
+              "evidence_fi": "toisesta kerroksesta"
+            }
+          ]
+        },
+        {
+          "id": "br-examday-2",
+          "genre": "notice",
+          "situation_uk": "Група переходить до класу з навушниками. Дізнайся, що робити, якщо немає звуку, і скільки триватиме перерва.",
+          "text_fi": "Hyvät osallistujat, seuraavaksi siirrymme kielistudioon. Laittakaa kuulokkeet päähän ja kokeilkaa, kuuluuko ääni. Jos ette kuule mitään, kertokaa siitä, ennen kuin testi alkaa. Puhukaa normaalilla äänellä, vaikka muutkin puhuvat. Sen jälkeen pidämme tauon, joka kestää kaksikymmentäviisi minuuttia. Jatkamme kello kaksitoista.",
+          "translation_uk": "Шановні учасники, далі ми переходимо до лінгафонного кабінету. Надягніть навушники й перевірте, чи є звук. Якщо ви нічого не чуєте, скажіть про це до початку тесту. Говоріть звичайним голосом, навіть якщо інші теж говорять. Після цього зробимо перерву, яка триватиме 25 хвилин. Продовжимо о дванадцятій.",
+          "gist": {
+            "prompt_fi": "Mitä pitää tehdä, jos ääntä ei kuulu?",
+            "options_fi": [
+              "Ilmoittaa siitä ajoissa",
+              "Vaihtaa kuulokkeet itse",
+              "Kirjoittaa siitä lopuksi"
+            ],
+            "correct_index": 0,
+            "evidence_fi": "kertokaa siitä, ennen kuin testi alkaa",
+            "why_uk": "Ennen kuin testi alkaa – «до того, як почнеться тест»: сказати треба заздалегідь."
+          },
+          "details": [
+            {
+              "prompt_fi": "Kuinka monta minuuttia tauko kestää?",
+              "kind": "number",
+              "answer_fi": "25",
+              "accepted_fi": [],
+              "evidence_fi": "kaksikymmentäviisi minuuttia"
+            },
+            {
+              "prompt_fi": "Mihin aikaan testi jatkuu?",
+              "kind": "time",
+              "answer_fi": "12.00",
+              "accepted_fi": [],
+              "evidence_fi": "kello kaksitoista"
+            }
+          ]
+        },
+        {
+          "id": "br-examday-3",
+          "genre": "voicemail",
+          "situation_uk": "Інша ситуація: завтра в тебе мовний тест, і з вигаданої школи Kaari залишили повідомлення. Дізнайся, навіщо дзвонили й що тобі треба зробити.",
+          "text_fi": "Hyvää päivää, täällä Sanna Virta Kaaren kielikoulusta. Huomisen testi pidetään pääkirjastossa, koska koulun lämmitys on rikki. Tulkaa paikalle viimeistään varttia yli kahdeksan. Testihuoneen numero on kolmesataaneljätoista. Ottakaa mukaan passi tai henkilökortti, sillä ajokortti ei kelpaa.",
+          "translation_uk": "Добрий день, це Санна Вірта з мовної школи Kaari. Завтрашній тест відбудеться в головній бібліотеці, бо в школі зламалося опалення. Прийдіть не пізніше чверті на дев'яту. Номер кімнати для тесту – 314. Візьміть із собою паспорт або посвідчення особи, бо водійські права не підходять.",
+          "gist": {
+            "prompt_fi": "Miksi Sanna soittaa?",
+            "options_fi": [
+              "Testi siirtyy toiseen päivään",
+              "Testin paikka on vaihtunut",
+              "Testimaksu on maksamatta"
+            ],
+            "correct_index": 1,
+            "evidence_fi": "testi pidetään pääkirjastossa",
+            "why_uk": "День той самий, а місце інше: замість школи – головна бібліотека."
+          },
+          "details": [
+            {
+              "prompt_fi": "Mihin aikaan pitää viimeistään olla paikalla?",
+              "kind": "time",
+              "answer_fi": "8.15",
+              "accepted_fi": [],
+              "evidence_fi": "varttia yli kahdeksan"
+            },
+            {
+              "prompt_fi": "Mikä on testihuoneen numero?",
+              "kind": "number",
+              "answer_fi": "314",
+              "accepted_fi": [],
+              "evidence_fi": "kolmesataaneljätoista"
+            }
+          ]
+        }
+      ],
+      "reply_uk": "У тебе є картка дозволу на проживання, а паспорта немає. Залиш Санні повідомлення: хто ти, коли в тебе тест і про що питаєш.",
+      "reply_fi": "Jätä Sannalle viesti ja kysy, kelpaako oleskelulupakortti.",
+      "delayed_check": {
+        "briefs": [
+          {
+            "id": "br-examday-4",
+            "genre": "voicemail",
+            "situation_uk": "Дзвонили з вигаданої школи Kaari, де ти складатимеш тест. Дізнайся, що сталося й до котрої їм можна дзвонити.",
+            "text_fi": "Hei, täällä Kaaren kielikoulun toimisto. Lähetimme teille ohjeet testipäivää varten, mutta viesti tuli takaisin. Sähköpostiosoitteessanne on varmaan kirjoitusvirhe. Soittakaa meille viimeistään torstaina. Toimisto on auki kymmenestä viiteentoista. Testi alkaa lauantaina puoli yhdeksän.",
+            "translation_uk": "Вітаю, це канцелярія мовної школи Kaari. Ми надіслали вам вказівки щодо дня тесту, але лист повернувся. Мабуть, у вашій адресі електронної пошти помилка. Подзвоніть нам не пізніше четверга. Канцелярія працює з десятої до п'ятнадцятої. Тест починається в суботу о пів на дев'яту.",
+            "gist": {
+              "prompt_fi": "Miksi toimisto soittaa?",
+              "options_fi": [
+                "Ilmoittautuminen on myöhässä",
+                "Ohjeet eivät menneet perille",
+                "Testipäivä on muuttunut"
+              ],
+              "correct_index": 1,
+              "evidence_fi": "viesti tuli takaisin",
+              "why_uk": "Лист із вказівками повернувся, тобто не дійшов."
+            },
+            "details": [
+              {
+                "prompt_fi": "Mihin aikaan toimistoon voi soittaa?",
+                "kind": "hours",
+                "answer_fi": "10–15",
+                "accepted_fi": [
+                  "10–3"
+                ],
+                "evidence_fi": "kymmenestä viiteentoista"
+              },
+              {
+                "prompt_fi": "Mihin aikaan testi alkaa lauantaina?",
+                "kind": "time",
+                "answer_fi": "8.30",
+                "accepted_fi": [],
+                "evidence_fi": "puoli yhdeksän"
+              }
+            ]
+          },
+          {
+            "id": "br-examday-5",
+            "genre": "notice",
+            "situation_uk": "Тест закінчився, і наглядачка дає останні вказівки. Дізнайся, що робити з паперами й де забрати телефон.",
+            "text_fi": "Testi on nyt ohi, kiitos kaikille. Jättäkää kaikki paperit pöydälle, myös omat muistiinpanot. Saatte puhelimenne takaisin ovella. Tulokset tulevat noin kahden kuukauden kuluttua. Niitä ei kerrota puhelimessa. Seuraava bussi keskustaan lähtee kymmentä vaille kolme.",
+            "translation_uk": "Тест закінчився, дякую всім. Залиште всі папери на столі, і власні нотатки теж. Телефони ви отримаєте назад біля дверей. Результати прийдуть приблизно через два місяці. Телефоном їх не повідомляють. Наступний автобус до центру відходить о 14:50.",
+            "gist": {
+              "prompt_fi": "Mitä omille muistiinpanoille tehdään?",
+              "options_fi": [
+                "Ne heitetään roskiin",
+                "Ne saa viedä kotiin",
+                "Ne jäävät luokkaan"
+              ],
+              "correct_index": 2,
+              "evidence_fi": "Jättäkää kaikki paperit pöydälle, myös omat muistiinpanot",
+              "why_uk": "Усі папери, і власні нотатки теж, лишаються на столі."
+            },
+            "details": [
+              {
+                "prompt_fi": "Missä puhelimen saa takaisin?",
+                "kind": "word",
+                "answer_fi": "ovella",
+                "accepted_fi": [
+                  "ovelta",
+                  "ovi",
+                  "oven luona",
+                  "oven luota",
+                  "luokan ovella",
+                  "oven vieressä"
+                ],
+                "evidence_fi": "ovella"
+              },
+              {
+                "prompt_fi": "Mihin aikaan seuraava bussi lähtee?",
+                "kind": "time",
+                "answer_fi": "14.50",
+                "accepted_fi": [
+                  "2.50"
+                ],
+                "evidence_fi": "kymmentä vaille kolme"
+              }
+            ]
+          }
+        ],
+        "reply_uk": "У класі лишилася твоя куртка. Залиш повідомлення: де й коли це було, яка вона й коли ти можеш її забрати.",
+        "reply_fi": "Jätä kielikouluun viesti ja kysy, onko takkisi löytynyt."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:47fba16a1235738a9fd8cc9dd7e51c1c7b060ac609f707e4a80d59bf69dbfbf0"
+      }
     }
   ]
 }

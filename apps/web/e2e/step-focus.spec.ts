@@ -6,7 +6,7 @@
  * - a new step places its focus while it is drawn, so it never takes it from a field the learner already touched;
  * - the rule never puts the focus on a control: a second Enter or Space must not start anything.
  */
-import { expect, test, startRehearsal, type Page, openTile, openExam, ownSettings } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openTile, openLearnPage, openExam, ownSettings } from "./fixtures";
 
 const PHONE = { width: 390, height: 844 };
 const scrollTop = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
@@ -124,6 +124,34 @@ test("a card, a lesson or a mission opened from the end of a long list starts at
   await excerpts.last().click();
   await startsAtItsHeading(page);
   await expect(page.locator("main h1")).toHaveText("Послухай уривок");
+});
+
+/** A slow device: every store of the app's database stays busy until `release()`, so a screen that first reads it waits. */
+async function busyStorage(page: Page) {
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((ok, no) => { const r = indexedDB.open("hospodar-yki:web:v1"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    const w = window as unknown as { releaseStorage?: boolean };
+    w.releaseStorage = false;
+    const names = [...db.objectStoreNames], tx = db.transaction(names, "readwrite"), store = tx.objectStore(names[0]!);
+    const spin = () => { if (w.releaseStorage) return; store.count().onsuccess = spin; };   // a transaction with requests stays open
+    tx.oncomplete = () => db.close();
+    spin();
+  });
+  return () => page.evaluate(() => { (window as unknown as { releaseStorage?: boolean }).releaseStorage = true; });
+}
+
+test("a slow device: while a screen still looks for a draft its waiting line holds the focus, and the heading takes it over as soon as the screen is there — not only when the look-up is quick (R10-02)", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto("./");
+  await openLearnPage(page);
+  const release = await busyStorage(page);
+  await page.getByTestId("nav-listening").click();
+  const waiting = page.getByText("Перевіряю незавершене аудіювання…");
+  await expect(waiting).toBeFocused();                                   // not <body>: there is something to read while waiting
+  await release();
+  await expect(page.getByRole("heading", { name: "Обери запис" })).toBeFocused();
+  expect(await scrollTop(page)).toBe(0);
+  await expect(page.locator("main section[tabindex]")).toHaveCount(0);    // the waiting line leaves no mark behind
 });
 
 test("inside a step the focus follows what the action brought: the own answer → its comparison, the next step → its first line, the next question → the question, a closed word meaning → the word (R10-02, A11Y-05)", async ({ page }) => {

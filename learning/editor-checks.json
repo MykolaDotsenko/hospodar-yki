@@ -9947,6 +9947,3229 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-fraasit",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-fraasit.md",
+      "not_checked_uk": "Перевірено 12 наборів фраз і крок «Фрази для листа» в частині «Письмо»; решту цієї частини вичитано раніше. Редактор не користувався словником і програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-alku-ja-loppu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-kiittaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-perua"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-pyytaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-aika"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-kysya"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-kutsua"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-ongelma"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-neuvoa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-mielipide"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-perustella"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-toinen-puoli"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-perussanat",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-perussanat.md",
+      "not_checked_uk": "Перевірено всі 709 базових слів: значення, форми, питання дієслів, речення й переклади. Редактори не користувалися словником і програмою розбору форм; записи речень людина не слухала.",
+      "files": [
+        "knowledge/dictionaries/b1/core-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tulla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-saada"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tehda"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vuosi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kertoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-myos"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sanoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-haluta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-oma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-menna"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mukaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-asia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tyo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paiva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-itse"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-viela"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sitten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vain"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kayda"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ihminen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lahtea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paljon"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paasta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hyvin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-alkaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarvita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ennen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sama"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tietaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-antaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kayttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jaada"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paikka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nahda"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-katsoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kirjoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mieli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-puhua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kerta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lukea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kysya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-maksaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-osa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kylla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-odottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarkea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-viime"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-toimia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aina"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vahan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ostaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuulua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ihan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-silloin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-enemman"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-soittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-enaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-esimerkiksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sopia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pitka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-asua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-juuri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pois"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tapahtua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-joku"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuinka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tieto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-loytaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pyytaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-matka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-joutua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-huomata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-raha"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nimi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nayttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hetki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vieda"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-loppu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-syy"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-apu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-muuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aloittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kaytto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaikea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-osata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-heti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-liian"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-eri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vasta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ilman"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tuntua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ongelma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jokainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-alku"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-takia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hakea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tuoda"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-loytya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ymmartaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-alue"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-auttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-laittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-taas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kysymys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-usein"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kieli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yrittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nain"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ajatella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pystya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-noin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuulla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sellainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jattaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-viimeinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tila"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ajaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ilmoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarkoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-usea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuukausi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mahdollinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-avata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sana"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-muutama"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-muistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-istua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-oikein"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-laskea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tuntea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kulkea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lahettaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaikuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kestaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kiinni"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-muuttua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-valmis"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aivan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-oikea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-uskoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lisaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-takaisin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ajatus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-liittya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-muutos"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ryhma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-helppo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vastaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jatkaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nopeasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yritys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaihtaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-joskus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-keskusta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lahes"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hieman"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-viesti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paatos"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yhteys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-oppia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-etsia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-elama"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-piha"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tehtava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tavata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-maailma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-myohemmin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-palata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tapahtuma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yleensa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-osallistua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jopa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-keskustelu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-koskaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-siirtaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-edes"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pian"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuitenkaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nostaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-asema"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kyse"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-riittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aikoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-selva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nakya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-maara"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-myyda"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mukana"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sulkea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ainakin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nukkua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tulos"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-huono"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuunnella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-onnistua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mahdollisuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sopimus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-esittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-todella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-edelleen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lahella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lyhyt"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-siirtya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mukava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yhta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-saapua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-miettia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pysya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vastaus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-valilla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuolla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lisata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tuote"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mennessa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lapi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kulua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jatkua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-erilainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-millainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-edessa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-henkilo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kauan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vapaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-juttu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ratkaisu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aani"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-auki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-luulla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tavallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tayttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-palvelu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paattya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vieras"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kokemus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jaksaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aiheuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aiemmin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nykyinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tallainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tapaus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-uudelleen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-eras"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hieno"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paperi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-selvasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jakaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-valmistua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kokea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarkoitus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-selittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-halpa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lupa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-koskea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-toiminta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vahemman"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-puuttua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-todeta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tuttu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kokeilla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuvata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-arvioida"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kallis"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-keskustella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-seurata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-esimerkki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pelata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pitkaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-selvittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaara"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-selvita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yksin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-entinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kasitella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-erittain"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varmaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kirje"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paha"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kappale"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-molemmat"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-raja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-julkaista"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-virhe"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-johtaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-valo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-uutinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tavara"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aikuinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-johtua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vahentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vieressa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-melkein"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-herata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-huomio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tyytyvainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-rakennus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tunne"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-uskaltaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paketti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-juhla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tykata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-raskas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kaytanto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tulo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-parantaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-luokka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kadota"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-suoraan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-takana"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-keksia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kerran"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-palauttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-seisoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-suunta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kohti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tilaisuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-loma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-viettaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sivu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nauttia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-erityisesti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sopiva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-taysin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-liike"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-historia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-elaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ehdotus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tutkia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-olo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tutustua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-eniten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vali"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-laite"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-osoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-valinta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-epailla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kulttuuri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-meno"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-toisaalta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vuokra"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-puhe"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kortti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nopea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lause"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sattua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-huolimatta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vetaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vuoro"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-luopua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-verrata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ohi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-henki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paitsi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-rauhallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pudota"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-helposti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sairas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-liikaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-keskittya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kiinnostaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ymparisto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-saakka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-suunnitelma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-edeta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tyhja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-arki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kokonaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-avoin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yhteensa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kiire"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vahvistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-joukko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kaatua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jalleen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-idea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-taso"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-perustaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tapaaminen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kesken"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ympari"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lahto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sisaltaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-merkita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kantaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yhteen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sujua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vara"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-saanto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ero"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuulostaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-huoli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-seura"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ajoissa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kaynti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aluksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hyoty"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pyrkia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pakko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-riippua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-taito"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hankkia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kokoontua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-toimisto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-turha"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ilma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarina"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-luku"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-harvoin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vastuu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pohja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kansainvalinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tuore"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sailyttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tunnistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ratkaista"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-valmistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tietysti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarkka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-neuvo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-opettaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tuottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaikutus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tottua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-leikata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ilmoitus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ohjata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mielellaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-iloinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-erityinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarve"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-myynti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kiertaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vahinko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-panna"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tietty"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-keskella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varsinkin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yleinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaihe"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yhteistyo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paikallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-maistua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ryhtya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-viimeistaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-merkki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaarallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nauraa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaarin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tausta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-merkitys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-saa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ikava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-huolehtia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hiljaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-parhaiten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-virallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-rikos"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mainita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vauhti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-maksu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarpeeksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-estaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-toive"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hiukan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-huonosti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-heikko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-voima"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-harjoitus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-eteenpain"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuvitella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-oikeasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-onni"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-suorittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-opetus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lahinna"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-outo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-etu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sailya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-henkilokunta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kehittya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-myohaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-muualla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-parjata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-harkita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ruveta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-koe"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kevyt"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lainata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-turvallisuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-arvio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hankala"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kiinnittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-menettaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-harva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-riski"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ilmestya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-neuvoa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kysely"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varmistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vahva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lopuksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-karsia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kohdata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-suhde"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-haitata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ihmetella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-omistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mielenkiintoinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarttua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-asiantuntija"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-toteuttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tuskin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaihdella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-perustua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-selkea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kustannus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-myohastya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paatya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jarjestelma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-luultavasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaikeus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-harrastaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-luona"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-taydellinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-keino"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ylimaarainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-poissa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-opiskelu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kaantaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yllattaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-muoto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-poiketa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ollenkaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-leikkia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nakokulma"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kaukana"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ehto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tosin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hirvea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-poistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-korostaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-selvitys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-samoin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-suostua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tilaus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yksinkertainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mahtava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-huutaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pohtia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kutsu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-todellinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-arvo"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-runsaasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vihdoin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yksityinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-suhtautua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jaljella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kasvu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hitaasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-taysi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaivata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kaynnistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-peittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-toivottavasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-valttamatta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nayttely"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-oikeastaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-laheinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kohtaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-totuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hymyilla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-huolto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kelvata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-painaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yllattava"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yhteiso"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-perua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pelko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kovasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-matala"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-helpottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-huomattavasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sijaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-toimitus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-liittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kokonainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-riittavasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-keskeyttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sairaus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-poistua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kotimainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-palvella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-arsyttaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-erillinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ystavallinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-syva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vapautua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-aikaisin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-luottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-laaja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-asettaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-osasto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varasto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mahdollisesti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ammattilainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vapaus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kauhea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jotenkin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-itkea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paivittain"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-toistaiseksi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarjolla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-turva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-melko"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kirkas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pelastaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-upea"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paluu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuiva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yllatys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-sisalto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jannittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaara-2"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hajota"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-arvata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-rooli"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-osuus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-voimakas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-korjaus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-todistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lyhyesti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pysyva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jatkuvasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-mahdoton"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-maarata"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-erikoinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kehitys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-rauhoittua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ehdottomasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tavoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yleisesti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-unohtua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varsinainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ilmeisesti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vihainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-siirto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-puute"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-likainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vahitellen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kiinnostunut"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-useimmiten"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kuume"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hyodyllinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-haitta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-valttamaton"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jalki"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kulu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaatimus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tyoaika"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kiitollinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-osua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tayttya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tyytya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vaihtua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tietenkin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-epaselva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-korvaus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yhtakkia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-haaste"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-toistaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tuoksu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-nakemys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varovasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lahelle"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-harmittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-jarjestys"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-hairio"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kohdella"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tyopaiva"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-innostua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-riita"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kotitalous"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tervehtia"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vierailu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pukeutua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-epaonnistua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-valmistautua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-onnellinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-keskimaarin"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tarpeellinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-paastaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-rauhoittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kehottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vapaasti"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-vakituinen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-yllattya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pahoillaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-lainkaan"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-pakottaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-ajankohta"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-paiva",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-paiva.md",
+      "not_checked_uk": "Перевірено сторінку «День іспиту», набір записів про день мовного тесту, 12 слів і одне пояснення слова в «Кілька текстів разом» (решту цього набору вичитано раніше). Редактор не користувався словником і програмою розбору форм; записи людина не слухала.",
+      "files": [
+        "learning/plans/yki-parts-v1.json",
+        "learning/exercises/b1/listening/short-recordings-v1.json",
+        "knowledge/dictionaries/b1/instruction-words-v1.json",
+        "learning/exercises/b1/exam-prep/several-texts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-day"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-examday"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-testipaikka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-valvoja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-osallistuja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-muistiinpano"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-evaat"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kielletty"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kirjautua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kayttajatunnus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-tallentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vilppi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-arviointi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-todistus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-yksi"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-yleistys",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-yleistys.md",
+      "not_checked_uk": "Перевірено 8 наборів «Від свого до загального», крок цієї вправи на сторінці «Письмо» й українські написи екрана. Решту сторінки «Письмо» вичитано раніше. Редактор не користувався словником і програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-voi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-kun"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-tapana"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-ennen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-moni"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-ehdotus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-kaksi-puolta"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-kaksi",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-kaksi.md",
+      "not_checked_uk": "Перевірено 6 наборів «Дві думки про одне», крок цієї вправи на сторінці «Читання» й українські написи екрана. Решту сторінки «Читання» вичитано раніше. Редактор не користувався словником і програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/two-views-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-kassa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-raketit"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-teitittely"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-auto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-konttori"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-lahjat"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-reading"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-nopea",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-nopea.md",
+      "not_checked_uk": "Перевірено 6 наборів «Швидка розмовна фінська», крок цієї вправи на сторінці «Аудіювання» й українські написи екрана. Решту сторінки «Аудіювання» вичитано раніше. Редактор не чув записів і не користувався словником та програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-miesten-talo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-uusi-tyontekija"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-virheeton-kieli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-luokan-ovi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-monta-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-hoitajan-kieli"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-kuulijat",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-kuulijat.md",
+      "not_checked_uk": "Перевірено 6 наборів «Двом слухачам», крок цієї вправи на сторінці «Говоріння» й українські написи екрана. Решту сторінки «Говоріння» вичитано раніше. Редактор не чув записів і не користувався словником та програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-valot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-tyovuorot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-harrastus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-soitto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-verkossa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-roskat"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-speaking"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

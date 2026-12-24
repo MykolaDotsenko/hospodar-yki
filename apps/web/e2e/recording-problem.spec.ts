@@ -49,6 +49,7 @@ test.describe("offline", () => {
   test.skip(({ browserName }) => browserName !== "chromium", "offline + service-worker E2E is Chromium-only (as offline.spec.ts)");
 
   test("offline without the audio saved: the task says so, the text opens the questions as support; once the audio pack is saved the same recording plays offline with no notice", async ({ page, context }) => {
+    test.slow();                                                            // the whole audio pack is saved: over two thousand files
     await page.goto("./");
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     await context.setOffline(true);
@@ -72,7 +73,7 @@ test.describe("offline", () => {
     await page.getByRole("button", { name: "Зберегти та вийти" }).click();          // back on Home, the draft kept
     await page.getByRole("button", { name: "Офлайн-доступ" }).click();
     await page.getByRole("list", { name: "Офлайн-пакети" }).getByRole("button", { name: "Зберегти для офлайну" }).first().click();
-    await expect(page.getByText(/збережено для офлайну \(\d+ (?:файл|файли|файлів)/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/збережено для офлайну \(\d+ (?:файл|файли|файлів)/)).toBeVisible({ timeout: 60_000 });
     await page.getByRole("button", { name: "На головну" }).click();
     await context.setOffline(true);
     await expect(page.locator(".today")).toBeVisible();

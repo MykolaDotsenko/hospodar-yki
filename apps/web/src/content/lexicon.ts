@@ -3,13 +3,14 @@
  * looked up here, so a word gets its dictionary form, meaning, sentence and photo without typing; and nine life themes
  * give ready sets to choose from. Everything is read from the banks this build already shows (their release and exam
  * filters stay in force): names of things with a photo of the thing, words of the theme (verbs, nouns, adjectives),
- * linking words, set phrases, verbs with their case, words of the photo missions, and the glosses of LEARN texts and dialogues (not of the filmed scenes: their lines are spoken Finnish, no model sentence).
+ * linking words, set phrases, verbs with their case, the most frequent words of Finnish, words of the photo missions, and the glosses of LEARN texts and dialogues (not of the filmed scenes: their lines are spoken Finnish, no model sentence).
  *
  * A gloss of a text is offered only for a word the learner looks up themselves; the theme sets hold only their own words,
  * things, phrases and photo words, so they never hand over the glosses of a text not read yet.
  */
-import { dialogueGlosses, dialogueText, glossEntry, glossSentence, longText, PLACE_IDS, wordKey, type ChunkItem, type OwnWordInput, type PlaceId, type ReadingGloss, type RektioItem } from "@hospodar/domain";
+import { dialogueGlosses, dialogueText, glossEntry, glossSentence, longText, PLACE_IDS, wordKey, type ChunkItem, type CoreWordItem, type OwnWordInput, type PlaceId, type ReadingGloss, type RektioItem } from "@hospodar/domain";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
+import coreBank from "../../../../knowledge/dictionaries/b1/core-words-v1.json";
 import objectWords from "../../../../knowledge/dictionaries/b1/object-words-v1.json";
 import instructionBank from "../../../../knowledge/dictionaries/b1/instruction-words-v1.json";
 import rektio from "../../../../knowledge/dictionaries/b1/rektio-v1.json";
@@ -80,7 +81,7 @@ const objects = learnerPool((objectWords as unknown as { items: ObjectWord[] }).
  * only: no simulator task is quoted here.
  */
 interface InstructionWord { id: string; group: InstructionGroup; word_fi: string; meaning_uk: string; sentence_fi: string; mark_fi: string; sentence_uk: string }
-export type InstructionGroup = "answer" | "task" | "conditions";
+export type InstructionGroup = "answer" | "task" | "conditions" | "day";
 const instructionItems = learnerPool((instructionBank as unknown as { items: InstructionWord[] }).items);
 const instructionEntry = (i: InstructionWord): LexiconEntry => ({
   ref: i.id, fi: i.word_fi, uk: i.meaning_uk, sentence_fi: i.sentence_fi, sentence_uk: i.sentence_uk, mark: i.mark_fi, photoId: null,
@@ -105,12 +106,22 @@ const themed = themeItems.map(themeEntry);
 export const themeVocabulary = (place: PlaceId, parts: readonly ThemePart[]): LexiconEntry[] => themeItems.filter(i => i.theme === place && parts.includes(i.pos)).map(themeEntry);
 export const linkWords = (group: LinkGroup): LexiconEntry[] => themeItems.filter(i => i.group === group).map(themeEntry);
 
+/**
+ * «Базові слова»: the most frequent words of Finnish that no set above holds, in six groups by frequency. Met in a quick
+ * check of their own (domain coreWords.ts, screens/CoreWords.tsx); looked up like every other word.
+ */
+export const coreItems: readonly CoreWordItem[] = learnerPool((coreBank as unknown as { items: CoreWordItem[] }).items);
+export const coreEntry = (i: CoreWordItem): LexiconEntry => ({
+  ref: i.id, fi: i.word_fi, uk: i.meaning_uk, sentence_fi: i.sentence_fi, sentence_uk: i.sentence_uk, mark: i.mark_fi, photoId: null,
+  from: "Базові слова", place: null, form: i.mark_fi });
+const core = coreItems.map(coreEntry);
+
 /** What to learn with a word beside its meaning: its forms (a verb's with the person they belong to) and the question it asks. */
 export interface WordGrammar { forms: string; asks: string }
-const grammar = new Map(themeItems.filter(i => i.forms_fi || i.asks_fi).map(i => [wordKey(i.word_fi), { forms: formsLine(i.pos, i.forms_fi ?? ""), asks: i.asks_fi ?? "" }] as const));
+const grammar = new Map([...coreItems, ...themeItems].filter(i => i.forms_fi || i.asks_fi).map(i => [wordKey(i.word_fi), { forms: formsLine(i.pos, i.forms_fi ?? ""), asks: i.asks_fi ?? "" }] as const));
 export const wordGrammar = (fi: string): WordGrammar | null => grammar.get(wordKey(fi)) ?? null;
 /** «haen, haki, hakenut» → «minä haen · hän haki · on hakenut»; a verb without «minä» (sataa, vuotaa) names no person. Other words: the forms as they are. */
-function formsLine(pos: ThemePart, forms: string): string {
+function formsLine(pos: ThemePart | CoreWordItem["pos"], forms: string): string {
   const [now, past, done] = forms.split(", ");
   if (pos !== "verb" || !now || !past || !done) return forms.split(", ").join(" · ");
   return now.endsWith("n") ? `minä ${now} · hän ${past} · on ${done}` : `${now} · ${past} · on ${done}`;
@@ -136,23 +147,28 @@ const texts = [
   ...dialogues.flatMap(d => (d.fork ? ["main", "other"] as const : ["main"] as const).flatMap(r => glossed(dialogueText(d, r), d.id, "Діалоги", dialogueGlosses(d, r)))),
 ];
 
-/** One entry per word: a thing first (its photo shows only it), then the words of the themes, words of photo missions, phrases, verbs, words of tasks and glosses. */
+/** One entry per word: a thing first (its photo shows only it), then the words of the themes, words of photo missions, phrases, verbs, words of tasks, the core words and glosses. */
 export const lexicon: readonly LexiconEntry[] = (() => {
   const seen = new Set<string>();
-  return [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...texts].filter(e => { const k = wordKey(e.fi); return !seen.has(k) && !!seen.add(k); });
+  return [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...core, ...texts].filter(e => { const k = wordKey(e.fi); return !seen.has(k) && !!seen.add(k); });
 })();
 /** Every form the banks show, with its entry: the exact form first, then the dictionary form. */
 /** Entries whose own sentence is recorded (content/wordAudio.ts); the first entry with a sentence owns its recording. */
-export const voicedEntries: readonly LexiconEntry[] = [...themed, ...objects, ...instructions, ...phrases, ...verbs];
+export const voicedEntries: readonly LexiconEntry[] = [...themed, ...objects, ...instructions, ...phrases, ...verbs, ...core];
 
 const byForm = new Map<string, LexiconEntry>();
-for (const e of [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...texts]) for (const k of [wordKey(e.form), wordKey(e.fi)]) if (!byForm.has(k)) byForm.set(k, e);
-// The learned forms of a theme word lead to it too («varasin» → varata) — except forms that are more often another word.
-const OTHER_WORD = new Set(["tilaan", "korvaan", "mittaan", "vastaan", "tuuli", "tanssin", "tuen"]);
-for (const i of themeItems) for (const f of (i.forms_fi ?? "").split(", ")) if (f && !OTHER_WORD.has(f) && !byForm.has(wordKey(f))) byForm.set(wordKey(f), themeEntry(i));
+for (const e of [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...core, ...texts]) for (const k of [wordKey(e.form), wordKey(e.fi)]) if (!byForm.has(k)) byForm.set(k, e);
+// The learned forms of a theme or core word lead to it too («varasin» → varata) — except forms that are more often another word.
+const OTHER_WORD = new Set(["tilaan", "korvaan", "mittaan", "vastaan", "tuuli", "tanssin", "tuen", "ilman", "kohtaan", "suhteen", "osaan", "osaa", "tapaan", "kannan", "seuraa",
+  "eli", "määrään", "alan", "tuon", "varaan", "kuvaan", "suuntaa", "haittaa", "kulua", "juhlia", "kutsun", "kutsua", "selviä", "sopivan", "neuvon", "tarpeen", "vuokraa"]);
+for (const [i, entry] of [...themeItems.map(i => [i, themeEntry(i)] as const), ...coreItems.map(i => [i, coreEntry(i)] as const)])
+  for (const f of (i.forms_fi ?? "").split(", ")) if (f && !OTHER_WORD.has(f) && !byForm.has(wordKey(f))) byForm.set(wordKey(f), entry);
 
 /** The entry of exactly this word or form, or null. */
 export const lookUp = (fi: string): LexiconEntry | null => byForm.get(wordKey(fi)) ?? null;
+/** The words of the exam day: a document, the time and the registration are taught in other sets already; the rest is the group «day». */
+const DAY_KNOWN = ["henkilöllisyystodistus", "voimassa", "ajoissa", "myöhästyä", "ilmoittautua", "perua"];
+export const examDayWords = (): { before: LexiconEntry[]; there: LexiconEntry[] } => ({ before: DAY_KNOWN.map(lookUp).filter(e => e !== null), there: instructionWords("day") });
 /** A meaning as it is searched: small letters, no apostrophes or stress marks, no notes in brackets. */
 const meaning = (uk: string) => uk.normalize("NFD").replace(/\u0301/g, "").normalize("NFC").toLocaleLowerCase("uk").replace(/['’ʼ]/g, "").replace(/\([^)]*\)/g, " ").trim();
 /**

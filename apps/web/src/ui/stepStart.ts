@@ -15,7 +15,8 @@
  * longer — a recording that played — it does not: by then Space may be meant to scroll, not to listen again.
  *
  * A screen whose heading arrives after the app has already changed the screen (its content loads first) gets the focus
- * on that heading when it appears.
+ * on that heading when it appears. While the learner waits, its waiting line («Перевіряю…») may hold the focus for them;
+ * the heading takes it over from that line, also when the page keeps the very same element for the finished screen.
  *
  * A screen that places the focus itself (a heading, the next question, the newest line of a conversation) always wins:
  * everything here acts only when the focus would otherwise be left on <body>. Sub-screens opened from a list are
@@ -47,6 +48,11 @@ export function focusQuietly(el: HTMLElement): void {
   }
   el.focus({ preventScroll: true });
 }
+
+/** The waiting line this file itself put the focus on while the screen's heading had not come yet. */
+let waitingLine: HTMLElement | null = null;
+/** True while the focus is still on that line: nobody chose it, so the screen's heading may take the focus over. */
+export const onWaitingLine = (active: Element | null): boolean => active !== null && active === waitingLine;
 
 /**
  * After a recording the learner started has played, its button was off for longer than a moment and the browser let the
@@ -99,7 +105,8 @@ export function watchSteps(main: HTMLElement, awaitingHeading: { current: boolea
     const heading = main.querySelector<HTMLElement>("h1");
     if (!heading) return;
     awaitingHeading.current = false;
-    if (!focusInside()) focusQuietly(heading);
+    if (!focusInside() || onWaitingLine(document.activeElement)) focusQuietly(heading);
+    waitingLine = null;
   };
 
   const settle = () => {
@@ -133,7 +140,7 @@ export function watchSteps(main: HTMLElement, awaitingHeading: { current: boolea
       if (heading) { watch = null; window.scrollTo(0, 0); focusQuietly(heading); return; }   // a whole new panel came: it starts at its top
       for (const block of fresh) {
         const line = landing(block, parent);
-        if (line) { watch = null; focusQuietly(line); return; }
+        if (line) { watch = null; if (awaitingHeading.current) waitingLine = line; focusQuietly(line); return; }
       }
     }                                                                   // nothing to read came in its place yet (or at all)
   };

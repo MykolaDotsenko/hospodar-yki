@@ -1,7 +1,17 @@
 {
   "schema_version": "1.0.0",
-  "purpose": "Dictionary sentences in which a speech recogniser did not make out the asked word after up to nine takes (23.12.2026). The recording stands beside the answer; the word is not asked by ear.",
+  "purpose": "Dictionary sentences in which a speech recogniser did not make out the asked word after up to nine takes (23.12.2026 and 24.12.2026). The recording stands beside the answer; the word is not asked by ear.",
   "items": [
+    "cw-aikoa",
+    "cw-hakea",
+    "cw-jakaa",
+    "cw-kadota",
+    "cw-kaynti",
+    "cw-kevyt",
+    "cw-kuiva",
+    "cw-liian",
+    "cw-vaihtua",
+    "cw-vuokra",
     "ow-polynimuri",
     "ow-sakset",
     "ow-shakki",

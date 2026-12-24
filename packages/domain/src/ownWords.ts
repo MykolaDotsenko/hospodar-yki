@@ -94,7 +94,8 @@ export function editOwnWord(word: OwnWord, input: OwnWordInput, words: readonly 
   return { ...word, ...fields };
 }
 
-const isDate = (v: unknown): v is LocalDate => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+/** A calendar day as it is stored: YYYY-MM-DD, and a day that exists. */
+export const isStoredDate = (v: unknown): v is LocalDate => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) &&
   !Number.isNaN(Date.parse(`${v}T00:00:00.000Z`)) && new Date(`${v}T00:00:00.000Z`).toISOString().slice(0, 10) === v;
 const isCount = (v: unknown) => Number.isSafeInteger(v) && (v as number) >= 0;
 const WORD_KEYS = ["id", "fi", "uk", "sentence_fi", "mark", "sentence_uk", "cue", "photoId", "from", "ref", "own_fi", "addedAt", "card"];
@@ -110,8 +111,8 @@ export function validOwnWord(x: unknown): x is OwnWord {
   if ((["photoId", "ref"] as const).some(k => w[k] !== null && (typeof w[k] !== "string" || !/^[\w:./-]{1,160}$/.test(w[k] as string)))) return false;
   if (typeof w.addedAt !== "string" || Number.isNaN(Date.parse(w.addedAt)) || new Date(w.addedAt).toISOString() !== w.addedAt) return false;
   const c = w.card;
-  if (!c || typeof c !== "object" || !sameKeys(c, CARD_KEYS) || !isCount(c.stage) || c.stage > INTERVAL_DAYS.length || !isDate(c.due) ||
-      !isCount(c.reviews) || !isCount(c.failures) || typeof c.lastCorrect !== "boolean" || !(c.lastReviewed === "" || isDate(c.lastReviewed))) return false;
+  if (!c || typeof c !== "object" || !sameKeys(c, CARD_KEYS) || !isCount(c.stage) || c.stage > INTERVAL_DAYS.length || !isStoredDate(c.due) ||
+      !isCount(c.reviews) || !isCount(c.failures) || typeof c.lastCorrect !== "boolean" || !(c.lastReviewed === "" || isStoredDate(c.lastReviewed))) return false;
   try { const f = fieldsOf(w); return (Object.keys(f) as (keyof typeof f)[]).every(k => f[k] === w[k]); } catch { return false; }
 }
 /** A whole collection: every entry valid, no id and no word twice. */

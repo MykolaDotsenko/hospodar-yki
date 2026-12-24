@@ -14,7 +14,7 @@ const run = (s: BriefSet) => [...s.briefs.flatMap((b): BriefEvent[] => [{ type: 
 describe("«Коротко на слух» in the app (yki-constructive-alignment, evidence-guided-listening)", () => {
   it("one proofread set for each life theme, every genre in the first runs, and no text of an exam form", () => {
     expect(briefSets.length).toBe(briefAll.length);
-    expect(briefSets.map(s => s.place).sort()).toEqual(places.map(p => p.id).sort());
+    expect(briefSets.filter(s => s.id !== "br-examday").map(s => s.place).sort()).toEqual(places.map(p => p.id).sort());      // beside them: the day of the test
     const exam = JSON.stringify(examBlueprints);
     for (const s of briefSets) expect(showsDraft(s.id), s.id).toBe(false);
     for (const b of all) expect(exam, b.id).not.toContain(b.text_fi);
@@ -73,5 +73,14 @@ describe("«Коротко на слух» in the app (yki-constructive-alignmen
       expect(JSON.stringify(p.scenario ?? null), s.id).not.toContain(`"${s.id}"`);
     }
     expect(briefsOf(briefSets[0]!, "check")).toHaveLength(2);
+  });
+
+  it("the announcements of the exam day (EXAM-05) are said to be invented, and teach nothing the official page forbids", () => {
+    const day = briefSets.find(s => s.id === "br-examday")!, said = [...day.briefs, ...day.delayed_check.briefs];
+    for (const b of said.filter(x => x.genre === "voicemail")) expect(b.situation_uk, b.id).toContain("вигадан");
+    const text = said.map(b => b.text_fi).join(" ");
+    expect(text).toContain("ajokortti ei kelpaa");                              // a licence is no document there
+    expect(text).toContain("ette siis tauolla");                                // devices stay away in the breaks too
+    expect(text).not.toMatch(/tietokone|ohjelma|pistettä|YKI/);                 // nothing about the digital test or its scoring that nobody has confirmed
   });
 });

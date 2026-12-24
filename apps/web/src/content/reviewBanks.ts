@@ -21,8 +21,13 @@ import voiceSentences from "../../../../learning/exercises/b1/listening/voice-se
 import shortRecordings from "../../../../learning/exercises/b1/listening/short-recordings-v1.json";
 import listenTwiceBank from "../../../../learning/exercises/b1/exam-prep/listen-twice-v1.json";
 import severalTextsBank from "../../../../learning/exercises/b1/exam-prep/several-texts-v1.json";
+import twoListenersBank from "../../../../learning/exercises/b1/exam-prep/two-listeners-v1.json";
+import fastSpeechBank from "../../../../learning/exercises/b1/exam-prep/fast-speech-v1.json";
+import twoViewsBank from "../../../../learning/exercises/b1/exam-prep/two-views-v1.json";
 import speakingTasksBank from "../../../../learning/exercises/b1/exam-prep/speaking-tasks-v1.json";
 import writingTasksBank from "../../../../learning/exercises/b1/exam-prep/writing-tasks-v1.json";
+import letterPhrasesBank from "../../../../learning/exercises/b1/exam-prep/letter-phrases-v1.json";
+import ownToGeneralBank from "../../../../learning/exercises/b1/exam-prep/from-own-to-general-v1.json";
 import phoneCalls from "../../../../learning/exercises/b1/speaking/phone-calls-v1.json";
 import toldStories from "../../../../learning/exercises/b1/speaking/told-stories-v1.json";
 import longTexts from "../../../../learning/exercises/b1/long-texts/long-texts-v1.json";
@@ -35,6 +40,7 @@ import reactions from "../../../../learning/exercises/b1/high-yield/speaking-rea
 import speechActs from "../../../../learning/exercises/b1/high-yield/speech-acts-v1.json";
 import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argumentation-v1.json";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
+import coreWords from "../../../../knowledge/dictionaries/b1/core-words-v1.json";
 import instructionWords from "../../../../knowledge/dictionaries/b1/instruction-words-v1.json";
 import objectWords from "../../../../knowledge/dictionaries/b1/object-words-v1.json";
 import themeWords from "../../../../knowledge/dictionaries/b1/theme-words-v1.json";
@@ -79,7 +85,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "taskspeak" | "twice" | "packs" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "fast" | "listeners" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -194,12 +200,27 @@ export const reviewBanks: ReviewBank[] = [
   { id: "writing-tasks", title_uk: "Від завдання до тексту: знайти все, що просять, і показати це у своєму тексті", skills: ["writing"], audio: false, source: ORIGINAL,
     where_uk: "Письмо → «Від завдання до тексту»; також у своїй темі в «Моєму господарстві»: перше завдання (тут); через 7 днів — друге завдання набору", walk: { screen: "tasktext", perItem: true },
     ...rows(writingTasksBank, "sets", `${B1}/exam-prep/writing-tasks-v1.json`) },
+  { id: "letter-phrases", title_uk: "Фрази для листа: та сама думка двом читачам, з пам'яті, і власний лист", skills: ["writing", "grammar"], audio: false, source: ORIGINAL,
+    where_uk: "Письмо → «Фрази для листа»: шість фраз і лист (тут); через 7 днів — ті самі фрази з пам'яті й інший лист", walk: { screen: "letter", perItem: true },
+    ...rows(letterPhrasesBank, "sets", `${B1}/exam-prep/letter-phrases-v1.json`) },
+  { id: "own-to-general", title_uk: "Від свого до загального: особисті речення для всіх, розвинена думка, власний текст", skills: ["writing", "grammar"], audio: false, source: ORIGINAL,
+    where_uk: "Письмо → «Від свого до загального»: два тексти, чотири речення, власний текст двічі (тут); через 7 днів — нові речення й нове питання", walk: { screen: "general", perItem: true },
+    ...rows(ownToGeneralBank, "sets", `${B1}/exam-prep/from-own-to-general-v1.json`) },
   { id: "listen-twice", title_uk: "Послухати двічі: твердження й короткі питання до живих записів, які звучать двічі", skills: ["listening"], audio: true, source: ORIGINAL,
     where_uk: "Аудіювання → «Послухати двічі»; також у своїй темі в «Моєму господарстві»: перший запис (тут); через 7 днів — інший запис набору", walk: { screen: "twice", perItem: true },
     ...rows(listenTwiceBank, "sets", `${B1}/exam-prep/listen-twice-v1.json`) },
   { id: "several-texts", title_uk: "Кілька текстів разом: три тексти, дванадцять питань, порядок обирає людина", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Підготовка до YKI → «Читання»: перші три тексти (тут); через 7 днів — інші три тексти набору", walk: { screen: "packs", perItem: true },
     ...rows(severalTextsBank, "sets", `${B1}/exam-prep/several-texts-v1.json`) },
+  { id: "fast-speech", title_uk: "Швидка розмовна фінська: думка мовця, останні слова перед зупинкою, інший уривок", skills: ["listening"], audio: true, source: ORIGINAL,
+    where_uk: "Підготовка до YKI → «Слухання», а також «Аудіювання» → «Швидка розмовна фінська»: два уривки (тут); через 7 днів — третій", walk: { screen: "fast", perItem: true },
+    ...rows(fastSpeechBank, "sets", `${B1}/exam-prep/fast-speech-v1.json`) },
+  { id: "two-listeners", title_uk: "Двом слухачам: та сама справа близькій людині й установі, питання без підготовки, кому пасує репліка", skills: ["speaking"], audio: true, source: ORIGINAL,
+    where_uk: "Підготовка до YKI → «Говоріння», а також «Діалоги» → «Двом слухачам»: перша справа (тут); через 7 днів — друга справа набору", walk: { screen: "listeners", perItem: true },
+    ...rows(twoListenersBank, "sets", `${B1}/exam-prep/two-listeners-v1.json`) },
+  { id: "two-views", title_uk: "Дві думки про одне: хто що думає, тон маленьких слів, власна відповідь", skills: ["reading", "grammar"], audio: false, source: ORIGINAL,
+    where_uk: "Підготовка до YKI → «Читання», а також «Читання» → «Дві думки про одне»: перші два тексти (тут); через 7 днів — двоє інших авторів", walk: { screen: "views", perItem: true },
+    ...rows(twoViewsBank, "sets", `${B1}/exam-prep/two-views-v1.json`) },
   { id: "speaking-tasks", title_uk: "Від завдання до відповіді: знайти все, що просять, сказати це вголос і перевірити себе", skills: ["speaking"], audio: true, source: ORIGINAL,
     where_uk: "Говоріння → «Від завдання до відповіді»; також у своїй темі в «Моєму господарстві»: перше завдання (тут); через 7 днів — друге завдання набору", walk: { screen: "taskspeak", perItem: true },
     ...rows(speakingTasksBank, "sets", `${B1}/exam-prep/speaking-tasks-v1.json`) },
@@ -358,6 +379,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "instruction-words", title_uk: "Слова завдань та інструкцій (набір «Мого словника»)", skills: ["vocabulary", "reading"], audio: false, source: ORIGINAL,
     where_uk: "«Мій словник»: готовий набір «Слова завдань та інструкцій», пошук слова, картки, «Написати слово»; посилання на набір — у результатах симуляції", walk: null,
     ...rows(instructionWords, "items", "knowledge/dictionaries/b1/instruction-words-v1.json") },
+  { id: "core-words", title_uk: "Базові слова (найуживаніші слова, яких немає в наборах тем)", skills: ["vocabulary", "reading", "listening"], audio: false, source: ORIGINAL,
+    where_uk: "«Мій словник» → «Базові слова» і рядок «Базові слова» в «Підготовці до YKI»: перевірка «знаю / ще ні», далі картки, письмо й слухання у словнику", walk: null,
+    ...rows(coreWords, "items", "knowledge/dictionaries/b1/core-words-v1.json") },
   { id: "photo-situations", title_uk: "Фото → ситуація YKI (факт із фото, повідомлення, зміна ситуації)", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Місії з фото: розділ «Фото → ситуація YKI» (лише для допущених фото)", walk: { screen: "pictures", perItem: false },
     ...rows(photoSituations, "items", "learning/exercises/a1/image-led/photo-situations-v1.json") },

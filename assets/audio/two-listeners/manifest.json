@@ -1,0 +1,1741 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "How each of the two listeners opens the talk, the one question, and a possible answer to each, for LEARN «Двом слухачам». Not an exam recording and not a sample of a YKI level.",
+  "texts": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+  "synthetic": true,
+  "speakers": 1,
+  "checked_by_ear": false,
+  "voice": {
+    "name": "Piper fi-harri-low",
+    "model_sha256": "208847719a1906e2af69dfabc3be4f192536beb1394e253e294690a8ea239853",
+    "sample_rate_hz": 16000,
+    "source": "https://github.com/rhasspy/piper/releases/tag/v0.0.2",
+    "dataset_licence": "CC0-1.0"
+  },
+  "limits": "One synthetic voice speaks for every listener and every possible answer: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
+  "sentences": "[start, end] of each sentence in seconds, in the order of the text",
+  "total_seconds": 870.5,
+  "total_bytes": 4442542,
+  "items": [
+    {
+      "id": "tl-valot-1-opens-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-1-opens-a.ogg",
+      "duration_seconds": 4.76,
+      "bytes": 24703,
+      "sha256": "e336d91a3e69e4c25cff5fad93533dd016fbfaabba5528311393a767343b4565",
+      "text_sha256": "dce3d5447610319b6f4321a202728f1d7aa104595f9b7e255ac0acd1898284fe",
+      "sentences": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.85,
+          2.88
+        ],
+        [
+          3.33,
+          4.76
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-1-opens-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-1-opens-b.ogg",
+      "duration_seconds": 5.12,
+      "bytes": 28772,
+      "sha256": "64ed7991beac88d3c4eefcd9c6a62cd3479e2a8b7b0c5a28a8f26d6bb4cbe7c1",
+      "text_sha256": "7596f663f8c2b07754711ea5f6a6971bb0151560fb08fea649f8ffbf625bc5db",
+      "sentences": [
+        [
+          0.0,
+          3.12
+        ],
+        [
+          3.57,
+          5.12
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-1-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-1-ask.ogg",
+      "duration_seconds": 5.3,
+      "bytes": 28686,
+      "sha256": "2bcfadab24e66cca86a9512715d536d9cd637febd48119992aa786310ebcd82a",
+      "text_sha256": "73e7825154e29bd577b1116edc84366031d58b11fead32443cafd04c6ebd5d10",
+      "sentences": [
+        [
+          0.0,
+          3.02
+        ],
+        [
+          3.47,
+          5.3
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-1-model-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-1-model-a.ogg",
+      "duration_seconds": 15.57,
+      "bytes": 77244,
+      "sha256": "4f93d2dadab93659ec23ec8cd2c70bcb8f8fd95955416072ff4dbca749cdddd1",
+      "text_sha256": "8db3938dfacbde54fb5c07d6237335c399450a621e1497cc0ebf9daa4701af2c",
+      "sentences": [
+        [
+          0.0,
+          3.04
+        ],
+        [
+          3.49,
+          8.15
+        ],
+        [
+          8.6,
+          12.71
+        ],
+        [
+          13.16,
+          15.57
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-1-model-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-1-model-b.ogg",
+      "duration_seconds": 23.53,
+      "bytes": 115613,
+      "sha256": "5fbd386ea390e671489e5785102edbd3b5c9f584fda318121267ee6eb8baf95a",
+      "text_sha256": "a33b27c995835722856fd5dca116f7da9826f5518b2a3922c1f596e2a908d5bc",
+      "sentences": [
+        [
+          0.0,
+          1.14
+        ],
+        [
+          1.59,
+          5.06
+        ],
+        [
+          5.51,
+          9.16
+        ],
+        [
+          9.61,
+          14.5
+        ],
+        [
+          14.95,
+          21.02
+        ],
+        [
+          21.47,
+          23.53
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-1-model-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-1-model-ask.ogg",
+      "duration_seconds": 14.31,
+      "bytes": 72759,
+      "sha256": "53c142f046e697ab5c588af8c7277e5df7a4e09e3cad04b63ffc375fb352f424",
+      "text_sha256": "3909940562fb6d184c9d32abca8b0b0044361ec02bab8278f057e81945d95e3f",
+      "sentences": [
+        [
+          0.0,
+          4.16
+        ],
+        [
+          4.61,
+          9.73
+        ],
+        [
+          10.18,
+          14.31
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-2-opens-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-2-opens-a.ogg",
+      "duration_seconds": 4.79,
+      "bytes": 24717,
+      "sha256": "d72d951d8d42e750e5ec33dd4a1752be729015d5deef46928adcb2748f21136a",
+      "text_sha256": "e62cac5dd7035e20793f0875950e703d342b2cf2af4edcb5cb9518965fe6b9ca",
+      "sentences": [
+        [
+          0.0,
+          0.54
+        ],
+        [
+          0.99,
+          2.42
+        ],
+        [
+          2.87,
+          4.79
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-2-opens-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-2-opens-b.ogg",
+      "duration_seconds": 5.25,
+      "bytes": 29045,
+      "sha256": "70a05bd09120085077d0658659ff3a221a68165bcd8de6da9cebd228c1c77b69",
+      "text_sha256": "716b38ad5d91cefb5733d99641a691f6c3bb234536ee5d551a92aa2d58a18b8c",
+      "sentences": [
+        [
+          0.0,
+          1.79
+        ],
+        [
+          2.24,
+          5.25
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-2-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-2-ask.ogg",
+      "duration_seconds": 4.51,
+      "bytes": 27906,
+      "sha256": "14e994184c7cfdbd326c94c3277b2778bfc781e03dc6cbcca213afcfb659132a",
+      "text_sha256": "aaa336eb747aad0d20f48dd5b103aec50b3b38c183041f9a42ad69d67181193f",
+      "sentences": [
+        [
+          0.0,
+          4.51
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-2-model-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-2-model-a.ogg",
+      "duration_seconds": 18.79,
+      "bytes": 93016,
+      "sha256": "e0f45e42d0966b98f5c32f47e1eb834d9ffbf269eae9f50bd569892ade147a92",
+      "text_sha256": "f68cb83693ce598210282880a531a9883c5c2b5e867fcb53f01507c54b3aff72",
+      "sentences": [
+        [
+          0.0,
+          3.15
+        ],
+        [
+          3.6,
+          9.99
+        ],
+        [
+          10.44,
+          15.75
+        ],
+        [
+          16.2,
+          18.79
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-2-model-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-2-model-b.ogg",
+      "duration_seconds": 23.85,
+      "bytes": 115791,
+      "sha256": "5c7be9fc430074253db690fbf616ba986ff617165ce8b41d17ec754fd9230bca",
+      "text_sha256": "f0ad33e82ee7fe543f6580f434d1b3bcc65b6d9443bd57aec61cf9840999321f",
+      "sentences": [
+        [
+          0.0,
+          1.23
+        ],
+        [
+          1.68,
+          6.08
+        ],
+        [
+          6.53,
+          10.61
+        ],
+        [
+          11.06,
+          14.65
+        ],
+        [
+          15.1,
+          17.29
+        ],
+        [
+          17.74,
+          21.03
+        ],
+        [
+          21.48,
+          23.85
+        ]
+      ]
+    },
+    {
+      "id": "tl-valot-2-model-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-valot-2-model-ask.ogg",
+      "duration_seconds": 14.44,
+      "bytes": 73279,
+      "sha256": "4b77e702684a52f01f0e508572de147987ff4e64e6786792a52b7f672f72c746",
+      "text_sha256": "08fb07820e5647bf82015b99fc52b334aea5befe00cbee8db0fd47b31d1c5822",
+      "sentences": [
+        [
+          0.0,
+          4.19
+        ],
+        [
+          4.64,
+          8.23
+        ],
+        [
+          8.68,
+          14.44
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-1-opens-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-1-opens-a.ogg",
+      "duration_seconds": 4.19,
+      "bytes": 23272,
+      "sha256": "e8caf0f307b67ec51e05e5ad591ddb42870975623f4b26800ccc1422a4031ac8",
+      "text_sha256": "b66548d9f899d668077af01ddc8cb2bfcf2f2e430fff71f3f4904109f1aedc8a",
+      "sentences": [
+        [
+          0.0,
+          0.42
+        ],
+        [
+          0.87,
+          4.19
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-1-opens-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-1-opens-b.ogg",
+      "duration_seconds": 6.79,
+      "bytes": 36501,
+      "sha256": "d7149178a88bc68e6a8a7624d20e8b61cfd26ba392a9ec45c5ab7ad072884207",
+      "text_sha256": "c2099f39adca1a8c0e996df8e18c3d2be7b3be74ef15c88416c800890fca8754",
+      "sentences": [
+        [
+          0.0,
+          3.17
+        ],
+        [
+          3.62,
+          6.79
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-1-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-1-ask.ogg",
+      "duration_seconds": 6.87,
+      "bytes": 37469,
+      "sha256": "b21ad4dabffa729fc293ec87a137548c2c3aac6df0b566fb5c340344248381e0",
+      "text_sha256": "49d4f21290113f7e7e3c057013a01da47f971ce2502048b54c07093a2aede6d9",
+      "sentences": [
+        [
+          0.0,
+          3.23
+        ],
+        [
+          3.68,
+          6.87
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-1-model-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-1-model-a.ogg",
+      "duration_seconds": 15.69,
+      "bytes": 78332,
+      "sha256": "32b8579ad0add0e43a483788215c825bd1dc4da22f2a176505cc3ae759938582",
+      "text_sha256": "27b119c325e670f67e4a16e5e63ca181dfe4b824250e17f31f2f727bb0cefdee",
+      "sentences": [
+        [
+          0.0,
+          0.9
+        ],
+        [
+          1.35,
+          5.78
+        ],
+        [
+          6.23,
+          9.03
+        ],
+        [
+          9.48,
+          12.02
+        ],
+        [
+          12.47,
+          15.69
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-1-model-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-1-model-b.ogg",
+      "duration_seconds": 27.93,
+      "bytes": 138834,
+      "sha256": "f787d227dcb60604cf1a1e7b82f6dd2fb917266dc0e20365951f18af4ac5f79b",
+      "text_sha256": "d8d160d673f7fe181d0e370664f985d3d9d7586a4d1d651505659023bba2eade",
+      "sentences": [
+        [
+          0.0,
+          1.09
+        ],
+        [
+          1.54,
+          6.64
+        ],
+        [
+          7.09,
+          13.67
+        ],
+        [
+          14.12,
+          20.09
+        ],
+        [
+          20.54,
+          23.46
+        ],
+        [
+          23.91,
+          27.93
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-1-model-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-1-model-ask.ogg",
+      "duration_seconds": 17.64,
+      "bytes": 92155,
+      "sha256": "12b21a95c8695b810b501d22fff91dc19ee96b28777e90af9786fc9c03f6c7c2",
+      "text_sha256": "bccae75ecf40c5341a68d46ef5ee061c3fb6fc6230be18d29bed7781c510f250",
+      "sentences": [
+        [
+          0.0,
+          5.84
+        ],
+        [
+          6.29,
+          11.01
+        ],
+        [
+          11.46,
+          17.64
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-2-opens-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-2-opens-a.ogg",
+      "duration_seconds": 4.5,
+      "bytes": 25507,
+      "sha256": "fcb0f806185bf46bd386b76854d8fe4422687b14df59a3a0c1608cdb7162cace",
+      "text_sha256": "20041fbe77c0d39f8b926c2225dba2ea45cad289bfefd3ef9503c374f1c11b32",
+      "sentences": [
+        [
+          0.0,
+          2.59
+        ],
+        [
+          3.04,
+          4.5
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-2-opens-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-2-opens-b.ogg",
+      "duration_seconds": 4.77,
+      "bytes": 26149,
+      "sha256": "08190e2f7a49afdaf1eca04ecc9802aa553418267c1fcb1d549afeb307e38699",
+      "text_sha256": "3e5f8b4d844abfc6e7a572eb40cbc7c85dfad193773c596e5d52f1edc41669fa",
+      "sentences": [
+        [
+          0.0,
+          1.95
+        ],
+        [
+          2.4,
+          4.77
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-2-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-2-ask.ogg",
+      "duration_seconds": 5.81,
+      "bytes": 34655,
+      "sha256": "bf11b6883dce52d583a54ea4f735467dd70baaaacc26ab8edfe96315ca343a36",
+      "text_sha256": "7a2069ccff511ac209ee28d85aa6371e36ed93ddbdf010beb8506d684906ec87",
+      "sentences": [
+        [
+          0.0,
+          5.81
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-2-model-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-2-model-a.ogg",
+      "duration_seconds": 15.46,
+      "bytes": 77710,
+      "sha256": "5b40ea709a4a189de3610ed798b9e0e2820c2c21941f53242b994bf3f3f794ce",
+      "text_sha256": "4f668e090c92c13d498a0a491e8ca927b9e35ce5cdb8d331a8ab5582b1a08160",
+      "sentences": [
+        [
+          0.0,
+          3.25
+        ],
+        [
+          3.7,
+          7.51
+        ],
+        [
+          7.96,
+          12.58
+        ],
+        [
+          13.03,
+          15.46
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-2-model-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-2-model-b.ogg",
+      "duration_seconds": 24.31,
+      "bytes": 119430,
+      "sha256": "b67b09f76d6d9350f8e1dd1c106db4b1548830d4ea074a23ee49817ef0d45e2f",
+      "text_sha256": "799ed8509a46351be3aa07a182765d21c4ae43ada2a219830e0d8e4afd598e71",
+      "sentences": [
+        [
+          0.0,
+          1.44
+        ],
+        [
+          1.89,
+          7.87
+        ],
+        [
+          8.32,
+          14.98
+        ],
+        [
+          15.43,
+          20.74
+        ],
+        [
+          21.19,
+          24.31
+        ]
+      ]
+    },
+    {
+      "id": "tl-tyovuorot-2-model-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-tyovuorot-2-model-ask.ogg",
+      "duration_seconds": 17.46,
+      "bytes": 90398,
+      "sha256": "943786469f57c39f065792636d445f9d257c1ea83728d885e2726442b905fb0f",
+      "text_sha256": "4af093ff145b96fd5415d22d19fefc6a2ee772fadd148f0a4358c31f042f8967",
+      "sentences": [
+        [
+          0.0,
+          3.86
+        ],
+        [
+          4.31,
+          9.83
+        ],
+        [
+          10.28,
+          17.46
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-1-opens-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-1-opens-a.ogg",
+      "duration_seconds": 3.25,
+      "bytes": 18690,
+      "sha256": "54b3073c3c8093ee48f76c93b9680b090198e590985bc9263fd70a83acd25a64",
+      "text_sha256": "81c6d3d4f60e00239b627ccf8ca0f65773ede47b8f747fd73022627d3d1ca45f",
+      "sentences": [
+        [
+          0.0,
+          0.51
+        ],
+        [
+          0.96,
+          3.25
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-1-opens-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-1-opens-b.ogg",
+      "duration_seconds": 5.36,
+      "bytes": 28856,
+      "sha256": "2708b083a25bd2f26f8f6b7b732ae30c2b04733922a232e37410dfa677a61ba3",
+      "text_sha256": "816b95dbc7d8b98283914ff70f7fc5f55657e141732c47ce53d7072dce03521b",
+      "sentences": [
+        [
+          0.0,
+          3.22
+        ],
+        [
+          3.67,
+          5.36
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-1-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-1-ask.ogg",
+      "duration_seconds": 4.67,
+      "bytes": 28172,
+      "sha256": "70707bb9bbbd525e24c33e64492ff5f3ff904f43fada823e4b6310a4801c7468",
+      "text_sha256": "87e8f45f2908f5dd9d1084e8aa2c290710f9b13dfd5c2c9c4efe814cedc419e3",
+      "sentences": [
+        [
+          0.0,
+          4.67
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-1-model-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-1-model-a.ogg",
+      "duration_seconds": 19.45,
+      "bytes": 94536,
+      "sha256": "794af38ef98ed9d182d263f43ceb65bfc4d2d821b071f32b010f4e5b36391599",
+      "text_sha256": "707869507248f9d45d7821c2819a168e0a2ed3a063119b3b218c800ba5ec5fc2",
+      "sentences": [
+        [
+          0.0,
+          2.34
+        ],
+        [
+          2.79,
+          7.57
+        ],
+        [
+          8.02,
+          9.86
+        ],
+        [
+          10.31,
+          12.44
+        ],
+        [
+          12.89,
+          19.45
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-1-model-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-1-model-b.ogg",
+      "duration_seconds": 24.41,
+      "bytes": 119254,
+      "sha256": "23700b55a364fe9baa17a312907b9e539bb58649d02c21a92e7978404640bf3d",
+      "text_sha256": "9e566a09faa7bbb8e77825b750b562fb6b753bc547f35f1ce871a84590059060",
+      "sentences": [
+        [
+          0.0,
+          1.07
+        ],
+        [
+          1.52,
+          4.87
+        ],
+        [
+          5.32,
+          12.29
+        ],
+        [
+          12.74,
+          17.53
+        ],
+        [
+          17.98,
+          20.95
+        ],
+        [
+          21.4,
+          24.41
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-1-model-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-1-model-ask.ogg",
+      "duration_seconds": 18.69,
+      "bytes": 94417,
+      "sha256": "48b00ee15d42851fa8c4f141e87b60120995c445c503178c877c79419c4f4bce",
+      "text_sha256": "3493d61541244506ea86e5237e5b1f0e43b1821773dc1c90b8f47b91a652275b",
+      "sentences": [
+        [
+          0.0,
+          3.98
+        ],
+        [
+          4.43,
+          10.0
+        ],
+        [
+          10.45,
+          14.31
+        ],
+        [
+          14.76,
+          18.69
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-2-opens-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-2-opens-a.ogg",
+      "duration_seconds": 2.67,
+      "bytes": 18242,
+      "sha256": "320ee8f2c6ed464f9c02f3a12ccf64e70ddddcb63a6f9d94fc627955f8626a95",
+      "text_sha256": "f2bc827326f0e1bb5991eddccc0f9ba53433b491687f19182df68807277dce5d",
+      "sentences": [
+        [
+          0.0,
+          2.67
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-2-opens-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-2-opens-b.ogg",
+      "duration_seconds": 5.39,
+      "bytes": 28842,
+      "sha256": "fc1ae44d93e7b383c26b1903ee35188a06cdbdf702fe4c2b5a66adac0a94003d",
+      "text_sha256": "beaffef3552e7985c8fa6e1922d41bb5f39268b05036845833b77a68193b2b74",
+      "sentences": [
+        [
+          0.0,
+          2.93
+        ],
+        [
+          3.38,
+          5.39
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-2-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-2-ask.ogg",
+      "duration_seconds": 6.82,
+      "bytes": 39089,
+      "sha256": "4d53f85ff987fbd5c2713cbc6601bfef2b80af9c7ee296df4df6437efb51aebf",
+      "text_sha256": "866bf48fce328dccf47453b14827e503d7201edfbc33351151efe23417f2ae2b",
+      "sentences": [
+        [
+          0.0,
+          6.82
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-2-model-a",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-2-model-a.ogg",
+      "duration_seconds": 15.42,
+      "bytes": 75754,
+      "sha256": "55a488894f7047a612ed3eb91e63ad5644ce56b99aee3f98df538918b05da6af",
+      "text_sha256": "928fcd08059e46899ca3616603b042f0c92df197db7db48ea30024f684a25a22",
+      "sentences": [
+        [
+          0.0,
+          0.74
+        ],
+        [
+          1.19,
+          2.9
+        ],
+        [
+          3.35,
+          8.93
+        ],
+        [
+          9.38,
+          11.88
+        ],
+        [
+          12.33,
+          15.42
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-2-model-b",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-2-model-b.ogg",
+      "duration_seconds": 21.91,
+      "bytes": 106878,
+      "sha256": "5fd95490b453446fb923938a3a26bce0c4c3817bf26eeee9ba48cd55bbc38b6f",
+      "text_sha256": "2e3b70da39e5c25a8b2af2dfafa50d21136f7fb8c2be43380e87c2746b892947",
+      "sentences": [
+        [
+          0.0,
+          1.2
+        ],
+        [
+          1.65,
+          6.42
+        ],
+        [
+          6.87,
+          9.92
+        ],
+        [
+          10.37,
+          15.33
+        ],
+        [
+          15.78,
+          18.2
+        ],
+        [
+          18.65,
+          21.91
+        ]
+      ]
+    },
+    {
+      "id": "tl-harrastus-2-model-ask",
+      "level": "B1+",
+      "path": "assets/audio/two-listeners/tl-harrastus-2-model-ask.ogg",
+      "duration_seconds": 18.71,
+      "bytes": 93915,
+      "sha256": "b7802e6e50bd52293cde949191875f4c6f89bffeb3038e2c8c0c58ef18c1b196",
+      "text_sha256": "1952706195f2a477b4a5026777a0a82df055d74d67e6ecdfcd7c94dc5af372fc",
+      "sentences": [
+        [
+          0.0,
+          5.73
+        ],
+        [
+          6.18,
+          10.71
+        ],
+        [
+          11.16,
+          14.26
+        ],
+        [
+          14.71,
+          18.71
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-1-opens-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-1-opens-a.ogg",
+      "duration_seconds": 2.95,
+      "bytes": 16774,
+      "sha256": "8c06ea6a8e8ae625123e5b33fab6e8f8d608ed94d71e5e6766424213ef6aea05",
+      "text_sha256": "3dac0d3325bc3006029d6f87b924d96f55ddbaa235287313392d858aaa50eea8",
+      "sentences": [
+        [
+          0.0,
+          0.56
+        ],
+        [
+          1.01,
+          2.95
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-1-opens-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-1-opens-b.ogg",
+      "duration_seconds": 4.96,
+      "bytes": 27747,
+      "sha256": "d3c48ee35c98fa603f0ee77b7e161fec39122ce18e3eb3234e6b9143e0c1ebf5",
+      "text_sha256": "025b35c59f9822a5a083234279745a56ecc5277a999c0c7dfc49dda1f14ea5d9",
+      "sentences": [
+        [
+          0.0,
+          2.88
+        ],
+        [
+          3.33,
+          4.96
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-1-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-1-ask.ogg",
+      "duration_seconds": 5.38,
+      "bytes": 29857,
+      "sha256": "51b7144057e31436af1551ce6b3765327a44040325a0a291cb73f1938919a272",
+      "text_sha256": "e4ee881c8d02a0dcdd857f14803cec6eae9b070b3da34b99ec9fcc9850340cd5",
+      "sentences": [
+        [
+          0.0,
+          3.1
+        ],
+        [
+          3.55,
+          5.38
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-1-model-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-1-model-a.ogg",
+      "duration_seconds": 17.7,
+      "bytes": 85687,
+      "sha256": "45a133c37beeccf8804d69dded1c003f4490cd61fd60ef87f7f4836ec2070820",
+      "text_sha256": "0593a65286d845fe7527a1223a016e13fb103e46a2f26726cd1047124b5d6ef5",
+      "sentences": [
+        [
+          0.0,
+          2.96
+        ],
+        [
+          3.41,
+          6.69
+        ],
+        [
+          7.14,
+          11.94
+        ],
+        [
+          12.39,
+          14.87
+        ],
+        [
+          15.32,
+          17.7
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-1-model-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-1-model-b.ogg",
+      "duration_seconds": 22.68,
+      "bytes": 109620,
+      "sha256": "bcc87839ac4ec0fb32b3670eda5e76a6d90236da33fa4ab1832cbaa6956c666e",
+      "text_sha256": "26da4e00c6dee71184b9cfda8b8c86fbd1623b10500401af4e5fcc3a8a684ef0",
+      "sentences": [
+        [
+          0.0,
+          1.18
+        ],
+        [
+          1.63,
+          8.15
+        ],
+        [
+          8.6,
+          13.0
+        ],
+        [
+          13.45,
+          16.57
+        ],
+        [
+          17.02,
+          19.03
+        ],
+        [
+          19.48,
+          22.68
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-1-model-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-1-model-ask.ogg",
+      "duration_seconds": 17.36,
+      "bytes": 90316,
+      "sha256": "548857dcfa3f53dfa6c2030a30f1100c9ddaab942a54babedd7f20cf1bfa8c2b",
+      "text_sha256": "6acbc73cbf22b710bcc88964241a95f75bd74033f393fc1875f9d4f6870a10d9",
+      "sentences": [
+        [
+          0.0,
+          4.37
+        ],
+        [
+          4.82,
+          9.22
+        ],
+        [
+          9.67,
+          17.36
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-2-opens-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-2-opens-a.ogg",
+      "duration_seconds": 2.82,
+      "bytes": 16268,
+      "sha256": "70a5d980306864d24852d9cf7d7e0639854efc88defd0cca71b92da75771fc4c",
+      "text_sha256": "cd0a4906ad112e110d3091888a8d53dc955be27d50b9539d41e9e179332c06da",
+      "sentences": [
+        [
+          0.0,
+          0.37
+        ],
+        [
+          0.82,
+          2.82
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-2-opens-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-2-opens-b.ogg",
+      "duration_seconds": 5.12,
+      "bytes": 28972,
+      "sha256": "6544e9e55092fbd646cafc065f444ce6e406e99e339394427d807a7ccba6fa73",
+      "text_sha256": "982721143e06cb2a358a4a5cd4eaf7a7589b9a6d6bfc0f5eed84fd9b1c0d9ffe",
+      "sentences": [
+        [
+          0.0,
+          2.96
+        ],
+        [
+          3.41,
+          5.12
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-2-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-2-ask.ogg",
+      "duration_seconds": 6.03,
+      "bytes": 32766,
+      "sha256": "55ebbb72bf4738d572d428a9307f59acc0769e1840d50891f08ea52c9da26e59",
+      "text_sha256": "85e0e5544c19f9d480c75e195f6bcc6ce3ad3fd2258d7a701ec1aa4ca0ed9154",
+      "sentences": [
+        [
+          0.0,
+          2.85
+        ],
+        [
+          3.3,
+          6.03
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-2-model-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-2-model-a.ogg",
+      "duration_seconds": 16.58,
+      "bytes": 79829,
+      "sha256": "6cb0785ecc36f97634d57c40760b20ef314e9d462f8eed45efa17a1e64e3b23b",
+      "text_sha256": "31488f95555db216ac489a63548a051e9f7e4215c71fcf25e7ce006e6899adc5",
+      "sentences": [
+        [
+          0.0,
+          1.6
+        ],
+        [
+          2.05,
+          6.32
+        ],
+        [
+          6.77,
+          9.17
+        ],
+        [
+          9.62,
+          12.9
+        ],
+        [
+          13.35,
+          16.58
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-2-model-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-2-model-b.ogg",
+      "duration_seconds": 20.66,
+      "bytes": 102160,
+      "sha256": "4b6171d955015841fd5554f19d247004c6239b8ebeafe2ecf6991227e7f80c57",
+      "text_sha256": "776214dfe39dc094053f865f3c8bb6dc644090ed8e4e78335d83f43ec055c597",
+      "sentences": [
+        [
+          0.0,
+          1.15
+        ],
+        [
+          1.6,
+          5.76
+        ],
+        [
+          6.21,
+          10.68
+        ],
+        [
+          11.13,
+          15.35
+        ],
+        [
+          15.8,
+          20.66
+        ]
+      ]
+    },
+    {
+      "id": "tl-soitto-2-model-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-soitto-2-model-ask.ogg",
+      "duration_seconds": 15.62,
+      "bytes": 82760,
+      "sha256": "488703930f19d52ce7b391f68ab3df0d33c27f9cb6a20a22bd23af6df71b9807",
+      "text_sha256": "ffb37de0db989f3c72975f8dbad639ca968365fc9becda2e584b4553494fb70d",
+      "sentences": [
+        [
+          0.0,
+          3.73
+        ],
+        [
+          4.18,
+          10.66
+        ],
+        [
+          11.11,
+          15.62
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-1-opens-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-1-opens-a.ogg",
+      "duration_seconds": 4.82,
+      "bytes": 24393,
+      "sha256": "315335d5dc88eea19fa572420ec356e6b24faf4b0929cbf647efd23c17f98012",
+      "text_sha256": "1c7f78e40fad7496e554ffac5e9133ebda9bc549b340aca761c3bc687fc08cd5",
+      "sentences": [
+        [
+          0.0,
+          0.46
+        ],
+        [
+          0.91,
+          2.82
+        ],
+        [
+          3.27,
+          4.82
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-1-opens-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-1-opens-b.ogg",
+      "duration_seconds": 6.27,
+      "bytes": 33359,
+      "sha256": "846f77c2d3c031f0591c4a6a51581cf8b50a404c667473dca0b4d1e0452beaec",
+      "text_sha256": "783b59901aa87221c8d2079f6ae6b0ec153d01368d4382b76d9e74b2c8f629d2",
+      "sentences": [
+        [
+          0.0,
+          2.98
+        ],
+        [
+          3.43,
+          6.27
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-1-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-1-ask.ogg",
+      "duration_seconds": 6.23,
+      "bytes": 33741,
+      "sha256": "3eed749bbde5e4f6324a637e188aeab6caf56bfb966494cd8b9f2c6431807dd0",
+      "text_sha256": "0f9bfc73346070de3106ab7d27ad7a77056f9d6efd1973f84b049757da9fa89d",
+      "sentences": [
+        [
+          0.0,
+          2.98
+        ],
+        [
+          3.43,
+          6.23
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-1-model-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-1-model-a.ogg",
+      "duration_seconds": 14.45,
+      "bytes": 73283,
+      "sha256": "6c41ff54a3160d16c2f469bd4e6c9642fa62ba0b0b86e9b76707f004975dedfd",
+      "text_sha256": "97eddad50122f593cd8d8b8f704146b78bc598e5fb9180a2933a54bc18dfe7c3",
+      "sentences": [
+        [
+          0.0,
+          3.71
+        ],
+        [
+          4.16,
+          6.19
+        ],
+        [
+          6.64,
+          10.96
+        ],
+        [
+          11.41,
+          14.45
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-1-model-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-1-model-b.ogg",
+      "duration_seconds": 20.7,
+      "bytes": 100757,
+      "sha256": "d2ed1f85e94bbef28250f6f2f555ef830942ec92a8603f95de1e9c15042422b6",
+      "text_sha256": "724b71c58ffd0404c7170312e296e623fa2617b79ab8c3ab4de5d01a6a45f970",
+      "sentences": [
+        [
+          0.0,
+          1.14
+        ],
+        [
+          1.59,
+          4.34
+        ],
+        [
+          4.79,
+          8.66
+        ],
+        [
+          9.11,
+          13.61
+        ],
+        [
+          14.06,
+          17.05
+        ],
+        [
+          17.5,
+          20.7
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-1-model-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-1-model-ask.ogg",
+      "duration_seconds": 20.82,
+      "bytes": 103872,
+      "sha256": "b20b7db26848b7d0737e123cd915cee98fcf908bee4a3166dc6b07cbcb0f48c0",
+      "text_sha256": "fa86e72dd386a1f5e6644403c6058d65d259db86aa16371eeb7624bb94ec53ca",
+      "sentences": [
+        [
+          0.0,
+          5.95
+        ],
+        [
+          6.4,
+          9.04
+        ],
+        [
+          9.49,
+          16.95
+        ],
+        [
+          17.4,
+          20.82
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-2-opens-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-2-opens-a.ogg",
+      "duration_seconds": 3.55,
+      "bytes": 20559,
+      "sha256": "c17144063a0ed14b1f4194c0ab4b51bbc87132937746e7a309c38d3731d96bfb",
+      "text_sha256": "efc179b803867c8f80ee435a297121ca75ed73fa7f7814abb9354698e7c71b9f",
+      "sentences": [
+        [
+          0.0,
+          0.66
+        ],
+        [
+          1.11,
+          3.55
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-2-opens-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-2-opens-b.ogg",
+      "duration_seconds": 5.36,
+      "bytes": 29225,
+      "sha256": "a51c678b8fed8ba54dd11a495c025c999da6531f6718b0bdb8b4784415e20439",
+      "text_sha256": "d734e47bda47fb7be97f7f5ec1282f00591844ec825c16fb8156ffb889e7cf18",
+      "sentences": [
+        [
+          0.0,
+          2.8
+        ],
+        [
+          3.25,
+          5.36
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-2-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-2-ask.ogg",
+      "duration_seconds": 5.71,
+      "bytes": 32634,
+      "sha256": "7d675edcd19b02b5e2de1a882779d55e0caf53d4cc787ddf4ec2bcc7530aa2fc",
+      "text_sha256": "d93efa2151ea9248d37ba06ce0dfd60b7d5db12a7fedc1c70a4fe0d38512ece0",
+      "sentences": [
+        [
+          0.0,
+          5.71
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-2-model-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-2-model-a.ogg",
+      "duration_seconds": 15.69,
+      "bytes": 79112,
+      "sha256": "5dffa8f65d0797d0f8e86a5f39ab0c4ac35109dcd3edfd1e50196b208829a45e",
+      "text_sha256": "4b3cc5452e6efd373f13197f24d1caa37ac8dbb4ac343833b529d5bd37ea6b7b",
+      "sentences": [
+        [
+          0.0,
+          1.28
+        ],
+        [
+          1.73,
+          7.71
+        ],
+        [
+          8.16,
+          12.26
+        ],
+        [
+          12.71,
+          15.69
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-2-model-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-2-model-b.ogg",
+      "duration_seconds": 21.22,
+      "bytes": 104787,
+      "sha256": "bf36bd638c7483fca9c8440160c78fba6435c0c0e1f1b58bc6869a061c69585d",
+      "text_sha256": "ace8e6506118f9c6f9eb2cb55e9b50b2b1b4d22b8e80d79c9fdfc8f3ef88785e",
+      "sentences": [
+        [
+          0.0,
+          1.25
+        ],
+        [
+          1.7,
+          7.99
+        ],
+        [
+          8.44,
+          11.89
+        ],
+        [
+          12.34,
+          17.14
+        ],
+        [
+          17.59,
+          21.22
+        ]
+      ]
+    },
+    {
+      "id": "tl-verkossa-2-model-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-verkossa-2-model-ask.ogg",
+      "duration_seconds": 18.41,
+      "bytes": 91754,
+      "sha256": "40d4901fda2069b55f5578e0b4450868d36be71fcc769b1b9bf1891b368647c6",
+      "text_sha256": "a51b4fd2966e4e40b64864cc1b11c6db4911ac38f7992941855597bd992a80a9",
+      "sentences": [
+        [
+          0.0,
+          2.45
+        ],
+        [
+          2.9,
+          10.0
+        ],
+        [
+          10.45,
+          14.87
+        ],
+        [
+          15.32,
+          18.41
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-1-opens-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-1-opens-a.ogg",
+      "duration_seconds": 2.8,
+      "bytes": 18442,
+      "sha256": "9940a924e00fdebd138bc2fa2c50853406b1bb9230855a3b8129a627f25e6ce7",
+      "text_sha256": "a9d2c23b99a3c4d34cf6cafedff514bf17079f6137e27b4a37322fd8c8d14f3d",
+      "sentences": [
+        [
+          0.0,
+          2.8
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-1-opens-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-1-opens-b.ogg",
+      "duration_seconds": 5.94,
+      "bytes": 33052,
+      "sha256": "3e6cb741e582c798a6fdb9564090d6d125bbe4b4ef6a96a7deaf2ea2190cd15a",
+      "text_sha256": "1ec8fc946c64a5b420314f5dc6422f31574a7e9626ba0256f1eb431053ec181e",
+      "sentences": [
+        [
+          0.0,
+          2.98
+        ],
+        [
+          3.43,
+          5.94
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-1-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-1-ask.ogg",
+      "duration_seconds": 6.59,
+      "bytes": 38718,
+      "sha256": "dcdc7ed030cb0ae2ed82e90614a81751a18ccd637de0b74ac6788fd8836c4d37",
+      "text_sha256": "62b99d22d25f67d1f5d1317fbd4f6803b41a63fde9a4edda69d8efc8db35be78",
+      "sentences": [
+        [
+          0.0,
+          6.59
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-1-model-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-1-model-a.ogg",
+      "duration_seconds": 18.62,
+      "bytes": 90027,
+      "sha256": "189223d7a9a8a21a8a2cca5bf0bd067a491062fed18ed2182da5f6e65f3c2db7",
+      "text_sha256": "13ddfe26a41a922ee0a4854307eb33e9b6884a2e5089f0a4750c908ff19eb2ec",
+      "sentences": [
+        [
+          0.0,
+          2.43
+        ],
+        [
+          2.88,
+          9.76
+        ],
+        [
+          10.21,
+          14.39
+        ],
+        [
+          14.84,
+          16.34
+        ],
+        [
+          16.79,
+          18.62
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-1-model-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-1-model-b.ogg",
+      "duration_seconds": 24.89,
+      "bytes": 121875,
+      "sha256": "7c01852bd9c1fe613cb28e365c8a84a11cc3c1882b17c518d2847648cc8793e8",
+      "text_sha256": "1cd88d37d4ea8e478c9ab1add6d135f288d5a4daaca22fa8fb40d08655f168c1",
+      "sentences": [
+        [
+          0.0,
+          1.22
+        ],
+        [
+          1.67,
+          4.82
+        ],
+        [
+          5.27,
+          12.23
+        ],
+        [
+          12.68,
+          16.9
+        ],
+        [
+          17.35,
+          21.4
+        ],
+        [
+          21.85,
+          24.89
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-1-model-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-1-model-ask.ogg",
+      "duration_seconds": 17.83,
+      "bytes": 90744,
+      "sha256": "0b579811384943be60ff9ede14da85636d90096ff1b01fb1faa0dfd565f9cee4",
+      "text_sha256": "489af5dca5ac3a19c3fef8416f618cdd78310ea012125cc28c99e800f5730077",
+      "sentences": [
+        [
+          0.0,
+          3.52
+        ],
+        [
+          3.97,
+          10.05
+        ],
+        [
+          10.5,
+          12.96
+        ],
+        [
+          13.41,
+          17.83
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-2-opens-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-2-opens-a.ogg",
+      "duration_seconds": 4.51,
+      "bytes": 24338,
+      "sha256": "c04db2c1ef0de4520cc882c6c1cc9f680fa36e43166e47a89cc4f9710af61ddd",
+      "text_sha256": "a7e19055f1398655548c73082ea5c9fe3e75509cc768f19f5c7c5594f5020d56",
+      "sentences": [
+        [
+          0.0,
+          0.9
+        ],
+        [
+          1.35,
+          4.51
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-2-opens-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-2-opens-b.ogg",
+      "duration_seconds": 7.41,
+      "bytes": 40101,
+      "sha256": "d77eca131f42d477efb96589788f2e75ed489b5a3a2d59260c6a9653072a4798",
+      "text_sha256": "6a7336ae6a08ec93990113c57ff80817777c2fc88f8cc85a0e52da789ca565df",
+      "sentences": [
+        [
+          0.0,
+          2.99
+        ],
+        [
+          3.44,
+          7.41
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-2-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-2-ask.ogg",
+      "duration_seconds": 5.01,
+      "bytes": 29829,
+      "sha256": "354986478a93fe7b1154e3ce453a8d04058d254a7cf5bed1c6feb6ee89f2a7ad",
+      "text_sha256": "6eab315312bf9e62fb74a6fbc4a357abde857f07ff0134228b6d50ab62a1b4e1",
+      "sentences": [
+        [
+          0.0,
+          5.01
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-2-model-a",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-2-model-a.ogg",
+      "duration_seconds": 17.48,
+      "bytes": 84556,
+      "sha256": "b8f4b92e3aea5b471a2df506dacb6344d28fb9a74bdf929d27a9a9c8c7cfd5ea",
+      "text_sha256": "a6c5ce468bd06850ea4cb7d04169366db12fafa0c54ad29b3f4a2114a6d753e9",
+      "sentences": [
+        [
+          0.0,
+          3.12
+        ],
+        [
+          3.57,
+          8.98
+        ],
+        [
+          9.43,
+          12.56
+        ],
+        [
+          13.01,
+          14.89
+        ],
+        [
+          15.34,
+          17.48
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-2-model-b",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-2-model-b.ogg",
+      "duration_seconds": 25.1,
+      "bytes": 125491,
+      "sha256": "988aa6925d5d72c48cc0b98bafd316e99c46745817b8876eec2a32556c9bf5c9",
+      "text_sha256": "0afb3becde4be0a5431a154cb74c1f591875427400d68a0824409238827b5f43",
+      "sentences": [
+        [
+          0.0,
+          1.25
+        ],
+        [
+          1.7,
+          5.83
+        ],
+        [
+          6.28,
+          12.93
+        ],
+        [
+          13.38,
+          17.81
+        ],
+        [
+          18.26,
+          22.12
+        ],
+        [
+          22.57,
+          25.1
+        ]
+      ]
+    },
+    {
+      "id": "tl-roskat-2-model-ask",
+      "level": "B2.1",
+      "path": "assets/audio/two-listeners/tl-roskat-2-model-ask.ogg",
+      "duration_seconds": 14.84,
+      "bytes": 76549,
+      "sha256": "a2c1e62f20c617f4acec989424ec25c1d26b665a03882e69a57bd1102e90719a",
+      "text_sha256": "b48df7cf846cb0a21d252544da8e12124eccc53be17c99d13eca5674f9f0f376",
+      "sentences": [
+        [
+          0.0,
+          1.73
+        ],
+        [
+          2.18,
+          7.55
+        ],
+        [
+          8.0,
+          14.84
+        ]
+      ]
+    }
+  ]
+}

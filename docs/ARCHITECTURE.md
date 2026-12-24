@@ -1195,6 +1195,14 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Audio:** 24 possible answers, one synthetic voice (`assets/audio/task-answers/`, `scripts/render_brief_audio.py`), named as synthetic on the screen, compared with their text by a recogniser and by no person.
 - **Limits:** the situations follow what was hard in 2011 data, not the 2027 exam. The answers are not samples of YKI levels. No gain is claimed.
 
+**24.12.2026 – phrases for a letter (LEARN-11, chunk-learning, yki-constructive-alignment, digital-task-literacy, spaced-retrieval; QL-02, QL-07):** «Фрази для листа» stands on the writing screen and on the writing page of «Підготовка до YKI». Bank `learning/exercises/b1/exam-prep/letter-phrases-v1.json`: 12 sets, each with three thoughts said to two readers and two letters, editor round `2026-12-24-fraasit`. Domain `packages/domain/src/letterPhrases.ts`, screen `apps/web/src/screens/LetterPhraseRun.tsx`.
+
+- **Order:** the thought in own words for both readers, then whose phrase each one is, then six phrases typed from memory, then a new letter with no phrase in view, then the own letter beside a possible one.
+- **What the device can say:** a phrase is compared with the wordings listed in the bank (`(a|b|)` patterns). Missing dots, the other reader's tone, another phrase of the set and a word or two apart are told separately. A phrase the bank does not know is never called wrong. Only the first try counts.
+- **After seven days** the same phrases, every key after the last one, and a letter to the other reader.
+- **What is kept:** the counts as one ungraded record (`lp run s:5/6 w:4/6`), the letter as an ungraded writing answer. An unfinished run, with the phrase or letter being typed, waits in `hospodar-yki:web:letter-phrases-drafts:v1`.
+- **Limits:** no typing speed is shown and nobody rates the letter. The studies behind it are not about Finnish and were read as abstracts only; no gain is claimed. The sets are not in the course by topics.
+
 **23.12.2026 – from a task to a text (LEARN-11, yki-constructive-alignment, writing-revision, prompted-self-repair, spaced-retrieval; QL-02, QL-07):** «Від завдання до тексту» stands on the writing screen. The writing workshop gives its instructions in Ukrainian, point by point; the exam gives a Finnish text in which the learner has to find everything that is asked. Bank `learning/exercises/b1/exam-prep/writing-tasks-v1.json`: 12 sets of two tasks (reply, message, formal letter, opinion), editor round `2026-12-23-tehtavat`. Domain `packages/domain/src/examTasks.ts`, screen `apps/web/src/screens/TaskTextRun.tsx`.
 
 - **Read:** each sentence of the task is a box. The learner marks where something is asked and says to whom and in what tone to write; only then comes the key: found, missed, marked without need.
@@ -1392,3 +1400,73 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **The own check:** writing, speaking and open questions have no automatic points. Beside the own answer the learner marks what the task asked for as there or missing, and three questions per part taken in own words from the open level-3 criteria. The marks are kept with the history record (`ownMarks`); the finished checkpoint itself never changes.
 - **What to improve** opens an exercise of that part from «Підготовка до YKI», the first kind this build has; exam tasks never appear there.
 - **Limits:** no level, percentage or forecast. The real test gives a level per part and no table from points to levels is published. Sets are not equated in difficulty, so points of two rehearsals are not a trend. Whether the advice leads to more points is not measured.
+
+## 24.12.2026: «Базові слова», the most frequent words (R8-16; methods `spaced-retrieval`, `yki-constructive-alignment`)
+
+- **What was missing:** the word sets followed the nine themes. Of the 1000 most frequent content words in the corpora used for the count, the app's word banks held 131.
+- **What is there now:** `knowledge/dictionaries/b1/core-words-v1.json`, 709 words in six groups by frequency, each with a meaning, forms, the question of the verb, an original sentence with a translation and a recording. No theme or object set has these words.
+- **A round:** 15 words of one group. The word stands alone and the learner recalls its meaning; only then come the meaning, the sentence and the forms, and «Знаю» or «Ще ні» (`packages/domain/src/coreWords.ts`, `screens/CoreWords.tsx`). Each answer is stored at once; one that cannot be stored is said so and not counted.
+- **Where the words are learned:** only in «Мій словник», on its schedule. The unknown words of a round are ticked, and nothing is added before «Додати». Words left out wait under «Незнайомі, ще не в словнику».
+- **Moving on:** after 15 or more answers with at most one unknown word in 15 the next group is offered; the rest of the group stays open.
+- **Stored apart:** `hospodar-yki:web:core-words:v1` in `localStorage` holds only «знаю» or «ще ні» and the day. It is no attempt and no skill evidence, and it is erased together with the learning progress. It is not part of the progress copy yet.
+- **Start of the app:** the word banks now load with the screens that need them (`ui/lazyPart.ts`), so the start is lighter than before the 709 words came. A word selected before that script arrives is still offered.
+- **Recordings:** 706 new files (three sentences already had one). The voice sometimes swallows or drags a line, so `scripts/tts_lines.py` makes such a take again, up to five times. The speech recogniser misheard something in 119 of them; more takes were made and 110 replaced. Ten words it still did not make out are not asked by ear. Nobody has listened to the files.
+- **Limits:** the answer is the learner's own judgement, and people overestimate what they know. Counts are shown, never a level, a share or a vocabulary size. Evidence and counter-evidence: `research/yki/26-four-exam-parts-preparation-2026-12.md`.
+
+## 24.12.2026: «Цей тиждень» in the YKI preparation (LEARN-02, MOT-02, MOT-04, MOT-11; method `yki-constructive-alignment`)
+
+- **The learner's own pace:** with the exam day and the parts, the learner may choose 1, 2 or 3 new exercises a week for each part, or «Не рахувати» (the default). The form says how many exercises a pace gives before the last day on which a new set still returns. It is stored as `exam.pace` in the goals record and nowhere else.
+- **What is counted:** exercises finished for the first time between Monday and Sunday, per part (`newThisWeek` in `packages/domain/src/examPlan.ts`). Repeats have their own dates and are not counted; a series of five situations is one exercise. The count is read from the saved work, so nothing new is stored.
+- **What it steers:** the next part is the one where something came back, then the one with the fewest new exercises this week. Home shows one line, for example «Нових вправ цього тижня: 2 з 4»; more work in one part does not stand in for another.
+- **What it never does:** carry a week over, name an earlier week, remind, or say how ready anyone is.
+- **The last days:** when a new set can no longer return before the exam, the count goes away. The page then offers what came back, next a known task that was not run for the longest time, and else a finished set to look through. The parts take turns by the day. Until now the page advised against new work in that week and opened a new exercise at the same time.
+- **The next exercise first:** the dates and the plan stand behind «Дати й план». Only what cannot wait stays open: the registration from two weeks before it opens until it closes, and the last days.
+- **Limits:** the pace says nothing about how much work is enough. The evidence for such plans is mixed (`research/yki/26-four-exam-parts-preparation-2026-12.md`), and no effect was measured here.
+
+## 24.12.2026: «День іспиту» (methods `yki-constructive-alignment`, `digital-task-literacy`; YKI-FID-02)
+
+- **The page:** «Підготовка до YKI» → «День іспиту» (`#yki`, page `day`): what to do beforehand, what to bring, the rules of the day, what comes after. Every sentence is a paraphrase of two pages of Opetushallitus, with the date they were read and the links. The text is one item of `learning/plans/yki-parts-v1.json` and has its own `checked_on`.
+- **What is not known:** the official page still describes the paper test in places. The page says so and does not turn those details into rules of the digital test.
+- **When it is seen:** in the list for all parts; from 14 days before the exam day the learner chose, right under the date.
+- **Its announcements:** the set `br-examday` of «Коротко на слух», five recordings by one synthetic voice (a changed place, devices collected, a sound check, a letter that did not arrive, the end of the test). They are said to be invented. They hold nothing about the screen, the time of a part or scoring.
+- **Its words:** «Слова дня іспиту» in the dictionary: 12 new words and six that other sets teach already.
+- **Limits:** the rules may change; the learner is sent to the official page. Whether the page prevents a lost attempt was not studied.
+
+## 24.12.2026: level 4 in the YKI preparation, «Від свого до загального» (LEARN-11; methods `yki-constructive-alignment`, `writing-revision`, `productive-paraphrasing`, `explicit-context-grammar`, `contrast-uk-fi`, `graduated-task-sequencing`)
+
+- **The level is the learner's word:** `exam.target: 4` in the goals record, or nothing («3 або ще не знаю»). A step of `learning/plans/yki-parts-v1.json` may carry `"level": 4`. With the target such steps take their turn like the rest; without it they come after everything else and do not make a part look unfinished (`packages/domain/src/examPlan.ts`). The part page shows them as a group of their own, «Для рівня 4».
+- **First such exercise:** bank `learning/exercises/b1/exam-prep/from-own-to-general-v1.json`, 8 sets (six B1+, two B2.1), 56 sentences, editor round `2026-12-24-yleistys`. Domain `packages/domain/src/ownToGeneral.ts`, screen `apps/web/src/screens/GeneralRun.tsx`; it opens from the writing screen and from the writing part.
+- **Order:** the learner's own short answer; two answers of one author to another question and three things the longer one adds; four personal sentences said about everybody, a hint and a second try before each key; the own answer again, which has to change before a possible text is shown.
+- **What the device can say:** a sentence is compared with the wordings in the bank. It tells apart a sentence that still speaks of «me», one that begins with the verb, missing dots, another order, a word or two apart. Anything else is left to the learner and never called wrong. Only the first try counts.
+- **After seven days** three new sentences, every key after the last one, and a new question.
+- **What is kept:** counts as one ungraded record (`ge run w:3/4 o:1 n:2/3`) and the texts as ungraded writing. An unfinished run waits in `hospodar-yki:web:own-to-general-drafts:v1`.
+- **Limits:** no text is called «level 4» and nobody rates the learner's text. The study behind the exercise describes 12 writers; no gain is claimed.
+
+## 24.12.2026: «Дві думки про одне», the level-4 step of reading (methods `yki-constructive-alignment`, `graduated-task-sequencing`, `explicit-context-grammar`, `prompted-self-repair`, `spaced-retrieval`)
+
+- **Bank:** `learning/exercises/b1/exam-prep/two-views-v1.json`, 6 sets (three B1+, three B2.1): 24 short texts by invented people, 60 statements, 36 sentences with 18 small words (muka, toki, -han, kunhan …). Editor round `2026-12-24-kaksi`. Domain `packages/domain/src/twoViews.ts`, screen `apps/web/src/screens/ViewsRun.tsx`; it opens from the reading screen and from the reading part of the preparation.
+- **Order:** both texts and six statements in other words (one writer, the other, both, neither); the missed ones once more beside each writer's own sentence, still without a key; the keys; three small words, each explained right after the choice; an own answer of 3–4 sentences, then a possible one.
+- **After seven days:** two other writers, another question, four statements and the same small words in new sentences, every key after the last answer.
+- **What the bank must keep** (`viewSetProblems` and `two-views.test.ts`): a statement never repeats four words of a text; every key is shown by the writer's own sentence; each run has a thought both share; the last answer cannot be found by elimination; by length the right meaning is the shortest, the middle and the longest about equally often.
+- **What is kept:** counts of first answers as one ungraded record (`kk run w:4>6/6 t:2/3`) and the own answers as ungraded writing. An unfinished run waits in `hospodar-yki:web:two-views-drafts:v1`.
+- **Limits:** the learner is never asked to use the small words. No study was found that teaches second-language readers the writer's stance with a delayed test, so no gain is claimed (`research/yki/26-four-exam-parts-preparation-2026-12.md`).
+
+## 24.12.2026: «Швидка розмовна фінська», the level-4 step of listening (methods `evidence-guided-listening`, `yki-constructive-alignment`, `kirja-puhe`, `prompted-self-repair`, `spaced-retrieval`)
+
+- **Recordings:** 18 passages (6.2 min, 4.5 MB) in `assets/audio/human/nopea-puhe`, cut from the three open-licensed conversations already saved (aoe.fi 4870, 657 and 2606). None shares a place with the 31 lesson passages; `scripts/validate_fast_speech.py` checks this together with files, credits, quotes and the words of every stop.
+- **Bank:** `learning/exercises/b1/exam-prep/fast-speech-v1.json`, 6 sets (three B1+, three B2.1), 24 questions and 54 stops. Editor round `2026-12-24-nopea`. Domain `packages/domain/src/fastSpeech.ts`, screen `apps/web/src/screens/FastRun.tsx`; it opens from the listening screen and from the listening part of the preparation.
+- **Order:** two questions about what the speaker means and how the speaker sees it, one listening; four stops, each a few seconds long, after which the last 3–7 words are written; one more try when a word is missing; the words as said and in standard Finnish; the whole passage again with the own answers, which may now change; the keys and the text; another passage with one try at each of two stops.
+- **How words are counted** (`heardWords`): the best match of the two lines in order. A word counts as said or in standard Finnish; missing dots, one letter of a longer word, and a compound written apart do not matter, because this measures hearing, not spelling.
+- **After seven days:** a third passage, two questions and three stops, every key after the last answer.
+- **What is kept:** one ungraded record of counts (`fs run q:1>2/2 w:9>12/14 p:5/7`). An unfinished run waits in `hospodar-yki:web:fast-speech-drafts:v1`.
+- **Limits:** the texts come from three recognisers; doubtful words were scored against the sound, nobody has listened to them. Stopping and writing was used to study listening; no study was found that teaches Finnish this way with a delayed test, so no gain is claimed (`research/yki/26-four-exam-parts-preparation-2026-12.md`).
+
+## 24.12.2026: «Двом слухачам», the level-4 step of speaking (methods `pragmatic-speech-acts`, `yki-constructive-alignment`, `task-repetition-transfer`, `pre-task-planning`, `prompted-self-repair`, `spaced-retrieval`)
+
+- **Bank:** `learning/exercises/b1/exam-prep/two-listeners-v1.json`, 6 sets (three B1+, three B2.1). A set has a first matter and another one for a week later: one listener close to the learner, one who is not, three lines each speaker opens or ends with, six lines to sort. Editor round `2026-12-24-kuulijat`. Domain `packages/domain/src/twoListeners.ts`, screen `apps/web/src/screens/TwoListenersRun.tsx`; it opens from the dialogues screen and from the speaking part of the preparation.
+- **Order:** the words of the matter are one tap away, and practice time (preparation, then answer) can be switched on; the first listener is heard, the learner answers aloud (or in writing); the second listener is heard, the learner answers again; a general question, answered at once; the own answers are heard again and three things are marked; six lines are sorted (first, second, both), once; then the key, the possible answers and three things that changed between them; the answer to the second listener once more, with only what the learner marked as missing in view. This last turn can be left out.
+- **What the key rests on:** only what was heard, that is how each listener addressed the learner. A line marked «both» addresses nobody. The informal «sinä» in an office is not called an error anywhere.
+- **After seven days:** the other matter with no words, no title that would translate its key word, and every key after the last answer.
+- **Audio:** 72 lines and possible answers (14.5 min, 4.4 MB) in `assets/audio/two-listeners`, one synthetic voice, named as synthetic on the screen. `scripts/render_brief_audio.py --check` ties each file to its text.
+- **What is kept:** one ungraded record of counts (`tl run l:5/6 m:2/3 q:heard`). The recording of the voice stays in the open tab. An unfinished run waits in `hospodar-yki:web:two-listeners-drafts:v1`.
+- **Limits:** nobody rates the speech, and the three marks are the learner's own. No study was found that repeats one matter for two listeners and measures speaking later (`research/yki/26-four-exam-parts-preparation-2026-12.md`), so no gain is claimed.
