@@ -13070,6 +13070,56 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-nopea",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-nopea.md",
+      "not_checked_uk": "Перевірено 6 наборів «Швидка розмовна фінська», крок цієї вправи на сторінці «Аудіювання» й українські написи екрана. Решту сторінки «Аудіювання» вичитано раніше. Редактор не чув записів і не користувався словником та програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-miesten-talo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-uusi-tyontekija"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-virheeton-kieli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-luokan-ovi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-monta-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-hoitajan-kieli"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

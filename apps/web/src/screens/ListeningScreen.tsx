@@ -3,6 +3,7 @@ import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError, knownTaskIds } from "@hospodar/domain";
 import { alternatesFor, anchorsFor, creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, novellaLessons, sceneOf, talkAbout, talkLessons, videoLessonOf, videoLessons, type LiveVoice, type SpokenForm } from "../content/listening.ts";
 import { briefSets, briefsNext } from "../content/briefs.ts";
+import { fastNext, fastSets } from "../content/fastSpeech.ts";
 import { heardTwice, twiceNext, twiceSets } from "../content/listenTwice.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
 import { MediationStep } from "./MediationStep.tsx";
@@ -39,12 +40,13 @@ const mediaContext = (s: ListeningSession): MediaContext => s.phase === "listen"
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ListeningDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back, onBriefs, onTwice }: {
+export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back, onBriefs, onTwice, onFast }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
   /** Opened from a place: start this lesson (an unfinished draft still wins and is resumed first). */
   initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
+  /** «Швидка розмовна фінська»: one set, or (null) their list. */ onFast?: ((id: string | null) => void) | undefined;
   /** «Послухати двічі»: one set, or (null) their list. */ onTwice?: (id: string | null) => void;
   /** «Коротко на слух»: one set of short recordings, or (null) their list. */ onBriefs?: (id: string | null) => void;
 }) {
@@ -113,7 +115,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
       audioUrl={mediaFor(dicto.lesson).audio!} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
   }
-  const done = knownTaskIds(snapshot.state), brief = briefsNext(snapshot.state), twice = twiceNext(snapshot.state);
+  const done = knownTaskIds(snapshot.state), brief = briefsNext(snapshot.state), twice = twiceNext(snapshot.state), fast = onFast ? fastNext(snapshot.state) : null;
   // Captions written line by line are too short for a dictogloss passage.
   const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0 && lineCaptions(l).length === 0 && mediaFor(l).audio !== null);
   const recordings = listeningLessons.filter(l => !liveVoiceOf(l));
@@ -150,6 +152,22 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
             <li><button type="button" className="choice" data-opens="briefs:all" onClick={() => onBriefs(null)}>
               <span>Усі короткі записи</span>
               <small>{countUk(briefSets.length, ["набір", "набори", "наборів"])}, по одному на кожну тему</small>
+            </button></li>
+          </ul>
+        </>
+      )}
+      {onFast && fastSets.length > 0 && (
+        <>
+          <h2>Швидка розмовна фінська</h2>
+          <p className="muted">Уривки справжніх розмов: запис зупиняється, а ти записуєш останні почуті слова. Це важче за решту.</p>
+          <ul className="choices" aria-label="Швидка розмовна фінська">
+            {fast && <li><button type="button" className="choice" data-opens={`fast:${fast.set.id}`} onClick={() => onFast(fast.set.id)}>
+              <span>{fast.set.title_uk}</span>
+              <small>{fast.set.level} · {fast.due ? "сьогодні: новий уривок" : "наступний набір"}</small>
+            </button></li>}
+            <li><button type="button" className="choice" data-opens="fast:all" onClick={() => onFast(null)}>
+              <span>Усі набори</span>
+              <small>{countUk(fastSets.length, ["набір", "набори", "наборів"])}, до кожного ще один уривок через тиждень</small>
             </button></li>
           </ul>
         </>

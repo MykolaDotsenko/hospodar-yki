@@ -1440,7 +1440,7 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **What the device can say:** a sentence is compared with the wordings in the bank. It tells apart a sentence that still speaks of «me», one that begins with the verb, missing dots, another order, a word or two apart. Anything else is left to the learner and never called wrong. Only the first try counts.
 - **After seven days** three new sentences, every key after the last one, and a new question.
 - **What is kept:** counts as one ungraded record (`ge run w:3/4 o:1 n:2/3`) and the texts as ungraded writing. An unfinished run waits in `hospodar-yki:web:own-to-general-drafts:v1`.
-- **Limits:** no text is called «level 4» and nobody rates the learner's text. The study behind the exercise describes 12 writers; no gain is claimed. Listening and speaking have no level-4 step yet.
+- **Limits:** no text is called «level 4» and nobody rates the learner's text. The study behind the exercise describes 12 writers; no gain is claimed. Speaking has no level-4 step yet.
 
 ## 24.12.2026: «Дві думки про одне», the level-4 step of reading (methods `yki-constructive-alignment`, `graduated-task-sequencing`, `explicit-context-grammar`, `prompted-self-repair`, `spaced-retrieval`)
 
@@ -1450,3 +1450,13 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **What the bank must keep** (`viewSetProblems` and `two-views.test.ts`): a statement never repeats four words of a text; every key is shown by the writer's own sentence; each run has a thought both share; the last answer cannot be found by elimination; by length the right meaning is the shortest, the middle and the longest about equally often.
 - **What is kept:** counts of first answers as one ungraded record (`kk run w:4>6/6 t:2/3`) and the own answers as ungraded writing. An unfinished run waits in `hospodar-yki:web:two-views-drafts:v1`.
 - **Limits:** the learner is never asked to use the small words. No study was found that teaches second-language readers the writer's stance with a delayed test, so no gain is claimed (`research/yki/26-four-exam-parts-preparation-2026-12.md`).
+
+## 24.12.2026: «Швидка розмовна фінська», the level-4 step of listening (methods `evidence-guided-listening`, `yki-constructive-alignment`, `kirja-puhe`, `prompted-self-repair`, `spaced-retrieval`)
+
+- **Recordings:** 18 passages (6.2 min, 4.5 MB) in `assets/audio/human/nopea-puhe`, cut from the three open-licensed conversations already saved (aoe.fi 4870, 657 and 2606). None shares a place with the 31 lesson passages; `scripts/validate_fast_speech.py` checks this together with files, credits, quotes and the words of every stop.
+- **Bank:** `learning/exercises/b1/exam-prep/fast-speech-v1.json`, 6 sets (three B1+, three B2.1), 24 questions and 54 stops. Editor round `2026-12-24-nopea`. Domain `packages/domain/src/fastSpeech.ts`, screen `apps/web/src/screens/FastRun.tsx`; it opens from the listening screen and from the listening part of the preparation.
+- **Order:** two questions about what the speaker means and how the speaker sees it, one listening; four stops, each a few seconds long, after which the last 3–7 words are written; one more try when a word is missing; the words as said and in standard Finnish; the whole passage again with the own answers, which may now change; the keys and the text; another passage with one try at each of two stops.
+- **How words are counted** (`heardWords`): the best match of the two lines in order. A word counts as said or in standard Finnish; missing dots, one letter of a longer word, and a compound written apart do not matter, because this measures hearing, not spelling.
+- **After seven days:** a third passage, two questions and three stops, every key after the last answer.
+- **What is kept:** one ungraded record of counts (`fs run q:1>2/2 w:9>12/14 p:5/7`). An unfinished run waits in `hospodar-yki:web:fast-speech-drafts:v1`.
+- **Limits:** the texts come from three recognisers; doubtful words were scored against the sound, nobody has listened to them. Stopping and writing was used to study listening; no study was found that teaches Finnish this way with a delayed test, so no gain is claimed (`research/yki/26-four-exam-parts-preparation-2026-12.md`).

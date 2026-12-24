@@ -881,7 +881,7 @@ mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(-
 .listen-clock { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
 .twice-items { margin-top: 0; }
 .twice-items > li:first-child { border-top: 0; }
-.twice-items input { scroll-margin-block: 96px 24px; }   /* a focused answer is never under the recording (WCAG 2.4.11) */
+.listen-once ~ * input { scroll-margin-block: 160px 24px; }   /* a focused answer, with its question above it, is never under the recording (WCAG 2.4.11) */
 .twice-items .choices-set { margin-bottom: 0; column-gap: var(--space-sm); }
 .twice-items .choices-set legend { margin-bottom: var(--space-xs); }
 .twice-items .fi-letters + .muted { margin-top: var(--space-sm); }
@@ -944,3 +944,8 @@ input.plan-notes.own-day { width: auto; max-width: 100%; min-height: 44px; }   /
 .views details[open] > summary { margin-bottom: var(--space-base); }
 @media (min-width: 1100px) { .views .split-task h2 { margin-top: 0; } }
 .call-script .views-quotes li { border: 0; padding-block: var(--space-xs) 0; }
+
+/* «Швидка розмовна фінська»: the words heard stand in their places, a missed one leaves its gap */
+.fast-line { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); padding: 0; margin-block: var(--space-md); list-style: none; font-size: 1.1rem; font-weight: 700; }
+.fast-pairs { margin-block: var(--space-md); }
+.fast-pairs > li { padding-block: var(--space-xs); }
