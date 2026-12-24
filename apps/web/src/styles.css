@@ -375,6 +375,9 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 [data-appearance="calm"] .today::after { display: none; }
 [data-appearance="calm"] .threshold-segment.completed, [data-appearance="calm"] .threshold-route[data-accent] .threshold-segment.completed { background: var(--white); }
 [data-appearance="calm"] .learning-cue { background: var(--white); color: var(--cue-text); }
+/* index.html, before the app's script: a line that appears, without moving, when the wait is long (as ui/Opening.tsx later). */
+.late-line { transition: visibility 0s 6s; }
+@starting-style { .late-line { visibility: hidden; } }   /* a browser that does not know it shows the line at once */
 [data-appearance="calm"] * { transition: none !important; animation: none !important; }
 
 /* The button's text colour changes immediately. Do not tween its background through low-contrast intermediate shades (WCAG 1.4.3). */

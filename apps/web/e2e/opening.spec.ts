@@ -33,6 +33,28 @@ test("the browser's storage does not answer: after some seconds Home says so, sa
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
 });
 
+test("the app's own script does not arrive: after some seconds the page explains the wait, and its link opens the app once the network is back", async ({ browser }) => {
+  // A first visit in a browser profile of its own: the shared helpers' scan of the page asks for styles before the stylesheet
+  // is here, and the line's delay (@starting-style) then has nothing to start from.
+  const { baseURL, storageState } = test.info().project.use;
+  const context = await browser.newContext({ baseURL, storageState, viewport: { width: 320, height: 640 }, serviceWorkers: "block" });
+  const page = await context.newPage();
+  const script = /\/assets\/index-[^/]*\.js$/;
+  await page.route(script, route => route.abort());
+  await page.goto("./");
+  await expect(page.getByRole("status")).toHaveText("Відкриваю…");
+  const line = page.getByText("Перше відкриття на повільному зв'язку триває довше");
+  await expect(line).toBeHidden();                                            // an ordinary wait stays one quiet line
+  await expect(line).toBeVisible({ timeout: 10_000 });
+  expect(await serious(page)).toEqual([]);
+  expect(await fits(page)).toBe(true);
+  await page.unroute(script);
+  await page.getByRole("link", { name: "відкрий сторінку ще раз" }).click();
+  await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
+  await expect(line).toHaveCount(0);
+  await context.close();
+});
+
 test("a screen whose file does not arrive: the app stays, names it and offers to try again; the other sections still open", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const file = /\/assets\/ExamScreen-[^/]*\.js$/;

@@ -8492,6 +8492,10 @@
         {
           "file": "apps/web/e2e/opening.spec.ts",
           "contains": "the browser refuses the storage: no tile that leads to an empty page and no «Навчання працює», but the reason, what to check and a new try"
+        },
+        {
+          "file": "apps/web/e2e/opening.spec.ts",
+          "contains": "the app's own script does not arrive: after some seconds the page explains the wait, and its link opens the app once the network is back"
         }
       ]
     },
