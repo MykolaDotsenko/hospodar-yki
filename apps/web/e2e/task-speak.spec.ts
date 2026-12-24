@@ -10,7 +10,7 @@ import { expect, test, type Page, openTile } from "./fixtures";
  */
 interface Part { fi: string; point_uk?: string; neutral?: true; letter?: true }
 interface Task { id: string; title_uk: string; parts: Part[]; to: { options_uk: string[]; answer: number; why_uk: string }; words: { fi: string; uk: string }[]; model_fi: string }
-interface Set_ { id: string; title_uk: string; task: Task; compare: { weaker_fi: string; reasons: { uk: string; right: boolean; why_uk: string }[]; take: { fi: string; uk: string }[] }; delayed_check: { task: Task } }
+interface Set_ { id: string; title_uk: string; task: Task; compare: { weaker_fi: string; reasons: { uk: string; right: boolean; why_uk: string }[]; take: { fi: string; uk: string }[]; checks_uk?: string[] }; delayed_check: { task: Task } }
 const { sets } = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/exam-prep/speaking-tasks-v1.json", import.meta.url), "utf8")) as { sets: Set_[] };
 const set = sets.find(s => s.id === "yt-s-ensiapu")!;
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -218,4 +218,55 @@ test("from a task to an answer, written and interrupted: it comes back; after se
   await press(page, "Завершити");
   await expect(page.getByTestId("taskspeak-done")).toContainText("Цей набір завершено.");
   expect((await stored(page)).rows.map(r => r.taskId).sort()).toEqual([`${set.id}-1`, `${set.id}-2`]);
+});
+
+test("B2.1: the weaker answer says everything asked and still loses on reasons or tone; three questions then lead back to the own take, heard before it is said again (LEARN-10, task-repetition-transfer, prompted-self-repair)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const harder = sets.find(s => s.id === "yt-s-suojatie")!, { task, compare } = harder;
+  await page.goto("./");
+  await page.getByTestId("nav-yki").click();
+  await page.getByTestId("yki-speaking").click();
+  await page.getByTestId("yki-step-situations").click();
+  await expect(heading(page, "Що просять у завданні?")).toBeVisible();                                 // the step opens its first task at once
+  await openTask(page, harder.id);
+  await read(page, task, points(task));
+  await press(page, "Перевірити");
+  await expect(page.locator(".task-key > li")).toHaveCount(points(task).length);
+  await press(page, "Далі: відповідати");
+  await page.getByLabel(/дозволяю записати мій голос/).check();
+  await press(page, "Почати відповідь");
+  await press(page, "Готово");
+  await look(page, points(task).map(p => [p.point_uk!, true]));
+
+  await expect(heading(page, "Слабша відповідь")).toBeFocused();
+  await expect(main(page)).toContainText("У ній сказано все, що просили, і помилок у словах та закінченнях немає. І все ж вона слабка.");
+  for (const hidden of [compare.checks_uk![0]!, compare.reasons[0]!.why_uk, compare.take[0]!.uk]) await expect(main(page)).not.toContainText(hidden);
+  expect(await serious(page)).toEqual([]);
+  for (const r of compare.reasons.filter(x => !x.right)) await page.getByLabel(r.uk).check();
+  await press(page, "Перевірити");
+  await expect(page.locator(".skill-lines").first().locator("li").first()).toContainText("Слабке місце:");
+  await expect(page.getByRole("heading", { name: "Сильніша відповідь на те саме завдання" })).toBeVisible();
+  await expect(main(page)).toContainText("Це не зразки рівнів YKI.");
+  await expect(main(page)).not.toContainText(compare.checks_uk![0]!);
+  await page.locator("[name=tt-take]").nth(0).check();
+  await press(page, "Далі: моя відповідь ще раз");
+
+  await expect(heading(page, "Твоя відповідь ще раз")).toBeFocused();
+  const checks = page.getByTestId("own-checks");
+  await expect(checks.getByRole("listitem")).toHaveText(compare.checks_uk!);
+  await expect(page.getByLabel("Твоя відповідь", { exact: true })).toBeVisible();                       // the own first take, to be heard with these questions
+  await expect(page.getByRole("heading", { name: "Твоя відповідь", exact: true })).toBeVisible();
+  expect(await serious(page)).toEqual([]);
+  await press(page, "Почати відповідь");
+  await expect(page.locator(".call-now")).toHaveText("Говори. Іде запис");
+  await expect(checks).toHaveCount(0);                                                                  // no list to read from while speaking
+  await expect(page.getByLabel("Твоя відповідь", { exact: true })).toHaveCount(0);
+  await press(page, "Готово");
+  await expect(heading(page, "Послухай, що змінилося")).toBeFocused();
+  await expect(checks.getByRole("listitem")).toHaveCount(3);
+  await expect(page.getByLabel("Твоя остання відповідь")).toBeVisible();
+  expect(await serious(page)).toEqual([]);
+  await press(page, "Зберегти й завершити");
+  await expect(page.getByTestId("taskspeak-done")).toContainText(`за твоєю позначкою: ${points(task).length} з ${points(task).length}`);
+  expect((await stored(page)).rows[0]).toMatchObject({ taskId: `${harder.id}-1`, status: "ungraded" });
 });

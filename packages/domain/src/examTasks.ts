@@ -12,15 +12,16 @@
  *  5. add    — something is missing: the learner adds it, or goes on without it.
  *  6. weak   — first run only: a weaker answer to the same task, written for the app. What matters most of what is wrong with it?
  *  7. strong — the reasons, then a stronger answer, and one thing to take from it.
- *  8. again  — first run only: the own answer once more; a B2.1 set gives three questions to put to it (`checks_uk`).
+ *  8. again  — first run only: the own answer once more; a B2.1 set gives three questions to put to it (`checks_uk`); aloud they are asked of the own
+ *              first take, which is heard once more before the answer is said again.
  *
  * Seven days later another task of the same kind: read, answer, show, and one possible answer. No help before the own answer.
  *
  * What the task asks for is checked with a key; what stands in the own answer is the learner's own mark. No score, no level;
  * the two sample answers are never called levels.
  *
- * In the B2.1 writing sets (`complete`) the weaker text does every asked thing: what it lacks is what the published criteria of
- * level 4 name — a tone for this reader, reasons that can be checked, the other side.
+ * In the B2.1 sets (`complete`) the weaker text or answer does every asked thing: what it lacks is what the published criteria of
+ * level 4 name — a tone for this reader or listener, reasons that can be checked, the other side, thoughts that hold together.
  */
 import { mixedOrder } from "./media.ts";
 import { DISCOVERY_CHECK_DAYS, discoveryModeNow, discoveryStatus } from "./corpusDiscovery.ts";

@@ -46,9 +46,9 @@ export function everyday(kit: Kit, i: number): void {
   }
   /* voinko minä tulen → voinko minä tulla */
   if (some(k, r => INF1.has(r.lemma) && finite(r) && /^k[oö]/.test(r.clitic ?? "")) && FORMS[n?.low ?? ""] && near(k, n) && near(n, t[i + 2]) && some(t[i + 2], r => finite(r) && r.tag.endsWith(PERSON_OF[n!.low]!)) && !some(t[i + 2], r => r.tag === "inf1")) { const v = t[i + 2]!; put("infinitive", "form", v, v, conj(v.r.find(r => finite(r) && r.tag.endsWith(PERSON_OF[n!.low]!))!.lemma, "inf1"), k.r[0]!.lemma); }
-  /* odotan sinä, voitko auttaa minä, lähetän sinä kuva: the person after the verb is not the one who acts */
+  /* odotan sinä, voitko auttaa minä, lähetän sinä kuva: the person after the verb is not the one who acts (in «hotellin voin varata minä» it is) */
   if (me && p && near(p, k) && !(near(k, n) && some(n, r => finite(r) && r.tag.endsWith(PERSON_OF[k.low]!)) && !some(n, nominal) && n!.low !== "lisää") && !/^(itse|kanssa|ja)$/.test(n?.low ?? "")) {
-    const inf = p.r.find(r => r.tag === "inf1"), f = every(p, verbish) ? p.r.find(r => r.cls === "verb" && finite(r) && PERSONAL.test(r.tag) && !r.clitic) : undefined, v = f && f.tag.split(".")[1] !== PERSON_OF[k.low] ? f : inf && every(p, verbish) && t.slice(from, i - 1).some(acts) ? inf : undefined;
+    const inf = p.r.find(r => r.tag === "inf1"), f = every(p, verbish) ? p.r.find(r => r.cls === "verb" && finite(r) && PERSONAL.test(r.tag) && !r.clitic) : undefined, v = f && f.tag.split(".")[1] !== PERSON_OF[k.low] ? f : inf && every(p, verbish) && t.slice(from, i - 1).some(acts) && !t.slice(from, i - 1).some(x => some(x, r => finite(r) && r.tag.endsWith(PERSON_OF[k.low]!))) ? inf : undefined;
     if (v && !/^(olla|tulla|voida|haluta|luulla|sanoa|tietää|uskoa|toivoa)$/.test(v.lemma)) {
       const g = GOVERNS[v.lemma]?.[1], case_ = TO_PERSON[v.lemma]?.[1] ?? TO_WHOM[v.lemma] ?? g;
       const fix = case_ === "ela" ? lex.inflect(k.low, "sg.ela", "pron")[0] : me[(case_ === "all" || case_ === "abl" || case_ === "par" ? case_ : "acc")];

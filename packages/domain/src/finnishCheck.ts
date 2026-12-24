@@ -210,8 +210,8 @@ export function checkFinnish(text: string, lex: FinnishLexicon, opts: { spoken?:
       const has = lemmaIs(v, "olla") && neg.tag === "pres.sg3" && some(p, r => /\.ade$/.test(r.tag)), act = some(v, r => (r.tag === "pres.neg" || r.tag === "cond.neg" || r.part === "nut") && HAS_OBJECT.has(r.lemma)), q = near(v, t[j + 1]) ? phrase(next(j)) : null;
       if (q && (has || act) && !(has && (/^(nälkä|jano|kiire|ikävä|olo|kylmä|kuuma)$/.test(q.head[0]!.lemma) || q.tags.every(x => x === "pl.nom"))) && inCase(q, act ? "gen" : "nom gen") && (!headIs(q, TIME) || has && headIs(q, set("aika"))) && q.head.every(r => r.cls === "noun") && alone(q)) put("none", "form", t[q.a]!, t[q.b]!, turn(q, "par"), q.head[0]!.lemma);
     }
-    if (k.low === "älkää" && near(k, n) && every(n, verbish) && !some(n, r => r.tag === "imp.neg")) put("negation", "form", n!, n!, conj(n!.r[0]!.lemma, "imp.neg"), n!.r[0]!.lemma);
-    if (k.low === "älä" && near(k, n) && every(n, verbish) && !some(n, r => r.tag === "pres.neg")) put("negation", "form", n!, n!, conj(n!.r[0]!.lemma, "pres.neg"), n!.r[0]!.lemma);
+    if (/^älkää(kä)?$/.test(k.low) && near(k, n) && every(n, verbish) && !some(n, r => r.tag === "imp.neg")) put("negation", "form", n!, n!, conj(n!.r[0]!.lemma, "imp.neg"), n!.r[0]!.lemma);
+    if (/^älä(kä)?$/.test(k.low) && near(k, n) && every(n, verbish) && !some(n, r => r.tag === "pres.neg")) put("negation", "form", n!, n!, conj(n!.r[0]!.lemma, "pres.neg"), n!.r[0]!.lemma);
     /* minulla on auton; minulla on 30 vuotta */
     if (some(k, r => r.tag.endsWith(".ade") && (r.cls === "pron" || r.cls === "noun")) && near(k, n) && /^(on|oli|olisi)$/.test(n!.low)) {
       const q = phrase(i + 2), o = t[i + 2];
@@ -319,7 +319,7 @@ export function checkFinnish(text: string, lex: FinnishLexicon, opts: { spoken?:
       if (tag && !n!.r.some(r => r.tag === tag) && !(/^(kesä|talvi|syksy|kevät|ilta)$/.test(l) && some(n, r => r.tag === "sg.ade"))) put("last-week", "form", n!, n!, l === "vuosi" ? "vuonna" : l === "kuukausi" ? "kuussa" : recast(n!, tag), l);
     }
     if (some(k, r => r.cls === "num" && r.tag === "sg.nom") && near(k, n) && n!.low === "kello" && !(p && /^(kello|klo)$/.test(p.low))) put("clock", "form", k, n!, `${like(k.text, "kello")} ${k.low}`);
-    if (/^(eilen|toissapäivänä)$/.test(k.low) || k.low === "viime" && n && /^(viikolla|vuonna|kesänä|kesällä|kuussa|viikonloppuna|yönä|talvena|syksynä|keväänä)$/.test(n.low) || k.low === "sitten" && p && near(p, k) && lemmaIs(p, TIME) && some(p, r => r.tag === "sg.par" || r.tag === "sg.nom")) {
+    if (/^(eilen|toissapäivänä)$/.test(k.low) || k.low === "viime" && n && /^(viikolla|vuonna|kesänä|kesällä|kuussa|viikonloppuna|yönä|talvena|syksynä|keväänä)$/.test(n.low) || k.low === "sitten" && p && near(p, k) && lemmaIs(p, TIME) && some(p, r => r.tag === "sg.par" || r.tag === "sg.nom") && !(/^(se|tämä|tuo)$/.test(t[i - 2]?.low ?? "") && near(t[i - 2], p))) {     // not «nyt se hetki sitten tulee»
       const verbs = t.slice(from, to + 1).filter(x => certain(x) || some(x, r => r.cls === "neg")), v = verbs[0], a = v ? t.indexOf(v) : -1;
       if (v && !t.slice(from, to + 1).some(y => /^(kuin|yhä)$/.test(y.low)) && !some(v, r => r.cls === "neg") && every(v, r => finite(r) && /^pres/.test(r.tag)) && !lemmaIs(v, "olla") && verbs.slice(1).every(x => some(x, r => /^past/.test(r.tag)))) put("tense", "form", v, v, conj(v.r[0]!.lemma, v.r[0]!.tag.replace("pres", "past")), k.low);
       const x = t[a + 1]; if (k.low !== "viime" && !ASKING.has(t[from]!.low) && v && verbs.length === 1 && every(v, r => r.lemma === "olla" && /^pres/.test(r.tag)) && near(v, x) && every(x, r => r.part === "nut") && x) put("tense", "form", v, x, conj(x.r[0]!.lemma, v.r[0]!.tag.replace("pres", "past")), k.low);

@@ -19,7 +19,7 @@ import { callSets } from "./phoneCalls.ts";
 import { basicWritingTasks, harderWritingTasks } from "./examTasks.ts";
 import { letterSets } from "./letterPhrases.ts";
 import { generalSets } from "./ownToGeneral.ts";
-import { speakingTasks } from "./speakingTasks.ts";
+import { basicSpeakingTasks, harderSpeakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
 import { viewSets } from "./twoViews.ts";
@@ -70,7 +70,8 @@ const TASKS: Record<string, () => CourseTask[]> = {
   links: () => cardsOf(linkSets),
   general: () => cardsOf(generalSets),
   clinic: () => session("writing"),
-  taskspeak: () => cardsOf(speakingTasks),
+  taskspeak: () => cardsOf(basicSpeakingTasks),
+  situations: () => cardsOf(harderSpeakingTasks),
   series: () => seriesReady ? seriesItems.map(i => ({ id: i.id, store: "diagnostics", evidence: i.id })) : [],
   calls: () => cardsOf(callSets),
   told: () => cardsOf(toldSets),
